@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/IamTenant.php';
 /**
  * HAXCMS - The worlds smallest, most nothing yet most empowering CMS.
  * Simply a tremendous CMS. The greatest.
@@ -2306,10 +2307,13 @@ class HAXCMS
     /**
      * Resolve authenticated username from refresh token or JWT without ending request.
      */
-    public function getAuthenticatedUserName() {
+    public function getAuthenticatedUserName($raw = FALSE) {
       if ($this->isCLI()) {
         return null;
       }
+      $name = function ($value) use ($raw) {
+        return $raw ? (string) $value : $this->generateMachineName($value);
+      };
       $refreshUser = null;
       if (isset($_COOKIE['haxcms_refresh_token']) && $_COOKIE['haxcms_refresh_token'] != '') {
         $refreshTokenDecoded = $this->validateRefreshToken(FALSE);
@@ -2330,7 +2334,7 @@ class HAXCMS
             isset($refreshTokenDecoded->iat) ? $refreshTokenDecoded->iat : 0
           )
         ) {
-          $refreshUser = $this->generateMachineName($refreshTokenDecoded->user);
+          $refreshUser = $name($refreshTokenDecoded->user);
         }
       }
       $jwtUser = null;
@@ -2346,7 +2350,7 @@ class HAXCMS
         $request->user != '' &&
         $this->validateUser($request->user)
       ) {
-        $jwtUser = $this->generateMachineName($request->user);
+        $jwtUser = $name($request->user);
       }
       // If both authentication mechanisms are present, they must agree.
       if (!is_null($jwtUser) && !is_null($refreshUser) && $jwtUser !== $refreshUser) {
@@ -2364,7 +2368,7 @@ class HAXCMS
     /**
      * Resolve IAM path username from request URI (/<username>/system/api/...).
      */
-    public function getRequestPathUserName() {
+    public function getRequestPathUserName($raw = FALSE) {
       if (!isset($_SERVER['REQUEST_URI'])) {
         return null;
       }
@@ -2388,12 +2392,16 @@ class HAXCMS
       if ($segments[0] == 'system') {
         return null;
       }
+      if ($raw) {
+        // same reading of the segment as bootstrapHAX (IamTenant::fromRequestUri)
+        return IamTenant::isValidName($segments[0]) ? $segments[0] : null;
+      }
       return $this->generateMachineName($segments[0]);
     }
     /**
      * Resolve active IAM tenant username from loaded root path.
      */
-    public function getIAMTenantUserName() {
+    public function getIAMTenantUserName($raw = FALSE) {
       if (!(isset($this->config->iam) && $this->config->iam)) {
         return null;
       }
@@ -2401,11 +2409,11 @@ class HAXCMS
         $root = str_replace('\\', '/', HAXCMS_ROOT);
         if (preg_match('/\\/users\\/([^\\/]+)/', $root, $matches) === 1) {
           if (isset($matches[1]) && $matches[1] != '') {
-            return $this->generateMachineName($matches[1]);
+            return $raw ? $matches[1] : $this->generateMachineName($matches[1]);
           }
         }
       }
-      return $this->getRequestPathUserName();
+      return $this->getRequestPathUserName($raw);
     }
     /**
      * Validate IAM authorization by binding authenticated principal
@@ -2420,8 +2428,12 @@ class HAXCMS
       if (!(isset($this->config->iam) && $this->config->iam)) {
         return $allow;
       }
-      $tenantUser = $this->getIAMTenantUserName();
-      $pathUser = $this->getRequestPathUserName();
+      // Security (SEC-PATH, SEC-SESSION): tenant, path and signed-in names
+      // are compared exactly as written, never after machine-name
+      // normalization, which maps distinct accounts (jane.doe, jane-doe,
+      // jane@doe) to one value
+      $tenantUser = $this->getIAMTenantUserName(TRUE);
+      $pathUser = $this->getRequestPathUserName(TRUE);
       // If both are present they must agree.
       if (!is_null($tenantUser) && $tenantUser != '' && !is_null($pathUser) && $pathUser != '' && $tenantUser !== $pathUser) {
         return array(
@@ -2430,7 +2442,7 @@ class HAXCMS
           'message' => 'Access denied',
         );
       }
-      $authenticatedUser = $this->getAuthenticatedUserName();
+      $authenticatedUser = $this->getAuthenticatedUserName(TRUE);
       if (
         $requireAuthenticatedUser &&
         (is_null($authenticatedUser) || $authenticatedUser == '')
@@ -2629,13 +2641,70 @@ class HAXCMS
             // Security best practice: enforce exp/nbf/iat so a stolen access
             // bearer token cannot be replayed past its 15-minute lifetime.
             $this->validateAccessTokenClaims($decoded);
-            if (isset($decoded->user) && $decoded->user != '') {
+            // Security (SEC-SESSION): a signature-valid token is not enough;
+            // its user must still be a user of this deployment (in HAXiam
+            // that is the account signed in for this request)
+            if (isset($decoded->user) && is_string($decoded->user) && $decoded->user != '' && $this->validateUser($decoded->user)) {
                 return $this->generateMachineName($decoded->user);
             }
         }
         catch (Exception $e) {
         }
         return '';
+    }
+    /**
+     * Security (SEC-SESSION): the user a valid access token was issued to,
+     * exactly as written in the token ('' when the token is not valid).
+     */
+    public function getBearerTokenRawUserName($bearer = '')
+    {
+        if ($bearer === '') {
+            $bearer = $this->getBearerTokenFromRequest();
+        }
+        if ($bearer === '') {
+            return '';
+        }
+        try {
+            $decoded = JWT::decode($bearer, $this->privateKey . $this->salt);
+            $this->validateAccessTokenClaims($decoded);
+            if (isset($decoded->user) && is_string($decoded->user) && $decoded->user !== '' && $this->validateUser($decoded->user)) {
+                return $decoded->user;
+            }
+        }
+        catch (Exception $e) {
+        }
+        return '';
+    }
+    /**
+     * Security (SEC-ROUTE, SEC-PATH): the HAXiam tenant this request was
+     * rooted in (users/<name>), exactly as written, or null outside one.
+     */
+    public function getIAMRootTenantUserName() {
+      if (!defined('HAXCMS_ROOT')) {
+        return null;
+      }
+      $root = str_replace('\\', '/', HAXCMS_ROOT);
+      if (preg_match('#/users/([^/]+)(/|$)#', $root, $matches) === 1 && IamTenant::isValidName($matches[1])) {
+        return $matches[1];
+      }
+      return null;
+    }
+    /**
+     * Security (SEC-ROUTE): on a HAXiam deployment a site API credential
+     * only works inside its own tenant. $rawUser is the user the request
+     * authenticated as, exactly as written in the credential; it must equal
+     * the tenant the request was rooted in. Outside HAXiam this always
+     * allows (single-tenant installs authorize by credential alone).
+     */
+    public function siteRequestUserMatchesTenant($rawUser) {
+      if (!(isset($this->config->iam) && $this->config->iam)) {
+        return TRUE;
+      }
+      $tenant = $this->getIAMRootTenantUserName();
+      if (is_null($tenant) || !is_string($rawUser) || $rawUser === '') {
+        return FALSE;
+      }
+      return $rawUser === $tenant;
     }
     /**
      * Security: login brute-force throttle shared by the credential login
@@ -2772,19 +2841,33 @@ class HAXCMS
             return 0;
         }
         $retryAfter = 0;
-        foreach ($this->loginThrottleKeys($username) as $key) {
-            $entry = $this->loginThrottleEntry($key, $nowMs, $settings);
-            if (intval($entry['blockedUntil']) > $nowMs) {
-                $retryAfter = max($retryAfter, intval(ceil((intval($entry['blockedUntil']) - $nowMs) / 1000)));
-            }
+        $keys = $this->loginThrottleKeys($username);
+        $clientEntry = $this->loginThrottleEntry($keys[0], $nowMs, $settings);
+        if (intval($clientEntry['blockedUntil']) > $nowMs) {
+            $retryAfter = intval(ceil((intval($clientEntry['blockedUntil']) - $nowMs) / 1000));
+        }
+        // Security (SEC-RATELIMIT): a blocked account only refuses clients
+        // that have already failed against it in this window. A client with
+        // no failures for the account (the owner on their own connection)
+        // can still sign in, so failed guesses alone can never lock the
+        // owner out; while the account is under attack every guessing
+        // client gets one attempt per block.
+        $accountEntry = $this->loginThrottleEntry($keys[1], $nowMs, $settings);
+        if (
+            intval($accountEntry['blockedUntil']) > $nowMs &&
+            intval($clientEntry['failedAttempts']) > 0
+        ) {
+            $retryAfter = max($retryAfter, intval(ceil((intval($accountEntry['blockedUntil']) - $nowMs) / 1000)));
         }
         return $retryAfter;
     }
     /**
      * Record a failed attempt on both counters. The per-username counter
      * tolerates more failures than the per-IP one (several people can
-     * legitimately mistype the same account from different places) but
-     * still blocks after a fixed multiple of maxAttempts.
+     * legitimately mistype the same account from different places) and
+     * trips after a fixed multiple of maxAttempts; once tripped it refuses
+     * only clients that have failed against the account themselves (see
+     * loginThrottleRetryAfter).
      */
     public function loginThrottleRecordFailure($username, $nowMs = null)
     {
@@ -2889,6 +2972,7 @@ class HAXCMS
             $this->loginThrottleClear($name);
             $result['authenticated'] = true;
             $result['userName'] = $this->generateMachineName($name);
+            $result['rawUserName'] = $name;
             return $result;
         }
         $this->loginThrottleRecordFailure($name);

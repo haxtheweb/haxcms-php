@@ -25,6 +25,11 @@ class SiteApiSecurity
             // Basic credentials) authenticates; anything else stays anonymous.
             $result['authenticated'] = false;
             $optionalUserName = self::resolveOptionalUserName();
+            // Security (SEC-ROUTE): on HAXiam a credential from another
+            // tenant is not an identity here; the caller stays anonymous
+            if (!is_null($optionalUserName) && $optionalUserName !== '' && !self::credentialMatchesTenant(null)) {
+                $optionalUserName = null;
+            }
             if (!is_null($optionalUserName) && $optionalUserName !== '') {
                 $result['authenticated'] = true;
                 $result['userName'] = $optionalUserName;
@@ -40,6 +45,7 @@ class SiteApiSecurity
         // grants site-scoped access.
         $bearerToken = SiteRouteUtils::getBearerTokenFromRequest();
         $userName = null;
+        $basic = null;
         if (!is_null($bearerToken)) {
             $userName = self::resolveBearerUserName();
             if (is_null($userName) || $userName === '') {
@@ -74,6 +80,15 @@ class SiteApiSecurity
                     : 'Authorization bearer token or basic credentials are required for this endpoint';
                 return $result;
             }
+        }
+        // Security (SEC-ROUTE): on HAXiam a site API credential only works
+        // inside its own tenant (exact name match, see
+        // HAXCMS::siteRequestUserMatchesTenant); site and user tokens are
+        // checked against the same principal below
+        if (!self::credentialMatchesTenant($basic)) {
+            $result['status'] = 403;
+            $result['message'] = 'Access denied';
+            return $result;
         }
         $result['userName'] = $userName;
         if ($policy === 'authenticated') {
@@ -159,6 +174,39 @@ class SiteApiSecurity
             return $result;
         }
         return $result;
+    }
+    /**
+     * Security (SEC-ROUTE): true unless this is a HAXiam deployment and the
+     * request's credential belongs to a user other than the tenant the
+     * request is rooted in. $basic is the authenticateBasicAuthorization()
+     * result when Basic credentials were used, else null (bearer).
+     */
+    private static function credentialMatchesTenant($basic)
+    {
+        if (
+            !isset($GLOBALS['HAXCMS']) ||
+            !is_object($GLOBALS['HAXCMS']) ||
+            !method_exists($GLOBALS['HAXCMS'], 'siteRequestUserMatchesTenant')
+        ) {
+            return true;
+        }
+        $haxcms = $GLOBALS['HAXCMS'];
+        if (!(isset($haxcms->config->iam) && $haxcms->config->iam)) {
+            return true;
+        }
+        $rawUser = '';
+        if (!is_null(SiteRouteUtils::getBearerTokenFromRequest())) {
+            $rawUser = $haxcms->getBearerTokenRawUserName();
+        }
+        else {
+            if (!is_array($basic) && method_exists($haxcms, 'authenticateBasicAuthorization')) {
+                $basic = $haxcms->authenticateBasicAuthorization();
+            }
+            if (is_array($basic) && !empty($basic['authenticated']) && isset($basic['rawUserName'])) {
+                $rawUser = (string) $basic['rawUserName'];
+            }
+        }
+        return $haxcms->siteRequestUserMatchesTenant($rawUser);
     }
     private static function getRoutePolicy($routeSuffix, $method)
     {

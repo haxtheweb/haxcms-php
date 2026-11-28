@@ -203,8 +203,19 @@ class HAXCMSBearerBasicTest extends TestCase
         // space becomes '-' and the result is lowercased. This pins that the
         // decoded `user` claim is run through generateMachineName, not returned
         // verbatim -- so 'Alice Bob' never leaks through as 'Alice Bob'.
+        $this->haxcms->user->name = 'Alice Bob';
         $token = $this->freshToken(array('user' => 'Alice Bob'));
         $this->assertSame('alice-bob', $this->haxcms->getBearerTokenUserName($token));
+    }
+
+    public function testGetBearerTokenUserNameRefusesAUserThisDeploymentDoesNotHave(): void
+    {
+        // signature and lifetime are valid, but 'mallory' is neither the
+        // user nor the super user (and no listener grants it): no identity
+        $token = $this->freshToken(array('user' => 'mallory'));
+        $this->assertSame('', $this->haxcms->getBearerTokenUserName($token));
+        $this->assertSame('', $this->haxcms->getBearerTokenRawUserName($token));
+        $this->assertSame('alice', $this->haxcms->getBearerTokenRawUserName($this->freshToken(array('user' => 'alice'))));
     }
 
     public function testGetBearerTokenUserNameWithExpiredTokenReturnsEmpty(): void

@@ -119,9 +119,35 @@ class LoginThrottleTest extends TestCase
             $this->assertSame(0, $h->loginThrottleRetryAfter('alice'), 'attempt ' . $i);
             $h->loginThrottleRecordFailure('alice');
         }
-        $_SERVER['REMOTE_ADDR'] = '198.51.100.250';
-        $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'), 'username counter must block');
+        // every address that already guessed against the account is refused
+        for ($i = 0; $i < 12; $i++) {
+            $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
+            $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'), 'guessing address ' . $i . ' must be blocked');
+        }
+        // a new guessing address gets exactly one attempt while it lasts
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.200';
+        $this->assertSame(0, $h->loginThrottleRetryAfter('alice'));
+        $h->loginThrottleRecordFailure('alice');
+        $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'));
         $this->assertSame(0, $h->loginThrottleRetryAfter('bob'));
+    }
+
+    public function testBlockedAccountStillLetsAFreshClientSignIn(): void
+    {
+        $h = $this->haxcms(true);
+        for ($i = 0; $i < 12; $i++) {
+            $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
+            $h->loginThrottleRecordFailure('alice');
+        }
+        // the owner, from an address with no failures for the account, is
+        // never locked out by someone else's guessing
+        $_SERVER['REMOTE_ADDR'] = '192.0.2.10';
+        $this->assertSame(0, $h->loginThrottleRetryAfter('alice'));
+        $_SERVER['HTTP_AUTHORIZATION'] = 'Basic ' . base64_encode('alice:correct-horse');
+        $GLOBALS['HAXCMS'] = $h;
+        $result = $h->authenticateBasicAuthorization();
+        $this->assertFalse($result['blocked']);
+        $this->assertTrue($result['authenticated']);
     }
 
     public function testSuccessClearsOnlyTheIpCounter(): void
