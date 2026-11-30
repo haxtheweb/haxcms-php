@@ -112,15 +112,20 @@ class LoginThrottleTest extends TestCase
     public function testPerUsernameCounterBlocksDistributedGuessing(): void
     {
         $h = $this->haxcms(true);
-        // 4 x maxAttempts failures, each from a fresh address: no single
-        // IP::username counter ever reaches maxAttempts
-        for ($i = 0; $i < 12; $i++) {
+        // 20 failures, each from a fresh address: no single IP::username
+        // counter ever reaches maxAttempts
+        for ($i = 0; $i < 20; $i++) {
             $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
             $this->assertSame(0, $h->loginThrottleRetryAfter('alice'), 'attempt ' . $i);
             $h->loginThrottleRecordFailure('alice');
+            if ($i === 18) {
+                // 19 failures: the account is not blocked yet
+                $this->assertSame(0, $h->loginThrottleRetryAfter('alice'));
+            }
         }
-        // every address that already guessed against the account is refused
-        for ($i = 0; $i < 12; $i++) {
+        // the 20th failure trips it: every address that already guessed
+        // against the account is refused
+        for ($i = 0; $i < 20; $i++) {
             $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
             $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'), 'guessing address ' . $i . ' must be blocked');
         }
@@ -135,7 +140,7 @@ class LoginThrottleTest extends TestCase
     public function testBlockedAccountStillLetsAFreshClientSignIn(): void
     {
         $h = $this->haxcms(true);
-        for ($i = 0; $i < 12; $i++) {
+        for ($i = 0; $i < 20; $i++) {
             $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
             $h->loginThrottleRecordFailure('alice');
         }
@@ -150,7 +155,7 @@ class LoginThrottleTest extends TestCase
         $this->assertTrue($result['authenticated']);
     }
 
-    public function testSuccessClearsOnlyTheIpCounter(): void
+    public function testSuccessClearsBothCounters(): void
     {
         $h = $this->haxcms(true);
         $h->loginThrottleRecordFailure('alice');
@@ -160,7 +165,37 @@ class LoginThrottleTest extends TestCase
         $settings = $h->getLoginRateLimitSettings();
         $now = intval(round(microtime(true) * 1000));
         $this->assertSame(0, $h->loginThrottleEntry($keys[0], $now, $settings)['failedAttempts']);
-        $this->assertSame(2, $h->loginThrottleEntry($keys[1], $now, $settings)['failedAttempts']);
+        $this->assertSame(0, $h->loginThrottleEntry($keys[1], $now, $settings)['failedAttempts']);
+    }
+
+    public function testSuccessLiftsATrippedAccountBlock(): void
+    {
+        $h = $this->haxcms(true);
+        for ($i = 0; $i < 20; $i++) {
+            $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
+            $h->loginThrottleRecordFailure('alice');
+        }
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.1';
+        $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'));
+        // the owner signs in from a clean address; the account counter clears
+        $_SERVER['REMOTE_ADDR'] = '192.0.2.10';
+        $h->loginThrottleClear('alice');
+        // a guessing address keeps only its own per-IP state (1 failure, under 3)
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.1';
+        $this->assertSame(0, $h->loginThrottleRetryAfter('alice'));
+    }
+
+    public function testUsernameLimitIsTwentyWhateverMaxAttempts(): void
+    {
+        $this->assertSame(20, HAXCMS::$loginThrottleUsernameMaxAttempts);
+        $h = $this->haxcms(true);
+        $h->config->security->loginRateLimit->maxAttempts = 50;
+        for ($i = 0; $i < 20; $i++) {
+            $_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
+            $h->loginThrottleRecordFailure('alice');
+        }
+        $_SERVER['REMOTE_ADDR'] = '198.51.100.1';
+        $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice'));
     }
 
     public function testNoStoreFailsClosedWithDelayAndPerRequestCap(): void

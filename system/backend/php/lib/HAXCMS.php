@@ -2862,10 +2862,17 @@ class HAXCMS
         return $retryAfter;
     }
     /**
+     * Security (SEC-RATELIMIT): the per-username counter trips after this many
+     * failed attempts in a window, whatever maxAttempts (the per-IP limit) is
+     * set to. Same value as haxcms-nodejs loginRateLimiter
+     * DEFAULT_USERNAME_SETTINGS.maxAttempts.
+     */
+    public static $loginThrottleUsernameMaxAttempts = 20;
+    /**
      * Record a failed attempt on both counters. The per-username counter
      * tolerates more failures than the per-IP one (several people can
      * legitimately mistype the same account from different places) and
-     * trips after a fixed multiple of maxAttempts; once tripped it refuses
+     * trips after loginThrottleUsernameMaxAttempts; once tripped it refuses
      * only clients that have failed against the account themselves (see
      * loginThrottleRetryAfter).
      */
@@ -2887,7 +2894,7 @@ class HAXCMS
         }
         $ttlSeconds = intval(ceil((intval($settings->windowMs) + intval($settings->blockMs)) / 1000)) + 60;
         $keys = $this->loginThrottleKeys($username);
-        $limits = array(intval($settings->maxAttempts), intval($settings->maxAttempts) * 4);
+        $limits = array(intval($settings->maxAttempts), intval(self::$loginThrottleUsernameMaxAttempts));
         foreach ($keys as $i => $key) {
             $entry = $this->loginThrottleEntry($key, $nowMs, $settings);
             $entry['failedAttempts'] = intval($entry['failedAttempts']) + 1;
@@ -2900,14 +2907,15 @@ class HAXCMS
         }
     }
     /**
-     * Successful authentication: clear the per-IP counter. The per-username
-     * counter is left alone so a success from the real owner does not reset
-     * a distributed attack's budget; it expires with its window.
+     * Successful authentication: clear both counters, the per-IP one and the
+     * per-username one (parity with haxcms-nodejs getLoginAttempt().clear()).
      */
     public function loginThrottleClear($username)
     {
         $keys = $this->loginThrottleKeys($username);
-        $this->loginThrottleDelete($keys[0]);
+        foreach ($keys as $key) {
+            $this->loginThrottleDelete($key);
+        }
     }
     /**
      * Authenticate Basic Authorization header
