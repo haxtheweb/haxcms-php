@@ -46,6 +46,29 @@ class BoilerplateBaseHrefTest extends TestCase
         );
     }
 
+    /**
+     * haxtheweb/issues#3427: a static export (or a generator) names the
+     * site's folder in <meta name="haxcms-base-path">: index.html and
+     * ghpages.html read it before the host patterns, and 404.html sends a
+     * missing address there, or looks for the nearest folder with a
+     * site.json without one. Exercised in haxcms-nodejs
+     * test/unit/boilerplate-base-href.test.cjs and boilerplate-404.test.cjs
+     * against the identical files; this guards that the PHP copies match.
+     *
+     * @dataProvider staticFiles
+     */
+    public function testBasePathMetaIsRead(string $file): void
+    {
+        $html = file_get_contents(__DIR__ . '/../../../../boilerplate/site/' . $file);
+        $this->assertNotFalse($html, $file . ' exists');
+        $this->assertStringContainsString("meta[name=\"haxcms-base-path\"]", $html);
+        // only a plain absolute path, never one that starts with "//"
+        $this->assertStringContainsString("/^\\/(?!\\/)([^'\"<>\\s\\\\]*\\/)?$/", $html);
+        if ($file === '404.html') {
+            $this->assertStringContainsString("folder + 'site.json'", $html);
+        }
+    }
+
     public static function staticFiles(): array
     {
         return array(array('index.html'), array('ghpages.html'), array('404.html'));
