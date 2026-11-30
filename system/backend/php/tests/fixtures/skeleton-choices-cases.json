@@ -1,0 +1,3924 @@
+{
+  "$comment": "Kit answers (haxtheweb/issues#3434). Shared by haxcms-nodejs (test/fixtures) and haxcms-php (tests/fixtures); keep the two copies identical. Each case runs applySkeletonChoices / SkeletonChoices::apply(skeleton, answers, installedThemes) and compares the whole result.",
+  "cases": [
+    {
+      "name": "no choices and no answers leave the skeleton as it was",
+      "skeleton": {
+        "meta": {
+          "name": "plain"
+        },
+        "site": {
+          "theme": "clean-one"
+        },
+        "build": {
+          "items": [
+            {
+              "id": "a",
+              "title": "A {{choices.x}}"
+            }
+          ]
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "plain"
+          },
+          "site": {
+            "theme": "clean-one"
+          },
+          "build": {
+            "items": [
+              {
+                "id": "a",
+                "title": "A {{choices.x}}"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "answers fill placeholders: escaped in content, slugged in slug, plain elsewhere",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for R&D <Intro> 101"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to R&D <Intro> 101",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "R&D <Intro> 101 syllabus",
+                "slug": "r-d-intro-101-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>R&amp;D &lt;Intro&gt; 101 meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for R&amp;D &lt;Intro&gt; 101</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "R&D <Intro> 101"
+      }
+    },
+    {
+      "name": "defaults fill what is not answered",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Biology"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Biology",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Biology syllabus",
+                "slug": "biology-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Biology meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Biology</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Biology"
+      }
+    },
+    {
+      "name": "a required choice with no answer is refused",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"courseName\" is required",
+        "choice": "courseName"
+      },
+      "answers": {}
+    },
+    {
+      "name": "an empty text answer counts as no answer",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"courseName\" is required",
+        "choice": "courseName"
+      },
+      "answers": {
+        "courseName": "   "
+      }
+    },
+    {
+      "name": "a null answer counts as no answer",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "meets": null
+      }
+    },
+    {
+      "name": "an answer for a choice the skeleton does not have is refused",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Unknown choice \"bogus\"",
+        "choice": "bogus"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "bogus": "x"
+      }
+    },
+    {
+      "name": "answers that are not an object are refused",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "build.choices must be an object keyed by choice id"
+      },
+      "answers": ["Bio"]
+    },
+    {
+      "name": "a select answer must be one of its options",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"meets\" must be one of its options",
+        "choice": "meets"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "meets": "hybrid"
+      }
+    },
+    {
+      "name": "a boolean answer may be sent as text",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: true. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "labs": "true"
+      }
+    },
+    {
+      "name": "a boolean answer must be true or false",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"labs\" must be true or false",
+        "choice": "labs"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "labs": "yes"
+      }
+    },
+    {
+      "name": "pages left out are dropped with their children",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "units": ["unit-2"]
+      }
+    },
+    {
+      "name": "no pages picked drops every listed page",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: .</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "units": []
+      }
+    },
+    {
+      "name": "a pages answer must list its options",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"units\" must be a list of its page options",
+        "choice": "units"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "units": ["about"]
+      }
+    },
+    {
+      "name": "a theme answer replaces the theme and its tile",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "polaris-flex-theme"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "_skeleton": {}
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "look": "Polaris-Flex-Theme"
+      }
+    },
+    {
+      "name": "the same theme keeps the tile",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "look": "clean-one"
+      }
+    },
+    {
+      "name": "a theme answer must be one of its options",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"look\" must be an installed theme",
+        "choice": "look"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "look": "clean-two"
+      }
+    },
+    {
+      "name": "without options a theme answer must be installed",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Bio"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Bio",
+            "theme": "clean-two"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Bio syllabus",
+                "slug": "bio-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Bio meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Bio</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "_skeleton": {}
+        }
+      },
+      "answers": {
+        "courseName": "Bio",
+        "look": "clean-two"
+      }
+    },
+    {
+      "name": "without options an unknown theme is refused",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"look\" must be an installed theme",
+        "choice": "look"
+      },
+      "answers": {
+        "courseName": "Bio",
+        "look": "not-a-theme"
+      }
+    },
+    {
+      "name": "text over 500 characters is refused",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": false,
+        "status": 400,
+        "message": "Choice \"courseName\" must be text of at most 500 characters",
+        "choice": "courseName"
+      },
+      "answers": {
+        "courseName": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "control characters are removed from text",
+      "skeleton": {
+        "meta": {
+          "name": "course-kit",
+          "machineName": "course-kit",
+          "type": "skeleton",
+          "useCaseTitle": "Course Kit",
+          "useCaseDescription": "A course for {{choices.courseName}}"
+        },
+        "site": {
+          "name": "course-kit",
+          "description": "Welcome to {{choices.courseName}}",
+          "theme": "clean-one"
+        },
+        "build": {
+          "type": "skeleton",
+          "structure": "from-skeleton",
+          "items": [
+            {
+              "id": "syllabus",
+              "title": "{{choices.courseName}} syllabus",
+              "slug": "{{choices.courseName}}-syllabus",
+              "order": 0,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>{{choices.courseName}} meets {{choices.meets}}. Labs: {{choices.labs}}. Units: {{choices.units}}.</p>",
+              "metadata": {
+                "published": true,
+                "tags": []
+              }
+            },
+            {
+              "id": "unit-1",
+              "title": "Unit 1",
+              "slug": "unit-1",
+              "order": 1,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>One</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-1-lesson",
+              "title": "Lesson",
+              "slug": "unit-1/lesson",
+              "order": 0,
+              "parent": "unit-1",
+              "indent": 1,
+              "content": "<p>L</p>",
+              "metadata": {}
+            },
+            {
+              "id": "unit-2",
+              "title": "Unit 2",
+              "slug": "unit-2",
+              "order": 2,
+              "parent": null,
+              "indent": 0,
+              "contents": "<p>Two for {{choices.courseName}}</p>",
+              "metadata": {}
+            },
+            {
+              "id": "about",
+              "title": "About",
+              "slug": "about",
+              "order": 3,
+              "parent": null,
+              "indent": 0,
+              "content": "<p>About {{choices.unknownOne}}</p>",
+              "metadata": {}
+            }
+          ],
+          "files": []
+        },
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "meets",
+            "label": "Meets",
+            "type": "select",
+            "options": [
+              {
+                "value": "online",
+                "label": "Online"
+              },
+              {
+                "value": "in-person",
+                "label": "In person"
+              }
+            ],
+            "default": "online"
+          },
+          {
+            "id": "labs",
+            "label": "Labs",
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "unit-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "unit-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["unit-1", "unit-2"]
+          },
+          {
+            "id": "look",
+            "label": "Look",
+            "type": "theme",
+            "options": [
+              {
+                "value": "clean-one",
+                "label": "Clean One"
+              },
+              {
+                "value": "polaris-flex-theme",
+                "label": "Polaris Flex"
+              }
+            ],
+            "default": "clean-one"
+          }
+        ],
+        "theme": {
+          "hexCode": "#006699",
+          "cssVariable": "--simple-colors-default-theme-light-blue-7"
+        },
+        "_skeleton": {
+          "fullThemeConfig": {
+            "element": "clean-one"
+          }
+        }
+      },
+      "installedThemes": ["clean-one", "polaris-flex-theme", "clean-two"],
+      "expect": {
+        "ok": true,
+        "skeleton": {
+          "meta": {
+            "name": "course-kit",
+            "machineName": "course-kit",
+            "type": "skeleton",
+            "useCaseTitle": "Course Kit",
+            "useCaseDescription": "A course for Biology"
+          },
+          "site": {
+            "name": "course-kit",
+            "description": "Welcome to Biology",
+            "theme": "clean-one"
+          },
+          "build": {
+            "type": "skeleton",
+            "structure": "from-skeleton",
+            "items": [
+              {
+                "id": "syllabus",
+                "title": "Biology syllabus",
+                "slug": "biology-syllabus",
+                "order": 0,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>Biology meets online. Labs: false. Units: unit-1, unit-2.</p>",
+                "metadata": {
+                  "published": true,
+                  "tags": []
+                }
+              },
+              {
+                "id": "unit-1",
+                "title": "Unit 1",
+                "slug": "unit-1",
+                "order": 1,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>One</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-1-lesson",
+                "title": "Lesson",
+                "slug": "unit-1/lesson",
+                "order": 0,
+                "parent": "unit-1",
+                "indent": 1,
+                "content": "<p>L</p>",
+                "metadata": {}
+              },
+              {
+                "id": "unit-2",
+                "title": "Unit 2",
+                "slug": "unit-2",
+                "order": 2,
+                "parent": null,
+                "indent": 0,
+                "contents": "<p>Two for Biology</p>",
+                "metadata": {}
+              },
+              {
+                "id": "about",
+                "title": "About",
+                "slug": "about",
+                "order": 3,
+                "parent": null,
+                "indent": 0,
+                "content": "<p>About {{choices.unknownOne}}</p>",
+                "metadata": {}
+              }
+            ],
+            "files": []
+          },
+          "theme": {
+            "hexCode": "#006699",
+            "cssVariable": "--simple-colors-default-theme-light-blue-7"
+          },
+          "_skeleton": {
+            "fullThemeConfig": {
+              "element": "clean-one"
+            }
+          }
+        }
+      },
+      "answers": {
+        "courseName": "Bio\u0007logy\u0000"
+      }
+    }
+  ]
+}

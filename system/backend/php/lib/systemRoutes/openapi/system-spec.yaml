@@ -3656,6 +3656,10 @@ components:
             skeletonMachineName:
               type: string
               description: Machine name of a trusted skeleton to build from (structure=from-skeleton).
+            choices:
+              type: object
+              additionalProperties: true
+              description: "Kit answers for a from-skeleton build, keyed by the skeleton's choice ids (the skeleton's `choices`, json-outline-schema skeleton.schema.json). text and select take a string, boolean takes true or false, pages takes a list of the choice's page ids, theme takes a theme tag. A missing or null answer takes the choice's default. The answers fill the skeleton's {{choices.<id>}} placeholders (HTML-escaped in page content, slugged in slugs), drop the listed pages that were not picked, and set the theme. Answers 400 with data.choice, before anything is written, for an unknown choice, an answer of the wrong kind, text over 500 characters, a theme that is not an option or not installed, or a required choice with no answer and no default."
             siteFiles:
               type: object
               additionalProperties: true
