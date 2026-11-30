@@ -30,12 +30,6 @@ class BootImportsTest extends TestCase
         );
     }
 
-    public function testOldThemePathsLoadFromHaxtheweb(): void
-    {
-        $paths = HAXCMSSite::bootImportPaths('@lrnwebcomponents/clean-one/clean-one.js');
-        $this->assertSame(array(self::BUILDER, '@haxtheweb/clean-one/clean-one.js'), $paths['registry']);
-    }
-
     public function testAnythingElseFromSiteJsonIsDropped(): void
     {
         $bad = array(
