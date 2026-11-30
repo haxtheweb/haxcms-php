@@ -1,0 +1,87 @@
+[
+  {
+    "name": "youtube",
+    "input": "<p>x</p><iframe src=\"https://www.youtube.com/embed/a\" title=\"t\"></iframe>",
+    "output": "<p>x</p><iframe data-hax-consent-src=\"https://www.youtube.com/embed/a\" title=\"t\"></iframe>"
+  },
+  {
+    "name": "unquoted, upper case name",
+    "input": "<iframe SRC=https://example.com/x></iframe>",
+    "output": "<iframe data-hax-consent-src=https://example.com/x></iframe>"
+  },
+  {
+    "name": "quoted > and protocol-relative",
+    "input": "<iframe title=\"a>b\" src='//example.com'></iframe>",
+    "output": "<iframe title=\"a>b\" data-hax-consent-src='//example.com'></iframe>"
+  },
+  {
+    "name": "relative paths stay",
+    "input": "<iframe src=\"/files/a.html\"></iframe><iframe src=\"files/b.html\"></iframe><iframe src=\"../c.html\"></iframe>",
+    "output": "<iframe src=\"/files/a.html\"></iframe><iframe src=\"files/b.html\"></iframe><iframe src=\"../c.html\"></iframe>"
+  },
+  {
+    "name": "character reference",
+    "input": "<iframe src=\"htt&#112;s://evil.example\"></iframe>",
+    "output": "<iframe data-hax-consent-src=\"htt&#112;s://evil.example\"></iframe>"
+  },
+  {
+    "name": "backslash",
+    "input": "<iframe src=\"\\\\evil.example/x\"></iframe>",
+    "output": "<iframe data-hax-consent-src=\"\\\\evil.example/x\"></iframe>"
+  },
+  {
+    "name": "spaces around =",
+    "input": "<iframe src = \"https://a.example\" data-x></iframe>",
+    "output": "<iframe data-hax-consent-src = \"https://a.example\" data-x></iframe>"
+  },
+  {
+    "name": "template content is text",
+    "input": "<template><iframe src=\"https://t.example\"></iframe></template><iframe src=\"https://u.example\"></iframe>",
+    "output": "<template><iframe src=\"https://t.example\"></iframe></template><iframe data-hax-consent-src=\"https://u.example\"></iframe>"
+  },
+  {
+    "name": "comments and nested templates",
+    "input": "<!-- <iframe src=\"https://c.example\"> --><code-sample><template><template><iframe src=\"https://n.example\"></iframe></template><iframe src=\"https://n2.example\"></iframe></template></code-sample><iframe src=\"https://after.example\"></iframe>",
+    "output": "<!-- <iframe src=\"https://c.example\"> --><code-sample><template><template><iframe src=\"https://n.example\"></iframe></template><iframe src=\"https://n2.example\"></iframe></template></code-sample><iframe data-hax-consent-src=\"https://after.example\"></iframe>"
+  },
+  {
+    "name": "script, style and textarea are text",
+    "input": "<script>var a = \"<iframe src=https://s.example>\";</script><style>/* <iframe src=https://y.example> */</style><textarea><iframe src=\"https://ta.example\"></iframe></textarea>",
+    "output": "<script>var a = \"<iframe src=https://s.example>\";</script><style>/* <iframe src=https://y.example> */</style><textarea><iframe src=\"https://ta.example\"></iframe></textarea>"
+  },
+  {
+    "name": "already held keeps its address only",
+    "input": "<iframe data-hax-consent-src=\"https://h.example\" src=\"https://h.example\"></iframe>",
+    "output": "<iframe data-hax-consent-src=\"https://h.example\" ></iframe>"
+  },
+  {
+    "name": "srcdoc goes, javascript: is held",
+    "input": "<iframe srcdoc=\"<script>x</script>\" src=\"javascript:alert(1)\" title=t></iframe>",
+    "output": "<iframe  data-hax-consent-src=\"javascript:alert(1)\" title=t></iframe>"
+  },
+  {
+    "name": "new line before src",
+    "input": "<IFRAME\nsrc=https://x.example></IFRAME>",
+    "output": "<IFRAME\ndata-hax-consent-src=https://x.example></IFRAME>"
+  },
+  {
+    "name": "no iframe",
+    "input": "<p>Nothing <b>here</b> &lt;iframe src=https://z.example&gt;</p>",
+    "output": "<p>Nothing <b>here</b> &lt;iframe src=https://z.example&gt;</p>"
+  },
+  {
+    "name": "unclosed tag at the end",
+    "input": "a < b and <iframe src=\"https://e.example\"",
+    "output": "a < b and &lt;iframe src=\"https://e.example\""
+  },
+  {
+    "name": "iframe-like names are not iframes",
+    "input": "<iframe-loader src=\"https://l.example\"><iframe src=\"https://l2.example\"></iframe></iframe-loader>",
+    "output": "<iframe-loader src=\"https://l.example\"><iframe data-hax-consent-src=\"https://l2.example\"></iframe></iframe-loader>"
+  },
+  {
+    "name": "unbalanced quote",
+    "input": "<iframe title=\"x src=https://q.example>",
+    "output": "&lt;iframe title=\"x src=https://q.example>"
+  }
+]

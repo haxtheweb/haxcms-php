@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/siteRoutes/SiteApiRouter.php';
+include_once dirname(__FILE__) . '/ConsentFrames.php';
 // HAXSiteConfig
 // this is a bridge between HAXcms, HAXsite and page rendering in index.php
 class HAXSiteConfig {
@@ -165,8 +166,13 @@ class HAXSiteConfig {
   public function cacheBusterHash() {
     return $GLOBALS['HAXCMS']->cacheBusterHash();
   }
+  /**
+   * The page's HTML for the shell (index.php prints it into
+   * haxcms-site-builder). Frames that would load another site wait for the
+   * visitor's consent (ConsentFrames); the stored content is unchanged.
+   */
   public function getPageContent($page = null) {
-    return $this->site->getPageContent($page);
+    return ConsentFrames::holdBack($this->site->getPageContent($page));
   }
   public function isPageNotFound() {
     return $this->pageNotFound;
