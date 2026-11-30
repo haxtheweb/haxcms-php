@@ -491,6 +491,12 @@ trait OperationsRouteCreateSite {
             }
             continue;
           }
+          // Security (SEC-UPLOAD): the site's own JavaScript from a URL takes
+          // the same rule as one from a site zip, and is refused before any
+          // fetch (see HAXCMSSiteZip::isSiteScript)
+          if (HAXCMSSiteZip::isSiteScript($normalizedPath) && !HAXCMSSiteZip::enabled()) {
+            continue;
+          }
           // SSRF guard: reject private/loopback/link-local/metadata targets
           // before fetching, and disable redirects (matches the Node.js
           // safeFetch baseline; closes the redirect-to-metadata window).
