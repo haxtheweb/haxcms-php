@@ -563,8 +563,36 @@ class SecurityAuditFixesTest extends TestCase
     {
         $src = (string) file_get_contents(dirname(__DIR__, 2) . '/lib/operations/appStoreSearch.php');
         $this->assertStringContainsString('CURLOPT_CONNECTTIMEOUT', $src);
-        $this->assertStringContainsString('CURLOPT_TIMEOUT,', $src);
+        $this->assertStringContainsString('CURLOPT_TIMEOUT =>', $src);
         $this->assertDoesNotMatchRegularExpression('/appStoreSearchFail\([^;]*curl_error/', $src);
+        $this->assertDoesNotMatchRegularExpression('/appStoreSearchFail\([^;]*getMessage/', $src);
+    }
+
+    public function testAppStoreUpstreamCallGoesThroughSsrfGuard(): void
+    {
+        $src = (string) file_get_contents(dirname(__DIR__, 2) . '/lib/operations/appStoreSearch.php');
+        $this->assertStringContainsString('SsrfGuard::safeCurlResponse(', $src);
+        $this->assertDoesNotMatchRegularExpression('/\bcurl_(init|exec)\s*\(/', $src, 'no raw curl beside the guard');
+    }
+
+    public function testSafeCurlResponseRefusesAPrivateTargetBeforeAnyRequest(): void
+    {
+        try {
+            SsrfGuard::safeCurlResponse('http://169.254.169.254/latest/meta-data/');
+            $this->fail('a metadata address must be refused');
+        } catch (SsrfGuardException $e) {
+            $this->assertSame('SSRF_PRIVATE', $e->ssrfCode);
+        }
+    }
+
+    public function testALegacyRootInstallTokenIsNeverServed(): void
+    {
+        $htaccess = (string) file_get_contents($this->repoRoot . '/.htaccess');
+        $this->assertStringContainsString('RewriteRule "^_installtoken\.txt$" - [F]', $htaccess);
+        $nginx = (string) file_get_contents($this->repoRoot . '/scripts/nginx/haxcms-nginx.conf');
+        $this->assertStringContainsString('location = /_installtoken.txt { deny all; return 404; }', $nginx);
+        // the file is still what install.php reads
+        $this->assertStringContainsString("__DIR__ . '/_installtoken.txt'", (string) file_get_contents($this->repoRoot . '/install.php'));
     }
 
     public function testInlineImagesAreStagedExclusivelyAndPrivately(): void
