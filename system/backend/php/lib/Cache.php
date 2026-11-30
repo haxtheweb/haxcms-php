@@ -81,6 +81,50 @@ class Cache {
    * @return object
    */
   public function store($key, $data, $expiration = 0) {
+    $this->_withLock(function () use ($key, $data, $expiration) {
+      $this->_storeEntry($key, $data, $expiration);
+    });
+    return $this;
+  }
+
+  /**
+   * Change one entry as a single step: read it, pass its value (null when
+   * absent) to $fn and store what $fn returns, all under the cache lock.
+   * Returning null removes the entry.
+   *
+   * Security (SEC-RATELIMIT): counters are changed through this, never by a
+   * separate retrieve() and store(); two requests doing that at once both
+   * read the same count and one increment is lost.
+   *
+   * @param string $key
+   * @param callable $fn
+   * @param integer [optional] $expiration
+   * @return mixed the value $fn returned
+   */
+  public function mutate($key, $fn, $expiration = 0) {
+    return $this->_withLock(function () use ($key, $fn, $expiration) {
+      $dataArray = $this->_loadCache();
+      $current = null;
+      if (is_array($dataArray) && isset($dataArray[$key]['data'])) {
+        $current = json_decode($dataArray[$key]['data'], true);
+      }
+      $next = call_user_func($fn, $current);
+      if ($next === null) {
+        if (is_array($dataArray) && isset($dataArray[$key])) {
+          unset($dataArray[$key]);
+          $this->_writeCache(json_encode($dataArray));
+        }
+        return null;
+      }
+      $this->_storeEntry($key, $next, $expiration);
+      return $next;
+    });
+  }
+
+  /**
+   * Set one entry in the cache file. The caller holds the cache lock.
+   */
+  private function _storeEntry($key, $data, $expiration) {
     $storeData = array(
       'time'   => time(),
       'expire' => $expiration,
@@ -94,9 +138,36 @@ class Cache {
     } else {
       $dataArray = array($key => $storeData);
     }
-    $cacheData = json_encode($dataArray);
-    $this->_writeCache($cacheData);
-    return $this;
+    $this->_writeCache(json_encode($dataArray));
+  }
+
+  /**
+   * Run $fn while holding an exclusive lock on this cache file, so a
+   * read-modify-write of the file is never interleaved with another one.
+   * Every entry lives in the one file, so without the lock a write for one
+   * key also drops a concurrent write for any other key. The lock is a
+   * sidecar file (the cache file itself is replaced on every write). When the
+   * lock cannot be taken $fn still runs: the cache never fails a request.
+   *
+   * @param callable $fn
+   * @return mixed what $fn returned
+   */
+  private function _withLock($fn) {
+    $cacheFile = $this->getCacheDir();
+    $handle = is_string($cacheFile) ? @fopen($cacheFile . '.lock', 'c') : false;
+    if ($handle === false || !@flock($handle, LOCK_EX)) {
+      if ($handle !== false) {
+        fclose($handle);
+      }
+      return call_user_func($fn);
+    }
+    try {
+      return call_user_func($fn);
+    }
+    finally {
+      flock($handle, LOCK_UN);
+      fclose($handle);
+    }
   }
 
   /**
@@ -141,16 +212,18 @@ class Cache {
    * @return object
    */
   public function erase($key) {
-    $cacheData = $this->_loadCache();
-    if (true === is_array($cacheData)) {
-      if (true === isset($cacheData[$key])) {
-        unset($cacheData[$key]);
-        $cacheData = json_encode($cacheData);
-        $this->_writeCache($cacheData);
-      } else {
-        throw new Exception("Error: erase() - Key '{$key}' not found.");
+    $this->_withLock(function () use ($key) {
+      $cacheData = $this->_loadCache();
+      if (true === is_array($cacheData)) {
+        if (true === isset($cacheData[$key])) {
+          unset($cacheData[$key]);
+          $cacheData = json_encode($cacheData);
+          $this->_writeCache($cacheData);
+        } else {
+          throw new Exception("Error: erase() - Key '{$key}' not found.");
+        }
       }
-    }
+    });
     return $this;
   }
 
@@ -160,26 +233,28 @@ class Cache {
    * @return integer
    */
   public function eraseExpired() {
-    $cacheData = $this->_loadCache();
-    if (true === is_array($cacheData)) {
-      $counter = 0;
-      foreach ($cacheData as $key => $entry) {
-        // Security (SEC-SESSION): eraseExpired is now called opportunistically
-        // from the login throttle; skip malformed entries instead of warning.
-        if (!is_array($entry) || !isset($entry['time']) || !isset($entry['expire'])) {
-          continue;
+    return $this->_withLock(function () {
+      $cacheData = $this->_loadCache();
+      if (true === is_array($cacheData)) {
+        $counter = 0;
+        foreach ($cacheData as $key => $entry) {
+          // Security (SEC-SESSION): eraseExpired is now called opportunistically
+          // from the login throttle; skip malformed entries instead of warning.
+          if (!is_array($entry) || !isset($entry['time']) || !isset($entry['expire'])) {
+            continue;
+          }
+          if (true === $this->_checkExpired((int) $entry['time'], (int) $entry['expire'])) {
+            unset($cacheData[$key]);
+            $counter++;
+          }
         }
-        if (true === $this->_checkExpired((int) $entry['time'], (int) $entry['expire'])) {
-          unset($cacheData[$key]);
-          $counter++;
+        if ($counter > 0) {
+          $cacheData = json_encode($cacheData);
+          $this->_writeCache($cacheData);
         }
+        return $counter;
       }
-      if ($counter > 0) {
-        $cacheData = json_encode($cacheData);
-        $this->_writeCache($cacheData);
-      }
-      return $counter;
-    }
+    });
   }
 
   /**
@@ -228,6 +303,18 @@ class Cache {
     if (!is_string($cacheFile)) {
       return false;
     }
+    // Security (SEC-RATELIMIT): replace the file in one step (temp file, then
+    // rename). Writing in place empties it first, and a reader arriving in
+    // that moment sees no entries at all, so a blocked client reads as not
+    // blocked. Readers take no lock; they see the old file or the new one.
+    $tmpFile = $cacheFile . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    if (false !== @file_put_contents($tmpFile, $cacheData, LOCK_EX)) {
+      if (@rename($tmpFile, $cacheFile)) {
+        return true;
+      }
+    }
+    @unlink($tmpFile);
+    // no room for a second file, or it cannot be renamed: write in place
     if (false === @file_put_contents($cacheFile, $cacheData, LOCK_EX)) {
       error_log('HAXcms: unable to write cache file ' . $cacheFile . '; the value was not cached');
       return false;

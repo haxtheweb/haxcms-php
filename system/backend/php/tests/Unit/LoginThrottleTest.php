@@ -239,6 +239,66 @@ class LoginThrottleTest extends TestCase
         $this->assertSame(429, $ops->login()['__failed']['status']);
     }
 
+    /**
+     * Security (SEC-RATELIMIT): failures recorded by separate PHP processes
+     * at the same moment are each counted. Before the counters changed in one
+     * locked step, processes read the same count and most increments were
+     * lost, so a parallel burst of guesses stayed under the limit.
+     */
+    public function testFailuresFromParallelProcessesAreAllCounted(): void
+    {
+        if (!function_exists('proc_open')) {
+            $this->markTestSkipped('proc_open is not available');
+        }
+        $cachePath = $this->tmp . '/cache/';
+        $key = 'login-rate-user:parallel';
+        $workers = 6;
+        $perWorker = 40;
+        $code = 'require ' . var_export(dirname(__DIR__, 2) . '/lib/Cache.php', true) . ';'
+            . '$c = new Cache(array("name" => "haxcms", "path" => ' . var_export($cachePath, true) . ', "extension" => ".cache"));'
+            . 'for ($i = 0; $i < ' . $perWorker . '; $i++) {'
+            . '  $c->mutate(' . var_export($key, true) . ', function ($e) { $e = is_array($e) ? $e : array("failedAttempts" => 0); $e["failedAttempts"]++; return $e; }, 60);'
+            . '  $c->store("other:" . getmypid(), $i, 60);'
+            . '}';
+        $procs = array();
+        for ($w = 0; $w < $workers; $w++) {
+            $procs[] = proc_open(array(PHP_BINARY, '-r', $code), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes);
+        }
+        foreach ($procs as $proc) {
+            $this->assertIsResource($proc);
+            $this->assertSame(0, proc_close($proc));
+        }
+        $cache = new Cache(array('name' => 'haxcms', 'path' => $cachePath, 'extension' => '.cache'));
+        $entry = $cache->retrieve($key);
+        $this->assertSame($workers * $perWorker, $entry['failedAttempts']);
+        // a write for one key never drops another key written at the same time
+        $others = 0;
+        foreach (array_keys($cache->retrieveAll()) as $name) {
+            if (strpos($name, 'other:') === 0) {
+                $others++;
+            }
+        }
+        $this->assertSame($workers, $others);
+    }
+
+    public function testRecordFailureCountsFromTheStoredEntry(): void
+    {
+        $h = $this->haxcms(true);
+        $keys = $h->loginThrottleKeys('alice');
+        $settings = $h->getLoginRateLimitSettings();
+        $now = intval(round(microtime(true) * 1000));
+        // another request's failure lands between this request's check and
+        // its own failure: both are in the count
+        $this->assertSame(0, $h->loginThrottleRetryAfter('alice', $now));
+        $h->loginThrottleUpdate($keys[0], 180, function ($stored) use ($h, $now, $settings) {
+            $entry = $h->loginThrottleNormalise($stored, $now, $settings);
+            $entry['failedAttempts'] = 2;
+            return $entry;
+        });
+        $h->loginThrottleRecordFailure('alice', $now);
+        $this->assertGreaterThan(0, $h->loginThrottleRetryAfter('alice', $now), 'the third failure trips maxAttempts = 3');
+    }
+
     public function testBasicAuthFailuresCountWhenCacheIsGone(): void
     {
         $h = $this->haxcms(false);
