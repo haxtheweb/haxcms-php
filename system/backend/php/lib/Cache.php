@@ -98,7 +98,7 @@ class Cache {
    *
    * @param string $key
    * @param callable $fn
-   * @param integer [optional] $expiration
+   * @param integer $expiration optional, seconds
    * @return mixed the value $fn returned
    */
   public function mutate($key, $fn, $expiration = 0) {

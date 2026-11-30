@@ -19,12 +19,6 @@ parameters:
 			path: bootstrapHAX.php
 
 		-
-			message: '#^Method Cache\:\:eraseExpired\(\) should return int but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: lib/Cache.php
-
-		-
 			message: '#^Method Cache\:\:getCache\(\) with return type void returns string but should not return anything\.$#'
 			identifier: return.void
 			count: 1
