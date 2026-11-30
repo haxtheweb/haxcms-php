@@ -1,6 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../../siteRoutes/SiteRouteUtils.php';
-include_once dirname(__FILE__) . '/../../BoundedZip.php';
+include_once dirname(__FILE__) . '/../../SpreadsheetUpload.php';
 include_once dirname(__FILE__) . '/../../JSONOutlineSchemaItem.php';
 
 $__vendorAutoload = dirname(__FILE__) . '/../../../vendor/autoload.php';
@@ -45,16 +45,13 @@ return function ($context) {
     $tmpPath = $file['tmp_name'];
 
     try {
-        // Security (SEC-DOS, SEC-UPLOAD): xlsx and ods are zips; PhpSpreadsheet
-        // reads some entries through zip://, which ignores declared sizes, so
-        // the zip is measured under real byte limits first (BoundedZip.php)
-        if (BoundedZip::hasZipSignature($tmpPath)) {
-            BoundedZip::assertWithinLimits(
-                $tmpPath,
-                preg_match('/\.([a-z]+)$/i', (string) $filename, $extMatch) ? strtolower($extMatch[1]) : 'xlsx'
-            );
-        }
-        $spreadsheet  = \PhpOffice\PhpSpreadsheet\IOFactory::load($tmpPath);
+        // Security (SEC-UPLOAD, SEC-DOS): read only by the reader the
+        // extension names, after the content is shown to be that format and
+        // (for the zip formats) measured under BoundedZip's limits
+        $spreadsheet  = HAXCMSSpreadsheetUpload::load(
+            $tmpPath,
+            HAXCMSSpreadsheetUpload::extension($filename, array('xlsx', 'xls', 'ods'))
+        );
         $sheetNames   = $spreadsheet->getSheetNames();
         if (empty($sheetNames)) {
             SiteRouteUtils::sendFormattedResponse(

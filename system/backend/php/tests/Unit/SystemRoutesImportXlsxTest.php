@@ -231,4 +231,43 @@ class SystemRoutesImportXlsxTest extends TestCase
         $this->assertSame(200, $result['code']);
         $this->assertSame('Solo', $result['data']['data']['items'][0]['title']);
     }
+
+    /**
+     * The reader is picked by the extension, never guessed from the bytes:
+     * text, CSV or HTML named .xlsx / .xls / .ods is refused before any
+     * reader opens it (IOFactory::load() would read it as CSV or HTML).
+     */
+    public function testContentThatIsNotTheNamedFormatIsRefused(): void
+    {
+        $cases = array(
+            'csv.xlsx' => "title,slug,parent,content\nGuessed,guessed,,<p>x</p>\n",
+            'page.xls' => '<table><tr><td>title</td><td>slug</td></tr><tr><td>Guessed</td><td>guessed</td></tr></table>',
+            'sheet.ods' => "title\tslug\nGuessed\tguessed\n",
+        );
+        foreach ($cases as $name => $bytes) {
+            $tmp = tempnam(sys_get_temp_dir(), 'hax-fake-');
+            file_put_contents($tmp, $bytes);
+            $ext = substr($name, strrpos($name, '.') + 1);
+            $result = $this->runRoute($this->upload($tmp, $name));
+            @unlink($tmp);
+            $this->assertSame(400, $result['code'], $name);
+            $this->assertSame(
+                'Error processing Excel import: Uploaded file is not a valid .' . $ext . ' file',
+                $result['data']['data']['error'],
+                $name
+            );
+            $this->assertSame(array(), $result['data']['data']['items'], $name);
+        }
+    }
+
+    public function testAWorkbookIsReadOnlyByTheReaderItsExtensionNames(): void
+    {
+        // a real .xlsx renamed .ods goes to the Ods reader, which cannot read it
+        $xlsx = $this->writeXlsx(array(
+            array('title', 'slug', 'parent', 'content'),
+            array('Solo', 'solo', '', '<p>one</p>'),
+        ));
+        $result = $this->runRoute($this->upload($xlsx, 'book.ods'));
+        $this->assertSame(400, $result['code']);
+    }
 }

@@ -219,9 +219,18 @@ trait OperationsRouteLogin {
       }
       $valid = $GLOBALS['HAXCMS']->validateJWT(false);
       if ($valid) {
+        // Security (SEC-SESSION): reissue under the token's own user as
+        // written (it passed validateUser); the machine-name form is not a
+        // user name and would be refused on the next request
+        $tokenUser = method_exists($GLOBALS['HAXCMS'], 'getAuthenticatedUserName')
+          ? $GLOBALS['HAXCMS']->getAuthenticatedUserName(TRUE)
+          : null;
+        if (!is_string($tokenUser) || $tokenUser === '') {
+          $tokenUser = $GLOBALS['HAXCMS']->getActiveUserName();
+        }
         return array(
           "status" => 200,
-          "jwt" => $GLOBALS['HAXCMS']->getJWT($GLOBALS['HAXCMS']->getActiveUserName()),
+          "jwt" => $GLOBALS['HAXCMS']->getJWT($tokenUser),
         );
       }
       return array(

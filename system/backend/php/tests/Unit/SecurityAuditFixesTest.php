@@ -142,6 +142,34 @@ class SecurityAuditFixesTest extends TestCase
         }
     }
 
+    public function testSiteUploadIndexIsNeverServedAsAStaticFile(): void
+    {
+        // the site's own files/.htaccess (managed, so existing sites get it)
+        $files = (string) file_get_contents($this->repoRoot . '/system/boilerplate/site/files/.htaccess');
+        $block = substr($files, (int) strpos($files, '<Files "files.json">'));
+        $this->assertStringContainsString('<Files "files.json">', $files);
+        $this->assertStringContainsString('Require all denied', substr($block, 0, (int) strpos($block, '</Files>')));
+        $this->assertStringContainsString('Deny from all', substr($block, 0, (int) strpos($block, '</Files>')));
+        // the install root, for multi-site paths
+        $rule = 'RewriteRule "(^|/)files/files\\.json$" - [F]';
+        $conf = (string) file_get_contents($this->repoRoot . '/.htaccess');
+        $this->assertNotFalse(strpos($conf, $rule), '.htaccess must refuse files/files.json');
+        $pattern = '#(^|/)files/files\.json$#';
+        foreach (array('_sites/blog/files/files.json', 'sites/blog/files/files.json', 'files/files.json') as $denied) {
+            $this->assertSame(1, preg_match($pattern, $denied), $denied . ' must be refused');
+        }
+        foreach (array('_sites/blog/files/photo.jpg', '_sites/blog/files/my-files.json.txt', '_sites/blog/site.json') as $allowed) {
+            $this->assertSame(0, preg_match($pattern, $allowed), $allowed . ' must stay reachable');
+        }
+        $nginx = (string) file_get_contents($this->repoRoot . '/scripts/nginx/haxcms-nginx.conf');
+        $this->assertStringContainsString("location ~ /files/files\\.json$ {\n    deny all;\n    return 404;\n}", $nginx);
+        // above the /files/ markup location so it is matched first
+        $this->assertLessThan(
+            strpos($nginx, 'location ~* /files/.*\\.(?:html?|xhtml|xml|svg)$'),
+            strpos($nginx, 'location ~ /files/files\\.json$')
+        );
+    }
+
     // ---- SEC-INSTALL: exact install gate ----------------------------------
 
     public function testBoilerplateConfigSourceIsNotTemplated(): void
