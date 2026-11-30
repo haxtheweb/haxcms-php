@@ -4,6 +4,12 @@ include_once dirname(__FILE__) . '/../SsrfGuard.php';
 
 trait OperationsRouteAppStoreSearch
 {
+  /**
+   * Security (SEC-SSRF, SEC-DOS): most bytes of one provider answer that are
+   * read (5 MiB; a page of search results is a few hundred KiB at most).
+   */
+  public static $appStoreSearchMaxResponseBytes = 5242880;
+
   private function appStoreSearchProviderDefinitions()
   {
     return array(
@@ -243,43 +249,42 @@ trait OperationsRouteAppStoreSearch
     if ($providerMethod !== 'POST' && $queryString !== '') {
       $requestUrl .= '?' . $queryString;
     }
-    // Security (SEC-SSRF): validate the upstream URL against the SSRF
-    // guard so that even if a provider host is ever made configurable it
-    // cannot target a private/reserved/metadata address. The provider list is
-    // currently a static allowlist of public APIs, so this is defense in depth.
-    try {
-      SsrfGuard::validateUrlNotSSRF($requestUrl);
-    }
-    catch (SsrfGuardException $e) {
-      return $this->appStoreSearchFail(403, 'Blocked upstream request: ' . $e->getMessage());
-    }
-    $curl = curl_init($requestUrl);
-    curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $providerMethod);
-    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-    // Security (SEC-SSRF): never follow redirects from upstream and
-    // pin protocols to http/https so a 302 cannot pivot to file:// / gopher://
-    // or to an internal address via redirect-rebinding.
-    curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
-    // Security (SEC-DOS): a slow upstream must not hold a PHP worker
-    curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 5);
-    curl_setopt($curl, CURLOPT_TIMEOUT, 15);
-    if (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
-      curl_setopt($curl, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
-      curl_setopt($curl, CURLOPT_REDIR_PROTOCOLS, 0);
-    }
+    // Security (SEC-SSRF): the upstream call goes through SsrfGuard like every
+    // other outbound fetch: the host is resolved and checked against the
+    // private / reserved / metadata ranges, the connection is pinned to the
+    // address that passed, any redirect is re-checked hop by hop, and the
+    // response is held to a byte cap. The provider list is a fixed allowlist
+    // today; this keeps the rule true once providers can be added.
+    $curlOptions = array(
+      CURLOPT_CUSTOMREQUEST => $providerMethod,
+      // Security (SEC-DOS): a slow upstream must not hold a PHP worker
+      CURLOPT_CONNECTTIMEOUT => 5,
+      CURLOPT_TIMEOUT => 15,
+    );
     if ($providerMethod === 'POST') {
       $headers[] = 'Content-Type: application/x-www-form-urlencoded;charset=UTF-8';
-      curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-      curl_setopt($curl, CURLOPT_POSTFIELDS, $queryString);
+      $curlOptions[CURLOPT_POSTFIELDS] = $queryString;
     }
-    $upstreamBody = curl_exec($curl);
+    $curlOptions[CURLOPT_HTTPHEADER] = $headers;
+    try {
+      $upstream = SsrfGuard::safeCurlResponse($requestUrl, $curlOptions, self::$appStoreSearchMaxResponseBytes);
+    }
+    catch (SsrfGuardException $e) {
+      // Security (SEC-ROUTE): the guard's reason is logged, not returned
+      error_log('HAXcms: app store search upstream request refused (' . $e->ssrfCode . '): ' . $e->getMessage());
+      // fixed texts that have a code in haxcms-api-codes.json
+      // (UPSTREAM_UNREACHABLE, URL_NOT_ALLOWED)
+      if ($e->ssrfCode === 'SSRF_TOO_LARGE') {
+        return $this->appStoreSearchFail(502, 'Unable to reach upstream provider: response too large');
+      }
+      return $this->appStoreSearchFail(403, 'URL target is not allowed');
+    }
+    $upstreamBody = $upstream['body'];
     if ($upstreamBody === false) {
-      // Security (SEC-ROUTE): curl's error text is logged, not returned
-      error_log('HAXcms: app store search upstream request failed: ' . curl_error($curl));
+      error_log('HAXcms: app store search upstream request failed for provider ' . $provider);
       return $this->appStoreSearchFail(502, 'Unable to reach upstream provider');
     }
-    $upstreamStatus = (int) curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    $upstreamStatus = (int) $upstream['status'];
     $trimmedBody = trim((string) $upstreamBody);
     $upstreamJson = null;
     if ($trimmedBody !== '') {

@@ -633,6 +633,18 @@ class SsrfGuard
      */
     public static function safeCurlExec($url, array $extraOptions = array(), $maxBytes = null)
     {
+        $response = self::safeCurlResponse($url, $extraOptions, $maxBytes);
+        return $response['body'];
+    }
+
+    /**
+     * safeCurlExec for callers that need the HTTP status too. Same
+     * validation, pinning, redirect walk and byte cap; returns
+     * array('status' => int, 'body' => string|false) for the final hop
+     * (status 0 and body false on curl failure).
+     */
+    public static function safeCurlResponse($url, array $extraOptions = array(), $maxBytes = null)
+    {
         $limit = self::resolveMaxBytes($maxBytes);
         $fetcher = function ($currentUrl, $parsed, $pinnedIp) use ($extraOptions, $limit) {
             $ch = curl_init();
@@ -675,7 +687,7 @@ class SsrfGuard
                 }
                 // Surface as a non-redirect final with false body so walkRedirects
                 // returns false (matching the legacy safeCurlExec contract).
-                return array('status' => 200, 'location' => '', 'body' => false);
+                return array('status' => 200, 'location' => '', 'body' => array('status' => 0, 'body' => false));
             }
             $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
             $headerSize = (int) curl_getinfo($ch, CURLINFO_HEADER_SIZE);
@@ -687,7 +699,7 @@ class SsrfGuard
             return array(
                 'status' => $status,
                 'location' => self::extractHeader($headers, 'Location'),
-                'body' => $body,
+                'body' => array('status' => $status, 'body' => $body),
             );
         };
         return self::walkRedirects($url, $fetcher);

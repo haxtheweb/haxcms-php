@@ -248,13 +248,29 @@ return function ($context) {
             }
         }
         else if ($settings->enabled) {
-            $entry['failedAttempts'] = intval($entry['failedAttempts']) + 1;
-            if ($entry['failedAttempts'] >= intval($settings->maxAttempts)) {
-                $entry['blockedUntil'] = $nowMs + intval($settings->blockMs);
-                $entry['failedAttempts'] = 0;
-                $entry['firstAttempt'] = $nowMs;
-            }
-            $GLOBALS['HAXCMS']->loginThrottleWrite($rateKey, $entry, intval(ceil((intval($settings->windowMs) + intval($settings->blockMs)) / 1000)) + 60);
+            // Security (SEC-RATELIMIT): count from the entry as it is stored
+            // now, in one step, so failed redemptions that arrive together
+            // are each counted (the entry read above is only for the check)
+            $GLOBALS['HAXCMS']->loginThrottleUpdate(
+                $rateKey,
+                intval(ceil((intval($settings->windowMs) + intval($settings->blockMs)) / 1000)) + 60,
+                function ($stored) use ($nowMs, $settings) {
+                    if (!is_array($stored) || ($nowMs - intval($stored['firstAttempt'])) > intval($settings->windowMs)) {
+                        $stored = array(
+                            'firstAttempt' => $nowMs,
+                            'failedAttempts' => 0,
+                            'blockedUntil' => is_array($stored) && intval($stored['blockedUntil']) > $nowMs ? intval($stored['blockedUntil']) : 0,
+                        );
+                    }
+                    $stored['failedAttempts'] = intval($stored['failedAttempts']) + 1;
+                    if ($stored['failedAttempts'] >= intval($settings->maxAttempts)) {
+                        $stored['blockedUntil'] = $nowMs + intval($settings->blockMs);
+                        $stored['failedAttempts'] = 0;
+                        $stored['firstAttempt'] = $nowMs;
+                    }
+                    return $stored;
+                }
+            );
         }
         return haxcmsMagicLinkFailure($context, 401, $generic);
     }

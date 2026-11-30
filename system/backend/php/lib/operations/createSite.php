@@ -123,30 +123,8 @@ trait OperationsRouteCreateSite {
                 ? (array)$trustedBuild['files']
                 : $trustedBuild['files'];
             }
-            error_log(
-              '[createSite] resolved skeleton build from machine name: ' .
-              json_encode(array(
-                'skeletonMachineName' => $skeletonMachineName,
-                'resolvedFile' => $trustedSkeletonFilePath,
-                'itemCount' => is_array($build->items) ? count($build->items) : 0,
-                'fileCount' => is_array($filesToDownload) ? count($filesToDownload) : 0,
-              ))
-            );
           }
         }
-      }
-      $buildDebug = array(
-        'structure' => (is_object($build) && isset($build->structure)) ? $build->structure : null,
-        'type' => (is_object($build) && isset($build->type)) ? $build->type : null,
-        'skeletonMachineName' => isset($this->params['build']['skeletonMachineName']) ? $this->params['build']['skeletonMachineName'] : null,
-        'hasItems' => (is_object($build) && isset($build->items) && is_array($build->items) && count($build->items) > 0),
-        'itemCount' => (is_object($build) && isset($build->items) && is_array($build->items)) ? count($build->items) : 0,
-        'hasFiles' => (is_array($filesToDownload) && count($filesToDownload) > 0),
-        'fileCount' => is_array($filesToDownload) ? count($filesToDownload) : 0
-      );
-      error_log('[createSite] incoming build debug: ' . json_encode($buildDebug));
-      if (is_object($build) && isset($build->structure) && $build->structure === 'from-skeleton') {
-        error_log('[createSite] from-skeleton raw payload: ' . json_encode(isset($this->params['build']) ? $this->params['build'] : array()));
       }
       $useTrustedSkeleton =
         is_object($build) &&

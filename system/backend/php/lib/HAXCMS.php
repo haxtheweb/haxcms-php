@@ -2794,11 +2794,57 @@ class HAXCMS
         catch (Exception $e) {}
     }
     /**
+     * Security (SEC-RATELIMIT): change one throttle entry as a single step.
+     * $fn gets the stored entry (null when there is none) and returns the
+     * entry to store. Reading and writing separately lets requests that
+     * arrive together all read the same count, so a burst of parallel
+     * guesses was counted as one failure. The file cache does this under its
+     * lock (Cache::mutate); APCu under a short-lived lock key.
+     */
+    public function loginThrottleUpdate($key, $ttlSeconds, $fn)
+    {
+        $backend = $this->loginThrottleBackend();
+        try {
+            if ($backend === 'cache' && method_exists($this->cache, 'mutate')) {
+                return $this->cache->mutate($key, $fn, $ttlSeconds);
+            }
+            if ($backend === 'apcu' && function_exists('apcu_add') && function_exists('apcu_delete')) {
+                $lockKey = $key . ':lock';
+                $locked = false;
+                // the lock expires on its own, so a request that dies holding
+                // it cannot stop the counter; after 100ms count anyway
+                for ($i = 0; $i < 50 && !($locked = apcu_add($lockKey, 1, 5)); $i++) {
+                    usleep(2000);
+                }
+                try {
+                    $entry = call_user_func($fn, $this->loginThrottleRead($key));
+                    apcu_store($key, $entry, $ttlSeconds);
+                    return $entry;
+                }
+                finally {
+                    if ($locked) {
+                        apcu_delete($lockKey);
+                    }
+                }
+            }
+        }
+        catch (Exception $e) {
+            return null;
+        }
+        // a store with no atomic update (a test double)
+        $entry = call_user_func($fn, $this->loginThrottleRead($key));
+        $this->loginThrottleWrite($key, $entry, $ttlSeconds);
+        return $entry;
+    }
+    /**
      * Normalise a stored entry against the window; a fresh entry when none.
      */
     public function loginThrottleEntry($key, $nowMs, $settings)
     {
-        $entry = $this->loginThrottleRead($key);
+        return $this->loginThrottleNormalise($this->loginThrottleRead($key), $nowMs, $settings);
+    }
+    public function loginThrottleNormalise($entry, $nowMs, $settings)
+    {
         if (!is_array($entry) || !isset($entry['firstAttempt'])) {
             $entry = array(
                 'firstAttempt' => $nowMs,
@@ -2896,14 +2942,19 @@ class HAXCMS
         $keys = $this->loginThrottleKeys($username);
         $limits = array(intval($settings->maxAttempts), intval(self::$loginThrottleUsernameMaxAttempts));
         foreach ($keys as $i => $key) {
-            $entry = $this->loginThrottleEntry($key, $nowMs, $settings);
-            $entry['failedAttempts'] = intval($entry['failedAttempts']) + 1;
-            if (intval($entry['failedAttempts']) >= $limits[$i]) {
-                $entry['blockedUntil'] = $nowMs + intval($settings->blockMs);
-                $entry['failedAttempts'] = 0;
-                $entry['firstAttempt'] = $nowMs;
-            }
-            $this->loginThrottleWrite($key, $entry, $ttlSeconds);
+            $limit = $limits[$i];
+            // Security (SEC-RATELIMIT): read, count and write in one step, so
+            // failures that arrive together are each counted
+            $this->loginThrottleUpdate($key, $ttlSeconds, function ($stored) use ($limit, $nowMs, $settings) {
+                $entry = $this->loginThrottleNormalise($stored, $nowMs, $settings);
+                $entry['failedAttempts'] = intval($entry['failedAttempts']) + 1;
+                if (intval($entry['failedAttempts']) >= $limit) {
+                    $entry['blockedUntil'] = $nowMs + intval($settings->blockMs);
+                    $entry['failedAttempts'] = 0;
+                    $entry['firstAttempt'] = $nowMs;
+                }
+                return $entry;
+            });
         }
     }
     /**

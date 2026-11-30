@@ -63,6 +63,11 @@ DirectoryIndex index.php index.html
   # nothing in a browser reads them, so direct HTTP access is refused. Site
   # folders (_sites/<name>/package.json) are not affected.
   RewriteRule "^(package\.json|CHANGELOG\.md|system/platform-manifest\.json)$" - [F]
+  # Security (SEC-INSTALL): a host's automation may drop the install token
+  # next to install.php (the older location; _config/_installtoken.txt is
+  # already denied with the rest of _config). install.php reads it from disk;
+  # it is never served, or whoever fetched it could finish the install first.
+  RewriteRule "^_installtoken\.txt$" - [F]
   # Security (SEC-DEPLOY): a site's upload index (files/files.json) is
   # backend data, served to editors only through the site API
   RewriteRule "(^|/)files/files\.json$" - [F]
