@@ -32,14 +32,64 @@
         segmentCount = 1;
       }
       var l = window.location;
-      l.replace(
-        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?p=/' +
-        l.pathname.slice(1).split('/').slice(segmentCount).join('/').replace(/&/g, '~and~') +
-        (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-        l.hash
-      );
-
+      // send the visitor to the site's folder (root, ending in "/") with the
+      // rest of the address as the route
+      function goTo(root) {
+        l.replace(
+          l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+          root + '?p=/' +
+          l.pathname.substring(root.length).replace(/&/g, '~and~') +
+          (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+        );
+      }
+      // haxtheweb/issues#3427: a static export that knows where the site
+      // lives names its folder ("/dept/handbook/") in a haxcms-base-path meta
+      var meta = document.querySelector('meta[name="haxcms-base-path"]');
+      var known = meta ? String(meta.getAttribute('content') || '').trim() : '';
+      if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(known) && l.pathname.indexOf(known) === 0) {
+        goTo(known);
+      }
+      else if (segmentCount > 0 || /(^|\.)(github\.io|gitlab\.io|codeberg\.page)$/.test(window.location.hostname)) {
+        goTo(l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/');
+      }
+      else {
+        // any other host: the site is in the nearest folder above this
+        // address that has a site.json. Only a missing address pays for
+        // these requests, one per folder at most; a host that answers every
+        // address with a page (not JSON) never matches, and nothing found
+        // keeps the old answer, the host's root.
+        var folders = [];
+        var parts = l.pathname.split('/');
+        for (var i = parts.length - 1; i > 0 && folders.length < 12; i--) {
+          folders.push(parts.slice(0, i).join('/') + '/');
+        }
+        var isSite = function (folder, method) {
+          return fetch(folder + 'site.json', { method: method, cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+            if (method === 'HEAD' && (r.status === 405 || r.status === 501)) {
+              return isSite(folder, 'GET');
+            }
+            return r.ok && /json/i.test(r.headers.get('content-type') || '');
+          });
+        };
+        var next = function (index) {
+          if (index >= folders.length || typeof fetch !== 'function') {
+            goTo('/');
+            return;
+          }
+          isSite(folders[index], 'HEAD').then(function (found) {
+            if (found) {
+              goTo(folders[index]);
+            }
+            else {
+              next(index + 1);
+            }
+          }, function () {
+            next(index + 1);
+          });
+        };
+        next(0);
+      }
     </script>
   </head>
   <body>

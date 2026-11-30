@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <script>
     // attempt to correctly set the base without knowing where we're installed fully...
-    if (document.location.pathname.indexOf('/_sites/') != -1) {
+    // haxtheweb/issues#3427: a static export (site:build-static) or a generator
+    // that knows where the site lives says so in <meta name="haxcms-base-path">
+    // ahead of this script. A path ("/dept/handbook/") is the base as given.
+    // "./" is the folder this file was loaded from: a static host serves the
+    // site's index.html for its own folder, and deep links come back through
+    // 404.html as <folder>/?p=/route.
+    var haxcmsBasePath = document.querySelector ? document.querySelector('meta[name="haxcms-base-path"]') : null;
+    haxcmsBasePath = haxcmsBasePath ? String(haxcmsBasePath.getAttribute('content') || '').trim() : '';
+    if (haxcmsBasePath === './') {
+      document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.lastIndexOf('/') + 1) + "' />");
+    }
+    else if (/^\/(?!\/)([^'"<>\s\\]*\/)?$/.test(haxcmsBasePath)) {
+      document.write("<base href='" + haxcmsBasePath + "' />");
+    }
+    else if (document.location.pathname.indexOf('/_sites/') != -1) {
       document.write("<base href='" + document.location.pathname.substring(0, document.location.pathname.indexOf('/', document.location.pathname.indexOf('/_sites/') + 8)) + "/' />");
     }
     else if (document.location.pathname.indexOf('/sites/') != -1) {
