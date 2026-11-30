@@ -7,6 +7,7 @@ include_once dirname(__FILE__) . '/../FileStorage.php';
 include_once dirname(__FILE__) . '/../FileEntity.php';
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
+include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 trait OperationsRouteCreateSite {
   private function isSystemV1Request()
   {
@@ -106,6 +107,32 @@ trait OperationsRouteCreateSite {
           if (is_array($resolvedSkeleton) && isset($resolvedSkeleton['skeleton']) && is_array($resolvedSkeleton['skeleton'])) {
             $trustedSkeleton = $resolvedSkeleton['skeleton'];
             $trustedSkeletonFilePath = isset($resolvedSkeleton['filePath']) ? $resolvedSkeleton['filePath'] : null;
+            // Kit answers (haxtheweb/issues#3434): fill the skeleton's
+            // {{choices.<id>}}, drop unpicked pages, apply a theme answer.
+            // A refused answer stops here, before anything is written.
+            $installedThemes = array();
+            $themeList = $GLOBALS['HAXCMS']->getThemes();
+            if (is_object($themeList) || is_array($themeList)) {
+              foreach ($themeList as $themeKey => $themeValue) {
+                $installedThemes[] = (string)$themeKey;
+              }
+            }
+            $answered = SkeletonChoices::apply(
+              $trustedSkeleton,
+              isset($this->params['build']['choices']) ? $this->params['build']['choices'] : null,
+              $installedThemes
+            );
+            if (!$answered['ok']) {
+              $failure = array(
+                'status' => 400,
+                'message' => $answered['message'],
+              );
+              if (isset($answered['choice'])) {
+                $failure['choice'] = $answered['choice'];
+              }
+              return array('__failed' => $failure);
+            }
+            $trustedSkeleton = $answered['skeleton'];
             $trustedBuild = (isset($trustedSkeleton['build']) && is_array($trustedSkeleton['build']))
               ? $trustedSkeleton['build']
               : array();

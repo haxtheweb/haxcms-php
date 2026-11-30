@@ -409,6 +409,57 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertSame('by-nc-sa', $this->persistedSite()->license);
     }
 
+    // Kit answers (haxtheweb/issues#3434)
+    private function writeKitSkeleton(): void
+    {
+        $skeletonDir = $this->haxcms->configDirectory . '/user/skeletons';
+        if (!is_dir($skeletonDir)) {
+            mkdir($skeletonDir, 0777, true);
+        }
+        file_put_contents($skeletonDir . '/kit-start.json', json_encode(array(
+            'meta' => array('machineName' => 'kit-start', 'name' => 'Kit Start'),
+            'site' => array('theme' => 'my-theme', 'description' => 'A site for {{choices.team}}'),
+            'build' => array(
+                'type' => 'skeleton',
+                'structure' => 'from-skeleton',
+                'items' => array(),
+                'files' => array(),
+            ),
+            'choices' => array(
+                array('id' => 'team', 'label' => 'Team name', 'type' => 'text', 'required' => true),
+            ),
+        )));
+    }
+
+    public function testKitAnswersFillTheSkeleton(): void
+    {
+        $this->writeKitSkeleton();
+        $result = $this->runCreateSite(
+            array('name' => 'Kit Site', 'theme' => 'my-theme'),
+            array(
+                'structure' => 'from-skeleton',
+                'skeletonMachineName' => 'kit-start',
+                'items' => array(),
+                'choices' => array('team' => 'R&D <Lab>'),
+            )
+        );
+        $this->assertSame(200, $result['status']);
+        // the description keeps its usual tag stripping
+        $this->assertSame('A site for R&D', trim($result['data']->description));
+    }
+
+    public function testMissingRequiredKitAnswerFailsWith400(): void
+    {
+        $this->writeKitSkeleton();
+        $result = $this->runCreateSite(
+            array('name' => 'Kit Site', 'theme' => 'my-theme'),
+            array('structure' => 'from-skeleton', 'skeletonMachineName' => 'kit-start', 'items' => array())
+        );
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('Choice "team" is required', $result['__failed']['message']);
+        $this->assertSame('team', $result['__failed']['choice']);
+    }
+
     public function testFromSkeletonEmptyThemeRegionsPersistAsJsonObject(): void
     {
         // a trimmed skeleton (no fullThemeConfig.settings) carries the theme
