@@ -3072,7 +3072,7 @@ class HAXCMSSite
     public static function bootImportPaths($themePath = '') {
       $registry = array('@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js');
       $custom = '';
-      $theme = str_replace('@lrnwebcomponents/', '@haxtheweb/', (string) $themePath);
+      $theme = (string) $themePath;
       if (strpos($theme, '..') === FALSE) {
         if (preg_match('/^@[a-z0-9][a-z0-9._-]*\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)*\.js$/i', $theme) && !in_array($theme, $registry, TRUE)) {
           $registry[] = $theme;
@@ -3138,7 +3138,7 @@ class HAXCMSSite
       // the shell set.
       $themePath = '';
       if (isset($this->manifest->metadata->theme->path)) {
-        $themePath = htmlspecialchars(str_replace("@lrnwebcomponents/", "@haxtheweb/", (string) $this->manifest->metadata->theme->path), ENT_QUOTES, 'UTF-8');
+        $themePath = htmlspecialchars((string) $this->manifest->metadata->theme->path, ENT_QUOTES, 'UTF-8');
       }
       // graph-driven, capped (<=12, depth<=2) shell+theme modulepreload set.
       // Falls back to the fixed shell entry list when wc-registry-graph.json

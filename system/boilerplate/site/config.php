@@ -402,7 +402,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
     public static function bootImportPaths($themePath = '') {
       $registry = array('@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js');
       $custom = '';
-      $theme = str_replace('@lrnwebcomponents/', '@haxtheweb/', (string) $themePath);
+      $theme = (string) $themePath;
       if (strpos($theme, '..') === FALSE) {
         if (preg_match('/^@[a-z0-9][a-z0-9._-]*\/[a-z0-9._-]+(?:\/[a-z0-9._-]+)*\.js$/i', $theme) && !in_array($theme, $registry, TRUE)) {
           $registry[] = $theme;
@@ -479,7 +479,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
       $themePreload = '';
       // sanity check, then preload the theme
       if (isset($this->manifest->metadata->theme->path)) {
-        $themePath = $this->esc(str_replace("@lrnwebcomponents/", "@haxtheweb/", (string) $this->manifest->metadata->theme->path));
+        $themePath = $this->esc((string) $this->manifest->metadata->theme->path);
         $themePreload = '  <link rel="preload" href="' . $base . 'build/es6/node_modules/' . $themePath . '" as="script" crossorigin="anonymous" />
           <link rel="modulepreload" href="' . $base . 'build/es6/node_modules/' . $themePath . '" />';
       }
