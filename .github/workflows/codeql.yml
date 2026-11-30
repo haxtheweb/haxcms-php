@@ -3,7 +3,12 @@ name: codeql
 # so this covers the GitHub Actions workflows (script injection, untrusted
 # input, over-broad permissions) and the repo's own JavaScript. The vendored
 # web component build (build/, node_modules/) is excluded: it is published
-# from haxtheweb/webcomponents and scanned there.
+# from haxtheweb/webcomponents and scanned there. The site service worker
+# boilerplate (system/boilerplate/site/service-worker.js) is excluded too: it
+# is a Twig template ({{ }} / {% %} tags) that is only valid JavaScript once
+# HAXcms renders it, so CodeQL cannot parse it and reports a syntax-error
+# warning. It is byte-identical to haxcms-nodejs src/boilerplate (checked by
+# backend-parity.yml), so it is not rewritten here.
 on:
   push:
     branches: [main, master]
@@ -41,6 +46,7 @@ jobs:
               - _sites
               - archived
               - published
+              - system/boilerplate/site/service-worker.js
       - name: Analyze
         uses: github/codeql-action/analyze@1fc58d04a4d4374f921bdac573c3811c240f9c26 # v4.39.2
         with:
