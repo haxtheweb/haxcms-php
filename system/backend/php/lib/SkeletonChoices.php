@@ -102,9 +102,79 @@ class SkeletonChoices
                 'options' => $options,
                 'hasDefault' => array_key_exists('default', $c),
                 'default' => array_key_exists('default', $c) ? $c['default'] : null,
+                'source' => $c,
             );
         }
         return $choices;
+    }
+
+    private static function isStringList($value)
+    {
+        if (!self::isList($value)) {
+            return false;
+        }
+        foreach ($value as $v) {
+            if (!is_string($v)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The skeleton's questions as the skeletonsList entry shows them, so a
+     * Workbench can ask them before calling createSite. Same entries
+     * readChoices accepts, in order: id, type, label, description, required,
+     * options, plus `default` when the skeleton gives one of the right kind.
+     * A missing label shows the id; a missing option label shows its value.
+     * Mirrors haxcms-nodejs listSkeletonChoices; both run
+     * tests/fixtures/skeleton-choices-list-cases.json.
+     *
+     * @param mixed $skeleton decoded as associative arrays
+     * @return array
+     */
+    public static function listChoices($skeleton)
+    {
+        $listed = array();
+        foreach (self::readChoices($skeleton) as $choice) {
+            $source = $choice['source'];
+            $options = array();
+            if (isset($source['options']) && self::isList($source['options'])) {
+                foreach ($source['options'] as $o) {
+                    if (self::isPlainObject($o) && isset($o['value']) && is_string($o['value'])) {
+                        $options[] = array(
+                            'value' => $o['value'],
+                            'label' => (isset($o['label']) && is_string($o['label']) && $o['label'] !== '')
+                                ? $o['label']
+                                : $o['value'],
+                        );
+                    }
+                }
+            }
+            $entry = array(
+                'id' => $choice['id'],
+                'type' => $choice['type'],
+                'label' => (isset($source['label']) && is_string($source['label']) && $source['label'] !== '')
+                    ? $source['label']
+                    : $choice['id'],
+                'description' => (isset($source['description']) && is_string($source['description']))
+                    ? $source['description']
+                    : '',
+                'required' => $choice['required'],
+                'options' => $options,
+            );
+            $d = $choice['default'];
+            if (
+                $choice['hasDefault'] &&
+                (($choice['type'] === 'boolean' && is_bool($d)) ||
+                    ($choice['type'] === 'pages' && self::isStringList($d)) ||
+                    (in_array($choice['type'], array('text', 'select', 'theme'), true) && is_string($d)))
+            ) {
+                $entry['default'] = $d;
+            }
+            $listed[] = $entry;
+        }
+        return $listed;
     }
 
     private static function refuse($message, $choice = null)

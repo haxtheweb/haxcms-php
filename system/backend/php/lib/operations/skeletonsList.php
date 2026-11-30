@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../SkeletonSettingsService.php';
+include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 trait OperationsRouteSkeletonsList {
   private function includeDisabledSkeletonsRequest()
   {
@@ -110,6 +111,8 @@ trait OperationsRouteSkeletonsList {
           'machine-name' => $skeletonName,
           'demo-url' => $demo,
           'skeleton-url' => $skeletonUrl,
+          // decoded again as arrays: SkeletonChoices reads associative arrays
+          'choices' => SkeletonChoices::listChoices(json_decode($json, true)),
         );
         $seen[] = $skeletonName;
       }

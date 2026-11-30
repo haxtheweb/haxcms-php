@@ -1,0 +1,327 @@
+{
+  "$comment": "skeletonsList `choices` (haxtheweb/issues#3434): what each skeleton's questions list as. Kept identical in haxcms-nodejs test/fixtures and haxcms-php tests/fixtures.",
+  "cases": [
+    {
+      "name": "no choices lists an empty array",
+      "skeleton": {
+        "meta": {},
+        "build": {
+          "items": []
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "choices that are not a list list nothing",
+      "skeleton": {
+        "choices": {
+          "id": "x"
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "every type keeps its order, labels and default",
+      "skeleton": {
+        "choices": [
+          {
+            "id": "courseName",
+            "label": "Course name",
+            "description": "Shown on the home page",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "audience",
+            "label": "Audience",
+            "type": "select",
+            "options": [
+              {
+                "value": "k12",
+                "label": "K-12"
+              },
+              {
+                "value": "higher",
+                "label": "Higher ed"
+              }
+            ],
+            "default": "higher"
+          },
+          {
+            "id": "syllabus",
+            "label": "Include a syllabus page",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "id": "units",
+            "label": "Units",
+            "type": "pages",
+            "options": [
+              {
+                "value": "item-1",
+                "label": "Unit 1"
+              },
+              {
+                "value": "item-2",
+                "label": "Unit 2"
+              }
+            ],
+            "default": ["item-1"]
+          },
+          {
+            "id": "look",
+            "label": "Theme",
+            "type": "theme",
+            "default": "clean-one"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": "courseName",
+          "type": "text",
+          "label": "Course name",
+          "description": "Shown on the home page",
+          "required": true,
+          "options": []
+        },
+        {
+          "id": "audience",
+          "type": "select",
+          "label": "Audience",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "k12",
+              "label": "K-12"
+            },
+            {
+              "value": "higher",
+              "label": "Higher ed"
+            }
+          ],
+          "default": "higher"
+        },
+        {
+          "id": "syllabus",
+          "type": "boolean",
+          "label": "Include a syllabus page",
+          "description": "",
+          "required": false,
+          "options": [],
+          "default": true
+        },
+        {
+          "id": "units",
+          "type": "pages",
+          "label": "Units",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "item-1",
+              "label": "Unit 1"
+            },
+            {
+              "value": "item-2",
+              "label": "Unit 2"
+            }
+          ],
+          "default": ["item-1"]
+        },
+        {
+          "id": "look",
+          "type": "theme",
+          "label": "Theme",
+          "description": "",
+          "required": false,
+          "options": [],
+          "default": "clean-one"
+        }
+      ]
+    },
+    {
+      "name": "malformed and duplicate choices are left out",
+      "skeleton": {
+        "choices": [
+          "text",
+          {
+            "id": "name",
+            "label": "Skipped: unknown type",
+            "type": "color"
+          },
+          {
+            "id": "Bad",
+            "label": "Bad id",
+            "type": "text"
+          },
+          {
+            "id": "kind",
+            "label": "Unknown type",
+            "type": "color"
+          },
+          {
+            "id": "name",
+            "label": "Name",
+            "type": "text"
+          },
+          {
+            "id": "name",
+            "label": "Name again",
+            "type": "text"
+          },
+          {
+            "label": "No id",
+            "type": "text"
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Name",
+          "description": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "missing labels show the id and the option value",
+      "skeleton": {
+        "choices": [
+          {
+            "id": "level",
+            "type": "select",
+            "options": [
+              {
+                "value": "one"
+              },
+              {
+                "value": "two",
+                "label": ""
+              },
+              "three",
+              {
+                "label": "no value"
+              }
+            ]
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": "level",
+          "type": "select",
+          "label": "level",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "one",
+              "label": "one"
+            },
+            {
+              "value": "two",
+              "label": "two"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a default of the wrong kind is not listed",
+      "skeleton": {
+        "choices": [
+          {
+            "id": "a",
+            "label": "A",
+            "type": "text",
+            "default": 5
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "type": "boolean",
+            "default": "true"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "type": "pages",
+            "options": [
+              {
+                "value": "x",
+                "label": "X"
+              }
+            ],
+            "default": "x"
+          },
+          {
+            "id": "d",
+            "label": "D",
+            "type": "theme",
+            "default": null
+          },
+          {
+            "id": "e",
+            "label": "E",
+            "type": "text",
+            "required": "yes",
+            "description": 7
+          }
+        ]
+      },
+      "expect": [
+        {
+          "id": "a",
+          "type": "text",
+          "label": "A",
+          "description": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "b",
+          "type": "boolean",
+          "label": "B",
+          "description": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "c",
+          "type": "pages",
+          "label": "C",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "value": "x",
+              "label": "X"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "type": "theme",
+          "label": "D",
+          "description": "",
+          "required": false,
+          "options": []
+        },
+        {
+          "id": "e",
+          "type": "text",
+          "label": "E",
+          "description": "",
+          "required": false,
+          "options": []
+        }
+      ]
+    }
+  ]
+}

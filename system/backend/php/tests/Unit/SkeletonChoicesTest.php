@@ -39,4 +39,24 @@ class SkeletonChoicesTest extends TestCase
         $this->assertStringContainsString('keep the two copies identical', $doc['$comment']);
         $this->assertGreaterThan(10, count($doc['cases']));
     }
+
+    public static function listCases(): array
+    {
+        $doc = json_decode(file_get_contents(dirname(__DIR__) . '/fixtures/skeleton-choices-list-cases.json'), true);
+        $out = array();
+        foreach ($doc['cases'] as $case) {
+            $out[$case['name']] = array($case);
+        }
+        return $out;
+    }
+
+    /**
+     * skeletonsList `choices`: tests/fixtures/skeleton-choices-list-cases.json,
+     * shared with haxcms-nodejs listSkeletonChoices.
+     */
+    #[DataProvider('listCases')]
+    public function testListCase(array $case): void
+    {
+        $this->assertSame($case['expect'], SkeletonChoices::listChoices($case['skeleton']));
+    }
 }

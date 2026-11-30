@@ -723,6 +723,9 @@ class SystemRoutesSettingsTest extends TestCase
     {
         $this->writeSkeletonFixture('my-skel', array(
             'meta' => array('useCaseTitle' => 'My Skel', 'useCaseDescription' => 'A test skeleton'),
+            'choices' => array(
+                array('id' => 'courseName', 'label' => 'Course name', 'type' => 'text', 'required' => true),
+            ),
         ));
 
         $result = $this->runHandler('v1/skeletons', 'GET');
@@ -735,6 +738,14 @@ class SystemRoutesSettingsTest extends TestCase
         $this->assertSame('My Skel', $items[0]['title']);
         $this->assertTrue($items[0]['enabled']);
         $this->assertStringContainsString('/v1/skeletons/my-skel', $items[0]['skeleton-url']);
+        $this->assertSame(array(array(
+            'id' => 'courseName',
+            'type' => 'text',
+            'label' => 'Course name',
+            'description' => '',
+            'required' => true,
+            'options' => array(),
+        )), $items[0]['choices']);
         // applyDetectedSkeletonDefaults persisted the new default.
         $this->assertFileExists($this->configDir . '/settings/enabledSkeletons.json');
     }

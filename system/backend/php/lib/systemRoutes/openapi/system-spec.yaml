@@ -3840,13 +3840,44 @@ components:
             type: object
             additionalProperties: true
       additionalProperties: true
+    SkeletonChoiceListing:
+      type: object
+      description: One question from a skeletonsList entry's choices.
+      required: [id, type, label, description, required, options]
+      properties:
+        id:
+          type: string
+          description: The answer's key in build.choices.
+        type:
+          type: string
+          enum: [text, select, boolean, pages, theme]
+        label:
+          type: string
+        description:
+          type: string
+        required:
+          type: boolean
+        options:
+          type: array
+          description: Empty for text and boolean, and for a theme choice that takes any installed theme.
+          items:
+            type: object
+            required: [value, label]
+            properties:
+              value:
+                type: string
+              label:
+                type: string
+        default:
+          description: String for text, select and theme; boolean for boolean; list of option values for pages.
     SkeletonRecord:
       type: object
       description: >
         Skeleton descriptor returned in the skeletonsList array and as the
         detail response from systemSkeletonDetailGet. The front-end reads
         machineName, title, description, image, category, attributes,
-        skeleton-url, demo-url, hidden, terrible, priority, and enabled.
+        skeleton-url, demo-url, hidden, terrible, priority, enabled, and
+        choices.
       properties:
         machineName:
           type: string
@@ -3881,6 +3912,18 @@ components:
           type: integer
         enabled:
           type: boolean
+        choices:
+          type: array
+          description: >
+            The Kit's questions (the skeleton's `choices`, json-outline-schema
+            skeleton.schema.json), so a Workbench can ask them before
+            createSite and send the answers as build.choices. Malformed or
+            repeated entries are left out. A missing label shows the id and a
+            missing option label shows its value; `default` is listed only
+            when it is the right kind for the type. Empty when the Kit asks
+            nothing.
+          items:
+            $ref: "#/components/schemas/SkeletonChoiceListing"
       additionalProperties: true
     LanguageRecord:
       type: object
