@@ -63,6 +63,20 @@ class HAXCMSSiteZip
     }
 
     /**
+     * Security (SEC-UPLOAD): true when a build.siteFiles path is the site's
+     * own JavaScript (a .js file under custom/). createSite writes one only
+     * while enabled() is true, whether it comes staged from a site zip or
+     * from a URL, so the address import cannot bring in what the zip import
+     * refuses. Parity: haxcms-nodejs createSite.js isSiteScriptPath.
+     * @param mixed $normalizedPath
+     * @return bool
+     */
+    public static function isSiteScript($normalizedPath)
+    {
+        return is_string($normalizedPath) && preg_match('/\.js$/i', $normalizedPath) === 1;
+    }
+
+    /**
      * The conversion upload cap in bytes (haxcms-nodejs
      * getConversionUploadMaxBytes): config security.conversionMaxUploadMb or
      * HAXCMS_CONVERSION_MAX_UPLOAD_MB, default 50 MB, at most 1024 MB.

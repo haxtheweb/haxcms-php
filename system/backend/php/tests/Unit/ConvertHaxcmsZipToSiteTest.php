@@ -162,6 +162,21 @@ class ConvertHaxcmsZipToSiteTest extends TestCase
         $this->assertSame(200, $this->importZip($this->makeZip(''))['status']);
     }
 
+    /**
+     * Security (SEC-UPLOAD): what createSite treats as the site's own
+     * JavaScript in build.siteFiles, from a site zip or from a URL.
+     * Parity: haxcms-nodejs isSiteScriptPath.
+     */
+    public function testASiteScriptIsAJsFileWhateverItsCase(): void
+    {
+        $this->assertTrue(HAXCMSSiteZip::isSiteScript('custom/build/custom.es6.js'));
+        $this->assertTrue(HAXCMSSiteZip::isSiteScript('custom/extra.JS'));
+        $this->assertFalse(HAXCMSSiteZip::isSiteScript('custom/build/custom.css'));
+        $this->assertFalse(HAXCMSSiteZip::isSiteScript('custom/data.json'));
+        $this->assertFalse(HAXCMSSiteZip::isSiteScript('custom/js/logo.png'));
+        $this->assertFalse(HAXCMSSiteZip::isSiteScript(null));
+    }
+
     public function testAnUploadOverTheConversionCapIsRefusedBeforeItIsRead(): void
     {
         $GLOBALS['HAXCMS']->config = new stdClass();

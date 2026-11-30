@@ -3659,7 +3659,7 @@ components:
             siteFiles:
               type: object
               additionalProperties: true
-              description: Map of theme/custom file URLs to download from another HAXcms instance.
+              description: Map of theme/custom file URLs to download from another HAXcms instance. A .js file (the site's own JavaScript) is written only while site zip import is on (config security.siteZipImport or HAXCMS_SITE_ZIP_IMPORT=true); otherwise it is skipped and a theme that needs it falls back to the default theme.
           additionalProperties: true
       additionalProperties: true
     ApiKeysSettings:
