@@ -225,6 +225,28 @@ class GitWrapperTest extends TestCase
         $this->assertSame('', $status);
     }
 
+    public function testPlaceholderIdentityNoticeIsSaidOncePerSite(): void
+    {
+        // a marker in the git directory carries it across processes and
+        // requests, never into the work tree or the site's history
+        mkdir($this->siteDir(), 0777, true);
+        file_put_contents($this->siteDir() . '/page.html', 'content');
+        $repo = Git::open($this->siteDir(), true);
+        $site = $this->buildSite();
+
+        $this->assertTrue($site->gitFallbackIdentityFirstNotice($repo));
+        // working out the notice never leaves a placeholder in the process
+        // environment (Git::run_command putenv()s a repo's env options)
+        $this->suppressAmbientGitIdentity();
+        $other = Git::open($this->tmpRoot . '/second', true);
+        $site->gitFallbackIdentity($other);
+        $this->assertFalse(getenv('GIT_AUTHOR_NAME'));
+        $this->assertFalse($site->gitFallbackIdentityFirstNotice($repo));
+        $this->assertFileExists($this->siteDir() . '/.git/haxcms-identity-notice');
+        $status = trim((string) shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' status --porcelain 2>&1'));
+        $this->assertSame('?? page.html', $status);
+    }
+
     public function testGitCommitKeepsAConfiguredIdentity(): void
     {
         $this->suppressAmbientGitIdentity();
