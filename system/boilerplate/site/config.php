@@ -422,7 +422,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
       // every value matched an allow-list above, so plain JSON quoting gives
       // the same "..." strings JSON.stringify does in haxcms-nodejs
       $flags = JSON_UNESCAPED_SLASHES;
-      $js = '(function(){var c=(globalThis.__appCDN||' . json_encode($base, $flags) . ')+"build/es6/node_modules/";' .
+      $js = '(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||' . json_encode($base, $flags) . ')+"build/es6/node_modules/";' .
         json_encode($paths['registry'], $flags) .
         '.forEach(function(p){import(c+p).catch(function(){});});';
       if ($paths['custom'] !== '') {
