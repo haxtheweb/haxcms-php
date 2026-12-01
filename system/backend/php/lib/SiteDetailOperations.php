@@ -13,10 +13,15 @@ include_once dirname(__FILE__) . '/SanitizeContent.php';
  * - only the named field (and metadata.site.updated) changes
  * - the site title is trimmed and can never be blank
  * - an empty description is allowed; an empty icon removes the icon
+ * - the banner image (theme.variables.image) is tag-free and passes the
+ *   shared URL allow-list (no script or data addresses); an empty value
+ *   removes the banner and its alt text, and a value that does not pass is
+ *   refused, not stored as empty
+ * - banner alt text is plain text; it can be empty (a decorative banner)
  */
 class SiteDetailOperations
 {
-    const OPERATIONS = array('setTitle', 'setDescription', 'setIcon');
+    const OPERATIONS = array('setTitle', 'setDescription', 'setIcon', 'setImage', 'setImageAlt');
 
     /**
      * @return array array('status' => 200, 'data' => summary) or
@@ -63,6 +68,37 @@ class SiteDetailOperations
                     unset($variables->icon);
                 }
                 break;
+            case 'setImage':
+                if (
+                    !array_key_exists('image', $details) ||
+                    ($details['image'] !== null && !is_string($details['image']))
+                ) {
+                    return self::failed(400, 'image is required for setImage');
+                }
+                $variables = self::themeVariables($site);
+                $raw = $details['image'] === null ? '' : trim($details['image']);
+                if ($raw === '') {
+                    unset($variables->image);
+                    unset($variables->imageAlt);
+                    break;
+                }
+                // strip_tags then the shared URL allow-list, the same steps as
+                // haxcms-nodejs (the two full saves filter differently; this does not)
+                $image = SanitizeContent::sanitizeURLValue(trim(strip_tags($raw)), '');
+                if ($image === '') {
+                    return self::failed(400, 'image must be a file path or web address');
+                }
+                $variables->image = $image;
+                break;
+            case 'setImageAlt':
+                if (!array_key_exists('imageAlt', $details) || !is_string($details['imageAlt'])) {
+                    return self::failed(400, 'imageAlt is required for setImageAlt');
+                }
+                $variables = self::themeVariables($site);
+                // plain text like setDescription: tags stripped, not entity-encoded
+                // (the theme escapes it when it draws the alt attribute)
+                $variables->imageAlt = trim(strip_tags($details['imageAlt']));
+                break;
         }
         if (!isset($site->manifest->metadata->site) || !is_object($site->manifest->metadata->site)) {
             $site->manifest->metadata->site = new stdClass();
@@ -79,20 +115,24 @@ class SiteDetailOperations
 
     public static function summary($site)
     {
-        $icon = '';
+        $variables = null;
         if (
             isset($site->manifest->metadata->theme) &&
             is_object($site->manifest->metadata->theme) &&
             isset($site->manifest->metadata->theme->variables) &&
-            is_object($site->manifest->metadata->theme->variables) &&
-            isset($site->manifest->metadata->theme->variables->icon)
+            is_object($site->manifest->metadata->theme->variables)
         ) {
-            $icon = (string) $site->manifest->metadata->theme->variables->icon;
+            $variables = $site->manifest->metadata->theme->variables;
         }
+        $variable = function ($key) use ($variables) {
+            return $variables && isset($variables->{$key}) ? (string) $variables->{$key} : '';
+        };
         return array(
             'title' => isset($site->manifest->title) ? (string) $site->manifest->title : '',
             'description' => isset($site->manifest->description) ? (string) $site->manifest->description : '',
-            'icon' => $icon,
+            'icon' => $variable('icon'),
+            'image' => $variable('image'),
+            'imageAlt' => $variable('imageAlt'),
             'updated' => isset($site->manifest->metadata->site->updated) ? $site->manifest->metadata->site->updated : null,
         );
     }
