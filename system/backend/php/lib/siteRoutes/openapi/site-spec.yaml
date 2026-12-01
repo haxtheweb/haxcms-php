@@ -468,11 +468,15 @@ paths:
       tags:
         - site
       operationId: updateSiteDetails
-      summary: Update one site field (title, description or icon)
+      summary: Update one site field (title, description, icon or banner)
       description: >-
         Single-field site update, the site-level counterpart of updateItem.
         The operation names the one field that changes; nothing else in the
-        site is written except the updated timestamp.
+        site is written except the updated timestamp. setImage sets the
+        banner image (theme.variables.image): tags are stripped and only
+        allowed address schemes are kept, so a script or data address is
+        refused; an empty image removes the banner and its alt text.
+        setImageAlt sets the banner's alt text as plain text.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -493,6 +497,8 @@ paths:
                     - setTitle
                     - setDescription
                     - setIcon
+                    - setImage
+                    - setImageAlt
                 title:
                   type: string
                 description:
@@ -500,9 +506,16 @@ paths:
                 icon:
                   type: string
                   nullable: true
+                image:
+                  type: string
+                  nullable: true
+                imageAlt:
+                  type: string
       responses:
         "200":
-          description: The site's title, description and icon after the update
+          description: >-
+            The site's title, description, icon, banner image and banner alt
+            text after the update
           content:
             application/json:
               schema:

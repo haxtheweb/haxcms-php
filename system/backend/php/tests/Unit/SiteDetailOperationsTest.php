@@ -116,4 +116,57 @@ class SiteDetailOperationsTest extends TestCase
             $this->assertSame(0, $site->manifest->saves);
         }
     }
+
+    public function testSetImageChangesOnlyTheBannerThroughTheUrlFilter()
+    {
+        $site = $this->fakeSite();
+        $site->manifest->metadata->theme->variables->imageAlt = 'Old alt';
+        $before = json_decode(json_encode($site->manifest->metadata), true);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setImage', 'image' => '  files/banner-2.jpg '));
+        $vars = $site->manifest->metadata->theme->variables;
+        $this->assertSame('files/banner-2.jpg', $vars->image);
+        $this->assertSame('Old alt', $vars->imageAlt);
+        $this->assertSame('files/banner-2.jpg', $result['data']['image']);
+        $after = json_decode(json_encode($site->manifest->metadata), true);
+        unset($after['theme']['variables']['image'], $before['theme']['variables']['image']);
+        unset($after['site']['updated'], $before['site']['updated']);
+        $this->assertSame($before, $after);
+        $this->assertSame(array('Site operation: setImage'), $site->commits);
+    }
+
+    public function testSetImageRefusesScriptAndDataAddressesInsteadOfStoringThem()
+    {
+        foreach (array('javascript:alert(1)', 'data:text/html;base64,AA', '<img src=x>') as $image) {
+            $site = $this->fakeSite();
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setImage', 'image' => $image));
+            $this->assertSame(400, $result['__failed']['status']);
+            $this->assertSame('x.jpg', $site->manifest->metadata->theme->variables->image);
+            $this->assertSame(0, $site->manifest->saves);
+        }
+        $result = SiteDetailOperations::apply($this->fakeSite(), array('operation' => 'setImage'));
+        $this->assertSame(400, $result['__failed']['status']);
+    }
+
+    public function testEmptySetImageRemovesTheBannerAndItsAltText()
+    {
+        $site = $this->fakeSite();
+        $site->manifest->metadata->theme->variables->imageAlt = 'Old alt';
+        SiteDetailOperations::apply($site, array('operation' => 'setImage', 'image' => ''));
+        $vars = $site->manifest->metadata->theme->variables;
+        $this->assertFalse(isset($vars->image));
+        $this->assertFalse(isset($vars->imageAlt));
+        $this->assertSame('av:album', $vars->icon);
+    }
+
+    public function testSetImageAltStoresPlainTextAndAllowsEmpty()
+    {
+        $site = $this->fakeSite();
+        SiteDetailOperations::apply($site, array('operation' => 'setImageAlt', 'imageAlt' => '  Sunset & <b>hills</b> '));
+        $this->assertSame('Sunset & hills', $site->manifest->metadata->theme->variables->imageAlt);
+        $this->assertSame('x.jpg', $site->manifest->metadata->theme->variables->image);
+        SiteDetailOperations::apply($site, array('operation' => 'setImageAlt', 'imageAlt' => ''));
+        $this->assertSame('', $site->manifest->metadata->theme->variables->imageAlt);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setImageAlt'));
+        $this->assertSame(400, $result['__failed']['status']);
+    }
 }
