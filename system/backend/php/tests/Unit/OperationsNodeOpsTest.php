@@ -1209,6 +1209,28 @@ class OperationsNodeOpsTest extends TestCase
         return $this->ops->saveNode();
     }
 
+    public function testSaveNodePageBreakWithoutTitleKeepsThePageTitle(): void
+    {
+        // parity with haxcms-nodejs save-node-page-break.test.cjs
+        $this->setUpBodyFixture();
+        $before = $this->haxcms->loadedSite->loadNode('item-a')->title;
+        $this->assertNotSame('New page', $before);
+        foreach (array(
+            '<page-break item-id="item-a" published></page-break><p>x</p>',
+            '<page-break published></page-break><p>x</p>',
+        ) as $body) {
+            $result = $this->saveNodeBody($body);
+            $this->assertSame(200, $result['status'], $body);
+            $this->assertSame($before, $result['data']->title, $body);
+        }
+        // present but blank still means cleared
+        $result = $this->saveNodeBody('<page-break title="" item-id="item-a" published></page-break><p>x</p>');
+        $this->assertSame('New page', $result['data']->title);
+        // and once cleared, no title attribute keeps the cleared default
+        $result = $this->saveNodeBody('<page-break item-id="item-a" published></page-break><p>x</p>');
+        $this->assertSame('New page', $result['data']->title);
+    }
+
     public function testSaveNodeStoresHideTitleOnlyWhileItIsOn(): void
     {
         // parity with haxcms-nodejs save-settings-routes.test.cjs
@@ -1322,12 +1344,12 @@ class OperationsNodeOpsTest extends TestCase
     public function testSaveNodeMergesDetailsAndDefaultsTitleAndPath(): void
     {
         $this->setUpBodyFixture();
-        // no title / path attributes: defaults to 'New page' and the title as path
+        // no title / path attributes: the page keeps its title, used as path
         $result = $this->saveNodeBody('<page-break item-id="item-a" path="#"></page-break><p>b</p>', array(
             'details' => array('node' => array('configure' => array('a' => 1), 'advanced' => array('b' => 2))),
         ));
         $this->assertSame(200, $result['status']);
-        $this->assertSame('New page', $result['data']->title);
+        $this->assertSame('Item A', $result['data']->title);
     }
 
     public function testSaveNodeTitledNullOrBlankSavesTheDefaultTitle(): void
