@@ -880,6 +880,43 @@ class HAXCMSSite
         return true;
     }
     /**
+     * Whether the placeholder-identity notice is due for this site: true the
+     * first time, for the site's repository, across processes and requests.
+     * A marker file in the repository's git directory (never committed, not
+     * git config) records it was said. If the git directory can't be found
+     * or written, the notice is said once per process instead. Mirrors
+     * HAXCMSSite.gitFallbackIdentityFirstNotice() in haxcms-nodejs.
+     * @return bool
+     */
+    public function gitFallbackIdentityFirstNotice($repo)
+    {
+        static $warnedInProcess = false;
+        $gitDir = '';
+        try {
+            $gitDir = trim($repo->run('rev-parse --absolute-git-dir'));
+        } catch (\Exception $e) {
+            $gitDir = '';
+        }
+        if ($gitDir === '' || !is_dir($gitDir)) {
+            if ($warnedInProcess) {
+                return false;
+            }
+            $warnedInProcess = true;
+            return true;
+        }
+        $marker = $gitDir . '/haxcms-identity-notice';
+        if (file_exists($marker)) {
+            return false;
+        }
+        if (@file_put_contents($marker, "placeholder git identity notice shown\n") === false) {
+            if ($warnedInProcess) {
+                return false;
+            }
+            $warnedInProcess = true;
+        }
+        return true;
+    }
+    /**
      * haxtheweb/issues#3116: when no git identity is configured (config or env),
      * supply a placeholder identity through GIT_AUTHOR_* / GIT_COMMITTER_* on
      * this repo object for the next commit only. Never writes git config.
@@ -899,14 +936,15 @@ class HAXCMSSite
             $fallback['GIT_AUTHOR_EMAIL'] = 'haxcms@localhost';
             $fallback['GIT_COMMITTER_EMAIL'] = 'haxcms@localhost';
         }
+        // said once per site: every commit uses this when there is no identity.
+        // Asked before the placeholder is set: Git::run_command putenv()s a
+        // repo's env options when $_ENV is empty, so a git call after setenv
+        // would leave the placeholder in the process environment.
+        if (count($fallback) > 0 && $this->gitFallbackIdentityFirstNotice($repo)) {
+            error_log('HAXcms: no git identity configured; committing as "HAXcms <haxcms@localhost>". Set git config user.name and user.email to use your own.');
+        }
         foreach ($fallback as $key => $value) {
             $repo->setenv($key, $value);
-        }
-        // said once per process: every commit uses this when there is no identity
-        static $warned = false;
-        if (count($fallback) > 0 && !$warned) {
-            $warned = true;
-            error_log('HAXcms: no git identity configured; committing as "HAXcms <haxcms@localhost>". Set git config user.name and user.email to use your own.');
         }
         return array_keys($fallback);
     }
