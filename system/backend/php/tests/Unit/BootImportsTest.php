@@ -17,7 +17,7 @@ class BootImportsTest extends TestCase
     public function testRegistryThemeImportsTheBuilderAndTheTheme(): void
     {
         $this->assertSame(
-            '  <script data-haxcms-boot>(function(){var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js","@haxtheweb/clean-two/clean-two.js"].forEach(function(p){import(c+p).catch(function(){});});})();</script>',
+            '  <script data-haxcms-boot>(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js","@haxtheweb/clean-two/clean-two.js"].forEach(function(p){import(c+p).catch(function(){});});})();</script>',
             HAXCMSSite::bootImportsMarkup('./', '@haxtheweb/clean-two/clean-two.js')
         );
     }
@@ -25,9 +25,19 @@ class BootImportsTest extends TestCase
     public function testCustomThemeImportsTheSitesOwnBuild(): void
     {
         $this->assertSame(
-            '  <script data-haxcms-boot>(function(){var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js"].forEach(function(p){import(c+p).catch(function(){});});if(!globalThis.__appCustomEnv){import("./custom/build/custom.es6.js").catch(function(){});}})();</script>',
+            '  <script data-haxcms-boot>(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js"].forEach(function(p){import(c+p).catch(function(){});});if(!globalThis.__appCustomEnv){import("./custom/build/custom.es6.js").catch(function(){});}})();</script>',
             HAXCMSSite::bootImportsMarkup('./', './custom/build/custom.es6.js')
         );
+    }
+
+    public function testProcessIsSetBeforeAnythingIsImported(): void
+    {
+        // build.js runs after this script; a module that evaluates first and
+        // throws on process (mobx) stays failed for the page
+        $markup = HAXCMSSite::bootImportsMarkup('./', './custom/build/custom.es6.js');
+        $set = strpos($markup, 'globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};');
+        $this->assertNotFalse($set);
+        $this->assertLessThan(strpos($markup, 'import('), $set);
     }
 
     public function testAnythingElseFromSiteJsonIsDropped(): void

@@ -3074,6 +3074,11 @@ class HAXCMSSite
      *   URL ending in "/" means no script at all: a guess would load a
      *   second copy of every module.
      * - The custom build is skipped when globalThis.__appCustomEnv is set.
+     * - globalThis.process is set before anything is imported, the same value
+     *   build.js sets. These imports can finish evaluating before build.js
+     *   has run, and mobx reads process.env.NODE_ENV as it evaluates; a
+     *   module that throws while evaluating stays failed for the page, so the
+     *   builder would never be defined. Mirrors haxcms-nodejs bootImports.js.
      */
     public static function bootImportPaths($themePath = '') {
       $registry = array('@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js');
@@ -3098,7 +3103,7 @@ class HAXCMSSite
       // every value matched an allow-list above, so plain JSON quoting gives
       // the same "..." strings JSON.stringify does in haxcms-nodejs
       $flags = JSON_UNESCAPED_SLASHES;
-      $js = '(function(){var c=(globalThis.__appCDN||' . json_encode($base, $flags) . ')+"build/es6/node_modules/";' .
+      $js = '(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||' . json_encode($base, $flags) . ')+"build/es6/node_modules/";' .
         json_encode($paths['registry'], $flags) .
         '.forEach(function(p){import(c+p).catch(function(){});});';
       if ($paths['custom'] !== '') {

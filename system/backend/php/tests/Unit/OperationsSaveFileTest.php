@@ -334,6 +334,131 @@ class OperationsSaveFileTest extends TestCase
         $this->assertSame('File added: ' . 'badevil.txt', $commits[0]);
         $this->assertStringNotContainsString('$', $commits[0]);
     }
+
+    // =========================================================================
+    // subfolder (hax site site:files-upload --target-path): same cases as
+    // haxcms-nodejs test/unit/files-routes-handlers.test.cjs
+    // =========================================================================
+
+    // save() writes under HAXCMS_ROOT/<sitesDirectory>/<site>/files/
+    private function uploadFilesDir(): string
+    {
+        return HAXCMS_ROOT . '/_sites/' . $this->siteName . '/files';
+    }
+
+    private function filesUnder(string $dir): array
+    {
+        if (!is_dir($dir)) {
+            return array();
+        }
+        $out = array();
+        $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
+        foreach ($it as $entry) {
+            $out[] = substr($entry->getPathname(), strlen($dir));
+        }
+        sort($out);
+        return $out;
+    }
+
+    public function testUploadSubfolderKeepsPlainFolderNamesOnly(): void
+    {
+        $ok = array(
+            '' => '',
+            'menus' => 'menus',
+            '/menus/' => 'menus',
+            'files/menus' => 'menus',
+            'files' => '',
+            'photos/2026' => 'photos/2026',
+            'a.b_c-d/e' => 'a.b_c-d/e',
+        );
+        foreach ($ok as $value => $expected) {
+            $this->assertSame($expected, HAXCMSFile::uploadSubfolder((string) $value), (string) $value);
+        }
+        $this->assertSame('', HAXCMSFile::uploadSubfolder(null));
+        $bad = array(
+            '..', '../x', 'menus/../../x', 'a//b', '.hidden', 'menus\\x', 'C:/x',
+            'a b', 'haxcms-managed', 'HAXCMS-managed/framing', 'files/haxcms-managed/x',
+            'a/b/c/d/e/f/g/h/i', str_repeat('x', 65), 12, array('menus'), "menus\0",
+        );
+        foreach ($bad as $value) {
+            $this->assertFalse(HAXCMSFile::uploadSubfolder($value), var_export($value, true));
+        }
+    }
+
+    public function testAnUploadWithASubfolderLandsInFilesSubfolder(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $stagedPath = $this->stageBulkImportFile('hello world', 'menu.txt');
+        $_FILES['file'] = array(
+            'name' => 'menu.txt',
+            'type' => 'text/plain',
+            'tmp_name' => $stagedPath,
+            'error' => UPLOAD_ERR_OK,
+            'size' => filesize($stagedPath),
+            'bulk-import' => TRUE,
+        );
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'subfolder' => 'files/menus/2026',
+        );
+        $result = $this->ops->saveFile();
+        $this->assertArrayNotHasKey('__failed', $result);
+        $this->assertSame(200, $result['status']);
+        $this->assertSame('files/menus/2026/menu.txt', $result['data']['file']['path']);
+        $this->assertFileExists($this->uploadFilesDir() . '/menus/2026/menu.txt');
+    }
+
+    public function testAnInvalidSubfolderAnswers400AndWritesNothing(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        foreach (array('../outside', 'haxcms-managed/framing', 'a b') as $bad) {
+            $stagedPath = $this->stageBulkImportFile('hello world', 'menu.txt');
+            $_FILES['file'] = array(
+                'name' => 'menu.txt',
+                'type' => 'text/plain',
+                'tmp_name' => $stagedPath,
+                'error' => UPLOAD_ERR_OK,
+                'size' => filesize($stagedPath),
+                'bulk-import' => TRUE,
+            );
+            $before = $this->filesUnder(dirname($this->uploadFilesDir()));
+            $this->ops->params = array(
+                'site_token' => 'good',
+                'site' => array('name' => $this->siteName),
+                'subfolder' => $bad,
+            );
+            $result = $this->ops->saveFile();
+            $this->assertSame(400, $result['__failed']['status'], $bad);
+            $this->assertSame('Invalid subfolder', $result['__failed']['message'], $bad);
+            $this->assertSame($before, $this->filesUnder(dirname($this->uploadFilesDir())), $bad);
+        }
+        $this->assertSame(array(), $this->haxcms->loadedSite->gitCommits);
+    }
+
+    public function testSaveRefusesATraversingSubfolderFromInternalCallers(): void
+    {
+        $before = $this->filesUnder(dirname(dirname($this->uploadFilesDir())));
+        foreach (array('../../outside', '/etc', 'a\\b', "a\0b") as $bad) {
+            $stagedPath = $this->stageBulkImportFile('hello world', 'x.txt');
+            $file = new HAXCMSFile();
+            $result = $file->save(
+                array(
+                    'name' => 'x.txt',
+                    'tmp_name' => $stagedPath,
+                    'size' => filesize($stagedPath),
+                    'bulk-import' => TRUE,
+                ),
+                $this->haxcms->loadedSite,
+                null,
+                null,
+                $bad
+            );
+            $this->assertSame(500, $result['status'], var_export($bad, true));
+            $this->assertSame('Invalid subfolder', $result['data'], var_export($bad, true));
+        }
+        $this->assertSame($before, $this->filesUnder(dirname(dirname($this->uploadFilesDir()))));
+    }
 }
 
 /**

@@ -95,7 +95,7 @@ class FallbackRendererPrevNextTest extends TestCase
         $html = $this->metadataFor(0);
         $this->assertStringContainsString('[END]', $html);
         $this->assertStringContainsString(
-            '<script data-haxcms-boot>(function(){var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js"]',
+            '<script data-haxcms-boot>(function(){globalThis.process=globalThis.process||{env:{NODE_ENV:"production"}};var c=(globalThis.__appCDN||"./")+"build/es6/node_modules/";["@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js"]',
             $html
         );
     }

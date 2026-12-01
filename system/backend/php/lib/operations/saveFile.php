@@ -157,6 +157,18 @@ trait OperationsRouteSaveFile {
           )
         );
       }
+      // optional folder under files/ to put the upload in
+      $subfolder = HAXCMSFile::uploadSubfolder(
+        array_key_exists('subfolder', $this->params) ? $this->params['subfolder'] : null
+      );
+      if ($subfolder === false) {
+        return array(
+          '__failed' => array(
+            'status' => 400,
+            'message' => 'Invalid subfolder',
+          )
+        );
+      }
       // update the page's content, using manifest to find it
       // this ensures that writing is always to what the file system
       // determines to be the correct page
@@ -165,7 +177,7 @@ trait OperationsRouteSaveFile {
         $page = $site->loadNode($nodeId);
       }
       $file = new HAXCMSFile();
-      $fileResult = $file->save($upload, $site, $page);
+      $fileResult = $file->save($upload, $site, $page, null, $subfolder);
       if ($fileResult['status'] == 500) {
         // a file refused for what it is answers 400; a failed write stays 500
         return array(

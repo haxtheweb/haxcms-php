@@ -1879,6 +1879,17 @@ paths:
                   format: binary
                 nodeId:
                   type: string
+                subfolder:
+                  type: string
+                  maxLength: 584
+                  description: >-
+                    Folder under files/ to put the upload in, made if missing
+                    (e.g. menus or photos/2026). A leading "files/" is
+                    dropped. Each folder name starts with a letter or digit
+                    and holds only letters, digits, ".", "_" and "-"; at most
+                    8 levels of 64 characters; nothing under haxcms-managed/.
+                    Anything else answers 400 "Invalid subfolder". Empty or
+                    missing means files/ itself.
       responses:
         "200":
           description: Uploaded file result
