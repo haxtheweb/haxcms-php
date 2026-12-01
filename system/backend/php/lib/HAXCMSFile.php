@@ -72,6 +72,51 @@ class HAXCMSFile
      * the private property. Returns the MIME array for an extension or null.
      */
     /**
+     * The folder under files/ an upload asks for (the optional `subfolder`
+     * field), as the path save() takes, or false when it can't be used.
+     * Mirrors haxcms-nodejs files.js normalizeUploadSubfolder.
+     *
+     * Invariants: an empty or missing value is files/ itself; a leading
+     * "files/" is dropped, as are slashes at either end; every folder name
+     * starts with a letter or digit and holds only letters, digits, ".", "_"
+     * and "-" (so no "..", no absolute path, no backslash); at most 8 levels
+     * of at most 64 characters each; nothing under haxcms-managed/, which
+     * holds the files HAXcms generates.
+     */
+    public static function uploadSubfolder($value)
+    {
+        if ($value === null) {
+            return '';
+        }
+        // PHP's trim() would drop a NUL that haxcms-nodejs refuses
+        if (!is_string($value) || strpos($value, "\0") !== false) {
+            return false;
+        }
+        $folder = trim(trim($value), '/');
+        if (strtolower($folder) === 'files') {
+            return '';
+        }
+        if (stripos($folder, 'files/') === 0) {
+            $folder = ltrim(substr($folder, strlen('files/')), '/');
+        }
+        if ($folder === '') {
+            return '';
+        }
+        $parts = explode('/', $folder);
+        if (count($parts) > 8) {
+            return false;
+        }
+        foreach ($parts as $part) {
+            if (strlen($part) > 64 || preg_match('/^[a-z0-9][a-z0-9._-]*$/i', $part) !== 1) {
+                return false;
+            }
+        }
+        if (strtolower($parts[0]) === 'haxcms-managed') {
+            return false;
+        }
+        return implode('/', $parts);
+    }
+    /**
      * The HTTP status for a save() failure, from its message. A file the
      * caller sent that is refused for what it is (its type, its content, its
      * size, where it was asked to go) is the caller's to fix: 400. Anything
@@ -701,6 +746,20 @@ class HAXCMSFile
             // Symfony Filesystem::mkdir is recursive so nested dirs are created.
             $subfolderPart = '';
             if ($subfolder !== '' && is_string($subfolder) && is_object($site) && isset($site->manifest)) {
+                // Security: the subfolder stays under files/ (no ".." segment,
+                // NUL, backslash or absolute path), as haxcms-nodejs
+                // HAXCMSFile.save checks with isUnsafeRelativePath
+                if (
+                    strpos($subfolder, "\0") !== false ||
+                    strpos($subfolder, '\\') !== false ||
+                    preg_match('/^([\/]|[a-z]:)/i', $subfolder) === 1 ||
+                    in_array('..', explode('/', $subfolder), true)
+                ) {
+                    return array(
+                        'status' => 500,
+                        'data' => 'Invalid subfolder'
+                    );
+                }
                 $subfolderPart = trim((string) $subfolder, '/');
                 if ($subfolderPart !== '') {
                     $subfolderPart = $subfolderPart . '/';
