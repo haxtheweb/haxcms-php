@@ -463,6 +463,58 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/site/details:
+    patch:
+      tags:
+        - site
+      operationId: updateSiteDetails
+      summary: Update one site field (title, description or icon)
+      description: >-
+        Single-field site update, the site-level counterpart of updateItem.
+        The operation names the one field that changes; nothing else in the
+        site is written except the updated timestamp.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - operation
+              properties:
+                site:
+                  $ref: "#/components/schemas/SiteReference"
+                operation:
+                  type: string
+                  enum:
+                    - setTitle
+                    - setDescription
+                    - setIcon
+                title:
+                  type: string
+                description:
+                  type: string
+                icon:
+                  type: string
+                  nullable: true
+      responses:
+        "200":
+          description: The site's title, description and icon after the update
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/site/outline:
     patch:
       tags:

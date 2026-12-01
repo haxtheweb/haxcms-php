@@ -75,6 +75,7 @@ class SiteRoutesMap
                 'v1/site/blocks' => dirname(__FILE__) . '/v1/siteMutation.php',
                 'v1/site/editor' => dirname(__FILE__) . '/v1/siteMutation.php',
                 'v1/site/seo' => dirname(__FILE__) . '/v1/siteMutation.php',
+                'v1/site/details' => dirname(__FILE__) . '/v1/siteDetailsMutation.php',
                 'v1/site/outline' => dirname(__FILE__) . '/v1/siteMutation.php',
                 'v1/files/:fileUuid' => dirname(__FILE__) . '/v1/filesMutation.php',
             ),
