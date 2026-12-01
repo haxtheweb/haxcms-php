@@ -553,7 +553,6 @@ trait OperationsRouteCreateSite {
           $site->directory . '/' . $site->manifest->metadata->site->name
       );
       $repo->add('.');
-      $site->gitIdentityFallback = true;
       // haxtheweb/issues#3191: the request's op (createSite or the importer
       // that called it), else siteCreate, matching haxcms-nodejs
       $createContext = CommitContext::get();
@@ -565,7 +564,6 @@ trait OperationsRouteCreateSite {
               ')',
           ($createContext !== null && $createContext['op'] !== '') ? '' : 'siteCreate'
       );
-      $site->gitIdentityFallback = false;
       // make a branch but dont use it
       if (isset($site->manifest->metadata->site->git->staticBranch)) {
           $repo->create_branch(

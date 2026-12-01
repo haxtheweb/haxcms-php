@@ -247,6 +247,43 @@ class OutlineUpkeep {
     return $children;
   }
 
+  /**
+   * The page a site's home address (/) shows, by the rule the front end's
+   * router uses: the site's homePageId when that page exists and is
+   * published, otherwise the first page a reader sees in the outline (the
+   * top-level page with the lowest order). site.json lists pages in any order
+   * (an import writes children before parents), so its first entry is not
+   * the home page. With no top-level page at all, the first entry, as before.
+   * Mirrors haxcms-nodejs outlineUpkeep.homePageItem.
+   */
+  public static function homePageItem($manifest) {
+    if (!is_object($manifest) || !isset($manifest->items) || !is_array($manifest->items) || count($manifest->items) === 0) {
+      return null;
+    }
+    $items = $manifest->items;
+    $homePageId = '';
+    if (isset($manifest->metadata) && is_object($manifest->metadata) && isset($manifest->metadata->site) && is_object($manifest->metadata->site) && isset($manifest->metadata->site->homePageId)) {
+      $homePageId = (string) $manifest->metadata->site->homePageId;
+    }
+    if ($homePageId !== '') {
+      foreach ($items as $item) {
+        if (is_object($item) && isset($item->id) && (string) $item->id === $homePageId) {
+          $unpublished = isset($item->metadata) && is_object($item->metadata) && isset($item->metadata->published) && $item->metadata->published === false;
+          if (!$unpublished) {
+            return $item;
+          }
+          break;
+        }
+      }
+    }
+    foreach (self::sortedSiblings($items, null) as $item) {
+      if (isset($item->id) && $item->id !== null) {
+        return $item;
+      }
+    }
+    return $items[0];
+  }
+
   public static function isLocked($page) {
     return is_object($page)
       && isset($page->metadata)

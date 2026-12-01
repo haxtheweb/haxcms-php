@@ -12,6 +12,7 @@ include_once dirname(__FILE__) . '/FilesDataStore.php';
 include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
 include_once dirname(__FILE__) . '/PageImageCuts.php';
+include_once dirname(__FILE__) . '/OutlineUpkeep.php';
 // a site object
 class HAXCMSSite
 {
@@ -25,7 +26,6 @@ class HAXCMSSite
     public $manifest;
     public $directory;
     // haxtheweb/issues#3116: when true, the next gitCommit() supplies a placeholder git identity if none is configured
-    public $gitIdentityFallback = false;
     public $basePath = '/';
     public $lastPathLookupMiss = false;
     /**
@@ -860,10 +860,11 @@ class HAXCMSSite
             $this->directory . '/' . $this->manifest->metadata->site->name, true
         );
         $repo->add('.');
-        $fallbackKeys = array();
-        if ($this->gitIdentityFallback) {
-            $fallbackKeys = $this->gitFallbackIdentity($repo);
-        }
+        // a machine with no git identity (a fresh container, CI, a server
+        // account) gets the placeholder for this commit only; without it every
+        // change after site creation failed quietly and never reached the
+        // site's history. Mirrors haxcms-nodejs HAXCMSSite.gitCommit.
+        $fallbackKeys = $this->gitFallbackIdentity($repo);
         $repo->commit(CommitContext::formatCommitMessage($msg, $op));
         // Git::run_command putenv()s envopts when $_ENV is empty; clear them so
         // the placeholder identity never outlives this one commit
@@ -901,7 +902,10 @@ class HAXCMSSite
         foreach ($fallback as $key => $value) {
             $repo->setenv($key, $value);
         }
-        if (count($fallback) > 0) {
+        // said once per process: every commit uses this when there is no identity
+        static $warned = false;
+        if (count($fallback) > 0 && !$warned) {
+            $warned = true;
             error_log('HAXcms: no git identity configured; committing as "HAXcms <haxcms@localhost>". Set git config user.name and user.email to use your own.');
         }
         return array_keys($fallback);
@@ -3761,19 +3765,13 @@ class HAXCMSSite
                 }
             }
         }
-        // fallback for home page when path is empty (root request)
+        // the home page when the path is empty (root request): the page the
+        // front end's router shows at / (OutlineUpkeep::homePageItem)
         if ($opPath === '') {
-            if (isset($this->manifest->metadata->site->homePageId) && is_string($this->manifest->metadata->site->homePageId)) {
-                foreach ($this->manifest->items as $item) {
-                    if (isset($item->id) && $item->id === $this->manifest->metadata->site->homePageId) {
-                        $this->lastPathLookupMiss = false;
-                        return $item;
-                    }
-                }
-            }
-            if (isset($this->manifest->items) && is_array($this->manifest->items) && count($this->manifest->items) > 0) {
+            $home = OutlineUpkeep::homePageItem($this->manifest);
+            if ($home !== null) {
                 $this->lastPathLookupMiss = false;
-                return $this->manifest->items[0];
+                return $home;
             }
         }
        $this->lastPathLookupMiss = true;
