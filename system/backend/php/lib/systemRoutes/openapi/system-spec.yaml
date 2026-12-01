@@ -3889,6 +3889,7 @@ components:
           type: string
         image:
           type: string
+          description: The skeleton's own picture (meta.useCaseImage) when it supplies one, otherwise the screenshot of the theme it builds the site with. Empty when the skeleton names no theme.
         category:
           oneOf:
             - type: string
