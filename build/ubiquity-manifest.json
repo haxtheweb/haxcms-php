@@ -1,11 +1,11 @@
 {
   "files": {
-    "THIRD_PARTY_LICENSES.md": ["7d58a9f8416944ddba46b6e53804a23e"],
+    "THIRD_PARTY_LICENSES.md": ["d76aaa6857eee54ea979fc1097254930"],
     "es6/build.js": ["819c73299fea5f6de90213c930f383a3", "a63e0a219b2b41de070829a5f2f8a789"],
     "es6/dist/app.js": ["67bb10c81633c6b4143145bbea9eee2f", "baa22b4f634b4b8e29868da831f2cd6f"],
-    "es6/dist/build-cms.js": ["d76dd41e84859a3c19539fe49bde2e62", "e61cef575a875e890d8d533cfeef53c5"],
+    "es6/dist/build-cms.js": ["d76dd41e84859a3c19539fe49bde2e62", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-elmsln.js": ["81d35df5ed33ac472ecf55585ddc8bf6", "81d35df5ed33ac472ecf55585ddc8bf6"],
-    "es6/dist/build-full.js": ["fced5dcc542f5d15f901ed7a87f5b176", "f82db77cfc5bfc023ed676199cd87d74"],
+    "es6/dist/build-full.js": ["7e666603de5959c10732f1c48ea5c022", "da7c05c74a80061a16000e7b5931de49"],
     "es6/dist/build-haxcms.js": ["07632749a3c4deb01eb21baaf8ffd806", "e7628f69443ced0294d8681ab9b82773"],
     "es6/dist/build-home.js": ["839d411ebb003482aabc842d91d820f3", "d98fa138d35effb63e6d5f714ad2d633"],
     "es6/dist/build-install.js": ["1bb9681360e96916bdef03e1eabccc99", "d1042267e9c3b02d676370fea13ea191"],
@@ -1243,7 +1243,7 @@
     },
     "@haxtheweb/a11y-media-player": {
       "files": {
-        "a11y-media-player.js": ["df6d1db4ba54489c540133106ca01591", "c506f8933a7b11baa6f0889559509dc8"],
+        "a11y-media-player.js": ["f3ae749f0eec6cc80150675bcec723fa", "f621594388b8d18cf596ab0a40123038"],
         "lib/a11y-media-button.js": ["b65199725790aa023383b227f1322785", "3a8e088c130d0c9aec654fee0f67fcad"],
         "lib/a11y-media-fallback.js": ["520124865e947d4f17b37e3c33838932", "ae10b1bf084ea27b315aabc5dd129644"],
         "lib/a11y-media-play-button.js": ["9803e5f0887ca4a38ee8e9547722d115", "973d8fabecaf5586fd55fe6e645824c4"],
@@ -2261,8 +2261,8 @@
     },
     "@haxtheweb/app-hax": {
       "files": {
-        "app-hax.js": ["e72f3ec9dffbf7d5ada6eeca90874195", "2dd1a11bd68d5099263a64bab58ca758"],
-        "lib/app-hax-theme.js": ["b6928d0827b7053aa15da6a1acfa1d26", "8d4ef45e781444400ac662cb7c5d8dfb"],
+        "app-hax.js": ["b84c2996cd9b1385e56d7a7c8e151edf", "0a1bc54fbbc962ee837b7c47b0be5ca9"],
+        "lib/app-hax-theme.js": ["76a32280d04bcc71beabed2b808509a2", "8e89d86b306d6d1bf124504346c6f60e"],
         "lib/app-hax.create-site.motion.json": ["d83a10cd2657ad2b9cf7043bc2e8ae33", "d83a10cd2657ad2b9cf7043bc2e8ae33"],
         "lib/app-hax.docs.json": ["6ddc2f1a63dfbdcd38dae3cd8e2eed41", "6ddc2f1a63dfbdcd38dae3cd8e2eed41"],
         "lib/app-hax.motion.json": ["85bb63a805391bd097fd240ff4331f3d", "85bb63a805391bd097fd240ff4331f3d"],
@@ -2303,16 +2303,16 @@
         "lib/v2/app-hax-filter-tag.js": ["136234eb33a7c9b5965aba7392565992", "f0c74d58dbfd6265a3d6a6b8168c6259"],
         "lib/v2/app-hax-import-url-dialog.js": ["0d226dcb54e449b1299f87f8005879a3", "a8224d197ef176cfb0e4d8c0ba3f316e"],
         "lib/v2/app-hax-scroll-button.js": ["f96a814fa3e5b68b3821e71bf9974b3c", "a1cb901b089ccb6c525d6c11430a214f"],
-        "lib/v2/app-hax-search-results.js": ["8605f2544f7056fed9bf445a20f12df4", "4eee5249e2bfb864d1ad3991d8d99113"],
+        "lib/v2/app-hax-search-results.js": ["fa4c51d95aa7ce60da4438b453dc6d0e", "00f13995a8e315c2c976aa46d64cda5c"],
         "lib/v2/app-hax-simple-hat-progress.js": ["fb453710aa5c50cb82b5b3c911551b73", "48f935dd4026d353dee1691adc75d8bb"],
         "lib/v2/app-hax-site-bar.js": ["5377f17c9646ad798eecc29332829a9f", "7b1b3bc09062664d4813b2f48666bf22"],
-        "lib/v2/app-hax-site-creation-modal.js": ["2ce9f1eadeefeb6d715a558cdc186a19", "b640334e362c226da7d5a86bb73b552c"],
+        "lib/v2/app-hax-site-creation-modal.js": ["431fa18c085c1e2a1585932c42ca09f3", "29a26604e58153a6b65c9d9d92e3de86"],
         "lib/v2/app-hax-site-details.js": ["2f90048a3e6463c650428919fe9f0dcd", "878115b773470a10c26c56a10066b9c8"],
         "lib/v2/app-hax-site-login.js": ["e3ecc269281a658f00baa04fbcb99606", "e8f92240771cc74c5fe7bdd33168aeee"],
         "lib/v2/app-hax-system-api-registry.js": ["03fee1a2ad4009531bdbec8be9204771", "4141518c42a2b6e7f5feb3ad167f13a8"],
         "lib/v2/app-hax-toast.js": ["4b21ee3d6954ca8a8fb8812296092f32", "96c14f6447e4f7b549ab432a9456acad"],
-        "lib/v2/app-hax-use-case-filter.js": ["48cb2a787ed56f59975d5c361e1a3efd", "6b1097f5b7c219044801ba888134d81e"],
-        "lib/v2/app-hax-use-case.js": ["b41f7b57ea09f4b464d86abc8455605e", "e34304cd1b2e335f0c261c966fa9ace5"],
+        "lib/v2/app-hax-use-case-filter.js": ["49782be0b2635c7e18ec5252f5599af2", "91745d3bb99f91b82d0285da0b56b79f"],
+        "lib/v2/app-hax-use-case.js": ["5db845136671df302b9fedff7b9d09bf", "d3fd7e449a9d0db704ab29f24725962e"],
         "lib/v2/app-hax-user-access-modal.js": ["74dd7bb2784063dd278ec85e16da4dc3", "5ce430164bba41deae6984973819a2b8"],
         "locales/app-hax-confirmation-modal.af.json": ["84ae3463bb668c2ee3a6e1a3ecc18dcb", "84ae3463bb668c2ee3a6e1a3ecc18dcb"],
         "locales/app-hax-confirmation-modal.am.json": ["9f935faba5dc832f09aa51ef472bccd2", "9f935faba5dc832f09aa51ef472bccd2"],
@@ -4528,14 +4528,6 @@
       "source": "elements/b-r",
       "version": "26.11.0"
     },
-    "@haxtheweb/baseline-build-hax": {
-      "files": {
-        "baseline-build-hax.js": ["322bc97633c5697c979f873467401200", "ada8f4e7f809e4caa6c6ee468fbbebc0"],
-        "lib/baseline-build-hax.docs.json": ["dcf73bacf88b875e1ce7f9ca36685fdd", "dcf73bacf88b875e1ce7f9ca36685fdd"]
-      },
-      "source": "elements/baseline-build-hax",
-      "version": "26.11.0"
-    },
     "@haxtheweb/beaker-broker": {
       "files": {
         "beaker-broker.js": ["624a5d81c6a4e351e1ca7576334dcd15", "5f06f71effc82b9f665d03a7c56ee120"],
@@ -4550,7 +4542,7 @@
         "lib/bibliography-builder.docs.json": ["c07598b0586431bbcf1dd665cc4b1c48", "c07598b0586431bbcf1dd665cc4b1c48"],
         "lib/bibliography-builder.haxProperties.json": ["766653fc1968323d82df395673428eb9", "766653fc1968323d82df395673428eb9"],
         "lib/bibliography-builder.motion.json": ["212f1b6d53fbc85303b7acdac44c8b91", "212f1b6d53fbc85303b7acdac44c8b91"],
-        "lib/bibliography-item.js": ["a5e96f6dc0345b4e8f9068572fc2d071", "f797c06e1ab9c0cce942e09b592b74ef"],
+        "lib/bibliography-item.js": ["1528f7fc9446c8a520ebf6e7702b89e2", "a02a177ca03998ced90e2bea66bd9ba3"],
         "locales/bibliography-builder.af.json": ["0cfab2222f9ea7db8a80c68d4dab62fd", "0cfab2222f9ea7db8a80c68d4dab62fd"],
         "locales/bibliography-builder.am.json": ["799d7f64398031974497b17d804a9c73", "799d7f64398031974497b17d804a9c73"],
         "locales/bibliography-builder.ar.json": ["8b8f40af0885f0f2ba7e9d8fc7f21d42", "8b8f40af0885f0f2ba7e9d8fc7f21d42"],
@@ -5083,7 +5075,7 @@
     },
     "@haxtheweb/bootstrap-theme": {
       "files": {
-        "bootstrap-theme.js": ["3f006dbb18bbbb56e7a5689c10238b5c", "7c6bab62e7736f5db0f99239bd21ac4f"],
+        "bootstrap-theme.js": ["0cb0b355cdfe44f35248b0539d73a8a3", "16a56013b682c3a2e9256a3cf36f7390"],
         "icons/archive.svg": ["6d487e2c88276f6c88de13e3b725a1c5", "6d487e2c88276f6c88de13e3b725a1c5"],
         "icons/arrow-clockwise.svg": ["63a5cf9bd5c8e6b73ce6030a1c812a09", "63a5cf9bd5c8e6b73ce6030a1c812a09"],
         "icons/arrow-counterclockwise.svg": ["632527a2ee2386b829fc7227937de40a", "632527a2ee2386b829fc7227937de40a"],
@@ -5217,15 +5209,15 @@
         "icons/x-lg.svg": ["5ac6965c9989afaad195dc0fe739bd74", "5ac6965c9989afaad195dc0fe739bd74"],
         "icons/zoom-in.svg": ["08bc5e3a9b3e03f6a2885a5e371f3c91", "08bc5e3a9b3e03f6a2885a5e371f3c91"],
         "icons/zoom-out.svg": ["bfeacc48b97f7c5dd4ed284d3d9b07c1", "bfeacc48b97f7c5dd4ed284d3d9b07c1"],
-        "lib/BootstrapBreadcrumb.js": ["e15c79ae8b5eb355e6d26880b12e5871", "2f26e35f160298871849157b5e00fac7"],
+        "lib/BootstrapBreadcrumb.js": ["ff9c01b424a2ed9acf97e5fe1e13bc25", "2980ec2d37b6884855212a5b095947ed"],
         "lib/BootstrapDDDMap.js": ["944bb61ccfd1d76a161ce801bfd19fe2", "6328bca894ae2193b54c735a9433d169"],
         "lib/BootstrapDesignSystem.js": ["bd3d9af24a9fa02c72ee1a6f0bd259e9", "654135a57d30d3e69b232ffa5ef7a400"],
         "lib/BootstrapDesignSystemStyles.js": ["c4b07e022f3afbe667e5d0fc8b2d9c72", "c8eb4271495668488c9b55eb7e3ec997"],
-        "lib/BootstrapFooter.js": ["c7905bb0a8e4974be00b9c97ce9402a6", "dc2d072ac91a422a7231250839eeccd7"],
+        "lib/BootstrapFooter.js": ["d65390d0a26256a509743ec1236736d9", "fb0fef63ff7142f7c35fcdab5c5ed778"],
         "lib/BootstrapIcons.js": ["5dfdc1e8c66bf2c147b5ed7944e5e8b4", "d16dcbb3bf9b1c48f1d277b75b4cb879"],
-        "lib/BootstrapSearch.js": ["3585872f4d7d3b0d2a0a36046a0ba49c", "f5f220aaf02fae806ebb7408d81ef519"],
+        "lib/BootstrapSearch.js": ["281253e0e420a5d2492e7987872c529a", "d6726cfe71929d84df2fd4bb1e825bf1"],
         "lib/BootstrapStyleGuideAuthoring.js": ["9636ba21b2112d086865c92da2a4cf4b", "67ffcbdf66c13d959943c196a83acb26"],
-        "lib/BootstrapStylesheetManager.js": ["c61805bffa9e398d73cc594b8a1e68a1", "5951960493159b069c3888d74c6613a9"],
+        "lib/BootstrapStylesheetManager.js": ["aefaaacd55f0c8cb41870077d967de5c", "5ee76b093a3d429807e40aeae7c0f1f9"],
         "lib/BootstrapTokens.js": ["b3635da66fbe9f58dfd80f1d5994f6bc", "42ae1a46081bf823b85c479c2ccbea64"],
         "lib/BootstrapUserStylesMenuMixin.js": ["e396ef260f4d26b4988308cac5c6b715", "f4deb1aa88ba5ff6e8bf8d0e5c5b83b6"],
         "lib/bootstrap-theme.docs.json": ["424eda3ad67e6864be54e2526849bb29", "424eda3ad67e6864be54e2526849bb29"],
@@ -6181,7 +6173,7 @@
     },
     "@haxtheweb/carbon-theme": {
       "files": {
-        "carbon-theme.js": ["5e9d509744f4b64228db890aba8deeae", "49215c80d105822e3947577b8724015f"],
+        "carbon-theme.js": ["b6d572412915a505151293f87be97404", "d813dbf966388d4d3c72da57b4ceef04"],
         "icons/add--alt.svg": ["27b2d2ae4d923117694ce0d029f051f9", "27b2d2ae4d923117694ce0d029f051f9"],
         "icons/add.svg": ["a01e6d04990c6c1c0b6f3a53e6ca0775", "a01e6d04990c6c1c0b6f3a53e6ca0775"],
         "icons/archive.svg": ["b430413c023c72899a2a7fd44d44a0bc", "b430413c023c72899a2a7fd44d44a0bc"],
@@ -6421,7 +6413,7 @@
       "files": {
         "career-timeline.js": ["d7152bdae37a73aaeee32cf0dfd0ce75", "774039372f45c511c90dd9a6190e77d0"],
         "lib/career-org-item.haxProperties.json": ["808e5eb468deaa63f1cf6fc623221b56", "808e5eb468deaa63f1cf6fc623221b56"],
-        "lib/career-org-item.js": ["3c833fda336c70a6a212319ed6b571b1", "083f47b4ee1005ec9a7f49d89b4141c7"],
+        "lib/career-org-item.js": ["03312e20601de9366e8388710f7cde93", "0881da9bfbef519c18a4a9a9f0beedf3"],
         "lib/career-role-item.haxProperties.json": ["7b6640bfbf0b89b6ef68ed10cabe4968", "7b6640bfbf0b89b6ef68ed10cabe4968"],
         "lib/career-role-item.js": ["a102468d252d808db8d68fa8cc9efd28", "efe0451fa4ea592cfc7c01ef11ac3e59"],
         "lib/career-timeline.docs.json": ["0bc5fc710aaae6690145b6a5eedfc111", "0bc5fc710aaae6690145b6a5eedfc111"],
@@ -7402,7 +7394,7 @@
     },
     "@haxtheweb/clean-one": {
       "files": {
-        "clean-one.js": ["57b06dd7c18774ce108573329d5151bf", "8a9ace490e637e702ee3c339950b56aa"],
+        "clean-one.js": ["9667bbd4ee89006cb2ab2df020d7bbda", "c95d9245da1970ea886652a4d036e0d3"],
         "lib/clean-one-search-box.js": ["aed89aa175fb0a53b1774d2a48b607e7", "60a45b2e10bcf969ba686ee75957ce93"],
         "lib/clean-one.docs.json": ["100ab7f65597c6a515ed0decf2369814", "100ab7f65597c6a515ed0decf2369814"],
         "locales/clean-one.af.json": ["f1dc63df1c5dea22159179151071e523", "f1dc63df1c5dea22159179151071e523"],
@@ -7626,7 +7618,7 @@
     },
     "@haxtheweb/clean-two": {
       "files": {
-        "clean-two.js": ["868fec70ed6cccdb70577014283b51b1", "ea412ef1f6b50385ebebcf3a93d43a06"],
+        "clean-two.js": ["7e75fc4127b95db2faff642e99c29169", "e574a9b79eaef53f5e9141fa8ca4628d"],
         "lib/clean-two.docs.json": ["8aeae15ea7d54028e799884d5ec956cd", "8aeae15ea7d54028e799884d5ec956cd"]
       },
       "source": "elements/clean-two",
@@ -8193,7 +8185,7 @@
         "lib/collection-row.haxProperties.json": ["9ccb234abcee67b9ebce4cc0bb80af6b", "9ccb234abcee67b9ebce4cc0bb80af6b"],
         "lib/collection-row.js": ["1a70bd580deff4261a9bf5eeae914805", "c60b742de9c5537788cd7bc3688c02d0"],
         "lib/collections-theme-banner.js": ["705c22352dc97b72e64864613f2854dd", "574b9be2b76624a8e02c2ccea9ee1bd1"],
-        "lib/collections-theme.js": ["d215b18b81e5b99c1ee9f6137848e9c8", "ccae4e1fc526137917824b6e81036088"],
+        "lib/collections-theme.js": ["1b42baef492074fb8d820296495c72c2", "48fc40331f0a3bf0e287d1ab70735c6e"],
         "locales/collection-item.haxProperties.af.json": ["1b6473f18c7995d033e2de3b57dab2d4", "1b6473f18c7995d033e2de3b57dab2d4"],
         "locales/collection-item.haxProperties.am.json": ["43751fba4885cfda051903d55218ce91", "43751fba4885cfda051903d55218ce91"],
         "locales/collection-item.haxProperties.ar.json": ["f4eba0db200d73541e398fb8ce8de0c8", "f4eba0db200d73541e398fb8ce8de0c8"],
@@ -9875,7 +9867,7 @@
     },
     "@haxtheweb/course-model": {
       "files": {
-        "course-model.js": ["17f2f79371755463595a084bc7c83b2a", "7b33ad5e71a34c0079dc6dbbaf2fb497"],
+        "course-model.js": ["ee8a30d70335f9983b2804af6395cc13", "ef14e3b29e9a8b7c25ab2c81b1a08b64"],
         "lib/course-model.docs.json": ["2285dc4c7db2f1b099b29fae7092f8f8", "2285dc4c7db2f1b099b29fae7092f8f8"],
         "lib/course-model.haxProperties.json": ["b1c4fd4ae0a4c67bddf426fa24ef14bf", "b1c4fd4ae0a4c67bddf426fa24ef14bf"],
         "lib/course-model.motion.json": ["f1bc338e1a75e1a3b35e49bd3cdd5390", "f1bc338e1a75e1a3b35e49bd3cdd5390"],
@@ -9896,7 +9888,7 @@
         "locales/course-model.da.json": ["7a33c9cd71cc899dc8006a5b09ecdb22", "7a33c9cd71cc899dc8006a5b09ecdb22"],
         "locales/course-model.de.json": ["ba5fa3aeb97718a6ddc9c4f528982642", "ba5fa3aeb97718a6ddc9c4f528982642"],
         "locales/course-model.el.json": ["4d12919dbeab7dd32fcbb248532dbfe0", "4d12919dbeab7dd32fcbb248532dbfe0"],
-        "locales/course-model.en.json": ["405cfeb361aa5d18e8c62186fd288a21", "405cfeb361aa5d18e8c62186fd288a21"],
+        "locales/course-model.en.json": ["3a029288951c55b0e23e4dde57c8d49d", "3a029288951c55b0e23e4dde57c8d49d"],
         "locales/course-model.eo.json": ["d8aa1d76f0f177375d3f1c872dc40c9b", "d8aa1d76f0f177375d3f1c872dc40c9b"],
         "locales/course-model.es.json": ["423c63aa4d777413a1ca096084c4b15c", "423c63aa4d777413a1ca096084c4b15c"],
         "locales/course-model.et.json": ["c3d19426fb0ec5bc33ee5deb372b4bef", "c3d19426fb0ec5bc33ee5deb372b4bef"],
@@ -10445,7 +10437,7 @@
         "lib/DDDUtilityClasses.js": ["622b6c339c59ac96ebb627a5bd957ad6", "a0d4b8f11856b79db79ffd4c28e0e43e"],
         "lib/DDDViewport.js": ["b8b7dc287b80565ca6e7024913fe4e9b", "ff66d76a90e148e87ce0770b5a1336ba"],
         "lib/DDDVocabulary.js": ["988ee73552ab3e5e1a4be5516d13fcae", "ee1406a8b544d25917f02ed4f80348ae"],
-        "lib/DesignSystemManager.js": ["a63adc292ad2b6b7f9234fbce3d4dc62", "0ddb0253906ab9413c78c6e6b44f4988"],
+        "lib/DesignSystemManager.js": ["9d4afd6d7f7af3062507de138b31e1d5", "8ab950961b037ebbd88fb3441fb48213"],
         "lib/HaxUiAdminControls.js": ["ff664833e68147d389065d0616836617", "38e929c263be5283d08a2474e9bb9e84"],
         "lib/HaxUiAdminIcons.js": ["58aa63dafe6eaf6f51b541177cc9cf8a", "64a98288cc48c2066e37edc5d18e7057"],
         "lib/HaxUiAdminShell.js": ["6a057fe4c9f7d69be7565e24079deb2a", "d8618b05eca51d379a1c23925329b7b7"],
@@ -10465,7 +10457,7 @@
         "lib/ddd-steps-list-item.js": ["05bb13c7ca1dee69c45ef0bd896a7174", "f72c5bb83f6eb3d3eba8f951b4ba8918"],
         "lib/ddd-steps-list.haxProperties.json": ["8b5d6adedef93337d35a457ab5c24de0", "8b5d6adedef93337d35a457ab5c24de0"],
         "lib/ddd-steps-list.js": ["c095235ebb03cee5a0fb5fdb69d3ba3d", "b709466b738905c3abc5f6352003a237"],
-        "lib/fonts.js": ["af4c9aefb7f70ba9d5a6a868b5022ec0", "4da099ff3676a3bb22dded94a3275ef8"],
+        "lib/fonts.js": ["9a6b7a472360733c753c23dcb014a0b2", "0ebccf818555df79e3354095303d7844"],
         "lib/fonts/README.md": ["d319c552316f2eb950bd18478e8ffc02", "d319c552316f2eb950bd18478e8ffc02"],
         "lib/fonts/abril-fatface/LICENSE": ["4e65e75d5b12be85144934d41e8a1895", "4e65e75d5b12be85144934d41e8a1895"],
         "lib/fonts/abril-fatface/abril-fatface-latin-400-normal.woff2": ["edf7a1f3bc22e815ea426b102fa0493d", "edf7a1f3bc22e815ea426b102fa0493d"],
@@ -11820,7 +11812,7 @@
     },
     "@haxtheweb/d-d-docs": {
       "files": {
-        "d-d-docs.js": ["bb5fdb84470912b05e7404070a91b814", "9ec12c7c5a5490c1f439b4ef4df50d07"],
+        "d-d-docs.js": ["3cfb7349938cadb99b1a5cddfdd175a9", "677e799f2ed5088343ed0bde7fc9492c"],
         "lib/d-d-docs.docs.json": ["d36df0770e4bd84f4026dffc62de2651", "d36df0770e4bd84f4026dffc62de2651"],
         "locales/d-d-docs.af.json": ["41d720200da770863af0f6cbf3cec133", "41d720200da770863af0f6cbf3cec133"],
         "locales/d-d-docs.am.json": ["908981884bdbcda62da8ae2ba5ae8f9f", "908981884bdbcda62da8ae2ba5ae8f9f"],
@@ -13360,11 +13352,11 @@
     },
     "@haxtheweb/ecosystem-web": {
       "files": {
-        "ecosystem-web.js": ["c17712d4fc135914d71fec8e48c71ee9", "6f9be968f3e1a655a1600fd06744a2f9"],
+        "ecosystem-web.js": ["0501bcfc190f7e634d0c1c2becb9c463", "4738c120d9801b9742a0ce1affe9eee0"],
         "lib/ecosystem-model.js": ["86c83dd5ab3cdf55852065c585263511", "f77b76292d9bef91f9cfac22c4415636"],
-        "lib/ecosystem-web.docs.json": ["645337285a1c7f796a2412711cccaecf", "645337285a1c7f796a2412711cccaecf"],
+        "lib/ecosystem-web.docs.json": ["f089a6cae3c36857fa82c909925924e2", "f089a6cae3c36857fa82c909925924e2"],
         "lib/ecosystem-web.haxProperties.json": ["063948409789e1fb473fd53934c695db", "063948409789e1fb473fd53934c695db"],
-        "locales/ecosystem-web.en.json": ["8fd51ad1893dec1e2d9ebc34329702cc", "8fd51ad1893dec1e2d9ebc34329702cc"],
+        "locales/ecosystem-web.en.json": ["01004cee21807f4322e133e27a61e67e", "01004cee21807f4322e133e27a61e67e"],
         "locales/ecosystem-web.haxProperties.af.json": ["92dce9379a1102b91eb6132693d96cc5", "92dce9379a1102b91eb6132693d96cc5"],
         "locales/ecosystem-web.haxProperties.am.json": ["12c2ecbf375b9693598654789068921c", "12c2ecbf375b9693598654789068921c"],
         "locales/ecosystem-web.haxProperties.ar.json": ["48117e219d04c255a08e44244ee87427", "48117e219d04c255a08e44244ee87427"],
@@ -13476,7 +13468,7 @@
         "editable-table.js": ["023832cb82aa854d105b2f31b580dfd5", "71bca88f4816d44588531739b2d402a4"],
         "lib/editable-table-behaviors.js": ["7f2da23d08eee29e7a2933bd18afe2c4", "8beeaef9299b3e0be0c9e53074627d5b"],
         "lib/editable-table-display.js": ["67a76d3a3efb24898cb97ffa38614da7", "28692698da951fb7292d39ca9808283a"],
-        "lib/editable-table-edit.js": ["d95e38d0401390bde43324d998a5bc35", "b6f608b3ee170a45d1c313ab3c90eae6"],
+        "lib/editable-table-edit.js": ["dbf0a7deb9353b8e7e684e20c401db1e", "a2493b1cf8eecddb00450fe6b20ec616"],
         "lib/editable-table-editor-rowcol.js": ["4512e6e1947107ca0d9199e39d894d6f", "844f1ce83e4739966d3d7afff398758e"],
         "lib/editable-table-filter.js": ["06eff27cc328fe4428277cafe39b36a9", "b2c0137b4d8c49844cad717e9b46cf77"],
         "lib/editable-table-sort.js": ["a37ff0a7530b1585e05ec34157077515", "65d7449be8ecf9c363691d1f7e560934"],
@@ -15242,7 +15234,7 @@
     },
     "@haxtheweb/fluent-theme": {
       "files": {
-        "fluent-theme.js": ["fe96054aa85c98a5db2d9977716b2c82", "5996bd226c0d678781ac70fef742d89c"],
+        "fluent-theme.js": ["65290023d2d70bc8db73e7d6eaab9c5e", "ea4e252721c2240eab997bb3069528c1"],
         "icons/add.svg": ["e5a1042750088527992b3396337a1962", "e5a1042750088527992b3396337a1962"],
         "icons/add_circle.svg": ["644e1e1fe91d9923921a8ad3a217d586", "644e1e1fe91d9923921a8ad3a217d586"],
         "icons/archive.svg": ["9ff53ff5b658312674d176c15e82d380", "9ff53ff5b658312674d176c15e82d380"],
@@ -22555,7 +22547,6 @@
       "files": {
         "hax-iconset.js": ["6c9db19426c4708d7c0716bd97475d7e", "20d08af5de4c5e2f5c40b4c8ec8a49f2"],
         "lib/build.sh": ["f2778ffb9cd4a293f8541c5c2da3fec2", "f2778ffb9cd4a293f8541c5c2da3fec2"],
-        "lib/elmsln-custom-iconset.js": ["1126634bc43f92587ff611f0c1372ebf", "82b423009b84b6ad428a9c102121d791"],
         "lib/hax-iconset-manifest.js": ["42679d11ea262e874a7496f085456eb5", "e28e016256e524168b3fe7fcedc07513"],
         "lib/hax-iconset.docs.json": ["c8cd647ce89455692f05910e15fe731e", "c8cd647ce89455692f05910e15fe731e"],
         "lib/simple-hax-iconset.js": ["006b2a0abeb89c976d91117519e1ffd1", "695c4a870a6bfdedb07a0ce502c65b43"],
@@ -25454,7 +25445,7 @@
         "lib/assets/images/ButtonBGDM.svg": ["09a29e6b588a109e9a9332952bb7b639", "09a29e6b588a109e9a9332952bb7b639"],
         "lib/assets/images/ButtonBGLM.svg": ["6b4c37c1bd5aaa3adf09e27af0989a55", "6b4c37c1bd5aaa3adf09e27af0989a55"],
         "lib/base.css": ["0007e14897ce31d4949fe8361ed81f07", "0007e14897ce31d4949fe8361ed81f07"],
-        "lib/core/HAXCMSLitElementTheme.js": ["ef0d5be0a928c7d2e59746cbeee5ce28", "6fe887c7fa2d4c35bc29037161e49bc5"],
+        "lib/core/HAXCMSLitElementTheme.js": ["6c9d0b9e6cdb0c6354537db99f024ee7", "72d37ab4be5969113b636467d247daed"],
         "lib/core/HAXCMSThemeWiring.js": ["d3c11147a31bd04262e7d9f8e8f274d6", "acb2773f1f925fb7e48949b6576deaeb"],
         "lib/core/admin/HaxcmsAdminPanelStyles.js": ["a579da1be229fdb39dbaed7953ea42b0", "fa7832b8b9f504ae3b15f33610c62a6d"],
         "lib/core/admin/HaxcmsAdminSectionMixin.js": ["6ebcbe41a742a0a4d68c9715d80d8286", "1a67cdf3f4019d9242c2aaa0beb0813b"],
@@ -25470,12 +25461,12 @@
         "lib/core/backends/haxcms-backend-php.js": ["f87a1788166ac8a826c22a1e4d3d2509", "5fa790ac6e28062a7a9bc0125292edba"],
         "lib/core/backends/haxcms-backend-userfs.js": ["b264417d47f70d0cf6d24525c67adbf2", "bf8e2e1bbd9438ba121726a80df50955"],
         "lib/core/hax-router.js": ["1a19f2fa264962015aa8210fe32f21f6", "477bfa5577713a275d97e72fa9f25cea"],
-        "lib/core/haxcms-appearance-admin-dialog.js": ["3f26b121e97e247f661c265af8d8a6ce", "9c3bfdf5a6b0cc4453716960bdf28e21"],
+        "lib/core/haxcms-appearance-admin-dialog.js": ["3abc2f1f95b7cf0e7b0f58aba8e304c5", "14b93aa7140d4e8c2c9d02ae4dffefb5"],
         "lib/core/haxcms-cheat-codes.js": ["5595ac093a634822b30ec1ccb060bc1a", "8b0ff5ce504d5311efa9142f1556f71b"],
         "lib/core/haxcms-content-admin-dialog.js": ["eb822ed3eaab503c1113505e34729558", "4ac44d46b1e4d02981aa60a898c33482"],
         "lib/core/haxcms-darkmode-toggle.js": ["2ae2fa7fcb9470fb6841f3890f94b8a6", "e0d992b1e47a8e4693d443cecfbc84fd"],
         "lib/core/haxcms-editor-builder.js": ["008e390752216ded5fcd37217deb70e1", "dbe4134f85d020fb5d9c7c64bc2062ec"],
-        "lib/core/haxcms-files-admin-dialog.js": ["bf75beb7ae101b06f94a020893fb8fa3", "09c1563e542c29b53bf26f031277fde8"],
+        "lib/core/haxcms-files-admin-dialog.js": ["43212b2c052820e79e1e4570bdc3e06b", "3d5dd4864a92c63610a0922b7f7a87bd"],
         "lib/core/haxcms-language-picker.js": ["58daf4e2392c0c7bd79d463d36d7ff49", "1ccbfdeb79a4d501ed54ce1e8817d4d0"],
         "lib/core/haxcms-learner-progress.js": ["961a33ca052e94d1f6a1ea1db445fca8", "4600a18725e0623f9c2df51f73d901e5"],
         "lib/core/haxcms-outline-editor-dialog.js": ["7d2e6c08d2b3a8f94baffbc9f0b9bd91", "3f055224f2475649a5402e661686f68b"],
@@ -25483,7 +25474,7 @@
         "lib/core/haxcms-page-revisions-dialog.js": ["95dd5ba50896be6a5981d3aa7b63c56c", "aacc83f3cd75b58c002c42922f4f5d24"],
         "lib/core/haxcms-reading-progress.js": ["de130eb95e1f1030e87c18b16dd7d08c", "1f4bcf8dea5524ba5e46c66abd3259a9"],
         "lib/core/haxcms-seo-admin-dialog.js": ["2daaebd77aec60b775863ff6f787ee09", "67285064aa39950603fb7e4de1f06d14"],
-        "lib/core/haxcms-site-builder.js": ["77d89986327c55973bd065ab876106e8", "212667bd3cde3ed97b8f892e7e00387b"],
+        "lib/core/haxcms-site-builder.js": ["0e426d57d734b253ce0153cb531d34ed", "858d6274a7e189431025efc7260e570e"],
         "lib/core/haxcms-site-dashboard.js": ["05d496d911a57e54e087a9e41fbc9baa", "e8ab35a7c2e2bc9c455a62629fe63e2c"],
         "lib/core/haxcms-site-details-dialog.js": ["1fdb1ed9602460f907b400a2c25fe062", "4a0719a6c9a4bacb5cc715af76d2de8e"],
         "lib/core/haxcms-site-editor-ui.js": ["d66a47faefbaa5adcc59d0380b625769", "c64bd6647bc5c0377adbdd26df90baa9"],
@@ -25491,10 +25482,10 @@
         "lib/core/haxcms-site-import-export-dashboard.js": ["65407d2cf647f193b45a09c955611f8b", "b92e0c8eaf275bbe4e1f177f652726c7"],
         "lib/core/haxcms-site-router.js": ["ef48f8333f63656246f1a45b5ad0481c", "b81e3d53bff45aebc4ab21a142c2bbc6"],
         "lib/core/haxcms-site-settings-dashboard.js": ["a2354c56c9b97aa865ee89d61f0a21db", "9dfde35a19a08979f29ee28d66f7d89e"],
-        "lib/core/haxcms-site-store.js": ["c487deff66c83a81a9fad05b6349c5cd", "7c39a863fdf1927cb56f1da54f293cde"],
+        "lib/core/haxcms-site-store.js": ["12d489a5bf4cbb9847f245a03d99edf8", "4a33e91db01d42f1acb3c6a7d129c079"],
         "lib/core/haxcms-theme-picker.js": ["94d10d2e5d5d6ed2e335002c2cee6c25", "86c8d5b02e99f031e957f2f6372507bd"],
         "lib/core/haxcms-toast.js": ["a00497d0a751770837ff3d82825599e3", "72d6fb86218c0254060ad095b89130fd"],
-        "lib/core/haxcms-views-admin-dialog.js": ["81ee67895710a69e68d7e9976648cbce", "a4b21af9c2bc6e2dc75616c2916491d9"],
+        "lib/core/haxcms-views-admin-dialog.js": ["863724b8a31308230126080636feafa8", "ef320d662f2b4c25184c6439f0a07a19"],
         "lib/core/insights/haxcms-site-reports.js": ["fad19d61f0687328d8212691b373af75", "ad986d7b7891e037fc8abdd640f80b33"],
         "lib/core/insights/insights-analyzer.js": ["16fd7b6ddbea1cb84e6747c9cc8e1036", "3907d980a9693509f67c3a14881a3550"],
         "lib/core/insights/insights-block-editor.js": ["dddeb72828f130fb9733e4f144a9e4a5", "96fd068169b587125787cd2119c2825c"],
@@ -25548,15 +25539,15 @@
         "lib/core/ui/haxcms-editor-settings-dialog-ui.js": ["02b81adec5ec9700f81e056e78dea036", "ba69cf52701941eeb6f4f924036f7d3a"],
         "lib/core/ui/haxcms-goggles-credits.json": ["a599ce97e450b0d432eb52ee9b69cde3", "a599ce97e450b0d432eb52ee9b69cde3"],
         "lib/core/ui/haxcms-goggles-demo.js": ["86d4a7ed9db207050e242f356aef4ea6", "a95249d117e16d75ceeaa021f4ba059a"],
-        "lib/core/ui/haxcms-goggles-makers.json": ["a581692c5beca9e0b50477566e3b470a", "a581692c5beca9e0b50477566e3b470a"],
+        "lib/core/ui/haxcms-goggles-makers.json": ["14f43ed601b62e16eb0a0615c896446a", "14f43ed601b62e16eb0a0615c896446a"],
         "lib/core/ui/haxcms-goggles-panel.js": ["a204574dc467f2da7c8dc104e764ac04", "053c24dbfc482b1a9e938b435b7379e6"],
         "lib/core/ui/haxcms-goggles-report.js": ["fd0a69a475b952c087a784ece7070672", "8a7a76172124346a734112079da734f6"],
         "lib/core/ui/haxcms-goggles-screenshot.js": ["65caa43b8ab68eec27ae041813e90166", "68e9673142843f55481bec1bb496e1b2"],
         "lib/core/ui/haxcms-goggles-site.js": ["5954a136698a470aa5c016e5cb84d7eb", "2a8aed7151998710eb5d22fa517a3ce0"],
         "lib/core/ui/haxcms-goggles-translate.js": ["76e6d9080851b9d92fb45f25e6e52a68", "83a8768112d10a8440754097d094edd5"],
         "lib/core/ui/haxcms-goggles.js": ["23a7cca2ce88079ad17222f552d567dd", "a93d849e4235b8af90cc1157a9939192"],
-        "lib/core/ui/haxcms-site-platform-ui.js": ["77172fc744b5c71673bfaf6c246f97be", "1059cc74936a18491ef2a9a7c5002297"],
-        "lib/core/ui/haxcms-theme-preview-panel.js": ["29bef6e4c07ffd9c88983ba7255b6eef", "e159a389308d52e44cb53b53e03cb9ae"],
+        "lib/core/ui/haxcms-site-platform-ui.js": ["1b5842290623fb208d3d92af3cb8a9ec", "580d27175289ded43dbd4b86a594885c"],
+        "lib/core/ui/haxcms-theme-preview-panel.js": ["c4433900ac87addf22cb4d4ef294f2e7", "aeb5cd26f9657dfe5f8c9eb2be6ec3c4"],
         "lib/core/ui/rpg-character-toast/images/SpeechBubbleL.svg": ["91291da26e0e27a3524133adc8861803", "91291da26e0e27a3524133adc8861803"],
         "lib/core/ui/rpg-character-toast/images/SpeechBubbleMiddle.svg": ["669944e3851e705a773b738a0e4f4820", "669944e3851e705a773b738a0e4f4820"],
         "lib/core/ui/rpg-character-toast/images/SpeechBubbleR.svg": ["0b22f75e4fd5f591a9dc63aec5ff10ed", "0b22f75e4fd5f591a9dc63aec5ff10ed"],
@@ -25599,7 +25590,7 @@
         "lib/core/utils/haxcms-admin-helpers.js": ["fc7f679dae73fec6b6b7f8d0ed96d549", "3e57dc09a14b79b8b2dabbd198be0b1a"],
         "lib/core/utils/haxcms-demo-site-api-registry.js": ["9816c0ff493f90e54c6ae6c532116cfd", "96649cb917bb5d39f8abffee5fc3acb3"],
         "lib/core/utils/haxcms-site-api-registry.js": ["ac6cd893b9bc594db5a996394e321242", "52c2116f475edeadfd07fdbc1d050007"],
-        "lib/core/utils/haxcms-views-render-utility.js": ["2914a545d6d06e8a6f63173f93a1621e", "c46429ed74485ceda8f8e30ac4598cd2"],
+        "lib/core/utils/haxcms-views-render-utility.js": ["262f05103ce222797465075810b4107d", "b6f72c66e15939292f32ff91f634015a"],
         "lib/core/utils/haxcms-views-spec-utility.js": ["de395a2226100a5538bfd29484b40585", "bad22bf1d223b0982bc43f7cb8263367"],
         "lib/core/utils/import-export-options.js": ["95dcf3580a14fa0ce7d975f71fbf99d1", "e173fc84b08559e952b6b88880a0b35a"],
         "lib/core/utils/page-content-html.js": ["fe20e84277d801e8747d8441fc11cc81", "8845009a1aa08cb8cc332476c0ed4311"],
@@ -25780,16 +25771,16 @@
         "lib/ui-components/magic/active-when-visible.js": ["8a55e406f557ded1a1067ab258dfb315", "23ee107f07a4acf62272c6ff2bf2f47f"],
         "lib/ui-components/magic/site-collection-list.haxProperties.json": ["1eea5a074d196af63a81451a89f1b248", "1eea5a074d196af63a81451a89f1b248"],
         "lib/ui-components/magic/site-collection-list.js": ["e4bd1d73b6b0de357251d18b74cd668a", "d438526607a6fa528852c7bb71ca7a29"],
-        "lib/ui-components/magic/site-view.js": ["0ac5162d6587d1317500bd13f99679e8", "05894ed24616f9e0e76a3fd68d4c4070"],
-        "lib/ui-components/navigation/site-breadcrumb.js": ["959896e9cf5a6542240f7fc87f2505f5", "06f6904f905e9dcebc9291af1ffa4be0"],
+        "lib/ui-components/magic/site-view.js": ["79bc667f1c21cb70728aa4960b9f8aae", "dca6ce59a68e3f75d69d5ec6b3272902"],
+        "lib/ui-components/navigation/site-breadcrumb.js": ["e16f43764753662e1ff145a81238fff2", "160453052146f0fcf4afbe5d1486b5b7"],
         "lib/ui-components/navigation/site-dot-indicator.js": ["f2b9d0c03409cbd633ba88787e2cf10d", "362b46c73af955d21b1a1fbba54bb309"],
         "lib/ui-components/navigation/site-menu-button.js": ["d5ae32f97d023215bcf3af4298e89819", "2564617b9ee05bbbe351f7a8a2f77100"],
         "lib/ui-components/navigation/site-menu-content.js": ["efeeb1cf8be179d0a544618e6e2008a2", "8cc50be7220954e25033c8136c8b4a9c"],
         "lib/ui-components/navigation/site-menu.js": ["22c33eacfb408d8bfa8351d05c66782b", "fd9b6e44cc6489caf44a047d01cf0859"],
-        "lib/ui-components/navigation/site-top-menu.js": ["f27fe6b40d689c2bc54053097ca38e49", "2dad37e82e118f2a4751d77ef6d1a4fd"],
+        "lib/ui-components/navigation/site-top-menu.js": ["86d5d9e3597b424197863045251d2e3d", "48338e531e96ed2cf5755791e3d4ead2"],
         "lib/ui-components/progress/haxcms-tracking-lens.js": ["ef1b7842a01c13548496f2a3bc1cf2da", "d01e57ddc01e4658a4de464fef6b3283"],
         "lib/ui-components/progress/learner-outline-progress.js": ["4ca4a82ebcb57a6b44a5571028f5c97a", "cec82092c80606ed3c73cacf899d07d9"],
-        "lib/ui-components/progress/learner-progress-mark.js": ["e8ff694fa07a7efcf0dcde225f06f962", "4d09ea31535c8ebac8e68c100a8cf1af"],
+        "lib/ui-components/progress/learner-progress-mark.js": ["b0f05414295ec79c04cad3904d6f3a7f", "161db941fe683e00317db2634a220d97"],
         "lib/ui-components/progress/my-learning-button.js": ["7dbfb9bb0645cd1affd03ae2cc1a5e12", "bb1a8d03916ac28ff1bd619484ce01fc"],
         "lib/ui-components/progress/my-learning-panel.js": ["82adfdecedb936221d90b6feda947804", "b77929712d0672fd222c41c652477950"],
         "lib/ui-components/progress/my-learning.haxProperties.json": ["5e0d8b9864caba8f082a77be8f10b11d", "5e0d8b9864caba8f082a77be8f10b11d"],
@@ -28306,7 +28297,7 @@
         "locales/haxcms-site-platform-ui.da.json": ["f5f3f669333e8f8d5ab55219cd2ec2ce", "f5f3f669333e8f8d5ab55219cd2ec2ce"],
         "locales/haxcms-site-platform-ui.de.json": ["59ecd5894d97a975f36f81f00925faf7", "59ecd5894d97a975f36f81f00925faf7"],
         "locales/haxcms-site-platform-ui.el.json": ["aca2c41709659d3b53ddeaf24883fbc3", "aca2c41709659d3b53ddeaf24883fbc3"],
-        "locales/haxcms-site-platform-ui.en.json": ["bde90ebd4896f25a95463770f5448a7b", "bde90ebd4896f25a95463770f5448a7b"],
+        "locales/haxcms-site-platform-ui.en.json": ["ccc6080eab5a3b19ee282f9094b5134e", "ccc6080eab5a3b19ee282f9094b5134e"],
         "locales/haxcms-site-platform-ui.eo.json": ["19daec4792d401deb24b5e23c17ac926", "19daec4792d401deb24b5e23c17ac926"],
         "locales/haxcms-site-platform-ui.es.json": ["0d92ee3a92ca78c04e48eee8dbf56252", "0d92ee3a92ca78c04e48eee8dbf56252"],
         "locales/haxcms-site-platform-ui.et.json": ["d41f6fc3249a7617c491e8b12414880f", "d41f6fc3249a7617c491e8b12414880f"],
@@ -31488,7 +31479,7 @@
     },
     "@haxtheweb/haxma-theme": {
       "files": {
-        "haxma-theme.js": ["3b5fabde881506fefeb5e1bb6109787b", "bd4b32b93c02765997fb6abcb66c8c66"],
+        "haxma-theme.js": ["29b7e97c68cb9d7dfa37ba1a8a70d16d", "aed14c3f62a61c86d13d3b51eb06a5a5"],
         "lib/haxma-theme.docs.json": ["9e56f47dcc914b7da5f817d19ec2c9ce", "9e56f47dcc914b7da5f817d19ec2c9ce"],
         "locales/haxma-theme.af.json": ["1e887cd512df26a1ef159272418c1ca3", "1e887cd512df26a1ef159272418c1ca3"],
         "locales/haxma-theme.am.json": ["73fd83250872159073db1c9811478aad", "73fd83250872159073db1c9811478aad"],
@@ -31950,7 +31941,7 @@
         "lib/LanguageRegistry.js": ["006e1442b4cc51740a212d7a526ff160", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["853e620e6dd4e14507f83fc4406ade62", "853e620e6dd4e14507f83fc4406ade62"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["009f2c727c114f9244e97a985fbed36d", "b424ab8465823de342cab67502ab41e7"]
+        "lib/translation-manifest.json": ["009f2c727c114f9244e97a985fbed36d", "696bbff6be935956a16f495dc21526f7"]
       },
       "source": "elements/i18n-manager",
       "version": "26.11.0"
@@ -33617,7 +33608,7 @@
     },
     "@haxtheweb/journey-theme": {
       "files": {
-        "journey-theme.js": ["be11b4cb0c614d708303710353434e8d", "9490d9479ff321323ee822476f4d4feb"],
+        "journey-theme.js": ["12bda0c220e3b7df68abff9b56f8fb1c", "8eebe6f44cc3aed77ea071bd5a408571"],
         "lib/journey-menu.js": ["146a9cb11dbc83e2c2a16318adbde64a", "1200e8d5e99ab9604a463c32c31e33d7"],
         "lib/journey-sidebar-theme-styles.js": ["6e3ef359648f39f0a1244cc0e59a7631", "3ec20efeb2affd792cc44c8727a29424"],
         "lib/journey-sidebar-theme.js": ["c036a7016f41665c7d8079d87b9e299b", "d61d7058212be9c7d5f626139d7c4f72"],
@@ -34281,14 +34272,6 @@
         "lib/lazy-image.docs.json": ["486ffa09d496469fced03ab7cee8d880", "486ffa09d496469fced03ab7cee8d880"]
       },
       "source": "elements/lazy-image-helpers",
-      "version": "26.11.0"
-    },
-    "@haxtheweb/lazy-import-discover": {
-      "files": {
-        "lazy-import-discover.js": ["58cc7f13958f5a729f002954715f4815", "fb237e524415c267a199e9dd3511d7c7"],
-        "lib/lazy-import-discover.docs.json": ["b5941c900533ece6efbeaa05828a5164", "b5941c900533ece6efbeaa05828a5164"]
-      },
-      "source": "elements/lazy-import-discover",
       "version": "26.11.0"
     },
     "@haxtheweb/learn-two-theme": {
@@ -35596,7 +35579,7 @@
         "locales/lrn-vocab.yo.json": ["699bfabd03793a98bca4b5fca6d1657b", "699bfabd03793a98bca4b5fca6d1657b"],
         "locales/lrn-vocab.zh.json": ["82ea49eeff8836070f75c58ac505c135", "82ea49eeff8836070f75c58ac505c135"],
         "locales/lrn-vocab.zu.json": ["04a5c4ba48ae177cff994e09c8071e6e", "04a5c4ba48ae177cff994e09c8071e6e"],
-        "lrn-vocab.js": ["b60337ef612639f95d440b9f6c745398", "9941c6f2b206ed7373c11d12f8aafe12"]
+        "lrn-vocab.js": ["91622b94bfc4fe9f9020816ee6bab341", "a2a9a61517a8d03c2b5b0fef39a8ef53"]
       },
       "source": "elements/lrn-vocab",
       "version": "26.11.0"
@@ -36603,7 +36586,7 @@
         "lib/map-menu-builder.js": ["a07254e23091eaa7adefd15b31f8a483", "026ab2471855856ee45eacaa7c4a436c"],
         "lib/map-menu-container.js": ["32aacbfc0a8f85afef6efba464ecdbd5", "f018f46e39ea4bea42605d8d5e981bb0"],
         "lib/map-menu-header.js": ["81940f38ce92cb71c306360e2d18467d", "e79e954f337134a15eece4563b2ececd"],
-        "lib/map-menu-item.js": ["c1f4036d61854e47d20fbf9249a396d3", "0eca083c1531e3799541ff42c2f6ae01"],
+        "lib/map-menu-item.js": ["e0d2f5ccca5e085f50139a3ec22e1d84", "1edf08c46990dbc521458f78d8fc2359"],
         "lib/map-menu-submenu.js": ["3a3bc6381fedc7a1925951faaa1608df", "daa8e63d7dd9c35e60e36faa48b0926d"],
         "lib/map-menu-tree.js": ["b60cb4901e7bb156b3dd7ae0af08238b", "495dd3f145ce2d609fe83d5397efcb43"],
         "lib/map-menu.docs.json": ["9de11ede5b7dbc8b3c6409745fd74aec", "9de11ede5b7dbc8b3c6409745fd74aec"],
@@ -37577,7 +37560,7 @@
         "locales/material-theme.yo.json": ["c51511fb8612c1b49b86fe6f76bee1ee", "c51511fb8612c1b49b86fe6f76bee1ee"],
         "locales/material-theme.zh.json": ["afa956f44fde3ae77dd2c87b749f22c8", "afa956f44fde3ae77dd2c87b749f22c8"],
         "locales/material-theme.zu.json": ["c6b93dc25583a777322b9e376d9fe971", "c6b93dc25583a777322b9e376d9fe971"],
-        "material-theme.js": ["c23f8330dfd2a8391c6f884228511b32", "8b8514346293e6b62f64b8db0cc30892"]
+        "material-theme.js": ["de53b6a94da78294120aa52341caf4b9", "6ccd343bb7c71ccda1a2c88a40262a55"]
       },
       "source": "elements/material-theme",
       "version": "26.11.0"
@@ -39848,7 +39831,7 @@
         "locales/concept-runner-game.yo.json": ["a5fc8148267c680ebf9db0eb42eccf59", "a5fc8148267c680ebf9db0eb42eccf59"],
         "locales/concept-runner-game.zh.json": ["f65087f7da040f73e3324d506c9e5d08", "f65087f7da040f73e3324d506c9e5d08"],
         "locales/concept-runner-game.zu.json": ["e073184c753c3ec6ae11136bb9082258", "e073184c753c3ec6ae11136bb9082258"],
-        "micro-game-base.js": ["bc6b940777387924a4392724f7f850b9", "1b869018e6d9dec4e58dc942dc587dba"]
+        "micro-game-base.js": ["0d8aba176e640dd0ea99e0eac23b549c", "fb6f0def38c678f16a391836ff757271"]
       },
       "source": "elements/micro-game-base",
       "version": "26.11.0"
@@ -42811,7 +42794,7 @@
     "@haxtheweb/page-break": {
       "files": {
         "lib/page-anchor.haxProperties.json": ["dbb5fc0409b9a8db0f3097a118b93f9b", "dbb5fc0409b9a8db0f3097a118b93f9b"],
-        "lib/page-anchor.js": ["5276382f6809a8d8226b5fc0e4e34e45", "e5b9257f56b5f3cd152b44434c2366f0"],
+        "lib/page-anchor.js": ["5e297d5fc402643f49499d5206bf54cf", "021899a19cee0f7c4a44e3a349fd76c7"],
         "lib/page-break-band.js": ["cfcbc96617f76ecd4d66874a0aa2ee39", "04789f9138047469c5719c1d2f37c092"],
         "lib/page-break-manager.js": ["f88bbc269a78b1d3cc9c77df488675ae", "e75abe111c95afebf6048f254759227d"],
         "lib/page-break-outline.js": ["32a70cff776352d70f5508ac9d98c468", "ed1d2a9b09f59fc0f16879515491101d"],
@@ -43244,7 +43227,7 @@
     },
     "@haxtheweb/page-flag": {
       "files": {
-        "lib/page-flag-comment.js": ["3ae686cb54c705c1f787f561b02a66c0", "8e027a29717d04d85915703537680359"],
+        "lib/page-flag-comment.js": ["0c3df8de3d4f44ccc2691bc9489ad705", "aab7d1acf0882b91b4362cabbb623ca0"],
         "lib/page-flag.docs.json": ["cf0bb6194388336e0072a4565de83359", "cf0bb6194388336e0072a4565de83359"],
         "lib/page-flag.haxProperties.json": ["09ced74faa370905ba24f6746278902d", "09ced74faa370905ba24f6746278902d"],
         "lib/page-flag.motion.json": ["9bb41974644faf292a00c87402b73a3d", "9bb41974644faf292a00c87402b73a3d"],
@@ -43688,7 +43671,7 @@
       "files": {
         "lib/HomageColumnTheme.js": ["5f62a8cfea333622ed214e2238554b2b", "9e9f3da5c6467a6cc3b78f0c102c1089"],
         "lib/HomageSidebarTheme.js": ["32d5232b640b90ff6f639858a19122f5", "db97853fc159ea351c5e0ab87ef3f838"],
-        "lib/HomageThemeBase.js": ["47f0ed67381a1dda85c2bc895adb3a2e", "0f884c83a619f92bffa4db90ddbabdc8"],
+        "lib/HomageThemeBase.js": ["0183a5bf236a882ba9a9f70b14ba6550", "3f19e790310cfaa47450ea8572414061"],
         "lib/al-folio-theme.js": ["25e4735eeec7ead3a63ef7e55e4351cc", "de06f2c56ccb0787aff75a20c17f69bc"],
         "lib/astro-cactus-theme.js": ["8432bf2e9d16e713434d78fd83f2828a", "48302c85c55391fda55aa3e070107efb"],
         "lib/astrofy-theme.js": ["debf11f11ab71a39193369d17c2929ca", "352ce7aa0582e4d4f465677db60e72e8"],
@@ -44032,7 +44015,7 @@
         "locales/patternfly-theme.yo.json": ["86232fd123835c2eaf5388525e410d16", "86232fd123835c2eaf5388525e410d16"],
         "locales/patternfly-theme.zh.json": ["19e01ea71362110a0e34f6a3ad3b0f1e", "19e01ea71362110a0e34f6a3ad3b0f1e"],
         "locales/patternfly-theme.zu.json": ["dc8319c1fb1534124861b783c6a58dcd", "dc8319c1fb1534124861b783c6a58dcd"],
-        "patternfly-theme.js": ["6bf6d1dd8dc8d95dc2c973b8c4f2f6a4", "927e39bdbf615640c279d306dd4762ba"]
+        "patternfly-theme.js": ["d6320bc85ac5d09ce318e73c94298c96", "fc2221367d838d7703dee82d27b2b412"]
       },
       "source": "elements/patternfly-theme",
       "version": "26.11.0"
@@ -44790,7 +44773,7 @@
         "locales/play-list.yo.json": ["632dbc8089bd0d16a24f9db7153057fc", "632dbc8089bd0d16a24f9db7153057fc"],
         "locales/play-list.zh.json": ["ac401a46bd64591a65632cf8532c6778", "ac401a46bd64591a65632cf8532c6778"],
         "locales/play-list.zu.json": ["cd16c9722f9dc6e7336d69a4b01f2a87", "cd16c9722f9dc6e7336d69a4b01f2a87"],
-        "play-list.js": ["c882a4e3b9ec16eacf87535df02591ce", "8990a37dacf9474985e2d485c4290a09"]
+        "play-list.js": ["7780ab47144f6a0213595d2b845c7dea", "f22ce22aca5405f022da345418d56a50"]
       },
       "source": "elements/play-list",
       "version": "26.11.0"
@@ -44800,8 +44783,8 @@
         "lib/polaris-cta.haxProperties.json": ["feae7685c50f03e1b50a9845afaee1e0", "feae7685c50f03e1b50a9845afaee1e0"],
         "lib/polaris-cta.js": ["9c80602c6d837a3bd54ac1c2d92661e8", "8fe2548cf16c6952696e66e6b7377f17"],
         "lib/polaris-flex-sidebar.js": ["fc32ea8aa290bc25ef112f74c9d1450b", "79b5be806440e61f6c284058bfbbd969"],
-        "lib/polaris-flex-theme.js": ["879f737e9d47a10122f3edc5866ed018", "89d4fdae20a2c82aa2f1ff0bdc3922f8"],
-        "lib/polaris-invent-theme.js": ["32d342f15888718649e5dc8c20f1f981", "2ddf9d1ba4c88e4ac4ff4aa22b405db1"],
+        "lib/polaris-flex-theme.js": ["a948af5a570a6bb1a7b22ccfc413bb14", "56596aba5883d040780134c94e38402a"],
+        "lib/polaris-invent-theme.js": ["963c60d2f12fcd0136f826e49821b311", "0a291d2e6cdb2688784f31e4765c6c05"],
         "lib/polaris-mark.haxProperties.json": ["9383087ee9952e034ab393d0784e520c", "9383087ee9952e034ab393d0784e520c"],
         "lib/polaris-mark.js": ["7d990f00c645fbbc828e7e4c21840c17", "b6be1045ce5d409f15b7a351fde63910"],
         "lib/polaris-story-card.haxProperties.json": ["5c198d1f32572a05385ff941b3c80e47", "5c198d1f32572a05385ff941b3c80e47"],
@@ -45526,7 +45509,7 @@
         "locales/polaris-tile.yo.json": ["ea81467ffcb833c3019097d46f438f8b", "ea81467ffcb833c3019097d46f438f8b"],
         "locales/polaris-tile.zh.json": ["9b9fb81849b0835dbfe5c9d9dc7a3af5", "9b9fb81849b0835dbfe5c9d9dc7a3af5"],
         "locales/polaris-tile.zu.json": ["9004a74b93712f166bfee2eef95c64c8", "9004a74b93712f166bfee2eef95c64c8"],
-        "polaris-theme.js": ["4ad06240a393c17c291860e38aebd261", "924e9938ab25912ad1f6d412c2dc226f"]
+        "polaris-theme.js": ["1171d62521478ce359bc452718e2816c", "749e45d57f2949afbc20d2a256ed7f38"]
       },
       "source": "elements/polaris-theme",
       "version": "26.11.0"
@@ -45768,15 +45751,6 @@
       "source": "elements/post-card",
       "version": "26.11.0"
     },
-    "@haxtheweb/pouch-db": {
-      "files": {
-        "lib/pouch-db.docs.json": ["8cb546e7a2d2b939328bbcf0fa9d83be", "8cb546e7a2d2b939328bbcf0fa9d83be"],
-        "lib/pouchdb.min.js": ["d4f5729680e33e0b2d5255d4bd0fa059", "1ccb0f4de0403370d845aadbaa07878e"],
-        "pouch-db.js": ["dd22878f00d566bef0128233818cf47a", "57a6d0c26fb989ce1ce579a835b10087"]
-      },
-      "source": "elements/pouch-db",
-      "version": "26.11.0"
-    },
     "@haxtheweb/primer-theme": {
       "files": {
         "icons/alert.svg": ["4c15971e759fb426accf77279cd4fffd", "4c15971e759fb426accf77279cd4fffd"],
@@ -45981,7 +45955,7 @@
         "locales/primer-theme.yo.json": ["86232fd123835c2eaf5388525e410d16", "86232fd123835c2eaf5388525e410d16"],
         "locales/primer-theme.zh.json": ["19e01ea71362110a0e34f6a3ad3b0f1e", "19e01ea71362110a0e34f6a3ad3b0f1e"],
         "locales/primer-theme.zu.json": ["dc8319c1fb1534124861b783c6a58dcd", "dc8319c1fb1534124861b783c6a58dcd"],
-        "primer-theme.js": ["e4fc6a2a7af743dec856621a0d94db80", "d7ef7ff9d31f12c57f5a62f4c35e89bd"]
+        "primer-theme.js": ["c13b94d68e43d7ba9a52a58b7c748217", "94621621cf34ffff2aecac74d2f1f1fc"]
       },
       "source": "elements/primer-theme",
       "version": "26.11.0"
@@ -47220,10 +47194,8 @@
       "files": {
         "lib/LoadingHelper.js": ["eef9362529a756fcb477b331d02c33f8", "02cbda197ad27045d09986df8a79ac2a"],
         "lib/PerformanceDetect.js": ["29c61da896c5b70905cbc0a91cfad34c", "6432b46961438335d95dcbaaa494424f"],
-        "lib/loading-styles.css": ["5d4b35ccacf83021550d1dd898d12b73", "5d4b35ccacf83021550d1dd898d12b73"],
-        "lib/loading-styles.js": ["6e02562ade741cd6d4827ed82421452b", "3a3a7717d3c742dcec5127dd7081ca68"],
         "lib/replace-tag.docs.json": ["3a8677e36a22f38dbc3bb23e845bc5d3", "3a8677e36a22f38dbc3bb23e845bc5d3"],
-        "replace-tag.js": ["6379ba5967cd6af20c73065f70ada2c4", "19ad9df04d5b3dd68d7702bc21b584ed"]
+        "replace-tag.js": ["5c370e10e3be0dd0228ecc95abb6fbd2", "367fa28165afe3ac33a0c3aec73619ab"]
       },
       "source": "elements/replace-tag",
       "version": "26.11.0"
@@ -47624,7 +47596,7 @@
         "lib/rich-text-editor.motion.json": ["be62496626d54602b16b534b7977fc1f", "be62496626d54602b16b534b7977fc1f"],
         "lib/singletons/rich-text-editor-clipboard.js": ["4a84bb487eda2cb18dd2fe625ace5bdf", "37ff47b866ee08a7a5fe43324b55b829"],
         "lib/singletons/rich-text-editor-highlight.js": ["773688efa10cdcfc84b035793cb5d88a", "e10f593b580f5f2a09ec274918f1d599"],
-        "lib/singletons/rich-text-editor-prompt.js": ["7a82fd768cd87c2647ac0320200ced88", "0fc9148caeec3366289792f83fd1592e"],
+        "lib/singletons/rich-text-editor-prompt.js": ["3e7fcd202de9354b1ce5e6edde8e4a5b", "eed16f89a9e8bed5caaba20664c2d99a"],
         "lib/singletons/rich-text-editor-range-behaviors.js": ["0bda446db9c619592bfb8a540b961de0", "1e312a7d7e9c6ecd9dcb809b59de751c"],
         "lib/singletons/rich-text-editor-source.js": ["ca1c2610ce9b898d5df6cdb59be9d7d1", "5e0d13eba1bbca785373ee30fae45185"],
         "lib/stripHtmlComments.js": ["7f69f9c1163c7d3d85ca5464f03d2ebe", "e3a18452bb606e454d18c0ddfe4f506c"],
@@ -48368,7 +48340,7 @@
         "locales/rpg-character.haxProperties.yo.json": ["f92018a6537df2ae4fce994a12f61c5f", "f92018a6537df2ae4fce994a12f61c5f"],
         "locales/rpg-character.haxProperties.zh.json": ["8b0d1e8239192007e92a15d51035b5fa", "8b0d1e8239192007e92a15d51035b5fa"],
         "locales/rpg-character.haxProperties.zu.json": ["cfb53fa786f96fcc10d7ea4a63eb8f62", "cfb53fa786f96fcc10d7ea4a63eb8f62"],
-        "rpg-character.js": ["f680576ae4ec53c5a6c4741cdfb59ab5", "d119d25d7d383f5e698130f26ce8c999"]
+        "rpg-character.js": ["6fb3389e9c6ec6a9c0bdce6ec18fc597", "0224e9a744c174f1c87646a8d4393a7c"]
       },
       "source": "elements/rpg-character",
       "version": "26.11.0"
@@ -49268,17 +49240,9 @@
         "locales/shadcn-theme.yo.json": ["7da1f4d2d72723e221ac1a7f842753f1", "7da1f4d2d72723e221ac1a7f842753f1"],
         "locales/shadcn-theme.zh.json": ["644f2d0b1086c6c113b050bf9eaf8b7c", "644f2d0b1086c6c113b050bf9eaf8b7c"],
         "locales/shadcn-theme.zu.json": ["cb733c4971f6069305a76a73cfc8581b", "cb733c4971f6069305a76a73cfc8581b"],
-        "shadcn-theme.js": ["72d06634e74eeb01931a7e6c11559cb8", "0edae88bf8be3aa394a4cc114acdf7a3"]
+        "shadcn-theme.js": ["e305787b884e2b3aa413e7f69b3cdb55", "84e9e01cc631a02df6513e630643d5c7"]
       },
       "source": "elements/shadcn-theme",
-      "version": "26.11.0"
-    },
-    "@haxtheweb/shadow-style": {
-      "files": {
-        "lib/shadow-style.docs.json": ["6f730a77d31bc7673b6c68db686954dd", "6f730a77d31bc7673b6c68db686954dd"],
-        "shadow-style.js": ["9681e055c376e5b9958a4f8b800aa807", "79585c44eb2bd5c846f8cd7d76fbb76f"]
-      },
-      "source": "elements/shadow-style",
       "version": "26.11.0"
     },
     "@haxtheweb/sheet-music": {
@@ -49862,7 +49826,6 @@
     },
     "@haxtheweb/simple-cta": {
       "files": {
-        "lib/lrnsys-button.js": ["1ba075f214ec63a43e7495c37b2ea958", "db3342475c03c7fad4d16697aa4317db"],
         "lib/simple-cta.docs.json": ["6b72bed0a71d72c0b47bfc04a10b2978", "6b72bed0a71d72c0b47bfc04a10b2978"],
         "lib/simple-cta.haxProperties.json": ["bdcf11639e96f34750f3f79eef348644", "bdcf11639e96f34750f3f79eef348644"],
         "lib/simple-cta.motion.json": ["8439a64f41d42fe026eddad432a52590", "8439a64f41d42fe026eddad432a52590"],
@@ -49979,7 +49942,7 @@
         "lib/date.format.js": ["cd96604b01ba6e5544339996c29a1070", "c9f687108412caa23cb0a10a0c686dc9"],
         "lib/simple-datetime.docs.json": ["65350775d05e3e3825b0ff381fa6db18", "65350775d05e3e3825b0ff381fa6db18"],
         "lib/simple-datetime.motion.json": ["d52aa8338bd2d2cea3fc795180ec432c", "d52aa8338bd2d2cea3fc795180ec432c"],
-        "simple-datetime.js": ["0b06f5f9aa2c4c21abbb82a6d65364cb", "4d5bf6fc94f37ea4ce6c3eccf6788dc2"]
+        "simple-datetime.js": ["393a3582117e3131b4abaa86457183e4", "8a3262b2ba8d0eaeb88d70943635523a"]
       },
       "source": "elements/simple-datetime",
       "version": "26.11.0"
@@ -49997,7 +49960,7 @@
       "files": {
         "lib/simple-camera-snap.js": ["a3fe084542cdbab59b696f338b5ff8d9", "7377a56b90d30b6600f189df4209c738"],
         "lib/simple-context-menu.js": ["5842d6290227882195af9021fdee1996", "cb7ce0e2be6ed1e3c28733dc698a3bf6"],
-        "lib/simple-fields-array-item.js": ["2e6e67d33cd006a3ec13bb298fd665c9", "0a49fd6663f4090cd4a10b52c6f0ac17"],
+        "lib/simple-fields-array-item.js": ["310fb1b4045233ecd7669de2a7c574d9", "56b6ba5daeaf49084bf34d2127c9dbea"],
         "lib/simple-fields-array.js": ["0d629aa037ab94f3ce5e102d27593a15", "6bdeb44cb39bcbb82c97c43b6f5e7cd1"],
         "lib/simple-fields-code.js": ["bc0cc2590678e47cfe42416cac70acfe", "dcfb04f4f32d30f3925691110ca52ea2"],
         "lib/simple-fields-combo.js": ["a4bb96f69fdd0b29e8e065cf544f947b", "ee26c686ead45d8e48bc1934b268267c"],
@@ -51980,7 +51943,7 @@
         "locales/simple-modal.yo.json": ["3afad759e33a9ce2a9cadb83c6a04769", "3afad759e33a9ce2a9cadb83c6a04769"],
         "locales/simple-modal.zh.json": ["7ee74321b7c4862ad40779d02ca4cf2c", "7ee74321b7c4862ad40779d02ca4cf2c"],
         "locales/simple-modal.zu.json": ["872894d0baeea2e4e6b467467bec2061", "872894d0baeea2e4e6b467467bec2061"],
-        "simple-modal.js": ["b2baaedf7f56cde171f2b6578294b770", "9dcc4cd720783768ea02e32d38605e06"]
+        "simple-modal.js": ["7de6787255868ac0fe5c55c1086354fd", "13e52cd9029ead4596c5808dcd3f2eb0"]
       },
       "source": "elements/simple-modal",
       "version": "26.11.0"
@@ -52259,7 +52222,7 @@
         "lib/simple-toast-el.js": ["45ee2929e69280c85e7742fe082572db", "0bcd1b824bb1992141e754d60da418f7"],
         "lib/simple-toast.docs.json": ["7cd1c9e8ada99fdc9ae2299ecbb28c05", "7cd1c9e8ada99fdc9ae2299ecbb28c05"],
         "lib/simple-toast.motion.json": ["5923b4bc27f46548ae71b8b4b4ac0986", "5923b4bc27f46548ae71b8b4b4ac0986"],
-        "simple-toast.js": ["0d0f9a8977cc64257ada7f792be488ac", "7e00c87ad7ffa6fede131b09f475880b"]
+        "simple-toast.js": ["673e3f254dbab81f500453d8ea562487", "2557a1a313af0c05cac85c34eb75e6bc"]
       },
       "source": "elements/simple-toast",
       "version": "26.11.0"
@@ -52284,7 +52247,7 @@
       "files": {
         "lib/simple-tooltip.docs.json": ["abd2ada339ca464599f4bfb5eba471c1", "abd2ada339ca464599f4bfb5eba471c1"],
         "lib/simple-tooltip.motion.json": ["936e3786fb018e241150008f9a30d4bd", "936e3786fb018e241150008f9a30d4bd"],
-        "simple-tooltip.js": ["3be28befc8c9eb9a3f388d4f186206c6", "e4d46eb4c652c70a89f82c680e925f6e"]
+        "simple-tooltip.js": ["b7667270fb1a9cbabe81b59b524b92cc", "96ae32da4937759cb94a55827e10c387"]
       },
       "source": "elements/simple-tooltip",
       "version": "26.11.0"
@@ -52943,7 +52906,7 @@
         "locales/spacebook-theme.yo.json": ["30e08b0012c20c4e97d78d4d53fa81ef", "30e08b0012c20c4e97d78d4d53fa81ef"],
         "locales/spacebook-theme.zh.json": ["6f97aa7ad4ee839dd328c3bb333df805", "6f97aa7ad4ee839dd328c3bb333df805"],
         "locales/spacebook-theme.zu.json": ["c13218da301ba2790f50dd62527415ae", "c13218da301ba2790f50dd62527415ae"],
-        "spacebook-theme.js": ["d0a4aade18153bd4e200f4aac87fcbb6", "aa877083770259432d575c4507eda659"]
+        "spacebook-theme.js": ["610811ac4661dc8203078122d99d08d8", "9272672aad3ae60c8bb9bdff6e7fe0e2"]
       },
       "source": "elements/spacebook-theme",
       "unshipped": ["rollup.config.js"],
@@ -53167,7 +53130,7 @@
         "locales/spectrum-theme.yo.json": ["cf8cbe46af5bfd026cc17b13a85cf5b2", "cf8cbe46af5bfd026cc17b13a85cf5b2"],
         "locales/spectrum-theme.zh.json": ["9ce11563861a647731f7ed812d6282d8", "9ce11563861a647731f7ed812d6282d8"],
         "locales/spectrum-theme.zu.json": ["ad6119afd85252bef5945f959491c7ca", "ad6119afd85252bef5945f959491c7ca"],
-        "spectrum-theme.js": ["42dd12acfb1405f344cafcfe4343008f", "cd1794de0f4cd581767ac4ccfab95501"]
+        "spectrum-theme.js": ["39b7070a07151844ff841369ba0ff440", "9420895f20d5cd87f67fa1b96fbcea49"]
       },
       "source": "elements/spectrum-theme",
       "version": "26.11.0"
@@ -55007,7 +54970,7 @@
         "locales/tailwind-theme.yo.json": ["cf8cbe46af5bfd026cc17b13a85cf5b2", "cf8cbe46af5bfd026cc17b13a85cf5b2"],
         "locales/tailwind-theme.zh.json": ["9ce11563861a647731f7ed812d6282d8", "9ce11563861a647731f7ed812d6282d8"],
         "locales/tailwind-theme.zu.json": ["ad6119afd85252bef5945f959491c7ca", "ad6119afd85252bef5945f959491c7ca"],
-        "tailwind-theme.js": ["054f64444ffe7bc4ca85f5611b0c69c2", "5ee18ab781dfb48f700986871b5ed0f1"]
+        "tailwind-theme.js": ["3931eb533a0d92137a3b462220a3bd14", "3a67ad4a73b02c2dc8313ef861a618b6"]
       },
       "source": "elements/tailwind-theme",
       "version": "26.11.0"
@@ -55030,7 +54993,7 @@
         "lib/terrible-productionz-themes.js": ["41547974f47829e650ed99884a291c28", "15e6d5e55e138f55641a2cce1157cd1d"],
         "lib/terrible-resume-themes.js": ["f2aee745fc4e9c4fec8f8c968a841c5e", "0a5c99c5bd59be65e6a77df330d9069e"],
         "lib/terrible-themes.docs.json": ["2474b9006756c1d2c4a349658b1c455e", "2474b9006756c1d2c4a349658b1c455e"],
-        "terrible-themes.js": ["ee1916f5c6047a3c6321ea9455d6937e", "c8c7e4194db59c91117e1e30a0993fca"]
+        "terrible-themes.js": ["5c44c792f181d296ac7b7edf95a69df3", "a976517cc65f3ed873c12028f26006bf"]
       },
       "source": "elements/terrible-themes",
       "version": "26.11.0"
@@ -55039,7 +55002,7 @@
       "files": {
         "lib/training-button.js": ["c71642fd85006dae1dea2fe5aae56481", "a24d9a5f80121094cb131c4476fa6395"],
         "lib/training-theme.docs.json": ["96dba37e93365f90bc6816770a409897", "96dba37e93365f90bc6816770a409897"],
-        "training-theme.js": ["48ac7e57f38406588bede3731812916d", "b2a0456a8090ae38097dba1e5d706ac4"]
+        "training-theme.js": ["40e3911aaaa6f381ead1a0d46376fb16", "521f27a70afcf6bfeac8c13e93f3f901"]
       },
       "source": "elements/training-theme",
       "version": "26.11.0"
@@ -56073,7 +56036,7 @@
         "locales/uswds-theme.yo.json": ["f300ed98f60668affb4e335cab414ec0", "f300ed98f60668affb4e335cab414ec0"],
         "locales/uswds-theme.zh.json": ["969b8292caa0df946259902804dd9d7d", "969b8292caa0df946259902804dd9d7d"],
         "locales/uswds-theme.zu.json": ["fa17548bf36bdcc6a5fdcb64a6c88c53", "fa17548bf36bdcc6a5fdcb64a6c88c53"],
-        "uswds-theme.js": ["a4c742d9c0c8484bfa8b456764d6c543", "2ec1bb30bd9a09cfbb89288cbe92fad3"]
+        "uswds-theme.js": ["44bf95de3c2664a112502b4f65e3505f", "56d9892c31d4b66df9188cc7349e702c"]
       },
       "source": "elements/uswds-theme",
       "version": "26.11.0"
@@ -56864,7 +56827,7 @@
         "locales/video-player.yo.json": ["52d0e494b71198ae2abcc9333c7b1ff1", "52d0e494b71198ae2abcc9333c7b1ff1"],
         "locales/video-player.zh.json": ["d1df93844a8a517e5714e2242d801641", "d1df93844a8a517e5714e2242d801641"],
         "locales/video-player.zu.json": ["72fa6c9d25632f7cd54774c06b829b8d", "72fa6c9d25632f7cd54774c06b829b8d"],
-        "video-player.js": ["ffb7e06606da2fc7e655e4be008cebff", "88a61ef6e1685732af7bdf751181a719"]
+        "video-player.js": ["8b3fc81f7a4c77813bc29988ce8dd580", "8c13c1ad208b38de337a2fcc4968a057"]
       },
       "source": "elements/video-player",
       "version": "26.11.0"
@@ -57325,7 +57288,7 @@
         "locales/webawesome-theme.yo.json": ["bc32ab7baf8f9aca63c958a3a0ee2e5d", "bc32ab7baf8f9aca63c958a3a0ee2e5d"],
         "locales/webawesome-theme.zh.json": ["ce5bdda4c0d798a4d8abfad427e7a240", "ce5bdda4c0d798a4d8abfad427e7a240"],
         "locales/webawesome-theme.zu.json": ["bf3f8904b552e42dbeaf6268b084ce64", "bf3f8904b552e42dbeaf6268b084ce64"],
-        "webawesome-theme.js": ["f0117bfa3df841ef68c77a1168a6dcc5", "ef2635968c0d2e48b688c3a6dcf182e9"]
+        "webawesome-theme.js": ["1b0441713e2e5806dc82f6fa0615cb60", "75dacc2d93220c3798ba1af5866987d5"]
       },
       "source": "elements/webawesome-theme",
       "version": "26.11.0"
@@ -58490,14 +58453,14 @@
       "files": {
         "min/vs/abap-D-t0cyap.js": ["80e43a53268d6a4c632ff9985bee1e7d"],
         "min/vs/apex-CcIm7xu6.js": ["f65a5a9a27d2b6c2a2ec55a670486073"],
-        "min/vs/assets/css.worker-BpD9FCKP.js": ["78de0f5b6ebd814c8ac05532f0fea031"],
-        "min/vs/assets/editor.worker-_vAIFJDs.js": ["9605fb8c175da6d0491fed859f874f18"],
-        "min/vs/assets/editorWebWorkerMain-DEgFqX2K.js": ["31b6e17268b4180da62e5552c308be9d"],
-        "min/vs/assets/html.worker-CLuInTTy.js": ["27956151068821497528f1c137613e10"],
-        "min/vs/assets/json.worker-Csf_TLih.js": ["2e2ed7ddaefe5f834146328ab7ca0372"],
-        "min/vs/assets/ts.worker-g3pjEjl4.js": ["ba05427667c0681d7d63386e3629f050"],
+        "min/vs/assets/css.worker-lEaMCAnc.js": ["aee9160018534dc4d2f04ea81653b7d3"],
+        "min/vs/assets/editor.worker-Dpo8bqBT.js": ["b9b9b312faf356e4da70df94fa1a79c7"],
+        "min/vs/assets/editorWebWorkerMain-BzwloDwN.js": ["5a659f82ce49c9d0245137d0229ecb08"],
+        "min/vs/assets/html.worker-rsc3ukne.js": ["fcedea55647fb638b447a736a5b49e24"],
+        "min/vs/assets/json.worker-BJDtq78O.js": ["3a53ab152f11e9f879b43be7fc40bfc1"],
+        "min/vs/assets/ts.worker-UVPVlqGu.js": ["9a3cb00f264592a44c0e67c10198826f"],
         "min/vs/azcli-BA0tQDCg.js": ["b5f9c7d25c2cc748a1c965c9562de8b9"],
-        "min/vs/basic-languages/monaco.contribution.js": ["7bc75ce235e200370c3d07f13dd37fed"],
+        "min/vs/basic-languages/monaco.contribution.js": ["1887cbedf78e7d6749bc57f5e13e072c"],
         "min/vs/bat-C397hTD6.js": ["e5bbd4d0719d157cc7dfa6b07e07da41"],
         "min/vs/bicep-DF5aW17k.js": ["39928909c2b244bf13dd2aad877f5396"],
         "min/vs/cameligo-plsz8qhj.js": ["f8249bde4edaca22841907a087fb7c79"],
@@ -58507,91 +58470,82 @@
         "min/vs/csharp-CX28MZyh.js": ["747c32cc96a655fcf8399f8ff8d99c4a"],
         "min/vs/csp-D8uWnyxW.js": ["0b477c46df69193baafc9fcecc168582"],
         "min/vs/css-CaeNmE3S.js": ["7e23b396ebf63139c3e8a490d4d0cee7"],
-        "min/vs/css.worker-BInK4lsP.js": ["191cb1fbc889eebd6c627bc23f0dde13"],
-        "min/vs/cssMode-eIUIN_ru.js": ["98b4a07e2e15d1a145b4b46bbc2da82b"],
+        "min/vs/css.worker-C7XcYe5x.js": ["ae2aff9b758d4f3b3d1e98307d54379b"],
+        "min/vs/cssMode-DpEkhVlW.js": ["a6f0498fa9ab85b3e24fa15868c28d6a"],
         "min/vs/cypher-DVThT8BS.js": ["a55883356cc2c54a560383f9a2915922"],
         "min/vs/dart-CmGfCvrO.js": ["5a73a1c81d0c57774058fd43afd24917"],
         "min/vs/dockerfile-CZqqYdch.js": ["84d90d95ef722d2d63cd5e0a495ac484"],
         "min/vs/ecl-30fUercY.js": ["2a96dc1d1ae80dca79169ca133a1475b"],
-        "min/vs/editor-BdtEMBbM.js": ["e1e745003eb416b7ca6a1956a333e6f8"],
-        "min/vs/editor.js": ["4ecd30851243284ac13d70b429627bff"],
-        "min/vs/editor/editor.main.css": ["9115051f221e50d33b7ca5710d3c2e47"],
-        "min/vs/editor/editor.main.js": ["60b192eb811710dcc4090fddf63ac536"],
-        "min/vs/editor/editor.worker.js": ["da3e53e717bebda796d72b18d77c1c80"],
-        "min/vs/editorWorkerHost-B_VpI68A.js": ["317980d3f0a40f63d79288caebcb167a"],
-        "min/vs/elixir-xjPaIfzF.js": ["12d8860be37bc331789e3bedac65ac60"],
+        "min/vs/editor-CG9c2pE-.js": ["bc34aecdb29d5f51297784776a071dc9"],
+        "min/vs/editor.js": ["019232b4930e6434e03ca43dbc1f0d0f"],
+        "min/vs/editor/editor.main.css": ["16c2e264aab4c80edefa5cd7c51c9ef3"],
+        "min/vs/editor/editor.main.js": ["dce4d669eb092d8b251851b32e09537a"],
+        "min/vs/elixir-O3PRlgxO.js": ["b1944c134e95451f51d807f10a25d1d1"],
         "min/vs/flow9-DqtmStfK.js": ["2cc6c9f6cf019557bfeb6cb313e0d650"],
-        "min/vs/freemarker2-B-FhRNBn.js": ["a3b5a71fc45b1ff8027d7a376221bd3c"],
+        "min/vs/freemarker2-DTUDMAl2.js": ["da8d23f9efd261981b745e3dd555022c"],
         "min/vs/fsharp-BOMdg4U1.js": ["8bfbb5834411f0b16bd92c453385e33b"],
         "min/vs/go-D_hbi-Jt.js": ["af135fca33281be8c049b06271d38a78"],
         "min/vs/graphql-CKUU4kLG.js": ["c48dc8ce6771c8320c51800f398ed890"],
-        "min/vs/handlebars-BJBfNnbX.js": ["24b71087a831387cc45c85975bee7a74"],
+        "min/vs/handlebars-qLqoXa-4.js": ["65c6b9122c4037df6682e1a001307c8f"],
         "min/vs/hcl-DTaboeZW.js": ["a260db459911f838c6aa331b6efa841d"],
-        "min/vs/html-BTio3wpy.js": ["a6b0c724933c887d41f087759bc44a07"],
-        "min/vs/html.worker-C1TNvQ72.js": ["51c98d547b09765c742e3b3b05154c68"],
-        "min/vs/htmlMode-aw5QYZo7.js": ["eb099fd3d0a704c6cb587dc01f1316e2"],
-        "min/vs/index-049xrXrp.js": ["ddde937284533f03fd5c1bb4c55bd73f"],
-        "min/vs/index-DZH_zysX.js": ["099f64a4bb6004b1a04be039b1ab572e"],
-        "min/vs/index.js": ["700a605ea6cba8a0a3eb01a7ffc78a26"],
-        "min/vs/ini-CsNwO04R.js": ["b4fbfcd2b005881b0fcbdbfd6421acfd"],
-        "min/vs/initialize-CAIC7-3s.js": ["dd8212e5a00e71f9708bca4bf0f80bb2"],
+        "min/vs/html-DTxBj26n.js": ["3d44e7d207ed00d79ac8ffb0ee61be1c"],
+        "min/vs/html.worker-VIR_LTyv.js": ["61a0bf9dddd10789c93bf66eaa3d11b5"],
+        "min/vs/htmlMode-DFBg6CMj.js": ["c3570a39b664deea206f5e702cdef8e9"],
+        "min/vs/index-BVflv2uG.js": ["3197e7068d1a88630474643bd9b97531"],
+        "min/vs/index.js": ["9deadde409bb226bbd7a49cfa9f694b2"],
+        "min/vs/ini--YXggpAu.js": ["da9296c25a5d88b7d498873c01182e69"],
         "min/vs/java-CI4ZMsH9.js": ["a20ff4f207bca6f457f62f5d875da04e"],
-        "min/vs/javascript-B_IYblwB.js": ["736cb8db3d92da7450ffca375c8b5ce2"],
-        "min/vs/json.worker-Bp7U0-9w.js": ["f02c0b5ddb44a13332a93d75b7d786ce"],
-        "min/vs/jsonMode-w7Q_ZLTt.js": ["69afc5a89ab6e61eb3db1ba88d2dbe0f"],
+        "min/vs/javascript-BiL3JN6i.js": ["90c724aa3220bfebd4d89614ea1ea45d"],
+        "min/vs/json.worker-DzWXGkG8.js": ["d3259489bb1e9efe20d914f1190d3595"],
+        "min/vs/jsonMode-Dz4r0pwo.js": ["fdbe3d29034eb10d0fef1c5dc6666539"],
         "min/vs/julia-BwzEvaQw.js": ["291cf2327138ecf28f8d89045a7978ad"],
         "min/vs/kotlin-IUYPiTV8.js": ["e30cf3e62994e7c32847542a791504ea"],
-        "min/vs/language/css/css.worker.js": ["936d2680957b3e5941ba9eddbcc75cdb"],
-        "min/vs/language/css/monaco.contribution.js": ["f5acf527747a70b1a0cb9992726013ad"],
-        "min/vs/language/html/html.worker.js": ["6870acd23dbc4d59a59e98f599462da6"],
-        "min/vs/language/html/monaco.contribution.js": ["16282d80209158d86913edda43530f8c"],
-        "min/vs/language/json/json.worker.js": ["7e2c9f837c1eacd7448dd6d1be521578"],
-        "min/vs/language/json/monaco.contribution.js": ["98155502fce2d90ef8cf54723c274be2"],
+        "min/vs/language/css/monaco.contribution.js": ["d9fe2de1ce1cb1a9143be6d6738ae685"],
+        "min/vs/language/html/monaco.contribution.js": ["7f488ec7df78aaff2e31186501f0f4d7"],
+        "min/vs/language/json/monaco.contribution.js": ["0c437a328fdbcaaff77ba2f960a82fe1"],
         "min/vs/less-C0eDYdqa.js": ["e3c00c4fb4e99ea039ec49308d637ff3"],
         "min/vs/lexon-iON-Kj97.js": ["fbccd913c524e992cac0d3c3e5ddc31c"],
-        "min/vs/liquid-CXh4HpyA.js": ["2c04f10a7c78c0819eb861dade7681fc"],
+        "min/vs/liquid-lXEUQRVn.js": ["2312a6ff6fdb8163b8c196e398e18c59"],
         "min/vs/loader.js": ["35b59df80b41a8b73bf1ceb159b44f04"],
-        "min/vs/lspLanguageFeatures-Cog3rVVE.js": ["f88e6f9d574fdc28865e38c304613067"],
+        "min/vs/lspLanguageFeatures-IeRAvoKK.js": ["48077b107b82c75b18e6aea79480d059"],
         "min/vs/lua-DtygF91M.js": ["16e36e65f32eeb630be4622b6066d42e"],
         "min/vs/m3-CsR4AuFi.js": ["8cd14878f7f2bf8ca1293a47e368f6b3"],
-        "min/vs/main-BEx-Fmlo.js": ["393cc4473613f2314e73964e287ca239"],
-        "min/vs/main-DsK8pnKg.js": ["1e89389527e31139925d680012e813dc"],
         "min/vs/markdown-C_rD0bIw.js": ["daab8a5150c09dd393aca1ab782bd6a1"],
-        "min/vs/mdx-BcFcCtz9.js": ["f725fe7b70404237b79798549020ad72"],
+        "min/vs/mdx-Dtr248s4.js": ["0feb0112cf0f0b8202c0c68174a69ba9"],
         "min/vs/mips-CiYP61RB.js": ["6c936f788a9b27b8464a492c0a7e62b4"],
-        "min/vs/monaco.contribution-BuX2NvO2.js": ["37231202f5c185390d12986f09c977c1"],
-        "min/vs/monaco.contribution-C7tY_xnl.js": ["609d94f2c7a8b8324ba1c682c883abd2"],
-        "min/vs/monaco.contribution-CY2lwFI8.js": ["69b8d69962d8d823bbd4f8ace1ae1a02"],
-        "min/vs/monaco.contribution-D1-wBxcq.js": ["6f02286ab18f3cfa4def4a845aac6bba"],
+        "min/vs/monaco.contribution-BRs4bdz5.js": ["fdb165aa29267184dccfcf9df71e6cab"],
+        "min/vs/monaco.contribution-ChoOM5Gg.js": ["b9a254632fcb62e989df8e239f9a6705"],
+        "min/vs/monaco.contribution-DKFaWvum.js": ["76ba83cbaacb55ab67da7b36a6bf2f3e"],
+        "min/vs/monaco.contribution-DbKqsbmO.js": ["9875886067d66693d9ef5751ee45a237"],
         "min/vs/msdax-C38-sJlp.js": ["c32791ca0a361d805fa92d92f07d316b"],
         "min/vs/mysql-CdtbpvbG.js": ["d9a7c012fd5dd55810488d928eb0e4dc"],
         "min/vs/nls.messages-loader.js": ["c2ec390ded129b3ed8b7994c348246be"],
         "min/vs/nls/lang/cs.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/cs.js": ["25bcaed0e47f23c902ec0605dc2cc88a"],
+        "min/vs/nls/lang/cs.js": ["cc785ee7cb18f7ba97b3a61c1958003f"],
         "min/vs/nls/lang/de.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/de.js": ["d3f55854a357950f20ef22092ddce03d"],
+        "min/vs/nls/lang/de.js": ["07ec9ebbea3da38931c535bb5748d739"],
         "min/vs/nls/lang/es.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/es.js": ["1c7e3f818cff9f35b53cd5ac61951eea"],
+        "min/vs/nls/lang/es.js": ["b6e254c8bbf4971a031753090cebfa92"],
         "min/vs/nls/lang/fr.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/fr.js": ["8ccc9730bae1623973d15285f29d070b"],
+        "min/vs/nls/lang/fr.js": ["3d0873c38347fa3a4a45326e8a2ed0ba"],
         "min/vs/nls/lang/it.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/it.js": ["e74dee7107cd12c3f1d302b9bacc4a9e"],
+        "min/vs/nls/lang/it.js": ["1330d66e50872befbf0d6caa85a83e27"],
         "min/vs/nls/lang/ja.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/ja.js": ["c591e01bf394c358bd80de472f4af57f"],
+        "min/vs/nls/lang/ja.js": ["f7db562f4006e3adf2f049c4c34c83fe"],
         "min/vs/nls/lang/ko.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/ko.js": ["c9cc9cd5b55c91dc4dc66e244a733435"],
+        "min/vs/nls/lang/ko.js": ["5e12295f8a68221ca95568c71e3f2000"],
         "min/vs/nls/lang/pl.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/pl.js": ["d960c85ea222571ef5c9e723c5586c77"],
+        "min/vs/nls/lang/pl.js": ["3e9ac49260d20edb21cc2cfb4b46ebe7"],
         "min/vs/nls/lang/pt-br.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/pt-br.js": ["093dc589240eb575dab0857305f80a04"],
+        "min/vs/nls/lang/pt-br.js": ["cb8f6c6485c92a855a19b3ab30732509"],
         "min/vs/nls/lang/ru.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/ru.js": ["288f32302db4c5527b2b6fc256cc7864"],
+        "min/vs/nls/lang/ru.js": ["53547de80b8b81145b59e8b6c89e9926"],
         "min/vs/nls/lang/tr.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/tr.js": ["d6a04e1711f10e0501ae98d124890e2f"],
+        "min/vs/nls/lang/tr.js": ["9e4e04c1b47b061d1f01217a0e19d6b3"],
         "min/vs/nls/lang/zh-cn.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/zh-cn.js": ["ec4acc362e9b04e4c22a26d751a7ec3c"],
+        "min/vs/nls/lang/zh-cn.js": ["9b28a77db6ed05ba93d3460daceb6faa"],
         "min/vs/nls/lang/zh-tw.d.ts": ["2e29cd9a98755c46896f7a2d56524db2"],
-        "min/vs/nls/lang/zh-tw.js": ["d2f3815f277eedeeb40b6e6731f8262f"],
+        "min/vs/nls/lang/zh-tw.js": ["42aa186b8589d48bb63465deb65012f4"],
         "min/vs/objective-c-CntZFaHX.js": ["1cd6f9265e8ca66348cb976ffc510eda"],
         "min/vs/pascal-r6kuqfl_.js": ["d3cfdc9a2419b8caef88c9a8d8e48570"],
         "min/vs/pascaligo-BiXoTmXh.js": ["04a26822cfb8ce658bd5b71c12952e39"],
@@ -58604,10 +58558,10 @@
         "min/vs/powershell-B-7ap1zc.js": ["9856349e4382b5677dc41b2ad8086152"],
         "min/vs/protobuf-BmtuEB1A.js": ["0728d711ae1df4b386104df5a4665cdb"],
         "min/vs/pug-BRpRNeEb.js": ["e92bb527a6c961dd7e0b028dd209124c"],
-        "min/vs/python-CasA8BlK.js": ["9c0be3918550507b3570c3c5e2ce101d"],
+        "min/vs/python-Cma5OvNe.js": ["797c5c7b236c59d623027bdce944fc18"],
         "min/vs/qsharp-BzsFaUU9.js": ["c2beabe7876542bcd360008886351e48"],
         "min/vs/r-f8dDdrp4.js": ["8b7e4cf13007cc02bdfabb8781fae0a5"],
-        "min/vs/razor-IGOwKAHu.js": ["360ffbb754869b846381b1069184360b"],
+        "min/vs/razor-C8pOqqry.js": ["8a625c8fdf55ebd7de74179478da5258"],
         "min/vs/redis-fvZQY4PI.js": ["c806c1e46656d0a13bf6695d78af89af"],
         "min/vs/redshift-45Et0LQi.js": ["9750bbcd40ebffd72aaa4b2a113a1f19"],
         "min/vs/restructuredtext-C7UUFKFD.js": ["33e9285d3b5908a5e854fa5a34fde13f"],
@@ -58626,19 +58580,19 @@
         "min/vs/swift-t-PfMj7W.js": ["e083a440cc19ffea101cafe90ddd8932"],
         "min/vs/systemverilog-Ch4vA8Yt.js": ["0a5c60be86cfbb173b863503baf73336"],
         "min/vs/tcl-D74tq1nH.js": ["c492eb652ab826b99b2d2503bfa65162"],
-        "min/vs/toggleHighContrast-DuqAmExZ.js": ["a7137f20b7e52cd8ef2412e6a4785f7d"],
-        "min/vs/ts.worker-BLYAhMkX.js": ["fc53ff4716a233d6c4e1a52742d87cab"],
-        "min/vs/tsMode-DB1GiNun.js": ["07ea701fe05d575a0151c21696e2a6b3"],
+        "min/vs/toggleHighContrast-CmI6H2gJ.js": ["08fd9c9e3ae64576dad42660a76563cb"],
+        "min/vs/ts.worker-Dp2_QI6H.js": ["c6d77abeb4d4da8a025881e3010239dd"],
+        "min/vs/tsMode-DgC3tGu_.js": ["6e6d420315713118f5c6241d69dffe08"],
         "min/vs/twig-C6taOxMV.js": ["bbeb5d2f6d6d45790b36720c969c1ab6"],
-        "min/vs/typescript-BTLNeq8B.js": ["a78cd1721fdbbea44c8fc84788613dc3"],
-        "min/vs/typespec-8OfoLt6R.js": ["39e3ba1a138a90aa3dbd7001cec575f4"],
+        "min/vs/typescript-PjDChiYw.js": ["e4d0a8e45bd3e4b6e10881adf8460a67"],
+        "min/vs/typespec-D-PIh9Xw.js": ["377d28c3070983705a113dc7cddc9e6c"],
         "min/vs/vb-Dyb2648j.js": ["22984a593503cf70994469f3939a16d6"],
         "min/vs/wgsl-BhLXMOR0.js": ["55e72c889d2acc6fb75ce2765751d7d2"],
-        "min/vs/workers-BeMslOxK.js": ["7c7ff73e77f886e64f88fef77dbc3109"],
-        "min/vs/xml-DHCggo_L.js": ["1170a5a6e179a20962d17e6c736dd66a"],
-        "min/vs/yaml-C-RIivnc.js": ["ffc2b36910e71fdbf72f551ae60e1b75"]
+        "min/vs/workers-B_Zs9c54.js": ["3d289627a89199a1fab9df3fa3dfb861"],
+        "min/vs/xml-BgCkTIhY.js": ["ce054a26ddf8553db37b122d833941b1"],
+        "min/vs/yaml-D0tu26m-.js": ["48c6b8ba58bf6bb063c4075c1358c676"]
       },
-      "version": "0.57.0"
+      "version": "0.58.0"
     },
     "msr": {
       "files": {
@@ -58686,12 +58640,12 @@
     }
   },
   "source": {
-    "commit": "fcdac9a960ab047db6a4062dceac2b8ec640db44",
+    "commit": "1aaac9290053258d342ac25d9dd1d6a61461d4ef",
     "repository": "haxtheweb/webcomponents",
     "version": "26.11.0"
   },
   "toolchain": {
-    "gulpfile.mjs": "5e750d7161b437611d6f8c2bddd996f0",
+    "gulpfile.mjs": "44c305667c2f2cce753142656957c5fb",
     "polymer.json": "cea2cbb42024c63e84c798f03275010a"
   }
 }
