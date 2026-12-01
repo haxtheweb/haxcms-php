@@ -66,6 +66,13 @@ if (
     http_response_code(404);
 }
 $appSettings = $HAXCMS->appJWTConnectionSettings('');
+include_once __DIR__ . '/system/backend/php/lib/HAXCMSDashboardPreload.php';
+$dashboardModulepreload = HAXCMSDashboardPreload::render(
+    HAXCMSDashboardPreload::buildPaths(
+        HAXCMSDashboardPreload::loadGraph(HAXCMSDashboardPreload::defaultGraphPath())
+    ),
+    $HAXCMS->getCDNForDynamic()
+);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -75,16 +82,13 @@ $appSettings = $HAXCMS->appJWTConnectionSettings('');
     <link rel="preconnect" crossorigin href="<?php print $HAXCMS->getCDNForDynamic();?>">
     <!-- build.js is loaded via script at the end of body; removing redundant preload -->
     <link rel="preload" href="<?php print $HAXCMS->getCDNForDynamic();?>wc-registry.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" as="script" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" />
-    <link rel="preload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" as="script" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/app-hax/app-hax.js" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/lit/index.js" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/mobx/dist/mobx.esm.js" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxStore.js" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxBackendAPI.js" crossorigin="anonymous" />
-    <link rel="modulepreload" href="<?php print $HAXCMS->getCDNForDynamic();?>build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxRouter.js" crossorigin="anonymous" />
+    <!-- Every module app-hax loads before its first paint, read from
+         wc-registry-graph.json (HAXCMSDashboardPreload; haxcms-nodejs does the
+         same). modulepreload only: a preload as=script for the same URL is a
+         separate request the module loader never reuses. -->
+    <!-- haxcms:dashboard-modulepreload -->
+<?php print $dashboardModulepreload; ?>
+    <!-- /haxcms:dashboard-modulepreload -->
     <meta name="generator" content="HAXcms">
     <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
     <title>Welcome to HAX</title>
@@ -384,7 +388,8 @@ $appSettings = $HAXCMS->appJWTConnectionSettings('');
     </div>
   </section>
     <script>window.appSettings = <?php print json_encode(
-        $appSettings
+        $appSettings,
+        JSON_HEX_TAG
     ); ?>;
     // reduce FOUC for dark mode so it starts in dark rapidly if selected
     (function () {

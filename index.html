@@ -6,16 +6,21 @@
       document.write("<base href='" + document.location.pathname.replace('index.html', '') + "' />");
     </script>
     <link rel="preload" href="./wc-registry.json" as="fetch" crossorigin="anonymous" />
-    <link rel="preload" href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" as="script" crossorigin="anonymous" />
-    <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" />
-    <link rel="preload" href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" as="script" crossorigin="anonymous" />
-    <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" />
+    <!-- Static copy of the dashboard page, served only without index.php.
+         index.php lists every module app-hax loads before its first paint
+         (HAXCMSDashboardPreload); these are the links used without a graph.
+         modulepreload only: a preload as=script for the same URL is a
+         separate request the module loader never reuses. -->
+    <!-- haxcms:dashboard-modulepreload -->
+    <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/dynamic-import-registry/dynamic-import-registry.js" crossorigin="anonymous" />
+    <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/app-hax/app-hax.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/lit/index.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/mobx/dist/mobx.esm.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxStore.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxBackendAPI.js" crossorigin="anonymous" />
     <link rel="modulepreload" href="./build/es6/node_modules/@haxtheweb/app-hax/lib/v2/AppHaxRouter.js" crossorigin="anonymous" />
+    <!-- /haxcms:dashboard-modulepreload -->
     <meta name="generator" content="HAXCMS">
     <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
     <title>HAXCMS site list</title>
