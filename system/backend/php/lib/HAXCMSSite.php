@@ -11,6 +11,7 @@ include_once 'MaterializeInlineImages.php';
 include_once dirname(__FILE__) . '/FilesDataStore.php';
 include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
+include_once dirname(__FILE__) . '/PageImageCuts.php';
 // a site object
 class HAXCMSSite
 {
@@ -1147,6 +1148,11 @@ class HAXCMSSite
             $this->manifest->metadata->site->name .
             '/'
           );
+          // the framing cuts and simple-img variants the content asks for,
+          // the same as saveNode makes, so imported and skeleton pages don't
+          // ask for files that aren't there (haxtheweb/issues#3439); best
+          // effort. Mirrors haxcms-nodejs HAXCMSSite.addPage.
+          PageImageCuts::cut($this->pageImageCutsDirectory(), $alternateContent);
           // Associate via FileEntity uuids returned by the helper — do NOT
           // FileContentScanner-rebuild from content (import HTML no longer has
           // data: URIs for the images just created).
@@ -4028,6 +4034,28 @@ class HAXCMSSite
             return false;
         }
         closedir($dir);
+    }
+    /**
+     * The folder page image cuts are made in: the same site folder page
+     * content is written to.
+     */
+    public function pageImageCutsDirectory() {
+        return HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/' .
+            $this->manifest->metadata->site->name;
+    }
+    /**
+     * Make the ddd-hero framing cuts and simple-img variants every page's
+     * stored content asks for. Pages written before createNode and addPage
+     * cut, and photos copied into files/ by hand, get their files here. Best
+     * effort; files already there are kept. Returns array('pages',
+     * 'framings', 'variants'). Mirrors haxcms-nodejs
+     * HAXCMSSite.rebuildPageImages (haxtheweb/issues#3439).
+     */
+    public function rebuildPageImages() {
+        return PageImageCuts::rebuild(
+            $this->pageImageCutsDirectory(),
+            $this->manifest->items
+        );
     }
     /**
      * Copy the boilerplate .well-known/agent-skills/ directory into the site.
