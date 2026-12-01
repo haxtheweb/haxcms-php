@@ -196,6 +196,20 @@ class HAXCMSConstructorCoverageTest extends TestCase
         );
     }
 
+    /**
+     * The "Local files" app is marked as the site's own file store, so the
+     * editor (the tray's Files view, uploads, Merlin's media search order)
+     * finds it without matching its title. Same guard as haxcms-nodejs
+     * test/unit/haxcms-core.test.cjs.
+     */
+    public function testSiteConnectionMarksTheSiteFileStore()
+    {
+        $haxcms = $this->newHaxcms();
+        $decoded = json_decode($haxcms->siteConnectionJSON('site-tok', ''));
+        $this->assertSame('Local files', $decoded->details->title);
+        $this->assertTrue($decoded->details->siteFiles);
+    }
+
     public function testConstructorDiscoversUnderscoreDirectories()
     {
         mkdir(HAXCMS_ROOT . '/_sites');
