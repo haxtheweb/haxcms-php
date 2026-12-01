@@ -277,7 +277,7 @@ class OutlineUpkeep {
       }
     }
     foreach (self::sortedSiblings($items, null) as $item) {
-      if (isset($item->id) && $item->id !== null) {
+      if (isset($item->id)) {
         return $item;
       }
     }
