@@ -201,39 +201,44 @@ class GitWrapperTest extends TestCase
         );
     }
 
-    public function testGitCommitWithFallbackFlagCommitsAsHaxcmsPlaceholderIdentity(): void
+    public function testGitCommitWithNoIdentityCommitsAsHaxcmsPlaceholderIdentity(): void
     {
+        // every commit, not only site creation: a change on a server or
+        // container with no git identity used to stay staged, with no commit
         $this->suppressAmbientGitIdentity();
         mkdir($this->siteDir(), 0777, true);
         file_put_contents($this->siteDir() . '/page.html', 'content');
         $site = $this->buildSite();
-        $site->gitIdentityFallback = true;
 
-        $result = $site->gitCommit('commit with fallback identity');
+        $result = $site->gitCommit('first change');
+        file_put_contents($this->siteDir() . '/page.html', 'changed');
+        $site->gitCommit('second change');
 
         $this->assertTrue($result);
-        $author = shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log -1 --pretty=format:"%an <%ae>" 2>&1');
-        $this->assertStringContainsString('HAXcms <haxcms@localhost>', $author);
+        $log = trim((string) shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log --pretty=format:"%an <%ae>|%s" 2>&1'));
+        $lines = explode("\n", $log);
+        $this->assertCount(2, $lines);
+        foreach ($lines as $line) {
+            $this->assertStringContainsString('HAXcms <haxcms@localhost>|', $line);
+        }
+        $status = trim((string) shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' status --porcelain 2>&1'));
+        $this->assertSame('', $status);
     }
 
-    public function testGitCommitWithoutFallbackFlagFailsWhenNoIdentityConfigured(): void
+    public function testGitCommitKeepsAConfiguredIdentity(): void
     {
-        // Without gitIdentityFallback set, gitFallbackIdentity() is never
-        // invoked, so a repo with no discoverable identity has no author to
-        // commit with. git itself still swallows the failure per the
-        // resilient-default contract (GitRepo::run_command's $skip_fail
-        // default), so gitCommit() still returns true, but no commit is
-        // actually created.
         $this->suppressAmbientGitIdentity();
         mkdir($this->siteDir(), 0777, true);
         file_put_contents($this->siteDir() . '/page.html', 'content');
+        $repo = Git::open($this->siteDir(), true);
+        $repo->run('config user.email someone@example.com');
+        $repo->run('config user.name Someone');
         $site = $this->buildSite();
 
-        $result = $site->gitCommit('should not succeed without identity');
+        $site->gitCommit('with an identity');
 
-        $this->assertTrue($result);
-        $log = trim((string) shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log --oneline 2>/dev/null'));
-        $this->assertSame('', $log);
+        $author = shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log -1 --pretty=format:"%an <%ae>" 2>&1');
+        $this->assertSame('Someone <someone@example.com>', trim((string) $author));
     }
 
     // ---- gitRevert ----
