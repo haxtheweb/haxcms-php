@@ -2,6 +2,7 @@
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../MaterializeInlineImages.php';
 include_once dirname(__FILE__) . '/../SanitizeContent.php';
+include_once dirname(__FILE__) . '/../PageImageCuts.php';
 trait OperationsRouteCreateNode {
   /**
    * The id a create request asks for that is already taken, or '' when none
@@ -251,6 +252,9 @@ trait OperationsRouteCreateNode {
             }
           }
         }
+        // the framing cuts and simple-img variants the content asks for, the
+        // same as saveNode makes (haxtheweb/issues#3439); best effort
+        PageImageCuts::cut($site->pageImageCutsDirectory(), $alternateContent);
         if ($page = $site->loadNode($item->id)) {
           $site->writePageAlternateFormats($page, $alternateContent);
         }

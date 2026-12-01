@@ -422,6 +422,103 @@ class OperationsCreateNodeContentTest extends TestCase
             $this->haxcms->loadedSite->gitCommits
         );
     }
+
+    // =========================================================================
+    // image files the content asks for (haxtheweb/issues#3439): the same
+    // cases as haxcms-nodejs test/unit/page-image-cuts.test.cjs
+    // =========================================================================
+
+    const HERO = '<ddd-hero source="files/hero.jpg"></ddd-hero>';
+    const IMG = '<simple-img src="files/hero.jpg"></simple-img>';
+
+    private function writeHeroPhoto(): void
+    {
+        if (!function_exists('imagecreatetruecolor')) {
+            $this->markTestSkipped('GD is not available');
+        }
+        if (!is_dir($this->siteDir() . '/files')) {
+            mkdir($this->siteDir() . '/files', 0777, true);
+        }
+        $img = imagecreatetruecolor(1600, 900);
+        imagefill($img, 0, 0, imagecolorallocate($img, 0xcc, 0x33, 0x00));
+        imagejpeg($img, $this->siteDir() . '/files/hero.jpg');
+    }
+
+    private function heroFull(): string
+    {
+        return ImageFraming::framingFullUrl('files/hero.jpg', 1920);
+    }
+
+    private function imgVariant(): string
+    {
+        return SimpleImgVariants::variantUrl(array('src' => 'files/hero.jpg'));
+    }
+
+    private function siteHas(string $location): bool
+    {
+        return file_exists($this->siteDir() . '/' . $location);
+    }
+
+    public function testContentsMakeTheHeroAndSimpleImgFiles(): void
+    {
+        $this->writeHeroPhoto();
+        $this->assertFalse($this->siteHas($this->heroFull()));
+        $result = $this->create(array('title' => 'Home', 'contents' => self::HERO . self::IMG));
+        $this->assertSame(200, $result['status']);
+        $this->assertTrue($this->siteHas($this->heroFull()), $this->heroFull());
+        $this->assertTrue($this->siteHas($this->imgVariant()), $this->imgVariant());
+    }
+
+    public function testAnItemsBatchMakesTheFilesForEveryPage(): void
+    {
+        $this->writeHeroPhoto();
+        $result = $this->createWith(array('items' => array(
+            array('id' => 'cut-home', 'title' => 'Home', 'contents' => self::HERO),
+            array('id' => 'cut-menu', 'title' => 'Menu', 'content' => self::IMG),
+        )));
+        $this->assertSame(200, $result['status']);
+        $this->assertTrue($this->siteHas($this->heroFull()), $this->heroFull());
+        $this->assertTrue($this->siteHas($this->imgVariant()), $this->imgVariant());
+    }
+
+    public function testAPhotoThatCantBeCutNeverFailsTheCreate(): void
+    {
+        if (!is_dir($this->siteDir() . '/files')) {
+            mkdir($this->siteDir() . '/files', 0777, true);
+        }
+        file_put_contents($this->siteDir() . '/files/hero.jpg', 'not a jpeg');
+        $result = $this->create(array('title' => 'Broken hero', 'contents' => self::HERO . self::IMG));
+        $this->assertSame(200, $result['status']);
+        $this->assertFalse($this->siteHas($this->heroFull()));
+        $this->assertCount(1, $this->itemsNamed($result['data']->id));
+    }
+
+    public function testRebuildPageImagesCutsForPagesWrittenByHand(): void
+    {
+        $this->writeHeroPhoto();
+        // content copied in by hand: no cuts were made for it
+        file_put_contents($this->siteDir() . '/pages/item-a/index.html', self::HERO . self::IMG);
+        $site = $this->haxcms->loadedSite;
+        $first = $site->rebuildPageImages();
+        $this->assertGreaterThanOrEqual(1, $first['pages']);
+        $this->assertContains($this->heroFull(), $first['framings']);
+        $this->assertContains($this->imgVariant(), $first['variants']);
+        $this->assertTrue($this->siteHas($this->heroFull()));
+        // a second run writes nothing new
+        $second = $site->rebuildPageImages();
+        $this->assertSame(array(), $second['framings']);
+        $this->assertSame(array(), $second['variants']);
+    }
+
+    public function testRebuildPageImagesSkipsAPageOutsideTheSite(): void
+    {
+        $result = PageImageCuts::rebuild($this->siteDir(), array(
+            (object) array('id' => 'evil', 'location' => '../outside/index.html'),
+            'not an item',
+        ));
+        $this->assertSame(0, $result['pages']);
+        $this->assertSame(array(), PageImageCuts::cut($this->siteDir(), '')['framings']);
+    }
 }
 
 /**
