@@ -94,7 +94,7 @@
         "order": 3,
         "parent": "audio-tour-main-street",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> The brick building at the end of the platform.</p>\n<audio-player source=\"files/audio-tour/main-street-1.mp3\" media-title=\"Main Street history walk, stop 1: The old train depot\"></audio-player>\n<h2>Look for</h2>\n<p>Find the faded painted sign high on the brick wall.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>Welcome to the Main Street history walk. You are standing at the old train depot. For fifty years, this is where the town met the rest of the world. Look up at the brick wall and find the faded painted sign. Signs like this were painted by hand, and they outlived the businesses they advertised. When you are ready, walk one block toward the bank on the corner.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> The brick building at the end of the platform.</p>\n<audio-player source=\"files/audio-tour/main-street-1.mp3\" media-title=\"Main Street history walk, stop 1: The old train depot\"></audio-player>\n<h2>Look for</h2>\n<p>Find the faded painted sign high on the brick wall.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Welcome to the Main Street history walk. You are standing at the old train depot. For fifty years, this is where the town met the rest of the world. Look up at the brick wall and find the faded painted sign. Signs like this were painted by hand, and they outlived the businesses they advertised. When you are ready, walk one block toward the bank on the corner.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -109,7 +109,7 @@
         "order": 4,
         "parent": "audio-tour-main-street",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> The stone building with columns at the first intersection.</p>\n<audio-player source=\"files/audio-tour/main-street-2.mp3\" media-title=\"Main Street history walk, stop 2: The bank corner\"></audio-player>\n<h2>Look for</h2>\n<p>Count the columns, then look for the date carved above the door.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>This is the bank corner. Banks were built to look permanent, so people would trust them with their money. That is why this one is stone, with columns, on the busiest corner in town. Look for the date carved above the door. Then look across the street at the newest building you can see, and think about which one will still be here in a hundred years.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> The stone building with columns at the first intersection.</p>\n<audio-player source=\"files/audio-tour/main-street-2.mp3\" media-title=\"Main Street history walk, stop 2: The bank corner\"></audio-player>\n<h2>Look for</h2>\n<p>Count the columns, then look for the date carved above the door.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>This is the bank corner. Banks were built to look permanent, so people would trust them with their money. That is why this one is stone, with columns, on the busiest corner in town. Look for the date carved above the door. Then look across the street at the newest building you can see, and think about which one will still be here in a hundred years.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -124,7 +124,7 @@
         "order": 5,
         "parent": "audio-tour-main-street",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> The open lawn with the bandstand.</p>\n<audio-player source=\"files/audio-tour/main-street-3.mp3\" media-title=\"Main Street history walk, stop 3: The town green\"></audio-player>\n<h2>Look for</h2>\n<p>Find the oldest tree on the green.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>You have reached the town green. Before there were sidewalks or storefronts, this open space is where people gathered, traded and celebrated. Find the oldest tree on the green. It has seen every version of Main Street you walked past today. That is the end of the walk. Thank you for listening.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> The open lawn with the bandstand.</p>\n<audio-player source=\"files/audio-tour/main-street-3.mp3\" media-title=\"Main Street history walk, stop 3: The town green\"></audio-player>\n<h2>Look for</h2>\n<p>Find the oldest tree on the green.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>You have reached the town green. Before there were sidewalks or storefronts, this open space is where people gathered, traded and celebrated. Find the oldest tree on the green. It has seen every version of Main Street you walked past today. That is the end of the walk. Thank you for listening.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -154,7 +154,7 @@
         "order": 7,
         "parent": "audio-tour-garden",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> Any entrance to a garden or park.</p>\n<audio-player source=\"files/audio-tour/garden-1.mp3\" media-title=\"Garden listening walk, stop 1: The gate\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for the farthest sound you can hear.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>Welcome to the garden listening walk. Stand just inside the gate and close your eyes if it is safe to do so. Listen for the farthest sound you can hear. Then the nearest. Most of the time we hear both without noticing either. Open your eyes and walk slowly to the water.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> Any entrance to a garden or park.</p>\n<audio-player source=\"files/audio-tour/garden-1.mp3\" media-title=\"Garden listening walk, stop 1: The gate\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for the farthest sound you can hear.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Welcome to the garden listening walk. Stand just inside the gate and close your eyes if it is safe to do so. Listen for the farthest sound you can hear. Then the nearest. Most of the time we hear both without noticing either. Open your eyes and walk slowly to the water.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -169,7 +169,7 @@
         "order": 8,
         "parent": "audio-tour-garden",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> The nearest water: a pond, fountain or stream.</p>\n<audio-player source=\"files/audio-tour/garden-2.mp3\" media-title=\"Garden listening walk, stop 2: The pond\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for water, birds and wind, one at a time.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>This is the pond. Try to hear three things one at a time: water, then birds, then wind. Give each one a few breaths before moving to the next. If your mind wanders, that is fine. Just come back to the sound you were on.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> The nearest water: a pond, fountain or stream.</p>\n<audio-player source=\"files/audio-tour/garden-2.mp3\" media-title=\"Garden listening walk, stop 2: The pond\"></audio-player>\n<h2>Look for</h2>\n<p>Listen for water, birds and wind, one at a time.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>This is the pond. Try to hear three things one at a time: water, then birds, then wind. Give each one a few breaths before moving to the next. If your mind wanders, that is fine. Just come back to the sound you were on.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
@@ -184,7 +184,7 @@
         "order": 9,
         "parent": "audio-tour-garden",
         "indent": 2,
-        "content": "<p><strong>Where:</strong> Any bench or place to sit.</p>\n<audio-player source=\"files/audio-tour/garden-3.mp3\" media-title=\"Garden listening walk, stop 3: The bench\"></audio-player>\n<h2>Look for</h2>\n<p>Notice how the garden sounds different sitting down.</p>\n<a11y-collapse heading=\"Read the recording\">\n  <div><p>Take a seat on the bench. The garden sounds different when you are still. Notice what has changed since you sat down. When you are ready, walk back to the gate at whatever pace feels right. Thank you for listening.</p></div>\n</a11y-collapse>",
+        "content": "<p><strong>Where:</strong> Any bench or place to sit.</p>\n<audio-player source=\"files/audio-tour/garden-3.mp3\" media-title=\"Garden listening walk, stop 3: The bench\"></audio-player>\n<h2>Look for</h2>\n<p>Notice how the garden sounds different sitting down.</p>\n<a11y-collapse heading-button=\"\" heading=\"Read the recording\">\n  <div><p>Take a seat on the bench. The garden sounds different when you are still. Notice what has changed since you sat down. When you are ready, walk back to the gate at whatever pace feels right. Thank you for listening.</p></div>\n</a11y-collapse>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
