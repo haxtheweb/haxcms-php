@@ -936,12 +936,15 @@ class HAXCMSSite
             $fallback['GIT_AUTHOR_EMAIL'] = 'haxcms@localhost';
             $fallback['GIT_COMMITTER_EMAIL'] = 'haxcms@localhost';
         }
-        foreach ($fallback as $key => $value) {
-            $repo->setenv($key, $value);
-        }
-        // said once per site: every commit uses this when there is no identity
+        // said once per site: every commit uses this when there is no identity.
+        // Asked before the placeholder is set: Git::run_command putenv()s a
+        // repo's env options when $_ENV is empty, so a git call after setenv
+        // would leave the placeholder in the process environment.
         if (count($fallback) > 0 && $this->gitFallbackIdentityFirstNotice($repo)) {
             error_log('HAXcms: no git identity configured; committing as "HAXcms <haxcms@localhost>". Set git config user.name and user.email to use your own.');
+        }
+        foreach ($fallback as $key => $value) {
+            $repo->setenv($key, $value);
         }
         return array_keys($fallback);
     }

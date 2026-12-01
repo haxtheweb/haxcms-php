@@ -235,6 +235,12 @@ class GitWrapperTest extends TestCase
         $site = $this->buildSite();
 
         $this->assertTrue($site->gitFallbackIdentityFirstNotice($repo));
+        // working out the notice never leaves a placeholder in the process
+        // environment (Git::run_command putenv()s a repo's env options)
+        $this->suppressAmbientGitIdentity();
+        $other = Git::open($this->tmpRoot . '/second', true);
+        $site->gitFallbackIdentity($other);
+        $this->assertFalse(getenv('GIT_AUTHOR_NAME'));
         $this->assertFalse($site->gitFallbackIdentityFirstNotice($repo));
         $this->assertFileExists($this->siteDir() . '/.git/haxcms-identity-notice');
         $status = trim((string) shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' status --porcelain 2>&1'));
