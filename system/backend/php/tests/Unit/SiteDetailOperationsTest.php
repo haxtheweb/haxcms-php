@@ -169,4 +169,58 @@ class SiteDetailOperationsTest extends TestCase
         $result = SiteDetailOperations::apply($site, array('operation' => 'setImageAlt'));
         $this->assertSame(400, $result['__failed']['status']);
     }
+
+    public function testSetAuthorNameStoresPlainTextKeepsTheRestAndEmptyRemovesIt()
+    {
+        $site = $this->fakeSite();
+        $site->manifest->metadata->author->email = 'keep@example.com';
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorName', 'authorName' => '  Jane <b>Doe</b> '));
+        $this->assertSame('Jane Doe', $site->manifest->metadata->author->name);
+        $this->assertSame('keep@example.com', $site->manifest->metadata->author->email);
+        $this->assertSame('Old title', $site->manifest->title);
+        $this->assertSame('Jane Doe', $result['data']['authorName']);
+        $this->assertSame(array('Site operation: setAuthorName'), $site->commits);
+        SiteDetailOperations::apply($site, array('operation' => 'setAuthorName', 'authorName' => ''));
+        $this->assertFalse(isset($site->manifest->metadata->author->name));
+        $this->assertSame('keep@example.com', $site->manifest->metadata->author->email);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorName'));
+        $this->assertSame(400, $result['__failed']['status']);
+    }
+
+    public function testSetAuthorImagePassesTheUrlFilterRefusesScriptAndDataAndEmptyRemovesIt()
+    {
+        $site = $this->fakeSite();
+        unset($site->manifest->metadata->author);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorImage', 'authorImage' => ' files/me.png '));
+        $this->assertSame('files/me.png', $site->manifest->metadata->author->image);
+        $this->assertSame('files/me.png', $result['data']['authorImage']);
+        $this->assertSame('x.jpg', $site->manifest->metadata->theme->variables->image);
+        foreach (array('javascript:alert(1)', 'data:text/html;base64,AA', '<img src=x>') as $image) {
+            $saves = $site->manifest->saves;
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorImage', 'authorImage' => $image));
+            $this->assertSame(400, $result['__failed']['status']);
+            $this->assertSame('files/me.png', $site->manifest->metadata->author->image);
+            $this->assertSame($saves, $site->manifest->saves);
+        }
+        SiteDetailOperations::apply($site, array('operation' => 'setAuthorImage', 'authorImage' => ''));
+        $this->assertFalse(isset($site->manifest->metadata->author->image));
+    }
+
+    public function testAuthorOperationsAreRefusedWherePlatformTurnsAuthorSettingsOff()
+    {
+        foreach (array(
+            array('authorManifest' => false),
+            array('features' => array('authorManifest' => false)),
+        ) as $platform) {
+            $site = $this->fakeSite();
+            $site->manifest->metadata->platform = json_decode(json_encode($platform));
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorName', 'authorName' => 'Someone'));
+            $this->assertSame(403, $result['__failed']['status']);
+            $this->assertSame('Keep Me', $site->manifest->metadata->author->name);
+            $this->assertSame(0, $site->manifest->saves);
+            // the other site fields are not author settings
+            SiteDetailOperations::apply($site, array('operation' => 'setTitle', 'title' => 'T'));
+            $this->assertSame('T', $site->manifest->title);
+        }
+    }
 }
