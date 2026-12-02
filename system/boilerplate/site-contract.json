@@ -609,15 +609,15 @@
     },
     {
       "path": "assets/babel-top.js",
-      "status": "optional",
+      "status": "retired",
       "owner": "deployment",
-      "note": "Link into the HAXcms install a multi-site backend puts beside the site."
+      "note": "Link to a legacy-browser shim, written by earlier releases; nothing loads it."
     },
     {
       "path": "assets/babel-bottom.js",
-      "status": "optional",
+      "status": "retired",
       "owner": "deployment",
-      "note": "Link into the HAXcms install a multi-site backend puts beside the site."
+      "note": "Link to a legacy-browser shim, written by earlier releases; nothing loads it."
     },
     {
       "path": "assets/**",

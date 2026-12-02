@@ -142,18 +142,10 @@ class HAXCMSSite
             $directory . '/' . $tmpname . '/node_modules'
             );
         }
-        // links babel files so that unification is easier
+        // the element registry the install's build/ was made with
         @symlink(
             '../../wc-registry.json',
             $directory . '/' . $tmpname . '/wc-registry.json'
-        );
-        @symlink(
-            '../../../babel/babel-top.js',
-            $directory . '/' . $tmpname . '/assets/babel-top.js'
-        );
-        @symlink(
-            '../../../babel/babel-bottom.js',
-            $directory . '/' . $tmpname . '/assets/babel-bottom.js'
         );
         // default support is for gh-pages
         if (is_null($domain) && isset($gitDetails->user)) {

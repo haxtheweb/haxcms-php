@@ -9,8 +9,9 @@
  *   exports older than the TTL are swept before a new one is written.
  * - node_modules and .git are left out (.git is history, not site content,
  *   and can hold revisions the author removed), and so are symlinks: a
- *   scaffolded site links build, dist, wc-registry.json and the babel files
- *   to the multi-site root, which is plumbing, not site content.
+ *   scaffolded site links build, dist and wc-registry.json (and, on older
+ *   sites, the retired babel shims) to the multi-site root, which is
+ *   plumbing, not site content.
  * Matches haxcms-nodejs src/systemRoutes/v1/routes/downloadSite.js.
  */
 if (!class_exists('SiteExport')) {
