@@ -48,7 +48,7 @@
   },
   "scripts": {
     "start": "yarn run dev",
-    "dev": "polymer serve --open --entrypoint dev.html --allow-origin --open-path=/",
+    "dev": "ddev start && ddev launch",
     "release": "commit-and-tag-version && git push --follow-tags origin master",
     "test": "cd system/backend/php && ./vendor/bin/phpunit",
     "lint:php": "bash scripts/phpstan.sh",

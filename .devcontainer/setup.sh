@@ -17,7 +17,7 @@ else
   SUDO=
 fi
 
-# --- 1. Node.js dependencies (gulp/babel JS asset build via gulpfile.cjs) ----
+# --- 1. Node.js dependencies (end-to-end test tooling) ----------------------
 echo ">> Installing Node.js dependencies"
 npm install
 
@@ -102,7 +102,5 @@ echo ""
 echo "Next steps:"
 echo "  - Site is served on port 80 (forwarded automatically by Codespaces)"
 echo "  - Login with admin / admin (change this after first login!)"
-echo "  - Build JS assets:  npx gulp   (see gulpfile.cjs)"
-echo "  - Dev server:       npm run dev"
 echo "  - E2E tests:        npm run test:e2e"
 echo ""

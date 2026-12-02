@@ -61,7 +61,7 @@ jobs:
           path: webcomponents
           persist-credentials: false
           # sources, lockfile, patches and build config only; cone mode also
-          # brings the root files (package.json, yarn.lock, polymer.json, ...)
+          # brings the root files (package.json, yarn.lock, unbundled-build.config.json, ...)
           sparse-checkout: |
             elements
             dist
