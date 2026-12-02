@@ -1089,15 +1089,21 @@ class ServicesTest extends TestCase
         }
     }
 
-    public function testAppStoreLoadBaseStaxReturnsNonEmpty(): void
+    public function testAppStoreShipsNoBuiltInStax(): void
     {
         $service = new HAXAppStoreService();
-        $stax = $service->loadBaseStax();
-        $this->assertIsArray($stax);
-        $this->assertNotEmpty($stax);
-        $first = $stax[0];
-        $this->assertTrue(isset($first->details));
-        $this->assertTrue(isset($first->stax));
+        $this->assertFalse(method_exists($service, 'loadBaseStax'));
+    }
+
+    public function testBoilerplateConfigShipsEmptyStax(): void
+    {
+        $config = json_decode(
+            file_get_contents(
+                __DIR__ . '/../../../../boilerplate/systemsetup/config.json'
+            )
+        );
+        $this->assertNotNull($config);
+        $this->assertSame(array(), $config->appStore->stax);
     }
 
     public function testAppStoreBaseSupportedAppsReturnsFiveKeyedApps(): void

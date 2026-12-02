@@ -256,10 +256,14 @@ trait OperationsRouteGenerateAppStore {
         )
       );
       array_push($appStore, $tmp);
-      if (isset($GLOBALS['HAXCMS']->config->appStore->stax)) {
+      // templates (stax) come from config only; HAX ships none built in
+      if (
+          isset($GLOBALS['HAXCMS']->config->appStore->stax) &&
+          is_array($GLOBALS['HAXCMS']->config->appStore->stax)
+      ) {
           $staxList = $GLOBALS['HAXCMS']->config->appStore->stax;
       } else {
-          $staxList = $haxService->loadBaseStax();
+          $staxList = array();
       }
       if (isset($GLOBALS['HAXCMS']->config->appStore->autoloader)) {
           $autoloaderList = $GLOBALS['HAXCMS']->config->appStore->autoloader;

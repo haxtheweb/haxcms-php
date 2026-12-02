@@ -350,11 +350,8 @@ class SystemRoutesIntegrationsTest extends TestCase
         // connection JSON (no API keys configured).
         $this->assertCount(6, $result['data']['apps']);
         $this->assertSame('conn-jwt', $result['data']['apps'][5]['jwt']);
-        // Base stax fallback.
-        $this->assertSame(
-            'Two column Article',
-            $result['data']['stax'][0]['details']['title']
-        );
+        // No stax configured: no templates.
+        $this->assertSame(array(), $result['data']['stax']);
         // Autoloader filtered to tags enabled in enabledBlocks.json,
         // normalized and deduplicated, order preserved from the base list.
         $this->assertSame(
