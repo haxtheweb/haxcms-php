@@ -340,6 +340,7 @@ The open-source license and copyright notices for every package in this build of
 | monaco-editor | MIT | License text 88 |
 | msr | MIT | License text 89 |
 | scrollable-component | MIT | License text 90 |
+| text-vide | MIT | no license file found in source package |
 | tslib | 0BSD | License text 91 |
 | web-dialog | MIT | no license file found in source package |
 | web-social-share | MIT | License text 92 |
