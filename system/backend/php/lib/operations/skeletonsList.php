@@ -78,7 +78,7 @@ trait OperationsRouteSkeletonsList {
         $description = isset($meta->useCaseDescription) && $meta->useCaseDescription
           ? $meta->useCaseDescription
           : (isset($meta->description) ? $meta->description : '');
-        $image = isset($meta->useCaseImage) ? $meta->useCaseImage : '';
+        $image = HAXCMSSkeletonSettingsService::skeletonImage($GLOBALS['HAXCMS']->getThemes(), $skeleton, $meta);
         $priority = 0;
         if (isset($meta->priority) && is_numeric($meta->priority)) {
           $priority = 0 + $meta->priority;
