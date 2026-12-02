@@ -570,6 +570,70 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/archived-sites:
+    get:
+      tags:
+        - lifecycle
+      operationId: listArchivedSites
+      summary: List archived sites so one can be restored
+      description: >-
+        Sites archiveSite moved into the archive folder, in the same shape as
+        listSites. Each item carries `archivedName` (its folder in the
+        archive) and `metadata.site.status.archived: true`, plus
+        `metadata.site.status.pageCheck` when it has page check results
+        (haxtheweb/issues#3455).
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Archived site listing payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/SiteListData"
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /system/api/v1/archived-sites/{archivedName}/restore:
+    parameters:
+      - name: archivedName
+        in: path
+        required: true
+        description: The archived site's folder, as listArchivedSites gives it.
+        schema:
+          type: string
+    post:
+      tags:
+        - lifecycle
+      operationId: restoreArchivedSite
+      summary: Restore an archived site
+      description: >-
+        Moves the site back among the live sites under its own machine name
+        (metadata.site.name), so an archive renamed name-1 comes back as
+        name. Never overwrites: when a live site already has that name it
+        answers 409 and nothing moves.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Site restore response (name, archivedName, detail)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /system/api/v1/sites/{siteName}/download:
     parameters:
       - $ref: "#/components/parameters/SiteName"
@@ -3396,6 +3460,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorEnvelope"
+    Conflict:
+      description: The request conflicts with the current state
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
   securitySchemes:
     bearerAuth:
       type: http
@@ -3792,6 +3862,11 @@ components:
       description: >
         Site listing payload returned by listSites. A top-level JSON Outline
         Schema wrapper whose `items` array contains per-site manifest summaries.
+        A site whose pages have page check results carries them as
+        `metadata.site.status.pageCheck` (state fix / check / clear, fix and
+        check counts, pagesChecked, pagesTotal, checked as Unix time), rolled
+        up from the per-site record POST x/api/v1/site/page-check stores
+        (haxtheweb/issues#3455). Sites without results have no `status`.
       properties:
         id:
           type: string

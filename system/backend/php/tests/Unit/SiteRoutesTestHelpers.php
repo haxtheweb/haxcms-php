@@ -18,6 +18,7 @@
  */
 class SiteRoutesFakeManifest
 {
+    public $id = 'fake-site-id';
     public $items = array();
     public $metadata;
     public $title = 'Test Site';
