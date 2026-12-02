@@ -5,8 +5,10 @@ require_once dirname(__DIR__, 2) . '/lib/PageCheckStatus.php';
 
 /**
  * Archived sites for the workbench (haxtheweb/issues#3455):
- * GET v1/archived-sites and POST v1/archived-sites/:archivedName/restore
- * (lib/systemRoutes/v1/archivedSites.php). Restores go back under the site's
+ * GET v1/archived-sites, POST v1/archived-sites/:archivedName/restore and
+ * POST v1/archived-sites/:archivedName/download
+ * (lib/systemRoutes/v1/archivedSites.php). Downloads leave the archive where
+ * it is. Restores go back under the site's
  * own name, never overwrite a live site, and a crafted name cannot move
  * anything outside the archive. Mirrors haxcms-nodejs
  * test/unit/archived-sites.test.cjs.
@@ -16,6 +18,7 @@ class ArchivedSitesTest extends TestCase
     private $savedHaxcms = null;
     private $sites = '';
     private $archived = '';
+    private $published = '';
 
     protected function setUp(): void
     {
@@ -24,16 +27,18 @@ class ArchivedSitesTest extends TestCase
         $stub = new ArchivedSitesHaxcmsStub();
         $stub->sitesDirectory = '_sites_' . $suffix;
         $stub->archivedDirectory = '_archived_' . $suffix;
+        $stub->publishedDirectory = '_published_' . $suffix;
         $stub->configDirectory = HAXCMS_ROOT . '/_config_' . $suffix;
         mkdir($stub->configDirectory, 0777, true);
         $GLOBALS['HAXCMS'] = $stub;
         $this->sites = HAXCMS_ROOT . '/' . $stub->sitesDirectory;
         $this->archived = HAXCMS_ROOT . '/' . $stub->archivedDirectory;
+        $this->published = HAXCMS_ROOT . '/' . $stub->publishedDirectory;
     }
 
     protected function tearDown(): void
     {
-        foreach (array($this->sites, $this->archived, $GLOBALS['HAXCMS']->configDirectory) as $dir) {
+        foreach (array($this->sites, $this->archived, $this->published, $GLOBALS['HAXCMS']->configDirectory) as $dir) {
             $this->removeTree($dir);
         }
         if ($this->savedHaxcms !== null) {
@@ -70,13 +75,13 @@ class ArchivedSitesTest extends TestCase
         )));
     }
 
-    private function invoke($method, $params = array())
+    private function invoke($method, $params = array(), $action = 'restore')
     {
         $context = new stdClass();
         $context->method = $method;
         $context->params = $params;
         $context->apiBasePath = '/system/api';
-        $context->routeSuffix = $method === 'GET' ? 'v1/archived-sites' : 'v1/archived-sites/x/restore';
+        $context->routeSuffix = $method === 'GET' ? 'v1/archived-sites' : 'v1/archived-sites/x/' . $action;
         $handler = include dirname(__DIR__, 2) . '/lib/systemRoutes/v1/archivedSites.php';
         ob_start();
         $handler($context);
@@ -139,6 +144,34 @@ class ArchivedSitesTest extends TestCase
         }
         $this->assertFileExists($this->sites . '/live/site.json');
     }
+
+    public function testDownloadsAnArchivedSiteAndLeavesItArchived(): void
+    {
+        $this->writeSite($this->archived . '/old-1', 'old', 'uuid-old');
+        $result = $this->invoke('POST', array('archivedName' => 'old-1'), 'download');
+        $this->assertSame(200, $result['status']);
+        $this->assertSame('old-1.zip', $result['data']['name']);
+        $this->assertMatchesRegularExpression('#_published_[0-9a-f]+/old-1-[0-9a-f]{32}\.zip$#', $result['data']['link']);
+        $zip = $this->published . '/' . basename($result['data']['link']);
+        $this->assertFileExists($zip);
+        $archive = new ZipArchive();
+        $this->assertTrue($archive->open($zip));
+        $this->assertNotFalse($archive->locateName('site.json'));
+        $archive->close();
+        $this->assertFileExists($this->archived . '/old-1/site.json');
+        $this->assertDirectoryDoesNotExist($this->sites . '/old');
+    }
+
+    public function testDownloadOfANameThatIsNotAnArchivedSiteAnswers404(): void
+    {
+        $this->writeSite($this->sites . '/live', 'live', 'uuid-live');
+        mkdir($this->archived, 0777, true);
+        foreach (array('missing', '../' . basename($this->sites) . '/live', '..', '%2e%2e', '') as $name) {
+            $result = $this->invoke('POST', array('archivedName' => $name), 'download');
+            $this->assertSame(404, $result['status'], $name);
+        }
+        $this->assertDirectoryDoesNotExist($this->published);
+    }
 }
 
 /** Minimal $GLOBALS['HAXCMS'] for the archived sites routes. */
@@ -146,6 +179,8 @@ class ArchivedSitesHaxcmsStub
 {
     public $sitesDirectory = '';
     public $archivedDirectory = '';
+    public $publishedDirectory = '';
+    public $basePath = '/';
     public $configDirectory = '';
     public $config;
 

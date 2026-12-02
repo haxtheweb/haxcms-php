@@ -2,17 +2,21 @@
 include_once dirname(__FILE__) . '/../../siteRoutes/SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../PageCheckStatus.php';
 include_once dirname(__FILE__) . '/../../JSONOutlineSchemaItem.php';
+include_once dirname(__FILE__) . '/../../SiteExport.php';
 /**
  * Archived sites for the workbench (haxtheweb/issues#3455):
  * GET v1/archived-sites lists what archiveSite moved into <root>/_archived,
- * POST v1/archived-sites/:archivedName/restore brings one back.
+ * POST v1/archived-sites/:archivedName/restore brings one back and
+ * POST v1/archived-sites/:archivedName/download zips one without restoring it.
  *
  * Invariants:
- * - Only folders directly inside <root>/_archived are listed or restored,
- *   and both ends of a restore are realpath-checked inside their roots, so a
+ * - Only folders directly inside <root>/_archived are listed, restored or
+ *   downloaded, and both ends of a restore are realpath-checked inside their roots, so a
  *   crafted name cannot move anything else.
  * - A restore never overwrites: when a live site already has the archived
  *   site's name the request answers 409 and nothing moves.
+ * - A download leaves the archive where it is; the zip gets the same
+ *   unguessable published name downloadSite gives a live site's export.
  * - A site is restored under its own machine name (metadata.site.name), so
  *   an archive renamed name-1 on a collision comes back as name.
  * - Under HAXiam the roots are the signed-in user's own (HAXCMS_ROOT is
@@ -134,15 +138,23 @@ if (!class_exists('ArchivedSites')) {
             return $data;
         }
 
-        /** Answers array(statusCode, data). */
-        public static function restore($rawName)
+        /** The archived folder $rawName names, with its manifest, or null. */
+        public static function find($rawName)
         {
             $archivedName = self::folderName($rawName);
             $source = $archivedName === '' ? false : self::contained(self::archivedRoot(), $archivedName);
             $manifest = ($source !== false && is_dir($source)) ? self::readManifest($source) : null;
-            if (!$manifest) {
+            return $manifest ? array($archivedName, $source, $manifest) : null;
+        }
+
+        /** Answers array(statusCode, data). */
+        public static function restore($rawName)
+        {
+            $found = self::find($rawName);
+            if ($found === null) {
                 return array(404, array('message' => 'Site not found'));
             }
+            list($archivedName, $source, $manifest) = $found;
             $name = self::folderName(
                 (isset($manifest->metadata->site->name) && is_string($manifest->metadata->site->name)) ? $manifest->metadata->site->name : ''
             );
@@ -166,6 +178,20 @@ if (!class_exists('ArchivedSites')) {
                 'detail' => 'Site restored',
             ));
         }
+
+        /** Answers array(statusCode, data); the archive does not move. */
+        public static function download($rawName)
+        {
+            $found = self::find($rawName);
+            if ($found === null) {
+                return array(404, array('message' => 'Site not found'));
+            }
+            $export = SiteExport::export($found[1], $found[0]);
+            if ($export === false) {
+                return array(500, array('message' => 'Unable to download site'));
+            }
+            return array(200, $export);
+        }
     }
 }
 
@@ -187,6 +213,10 @@ return function ($context) {
         $send(200, ArchivedSites::listing());
         return;
     }
-    $result = ArchivedSites::restore(isset($context->params['archivedName']) ? $context->params['archivedName'] : '');
+    $archivedName = isset($context->params['archivedName']) ? $context->params['archivedName'] : '';
+    $route = isset($context->routeSuffix) && is_string($context->routeSuffix) ? $context->routeSuffix : '';
+    $result = preg_match('#/download$#', $route) === 1
+        ? ArchivedSites::download($archivedName)
+        : ArchivedSites::restore($archivedName);
     $send($result[0], $result[1]);
 };

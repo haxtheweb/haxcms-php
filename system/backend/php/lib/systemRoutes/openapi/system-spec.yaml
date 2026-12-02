@@ -634,6 +634,42 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+  /system/api/v1/archived-sites/{archivedName}/download:
+    parameters:
+      - name: archivedName
+        in: path
+        required: true
+        description: The archived site's folder, as listArchivedSites gives it.
+        schema:
+          type: string
+    post:
+      tags:
+        - lifecycle
+      operationId: downloadArchivedSite
+      summary: Download an archived site as a zip without restoring it
+      description: >-
+        Zips the archived site the same way downloadSite zips a live one and
+        answers the same link and name. The archived site stays archived.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Site download response (link, name)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          description: The site could not be zipped
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
   /system/api/v1/sites/{siteName}/download:
     parameters:
       - $ref: "#/components/parameters/SiteName"
