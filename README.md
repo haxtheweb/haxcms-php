@@ -53,11 +53,11 @@ New to the HAX ecosystem? **[Start here](https://github.com/haxtheweb/issues/blo
 - Supports PHP 8.3+
 - Requires `curl`, `zip`, `gd`, and `xml` modules be installed
 - Apache 2.4
-# Requirements (node, still in development)
-```bash
-cd system/backend/nodejs
-yarn run dev
-```
+# Requirements (Node.js)
+- The Node.js backend is its own project: https://github.com/haxtheweb/haxcms-nodejs
+
+# Local development
+- `npm run dev` starts this repo in [DDEV](https://ddev.com/) (`.ddev/config.yaml`) and opens it; log in with `admin` / `admin`.
 
 ## Quick Install
 ```bash
