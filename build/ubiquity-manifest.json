@@ -17810,9 +17810,9 @@
         "lib/hax-toolbar.js": ["1db0b261175e7e7fcdd465dc712faaa4", "4f30543433c29d028dfd1f4b290778ea"],
         "lib/hax-tray-browser-styles.js": ["5c7639b6ac94bffe9c7e9e38eea79a84", "23639c2547d048a8f41fe02795fba1cc"],
         "lib/hax-tray-button.js": ["f41379d0f04c1091ee7808e068a7e450", "59b291a233c24b5d381971b695a84f99"],
-        "lib/hax-tray-files.js": ["a3de6e15a39018c7bc09319e0b5af088", "40605ca11d550cf33819fe08d2e8a2b4"],
-        "lib/hax-tray-upload.js": ["f575320809f0cbe2c6bf3a2851623870", "7ead6f9c7faf16eec7a491a5a625e1ca"],
-        "lib/hax-tray.js": ["ddaa643fdf06f8d1cba2e554e964e3ff", "4e9acc5b72a62026a10960ecb84dbf92"],
+        "lib/hax-tray-files.js": ["ed15ad169cbf13f64e63ac3131655a58", "933d075c82267019a6ba2241fa49e373"],
+        "lib/hax-tray-upload.js": ["30faced9ade7e614264879157cefa9c8", "7c7c412f874459ad58327ba5602cb151"],
+        "lib/hax-tray.js": ["8925a99ec40df79183e8d6500916bd55", "6879a92b0398bb0c711d91bf11ded6b8"],
         "lib/hax-ui-styles.js": ["ddabd889c0c44c2e18de22bdeda5fe51", "59f644b5dbb58034338aa63e18b2ff19"],
         "lib/hax-upload-field.js": ["662260cf733148b45fcc4d322a42e14a", "fb600851910ddd3019777642609be5e1"],
         "lib/hax-view-source.js": ["bc1136607d644c07244408057e21856e", "1b762669e38365386aea04985d4a234f"],
@@ -20079,7 +20079,7 @@
         "locales/hax.da.json": ["ecc4d349396365f25c006f18bcd187b9", "ecc4d349396365f25c006f18bcd187b9"],
         "locales/hax.de.json": ["8b0a6cda5e48ca12da5d793c8b4b59de", "8b0a6cda5e48ca12da5d793c8b4b59de"],
         "locales/hax.el.json": ["04f10b75bb6b109fd2eda24bf069b76b", "04f10b75bb6b109fd2eda24bf069b76b"],
-        "locales/hax.en.json": ["24cbaaa84b015bfe769e47eac65f79f9", "24cbaaa84b015bfe769e47eac65f79f9"],
+        "locales/hax.en.json": ["705518f293bd18833aa17f0ba8be64b7", "705518f293bd18833aa17f0ba8be64b7"],
         "locales/hax.eo.json": ["42e6744864399a0a7ea51db5a980cfa4", "42e6744864399a0a7ea51db5a980cfa4"],
         "locales/hax.es.json": ["49ba202500e51d87b593c6290baf10ed", "49ba202500e51d87b593c6290baf10ed"],
         "locales/hax.et.json": ["e31d2e9d4e1a2791d9e9b7dfaa0ac56c", "e31d2e9d4e1a2791d9e9b7dfaa0ac56c"],
@@ -31943,7 +31943,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["853e620e6dd4e14507f83fc4406ade62", "853e620e6dd4e14507f83fc4406ade62"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["0b4125a591379561521bbb7b98ecdbc7", "c540b3b6e802b301223477261598f9f4"]
+        "lib/translation-manifest.json": ["9eb2246b489294adae104e3e7246c025", "c540b3b6e802b301223477261598f9f4"]
       },
       "source": "elements/i18n-manager",
       "version": "26.11.0"
@@ -58650,7 +58650,7 @@
     }
   },
   "source": {
-    "commit": "56c66542bd3d3c0888a17e935b287731a461dc47",
+    "commit": "e22f734c052760d06d22c7a329fb3c15bd891fce",
     "repository": "haxtheweb/webcomponents",
     "version": "26.11.0"
   },
