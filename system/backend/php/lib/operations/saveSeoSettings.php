@@ -247,6 +247,19 @@ trait OperationsRouteSaveSeoSettings {
           $site->manifest->metadata->site->logo,
           ''
         );
+        // the logo is read from disk to size the site's icons: refuse a
+        // path that leaves the site (same rule as haxcms-nodejs)
+        if (
+          $site->manifest->metadata->site->logo !== '' &&
+          SanitizeContent::isUnsafeRelativePath($site->manifest->metadata->site->logo)
+        ) {
+          return array(
+            '__failed' => array(
+              'status' => 400,
+              'message' => 'Invalid logo path',
+            )
+          );
+        }
       }
 
       $domainValue = null;

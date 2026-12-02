@@ -579,6 +579,29 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertObjectNotHasProperty('sameAs', $this->persisted()->metadata->site);
     }
 
+    public function testSeoLogoRefusesAPathThatLeavesTheSite(): void
+    {
+        // the logo is read from disk to size the site's icons; same rule as
+        // haxcms-nodejs saveSeoSettings (isUnsafeRelativePath)
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'seo' => array('logo' => 'files/logo.png'),
+        );
+        $this->ops->saveSeoSettings();
+        $this->assertSame('files/logo.png', $this->persisted()->metadata->site->logo);
+        foreach (array('files/../../config/config.php', '../x.png', '/etc/passwd') as $logo) {
+            $this->ops->params = array(
+                'site_token' => 'good',
+                'site' => array('name' => $this->siteName),
+                'seo' => array('logo' => $logo),
+            );
+            $result = $this->ops->saveSeoSettings();
+            $this->assertSame(400, $result['__failed']['status'], $logo);
+            $this->assertSame('files/logo.png', $this->persisted()->metadata->site->logo);
+        }
+    }
+
     public function testSeoBooleanSettingsInterpretation(): void
     {
         $this->ops->params = array(

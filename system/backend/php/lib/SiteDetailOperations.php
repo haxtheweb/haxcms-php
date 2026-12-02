@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/SanitizeContent.php';
+include_once dirname(__FILE__) . '/Licenses.php';
 
 /**
  * Single-field site operations: the site-level counterpart of the node
@@ -23,6 +24,17 @@ include_once dirname(__FILE__) . '/SanitizeContent.php';
  *   banner; an empty value removes either, and an image that does not pass
  *   is refused. Both belong to the author settings, so a site whose platform
  *   turns those off (authorManifest: false) refuses them
+ * - the logo (metadata.site.logo) is tag-free, passes the URL allow-list and
+ *   is never a path that leaves the site (no `..` segment, not absolute):
+ *   it is read from disk to size the site's icons. An empty value removes
+ *   it. It belongs to the SEO settings (seoManifest)
+ * - the license (manifest.license) is a code on the license list
+ *   (Licenses.php, HAXCMSLicenses); anything else, empty included, is refused
+ * - the author's email is a plain address, and the author's two social
+ *   links pass the URL allow-list; an empty value removes either. Author
+ *   settings, like the name and image
+ * - the logo and license appear in the generated files, so changing either
+ *   rebuilds them, as the SEO settings save does
  */
 class SiteDetailOperations
 {
@@ -34,12 +46,32 @@ class SiteDetailOperations
         'setImageAlt',
         'setAuthorName',
         'setAuthorImage',
+        'setLogo',
+        'setLicense',
+        'setAuthorEmail',
+        'setAuthorSocialLink',
+        'setAuthorSocialLink2',
     );
+
+    // operations whose value appears in the generated files
+    const REBUILDS_MANAGED_FILES = array('setLogo', 'setLicense');
+
+    const EMAIL = '/^[^\\s@<>"\']+@[^\\s@<>"\']+\\.[^\\s@<>"\']+$/';
 
     // operations that change a settings form a platform can turn off
     const OPERATION_CAPABILITIES = array(
         'setAuthorName' => 'authorManifest',
         'setAuthorImage' => 'authorManifest',
+        'setLicense' => 'authorManifest',
+        'setAuthorEmail' => 'authorManifest',
+        'setAuthorSocialLink' => 'authorManifest',
+        'setAuthorSocialLink2' => 'authorManifest',
+        'setLogo' => 'seoManifest',
+    );
+
+    const CAPABILITY_REFUSED = array(
+        'authorManifest' => 'Author settings are disabled for this site',
+        'seoManifest' => 'SEO settings are disabled for this site',
     );
 
     /**
@@ -64,7 +96,7 @@ class SiteDetailOperations
             isset(self::OPERATION_CAPABILITIES[$operation]) &&
             !self::platformAllows($site, self::OPERATION_CAPABILITIES[$operation])
         ) {
-            return self::failed(403, 'Author settings are disabled for this site');
+            return self::failed(403, self::CAPABILITY_REFUSED[self::OPERATION_CAPABILITIES[$operation]]);
         }
         switch ($operation) {
             case 'setTitle':
@@ -158,12 +190,79 @@ class SiteDetailOperations
                 }
                 $author->image = $image;
                 break;
+            case 'setLogo':
+                $raw = self::optionalString($details, 'logo');
+                if (is_array($raw)) {
+                    return $raw;
+                }
+                $siteMeta = self::siteMetadata($site);
+                if ($raw === '') {
+                    unset($siteMeta->logo);
+                    break;
+                }
+                $logo = SanitizeContent::sanitizeURLValue(trim(strip_tags($raw)), '');
+                // the logo is read from disk to size the site's icons: it
+                // never names a path outside the site
+                if ($logo === '' || SanitizeContent::isUnsafeRelativePath($logo)) {
+                    return self::failed(400, 'logo must be a file in the site or a web address');
+                }
+                $siteMeta->logo = $logo;
+                break;
+            case 'setLicense':
+                $code = HAXCMSLicenses::normalize(
+                    array_key_exists('license', $details) && is_string($details['license'])
+                        ? strip_tags($details['license'])
+                        : ''
+                );
+                if (!$code) {
+                    return self::failed(400, 'license must be a license on the list');
+                }
+                $site->manifest->license = $code;
+                break;
+            case 'setAuthorEmail':
+                $raw = self::optionalString($details, 'authorEmail');
+                if (is_array($raw)) {
+                    return $raw;
+                }
+                $author = self::author($site);
+                $email = trim(strip_tags($raw));
+                if ($email === '') {
+                    unset($author->email);
+                    break;
+                }
+                if (strlen($email) > 254 || !preg_match(self::EMAIL, $email)) {
+                    return self::failed(400, 'authorEmail must be an email address');
+                }
+                $author->email = $email;
+                break;
+            case 'setAuthorSocialLink':
+            case 'setAuthorSocialLink2':
+                $key = $operation === 'setAuthorSocialLink' ? 'socialLink' : 'socialLink2';
+                $field = $operation === 'setAuthorSocialLink' ? 'authorSocialLink' : 'authorSocialLink2';
+                $raw = self::optionalString($details, $field);
+                if (is_array($raw)) {
+                    return $raw;
+                }
+                $author = self::author($site);
+                if ($raw === '') {
+                    unset($author->{$key});
+                    break;
+                }
+                $link = SanitizeContent::sanitizeURLValue(trim(strip_tags($raw)), '');
+                if ($link === '') {
+                    return self::failed(400, $field . ' must be a web address');
+                }
+                $author->{$key} = $link;
+                break;
         }
         if (!isset($site->manifest->metadata->site) || !is_object($site->manifest->metadata->site)) {
             $site->manifest->metadata->site = new stdClass();
         }
         $site->manifest->metadata->site->updated = time();
         $site->manifest->save(false);
+        if (in_array($operation, self::REBUILDS_MANAGED_FILES, true)) {
+            $site->rebuildManagedFiles();
+        }
         $site->updateAlternateFormats();
         $site->gitCommit('Site operation: ' . $operation);
         return array(
@@ -198,8 +297,15 @@ class SiteDetailOperations
             'icon' => $variable('icon'),
             'image' => $variable('image'),
             'imageAlt' => $variable('imageAlt'),
+            'logo' => isset($site->manifest->metadata->site) && is_object($site->manifest->metadata->site) && isset($site->manifest->metadata->site->logo)
+                ? (string) $site->manifest->metadata->site->logo
+                : '',
+            'license' => isset($site->manifest->license) ? (string) $site->manifest->license : '',
             'authorName' => $authorValue('name'),
             'authorImage' => $authorValue('image'),
+            'authorEmail' => $authorValue('email'),
+            'authorSocialLink' => $authorValue('socialLink'),
+            'authorSocialLink2' => $authorValue('socialLink2'),
             'updated' => isset($site->manifest->metadata->site->updated) ? $site->manifest->metadata->site->updated : null,
         );
     }
@@ -216,6 +322,32 @@ class SiteDetailOperations
             $site->manifest->metadata->theme->variables = new stdClass();
         }
         return $site->manifest->metadata->theme->variables;
+    }
+
+    /**
+     * The operation's value: a string, or null / "" to remove it. Anything
+     * else (or no value at all) is refused: a __failed array is returned.
+     */
+    private static function optionalString($details, $key)
+    {
+        if (!array_key_exists($key, $details)) {
+            return self::failed(400, $key . ' is required');
+        }
+        if ($details[$key] === null) {
+            return '';
+        }
+        if (!is_string($details[$key])) {
+            return self::failed(400, $key . ' must be text');
+        }
+        return trim($details[$key]);
+    }
+
+    private static function siteMetadata($site)
+    {
+        if (!isset($site->manifest->metadata->site) || !is_object($site->manifest->metadata->site)) {
+            $site->manifest->metadata->site = new stdClass();
+        }
+        return $site->manifest->metadata->site;
     }
 
     private static function author($site)
