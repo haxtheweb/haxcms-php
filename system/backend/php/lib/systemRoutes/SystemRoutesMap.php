@@ -151,6 +151,7 @@ class SystemRoutesMap
                 'v1/sites/:siteName/clone' => dirname(__FILE__) . '/v1/lifecycle.php',
                 'v1/sites/:siteName/archive' => dirname(__FILE__) . '/v1/lifecycle.php',
                 'v1/archived-sites/:archivedName/restore' => dirname(__FILE__) . '/v1/archivedSites.php',
+                'v1/archived-sites/:archivedName/download' => dirname(__FILE__) . '/v1/archivedSites.php',
                 'v1/sites/:siteName/download' => dirname(__FILE__) . '/v1/lifecycle.php',
                 'v1/sites/:siteName/download-skeleton' => dirname(__FILE__) . '/v1/lifecycle.php',
                 'v1/sites/:siteName/save-as-template' => dirname(__FILE__) . '/v1/lifecycle.php',
