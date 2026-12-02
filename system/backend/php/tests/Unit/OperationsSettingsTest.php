@@ -956,6 +956,51 @@ class OperationsSettingsTest extends TestCase
         $this->assertTrue($found, 'listSites should include the discovered site');
     }
 
+    public function testListSitesCarriesStoredPageCheckStatusOnlyForSitesWithResults(): void
+    {
+        require_once dirname(__DIR__, 2) . '/lib/PageCheckStatus.php';
+        $this->haxcms->validRequestToken = true;
+        $sitesDir = HAXCMS_ROOT . '/' . $this->haxcms->sitesDirectory;
+        $items = array((object)array('id' => 'item-1'), (object)array('id' => 'item-2'));
+        $sites = array(
+            'Checked Site' => '8f1c2a3b-0000-4000-8000-' . substr(bin2hex(random_bytes(6)), 0, 12),
+            'Unchecked Site' => '11111111-2222-4333-8444-' . substr(bin2hex(random_bytes(6)), 0, 12),
+        );
+        foreach ($sites as $title => $uuid) {
+            $dir = $sitesDir . '/status-site-' . uniqid();
+            mkdir($dir, 0777, true);
+            $this->pathsToClean[] = $dir;
+            file_put_contents($dir . '/site.json', json_encode((object)array(
+                'id' => $uuid,
+                'title' => $title,
+                'metadata' => (object)array('site' => (object)array('name' => basename($dir))),
+                'items' => $items,
+            )));
+        }
+        PageCheckStatus::writeReport($this->haxcms->configDirectory, $sites['Checked Site'], array(
+            'source' => 'save',
+            'pages' => array('item-2' => array('fix' => 0, 'check' => 1)),
+        ), 42);
+        $this->ops->params = array('user_token' => 'good');
+        $result = $this->ops->listSites();
+        $byTitle = array();
+        foreach ($result['data']['items'] as $item) {
+            if (isset($item->title)) {
+                $byTitle[$item->title] = $item;
+            }
+        }
+        $this->assertEquals((object)array('pageCheck' => (object)array(
+            'state' => 'check',
+            'fix' => 0,
+            'check' => 1,
+            'pagesChecked' => 1,
+            'pagesTotal' => 2,
+            'checked' => 42,
+        )), $byTitle['Checked Site']->metadata->site->status);
+        $this->assertFalse(isset($byTitle['Unchecked Site']->metadata->site->status));
+        $this->assertFalse(isset($byTitle['Checked Site']->items));
+    }
+
     // ===== siteSearch =====
 
     public function testSiteSearchFailsWithMissingSiteName(): void

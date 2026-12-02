@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../PageCheckStatus.php';
 trait OperationsRouteListSites {
   public function listSites() {
     if (isset($this->params['user_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['user_token'], $GLOBALS['HAXCMS']->getActiveUserName())) {
@@ -27,6 +28,17 @@ trait OperationsRouteListSites {
               $site->slug = $GLOBALS['HAXCMS']->basePath . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $item . '/';
               if (isset($site->metadata) && is_object($site->metadata)) {
                 $site->metadata->pageCount = isset($site->items) && is_array($site->items) ? count($site->items) : 0;
+                // what needs attention, for the workbench (haxtheweb/issues#3455)
+                $pageCheck = PageCheckStatus::summarize(
+                  PageCheckStatus::readRecord($GLOBALS['HAXCMS']->configDirectory, isset($site->id) ? $site->id : ''),
+                  isset($site->items) ? $site->items : array()
+                );
+                if ($pageCheck !== null) {
+                  if (!isset($site->metadata->site) || !is_object($site->metadata->site)) {
+                    $site->metadata->site = new stdClass();
+                  }
+                  $site->metadata->site->status = (object) array('pageCheck' => (object) $pageCheck);
+                }
               }
               // we don't need all items stored here
               unset($site->items);

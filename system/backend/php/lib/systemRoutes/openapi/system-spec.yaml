@@ -3792,6 +3792,11 @@ components:
       description: >
         Site listing payload returned by listSites. A top-level JSON Outline
         Schema wrapper whose `items` array contains per-site manifest summaries.
+        A site whose pages have page check results carries them as
+        `metadata.site.status.pageCheck` (state fix / check / clear, fix and
+        check counts, pagesChecked, pagesTotal, checked as Unix time), rolled
+        up from the per-site record POST x/api/v1/site/page-check stores
+        (haxtheweb/issues#3455). Sites without results have no `status`.
       properties:
         id:
           type: string

@@ -293,6 +293,50 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+  /x/api/v1/site/page-check:
+    post:
+      tags:
+        - reports
+      operationId: reportSitePageCheck
+      summary: Store page check results for pages of this site
+      description: >-
+        Page check runs in the browser; this stores what it found so the
+        workbench can show it (haxtheweb/issues#3455). The editor reports a
+        page after it saves (source "save") and a site Insights scan reports
+        every page it scanned (source "insights"). Each reported page's
+        counts replace what was stored for it. Ids that are not pages of this
+        site are ignored. The record is kept per site UUID in the private
+        config cascade, outside the site folder, so it is never cloned,
+        committed or published. Answers the site's rolled-up status.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PageCheckReport"
+      responses:
+        "200":
+          description: The site's page check status after the report
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/PageCheckStatus"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/site/appearance:
     patch:
       tags:
@@ -4189,6 +4233,59 @@ components:
           type: object
           additionalProperties:
             type: string
+    PageCheckReport:
+      type: object
+      required:
+        - pages
+      properties:
+        source:
+          type: string
+          enum:
+            - save
+            - insights
+          default: save
+          description: What ran the page check.
+        pages:
+          type: object
+          description: Page check counts by page id.
+          additionalProperties:
+            type: object
+            properties:
+              fix:
+                type: integer
+                minimum: 0
+                description: Findings to fix.
+              check:
+                type: integer
+                minimum: 0
+                description: Findings to review.
+      additionalProperties: false
+    PageCheckStatus:
+      type: object
+      nullable: true
+      description: >-
+        A site's page check status, rolled up over the pages still in its
+        outline. Null when none of them has been checked. listSites returns
+        it as metadata.site.status.pageCheck.
+      properties:
+        state:
+          type: string
+          enum:
+            - fix
+            - check
+            - clear
+          description: The worst state over the checked pages.
+        fix:
+          type: integer
+        check:
+          type: integer
+        pagesChecked:
+          type: integer
+        pagesTotal:
+          type: integer
+        checked:
+          type: integer
+          description: Unix time of the newest report.
     LinkCheckRequest:
       type: object
       required:
