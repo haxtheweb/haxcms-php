@@ -25765,7 +25765,7 @@
         "lib/theme-screenshots/theme-writing-theme.jpg": ["b1837a4038faf9b9cc30335f25bb6d7f", "b1837a4038faf9b9cc30335f25bb6d7f"],
         "lib/theme-screenshots/theme-wysiwyg96-theme-thumb.jpg": ["53e0479ec867587b7a1ad5fc74500bec", "53e0479ec867587b7a1ad5fc74500bec"],
         "lib/theme-screenshots/theme-wysiwyg96-theme.jpg": ["d180116d7750d6c4cb2b659728f71df1", "d180116d7750d6c4cb2b659728f71df1"],
-        "lib/themes.json": ["4a44ee7f5984d45f0041b1e2eee07cfc", "3b78cecfbc1184956432615955eff24b"],
+        "lib/themes.json": ["3b78cecfbc1184956432615955eff24b", "3b78cecfbc1184956432615955eff24b"],
         "lib/ui-components/active-item/site-active-fields.js": ["fb660e3027396e5832fb0ee576440ed7", "1ee20b8004778af80a19b4d244c44814"],
         "lib/ui-components/active-item/site-active-media-banner.js": ["6f0636a24771cfdd296c838960d446ba", "ae0b744bfa8d977729ce38f54bf9d7ba"],
         "lib/ui-components/active-item/site-active-tags.js": ["6fc4381f0653df30a8972d76bca08ada", "52dbbc1cc467bc4cb6b6974d0a38e55c"],
@@ -31957,7 +31957,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["853e620e6dd4e14507f83fc4406ade62", "853e620e6dd4e14507f83fc4406ade62"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["9eb2246b489294adae104e3e7246c025", "11808683bd8d77a9df8fe919ae069ca6"]
+        "lib/translation-manifest.json": ["71664704572907071eb844fd1628a48c", "11808683bd8d77a9df8fe919ae069ca6"]
       },
       "source": "elements/i18n-manager",
       "version": "26.11.0"
@@ -58664,7 +58664,7 @@
     }
   },
   "source": {
-    "commit": "80b4f0a195be0351854acbccc8eef49fa63b8cbd",
+    "commit": "850ebe7bcd3d2c10d06d4d1e04d04d3eef243eea",
     "repository": "haxtheweb/webcomponents",
     "version": "26.11.0"
   },
