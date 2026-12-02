@@ -2290,7 +2290,7 @@
         "lib/assets/sounds/coin2.mp3": ["fc6de1ab0374bb3b1f8084a98d0ded56", "fc6de1ab0374bb3b1f8084a98d0ded56"],
         "lib/assets/sounds/hit.mp3": ["197cbc69c471d4d8d725be1589ca3029", "197cbc69c471d4d8d725be1589ca3029"],
         "lib/assets/sounds/success.mp3": ["9eaae2a4f713ce3b06a9c5f89000493f", "9eaae2a4f713ce3b06a9c5f89000493f"],
-        "lib/v2/AppHaxBackendAPI.js": ["c3d98948e5b82e00132e9abf391b6c2b", "9f9ad350621d018ecb304f389032eb56"],
+        "lib/v2/AppHaxBackendAPI.js": ["a2066cbed1c271d4e4ceced07612190d", "7a1653b6d2a26d370b59ce4c8ab883f0"],
         "lib/v2/AppHaxRouter.js": ["0955fb7aee12da19d2ee4d7f22a831c4", "8b7dc9d40daf5e9e8eebb89ca54e2db4"],
         "lib/v2/AppHaxStore.js": ["ec16d23414141acbdbe1e68eb359962c", "1b7e7159856a25cbd581bfbb5b788418"],
         "lib/v2/HAXIAM_API_SPEC.md": ["381451d6e1c58f8f71cfe6dd85f29a23", "381451d6e1c58f8f71cfe6dd85f29a23"],
@@ -2307,7 +2307,7 @@
         "lib/v2/app-hax-scroll-button.js": ["2eaf0cd4468a46c34688ed0caffe1974", "a1cb901b089ccb6c525d6c11430a214f"],
         "lib/v2/app-hax-search-results.js": ["3f76c607d6d4d34ecb5690ceb8aa1a3f", "26debfb94b47b3c929b512c85b76a4c0"],
         "lib/v2/app-hax-simple-hat-progress.js": ["bdd9b805e46b19c3bd0a30cbbc549abb", "48f935dd4026d353dee1691adc75d8bb"],
-        "lib/v2/app-hax-site-bar.js": ["cc4c4e8d236214e60c61394995d94e96", "81e3a056f0d01b744b9c5c4d19d60b4a"],
+        "lib/v2/app-hax-site-bar.js": ["eae6a984ca42dc85a645842182276fa9", "76031576cc8848375e97221db4a73d79"],
         "lib/v2/app-hax-site-creation-modal.js": ["657b9e60cdffb77feb759a3533ad6609", "688e7fb4bb2132ad1a9e1958bd9640ff"],
         "lib/v2/app-hax-site-details.js": ["f1cae7ffdf9b03372ccc7225bf090ba4", "878115b773470a10c26c56a10066b9c8"],
         "lib/v2/app-hax-site-login.js": ["cc74f25b68195828ce6051ebfd2e1c98", "e8f92240771cc74c5fe7bdd33168aeee"],
@@ -2848,7 +2848,7 @@
         "locales/app-hax-site-bar.da.json": ["51ee735c8d9b6eb8f342f7e7ab1030f1", "51ee735c8d9b6eb8f342f7e7ab1030f1"],
         "locales/app-hax-site-bar.de.json": ["f1ca3c7846e7f04a28426d3b309b133f", "f1ca3c7846e7f04a28426d3b309b133f"],
         "locales/app-hax-site-bar.el.json": ["d4414783b8e6096bca80f9e0731265bb", "d4414783b8e6096bca80f9e0731265bb"],
-        "locales/app-hax-site-bar.en.json": ["23c621c9d7375cfa530e38d96eb17720", "23c621c9d7375cfa530e38d96eb17720"],
+        "locales/app-hax-site-bar.en.json": ["ec24210a1e46748d23edc7e0b20fb82a", "ec24210a1e46748d23edc7e0b20fb82a"],
         "locales/app-hax-site-bar.eo.json": ["ecd1861ccf3f9473ca37d69829369571", "ecd1861ccf3f9473ca37d69829369571"],
         "locales/app-hax-site-bar.es.json": ["7bcf8bc61b6b0d2ba27c5eb2e023f57b", "7bcf8bc61b6b0d2ba27c5eb2e023f57b"],
         "locales/app-hax-site-bar.et.json": ["15f0da251aa9c1d1757e16b462d48e88", "15f0da251aa9c1d1757e16b462d48e88"],
@@ -15706,10 +15706,12 @@
     },
     "@haxtheweb/future-traveler-ar": {
       "files": {
-        "future-traveler-ar.js": ["ce49b37c433c6b37f3c0f46a5e910749", "57df9cedb6525caa1a56e6d5be4776f9"],
+        "future-traveler-ar.js": ["b64514ddb63298cdb9f56df92509b10d", "9cd0e107313fcb38ae5a5c3bd4c9c3d1"],
         "lib/future-traveler-ar-detect.js": ["acad8cabdfc42d705b8323337b2e9e5f", "ebfa222fbf2c2c6d93779a4cd08b764b"],
-        "lib/future-traveler-ar.docs.json": ["378cf1d1e80b9413e6c6a820b485689a", "378cf1d1e80b9413e6c6a820b485689a"],
-        "locales/future-traveler-ar.en.json": ["104cd84d017d76d6e39c50bd2ea747ff", "104cd84d017d76d6e39c50bd2ea747ff"]
+        "lib/future-traveler-ar-pixel.js": ["8635c196ecf480f11279b763fcf713b9", "898ba5b86db760b1e980337f5d9c214b"],
+        "lib/future-traveler-ar-scenes.js": ["d246b25ab999fa08e23e0891ca958baa", "2cf4c686a91182a1c749fa86c37e6acd"],
+        "lib/future-traveler-ar.docs.json": ["36b4c0f9771da34aebd9b96c182b66bc", "36b4c0f9771da34aebd9b96c182b66bc"],
+        "locales/future-traveler-ar.en.json": ["ea0761a339322f3798c6cb5c0b832d4a", "ea0761a339322f3798c6cb5c0b832d4a"]
       },
       "source": "elements/future-traveler-ar",
       "version": "26.11.0"
@@ -17813,7 +17815,7 @@
         "lib/hax-picker.js": ["1d2c96239e3ca552e0bae595c8ee9531", "64fed8b380ff708704db095b3d6babe7"],
         "lib/hax-plate-context.js": ["f04b24b6491e592c4fdbe488dee7587a", "903ec65376d8331bd1ff0e87195ca01e"],
         "lib/hax-stax-browser.js": ["8a56462408f06f01c342239aff1826a3", "a00d1690e54abf316cdd5c3f4cfdf22f"],
-        "lib/hax-store.js": ["bc64cbd72aabad922276768bea036aa4", "7ae97ff42a396ef1fa0b8d4825ff6345"],
+        "lib/hax-store.js": ["f623b081fe9f6c119a6c3b8b1faee321", "17bd96db2deb96a330e720c602f8bc5c"],
         "lib/hax-text-editor-button.js": ["590913d04d53d24e59be7ab42011ded2", "d17331c8075eddcc6eadfd257b0d059e"],
         "lib/hax-text-editor-paste-button.js": ["508d5e1cd97d4a737bbbd9e34be07b2d", "ed1f0f1b6695393ca35ba91b89924fb7"],
         "lib/hax-text-editor-toolbar.js": ["2599026eb5866440f40c85541a56461d", "5da673ce007dd53909988518bc805223"],
@@ -25520,7 +25522,7 @@
         "lib/core/insights/sections/insights-metadata.js": ["dc6503d8fdbf1322368ec53965c7cd42", "9f000c92ed6514a942056854f6321979"],
         "lib/core/insights/sections/insights-overview.js": ["838ffe2e8d04a7219c4c0efaadfcad28", "98d3ba8540025f9f69bb1f1d3ca42e00"],
         "lib/core/micros/haxcms-button-add.js": ["1814ce770782ab99bbbed7e72a6a122c", "df8449b0fc759f0968bf32e5d69f8867"],
-        "lib/core/micros/haxcms-in-place.js": ["f6d70fd027a9f59f44b5678e83ebc44b", "e8e1c7089a0bedbfbbcf715fe69f2206"],
+        "lib/core/micros/haxcms-in-place.js": ["c1a0c2d37249a2533e26a7902cd4d33a", "94d6ea5af2ecb7e34a7b2f1f375b84ba"],
         "lib/core/micros/haxcms-page-operations.js": ["1e29209ce90da174b4d40c9818dd6560", "7b62d3a96090cf116e78aec22fdfcc58"],
         "lib/core/revisions/revision-model.js": ["66619a4a54aec9bc745570eabbc69349", "b3a3cf6d35b555028d6556cfac996527"],
         "lib/core/themes/haxcms-basic-theme.js": ["60593e7318f4f72a8fd213075b30e636", "80f34ece64ce502d9bd9e519dd0eb1fd"],
@@ -25571,7 +25573,7 @@
         "lib/core/utils/EmailPageMixin.js": ["f8e0bf9201e66cd1ea57e3619e6a0c0b", "d235b276c360289de3cd9b6b2214f82a"],
         "lib/core/utils/ExportPageProgram.js": ["fc73c331993ab0d2343524a278b4f149", "f7d7cd638401f669fefde1787e00303f"],
         "lib/core/utils/ExportSiteProgram.js": ["ebe3570dab93d656f57f05e2c8130849", "7bf7e2465aec8711eaabcd990e39fea7"],
-        "lib/core/utils/HAXCMSApiMessages.js": ["74b0ab09ece1c365e61db474844d6132", "0590ca0e89d54989b738907cef9eddc6"],
+        "lib/core/utils/HAXCMSApiMessages.js": ["69e3448d17ba4ae3d3fb4ce217df7be7", "281c6655cfe28e0e3dab034cfc75ff61"],
         "lib/core/utils/HAXCMSButton.js": ["37e93b54fd38e42b43336d6cebfe3a06", "1bc43a2931bc3b981337d84e394e7eea"],
         "lib/core/utils/HAXCMSDesignSystems.js": ["526c4f2caa5faff91c174cbcac7e3304", "bf062daec453a6ad744d598c9c929898"],
         "lib/core/utils/HAXCMSEditModeContentStyles.js": ["6f91fdf154734ccc39a52559a653c115", "dbef81455308e4a3a03dc344ef42085e"],
@@ -25617,7 +25619,7 @@
         "lib/designSystems.json": ["4957d247f3727b7f259239659dbbe3be", "4957d247f3727b7f259239659dbbe3be"],
         "lib/development/haxcms-dev-theme.js": ["3d6a7d69aa841ccda30dc1c69b22343b", "dc739463dbad68a2da8e53f319e5fb6d"],
         "lib/hax-elements-registry.json": ["e03a93f31fe2a2dfdf425432944adaff", "e03a93f31fe2a2dfdf425432944adaff"],
-        "lib/haxcms-api-codes.json": ["22570a2c9bcb3cdacb9b1f861484a95c", "22570a2c9bcb3cdacb9b1f861484a95c"],
+        "lib/haxcms-api-codes.json": ["d9ade4ed4af9c6dcbb80634225885bae", "d9ade4ed4af9c6dcbb80634225885bae"],
         "lib/haxcms-elements.add-blocks.motion.json": ["79751ecae34f26fcf9f267ad5b8b43d6", "79751ecae34f26fcf9f267ad5b8b43d6"],
         "lib/haxcms-elements.configure.motion.json": ["867ffc25e4988b4e80402ab5ff1c23e2", "867ffc25e4988b4e80402ab5ff1c23e2"],
         "lib/haxcms-elements.docs.json": ["5a6c19497b37fd9b6897c30362081aaf", "5a6c19497b37fd9b6897c30362081aaf"],
@@ -26356,7 +26358,7 @@
         "locales/haxcms-api.da.json": ["921bb6b4387662a11c613b3a2b0180d5", "921bb6b4387662a11c613b3a2b0180d5"],
         "locales/haxcms-api.de.json": ["f78a1630eb9b4c25a3f8ca73f8264f8c", "f78a1630eb9b4c25a3f8ca73f8264f8c"],
         "locales/haxcms-api.el.json": ["5270e3d59b34e949280314f94c45ad77", "5270e3d59b34e949280314f94c45ad77"],
-        "locales/haxcms-api.en.json": ["9e7866c76868e1d6c2198db4316c6f0c", "9e7866c76868e1d6c2198db4316c6f0c"],
+        "locales/haxcms-api.en.json": ["7c111fbc9bd289af89272e6194bbdad8", "7c111fbc9bd289af89272e6194bbdad8"],
         "locales/haxcms-api.eo.json": ["3944589ca5a942f99555db496a920fdb", "3944589ca5a942f99555db496a920fdb"],
         "locales/haxcms-api.es.json": ["05c45d94320eceda233b5bb79b33ecfb", "05c45d94320eceda233b5bb79b33ecfb"],
         "locales/haxcms-api.et.json": ["50d87b86551a72437954366a44512e5b", "50d87b86551a72437954366a44512e5b"],
@@ -31496,7 +31498,7 @@
     },
     "@haxtheweb/haxma-theme": {
       "files": {
-        "haxma-theme.js": ["743b4d43069e1773c8fece15a441af20", "ada3b391b3d11bfe39b6d170fe228457"],
+        "haxma-theme.js": ["59656f37199e71cba9be35f772a77dc0", "8cb382deda76e20cbcca3088edb2d6fe"],
         "lib/haxma-theme.docs.json": ["9e56f47dcc914b7da5f817d19ec2c9ce", "9e56f47dcc914b7da5f817d19ec2c9ce"],
         "locales/haxma-theme.af.json": ["1e887cd512df26a1ef159272418c1ca3", "1e887cd512df26a1ef159272418c1ca3"],
         "locales/haxma-theme.am.json": ["73fd83250872159073db1c9811478aad", "73fd83250872159073db1c9811478aad"],
@@ -31607,7 +31609,7 @@
     },
     "@haxtheweb/haxor-slevin": {
       "files": {
-        "haxor-slevin.js": ["8a654aa051bfdf9a284ba243590666b3", "329ff54487f6f97c7344f5b93855e8eb"],
+        "haxor-slevin.js": ["d02737a3c15d02bbfc10ca7a28b14c69", "0164dc8c96f97449908d9e0adbb6b96f"],
         "lib/haxor-slevin.docs.json": ["ed49251bce6abe6411ab081368e95cf9", "ed49251bce6abe6411ab081368e95cf9"],
         "locales/haxor-slevin.af.json": ["34718a41ce6f12bc35274d204d7b68e8", "34718a41ce6f12bc35274d204d7b68e8"],
         "locales/haxor-slevin.am.json": ["0810f32cc0987a57c0ea5984c27f23cf", "0810f32cc0987a57c0ea5984c27f23cf"],
@@ -31957,7 +31959,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["853e620e6dd4e14507f83fc4406ade62", "853e620e6dd4e14507f83fc4406ade62"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["71664704572907071eb844fd1628a48c", "11808683bd8d77a9df8fe919ae069ca6"]
+        "lib/translation-manifest.json": ["11808683bd8d77a9df8fe919ae069ca6", "11808683bd8d77a9df8fe919ae069ca6"]
       },
       "source": "elements/i18n-manager",
       "version": "26.11.0"
@@ -33624,7 +33626,7 @@
     },
     "@haxtheweb/journey-theme": {
       "files": {
-        "journey-theme.js": ["dabc7f286a33fe4db05af8beb8a669fb", "1dd7f1cdfe2b3a0139ae4629a850bac2"],
+        "journey-theme.js": ["df0c2b79aec537170b7e1fa2c44e6418", "a2325d70ecbcc2271909c02cc362ee17"],
         "lib/journey-menu.js": ["fe9f326b8230a161c620d57c9f32175f", "1200e8d5e99ab9604a463c32c31e33d7"],
         "lib/journey-sidebar-theme-styles.js": ["e9587f43625c48cf2104d6e327c7f69e", "3ec20efeb2affd792cc44c8727a29424"],
         "lib/journey-sidebar-theme.js": ["b5163cd56a87f4da27ca1b54ace9abf3", "d61d7058212be9c7d5f626139d7c4f72"],
@@ -56422,7 +56424,7 @@
         "locales/vhs-blog-theme.yo.json": ["a1eba9e15d260830ec73b348ed54af2e", "a1eba9e15d260830ec73b348ed54af2e"],
         "locales/vhs-blog-theme.zh.json": ["7d19840c8ab3c29c6800adb93b9d7b18", "7d19840c8ab3c29c6800adb93b9d7b18"],
         "locales/vhs-blog-theme.zu.json": ["0ab32eb0e15df5a5257f5c587bbf6f25", "0ab32eb0e15df5a5257f5c587bbf6f25"],
-        "vhs-blog-theme.js": ["1695ea7e3a5f1a52fa434c4ffea83269", "8e3bef7c1750d218646173f22fc8ce9d"]
+        "vhs-blog-theme.js": ["f6edc34fb65e869a19798d9240eb0026", "f7291f6b6bc003581efa1caec90a0fde"]
       },
       "source": "elements/vhs-blog-theme",
       "version": "26.11.0"
@@ -58664,7 +58666,7 @@
     }
   },
   "source": {
-    "commit": "850ebe7bcd3d2c10d06d4d1e04d04d3eef243eea",
+    "commit": "e9f025a3bd2d29c07ec6d98489139f5124993a7b",
     "repository": "haxtheweb/webcomponents",
     "version": "26.11.0"
   },
