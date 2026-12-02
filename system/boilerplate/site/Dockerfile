@@ -1,7 +1,7 @@
 # Standalone HAXsite image (PHP + Apache).
 #
-# HAXCMS_IMAGE supplies the HAXcms core (build/, system/, babel files,
-# wc-registry.json) that stamped sites normally symlink up to a parent install.
+# HAXCMS_IMAGE supplies the HAXcms core (build/, system/, wc-registry.json)
+# that stamped sites normally symlink up to a parent install.
 # It tracks the latest published image by default; pin a version with
 #   docker build --build-arg HAXCMS_IMAGE=ghcr.io/haxtheweb/haxcms-php:<tag> .
 ARG HAXCMS_IMAGE=ghcr.io/haxtheweb/haxcms-php:latest
@@ -30,12 +30,8 @@ COPY . /var/www/html
 # exist in the container; replace them with the real files from HAXCMS_IMAGE.
 RUN rm -rf /var/www/html/build \
         /var/www/html/dist \
-        /var/www/html/wc-registry.json \
-        /var/www/html/assets/babel-top.js \
-        /var/www/html/assets/babel-bottom.js
+        /var/www/html/wc-registry.json
 COPY --from=haxcms /var/www/html/build /var/www/html/build
 COPY --from=haxcms /var/www/html/system /var/www/html/system
-COPY --from=haxcms /var/www/html/babel/babel-top.js /var/www/html/assets/babel-top.js
-COPY --from=haxcms /var/www/html/babel/babel-bottom.js /var/www/html/assets/babel-bottom.js
 COPY --from=haxcms /var/www/html/wc-registry.json /var/www/html/wc-registry.json
 RUN chown -R www-data:www-data /var/www/html

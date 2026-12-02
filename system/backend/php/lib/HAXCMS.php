@@ -1449,20 +1449,6 @@ class HAXCMS
                       $siteDirectoryPath . '/node_modules'
                   );
                 }
-                if (!is_link($siteDirectoryPath . '/assets/babel-top.js')) {
-                  @unlink($siteDirectoryPath . '/assets/babel-top.js');
-                  @symlink(
-                    '../../../babel/babel-top.js',
-                      $siteDirectoryPath . '/assets/babel-top.js'
-                  );
-                }
-                if (!is_link($siteDirectoryPath . '/assets/babel-bottom.js')) {
-                  @unlink($siteDirectoryPath . '/assets/babel-bottom.js');
-                  @symlink(
-                      '../../../babel/babel-bottom.js',
-                      $siteDirectoryPath . '/assets/babel-bottom.js'
-                  );
-                }
               }
             }
             $site->maybeUpgradeLegacyBootstrap();
