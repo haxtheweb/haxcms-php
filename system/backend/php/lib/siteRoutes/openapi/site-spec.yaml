@@ -468,7 +468,7 @@ paths:
       tags:
         - site
       operationId: updateSiteDetails
-      summary: Update one site field (title, description, icon or banner)
+      summary: Update one site field (title, description, icon, banner or author)
       description: >-
         Single-field site update, the site-level counterpart of updateItem.
         The operation names the one field that changes; nothing else in the
@@ -477,6 +477,11 @@ paths:
         allowed address schemes are kept, so a script or data address is
         refused; an empty image removes the banner and its alt text.
         setImageAlt sets the banner's alt text as plain text.
+        setAuthorName sets the author's name (metadata.author.name) as plain
+        text and setAuthorImage sets the author's image
+        (metadata.author.image) through the same address checks as the
+        banner; an empty value removes either. Both are refused (403) when
+        the site's platform turns author settings off (authorManifest).
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -499,6 +504,8 @@ paths:
                     - setIcon
                     - setImage
                     - setImageAlt
+                    - setAuthorName
+                    - setAuthorImage
                 title:
                   type: string
                 description:
@@ -511,11 +518,17 @@ paths:
                   nullable: true
                 imageAlt:
                   type: string
+                authorName:
+                  type: string
+                  nullable: true
+                authorImage:
+                  type: string
+                  nullable: true
       responses:
         "200":
           description: >-
-            The site's title, description, icon, banner image and banner alt
-            text after the update
+            The site's title, description, icon, banner image, banner alt
+            text, author name and author image after the update
           content:
             application/json:
               schema:
