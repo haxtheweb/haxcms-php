@@ -48,6 +48,11 @@ class SiteDetailOperationsTest extends TestCase
             {
                 $this->commits[] = $message;
             }
+            public $managed = 0;
+            public function rebuildManagedFiles($templates = array())
+            {
+                $this->managed++;
+            }
         };
     }
 
@@ -221,6 +226,93 @@ class SiteDetailOperationsTest extends TestCase
             // the other site fields are not author settings
             SiteDetailOperations::apply($site, array('operation' => 'setTitle', 'title' => 'T'));
             $this->assertSame('T', $site->manifest->title);
+        }
+    }
+
+    public function testSetLogoKeepsASiteFileRefusesPathsOutOfTheSiteRebuildsGeneratedFiles()
+    {
+        $site = $this->fakeSite();
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setLogo', 'logo' => ' files/logo.png '));
+        $this->assertSame('files/logo.png', $site->manifest->metadata->site->logo);
+        $this->assertSame('files/logo.png', $result['data']['logo']);
+        $this->assertSame(1, $site->managed);
+        foreach (array('files/../../etc/passwd', '../secret.png', '/etc/passwd', 'javascript:alert(1)', 'data:image/png;base64,AA') as $logo) {
+            $saves = $site->manifest->saves;
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setLogo', 'logo' => $logo));
+            $this->assertSame(400, $result['__failed']['status'], $logo);
+            $this->assertSame('files/logo.png', $site->manifest->metadata->site->logo);
+            $this->assertSame($saves, $site->manifest->saves);
+        }
+        SiteDetailOperations::apply($site, array('operation' => 'setLogo', 'logo' => ''));
+        $this->assertFalse(isset($site->manifest->metadata->site->logo));
+    }
+
+    public function testSetLicenseTakesOnlyACodeOnTheLicenseList()
+    {
+        $site = $this->fakeSite();
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setLicense', 'license' => 'CC0'));
+        $this->assertSame('cc0', $site->manifest->license);
+        $this->assertSame('cc0', $result['data']['license']);
+        $this->assertSame(1, $site->managed);
+        foreach (array('', 'not-a-license', '<b>by</b>x', null) as $license) {
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setLicense', 'license' => $license));
+            $this->assertSame(400, $result['__failed']['status'], var_export($license, true));
+        }
+        $this->assertSame('cc0', $site->manifest->license);
+    }
+
+    public function testSetAuthorEmailStoresAPlainAddressRefusesAnythingElseEmptyRemovesIt()
+    {
+        $site = $this->fakeSite();
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorEmail', 'authorEmail' => ' jane@example.com '));
+        $this->assertSame('jane@example.com', $site->manifest->metadata->author->email);
+        $this->assertSame('jane@example.com', $result['data']['authorEmail']);
+        $this->assertSame('Keep Me', $site->manifest->metadata->author->name);
+        foreach (array('jane', 'jane@', 'a b@c.d', '"x"@y.z', 7) as $email) {
+            $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorEmail', 'authorEmail' => $email));
+            $this->assertSame(400, $result['__failed']['status'], var_export($email, true));
+        }
+        SiteDetailOperations::apply($site, array('operation' => 'setAuthorEmail', 'authorEmail' => ''));
+        $this->assertFalse(isset($site->manifest->metadata->author->email));
+    }
+
+    public function testSetAuthorSocialLinksPassTheUrlFilter()
+    {
+        $site = $this->fakeSite();
+        SiteDetailOperations::apply($site, array('operation' => 'setAuthorSocialLink', 'authorSocialLink' => 'https://example.social/@jane'));
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorSocialLink2', 'authorSocialLink2' => 'https://example.org/jane'));
+        $this->assertSame('https://example.social/@jane', $site->manifest->metadata->author->socialLink);
+        $this->assertSame('https://example.org/jane', $result['data']['authorSocialLink2']);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAuthorSocialLink', 'authorSocialLink' => 'javascript:alert(1)'));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('https://example.social/@jane', $site->manifest->metadata->author->socialLink);
+        SiteDetailOperations::apply($site, array('operation' => 'setAuthorSocialLink', 'authorSocialLink' => null));
+        $this->assertFalse(isset($site->manifest->metadata->author->socialLink));
+        $this->assertSame('https://example.org/jane', $site->manifest->metadata->author->socialLink2);
+    }
+
+    public function testEachNewOperationFollowsItsSettingsPlatformSwitch()
+    {
+        $cases = array(
+            array('seoManifest', array('operation' => 'setLogo', 'logo' => 'files/l.png')),
+            array('authorManifest', array('operation' => 'setLicense', 'license' => 'by')),
+            array('authorManifest', array('operation' => 'setAuthorEmail', 'authorEmail' => 'a@b.co')),
+            array('authorManifest', array('operation' => 'setAuthorSocialLink', 'authorSocialLink' => 'https://a.b')),
+            array('authorManifest', array('operation' => 'setAuthorSocialLink2', 'authorSocialLink2' => 'https://a.b')),
+        );
+        foreach ($cases as $case) {
+            list($capability, $details) = $case;
+            $site = $this->fakeSite();
+            $site->manifest->metadata->platform = json_decode(json_encode(array('features' => array($capability => false))));
+            $result = SiteDetailOperations::apply($site, $details);
+            $this->assertSame(403, $result['__failed']['status'], $details['operation']);
+            $this->assertSame(0, $site->manifest->saves);
+            $other = $this->fakeSite();
+            $other->manifest->metadata->platform = json_decode(json_encode(array('features' => array(
+                ($capability === 'seoManifest' ? 'authorManifest' : 'seoManifest') => false,
+            ))));
+            $result = SiteDetailOperations::apply($other, $details);
+            $this->assertSame(200, $result['status'], $details['operation']);
         }
     }
 }

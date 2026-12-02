@@ -35,6 +35,31 @@ class SanitizeContent
     private static $policy = null;
 
     /**
+     * True when a value meant to be a site-relative path is unsafe: not a
+     * string, contains NUL or a `..` segment (either separator), or is
+     * absolute (leading slash or backslash, or a drive letter). A remote
+     * address (scheme://) is not a file path and is not judged here, except
+     * that a `..` segment or NUL is unsafe in any value. Same rule as
+     * haxcms-nodejs src/lib/pathConfinement.js isUnsafeRelativePath.
+     */
+    public static function isUnsafeRelativePath($value)
+    {
+        if (!is_string($value)) {
+            return true;
+        }
+        if (strpos($value, "\0") !== false) {
+            return true;
+        }
+        if (in_array('..', explode('/', str_replace('\\', '/', $value)), true)) {
+            return true;
+        }
+        if (preg_match('~^[a-z][a-z0-9+.-]*://~i', $value)) {
+            return false;
+        }
+        return (bool) preg_match('~^([\\\\/]|[a-z]:)~i', $value);
+    }
+
+    /**
      * The storage policy shared with haxcms-nodejs
      * (src/lib/haxcmsSanitizePolicy.json, haxtheweb/issues#3273): which tags
      * stay, which go with their content, and the attribute rules.

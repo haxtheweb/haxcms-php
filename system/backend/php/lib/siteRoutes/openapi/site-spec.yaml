@@ -468,7 +468,7 @@ paths:
       tags:
         - site
       operationId: updateSiteDetails
-      summary: Update one site field (title, description, icon, banner or author)
+      summary: Update one site field (title, description, icon, banner, logo, license or author)
       description: >-
         Single-field site update, the site-level counterpart of updateItem.
         The operation names the one field that changes; nothing else in the
@@ -482,6 +482,16 @@ paths:
         (metadata.author.image) through the same address checks as the
         banner; an empty value removes either. Both are refused (403) when
         the site's platform turns author settings off (authorManifest).
+        setLogo sets metadata.site.logo: a file in the site or a web address,
+        never a path with a `..` segment or an absolute path (400); empty
+        removes it; refused (403) when the platform turns SEO settings off
+        (seoManifest). setLicense sets manifest.license to a code on the
+        license list (anything else is 400). setAuthorEmail sets the author's
+        email (an address, or empty to remove it); setAuthorSocialLink and
+        setAuthorSocialLink2 set the author's social links through the same
+        address checks as the banner. The license, email and social links are
+        author settings (authorManifest). Changing the logo or license
+        rebuilds the site's generated files.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -506,6 +516,11 @@ paths:
                     - setImageAlt
                     - setAuthorName
                     - setAuthorImage
+                    - setLogo
+                    - setLicense
+                    - setAuthorEmail
+                    - setAuthorSocialLink
+                    - setAuthorSocialLink2
                 title:
                   type: string
                 description:
@@ -524,11 +539,26 @@ paths:
                 authorImage:
                   type: string
                   nullable: true
+                logo:
+                  type: string
+                  nullable: true
+                license:
+                  type: string
+                authorEmail:
+                  type: string
+                  nullable: true
+                authorSocialLink:
+                  type: string
+                  nullable: true
+                authorSocialLink2:
+                  type: string
+                  nullable: true
       responses:
         "200":
           description: >-
             The site's title, description, icon, banner image, banner alt
-            text, author name and author image after the update
+            text, logo, license and author name, image, email and social
+            links after the update
           content:
             application/json:
               schema:
