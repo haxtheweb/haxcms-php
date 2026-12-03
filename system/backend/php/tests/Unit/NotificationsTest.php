@@ -57,6 +57,8 @@ class NotificationsTest extends TestCase
         Notifications::unregisterSource('log');
         Notifications::unregisterSource('broken');
         Notifications::unregisterSource('fine');
+        Notifications::unregisterAlter('browser');
+        Notifications::unregisterAlter('broken');
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
@@ -292,8 +294,120 @@ class NotificationsTest extends TestCase
         $this->assertSame(self::RELEASE, $whatsNew['data']['release']['uuid']);
         $this->assertSame('My Workbench', $whatsNew['data']['release']['items'][0]['label']);
         $tips = $this->invoke('v1/notifications/tips');
-        $this->assertCount(2, $tips['data']['items']);
-        $this->assertContains($tips['data']['today'], array('t-1', 't-2'));
+        // core's two, then this backend's own (system/coreConfig/entities/notifications)
+        $uuids = array_column($tips['data']['items'], 'uuid');
+        $this->assertSame(array('t-1', 't-2', '4c7d2a9e-8b61-4f0a-9d3e-2f5b6c1a7e84'), $uuids);
+        $this->assertContains($tips['data']['today'], $uuids);
+    }
+
+    /** a folder of layer files */
+    private function layerDir($files)
+    {
+        $dir = HAXCMS_ROOT . '/_layer_' . bin2hex(random_bytes(5));
+        mkdir($dir, 0777, true);
+        $this->created[] = $dir;
+        foreach ($files as $name => $data) {
+            file_put_contents($dir . '/' . $name, json_encode($data));
+        }
+        return $dir;
+    }
+
+    private function lctx($platformDir)
+    {
+        return array_merge($this->ctx(), array('platformDir' => $platformDir));
+    }
+
+    public function testThisBackendsFileAddsTipsAndJoinsTheCurrentRelease(): void
+    {
+        $this->withBuildData();
+        $dir = $this->layerDir(array('tips.json' => array(
+            'tips' => array($this->tip('p-1', 'Every page keeps its history')),
+            'releases' => array(array('uuid' => self::RELEASE, 'items' => array(
+                array('uuid' => 'p-update', 'kind' => 'update', 'type' => self::TYPE['uuid'], 'label' => 'Server only'),
+            ))),
+        )));
+        $content = Notifications::loadContent($this->lctx($dir));
+        $this->assertSame(array('t-1', 't-2', 'p-1'), array_column($content['tips'], 'uuid'));
+        $this->assertSame(array('8d80b1ee-82b8-4a37-9912-e0c430195761', 'p-update'), array_column($content['releases'][0]['items'], 'uuid'));
+    }
+
+    public function testAnInstallsConfigEntitiesNotificationsReplacesByUuid(): void
+    {
+        $this->withBuildData();
+        $dir = $GLOBALS['HAXCMS']->configDirectory . '/entities/notifications';
+        mkdir($dir, 0777, true);
+        file_put_contents($dir . '/campus.json', json_encode(array(
+            'tips' => array($this->tip('t-2', 'Ask the help desk'), $this->tip('i-1', 'Log in with Penn State')),
+        )));
+        $content = Notifications::loadContent($this->lctx($this->layerDir(array())));
+        $this->assertSame(
+            array(array('t-1', 'Say Ok Future'), array('t-2', 'Ask the help desk'), array('i-1', 'Log in with Penn State')),
+            array_map(function ($e) {
+                return array($e['uuid'], $e['label']);
+            }, $content['tips'])
+        );
+    }
+
+    public function testAnAlterDropsAndAddsEntriesAndItsAdditionsAreChecked(): void
+    {
+        $this->withBuildData();
+        $test = $this;
+        Notifications::registerAlter('browser', function ($content) use ($test) {
+            $content['tips'] = array_values(array_filter($content['tips'], function ($e) {
+                return $e['uuid'] !== 't-1';
+            }));
+            $content['tips'][] = array_merge($test->tipFor('b-1', 'Save your sites to a folder'), array(
+                'visual' => array('mode' => 'screenshot', 'src' => '/tips/folder.webp', 'alt' => 'Folder'),
+            ));
+            $content['tips'][] = array_merge($test->tipFor('b-2', 'Sneaky'), array(
+                'visual' => array('mode' => 'screenshot', 'src' => 'javascript:alert(1)', 'alt' => 'x'),
+            ));
+            $content['tips'][] = array_merge($test->tipFor('b-3', 'Unknown type'), array('type' => 'nope'));
+            return $content;
+        });
+        $content = Notifications::loadContent($this->lctx($this->layerDir(array())));
+        $this->assertSame(array('t-2', 'b-1', 'b-2'), array_column($content['tips'], 'uuid'));
+        $this->assertSame(array('mode' => 'screenshot', 'alt' => 'Folder', 'src' => '/tips/folder.webp'), $content['tips'][1]['visual']);
+        $this->assertArrayNotHasKey('visual', $content['tips'][2]);
+    }
+
+    public function testABrokenAlterChangesNothing(): void
+    {
+        $this->withBuildData();
+        Notifications::registerAlter('broken', function () {
+            throw new RuntimeException('boom');
+        });
+        $content = Notifications::loadContent($this->lctx($this->layerDir(array())));
+        $this->assertSame(array('t-1', 't-2'), array_column($content['tips'], 'uuid'));
+    }
+
+    public function testThisBackendsShippedLayerParsesAndEveryTipHasAPicture(): void
+    {
+        $dir = Notifications::platformDir();
+        $this->assertDirectoryExists($dir);
+        foreach (glob($dir . '/*.json') as $file) {
+            $data = json_decode(file_get_contents($file), true);
+            $this->assertIsArray($data, $file);
+            foreach (isset($data['tips']) ? $data['tips'] : array() as $e) {
+                $this->assertNotEmpty($e['uuid']);
+                $this->assertNotEmpty($e['label']);
+                $this->assertSame('screenshot', $e['visual']['mode'], $e['uuid'] . ' needs a screenshot');
+                $this->assertNotEmpty($e['visual']['file']);
+                $this->assertNotEmpty($e['visual']['alt']);
+            }
+        }
+    }
+
+    public function testShippedLayerKeepsThePageRevisionsTip(): void
+    {
+        // the same file ships in haxcms-nodejs src/coreConfig/entities/notifications
+        $data = json_decode(file_get_contents(Notifications::platformDir() . '/tips.json'), true);
+        $this->assertSame('4c7d2a9e-8b61-4f0a-9d3e-2f5b6c1a7e84', $data['tips'][0]['uuid']);
+    }
+
+    public function tipFor($uuid, $label)
+    {
+        return $this->tip($uuid, $label);
     }
 }
 

@@ -22,9 +22,14 @@ include_once dirname(__FILE__) . '/PageCheckStatus.php';
  *   user-scaffold (haxtheweb/issues#3459), keyed by id and fingerprint, so a
  *   source changes `fingerprint` when an item should come back after being
  *   dismissed (a site that needed review now needs a fix).
- * - What's New and tips are read from app-hax's lib/whats-new in the local
- *   build; those files never carry a version. The release welcome adds the
- *   running version only in this authenticated response.
+ * - What's New and tips merge from layers of plain JSON, later layers
+ *   replacing earlier ones by uuid: core (app-hax's lib/whats-new in the
+ *   local build), this backend's own (system/coreConfig/entities/
+ *   notifications), this install's (_config/entities/notifications), then
+ *   alters (Notifications::registerAlter) that drop or add entries where a
+ *   runtime differs. Entries from every layer get the same checks. None of
+ *   these carry a version; the release welcome adds the running version
+ *   only in this authenticated response.
  *
  * Mirrors haxcms-nodejs src/lib/notifications.js.
  */
@@ -268,47 +273,276 @@ if (!class_exists('Notifications')) {
             return null;
         }
 
-        private static function readBuildJson($rel)
+        private static function readJsonFile($file)
         {
-            $file = self::buildFile($rel);
-            if ($file === null) {
+            if (!is_string($file) || !is_file($file)) {
                 return null;
             }
             $data = json_decode((string) @file_get_contents($file), true);
             return is_array($data) ? $data : null;
         }
 
-        /** The newest release's What's New entries, or null. */
-        public static function latestRelease()
+        private static function readBuildJson($rel)
         {
-            $data = self::readBuildJson(self::WHATS_NEW_FILE);
-            if (!$data || !isset($data['releases']) || !is_array($data['releases']) || count($data['releases']) === 0) {
+            return self::readJsonFile(self::buildFile($rel));
+        }
+
+        /** every *.json in a folder, by file name; array() when there is none */
+        private static function readLayerDir($dir)
+        {
+            if (!is_string($dir) || !is_dir($dir)) {
+                return array();
+            }
+            $names = array();
+            foreach (scandir($dir) as $name) {
+                if (preg_match('/^[A-Za-z0-9._-]+\.json$/', $name) === 1) {
+                    $names[] = $name;
+                }
+            }
+            sort($names);
+            $out = array();
+            foreach ($names as $name) {
+                $data = self::readJsonFile($dir . '/' . $name);
+                if ($data !== null) {
+                    $out[] = $data;
+                }
+            }
+            return $out;
+        }
+
+        /** A What's New or tip entry another layer may add: checked, never trusted. */
+        private static function normalizeEntry($e, $core)
+        {
+            if (!is_array($e) || !isset($e['uuid']) || !is_string($e['uuid']) || preg_match(self::ID, $e['uuid']) !== 1
+                || !isset($e['type']) || !is_string($e['type'])) {
                 return null;
             }
-            $release = $data['releases'][0];
-            if (!is_array($release) || !isset($release['items']) || !is_array($release['items']) || count($release['items']) === 0) {
+            $label = self::text(isset($e['label']) ? $e['label'] : null, self::MAX_TITLE);
+            if ($label === '') {
                 return null;
             }
-            return array(
-                'types' => (isset($data['types']) && is_array($data['types'])) ? $data['types'] : array(),
-                'release' => array(
-                    'uuid' => isset($release['uuid']) ? (string) $release['uuid'] : '',
-                    'items' => $release['items'],
-                ),
+            $out = array(
+                'uuid' => $e['uuid'],
+                'slug' => (isset($e['slug']) && is_string($e['slug'])) ? self::text($e['slug'], 100) : $e['uuid'],
+                'kind' => (isset($e['kind']) && $e['kind'] === 'tip') ? 'tip' : 'update',
+                'type' => $e['type'],
+                'label' => $label,
+                'description' => self::text(isset($e['description']) ? $e['description'] : null, self::MAX_DESCRIPTION),
             );
+            $v = isset($e['visual']) ? $e['visual'] : null;
+            if (is_array($v) && isset($v['mode']) && $v['mode'] === 'screenshot') {
+                $visual = array('mode' => 'screenshot', 'alt' => self::text(isset($v['alt']) ? $v['alt'] : null, 300));
+                // a file in app-hax's lib/whats-new/visuals, or (outside core) a URL
+                if (isset($v['file']) && is_string($v['file']) && preg_match('/^[a-z0-9][a-z0-9-]*\.(webp|png|jpg|svg)$/', $v['file']) === 1) {
+                    $visual['file'] = $v['file'];
+                }
+                $src = $core ? null : self::safeHref(isset($v['src']) ? $v['src'] : null);
+                if ($src !== null) {
+                    $visual['src'] = $src;
+                }
+                if (isset($visual['file']) || isset($visual['src'])) {
+                    $out['visual'] = $visual;
+                }
+            } elseif (is_array($v) && isset($v['mode']) && $v['mode'] === 'element') {
+                if (isset($v['tag']) && is_string($v['tag']) && preg_match('/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/', $v['tag']) === 1) {
+                    $out['visual'] = array('mode' => 'element', 'tag' => $v['tag']);
+                }
+            }
+            if (isset($e['links']) && is_array($e['links'])) {
+                $links = array();
+                foreach ($e['links'] as $l) {
+                    if (is_array($l) && isset($l['url']) && is_string($l['url']) && preg_match('/^https:\/\/\S+$/', $l['url']) === 1) {
+                        $title = self::text(isset($l['title']) ? $l['title'] : null, self::MAX_TITLE);
+                        if ($title !== '') {
+                            $links[] = array('title' => $title, 'url' => $l['url']);
+                        }
+                    }
+                }
+                if (count($links) > 0) {
+                    $out['links'] = $links;
+                }
+            }
+            return $out;
+        }
+
+        private static function putByUuid(&$list, $item)
+        {
+            foreach ($list as $i => $existing) {
+                if ($existing['uuid'] === $item['uuid']) {
+                    $list[$i] = $item;
+                    return;
+                }
+            }
+            $list[] = $item;
+        }
+
+        /** Merge one layer into the content: later layers replace by uuid. */
+        private static function mergeLayer(&$content, $layer, $core)
+        {
+            if (isset($layer['types']) && is_array($layer['types'])) {
+                foreach ($layer['types'] as $t) {
+                    if (is_array($t) && isset($t['uuid']) && is_string($t['uuid']) && preg_match(self::ID, $t['uuid']) === 1) {
+                        self::putByUuid($content['types'], array(
+                            'uuid' => $t['uuid'],
+                            'key' => self::text(isset($t['key']) ? $t['key'] : null, 64),
+                            'label' => self::text(isset($t['label']) ? $t['label'] : null, 64),
+                            'description' => self::text(isset($t['description']) ? $t['description'] : null, self::MAX_DESCRIPTION),
+                            'icon' => (isset($t['icon']) && is_string($t['icon']) && preg_match(self::ICON, $t['icon']) === 1) ? $t['icon'] : '',
+                            'color' => (isset($t['color']) && is_string($t['color']) && preg_match('/^--ddd-primary-\d+$/', $t['color']) === 1) ? $t['color'] : '--ddd-primary-8',
+                            'ink' => (isset($t['ink']) && $t['ink'] === 'white') ? 'white' : 'black',
+                        ));
+                    }
+                }
+            }
+            if (isset($layer['releases']) && is_array($layer['releases'])) {
+                foreach ($layer['releases'] as $r) {
+                    if (!is_array($r) || !isset($r['uuid']) || !is_string($r['uuid']) || preg_match(self::ID, $r['uuid']) !== 1) {
+                        continue;
+                    }
+                    $at = null;
+                    foreach ($content['releases'] as $i => $existing) {
+                        if ($existing['uuid'] === $r['uuid']) {
+                            $at = $i;
+                            break;
+                        }
+                    }
+                    if ($at === null) {
+                        $content['releases'][] = array('uuid' => $r['uuid'], 'items' => array());
+                        $at = count($content['releases']) - 1;
+                    }
+                    foreach ((isset($r['items']) && is_array($r['items'])) ? $r['items'] : array() as $e) {
+                        $entry = self::normalizeEntry($e, $core);
+                        if ($entry !== null && $entry['kind'] === 'update') {
+                            self::putByUuid($content['releases'][$at]['items'], $entry);
+                        }
+                    }
+                }
+            }
+            // core's tips.json names them items; other layers say tips
+            $tips = array();
+            if (isset($layer['tips']) && is_array($layer['tips'])) {
+                $tips = $layer['tips'];
+            } elseif ($core && isset($layer['items']) && is_array($layer['items'])) {
+                $tips = $layer['items'];
+            }
+            foreach ($tips as $e) {
+                $entry = self::normalizeEntry($e, $core);
+                if ($entry !== null && $entry['kind'] === 'tip') {
+                    self::putByUuid($content['tips'], $entry);
+                }
+            }
+        }
+
+        /** @var array<string, callable> alters, in registration order */
+        private static $alters = array();
+
+        /**
+         * Change What's New and tips after every layer is merged: drop what
+         * doesn't apply where you run, add your own. $fn($content, $ctx) gets
+         * array('types' => [], 'releases' => [[uuid, items]], 'tips' => [])
+         * and returns it. Registering an id again replaces that alter.
+         */
+        public static function registerAlter($id, $fn)
+        {
+            if (!is_string($id) || preg_match(self::SOURCE_ID, $id) !== 1 || !is_callable($fn)) {
+                throw new InvalidArgumentException('registerAlter needs an id and a callable');
+            }
+            self::$alters[$id] = $fn;
+        }
+
+        public static function unregisterAlter($id)
+        {
+            unset(self::$alters[$id]);
+        }
+
+        /** where this backend's own entries live (in the repo, next to coreConfig) */
+        public static function platformDir()
+        {
+            return dirname(__DIR__, 3) . '/coreConfig/entities/notifications';
+        }
+
+        /**
+         * What's New and tips from every layer, in order: core (app-hax's
+         * lib/whats-new in the local build), this backend's own
+         * (system/coreConfig/entities/notifications/*.json), this install's
+         * (_config/entities/notifications/*.json), then each alter.
+         * $ctx['platformDir'] lets tests point at their own folder.
+         */
+        public static function loadContent($ctx)
+        {
+            $content = array('types' => array(), 'releases' => array(), 'tips' => array());
+            foreach (array(self::WHATS_NEW_FILE, self::TIPS_FILE) as $rel) {
+                $layer = self::readBuildJson($rel);
+                if ($layer !== null) {
+                    self::mergeLayer($content, $layer, true);
+                }
+            }
+            $platformDir = (is_array($ctx) && isset($ctx['platformDir'])) ? $ctx['platformDir'] : self::platformDir();
+            foreach (self::readLayerDir($platformDir) as $layer) {
+                self::mergeLayer($content, $layer, false);
+            }
+            $haxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
+            if ($haxcms && isset($haxcms->configDirectory) && is_string($haxcms->configDirectory) && $haxcms->configDirectory !== '') {
+                foreach (self::readLayerDir($haxcms->configDirectory . '/entities/notifications') as $layer) {
+                    self::mergeLayer($content, $layer, false);
+                }
+            }
+            $out = $content;
+            foreach (self::$alters as $id => $fn) {
+                try {
+                    $next = call_user_func($fn, $out, $ctx);
+                    if (is_array($next)) {
+                        $out = $next;
+                    }
+                } catch (Throwable $e) {
+                    // a broken alter changes nothing
+                    error_log('notifications: alter ' . $id . ' failed: ' . $e->getMessage());
+                }
+            }
+            // an alter's additions get the same checks as any layer's
+            $checked = array('types' => array(), 'releases' => array(), 'tips' => array());
+            self::mergeLayer($checked, array(
+                'types' => (isset($out['types']) && is_array($out['types'])) ? $out['types'] : array(),
+                'releases' => (isset($out['releases']) && is_array($out['releases'])) ? $out['releases'] : array(),
+                'tips' => (isset($out['tips']) && is_array($out['tips'])) ? $out['tips'] : array(),
+            ), false);
+            $known = array();
+            foreach ($checked['types'] as $t) {
+                $known[$t['uuid']] = true;
+            }
+            $keep = function ($e) use ($known) {
+                return isset($known[$e['type']]);
+            };
+            $releases = array();
+            foreach ($checked['releases'] as $r) {
+                $items = array_values(array_filter($r['items'], $keep));
+                if (count($items) > 0) {
+                    $releases[] = array('uuid' => $r['uuid'], 'items' => $items);
+                }
+            }
+            $checked['releases'] = $releases;
+            $checked['tips'] = array_values(array_filter($checked['tips'], $keep));
+            return $checked;
+        }
+
+        /** The newest release's What's New entries, or null. */
+        public static function latestRelease($ctx = array())
+        {
+            $content = self::loadContent($ctx);
+            if (count($content['releases']) === 0) {
+                return null;
+            }
+            return array('types' => $content['types'], 'release' => $content['releases'][0]);
         }
 
         /** The tip pool, or null. */
-        public static function tipPool()
+        public static function tipPool($ctx = array())
         {
-            $data = self::readBuildJson(self::TIPS_FILE);
-            if (!$data || !isset($data['items']) || !is_array($data['items']) || count($data['items']) === 0) {
+            $content = self::loadContent($ctx);
+            if (count($content['tips']) === 0) {
                 return null;
             }
-            return array(
-                'types' => (isset($data['types']) && is_array($data['types'])) ? $data['types'] : array(),
-                'items' => $data['items'],
-            );
+            return array('types' => $content['types'], 'items' => $content['tips']);
         }
 
         /**
@@ -395,7 +629,7 @@ if (!class_exists('Notifications')) {
         /** core: "Welcome to HAX <version>", until you dismiss it */
         public static function releaseSource($ctx)
         {
-            $latest = self::latestRelease();
+            $latest = self::latestRelease($ctx);
             if ($latest === null || $latest['release']['uuid'] === '') {
                 return array();
             }
@@ -420,7 +654,7 @@ if (!class_exists('Notifications')) {
         /** core: today's tip, always there and never counted */
         public static function tipSource($ctx)
         {
-            $pool = self::tipPool();
+            $pool = self::tipPool($ctx);
             $tip = $pool !== null ? self::tipOfTheDay($pool['items'], isset($ctx['now']) ? $ctx['now'] : time()) : null;
             if (!is_array($tip) || !isset($tip['label']) || !is_string($tip['label']) || $tip['label'] === '') {
                 return array();
@@ -444,9 +678,9 @@ if (!class_exists('Notifications')) {
         }
 
         /** GET v1/notifications/whats-new */
-        public static function whatsNew()
+        public static function whatsNew($ctx = array())
         {
-            $latest = self::latestRelease();
+            $latest = self::latestRelease($ctx);
             return array(
                 'version' => self::version(),
                 'types' => $latest !== null ? $latest['types'] : array(),
@@ -455,9 +689,9 @@ if (!class_exists('Notifications')) {
         }
 
         /** GET v1/notifications/tips */
-        public static function tips($now)
+        public static function tips($now, $ctx = array())
         {
-            $pool = self::tipPool();
+            $pool = self::tipPool($ctx);
             $today = $pool !== null ? self::tipOfTheDay($pool['items'], $now) : null;
             return array(
                 'types' => $pool !== null ? $pool['types'] : array(),

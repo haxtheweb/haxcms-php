@@ -1,0 +1,17 @@
+{
+  "tips": [
+    {
+      "uuid": "4c7d2a9e-8b61-4f0a-9d3e-2f5b6c1a7e84",
+      "slug": "page-revisions",
+      "kind": "tip",
+      "type": "1d0d9f37-8a0d-4b35-98c5-5a2612df1370",
+      "label": "Every page keeps its history",
+      "description": "Each save is a git commit. Open Page history to see what changed in each version of a page, and bring an earlier one back.",
+      "visual": {
+        "mode": "screenshot",
+        "file": "page-revisions.webp",
+        "alt": "Page history listing earlier versions of a page, with the words the latest change added and removed"
+      }
+    }
+  ]
+}
