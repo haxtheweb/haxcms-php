@@ -206,4 +206,54 @@ class HAXSiteConfigTest extends TestCase
         if ($saved === null) { unset($GLOBALS['HAXCMS']); } else { $GLOBALS['HAXCMS'] = $saved; }
     }
 
+    public function testScriptPolicyAllowsOnlyNoncedInlineScripts(): void
+    {
+        $policy = HAXSiteConfig::scriptPolicy('abc123');
+        $this->assertStringContainsString("script-src 'self'", $policy);
+        $this->assertStringContainsString("'nonce-abc123'", $policy);
+        $this->assertStringNotContainsString("'unsafe-inline'", $policy);
+        $this->assertStringContainsString("object-src 'none'", $policy);
+        $this->assertStringContainsString("base-uri 'self'", $policy);
+        // authored links, images, media and frames are not restricted
+        $this->assertStringNotContainsString('default-src', $policy);
+        $this->assertStringNotContainsString('frame-src', $policy);
+        $this->assertStringNotContainsString('img-src', $policy);
+    }
+
+    public function testInjectScriptNonceStampsInlineScriptsOnly(): void
+    {
+        $html = '<html><head><title>t</title><script type="importmap">{}</script></head>'
+            . '<body><script>boot()</script><script src="build.js"></script>'
+            . '<script nonce="">fromPage()</script></body></html>';
+        $out = HAXSiteConfig::injectScriptNonce($html, 'n0nce');
+        $this->assertStringContainsString('<head><meta name="csp-nonce" content="n0nce">', $out);
+        $this->assertStringContainsString('<script type="importmap" nonce="n0nce">', $out);
+        $this->assertStringContainsString('<script nonce="n0nce">boot()', $out);
+        $this->assertStringContainsString('<script src="build.js">', $out);
+        // a script pre-marked as page content keeps its empty nonce
+        $this->assertStringContainsString('<script nonce="">fromPage()', $out);
+        $this->assertSame(1, substr_count($out, 'name="csp-nonce"'));
+        // nothing changes without a nonce
+        $this->assertSame($html, HAXSiteConfig::injectScriptNonce($html, ''));
+    }
+
+    public function testPageContentScriptsNeverReceiveTheNonce(): void
+    {
+        $content = '<p>x</p><script>alert(1)</script><SCRIPT type="module">y</SCRIPT>';
+        $marked = HAXSiteConfig::neutralizeUntrustedScriptNonces($content);
+        $this->assertStringContainsString('<script nonce="">alert(1)', $marked);
+        $this->assertStringContainsString('<script type="module" nonce="">', $marked);
+        $out = HAXSiteConfig::injectScriptNonce('<head></head>' . $marked, 'n0nce');
+        $this->assertStringNotContainsString('nonce="n0nce">alert', $out);
+        $this->assertStringNotContainsString('module" nonce="n0nce"', $out);
+    }
+
+    public function testSiteIndexStartsTheScriptPolicy(): void
+    {
+        $index = (string) file_get_contents(__DIR__ . '/../../../../boilerplate/site/index.php');
+        $this->assertStringContainsString('$HAXSiteConfig->startScriptPolicy()', $index);
+        $this->assertStringNotContainsString(' onload=', $index);
+        $this->assertStringNotContainsString(' onerror=', $index);
+    }
+
 }

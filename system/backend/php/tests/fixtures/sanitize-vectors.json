@@ -4056,7 +4056,7 @@
     {
       "name": "value a[href]=\"url(javascript:alert(1))\"",
       "html": "<a href=\"url(javascript:alert(1))\">x</a>",
-      "expect": "<a href=\"url(javascript:alert(1))\">x</a>"
+      "expect": "<a>x</a>"
     },
     {
       "name": "value a[href]=\"https://e.x/$[]^`{|}\"",
@@ -4286,7 +4286,7 @@
     {
       "name": "value img[src]=\"url(javascript:alert(1))\"",
       "html": "<img src=\"url(javascript:alert(1))\">x</img>",
-      "expect": "<img src=\"url(javascript:alert(1))\">x"
+      "expect": "<img>x"
     },
     {
       "name": "value img[src]=\"https://e.x/$[]^`{|}\"",
@@ -4976,7 +4976,7 @@
     {
       "name": "value div[data-x]=\"url(javascript:alert(1))\"",
       "html": "<div data-x=\"url(javascript:alert(1))\">x</div>",
-      "expect": "<div data-x=\"url(javascript:alert(1))\">x</div>"
+      "expect": "<div>x</div>"
     },
     {
       "name": "value div[data-x]=\"https://e.x/$[]^`{|}\"",
@@ -5206,7 +5206,7 @@
     {
       "name": "value media-image[source]=\"url(javascript:alert(1))\"",
       "html": "<media-image source=\"url(javascript:alert(1))\">x</media-image>",
-      "expect": "<media-image source=\"url(javascript:alert(1))\">x</media-image>"
+      "expect": "<media-image>x</media-image>"
     },
     {
       "name": "value media-image[source]=\"https://e.x/$[]^`{|}\"",
@@ -5436,7 +5436,7 @@
     {
       "name": "value div[id]=\"url(javascript:alert(1))\"",
       "html": "<div id=\"url(javascript:alert(1))\">x</div>",
-      "expect": "<div id=\"url(javascript:alert(1))\">x</div>"
+      "expect": "<div>x</div>"
     },
     {
       "name": "value div[id]=\"https://e.x/$[]^`{|}\"",
@@ -5666,7 +5666,7 @@
     {
       "name": "value img[name]=\"url(javascript:alert(1))\"",
       "html": "<img name=\"url(javascript:alert(1))\">x</img>",
-      "expect": "<img name=\"url(javascript:alert(1))\">x"
+      "expect": "<img>x"
     },
     {
       "name": "value img[name]=\"https://e.x/$[]^`{|}\"",
@@ -5896,7 +5896,7 @@
     {
       "name": "value media-image[icon]=\"url(javascript:alert(1))\"",
       "html": "<media-image icon=\"url(javascript:alert(1))\">x</media-image>",
-      "expect": "<media-image icon=\"url(javascript:alert(1))\">x</media-image>"
+      "expect": "<media-image>x</media-image>"
     },
     {
       "name": "value media-image[icon]=\"https://e.x/$[]^`{|}\"",
@@ -6126,7 +6126,7 @@
     {
       "name": "value iframe[src]=\"url(javascript:alert(1))\"",
       "html": "<iframe src=\"url(javascript:alert(1))\">x</iframe>",
-      "expect": "<iframe src=\"url(javascript:alert(1))\" loading=\"lazy\" referrerpolicy=\"no-referrer\" sandbox=\"allow-scripts allow-popups allow-forms\"></iframe>"
+      "expect": "<iframe loading=\"lazy\" referrerpolicy=\"no-referrer\" sandbox=\"allow-scripts allow-popups allow-forms\"></iframe>"
     },
     {
       "name": "value iframe[src]=\"https://e.x/$[]^`{|}\"",
@@ -6356,7 +6356,7 @@
     {
       "name": "value input[name]=\"url(javascript:alert(1))\"",
       "html": "<input name=\"url(javascript:alert(1))\">x</input>",
-      "expect": "<input name=\"url(javascript:alert(1))\">x"
+      "expect": "<input>x"
     },
     {
       "name": "value input[name]=\"https://e.x/$[]^`{|}\"",
@@ -6586,7 +6586,7 @@
     {
       "name": "value video-player[media-title]=\"url(javascript:alert(1))\"",
       "html": "<video-player media-title=\"url(javascript:alert(1))\">x</video-player>",
-      "expect": "<video-player media-title=\"url(javascript:alert(1))\">x</video-player>"
+      "expect": "<video-player>x</video-player>"
     },
     {
       "name": "value video-player[media-title]=\"https://e.x/$[]^`{|}\"",
@@ -6952,7 +6952,7 @@
     {
       "name": "generated 15",
       "html": "<sub><annotation-xml><acronym></acronym>&lt;script&gt;</sub><button tabindex=\"JavaScript: the good parts\"><tt>1 < 2<u class=\"url(javascript:alert(1))\">a & b<td multiple=\"\" allowfullscreen=\"hello world\">text</td></u></tt></button>text",
-      "expect": "<sub></sub><button><tt>1 &lt; 2<u class=\"url(javascript:alert(1))\">a &amp; btext</u></tt></button>text"
+      "expect": "<sub></sub><button><tt>1 &lt; 2<u>a &amp; btext</u></tt></button>text"
     },
     {
       "name": "generated 16",
@@ -7198,7 +7198,7 @@
     {
       "name": "generated 63",
       "html": "<marquee placeholder=\"//evil.example/x\" CLASS=\"url(javascript:alert(1))\"></marquee><sup><progress></progress></sup><ol placeholder=\"a b\" link=\"/files/a b.png\"></ol>",
-      "expect": "<marquee placeholder=\"//evil.example/x\" class=\"url(javascript:alert(1))\"></marquee><sup><progress></progress></sup><ol placeholder=\"a&nbsp;b\" link=\"/files/a b.png\"></ol>"
+      "expect": "<marquee placeholder=\"//evil.example/x\"></marquee><sup><progress></progress></sup><ol placeholder=\"a&nbsp;b\" link=\"/files/a b.png\"></ol>"
     },
     {
       "name": "generated 64",
@@ -7234,7 +7234,7 @@
     {
       "name": "generated 70",
       "html": "<a><isindex accent-color=\"x]>y\"><iframe ping=\"</title><img src=x onerror=alert(1)>\" icon=\"url(javascript:alert(1))\"><progress><main type=\"&quot;><img src=x onerror=alert(1)>\">&lt;script&gt;</iframe><li thumbnail-src=\"&lt;b&gt;\"><rp text-align=\"url(javascript:alert(1))\">a & b</li></isindex>\n</a>&lt;script&gt;<span hidden=\"vbscript:x\"></span>",
-      "expect": "<a><iframe loading=\"lazy\" referrerpolicy=\"no-referrer\" sandbox=\"allow-scripts allow-popups allow-forms\"></iframe><li thumbnail-src=\"<b>\"><rp text-align=\"url(javascript:alert(1))\">a &amp; b</rp></li>\n</a>&lt;script&gt;<span></span>"
+      "expect": "<a><iframe loading=\"lazy\" referrerpolicy=\"no-referrer\" sandbox=\"allow-scripts allow-popups allow-forms\"></iframe><li thumbnail-src=\"<b>\"><rp>a &amp; b</rp></li>\n</a>&lt;script&gt;<span></span>"
     },
     {
       "name": "generated 71",
@@ -7244,7 +7244,7 @@
     {
       "name": "generated 72",
       "html": "<search srcset=\"images\"><label><dialog poster=\"</title><img src=x onerror=alert(1)>\"></dialog></label><dd data=\"x]>y\" aria-label=\"files/b.pdf\"><img></img></dd></search><hr><progress accesskey=\"url(javascript:alert(1))\" xmlns=\"allow-scripts allow-top-navigation\"></progress><dd onerror=\"</title><img src=x onerror=alert(1)>\" thumbnail-src=\"_blank\"><img for=\"https://e.x/$[]^`{|}\"></img></dd></hr><meta>1 < 2<font-face part=\"data:image/svg+xml,<svg onload=alert(1)>\"></meta>",
-      "expect": "<search srcset=\"images\"><label><dialog></dialog></label><dd aria-label=\"files/b.pdf\"><img></dd></search><hr><progress accesskey=\"url(javascript:alert(1))\"></progress><dd thumbnail-src=\"_blank\"><img for=\"https://e.x/$[]^`{|}\"></dd>1 &lt; 2"
+      "expect": "<search srcset=\"images\"><label><dialog></dialog></label><dd aria-label=\"files/b.pdf\"><img></dd></search><hr><progress></progress><dd thumbnail-src=\"_blank\"><img for=\"https://e.x/$[]^`{|}\"></dd>1 &lt; 2"
     },
     {
       "name": "generated 73",
@@ -7314,7 +7314,7 @@
     {
       "name": "generated 86",
       "html": "<mark src=\"https://e.x/$[]^`{|}\">&nbsp;<code summary=\"&#106;avascript:alert(1)\"></code></mark><a11y-collapse></a11y-collapse><header datetime=\"#top\"><pre><datalist lang=\"\ttab\n\" value=\"url(javascript:alert(1))\"></datalist></header>",
-      "expect": "<mark src=\"https://e.x/$[]^`{|}\">&nbsp;<code summary=\"javascript:alert(1)\"></code></mark><a11y-collapse></a11y-collapse><header datetime=\"#top\"><pre><datalist lang=\"\ttab\n\" value=\"url(javascript:alert(1))\"></datalist></pre></header>"
+      "expect": "<mark src=\"https://e.x/$[]^`{|}\">&nbsp;<code summary=\"javascript:alert(1)\"></code></mark><a11y-collapse></a11y-collapse><header datetime=\"#top\"><pre><datalist lang=\"\ttab\n\"></datalist></pre></header>"
     },
     {
       "name": "generated 87",
@@ -7477,7 +7477,7 @@
     {
       "name": "generated 118",
       "html": "<frameset xmlns=\"</STYLE>\" sources=\"cookie\"><strong data=\"\"><ins disabled=\"&#106;avascript:alert(1)\"><main height=\"<span>html</span>\">&nbsp;text<dialog>a & ba & b</dialog></ins></strong><details dir=\"url(javascript:alert(1))\" message=\"https://example.com/a?b=1&amp;c=2\">1 < 2</details></frameset><textarea background-color=\"Note: hi\" slot=\"&quot;><img src=x onerror=alert(1)>\"><li dir=\"hello world\"> </li></textarea>\n",
-      "expect": "<strong data=\"\"><ins></ins></strong><main height=\"<span>html</span>\"><strong data=\"\">&nbsp;text<dialog>a &amp; ba &amp; b</dialog></strong><details dir=\"url(javascript:alert(1))\" message=\"https://example.com/a?b=1&amp;c=2\">1 &lt; 2</details><textarea background-color=\"Note: hi\" slot=\"&quot;><img src=x onerror=alert(1)>\">&lt;li dir=\"hello world\"&gt; &lt;/li&gt;</textarea>\n</main>",
+      "expect": "<strong data=\"\"><ins></ins></strong><main height=\"<span>html</span>\"><strong data=\"\">&nbsp;text<dialog>a &amp; ba &amp; b</dialog></strong><details message=\"https://example.com/a?b=1&amp;c=2\">1 &lt; 2</details><textarea background-color=\"Note: hi\" slot=\"&quot;><img src=x onerror=alert(1)>\">&lt;li dir=\"hello world\"&gt; &lt;/li&gt;</textarea>\n</main>",
       "php83Differs": true
     },
     {
@@ -7548,7 +7548,7 @@
     {
       "name": "generated 132",
       "html": "<strong card=\"url(javascript:alert(1))\"></strong><font-face><td id=\"data:image/png;base64,iVBORw0KGgo=\"><nav><slot>&lt;script&gt;text</slot><em style=\"hello world\" readonly=\"https://e.x/café?q=1\"><!-- c --></nav></td></font-face><ins><progress allowfullscreen=\"#top\" correct=\"a --> b\"><wbr patchsrc=\"vbscript:x\"><object>é&nbsp;</wbr><title>1 < 2</title>",
-      "expect": "<strong card=\"url(javascript:alert(1))\"></strong><nav><slot>&lt;script&gt;text</slot><em readonly=\"https://e.x/café?q=1\"><!-- c --></em></nav><em readonly=\"https://e.x/café?q=1\"><ins><progress allowfullscreen=\"#top\"><wbr>é&nbsp;</progress></ins></em>",
+      "expect": "<strong></strong><nav><slot>&lt;script&gt;text</slot><em readonly=\"https://e.x/café?q=1\"><!-- c --></em></nav><em readonly=\"https://e.x/café?q=1\"><ins><progress allowfullscreen=\"#top\"><wbr>é&nbsp;</progress></ins></em>",
       "php83Differs": true
     },
     {
@@ -7559,7 +7559,7 @@
     {
       "name": "generated 134",
       "html": "<output caption=\"<span>html</span>\"><page-break attributename=\"data:image/png;base64,iVBORw0KGgo=\"><caption data-correct=\"</STYLE>\"></caption>\n</page-break><dialog xml:lang=\"url(javascript:alert(1))\" background-color=\"a b\"><sub allowfullscreen=\"  padded  \"><header><link sandbox=\"vbscript:x\">é</link></header>&lt;script&gt;</dialog><svg label=\"cookie\" xmlns=\"eager\"><figcaption OnLoad=\"a b\"> </figcaption><code-sample><colgroup role=\"x]>y\" onclick=\"//evil.example/x\"></code-sample></svg>",
-      "expect": "<output caption=\"<span>html</span>\"><page-break>\n</page-break><dialog xml:lang=\"url(javascript:alert(1))\" background-color=\"a&nbsp;b\"><sub allowfullscreen=\"  padded  \"><header>é</header>&lt;script&gt;</sub></dialog></output>"
+      "expect": "<output caption=\"<span>html</span>\"><page-break>\n</page-break><dialog background-color=\"a&nbsp;b\"><sub allowfullscreen=\"  padded  \"><header>é</header>&lt;script&gt;</sub></dialog></output>"
     },
     {
       "name": "generated 135",
@@ -7574,7 +7574,7 @@
     {
       "name": "generated 137",
       "html": "<input><footer xml:lang=\"a b\" link=\"icons:check\"><acronym poster=\"eager\"><dir></dir></acronym></input><menu href=\"https://example.com/a?b=1&amp;c=2\" colspan=\"data:image/svg+xml,<svg onload=alert(1)>\"><footer loading=\"café\" longdesc=\"url(javascript:alert(1))\">é</footer></menu><embed><video name=\"Note: hi\"><i link=\"eager\">&nbsp;<param CLASS=\"x\" xmlns:xlink=\"</STYLE>\"><!-- c -->\n</i>&lt;script&gt;</video>",
-      "expect": "<input><footer xml:lang=\"a&nbsp;b\"><acronym poster=\"eager\"><dir></dir></acronym><menu href=\"https://example.com/a?b=1&amp;c=2\"><footer loading=\"café\" longdesc=\"url(javascript:alert(1))\">é</footer></menu><video name=\"Note: hi\"><i link=\"eager\">&nbsp;<!-- c -->\n</i>&lt;script&gt;</video></footer>"
+      "expect": "<input><footer xml:lang=\"a&nbsp;b\"><acronym poster=\"eager\"><dir></dir></acronym><menu href=\"https://example.com/a?b=1&amp;c=2\"><footer loading=\"café\">é</footer></menu><video name=\"Note: hi\"><i link=\"eager\">&nbsp;<!-- c -->\n</i>&lt;script&gt;</video></footer>"
     },
     {
       "name": "generated 138",
@@ -7632,7 +7632,7 @@
     {
       "name": "generated 148",
       "html": "\n<q><menu value=\"&amp;\"><code><kbd onerror=\"data:image/png;base64,iVBORw0KGgo=\"></kbd></code><hr><applet accesskey=\"</STYLE>\">é</applet></hr></menu><x-y><em codebase=\"url(javascript:alert(1))\"></em></x-y></q><map><rp role=\"ftp://x\"><progress><image is=\"hello world\">texta & b</image></map>",
-      "expect": "\n<q><menu value=\"&amp;\"><code><kbd></kbd></code><hr></menu><x-y><em codebase=\"url(javascript:alert(1))\"></em></x-y></q><map><rp role=\"ftp://x\"><progress><img>texta &amp; b</progress></rp></map>"
+      "expect": "\n<q><menu value=\"&amp;\"><code><kbd></kbd></code><hr></menu><x-y><em></em></x-y></q><map><rp role=\"ftp://x\"><progress><img>texta &amp; b</progress></rp></map>"
     },
     {
       "name": "generated 149",
@@ -7708,7 +7708,7 @@
     {
       "name": "generated 163",
       "html": "<keygen rel=\"files/b.pdf\"><source credentialless=\"<span>html</span>\"></source>text</keygen><dir codebase=\"  padded  \"><video icon=\"url(javascript:alert(1))\"></video></dir><link style=\"ftp://x\"></link>",
-      "expect": "<source credentialless=\"<span>html</span>\">text<dir codebase=\"  padded  \"><video icon=\"url(javascript:alert(1))\"></video></dir>"
+      "expect": "<source credentialless=\"<span>html</span>\">text<dir codebase=\"  padded  \"><video></video></dir>"
     },
     {
       "name": "generated 164",
@@ -8015,7 +8015,7 @@
     {
       "name": "generated 223",
       "html": "<listing preserve-content=\"a b\">a & b</listing><textarea srcset=\"url(javascript:alert(1))\" checked=\"java\tscript:alert(1)\"><dt></dt>text</textarea><dd><b src=\"&#106;avascript:alert(1)\">\n</dd>",
-      "expect": "a &amp; b<textarea srcset=\"url(javascript:alert(1))\">&lt;dt&gt;&lt;/dt&gt;text</textarea><dd><b>\n</b></dd>"
+      "expect": "a &amp; b<textarea>&lt;dt&gt;&lt;/dt&gt;text</textarea><dd><b>\n</b></dd>"
     },
     {
       "name": "generated 224",
@@ -8047,7 +8047,7 @@
     {
       "name": "generated 229",
       "html": "<code xlink:href=\"url(javascript:alert(1))\">a & b<marquee controls=\"\ttab\n\">é</marquee><div source=\"images\" summary=\"  padded  \"><th></th><li background-color=\"mailto:a@b.c\" colspan=\"data:image/svg+xml,<svg onload=alert(1)>\"><dialog>a & bé</dialog></li></div>",
-      "expect": "<code xlink:href=\"url(javascript:alert(1))\">a &amp; b<marquee controls=\"\ttab\n\">é</marquee><div source=\"images\" summary=\"  padded  \"><li background-color=\"mailto:a@b.c\"><dialog>a &amp; bé</dialog></li></div></code>"
+      "expect": "<code>a &amp; b<marquee controls=\"\ttab\n\">é</marquee><div source=\"images\" summary=\"  padded  \"><li background-color=\"mailto:a@b.c\"><dialog>a &amp; bé</dialog></li></div></code>"
     },
     {
       "name": "generated 230",
@@ -8166,7 +8166,7 @@
     {
       "name": "generated 252",
       "html": "&nbsp;<page-break ping=\"//evil.example/x\"><dd><picture loading=\"mailto:a@b.c\" background=\"</title><img src=x onerror=alert(1)>\"><s referrerpolicy=\"mailto:a@b.c\">1 < 2</s></dd><form><progress accent-color=\"/files/a b.png\" source=\"url(javascript:alert(1))\"></progress>\n</form></page-break><canvas text-align=\"&quot;><img src=x onerror=alert(1)>\"><marquee source=\"//evil.example/x\"><header><small>text</small></marquee><blockquote selected=\"\ttab\n\"><annotation-xml target=\"Note: hi\" tabindex=\"x\"><search> </search></annotation-xml></blockquote></canvas>",
-      "expect": "&nbsp;<page-break ping=\"//evil.example/x\"><dd><picture loading=\"mailto:a@b.c\"><s referrerpolicy=\"mailto:a@b.c\">1 &lt; 2</s></picture></dd><form><progress accent-color=\"/files/a b.png\" source=\"url(javascript:alert(1))\"></progress>\n</form></page-break><canvas text-align=\"&quot;><img src=x onerror=alert(1)>\"><marquee source=\"//evil.example/x\"><header><small>text</small></header></marquee><blockquote selected=\"\ttab\n\"></blockquote></canvas>"
+      "expect": "&nbsp;<page-break ping=\"//evil.example/x\"><dd><picture loading=\"mailto:a@b.c\"><s referrerpolicy=\"mailto:a@b.c\">1 &lt; 2</s></picture></dd><form><progress accent-color=\"/files/a b.png\"></progress>\n</form></page-break><canvas text-align=\"&quot;><img src=x onerror=alert(1)>\"><marquee source=\"//evil.example/x\"><header><small>text</small></header></marquee><blockquote selected=\"\ttab\n\"></blockquote></canvas>"
     },
     {
       "name": "generated 253",
@@ -8238,7 +8238,7 @@
     {
       "name": "generated 266",
       "html": "<object><textarea width=\"url(javascript:alert(1))\"></textarea></object><map colspan=\"allow-scripts allow-top-navigation\"> </map>a & b",
-      "expect": "<textarea width=\"url(javascript:alert(1))\"></textarea><map colspan=\"allow-scripts allow-top-navigation\"> </map>a &amp; b"
+      "expect": "<textarea></textarea><map colspan=\"allow-scripts allow-top-navigation\"> </map>a &amp; b"
     },
     {
       "name": "generated 267",
@@ -8349,7 +8349,7 @@
     {
       "name": "generated 288",
       "html": "<blockquote><cite for=\"x\"><dt multiple=\"<span>html</span>\">\n<dfn xlink:href=\"#top\">&nbsp;</dfn></dt></cite><h3><media-image is=\"icons:check\"></media-image><s popover=\"url(javascript:alert(1))\" onerror=\"\"><annotation-xml allow=\"data:text/html,<script>alert(1)</script>\"></annotation-xml></s></h3><frameset disabled=\"ftp://x\"><keygen xml:lang=\"action\">1 < 2</frameset>é",
-      "expect": "<blockquote><cite for=\"x\"><dt multiple=\"<span>html</span>\">\n<dfn xlink:href=\"#top\">&nbsp;</dfn></dt></cite><h3><media-image></media-image><s popover=\"url(javascript:alert(1))\"></s></h3>1 &lt; 2é</blockquote>",
+      "expect": "<blockquote><cite for=\"x\"><dt multiple=\"<span>html</span>\">\n<dfn xlink:href=\"#top\">&nbsp;</dfn></dt></cite><h3><media-image></media-image><s></s></h3>1 &lt; 2é</blockquote>",
       "php83Differs": true
     },
     {
@@ -8453,13 +8453,13 @@
     {
       "name": "generated 308",
       "html": "<mark popover=\"a --> b\"><caption formaction=\"eager\"><em target=\"</STYLE>\"><br>&nbsp;</br></em><td title=\"eager\"></td></mark><svg><keygen accent-color=\"eager\"><center accesskey=\"/files/a b.png\" rel=\"url(javascript:alert(1))\"><media-image summary=\"x]>y\"></media-image></center></keygen></svg><nav role=\"</STYLE>\">&nbsp;</nav>",
-      "expect": "<mark><em><br>&nbsp;<br></em></mark><center accesskey=\"/files/a b.png\" rel=\"url(javascript:alert(1))\"><media-image></media-image></center><nav>&nbsp;</nav>",
+      "expect": "<mark><em><br>&nbsp;<br></em></mark><center accesskey=\"/files/a b.png\"><media-image></media-image></center><nav>&nbsp;</nav>",
       "php83Differs": true
     },
     {
       "name": "generated 309",
       "html": "<sub>a & ba & b<details selected=\"url(javascript:alert(1))\"></details>",
-      "expect": "<sub>a &amp; ba &amp; b<details selected=\"url(javascript:alert(1))\"></details></sub>"
+      "expect": "<sub>a &amp; ba &amp; b<details></details></sub>"
     },
     {
       "name": "generated 310",
@@ -8510,7 +8510,7 @@
     {
       "name": "generated 319",
       "html": "1 < 2<bdo preserve-content=\"</STYLE>\"><isindex href=\"&amp;\"></isindex><dt dir=\"javascript:alert(1)\"><ruby for=\"url(javascript:alert(1))\"> <datalist><tr></tr>1 < 2</dt></bdo>a & b",
-      "expect": "1 &lt; 2<bdo><dt><ruby for=\"url(javascript:alert(1))\"> <datalist>1 &lt; 2</datalist></ruby></dt></bdo>a &amp; b"
+      "expect": "1 &lt; 2<bdo><dt><ruby> <datalist>1 &lt; 2</datalist></ruby></dt></bdo>a &amp; b"
     },
     {
       "name": "generated 320",
@@ -8525,7 +8525,7 @@
     {
       "name": "generated 322",
       "html": "<code-sample width=\"JaVaScRiPt:alert(1)\"><form aria-label=\"cookie\"><source text-align=\"url(javascript:alert(1))\"></source></code-sample><div></div><datalist><img><datalist><br>\na & b</br><optgroup height=\"&quot;><img src=x onerror=alert(1)>\" open=\"mailto:a@b.c\"></img><rt label=\"ftp://x\">text</rt></datalist>",
-      "expect": "<code-sample><form aria-label=\"cookie\"><source text-align=\"url(javascript:alert(1))\"><div></div><datalist><img><datalist><br>\na &amp; b<br><optgroup height=\"&quot;><img src=x onerror=alert(1)>\" open=\"mailto:a@b.c\"><rt label=\"ftp://x\">text</rt></optgroup></datalist></datalist></form></code-sample>",
+      "expect": "<code-sample><form aria-label=\"cookie\"><source><div></div><datalist><img><datalist><br>\na &amp; b<br><optgroup height=\"&quot;><img src=x onerror=alert(1)>\" open=\"mailto:a@b.c\"><rt label=\"ftp://x\">text</rt></optgroup></datalist></datalist></form></code-sample>",
       "php83Differs": true
     },
     {
@@ -8607,7 +8607,7 @@
     {
       "name": "generated 338",
       "html": "<dl OnLoad=\"data:text/html,<script>alert(1)</script>\" file=\"url(javascript:alert(1))\"><listing></dl>1 < 2<figure my-href=\"&#106;avascript:alert(1)\" aria-label=\"cookie\"><col download=\"#top\" disabled=\"hello world\"><video ping=\"JaVaScRiPt:alert(1)\" data=\"café\"><!-- c --></video></col>",
-      "expect": "<dl file=\"url(javascript:alert(1))\"></dl>1 &lt; 2<figure aria-label=\"cookie\"><video data=\"café\"><!-- c --></video></figure>"
+      "expect": "<dl></dl>1 &lt; 2<figure aria-label=\"cookie\"><video data=\"café\"><!-- c --></video></figure>"
     },
     {
       "name": "generated 339",
@@ -8633,7 +8633,7 @@
     {
       "name": "generated 343",
       "html": "<em><option tabindex=\"url(javascript:alert(1))\" cite=\"//evil.example/x\"><meta formaction=\"&#106;avascript:alert(1)\" checked=\" javascript:alert(1)\"></meta></option><ins xmlns:xlink=\"\"></ins><label alt=\"a --> b\" correct=\"https://e.x/café?q=1\"></label>&lt;script&gt;",
-      "expect": "<em><option tabindex=\"url(javascript:alert(1))\" cite=\"//evil.example/x\"></option><ins></ins><label correct=\"https://e.x/café?q=1\"></label>&lt;script&gt;</em>"
+      "expect": "<em><option cite=\"//evil.example/x\"></option><ins></ins><label correct=\"https://e.x/café?q=1\"></label>&lt;script&gt;</em>"
     },
     {
       "name": "generated 344",
@@ -8883,7 +8883,7 @@
     {
       "name": "generated 391",
       "html": "<q sandbox=\"#top\"></q><blink><s style=\"vbscript:x\"></s></blink><area data=\"url(javascript:alert(1))\">&nbsp;<col background=\"\">&lt;script&gt;</col></area>",
-      "expect": "<q sandbox=\"#top\"></q><blink><s></s></blink><area data=\"url(javascript:alert(1))\">&nbsp;&lt;script&gt;"
+      "expect": "<q sandbox=\"#top\"></q><blink><s></s></blink><area>&nbsp;&lt;script&gt;"
     },
     {
       "name": "generated 392",
@@ -8903,7 +8903,7 @@
     {
       "name": "generated 395",
       "html": "<font allow=\"url(javascript:alert(1))\" tracks=\"a --!> b\"><label message=\"a b\"><q thumbnail-src=\"<span>html</span>\"><noembed></q></label></font>1 < 2<slot></slot>",
-      "expect": "<font allow=\"url(javascript:alert(1))\"><label message=\"a&nbsp;b\"><q thumbnail-src=\"<span>html</span>\"></q></label></font>"
+      "expect": "<font><label message=\"a&nbsp;b\"><q thumbnail-src=\"<span>html</span>\"></q></label></font>"
     },
     {
       "name": "generated 396",
@@ -8918,7 +8918,7 @@
     {
       "name": "generated 398",
       "html": "&lt;script&gt;<br></br><h1 codebase=\"url(javascript:alert(1))\"></h1>",
-      "expect": "&lt;script&gt;<br><br><h1 codebase=\"url(javascript:alert(1))\"></h1>"
+      "expect": "&lt;script&gt;<br><br><h1></h1>"
     },
     {
       "name": "generated 399",
@@ -9191,6 +9191,56 @@
       "name": "platform element: authorable elements with similar names are kept",
       "html": "<site-remote-content></site-remote-content><md-block source=\"https://ok.example/x.md\"></md-block><haxcms-custom-thing>x</haxcms-custom-thing>",
       "expect": "<site-remote-content></site-remote-content><md-block source=\"https://ok.example/x.md\"></md-block><haxcms-custom-thing>x</haxcms-custom-thing>"
+    },
+    {
+      "name": "embedded script scheme: title,url list",
+      "html": "<vocab-term links=\"Docs,javascript:alert(document.domain)\">term</vocab-term>",
+      "expect": "<vocab-term>term</vocab-term>"
+    },
+    {
+      "name": "embedded script scheme: space after the comma",
+      "html": "<vocab-term links=\"Docs, javascript:alert(1)\">term</vocab-term>",
+      "expect": "<vocab-term>term</vocab-term>"
+    },
+    {
+      "name": "embedded script scheme: entity-encoded colon",
+      "html": "<vocab-term links=\"Docs,javascript&#58;alert(1)\">term</vocab-term>",
+      "expect": "<vocab-term>term</vocab-term>"
+    },
+    {
+      "name": "embedded script scheme: json array in a url attribute",
+      "html": "<video-player sources='[{\"src\":\"javascript:alert(1)\"}]'></video-player>",
+      "expect": "<video-player></video-player>"
+    },
+    {
+      "name": "embedded script scheme: json object in another attribute",
+      "html": "<some-element config='{\"href\":\"vbscript:x\"}'></some-element>",
+      "expect": "<some-element></some-element>"
+    },
+    {
+      "name": "embedded script scheme: key=value",
+      "html": "<some-element data-link=\"next=javascript:alert(1)\"></some-element>",
+      "expect": "<some-element></some-element>"
+    },
+    {
+      "name": "embedded script scheme: safe list is kept",
+      "html": "<vocab-term links=\"Docs,https://ok.example/docs,Spec,https://ok.example/spec\">term</vocab-term>",
+      "expect": "<vocab-term links=\"Docs,https://ok.example/docs,Spec,https://ok.example/spec\">term</vocab-term>"
+    },
+    {
+      "name": "embedded script scheme: safe json is kept",
+      "html": "<video-player sources='[{\"src\":\"https://ok.example/v.mp4\",\"type\":\"video/mp4\"}]'></video-player>",
+      "expect": "<video-player sources=\"[{&quot;src&quot;:&quot;https://ok.example/v.mp4&quot;,&quot;type&quot;:&quot;video/mp4&quot;}]\"></video-player>"
+    },
+    {
+      "name": "embedded script scheme: prose naming javascript is kept",
+      "html": "<some-element heading=\"Intro to JavaScript: part 1\"></some-element>",
+      "expect": "<some-element heading=\"Intro to JavaScript: part 1\"></some-element>"
+    },
+    {
+      "name": "embedded script scheme: text attributes are not checked",
+      "html": "<img alt=\"Docs, javascript: the good parts\" src=\"https://ok.example/a.png\">",
+      "expect": "<img alt=\"Docs, javascript: the good parts\" src=\"https://ok.example/a.png\">"
     }
   ]
 }
