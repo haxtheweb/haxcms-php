@@ -19,7 +19,17 @@ const DEFAULT_VIEWPORT = { width: 1280, height: 800 }
 // --disable-dev-shm-usage prevents Chrome from using /dev/shm (small in
 // Docker/CI), which causes slowdowns/crashes when running 7 heavy SPA tests
 // serially against a single DDEV instance.
-const DEFAULT_LAUNCH_ARGS = ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
+// The suite talks to DDEV over HTTP, so Chrome must not upgrade those
+// navigations to HTTPS: current Chrome upgrades http://haxcms.ddev.site and,
+// with DDEV's local certificate untrusted on the runner, blocks the page
+// (net::ERR_BLOCKED_BY_CLIENT) before HAX loads. puppeteer merges this list
+// into its own --disable-features defaults.
+const DEFAULT_LAUNCH_ARGS = [
+  '--no-sandbox',
+  '--disable-setuid-sandbox',
+  '--disable-dev-shm-usage',
+  '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,HttpsFirstModeV2ForTypicallySecureUsers',
+]
 
 // Chrome detection. Mirrors src/lib/convertUtils.js findChromeExecutable()
 // (lines 275-296) exactly — that function is the canonical detector used by
