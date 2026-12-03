@@ -24,12 +24,110 @@ function baselinePath(name) {
   return path.join(BASELINE_DIR, `${safeName}.png`)
 }
 
+// Close the dashboard's "Getting started" tour if it is open. newPage
+// (browser.cjs) marks it as seen, so this only happens when that seed stopped
+// working; the warning says so, and the screenshot stays comparable.
+async function closeGettingStartedTour(page, name) {
+  let closed = false
+  try {
+    closed = await page.evaluate(() => {
+      const app = document.querySelector('app-hax')
+      const tour =
+        app && app.shadowRoot && app.shadowRoot.querySelector('app-hax-getting-started[open]')
+      if (!tour) return false
+      if (typeof tour.closeTour === 'function') {
+        tour.closeTour('e2e')
+      } else {
+        tour.open = false
+      }
+      return true
+    })
+  } catch (e) {
+    closed = false
+  }
+  if (closed) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[visual] "${name}": the Getting started tour was open and was closed before the screenshot; check seedGettingStartedSeen in test/e2e/helpers/browser.cjs`,
+    )
+    await new Promise((r) => setTimeout(r, 500))
+  }
+  return closed
+}
+
+// Toasts are transient notices ("Welcome admin!", "Created My Test Page!"):
+// whether one is still on screen depends on timing, not on the screen being
+// tested. Hide every toast host (any tag ending in -toast or -toast-el, in
+// the document or a shadow root) for the screenshot, then restore it.
+async function setToastsHidden(page, hidden) {
+  try {
+    await page.evaluate((hide) => {
+      const isToast = (el) => /-toast(-el)?$/.test(el.localName)
+      const walk = (root, out) => {
+        const all = root.querySelectorAll('*')
+        for (let i = 0; i < all.length; i++) {
+          const el = all[i]
+          if (isToast(el)) out.push(el)
+          if (el.shadowRoot) walk(el.shadowRoot, out)
+        }
+        return out
+      }
+      const toasts = walk(document, [])
+      for (let i = 0; i < toasts.length; i++) {
+        const el = toasts[i]
+        if (hide) {
+          el.dataset.e2eVisibility = el.style.visibility || ''
+          el.style.visibility = 'hidden'
+        } else if ('e2eVisibility' in el.dataset) {
+          el.style.visibility = el.dataset.e2eVisibility
+          delete el.dataset.e2eVisibility
+        }
+      }
+    }, hidden)
+  } catch (e) {
+    // page navigated or closed: nothing to hide or restore
+  }
+}
+
+// A full-page screenshot is only comparable once the page stops growing:
+// sections below the fold (Kits, import options) fill in after the first
+// paint. Wait until the document height reads the same three times in a row.
+async function waitForStableHeight(page, timeoutMs) {
+  const end = Date.now() + (timeoutMs || 8000)
+  let last = -1
+  let same = 0
+  while (Date.now() < end) {
+    let h = -1
+    try {
+      h = await page.evaluate(() =>
+        Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0),
+      )
+    } catch (e) {
+      return
+    }
+    same = h === last ? same + 1 : 0
+    last = h
+    if (same >= 2) return
+    await new Promise((r) => setTimeout(r, 250))
+  }
+}
+
 async function captureScreenshot(page, name, opts) {
   opts = opts || {}
-  const buffer = await page.screenshot({
-    fullPage: opts.fullPage !== false,
-    type: 'png',
-  })
+  await closeGettingStartedTour(page, name)
+  if (opts.fullPage !== false) {
+    await waitForStableHeight(page)
+  }
+  await setToastsHidden(page, true)
+  let buffer
+  try {
+    buffer = await page.screenshot({
+      fullPage: opts.fullPage !== false,
+      type: 'png',
+    })
+  } finally {
+    await setToastsHidden(page, false)
+  }
   if (opts.save !== false) {
     // Save the current shot alongside baselines for manual inspection.
     const currentPath = path.join(BASELINE_DIR, `${String(name).replace(/[^a-zA-Z0-9._-]+/g, '-')}.current.png`)

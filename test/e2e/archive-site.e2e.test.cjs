@@ -289,7 +289,13 @@ async function loginViaUI(page, collector) {
 // flaky post-create list refresh. If auto-login does not happen (no persisted
 // JWT), fall back to the two-step UI login.
 async function reloadDashboard(page, t) {
-  await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 })
+  // Load the dashboard at its own address. A plain reload keeps whatever
+  // query the last dialog left (the blank-Kit dialog sets ?use-case=...
+  // while it is open), which reopens or reports that dialog on load.
+  const dashboardUrl = new URL(page.url())
+  dashboardUrl.search = ''
+  dashboardUrl.hash = ''
+  await page.goto(dashboardUrl.href, { waitUntil: 'domcontentloaded', timeout: 30000 })
   await page.waitForSelector('app-hax', { timeout: 30000 })
   // Give the SPA a moment to either auto-login or surface the login modal.
   await new Promise((r) => setTimeout(r, 2000))
