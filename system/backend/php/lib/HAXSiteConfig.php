@@ -150,7 +150,7 @@ class HAXSiteConfig {
    */
   public static function neutralizeUntrustedScriptNonces($html) {
     return preg_replace_callback(self::INLINE_SCRIPT_OPEN_TAG_PATTERN, function ($m) {
-      $attrs = isset($m[1]) ? $m[1] : '';
+      $attrs = $m[1];
       if (preg_match('/\snonce\s*=/i', $attrs)) {
         return $m[0];
       }
@@ -170,7 +170,7 @@ class HAXSiteConfig {
       return $output;
     }
     $output = preg_replace_callback(self::INLINE_SCRIPT_OPEN_TAG_PATTERN, function ($m) use ($nonce) {
-      $attrs = isset($m[1]) ? $m[1] : '';
+      $attrs = $m[1];
       if (preg_match('/\snonce\s*=/i', $attrs) || preg_match('/\ssrc\s*=/i', $attrs)) {
         return $m[0];
       }
