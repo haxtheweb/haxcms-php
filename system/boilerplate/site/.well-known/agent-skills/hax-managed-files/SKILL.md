@@ -85,7 +85,8 @@ stay: `README.md`, `LICENSE.md`, `.gitignore`, `CNAME`, `Dockerfile`, `netlify.t
 
 Sites made by earlier releases can hold paths nothing writes or loads now: `theme/` (the earlier
 custom theme layer, replaced by `custom/`), `dat.json`, `polymer.json`, `legacy-outline.html`,
-`sitemap.xml.gz`. Leave them where they are in an existing site, never add them to a new one,
+`sitemap.xml.gz`, and the `assets/babel-top.js` / `assets/babel-bottom.js` links to legacy-browser
+shims. Leave them where they are in an existing site, never add them to a new one,
 and put theme work in `custom/`.
 
 ## The list this skill follows

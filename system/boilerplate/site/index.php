@@ -12,11 +12,6 @@ if (file_exists('config.php')) {
   if (class_exists('HAXCMS') && method_exists('HAXCMS', 'sendUncachedResponseHeaders')) {
     HAXCMS::sendUncachedResponseHeaders(HAXCMS::requestCarriesCredentials());
   }
-  // Security (SEC-HEADERS): nonce script policy; the inline scripts below are
-  // stamped with this response's nonce as the page is printed
-  if (method_exists($HAXSiteConfig, 'startScriptPolicy')) {
-    $HAXSiteConfig->startScriptPolicy();
-  }
 }
 else {
   print file_get_contents('index.html');

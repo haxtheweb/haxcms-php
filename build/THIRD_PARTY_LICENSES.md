@@ -325,6 +325,7 @@ The open-source license and copyright notices for every package in this build of
 | @mathjax/mathjax-dsfont-font-extension | Apache-2.0 | no license file found in source package |
 | @mathjax/mathjax-mhchem-font-extension | Apache-2.0 | no license file found in source package |
 | @mathjax/mathjax-newcm-font | Apache-2.0 | no license file found in source package |
+| @mediapipe/tasks-vision | Apache-2.0 | no license file found in source package |
 | baseline-status | Apache-2.0 | License text 2 |
 | bootstrap | MIT | License text 80 |
 | fflate | MIT | License text 81 |
