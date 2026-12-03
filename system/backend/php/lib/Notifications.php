@@ -1,14 +1,16 @@
 <?php
 include_once dirname(__FILE__) . '/PageCheckStatus.php';
+include_once dirname(__FILE__) . '/plugins/PluginSystem.php';
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172).
  *
- * One list, many sources. Core registers its own sources here (page check
- * status of your sites, the release welcome, today's tip) and anything
- * else adds to the same list with Notifications::registerSource: the
- * logging plugin ("100 errors in the last 24 hours"), long-running jobs
- * (haxtheweb/issues#3460), and plugins in general once the plugin platform
- * maps its notification contract onto this hook.
+ * One list, many sources. Core has its own sources (page check status of
+ * your sites, the release welcome, today's tip); plugins add to the same
+ * list through the plugin platform's hooks (lib/plugins/PluginSystem.php):
+ * notifications.before.read may drop a core source and
+ * notifications.after.read may add or remove items (the logging plugin's
+ * "100 errors in the last 24 hours", long-running jobs,
+ * haxtheweb/issues#3460).
  *
  * Invariants:
  * - A source only says what to show. Every item is checked and normalized
@@ -26,8 +28,10 @@ include_once dirname(__FILE__) . '/PageCheckStatus.php';
  *   replacing earlier ones by uuid: core (app-hax's lib/whats-new in the
  *   local build), this backend's own (system/coreConfig/entities/
  *   notifications), this install's (_config/entities/notifications), then
- *   alters (Notifications::registerAlter) that drop or add entries where a
- *   runtime differs. Entries from every layer get the same checks. None of
+ *   plugins through announcements.before.read (which layers) and
+ *   announcements.after.read (drop or add entries where a runtime
+ *   differs). Entries from every layer, and from every plugin, get the same
+ *   checks. None of
  *   these carry a version; the release welcome adds the running version
  *   only in this authenticated response.
  *
@@ -41,7 +45,6 @@ if (!class_exists('Notifications')) {
         const DISMISS = array('snooze', 'forever', 'never');
         const JOB_STATES = array('working', 'done', 'failed');
         const ID = '/^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/';
-        const SOURCE_ID = '/^[a-z0-9][a-z0-9.-]{0,63}$/';
         const ICON = '/^[a-z0-9-]+:[a-z0-9-]+$/';
         const PROGRAM = '/^[A-Za-z][A-Za-z0-9-]{0,63}$/';
         const I18N_KEY = '/^[A-Za-z][A-Za-z0-9.]{0,63}$/';
@@ -51,35 +54,6 @@ if (!class_exists('Notifications')) {
         const MAX_ITEMS_PER_SOURCE = 50;
         const WHATS_NEW_FILE = '@haxtheweb/app-hax/lib/whats-new/whats-new.json';
         const TIPS_FILE = '@haxtheweb/app-hax/lib/whats-new/tips.json';
-
-        /** @var array<string, callable> plugin and other sources */
-        private static $sources = array();
-
-        /**
-         * Add a source of notifications. $fn($ctx) returns an array of items:
-         * { id, kind, severity, title, description, icon, fingerprint,
-         * dismiss, counts, toast, action, i18n, job }. i18n is
-         * { title?, description?, params }: client string keys shown in
-         * place of the English title or description, filled with params.
-         * $ctx is
-         * array('user' => string, 'now' => int). Registering an id again
-         * replaces that source.
-         */
-        public static function registerSource($id, $fn)
-        {
-            if (!is_string($id) || preg_match(self::SOURCE_ID, $id) !== 1 || !is_callable($fn)) {
-                throw new InvalidArgumentException('registerSource needs an id and a callable');
-            }
-            if ($id === 'core' || strpos($id, 'core.') === 0) {
-                throw new InvalidArgumentException('core.* notification sources are reserved');
-            }
-            self::$sources[$id] = $fn;
-        }
-
-        public static function unregisterSource($id)
-        {
-            unset(self::$sources[$id]);
-        }
 
         private static function text($value, $max)
         {
@@ -207,17 +181,56 @@ if (!class_exists('Notifications')) {
             return $item;
         }
 
-        /** core sources first, so a plugin can't take a core id */
-        private static function allSources()
+        /** core's own sources, in the order the bell lists them */
+        private static function coreSources()
         {
-            return array_merge(
-                array(
-                    'core.page-check' => array('Notifications', 'pageCheckSource'),
-                    'core.release' => array('Notifications', 'releaseSource'),
-                    'core.tips' => array('Notifications', 'tipSource'),
-                ),
-                self::$sources
+            return array(
+                'core.page-check' => array('Notifications', 'pageCheckSource'),
+                'core.release' => array('Notifications', 'releaseSource'),
+                'core.tips' => array('Notifications', 'tipSource'),
             );
+        }
+
+        /** what a plugin sees as the user: the limited record (spec/06) */
+        private static function hookUser($ctx)
+        {
+            return (is_array($ctx) && !empty($ctx['user'])) ? array('name' => (string) $ctx['user']) : null;
+        }
+
+        /**
+         * What a notifications.after.read subscriber returned, made safe:
+         * items core already had stay exactly as they were (matched by id),
+         * anything new is normalized as the plugin's own (id
+         * "<plugin>/<id>"), at most MAX_ITEMS_PER_SOURCE of them; anything
+         * else keeps the previous list
+         */
+        public static function checkPluginItems($next, $pluginId, $previous)
+        {
+            if (!is_array($next) || !isset($next['items']) || !is_array($next['items'])) {
+                return $previous;
+            }
+            $had = array();
+            foreach ($previous['items'] as $i) {
+                $had[$i['id']] = $i;
+            }
+            $items = array();
+            $seen = array();
+            $added = 0;
+            foreach ($next['items'] as $raw) {
+                $item = (is_array($raw) && isset($raw['id']) && is_string($raw['id']) && isset($had[$raw['id']])) ? $had[$raw['id']] : null;
+                if ($item === null) {
+                    if ($added >= self::MAX_ITEMS_PER_SOURCE) {
+                        continue;
+                    }
+                    $item = self::normalizeItem($pluginId, $raw);
+                    $added++;
+                }
+                if ($item !== null && !isset($seen[$item['id']])) {
+                    $seen[$item['id']] = true;
+                    $items[] = $item;
+                }
+            }
+            return array('items' => $items);
         }
 
         /**
@@ -226,9 +239,26 @@ if (!class_exists('Notifications')) {
          */
         public static function collect($ctx)
         {
+            $core = self::coreSources();
+            $hookOpts = array(
+                'user' => self::hookUser($ctx),
+                'now' => (is_array($ctx) && isset($ctx['now'])) ? $ctx['now'] : null,
+            );
+            // a plugin may leave out a core source (notifications.before.read)
+            $asked = PluginSystem::fire('notifications.before.read', array('sources' => array_keys($core)), $hookOpts + array(
+                'check' => function ($next, $pluginId, $previous) {
+                    if (!is_array($next) || !isset($next['sources']) || !is_array($next['sources'])) {
+                        return $previous;
+                    }
+                    return array('sources' => array_values(array_filter($previous['sources'], function ($id) use ($next) {
+                        return in_array($id, $next['sources'], true);
+                    })));
+                },
+            ));
             $out = array();
             $seen = array();
-            foreach (self::allSources() as $source => $fn) {
+            foreach ($asked['sources'] as $source) {
+                $fn = $core[$source];
                 try {
                     $raw = call_user_func($fn, $ctx);
                 } catch (Throwable $e) {
@@ -247,6 +277,12 @@ if (!class_exists('Notifications')) {
                     }
                 }
             }
+            // plugins add or remove items (notifications.after.read); what they
+            // add is checked like any source's and namespaced by the plugin's id
+            $after = PluginSystem::fire('notifications.after.read', array('items' => $out), $hookOpts + array(
+                'check' => array('Notifications', 'checkPluginItems'),
+            ));
+            $out = $after['items'];
             $rank = array('error' => 0, 'warning' => 1, 'info' => 2);
             // usort is stable, so equal severities keep source order
             usort($out, function ($a, $b) use ($rank) {
@@ -433,28 +469,6 @@ if (!class_exists('Notifications')) {
             }
         }
 
-        /** @var array<string, callable> alters, in registration order */
-        private static $alters = array();
-
-        /**
-         * Change What's New and tips after every layer is merged: drop what
-         * doesn't apply where you run, add your own. $fn($content, $ctx) gets
-         * array('types' => [], 'releases' => [[uuid, items]], 'tips' => [])
-         * and returns it. Registering an id again replaces that alter.
-         */
-        public static function registerAlter($id, $fn)
-        {
-            if (!is_string($id) || preg_match(self::SOURCE_ID, $id) !== 1 || !is_callable($fn)) {
-                throw new InvalidArgumentException('registerAlter needs an id and a callable');
-            }
-            self::$alters[$id] = $fn;
-        }
-
-        public static function unregisterAlter($id)
-        {
-            unset(self::$alters[$id]);
-        }
-
         /** where this backend's own entries live (in the repo, next to coreConfig) */
         public static function platformDir()
         {
@@ -465,41 +479,52 @@ if (!class_exists('Notifications')) {
          * What's New and tips from every layer, in order: core (app-hax's
          * lib/whats-new in the local build), this backend's own
          * (system/coreConfig/entities/notifications/*.json), this install's
-         * (_config/entities/notifications/*.json), then each alter.
+         * (_config/entities/notifications/*.json), then plugins
+         * (announcements.before.read picks the layers,
+         * announcements.after.read changes the result).
          * $ctx['platformDir'] lets tests point at their own folder.
          */
         public static function loadContent($ctx)
         {
+            $hookOpts = array('now' => (is_array($ctx) && isset($ctx['now'])) ? $ctx['now'] : null);
+            $asked = PluginSystem::fire('announcements.before.read', array('layers' => array('core', 'platform', 'install')), $hookOpts + array(
+                'check' => function ($next, $pluginId, $previous) {
+                    if (!is_array($next) || !isset($next['layers']) || !is_array($next['layers'])) {
+                        return $previous;
+                    }
+                    return array('layers' => array_values(array_filter($previous['layers'], function ($l) use ($next) {
+                        return in_array($l, $next['layers'], true);
+                    })));
+                },
+            ));
+            $layers = $asked['layers'];
             $content = array('types' => array(), 'releases' => array(), 'tips' => array());
-            foreach (array(self::WHATS_NEW_FILE, self::TIPS_FILE) as $rel) {
-                $layer = self::readBuildJson($rel);
-                if ($layer !== null) {
-                    self::mergeLayer($content, $layer, true);
+            if (in_array('core', $layers, true)) {
+                foreach (array(self::WHATS_NEW_FILE, self::TIPS_FILE) as $rel) {
+                    $layer = self::readBuildJson($rel);
+                    if ($layer !== null) {
+                        self::mergeLayer($content, $layer, true);
+                    }
                 }
             }
-            $platformDir = (is_array($ctx) && isset($ctx['platformDir'])) ? $ctx['platformDir'] : self::platformDir();
-            foreach (self::readLayerDir($platformDir) as $layer) {
-                self::mergeLayer($content, $layer, false);
+            if (in_array('platform', $layers, true)) {
+                $platformDir = (is_array($ctx) && isset($ctx['platformDir'])) ? $ctx['platformDir'] : self::platformDir();
+                foreach (self::readLayerDir($platformDir) as $layer) {
+                    self::mergeLayer($content, $layer, false);
+                }
             }
             $haxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
-            if ($haxcms && isset($haxcms->configDirectory) && is_string($haxcms->configDirectory) && $haxcms->configDirectory !== '') {
+            if (in_array('install', $layers, true) && $haxcms && isset($haxcms->configDirectory) && is_string($haxcms->configDirectory) && $haxcms->configDirectory !== '') {
                 foreach (self::readLayerDir($haxcms->configDirectory . '/entities/notifications') as $layer) {
                     self::mergeLayer($content, $layer, false);
                 }
             }
-            $out = $content;
-            foreach (self::$alters as $id => $fn) {
-                try {
-                    $next = call_user_func($fn, $out, $ctx);
-                    if (is_array($next)) {
-                        $out = $next;
-                    }
-                } catch (Throwable $e) {
-                    // a broken alter changes nothing
-                    error_log('notifications: alter ' . $id . ' failed: ' . $e->getMessage());
-                }
-            }
-            // an alter's additions get the same checks as any layer's
+            $out = PluginSystem::fire('announcements.after.read', $content, $hookOpts + array(
+                'check' => function ($next, $pluginId, $previous) {
+                    return is_array($next) ? $next : $previous;
+                },
+            ));
+            // a plugin's additions get the same checks as any layer's
             $checked = array('types' => array(), 'releases' => array(), 'tips' => array());
             self::mergeLayer($checked, array(
                 'types' => (isset($out['types']) && is_array($out['types'])) ? $out['types'] : array(),

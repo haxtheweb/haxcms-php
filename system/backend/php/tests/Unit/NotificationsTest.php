@@ -3,6 +3,7 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/lib/PageCheckStatus.php';
 require_once dirname(__DIR__, 2) . '/lib/Notifications.php';
+require_once dirname(__DIR__, 2) . '/lib/plugins/PluginSystem.php';
 
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172):
@@ -27,6 +28,7 @@ class NotificationsTest extends TestCase
     private $sites = '';
     private $lib = '';
     private $created = array();
+    private $pluginRoot = '';
 
     protected function setUp(): void
     {
@@ -41,6 +43,11 @@ class NotificationsTest extends TestCase
         $this->sites = HAXCMS_ROOT . '/' . $stub->sitesDirectory;
         $this->lib = HAXCMS_ROOT . '/build/es6/node_modules/@haxtheweb/app-hax/lib/whats-new';
         $this->created = array($this->sites, $stub->configDirectory);
+        // plugins for these tests live in their own HAXcms root
+        $this->pluginRoot = sys_get_temp_dir() . '/haxcms-notify-plugins-' . $suffix;
+        mkdir($this->pluginRoot . '/_config/plugins', 0777, true);
+        $this->created[] = $this->pluginRoot;
+        PluginSystem::configure(array('root' => $this->pluginRoot, 'pinned' => true));
     }
 
     protected function tearDown(): void
@@ -54,11 +61,8 @@ class NotificationsTest extends TestCase
                 unlink($this->lib . '/.test-' . $f);
             }
         }
-        Notifications::unregisterSource('log');
-        Notifications::unregisterSource('broken');
-        Notifications::unregisterSource('fine');
-        Notifications::unregisterAlter('browser');
-        Notifications::unregisterAlter('broken');
+        PluginSystem::configure(array('root' => HAXCMS_ROOT));
+        PluginSystem::rescan();
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
@@ -114,6 +118,44 @@ class NotificationsTest extends TestCase
             file_put_contents($this->lib . '/' . $name, json_encode($data));
             touch($this->lib . '/.test-' . $name);
         }
+    }
+
+    /**
+     * An enabled plugin in the test root's system contrib tier. $hooks maps
+     * a hook name to the body of its PHP method ($ctx is the argument).
+     * Class names can't be reused in one process, so every call makes a
+     * plugin id of its own.
+     */
+    private function addPlugin($name, $hooks)
+    {
+        $id = $name . '-' . bin2hex(random_bytes(4));
+        $dir = $this->pluginRoot . '/_plugins/' . $id;
+        mkdir($dir . '/src/php', 0777, true);
+        file_put_contents($dir . '/plugin.yaml', \Symfony\Component\Yaml\Yaml::dump(array(
+            'specVersion' => '0.1.0',
+            'id' => $id,
+            'uuid' => '2ce035c0-be67-49e5-8718-eb581dcf031d',
+            'title' => $id,
+            'description' => 'The ' . $name . ' test plugin',
+            'version' => '0.0.1',
+            'runtimes' => array('php'),
+            'entry' => array('php' => 'src/php/Plugin.php'),
+            'hooks' => array_map(function ($h) {
+                return array('name' => $h);
+            }, array_keys($hooks)),
+        ), 4));
+        $methods = '';
+        foreach ($hooks as $hook => $body) {
+            $methods .= '  public function ' . PluginSystem::methodName($hook) . '($ctx) { ' . $body . " }\n";
+        }
+        file_put_contents($dir . '/src/php/Plugin.php', "<?php\nclass " . PluginSystem::className($id) . " {\n" . $methods . "}\n");
+        $file = $this->pluginRoot . '/_config/plugins/plugins.yaml';
+        $reg = is_file($file) ? \Symfony\Component\Yaml\Yaml::parseFile($file) : array();
+        $enabled = isset($reg['enabled']) ? $reg['enabled'] : array();
+        $enabled[] = $id;
+        file_put_contents($file, \Symfony\Component\Yaml\Yaml::dump(array('enabled' => $enabled)));
+        PluginSystem::rescan();
+        return $id;
     }
 
     private function tip($uuid, $label)
@@ -199,36 +241,41 @@ class NotificationsTest extends TestCase
         $this->assertSame(array('state' => 'working', 'step' => 'page 12 of 40', 'progress' => 1), $job['job']);
     }
 
-    public function testAPluginAddsItemsAndCoreIdsAreReserved(): void
+    public function testAPluginAddsItemsThroughNotificationsAfterReadNamespacedByItsId(): void
     {
-        Notifications::registerSource('log', function () {
-            return array(array(
-                'id' => 'errors',
-                'severity' => 'warning',
-                'title' => '100 errors in the last 24 hours',
-                'action' => array('type' => 'link', 'href' => '/x/admin/log'),
-            ));
-        });
-        $ids = array_column(Notifications::collect($this->ctx()), 'id');
-        $this->assertContains('log/errors', $ids);
-        $this->expectException(InvalidArgumentException::class);
-        Notifications::registerSource('core.page-check', function () {
-            return array();
-        });
+        $log = $this->addPlugin('log', array(
+            'notifications.after.read' => '$items = $ctx->subject["items"];
+                $items[] = array("id" => "errors", "severity" => "warning", "title" => "100 errors in the last 24 hours", "action" => array("type" => "link", "href" => "/x/admin/log"));
+                $items[] = array("id" => "core.page-check", "title" => "Forged");
+                $items[] = array("id" => "bad", "title" => "Script", "action" => array("type" => "link", "href" => "javascript:x"));
+                return array("items" => $items);',
+        ));
+        $items = Notifications::collect($this->ctx());
+        $mine = array_values(array_filter($items, function ($i) use ($log) {
+            return $i['source'] === $log;
+        }));
+        $this->assertSame(
+            array($log . '/errors', $log . '/core.page-check', $log . '/bad'),
+            array_column($mine, 'id')
+        );
+        // the unsafe link is dropped, the item stays
+        $this->assertNull($mine[2]['action']);
     }
 
-    public function testABrokenSourceCostsOnlyItsOwnItems(): void
+    public function testAPluginCanLeaveOutACoreSourceAndABrokenOneChangesNothing(): void
     {
-        Notifications::registerSource('broken', function () {
-            throw new RuntimeException('boom');
-        });
-        Notifications::registerSource('fine', function () {
-            return array(array('id' => 'ok', 'title' => 'Still here'));
-        });
-        $ids = array_column(Notifications::collect($this->ctx()), 'id');
-        $this->assertContains('fine/ok', $ids);
-        foreach ($ids as $id) {
-            $this->assertStringStartsNotWith('broken/', $id);
+        $this->withBuildData();
+        $this->writeSite('fix', 'uuid-fix', array('fix' => 3, 'check' => 0));
+        $this->addPlugin('quiet', array(
+            'notifications.before.read' => 'return array("sources" => array_values(array_diff($ctx->subject["sources"], array("core.page-check"))));',
+        ));
+        $this->addPlugin('broken', array(
+            'notifications.after.read' => 'throw new RuntimeException("boom");',
+        ));
+        $items = Notifications::collect($this->ctx());
+        $this->assertNotEmpty($items);
+        foreach ($items as $item) {
+            $this->assertNotSame('core.page-check', $item['source']);
         }
     }
 
@@ -348,36 +395,42 @@ class NotificationsTest extends TestCase
         );
     }
 
-    public function testAnAlterDropsAndAddsEntriesAndItsAdditionsAreChecked(): void
+    public function testAPluginDropsAndAddsEntriesAndItsAdditionsAreChecked(): void
     {
         $this->withBuildData();
-        $test = $this;
-        Notifications::registerAlter('browser', function ($content) use ($test) {
-            $content['tips'] = array_values(array_filter($content['tips'], function ($e) {
-                return $e['uuid'] !== 't-1';
-            }));
-            $content['tips'][] = array_merge($test->tipFor('b-1', 'Save your sites to a folder'), array(
-                'visual' => array('mode' => 'screenshot', 'src' => '/tips/folder.webp', 'alt' => 'Folder'),
-            ));
-            $content['tips'][] = array_merge($test->tipFor('b-2', 'Sneaky'), array(
-                'visual' => array('mode' => 'screenshot', 'src' => 'javascript:alert(1)', 'alt' => 'x'),
-            ));
-            $content['tips'][] = array_merge($test->tipFor('b-3', 'Unknown type'), array('type' => 'nope'));
-            return $content;
-        });
+        $type = self::TYPE['uuid'];
+        $tip = function ($uuid, $label, $extra) use ($type) {
+            return 'array_merge(array("uuid" => "' . $uuid . '", "slug" => "' . $uuid . '", "kind" => "tip", "type" => "' . $type . '", "label" => "' . $label . '", "description" => "About ' . $label . '"), ' . $extra . ')';
+        };
+        $this->addPlugin('browser', array(
+            'announcements.after.read' => '$content = $ctx->subject;
+                $content["tips"] = array_values(array_filter($content["tips"], function ($e) { return $e["uuid"] !== "t-1"; }));
+                $content["tips"][] = ' . $tip('b-1', 'Save your sites to a folder', 'array("visual" => array("mode" => "screenshot", "src" => "/tips/folder.webp", "alt" => "Folder"))') . ';
+                $content["tips"][] = ' . $tip('b-2', 'Sneaky', 'array("visual" => array("mode" => "screenshot", "src" => "javascript:alert(1)", "alt" => "x"))') . ';
+                $content["tips"][] = ' . $tip('b-3', 'Unknown type', 'array("type" => "nope")') . ';
+                return $content;',
+        ));
         $content = Notifications::loadContent($this->lctx($this->layerDir(array())));
         $this->assertSame(array('t-2', 'b-1', 'b-2'), array_column($content['tips'], 'uuid'));
         $this->assertSame(array('mode' => 'screenshot', 'alt' => 'Folder', 'src' => '/tips/folder.webp'), $content['tips'][1]['visual']);
         $this->assertArrayNotHasKey('visual', $content['tips'][2]);
     }
 
-    public function testABrokenAlterChangesNothing(): void
+    public function testABrokenPluginChangesNothingAndAPluginCanLeaveOutALayer(): void
     {
         $this->withBuildData();
-        Notifications::registerAlter('broken', function () {
-            throw new RuntimeException('boom');
-        });
-        $content = Notifications::loadContent($this->lctx($this->layerDir(array())));
+        $this->addPlugin('broken', array(
+            'announcements.after.read' => 'throw new RuntimeException("boom");',
+        ));
+        $platformDir = $this->layerDir(array(
+            'tips.json' => array('tips' => array($this->tip('p-1', 'Every page keeps its history'))),
+        ));
+        $content = Notifications::loadContent($this->lctx($platformDir));
+        $this->assertSame(array('t-1', 't-2', 'p-1'), array_column($content['tips'], 'uuid'));
+        $this->addPlugin('no-platform', array(
+            'announcements.before.read' => 'return array("layers" => array_values(array_diff($ctx->subject["layers"], array("platform"))));',
+        ));
+        $content = Notifications::loadContent($this->lctx($platformDir));
         $this->assertSame(array('t-1', 't-2'), array_column($content['tips'], 'uuid'));
     }
 

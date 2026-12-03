@@ -765,6 +765,39 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/plugins:
+    get:
+      tags:
+        - settings
+      operationId: listPlugins
+      summary: Installed plugins and their status
+      description: >-
+        Every plugin this backend found, read only (the plugin platform's
+        first landing, haxtheweb/issues#3172; spec/03 "The plugin registry"
+        in haxtheweb/haxcms-plugins). `status` is available (installed, not
+        enabled), active, inactive (enabled with unmet requirements, listed in
+        `unmet`), refused (its manifest, runtime or this deployment rules it
+        out) or failed (its code would not load), with `reason`. `limited`
+        lists what an active plugin cannot do on this backend yet. `target`
+        is where this backend runs (server, desktop, cli or browser).
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Plugin registry payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/PluginRegistryData"
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /system/api/v1/sites/{siteName}/download:
     parameters:
       - $ref: "#/components/parameters/SiteName"
@@ -4100,6 +4133,58 @@ components:
             additionalProperties: true
         today:
           type: string
+      additionalProperties: true
+    PluginRegistryData:
+      type: object
+      properties:
+        target:
+          type: string
+          enum: [server, desktop, cli, browser]
+        specVersion:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PluginRegistryEntry"
+      additionalProperties: true
+    PluginRegistryEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        version:
+          type: string
+        tier:
+          type: string
+          enum: [system-core, system-contrib]
+        kind:
+          type: string
+          enum: [plugin, pack]
+        status:
+          type: string
+          enum: [available, active, inactive, refused, failed]
+        reason:
+          type: string
+        enabled:
+          type: boolean
+        required:
+          type: boolean
+        unmet:
+          type: array
+          items:
+            type: string
+        limited:
+          type: array
+          items:
+            type: string
+        targets:
+          type: array
+          items:
+            type: string
       additionalProperties: true
     SiteListData:
       type: object
