@@ -76,11 +76,55 @@ async function launchBrowser(opts) {
   return browser
 }
 
+// The dashboard opens its "Getting started" tour about a second after it is
+// ready, for any user whose browser has not closed it before. Every test
+// browser starts from a fresh profile, so the tour raced each screenshot
+// (and each click) and the dashboard baselines flipped between two states.
+// Record the tour as seen for the E2E user before any page script runs, the
+// same way the dashboard records it when the tour is closed: the
+// gettingStarted preference in user-scaffold's long-term memory
+// (localStorage "user-scaffold-ltMemory", profile v1). Existing data is kept.
+// captureScreenshot (visual.cjs) still closes the tour, with a warning, if
+// it opens anyway, so a change to that storage shows up instead of flaking.
+const E2E_TOUR_USER = process.env.HAXCMS_E2E_USERNAME || 'admin'
+function seedGettingStartedSeen(userName) {
+  try {
+    const key = 'user-scaffold-ltMemory'
+    let memory = {}
+    try {
+      memory = JSON.parse(localStorage.getItem(key) || '{}') || {}
+    } catch (e) {
+      memory = {}
+    }
+    let profile = memory.profile
+    if (!profile || typeof profile !== 'object' || profile.v !== 1) {
+      profile = {
+        v: 1,
+        preferences: {},
+        session: {},
+        sites: {},
+        migrations: { readingProgress: new Date().toISOString() },
+      }
+    }
+    profile.preferences = profile.preferences || {}
+    const seen = profile.preferences.gettingStarted || {}
+    if (!seen[userName]) {
+      seen[userName] = 'e2e'
+    }
+    profile.preferences.gettingStarted = seen
+    memory.profile = profile
+    localStorage.setItem(key, JSON.stringify(memory))
+  } catch (e) {
+    // storage unavailable (opaque origin): nothing to seed
+  }
+}
+
 // Create a page with the fixed E2E viewport.
 async function newPage(browser, opts) {
   opts = opts || {}
   const page = await browser.newPage()
   await page.setViewport(opts.viewport || DEFAULT_VIEWPORT)
+  await page.evaluateOnNewDocument(seedGettingStartedSeen, E2E_TOUR_USER)
   // Capture console + pageerrors so test failures surface useful context.
   page.on('console', (msg) => {
     if (msg.type() === 'error') {

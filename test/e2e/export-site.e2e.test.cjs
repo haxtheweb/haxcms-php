@@ -266,7 +266,13 @@ async function createSiteViaUI(page, collector, siteName) {
 // reload normally auto-logs-in and re-fetches the sites list fresh from the
 // filesystem. If auto-login does not happen, fall back to the two-step UI login.
 async function reloadDashboard(page, t) {
-  await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 })
+  // Load the dashboard at its own address. A plain reload keeps whatever
+  // query the last dialog left (the blank-Kit dialog sets ?use-case=...
+  // while it is open), which reopens or reports that dialog on load.
+  const dashboardUrl = new URL(page.url())
+  dashboardUrl.search = ''
+  dashboardUrl.hash = ''
+  await page.goto(dashboardUrl.href, { waitUntil: 'domcontentloaded', timeout: 30000 })
   await page.waitForSelector('app-hax', { timeout: 30000 })
   await new Promise((r) => setTimeout(r, 2000))
   const needsLogin = await page.evaluate(() => {
