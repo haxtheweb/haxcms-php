@@ -776,6 +776,28 @@ test(
         )
       })
 
+      // 9b. The card stays gone when the dashboard renders again. The site
+      // list (app-hax-use-case-filter) re-renders for many reasons; if it
+      // still holds the archived site it hands the card back to the results.
+      await t.test('site card stays gone after the dashboard re-renders', { timeout: 30000 }, async () => {
+        const stillThere = await page.evaluate(async (t) => {
+          const appHax = document.querySelector('app-hax')
+          const ucf = appHax && appHax.shadowRoot && appHax.shadowRoot.querySelector('app-hax-use-case-filter')
+          if (!ucf) return false
+          ucf.requestUpdate()
+          await ucf.updateComplete
+          const sr = ucf.shadowRoot && ucf.shadowRoot.querySelector('app-hax-search-results')
+          if (!sr || !sr.shadowRoot) return false
+          await sr.updateComplete
+          const cards = sr.shadowRoot.querySelectorAll('app-hax-site-bar')
+          for (let i = 0; i < cards.length; i++) {
+            if ((cards[i].textContent || '').toLowerCase().indexOf(t) !== -1) return true
+          }
+          return false
+        }, FIXED_SITE_NAME.toLowerCase())
+        assert.equal(stillThere, false, 'the archived site must not come back when the site list re-renders')
+      })
+
       // 10. Filesystem cross-check: site moved into the archived directory.
       await t.test('filesystem moved site into _archived', { timeout: 30000 }, async () => {
         let body = null

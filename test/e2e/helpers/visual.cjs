@@ -58,7 +58,8 @@ async function closeGettingStartedTour(page, name) {
 // Toasts are transient notices ("Welcome admin!", "Created My Test Page!"):
 // whether one is still on screen depends on timing, not on the screen being
 // tested. Hide every toast host (any tag ending in -toast or -toast-el, in
-// the document or a shadow root) for the screenshot, then restore it.
+// the document or a shadow root) and the text cursor for the screenshot, then
+// restore them.
 async function setToastsHidden(page, hidden) {
   try {
     await page.evaluate((hide) => {
@@ -71,6 +72,19 @@ async function setToastsHidden(page, hidden) {
           if (el.shadowRoot) walk(el.shadowRoot, out)
         }
         return out
+      }
+      // a blinking text cursor in a focused field never settles either;
+      // caret-color inherits into shadow roots
+      const rootStyle = document.documentElement.style
+      if (hide) {
+        document.documentElement.dataset.e2eCaret = rootStyle.caretColor || ''
+        rootStyle.setProperty('caret-color', 'transparent', 'important')
+      } else if ('e2eCaret' in document.documentElement.dataset) {
+        rootStyle.removeProperty('caret-color')
+        if (document.documentElement.dataset.e2eCaret) {
+          rootStyle.caretColor = document.documentElement.dataset.e2eCaret
+        }
+        delete document.documentElement.dataset.e2eCaret
       }
       const toasts = walk(document, [])
       for (let i = 0; i < toasts.length; i++) {
@@ -121,10 +135,25 @@ async function captureScreenshot(page, name, opts) {
   await setToastsHidden(page, true)
   let buffer
   try {
-    buffer = await page.screenshot({
-      fullPage: opts.fullPage !== false,
-      type: 'png',
-    })
+    // Wait for the screen to stop changing (a card fading out, a list
+    // reloading, an empty state appearing): keep shooting until two shots
+    // in a row are identical, for up to settleMs. If it never settles, the
+    // last shot is used and a warning says so.
+    const settleMs = opts.settleMs != null ? opts.settleMs : 5000
+    const end = Date.now() + settleMs
+    const shoot = () => page.screenshot({ fullPage: opts.fullPage !== false, type: 'png' })
+    buffer = await shoot()
+    let settled = settleMs <= 0
+    while (!settled && Date.now() < end) {
+      await new Promise((r) => setTimeout(r, 400))
+      const next = await shoot()
+      settled = Buffer.compare(next, buffer) === 0
+      buffer = next
+    }
+    if (!settled) {
+      // eslint-disable-next-line no-console
+      console.warn(`[visual] "${name}" was still changing after ${settleMs}ms; using the last screenshot`)
+    }
   } finally {
     await setToastsHidden(page, false)
   }
@@ -250,6 +279,28 @@ async function compareBaseline(name, currentBuffer, opts) {
   )
   const totalPixels = width * height
   const diffPercent = totalPixels > 0 ? diffPixels / totalPixels : 0
+  // Where the change is: the box around every pixel pixelmatch painted red.
+  let box = null
+  if (diffPixels > 0) {
+    let minX = width
+    let minY = height
+    let maxX = -1
+    let maxY = -1
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4
+        if (diffPng.data[i] === 255 && diffPng.data[i + 1] === 0 && diffPng.data[i + 2] === 0) {
+          if (x < minX) minX = x
+          if (x > maxX) maxX = x
+          if (y < minY) minY = y
+          if (y > maxY) maxY = y
+        }
+      }
+    }
+    if (maxX >= 0) {
+      box = { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 }
+    }
+  }
 
   if (diffPercent > diffNoticeThreshold) {
     // WARN, do NOT throw.
@@ -258,7 +309,7 @@ async function compareBaseline(name, currentBuffer, opts) {
     await fs.writeFile(diffPath, PNG.sync.write(diffPng))
     // eslint-disable-next-line no-console
     console.warn(
-      `[visual] potential visual regression for "${name}": diffPixels=${diffPixels}, totalPixels=${totalPixels}, diffPercent=${(diffPercent * 100).toFixed(3)}% (threshold ${(diffNoticeThreshold * 100).toFixed(2)}%). Diff written to ${diffPath}`,
+      `[visual] potential visual regression for "${name}": diffPixels=${diffPixels}, totalPixels=${totalPixels}, diffPercent=${(diffPercent * 100).toFixed(3)}% (threshold ${(diffNoticeThreshold * 100).toFixed(2)}%)${box ? `, changed area x=${box.x} y=${box.y} ${box.width}x${box.height}` : ''}. Diff written to ${diffPath}`,
     )
   }
 
@@ -267,6 +318,7 @@ async function compareBaseline(name, currentBuffer, opts) {
     totalPixels,
     diffPercent,
     sizeChanged,
+    changedArea: box,
     baselineExists: true,
     baselineUpdated: false,
   }
