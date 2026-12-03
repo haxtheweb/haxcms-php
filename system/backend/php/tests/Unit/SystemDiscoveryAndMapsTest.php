@@ -201,6 +201,24 @@ class SystemDiscoveryAndMapsTest extends TestCase
         }
     }
 
+    public function testArchivedSiteRoutesAreDashboardOnly(): void
+    {
+        // Security (SEC-ROUTE): the archived-sites routes act on whole sites
+        // like the sites/:siteName lifecycle routes, so the same
+        // site-scoped-referer gate applies (Node SystemV1AdminRoutes too)
+        $admin = SystemRoutesMap::getSystemV1AdminRoutes();
+        foreach (array(
+            'v1/archived-sites',
+            'v1/archived-sites/:archivedName/restore',
+            'v1/archived-sites/:archivedName/download',
+        ) as $route) {
+            $this->assertContains($route, $admin);
+        }
+        // and stay off the superUser list: any signed-in user (a HAXiam
+        // tenant) restores and downloads their own archives
+        $this->assertNotContains('v1/archived-sites', SystemRoutesMap::getSystemV1SuperUserRoutes());
+    }
+
     public function testSuperUserRoutesAreSubsetsOfAdminRoutes(): void
     {
         $admin = SystemRoutesMap::getSystemV1AdminRoutes();
