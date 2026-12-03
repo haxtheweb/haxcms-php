@@ -322,6 +322,27 @@ class SanitizeContent
     }
 
     /**
+     * Security (SEC-SANITIZE): a script-capable scheme that starts a value
+     * packed inside the attribute: a "title,url" list (vocab-term links), a
+     * JSON array or object (video-player sources), a key=value pair.
+     * Elements split these and render each part as a link, so the scheme
+     * check has to look past the first character. The delimiter is required
+     * so ordinary prose such as heading="Intro to JavaScript: part 1" is not
+     * matched. Applied to normalizeSchemeValue(). Parity contract with Node
+     * EMBEDDED_SCRIPT_SCHEME_RE.
+     */
+    const EMBEDDED_SCRIPT_SCHEME_RE = '/[,;|"\'`(\[{=][\x00-\x20]*(javascript|vbscript|livescript|mocha):/';
+
+    /**
+     * Security (SEC-SANITIZE): true when a script-capable scheme follows a
+     * list, JSON or key=value delimiter anywhere in the value.
+     */
+    public static function hasEmbeddedScriptScheme($value)
+    {
+        return preg_match(self::EMBEDDED_SCRIPT_SCHEME_RE, self::normalizeSchemeValue($value)) === 1;
+    }
+
+    /**
      * Security (SEC-SANITIZE): true for a script-capable scheme, or for a
      * data: URI with an explicit media type (^data:type/subtype) that is not
      * an allowed raster image type (so data:text/html and
@@ -363,7 +384,9 @@ class SanitizeContent
      * allowlist (link/source/file/sources/tracks additionally accept raster
      * data:image URIs, as on master) and then the dangerous-scheme check; text attributes (alt,
      * title, label, caption, placeholder, summary, aria-*) are kept as-is;
-     * every other attribute is removed when hasDangerousScheme(). Empty
+     * every other attribute is removed when hasDangerousScheme() or
+     * hasEmbeddedScriptScheme() (a script scheme after a comma, semicolon,
+     * pipe, quote, bracket, brace, parenthesis or =). Empty
      * (boolean) values are kept. Parity contract with Node.
      */
     public static function sanitizeAttributeValue($attributeName, $value)
@@ -384,7 +407,7 @@ class SanitizeContent
         else if (self::isTextAttribute($attributeName)) {
             return $safeValue;
         }
-        if (self::hasDangerousScheme($safeValue)) {
+        if (self::hasDangerousScheme($safeValue) || self::hasEmbeddedScriptScheme($safeValue)) {
             return null;
         }
         return $safeValue;

@@ -42,7 +42,7 @@ class ConsentFramesTest extends TestCase
     {
         $source = file_get_contents(__DIR__ . '/../../lib/HAXSiteConfig.php');
         $this->assertStringContainsString(
-            'return ConsentFrames::holdBack($this->site->getPageContent($page));',
+            '$content = ConsentFrames::holdBack($this->site->getPageContent($page));',
             $source
         );
         // the API routes and the editor read the stored page, unchanged

@@ -118,18 +118,28 @@ async function compareBaseline(name, currentBuffer, opts) {
   }
 
   const baselineBuffer = await fs.readFile(bp)
-  // Normalize both images to the same dimensions before pixelmatch so that
-  // different content heights (fullPage screenshots vary by rendered content)
-  // do not cause a "sizes do not match" crash. Resize both to the min dims.
+  // fullPage screenshots vary in height with rendered content. Compare the
+  // area both images share, cropped from the top-left corner: scaling one to
+  // the other's size would shift every row and turn a few extra pixels of
+  // height into a near-total diff. A size change is reported on its own.
   const baselineMeta = await sharp(baselineBuffer).metadata()
   const currentMeta = await sharp(maskedCurrent).metadata()
   const width = Math.min(baselineMeta.width, currentMeta.width)
   const height = Math.min(baselineMeta.height, currentMeta.height)
+  const sizeChanged =
+    baselineMeta.width !== currentMeta.width || baselineMeta.height !== currentMeta.height
+  if (sizeChanged) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[visual] "${name}" size changed: baseline ${baselineMeta.width}x${baselineMeta.height}, current ${currentMeta.width}x${currentMeta.height}; comparing the shared ${width}x${height} area`,
+    )
+  }
+  const crop = { left: 0, top: 0, width, height }
   const baselinePng = await pngFromBuffer(
-    await sharp(baselineBuffer).resize(width, height).png().toBuffer(),
+    await sharp(baselineBuffer).extract(crop).png().toBuffer(),
   )
   const currentPng = await pngFromBuffer(
-    await sharp(maskedCurrent).resize(width, height).png().toBuffer(),
+    await sharp(maskedCurrent).extract(crop).png().toBuffer(),
   )
   const diffPng = new PNG({ width, height })
   const diffPixels = pixelmatch(
@@ -158,6 +168,7 @@ async function compareBaseline(name, currentBuffer, opts) {
     diffPixels,
     totalPixels,
     diffPercent,
+    sizeChanged,
     baselineExists: true,
     baselineUpdated: false,
   }
