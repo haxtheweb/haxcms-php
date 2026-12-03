@@ -670,6 +670,101 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiEnvelope"
+  /system/api/v1/notifications:
+    get:
+      tags:
+        - lifecycle
+      operationId: listNotifications
+      summary: What the workbench bell lists
+      description: >-
+        Every notification source's items, worst first (haxtheweb/issues#3172).
+        Core adds page check findings on your sites, the release welcome
+        ("Welcome to HAX <version>") and today's tip; plugins and other
+        sources add theirs through the same hook. Dismissals are kept by the
+        client per id and fingerprint: when an item's fingerprint changes it
+        shows again. `dismiss` says what dismissing does (snooze: hidden for a
+        week; forever; never: it can't be dismissed) and `counts` whether it
+        adds to the bell's count.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Notifications payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/NotificationItem"
+                    additionalProperties: true
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /system/api/v1/notifications/whats-new:
+    get:
+      tags:
+        - lifecycle
+      operationId: getWhatsNew
+      summary: The newest release's What's New entries
+      description: >-
+        The entries the release welcome opens, from app-hax's
+        lib/whats-new/whats-new.json in the local build, with the running
+        version. `release` is null when the build has none.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: What's New payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/WhatsNewData"
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /system/api/v1/notifications/tips:
+    get:
+      tags:
+        - lifecycle
+      operationId: getTips
+      summary: The tip pool
+      description: >-
+        Every tip from app-hax's lib/whats-new/tips.json in the local build,
+        with `today` naming the tip of the day (the same for everyone all
+        day).
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Tips payload
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/TipsData"
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /system/api/v1/sites/{siteName}/download:
     parameters:
       - $ref: "#/components/parameters/SiteName"
@@ -3892,6 +3987,119 @@ components:
         integrations:
           type: object
           additionalProperties: true
+      additionalProperties: true
+    NotificationItem:
+      type: object
+      description: >
+        One notification. `id` is namespaced by its source
+        (core.page-check/site.<uuid>). An action is a same-origin path or an
+        http(s) URL (type link) or a front-end program by name (type
+        program). `i18n` names client strings to show in place of the
+        English title and/or description, filled with its params. Job items (kind job) carry
+        `job` with their state (haxtheweb/issues#3460).
+      required: [id, source, kind, severity, title, dismiss, counts]
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+        kind:
+          type: string
+          enum: [status, announcement, tip, job]
+        severity:
+          type: string
+          enum: [error, warning, info]
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        fingerprint:
+          type: string
+        dismiss:
+          type: string
+          enum: [snooze, forever, never]
+        counts:
+          type: boolean
+        toast:
+          type: boolean
+        action:
+          type: object
+          nullable: true
+          properties:
+            type:
+              type: string
+              enum: [link, program]
+            href:
+              type: string
+            program:
+              type: string
+            args:
+              type: object
+              additionalProperties: true
+          additionalProperties: false
+        i18n:
+          type: object
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            params:
+              type: object
+              additionalProperties: true
+          additionalProperties: false
+        job:
+          type: object
+          properties:
+            state:
+              type: string
+              enum: [working, done, failed]
+            step:
+              type: string
+            progress:
+              type: number
+          additionalProperties: false
+      additionalProperties: false
+    WhatsNewData:
+      type: object
+      properties:
+        version:
+          type: string
+        types:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        release:
+          type: object
+          nullable: true
+          properties:
+            uuid:
+              type: string
+            items:
+              type: array
+              items:
+                type: object
+                additionalProperties: true
+          additionalProperties: true
+      additionalProperties: true
+    TipsData:
+      type: object
+      properties:
+        types:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        today:
+          type: string
       additionalProperties: true
     SiteListData:
       type: object
