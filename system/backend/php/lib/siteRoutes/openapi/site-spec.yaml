@@ -5073,6 +5073,10 @@ components:
           type: string
         title:
           type: string
+        description:
+          type: string
+          nullable: true
+          description: The manifest's description, or null
         version:
           type: string
           nullable: true
@@ -5117,6 +5121,11 @@ components:
           type: boolean
         dependencies:
           type: array
+          items:
+            type: string
+        suggests:
+          type: array
+          description: Plugins this one works better with (the manifest's suggests); offered, never turned on for it
           items:
             type: string
         dependents:

@@ -461,6 +461,9 @@ class PluginPlatformTest extends TestCase
             return null;
         };
         $e = $entry(HAXCMSPluginSystem::registry(null, $o), 'fx-exec');
+        // the Plugins screen reads the manifest's description and suggests from each entry (spec/03)
+        $this->assertArrayHasKey('description', $e);
+        $this->assertIsArray($e['suggests']);
         $this->assertSame('available', $e['status']);
         $this->assertFalse($e['enabled']);
         $this->assertSame(['backend', 'process'], $e['needs']);

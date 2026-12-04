@@ -744,7 +744,7 @@ class HAXCMSPluginEngine
                 }
             }
             $out[] = [
-                'id' => $p->id, 'title' => $m['title'] ?? $p->id, 'version' => $m['version'] ?? null, 'tier' => $p->tier, 'kind' => $m['kind'] ?? 'plugin',
+                'id' => $p->id, 'title' => $m['title'] ?? $p->id, 'description' => $m['description'] ?? null, 'version' => $m['version'] ?? null, 'tier' => $p->tier, 'kind' => $m['kind'] ?? 'plugin',
                 'status' => $p->status, 'reason' => $p->reason, 'enabled' => $on($p), 'required' => ($m['required'] ?? null) === true,
                 'unmet' => $p->unmet ?: [], 'limited' => $on($p) ? $p->limited : [],
                 'needs' => $p->needs, 'targets' => $p->status === 'refused' ? [] : $this->targetSummary($m, $p->needs),
@@ -753,6 +753,10 @@ class HAXCMSPluginEngine
                     return explode('@', $d)[0];
                 }, $m['dependencies'] ?? []),
                 'dependents' => $dependents,
+                // works better with these (spec/02): a screen offers them, never turns them on
+                'suggests' => array_map(function ($d) {
+                    return explode('@', $d)[0];
+                }, $m['suggests'] ?? []),
             ];
         }
         return $out;
