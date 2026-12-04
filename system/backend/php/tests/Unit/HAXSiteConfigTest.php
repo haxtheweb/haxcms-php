@@ -248,10 +248,13 @@ class HAXSiteConfigTest extends TestCase
         $this->assertStringNotContainsString('module" nonce="n0nce"', $out);
     }
 
-    public function testSiteIndexStartsTheScriptPolicy(): void
+    public function testSiteIndexSendsNoScriptPolicy(): void
     {
+        // PHP site pages send no script Content-Security-Policy: the site
+        // index.php does not start the nonce policy. It still carries no
+        // inline event handlers.
         $index = (string) file_get_contents(__DIR__ . '/../../../../boilerplate/site/index.php');
-        $this->assertStringContainsString('$HAXSiteConfig->startScriptPolicy()', $index);
+        $this->assertStringNotContainsString('startScriptPolicy', $index);
         $this->assertStringNotContainsString(' onload=', $index);
         $this->assertStringNotContainsString(' onerror=', $index);
     }
