@@ -248,7 +248,7 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertTrue($schema->metadata->site->settings->publishPagesOn);
         $this->assertTrue($schema->metadata->site->settings->canonical);
         $this->assertTrue($schema->metadata->site->settings->pathauto);
-        $this->assertSame('assets/banner.jpg', $schema->metadata->site->logo);
+        $this->assertSame('assets/future-traveler.png', $schema->metadata->site->logo);
         $this->assertSame('by-nc', $schema->metadata->site->license);
         // no build object supplied -> no build metadata, no git block on schema
         $this->assertFalse(isset($schema->metadata->build));

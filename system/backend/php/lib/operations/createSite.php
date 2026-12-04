@@ -343,7 +343,8 @@ trait OperationsRouteCreateSite {
         $schema->title = $requestedTitle;
         $site->manifest->title = $requestedTitle;
       }
-      // background image / banner (request does not control this)
+      // site logo (request does not control this): a skeleton's own logo,
+      // else the Future Traveler as he looks today (hax:future-traveler)
       if (
         $useTrustedSkeleton &&
         isset($trustedSkeleton['site']) &&
@@ -355,7 +356,7 @@ trait OperationsRouteCreateSite {
         $schema->metadata->site->logo = $trustedSkeleton['site']['logo'];
       }
       else {
-        $schema->metadata->site->logo = 'assets/banner.jpg';
+        $schema->metadata->site->logo = 'assets/future-traveler.png';
       }
       // icon to express the concept / visually identify site
       $icon = 'icons:record-voice-over';
