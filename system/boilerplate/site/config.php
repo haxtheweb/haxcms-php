@@ -924,25 +924,40 @@ if (!isset($GLOBALS['HAXCMS'])) {
       if (!isset($fileName)) {
         // if no logo, just bail with an easy standard one
         if (!isset($this->manifest->metadata->site->logo) || (isset($this->manifest->metadata->site) && ($this->manifest->metadata->site->logo == '' || $this->manifest->metadata->site->logo == null || $this->manifest->metadata->site->logo == "null"))) {
-          $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+          // the 16 and 32 pixel sizes are the shipped assets/favicon.png
+          if ((string) $height === '16' || (string) $height === '32') {
+            $fileName = 'assets/favicon.png';
+          }
+          else {
+            $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+          }
         }
         else {
           // ensure this path exists otherwise let's create it on the fly
           $path = '/';
-          // support for default so we compress it using same engine
-          if ($this->manifest->metadata->site->logo == 'assets/banner.jpg') {
-            $fileName = str_replace('assets/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $this->manifest->metadata->site->logo);
+          $logo = $this->manifest->metadata->site->logo;
+          if (!is_string($logo) || strpos($logo, 'files/') !== 0) {
+            // same rule as the backends (haxtheweb/issues#3322): only a logo
+            // under files/ has sized copies; any other logo (the default
+            // assets/future-traveler.png, or an older assets/banner.jpg)
+            // uses the icons the boilerplate ships, one per size
+            if ((string) $height === '16' || (string) $height === '32') {
+              $fileName = 'assets/favicon.png';
+            }
+            else {
+              $fileName = 'assets/icon-' . $height . 'x' . $width . '.png';
+            }
           }
           else {
-            $fileName = str_replace('files/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $this->manifest->metadata->site->logo);
-          }
-          // always replace this terrible name
-          $fileName = str_replace('.jpeg', '.jpg', $fileName);
-          if ($format == "jpg") {
-            $fileName = str_replace('.png', '.jpg', $fileName);
-          }
-          else {
-            $fileName = str_replace('.jpg', '.png', $fileName);
+            $fileName = str_replace('files/', 'files/haxcms-managed/' . $height . 'x' . $width . '-', $logo);
+            // always replace this terrible name
+            $fileName = str_replace('.jpeg', '.jpg', $fileName);
+            if ($format == "jpg") {
+              $fileName = str_replace('.png', '.jpg', $fileName);
+            }
+            else {
+              $fileName = str_replace('.jpg', '.png', $fileName);
+            }
           }
         }
       }
