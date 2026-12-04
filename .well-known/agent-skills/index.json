@@ -31,7 +31,7 @@
       "files": [
         {
           "path": "references/ddd-tokens.md",
-          "digest": "sha256:74b94ab2759b3c95d9877e36baf3105cd140a6b75e170c48e6a75fe488d058ba"
+          "digest": "sha256:11611fc45a2187daef3e3c856fa10fe17bb7113e1a6c985255884a22c4786fcf"
         },
         {
           "path": "references/simplecolors-migration.md",
