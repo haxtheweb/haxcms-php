@@ -2260,7 +2260,7 @@
     },
     "@haxtheweb/app-hax": {
       "files": {
-        "app-hax.js": ["99178fa67909498e46e12e7113db72ee", "b8923fc3f44eb5ebd3cfcc854b1460a0"],
+        "app-hax.js": ["8253670b5e83d1e83f1af76efb3f9337", "cd56d7fcebfc36c83327b2e6e4436614"],
         "lib/app-hax-theme.js": ["ed89773a2fb03f53b200fcd81e820e6e", "0efde0bbe90075c1377de4396ee8c6f9"],
         "lib/app-hax.create-site.motion.json": ["d83a10cd2657ad2b9cf7043bc2e8ae33", "d83a10cd2657ad2b9cf7043bc2e8ae33"],
         "lib/app-hax.docs.json": ["6ddc2f1a63dfbdcd38dae3cd8e2eed41", "6ddc2f1a63dfbdcd38dae3cd8e2eed41"],
@@ -3773,7 +3773,7 @@
         "locales/app-hax.da.json": ["78adf48fbbf1b9ba21de038b515297ad", "78adf48fbbf1b9ba21de038b515297ad"],
         "locales/app-hax.de.json": ["8d67d998879814502b92dad28aa093be", "8d67d998879814502b92dad28aa093be"],
         "locales/app-hax.el.json": ["6b61ebd3a7d6ffc4b947efe0d73a3943", "6b61ebd3a7d6ffc4b947efe0d73a3943"],
-        "locales/app-hax.en.json": ["08d409d4d92ded0e3a6f013659ac98c4", "08d409d4d92ded0e3a6f013659ac98c4"],
+        "locales/app-hax.en.json": ["06475cb3c845fabff795bfcdb1004f47", "06475cb3c845fabff795bfcdb1004f47"],
         "locales/app-hax.eo.json": ["299e5a2372abb8c381cdbeea6efa0978", "299e5a2372abb8c381cdbeea6efa0978"],
         "locales/app-hax.es.json": ["5fc606e62aab3c674c65c58e1ecee415", "5fc606e62aab3c674c65c58e1ecee415"],
         "locales/app-hax.et.json": ["fa9fb68b4a97e7ebbe7b753197c420ef", "fa9fb68b4a97e7ebbe7b753197c420ef"],
@@ -26063,7 +26063,7 @@
         "lib/core/ui/haxcms-about-dialog-ui.js": ["045a011cbf1a224583bd8a42076d996a", "b5ae7719a03e93bc4a7dc2f1cf4ee17e"],
         "lib/core/ui/haxcms-allowed-blocks-ui.js": ["d833793e5a2446f501ba2fb2ef2f4de3", "9dd4dd147e313e114604ff3637448ae3"],
         "lib/core/ui/haxcms-appearance-switcher.js": ["5e319c63dc655b81822521c805955adf", "1bd7eb86c2faa49e7992a02e4eec086e"],
-        "lib/core/ui/haxcms-browser-settings.js": ["8c6671c767b0aa648a004fc0178e994b", "b4fd1d7cfc58bfbd1c8910482bdef775"],
+        "lib/core/ui/haxcms-browser-settings.js": ["e322724780c6a7d5dc0c0f884946b440", "493b7cceff12bc5ecb4759b872f34512"],
         "lib/core/ui/haxcms-editor-settings-dialog-ui.js": ["b2642ffa7f06b0f9f56e41c88bf9cb36", "ba69cf52701941eeb6f4f924036f7d3a"],
         "lib/core/ui/haxcms-goggles-credits.json": ["a599ce97e450b0d432eb52ee9b69cde3", "a599ce97e450b0d432eb52ee9b69cde3"],
         "lib/core/ui/haxcms-goggles-demo.js": ["665a43787fe90b578f3a65378a565179", "cbf48f41053298aefd0bca133f42713b"],
@@ -26076,7 +26076,7 @@
         "lib/core/ui/haxcms-goggles-translate.js": ["1c995aeb1387388e61d33ecfed8fd24d", "ae78c854d44f493386dbde53170da8c5"],
         "lib/core/ui/haxcms-goggles-voice.js": ["82a5926039c6883c97ce06004b50fada", "60420e8b363ce11eca347c30d7a3c98c"],
         "lib/core/ui/haxcms-goggles.js": ["0a8f00e409841e0f8408539fb6d79666", "433b0373abab5811842c8f2bbac5d997"],
-        "lib/core/ui/haxcms-my-settings.js": ["dce32a62810653ddd08b6abc3dd11915", "4405c748c3d8f98727a128895f7babdc"],
+        "lib/core/ui/haxcms-my-settings.js": ["0883e4f05f9a9fce916b73378dcb8f38", "396af307af2d492cc1b9178950615a4e"],
         "lib/core/ui/haxcms-site-platform-ui.js": ["277a67ba47a42d51b01075bd319a1626", "580d27175289ded43dbd4b86a594885c"],
         "lib/core/ui/haxcms-theme-preview-panel.js": ["e9d25cfa1a33185810ceed054a93e44b", "aeb5cd26f9657dfe5f8c9eb2be6ec3c4"],
         "lib/core/ui/rpg-character-toast/images/SpeechBubbleL.svg": ["91291da26e0e27a3524133adc8861803", "91291da26e0e27a3524133adc8861803"],
@@ -28105,7 +28105,7 @@
         "locales/haxcms-language-picker.yo.json": ["87cec988b4abd4dbeaaa9059188ef0fd", "87cec988b4abd4dbeaaa9059188ef0fd"],
         "locales/haxcms-language-picker.zh.json": ["45d8f5880a5dfc5f42cdf45fa6cc0a97", "45d8f5880a5dfc5f42cdf45fa6cc0a97"],
         "locales/haxcms-language-picker.zu.json": ["5504c7db9f5fa01cf0c4a27e19f10296", "5504c7db9f5fa01cf0c4a27e19f10296"],
-        "locales/haxcms-my-settings.en.json": ["60cedae7c972036b4357f44ecbda31e9", "60cedae7c972036b4357f44ecbda31e9"],
+        "locales/haxcms-my-settings.en.json": ["9d320827d7820f1d3683884bcde1b61a", "9d320827d7820f1d3683884bcde1b61a"],
         "locales/haxcms-page-operations.af.json": ["ddbde8825ded4f09cbb786ba6e1fc2a7", "ddbde8825ded4f09cbb786ba6e1fc2a7"],
         "locales/haxcms-page-operations.am.json": ["f517d3d468260c187ea2d3a41f426607", "f517d3d468260c187ea2d3a41f426607"],
         "locales/haxcms-page-operations.ar.json": ["030cdd3a4b9a1e8415609ae8821d82f9", "030cdd3a4b9a1e8415609ae8821d82f9"],
@@ -34236,7 +34236,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["853e620e6dd4e14507f83fc4406ade62", "853e620e6dd4e14507f83fc4406ade62"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["7b2f6bd86f204a899f8590dc537508e8", "ca3180d020f0109651b859644507fa3a"]
+        "lib/translation-manifest.json": ["9e9b7f8d82ec6089554acd2b08bb8789", "ca3180d020f0109651b859644507fa3a"]
       },
       "source": "elements/i18n-manager",
       "version": "26.11.0"
@@ -48569,7 +48569,7 @@
     },
     "@haxtheweb/privacy-choices": {
       "files": {
-        "lib/privacy-choices.docs.json": ["5841fa7b0902236be5a70470cc309f08", "5841fa7b0902236be5a70470cc309f08"],
+        "lib/privacy-choices.docs.json": ["f5c086a0275c480455b5d38546afefdb", "f5c086a0275c480455b5d38546afefdb"],
         "lib/privacy-choices.haxProperties.json": ["2a5e429835f7141c7417e5d053299d05", "2a5e429835f7141c7417e5d053299d05"],
         "locales/privacy-choices.af.json": ["5224231d11cb420fde8e6fcf83e41b33", "5224231d11cb420fde8e6fcf83e41b33"],
         "locales/privacy-choices.am.json": ["37cd066f22b20c1b015596c12ebedc32", "37cd066f22b20c1b015596c12ebedc32"],
@@ -48674,7 +48674,7 @@
         "locales/privacy-choices.yo.json": ["a9965717a3ad7359866ff563a8dd040b", "a9965717a3ad7359866ff563a8dd040b"],
         "locales/privacy-choices.zh.json": ["4720e858a3ad3dd829915150b7e70fc4", "4720e858a3ad3dd829915150b7e70fc4"],
         "locales/privacy-choices.zu.json": ["e7d54c9254fdd2bb2a473c3801cdbcea", "e7d54c9254fdd2bb2a473c3801cdbcea"],
-        "privacy-choices.js": ["975aa649501a484d78a20ded6088ac4f", "a50c20f76895bee3a82c525215cf0f9f"]
+        "privacy-choices.js": ["b0c48934e98e47e78fd1ed6dc48aac5e", "53ae877dcbecabae27635af4ab91ffc4"]
       },
       "source": "elements/privacy-choices",
       "version": "26.11.0"
@@ -61565,7 +61565,7 @@
     }
   },
   "source": {
-    "commit": "46d72a2a4adaa7efd160f009fcdc815c81d14266",
+    "commit": "4e61b808f75934b9e85e7540f8e291c895e39150",
     "repository": "haxtheweb/webcomponents",
     "version": "26.11.0"
   },
