@@ -128,6 +128,11 @@ class NotificationsTest extends TestCase
      */
     private function addPlugin($name, $hooks)
     {
+        // plugins load only where the plugin spec is installed (HAXCMS_PLUGIN_SPEC_DIR); the plugins workflow
+        // runs these with it and fails on a skip
+        if (!HAXCMSPluginSystem::specRoot()) {
+            $this->markTestSkipped('the plugin spec is not installed here (set HAXCMS_PLUGIN_SPEC_DIR)');
+        }
         $id = $name . '-' . bin2hex(random_bytes(4));
         $dir = $this->pluginRoot . '/_plugins/' . $id;
         mkdir($dir . '/src/php', 0777, true);

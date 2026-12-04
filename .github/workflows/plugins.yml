@@ -45,7 +45,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Install the spec's runners (no install scripts)
         working-directory: .plugin-spec
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -56,7 +56,7 @@ jobs:
         working-directory: system/backend/php
         env:
           HAXCMS_PLUGIN_SPEC_DIR: ${{ github.workspace }}/.plugin-spec
-        run: vendor/bin/phpunit --filter 'PluginPlatform|testSaveNodePlugin' --fail-on-skipped
+        run: vendor/bin/phpunit --filter 'PluginPlatform|testSaveNodePlugin|NotificationsTest' --fail-on-skipped
       - name: Conformance, every plugin's cases, and parity with the reference engine
         env:
           HAXCMS_PLUGIN_SPEC_DIR: ${{ github.workspace }}/.plugin-spec
