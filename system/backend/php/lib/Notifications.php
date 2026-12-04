@@ -1,12 +1,12 @@
 <?php
 include_once dirname(__FILE__) . '/PageCheckStatus.php';
-include_once dirname(__FILE__) . '/plugins/PluginSystem.php';
+include_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172).
  *
  * One list, many sources. Core has its own sources (page check status of
  * your sites, the release welcome, today's tip); plugins add to the same
- * list through the plugin platform's hooks (lib/plugins/PluginSystem.php):
+ * list through the plugin platform's hooks (lib/plugins/HAXCMSPluginSystem.php):
  * notifications.before.read may drop a core source and
  * notifications.after.read may add or remove items (the logging plugin's
  * "100 errors in the last 24 hours", long-running jobs,
@@ -245,7 +245,7 @@ if (!class_exists('Notifications')) {
                 'now' => (is_array($ctx) && isset($ctx['now'])) ? $ctx['now'] : null,
             );
             // a plugin may leave out a core source (notifications.before.read)
-            $asked = PluginSystem::fire('notifications.before.read', array('sources' => array_keys($core)), $hookOpts + array(
+            $asked = HAXCMSPluginSystem::fire('notifications.before.read', array('sources' => array_keys($core)), $hookOpts + array(
                 'check' => function ($next, $pluginId, $previous) {
                     if (!is_array($next) || !isset($next['sources']) || !is_array($next['sources'])) {
                         return $previous;
@@ -279,7 +279,7 @@ if (!class_exists('Notifications')) {
             }
             // plugins add or remove items (notifications.after.read); what they
             // add is checked like any source's and namespaced by the plugin's id
-            $after = PluginSystem::fire('notifications.after.read', array('items' => $out), $hookOpts + array(
+            $after = HAXCMSPluginSystem::fire('notifications.after.read', array('items' => $out), $hookOpts + array(
                 'check' => array('Notifications', 'checkPluginItems'),
             ));
             $out = $after['items'];
@@ -487,7 +487,7 @@ if (!class_exists('Notifications')) {
         public static function loadContent($ctx)
         {
             $hookOpts = array('now' => (is_array($ctx) && isset($ctx['now'])) ? $ctx['now'] : null);
-            $asked = PluginSystem::fire('announcements.before.read', array('layers' => array('core', 'platform', 'install')), $hookOpts + array(
+            $asked = HAXCMSPluginSystem::fire('announcements.before.read', array('layers' => array('core', 'platform', 'install')), $hookOpts + array(
                 'check' => function ($next, $pluginId, $previous) {
                     if (!is_array($next) || !isset($next['layers']) || !is_array($next['layers'])) {
                         return $previous;
@@ -519,7 +519,7 @@ if (!class_exists('Notifications')) {
                     self::mergeLayer($content, $layer, false);
                 }
             }
-            $out = PluginSystem::fire('announcements.after.read', $content, $hookOpts + array(
+            $out = HAXCMSPluginSystem::fire('announcements.after.read', $content, $hookOpts + array(
                 'check' => function ($next, $pluginId, $previous) {
                     return is_array($next) ? $next : $previous;
                 },

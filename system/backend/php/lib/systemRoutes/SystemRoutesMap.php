@@ -124,7 +124,6 @@ class SystemRoutesMap
                 'v1/notifications' => dirname(__FILE__) . '/v1/notifications.php',
                 'v1/notifications/whats-new' => dirname(__FILE__) . '/v1/notifications.php',
                 'v1/notifications/tips' => dirname(__FILE__) . '/v1/notifications.php',
-                'v1/plugins' => dirname(__FILE__) . '/v1/plugins.php',
                 'v1/status' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/system/version' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/entities' => dirname(__FILE__) . '/v1/settings.php',

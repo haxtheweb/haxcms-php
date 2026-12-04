@@ -3,7 +3,7 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/lib/PageCheckStatus.php';
 require_once dirname(__DIR__, 2) . '/lib/Notifications.php';
-require_once dirname(__DIR__, 2) . '/lib/plugins/PluginSystem.php';
+require_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php';
 
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172):
@@ -47,7 +47,7 @@ class NotificationsTest extends TestCase
         $this->pluginRoot = sys_get_temp_dir() . '/haxcms-notify-plugins-' . $suffix;
         mkdir($this->pluginRoot . '/_config/plugins', 0777, true);
         $this->created[] = $this->pluginRoot;
-        PluginSystem::configure(array('root' => $this->pluginRoot, 'pinned' => true));
+        HAXCMSPluginSystem::configure(array('root' => $this->pluginRoot));
     }
 
     protected function tearDown(): void
@@ -61,8 +61,8 @@ class NotificationsTest extends TestCase
                 unlink($this->lib . '/.test-' . $f);
             }
         }
-        PluginSystem::configure(array('root' => HAXCMS_ROOT));
-        PluginSystem::rescan();
+        HAXCMSPluginSystem::configure(array('root' => HAXCMS_ROOT));
+        HAXCMSPluginSystem::rescan();
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
@@ -146,15 +146,15 @@ class NotificationsTest extends TestCase
         ), 4));
         $methods = '';
         foreach ($hooks as $hook => $body) {
-            $methods .= '  public function ' . PluginSystem::methodName($hook) . '($ctx) { ' . $body . " }\n";
+            $methods .= '  public function ' . HAXCMSPluginEngine::camelHook($hook) . '($ctx) { ' . $body . " }\n";
         }
-        file_put_contents($dir . '/src/php/Plugin.php', "<?php\nclass " . PluginSystem::className($id) . " {\n" . $methods . "}\n");
+        file_put_contents($dir . '/src/php/Plugin.php', "<?php\nclass " . HAXCMSPluginEngine::studly($id) . " {\n" . $methods . "}\n");
         $file = $this->pluginRoot . '/_config/plugins/plugins.yaml';
         $reg = is_file($file) ? \Symfony\Component\Yaml\Yaml::parseFile($file) : array();
         $enabled = isset($reg['enabled']) ? $reg['enabled'] : array();
         $enabled[] = $id;
         file_put_contents($file, \Symfony\Component\Yaml\Yaml::dump(array('enabled' => $enabled)));
-        PluginSystem::rescan();
+        HAXCMSPluginSystem::rescan();
         return $id;
     }
 
