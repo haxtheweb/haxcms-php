@@ -1653,7 +1653,7 @@ class HAXCMSSite
       $parentOf = array();
       foreach ((array) $items as $item) {
         if (is_object($item) && isset($item->id)) {
-          $parentOf[(string) $item->id] = (isset($item->parent) && $item->parent !== null && $item->parent !== '') ? (string) $item->parent : '';
+          $parentOf[(string) $item->id] = (isset($item->parent) && $item->parent !== '') ? (string) $item->parent : '';
         }
       }
       $depths = array();
