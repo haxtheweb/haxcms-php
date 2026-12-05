@@ -170,6 +170,20 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringContainsString('.well-known/agent-skills/index.json', $metadata);
     }
 
+    public function testGetSiteMetadataCarriesTheViewTransitionMarkup(): void
+    {
+        // haxtheweb/issues#3468: once, after the boot imports
+        $metadata = $this->site->getSiteMetadata($this->homePage());
+        $markup = HAXCMSSite::viewTransitionsMarkup();
+        $this->assertNotSame('', $markup);
+        $this->assertSame(1, substr_count($metadata, $markup));
+        $boot = strpos($metadata, 'data-haxcms-boot');
+        if ($boot !== false) {
+            $this->assertLessThan(strpos($metadata, $markup), $boot);
+        }
+        $this->assertLessThan(strpos($metadata, 'rel="llms"'), strpos($metadata, $markup));
+    }
+
     public function testGetSiteMetadataPreloadsActivePageSiteRelative(): void
     {
         $expected = '<link rel="preload" href="./pages/item-page-1/index.html" as="fetch" crossorigin="anonymous" fetchpriority="high" />';
