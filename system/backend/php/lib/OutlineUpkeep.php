@@ -15,6 +15,81 @@
  *  - a deleted page's children move up one level, into its place
  */
 class OutlineUpkeep {
+  /**
+   * The deepest a page may sit: a page at the top level is level 1, so its
+   * children are level 2 and so on (haxtheweb/issues#3466). Same cap in
+   * haxcms-nodejs (outlineUpkeep.js) and outline-designer.
+   */
+  const MAX_MENU_DEPTH = 10;
+
+  /**
+   * The level a page with this parent id sits at: 1 at the top level, the
+   * parent's level + 1 below it. A chain that loops or reaches a parent not
+   * in $items stops there, so this always ends.
+   */
+  public static function levelUnder($items, $parentId) {
+    $byId = array();
+    foreach ($items as $item) {
+      if (is_object($item) && isset($item->id)) {
+        $byId[(string) $item->id] = $item;
+      }
+    }
+    $level = 1;
+    $seen = array();
+    while ($parentId !== null && $parentId !== '' && isset($byId[(string) $parentId]) && !isset($seen[(string) $parentId])) {
+      $seen[(string) $parentId] = true;
+      $level++;
+      $parentId = self::parentOf($byId[(string) $parentId]);
+    }
+    return $level;
+  }
+
+  /**
+   * True when putting $page under $newParentId would leave a page of its
+   * branch deeper than MAX_MENU_DEPTH and deeper than that branch sits now,
+   * so a branch already past the cap (made before it) can still move up or
+   * sideways. $items is the outline before the move.
+   */
+  public static function moveTooDeep($items, $page, $newParentId) {
+    $height = self::branchHeight($items, $page);
+    $after = self::levelUnder($items, $newParentId) + $height - 1;
+    $now = self::levelUnder($items, self::parentOf($page)) + $height - 1;
+    return $after > self::MAX_MENU_DEPTH && $after > $now;
+  }
+
+  /**
+   * How many levels $page's branch spans: 1 for a page with no children.
+   */
+  public static function branchHeight($items, $page) {
+    $children = array();
+    foreach ($items as $item) {
+      $parentId = self::parentOf($item);
+      if ($parentId !== null) {
+        $children[(string) $parentId][] = $item;
+      }
+    }
+    $height = 0;
+    $level = array($page);
+    $seen = array((string) $page->id => true);
+    while (count($level) > 0) {
+      $height++;
+      $next = array();
+      foreach ($level as $node) {
+        $key = (string) $node->id;
+        if (isset($children[$key])) {
+          foreach ($children[$key] as $child) {
+            if (!isset($seen[(string) $child->id])) {
+              $seen[(string) $child->id] = true;
+              $next[] = $child;
+            }
+          }
+        }
+      }
+      $level = $next;
+    }
+    return $height;
+  }
+
   public static function parentOf($item) {
     if (!is_object($item) || !isset($item->parent) || $item->parent === '') {
       return null;

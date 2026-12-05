@@ -97,6 +97,9 @@ trait OperationsRouteSaveNodeDetails {
         case 'indent':
           if ($position !== false && $position > 0) {
             $prev = $siblings[$position - 1];
+            if ($prev && OutlineUpkeep::moveTooDeep($items, $page, $prev->id)) {
+              return self::tooDeepFailure();
+            }
             if ($prev) {
               $page->parent = $prev->id;
               $page->indent = isset($prev->indent) ? ((int)$prev->indent + 1) : 1;
@@ -177,6 +180,9 @@ trait OperationsRouteSaveNodeDetails {
           // account for this being set to empty string which means null
           if (!$newParent || $newParent === '') {
             $newParent = null;
+          }
+          if (OutlineUpkeep::moveTooDeep($items, $page, $newParent)) {
+            return self::tooDeepFailure();
           }
           // Update the page's parent and order
           $page->parent = $newParent;
@@ -443,5 +449,20 @@ trait OperationsRouteSaveNodeDetails {
         )
       );
     }
+  }
+
+  /**
+   * The answer to a move that would nest a page deeper than the outline
+   * allows; nothing is written.
+   */
+  private static function tooDeepFailure() {
+    return array(
+      '__failed' => array(
+        'status' => 400,
+        // the number is OutlineUpkeep::MAX_MENU_DEPTH
+        'message' => 'Pages can be nested at most 10 levels deep',
+        'reason' => 'tooDeep',
+      )
+    );
   }
 }
