@@ -8,6 +8,8 @@
 //   HAX_DEPLOY_HOME           the signed-in workbench address to load
 //   HAX_DEPLOY_LEGACY_URLS    site pages to open read-only (comma list)
 //   HAX_DEPLOY_CONSENT_PAGE   a published page with a YouTube video-player
+//   HAX_DEPLOY_SHOWS_VERSION=1  this host shows its server version on purpose
+//                             (dev); skips the version check
 //   HAX_DEPLOY_BROWSER_URL    debugging address of the signed-in Chrome
 //
 // Runbook rows: 11 (cache and CDN), 12 (no in-app upgrade on a managed
@@ -21,6 +23,7 @@ const { env, list, connect, openTab, go, assertAllowed, workbenchCall } = requir
 const HOME = env('HAX_DEPLOY_HOME', '')
 const LEGACY = list('HAX_DEPLOY_LEGACY_URLS')
 const CONSENT_PAGE = env('HAX_DEPLOY_CONSENT_PAGE', '')
+const SHOWS_VERSION = env('HAX_DEPLOY_SHOWS_VERSION', '') === '1'
 
 let browser = null
 
@@ -50,7 +53,7 @@ test('workbench loads signed in, with no console errors or failed requests', asy
   }
 })
 
-test('the web server does not say its version', async () => {
+test('the web server does not say its version', { skip: SHOWS_VERSION && 'HAX_DEPLOY_SHOWS_VERSION=1 (dev shows it on purpose)' }, async () => {
   const { page } = await openTab(browser)
   try {
     const ok = await go(page, HOME)
@@ -75,10 +78,12 @@ test('the too-large-header error page does not say the server version', async ()
     const response = await go(page, HOME)
     const status = response ? response.status() : 0
     assert.ok(status === 431 || status === 400, 'expected the server to refuse, got ' + status)
-    const server = (response && response.headers().server) || ''
-    assert.doesNotMatch(server, /\d/, 'Server header names a version: ' + server)
-    const body = await page.evaluate(() => document.body ? document.body.innerText : '')
-    assert.doesNotMatch(body, /Apache\/\d/, 'the 431 page names the Apache version')
+    if (!SHOWS_VERSION) {
+      const server = (response && response.headers().server) || ''
+      assert.doesNotMatch(server, /\d/, 'Server header names a version: ' + server)
+      const body = await page.evaluate(() => document.body ? document.body.innerText : '')
+      assert.doesNotMatch(body, /Apache\/\d/, 'the 431 page names the Apache version')
+    }
   } finally {
     await page.close()
   }

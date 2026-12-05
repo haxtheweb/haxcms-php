@@ -36,6 +36,7 @@ environment, so keep them out of committed files, issues and PRs.
    export HAX_DEPLOY_HOME="https://<dev host>/<your user path>/"
    export HAX_DEPLOY_E2E_SITE="https://<dev host>/<your user path>/sites/e2e-checks/"
    export HAX_DEPLOY_LEGACY_URLS="https://…/page-one,https://…/page-two"
+   export HAX_DEPLOY_SHOWS_VERSION=1   # dev only: it shows its server version on purpose
    export HAX_DEPLOY_CONSENT_PAGE="https://…/a-page-with-a-youtube-video"   # optional
    ```
 
