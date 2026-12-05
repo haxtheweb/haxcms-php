@@ -426,7 +426,73 @@ class SanitizeContent
         if ($value === null) {
             return '';
         }
-        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', $doubleEncode !== false);
+        $escaped = htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true);
+        if ($doubleEncode === false) {
+            // an '&' that already starts an entity (&name; &#123; &#x1F;) is
+            // left alone. The same rule as haxcms-nodejs escapeHTMLAttribute,
+            // rather than htmlspecialchars' own double_encode = false, which
+            // only knows the HTML 4 entity names.
+            $escaped = preg_replace(self::EXISTING_ENTITY_AMP_RE, '&', $escaped);
+        }
+        return $escaped;
+    }
+
+    // "&amp;" in escaped text where the original "&" started an entity
+    private const EXISTING_ENTITY_AMP_RE = '/&amp;(?=[a-zA-Z][a-zA-Z0-9]*;|#[0-9]+;|#[xX][0-9a-fA-F]+;)/';
+
+    // Site settings (saveManifest, saveSeoSettings, saveAppearanceSettings and
+    // the developer-theme page attribute). Each helper has a same-named twin in
+    // haxcms-nodejs sanitizeContent.js, and both read
+    // tests/fixtures/settings-value-vectors.json, so a setting is stored the
+    // same way by either backend.
+
+    // A request value as setting text: strings as sent, numbers in decimal,
+    // true as "1" and false as "" (PHP's string cast), anything else (null,
+    // arrays, objects) as "".
+    public static function settingString($value)
+    {
+        if (is_string($value)) {
+            return $value;
+        }
+        if (is_int($value) || (is_float($value) && is_finite($value))) {
+            return (string)$value;
+        }
+        if (is_bool($value)) {
+            return $value ? '1' : '';
+        }
+        return '';
+    }
+
+    // Setting text (author name, description, tags, ids, palette...): escapes
+    // < > " ' and any & that does not already start an entity. Letters in any
+    // language are stored as typed, spaces are kept, and saving the same value
+    // again changes nothing ("Tom &amp; Jerry" stays as it is).
+    public static function sanitizeSettingText($value)
+    {
+        return self::escapeHTMLAttribute(self::settingString($value), false);
+    }
+
+    // Setting URL characters (FILTER_SANITIZE_URL): keeps ASCII letters,
+    // digits and $-_.+!*'(),{}|\^~[]`<>#%";/?:@&= and removes everything
+    // else. Callers still pass the result through sanitizeURLValue.
+    public static function sanitizeURLChars($value)
+    {
+        return filter_var(self::settingString($value), FILTER_SANITIZE_URL);
+    }
+
+    // Setting email (FILTER_SANITIZE_EMAIL): keeps ASCII letters, digits and
+    // !#$%&'*+-=?^_`{|}~@.[] and removes everything else.
+    public static function sanitizeEmailChars($value)
+    {
+        return filter_var(self::settingString($value), FILTER_SANITIZE_EMAIL);
+    }
+
+    // Setting on/off flag (FILTER_VALIDATE_BOOLEAN): true for true, 1 and the
+    // strings "1", "true", "on", "yes" (any case, surrounding whitespace
+    // ignored); false for everything else.
+    public static function settingBoolean($value)
+    {
+        return filter_var($value, FILTER_VALIDATE_BOOLEAN);
     }
 
     public static function escapeXMLValue($value)

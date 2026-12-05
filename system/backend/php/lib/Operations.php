@@ -224,7 +224,7 @@ class Operations {
       $hasHomePageIdValue = true;
     }
     if ($hasHomePageIdValue) {
-      $homePageId = filter_var(strval($homePageIdValue), FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+      $homePageId = SanitizeContent::sanitizeSettingText($homePageIdValue);
       $validPage = false;
       if ($homePageId !== '' && isset($site->manifest->items) && $site->manifest->items) {
         foreach ($site->manifest->items as $item) {
@@ -258,10 +258,7 @@ class Operations {
       $hasSwValue = true;
     }
     if ($hasSwValue) {
-      $site->manifest->metadata->site->settings->sw = filter_var(
-        $swValue,
-        FILTER_VALIDATE_BOOLEAN
-      );
+      $site->manifest->metadata->site->settings->sw = SanitizeContent::settingBoolean($swValue);
     }
 
     $forceUpgradeValue = null;
@@ -275,10 +272,7 @@ class Operations {
       $hasForceUpgradeValue = true;
     }
     if ($hasForceUpgradeValue) {
-      $site->manifest->metadata->site->settings->forceUpgrade = filter_var(
-        $forceUpgradeValue,
-        FILTER_VALIDATE_BOOLEAN
-      );
+      $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($forceUpgradeValue);
     }
 
     self::stripPublicVersion($site->manifest);
@@ -324,7 +318,7 @@ class Operations {
     if (!is_string($value)) {
       return false;
     }
-    $value = filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $value = SanitizeContent::sanitizeSettingText($value);
     if (!is_string($value)) {
       return false;
     }
@@ -371,7 +365,7 @@ class Operations {
       if (!is_string($id)) {
         return false;
       }
-      $cleanId = filter_var($id, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+      $cleanId = SanitizeContent::sanitizeSettingText($id);
       if (!is_string($cleanId)) {
         return false;
       }
