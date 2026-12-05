@@ -1492,6 +1492,19 @@ class HAXCMSSite
           } catch (Exception $e) {
               // best effort only; llms serialization should never block save operations
           }
+          // the agent discovery catalog next to llms.txt; only for an absolute
+          // address (its identifiers are anchored to it)
+          try {
+              $ard = $this->getArdCatalog($domain);
+              if ($ard !== '') {
+                  if (!is_dir($siteDirectory . '.well-known')) {
+                      @mkdir($siteDirectory . '.well-known', 0755, true);
+                  }
+                  @file_put_contents($siteDirectory . '.well-known/ard.json', $ard);
+              }
+          } catch (Exception $e) {
+              // never hard fail a save on the discovery catalog
+          }
       }
       // rebuild the service worker's hashed cache index because this file updated
       // this way users getting cached copies from local device will be informed
@@ -1607,6 +1620,109 @@ class HAXCMSSite
       // Mirrors NodeJS HAXCMS.getLLMSTxt.
       $lines[] = '- [HAX skill catalog](' . self::HAX_SKILL_CATALOG_URL . '): Every HAX agent skill, maintained in PRAW; fetch skills this site does not ship from here.';
       return implode("\n", $lines) . "\n";
+    }
+    /**
+     * The site's Agentic Resource Discovery catalog (.well-known/ard.json, ARD
+     * v0.91): the agent skills the site ships, and on a live server the site's
+     * public OpenAPI document. Identifiers are anchored to the site's address
+     * (urn:air:<host>:<kind>:<name>, the site's path folded into the name), so
+     * it is only written for an absolute http(s) address; '' otherwise, and for
+     * a private site. $options['staticHost']: the copy a static host serves (no
+     * x/api). Mirrors haxcms-nodejs HAXCMSSite.getArdCatalog, byte for byte.
+     */
+    public function getArdCatalog($domain = '', $options = array())
+    {
+      $staticHost = is_array($options) && isset($options['staticHost']) && $options['staticHost'] === true;
+      if (isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private) {
+        return '';
+      }
+      $base = $this->getLLMSBaseURL($domain);
+      if (!preg_match('/^https?:\/\//i', $base)) {
+        return '';
+      }
+      $parts = parse_url($base);
+      if (!is_array($parts) || !isset($parts['host']) || $parts['host'] === '') {
+        return '';
+      }
+      $host = strtolower($parts['host']);
+      $pathPrefix = '';
+      if (isset($parts['path'])) {
+        $pathPrefix = implode('.', array_values(array_filter(explode('/', $parts['path']), function ($part) {
+          return $part !== '';
+        })));
+      }
+      // URN name segments: letters, digits, "." "_" "-"
+      $urnName = function ($name) use ($pathPrefix) {
+        $clean = preg_replace('/[^a-z0-9._-]+/', '-', strtolower((string) $name));
+        $clean = preg_replace('/^-+|-+$/', '', $clean);
+        return $pathPrefix === '' ? $clean : $pathPrefix . '.' . $clean;
+      };
+      $title = '';
+      if (isset($this->manifest->title)) {
+        $title = $this->getLLMSSafeText($this->manifest->title);
+      }
+      if ($title == '' && isset($this->manifest->metadata->site->name)) {
+        $title = $this->getLLMSSafeText($this->manifest->metadata->site->name);
+      }
+      if ($title == '') {
+        $title = 'HAXcms site';
+      }
+      $entries = array();
+      if (!$staticHost) {
+        $entries[] = array(
+          'identifier' => 'urn:air:' . $host . ':api:' . $urnName('site'),
+          'displayName' => $title . ' site API',
+          'type' => 'application/vnd.oai.openapi+json',
+          'url' => $this->getLLMSResourceURL($domain, 'x/api/openapi.json?profile=public'),
+          'description' => 'Read this site\'s pages, outline and search without logging in.',
+          'tags' => array('haxcms', 'openapi', 'read-only'),
+          'auth' => array('status' => 'none'),
+        );
+      }
+      // the skills the site ships (rebuildAgentSkills copies them in)
+      $skills = array();
+      $indexFile = $this->directory . '/' . $this->manifest->metadata->site->name . '/.well-known/agent-skills/index.json';
+      if (is_file($indexFile)) {
+        $index = json_decode((string) @file_get_contents($indexFile), true);
+        if (is_array($index) && isset($index['skills']) && is_array($index['skills'])) {
+          $skills = $index['skills'];
+        }
+      }
+      foreach ($skills as $skill) {
+        if (
+          !is_array($skill) ||
+          !isset($skill['name']) || !is_string($skill['name']) ||
+          !isset($skill['url']) || !is_string($skill['url']) ||
+          strpos($skill['url'], "\0") !== false ||
+          preg_match('/(^|[\/\\\\])\.\.([\/\\\\]|$)/', $skill['url']) ||
+          preg_match('/^[a-z][a-z0-9+.-]*:/i', $skill['url'])
+        ) {
+          continue;
+        }
+        $entry = array(
+          'identifier' => 'urn:air:' . $host . ':skill:' . $urnName($skill['name']),
+          'displayName' => $skill['name'],
+          'type' => 'application/agent-skills+md',
+          'url' => $this->getLLMSResourceURL($domain, '.well-known/agent-skills/' . ltrim($skill['url'], '/')),
+          'tags' => array('haxcms', 'agent-skill'),
+        );
+        if (isset($skill['description']) && is_string($skill['description']) && $skill['description'] !== '') {
+          $entry['description'] = $skill['description'];
+        }
+        $entries[] = $entry;
+      }
+      if (count($entries) === 0) {
+        return '';
+      }
+      // canonical JSON: the same bytes haxcms-nodejs writes
+      return CanonicalFormat::prettyJson(array(
+        'specVersion' => '1.0',
+        'host' => array(
+          'displayName' => $title,
+          'documentationUrl' => $this->getLLMSResourceURL($domain, 'llms.txt'),
+        ),
+        'entries' => $entries,
+      )) . "\n";
     }
     /**
      * Item ids placed in theme regions (manifest.metadata.theme.regions), e.g.
@@ -3669,6 +3785,21 @@ class HAXCMSSite
           $webSiteNode['image'] = array(
             '@type' => 'ImageObject',
             'url' => $siteLogoForStructuredData,
+          );
+        }
+        // a public HAX site costs nothing to read: say so plainly, as
+        // schema.org's free-access flag and a zero-price Offer agents can read
+        // (a private site, behind a login, says nothing about access).
+        // Mirrors haxcms-nodejs getSiteMetadata.
+        if (!(isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private)) {
+          $webSiteNode['isAccessibleForFree'] = true;
+          $webSiteNode['offers'] = array(
+            '@type' => 'Offer',
+            'price' => '0',
+            'priceCurrency' => 'USD',
+            'availability' => 'https://schema.org/InStock',
+            'url' => $siteUrlForStructuredData,
+            'description' => 'Free to read; no account or payment needed.',
           );
         }
         $jsonLdGraph[] = $webSiteNode;

@@ -579,6 +579,91 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertArrayNotHasKey('contactPoint', $org);
     }
 
+    public function testGetSiteMetadataSaysPublicSitesAreFreeToRead(): void
+    {
+        // same behavior as haxcms-nodejs: a free-access flag and a zero-price
+        // Offer on the WebSite node; a private site says nothing about access
+        $webSite = $this->graphNodeByType($this->extractJsonLd($this->site->getSiteMetadata($this->homePage())), 'WebSite');
+        $this->assertTrue($webSite['isAccessibleForFree']);
+        $this->assertSame(
+            array(
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'USD',
+                'availability' => 'https://schema.org/InStock',
+                'url' => $webSite['url'],
+                'description' => 'Free to read; no account or payment needed.',
+            ),
+            $webSite['offers']
+        );
+        $this->site->manifest->metadata->site->settings->private = true;
+        $webSite = $this->graphNodeByType($this->extractJsonLd($this->site->getSiteMetadata($this->homePage())), 'WebSite');
+        $this->assertArrayNotHasKey('isAccessibleForFree', $webSite);
+        $this->assertArrayNotHasKey('offers', $webSite);
+    }
+
+    public function testGetArdCatalogListsSkillsAndThePublicApi(): void
+    {
+        $skills = $this->siteDir() . '/.well-known/agent-skills';
+        mkdir($skills, 0777, true);
+        file_put_contents($skills . '/index.json', json_encode(array(
+            'skills' => array(
+                array('name' => 'hax-site-structure', 'type' => 'skill-md', 'description' => 'Read a HAX site.', 'url' => 'hax-site-structure/SKILL.md'),
+                array('name' => 'escape', 'url' => '../../outside.md'),
+                array('name' => 'elsewhere', 'url' => 'https://example.com/SKILL.md'),
+            ),
+        )));
+        $expected = <<<'JSON'
+{
+    "specVersion": "1.0",
+    "host": {
+        "displayName": "Meta Test Site",
+        "documentationUrl": "https://meta.example.com/sites/meta/llms.txt"
+    },
+    "entries": [
+        {
+            "identifier": "urn:air:meta.example.com:api:sites.meta.site",
+            "displayName": "Meta Test Site site API",
+            "type": "application/vnd.oai.openapi+json",
+            "url": "https://meta.example.com/sites/meta/x/api/openapi.json?profile=public",
+            "description": "Read this site's pages, outline and search without logging in.",
+            "tags": [
+                "haxcms",
+                "openapi",
+                "read-only"
+            ],
+            "auth": {
+                "status": "none"
+            }
+        },
+        {
+            "identifier": "urn:air:meta.example.com:skill:sites.meta.hax-site-structure",
+            "displayName": "hax-site-structure",
+            "type": "application/agent-skills+md",
+            "url": "https://meta.example.com/sites/meta/.well-known/agent-skills/hax-site-structure/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Read a HAX site."
+        }
+    ]
+}
+
+JSON;
+        // the same bytes haxcms-nodejs writes for this site
+        $this->assertSame($expected, $this->site->getArdCatalog('https://meta.example.com/sites/meta/'));
+        // the static copy leaves the API out
+        $static = json_decode($this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true)), true);
+        $this->assertCount(1, $static['entries']);
+        $this->assertSame('application/agent-skills+md', $static['entries'][0]['type']);
+        // relative or non-http addresses, and private sites, get none
+        $this->assertSame('', $this->site->getArdCatalog('/sites/meta/'));
+        $this->assertSame('', $this->site->getArdCatalog('ftp://meta.example.com/'));
+        $this->site->manifest->metadata->site->settings->private = true;
+        $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
+    }
+
     public function testGetSiteMetadataJsonLdOmitsPersonWithoutAuthor(): void
     {
         $this->site->manifest->author = '';
