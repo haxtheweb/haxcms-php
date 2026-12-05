@@ -39,3 +39,12 @@ test('guard: writes need HAX_DEPLOY_WRITE=1 and an e2e site', () => {
   assert.throws(() => deploy.assertWritable('https://dev.example.edu/me/sites/flourish/'), /only sites named e2e/)
   assert.throws(() => deploy.assertWritable('https://prod.example.edu/me/sites/e2e1/'), /Stopped before acting/)
 })
+
+test('guard: sites made or archived by name must be e2e*', () => {
+  let deploy = load({ HAX_DEPLOY_ALLOWED_HOSTS: 'dev.example.edu' })
+  assert.throws(() => deploy.assertWritableName('e2e-ops'), /HAX_DEPLOY_WRITE/)
+  deploy = load({ HAX_DEPLOY_ALLOWED_HOSTS: 'dev.example.edu', HAX_DEPLOY_WRITE: '1' })
+  assert.doesNotThrow(() => deploy.assertWritableName('e2e-ops-1'))
+  assert.throws(() => deploy.assertWritableName('flourish'), /only sites named e2e/)
+  assert.throws(() => deploy.assertWritableName(''), /only sites named e2e/)
+})

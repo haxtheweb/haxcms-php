@@ -75,6 +75,16 @@ function assertWritable(siteUrl) {
   }
 }
 
+// a site this run may make, copy, archive or restore by machine name
+function assertWritableName(name) {
+  if (!WRITES_ALLOWED) {
+    throw new Error('Stopped before writing: HAX_DEPLOY_WRITE is not 1')
+  }
+  if (String(name || '').toLowerCase().indexOf('e2e') !== 0) {
+    throw new Error('Stopped before writing: only sites named e2e* are written to')
+  }
+}
+
 // Connect to a Chrome the person started and signed in themselves, e.g.
 //   google-chrome --remote-debugging-port=9222 --user-data-dir=<a test profile>
 // HAX_DEPLOY_BROWSER_URL is that debugging address (default 127.0.0.1:9222).
@@ -187,6 +197,35 @@ async function siteCall(page, operation, params) {
   )
 }
 
+// Call a workbench operation through app-hax's own client (same session and
+// tokens the workbench buttons use), e.g. createSite, copySite, archiveSite.
+async function workbenchCall(page, call, data) {
+  await page.waitForFunction(
+    () => !!(globalThis.AppHaxAPI && globalThis.AppHaxAPI.instance && globalThis.AppHaxAPI.instance.makeCall),
+    { timeout: 60000 },
+  )
+  return page.evaluate(
+    async (name, args) => {
+      const response = await globalThis.AppHaxAPI.instance.makeCall(name, args || {})
+      return JSON.parse(JSON.stringify(response || {}))
+    },
+    call,
+    data || {},
+  )
+}
+
+// wait until the editor's client can make these site operations
+async function waitForSiteOps(page, names) {
+  await page.waitForFunction(
+    (wanted) => {
+      const registry = globalThis.MicroFrontendRegistry && globalThis.MicroFrontendRegistry.instance
+      return !!registry && wanted.every((name) => registry.has(name))
+    },
+    { timeout: 60000 },
+    names,
+  )
+}
+
 // outline items as Structure sends them, with changes for some ids
 function outlineFrom(items, changes) {
   return items.map((item) => {
@@ -214,6 +253,7 @@ module.exports = {
   refusal,
   assertAllowed,
   assertWritable,
+  assertWritableName,
   siteNameOf,
   connect,
   openTab,
@@ -222,5 +262,7 @@ module.exports = {
   readPageFile,
   saveOutline,
   siteCall,
+  workbenchCall,
+  waitForSiteOps,
   outlineFrom,
 }

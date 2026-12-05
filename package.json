@@ -59,6 +59,7 @@
     "test:deploy:guard": "node --test test/deployment/guard.test.cjs",
     "test:deploy:smoke": "node --test --test-concurrency=1 test/deployment/smoke.deploy.test.cjs",
     "test:deploy:data": "node --test --test-concurrency=1 test/deployment/data-safety.deploy.test.cjs",
+    "test:deploy:ops": "node --test --test-concurrency=1 test/deployment/operations.deploy.test.cjs",
     "test:e2e:update": "HAXCMS_E2E_UPDATE_SCREENSHOTS=1 node --test --test-concurrency=1 test/e2e/*.e2e.test.cjs"
   },
   "npmClient": "yarn",

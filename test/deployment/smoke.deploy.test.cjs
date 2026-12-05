@@ -7,17 +7,20 @@
 //   HAX_DEPLOY_ALLOWED_PATH   optional path prefix every address must start with
 //   HAX_DEPLOY_HOME           the signed-in workbench address to load
 //   HAX_DEPLOY_LEGACY_URLS    site pages to open read-only (comma list)
+//   HAX_DEPLOY_CONSENT_PAGE   a published page with a YouTube video-player
 //   HAX_DEPLOY_BROWSER_URL    debugging address of the signed-in Chrome
 //
-// Runbook rows: 11 (cache and CDN), the go-live Apache version check, and
-// the legacy content pass.
+// Runbook rows: 11 (cache and CDN), 12 (no in-app upgrade on a managed
+// deployment), 13 (consent gate), the go-live Apache version check, and the
+// legacy content pass.
 
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { env, list, connect, openTab, go, assertAllowed } = require('./helpers/deploy.cjs')
+const { env, list, connect, openTab, go, assertAllowed, workbenchCall } = require('./helpers/deploy.cjs')
 
 const HOME = env('HAX_DEPLOY_HOME', '')
 const LEGACY = list('HAX_DEPLOY_LEGACY_URLS')
+const CONSENT_PAGE = env('HAX_DEPLOY_CONSENT_PAGE', '')
 
 let browser = null
 
@@ -136,3 +139,57 @@ for (const address of LEGACY) {
     }
   })
 }
+
+test('row 12 a managed deployment offers no in-app upgrade or update check', async () => {
+  const { page } = await openTab(browser)
+  try {
+    await go(page, HOME)
+    const status = await workbenchCall(page, 'systemStatus')
+    assert.equal(Number(status.status), 200, 'system status answered ' + status.status)
+    const update = status.data && status.data.update
+    assert.ok(update, 'system status reports update awareness')
+    assert.equal(update.managed, true, 'the deployment reports itself as managed')
+    assert.equal(update.checkEnabled, false, 'outbound update checks are off')
+  } finally {
+    await page.close()
+  }
+})
+
+// hosts a video embed may only reach after the visitor agrees
+const THIRD_PARTY = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|google\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com)$/
+
+test('row 13 a signed-out visitor reaches no video host before agreeing', { skip: !CONSENT_PAGE && 'set HAX_DEPLOY_CONSENT_PAGE to run' }, async () => {
+  assertAllowed(CONSENT_PAGE)
+  // a fresh context: signed out, with no stored consent choice
+  const context = await browser.createBrowserContext()
+  try {
+    const { page } = await openTab(context)
+    const reached = []
+    page.on('request', (req) => {
+      try {
+        const host = new URL(req.url()).hostname
+        if (THIRD_PARTY.test(host)) reached.push(req.url())
+      } catch {
+        // data: and blob: addresses have no host
+      }
+    })
+    await go(page, CONSENT_PAGE)
+    // give lazy players time to start
+    await new Promise((resolve) => setTimeout(resolve, 5000))
+    const gates = await page.evaluate(() => {
+      let count = 0
+      const walk = (root) => {
+        for (const el of root.querySelectorAll('*')) {
+          if (el.localName === 'hax-consent-gate') count++
+          if (el.shadowRoot) walk(el.shadowRoot)
+        }
+      }
+      walk(document)
+      return count
+    })
+    assert.deepEqual(reached, [], 'requests to video or tracking hosts before consent')
+    assert.ok(gates > 0, 'the page shows a consent gate in place of the video')
+  } finally {
+    await context.close()
+  }
+})

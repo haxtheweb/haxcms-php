@@ -36,6 +36,7 @@ environment, so keep them out of committed files, issues and PRs.
    export HAX_DEPLOY_HOME="https://<dev host>/<your user path>/"
    export HAX_DEPLOY_E2E_SITE="https://<dev host>/<your user path>/sites/e2e-checks/"
    export HAX_DEPLOY_LEGACY_URLS="https://…/page-one,https://…/page-two"
+   export HAX_DEPLOY_CONSENT_PAGE="https://…/a-page-with-a-youtube-video"   # optional
    ```
 
 3. Run:
@@ -44,6 +45,7 @@ environment, so keep them out of committed files, issues and PRs.
    npm run test:deploy:guard   # no browser
    npm run test:deploy:smoke   # read-only: safe on production
    HAX_DEPLOY_WRITE=1 npm run test:deploy:data   # writes to the e2e site only
+   HAX_DEPLOY_WRITE=1 npm run test:deploy:ops    # makes e2e-ops-* sites, then archives them
    ```
 
 The checks connect to your Chrome and leave it running when they finish.
@@ -52,9 +54,14 @@ The checks connect to your Chrome and leave it running when they finish.
 
 | File | Writes | Rows |
 | --- | --- | --- |
-| `smoke.deploy.test.cjs` | No | Workbench loads clean; Apache version hidden (including the 431 page); `/cdn/` assets load; legacy pages render with every element defined |
+| `smoke.deploy.test.cjs` | No | Workbench loads clean; Apache version hidden (including the 431 page); `/cdn/` assets load; legacy pages render with every element defined; 12 no in-app upgrade or update check on a managed deployment; 13 a signed-out visitor reaches no video or tracking host before agreeing (needs `HAX_DEPLOY_CONSENT_PAGE`) |
 | `data-safety.deploy.test.cjs` | e2e site only | D1 parent delete keeps children; D2 untouched slugs stay; D4 Structure lock saved; D6 trash and restore; D10 two page saves at once |
+| `operations.deploy.test.cjs` | e2e site, and `e2e-ops-*` sites it makes | 4 create site; site copy; archive and restore; 9 content save keeps the page-break; page duplicate; 10 upload stored, served, removed; page exports (html, md, json, yaml, pdf, docx); site exports (html, md, docx, epub) |
 
 The data checks act through the editor's own client (the same requests
 Structure and page saves send) and judge the result from `site.json` and page
 files read back over HTTP, never from what the screen shows.
+
+`operations.deploy.test.cjs` makes a new `e2e-ops-<time>` site and a copy of
+it on every run and archives both at the end, since there is no site delete.
+Clear old `e2e-ops-*` entries out of the archive now and then.
