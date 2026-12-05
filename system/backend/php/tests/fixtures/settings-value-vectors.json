@@ -1,0 +1,1974 @@
+{
+  "description": "Site setting values, shared by haxcms-nodejs (test/fixtures/settings-value-vectors.json) and haxcms-php (system/backend/php/tests/fixtures/settings-value-vectors.json). For each input: text = sanitizeSettingText, url = sanitizeURLChars, email = sanitizeEmailChars, boolean = settingBoolean. Recorded from PHP 8.3.6; keep both copies identical.",
+  "cases": [
+    {
+      "input": "José",
+      "text": "José",
+      "url": "Jos",
+      "email": "Jos",
+      "boolean": false
+    },
+    {
+      "input": "Café & crème",
+      "text": "Café &amp; crème",
+      "url": "Caf&crme",
+      "email": "Caf&crme",
+      "boolean": false
+    },
+    {
+      "input": "Tom & Jerry",
+      "text": "Tom &amp; Jerry",
+      "url": "Tom&Jerry",
+      "email": "Tom&Jerry",
+      "boolean": false
+    },
+    {
+      "input": "Tom &amp; Jerry",
+      "text": "Tom &amp; Jerry",
+      "url": "Tom&amp;Jerry",
+      "email": "Tom&ampJerry",
+      "boolean": false
+    },
+    {
+      "input": "&eacute;t&eacute;",
+      "text": "&eacute;t&eacute;",
+      "url": "&eacute;t&eacute;",
+      "email": "&eacutet&eacute",
+      "boolean": false
+    },
+    {
+      "input": "<b>bold</b>",
+      "text": "&lt;b&gt;bold&lt;/b&gt;",
+      "url": "<b>bold</b>",
+      "email": "bboldb",
+      "boolean": false
+    },
+    {
+      "input": "It's \"quoted\"",
+      "text": "It&#039;s &quot;quoted&quot;",
+      "url": "It's\"quoted\"",
+      "email": "It'squoted",
+      "boolean": false
+    },
+    {
+      "input": "  spaced  ",
+      "text": "  spaced  ",
+      "url": "spaced",
+      "email": "spaced",
+      "boolean": false
+    },
+    {
+      "input": "https://example.com/?a=1&b=2",
+      "text": "https://example.com/?a=1&amp;b=2",
+      "url": "https://example.com/?a=1&b=2",
+      "email": "httpsexample.com?a=1&b=2",
+      "boolean": false
+    },
+    {
+      "input": "https://example.com/café path",
+      "text": "https://example.com/café path",
+      "url": "https://example.com/cafpath",
+      "email": "httpsexample.comcafpath",
+      "boolean": false
+    },
+    {
+      "input": "user name@example.com/",
+      "text": "user name@example.com/",
+      "url": "username@example.com/",
+      "email": "username@example.com",
+      "boolean": false
+    },
+    {
+      "input": "Yes",
+      "text": "Yes",
+      "url": "Yes",
+      "email": "Yes",
+      "boolean": true
+    },
+    {
+      "input": " on ",
+      "text": " on ",
+      "url": "on",
+      "email": "on",
+      "boolean": true
+    },
+    {
+      "input": "OFF",
+      "text": "OFF",
+      "url": "OFF",
+      "email": "OFF",
+      "boolean": false
+    },
+    {
+      "input": "2",
+      "text": "2",
+      "url": "2",
+      "email": "2",
+      "boolean": false
+    },
+    {
+      "input": 1,
+      "text": "1",
+      "url": "1",
+      "email": "1",
+      "boolean": true
+    },
+    {
+      "input": 0,
+      "text": "0",
+      "url": "0",
+      "email": "0",
+      "boolean": false
+    },
+    {
+      "input": true,
+      "text": "1",
+      "url": "1",
+      "email": "1",
+      "boolean": true
+    },
+    {
+      "input": false,
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": null,
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": [],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": ["a"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&apos;1 \u000b",
+      "text": "&apos;1 \u000b",
+      "url": "&apos;1",
+      "email": "&apos1",
+      "boolean": false
+    },
+    {
+      "input": "\u0000a%k",
+      "text": "\u0000a%k",
+      "url": "a%k",
+      "email": "a%k",
+      "boolean": false
+    },
+    {
+      "input": " Yes \"{,Ro",
+      "text": " Yes &quot;{,Ro",
+      "url": "Yes\"{,Ro",
+      "email": "Yes{Ro",
+      "boolean": false
+    },
+    {
+      "input": "@G#m'>v16X%",
+      "text": "@G#m&#039;&gt;v16X%",
+      "url": "@G#m'>v16X%",
+      "email": "@G#m'v16X%",
+      "boolean": false
+    },
+    {
+      "input": "?a=1&b=2w*!r",
+      "text": "?a=1&amp;b=2w*!r",
+      "url": "?a=1&b=2w*!r",
+      "email": "?a=1&b=2w*!r",
+      "boolean": false
+    },
+    {
+      "input": "é",
+      "text": "é",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "r&lt;",
+      "text": "r&lt;",
+      "url": "r&lt;",
+      "email": "r&lt",
+      "boolean": false
+    },
+    {
+      "input": "𔕎豕",
+      "text": "𔕎豕",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "]&#x27;",
+      "text": "]&#x27;",
+      "url": "]&#x27;",
+      "email": "]&#x27",
+      "boolean": false
+    },
+    {
+      "input": "I[&foo;&apos;~g|X{I",
+      "text": "I[&foo;&apos;~g|X{I",
+      "url": "I[&foo;&apos;~g|X{I",
+      "email": "I[&foo&apos~g|X{I",
+      "boolean": false
+    },
+    {
+      "input": "'&apos;%f[&Amp;0|",
+      "text": "&#039;&apos;%f[&Amp;0|",
+      "url": "'&apos;%f[&Amp;0|",
+      "email": "'&apos%f[&Amp0|",
+      "boolean": false
+    },
+    {
+      "input": "z",
+      "text": "z",
+      "url": "z",
+      "email": "z",
+      "boolean": false
+    },
+    {
+      "input": "&#xZZ;dé Yes tk>on#Rfk",
+      "text": "&amp;#xZZ;dé Yes tk&gt;on#Rfk",
+      "url": "&#xZZ;dYestk>on#Rfk",
+      "email": "&#xZZdYestkon#Rfk",
+      "boolean": false
+    },
+    {
+      "input": "&#xZZ;&eacute;>hiD)",
+      "text": "&amp;#xZZ;&eacute;&gt;hiD)",
+      "url": "&#xZZ;&eacute;>hiD)",
+      "email": "&#xZZ&eacutehiD",
+      "boolean": false
+    },
+    {
+      "input": "𔖞ᨧ",
+      "text": "𔖞ᨧ",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "",
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": ">",
+      "text": "&gt;",
+      "url": ">",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": 993,
+      "text": "993",
+      "url": "993",
+      "email": "993",
+      "boolean": false
+    },
+    {
+      "input": -351,
+      "text": "-351",
+      "url": "-351",
+      "email": "-351",
+      "boolean": false
+    },
+    {
+      "input": "[yes&Amp;",
+      "text": "[yes&Amp;",
+      "url": "[yes&Amp;",
+      "email": "[yes&Amp",
+      "boolean": false
+    },
+    {
+      "input": "?a=1&b=2&1a;z Yes 2U",
+      "text": "?a=1&amp;b=2&amp;1a;z Yes 2U",
+      "url": "?a=1&b=2&1a;zYes2U",
+      "email": "?a=1&b=2&1azYes2U",
+      "boolean": false
+    },
+    {
+      "input": 462,
+      "text": "462",
+      "url": "462",
+      "email": "462",
+      "boolean": false
+    },
+    {
+      "input": "@#Zp Yes %^z",
+      "text": "@#Zp Yes %^z",
+      "url": "@#ZpYes%^z",
+      "email": "@#ZpYes%^z",
+      "boolean": false
+    },
+    {
+      "input": ["^", "&}"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "2&foo;2wM7&#x27;#élLF1",
+      "text": "2&foo;2wM7&#x27;#élLF1",
+      "url": "2&foo;2wM7&#x27;#lLF1",
+      "email": "2&foo2wM7&#x27#lLF1",
+      "boolean": false
+    },
+    {
+      "input": "&foo;\u00009&K Yes @\u000b",
+      "text": "&foo;\u00009&amp;K Yes @\u000b",
+      "url": "&foo;9&KYes@",
+      "email": "&foo9&KYes@",
+      "boolean": false
+    },
+    {
+      "input": "tgv",
+      "text": "tgv",
+      "url": "tgv",
+      "email": "tgv",
+      "boolean": false
+    },
+    {
+      "input": "?a=1&b=2&#39;Bn^%20",
+      "text": "?a=1&amp;b=2&#39;Bn^%20",
+      "url": "?a=1&b=2&#39;Bn^%20",
+      "email": "?a=1&b=2&#39Bn^%20",
+      "boolean": false
+    },
+    {
+      "input": -996,
+      "text": "-996",
+      "url": "-996",
+      "email": "-996",
+      "boolean": false
+    },
+    {
+      "input": "Ὰ𑂛ຨ𒊮꣘𐂠",
+      "text": "Ὰ𑂛ຨ𒊮꣘𐂠",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "9%20",
+      "text": "9%20",
+      "url": "9%20",
+      "email": "9%20",
+      "boolean": false
+    },
+    {
+      "input": "<k5'😀]H/&nbsp;[?",
+      "text": "&lt;k5&#039;😀]H/&nbsp;[?",
+      "url": "<k5']H/&nbsp;[?",
+      "email": "k5']H&nbsp[?",
+      "boolean": false
+    },
+    {
+      "input": "%S",
+      "text": "%S",
+      "url": "%S",
+      "email": "%S",
+      "boolean": false
+    },
+    {
+      "input": "+'\u000bvw;%G",
+      "text": "+&#039;\u000bvw;%G",
+      "url": "+'vw;%G",
+      "email": "+'vw%G",
+      "boolean": false
+    },
+    {
+      "input": -532,
+      "text": "-532",
+      "url": "-532",
+      "email": "-532",
+      "boolean": false
+    },
+    {
+      "input": "2*nY&eacute;😀'E",
+      "text": "2*nY&eacute;😀&#039;E",
+      "url": "2*nY&eacute;'E",
+      "email": "2*nY&eacute'E",
+      "boolean": false
+    },
+    {
+      "input": "~",
+      "text": "~",
+      "url": "~",
+      "email": "~",
+      "boolean": false
+    },
+    {
+      "input": ".$}key$#QG",
+      "text": ".$}key$#QG",
+      "url": ".$}key$#QG",
+      "email": ".$}key$#QG",
+      "boolean": false
+    },
+    {
+      "input": "^",
+      "text": "^",
+      "url": "^",
+      "email": "^",
+      "boolean": false
+    },
+    {
+      "input": "ਤꉶ,𓇯+ፗ𝆹𝅥𝅮#𖣁ボ",
+      "text": "ਤꉶ,𓇯+ፗ𝆹𝅥𝅮#𖣁ボ",
+      "url": ",+#",
+      "email": "+#",
+      "boolean": false
+    },
+    {
+      "input": "&#xZZ;%20?a=1&b=2&a1;z/'.\u0000",
+      "text": "&amp;#xZZ;%20?a=1&amp;b=2&a1;z/&#039;.\u0000",
+      "url": "&#xZZ;%20?a=1&b=2&a1;z/'.",
+      "email": "&#xZZ%20?a=1&b=2&a1z'.",
+      "boolean": false
+    },
+    {
+      "input": "@\t&#039;[ykzyl",
+      "text": "@\t&#039;[ykzyl",
+      "url": "@&#039;[ykzyl",
+      "email": "@&#039[ykzyl",
+      "boolean": false
+    },
+    {
+      "input": ["%", "jC"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "Y6QfFY\t|&#xZZ;",
+      "text": "Y6QfFY\t|&amp;#xZZ;",
+      "url": "Y6QfFY|&#xZZ;",
+      "email": "Y6QfFY|&#xZZ",
+      "boolean": false
+    },
+    {
+      "input": "%20kDX",
+      "text": "%20kDX",
+      "url": "%20kDX",
+      "email": "%20kDX",
+      "boolean": false
+    },
+    {
+      "input": "0T&}keyA&Amp;%}*Tom & Jerry&; ",
+      "text": "0T&amp;}keyA&Amp;%}*Tom &amp; Jerry&amp;; ",
+      "url": "0T&}keyA&Amp;%}*Tom&Jerry&;",
+      "email": "0T&}keyA&Amp%}*Tom&Jerry&",
+      "boolean": false
+    },
+    {
+      "input": ",]g^Z&lt;|k[B",
+      "text": ",]g^Z&lt;|k[B",
+      "url": ",]g^Z&lt;|k[B",
+      "email": "]g^Z&lt|k[B",
+      "boolean": false
+    },
+    {
+      "input": "㨮𝅁𝐬⾢𝅗𝅥𝋌꩷",
+      "text": "㨮𝅁𝐬⾢𝅗𝅥𝋌꩷",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": 1.5,
+      "text": "1.5",
+      "url": "1.5",
+      "email": "1.5",
+      "boolean": false
+    },
+    {
+      "input": "⧄𝡃ꬭ𝑞ꁸ🚾𛰼⮭",
+      "text": "⧄𝡃ꬭ𝑞ꁸ🚾𛰼⮭",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": -2.25,
+      "text": "-2.25",
+      "url": "-2.25",
+      "email": "-2.25",
+      "boolean": false
+    },
+    {
+      "input": "QW+",
+      "text": "QW+",
+      "url": "QW+",
+      "email": "QW+",
+      "boolean": false
+    },
+    {
+      "input": "⦚𖪴〻",
+      "text": "⦚𖪴〻",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": ")&Amp;i!$é=&eacute;>'",
+      "text": ")&Amp;i!$é=&eacute;&gt;&#039;",
+      "url": ")&Amp;i!$=&eacute;>'",
+      "email": "&Ampi!$=&eacute'",
+      "boolean": false
+    },
+    {
+      "input": "@[&#039;X |9",
+      "text": "@[&#039;X |9",
+      "url": "@[&#039;X|9",
+      "email": "@[&#039X|9",
+      "boolean": false
+    },
+    {
+      "input": "-T@5`#yes.",
+      "text": "-T@5`#yes.",
+      "url": "-T@5`#yes.",
+      "email": "-T@5`#yes.",
+      "boolean": false
+    },
+    {
+      "input": "-https://^TRUE&#99999999;",
+      "text": "-https://^TRUE&#99999999;",
+      "url": "-https://^TRUE&#99999999;",
+      "email": "-https^TRUE&#99999999",
+      "boolean": false
+    },
+    {
+      "input": ["U"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "JB&nbsp;onxoqZO@Bh ",
+      "text": "JB&nbsp;onxoqZO@Bh ",
+      "url": "JB&nbsp;onxoqZO@Bh",
+      "email": "JB&nbsponxoqZO@Bh",
+      "boolean": false
+    },
+    {
+      "input": "r%[",
+      "text": "r%[",
+      "url": "r%[",
+      "email": "r%[",
+      "boolean": false
+    },
+    {
+      "input": "菱⫁",
+      "text": "菱⫁",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "\u0000^Zg{)&amp&?xoH",
+      "text": "\u0000^Zg{)&amp;amp&amp;?xoH",
+      "url": "^Zg{)&amp&?xoH",
+      "email": "^Zg{&amp&?xoH",
+      "boolean": false
+    },
+    {
+      "input": "&;&amp&apos;,X(",
+      "text": "&amp;;&amp;amp&apos;,X(",
+      "url": "&;&amp&apos;,X(",
+      "email": "&&amp&aposX",
+      "boolean": false
+    },
+    {
+      "input": "valu",
+      "text": "valu",
+      "url": "valu",
+      "email": "valu",
+      "boolean": false
+    },
+    {
+      "input": "\\0",
+      "text": "\\0",
+      "url": "\\0",
+      "email": "0",
+      "boolean": false
+    },
+    {
+      "input": "E",
+      "text": "E",
+      "url": "E",
+      "email": "E",
+      "boolean": false
+    },
+    {
+      "input": "\"l]g&1a;&U",
+      "text": "&quot;l]g&amp;1a;&amp;U",
+      "url": "\"l]g&1a;&U",
+      "email": "l]g&1a&U",
+      "boolean": false
+    },
+    {
+      "input": -7,
+      "text": "-7",
+      "url": "-7",
+      "email": "-7",
+      "boolean": false
+    },
+    {
+      "input": ";[",
+      "text": ";[",
+      "url": ";[",
+      "email": "[",
+      "boolean": false
+    },
+    {
+      "input": ["-"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "v&1a;>\u0000",
+      "text": "v&amp;1a;&gt;\u0000",
+      "url": "v&1a;>",
+      "email": "v&1a",
+      "boolean": false
+    },
+    {
+      "input": "\t/*\\ 2 ",
+      "text": "\t/*\\ 2 ",
+      "url": "/*\\2",
+      "email": "*2",
+      "boolean": false
+    },
+    {
+      "input": "rIo",
+      "text": "rIo",
+      "url": "rIo",
+      "email": "rIo",
+      "boolean": false
+    },
+    {
+      "input": ["", "N"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&lt;&#039;S#e>~:t&;",
+      "text": "&lt;&#039;S#e&gt;~:t&amp;;",
+      "url": "&lt;&#039;S#e>~:t&;",
+      "email": "&lt&#039S#e~t&",
+      "boolean": false
+    },
+    {
+      "input": "y>?a=1&b=2",
+      "text": "y&gt;?a=1&amp;b=2",
+      "url": "y>?a=1&b=2",
+      "email": "y?a=1&b=2",
+      "boolean": false
+    },
+    {
+      "input": "%20:r2Uov",
+      "text": "%20:r2Uov",
+      "url": "%20:r2Uov",
+      "email": "%20r2Uov",
+      "boolean": false
+    },
+    {
+      "input": "&amp",
+      "text": "&amp;amp",
+      "url": "&amp",
+      "email": "&amp",
+      "boolean": false
+    },
+    {
+      "input": 0.5,
+      "text": "0.5",
+      "url": "0.5",
+      "email": "0.5",
+      "boolean": false
+    },
+    {
+      "input": "notrue\u0000",
+      "text": "notrue\u0000",
+      "url": "notrue",
+      "email": "notrue",
+      "boolean": false
+    },
+    {
+      "input": {
+        "O": "H"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "𔗢𐣼ꗭꕙ⇙șꐄ謁",
+      "text": "𔗢𐣼ꗭꕙ⇙șꐄ謁",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": 4,
+      "text": "4",
+      "url": "4",
+      "email": "4",
+      "boolean": false
+    },
+    {
+      "input": 999,
+      "text": "999",
+      "url": "999",
+      "email": "999",
+      "boolean": false
+    },
+    {
+      "input": "Ϟ𘰾𞄣𖢯ḋᝩ",
+      "text": "Ϟ𘰾𞄣𖢯ḋᝩ",
+      "url": "d",
+      "email": "d",
+      "boolean": false
+    },
+    {
+      "input": ">WQ&eacute;TRUEtrue",
+      "text": "&gt;WQ&eacute;TRUEtrue",
+      "url": ">WQ&eacute;TRUEtrue",
+      "email": "WQ&eacuteTRUEtrue",
+      "boolean": false
+    },
+    {
+      "input": {
+        ";Z": "3"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "'I}:&;=o&",
+      "text": "&#039;I}:&amp;;=o&amp;",
+      "url": "'I}:&;=o&",
+      "email": "'I}&=o&",
+      "boolean": false
+    },
+    {
+      "input": "\"\\é0>K. &#;]0]",
+      "text": "&quot;\\é0&gt;K. &amp;#;]0]",
+      "url": "\"\\0>K.&#;]0]",
+      "email": "0K.&#]0]",
+      "boolean": false
+    },
+    {
+      "input": "Sa_https://&nbsp;",
+      "text": "Sa_https://&nbsp;",
+      "url": "Sa_https://&nbsp;",
+      "email": "Sa_https&nbsp",
+      "boolean": false
+    },
+    {
+      "input": "O*Gé&1a;'Kl",
+      "text": "O*Gé&amp;1a;&#039;Kl",
+      "url": "O*G&1a;'Kl",
+      "email": "O*G&1a'Kl",
+      "boolean": false
+    },
+    {
+      "input": "\u000b\\@3{&; &lt;onhttps://,g{ Yes ",
+      "text": "\u000b\\@3{&amp;; &lt;onhttps://,g{ Yes ",
+      "url": "\\@3{&;&lt;onhttps://,g{Yes",
+      "email": "@3{&&ltonhttpsg{Yes",
+      "boolean": false
+    },
+    {
+      "input": -3,
+      "text": "-3",
+      "url": "-3",
+      "email": "-3",
+      "boolean": false
+    },
+    {
+      "input": "&#x27;\f ?a=1&b=2",
+      "text": "&#x27;\f ?a=1&amp;b=2",
+      "url": "&#x27;?a=1&b=2",
+      "email": "&#x27?a=1&b=2",
+      "boolean": false
+    },
+    {
+      "input": "no&nbsp;&",
+      "text": "no&nbsp;&amp;",
+      "url": "no&nbsp;&",
+      "email": "no&nbsp&",
+      "boolean": false
+    },
+    {
+      "input": "h{n&apos;",
+      "text": "h{n&apos;",
+      "url": "h{n&apos;",
+      "email": "h{n&apos",
+      "boolean": false
+    },
+    {
+      "input": -814,
+      "text": "-814",
+      "url": "-814",
+      "email": "-814",
+      "boolean": false
+    },
+    {
+      "input": "&#39;{]\r",
+      "text": "&#39;{]\r",
+      "url": "&#39;{]",
+      "email": "&#39{]",
+      "boolean": false
+    },
+    {
+      "input": 237,
+      "text": "237",
+      "url": "237",
+      "email": "237",
+      "boolean": false
+    },
+    {
+      "input": ".VJ# ",
+      "text": ".VJ# ",
+      "url": ".VJ#",
+      "email": ".VJ#",
+      "boolean": false
+    },
+    {
+      "input": 988,
+      "text": "988",
+      "url": "988",
+      "email": "988",
+      "boolean": false
+    },
+    {
+      "input": "[/Tom & Jerry/\\)(",
+      "text": "[/Tom &amp; Jerry/\\)(",
+      "url": "[/Tom&Jerry/\\)(",
+      "email": "[Tom&Jerry",
+      "boolean": false
+    },
+    {
+      "input": 345,
+      "text": "345",
+      "url": "345",
+      "email": "345",
+      "boolean": false
+    },
+    {
+      "input": {
+        "F": "h3"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&#99999999;}|Ih",
+      "text": "&#99999999;}|Ih",
+      "url": "&#99999999;}|Ih",
+      "email": "&#99999999}|Ih",
+      "boolean": false
+    },
+    {
+      "input": ["j_"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&#39;",
+      "text": "&#39;",
+      "url": "&#39;",
+      "email": "&#39",
+      "boolean": false
+    },
+    {
+      "input": "2U4 Yes yes~}$T@",
+      "text": "2U4 Yes yes~}$T@",
+      "url": "2U4Yesyes~}$T@",
+      "email": "2U4Yesyes~}$T@",
+      "boolean": false
+    },
+    {
+      "input": "ቐ𝡰𝢇",
+      "text": "ቐ𝡰𝢇",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "Tom & Jerry^<\\N?",
+      "text": "Tom &amp; Jerry^&lt;\\N?",
+      "url": "Tom&Jerry^<\\N?",
+      "email": "Tom&Jerry^N?",
+      "boolean": false
+    },
+    {
+      "input": "\\E|",
+      "text": "\\E|",
+      "url": "\\E|",
+      "email": "E|",
+      "boolean": false
+    },
+    {
+      "input": "h]&amp;",
+      "text": "h]&amp;",
+      "url": "h]&amp;",
+      "email": "h]&amp",
+      "boolean": false
+    },
+    {
+      "input": "hCyS\f==4`&nbsp;",
+      "text": "hCyS\f==4`&nbsp;",
+      "url": "hCyS==4`&nbsp;",
+      "email": "hCyS==4`&nbsp",
+      "boolean": false
+    },
+    {
+      "input": "&foo;",
+      "text": "&foo;",
+      "url": "&foo;",
+      "email": "&foo",
+      "boolean": false
+    },
+    {
+      "input": {
+        "": "g"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "|",
+      "text": "|",
+      "url": "|",
+      "email": "|",
+      "boolean": false
+    },
+    {
+      "input": -999,
+      "text": "-999",
+      "url": "-999",
+      "email": "-999",
+      "boolean": false
+    },
+    {
+      "input": {
+        "{h": "Uq"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&apos;[B5{https://",
+      "text": "&apos;[B5{https://",
+      "url": "&apos;[B5{https://",
+      "email": "&apos[B5{https",
+      "boolean": false
+    },
+    {
+      "input": {
+        "_F": "<"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "🄭≹",
+      "text": "🄭≹",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": {
+        "": "E-"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "yes<\"#JS==Y&S",
+      "text": "yes&lt;&quot;#JS==Y&amp;S",
+      "url": "yes<\"#JS==Y&S",
+      "email": "yes#JS==Y&S",
+      "boolean": false
+    },
+    {
+      "input": "0l~5rV,%209N \f",
+      "text": "0l~5rV,%209N \f",
+      "url": "0l~5rV,%209N",
+      "email": "0l~5rV%209N",
+      "boolean": false
+    },
+    {
+      "input": "MR",
+      "text": "MR",
+      "url": "MR",
+      "email": "MR",
+      "boolean": false
+    },
+    {
+      "input": "I>&nbsp;&c+xyes\\&#;",
+      "text": "I&gt;&nbsp;&amp;c+xyes\\&amp;#;",
+      "url": "I>&nbsp;&c+xyes\\&#;",
+      "email": "I&nbsp&c+xyes&#",
+      "boolean": false
+    },
+    {
+      "input": -466,
+      "text": "-466",
+      "url": "-466",
+      "email": "-466",
+      "boolean": false
+    },
+    {
+      "input": "@%20]",
+      "text": "@%20]",
+      "url": "@%20]",
+      "email": "@%20]",
+      "boolean": false
+    },
+    {
+      "input": "<Tom & Jerry<`A",
+      "text": "&lt;Tom &amp; Jerry&lt;`A",
+      "url": "<Tom&Jerry<`A",
+      "email": "Tom&Jerry`A",
+      "boolean": false
+    },
+    {
+      "input": "Tom & Jerry&(mpl0",
+      "text": "Tom &amp; Jerry&amp;(mpl0",
+      "url": "Tom&Jerry&(mpl0",
+      "email": "Tom&Jerry&mpl0",
+      "boolean": false
+    },
+    {
+      "input": "瑩𐒈ꮿࢲ",
+      "text": "瑩𐒈ꮿࢲ",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "8Pw",
+      "text": "8Pw",
+      "url": "8Pw",
+      "email": "8Pw",
+      "boolean": false
+    },
+    {
+      "input": "&#99999999;MlNT",
+      "text": "&#99999999;MlNT",
+      "url": "&#99999999;MlNT",
+      "email": "&#99999999MlNT",
+      "boolean": false
+    },
+    {
+      "input": "AL`",
+      "text": "AL`",
+      "url": "AL`",
+      "email": "AL`",
+      "boolean": false
+    },
+    {
+      "input": "v5E",
+      "text": "v5E",
+      "url": "v5E",
+      "email": "v5E",
+      "boolean": false
+    },
+    {
+      "input": 574,
+      "text": "574",
+      "url": "574",
+      "email": "574",
+      "boolean": false
+    },
+    {
+      "input": "&#;rK!V&foo;&eacute;xfn~",
+      "text": "&amp;#;rK!V&foo;&eacute;xfn~",
+      "url": "&#;rK!V&foo;&eacute;xfn~",
+      "email": "&#rK!V&foo&eacutexfn~",
+      "boolean": false
+    },
+    {
+      "input": "&TRUESm\u000b'&apos;) Yes ",
+      "text": "&amp;TRUESm\u000b&#039;&apos;) Yes ",
+      "url": "&TRUESm'&apos;)Yes",
+      "email": "&TRUESm'&aposYes",
+      "boolean": false
+    },
+    {
+      "input": "&#99999999;&Amp;&#xZZ;https://ne",
+      "text": "&#99999999;&Amp;&amp;#xZZ;https://ne",
+      "url": "&#99999999;&Amp;&#xZZ;https://ne",
+      "email": "&#99999999&Amp&#xZZhttpsne",
+      "boolean": false
+    },
+    {
+      "input": ";rRs&#;https://",
+      "text": ";rRs&amp;#;https://",
+      "url": ";rRs&#;https://",
+      "email": "rRs&#https",
+      "boolean": false
+    },
+    {
+      "input": "/gfxx}\u0000|# 8|]",
+      "text": "/gfxx}\u0000|# 8|]",
+      "url": "/gfxx}|#8|]",
+      "email": "gfxx}|#8|]",
+      "boolean": false
+    },
+    {
+      "input": " [I\u000bDt`&#xZZ;",
+      "text": " [I\u000bDt`&amp;#xZZ;",
+      "url": "[IDt`&#xZZ;",
+      "email": "[IDt`&#xZZ",
+      "boolean": false
+    },
+    {
+      "input": "x@9strueis&;cm!6",
+      "text": "x@9strueis&amp;;cm!6",
+      "url": "x@9strueis&;cm!6",
+      "email": "x@9strueis&cm!6",
+      "boolean": false
+    },
+    {
+      "input": "TRUE&eacute;@s$&#39;]",
+      "text": "TRUE&eacute;@s$&#39;]",
+      "url": "TRUE&eacute;@s$&#39;]",
+      "email": "TRUE&eacute@s$&#39]",
+      "boolean": false
+    },
+    {
+      "input": "NsA TRUEta[cvs`\n",
+      "text": "NsA TRUEta[cvs`\n",
+      "url": "NsATRUEta[cvs`",
+      "email": "NsATRUEta[cvs`",
+      "boolean": false
+    },
+    {
+      "input": "ൕ禎ᐙ⟜𛱴᎘𘢠ꏰッ",
+      "text": "ൕ禎ᐙ⟜𛱴᎘𘢠ꏰッ",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": ["", ""],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": -643,
+      "text": "-643",
+      "url": "-643",
+      "email": "-643",
+      "boolean": false
+    },
+    {
+      "input": "no\fno",
+      "text": "no\fno",
+      "url": "nono",
+      "email": "nono",
+      "boolean": false
+    },
+    {
+      "input": "}4br;",
+      "text": "}4br;",
+      "url": "}4br;",
+      "email": "}4br",
+      "boolean": false
+    },
+    {
+      "input": "é José2H[",
+      "text": "é José2H[",
+      "url": "Jos2H[",
+      "email": "Jos2H[",
+      "boolean": false
+    },
+    {
+      "input": "^6YC]AXA&apos;>w1b",
+      "text": "^6YC]AXA&apos;&gt;w1b",
+      "url": "^6YC]AXA&apos;>w1b",
+      "email": "^6YC]AXA&aposw1b",
+      "boolean": false
+    },
+    {
+      "input": "|&lt;",
+      "text": "|&lt;",
+      "url": "|&lt;",
+      "email": "|&lt",
+      "boolean": false
+    },
+    {
+      "input": {
+        "n": "5"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": 129,
+      "text": "129",
+      "url": "129",
+      "email": "129",
+      "boolean": false
+    },
+    {
+      "input": 141,
+      "text": "141",
+      "url": "141",
+      "email": "141",
+      "boolean": false
+    },
+    {
+      "input": {
+        "a": "\\"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "~r{&;yes@ &#039;&#039;",
+      "text": "~r{&amp;;yes@ &#039;&#039;",
+      "url": "~r{&;yes@&#039;&#039;",
+      "email": "~r{&yes@&#039&#039",
+      "boolean": false
+    },
+    {
+      "input": "P&nbsp;#\"r7y}1@()f",
+      "text": "P&nbsp;#&quot;r7y}1@()f",
+      "url": "P&nbsp;#\"r7y}1@()f",
+      "email": "P&nbsp#r7y}1@f",
+      "boolean": false
+    },
+    {
+      "input": {
+        "": ""
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": -383,
+      "text": "-383",
+      "url": "-383",
+      "email": "-383",
+      "boolean": false
+    },
+    {
+      "input": "𓆄⠏≵㊳‖pro",
+      "text": "𓆄⠏≵㊳‖pro",
+      "url": "pro",
+      "email": "pro",
+      "boolean": false
+    },
+    {
+      "input": "\u000bFPtrueYbg-",
+      "text": "\u000bFPtrueYbg-",
+      "url": "FPtrueYbg-",
+      "email": "FPtrueYbg-",
+      "boolean": false
+    },
+    {
+      "input": -241,
+      "text": "-241",
+      "url": "-241",
+      "email": "-241",
+      "boolean": false
+    },
+    {
+      "input": "`*",
+      "text": "`*",
+      "url": "`*",
+      "email": "`*",
+      "boolean": false
+    },
+    {
+      "input": "''&;&#039;3E#&#99999999;",
+      "text": "&#039;&#039;&amp;;&#039;3E#&#99999999;",
+      "url": "''&;&#039;3E#&#99999999;",
+      "email": "''&&#0393E#&#99999999",
+      "boolean": false
+    },
+    {
+      "input": 658,
+      "text": "658",
+      "url": "658",
+      "email": "658",
+      "boolean": false
+    },
+    {
+      "input": {
+        "EN": ""
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "#",
+      "text": "#",
+      "url": "#",
+      "email": "#",
+      "boolean": false
+    },
+    {
+      "input": "G+cWZD!}Q~&#xZZ;oC)",
+      "text": "G+cWZD!}Q~&amp;#xZZ;oC)",
+      "url": "G+cWZD!}Q~&#xZZ;oC)",
+      "email": "G+cWZD!}Q~&#xZZoC",
+      "boolean": false
+    },
+    {
+      "input": "S>|]",
+      "text": "S&gt;|]",
+      "url": "S>|]",
+      "email": "S|]",
+      "boolean": false
+    },
+    {
+      "input": "9\\\">};",
+      "text": "9\\&quot;&gt;};",
+      "url": "9\\\">};",
+      "email": "9}",
+      "boolean": false
+    },
+    {
+      "input": ["&"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "https://",
+      "text": "https://",
+      "url": "https://",
+      "email": "https",
+      "boolean": false
+    },
+    {
+      "input": 761,
+      "text": "761",
+      "url": "761",
+      "email": "761",
+      "boolean": false
+    },
+    {
+      "input": "آ𘡯𝘘וꋪ𝌒⡗",
+      "text": "آ𘡯𝘘וꋪ𝌒⡗",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&eacute; ",
+      "text": "&eacute; ",
+      "url": "&eacute;",
+      "email": "&eacute",
+      "boolean": false
+    },
+    {
+      "input": "3i^\"",
+      "text": "3i^&quot;",
+      "url": "3i^\"",
+      "email": "3i^",
+      "boolean": false
+    },
+    {
+      "input": "5H)~Cy`",
+      "text": "5H)~Cy`",
+      "url": "5H)~Cy`",
+      "email": "5H~Cy`",
+      "boolean": false
+    },
+    {
+      "input": "0D\u000b`<",
+      "text": "0D\u000b`&lt;",
+      "url": "0D`<",
+      "email": "0D`",
+      "boolean": false
+    },
+    {
+      "input": "cA Yes \r",
+      "text": "cA Yes \r",
+      "url": "cAYes",
+      "email": "cAYes",
+      "boolean": false
+    },
+    {
+      "input": "&#xZZ;_.q9*3?<true",
+      "text": "&amp;#xZZ;_.q9*3?&lt;true",
+      "url": "&#xZZ;_.q9*3?<true",
+      "email": "&#xZZ_.q9*3?true",
+      "boolean": false
+    },
+    {
+      "input": "m0",
+      "text": "m0",
+      "url": "m0",
+      "email": "m0",
+      "boolean": false
+    },
+    {
+      "input": -891,
+      "text": "-891",
+      "url": "-891",
+      "email": "-891",
+      "boolean": false
+    },
+    {
+      "input": "\t`Kp}/\r3rW&&",
+      "text": "\t`Kp}/\r3rW&amp;&amp;",
+      "url": "`Kp}/3rW&&",
+      "email": "`Kp}3rW&&",
+      "boolean": false
+    },
+    {
+      "input": "njy*V&#x27;1Hj.^.",
+      "text": "njy*V&#x27;1Hj.^.",
+      "url": "njy*V&#x27;1Hj.^.",
+      "email": "njy*V&#x271Hj.^.",
+      "boolean": false
+    },
+    {
+      "input": ":mOso[UK%T",
+      "text": ":mOso[UK%T",
+      "url": ":mOso[UK%T",
+      "email": "mOso[UK%T",
+      "boolean": false
+    },
+    {
+      "input": "Tom & Jerry9",
+      "text": "Tom &amp; Jerry9",
+      "url": "Tom&Jerry9",
+      "email": "Tom&Jerry9",
+      "boolean": false
+    },
+    {
+      "input": "{AM_&#039;:g ",
+      "text": "{AM_&#039;:g ",
+      "url": "{AM_&#039;:g",
+      "email": "{AM_&#039g",
+      "boolean": false
+    },
+    {
+      "input": "鍊㉙ꁻ𓏁Ờ𒌋𐳯🧋",
+      "text": "鍊㉙ꁻ𓏁Ờ𒌋𐳯🧋",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": -16,
+      "text": "-16",
+      "url": "-16",
+      "email": "-16",
+      "boolean": false
+    },
+    {
+      "input": "^6aH3>#",
+      "text": "^6aH3&gt;#",
+      "url": "^6aH3>#",
+      "email": "^6aH3#",
+      "boolean": false
+    },
+    {
+      "input": "*o#aI",
+      "text": "*o#aI",
+      "url": "*o#aI",
+      "email": "*o#aI",
+      "boolean": false
+    },
+    {
+      "input": 227,
+      "text": "227",
+      "url": "227",
+      "email": "227",
+      "boolean": false
+    },
+    {
+      "input": ["", "!"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "?a=1&b=2\u000b\rR Yes noHy!%20",
+      "text": "?a=1&amp;b=2\u000b\rR Yes noHy!%20",
+      "url": "?a=1&b=2RYesnoHy!%20",
+      "email": "?a=1&b=2RYesnoHy!%20",
+      "boolean": false
+    },
+    {
+      "input": "2%20'vP_'&#xZZ;&nbsp;https://",
+      "text": "2%20&#039;vP_&#039;&amp;#xZZ;&nbsp;https://",
+      "url": "2%20'vP_'&#xZZ;&nbsp;https://",
+      "email": "2%20'vP_'&#xZZ&nbsphttps",
+      "boolean": false
+    },
+    {
+      "input": "GKABB'_",
+      "text": "GKABB&#039;_",
+      "url": "GKABB'_",
+      "email": "GKABB'_",
+      "boolean": false
+    },
+    {
+      "input": "&#99999999;&lt;j_5\f",
+      "text": "&#99999999;&lt;j_5\f",
+      "url": "&#99999999;&lt;j_5",
+      "email": "&#99999999&ltj_5",
+      "boolean": false
+    },
+    {
+      "input": "?a=1&b=2@",
+      "text": "?a=1&amp;b=2@",
+      "url": "?a=1&b=2@",
+      "email": "?a=1&b=2@",
+      "boolean": false
+    },
+    {
+      "input": "'\u0000JoséIb&a1;`~&#99999999;",
+      "text": "&#039;\u0000JoséIb&a1;`~&#99999999;",
+      "url": "'JosIb&a1;`~&#99999999;",
+      "email": "'JosIb&a1`~&#99999999",
+      "boolean": false
+    },
+    {
+      "input": "&;",
+      "text": "&amp;;",
+      "url": "&;",
+      "email": "&",
+      "boolean": false
+    },
+    {
+      "input": "&ampon^(W4mATRUE|pG",
+      "text": "&amp;ampon^(W4mATRUE|pG",
+      "url": "&ampon^(W4mATRUE|pG",
+      "email": "&ampon^W4mATRUE|pG",
+      "boolean": false
+    },
+    {
+      "input": "ꛈ𒊍ⓤ",
+      "text": "ꛈ𒊍ⓤ",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "`tot&#039;&amp%20",
+      "text": "`tot&#039;&amp;amp%20",
+      "url": "`tot&#039;&amp%20",
+      "email": "`tot&#039&amp%20",
+      "boolean": false
+    },
+    {
+      "input": "l&?a=1&b=27c&a1;yes&#39;",
+      "text": "l&amp;?a=1&amp;b=27c&a1;yes&#39;",
+      "url": "l&?a=1&b=27c&a1;yes&#39;",
+      "email": "l&?a=1&b=27c&a1yes&#39",
+      "boolean": false
+    },
+    {
+      "input": -5,
+      "text": "-5",
+      "url": "-5",
+      "email": "-5",
+      "boolean": false
+    },
+    {
+      "input": "🭹𖤁ꅒ𑌰𝤺𐭫γ",
+      "text": "🭹𖤁ꅒ𑌰𝤺𐭫γ",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "IvQ{/\n>\\",
+      "text": "IvQ{/\n&gt;\\",
+      "url": "IvQ{/>\\",
+      "email": "IvQ{",
+      "boolean": false
+    },
+    {
+      "input": "zw]{ Yes ",
+      "text": "zw]{ Yes ",
+      "url": "zw]{Yes",
+      "email": "zw]{Yes",
+      "boolean": false
+    },
+    {
+      "input": "p_/IE'",
+      "text": "p_/IE&#039;",
+      "url": "p_/IE'",
+      "email": "p_IE'",
+      "boolean": false
+    },
+    {
+      "input": "&foo;P>&nbsp;&#;[",
+      "text": "&foo;P&gt;&nbsp;&amp;#;[",
+      "url": "&foo;P>&nbsp;&#;[",
+      "email": "&fooP&nbsp&#[",
+      "boolean": false
+    },
+    {
+      "input": "José\\&eacute;&#xZZ;&eacute;~ydQ@",
+      "text": "José\\&eacute;&amp;#xZZ;&eacute;~ydQ@",
+      "url": "Jos\\&eacute;&#xZZ;&eacute;~ydQ@",
+      "email": "Jos&eacute&#xZZ&eacute~ydQ@",
+      "boolean": false
+    },
+    {
+      "input": ["T", ""],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": {
+        "": "<"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": {
+        "t": ""
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "https://'21 0\n~Ctx8{2",
+      "text": "https://&#039;21 0\n~Ctx8{2",
+      "url": "https://'210~Ctx8{2",
+      "email": "https'210~Ctx8{2",
+      "boolean": false
+    },
+    {
+      "input": "\"&;&a1;fy\"\"j5",
+      "text": "&quot;&amp;;&a1;fy&quot;&quot;j5",
+      "url": "\"&;&a1;fy\"\"j5",
+      "email": "&&a1fyj5",
+      "boolean": false
+    },
+    {
+      "input": "_KV~4||",
+      "text": "_KV~4||",
+      "url": "_KV~4||",
+      "email": "_KV~4||",
+      "boolean": false
+    },
+    {
+      "input": "&#;\u0000\\&lt;<<\\&",
+      "text": "&amp;#;\u0000\\&lt;&lt;&lt;\\&amp;",
+      "url": "&#;\\&lt;<<\\&",
+      "email": "&#&lt&",
+      "boolean": false
+    },
+    {
+      "input": "╯𝔢",
+      "text": "╯𝔢",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "$<vQ \"/1i&lt;",
+      "text": "$&lt;vQ &quot;/1i&lt;",
+      "url": "$<vQ\"/1i&lt;",
+      "email": "$vQ1i&lt",
+      "boolean": false
+    },
+    {
+      "input": "Q&;&lt;$8&lt;",
+      "text": "Q&amp;;&lt;$8&lt;",
+      "url": "Q&;&lt;$8&lt;",
+      "email": "Q&&lt$8&lt",
+      "boolean": false
+    },
+    {
+      "input": ["", " J"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": [")F", "q"],
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "\r\t=?B_~6b0\r84",
+      "text": "\r\t=?B_~6b0\r84",
+      "url": "=?B_~6b084",
+      "email": "=?B_~6b084",
+      "boolean": false
+    },
+    {
+      "input": ".ߐῆ𝝒𐠅𓀯𑂜ល\"-",
+      "text": ".ߐῆ𝝒𐠅𓀯𑂜ល&quot;-",
+      "url": ".\"-",
+      "email": ".-",
+      "boolean": false
+    },
+    {
+      "input": "José&Amp;/1 QUIo)&foo;",
+      "text": "José&Amp;/1 QUIo)&foo;",
+      "url": "Jos&Amp;/1QUIo)&foo;",
+      "email": "Jos&Amp1QUIo&foo",
+      "boolean": false
+    },
+    {
+      "input": "0gB\"?a=1&b=2&1a;",
+      "text": "0gB&quot;?a=1&amp;b=2&amp;1a;",
+      "url": "0gB\"?a=1&b=2&1a;",
+      "email": "0gB?a=1&b=2&1a",
+      "boolean": false
+    },
+    {
+      "input": "s5^ %20\\ ",
+      "text": "s5^ %20\\ ",
+      "url": "s5^%20\\",
+      "email": "s5^%20",
+      "boolean": false
+    },
+    {
+      "input": "😀@",
+      "text": "😀@",
+      "url": "@",
+      "email": "@",
+      "boolean": false
+    },
+    {
+      "input": -828,
+      "text": "-828",
+      "url": "-828",
+      "email": "-828",
+      "boolean": false
+    },
+    {
+      "input": {
+        "A8": ""
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": {
+        "8": "B"
+      },
+      "text": "",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "&a1;>",
+      "text": "&a1;&gt;",
+      "url": "&a1;>",
+      "email": "&a1",
+      "boolean": false
+    },
+    {
+      "input": "3Tom & Jerrywd^",
+      "text": "3Tom &amp; Jerrywd^",
+      "url": "3Tom&Jerrywd^",
+      "email": "3Tom&Jerrywd^",
+      "boolean": false
+    },
+    {
+      "input": "on%20.",
+      "text": "on%20.",
+      "url": "on%20.",
+      "email": "on%20.",
+      "boolean": false
+    },
+    {
+      "input": "𐒡𔕒𓃰#ꉚ",
+      "text": "𐒡𔕒𓃰#ꉚ",
+      "url": "#",
+      "email": "#",
+      "boolean": false
+    },
+    {
+      "input": "&eacute;\u000b/#&eacute;&#39;",
+      "text": "&eacute;\u000b/#&eacute;&#39;",
+      "url": "&eacute;/#&eacute;&#39;",
+      "email": "&eacute#&eacute&#39",
+      "boolean": false
+    },
+    {
+      "input": "8}Uyes TRUE\u0000",
+      "text": "8}Uyes TRUE\u0000",
+      "url": "8}UyesTRUE",
+      "email": "8}UyesTRUE",
+      "boolean": false
+    },
+    {
+      "input": "yesnouX]\r",
+      "text": "yesnouX]\r",
+      "url": "yesnouX]",
+      "email": "yesnouX]",
+      "boolean": false
+    },
+    {
+      "input": -534,
+      "text": "-534",
+      "url": "-534",
+      "email": "-534",
+      "boolean": false
+    },
+    {
+      "input": "Ws&amp;x9\r?a=1&b=2",
+      "text": "Ws&amp;x9\r?a=1&amp;b=2",
+      "url": "Ws&amp;x9?a=1&b=2",
+      "email": "Ws&ampx9?a=1&b=2",
+      "boolean": false
+    },
+    {
+      "input": -4,
+      "text": "-4",
+      "url": "-4",
+      "email": "-4",
+      "boolean": false
+    },
+    {
+      "input": "*^true.https://\n",
+      "text": "*^true.https://\n",
+      "url": "*^true.https://",
+      "email": "*^true.https",
+      "boolean": false
+    },
+    {
+      "input": 206,
+      "text": "206",
+      "url": "206",
+      "email": "206",
+      "boolean": false
+    },
+    {
+      "input": "fQé ",
+      "text": "fQé ",
+      "url": "fQ",
+      "email": "fQ",
+      "boolean": false
+    },
+    {
+      "input": "'true&#;",
+      "text": "&#039;true&amp;#;",
+      "url": "'true&#;",
+      "email": "'true&#",
+      "boolean": false
+    },
+    {
+      "input": "8'63&#39;@x&Amp;P2Tom & Jerry",
+      "text": "8&#039;63&#39;@x&Amp;P2Tom &amp; Jerry",
+      "url": "8'63&#39;@x&Amp;P2Tom&Jerry",
+      "email": "8'63&#39@x&AmpP2Tom&Jerry",
+      "boolean": false
+    },
+    {
+      "input": "4&F",
+      "text": "4&amp;F",
+      "url": "4&F",
+      "email": "4&F",
+      "boolean": false
+    },
+    {
+      "input": "\u000b\nPkD&1,/hX\\",
+      "text": "\u000b\nPkD&amp;1,/hX\\",
+      "url": "PkD&1,/hX\\",
+      "email": "PkD&1hX",
+      "boolean": false
+    },
+    {
+      "input": "yJosé",
+      "text": "yJosé",
+      "url": "yJos",
+      "email": "yJos",
+      "boolean": false
+    },
+    {
+      "input": "𐐉𖩚᧲",
+      "text": "𐐉𖩚᧲",
+      "url": "",
+      "email": "",
+      "boolean": false
+    },
+    {
+      "input": "sG2true&#xZZ;zX-3,&1a;&#;[,&;",
+      "text": "sG2true&amp;#xZZ;zX-3,&amp;1a;&amp;#;[,&amp;;",
+      "url": "sG2true&#xZZ;zX-3,&1a;&#;[,&;",
+      "email": "sG2true&#xZZzX-3&1a&#[&",
+      "boolean": false
+    },
+    {
+      "input": "6m%]z&apos;Eu&Amp;no?a=1&b=2/",
+      "text": "6m%]z&apos;Eu&Amp;no?a=1&amp;b=2/",
+      "url": "6m%]z&apos;Eu&Amp;no?a=1&b=2/",
+      "email": "6m%]z&aposEu&Ampno?a=1&b=2",
+      "boolean": false
+    }
+  ]
+}

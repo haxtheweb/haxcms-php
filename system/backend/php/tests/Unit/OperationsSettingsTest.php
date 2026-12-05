@@ -430,6 +430,40 @@ class OperationsSettingsTest extends TestCase
         $this->assertSame('Test description', $result->description);
     }
 
+    public function testSaveSeoSettingsKeepsLettersAndQueryStringsAndDoesNotReencode(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'author' => array(
+                'name' => 'José & Tom',
+                'website' => 'https://example.com/?a=1&b=2',
+                'email' => 'jose @example.com',
+            ),
+            'seo' => array('description' => 'Café "crème"'),
+        );
+        $result = $this->ops->saveSeoSettings();
+        $this->assertSame('José &amp; Tom', $result->metadata->author->name);
+        $this->assertSame('https://example.com/?a=1&b=2', $result->metadata->author->website);
+        $this->assertSame('jose@example.com', $result->metadata->author->email);
+        $this->assertSame('Café &quot;crème&quot;', $result->description);
+        // the editor sends the stored values back: nothing changes
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'author' => array(
+                'name' => $result->metadata->author->name,
+                'website' => $result->metadata->author->website,
+            ),
+            'seo' => array('description' => $result->description),
+        );
+        $result = $this->ops->saveSeoSettings();
+        $this->assertSame('José &amp; Tom', $result->metadata->author->name);
+        $this->assertSame('https://example.com/?a=1&b=2', $result->metadata->author->website);
+        $this->assertSame('Café &quot;crème&quot;', $result->description);
+    }
+
     // ===== saveApiKeys =====
 
     public function testSaveApiKeysFailsWithInvalidUserToken(): void
