@@ -108,7 +108,7 @@ trait OperationsRouteSaveAppearanceSettings {
             )
           );
         }
-        $themeElement = trim(filter_var($themeParams['manifest-metadata-theme-element'], FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $themeElement = trim(SanitizeContent::sanitizeSettingText($themeParams['manifest-metadata-theme-element']));
         if ($themeElement === '') {
           return array(
             '__failed' => array(
@@ -185,7 +185,7 @@ trait OperationsRouteSaveAppearanceSettings {
           );
         }
         $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLValue(
-          filter_var($imageValue, FILTER_SANITIZE_URL),
+          SanitizeContent::sanitizeURLChars($imageValue),
           ''
         );
       }
@@ -199,10 +199,7 @@ trait OperationsRouteSaveAppearanceSettings {
             )
           );
         }
-        $site->manifest->metadata->theme->variables->imageAlt = filter_var(
-          $imageAltValue,
-          FILTER_SANITIZE_FULL_SPECIAL_CHARS
-        );
+        $site->manifest->metadata->theme->variables->imageAlt = SanitizeContent::sanitizeSettingText($imageAltValue);
       }
       if (array_key_exists('manifest-metadata-theme-variables-imageLink', $themeParams)) {
         $imageLinkValue = $themeParams['manifest-metadata-theme-variables-imageLink'];
@@ -215,7 +212,7 @@ trait OperationsRouteSaveAppearanceSettings {
           );
         }
         $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLValue(
-          filter_var($imageLinkValue, FILTER_SANITIZE_URL),
+          SanitizeContent::sanitizeURLChars($imageLinkValue),
           ''
         );
       }
@@ -256,7 +253,7 @@ trait OperationsRouteSaveAppearanceSettings {
           }
         }
         else {
-          $palette = filter_var($paletteValue, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $palette = SanitizeContent::sanitizeSettingText($paletteValue);
           if (!is_string($palette)) {
             return array(
               '__failed' => array(
@@ -294,10 +291,7 @@ trait OperationsRouteSaveAppearanceSettings {
             )
           );
         }
-        $site->manifest->metadata->theme->variables->icon = filter_var(
-          $iconValue,
-          FILTER_SANITIZE_FULL_SPECIAL_CHARS
-        );
+        $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($iconValue);
       }
 
       foreach ($regionFieldMap as $field => $regionName) {
