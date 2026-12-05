@@ -664,6 +664,52 @@ JSON;
         $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
     }
 
+    public function testLlmsTxtKeepsALargeSitesPageListUnderTheBudget(): void
+    {
+        // same stages as haxcms-nodejs: summaries go first, then deeper
+        // levels, and a note says where every page is
+        $make = function ($count, $describe) {
+            $items = array();
+            for ($i = 0; $i < $count; $i++) {
+                $top = ($i % 10) === 0;
+                $items[] = (object) array(
+                    'id' => 'big-' . $i,
+                    'indent' => $top ? 0 : 1,
+                    'location' => 'pages/big-' . $i . '/index.html',
+                    'order' => $i,
+                    'parent' => $top ? null : 'big-' . ($i - ($i % 10)),
+                    'title' => 'Page number ' . $i,
+                    'slug' => 'page-' . $i,
+                    'description' => $describe ? 'A summary of page ' . $i . ' ' . str_repeat('x', 200) : '',
+                    'metadata' => (object) array(),
+                );
+            }
+            return $items;
+        };
+        $pages = function ($text) {
+            $from = strpos($text, '## Pages');
+            return substr($text, $from, strpos($text, '## Optional') - $from);
+        };
+        $this->site->manifest->items = $make(20, true);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertStringNotContainsString('too large to list', $text);
+        $this->assertStringContainsString(str_repeat('x', 200), $text);
+
+        $this->site->manifest->items = $make(600, true);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertLessThan(80000, strlen($pages($text)));
+        $this->assertStringNotContainsString(str_repeat('x', 200), $text);
+        $this->assertStringContainsString('[Page number 599]', $text);
+        $this->assertStringContainsString('- [Every page](https://meta.example.com/llms-full.txt): This site is too large to list in full here', $text);
+
+        $this->site->manifest->items = $make(3000, false);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertLessThan(80000, strlen($pages($text)));
+        $this->assertStringContainsString('[Page number 2990]', $text);
+        $this->assertStringNotContainsString('[Page number 2991]', $text);
+        $this->assertLessThan(90000, strlen($text));
+    }
+
     public function testGetSiteMetadataJsonLdOmitsPersonWithoutAuthor(): void
     {
         $this->site->manifest->author = '';

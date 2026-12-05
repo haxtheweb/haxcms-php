@@ -19,6 +19,13 @@ class HAXCMSSite
     // Full HAX agent skill catalog (agentskills.io index) maintained in PRAW.
     // Linked from every site's llms.txt for skills the site does not ship.
     const HAX_SKILL_CATALOG_URL = 'https://raw.githubusercontent.com/haxtheweb/praw/stable/skills/index.json';
+    // haxtheweb/issues#3131: agents stop reading an llms.txt past 100,000
+    // characters, so the page list keeps to a budget (bytes of UTF-8, never
+    // fewer than characters), leaving room for the rest of the file and anything
+    // a build appends. Mirrors haxcms-nodejs LLMS_PAGES_BUDGET.
+    const LLMS_PAGES_BUDGET = 75000;
+    // the line that tells agents where the rest is, when the list was trimmed
+    const LLMS_TRIMMED_NOTE = '): This site is too large to list in full here; llms-full.txt has every page and sitemap.xml every address.';
     // DDD's Latin Roboto face, under build/es6/node_modules; preloaded by
     // getSiteMetadata for sites that render on DDD's fonts
     const DDD_FONT_PRELOAD = '@haxtheweb/d-d-d/lib/fonts/roboto/roboto-latin-wght-normal.woff2';
@@ -1569,6 +1576,8 @@ class HAXCMSSite
       }
       $hasPages = false;
       $regionItemIds = $this->getThemeRegionItemIds();
+      $depthOf = self::llmsOutlineDepths(isset($this->manifest->items) ? $this->manifest->items : array());
+      $entries = array();
       foreach ($items as $item) {
         if (!isset($item->location) || $item->location == '') {
           continue;
@@ -1599,11 +1608,24 @@ class HAXCMSSite
         }
         $itemDescription = $this->getLLMSPageSummary($item, $itemDescription, $markdownLocation);
         $line = '- [' . $itemTitle . '](' . $this->getLLMSResourceURL($domain, $markdownLocation) . ')';
+        $short = $line;
         if ($itemDescription != '') {
           $line .= ': ' . $itemDescription;
         }
-        $lines[] = $line;
+        $id = isset($item->id) ? (string) $item->id : '';
+        $entries[] = array(
+          'full' => $line,
+          'short' => $short,
+          'depth' => isset($depthOf[$id]) ? $depthOf[$id] : 0,
+        );
         $hasPages = true;
+      }
+      $pageList = self::llmsPageLines($entries);
+      foreach ($pageList['lines'] as $pageLine) {
+        $lines[] = $pageLine;
+      }
+      if (!$pageList['complete']) {
+        $lines[] = '- [Every page](' . $this->getLLMSResourceURL($domain, 'llms-full.txt') . self::LLMS_TRIMMED_NOTE;
       }
       if (!$hasPages) {
         $lines[] = '- [Site outline](' . $this->getLLMSResourceURL($domain, 'site.json') . '): No page markdown files are currently available.';
@@ -1620,6 +1642,84 @@ class HAXCMSSite
       // Mirrors NodeJS HAXCMS.getLLMSTxt.
       $lines[] = '- [HAX skill catalog](' . self::HAX_SKILL_CATALOG_URL . '): Every HAX agent skill, maintained in PRAW; fetch skills this site does not ship from here.';
       return implode("\n", $lines) . "\n";
+    }
+    /**
+     * Each item's depth in the outline (0 for top level), by id, following
+     * parent links; a missing parent or a loop ends the walk. Mirrors
+     * haxcms-nodejs llmsOutlineDepths.
+     */
+    private static function llmsOutlineDepths($items)
+    {
+      $parentOf = array();
+      foreach ((array) $items as $item) {
+        if (is_object($item) && isset($item->id)) {
+          $parentOf[(string) $item->id] = (isset($item->parent) && $item->parent !== null && $item->parent !== '') ? (string) $item->parent : '';
+        }
+      }
+      $depths = array();
+      foreach ($parentOf as $id => $parent) {
+        $depth = 0;
+        $at = $parent;
+        $seen = array((string) $id => true);
+        while ($at !== '' && array_key_exists($at, $parentOf) && !isset($seen[$at])) {
+          $seen[$at] = true;
+          $depth++;
+          $at = $parentOf[$at];
+        }
+        $depths[(string) $id] = $depth;
+      }
+      return $depths;
+    }
+    /**
+     * The page list llms.txt carries: every page with its summary when that
+     * fits LLMS_PAGES_BUDGET; else every page by title alone; else the
+     * outline's top levels by title (as many whole levels as fit); else the
+     * first pages in outline order that fit. 'complete' is false when
+     * anything was left out. Mirrors haxcms-nodejs llmsPageLines.
+     */
+    private static function llmsPageLines($entries)
+    {
+      $size = function ($list) {
+        $total = 0;
+        foreach ($list as $line) {
+          $total += strlen($line) + 1;
+        }
+        return $total;
+      };
+      $full = array_map(function ($e) { return $e['full']; }, $entries);
+      if ($size($full) <= self::LLMS_PAGES_BUDGET) {
+        return array('lines' => $full, 'complete' => true);
+      }
+      $short = array_map(function ($e) { return $e['short']; }, $entries);
+      if ($size($short) <= self::LLMS_PAGES_BUDGET) {
+        return array('lines' => $short, 'complete' => false);
+      }
+      $deepest = 0;
+      foreach ($entries as $e) {
+        $deepest = max($deepest, $e['depth']);
+      }
+      for ($depth = $deepest - 1; $depth >= 0; $depth--) {
+        $kept = array();
+        foreach ($entries as $e) {
+          if ($e['depth'] <= $depth) {
+            $kept[] = $e['short'];
+          }
+        }
+        if ($size($kept) <= self::LLMS_PAGES_BUDGET) {
+          return array('lines' => $kept, 'complete' => false);
+        }
+      }
+      $first = array();
+      $total = 0;
+      foreach ($entries as $e) {
+        $add = strlen($e['short']) + 1;
+        if ($total + $add > self::LLMS_PAGES_BUDGET) {
+          break;
+        }
+        $first[] = $e['short'];
+        $total += $add;
+      }
+      return array('lines' => $first, 'complete' => false);
     }
     /**
      * The site's Agentic Resource Discovery catalog (.well-known/ard.json, ARD
