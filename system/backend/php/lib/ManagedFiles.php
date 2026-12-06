@@ -63,6 +63,11 @@ class ManagedFiles
     // package.json objects merged one level deep (HAXcms entries win, owner
     // entries the boilerplate does not define are kept)
     const JSON_MERGE_NESTED_KEYS = array('scripts', 'dependencies', 'devDependencies');
+    // json-merge keys the boilerplate only seeds: a new site gets the
+    // rendered value, an existing site keeps its own (a site's package.json
+    // "version" is the owner's, and a rebuild must never reset it to the
+    // boilerplate's 0.0.0). Mirrors NodeJS SEED_JSON_KEYS.
+    const SEED_JSON_KEYS = array('version');
     // json-merge keys an earlier boilerplate rendered and HAXcms no longer
     // owns, with the exact values (JSON-encoded) it wrote into every site. An
     // existing file still holding one of those values has the key removed,
@@ -214,6 +219,14 @@ class ManagedFiles
                     }
                 }
                 $merged->{$key} = $nested;
+            } elseif (
+                in_array($key, self::SEED_JSON_KEYS, true) &&
+                property_exists($current, $key)
+            ) {
+                $merged->{$key} = $current->{$key};
+                if ($current->{$key} !== $value) {
+                    $hasOwnerKeys = true;
+                }
             } else {
                 $merged->{$key} = $value;
             }

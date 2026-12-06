@@ -419,6 +419,16 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringContainsString('<meta name="og:title" property="og:title" content="Meta Test Site" />', $metadata);
     }
 
+    public function testGetSiteMetadataPageNamedLikeSiteTitlesOnce(): void
+    {
+        // a homepage named the same as its site reads "Site", not "Site | Site"
+        $page = $this->homePage();
+        $page->title = ' Meta Test Site ';
+        $metadata = $this->site->getSiteMetadata($page);
+        $this->assertStringContainsString('<title>Meta Test Site</title>', $metadata);
+        $this->assertStringNotContainsString('Meta Test Site | ', $metadata);
+    }
+
     public function testGetSiteMetadataNullPageUsesManifestDefaults(): void
     {
         $metadata = $this->site->getSiteMetadata();

@@ -136,6 +136,18 @@
       "existing": "{\"name\":\"site\",\"author\":{\"name\":\"btopro\",\"url\":\"https://btopro.com\"}}",
       "rendered": "{\n  \"name\": \"site\",\n  \"version\": \"0.0.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  }\n}\n",
       "expected": "{\n  \"name\": \"site\",\n  \"version\": \"0.0.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  },\n  \"author\": {\n    \"name\": \"btopro\",\n    \"url\": \"https://btopro.com\"\n  }\n}\n"
+    },
+    {
+      "name": "an existing site keeps its own version (the boilerplate only seeds it)",
+      "existing": "{\"name\":\"old\",\"version\":\"26.12.0\"}",
+      "rendered": "{\n  \"name\": \"site\",\n  \"version\": \"0.0.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  }\n}\n",
+      "expected": "{\n  \"name\": \"site\",\n  \"version\": \"26.12.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  }\n}\n"
+    },
+    {
+      "name": "a site already at the boilerplate version returns the rendered text verbatim",
+      "existing": "{\"name\":\"old\",\"version\":\"0.0.0\"}",
+      "rendered": "{\n  \"name\": \"site\",\n  \"version\": \"0.0.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  }\n}\n",
+      "expected": "{\n  \"name\": \"site\",\n  \"version\": \"0.0.0\",\n  \"scripts\": {\n    \"build\": \"hax build\"\n  }\n}\n"
     }
   ],
   "securityTxt": [
