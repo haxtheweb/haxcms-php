@@ -3264,6 +3264,11 @@ class HAXCMSSite
         $title = SanitizeContent::escapeHTMLAttribute($rawTitle);
         $siteTitle = $title;
       }
+      // a page named the same as its site (usually the homepage) gets the
+      // site title once, never "Site | Site"; kept the same in haxcms-nodejs
+      elseif (trim($rawTitle) === trim((string) ($this->manifest->title ?? ''))) {
+        $siteTitle = SanitizeContent::escapeHTMLAttribute($this->manifest->title);
+      }
       if (isset($this->manifest->metadata->theme->variables->hexCode)) {
         $hexCode = SanitizeContent::escapeHTMLAttribute($this->manifest->metadata->theme->variables->hexCode);
       }
