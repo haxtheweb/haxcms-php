@@ -426,6 +426,30 @@ class JSONOutlineSchema
         }
         return $metadata;
     }
+    // A page's order as a number for sorting: a number or a numeric string
+    // counts as itself, anything else (missing, null, "x", true) counts as 0.
+    // haxcms-nodejs JSONOutlineSchema.orderValue keeps the same rule
+    // (tests/fixtures/outline-order-vectors.json), so pages with an unusable
+    // order land in the same place on both backends.
+    public static function orderValue($order)
+    {
+        if (is_int($order)) {
+            return $order;
+        }
+        if (is_float($order)) {
+            return is_finite($order) ? $order : 0;
+        }
+        if (is_string($order) && preg_match('/^[ \t\n\r\v\f]*[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?[ \t\n\r\v\f]*$/', $order)) {
+            $value = (float) trim($order, " \t\n\r\v\f");
+            return is_finite($value) ? $value : 0;
+        }
+        return 0;
+    }
+    // signed comparator (<0, 0, >0) by order; equal orders keep their place
+    public static function compareByOrder($a, $b)
+    {
+        return self::orderValue($a->order ?? null) <=> self::orderValue($b->order ?? null);
+    }
     private static function normalizeInteger($value)
     {
         if (is_string($value) && preg_match('/^-?[0-9]+$/', trim($value))) {
@@ -480,12 +504,7 @@ class JSONOutlineSchema
     {
         $sorted = array();
         // do an initial by order
-        usort($items, function ($a, $b) {
-            if ($a->order == $b->order) {
-                return 0;
-            }
-            return ($a->order < $b->order) ? -1 : 1;
-        });
+        usort($items, array(__CLASS__, 'compareByOrder'));
         $childIndex = $this->buildChildIndex($items);
         if ($childIndex !== null) {
             $placed = array();
@@ -523,12 +542,7 @@ class JSONOutlineSchema
                     }
                 }
                 // sort the kids
-                usort($children, function ($a, $b) {
-                    if ($a->order == $b->order) {
-                        return 0;
-                    }
-                    return ($a->order < $b->order) ? -1 : 1;
-                });
+                usort($children, array(__CLASS__, 'compareByOrder'));
                 
                 // only walk deeper if there were children for this page
                 if (count($children) > 0) {
@@ -598,12 +612,7 @@ class JSONOutlineSchema
                 if (!empty($childIndex[$item->id])) {
                     // copy-on-assign: sorting $children leaves the index alone
                     $children = $childIndex[$item->id];
-                    usort($children, function ($a, $b) {
-                        if ($a->order == $b->order) {
-                            return 0;
-                        }
-                        return ($a->order < $b->order) ? -1 : 1;
-                    });
+                    usort($children, array(__CLASS__, 'compareByOrder'));
                     $this->orderRecurseIndexed($children, $sorted, $placed, $childIndex);
                 }
             }

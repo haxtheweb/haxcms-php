@@ -9,7 +9,9 @@ use PHPUnit\Framework\TestCase;
  * empty strings), which must take the original path.
  *
  * The reference below is the pre-change orderTree/orderRecurse, verbatim
- * apart from being closures over the manifest items. Mirrors
+ * apart from being closures over the manifest items and comparing orders
+ * with JSONOutlineSchema::orderValue (a null or non-numeric order sorts as
+ * 0, the same as haxcms-nodejs). Mirrors
  * haxcms-nodejs test/unit/json-outline-schema-order-tree.test.cjs.
  */
 class JSONOutlineSchemaOrderTreeCharacterizationTest extends TestCase
@@ -35,10 +37,7 @@ class JSONOutlineSchemaOrderTreeCharacterizationTest extends TestCase
                     }
                 }
                 usort($children, function ($a, $b) {
-                    if ($a->order == $b->order) {
-                        return 0;
-                    }
-                    return ($a->order < $b->order) ? -1 : 1;
+                    return JSONOutlineSchema::orderValue($a->order ?? null) <=> JSONOutlineSchema::orderValue($b->order ?? null);
                 });
                 if (count($children) > 0) {
                     self::referenceOrderRecurse($manifestItems, $children, $sorted, $idList);
@@ -52,10 +51,7 @@ class JSONOutlineSchemaOrderTreeCharacterizationTest extends TestCase
         $sorted = array();
         $idList = array();
         usort($items, function ($a, $b) {
-            if ($a->order == $b->order) {
-                return 0;
-            }
-            return ($a->order < $b->order) ? -1 : 1;
+            return JSONOutlineSchema::orderValue($a->order ?? null) <=> JSONOutlineSchema::orderValue($b->order ?? null);
         });
         self::referenceOrderRecurse($manifestItems, $items, $sorted, $idList);
         if (count($sorted) == count($items)) {
