@@ -16,8 +16,16 @@
  *   target): a failed save leaves the previous file and no temp file;
  * - files are JSON with a two-space indent and one trailing newline, the
  *   same bytes haxcms-nodejs writes;
- * - secret entities are written 0600;
- * - site and siteData scope writes run inside the site write lock.
+ * - a document saved again without a change keeps its bytes: an empty
+ *   object stays {} and an empty list stays [] at any depth;
+ * - update() loads, changes and saves inside the lock, so two writers never
+ *   lose each other's change;
+ * - secret entities are written 0600, and so is their temp file before the
+ *   first byte; folders made for a private scope are owner only (0700);
+ * - a link inside a site's _config is never read, listed or written
+ *   through (StorageResolver::pathIn);
+ * - site and siteData scope writes run inside the site write lock, system
+ *   and user scope writes inside the system write lock.
  */
 include_once dirname(__FILE__) . '/EntityStorage.php';
 include_once dirname(__FILE__) . '/EntityDefinition.php';
@@ -140,7 +148,32 @@ class ConfigStorage implements EntityStorage
         if (!$this->isKey($key)) {
             throw new ConfigStorageException('unknown-key', '"' . (is_scalar($key) ? (string) $key : '') . '" is not an accepted key');
         }
-        return $this->directory($options) . '/' . str_replace('{key}', $key, $this->location);
+        return StorageResolver::pathIn($this->scopeFor($options), str_replace('{key}', $key, $this->location), $this->context);
+    }
+
+    // folders made for a private scope are for the owner only
+    private function directoryMode($options = array())
+    {
+        $resolved = StorageResolver::resolve($this->scopeFor($options), $this->context);
+        return $resolved['public'] ? 0755 : 0700;
+    }
+
+    // An object decoded from JSON as nested arrays, except that an empty
+    // object stays an object: PHP has one empty array for both {} and [],
+    // and would write every {} back as [].
+    private static function toArrays($value)
+    {
+        if ($value instanceof stdClass) {
+            $fields = get_object_vars($value);
+            if (count($fields) === 0) {
+                return $value;
+            }
+            return array_map(array('ConfigStorage', 'toArrays'), $fields);
+        }
+        if (is_array($value)) {
+            return array_map(array('ConfigStorage', 'toArrays'), $value);
+        }
+        return $value;
     }
 
     /**
@@ -161,8 +194,8 @@ class ConfigStorage implements EntityStorage
         $parts = explode('{key}', $this->location, 2);
         $before = $parts[0];
         $after = isset($parts[1]) ? $parts[1] : '';
-        $relativeFolder = dirname($before . 'x');
-        $folder = $this->directory($options) . ($relativeFolder === '.' ? '' : '/' . $relativeFolder);
+        // through pathIn, so a linked folder in a site's _config is not listed
+        $folder = dirname(StorageResolver::pathIn($this->scopeFor($options), $before . 'x' . $after, $this->context));
         $prefix = substr(basename($before . 'x'), 0, -1);
         if (!is_dir($folder)) {
             return array();
@@ -197,49 +230,82 @@ class ConfigStorage implements EntityStorage
         if (!is_string($raw)) {
             return null;
         }
-        $decoded = json_decode($raw, true);
+        $decoded = self::toArrays(json_decode($raw, false));
         return is_array($decoded) ? $decoded : array();
+    }
+
+    // write inside the lock; the path is worked out there too, so it is the
+    // folder as the lock holder sees it
+    private function store($key, $value, $options)
+    {
+        self::writeFileAtomic(
+            $this->pathFor($key, $options),
+            self::serialize($value),
+            $this->secret ? 0600 : null,
+            $this->directoryMode($options)
+        );
     }
 
     public function write($key, $value, $options = array())
     {
-        $file = $this->pathFor($key, $options);
-        $contents = self::serialize($value);
-        $secret = $this->secret;
-        $this->locked($this->scopeFor($options), function () use ($file, $contents, $secret) {
-            ConfigStorage::writeFileAtomic($file, $contents, $secret ? 0600 : null);
+        $this->pathFor($key, $options);
+        $this->locked($this->scopeFor($options), function () use ($key, $value, $options) {
+            $this->store($key, $value, $options);
         });
         return $value;
     }
 
+    /**
+     * Load the document, pass it to $change (null when there is none) and
+     * save what $change returns, all inside the lock. Use this for any
+     * change to part of a document.
+     *
+     * @param string $key
+     * @param callable $change function ($current) returning the next document
+     * @param array $options array('scope' => ...)
+     * @return mixed the saved document
+     */
+    public function update($key, $change, $options = array())
+    {
+        $this->pathFor($key, $options);
+        return $this->locked($this->scopeFor($options), function () use ($key, $change, $options) {
+            $next = call_user_func($change, $this->read($key, $options));
+            $value = $next === null ? array() : $next;
+            $this->store($key, $value, $options);
+            return $value;
+        });
+    }
+
     public function remove($key, $options = array())
     {
-        $file = $this->pathFor($key, $options);
-        $this->locked($this->scopeFor($options), function () use ($file) {
+        $this->pathFor($key, $options);
+        $this->locked($this->scopeFor($options), function () use ($key, $options) {
+            $file = $this->pathFor($key, $options);
             if (is_file($file) && !@unlink($file) && is_file($file)) {
                 throw new RuntimeException('Unable to delete ' . basename($file));
             }
         });
     }
 
-    // site and siteData writes take the site lock; system and user don't
+    // site and siteData writes take the site lock; system and user writes
+    // take the system lock
     private function locked($scope, $work)
     {
+        $options = array();
+        if (isset($this->context['systemDirectory'])) {
+            $options['systemDirectory'] = $this->context['systemDirectory'];
+        }
+        if (isset($this->context['lockTimeoutMs'])) {
+            $options['timeoutMs'] = $this->context['lockTimeoutMs'];
+        }
         if ($scope === 'site' || $scope === 'siteData') {
-            $options = array();
-            if (isset($this->context['systemDirectory'])) {
-                $options['systemDirectory'] = $this->context['systemDirectory'];
-            }
-            if (isset($this->context['lockTimeoutMs'])) {
-                $options['timeoutMs'] = $this->context['lockTimeoutMs'];
-            }
             return SiteWriteLock::transaction(
                 isset($this->context['site']) ? $this->context['site'] : null,
                 $work,
                 $options
             );
         }
-        return call_user_func($work);
+        return SiteWriteLock::systemTransaction($work, $options);
     }
 
     /**
@@ -251,7 +317,7 @@ class ConfigStorage implements EntityStorage
         if ($value === array() || $value === null) {
             return "{}\n";
         }
-        $json = json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $json = json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS);
         if (!is_string($json)) {
             throw new ConfigStorageException('encode-failed', 'Unable to encode the config document');
         }
@@ -265,11 +331,13 @@ class ConfigStorage implements EntityStorage
     /**
      * Atomic write: a temp file in the same folder, flushed and renamed over
      * the target. A failure leaves the previous file and no temp file.
+     * $mode is set on the temp file before anything is written to it;
+     * $directoryMode is the mode for folders this write has to make.
      */
-    public static function writeFileAtomic($target, $contents, $mode = null)
+    public static function writeFileAtomic($target, $contents, $mode = null, $directoryMode = 0755)
     {
         $directory = dirname($target);
-        if (!is_dir($directory) && !@mkdir($directory, 0755, true) && !is_dir($directory)) {
+        if (!is_dir($directory) && !@mkdir($directory, $directoryMode, true) && !is_dir($directory)) {
             throw new RuntimeException('Unable to create ' . basename($directory));
         }
         $temp = $directory . '/.' . basename($target) . '.' . bin2hex(random_bytes(6)) . '.tmp';
@@ -277,14 +345,12 @@ class ConfigStorage implements EntityStorage
         if ($handle === false) {
             throw new RuntimeException('Unable to write ' . basename($target));
         }
-        $ok = @fwrite($handle, $contents) === strlen($contents) && @fflush($handle) !== false;
+        $ok = $mode === null || @chmod($temp, $mode);
+        $ok = $ok && @fwrite($handle, $contents) === strlen($contents) && @fflush($handle) !== false;
         if ($ok && function_exists('fsync')) {
             @fsync($handle);
         }
         @fclose($handle);
-        if ($ok && $mode !== null) {
-            $ok = @chmod($temp, $mode);
-        }
         if (!$ok || !@rename($temp, $target)) {
             @unlink($temp);
             throw new RuntimeException('Unable to write ' . basename($target));

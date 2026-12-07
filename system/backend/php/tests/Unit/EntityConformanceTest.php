@@ -105,6 +105,14 @@ class EntityConformanceTest extends TestCase
         }
     }
 
+    // the change a conformance "update" step makes
+    private static function merge($step)
+    {
+        return function ($current) use ($step) {
+            return array_merge($current === null ? array() : $current, $step['merge']);
+        };
+    }
+
     private static function errorCodeOf($e)
     {
         return isset($e->errorCode) ? $e->errorCode : null;
@@ -168,8 +176,11 @@ class EntityConformanceTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('configCases')]
     public function testConfig($case)
     {
-        if (!empty($case['secret']) && DIRECTORY_SEPARATOR === '\\') {
+        if ((!empty($case['secret']) || !empty($case['modes'])) && DIRECTORY_SEPARATOR === '\\') {
             $this->markTestSkipped('file modes are not kept on Windows');
+        }
+        if (!empty($case['links']) && DIRECTORY_SEPARATOR === '\\') {
+            $this->markTestSkipped('making a link needs a privilege on Windows');
         }
         $roots = $this->roots();
         $fill = $roots['fill'];
@@ -185,6 +196,10 @@ class EntityConformanceTest extends TestCase
                         return $storage->read($step['key'], $scoped);
                     case 'delete':
                         return $storage->remove($step['key'], $scoped);
+                    case 'update':
+                        return $storage->update($step['key'], self::merge($step), $scoped);
+                    case 'resave':
+                        return $storage->write($step['key'], $storage->read($step['key'], $scoped), $scoped);
                     case 'list':
                         return array_map(function ($entity) use ($storage) {
                             return $entity->get($storage->primaryKey);
@@ -197,8 +212,8 @@ class EntityConformanceTest extends TestCase
                     $run();
                     $this->fail('expected ' . $expect['error']);
                 }
-                catch (ConfigStorageException $e) {
-                    $this->assertSame($expect['error'], $e->errorCode);
+                catch (RuntimeException $e) {
+                    $this->assertSame($expect['error'], self::errorCodeOf($e));
                 }
                 continue;
             }
@@ -209,6 +224,10 @@ class EntityConformanceTest extends TestCase
                 case 'writeFile':
                     @mkdir(dirname($fill($step['path'])), 0777, true);
                     file_put_contents($fill($step['path']), $step['bytes']);
+                    break;
+                case 'symlink':
+                    @mkdir(dirname($fill($step['path'])), 0777, true);
+                    $this->assertTrue(symlink($fill($step['target']), $fill($step['path'])));
                     break;
                 case 'fileExists':
                     $this->assertSame($expect['exists'], file_exists($fill($step['path'])));
@@ -257,16 +276,31 @@ class EntityConformanceTest extends TestCase
         );
         $site = $roots['site'];
         $this->assertSame($roots['fill']($doc['lockFile']), SiteWriteLock::lockPathFor($site, $options));
+        $this->assertSame($roots['fill']($doc['systemLockFile']), SiteWriteLock::systemLockPathFor($options));
         foreach ($case['steps'] as $step) {
             $expect = isset($step['expect']) ? $step['expect'] : array();
             if ($step['op'] === 'holdLockElsewhere') {
                 // a second open file description: its flock conflicts with
                 // the one transaction() takes, as another request's would
-                $lockPath = SiteWriteLock::lockPathFor($site, $options);
+                $lockPath = isset($step['lock']) && $step['lock'] === 'system'
+                    ? SiteWriteLock::systemLockPathFor($options)
+                    : SiteWriteLock::lockPathFor($site, $options);
                 @mkdir(dirname($lockPath), 0700, true);
                 $handle = fopen($lockPath, 'c');
                 $this->assertTrue(flock($handle, LOCK_EX | LOCK_NB));
                 $this->held[] = $handle;
+                continue;
+            }
+            if ($step['op'] === 'leaveLock') {
+                // a lock file nobody holds: with flock the file by itself
+                // means nothing, whatever it names and however old it is
+                $lockPath = SiteWriteLock::lockPathFor($site, $options);
+                @mkdir(dirname($lockPath), 0700, true);
+                $owners = array('gone' => '2147483646', 'earlier-self' => (string) getmypid(), 'running' => (string) getmypid());
+                file_put_contents($lockPath, $owners[$step['owner']] . ' 0123456789abcdef');
+                if (isset($step['ageSeconds'])) {
+                    touch($lockPath, time() - $step['ageSeconds']);
+                }
                 continue;
             }
             if ($step['op'] === 'siteFolderHasNo') {
@@ -297,10 +331,12 @@ class EntityConformanceTest extends TestCase
                     }, $options);
                 };
             }
-            else if ($step['op'] === 'configSave') {
+            else if ($step['op'] === 'configSave' || $step['op'] === 'configUpdate') {
                 $storage = $this->configStorage($roots, $step['scope'], false, $step['timeoutMs']);
                 $run = function () use ($storage, $step) {
-                    return $storage->write($step['key'], $step['value']);
+                    return $step['op'] === 'configUpdate'
+                        ? $storage->update($step['key'], self::merge($step))
+                        : $storage->write($step['key'], $step['value']);
                 };
             }
             if (isset($expect['error'])) {
@@ -321,6 +357,7 @@ class EntityConformanceTest extends TestCase
     public function testEntitiesYamlDeclaresConfigEntitiesTheSpecAccepts()
     {
         $registry = new EntityRegistry();
+        $places = array();
         foreach ($registry->getDefinitions() as $definition) {
             $storage = $definition->getStorageBlock();
             $this->assertContains($definition->getScope(), StorageResolver::SCOPES);
@@ -342,7 +379,43 @@ class EntityConformanceTest extends TestCase
             $this->assertStringNotContainsString('..', $storage['location']);
             $this->assertFalse(!empty($storage['secret']) && $storage['scope'] === 'site', 'no secret entity in the public site scope');
             $this->assertFalse($definition->isReadOnly());
+            // locations stay out of each other's way (ENTITIES.md)
+            $this->assertDoesNotMatchRegularExpression('#(^|/)\\.#', $storage['location']);
+            $this->assertStringStartsNotWith('entities/', $storage['location']);
+            if ($storage['scope'] === 'system') {
+                $this->assertDoesNotMatchRegularExpression('#^(siteData|user)(/|$)#', $storage['location']);
+            }
+            if ($storage['scope'] === 'user') {
+                $this->assertStringStartsNotWith('files/', $storage['location']);
+            }
+            if (!empty($storage['secret'])) {
+                $this->assertSame('internal', $definition->getAuth());
+            }
+            $place = $storage['scope'] . ':' . $storage['location'];
+            $this->assertArrayNotHasKey($place, $places, 'two config entities share ' . $place);
+            $places[$place] = true;
         }
+    }
+
+    // a secret is never readable by another user, not even while it is
+    // being written: the temp file is 0600 before its first byte
+    public function testSecretTempFileIsPrivateBeforeItIsWritten()
+    {
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $this->markTestSkipped('file modes are not kept on Windows');
+        }
+        $source = file_get_contents(__DIR__ . '/../../lib/ConfigStorage.php');
+        $this->assertLessThan(strpos($source, '@fwrite($handle, $contents)'), strpos($source, '@chmod($temp, $mode)'));
+        $roots = $this->roots();
+        $old = umask(0022);
+        try {
+            ConfigStorage::writeFileAtomic($roots['system'] . '/secret.json', "{}\n", 0600);
+        }
+        finally {
+            umask($old);
+        }
+        clearstatcache();
+        $this->assertSame('0600', sprintf('%04o', fileperms($roots['system'] . '/secret.json') & 0777));
     }
 
     // public means safe to publish, not served raw: the managed site

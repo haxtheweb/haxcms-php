@@ -1,15 +1,17 @@
 <?php
 /**
- * The site write lock (haxtheweb/issues#2928, #3055 Phase 4). Every entity
- * save and delete at site or siteData scope runs inside it. Mirrors
+ * The write locks (haxtheweb/issues#2928, #3055 Phase 4). Every entity
+ * save, update and delete at site or siteData scope runs inside the site's
+ * lock; at system or user scope, inside the system lock. Mirrors
  * haxcms-nodejs src/lib/siteWriteLock.js. Spec:
- * https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#the-site-write-lock
+ * https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#the-write-locks
  *
- * The lock file lives at <systemConfig>/siteData/<siteUuid>/.haxcms-write.lock,
- * never inside the site folder. An exclusive flock is held for the duration
- * of the work; the operating system releases it if the process dies, so a
- * crash never leaves a site stuck. A nested transaction for the same site
- * runs without taking the lock again.
+ * Lock files: <systemConfig>/siteData/<siteUuid>/.haxcms-write.lock for a
+ * site (never inside the site folder) and <systemConfig>/.haxcms-write.lock
+ * for the system. An exclusive flock is held for the duration of the work;
+ * the operating system releases it if the process dies, so a crash never
+ * leaves a lock stuck and a lock file left on disk means nothing by itself.
+ * A nested transaction for the same lock runs without taking it again.
  */
 include_once dirname(__FILE__) . '/StorageResolver.php';
 
@@ -18,9 +20,10 @@ class SiteLockedException extends RuntimeException
     public $errorCode = 'site-locked';
     public $status = 503;
 
-    public function __construct($message = 'the site is busy with another change; try again')
+    public function __construct($message = 'the site is busy with another change; try again', $errorCode = 'site-locked')
     {
         parent::__construct($message);
+        $this->errorCode = $errorCode;
     }
 }
 
@@ -41,6 +44,30 @@ class SiteWriteLock
         return $resolved['directory'] . '/' . self::LOCK_FILE_NAME;
     }
 
+    public static function systemLockPathFor($options = array())
+    {
+        $context = array();
+        if (isset($options['systemDirectory'])) {
+            $context['systemDirectory'] = $options['systemDirectory'];
+        }
+        $resolved = StorageResolver::resolve('system', $context);
+        return $resolved['directory'] . '/' . self::LOCK_FILE_NAME;
+    }
+
+    /**
+     * Run $work inside the system write lock (system and user scope writes).
+     *
+     * @param callable $work
+     * @param array $options array('timeoutMs' => int, 'systemDirectory' => string)
+     * @return mixed what $work returns
+     */
+    public static function systemTransaction($work, $options = array())
+    {
+        return self::transactionAt(self::systemLockPathFor($options), $work, $options, function () {
+            return new SiteLockedException('HAXcms is busy with another change; try again', 'system-locked');
+        });
+    }
+
     /**
      * Run $work inside the site's write lock.
      *
@@ -51,7 +78,14 @@ class SiteWriteLock
      */
     public static function transaction($site, $work, $options = array())
     {
-        $lockPath = self::lockPathFor($site, $options);
+        return self::transactionAt(self::lockPathFor($site, $options), $work, $options, function () {
+            return new SiteLockedException();
+        });
+    }
+
+    // run $work inside the lock at $lockPath
+    private static function transactionAt($lockPath, $work, $options, $lockedException)
+    {
         if (isset(self::$held[$lockPath])) {
             return call_user_func($work);
         }
@@ -80,7 +114,7 @@ class SiteWriteLock
         }
         if (!$locked) {
             fclose($handle);
-            throw new SiteLockedException();
+            throw $lockedException();
         }
         self::$held[$lockPath] = true;
         try {

@@ -108,7 +108,34 @@
         "enabled": {
           "type": "boolean"
         }
-      }
+      },
+      "allOf": [
+        {
+          "description": "A secret entity is never reachable through an HTTP route.",
+          "if": {
+            "properties": {
+              "storage": {
+                "properties": {
+                  "secret": {
+                    "const": true
+                  }
+                },
+                "required": ["secret"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "auth": {
+                "const": "internal"
+              }
+            },
+            "not": {
+              "required": ["endpoints"]
+            }
+          }
+        }
+      ]
     },
     "storage": {
       "type": "object",
@@ -136,7 +163,7 @@
         "location": {
           "type": "string",
           "minLength": 1,
-          "description": "Where documents live. For config and jos.index, relative to the scope folder (no leading /, no ..), with {key} for the document key. Older types use {siteDirectory} or {skeletonsDirectory}."
+          "description": "Where documents live. For config and jos.index, relative to the scope folder (no leading /, no segment that starts with a dot), with {key} for the document key. A config location never starts with entities/; at system scope never with siteData/ or user/; at user scope never with files/. Older types use {siteDirectory} or {skeletonsDirectory}."
         },
         "source": {
           "type": "string"
@@ -160,7 +187,7 @@
         },
         "secret": {
           "type": "boolean",
-          "description": "config: files are written 0600 and never served through a route."
+          "description": "config: files are written 0600 and never served through a route (the entity must be auth: internal with no endpoints)."
         },
         "scopes": {
           "description": "config: the scopes a caller may store documents in, when more than one (a plugin record lives at system and per site). Must include storage.scope, the default.",
@@ -189,8 +216,8 @@
             "required": ["location"],
             "properties": {
               "location": {
-                "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]*\\{key\\}[^\\\\/]*$",
-                "description": "Relative to the scope folder, no .., with {key} in the last path segment."
+                "pattern": "^(?!/)(?!entities/)(?!.*(^|/)\\.)[^\\\\]*\\{key\\}[^\\\\/]*$",
+                "description": "Relative to the scope folder, no segment that starts with a dot, not under entities/, with {key} in the last path segment."
               },
               "keys": {
                 "minItems": 1,
@@ -236,6 +263,98 @@
                   "contains": {
                     "const": "site"
                   }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A config location used at system scope stays out of the siteData and user scope folders.",
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "type": {
+                    "const": "config"
+                  }
+                },
+                "required": ["location"]
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "scope": {
+                        "const": "system"
+                      }
+                    },
+                    "required": ["scope"]
+                  },
+                  {
+                    "properties": {
+                      "scopes": {
+                        "contains": {
+                          "const": "system"
+                        }
+                      }
+                    },
+                    "required": ["scopes"]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "not": {
+                  "pattern": "^(siteData|user)(/|$)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A config location used at user scope stays out of the public uploads folder.",
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "type": {
+                    "const": "config"
+                  }
+                },
+                "required": ["location"]
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "scope": {
+                        "const": "user"
+                      }
+                    },
+                    "required": ["scope"]
+                  },
+                  {
+                    "properties": {
+                      "scopes": {
+                        "contains": {
+                          "const": "user"
+                        }
+                      }
+                    },
+                    "required": ["scopes"]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "not": {
+                  "pattern": "^files(/|$)"
                 }
               }
             }

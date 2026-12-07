@@ -278,28 +278,31 @@ class HAXCMSMediaSettingsService
     else if (is_array($settings)) {
       $source = $settings;
     }
-    $normalized = self::readMediaSettings($haxcms);
-    if (array_key_exists('jpegQuality', $source)) {
-      $normalized['jpegQuality'] = self::normalizeJpegQualityValue(
-        $source['jpegQuality']
-      );
-    }
-    if (array_key_exists('maxUploadSizeMb', $source)) {
-      $normalized['maxUploadSizeMb'] = self::normalizeMaxUploadSizeMbValue(
-        $source['maxUploadSizeMb']
-      );
-    }
-    if (array_key_exists('acceptedFormats', $source)) {
-      $normalized['acceptedFormats'] = self::normalizeAcceptedFormatsValue(
-        $source['acceptedFormats']
-      );
-    }
+    // load, change and save in one step, so two saves never lose each
+    // other's fields
     try {
-      self::mediaConfigStorage($haxcms)->write('media', $normalized);
+      return self::mediaConfigStorage($haxcms)->update('media', function ($existing) use ($source) {
+        $normalized = self::normalizeMediaSettings($existing === null ? array() : $existing);
+        if (array_key_exists('jpegQuality', $source)) {
+          $normalized['jpegQuality'] = self::normalizeJpegQualityValue(
+            $source['jpegQuality']
+          );
+        }
+        if (array_key_exists('maxUploadSizeMb', $source)) {
+          $normalized['maxUploadSizeMb'] = self::normalizeMaxUploadSizeMbValue(
+            $source['maxUploadSizeMb']
+          );
+        }
+        if (array_key_exists('acceptedFormats', $source)) {
+          $normalized['acceptedFormats'] = self::normalizeAcceptedFormatsValue(
+            $source['acceptedFormats']
+          );
+        }
+        return $normalized;
+      });
     }
     catch (RuntimeException $e) {
       throw new Exception('Unable to write media settings');
     }
-    return $normalized;
   }
 }

@@ -10,6 +10,14 @@
  * folder inside the site folder, so nothing private is ever written where a
  * clone, commit or static build would pick it up. The resolver creates
  * nothing; storage creates the folders it writes to.
+ *
+ * Invariant: a path under the site scope stays in the site. A site folder
+ * arrives from a clone, an import or an upload, so pathIn() refuses a
+ * location when the site's _config, any folder under it on the way to the
+ * file, or the file itself is a symbolic link. A link in a site's _config
+ * can never make a read return a private file or a write land outside the
+ * site. The private scopes belong to whoever runs HAXcms; links there are
+ * theirs to make.
  */
 class StorageResolverException extends RuntimeException
 {
@@ -80,6 +88,46 @@ class StorageResolver
             );
         }
         return array('scope' => $scope, 'directory' => $directory, 'public' => !$isPrivate);
+    }
+
+    /**
+     * The file at $relativePath under the folder a scope resolves to. The
+     * only way storage turns a location into a file.
+     *
+     * @param string $scope site | siteData | system | user
+     * @param string $relativePath "/"-separated, relative to the scope folder
+     * @param array $context as for resolve()
+     * @return string the absolute path
+     */
+    public static function pathIn($scope, $relativePath, $context = array())
+    {
+        $resolved = self::resolve($scope, $context);
+        $location = (string) $relativePath;
+        $segments = explode('/', $location);
+        $plain = $location !== '' && strpos($location, "\0") === false &&
+            strpos($location, '\\') === false && !preg_match('/^[A-Za-z]:/', $location);
+        foreach ($segments as $segment) {
+            if ($segment === '' || $segment === '.' || $segment === '..') {
+                $plain = false;
+            }
+        }
+        if (!$plain) {
+            throw new StorageResolverException('unsafe-path', 'a storage location is a relative path inside its scope');
+        }
+        if ($scope === 'site') {
+            // walk from the site folder down: _config, each folder, the file
+            $current = self::normalize(self::siteDirectoryOf(isset($context['site']) ? $context['site'] : null));
+            foreach (array_merge(array('_config'), $segments) as $segment) {
+                $current .= '/' . $segment;
+                if (is_link($current)) {
+                    throw new StorageResolverException('unsafe-path', 'a link inside a site\'s _config is never followed');
+                }
+                if (!file_exists($current)) {
+                    break;
+                }
+            }
+        }
+        return $resolved['directory'] . '/' . $location;
     }
 
     public static function siteDirectoryOf($site)
