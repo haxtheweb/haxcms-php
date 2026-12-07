@@ -59,6 +59,8 @@ tags:
       served under `/x/api/v1/plugins/{plugin}/` and are documented by
       `/x/api/v1/plugins/openapi.json`, not in this document. With plugins switched off
       for the deployment every path here is 404.
+  - name: trash
+    description: Pages deleted from the site, kept outside the served site so they can be restored.
 security: []
 paths:
   /x/api:
@@ -687,6 +689,11 @@ paths:
                           idMap:
                             type: object
                             description: Ids the client sent for new items, mapped to the ids the server gave them
+                            additionalProperties:
+                              type: string
+                          trashed:
+                            type: object
+                            description: Ids of the pages this save deleted, mapped to the trash entry each can be restored from
                             additionalProperties:
                               type: string
         "400":
@@ -1404,7 +1411,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ApiEnvelope"
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      trashId:
+                        type: string
+                        nullable: true
+                        description: The trash entry the page can be restored from (null when it had no folder of its own)
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -3245,6 +3259,136 @@ paths:
                 format: binary
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/trash:
+    get:
+      tags:
+        - trash
+      operationId: listTrash
+      summary: List the pages deleted from this site that can still be restored
+      description: >-
+        Pages deleted from the site (one at a time or by an outline save) are
+        kept in the site's trash, outside the served site, for 30 days. Newest
+        first.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: Trash entries
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          items:
+                            type: array
+                            items:
+                              $ref: "#/components/schemas/TrashEntry"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    delete:
+      tags:
+        - trash
+      operationId: emptyTrash
+      summary: Delete every page in the site's trash for good
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: How many trash entries were deleted
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          purged:
+                            type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /x/api/v1/trash/{trashId}:
+    delete:
+      tags:
+        - trash
+      operationId: purgeTrashItem
+      summary: Delete one page in the site's trash for good
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/TrashId"
+      responses:
+        "200":
+          description: The deleted trash entry
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          id:
+                            type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /x/api/v1/trash/{trashId}/restore:
+    post:
+      tags:
+        - trash
+      operationId: restoreTrashItem
+      summary: Put a page from the site's trash back into the site
+      description: >-
+        The page returns under its old parent when that page still exists,
+        otherwise at the top level, after its siblings, with a slug no other
+        page uses. It is recorded as a new commit, not a revert.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/TrashId"
+      responses:
+        "200":
+          description: The restored page
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ItemRecord"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: A page with the same id is already in the site
+        "500":
+          $ref: "#/components/responses/ServerError"
 components:
   securitySchemes:
     bearerAuth:
@@ -3287,6 +3431,13 @@ components:
       schema:
         type: string
       example: "getting-started"
+    TrashId:
+      name: trashId
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^[A-Za-z0-9_-]{1,200}$"
     RevisionId:
       name: revisionId
       in: path
@@ -3586,6 +3737,31 @@ components:
           schema:
             $ref: "#/components/schemas/ApiError"
   schemas:
+    TrashEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Trash entry id, used to restore or purge it
+        itemId:
+          type: string
+        title:
+          type: string
+        slug:
+          type: string
+        parent:
+          type: string
+          nullable: true
+        deletedAt:
+          type: integer
+          description: Unix time the page was deleted
+        deletedBy:
+          type: string
+        via:
+          type: string
+          enum:
+            - deleteNode
+            - saveOutline
     ApiEnvelope:
       type: object
       required:

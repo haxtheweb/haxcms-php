@@ -19,6 +19,13 @@ class HAXCMSSite
     // Full HAX agent skill catalog (agentskills.io index) maintained in PRAW.
     // Linked from every site's llms.txt for skills the site does not ship.
     const HAX_SKILL_CATALOG_URL = 'https://raw.githubusercontent.com/haxtheweb/praw/stable/skills/index.json';
+    // haxtheweb/issues#3131: agents stop reading an llms.txt past 100,000
+    // characters, so the page list keeps to a budget (bytes of UTF-8, never
+    // fewer than characters), leaving room for the rest of the file and anything
+    // a build appends. Mirrors haxcms-nodejs LLMS_PAGES_BUDGET.
+    const LLMS_PAGES_BUDGET = 75000;
+    // the line that tells agents where the rest is, when the list was trimmed
+    const LLMS_TRIMMED_NOTE = '): This site is too large to list in full here; llms-full.txt has every page and sitemap.xml every address.';
     // DDD's Latin Roboto face, under build/es6/node_modules; preloaded by
     // getSiteMetadata for sites that render on DDD's fonts
     const DDD_FONT_PRELOAD = '@haxtheweb/d-d-d/lib/fonts/roboto/roboto-latin-wght-normal.woff2';
@@ -1511,6 +1518,19 @@ class HAXCMSSite
           } catch (Exception $e) {
               // best effort only; llms serialization should never block save operations
           }
+          // the agent discovery catalog next to llms.txt; only for an absolute
+          // address (its identifiers are anchored to it)
+          try {
+              $ard = $this->getArdCatalog($domain);
+              if ($ard !== '') {
+                  if (!is_dir($siteDirectory . '.well-known')) {
+                      @mkdir($siteDirectory . '.well-known', 0755, true);
+                  }
+                  @file_put_contents($siteDirectory . '.well-known/ard.json', $ard);
+              }
+          } catch (Exception $e) {
+              // never hard fail a save on the discovery catalog
+          }
       }
       // rebuild the service worker's hashed cache index because this file updated
       // this way users getting cached copies from local device will be informed
@@ -1581,6 +1601,8 @@ class HAXCMSSite
       }
       $hasPages = false;
       $regionItemIds = $this->getThemeRegionItemIds();
+      $depthOf = self::llmsOutlineDepths(isset($this->manifest->items) ? $this->manifest->items : array());
+      $entries = array();
       foreach ($items as $item) {
         if (!isset($item->location) || $item->location == '') {
           continue;
@@ -1611,11 +1633,24 @@ class HAXCMSSite
         }
         $itemDescription = $this->getLLMSPageSummary($item, $itemDescription, $markdownLocation);
         $line = '- [' . $itemTitle . '](' . $this->getLLMSResourceURL($domain, $markdownLocation) . ')';
+        $short = $line;
         if ($itemDescription != '') {
           $line .= ': ' . $itemDescription;
         }
-        $lines[] = $line;
+        $id = isset($item->id) ? (string) $item->id : '';
+        $entries[] = array(
+          'full' => $line,
+          'short' => $short,
+          'depth' => isset($depthOf[$id]) ? $depthOf[$id] : 0,
+        );
         $hasPages = true;
+      }
+      $pageList = self::llmsPageLines($entries);
+      foreach ($pageList['lines'] as $pageLine) {
+        $lines[] = $pageLine;
+      }
+      if (!$pageList['complete']) {
+        $lines[] = '- [Every page](' . $this->getLLMSResourceURL($domain, 'llms-full.txt') . self::LLMS_TRIMMED_NOTE;
       }
       if (!$hasPages) {
         $lines[] = '- [Site outline](' . $this->getLLMSResourceURL($domain, 'site.json') . '): No page markdown files are currently available.';
@@ -1632,6 +1667,187 @@ class HAXCMSSite
       // Mirrors NodeJS HAXCMS.getLLMSTxt.
       $lines[] = '- [HAX skill catalog](' . self::HAX_SKILL_CATALOG_URL . '): Every HAX agent skill, maintained in PRAW; fetch skills this site does not ship from here.';
       return implode("\n", $lines) . "\n";
+    }
+    /**
+     * Each item's depth in the outline (0 for top level), by id, following
+     * parent links; a missing parent or a loop ends the walk. Mirrors
+     * haxcms-nodejs llmsOutlineDepths.
+     */
+    private static function llmsOutlineDepths($items)
+    {
+      $parentOf = array();
+      foreach ((array) $items as $item) {
+        if (is_object($item) && isset($item->id)) {
+          $parentOf[(string) $item->id] = (isset($item->parent) && $item->parent !== '') ? (string) $item->parent : '';
+        }
+      }
+      $depths = array();
+      foreach ($parentOf as $id => $parent) {
+        $depth = 0;
+        $at = $parent;
+        $seen = array((string) $id => true);
+        while ($at !== '' && array_key_exists($at, $parentOf) && !isset($seen[$at])) {
+          $seen[$at] = true;
+          $depth++;
+          $at = $parentOf[$at];
+        }
+        $depths[(string) $id] = $depth;
+      }
+      return $depths;
+    }
+    /**
+     * The page list llms.txt carries: every page with its summary when that
+     * fits LLMS_PAGES_BUDGET; else every page by title alone; else the
+     * outline's top levels by title (as many whole levels as fit); else the
+     * first pages in outline order that fit. 'complete' is false when
+     * anything was left out. Mirrors haxcms-nodejs llmsPageLines.
+     */
+    private static function llmsPageLines($entries)
+    {
+      $size = function ($list) {
+        $total = 0;
+        foreach ($list as $line) {
+          $total += strlen($line) + 1;
+        }
+        return $total;
+      };
+      $full = array_map(function ($e) { return $e['full']; }, $entries);
+      if ($size($full) <= self::LLMS_PAGES_BUDGET) {
+        return array('lines' => $full, 'complete' => true);
+      }
+      $short = array_map(function ($e) { return $e['short']; }, $entries);
+      if ($size($short) <= self::LLMS_PAGES_BUDGET) {
+        return array('lines' => $short, 'complete' => false);
+      }
+      $deepest = 0;
+      foreach ($entries as $e) {
+        $deepest = max($deepest, $e['depth']);
+      }
+      for ($depth = $deepest - 1; $depth >= 0; $depth--) {
+        $kept = array();
+        foreach ($entries as $e) {
+          if ($e['depth'] <= $depth) {
+            $kept[] = $e['short'];
+          }
+        }
+        if ($size($kept) <= self::LLMS_PAGES_BUDGET) {
+          return array('lines' => $kept, 'complete' => false);
+        }
+      }
+      $first = array();
+      $total = 0;
+      foreach ($entries as $e) {
+        $add = strlen($e['short']) + 1;
+        if ($total + $add > self::LLMS_PAGES_BUDGET) {
+          break;
+        }
+        $first[] = $e['short'];
+        $total += $add;
+      }
+      return array('lines' => $first, 'complete' => false);
+    }
+    /**
+     * The site's Agentic Resource Discovery catalog (.well-known/ard.json, ARD
+     * v0.91): the agent skills the site ships, and on a live server the site's
+     * public OpenAPI document. Identifiers are anchored to the site's address
+     * (urn:air:<host>:<kind>:<name>, the site's path folded into the name), so
+     * it is only written for an absolute http(s) address; '' otherwise, and for
+     * a private site. $options['staticHost']: the copy a static host serves (no
+     * x/api). Mirrors haxcms-nodejs HAXCMSSite.getArdCatalog, byte for byte.
+     */
+    public function getArdCatalog($domain = '', $options = array())
+    {
+      $staticHost = is_array($options) && isset($options['staticHost']) && $options['staticHost'] === true;
+      if (isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private) {
+        return '';
+      }
+      $base = $this->getLLMSBaseURL($domain);
+      if (!preg_match('/^https?:\/\//i', $base)) {
+        return '';
+      }
+      $parts = parse_url($base);
+      if (!is_array($parts) || !isset($parts['host']) || $parts['host'] === '') {
+        return '';
+      }
+      $host = strtolower($parts['host']);
+      $pathPrefix = '';
+      if (isset($parts['path'])) {
+        $pathPrefix = implode('.', array_values(array_filter(explode('/', $parts['path']), function ($part) {
+          return $part !== '';
+        })));
+      }
+      // URN name segments: letters, digits, "." "_" "-"
+      $urnName = function ($name) use ($pathPrefix) {
+        $clean = preg_replace('/[^a-z0-9._-]+/', '-', strtolower((string) $name));
+        $clean = preg_replace('/^-+|-+$/', '', $clean);
+        return $pathPrefix === '' ? $clean : $pathPrefix . '.' . $clean;
+      };
+      $title = '';
+      if (isset($this->manifest->title)) {
+        $title = $this->getLLMSSafeText($this->manifest->title);
+      }
+      if ($title == '' && isset($this->manifest->metadata->site->name)) {
+        $title = $this->getLLMSSafeText($this->manifest->metadata->site->name);
+      }
+      if ($title == '') {
+        $title = 'HAXcms site';
+      }
+      $entries = array();
+      if (!$staticHost) {
+        $entries[] = array(
+          'identifier' => 'urn:air:' . $host . ':api:' . $urnName('site'),
+          'displayName' => $title . ' site API',
+          'type' => 'application/vnd.oai.openapi+json',
+          'url' => $this->getLLMSResourceURL($domain, 'x/api/openapi.json?profile=public'),
+          'description' => 'Read this site\'s pages, outline and search without logging in.',
+          'tags' => array('haxcms', 'openapi', 'read-only'),
+          'auth' => array('status' => 'none'),
+        );
+      }
+      // the skills the site ships (rebuildAgentSkills copies them in)
+      $skills = array();
+      $indexFile = $this->directory . '/' . $this->manifest->metadata->site->name . '/.well-known/agent-skills/index.json';
+      if (is_file($indexFile)) {
+        $index = json_decode((string) @file_get_contents($indexFile), true);
+        if (is_array($index) && isset($index['skills']) && is_array($index['skills'])) {
+          $skills = $index['skills'];
+        }
+      }
+      foreach ($skills as $skill) {
+        if (
+          !is_array($skill) ||
+          !isset($skill['name']) || !is_string($skill['name']) ||
+          !isset($skill['url']) || !is_string($skill['url']) ||
+          strpos($skill['url'], "\0") !== false ||
+          preg_match('/(^|[\/\\\\])\.\.([\/\\\\]|$)/', $skill['url']) ||
+          preg_match('/^[a-z][a-z0-9+.-]*:/i', $skill['url'])
+        ) {
+          continue;
+        }
+        $entry = array(
+          'identifier' => 'urn:air:' . $host . ':skill:' . $urnName($skill['name']),
+          'displayName' => $skill['name'],
+          'type' => 'application/agent-skills+md',
+          'url' => $this->getLLMSResourceURL($domain, '.well-known/agent-skills/' . ltrim($skill['url'], '/')),
+          'tags' => array('haxcms', 'agent-skill'),
+        );
+        if (isset($skill['description']) && is_string($skill['description']) && $skill['description'] !== '') {
+          $entry['description'] = $skill['description'];
+        }
+        $entries[] = $entry;
+      }
+      if (count($entries) === 0) {
+        return '';
+      }
+      // canonical JSON: the same bytes haxcms-nodejs writes
+      return CanonicalFormat::prettyJson(array(
+        'specVersion' => '1.0',
+        'host' => array(
+          'displayName' => $title,
+          'documentationUrl' => $this->getLLMSResourceURL($domain, 'llms.txt'),
+        ),
+        'entries' => $entries,
+      )) . "\n";
     }
     /**
      * Item ids placed in theme regions (manifest.metadata.theme.regions), e.g.
@@ -2070,49 +2286,6 @@ class HAXCMSSite
             break;
         }
         return $items;
-    }
-    /**
-     * Build a JOS into a tree of links recursively
-     */
-    private function treeToNodes($current, &$rendered = array(), $html = '')
-    {
-        $loc = '';
-        foreach ($current as $item) {
-            // strict, as in JSONOutlineSchema::orderRecurse(): array_search()
-            // returns 0 for the first id rendered, which ! read as "not yet"
-            if (!in_array($item->id, $rendered, true)) {
-                $loc .=
-                    '<li><a href="' .
-                    htmlspecialchars((string) $item->location, ENT_QUOTES, 'UTF-8') .
-                    '" target="content">' .
-                    htmlspecialchars((string) $item->title, ENT_QUOTES, 'UTF-8') .
-                    '</a>';
-                array_push($rendered, $item->id);
-                $children = array();
-                foreach ($this->manifest->items as $child) {
-                    if ($child->parent == $item->id) {
-                        array_push($children, $child);
-                    }
-                }
-                // sort the kids
-                usort($children, function ($a, $b) {
-                  if ($a->order == $b->order) {
-                    return 0;
-                  }
-                  return ($a->order < $b->order) ? -1 : 1;
-                });
-                // only walk deeper if there were children for this page
-                if (count($children) > 0) {
-                    $loc .= $this->treeToNodes($children, $rendered);
-                }
-                $loc .= '</li>';
-            }
-        }
-        // make sure we aren't empty here before wrapping
-        if ($loc != '') {
-            $loc = '<ul>' . $loc . '</ul>';
-        }
-        return $html . $loc;
     }
     /**
      * Load node by unique id
@@ -3153,6 +3326,28 @@ class HAXCMSSite
       }
       return array('registry' => $registry, 'custom' => $custom);
     }
+    /**
+     * haxtheweb/issues#3468: cross-document view transitions between HAX
+     * documents (the workbench, a site, another site).
+     *
+     * The markup is viewTransitions.html next to this file, kept
+     * byte-identical with haxcms-nodejs src/lib/viewTransitions.html.
+     * getSiteMetadata writes it into the managed head of every site shell,
+     * so existing sites get it without a change to their own files; the
+     * dashboard shell (index.html at the root) carries the same markup inline.
+     *
+     * Invariants: the script is inline and classic (pagereveal fires before
+     * any module runs); it holds no value from a site or a request, the same
+     * bytes on every page; motion is off under prefers-reduced-motion.
+     */
+    public static function viewTransitionsMarkup() {
+      static $markup = null;
+      if ($markup === null) {
+        $read = @file_get_contents(__DIR__ . '/viewTransitions.html');
+        $markup = $read === false ? '' : rtrim($read, "\n");
+      }
+      return $markup;
+    }
     public static function bootImportsMarkup($base = './', $themePath = '') {
       $base = (string) $base;
       if (!preg_match('/^(?:\.\/|https?:\/\/[a-z0-9.-]+(?::[0-9]+)?\/(?:[a-z0-9._~%-]+\/)*)$/i', $base)) {
@@ -3289,6 +3484,11 @@ class HAXCMSSite
         $title = SanitizeContent::escapeHTMLAttribute($rawTitle);
         $siteTitle = $title;
       }
+      // a page named the same as its site (usually the homepage) gets the
+      // site title once, never "Site | Site"; kept the same in haxcms-nodejs
+      elseif (trim($rawTitle) === trim((string) ($this->manifest->title ?? ''))) {
+        $siteTitle = SanitizeContent::escapeHTMLAttribute($this->manifest->title);
+      }
       if (isset($this->manifest->metadata->theme->variables->hexCode)) {
         $hexCode = SanitizeContent::escapeHTMLAttribute($this->manifest->metadata->theme->variables->hexCode);
       }
@@ -3384,6 +3584,7 @@ class HAXCMSSite
 ' . $shellModulepreload . '
 ' . $themePreload . $contentPreload . $pageDataPreload . '
 ' . $bootImports . '
+' . self::viewTransitionsMarkup() . '
   <link rel="preload" href="' . $base . 'build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />' . $fontPreload . '
   <link rel="llms" href="llms.txt" title="LLM Content Map" />
   <link rel="alternate" type="text/markdown" href="llms.txt" title="Markdown Summary" />
@@ -3694,6 +3895,21 @@ class HAXCMSSite
           $webSiteNode['image'] = array(
             '@type' => 'ImageObject',
             'url' => $siteLogoForStructuredData,
+          );
+        }
+        // a public HAX site costs nothing to read: say so plainly, as
+        // schema.org's free-access flag and a zero-price Offer agents can read
+        // (a private site, behind a login, says nothing about access).
+        // Mirrors haxcms-nodejs getSiteMetadata.
+        if (!(isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private)) {
+          $webSiteNode['isAccessibleForFree'] = true;
+          $webSiteNode['offers'] = array(
+            '@type' => 'Offer',
+            'price' => '0',
+            'priceCurrency' => 'USD',
+            'availability' => 'https://schema.org/InStock',
+            'url' => $siteUrlForStructuredData,
+            'description' => 'Free to read; no account or payment needed.',
           );
         }
         $jsonLdGraph[] = $webSiteNode;

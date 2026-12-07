@@ -141,7 +141,7 @@ Page-content handoff: {one line per page → component list}
 - Never hand-edit `site.json` for structure — use `hax site node:add` / `site:items-import`. The CLI owns page structure; this skill owns the plan + page *content* handoff.
 - `a11y-collapse` MUST set `heading-button`.
 - Audio via `media-playlist` + `audio-player`; inputs via `simple-fields`; tables via `editable-table`; educational elements get `oer-schema` metadata.
-- No optional chaining (`?.`) in any generated code; use `globalThis` not `window`.
+- Use `globalThis`, not `window`, in any generated code.
 
 ## Dependencies
 

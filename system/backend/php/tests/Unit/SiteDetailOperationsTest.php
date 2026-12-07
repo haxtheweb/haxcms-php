@@ -112,6 +112,16 @@ class SiteDetailOperationsTest extends TestCase
         $this->assertSame('x.jpg', $site->manifest->metadata->theme->variables->image);
     }
 
+    public function testSetIconSavedAgainIsNotEncodedTwice()
+    {
+        $site = $this->fakeSite();
+        SiteDetailOperations::apply($site, array('operation' => 'setIcon', 'icon' => 'a & "b"'));
+        $stored = $site->manifest->metadata->theme->variables->icon;
+        $this->assertSame('a &amp; &quot;b&quot;', $stored);
+        SiteDetailOperations::apply($site, array('operation' => 'setIcon', 'icon' => $stored));
+        $this->assertSame($stored, $site->manifest->metadata->theme->variables->icon);
+    }
+
     public function testUnknownOrMissingOperationsAreRefused()
     {
         foreach (array('', 'setLicense', null) as $operation) {

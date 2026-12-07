@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/../SiteTrash.php';
 include_once dirname(__FILE__) . '/../SanitizeContent.php';
 trait OperationsRouteSaveOutline {
   /**
@@ -102,7 +103,56 @@ trait OperationsRouteSaveOutline {
         $current = (string) $parent;
       }
     }
+    // Invariant: a save never makes the outline deeper than
+    // OutlineUpkeep::MAX_MENU_DEPTH levels. An outline already deeper than
+    // that (made before the cap) can still be saved as long as the save does
+    // not make it deeper still, so no existing site is locked out.
+    $before = array();
+    foreach ($site->manifest->items as $existing) {
+      $before[(string) $existing->id] = $existing->parent;
+    }
+    // pages this save deletes leave; their children move up into their place
+    $after = $parents;
+    foreach ($items as $item) {
+      if (isset($item->delete) && $item->delete === true) {
+        $id = (string) $item->id;
+        $up = array_key_exists($id, $after) ? $after[$id] : null;
+        unset($after[$id]);
+        foreach ($after as $childId => $childParent) {
+          if ($childParent !== null && $childParent !== '' && (string) $childParent === $id) {
+            $after[$childId] = $up;
+          }
+        }
+      }
+    }
+    $deepestAfter = self::deepestLevel($after);
+    if ($deepestAfter > OutlineUpkeep::MAX_MENU_DEPTH && $deepestAfter > self::deepestLevel($before)) {
+      // the number is OutlineUpkeep::MAX_MENU_DEPTH
+      return 'Pages can be nested at most 10 levels deep';
+    }
     return null;
+  }
+
+  /**
+   * The level of the deepest page in a map of page id => parent id (1 for a
+   * flat outline). A parent that is not in the map ends the chain there.
+   * Cycles are rejected before this runs.
+   */
+  private static function deepestLevel($parents) {
+    $deepest = 0;
+    foreach ($parents as $id => $parent) {
+      $level = 1;
+      $seen = array((string) $id => true);
+      while ((is_string($parent) || is_int($parent) || is_float($parent)) && $parent !== '' && array_key_exists((string) $parent, $parents) && !isset($seen[(string) $parent])) {
+        $seen[(string) $parent] = true;
+        $level++;
+        $parent = $parents[(string) $parent];
+      }
+      if ($level > $deepest) {
+        $deepest = $level;
+      }
+    }
+    return $deepest;
   }
 
   /**
@@ -263,6 +313,8 @@ trait OperationsRouteSaveOutline {
       $itemMap = array();
       // pages this save deletes, as they were: (object) id, parent, order
       $deleted = array();
+      // page id => the trash entry its folder went to
+      $trashed = array();
       // ids of the pages that were locked and stay locked through this save
       $keptLocked = array();
       $pageAlternateContentMap = array();
@@ -341,15 +393,27 @@ trait OperationsRouteSaveOutline {
           // A save that locks or unlocks a page applies the rest of its
           // changes to it, as the outline designer showed them.
           $keepTitle = false;
+          // an existing page keeps the slug it has unless this save changes
+          // its title or its parent (haxtheweb/issues#3466): outline-designer
+          // sends every page, and regenerating untouched pages' slugs from
+          // their titles changed addresses nobody asked to change
+          $previousState = null;
           // get a fake item of the existing
           if (!($page = $site->loadNode($item->id))) {
             $page = $GLOBALS['HAXCMS']->outlineSchema->newItem();
             // we don't trust the front end UUID if it wasn't existing already
             $itemMap[$item->id] = $page->id;
           }
-          else if (OutlineUpkeep::isLocked($page) && $this->lockedAfterSave($page, $item)) {
-            $keepTitle = true;
-            $keptLocked[(string) $page->id] = true;
+          else {
+            $previousState = (object) array(
+              'title' => isset($page->title) ? (string) $page->title : '',
+              'parent' => (string) OutlineUpkeep::parentOf($page),
+              'slug' => isset($page->slug) && is_string($page->slug) ? $page->slug : '',
+            );
+            if (OutlineUpkeep::isLocked($page) && $this->lockedAfterSave($page, $item)) {
+              $keepTitle = true;
+              $keptLocked[(string) $page->id] = true;
+            }
           }
           // set a title if we have one
           if ($item->title != '' && $item->title && !$keepTitle) {
@@ -400,8 +464,16 @@ trait OperationsRouteSaveOutline {
           if (isset($item->metadata) && is_object($item->metadata) && isset($item->metadata->overridePathauto) && $item->metadata->overridePathauto === true) {
             $overridePathauto = true;
           }
+          $slugUnchanged = $previousState !== null &&
+            $previousState->slug !== '' &&
+            $previousState->title === (string) $page->title &&
+            $previousState->parent === (string) OutlineUpkeep::parentOf($page);
           // Determine slug based on pathauto and overridePathauto
-          if ($pathautoEnabled && !$overridePathauto) {
+          if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
+            // nothing that builds the address changed: keep it
+            $page->slug = $previousState->slug;
+          }
+          else if ($pathautoEnabled && !$overridePathauto) {
             // Pathauto is on and user has not overridden: auto-generate from title
             $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
           } else {
@@ -437,7 +509,10 @@ trait OperationsRouteSaveOutline {
                       $tmpItem->slug != ''
                   ) {
                       // core support for automatically managing paths to make them nice
-                      if ($pathautoEnabled && !$overridePathauto) {
+                      if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
+                          $moved = true;
+                      }
+                      else if ($pathautoEnabled && !$overridePathauto) {
                           $moved = true;
                           $page->slug = $normalizeOutlineSlug(
                             $GLOBALS['HAXCMS']->cleanTitle($page->title),
@@ -762,7 +837,27 @@ trait OperationsRouteSaveOutline {
               'parent' => isset($page->parent) ? $page->parent : null,
               'order' => isset($page->order) ? $page->order : 0,
             );
-            $site->deleteNode($page);
+            // its folder goes to the site's trash first and comes back if the
+            // outline cannot be saved (haxtheweb/issues#3466). A folder that
+            // cannot be moved leaves the page where it was, as before.
+            $pageFolder = SiteTrash::pageFolder($site, $page, $site->manifest->items);
+            $trashId = null;
+            try {
+              $trashId = SiteTrash::trashPage($site, $page, 'saveOutline', $site->manifest->items);
+            } catch (Throwable $trashError) {
+              $trashId = null;
+            }
+            try {
+              $site->deleteNode($page);
+            } catch (Throwable $deleteError) {
+              if ($trashId !== null) {
+                SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
+              }
+              throw $deleteError;
+            }
+            if ($trashId !== null) {
+              $trashed[(string) $page->id] = $trashId;
+            }
             $site->gitCommit(
               'Page deleted: ' . $page->title . ' (' . $page->id . ')'
             );
@@ -893,6 +988,8 @@ trait OperationsRouteSaveOutline {
       return array(
         'items' => $site->manifest->items,
         'idMap' => (object) $itemMap,
+        // page id => trash entry id for each page this save deleted
+        'trashed' => (object) $trashed,
       );
     } else {
       return array(

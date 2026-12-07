@@ -457,7 +457,14 @@
       "status": "optional",
       "owner": "scaffold",
       "boilerplate": true,
-      "note": "Default banner image."
+      "note": "The HAX mascot drawing (used by the course skeleton's meme)."
+    },
+    {
+      "path": "assets/future-traveler.png",
+      "status": "optional",
+      "owner": "scaffold",
+      "boilerplate": true,
+      "note": "Default site logo: the Future Traveler as he looks today (hax:future-traveler)."
     },
     {
       "path": "assets/favicon.ico",

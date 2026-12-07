@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/../SiteTrash.php';
 trait OperationsRouteDeleteNode {
   public function deleteNode() {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $this->params['site']['name'])) {
@@ -38,7 +39,32 @@ trait OperationsRouteDeleteNode {
               return HAXCMSPluginSystem::vetoFailure($pre['veto']);
             }
           }
-          if ($site->deleteNode($page) === false) {
+          // the page's folder goes to the site's trash first; if the outline
+          // then cannot be saved it comes back, so the page is never half
+          // deleted (haxtheweb/issues#3466)
+          $pageFolder = SiteTrash::pageFolder($site, $page, $site->manifest->items);
+          try {
+            $trashId = SiteTrash::trashPage($site, $page, 'deleteNode', $site->manifest->items);
+          } catch (Throwable $e) {
+            return array(
+              '__failed' => array(
+                'status' => 500,
+                'message' => 'failed to delete',
+              )
+            );
+          }
+          try {
+            $removed = $site->deleteNode($page);
+          } catch (Throwable $e) {
+            if ($trashId !== null) {
+              SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
+            }
+            throw $e;
+          }
+          if ($removed === false) {
+            if ($trashId !== null) {
+              SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
+            }
             return array(
               '__failed' => array(
                 'status' => 500,
@@ -84,7 +110,10 @@ trait OperationsRouteDeleteNode {
             }
             return array(
               'status' => 200,
-              'data' => $deletedPage
+              'data' => $deletedPage,
+              // the trash entry that can bring the page back (null when the
+              // page had no folder of its own to keep)
+              'trashId' => $trashId,
             );
           }
           exit();

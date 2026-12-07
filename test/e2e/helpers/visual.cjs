@@ -24,12 +24,139 @@ function baselinePath(name) {
   return path.join(BASELINE_DIR, `${safeName}.png`)
 }
 
+// Close the dashboard's "Getting started" tour if it is open. newPage
+// (browser.cjs) marks it as seen, so this only happens when that seed stopped
+// working; the warning says so, and the screenshot stays comparable.
+async function closeGettingStartedTour(page, name) {
+  let closed = false
+  try {
+    closed = await page.evaluate(() => {
+      const app = document.querySelector('app-hax')
+      const tour =
+        app && app.shadowRoot && app.shadowRoot.querySelector('app-hax-getting-started[open]')
+      if (!tour) return false
+      if (typeof tour.closeTour === 'function') {
+        tour.closeTour('e2e')
+      } else {
+        tour.open = false
+      }
+      return true
+    })
+  } catch (e) {
+    closed = false
+  }
+  if (closed) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[visual] "${name}": the Getting started tour was open and was closed before the screenshot; check seedGettingStartedSeen in test/e2e/helpers/browser.cjs`,
+    )
+    await new Promise((r) => setTimeout(r, 500))
+  }
+  return closed
+}
+
+// Toasts are transient notices ("Welcome admin!", "Created My Test Page!"):
+// whether one is still on screen depends on timing, not on the screen being
+// tested. Hide every toast host (any tag ending in -toast or -toast-el, in
+// the document or a shadow root) and the text cursor for the screenshot, then
+// restore them.
+async function setToastsHidden(page, hidden) {
+  try {
+    await page.evaluate((hide) => {
+      const isToast = (el) => /-toast(-el)?$/.test(el.localName)
+      const walk = (root, out) => {
+        const all = root.querySelectorAll('*')
+        for (let i = 0; i < all.length; i++) {
+          const el = all[i]
+          if (isToast(el)) out.push(el)
+          if (el.shadowRoot) walk(el.shadowRoot, out)
+        }
+        return out
+      }
+      // a blinking text cursor in a focused field never settles either;
+      // caret-color inherits into shadow roots
+      const rootStyle = document.documentElement.style
+      if (hide) {
+        document.documentElement.dataset.e2eCaret = rootStyle.caretColor || ''
+        rootStyle.setProperty('caret-color', 'transparent', 'important')
+      } else if ('e2eCaret' in document.documentElement.dataset) {
+        rootStyle.removeProperty('caret-color')
+        if (document.documentElement.dataset.e2eCaret) {
+          rootStyle.caretColor = document.documentElement.dataset.e2eCaret
+        }
+        delete document.documentElement.dataset.e2eCaret
+      }
+      const toasts = walk(document, [])
+      for (let i = 0; i < toasts.length; i++) {
+        const el = toasts[i]
+        if (hide) {
+          el.dataset.e2eVisibility = el.style.visibility || ''
+          el.style.visibility = 'hidden'
+        } else if ('e2eVisibility' in el.dataset) {
+          el.style.visibility = el.dataset.e2eVisibility
+          delete el.dataset.e2eVisibility
+        }
+      }
+    }, hidden)
+  } catch (e) {
+    // page navigated or closed: nothing to hide or restore
+  }
+}
+
+// A full-page screenshot is only comparable once the page stops growing:
+// sections below the fold (Kits, import options) fill in after the first
+// paint. Wait until the document height reads the same three times in a row.
+async function waitForStableHeight(page, timeoutMs) {
+  const end = Date.now() + (timeoutMs || 8000)
+  let last = -1
+  let same = 0
+  while (Date.now() < end) {
+    let h = -1
+    try {
+      h = await page.evaluate(() =>
+        Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0),
+      )
+    } catch (e) {
+      return
+    }
+    same = h === last ? same + 1 : 0
+    last = h
+    if (same >= 2) return
+    await new Promise((r) => setTimeout(r, 250))
+  }
+}
+
 async function captureScreenshot(page, name, opts) {
   opts = opts || {}
-  const buffer = await page.screenshot({
-    fullPage: opts.fullPage !== false,
-    type: 'png',
-  })
+  await closeGettingStartedTour(page, name)
+  if (opts.fullPage !== false) {
+    await waitForStableHeight(page)
+  }
+  await setToastsHidden(page, true)
+  let buffer
+  try {
+    // Wait for the screen to stop changing (a card fading out, a list
+    // reloading, an empty state appearing): keep shooting until two shots
+    // in a row are identical, for up to settleMs. If it never settles, the
+    // last shot is used and a warning says so.
+    const settleMs = opts.settleMs != null ? opts.settleMs : 5000
+    const end = Date.now() + settleMs
+    const shoot = () => page.screenshot({ fullPage: opts.fullPage !== false, type: 'png' })
+    buffer = await shoot()
+    let settled = settleMs <= 0
+    while (!settled && Date.now() < end) {
+      await new Promise((r) => setTimeout(r, 400))
+      const next = await shoot()
+      settled = Buffer.compare(next, buffer) === 0
+      buffer = next
+    }
+    if (!settled) {
+      // eslint-disable-next-line no-console
+      console.warn(`[visual] "${name}" was still changing after ${settleMs}ms; using the last screenshot`)
+    }
+  } finally {
+    await setToastsHidden(page, false)
+  }
   if (opts.save !== false) {
     // Save the current shot alongside baselines for manual inspection.
     const currentPath = path.join(BASELINE_DIR, `${String(name).replace(/[^a-zA-Z0-9._-]+/g, '-')}.current.png`)
@@ -118,18 +245,28 @@ async function compareBaseline(name, currentBuffer, opts) {
   }
 
   const baselineBuffer = await fs.readFile(bp)
-  // Normalize both images to the same dimensions before pixelmatch so that
-  // different content heights (fullPage screenshots vary by rendered content)
-  // do not cause a "sizes do not match" crash. Resize both to the min dims.
+  // fullPage screenshots vary in height with rendered content. Compare the
+  // area both images share, cropped from the top-left corner: scaling one to
+  // the other's size would shift every row and turn a few extra pixels of
+  // height into a near-total diff. A size change is reported on its own.
   const baselineMeta = await sharp(baselineBuffer).metadata()
   const currentMeta = await sharp(maskedCurrent).metadata()
   const width = Math.min(baselineMeta.width, currentMeta.width)
   const height = Math.min(baselineMeta.height, currentMeta.height)
+  const sizeChanged =
+    baselineMeta.width !== currentMeta.width || baselineMeta.height !== currentMeta.height
+  if (sizeChanged) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[visual] "${name}" size changed: baseline ${baselineMeta.width}x${baselineMeta.height}, current ${currentMeta.width}x${currentMeta.height}; comparing the shared ${width}x${height} area`,
+    )
+  }
+  const crop = { left: 0, top: 0, width, height }
   const baselinePng = await pngFromBuffer(
-    await sharp(baselineBuffer).resize(width, height).png().toBuffer(),
+    await sharp(baselineBuffer).extract(crop).png().toBuffer(),
   )
   const currentPng = await pngFromBuffer(
-    await sharp(maskedCurrent).resize(width, height).png().toBuffer(),
+    await sharp(maskedCurrent).extract(crop).png().toBuffer(),
   )
   const diffPng = new PNG({ width, height })
   const diffPixels = pixelmatch(
@@ -142,6 +279,28 @@ async function compareBaseline(name, currentBuffer, opts) {
   )
   const totalPixels = width * height
   const diffPercent = totalPixels > 0 ? diffPixels / totalPixels : 0
+  // Where the change is: the box around every pixel pixelmatch painted red.
+  let box = null
+  if (diffPixels > 0) {
+    let minX = width
+    let minY = height
+    let maxX = -1
+    let maxY = -1
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4
+        if (diffPng.data[i] === 255 && diffPng.data[i + 1] === 0 && diffPng.data[i + 2] === 0) {
+          if (x < minX) minX = x
+          if (x > maxX) maxX = x
+          if (y < minY) minY = y
+          if (y > maxY) maxY = y
+        }
+      }
+    }
+    if (maxX >= 0) {
+      box = { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 }
+    }
+  }
 
   if (diffPercent > diffNoticeThreshold) {
     // WARN, do NOT throw.
@@ -150,7 +309,7 @@ async function compareBaseline(name, currentBuffer, opts) {
     await fs.writeFile(diffPath, PNG.sync.write(diffPng))
     // eslint-disable-next-line no-console
     console.warn(
-      `[visual] potential visual regression for "${name}": diffPixels=${diffPixels}, totalPixels=${totalPixels}, diffPercent=${(diffPercent * 100).toFixed(3)}% (threshold ${(diffNoticeThreshold * 100).toFixed(2)}%). Diff written to ${diffPath}`,
+      `[visual] potential visual regression for "${name}": diffPixels=${diffPixels}, totalPixels=${totalPixels}, diffPercent=${(diffPercent * 100).toFixed(3)}% (threshold ${(diffNoticeThreshold * 100).toFixed(2)}%)${box ? `, changed area x=${box.x} y=${box.y} ${box.width}x${box.height}` : ''}. Diff written to ${diffPath}`,
     )
   }
 
@@ -158,6 +317,8 @@ async function compareBaseline(name, currentBuffer, opts) {
     diffPixels,
     totalPixels,
     diffPercent,
+    sizeChanged,
+    changedArea: box,
     baselineExists: true,
     baselineUpdated: false,
   }

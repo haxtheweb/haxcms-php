@@ -53,6 +53,7 @@ class SiteRoutesMap
                 'v1/views/:viewId/results' => dirname(__FILE__) . '/v1/views.php',
                 'v1/displays' => dirname(__FILE__) . '/v1/views.php',
                 'v1/displays/:viewId/results' => dirname(__FILE__) . '/v1/views.php',
+                'v1/trash' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'POST' => array(
                 'v1/items' => dirname(__FILE__) . '/v1/itemsMutation.php',
@@ -64,6 +65,7 @@ class SiteRoutesMap
                 'v1/site/updateAlternativeFormats' => dirname(__FILE__) . '/v1/siteAlternativeFormatsMutation.php',
                 'v1/site/check-links' => dirname(__FILE__) . '/v1/siteCheckLinks.php',
                 'v1/site/page-check' => dirname(__FILE__) . '/v1/sitePageCheck.php',
+                'v1/trash/:trashId/restore' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'PATCH' => array(
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
@@ -83,6 +85,8 @@ class SiteRoutesMap
             'DELETE' => array(
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/files/:fileUuid' => dirname(__FILE__) . '/v1/filesMutation.php',
+                'v1/trash' => dirname(__FILE__) . '/v1/trash.php',
+                'v1/trash/:trashId' => dirname(__FILE__) . '/v1/trash.php',
             ),
         );
     }

@@ -21,6 +21,7 @@ trait OperationsMethods {
   use OperationsRouteDeleteNode;
   use OperationsRouteSaveNodeDetails;
   use OperationsRouteNodeRevisions;
+  use OperationsRouteSiteTrash;
   use OperationsRouteConnectionSettings;
   use OperationsRouteAppStoreSearch;
   use OperationsRouteGenerateAppStore;

@@ -67,10 +67,7 @@ trait OperationsRouteSaveManifest {
         // public and the version must not be shown to unauthenticated users.
         // Scrub values older saves left behind.
         Operations::stripPublicVersion($site->manifest);
-        $site->manifest->metadata->site->domain = filter_var(
-            $this->params['manifest']['site']['manifest-metadata-site-domain'],
-            FILTER_SANITIZE_URL
-        );
+        $site->manifest->metadata->site->domain = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-metadata-site-domain']);
         $site->manifest->metadata->site->domain = SanitizeContent::sanitizeURLValue(
           $site->manifest->metadata->site->domain,
           ''
@@ -78,10 +75,7 @@ trait OperationsRouteSaveManifest {
         // only update the logo when it came across; if it did not come across
         // don't unset the existing value (matches the form-save contract above)
         if (isset($this->params['manifest']['site']['manifest-metadata-site-logo'])) {
-          $site->manifest->metadata->site->logo = filter_var(
-              $this->params['manifest']['site']['manifest-metadata-site-logo'],
-              FILTER_SANITIZE_URL
-          );
+          $site->manifest->metadata->site->logo = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-metadata-site-logo']);
           $site->manifest->metadata->site->logo = SanitizeContent::sanitizeURLValue(
             $site->manifest->metadata->site->logo,
             ''
@@ -100,10 +94,7 @@ trait OperationsRouteSaveManifest {
             );
           }
         }
-        $site->manifest->metadata->site->tags = filter_var(
-          $this->params['manifest']['site']['manifest-metadata-site-tags'],
-          FILTER_SANITIZE_FULL_SPECIAL_CHARS
-        );
+        $site->manifest->metadata->site->tags = SanitizeContent::sanitizeSettingText($this->params['manifest']['site']['manifest-metadata-site-tags']);
         if (!isset($site->manifest->metadata->site->static)) {
           $site->manifest->metadata->site->static = new stdClass();
         }
@@ -111,10 +102,7 @@ trait OperationsRouteSaveManifest {
           $site->manifest->metadata->site->settings = new stdClass();
         }
         if (isset($this->params['manifest']['site']['manifest-domain'])) {
-            $domain = filter_var(
-                $this->params['manifest']['site']['manifest-domain'],
-                FILTER_SANITIZE_URL
-            );
+            $domain = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-domain']);
             $domain = SanitizeContent::sanitizeURLValue($domain, '');
             // support updating the domain CNAME value
             if ($site->manifest->metadata->site->domain != $domain) {
@@ -140,7 +128,7 @@ trait OperationsRouteSaveManifest {
         // look for a match so we can set the correct data
         foreach ($GLOBALS['HAXCMS']->getThemes() as $key => $theme) {
           if (
-              filter_var($this->params['manifest']['theme']['manifest-metadata-theme-element'], FILTER_SANITIZE_FULL_SPECIAL_CHARS) ==
+              SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-element']) ==
               $key
           ) {
               // a copy, so the edits below never reach the shared themes list
@@ -167,23 +155,17 @@ trait OperationsRouteSaveManifest {
           $site->manifest->metadata->theme->variables = new stdClass();
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-image'])) {
-          $site->manifest->metadata->theme->variables->image = filter_var(
-            $this->params['manifest']['theme']['manifest-metadata-theme-variables-image'],FILTER_SANITIZE_URL
-          );
+          $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLChars($this->params['manifest']['theme']['manifest-metadata-theme-variables-image']);
           $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLValue(
             $site->manifest->metadata->theme->variables->image,
             ''
           );
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt'])) {
-          $site->manifest->metadata->theme->variables->imageAlt = filter_var(
-            $this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt'], FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $site->manifest->metadata->theme->variables->imageAlt = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt']);
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink'])) {
-          $site->manifest->metadata->theme->variables->imageLink = filter_var(
-            $this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink'], FILTER_SANITIZE_URL
-          );
+          $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink']);
           $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLValue(
             $site->manifest->metadata->theme->variables->imageLink,
             ''
@@ -206,24 +188,17 @@ trait OperationsRouteSaveManifest {
         foreach ($validRegions as $i => $value) {
           if (isset($this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value])) {
             foreach ($this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value] as $j => $id) {
-              $this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value][$j] = filter_var($id, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+              $this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value][$j] = SanitizeContent::sanitizeSettingText($id);
             }
             $site->manifest->metadata->theme->regions->{$value} = $this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value];
           }
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode'])) {
-          $site->manifest->metadata->theme->variables->hexCode = filter_var(
-            $this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode'],FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $site->manifest->metadata->theme->variables->hexCode = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode']);
         }
-        $site->manifest->metadata->theme->variables->cssVariable = "--simple-colors-default-theme-" . filter_var(
-          $this->params['manifest']['theme']['manifest-metadata-theme-variables-cssVariable'], FILTER_SANITIZE_FULL_SPECIAL_CHARS
-        ). "-7";
+        $site->manifest->metadata->theme->variables->cssVariable = "--simple-colors-default-theme-" . SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-cssVariable']). "-7";
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-palette'])) {
-          $palette = filter_var(
-            $this->params['manifest']['theme']['manifest-metadata-theme-variables-palette'],
-            FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $palette = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-palette']);
           if (is_string($palette)) {
             $palette = strtolower(trim($palette));
             if ($palette === '') {
@@ -236,78 +211,46 @@ trait OperationsRouteSaveManifest {
             }
           }
         }
-        $site->manifest->metadata->theme->variables->icon = filter_var(
-          $this->params['manifest']['theme']['manifest-metadata-theme-variables-icon'],FILTER_SANITIZE_FULL_SPECIAL_CHARS
-        );
+        $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-icon']);
         if (isset($this->params['manifest']['author']['manifest-license'])) {
-            $site->manifest->license = filter_var(
-                $this->params['manifest']['author']['manifest-license'],
-                FILTER_SANITIZE_FULL_SPECIAL_CHARS
-            );
+            $site->manifest->license = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-license']);
             if (!isset($site->manifest->metadata->author)) {
               $site->manifest->metadata->author = new stdClass();
             }
-            $site->manifest->metadata->author->image = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-image'],
-                FILTER_SANITIZE_URL
-            );
+            $site->manifest->metadata->author->image = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-image']);
             $site->manifest->metadata->author->image = SanitizeContent::sanitizeURLValue(
               $site->manifest->metadata->author->image,
               ''
             );
-            $site->manifest->metadata->author->name = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-name'],
-                FILTER_SANITIZE_FULL_SPECIAL_CHARS
-            );
-            $site->manifest->metadata->author->email = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-email'],
-                FILTER_SANITIZE_EMAIL
-            );
-            $site->manifest->metadata->author->socialLink = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-socialLink'],
-                FILTER_SANITIZE_URL
-            );
+            $site->manifest->metadata->author->name = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-name']);
+            $site->manifest->metadata->author->email = SanitizeContent::sanitizeEmailChars($this->params['manifest']['author']['manifest-metadata-author-email']);
+            $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-socialLink']);
             $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLValue(
               $site->manifest->metadata->author->socialLink,
               ''
             );
             if (isset($this->params['manifest']['author']['manifest-metadata-author-socialLink2'])) {
-              $site->manifest->metadata->author->socialLink2 = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-socialLink2'],
-                FILTER_SANITIZE_URL
-              );
+              $site->manifest->metadata->author->socialLink2 = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-socialLink2']);
               $site->manifest->metadata->author->socialLink2 = SanitizeContent::sanitizeURLValue(
                 $site->manifest->metadata->author->socialLink2,
                 ''
               );
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-phone'])) {
-              $site->manifest->metadata->author->phone = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-phone'],
-                FILTER_SANITIZE_FULL_SPECIAL_CHARS
-              );
+              $site->manifest->metadata->author->phone = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-phone']);
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-location'])) {
-              $site->manifest->metadata->author->location = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-location'],
-                FILTER_SANITIZE_FULL_SPECIAL_CHARS
-              );
+              $site->manifest->metadata->author->location = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-location']);
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-website'])) {
-              $site->manifest->metadata->author->website = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-website'],
-                FILTER_SANITIZE_URL
-              );
+              $site->manifest->metadata->author->website = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-website']);
               $site->manifest->metadata->author->website = SanitizeContent::sanitizeURLValue(
                 $site->manifest->metadata->author->website,
                 ''
               );
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-website2'])) {
-              $site->manifest->metadata->author->website2 = filter_var(
-                $this->params['manifest']['author']['manifest-metadata-author-website2'],
-                FILTER_SANITIZE_URL
-              );
+              $site->manifest->metadata->author->website2 = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-website2']);
               $site->manifest->metadata->author->website2 = SanitizeContent::sanitizeURLValue(
                 $site->manifest->metadata->author->website2,
                 ''
@@ -315,59 +258,32 @@ trait OperationsRouteSaveManifest {
             }
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-private'])) {
-          $site->manifest->metadata->site->settings->private = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-private'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->private = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-private']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-canonical'])) {
-          $site->manifest->metadata->site->settings->canonical = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-canonical'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->canonical = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-canonical']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-lang'])) {
-          $site->manifest->metadata->site->settings->lang = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-lang'],
-          FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $site->manifest->metadata->site->settings->lang = SanitizeContent::sanitizeSettingText($this->params['manifest']['seo']['manifest-metadata-site-settings-lang']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-pathauto'])) {
-          $site->manifest->metadata->site->settings->pathauto = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-pathauto'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->pathauto = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-pathauto']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-publishPagesOn'])) {
-          $site->manifest->metadata->site->settings->publishPagesOn = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-publishPagesOn'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->publishPagesOn = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-publishPagesOn']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-sw'])) {
-          $site->manifest->metadata->site->settings->sw = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-sw'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->sw = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-sw']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade'])) {
-          $site->manifest->metadata->site->settings->forceUpgrade = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade'],
-          FILTER_VALIDATE_BOOLEAN
-          );
+          $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade']);
         }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID'])) {
-          $site->manifest->metadata->site->settings->gaID = filter_var(
-          $this->params['manifest']['seo']['manifest-metadata-site-settings-gaID'],
-          FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $site->manifest->metadata->site->settings->gaID = SanitizeContent::sanitizeSettingText($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID']);
         }
         // Handle homepage setting - validate it exists in the site outline
         if (isset($this->params['manifest']['site']['manifest-metadata-site-homePageId'])) {
-          $homePageId = filter_var(
-            $this->params['manifest']['site']['manifest-metadata-site-homePageId'],
-            FILTER_SANITIZE_FULL_SPECIAL_CHARS
-          );
+          $homePageId = SanitizeContent::sanitizeSettingText($this->params['manifest']['site']['manifest-metadata-site-homePageId']);
           // Validate that the page exists in the site manifest
           $validPage = false;
           if ($homePageId && $homePageId !== '' && $site->manifest->items) {

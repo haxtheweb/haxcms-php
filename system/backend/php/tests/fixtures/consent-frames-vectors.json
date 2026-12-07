@@ -83,5 +83,30 @@
     "name": "unbalanced quote",
     "input": "<iframe title=\"x src=https://q.example>",
     "output": "&lt;iframe title=\"x src=https://q.example>"
+  },
+  {
+    "name": "abrupt empty comment <!--> does not hide the frame after it",
+    "input": "<!--><iframe src=\"https://example.com/a\"></iframe><p>--></p>",
+    "output": "<!--><iframe data-hax-consent-src=\"https://example.com/a\"></iframe><p>--></p>"
+  },
+  {
+    "name": "abrupt empty comment <!---> does not hide the frame after it",
+    "input": "<!---><iframe src=\"https://example.com/b\"></iframe>-->",
+    "output": "<!---><iframe data-hax-consent-src=\"https://example.com/b\"></iframe>-->"
+  },
+  {
+    "name": "a comment closed with --!> ends there",
+    "input": "<!-- x --!><iframe src=\"https://example.com/c\"></iframe>-->",
+    "output": "<!-- x --!><iframe data-hax-consent-src=\"https://example.com/c\"></iframe>-->"
+  },
+  {
+    "name": "an empty comment <!----> stays one comment",
+    "input": "<!----><iframe src=\"https://example.com/d\"></iframe>",
+    "output": "<!----><iframe data-hax-consent-src=\"https://example.com/d\"></iframe>"
+  },
+  {
+    "name": "a frame inside a real comment stays comment text",
+    "input": "<!-- <iframe src=\"https://example.com/e\"></iframe> -->",
+    "output": "<!-- <iframe src=\"https://example.com/e\"></iframe> -->"
   }
 ]

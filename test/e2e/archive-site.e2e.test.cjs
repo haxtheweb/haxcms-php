@@ -289,7 +289,13 @@ async function loginViaUI(page, collector) {
 // flaky post-create list refresh. If auto-login does not happen (no persisted
 // JWT), fall back to the two-step UI login.
 async function reloadDashboard(page, t) {
-  await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 })
+  // Load the dashboard at its own address. A plain reload keeps whatever
+  // query the last dialog left (the blank-Kit dialog sets ?use-case=...
+  // while it is open), which reopens or reports that dialog on load.
+  const dashboardUrl = new URL(page.url())
+  dashboardUrl.search = ''
+  dashboardUrl.hash = ''
+  await page.goto(dashboardUrl.href, { waitUntil: 'domcontentloaded', timeout: 30000 })
   await page.waitForSelector('app-hax', { timeout: 30000 })
   // Give the SPA a moment to either auto-login or surface the login modal.
   await new Promise((r) => setTimeout(r, 2000))
@@ -768,6 +774,28 @@ test(
             '% baselineExists=' +
             cmp.baselineExists,
         )
+      })
+
+      // 9b. The card stays gone when the dashboard renders again. The site
+      // list (app-hax-use-case-filter) re-renders for many reasons; if it
+      // still holds the archived site it hands the card back to the results.
+      await t.test('site card stays gone after the dashboard re-renders', { timeout: 30000 }, async () => {
+        const stillThere = await page.evaluate(async (t) => {
+          const appHax = document.querySelector('app-hax')
+          const ucf = appHax && appHax.shadowRoot && appHax.shadowRoot.querySelector('app-hax-use-case-filter')
+          if (!ucf) return false
+          ucf.requestUpdate()
+          await ucf.updateComplete
+          const sr = ucf.shadowRoot && ucf.shadowRoot.querySelector('app-hax-search-results')
+          if (!sr || !sr.shadowRoot) return false
+          await sr.updateComplete
+          const cards = sr.shadowRoot.querySelectorAll('app-hax-site-bar')
+          for (let i = 0; i < cards.length; i++) {
+            if ((cards[i].textContent || '').toLowerCase().indexOf(t) !== -1) return true
+          }
+          return false
+        }, FIXED_SITE_NAME.toLowerCase())
+        assert.equal(stillThere, false, 'the archived site must not come back when the site list re-renders')
       })
 
       // 10. Filesystem cross-check: site moved into the archived directory.

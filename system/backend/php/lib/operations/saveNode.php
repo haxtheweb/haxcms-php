@@ -210,7 +210,7 @@ trait OperationsRouteSaveNode {
                 // allow setting theme via page break
                 if (isset($data["attributes"]["developer-theme"]) && $data["attributes"]["developer-theme"] != '') {
                   $themes = $GLOBALS['HAXCMS']->getThemes();
-                  $value = filter_var($data["attributes"]["developer-theme"], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                  $value = SanitizeContent::sanitizeSettingText($data["attributes"]["developer-theme"]);
                   // support for removing the custom theme or applying none
                   if ($value == '_none_' || $value == '' || !$value || !isset($themes->{$value})) {
                     unset($page->metadata->theme);
@@ -309,7 +309,8 @@ trait OperationsRouteSaveNode {
                 // support for defining and updating page type
                 if (isset($data["attributes"]["icon"]) && $data["attributes"]["icon"] != '') {
                   $page->metadata->icon = SanitizeContent::sanitizeMetadataValue(
-                    $data["attributes"]["icon"]
+                    $data["attributes"]["icon"],
+                    false
                   );
                 }
                 // they sent across nothing but we had something previously

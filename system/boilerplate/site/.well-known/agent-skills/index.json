@@ -13,14 +13,14 @@
       "type": "skill-md",
       "description": "Author HAX page HTML with valid HAX-capable web components and DDD attributes. Use when writing or editing pages/, choosing input, icon, button or media components, or creating pages via the hax CLI. Keeps content portable and editable in the HAX editor.",
       "url": "hax-content-authoring/SKILL.md",
-      "digest": "sha256:afd29a8081377dc38bf58f6f312ccb63d96a9b2aa5a800df63c2ea207f473a0b"
+      "digest": "sha256:55094fdcc2abddf99e19c7aea31fafc169e4f51c279cb10a642d7f100cef886a"
     },
     {
       "name": "hax-managed-files",
       "type": "skill-md",
       "description": "Know which HAXcms files are generated (rebuild, never hand-edit) versus authored. Load before editing a managed file or running a build: no ubiquity script, no top-level monorepo build, local hax CLI instead of npx.",
       "url": "hax-managed-files/SKILL.md",
-      "digest": "sha256:2336d607631f7cbfc32e30c2181326c4e332703ff2bf7802a8483d57b29ef0fb"
+      "digest": "sha256:34b0b139c1e6ac4b4d62a894f17b4442c9ff22c3f3c8c216703a1ff3107403fd"
     },
     {
       "name": "hax-design-system",
@@ -31,7 +31,7 @@
       "files": [
         {
           "path": "references/ddd-tokens.md",
-          "digest": "sha256:74b94ab2759b3c95d9877e36baf3105cd140a6b75e170c48e6a75fe488d058ba"
+          "digest": "sha256:11611fc45a2187daef3e3c856fa10fe17bb7113e1a6c985255884a22c4786fcf"
         },
         {
           "path": "references/simplecolors-migration.md",

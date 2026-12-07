@@ -56,8 +56,7 @@ class ConsentFrames
             }
             $out .= substr($text, $i, $lt - $i);
             if (substr($lower, $lt, 4) === '<!--') {
-                $end = strpos($text, '-->', $lt + 4);
-                $stop = $end === false ? $length : $end + 3;
+                $stop = self::commentEnd($text, $lt + 4);
                 $out .= substr($text, $lt, $stop - $lt);
                 $i = $stop;
                 continue;
@@ -90,6 +89,32 @@ class ConsentFrames
             $i = $end + 1;
         }
         return $out;
+    }
+
+    /**
+     * Where a comment that starts just before $start (after its "<!--")
+     * ends, the way browsers end it: "<!-->" and "<!--->" are whole (empty)
+     * comments, and "--!>" closes one as well as "-->". Ending it anywhere
+     * later would treat a live <iframe> after it as comment text.
+     */
+    private static function commentEnd($text, $start)
+    {
+        $length = strlen($text);
+        if ($start < $length && $text[$start] === '>') {
+            return $start + 1;
+        }
+        if (substr($text, $start, 2) === '->') {
+            return $start + 2;
+        }
+        $dashes = strpos($text, '-->', $start);
+        $bang = strpos($text, '--!>', $start);
+        if ($dashes === false && $bang === false) {
+            return $length;
+        }
+        if ($bang === false || ($dashes !== false && $dashes < $bang)) {
+            return $dashes + 3;
+        }
+        return $bang + 4;
     }
 
     /** index of the ">" that closes the tag starting at $from, outside quotes */

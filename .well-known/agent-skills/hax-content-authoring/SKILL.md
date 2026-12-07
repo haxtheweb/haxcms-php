@@ -128,7 +128,6 @@ vocabulary and `oerschema-integration-finder` for component-level wiring.
 ## JavaScript conventions (when content includes scripts)
 
 - Use `globalThis` instead of `window` for global references.
-- Do not use optional chaining (`?.`) — the Polymer parser has issues with this syntax.
 - Use single quotes; avoid semicolons where possible; prefer functional patterns.
 
 ## haxProperties placement

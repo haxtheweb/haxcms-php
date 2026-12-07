@@ -405,15 +405,25 @@ else {
     (function () {
       try {
         var ls = globalThis.localStorage;
-        var stored = ls ? ls.getItem('app-hax-darkMode') : null;
-        var dark = stored !== null
-          ? stored === 'true'
-          : !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) {
-          document.body.classList.add('dark-mode');
-        } else {
-          document.body.classList.remove('dark-mode');
+        var dark = null;
+        // the site's own choice: hax.darkMode in the user-scaffold profile
+        try {
+          var m = JSON.parse((ls && ls.getItem('user-scaffold-ltMemory')) || '{}');
+          var p = m && m.profile && m.profile.preferences;
+          if (p && typeof p['hax.darkMode'] === 'boolean') {
+            dark = p['hax.darkMode'];
+          }
+        } catch (e) {}
+        // the key it was kept under before
+        if (dark === null && ls && ls.getItem('app-hax-darkMode') !== null) {
+          dark = ls.getItem('app-hax-darkMode') === 'true';
         }
+        if (dark === null) {
+          dark = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+        // always one of the two: a light site stays light on a dark system
+        document.body.classList.toggle('dark-mode', dark);
+        document.body.classList.toggle('light-mode', !dark);
       } catch (e) {}
     })();
     globalThis.HAXCMSContext="php";globalThis.__appCDN=<?php print json_encode((string) $HAXSiteConfig->getCDNForDynamic(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES);?>;

@@ -11,6 +11,16 @@ class HAXSiteConfig {
   public $name;     // name of the site
   public $pageNotFound = false; // request resolved to shell but not a known page
   public $pageUnpublished = false; // request resolved to a page that is not published
+  public $scriptNonce = ''; // per-request CSP nonce once startScriptPolicy() ran
+
+  // Security (SEC-HEADERS): the ONE pattern used both to stamp the
+  // per-request nonce (injectScriptNonce) and to pre-mark page-content
+  // scripts (neutralizeUntrustedScriptNonces), as in haxcms-nodejs
+  // INLINE_SCRIPT_OPEN_TAG_PATTERN.
+  const INLINE_SCRIPT_OPEN_TAG_PATTERN = '/<script((?:\s[^>]*)?)>/i';
+  // Security (SEC-HEADERS): the YouTube IFrame API's own inline script, the
+  // same hash haxcms-nodejs allowlists.
+  const YOUTUBE_INLINE_SCRIPT_HASH = "'sha256-8eohedfRaQoWnH7igD20HvjedM7lPcYbqukJ7DEpMOk='";
   
   public function __construct($site = null) {
     $this->site = $site;
@@ -96,6 +106,92 @@ class HAXSiteConfig {
     }
   }
   /**
+   * Security (SEC-HEADERS): script policy for a rendered site page. Inline
+   * scripts run only with this response's nonce, so a javascript: URL, an
+   * inline on* handler or an injected <script> in page content never runs.
+   * Script files still load from this origin and from any http(s) host:
+   * a PHP site loads its build from the configured CDN and elements load
+   * their libraries from others, so where scripts come from is not narrowed
+   * here (haxcms-nodejs serves its own build and lists 'self'). 'unsafe-eval'
+   * and the YouTube hash are the same documented exceptions haxcms-nodejs
+   * makes. Only script-src, object-src and base-uri are set: authored http
+   * links, images, media and frames keep working.
+   */
+  public static function scriptPolicy($nonce) {
+    return "script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https: http: " .
+      self::YOUTUBE_INLINE_SCRIPT_HASH . " 'nonce-" . $nonce . "'; " .
+      "object-src 'none'; base-uri 'self'";
+  }
+  /**
+   * Security (SEC-HEADERS): send the script policy with a fresh nonce and
+   * stamp that nonce on the shell's own inline scripts as the page is
+   * printed. Called by the site index.php that carries the matching markup,
+   * so a site whose index.php predates it is served as before until its
+   * managed files are rebuilt. The policy is added beside any CSP the
+   * hosting config or sendSitePageSecurityHeaders() already sent (browsers
+   * enforce every policy), never in place of one.
+   */
+  public function startScriptPolicy() {
+    if (headers_sent() || $this->scriptNonce !== '') {
+      return;
+    }
+    $this->scriptNonce = base64_encode(random_bytes(16));
+    header('Content-Security-Policy: ' . self::scriptPolicy($this->scriptNonce), false);
+    $nonce = $this->scriptNonce;
+    ob_start(function ($html) use ($nonce) {
+      return self::injectScriptNonce($html, $nonce);
+    });
+  }
+  /**
+   * Security (SEC-HEADERS): page content gets nonce="" on every script open
+   * tag before it is printed into the shell, so injectScriptNonce never
+   * stamps a script that came from a page (legacy content, git-synced
+   * files). Same rule as haxcms-nodejs neutralizeUntrustedScriptNonces.
+   */
+  public static function neutralizeUntrustedScriptNonces($html) {
+    return preg_replace_callback(self::INLINE_SCRIPT_OPEN_TAG_PATTERN, function ($m) {
+      $attrs = $m[1];
+      if (preg_match('/\snonce\s*=/i', $attrs)) {
+        return $m[0];
+      }
+      return '<script' . $attrs . ' nonce="">';
+    }, (string) $html);
+  }
+  /**
+   * Security (SEC-HEADERS): stamp nonce="<n>" on inline <script> tags that
+   * have no nonce and no src, and expose the nonce in
+   * <meta name="csp-nonce"> at the top of <head> for scripts the front end
+   * creates at runtime. Same behavior as haxcms-nodejs injectNonce.
+   */
+  public static function injectScriptNonce($html, $nonce) {
+    $nonce = trim((string) $nonce);
+    $output = (string) $html;
+    if ($nonce === '') {
+      return $output;
+    }
+    $output = preg_replace_callback(self::INLINE_SCRIPT_OPEN_TAG_PATTERN, function ($m) use ($nonce) {
+      $attrs = $m[1];
+      if (preg_match('/\snonce\s*=/i', $attrs) || preg_match('/\ssrc\s*=/i', $attrs)) {
+        return $m[0];
+      }
+      return '<script' . $attrs . ' nonce="' . $nonce . '">';
+    }, $output);
+    $meta = '<meta name="csp-nonce" content="' . $nonce . '">';
+    $headEnd = stripos($output, '</head>');
+    $headRegion = $headEnd === false ? $output : substr($output, 0, $headEnd);
+    if (strpos($headRegion, 'name="csp-nonce"') === false) {
+      if (preg_match('/<head([^>]*)>/i', $output)) {
+        $output = preg_replace_callback('/<head([^>]*)>/i', function ($m) use ($meta) {
+          return '<head' . $m[1] . '>' . $meta;
+        }, $output, 1);
+      }
+      else {
+        $output = $meta . $output;
+      }
+    }
+    return $output;
+  }
+  /**
    * config->security->frameAncestors as a clean list of CSP source
    * expressions, or an empty array (the default: embeddable anywhere).
    * Only [A-Za-z0-9.:*'/_-] survive so a config value can never inject a
@@ -172,7 +268,11 @@ class HAXSiteConfig {
    * visitor's consent (ConsentFrames); the stored content is unchanged.
    */
   public function getPageContent($page = null) {
-    return ConsentFrames::holdBack($this->site->getPageContent($page));
+    $content = ConsentFrames::holdBack($this->site->getPageContent($page));
+    if ($this->scriptNonce !== '') {
+      $content = self::neutralizeUntrustedScriptNonces($content);
+    }
+    return $content;
   }
   public function isPageNotFound() {
     return $this->pageNotFound;
