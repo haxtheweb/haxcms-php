@@ -19,10 +19,7 @@
       "description": "Runnable plus every file a HAXcms backend writes and rebuilds, so a backend can take the folder over without a first-save rewrite."
     }
   ],
-  "ignore": [
-    ".git",
-    "node_modules"
-  ],
+  "ignore": [".git", "node_modules"],
   "entries": [
     {
       "path": "site.json",
@@ -140,7 +137,7 @@
       "level": "managed",
       "boilerplate": true,
       "policy": "replace",
-      "note": "Site shell variant used when publishing to GitHub Pages."
+      "note": "The site shell for static hosts: it finds its base path and the front-end build without a HAXcms server. Both backends rebuild it (haxtheweb/issues#3351). Still read from the site folder, so it stays managed (haxtheweb/issues#3447): the HAX CLI's surge, netlify and vercel publish swap it in as index.html in the site folder itself (haxtheweb/issues#3104), haxcms-browser's publish serves it as index.html, and site:build-static's renderer uses the site's copy before the boilerplate's and falls back to it when a page can't render."
     },
     {
       "path": "offline.html",
