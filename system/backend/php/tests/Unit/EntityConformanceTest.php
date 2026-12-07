@@ -77,6 +77,8 @@ class EntityConformanceTest extends TestCase
             'system' => $system,
             'siteDirectory' => $siteDirectory,
             'site' => array('siteDirectory' => $siteDirectory, 'id' => $siteUuid),
+            // a second site folder that carries the same id
+            'otherSite' => array('siteDirectory' => $this->base . '/sites/demo-copy', 'id' => $siteUuid),
             'fill' => $fill,
         );
     }
@@ -150,15 +152,17 @@ class EntityConformanceTest extends TestCase
     public static function configCases()
     {
         $out = array();
-        foreach (self::cases('config')['cases'] as $case) {
-            $out[$case['id'] . ' ' . $case['title']] = array($case);
+        foreach (array('config', 'document') as $file) {
+            foreach (self::cases($file)['cases'] as $case) {
+                $out[$case['id'] . ' ' . $case['title']] = array($case, $file);
+            }
         }
         return $out;
     }
 
-    private function configStorage($roots, $scope = null, $secret = false, $lockTimeoutMs = null, $pattern = false)
+    private function configStorage($roots, $scope = null, $secret = false, $lockTimeoutMs = null, $pattern = false, $file = 'config', $site = 'site')
     {
-        $entry = self::cases('config')[$pattern ? 'patternDefinition' : 'definition'];
+        $entry = self::cases($file)[$pattern ? 'patternDefinition' : 'definition'];
         if ($scope !== null) {
             $entry['scope'] = $scope;
             $entry['storage']['scope'] = $scope;
@@ -166,7 +170,7 @@ class EntityConformanceTest extends TestCase
         if ($secret) {
             $entry['storage']['secret'] = true;
         }
-        $context = array('systemDirectory' => $roots['system'], 'site' => $roots['site']);
+        $context = array('systemDirectory' => $roots['system'], 'site' => $roots[$site]);
         if ($lockTimeoutMs !== null) {
             $context['lockTimeoutMs'] = $lockTimeoutMs;
         }
@@ -174,7 +178,23 @@ class EntityConformanceTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('configCases')]
-    public function testConfig($case)
+    public function testConfig($case, $file)
+    {
+        $type = self::cases($file)['definition']['type'];
+        foreach (isset($case['upgrades']) ? $case['upgrades'] : array() as $upgrade) {
+            ConfigStorage::registerUpgrade($type, $upgrade['from'], function ($document) use ($upgrade) {
+                return array_merge($document, $upgrade['set']);
+            });
+        }
+        try {
+            $this->runConfigCase($case, $file);
+        }
+        finally {
+            ConfigStorage::clearUpgrades($type);
+        }
+    }
+
+    private function runConfigCase($case, $file)
     {
         if ((!empty($case['secret']) || !empty($case['modes'])) && DIRECTORY_SEPARATOR === '\\') {
             $this->markTestSkipped('file modes are not kept on Windows');
@@ -184,8 +204,15 @@ class EntityConformanceTest extends TestCase
         }
         $roots = $this->roots();
         $fill = $roots['fill'];
-        $storage = $this->configStorage($roots, isset($case['scope']) ? $case['scope'] : null, !empty($case['secret']), null, !empty($case['pattern']));
+        $storages = array();
+        foreach (array('site', 'otherSite') as $site) {
+            $storages[$site] = $this->configStorage($roots, isset($case['scope']) ? $case['scope'] : null, !empty($case['secret']), null, !empty($case['pattern']), $file, $site);
+        }
         foreach ($case['steps'] as $step) {
+            $storage = $storages[isset($step['as']) ? $step['as'] : 'site'];
+            if (isset($step['fill'])) {
+                $step['value'][$step['fill']['field']] = str_repeat('x', $step['fill']['length']);
+            }
             $expect = isset($step['expect']) ? $step['expect'] : array();
             $scoped = isset($step['scope']) ? array('scope' => $step['scope']) : array();
             $run = function () use ($storage, $step, $scoped) {
@@ -224,6 +251,9 @@ class EntityConformanceTest extends TestCase
                 case 'writeFile':
                     @mkdir(dirname($fill($step['path'])), 0777, true);
                     file_put_contents($fill($step['path']), $step['bytes']);
+                    break;
+                case 'renameSite':
+                    $this->assertTrue(rename($roots['siteDirectory'], $roots['otherSite']['siteDirectory']));
                     break;
                 case 'symlink':
                     @mkdir(dirname($fill($step['path'])), 0777, true);

@@ -16,6 +16,12 @@
  *   target): a failed save leaves the previous file and no temp file;
  * - files are JSON with a two-space indent and one trailing newline, the
  *   same bytes haxcms-nodejs writes;
+ * - a document is checked before anything is written (ConfigDocument): an
+ *   object, not too deep or large, no whole-number keys, and following the
+ *   entity's value schema; a refused document leaves the file as it was;
+ * - an entity with storage.version stamps schemaVersion on every save,
+ *   upgrades older documents in memory on load, and never writes over a
+ *   document with a newer version than it knows;
  * - a document saved again without a change keeps its bytes: an empty
  *   object stays {} and an empty list stays [] at any depth;
  * - update() loads, changes and saves inside the lock, so two writers never
@@ -32,15 +38,19 @@ include_once dirname(__FILE__) . '/EntityDefinition.php';
 include_once dirname(__FILE__) . '/Entity.php';
 include_once dirname(__FILE__) . '/StorageResolver.php';
 include_once dirname(__FILE__) . '/SiteWriteLock.php';
+include_once dirname(__FILE__) . '/ConfigDocument.php';
 
 class ConfigStorageException extends RuntimeException
 {
     public $errorCode;
+    // the HTTP status a route answers this refusal with
+    public $status = 400;
 
     public function __construct($errorCode, $message = '')
     {
         parent::__construct($message !== '' ? $message : $errorCode);
         $this->errorCode = $errorCode;
+        $this->status = $errorCode === 'newer-version' ? 409 : 400;
     }
 }
 
@@ -66,6 +76,11 @@ class ConfigStorage implements EntityStorage
     private $location;
     private $keys;
     private $secret;
+    private $version;
+    private $valueSchema;
+    private $valueSchemas;
+    // upgrade steps by entity type, then by the version they upgrade from
+    private static $upgrades = array();
 
     /**
      * @param EntityDefinition $definition a config entity's definition
@@ -90,6 +105,97 @@ class ConfigStorage implements EntityStorage
         $primaryKey = $definition->getPrimaryKey();
         $this->primaryKey = is_string($primaryKey) && $primaryKey !== '' ? $primaryKey : 'key';
         $this->secret = isset($storage['secret']) && $storage['secret'] === true;
+        $this->version = isset($storage['version']) && is_int($storage['version']) && $storage['version'] >= 1
+            ? $storage['version']
+            : null;
+        $this->valueSchema = isset($storage['valueSchema']) && is_array($storage['valueSchema']) ? $storage['valueSchema'] : null;
+        $this->valueSchemas = isset($storage['valueSchemas']) && is_array($storage['valueSchemas']) ? $storage['valueSchemas'] : array();
+    }
+
+    /**
+     * Register the change that takes a document of an entity type from one
+     * version to the next. A version without a step changes nothing.
+     *
+     * @param string $type entity type
+     * @param int $fromVersion the version the step upgrades from
+     * @param callable $change function ($document, $key) returning the document
+     */
+    public static function registerUpgrade($type, $fromVersion, $change)
+    {
+        self::$upgrades[$type][$fromVersion] = $change;
+    }
+
+    public static function clearUpgrades($type)
+    {
+        unset(self::$upgrades[$type]);
+    }
+
+    // the version a document says it is; one without a version is version 1
+    public static function versionOf($doc)
+    {
+        return is_array($doc) && isset($doc['schemaVersion']) && is_int($doc['schemaVersion']) && $doc['schemaVersion'] >= 1
+            ? $doc['schemaVersion']
+            : 1;
+    }
+
+    // an older document brought up to this entity's version, in memory; a
+    // newer one is returned as it is
+    private function upgraded($key, $doc)
+    {
+        if ($this->version === null || !is_array($doc) || (count($doc) > 0 && array_is_list($doc))) {
+            return $doc;
+        }
+        $from = self::versionOf($doc);
+        if ($from > $this->version) {
+            return $doc;
+        }
+        $type = $this->definition->getType();
+        for ($version = $from; $version < $this->version; $version++) {
+            if (isset(self::$upgrades[$type][$version])) {
+                $next = call_user_func(self::$upgrades[$type][$version], $doc, $key);
+                $doc = is_array($next) ? $next : $doc;
+            }
+        }
+        $doc['schemaVersion'] = $this->version;
+        return $doc;
+    }
+
+    // the value to store and its bytes, or the refusal. Nothing is written
+    // before this passes.
+    private function prepare($key, $value, $options)
+    {
+        if ($value instanceof stdClass) {
+            $value = get_object_vars($value);
+        }
+        $problem = ConfigDocument::shapeProblem($value);
+        $skip = $this->version !== null ? array('schemaVersion') : array();
+        $schemas = array($this->valueSchema, isset($this->valueSchemas[$key]) ? $this->valueSchemas[$key] : null);
+        foreach ($schemas as $schema) {
+            if ($problem === null && $schema !== null) {
+                $problem = ConfigDocument::schemaProblem($schema, $value, 'document', $skip);
+            }
+        }
+        if ($problem !== null) {
+            throw new ConfigStorageException('invalid-document', $problem);
+        }
+        if ($this->version !== null) {
+            $current = $this->raw($key, $options);
+            if ($current !== null && self::versionOf($current) > $this->version) {
+                throw new ConfigStorageException(
+                    'newer-version',
+                    'this document was saved by a newer HAXcms and is not written over'
+                );
+            }
+            $value['schemaVersion'] = $this->version;
+        }
+        $contents = self::serialize($value);
+        if (strlen($contents) > ConfigDocument::MAX_BYTES) {
+            throw new ConfigStorageException(
+                'document-too-large',
+                'a config document is at most ' . ConfigDocument::MAX_BYTES . ' bytes'
+            );
+        }
+        return array($value, $contents);
     }
 
     // the scope one call uses: the default, or another the entity lists
@@ -217,10 +323,17 @@ class ConfigStorage implements EntityStorage
     }
 
     /**
-     * The stored document for $key: an array, array() when it does not
-     * parse, null when there is none.
+     * The stored document for $key, upgraded to this entity's version: an
+     * array, array() when it does not parse, null when there is none.
      */
     public function read($key, $options = array())
+    {
+        $doc = $this->raw($key, $options);
+        return $doc === null ? null : $this->upgraded($key, $doc);
+    }
+
+    // the document as the file has it
+    private function raw($key, $options = array())
     {
         $file = $this->pathFor($key, $options);
         if (!is_file($file)) {
@@ -238,21 +351,22 @@ class ConfigStorage implements EntityStorage
     // folder as the lock holder sees it
     private function store($key, $value, $options)
     {
+        list($stored, $contents) = $this->prepare($key, $value, $options);
         self::writeFileAtomic(
             $this->pathFor($key, $options),
-            self::serialize($value),
+            $contents,
             $this->secret ? 0600 : null,
             $this->directoryMode($options)
         );
+        return $stored;
     }
 
     public function write($key, $value, $options = array())
     {
         $this->pathFor($key, $options);
-        $this->locked($this->scopeFor($options), function () use ($key, $value, $options) {
-            $this->store($key, $value, $options);
+        return $this->locked($this->scopeFor($options), function () use ($key, $value, $options) {
+            return $this->store($key, $value, $options);
         });
-        return $value;
     }
 
     /**
@@ -270,9 +384,7 @@ class ConfigStorage implements EntityStorage
         $this->pathFor($key, $options);
         return $this->locked($this->scopeFor($options), function () use ($key, $change, $options) {
             $next = call_user_func($change, $this->read($key, $options));
-            $value = $next === null ? array() : $next;
-            $this->store($key, $value, $options);
-            return $value;
+            return $this->store($key, $next === null ? array() : $next, $options);
         });
     }
 

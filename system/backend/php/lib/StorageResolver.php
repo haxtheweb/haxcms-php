@@ -18,6 +18,14 @@
  * can never make a read return a private file or a write land outside the
  * site. The private scopes belong to whoever runs HAXcms; links there are
  * theirs to make.
+ *
+ * Invariant: private site data belongs to one site folder. siteData/<uuid>
+ * is keyed by the id in site.json, which is public and authored, so an id
+ * alone never reaches it: the folder that first took the site's lock is
+ * recorded in siteData/<uuid>/.haxcms-owner.json, and resolving siteData
+ * for another site folder with that id is refused while the recorded
+ * folder still exists. A renamed or moved site keeps its data, because a
+ * record whose folder is gone can be taken over.
  */
 class StorageResolverException extends RuntimeException
 {
@@ -37,6 +45,7 @@ class StorageResolver
     // a site's site.json id; refused otherwise so it can never name a folder
     // outside siteData/
     const SITE_UUID_PATTERN = '/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/';
+    const OWNER_FILE_NAME = '.haxcms-owner.json';
 
     /**
      * Resolve a scope to the folder its data lives in.
@@ -87,6 +96,12 @@ class StorageResolver
                 'private scope "' . $scope . '" would be stored inside the site folder'
             );
         }
+        if ($scope === 'siteData' && self::claimedByAnother($directory, $siteDirectory)) {
+            throw new StorageResolverException(
+                'site-id-claimed',
+                'another site already uses this site\'s id; this site needs an id of its own'
+            );
+        }
         return array('scope' => $scope, 'directory' => $directory, 'public' => !$isPrivate);
     }
 
@@ -128,6 +143,56 @@ class StorageResolver
             }
         }
         return $resolved['directory'] . '/' . $location;
+    }
+
+    // the site folder a siteData folder is recorded for, or null
+    private static function recordedOwner($siteDataDirectory)
+    {
+        $raw = @file_get_contents($siteDataDirectory . '/' . self::OWNER_FILE_NAME);
+        $record = is_string($raw) ? json_decode($raw, true) : null;
+        return is_array($record) && isset($record['directory']) && is_string($record['directory']) && $record['directory'] !== ''
+            ? $record['directory']
+            : null;
+    }
+
+    // true when another site folder that still exists holds this site's id
+    private static function claimedByAnother($siteDataDirectory, $siteDirectory)
+    {
+        $owner = self::recordedOwner($siteDataDirectory);
+        if ($owner === null || self::realPathOf($owner) === self::realPathOf($siteDirectory)) {
+            return false;
+        }
+        return is_dir($owner);
+    }
+
+    /**
+     * Record a site folder as the owner of its siteData folder. Storage
+     * calls this once it holds the site's lock, so two folders with one id
+     * cannot both become the owner.
+     *
+     * @param mixed $site
+     * @param array $context as for resolve()
+     */
+    public static function claimSiteData($site, $context = array())
+    {
+        $context['site'] = $site;
+        $resolved = self::resolve('siteData', $context);
+        $directory = $resolved['directory'];
+        $siteDirectory = self::normalize(self::siteDirectoryOf($site));
+        $owner = self::recordedOwner($directory);
+        if ($owner !== null && self::realPathOf($owner) === self::realPathOf($siteDirectory)) {
+            return;
+        }
+        if (!is_dir($directory) && !@mkdir($directory, 0700, true) && !is_dir($directory)) {
+            throw new RuntimeException('Unable to create the site data folder');
+        }
+        $record = $directory . '/' . self::OWNER_FILE_NAME;
+        $temp = $record . '.' . bin2hex(random_bytes(6)) . '.tmp';
+        $contents = json_encode(array('directory' => $siteDirectory), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+        if (@file_put_contents($temp, $contents, LOCK_EX) !== strlen($contents) || !@chmod($temp, 0600) || !@rename($temp, $record)) {
+            @unlink($temp);
+            throw new RuntimeException('Unable to record the owner of the site data folder');
+        }
     }
 
     public static function siteDirectoryOf($site)

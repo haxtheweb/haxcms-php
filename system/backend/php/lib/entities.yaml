@@ -130,6 +130,13 @@ entities:
       scope: system
       location: "settings/{key}.json"
       keys: [media]
+      valueSchemas:
+        media:
+          type: object
+          properties:
+            jpegQuality: { type: [integer, "null"], minimum: 1, maximum: 100 }
+            maxUploadSizeMb: { type: [integer, "null"], minimum: 1, maximum: 10240 }
+            acceptedFormats: { type: [string, "null"] }
     supportedOperations: [load, list, save, delete]
     endpoints: ["/system/api/v1/configuration/media"]
     formats: [json]

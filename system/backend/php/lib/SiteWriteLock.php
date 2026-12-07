@@ -12,6 +12,8 @@
  * the operating system releases it if the process dies, so a crash never
  * leaves a lock stuck and a lock file left on disk means nothing by itself.
  * A nested transaction for the same lock runs without taking it again.
+ * The first writer to take a site's lock records its site folder as the
+ * owner of the site's private data (StorageResolver::claimSiteData).
  */
 include_once dirname(__FILE__) . '/StorageResolver.php';
 
@@ -78,13 +80,19 @@ class SiteWriteLock
      */
     public static function transaction($site, $work, $options = array())
     {
+        // the lock holder records this site folder as the owner of its
+        // private data; a second folder with the same id is refused here
+        $claim = function () use ($site, $options) {
+            $context = isset($options['systemDirectory']) ? array('systemDirectory' => $options['systemDirectory']) : array();
+            StorageResolver::claimSiteData($site, $context);
+        };
         return self::transactionAt(self::lockPathFor($site, $options), $work, $options, function () {
             return new SiteLockedException();
-        });
+        }, $claim);
     }
 
     // run $work inside the lock at $lockPath
-    private static function transactionAt($lockPath, $work, $options, $lockedException)
+    private static function transactionAt($lockPath, $work, $options, $lockedException, $onAcquired = null)
     {
         if (isset(self::$held[$lockPath])) {
             return call_user_func($work);
@@ -118,6 +126,9 @@ class SiteWriteLock
         }
         self::$held[$lockPath] = true;
         try {
+            if ($onAcquired !== null) {
+                call_user_func($onAcquired);
+            }
             return call_user_func($work);
         }
         finally {
