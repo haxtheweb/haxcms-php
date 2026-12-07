@@ -300,7 +300,8 @@ trait OperationsRouteSaveNodeDetails {
           if (array_key_exists('icon', $this->params['node']['details'])) {
             if ($this->params['node']['details']['icon'] !== '' && $this->params['node']['details']['icon'] !== null) {
               $page->metadata->icon = SanitizeContent::sanitizeMetadataValue(
-                $this->params['node']['details']['icon']
+                $this->params['node']['details']['icon'],
+                false
               );
             } else {
               unset($page->metadata->icon);

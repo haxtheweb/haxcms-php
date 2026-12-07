@@ -288,7 +288,8 @@ trait OperationsRouteSaveNode {
                 // support for defining and updating page type
                 if (isset($data["attributes"]["icon"]) && $data["attributes"]["icon"] != '') {
                   $page->metadata->icon = SanitizeContent::sanitizeMetadataValue(
-                    $data["attributes"]["icon"]
+                    $data["attributes"]["icon"],
+                    false
                   );
                 }
                 // they sent across nothing but we had something previously

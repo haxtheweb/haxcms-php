@@ -547,6 +547,14 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertFalse(isset($result2['data']->metadata->icon));
     }
 
+    public function testSetIconSavedAgainIsNotEncodedTwice(): void
+    {
+        $result = $this->runOperation('item-a', array('operation' => 'setIcon', 'icon' => 'a & "b"'));
+        $this->assertSame('a &amp; &quot;b&quot;', $result['data']->metadata->icon);
+        $result2 = $this->runOperation('item-a', array('operation' => 'setIcon', 'icon' => $result['data']->metadata->icon));
+        $this->assertSame('a &amp; &quot;b&quot;', $result2['data']->metadata->icon);
+    }
+
     public function testSetImageAndSetMediaAliasShareTheImageBranch(): void
     {
         $result = $this->runOperation('item-a', array(

@@ -2047,49 +2047,6 @@ class HAXCMSSite
         return $items;
     }
     /**
-     * Build a JOS into a tree of links recursively
-     */
-    private function treeToNodes($current, &$rendered = array(), $html = '')
-    {
-        $loc = '';
-        foreach ($current as $item) {
-            // strict, as in JSONOutlineSchema::orderRecurse(): array_search()
-            // returns 0 for the first id rendered, which ! read as "not yet"
-            if (!in_array($item->id, $rendered, true)) {
-                $loc .=
-                    '<li><a href="' .
-                    htmlspecialchars((string) $item->location, ENT_QUOTES, 'UTF-8') .
-                    '" target="content">' .
-                    htmlspecialchars((string) $item->title, ENT_QUOTES, 'UTF-8') .
-                    '</a>';
-                array_push($rendered, $item->id);
-                $children = array();
-                foreach ($this->manifest->items as $child) {
-                    if ($child->parent == $item->id) {
-                        array_push($children, $child);
-                    }
-                }
-                // sort the kids
-                usort($children, function ($a, $b) {
-                  if ($a->order == $b->order) {
-                    return 0;
-                  }
-                  return ($a->order < $b->order) ? -1 : 1;
-                });
-                // only walk deeper if there were children for this page
-                if (count($children) > 0) {
-                    $loc .= $this->treeToNodes($children, $rendered);
-                }
-                $loc .= '</li>';
-            }
-        }
-        // make sure we aren't empty here before wrapping
-        if ($loc != '') {
-            $loc = '<ul>' . $loc . '</ul>';
-        }
-        return $html . $loc;
-    }
-    /**
      * Load node by unique id
      */
     public function loadNode($uuid)
