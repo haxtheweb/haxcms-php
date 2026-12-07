@@ -504,6 +504,31 @@ class HAXCMSPluginSystem
     }
 
     /**
+     * A site hook whose subscribers may change what core hands them, and core uses what they leave
+     * (describe.before, spec/06). With plugins off, no spec, or no active plugin the subject comes back as it went
+     * in, and a failure in the engine never fails the caller. Core still checks the result before using it.
+     * Mirrors alter() in haxcms-nodejs lib/plugins/pluginSystem.js.
+     */
+    public static function alter($site, $hook, $subject, array $opts = [])
+    {
+        if (!self::enabled()) {
+            return $subject;
+        }
+        try {
+            $h = self::host($site, $opts);
+            if (!$h || !$h->hasActive()) {
+                return $subject;
+            }
+            $r = $h->fire($hook, HAXCMSPluginEngine::json($subject), $opts['extra'] ?? []);
+            self::settle($h);
+            return array_key_exists('subject', $r) ? $r['subject'] : $subject;
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: ' . $hook . ' failed: ' . $e->getMessage());
+            return $subject;
+        }
+    }
+
+    /**
      * Fire a system-scope hook core defines (the bell, What's New) and answer the subject the subscribers leave.
      * With plugins off, no spec, or no plugin active, the subject comes back as it went in. $opts['check'] is
      * core's own check of each subscriber's return: (value, pluginId, subjectSoFar) => value to keep or null

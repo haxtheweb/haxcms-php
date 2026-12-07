@@ -3171,7 +3171,7 @@ class HAXCMSSite
       $js .= '})();';
       return '  <script data-haxcms-boot>' . $js . '</script>';
     }
-    public function getSiteMetadata($page = NULL, $domain = NULL, $cdn = '') {
+    public function getSiteMetadata($page = NULL, $domain = NULL, $cdn = '', $mode = 'dynamic') {
       // the caller's own $cdn (an export passes one; a live page does not),
       // kept before the global CDN setting is applied below
       $requestedCdn = (string) $cdn;
@@ -3755,6 +3755,30 @@ class HAXCMSSite
         }
         $jsonLdGraph[] = $webPageNode;
       }
+      // describe.before (spec/06): plugins say what the site sells (a Service
+      // or Product with its own Offer) or how it can be read (a paywall
+      // changes the free-access flag and Offer). Core keeps their graph only
+      // while it is a list of typed nodes, and writes it escaped below either
+      // way. Mirrors getSiteMetadata in haxcms-nodejs
+      $describeSubject = array(
+        'siteId' => isset($this->manifest->id) ? $this->manifest->id : null,
+        'page' => (is_object($page) && !empty($page->id)) ? array('id' => $page->id, 'slug' => !empty($page->slug) ? $page->slug : null) : null,
+        'mode' => $mode,
+        'private' => !empty($this->manifest->metadata->site->settings->private),
+        'graph' => $jsonLdGraph,
+      );
+      include_once __DIR__ . '/plugins/HAXCMSPluginSystem.php';
+      $described = HAXCMSPluginSystem::alter($this, 'describe.before', $describeSubject);
+      if ($described !== $describeSubject) {
+        if (is_array($described) && HAXCMSPluginEngine::isDescribedGraph(isset($described['graph']) ? $described['graph'] : null)) {
+          $jsonLdGraph = $described['graph'];
+        }
+        else {
+          HAXCMSPluginSystem::log($this, 'warn', "describe.before: a hook returned a graph that is not a list of typed nodes; core's graph is used");
+        }
+      }
+      $describeSubject['graph'] = $jsonLdGraph;
+      HAXCMSPluginSystem::event($this, 'describe.after', $describeSubject);
       if (count($jsonLdGraph) > 0) {
         $jsonLdData = array(
           '@context' => 'https://schema.org',

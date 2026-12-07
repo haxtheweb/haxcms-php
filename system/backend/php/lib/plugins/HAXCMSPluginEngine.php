@@ -2568,12 +2568,61 @@ class HAXCMSPluginEngine
             return ['html' => $before['respond'], 'cached' => true];
         }
         $c = $before['subject'];
+        $c['head'][] = $this->describe($page, $mode);
         foreach (['render.before.head', 'render.after.head', 'render.before.content', 'render.after.content', 'render.before.body', 'render.after.body'] as $stage) {
             $c = $this->fire($stage, $c)['subject'];
         }
         $c['html'] = '<!doctype html><html><head>' . implode('', $c['head']) . '</head><body>' . implode('', $c['body']['start']) . '<main>' . $c['content'] . '</main>' . implode('', $c['body']['end']) . '</body></html>';
         $c = $this->fire('render.after', $c)['subject'];
         return ['html' => $c['html'], 'cached' => false];
+    }
+
+    /**
+     * The site's machine-readable description (spec/06 describe.*): core's schema.org graph, which plugins may
+     * extend, written into the head as JSON a hook cannot break out of. A public site says it is free to read; a
+     * plugin that sells something adds its own Offers, or changes that one. Mirrors describe() in the spec's
+     * harness/memory-backend.mjs.
+     */
+    public function describe($page, $mode)
+    {
+        $url = 'https://' . $this->site['name'] . '.example/';
+        $priv = !empty($this->site['private']);
+        $webSite = ['@type' => 'WebSite', '@id' => $url . '#website', 'url' => $url, 'name' => $this->site['name']];
+        if (!$priv) {
+            $webSite['isAccessibleForFree'] = true;
+            $webSite['offers'] = ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url, 'description' => 'Free to read; no account or payment needed.'];
+        }
+        $graph = [$webSite];
+        if ($page) {
+            $slug = !empty($page['slug']) ? $page['slug'] : $page['id'];
+            $graph[] = ['@type' => 'WebPage', '@id' => $url . $slug . '#webpage', 'url' => $url . $slug, 'isPartOf' => ['@id' => $webSite['@id']]];
+        }
+        $subject = ['siteId' => $this->site['id'], 'page' => $page ? ['id' => $page['id'], 'slug' => $page['slug'] ?? null] : null, 'mode' => $mode, 'private' => $priv, 'graph' => $graph];
+        $out = $this->fire('describe.before', $subject)['subject'];
+        // core keeps a changed graph only while it is still a list of typed nodes
+        $ok = is_array($out) && self::isDescribedGraph($out['graph'] ?? null);
+        if (!$ok) {
+            $this->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => 'describe.before: a hook returned a graph that is not a list of typed nodes; core\'s graph is used'];
+        }
+        $final = $subject;
+        $final['graph'] = $ok ? $out['graph'] : $graph;
+        $this->fire('describe.after', $final);
+        $json = str_replace('<', '\\u003c', json_encode(['@context' => 'https://schema.org', '@graph' => $final['graph']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        return '<script type="application/ld+json">' . $json . '</script>';
+    }
+
+    /** Whether a describe.before result is still a schema.org graph core can write: a list of nodes with an @type. */
+    public static function isDescribedGraph($graph)
+    {
+        if (!is_array($graph) || !array_is_list($graph)) {
+            return false;
+        }
+        foreach ($graph as $node) {
+            if (!is_array($node) || ($node !== [] && array_is_list($node)) || !isset($node['@type']) || !is_string($node['@type']) || $node['@type'] === '') {
+                return false;
+            }
+        }
+        return true;
     }
 
     // ---- core helpers the reference engine shares with haxcms-nodejs ----
