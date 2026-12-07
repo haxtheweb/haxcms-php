@@ -18,6 +18,54 @@ if (!function_exists('haxcmsSystemSettingsInvokeAsPost')) {
         return $response;
     }
 }
+if (!function_exists('haxcmsSystemEntityRecords')) {
+    function haxcmsSystemEntityRecords($type, $key, $operations = null)
+    {
+        $notFound = function ($message) {
+            return array('__failed' => array('status' => 404, 'message' => $message));
+        };
+        $registry = new EntityRegistry();
+        $definition = $registry->getDefinition($type);
+        if ($definition === null || !$definition->isEnabled()) {
+            return $notFound('entity type not found');
+        }
+        $storageBlock = $definition->getStorageBlock();
+        if (empty($storageBlock['enabled']) || !empty($storageBlock['secret']) ||
+            $definition->getAuth() === 'internal' || $definition->getScope() !== 'system') {
+            return $notFound('entity type not found');
+        }
+        ReadOnlyStorageRegistry::registerOn($registry, is_object($operations) ? array('operations' => $operations) : array());
+        ConfigStorage::registerOn($registry, array());
+        $storage = $definition->getStorage();
+        if ($storage instanceof NotImplementedStorage) {
+            return $notFound('entity type not found');
+        }
+        try {
+            if ($key !== null && $key !== '') {
+                $entity = $storage->load($key);
+                if ($entity === null) {
+                    return $notFound($definition->getType() . ' not found');
+                }
+                return array('status' => 200, 'data' => $entity->getFields());
+            }
+            $items = array();
+            foreach ($storage->list() as $entity) {
+                $items[] = $entity->getFields();
+            }
+            return array('status' => 200, 'data' => array(
+                'type' => $definition->getType(),
+                'count' => count($items),
+                'items' => $items,
+            ));
+        }
+        catch (ConfigStorageException $e) {
+            return $notFound($definition->getType() . ' not found');
+        }
+        catch (Exception $e) {
+            return array('__failed' => array('status' => 500, 'message' => 'internal error'));
+        }
+    }
+}
 if (!function_exists('haxcmsSystemSettingsRequiresUserTokenHeader')) {
     function haxcmsSystemSettingsRequiresUserTokenHeader($route, $method)
     {
@@ -205,6 +253,23 @@ return function ($context) {
                     'system' => $apiBasePath . '/system',
                 ),
             ),
+        );
+    }
+    else if (
+        $route === 'v1/entities/:type' ||
+        $route === 'v1/entities/:type/:key' ||
+        preg_match('/^v1\/entities\/[^\/]+(\/[^\/]+)?$/', (string) $route) === 1
+    ) {
+        // The records of a system-level entity type through its storage
+        // adapter (haxtheweb/issues#3055). Only enabled types whose default
+        // scope is system and whose storage is wired; secret and internal
+        // entities answer 404 (same as haxcms-nodejs systemEntityRecords.js).
+        include_once dirname(__FILE__) . '/../../ReadOnlyStorage.php';
+        include_once dirname(__FILE__) . '/../../ConfigStorage.php';
+        $response = haxcmsSystemEntityRecords(
+            isset($context->params['type']) ? (string) $context->params['type'] : '',
+            isset($context->params['key']) ? (string) $context->params['key'] : null,
+            $operations
         );
     }
     else if ($route === 'v1/schemas') {

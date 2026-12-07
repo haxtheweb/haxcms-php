@@ -155,11 +155,11 @@ class EntityRegistryTest extends TestCase
         // read-only (non-datastore) and definition-only (enabled false).
         return array(
             array('file', false, true),
-            array('item', true, false),
-            array('theme', true, false),
-            array('skeleton', true, false),
-            array('site', true, false),
-            array('system', true, false),
+            array('item', true, true),
+            array('theme', true, true),
+            array('skeleton', true, true),
+            array('site', true, true),
+            array('system', true, true),
         );
     }
 

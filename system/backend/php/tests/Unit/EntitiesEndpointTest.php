@@ -204,7 +204,7 @@ class EntitiesEndpointTest extends TestCase
         $this->assertSame(array('element'), $themeEntity['uniqueKeys']);
         $this->assertSame(array('element'), $themeEntity['requiredFields']);
         $this->assertSame('webcomponent', $themeEntity['storage']['type']);
-        $this->assertFalse($themeEntity['storage']['enabled']);
+        $this->assertTrue($themeEntity['storage']['enabled']);
         $this->assertSame('themeSettings', $themeEntity['storage']['source']);
         $this->assertSame(array('/system/api/v1/themes'), $themeEntity['endpoints']);
         $this->assertTrue($themeEntity['enabled']);

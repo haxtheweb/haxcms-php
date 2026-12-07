@@ -297,6 +297,24 @@ class SystemRoutesSettingsTest extends TestCase
         $this->assertSame('/system/api/entities', $result['data']['data']['links']['self']);
     }
 
+    // v1/entities/{type}[/{key}]: records through the read-only adapters (#3055)
+    public function testEntityRecordsGetListsAndLoadsSystem(): void
+    {
+        $result = $this->runHandler('v1/entities/system', 'GET', array(), array('type' => 'system'));
+        $this->assertSame(200, $result['data']['status']);
+        $this->assertSame('system', $result['data']['data']['type']);
+        $this->assertSame(1, $result['data']['data']['count']);
+        $one = $this->runHandler('v1/entities/system/haxcms', 'GET', array(), array('type' => 'system', 'key' => 'haxcms'));
+        $this->assertSame('haxcms', $one['data']['data']['name']);
+        $this->assertSame('php', $one['data']['data']['backend']);
+    }
+
+    public function testEntityRecordsGetAnswers404ForSiteLevelTypes(): void
+    {
+        $result = $this->runHandler('v1/entities/item', 'GET', array(), array('type' => 'item'));
+        $this->assertSame(404, $result['code']);
+    }
+
     public function testEntitiesGetFiltersByScopeFromBodyParam(): void
     {
         $result = $this->runHandler('v1/entities', 'GET', array('scope' => ' system '), array(), array(

@@ -33,6 +33,51 @@ trait OperationsRouteThemesList
     return HAXCMSThemeSettingsService::discoverThemes($GLOBALS['HAXCMS']);
   }
 
+  /**
+   * The theme entity's records (haxtheweb/issues#3055): every visible theme
+   * with its enabled flag. Defaults for newly detected themes apply in memory
+   * only; this never writes the enabled map.
+   */
+  public function themeEntityRecords()
+  {
+    $discovered = $this->discoverThemesListItems();
+    $detectedNames = array();
+    $visibleNames = array();
+    foreach ($discovered as $item) {
+      if (isset($item['machineName'])) {
+        $detectedNames[] = $item['machineName'];
+        if (
+          !HAXCMSThemeSettingsService::isThemeHidden($item) &&
+          !HAXCMSThemeSettingsService::isThemeTerrible($item, $item['machineName'])
+        ) {
+          $visibleNames[] = $item['machineName'];
+        }
+      }
+    }
+    $withDefaults = HAXCMSThemeSettingsService::reconcileDetectedThemeMap(
+      $GLOBALS['HAXCMS'],
+      HAXCMSThemeSettingsService::readEnabledThemeMap($GLOBALS['HAXCMS']),
+      $detectedNames,
+      $visibleNames
+    );
+    $enabledThemes = isset($withDefaults['enabledThemes']) ? $withDefaults['enabledThemes'] : array();
+    $items = array();
+    foreach ($discovered as $item) {
+      $machineName = isset($item['machineName']) ? $item['machineName'] : '';
+      if (
+        HAXCMSThemeSettingsService::isThemeHidden($item) ||
+        HAXCMSThemeSettingsService::isThemeTerrible($item, $machineName)
+      ) {
+        continue;
+      }
+      $enabled = HAXCMSThemeSettingsService::isThemeEnabled($GLOBALS['HAXCMS'], $machineName, $enabledThemes);
+      $item['enabled'] = $enabled;
+      $item['hidden'] = !$enabled;
+      $items[] = $item;
+    }
+    return $items;
+  }
+
   public function themesList()
   {
     if (

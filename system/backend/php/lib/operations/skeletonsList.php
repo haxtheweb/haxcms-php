@@ -120,6 +120,35 @@ trait OperationsRouteSkeletonsList {
     }
     return $items;
   }
+  /**
+   * The skeleton entity's records (haxtheweb/issues#3055), keyed by name
+   * (the machine name). Defaults apply in memory only; nothing is written.
+   */
+  public function skeletonEntityRecords()
+  {
+    $discovered = $this->discoverSkeletonsListItems();
+    $detectedNames = array();
+    foreach ($discovered as $item) {
+      if (isset($item['machineName'])) {
+        $detectedNames[] = $item['machineName'];
+      }
+    }
+    $withDefaults = HAXCMSSkeletonSettingsService::applyDetectedSkeletonDefaults(
+      $GLOBALS['HAXCMS'],
+      HAXCMSSkeletonSettingsService::readEnabledSkeletonMap($GLOBALS['HAXCMS']),
+      $detectedNames
+    );
+    $enabledSkeletons = isset($withDefaults['enabledSkeletons']) ? $withDefaults['enabledSkeletons'] : array();
+    $items = array();
+    foreach ($discovered as $item) {
+      $machineName = isset($item['machineName']) ? $item['machineName'] : '';
+      $item['name'] = $machineName;
+      $item['enabled'] = HAXCMSSkeletonSettingsService::isSkeletonEnabled($GLOBALS['HAXCMS'], $machineName, $enabledSkeletons);
+      $items[] = $item;
+    }
+    return $items;
+  }
+
   public function skeletonsList() {
     // Validate user_token like listSites
     if (!isset($this->params['user_token']) || !$GLOBALS['HAXCMS']->validateRequestToken($this->params['user_token'], $GLOBALS['HAXCMS']->getActiveUserName())) {
