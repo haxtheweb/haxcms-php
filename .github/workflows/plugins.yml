@@ -24,19 +24,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The plugin spec this backend carries is system/backend/php/lib/plugins/spec, a copy of haxcms-plugins at the
-      # commit its CONTRACT.json names (plugin-spec-copy.yml checks that byte for byte). PHPUnit runs on that copy. The
-      # spec's Node runners need its npm dependencies, so they run from haxcms-plugins checked out at the same commit.
-      - name: The commit the plugin spec copy names
-        id: spec
-        run: echo "commit=$(jq -r '.commit' system/backend/php/lib/plugins/spec/CONTRACT.json)" >> "$GITHUB_OUTPUT"
-      - name: Checkout the plugin spec at that commit
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: haxtheweb/haxcms-plugins
-          ref: ${{ steps.spec.outputs.commit }}
-          path: .plugin-spec
-          persist-credentials: false
+      # The plugin spec this backend carries is system/backend/php/lib/plugins/spec, a copy of haxcms-plugins
+      # (plugin-spec-copy.yml checks it byte for byte against its source). PHPUnit runs on that copy. The spec's Node
+      # runners need its npm dependencies, pinned exactly in its package.json, so they run from a scratch copy of the
+      # same files with those installed: CI tests what ships, and checks out no code chosen by a file in the repo.
       - name: Set up PHP
         uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
         with:
@@ -49,8 +40,11 @@ jobs:
         with:
           node-version: "24"
       - name: Install the spec's runners (no install scripts)
-        working-directory: .plugin-spec
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          set -euo pipefail
+          cp -R system/backend/php/lib/plugins/spec "$RUNNER_TEMP/plugin-spec"
+          cd "$RUNNER_TEMP/plugin-spec"
+          npm install --omit=dev --ignore-scripts --no-audit --no-fund --no-package-lock
       - name: Install PHP dependencies
         working-directory: system/backend/php
         run: composer install --prefer-dist --no-interaction --no-progress ${{ matrix.php-version == '8.6' && '--ignore-platform-req=php+' || '' }}
@@ -59,5 +53,5 @@ jobs:
         run: vendor/bin/phpunit --filter 'PluginPlatform|testSaveNodePlugin|NotificationsTest|SiteMetadataDescribe' --fail-on-skipped
       - name: Conformance, every plugin's cases, and parity with the reference engine
         env:
-          HAXCMS_PLUGIN_SPEC_DIR: ${{ github.workspace }}/.plugin-spec
+          HAXCMS_PLUGIN_SPEC_DIR: ${{ runner.temp }}/plugin-spec
         run: node test/plugins/run-all.mjs

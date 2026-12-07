@@ -50,11 +50,13 @@ jobs:
         with:
           node-version: "24"
       - name: Make a fresh copy and compare
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.commit }}
         run: |
           set -euo pipefail
           node .plugin-spec-source/scripts/contract-copy.mjs "$RUNNER_TEMP/fresh"
           if ! diff -r --no-dereference "$COPY" "$RUNNER_TEMP/fresh"; then
-            echo "::error::$COPY is not haxcms-plugins@${{ steps.source.outputs.commit }}. Never edit the copy by hand: change haxcms-plugins, then copy again with its scripts/contract-copy.mjs (the ubiquity release does this)."
+            echo "::error::$COPY is not haxcms-plugins@$SOURCE_COMMIT. Never edit the copy by hand: change haxcms-plugins, then copy again with its scripts/contract-copy.mjs (the ubiquity release does this)."
             exit 1
           fi
-          echo "$COPY is haxcms-plugins@${{ steps.source.outputs.commit }}"
+          echo "$COPY is haxcms-plugins@$SOURCE_COMMIT"
