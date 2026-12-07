@@ -12,9 +12,8 @@ on:
 permissions:
   contents: read
 env:
-  # The plugin spec: engine, harness and conformance, no plugins
-  # (https://github.com/haxtheweb/haxcms-plugins/pull/21). Point this at the spec's default branch once it merges.
-  PLUGIN_SPEC_REF: spec/engine-conformance
+  # The plugin spec (engine, harness and conformance) on its default branch
+  PLUGIN_SPEC_REF: main
 jobs:
   plugins:
     name: "Plugin spec (PHP ${{ matrix.php-version }})"
