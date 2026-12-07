@@ -22,6 +22,16 @@ trait OperationsRouteDownloadSite {
       }
       // load site
       $site = $GLOBALS['HAXCMS']->loadSite($this->params['site']['name']);
+      // DRAFT plugin platform: site.before.export / site.after.export (spec/06), format zip
+      include_once __DIR__ . '/../plugins/HAXCMSPluginSystem.php';
+      $pluginOpts = array(
+        'user' => HAXCMSPluginSystem::userRecord($GLOBALS['HAXCMS']->getActiveUserName()),
+        'extra' => array('format' => 'zip'),
+      );
+      $pre = HAXCMSPluginSystem::event($site, 'site.before.export', HAXCMSPluginSystem::siteSummary($site), $pluginOpts);
+      if (!empty($pre['veto'])) {
+        return HAXCMSPluginSystem::vetoFailure($pre['veto']);
+      }
       $siteName = $site->manifest->metadata->site->name;
       $dir = HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $siteName;
       // Security: unguessable name, stale exports swept (lib/SiteExport.php)
@@ -35,6 +45,7 @@ trait OperationsRouteDownloadSite {
           )
         );
       }
+      HAXCMSPluginSystem::event($site, 'site.after.export', HAXCMSPluginSystem::siteSummary($site), $pluginOpts);
       return array(
         'status' => 200,
         'data' => $export

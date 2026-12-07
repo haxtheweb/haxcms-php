@@ -853,6 +853,22 @@ class HAXCMSSite
         if ($this->gitScope() === 'parent') {
             return true;
         }
+        // DRAFT plugin platform: git.before.commit / git.after.commit (spec/06). A veto leaves the work tree
+        // uncommitted; the message a hook returns is not used, so plugin text never reaches git.
+        $pluginCommit = null;
+        if (getenv('HAXCMS_PLUGINS') !== 'off') {
+            include_once __DIR__ . '/plugins/HAXCMSPluginSystem.php';
+            $pluginCommit = array(
+                'siteId' => isset($this->manifest->id) ? $this->manifest->id : null,
+                'message' => CommitContext::formatCommitMessage($msg, $op),
+                'files' => array(),
+                'author' => null,
+            );
+            $pluginPre = HAXCMSPluginSystem::event($this, 'git.before.commit', $pluginCommit);
+            if (!empty($pluginPre['veto'])) {
+                return true;
+            }
+        }
         $git = new Git();
         // commit, true flag will attempt to make this a git repo if it currently isn't
         $repo = $git->open(
@@ -873,6 +889,9 @@ class HAXCMSSite
             }
         }
         // commit should execute the automatic push flag if it's on
+        if ($pluginCommit !== null) {
+            HAXCMSPluginSystem::event($this, 'git.after.commit', $pluginCommit);
+        }
         if (isset($this->manifest->metadata->site->git->autoPush) && $this->manifest->metadata->site->git->autoPush && isset($this->manifest->metadata->site->git->branch)) {
             $repo->push('origin', $this->manifest->metadata->site->git->branch);
         }
@@ -1518,6 +1537,12 @@ class HAXCMSSite
       // that this page updated since their last visit
       if (is_null($format) || $format == 'service-worker') {
         $this->rebuildManagedFiles(array('sw' => 'service-worker.js'));
+      }
+      // DRAFT plugin platform (haxtheweb/issues#3356, mirrors haxcms-nodejs#138): rebuild.before / rebuild.after so
+      // plugins write their managed files. A plugin failure never fails the save.
+      if (getenv('HAXCMS_PLUGINS') !== 'off') {
+        include_once __DIR__ . '/plugins/HAXCMSPluginSystem.php';
+        HAXCMSPluginSystem::rebuild($this, is_null($format) ? 'save' : $format);
       }
     }
     /**
@@ -3341,7 +3366,7 @@ class HAXCMSSite
       $js .= '})();';
       return '  <script data-haxcms-boot>' . $js . '</script>';
     }
-    public function getSiteMetadata($page = NULL, $domain = NULL, $cdn = '') {
+    public function getSiteMetadata($page = NULL, $domain = NULL, $cdn = '', $mode = 'dynamic') {
       // the caller's own $cdn (an export passes one; a live page does not),
       // kept before the global CDN setting is applied below
       $requestedCdn = (string) $cdn;
@@ -3946,6 +3971,30 @@ class HAXCMSSite
         }
         $jsonLdGraph[] = $webPageNode;
       }
+      // describe.before (spec/06): plugins say what the site sells (a Service
+      // or Product with its own Offer) or how it can be read (a paywall
+      // changes the free-access flag and Offer). Core keeps their graph only
+      // while it is a list of typed nodes, and writes it escaped below either
+      // way. Mirrors getSiteMetadata in haxcms-nodejs
+      $describeSubject = array(
+        'siteId' => isset($this->manifest->id) ? $this->manifest->id : null,
+        'page' => (is_object($page) && !empty($page->id)) ? array('id' => $page->id, 'slug' => !empty($page->slug) ? $page->slug : null) : null,
+        'mode' => $mode,
+        'private' => !empty($this->manifest->metadata->site->settings->private),
+        'graph' => $jsonLdGraph,
+      );
+      include_once __DIR__ . '/plugins/HAXCMSPluginSystem.php';
+      $described = HAXCMSPluginSystem::alter($this, 'describe.before', $describeSubject);
+      if ($described !== $describeSubject) {
+        if (is_array($described) && HAXCMSPluginEngine::isDescribedGraph(isset($described['graph']) ? $described['graph'] : null)) {
+          $jsonLdGraph = $described['graph'];
+        }
+        else {
+          HAXCMSPluginSystem::log($this, 'warn', "describe.before: a hook returned a graph that is not a list of typed nodes; core's graph is used");
+        }
+      }
+      $describeSubject['graph'] = $jsonLdGraph;
+      HAXCMSPluginSystem::event($this, 'describe.after', $describeSubject);
       if (count($jsonLdGraph) > 0) {
         $jsonLdData = array(
           '@context' => 'https://schema.org',

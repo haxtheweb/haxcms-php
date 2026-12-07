@@ -836,6 +836,69 @@ class HAXCMSSiteMutationsTest extends TestCase
         $this->assertArrayNotHasKey('email', $byType['Person']);
     }
 
+    // ---- describe.before (spec/06): a plugin says what the site sells ----
+
+    /** The page's schema.org graph, from getSiteMetadata with the fx-describe plugin on (or off). */
+    private function describedGraph($pageIndex, &$html = null)
+    {
+        $this->site->manifest->metadata->site->domain = 'https://example.org/course';
+        $html = $this->site->getSiteMetadata($this->site->manifest->items[$pageIndex], 'https://example.org/course/about');
+        $this->assertSame(1, preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $m));
+        return json_decode($m[1], true)['@graph'];
+    }
+
+    private function withDescribePlugin(callable $run): void
+    {
+        include_once HAXCMS_ROOT . '/system/backend/php/lib/plugins/HAXCMSPluginSystem.php';
+        $fixture = HAXCMSPluginSystem::specRoot() ? HAXCMSPluginSystem::specRoot() . '/conformance/fixtures/fx-describe' : null;
+        if (!$fixture || !is_dir($fixture)) {
+            $this->markTestSkipped('plugin spec with fx-describe not found (set HAXCMS_PLUGIN_SPEC_DIR)');
+        }
+        putenv('HAXCMS_PLUGIN_DIRS=' . $fixture);
+        HAXCMSPluginSystem::reset();
+        try {
+            $run();
+        } finally {
+            putenv('HAXCMS_PLUGIN_DIRS');
+            putenv('HAXCMS_PLUGINS');
+            HAXCMSPluginSystem::reset();
+        }
+    }
+
+    public function testSiteMetadataDescribeBeforeAddsWhatTheSiteSells(): void
+    {
+        $this->withDescribePlugin(function () {
+            $graph = $this->describedGraph(1, $html);
+            $types = array_column($graph, '@type');
+            $this->assertContains('Service', $types);
+            $this->assertContains('WebSite', $types);
+            $service = $graph[array_search('Service', $types)];
+            $this->assertSame('75', $service['offers']['price']);
+            // the plugin's text cannot end the script tag
+            $this->assertStringNotContainsString('</script><b>', $html);
+            $this->assertStringContainsString('\u003c/script>', $html);
+        });
+    }
+
+    public function testSiteMetadataDescribeBeforeResultThatIsNotAGraphIsRefused(): void
+    {
+        $this->withDescribePlugin(function () {
+            $this->site->manifest->items[1]->id = 'bad';
+            $types = array_column($this->describedGraph(1), '@type');
+            $this->assertContains('WebSite', $types);
+            $this->assertNotContains('Service', $types);
+        });
+    }
+
+    public function testSiteMetadataDescribeWithPluginsOffIsCoresGraph(): void
+    {
+        $this->withDescribePlugin(function () {
+            putenv('HAXCMS_PLUGINS=off');
+            HAXCMSPluginSystem::reset();
+            $this->assertNotContains('Service', array_column($this->describedGraph(1), '@type'));
+        });
+    }
+
     public function testSiteMetadataOmitsEmptySocialImageTags(): void
     {
         $page = $this->site->manifest->items[1];

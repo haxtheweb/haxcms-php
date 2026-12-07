@@ -3,7 +3,7 @@
         'name' => 'haxtheweb/haxcms',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '8f6a0fa67bbe0cc258bd971259c64a854274cba7',
+        'reference' => 'c0e2f9b8b803932ffe11de0bbac4930dff72bab1',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -94,7 +94,7 @@
         'haxtheweb/haxcms' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '8f6a0fa67bbe0cc258bd971259c64a854274cba7',
+            'reference' => 'c0e2f9b8b803932ffe11de0bbac4930dff72bab1',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
