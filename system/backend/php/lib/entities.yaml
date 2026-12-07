@@ -135,3 +135,21 @@ entities:
     formats: [json]
     auth: authenticated
     enabled: true
+  plugin:
+    type: plugin
+    scope: system
+    description: A plugin's record (enabled, version, settings) for the whole install or for one site, one JSON document per plugin machine name
+    primaryKey: id
+    uniqueKeys: [id]
+    requiredFields: [id]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      scopes: [system, siteData]
+      location: "plugins/{key}.json"
+      keyPattern: machine-name
+    supportedOperations: [load, list, save, delete]
+    formats: [json]
+    auth: authenticated
+    enabled: true

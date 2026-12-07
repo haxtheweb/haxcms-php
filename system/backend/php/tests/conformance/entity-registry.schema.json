@@ -7,12 +7,18 @@
   "required": ["schema", "entities"],
   "additionalProperties": false,
   "properties": {
-    "schema": { "const": "HAXCMS-ENTITY-REGISTRY-V1" },
+    "schema": {
+      "const": "HAXCMS-ENTITY-REGISTRY-V1"
+    },
     "entities": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
-      "additionalProperties": { "$ref": "#/$defs/entity" }
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/entity"
+      }
     }
   },
   "$defs": {
@@ -22,7 +28,10 @@
     },
     "fieldList": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "uniqueItems": true
     },
     "entity": {
@@ -39,34 +48,66 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-        "scope": { "$ref": "#/$defs/scope" },
-        "description": { "type": "string", "minLength": 1 },
-        "primaryKey": { "type": "string", "minLength": 1 },
-        "uniqueKeys": { "$ref": "#/$defs/fieldList" },
-        "requiredFields": { "$ref": "#/$defs/fieldList" },
-        "storage": { "$ref": "#/$defs/storage" },
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueKeys": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "requiredFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        },
         "supportedOperations": {
           "type": "array",
-          "items": { "enum": ["load", "list", "save", "delete", "reconcile"] },
+          "items": {
+            "enum": ["load", "list", "save", "delete", "reconcile"]
+          },
           "uniqueItems": true
         },
         "endpoints": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^/" }
+          "items": {
+            "type": "string",
+            "pattern": "^/"
+          }
         },
-        "filterableFields": { "$ref": "#/$defs/fieldList" },
-        "sortableFields": { "$ref": "#/$defs/fieldList" },
-        "selectableFields": { "$ref": "#/$defs/fieldList" },
+        "filterableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "sortableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "selectableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
         "formats": {
           "type": "array",
-          "items": { "enum": ["json", "md", "yaml", "xml", "html"] },
+          "items": {
+            "enum": ["json", "md", "yaml", "xml", "html"]
+          },
           "uniqueItems": true
         },
         "auth": {
           "enum": ["public", "authenticated", "authenticated-site", "internal"]
         },
-        "enabled": { "type": "boolean" }
+        "enabled": {
+          "type": "boolean"
+        }
       }
     },
     "storage": {
@@ -89,51 +130,116 @@
           "type": "boolean",
           "description": "False while no adapter is wired: the entity is declared but every call reports it is not implemented."
         },
-        "scope": { "$ref": "#/$defs/scope" },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
         "location": {
           "type": "string",
           "minLength": 1,
           "description": "Where documents live. For config and jos.index, relative to the scope folder (no leading /, no ..), with {key} for the document key. Older types use {siteDirectory} or {skeletonsDirectory}."
         },
-        "source": { "type": "string" },
-        "storeSchema": { "type": "string" },
-        "collectionKey": { "type": "string" },
-        "indexKey": { "type": "string" },
+        "source": {
+          "type": "string"
+        },
+        "storeSchema": {
+          "type": "string"
+        },
+        "collectionKey": {
+          "type": "string"
+        },
+        "indexKey": {
+          "type": "string"
+        },
         "keys": {
           "$ref": "#/$defs/fieldList",
           "description": "config: the only keys the entity accepts."
         },
+        "keyPattern": {
+          "description": "config: instead of a fixed key list, accept any key of this form. machine-name is ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ up to 128 characters (the plugin id format), so a key can never be a path.",
+          "enum": ["machine-name"]
+        },
         "secret": {
           "type": "boolean",
           "description": "config: files are written 0600 and never served through a route."
+        },
+        "scopes": {
+          "description": "config: the scopes a caller may store documents in, when more than one (a plugin record lives at system and per site). Must include storage.scope, the default.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/scope"
+          }
         }
       },
       "allOf": [
         {
           "description": "A config entity stores its own documents unless it names a `source` (a read-only view of a store HAXcms already has, like the system entity).",
           "if": {
-            "properties": { "type": { "const": "config" } },
-            "not": { "required": ["source"] }
+            "properties": {
+              "type": {
+                "const": "config"
+              }
+            },
+            "not": {
+              "required": ["source"]
+            }
           },
           "then": {
-            "required": ["location", "keys"],
+            "required": ["location"],
             "properties": {
               "location": {
-                "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]*\\{key\\}[^\\\\]*$"
+                "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]*\\{key\\}[^\\\\/]*$",
+                "description": "Relative to the scope folder, no .., with {key} in the last path segment."
               },
               "keys": {
                 "minItems": 1,
-                "items": { "pattern": "^[a-z][a-zA-Z0-9-]*$" }
+                "items": {
+                  "pattern": "^[a-z][a-zA-Z0-9-]*$"
+                }
               }
-            }
+            },
+            "oneOf": [
+              {
+                "required": ["keys"],
+                "not": {
+                  "required": ["keyPattern"]
+                }
+              },
+              {
+                "required": ["keyPattern"],
+                "not": {
+                  "required": ["keys"]
+                }
+              }
+            ]
           }
         },
         {
           "if": {
-            "properties": { "secret": { "const": true } },
+            "properties": {
+              "secret": {
+                "const": true
+              }
+            },
             "required": ["secret"]
           },
-          "then": { "properties": { "scope": { "not": { "const": "site" } } } }
+          "then": {
+            "properties": {
+              "scope": {
+                "not": {
+                  "const": "site"
+                }
+              },
+              "scopes": {
+                "not": {
+                  "contains": {
+                    "const": "site"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     }

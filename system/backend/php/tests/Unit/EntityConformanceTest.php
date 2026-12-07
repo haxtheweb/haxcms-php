@@ -148,9 +148,9 @@ class EntityConformanceTest extends TestCase
         return $out;
     }
 
-    private function configStorage($roots, $scope = null, $secret = false, $lockTimeoutMs = null)
+    private function configStorage($roots, $scope = null, $secret = false, $lockTimeoutMs = null, $pattern = false)
     {
-        $entry = self::cases('config')['definition'];
+        $entry = self::cases('config')[$pattern ? 'patternDefinition' : 'definition'];
         if ($scope !== null) {
             $entry['scope'] = $scope;
             $entry['storage']['scope'] = $scope;
@@ -173,21 +173,22 @@ class EntityConformanceTest extends TestCase
         }
         $roots = $this->roots();
         $fill = $roots['fill'];
-        $storage = $this->configStorage($roots, isset($case['scope']) ? $case['scope'] : null, !empty($case['secret']));
+        $storage = $this->configStorage($roots, isset($case['scope']) ? $case['scope'] : null, !empty($case['secret']), null, !empty($case['pattern']));
         foreach ($case['steps'] as $step) {
             $expect = isset($step['expect']) ? $step['expect'] : array();
-            $run = function () use ($storage, $step) {
+            $scoped = isset($step['scope']) ? array('scope' => $step['scope']) : array();
+            $run = function () use ($storage, $step, $scoped) {
                 switch ($step['op']) {
                     case 'save':
-                        return $storage->write($step['key'], $step['value']);
+                        return $storage->write($step['key'], $step['value'], $scoped);
                     case 'load':
-                        return $storage->read($step['key']);
+                        return $storage->read($step['key'], $scoped);
                     case 'delete':
-                        return $storage->remove($step['key']);
+                        return $storage->remove($step['key'], $scoped);
                     case 'list':
-                        return array_map(function ($entity) {
-                            return $entity->get('key');
-                        }, $storage->list());
+                        return array_map(function ($entity) use ($storage) {
+                            return $entity->get($storage->primaryKey);
+                        }, $storage->list($scoped));
                 }
                 return null;
             };
@@ -326,7 +327,17 @@ class EntityConformanceTest extends TestCase
             if ($definition->getStorageType() !== 'config' || isset($storage['source'])) {
                 continue;
             }
-            $this->assertNotEmpty($storage['keys'], $definition->getType() . ' declares its keys');
+            $this->assertTrue(
+                (!empty($storage['keys']) && !isset($storage['keyPattern'])) ||
+                (isset($storage['keyPattern']) && $storage['keyPattern'] === 'machine-name' && !isset($storage['keys'])),
+                $definition->getType() . ' declares its keys or the machine-name pattern'
+            );
+            if (isset($storage['scopes'])) {
+                $this->assertContains($storage['scope'], $storage['scopes']);
+                foreach ($storage['scopes'] as $scope) {
+                    $this->assertContains($scope, StorageResolver::SCOPES);
+                }
+            }
             $this->assertStringContainsString('{key}', $storage['location']);
             $this->assertStringNotContainsString('..', $storage['location']);
             $this->assertFalse(!empty($storage['secret']) && $storage['scope'] === 'site', 'no secret entity in the public site scope');

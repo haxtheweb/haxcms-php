@@ -22,11 +22,23 @@
       "id": "CFG-01",
       "title": "save then load returns the same document",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1, "b": "two" } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1,
+            "b": "two"
+          }
+        },
         {
           "op": "load",
           "key": "alpha",
-          "expect": { "value": { "a": 1, "b": "two" } }
+          "expect": {
+            "value": {
+              "a": 1,
+              "b": "two"
+            }
+          }
         }
       ]
     },
@@ -34,11 +46,19 @@
       "id": "CFG-02",
       "title": "the file is JSON with a two-space indent and one trailing newline",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1
+          }
+        },
         {
           "op": "readFile",
           "path": "{system}/settings/alpha.json",
-          "expect": { "bytes": "{\n  \"a\": 1\n}\n" }
+          "expect": {
+            "bytes": "{\n  \"a\": 1\n}\n"
+          }
         }
       ]
     },
@@ -49,26 +69,44 @@
         {
           "op": "save",
           "key": "gamma",
-          "value": { "a": 1 },
-          "expect": { "error": "unknown-key" }
+          "value": {
+            "a": 1
+          },
+          "expect": {
+            "error": "unknown-key"
+          }
         },
         {
           "op": "save",
           "key": "../alpha",
-          "value": { "a": 1 },
-          "expect": { "error": "unknown-key" }
+          "value": {
+            "a": 1
+          },
+          "expect": {
+            "error": "unknown-key"
+          }
         },
         {
           "op": "fileExists",
           "path": "{system}/settings/gamma.json",
-          "expect": { "exists": false }
+          "expect": {
+            "exists": false
+          }
         }
       ]
     },
     {
       "id": "CFG-04",
       "title": "a missing document loads as null",
-      "steps": [{ "op": "load", "key": "beta", "expect": { "value": null } }]
+      "steps": [
+        {
+          "op": "load",
+          "key": "beta",
+          "expect": {
+            "value": null
+          }
+        }
+      ]
     },
     {
       "id": "CFG-05",
@@ -79,19 +117,39 @@
           "path": "{system}/settings/beta.json",
           "bytes": "{ not json"
         },
-        { "op": "load", "key": "beta", "expect": { "value": {} } }
+        {
+          "op": "load",
+          "key": "beta",
+          "expect": {
+            "value": {}
+          }
+        }
       ]
     },
     {
       "id": "CFG-06",
       "title": "a save leaves no temporary file behind",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1 } },
-        { "op": "save", "key": "alpha", "value": { "a": 2 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1
+          }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 2
+          }
+        },
         {
           "op": "listDir",
           "path": "{system}/settings",
-          "expect": { "names": ["alpha.json"] }
+          "expect": {
+            "names": ["alpha.json"]
+          }
         }
       ]
     },
@@ -99,23 +157,52 @@
       "id": "CFG-07",
       "title": "list returns declared keys that have a document, and nothing else in the folder",
       "steps": [
-        { "op": "save", "key": "beta", "value": { "b": 1 } },
+        {
+          "op": "save",
+          "key": "beta",
+          "value": {
+            "b": 1
+          }
+        },
         {
           "op": "writeFile",
           "path": "{system}/settings/apiKeys.json",
           "bytes": "{\"secret\":\"x\"}\n"
         },
-        { "op": "list", "expect": { "keys": ["beta"] } }
+        {
+          "op": "list",
+          "expect": {
+            "keys": ["beta"]
+          }
+        }
       ]
     },
     {
       "id": "CFG-08",
       "title": "delete removes the document; deleting again is not an error",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1 } },
-        { "op": "delete", "key": "alpha" },
-        { "op": "delete", "key": "alpha" },
-        { "op": "load", "key": "alpha", "expect": { "value": null } }
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1
+          }
+        },
+        {
+          "op": "delete",
+          "key": "alpha"
+        },
+        {
+          "op": "delete",
+          "key": "alpha"
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": {
+            "value": null
+          }
+        }
       ]
     },
     {
@@ -123,11 +210,19 @@
       "title": "a secret entity writes its files 0600",
       "secret": true,
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "token": "x" } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "token": "x"
+          }
+        },
         {
           "op": "fileMode",
           "path": "{system}/settings/alpha.json",
-          "expect": { "mode": "0600" }
+          "expect": {
+            "mode": "0600"
+          }
         }
       ]
     },
@@ -136,16 +231,26 @@
       "title": "a site-scope config entity writes under the public site _config",
       "scope": "site",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1
+          }
+        },
         {
           "op": "fileExists",
           "path": "{site}/_config/settings/alpha.json",
-          "expect": { "exists": true }
+          "expect": {
+            "exists": true
+          }
         },
         {
           "op": "fileExists",
           "path": "{system}/settings/alpha.json",
-          "expect": { "exists": false }
+          "expect": {
+            "exists": false
+          }
         }
       ]
     },
@@ -154,14 +259,254 @@
       "title": "a siteData-scope config entity never writes under the site folder",
       "scope": "siteData",
       "steps": [
-        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "a": 1
+          }
+        },
         {
           "op": "fileExists",
           "path": "{system}/siteData/{siteUuid}/settings/alpha.json",
-          "expect": { "exists": true }
+          "expect": {
+            "exists": true
+          }
         },
-        { "op": "siteFolderHasNo", "path": "settings/alpha.json" }
+        {
+          "op": "siteFolderHasNo",
+          "path": "settings/alpha.json"
+        }
+      ]
+    },
+    {
+      "id": "CFG-12",
+      "title": "a machine-name key is accepted without being declared",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "value": {
+            "enabled": true
+          }
+        },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "expect": {
+            "value": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/plugins/hax-analytics.json",
+          "expect": {
+            "exists": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "CFG-13",
+      "title": "a key that is not a machine name is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "../escape",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "key": "Upper",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "key": "a/b",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "key": "-lead",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "key": "trail-",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "key": "",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CFG-14",
+      "title": "list returns machine-name documents in key order and skips other files",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "zeta",
+          "value": {
+            "z": 1
+          }
+        },
+        {
+          "op": "save",
+          "key": "alpha-two",
+          "value": {
+            "a": 2
+          }
+        },
+        {
+          "op": "writeFile",
+          "path": "{system}/plugins/Not-A-Key.json",
+          "bytes": "{}\n"
+        },
+        {
+          "op": "writeFile",
+          "path": "{system}/plugins/notes.txt",
+          "bytes": "x"
+        },
+        {
+          "op": "list",
+          "expect": {
+            "keys": ["alpha-two", "zeta"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "CFG-15",
+      "title": "a caller can store in another allowed scope, and the scopes stay apart",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "value": {
+            "enabled": true
+          }
+        },
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "scope": "siteData",
+          "value": {
+            "enabled": false
+          }
+        },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "expect": {
+            "value": {
+              "enabled": true
+            }
+          }
+        },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "scope": "siteData",
+          "expect": {
+            "value": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/plugins/hax-analytics.json",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "siteFolderHasNo",
+          "path": "hax-analytics.json"
+        }
+      ]
+    },
+    {
+      "id": "CFG-16",
+      "title": "a scope the entity does not list is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "scope": "site",
+          "value": {},
+          "expect": {
+            "error": "scope-not-allowed"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/plugins/hax-analytics.json",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "CFG-17",
+      "title": "a key of 129 characters is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {},
+          "expect": {
+            "error": "unknown-key"
+          }
+        }
       ]
     }
-  ]
+  ],
+  "patternDefinition": {
+    "type": "conformance-records",
+    "scope": "system",
+    "description": "A machine-name keyed config entity used only by these cases",
+    "primaryKey": "id",
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "scopes": ["system", "siteData"],
+      "location": "plugins/{key}.json",
+      "keyPattern": "machine-name"
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "auth": "internal",
+    "enabled": true
+  }
 }
