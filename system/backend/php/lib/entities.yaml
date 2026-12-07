@@ -156,6 +156,15 @@ entities:
       scopes: [system, siteData]
       location: "plugins/{key}.json"
       keyPattern: machine-name
+      valueSchema:
+        type: object
+        additionalProperties: false
+        properties:
+          enabled: { type: boolean }
+          version: { type: string, maxLength: 64 }
+          enabledAt: { type: string, maxLength: 64 }
+          by: { type: string, maxLength: 256 }
+          settings: { type: object }
     supportedOperations: [load, list, save, delete]
     formats: [json]
     auth: authenticated
