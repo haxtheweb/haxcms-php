@@ -583,12 +583,6 @@ parameters:
 			path: lib/HAXCMSSite.php
 
 		-
-			message: '#^Method HAXCMSSite\:\:treeToNodes\(\) is unused\.$#'
-			identifier: method.unused
-			count: 1
-			path: lib/HAXCMSSite.php
-
-		-
 			message: '#^Method HAXCMSSite\:\:updateNode\(\) should return JSONOutlineSchemaItem but returns false\.$#'
 			identifier: return.type
 			count: 1

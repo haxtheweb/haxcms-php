@@ -120,7 +120,9 @@ class SiteDetailOperations
                 }
                 $variables = self::themeVariables($site);
                 if ($details['icon'] !== '' && $details['icon'] !== null) {
-                    $variables->icon = SanitizeContent::sanitizeMetadataValue((string) $details['icon']);
+                    // the same rule as the appearance settings icon: saving it again
+                    // never encodes an & twice
+                    $variables->icon = SanitizeContent::sanitizeSettingText($details['icon']);
                 } else {
                     unset($variables->icon);
                 }

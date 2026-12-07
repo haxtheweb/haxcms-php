@@ -5,6 +5,7 @@ include_once dirname(__FILE__) . '/SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/SiteApiSecurity.php';
 include_once dirname(__FILE__) . '/../HAXCMSInstallGate.php';
 include_once dirname(__FILE__) . '/../CommitContext.php';
+include_once dirname(__FILE__) . '/../SiteWriteLock.php';
 class SiteApiRouter
 {
     public static function dispatch($site)
@@ -167,7 +168,44 @@ class SiteApiRouter
                 CommitContext::getOperationId('site', $context->method, isset($match['route']) ? $match['route'] : '')
             );
         }
-        SiteRouteUtils::invokeRouteHandler($handler, $context);
+        // haxtheweb/issues#3466: one write at a time per site; reads are
+        // never held up (see SiteWriteLock)
+        $writeLock = null;
+        if (!SiteWriteLock::isReadMethod($context->method)) {
+            $writeLock = SiteWriteLock::acquire($context->site);
+            if ($writeLock === false) {
+                if (PHP_SAPI !== 'cli' && !headers_sent()) {
+                    header('Retry-After: ' . SiteWriteLock::RETRY_AFTER_SECONDS);
+                }
+                SiteRouteUtils::sendFormattedResponse(
+                    array(
+                        'message' => 'This site is busy saving another change; try again',
+                    ),
+                    array(
+                        'statusCode' => 503,
+                        'allowedFormats' => array('json'),
+                        'defaultFormat' => 'json',
+                    ),
+                    is_string($context->routeSuffix) ? $context->routeSuffix : '',
+                    $context->apiBasePath
+                );
+                return true;
+            }
+            // the outline may have changed while this request waited
+            if (isset($context->site->manifest->file) && is_string($context->site->manifest->file)
+                && file_exists($context->site->manifest->file)) {
+                try {
+                    $context->site->manifest->load($context->site->manifest->file);
+                } catch (Throwable $e) {
+                    // the handler reloads and answers the unreadable outline
+                }
+            }
+        }
+        try {
+            SiteRouteUtils::invokeRouteHandler($handler, $context);
+        } finally {
+            SiteWriteLock::release($writeLock);
+        }
         return true;
     }
     public static function matchRoute($routeSuffix, $routes = array())

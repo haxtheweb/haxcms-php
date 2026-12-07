@@ -170,6 +170,20 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringContainsString('.well-known/agent-skills/index.json', $metadata);
     }
 
+    public function testGetSiteMetadataCarriesTheViewTransitionMarkup(): void
+    {
+        // haxtheweb/issues#3468: once, after the boot imports
+        $metadata = $this->site->getSiteMetadata($this->homePage());
+        $markup = HAXCMSSite::viewTransitionsMarkup();
+        $this->assertNotSame('', $markup);
+        $this->assertSame(1, substr_count($metadata, $markup));
+        $boot = strpos($metadata, 'data-haxcms-boot');
+        if ($boot !== false) {
+            $this->assertLessThan(strpos($metadata, $markup), $boot);
+        }
+        $this->assertLessThan(strpos($metadata, 'rel="llms"'), strpos($metadata, $markup));
+    }
+
     public function testGetSiteMetadataPreloadsActivePageSiteRelative(): void
     {
         $expected = '<link rel="preload" href="./pages/item-page-1/index.html" as="fetch" crossorigin="anonymous" fetchpriority="high" />';
@@ -587,6 +601,137 @@ class HAXCMSSiteMetadataTest extends TestCase
         $org = $this->graphNodeByType($this->extractJsonLd($this->site->getSiteMetadata($this->homePage())), 'Organization');
         $this->assertArrayNotHasKey('description', $org);
         $this->assertArrayNotHasKey('contactPoint', $org);
+    }
+
+    public function testGetSiteMetadataSaysPublicSitesAreFreeToRead(): void
+    {
+        // same behavior as haxcms-nodejs: a free-access flag and a zero-price
+        // Offer on the WebSite node; a private site says nothing about access
+        $webSite = $this->graphNodeByType($this->extractJsonLd($this->site->getSiteMetadata($this->homePage())), 'WebSite');
+        $this->assertTrue($webSite['isAccessibleForFree']);
+        $this->assertSame(
+            array(
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'USD',
+                'availability' => 'https://schema.org/InStock',
+                'url' => $webSite['url'],
+                'description' => 'Free to read; no account or payment needed.',
+            ),
+            $webSite['offers']
+        );
+        $this->site->manifest->metadata->site->settings->private = true;
+        $webSite = $this->graphNodeByType($this->extractJsonLd($this->site->getSiteMetadata($this->homePage())), 'WebSite');
+        $this->assertArrayNotHasKey('isAccessibleForFree', $webSite);
+        $this->assertArrayNotHasKey('offers', $webSite);
+    }
+
+    public function testGetArdCatalogListsSkillsAndThePublicApi(): void
+    {
+        $skills = $this->siteDir() . '/.well-known/agent-skills';
+        mkdir($skills, 0777, true);
+        file_put_contents($skills . '/index.json', json_encode(array(
+            'skills' => array(
+                array('name' => 'hax-site-structure', 'type' => 'skill-md', 'description' => 'Read a HAX site.', 'url' => 'hax-site-structure/SKILL.md'),
+                array('name' => 'escape', 'url' => '../../outside.md'),
+                array('name' => 'elsewhere', 'url' => 'https://example.com/SKILL.md'),
+            ),
+        )));
+        $expected = <<<'JSON'
+{
+    "specVersion": "1.0",
+    "host": {
+        "displayName": "Meta Test Site",
+        "documentationUrl": "https://meta.example.com/sites/meta/llms.txt"
+    },
+    "entries": [
+        {
+            "identifier": "urn:air:meta.example.com:api:sites.meta.site",
+            "displayName": "Meta Test Site site API",
+            "type": "application/vnd.oai.openapi+json",
+            "url": "https://meta.example.com/sites/meta/x/api/openapi.json?profile=public",
+            "description": "Read this site's pages, outline and search without logging in.",
+            "tags": [
+                "haxcms",
+                "openapi",
+                "read-only"
+            ],
+            "auth": {
+                "status": "none"
+            }
+        },
+        {
+            "identifier": "urn:air:meta.example.com:skill:sites.meta.hax-site-structure",
+            "displayName": "hax-site-structure",
+            "type": "application/agent-skills+md",
+            "url": "https://meta.example.com/sites/meta/.well-known/agent-skills/hax-site-structure/SKILL.md",
+            "tags": [
+                "haxcms",
+                "agent-skill"
+            ],
+            "description": "Read a HAX site."
+        }
+    ]
+}
+
+JSON;
+        // the same bytes haxcms-nodejs writes for this site
+        $this->assertSame($expected, $this->site->getArdCatalog('https://meta.example.com/sites/meta/'));
+        // the static copy leaves the API out
+        $static = json_decode($this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true)), true);
+        $this->assertCount(1, $static['entries']);
+        $this->assertSame('application/agent-skills+md', $static['entries'][0]['type']);
+        // relative or non-http addresses, and private sites, get none
+        $this->assertSame('', $this->site->getArdCatalog('/sites/meta/'));
+        $this->assertSame('', $this->site->getArdCatalog('ftp://meta.example.com/'));
+        $this->site->manifest->metadata->site->settings->private = true;
+        $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
+    }
+
+    public function testLlmsTxtKeepsALargeSitesPageListUnderTheBudget(): void
+    {
+        // same stages as haxcms-nodejs: summaries go first, then deeper
+        // levels, and a note says where every page is
+        $make = function ($count, $describe) {
+            $items = array();
+            for ($i = 0; $i < $count; $i++) {
+                $top = ($i % 10) === 0;
+                $items[] = (object) array(
+                    'id' => 'big-' . $i,
+                    'indent' => $top ? 0 : 1,
+                    'location' => 'pages/big-' . $i . '/index.html',
+                    'order' => $i,
+                    'parent' => $top ? null : 'big-' . ($i - ($i % 10)),
+                    'title' => 'Page number ' . $i,
+                    'slug' => 'page-' . $i,
+                    'description' => $describe ? 'A summary of page ' . $i . ' ' . str_repeat('x', 200) : '',
+                    'metadata' => (object) array(),
+                );
+            }
+            return $items;
+        };
+        $pages = function ($text) {
+            $from = strpos($text, '## Pages');
+            return substr($text, $from, strpos($text, '## Optional') - $from);
+        };
+        $this->site->manifest->items = $make(20, true);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertStringNotContainsString('too large to list', $text);
+        $this->assertStringContainsString(str_repeat('x', 200), $text);
+
+        $this->site->manifest->items = $make(600, true);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertLessThan(80000, strlen($pages($text)));
+        $this->assertStringNotContainsString(str_repeat('x', 200), $text);
+        $this->assertStringContainsString('[Page number 599]', $text);
+        $this->assertStringContainsString('- [Every page](https://meta.example.com/llms-full.txt): This site is too large to list in full here', $text);
+
+        $this->site->manifest->items = $make(3000, false);
+        $text = $this->site->getLLMSTxt('https://meta.example.com/');
+        $this->assertLessThan(80000, strlen($pages($text)));
+        $this->assertStringContainsString('[Page number 2990]', $text);
+        $this->assertStringNotContainsString('[Page number 2991]', $text);
+        $this->assertLessThan(90000, strlen($text));
     }
 
     public function testGetSiteMetadataJsonLdOmitsPersonWithoutAuthor(): void
