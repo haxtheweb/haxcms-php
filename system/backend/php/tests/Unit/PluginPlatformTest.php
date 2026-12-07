@@ -357,6 +357,34 @@ class PluginPlatformTest extends TestCase
         HAXCMSPluginEngine::readZip($b64, ['maxEntries' => 1]);
     }
 
+    /**
+     * A Zip64 entry the way Canvas writes it, even for small files: 0xffffffff in the 32-bit sizes and offset, the
+     * real values in extra field 0x0001. Before, the reader took the entry for 4 GB and refused the archive.
+     */
+    public function testArchiveReaderTakesZip64SizesFromTheExtraField(): void
+    {
+        $build = function (array $files) {
+            $local = '';
+            $central = '';
+            foreach ($files as $name => $data) {
+                $off = strlen($local);
+                $crc = crc32($data);
+                $size = strlen($data);
+                $zip64 = pack('vv', 0x0001, 24) . pack('PPP', $size, $size, $off);
+                $local .= pack('VvvvvvVVVvv', 0x04034b50, 45, 0, 0, 0, 0, $crc, 0xffffffff, 0xffffffff, strlen($name), strlen($zip64)) . $name . $zip64 . $data;
+                $central .= pack('VvvvvvvVVVvvvvvVV', 0x02014b50, 45, 45, 0, 0, 0, 0, $crc, 0xffffffff, 0xffffffff, strlen($name), strlen($zip64), 0, 0, 0, 0, 0xffffffff) . $name . $zip64;
+            }
+            $eocd = pack('VvvvvVVv', 0x06054b50, 0, 0, count($files), count($files), strlen($central), strlen($local), 0);
+            return base64_encode($local . $central . $eocd);
+        };
+        $b64 = $build(['course/syllabus.html' => '<p>Room 12</p>', 'web_resources/cell.png' => "\x89PNG"]);
+        $this->assertSame(['course/syllabus.html' => '<p>Room 12</p>'], HAXCMSPluginEngine::readZip($b64, ['match' => '^course/']));
+        $this->assertSame(
+            ['course/syllabus.html' => '<p>Room 12</p>', 'web_resources/cell.png' => "\x89PNG"],
+            HAXCMSPluginEngine::readZip($b64)
+        );
+    }
+
     public function testOutlineFromHtmlSplitsLikeCore(): void
     {
         $items = HAXCMSPluginEngine::outlineFromHtml('<p>lead</p><h2>One</h2><p>a</p><h3>Sub</h3><p>b</p><h2>Two</h2>', ['titleValue' => 'Doc']);
