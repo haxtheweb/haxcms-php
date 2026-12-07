@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/plugin-record.schema.json",
+  "title": "HAXcms plugin record (the plugin entity: <systemConfig>/plugins/<id>.json, <systemConfig>/siteData/<siteUuid>/plugins/<id>.json)",
+  "description": "One plugin's record for the system or for one site (spec/03, The plugin registry). A config document on the plugin entity (https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#the-plugin-entity); both backends refuse a record that does not have this shape (the entity's valueSchema). Written by core on enable, disable and a settings save; never in a site folder; never holds a secret.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enabled": { "type": "boolean", "description": "true: on in this scope. false: turned off (its settings stay). Absent: never enabled here." },
+    "version": { "type": "string", "maxLength": 64, "description": "The plugin version that was enabled." },
+    "enabledAt": { "type": "string", "maxLength": 64, "description": "ISO 8601 time of the last enable." },
+    "by": { "type": "string", "maxLength": 256, "description": "User name of whoever enabled it." },
+    "settings": { "type": "object", "description": "The plugin's non-secret settings in this scope (spec/07); secret fields are kept in their own file." }
+  }
+}

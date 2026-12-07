@@ -12,7 +12,8 @@ import { createRequire } from "node:module";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const specDir = process.env.HAXCMS_PLUGIN_SPEC_DIR || dirname(require.resolve("@haxtheweb/haxcms-plugin-spec/package.json", { paths: [join(here, "..", "..")] }));
+// the plugin spec: HAXCMS_PLUGIN_SPEC_DIR, else the copy this backend carries (haxtheweb/issues#3450)
+const specDir = process.env.HAXCMS_PLUGIN_SPEC_DIR || join(here, "..", "..", "system", "backend", "php", "lib", "plugins", "spec");
 const php = process.env.PHP_BINARY || "php";
 
 class PhpBackend {

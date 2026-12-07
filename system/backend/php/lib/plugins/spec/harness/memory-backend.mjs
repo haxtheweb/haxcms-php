@@ -1,0 +1,1434 @@
+// Reference implementation of the HAX backend platform contract (spec/13), in memory.
+// It loads plugin folders (tiers, validation, deployment config, dependencies, conflicts, requirements),
+// enforces route security from each plugin's OpenAPI document, dispatches hooks (priority, cascade, entity
+// inheritance, aliases, config scope, veto, timeouts, discard on error or invalid return, overwrite warnings),
+// runs the render pipeline and transactions, and builds the ctx object. Plugin code runs in Node directly, or in
+// PHP through harness/php/bridge.php, so the same cases can run against both runtimes.
+// It is a test double for plugins and for the spec, not a server: no HTTP, no disk writes, no network.
+import { readFileSync, existsSync, mkdtempSync, readdirSync, statSync, mkdirSync, writeFileSync, rmSync, realpathSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve, dirname, normalize, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { spawnSync, spawn } from "node:child_process";
+import { inflateRawSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { parse } from "yaml";
+import { validateManifest } from "../scripts/manifest-schema.mjs";
+import { backendNeeds, targetFit, targetSummary, TARGETS } from "../scripts/backend-needs.mjs";
+// imported, not read from disk, so a bundle (haxcms-browser's Worker, where import.meta.url is empty) carries them
+import CORE_CONTRACTS_FILE from "../schema/core-contracts.json" with { type: "json" };
+import CORE_HOOKS from "../schema/hook-contracts.json" with { type: "json" };
+import SPEC_PACKAGE from "../package.json" with { type: "json" };
+
+// this module's folder, only where the PHP bridge needs it (Node on disk)
+const here = () => dirname(fileURLToPath(import.meta.url));
+const readAny = (p) => (p.endsWith(".json") ? JSON.parse(readFileSync(p, "utf8")) : parse(readFileSync(p, "utf8")));
+const CORE_CONTRACTS = CORE_CONTRACTS_FILE.contracts;
+// core's shared HTML-to-pages step (haxcms-nodejs importHtmlToItems): site splits at the highest heading level and its
+// next level; branch at the highest level only; page keeps one page. Text before the first heading becomes a page
+// titled after the file, so nothing is lost.
+// Plain text from markup for titles and slugs (never rendered as HTML): strip tags until nothing changes, then drop
+// any stray "<" so no fragment of a tag survives.
+const stripTags = (h) => { let s = String(h), prev; do { prev = s; s = s.replace(/<[^>]*>/g, ""); } while (s !== prev); return s.replace(/</g, ""); };
+const slugify = (t) => stripTags(String(t).toLowerCase()).replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "page";
+const textOf = (h) => stripTags(h).replace(/\s+/g, " ").trim();
+// request headers as a plain object with lower-case names, whether given as an object, a Map/Headers or pairs
+const headerMap = (h) => {
+  if (!h) return {};
+  const pairs = typeof h.entries === "function" && !Array.isArray(h) ? [...h.entries()] : Array.isArray(h) ? h : Object.entries(h);
+  return Object.fromEntries(pairs.map(([k, v]) => [String(k).toLowerCase(), String(v)]));
+};
+export function outlineFromHtml(html, { method = "site", parentId = null, titleValue = "import" } = {}) {
+  const items = [];
+  const add = (title, content, parent, slug, indent = 0) => { const it = { id: `item-${items.length + 1}`, title, slug, parent, order: items.filter((x) => x.parent === parent).length, indent, content: content.trim() || "<p></p>" }; items.push(it); return it; };
+  const levels = [1, 2, 3, 4].filter((n) => new RegExp(`<h${n}[\\s>]`, "i").test(html));
+  if (method === "page" || !levels.length) { add(titleValue, html, parentId, slugify(titleValue)); return items; }
+  const top = levels[0], child = method === "site" && top < 4 ? top + 1 : null;
+  const parts = html.split(new RegExp(`(?=<h${top}[\\s>])`, "i"));
+  if (!new RegExp(`^<h${top}[\\s>]`, "i").test(parts[0])) { const pre = parts.shift(); if (textOf(pre)) add(titleValue, pre, parentId, slugify(titleValue)); }
+  for (const part of parts) {
+    const m = new RegExp(`^<h${top}[^>]*>([\\s\\S]*?)</h${top}>`, "i").exec(part);
+    const body = part.slice(m[0].length);
+    const title = textOf(m[1]) || titleValue;
+    if (!child) { add(title, body, parentId, slugify(title)); continue; }
+    const kids = body.split(new RegExp(`(?=<h${child}[\\s>])`, "i"));
+    const root = add(title, new RegExp(`^<h${child}[\\s>]`, "i").test(kids[0]) ? "" : kids.shift(), parentId, slugify(title));
+    for (const k of kids) {
+      const km = new RegExp(`^<h${child}[^>]*>([\\s\\S]*?)</h${child}>`, "i").exec(k);
+      if (!km) continue;
+      const kt = textOf(km[1]) || title;
+      add(kt, k.slice(km[0].length), root.id, `${root.slug}/${slugify(kt)}`, 1);
+    }
+  }
+  return items;
+}
+// ctx.archive.read (spec/13): a bounded zip reader core owns, so importers of docx, pptx, xlsx and site exports do not
+// each ship their own (and their own zip-bomb mistakes). Returns { path: utf8 text } for entries matching `match`.
+export function readZip(b64, { match = ".*", maxEntries = 5000, maxBytes = 100 * 1024 * 1024, binary = false } = {}) {
+  const buf = Buffer.from(String(b64 || ""), "base64");
+  if (buf.length < 22 || buf.readUInt32LE(0) !== 0x04034b50) throw new Error("not a zip archive");
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("zip archive has no central directory");
+  const count = buf.readUInt16LE(eocd + 10);
+  if (count > maxEntries) throw new Error(`zip archive has ${count} entries (limit ${maxEntries})`);
+  const re = new RegExp(match);
+  const out = {};
+  let total = 0;
+  let p = buf.readUInt32LE(eocd + 16);
+  for (let n = 0; n < count; n++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error("corrupt zip central directory");
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), usize = buf.readUInt32LE(p + 24);
+    const nlen = buf.readUInt16LE(p + 28), elen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
+    const name = buf.toString("utf8", p + 46, p + 46 + nlen);
+    p += 46 + nlen + elen + clen;
+    if (name.endsWith("/") || !re.test(name)) continue;
+    total += usize;
+    if (total > maxBytes) throw new Error(`zip archive expands beyond ${maxBytes} bytes`);
+    const start = off + 30 + buf.readUInt16LE(off + 26) + buf.readUInt16LE(off + 28);
+    const raw = buf.subarray(start, start + csize);
+    const data = method === 0 ? raw : method === 8 ? inflateRawSync(raw, { maxOutputLength: Math.max(usize, 1) }) : null;
+    if (!data) throw new Error(`zip entry ${name} uses unsupported compression ${method}`);
+    out[name] = data.toString(binary ? "base64" : "utf8");
+  }
+  return out;
+}
+// implements entries are a name or { name, accepts }
+const implEntry = (m, name) => (m.implements || []).map((e) => (typeof e === "string" ? { name: e } : e)).find((e) => e.name === name) || null;
+const contractMethod = (name, op) => camelHook(name) + op[0].toUpperCase() + op.slice(1);
+const SPEC_VERSION = SPEC_PACKAGE.version;
+const USER_TOKEN_REQUIRED = "X-HAXCMS-User-Token header is required for this endpoint";
+const TIERS = { "haxiam-core": 1, "haxiam-contrib": 2, "system-core": 3, "system-contrib": 4, site: 5 };
+
+const studly = (id) => id.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("") + "Plugin";
+// PHP method names (spec/13): camel case across both "." and "-", so a hook a dashed plugin defines
+// (fx-definer.after.ping) still names a valid method (fxDefinerAfterPing)
+function camelHook(name) { return name.split(/[.-]/).map((p, i) => (i ? p[0].toUpperCase() + p.slice(1) : p)).join(""); }
+const getPath = (obj, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+const cmpVersion = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0) ? -1 : 1; } return 0; };
+// what both backends write into a new site's site.json besides its id and title (their boilerplate/site/site.json).
+// The reference site starts the same way, so a plugin that reads the license sees what it would on a real new site.
+const NEW_SITE = { author: "", description: "", license: "by-sa" };
+// what the assets route serves, by extension (spec/07): scripts, styles, images, fonts and data a page loads
+export const ASSET_TYPES = Object.freeze({ ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain", ".map": "application/json" });
+// anonymous calls to one operation from one client (spec/05): the default, and what x-hax-rate-limit may ask for
+const RATE_DEFAULT = { requests: 60, per: "minute" };
+const RATE_WINDOWS = { second: 1000, minute: 60000, hour: 3600000 };
+const LIMITED_USER = ["id", "name", "displayName", "roles", "avatar"];
+async function withTimeout(promise, ms, label) {
+  let timer;
+  try { return await Promise.race([promise, new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`${label} timed out after ${ms} ms`)), ms); })]); }
+  finally { clearTimeout(timer); }
+}
+
+// store scopes that live with one site; the system engine (site: null) has none of them
+const SITE_SCOPES = ["site", "siteData", "manifest"];
+
+// What a backend answers when the registry (spec/03) refuses an enable or disable before the engine is asked. They
+// live here, with the engine's own answers ("not installed", "required plugins cannot be disabled"), so every backend
+// says the same thing and the message catalog has one place to cover.
+export const REGISTRY_REFUSALS = Object.freeze({
+  notInstalled: "not installed",
+  blocked: "blocked by deployment config",
+  locked: "locked by deployment config",
+  systemEnabled: "enabled for the whole system; a site cannot turn it off",
+  settingsScope: "these settings are not saved in this scope",
+});
+
+export class MemoryBackend {
+  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server" } = {}) {
+    // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
+    // be active here and which run with a caveat
+    if (!TARGETS.targets[target]) throw new Error(`unknown target "${target}"; known: ${Object.keys(TARGETS.targets).join(", ")}`);
+    this.target = target;
+    this.haxcms = { version: haxcmsVersion, runtime, target };
+    // site: null is the system engine (spec/13 section 9): HAXcms-wide work with no site, for system-scope operations
+    // and dashboard contributions; anything that needs a site refuses with requireSite()
+    // a real, empty folder stands in for the site directory, so plugins that run commands there (git) can be tested
+    if (site && (!site.path || site.path === "/sites/test-site")) site = { ...site, path: mkdtempSync(join(tmpdir(), "hax-site-")) };
+    this.runtime = runtime;
+    this.site = site;
+    // fixed clock for byte-identical output across runtimes (ctx.now); a case may set run.now
+    this.now = Date.parse("2026-01-01T00:00:00Z");
+    this.user = user;
+    this.hookTimeout = hookTimeout;
+    this.plugins = []; // in cascade order
+    this.memory = new Map(); // store contents by key
+    this.installed = new Set(); // "<plugin>:<scope>" that ran install
+    this.entityParents = {}; // entity type -> parent type
+    this.log = [];
+    // core records plugins reach through ctx.entities: the site's site.json, pages, files
+    this.revs = new Map(); // "type:id" -> revision, bumped on every write (optimistic concurrency for ctx.entities.save)
+    this.managed = new Map(); // managed files written by plugins: path -> { plugin, content }
+    this.storeLocks = new Map(); // store key -> the tail of its queue of updates (ctx.storage.update)
+    this.rate = new Map(); // "<operation>|<client>" -> { start, count } for anonymous calls (spec/05)
+    this.execCalls = [];
+    this.fetchCalls = [];
+    this.fetchFakes = {};
+    this.execFakes = {};
+    this.records = { config: { core: { appStore: { apiKeys: {} } } }, site: site ? { [site.id]: { id: site.id, title: site.name, ...NEW_SITE, metadata: { plugins: {} }, items: [] } } : {}, page: {}, file: {} };
+  }
+
+  // the system engine has no site: site records, site stores, site files, rendering and rebuilds refuse there
+  requireSite(what) {
+    if (!this.site) throw new Error(`${what}: needs a site; this is the system engine`);
+  }
+
+  seed(records = {}) {
+    if (records.site) this.requireSite("site records");
+    if (records.site) this.records.site[this.site.id] = { id: this.site.id, ...NEW_SITE, metadata: { plugins: {} }, items: [], ...structuredClone(records.site) };
+    for (const type of Object.keys(records)) if (type !== "site") for (const r of records[type]) { this.records[type] = this.records[type] || {}; this.records[type][r.id || r.uuid] = structuredClone(r); }
+  }
+
+  // ---- loading (spec/13 section 2) ----
+  // dirs: paths, or { path, tier } objects. options: settings, stores (by plugin id), disabled, blocked, required.
+  // `enabled`, when given, is the deployment's list of enabled plugin ids (the system registry, spec/03): a plugin that
+  // is not on it, not required and not locked is `available` (installed, off) and none of its code is loaded. Left out,
+  // every plugin found is enabled, which is what test cases over a handful of fixtures want.
+  async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records } = {}) {
+    if (records) this.seed(records);
+    const found = [];
+    for (const d of dirs) {
+      const spec = typeof d === "string" ? { path: d, tier: "system-core" } : d;
+      const dir = resolve(spec.path);
+      let m;
+      try { m = readAny(join(dir, "plugin.yaml")); } catch (e) { this.log.push({ level: "error", plugin: spec.path, message: `cannot read plugin.yaml: ${e.message}` }); continue; }
+      found.push({ id: m && m.id, dir, manifest: m || {}, tier: spec.tier || "system-core", ops: {}, stores: {}, hookDefs: {}, entities: {}, settings: {}, explicit: new Set(), form: [], entry: null, status: "enabled", reason: null, unmet: [], needs: [], limited: [], targetUnmet: [] });
+    }
+    // higher tier wins a name collision
+    found.sort((a, b) => TIERS[a.tier] - TIERS[b.tier]);
+    const byId = new Map();
+    for (const p of found) {
+      if (byId.has(p.id)) this.log.push({ level: "warn", plugin: p.id, message: `${p.tier} copy (${p.manifest.version}) overrides ${byId.get(p.id).tier} copy (${byId.get(p.id).manifest.version})` });
+      byId.set(p.id, p);
+    }
+    for (const p of byId.values()) {
+      const m = p.manifest;
+      const refuse = (reason) => { p.status = "refused"; p.reason = reason; this.log.push({ level: "error", plugin: p.id, message: reason }); };
+      if (!validateManifest(m)) { refuse(`invalid manifest: ${validateManifest.errors.map((e) => `${e.instancePath || "/"} ${e.message}${e.params && e.params.additionalProperty ? ` (${e.params.additionalProperty})` : ""}`).join("; ")}`); }
+      else if (cmpVersion(m.specVersion, SPEC_VERSION) > 0) refuse(`specVersion ${m.specVersion} is newer than this backend supports (${SPEC_VERSION})`);
+      // code for another runtime only: refused here with the reason, rather than active with every operation
+      // answering 501 and every hook silently skipped (spec/13 section 2)
+      else if (m.kind !== "pack" && Array.isArray(m.runtimes) && !m.runtimes.includes(this.runtime)) refuse(`no ${this.runtime} implementation: this plugin ships ${m.runtimes.join(", ")} only`);
+      else if (blocked.includes(p.id)) refuse("blocked by deployment config");
+      else if (disabled.includes(p.id) && !m.required && !required.includes(p.id)) { p.status = "disabled"; p.reason = "disabled"; }
+      else if (Array.isArray(enabled) && !enabled.includes(p.id) && !m.required && !required.includes(p.id)) { p.status = "available"; p.reason = "not enabled"; }
+      if (p.status === "refused") { this.plugins.push(p); continue; }
+      const api = m.openapi ? readAny(join(p.dir, m.openapi)) : null;
+      // what it needs from a backend, and how this backend's target fits (spec/14)
+      p.needs = backendNeeds(m, api);
+      const fit = targetFit(m, p.needs, this.target);
+      p.targetUnmet = fit.unmet;
+      p.limited = fit.limited;
+      if (api) {
+        for (const [path, verbs] of Object.entries(api.paths || {})) for (const [verb, op] of Object.entries(verbs)) {
+          if (!op || !op.operationId) continue;
+          p.ops[op.operationId] = { operationId: op.operationId, path, verb, scope: op["x-hax-scope"] || api["x-hax-scope"] || "site", public: op["x-hax-public"] === true, atomic: (op["x-hax-transaction"] || api["x-hax-transaction"]) === "atomic", security: op.security || api.security || [], proxy: op["x-hax-proxy"] || null, rateLimit: op["x-hax-rate-limit"] || null };
+        }
+      }
+      if (m.datastores) for (const s of readAny(join(p.dir, m.datastores)).stores) p.stores[s.id] = s;
+      if (m.entities) { const e = readAny(join(p.dir, m.entities)); p.entities = e.entities || {}; p.entityMeta = e.metadata || {}; for (const [name, def] of Object.entries(p.entities)) if (def.extends) this.entityParents[name] = def.extends; }
+      if (m.hookDefinitions) for (const h of readAny(join(p.dir, m.hookDefinitions))) p.hookDefs[h.name] = h;
+      // defaults: config/settings.defaults.json next to the settings form (haxProperties fields carry no default)
+      if (m.settings) { const dp = join(p.dir, dirname(m.settings), "settings.defaults.json"); if (existsSync(dp)) Object.assign(p.settings, readAny(dp)); }
+      Object.assign(p.settings, settings[p.id] || {});
+      p.explicit = new Set(Object.keys(settings[p.id] || {}));
+      p.form = m.settings && existsSync(join(p.dir, m.settings)) ? readAny(join(p.dir, m.settings)).configure || [] : [];
+      p.storeOverrides = { ...(stores[p.id] || {}) };
+      // code of a plugin that is not enabled is never loaded; enable() loads it then
+      if (p.status !== "available") await this.loadEntry(p);
+      this.plugins.push(p);
+    }
+    // dependencies: a missing or unusable dependency keeps the plugin disabled
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const p of this.plugins) {
+        if (p.status !== "enabled") continue;
+        for (const dep of p.manifest.dependencies || []) {
+          const d = this.get(dep.split("@")[0]);
+          if (!d || d.status !== "enabled") { p.status = "disabled"; p.reason = `missing dependency ${dep}`; this.log.push({ level: "warn", plugin: p.id, message: p.reason }); changed = true; break; }
+        }
+      }
+    }
+    for (const p of this.plugins) if (p.status === "enabled") for (const c of p.manifest.conflicts || []) if (this.get(c) && this.get(c).status === "enabled") this.log.push({ level: "warn", plugin: p.id, message: `conflicts with ${c}; both are enabled` });
+    // cascade order: dependencies before dependents, then required, then tier, then id
+    const depth = (p, seen = new Set()) => (seen.has(p.id) ? 0 : 1 + Math.max(0, ...(p.manifest.dependencies || []).map((d) => this.get(d.split("@")[0])).filter(Boolean).map((d) => depth(d, new Set([...seen, p.id])))));
+    this.plugins.sort((a, b) => depth(a) - depth(b) || (a.manifest.required ? 0 : 1) - (b.manifest.required ? 0 : 1) || TIERS[a.tier] - TIERS[b.tier] || a.id.localeCompare(b.id));
+    for (const p of this.plugins) if (p.status === "enabled") await this.refreshStatus(p);
+    return this;
+  }
+
+  get(id) { return this.plugins.find((x) => x.id === id); }
+  async loadEntry(p) {
+    const m = p.manifest;
+    if (p.entry || m.kind === "pack" || this.runtime !== "nodejs" || !m.entry || !m.entry.nodejs) return;
+    try { const mod = await import(pathToFileURL(join(p.dir, m.entry.nodejs)).href); p.entry = mod.default || mod; }
+    catch (e) { p.status = "failed"; p.reason = `entry failed to load: ${e.message}`; this.log.push({ level: "error", plugin: p.id, message: p.reason }); }
+  }
+  // One engine serves every request for its site, so who is asking cannot live on the engine: two requests in flight
+  // would see each other's user. A backend calls forUser(user) per request and works through what it returns. The
+  // view shares all engine state and has its own user, transaction and re-entry guard.
+  forUser(user) {
+    const root = this;
+    const view = Object.create(this);
+    Object.defineProperty(view, "user", { value: user, writable: true, enumerable: true });
+    for (const k of ["now", "lastRuns", "fragments", "flushed", "collectingPrompts"]) {
+      Object.defineProperty(view, k, { get: () => root[k], set: (v) => { root[k] = v; }, enumerable: true });
+    }
+    view.currentTx = null;
+    view.running = null;
+    return view;
+  }
+  // The plugin registry (spec/03): one entry per installed plugin with what the system needs to keep track of it.
+  // Backends serve it at GET .../plugins; what is enabled is each plugin's record on the plugin entity (spec/03).
+  registry() {
+    return this.plugins.map((p) => {
+      const m = p.manifest || {};
+      const on = p.status === "active" || p.status === "inactive";
+      return {
+        id: p.id, title: m.title || p.id, description: m.description || null, version: m.version || null, tier: p.tier, kind: m.kind || "plugin",
+        status: p.status, reason: p.reason, enabled: on, required: m.required === true,
+        unmet: p.unmet || [], limited: on ? p.limited || [] : [],
+        needs: p.needs || [], targets: p.status === "refused" ? {} : targetSummary(m, p.needs || []),
+        staticCapable: m.staticCapable === undefined ? !(p.needs || []).includes("backend") : m.staticCapable === true,
+        dependencies: (m.dependencies || []).map((d) => d.split("@")[0]),
+        // works better with these (spec/02): a screen offers them, never turns them on
+        suggests: (m.suggests || []).map((d) => d.split("@")[0]),
+        dependents: this.plugins.filter((x) => (x.status === "active" || x.status === "inactive") && (x.manifest.dependencies || []).some((d) => d.split("@")[0] === p.id)).map((x) => x.id),
+      };
+    });
+  }
+  // scheduled jobs (spec/13): the CLI or a timer plugin runs them; schedule.before.run may skip one
+  async runSchedule(pluginId, jobId) {
+    const p = this.get(pluginId);
+    const job = p && (p.manifest.schedules || []).find((j) => j.id === jobId);
+    if (!job) return { status: 404, body: { error: `no schedule ${jobId} in ${pluginId}` } };
+    if (p.status !== "active") return { status: 409, body: { error: `${pluginId} is ${p.status}` } };
+    const subject = { job: jobId, plugin: pluginId, scope: job.scope || "site", siteId: this.site ? this.site.id : null, lastRun: (this.lastRuns || {})[`${pluginId}:${jobId}`] ?? null };
+    const before = await this.fire("schedule.before.run", subject);
+    if (before.veto) return { status: 200, body: { ran: false, skipped: before.veto.message } };
+    const started = this.now;
+    let ok = true, error, value;
+    try {
+      const r = await this.transaction(async () => this.invoke(p, "schedule", job.handler, this.makeCtx(p, {}), []), { bulk: true, origin: `schedule:${pluginId}:${jobId}` });
+      if (r.missing) throw new Error(`handler ${job.handler} is not implemented in ${this.runtime}`);
+      value = r.value;
+    } catch (e) { ok = false; error = e.message; this.log.push({ level: "error", plugin: pluginId, message: `schedule ${jobId}: ${e.message}` }); }
+    this.lastRuns = { ...(this.lastRuns || {}), [`${pluginId}:${jobId}`]: this.now };
+    await this.fire("schedule.after.run", { job: jobId, plugin: pluginId, scope: subject.scope, siteId: this.site ? this.site.id : null, ok, durationMs: this.now - started, ...(error ? { error } : {}) });
+    return { status: ok ? 200 : 500, body: { ran: true, ok, ...(value != null ? { result: value } : {}), ...(error ? { error } : {}) } };
+  }
+  // metadata.plugins.<id> on core records (spec/04): only fields that plugin declared (entities.yaml metadata), with
+  // the declared type; anything else is dropped with a warning. A plugin that is not installed keeps its data untouched.
+  checkPluginMetadata(type, record) {
+    const warnings = [];
+    const bag = record && record.metadata && record.metadata.plugins;
+    if (!bag || typeof bag !== "object") return warnings;
+    const typeOk = (t, v) => (t === "any" ? true : t === "integer" ? Number.isInteger(v) : t === "array" ? Array.isArray(v) : t === "object" ? v && typeof v === "object" && !Array.isArray(v) : typeof v === t);
+    for (const [pid, fields] of Object.entries(bag)) {
+      const p = this.get(pid);
+      if (!p || !fields || typeof fields !== "object") continue;
+      const decl = { ...(((p.entityMeta || {})[type] || {}).fields || {}) };
+      // a plugin's manifest stores live in site.json under the same namespace
+      if (type === "site") for (const st of Object.values(p.stores)) if (st.scope === "manifest") decl[st.id] = { type: "any" };
+      for (const [k, v] of Object.entries(fields)) {
+        if (!decl[k]) { delete fields[k]; warnings.push({ message: `metadata.plugins.${pid}.${k} is not declared by ${pid} for ${type}; dropped`, severity: "warning", plugin: pid }); }
+        else if (v !== null && !typeOk(decl[k].type, v)) { delete fields[k]; warnings.push({ message: `metadata.plugins.${pid}.${k} must be ${decl[k].type}; dropped`, severity: "warning", plugin: pid }); }
+      }
+    }
+    for (const w of warnings) this.log.push({ level: "warn", plugin: w.plugin, message: w.message });
+    return warnings;
+  }
+  // the unified contract (spec/05) as callers see it: every active plugin's operations mounted under its prefix;
+  // x-hax-proxy is a server-side detail (upstream URL, key templates) and never leaves the server
+  // plugin: only that plugin's operations, the document served at .../plugins/<id>/openapi.json (spec/13 section 5)
+  unifiedContract({ scope, plugin } = {}) {
+    const paths = {};
+    for (const p of this.plugins.filter((x) => x.status === "active" && x.manifest.openapi && (!plugin || x.id === plugin))) {
+      const api = readAny(join(p.dir, p.manifest.openapi));
+      for (const [path, verbs] of Object.entries(api.paths || {})) for (const [verb, op] of Object.entries(verbs)) {
+        if (!op || !op.operationId) continue;
+        const sc = op["x-hax-scope"] || api["x-hax-scope"] || "site";
+        if (scope && sc !== scope) continue;
+        const { "x-hax-proxy": _hidden, ...pub } = op;
+        const full = `${sc === "system" ? "/system/api" : "/x/api"}/v1/plugins/${p.id}${path}`;
+        paths[full] = { ...(paths[full] || {}), [verb]: { ...pub, security: op.security || api.security || [], tags: [p.id] } };
+      }
+    }
+    return { openapi: "3.1.0", info: { title: plugin ? `HAXcms plugin ${plugin}` : "HAXcms plugins", version: this.haxcms.version }, paths: Object.fromEntries(Object.entries(paths).sort(([a], [b]) => a.localeCompare(b))) };
+  }
+  // the merged theme registry: core's themes (a stand-in list here) and active plugins' registries/themes entries
+  themeEntry(element) {
+    const core = { "clean-one": { element: "clean-one", name: "Clean one", colorSchemes: ["light", "dark"] }, "clean-two": { element: "clean-two", name: "Clean two", colorSchemes: ["light"] } };
+    for (const p of this.plugins.filter((x) => x.status === "active")) {
+      const d = join(p.dir, "registries/themes");
+      if (!existsSync(d)) continue;
+      for (const f of readdirSync(d).filter((x) => /\.(json|ya?ml)$/.test(x))) { const t = readAny(join(d, f)); if (t.element === element) return { colorSchemes: ["light"], ...t, plugin: p.id }; }
+    }
+    return core[element] ? { ...core[element], plugin: null } : null;
+  }
+  // import.file (spec/06 contracts): the implementer for the file's extension converts; core turns HTML into pages
+  async importFile(input) {
+    let results;
+    try { results = await this.callContract("import.file", "convert", input); } catch (e) { return { status: 400, body: { error: e.message } }; }
+    const r = results[0];
+    if (!r || !r.result) return { status: 500, body: { error: "the importer returned nothing" } };
+    if (r.result.error) return { status: 422, body: { error: r.result.error, plugin: r.plugin } };
+    const title = r.result.title || String(input.name || "import").replace(/\.[^.]+$/, "");
+    const items = r.result.items || outlineFromHtml(r.result.html || "", { method: input.method || "site", type: input.type || "", parentId: input.parentId || null, titleValue: title });
+    return { status: 200, body: { plugin: r.plugin, title, items, ...(r.result.files ? { files: r.result.files.map((f) => f.path) } : {}) } };
+  }
+  // what an import screen (or any chooser) lists for a contract
+  contractImplementers(name) { return this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, name)).map((x) => ({ id: x.id, title: x.manifest.title, description: x.manifest.description, ...(implEntry(x.manifest, name).accepts ? { accepts: implEntry(x.manifest, name).accepts } : {}), ...(implEntry(x.manifest, name).provides ? { provides: implEntry(x.manifest, name).provides } : {}) })); }
+  // what the front end is told (spec/07, Front-end extension points): contract name -> the named results active
+  // implementers provide; plugin titles only for display, so core screens key on contract and result names
+  advertisedContracts() {
+    const out = {};
+    for (const [name, def] of Object.entries(CORE_CONTRACTS)) {
+      if (!def.advertise) continue;
+      const impl = this.contractImplementers(name);
+      if (!impl.length) continue;
+      out[name] = { provides: [...new Set(impl.flatMap((x) => x.provides || []))].sort(), providers: impl.map((x) => ({ title: x.title, provides: x.provides || [] })) };
+    }
+    return out;
+  }
+  isListed(pg) {
+    const m = pg.metadata || {};
+    const no = (v) => v === false || v === 0 || ["false", "0", "no", "off"].includes(String(v).toLowerCase());
+    const yes = (v) => v === true || v === 1 || ["true", "1", "yes", "on"].includes(String(v).toLowerCase());
+    return !("published" in m && no(m.published)) && !("hideInMenu" in m && yes(m.hideInMenu)) && !(this.fragments || []).includes(pg.id);
+  }
+  listRecords(type, query = {}) {
+    const { listed, ...rest } = query;
+    return Object.values(this.records[type] || {}).filter((r) => (listed === undefined || (type === "page" && this.isListed(r) === listed)) && Object.entries(rest).every(([k, v]) => r[k] === v));
+  }
+  siteInfo() {
+    if (!this.site) return null;
+    const rec = (this.records.site || {})[this.site.id] || {};
+    const domain = rec.metadata && rec.metadata.site && rec.metadata.site.domain;
+    const url = String(domain || `https://haxcms.example.invalid/sites/${this.site.name}/`).replace(/\/?$/, "/");
+    return { ...this.site, url };
+  }
+  elements(p) {
+    const d = join(p.dir, "registries/elements");
+    return existsSync(d) ? readdirSync(d).filter((f) => /\.(ya?ml|json)$/.test(f)).sort().map((f) => readAny(join(d, f))) : [];
+  }
+  // legacy.settings (spec/02): a plugin setting still living at its old core location. `config:a.b` is the core
+  // config; anything else is a path in the site's site.json.
+  legacyLocation(path) {
+    if (path.startsWith("config:")) return { type: "config", id: "core", keys: path.slice(7).split(".") };
+    return { type: "site", id: this.site.id, keys: path.split(".") };
+  }
+  legacyValue(path) {
+    if (!this.site && !path.startsWith("config:")) return undefined;
+    const { type, id, keys } = this.legacyLocation(path);
+    return keys.reduce((o, k) => (o == null ? undefined : o[k]), (this.records[type] || {})[id]);
+  }
+  // reads fall back to the old location until the move on first install has run
+  // (a default does not count as a value; only one someone saved does)
+  effectiveSettings(p) {
+    const out = { ...p.settings };
+    for (const [key, path] of Object.entries((p.manifest.legacy || {}).settings || {})) {
+      if (p.explicit.has(key)) continue;
+      const v = this.legacyValue(path);
+      if (v !== undefined && v !== null && v !== "") out[key] = this.coerceSetting(p, key, v);
+    }
+    return out;
+  }
+  // old values were often strings ("1", "true"); they take the type of the settings form field they move into
+  coerceSetting(p, key, v) {
+    const f = p.form.find((x) => x.property === key);
+    if (!f) return v;
+    if (f.inputMethod === "boolean") return v === true || v === 1 || ["1", "true", "yes", "on"].includes(String(v).toLowerCase());
+    if (f.inputMethod === "number") return Number(v);
+    return v;
+  }
+  // first install: core moves each legacy setting into the plugin's settings and removes the old copy, through the
+  // normal config and entity hooks, so a plugin needs no install code for it
+  async moveLegacySettings(p) {
+    const moved = {};
+    for (const [key, path] of Object.entries((p.manifest.legacy || {}).settings || {})) {
+      const v = this.legacyValue(path);
+      if (v === undefined || v === null || v === "") continue;
+      if (!p.explicit.has(key)) moved[key] = this.coerceSetting(p, key, v);
+      const { type, id, keys } = this.legacyLocation(path);
+      const rec = structuredClone(this.records[type][id]);
+      // remove the key, then any parent it leaves empty
+      const chain = [rec];
+      for (const k of keys.slice(0, -1)) chain.push(chain[chain.length - 1][k]);
+      delete chain[chain.length - 1][keys[keys.length - 1]];
+      for (let i = chain.length - 1; i > 0; i--) if (chain[i] && typeof chain[i] === "object" && !Object.keys(chain[i]).length) delete chain[i - 1][keys[i - 1]]; else break;
+      await this.saveEntity(type, rec);
+    }
+    if (Object.keys(moved).length) {
+      const r = await this.saveConfig(p.id, moved);
+      if (r.status !== 200) throw new Error(`moving legacy settings failed: ${r.body.error}`);
+      this.log.push({ level: "info", plugin: p.id, message: `moved ${Object.keys(moved).join(", ")} from the core location into plugin settings` });
+    }
+  }
+  // ctx.fetch: egress is checked on every hop, the call recorded, and fetchOnce answers each hop (the case's
+  // `fetch` fakes here; a host's network); without a fake the network is simply off
+  async fetchFor(p, url, init = {}) {
+    // redirects are followed (up to 5), and every hop is checked again: egress list, then the SSRF guard (spec/13)
+    let current = String(url);
+    for (let hop = 0; hop < 6; hop++) {
+      const host = new URL(current).hostname;
+      const hosts = this.egressHosts(p);
+      if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.|\[?::1\]?$)/.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || host.endsWith(".internal") || host.endsWith(".local")) throw new Error(`fetch to ${host} not allowed (private address)`);
+      if (!(p.manifest.capabilities || []).includes("network:egress") || !(hosts.includes("*") || hosts.includes(host))) throw new Error(`fetch to ${host} not allowed${hop ? " (redirected)" : ""}`);
+      this.secretGuard(p, host, current, init, hop);
+      // header names are recorded so cases can see where a key travelled; values never are
+      this.fetchCalls.push({ plugin: p.id, method: (init.method || "GET").toUpperCase(), url: current, headers: Object.keys(headerMap(init.headers)).sort() });
+      const res = await this.fetchOnce(p, current, init, host);
+      const location = res.headers && res.headers.get ? res.headers.get("location") : null;
+      if ([301, 302, 303, 307, 308].includes(res.status) && location) { current = new URL(location, current).toString(); continue; }
+      res.url = current;
+      return res;
+    }
+    throw new Error("too many redirects");
+  }
+
+  // one hop, no redirect followed (fetchFor checks the next hop itself). Here the answer comes from the case's fakes,
+  // matched by exact URL, then the URL without its query, then the host; a host overrides this to go to the network.
+  async fetchOnce(p, url, init, host) {
+    const fakes = this.fetchFakes || {};
+    const fake = fakes[url] || fakes[url.split("?")[0]] || fakes[host];
+    if (!fake) throw new Error("network is disabled in the harness");
+    const status = fake.status ?? 200;
+    const headers = Object.fromEntries(Object.entries(fake.headers || {}).map(([k, v]) => [k.toLowerCase(), v]));
+    const body = typeof fake.body === "string" ? fake.body : JSON.stringify(fake.body ?? null);
+    return { status, ok: status < 400, url, headers: new Map(Object.entries(headers)), text: async () => body, json: async () => JSON.parse(body) };
+  }
+
+  // egress: fixed hosts, plus hosts of the URLs in any setting named by { setting } (spec/08)
+  egressHosts(p) {
+    return this.hostsFrom(p, p.manifest.egress || []);
+  }
+  // hosts named by a list of egress-shaped entries (egress itself, or a secret field's x-secret-egress)
+  hostsFrom(p, entries) {
+    const eff = this.effectiveSettings(p);
+    return entries.flatMap((e) => (typeof e === "string" ? [e] : e.any ? ["*"] : e.input ? (p.inputHost ? [p.inputHost] : []) : String(eff[e.setting] || "").split("\n").map((u) => { try { return new URL(u.trim()).hostname; } catch { return null; } }).filter(Boolean)));
+  }
+  // x-secret-egress (spec/07): a secret setting's value may only travel (URL, header or body; plain, URL-encoded or
+  // base64) to the hosts its field names. A secret field without x-secret-egress may go to any egress host.
+  secretGuard(p, host, url, init, hop) {
+    const eff = this.effectiveSettings(p);
+    const carriers = [String(url), ...Object.values(headerMap(init.headers)).map(String), typeof init.body === "string" ? init.body : ""];
+    for (const f of p.form) {
+      if (!f["x-secret"] || !Array.isArray(f["x-secret-egress"])) continue;
+      const v = eff[f.property];
+      if (typeof v !== "string" || v.length < 4) continue;
+      const forms = [v, encodeURIComponent(v), Buffer.from(v).toString("base64")];
+      if (!carriers.some((c) => forms.some((x) => c.includes(x)))) continue;
+      const allowed = this.hostsFrom(p, f["x-secret-egress"]);
+      if (!(allowed.includes("*") || allowed.includes(host))) throw new Error(`secret setting "${f.property}" may not be sent to ${host}${hop ? " (redirected)" : ""}`);
+    }
+  }
+  // x-hax-proxy (spec/05): a GET operation answered by core from the declaration, with no plugin code. Templates may
+  // read settings ({{settings.apiKey}}) and only the listed query parameters pass through from the caller.
+  async proxy(p, op, req) {
+    const d = op.proxy;
+    const fill = (v) => String(v).replace(/\{\{settings\.(\w+)\}\}/g, (m, k) => String(this.effectiveSettings(p)[k] ?? ""));
+    const u = new URL(fill(d.url));
+    for (const [k, v] of Object.entries(d.query || {})) u.searchParams.set(k, fill(v));
+    for (const k of d.pass || []) if (req.query[k] !== undefined) u.searchParams.set(k, String(req.query[k]));
+    try {
+      const res = await this.fetchFor(p, u.toString());
+      const text = await res.text();
+      let body; try { body = JSON.parse(text); } catch { body = text; }
+      return { status: res.status, body };
+    } catch (e) {
+      this.log.push({ level: "warn", plugin: p.id, message: `${op.operationId || "proxy"}: ${e.message}` });
+      return { status: 502, body: { error: `${u.hostname} could not be reached` } };
+    }
+  }
+  // ctx.exec in the harness: checks the exec list, records the call (file names only, never their content) and
+  // answers from the case's `exec` fakes; nothing runs
+  async execFor(p, cmd, args, opts = {}) {
+    if (!(p.manifest.capabilities || []).includes("exec:run") || !(p.manifest.exec || []).includes(cmd)) throw new Error(`${p.id} may not run "${cmd}" (not in its exec list)`);
+    if (!Array.isArray(args) || args.some((a) => typeof a !== "string")) throw new Error("exec args must be a list of strings (no shell)");
+    const call = { plugin: p.id, cmd, args: args.map((a) => a.replace(/\{tmp\}/g, "<tmp>")), files: Object.keys(opts.files || {}).sort() };
+    this.execCalls.push(call);
+    return this.execOnce(p, cmd, args, opts);
+  }
+  // runs one checked command. Here the answer comes from the case's exec fakes; a host overrides this to run the
+  // command for real (no shell, a private {tmp} folder for files, a timeout).
+  async execOnce(p, cmd, args, opts = {}) {
+    const fake = (this.execFakes || {})[cmd];
+    if (!fake) throw new Error(`exec "${cmd}" has no fake in this case (run.exec)`);
+    return { code: fake.code ?? 0, stdout: fake.stdout ?? "", stderr: fake.stderr ?? "" };
+  }
+  // privacy.consentSetting: requiresConsent counts only where that boolean setting is on (spec/05)
+  effectivePrivacy(p) {
+    const pr = p.manifest.privacy; if (!pr) return null;
+    if (!pr.consentSetting || p.settings[pr.consentSetting] === true) return pr;
+    return { ...pr, requiresConsent: [] };
+  }
+  status() { return this.plugins.map((p) => ({ id: p.id, status: p.status, reason: p.reason, unmet: p.unmet, limited: p.status === "active" ? p.limited || [] : [] })); }
+  active(id) { const p = this.get(id); return !!p && p.status === "active"; }
+  hookContract(name) { return CORE_HOOKS.find((c) => c.name === name) || this.plugins.map((p) => p.hookDefs[name]).find(Boolean); }
+
+  // a required settings field without a value is an unmet requirement on its own (spec/03); hooks add the rest
+  requiredUnmet(p) {
+    const eff = this.effectiveSettings(p);
+    // what this backend's target cannot give the plugin comes first (spec/14): no setting fixes that
+    return [...(p.targetUnmet || []), ...p.form.filter((f) => f.required && (eff[f.property] === undefined || eff[f.property] === null || eff[f.property] === "")).map((f) => ({ key: `settings.${f.property}`, message: `Set ${f.title || f.property}` }))];
+  }
+  async refreshStatus(p) {
+    const before = await this.fire("plugin.before.requirements", this.requiredUnmet(p), { only: p.id, includeInactive: true });
+    p.unmet = before.subject || [];
+    const prev = p.status;
+    p.status = p.unmet.length ? "inactive" : "active";
+    await this.fire("plugin.after.requirements", { id: p.id, scope: "system", status: p.status, unmet: p.unmet }, { only: p.id, includeInactive: true, previous: prev });
+  }
+
+  // ---- enable / disable (spec/03) ----
+  async enable(id) {
+    const p = this.get(id);
+    if (!p) return { status: 404, body: { error: "not installed" } };
+    if (p.status === "refused") return { status: 409, body: { error: p.reason } };
+    const subject = { id, version: p.manifest.version, scope: "system" };
+    const wasStatus = p.status;
+    await this.loadEntry(p);
+    if (p.status === "failed" && !p.entry && p.reason && p.reason.startsWith("entry failed")) return { status: 409, body: { error: p.reason, status: "failed", previous: wasStatus } };
+    // a dependency that is off keeps it off; the caller enables the dependency first (after confirmation, spec/03)
+    const missing = (p.manifest.dependencies || []).map((d) => d.split("@")[0]).filter((d) => { const x = this.get(d); return !x || !(x.status === "active" || x.status === "inactive"); });
+    if (missing.length) return { status: 409, body: { error: "enable its dependencies first", dependencies: missing } };
+    p.reason = null;
+    p.status = "active"; // hooks of the plugin itself run during its own enable
+    try {
+      const first = !this.installed.has(`${id}:system`);
+      for (const name of [...(first ? ["plugin.before.install"] : []), "plugin.before.enable"]) {
+        const r = await this.fire(name, subject, { strict: true });
+        if (r.veto) throw new Error(r.veto.message);
+      }
+      if (first) { this.installed.add(`${id}:system`); await this.moveLegacySettings(p); await this.fire("plugin.after.install", subject, { strict: true }); }
+      await this.fire("plugin.after.enable", subject, { strict: true });
+      await this.refreshStatus(p);
+      return { status: 200, body: { id, status: p.status } };
+    } catch (e) {
+      p.status = "failed"; p.reason = e.message;
+      this.log.push({ level: "error", plugin: id, message: `enable failed: ${e.message}` });
+      return { status: 409, body: { error: e.message, status: "failed", previous: wasStatus } };
+    }
+  }
+
+  async disable(id) {
+    const p = this.get(id);
+    if (!p) return { status: 404, body: { error: "not installed" } };
+    if (p.manifest.required) return { status: 409, body: { error: "required plugins cannot be disabled" } };
+    const dependents = this.plugins.filter((x) => (x.status === "active" || x.status === "inactive") && (x.manifest.dependencies || []).some((d) => d.split("@")[0] === id)).map((x) => x.id);
+    if (dependents.length) return { status: 409, body: { error: "other plugins depend on it", dependents } };
+    const subject = { id, version: p.manifest.version, scope: "system" };
+    const r = await this.fire("plugin.before.disable", subject);
+    if (r.veto) return { status: r.veto.status || 409, body: { error: r.veto.message } };
+    await this.fire("plugin.after.disable", subject);
+    p.status = "disabled"; p.reason = "disabled";
+    // blocks already placed keep rendering (the registry keeps every element); authors just can no longer insert or
+    // edit them, so the owner is told where they are (spec/07)
+    const tags = this.elements(p).filter((e) => e.role === "block").map((e) => e.tag);
+    const inUse = Object.values(this.records.page || {}).map((pg) => ({ page: pg.id, tags: tags.filter((t) => new RegExp(`<${t}[\\s>/]`).test(pg.content || "")) })).filter((x) => x.tags.length);
+    return { status: 200, body: { id, status: "disabled", ...(inUse.length ? { inUse } : {}) } };
+  }
+
+  // ---- settings (spec/13 section 7) ----
+  async saveConfig(id, values) {
+    const p = this.get(id);
+    const subject = { plugin: id, scope: "system", values: { ...p.settings, ...values } };
+    const before = await this.fire("config.before.save", subject, { previous: { ...p.settings }, configOf: id });
+    if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
+    const prev = { ...p.settings };
+    p.settings = { ...before.subject.values };
+    for (const k of Object.keys(values)) p.explicit.add(k);
+    await this.fire("config.after.save", { ...before.subject }, { previous: prev, configOf: id });
+    if (p.status === "active" || p.status === "inactive") await this.refreshStatus(p);
+    return { status: 200, body: { status: p.status }, warnings: before.warnings || [] };
+  }
+
+  // ---- stores ----
+  storeKey(p, id) {
+    const s = p.stores[id];
+    if (!s) throw new Error(`${p.id}: unknown store "${id}"`);
+    if (SITE_SCOPES.includes(s.scope)) this.requireSite(`${p.id}: store "${id}" (${s.scope} scope)`);
+    return `${p.id}:${s.scope}:${["site", "siteData", "manifest"].includes(s.scope) ? this.site.id : "-"}:${id}`;
+  }
+  readStore(p, id) {
+    const s = p.stores[id];
+    if (!s) throw new Error(`${p.id}: unknown store "${id}"`);
+    if (p.storeOverrides && id in p.storeOverrides) return structuredClone(p.storeOverrides[id]);
+    if (s.scope === "package") return readAny(join(p.dir, "data", s.file));
+    if (s.scope === "manifest") { this.requireSite(`${p.id}: store "${id}" (manifest scope)`); const v = getPath(this.records.site[this.site.id], `metadata.plugins.${p.id}.${id}`); return v === undefined ? null : structuredClone(v); }
+    const v = this.memory.get(this.storeKey(p, id));
+    return v === undefined ? null : structuredClone(v);
+  }
+  writeStore(p, id, value) {
+    if (p.stores[id] && p.stores[id].scope === "package") throw new Error(`${p.id}: store "${id}" is read-only (package scope)`);
+    if (p.storeOverrides) delete p.storeOverrides[id];
+    if (p.stores[id] && p.stores[id].scope === "manifest") { this.requireSite(`${p.id}: store "${id}" (manifest scope)`); this.bump("site", this.site.id); const site = this.records.site[this.site.id]; site.metadata = site.metadata || {}; site.metadata.plugins = site.metadata.plugins || {}; site.metadata.plugins[p.id] = { ...(site.metadata.plugins[p.id] || {}), [id]: structuredClone(value) }; return; }
+    this.memory.set(this.storeKey(p, id), structuredClone(value));
+  }
+
+  // ctx.storage.update (spec/04): read, change and write one store as a single step. Updates of the same store
+  // queue behind each other, so two requests that each add one vote end with two votes; a read followed by a write
+  // can lose one. A backend with several processes (haxcms-php) takes a file lock for the same span.
+  async updateStore(p, id, fn) {
+    if (p.stores[id] && p.stores[id].scope === "package") throw new Error(`${p.id}: store "${id}" is read-only (package scope)`);
+    const key = this.storeKey(p, id);
+    const before = this.storeLocks.get(key) || Promise.resolve();
+    let release;
+    const mine = before.then(() => new Promise((r) => { release = r; }));
+    this.storeLocks.set(key, mine);
+    await before;
+    try {
+      const next = await fn(this.readStore(p, id));
+      if (next !== undefined) this.writeStore(p, id, next);
+      return next === undefined ? this.readStore(p, id) : structuredClone(next);
+    } finally {
+      release();
+      if (this.storeLocks.get(key) === mine) this.storeLocks.delete(key);
+    }
+  }
+
+  // A front-end file of a plugin, for GET .../plugins/<id>/assets/<path> (spec/07, assets). Only files under
+  // frontend/dist of a plugin that is on, with an extension from the list, and (once `hax plugin build` has written
+  // the manifest's `assets`) only the files that list names. Returns { status, file, type } or { status: 404 }:
+  // every refusal is the same 404, so the route says nothing about what exists.
+  asset(pluginId, path) {
+    const none = { status: 404 };
+    const p = this.get(String(pluginId));
+    if (!p || !(p.status === "active" || p.status === "inactive")) return none;
+    const rel = String(path || "");
+    if (!rel || rel.includes("\\") || rel.includes("\0") || rel.split("/").some((seg) => seg === "" || seg === "." || seg === ".." || seg.startsWith("."))) return none;
+    const type = ASSET_TYPES[rel.slice(rel.lastIndexOf(".")).toLowerCase()];
+    if (!type) return none;
+    const base = join(p.dir, "frontend", "dist");
+    const file = join(base, ...rel.split("/"));
+    if (!file.startsWith(base + sep) || !existsSync(file) || !statSync(file).isFile()) return none;
+    // a link that leaves frontend/dist is not served
+    if (!realpathSync(file).startsWith(realpathSync(base) + sep)) return none;
+    if (Array.isArray(p.manifest.assets)) {
+      const entry = p.manifest.assets.find((a) => a && a.id === rel);
+      if (!entry) return none;
+      // a file changed since the build is not what was packaged, reviewed or signed
+      if (entry.hash !== `sha256-${createHash("sha256").update(readFileSync(file)).digest("base64")}`) return none;
+    }
+    return { status: 200, file, type };
+  }
+
+  // ---- ctx (spec/13 section 4) ----
+  userFor(p) {
+    if (!this.user) return null;
+    const full = (p.manifest.capabilities || []).includes("users:full");
+    const out = {};
+    for (const [k, v] of Object.entries(this.user)) if (k !== "passwordHash" && k !== "tokens" && (full || LIMITED_USER.includes(k))) out[k] = v;
+    return out;
+  }
+
+  makeCtx(p, extras = {}) {
+    const backend = this;
+    const warnings = [];
+    const readRevs = new Map();
+    const tx = extras.transaction || backend.currentTx || { id: `t${Date.now()}`, origin: "implicit", bulk: false, operations: [], marks: {} };
+    const ctx = {
+      subject: extras.subject,
+      previous: extras.previous,
+      // entity hooks: the concrete type (a subscription to file also sees mediaItem, which extends it)
+      entityType: extras.entityType || null,
+      request: extras.request,
+      veto: (message, status = 409) => ({ __veto: true, message, status }),
+      warn: (message, severity = "warning") => { warnings.push({ message, severity }); },
+      respond: (html) => ({ __respond: html }),
+      settings: Object.freeze(backend.effectiveSettings(p)),
+      storage: { read: async (id) => backend.readStore(p, id), write: async (id, v) => backend.writeStore(p, id, v), update: async (id, fn) => backend.updateStore(p, id, fn) },
+      package: {
+        read: async (path, { binary = false } = {}) => {
+          const full = normalize(join(p.dir, path));
+          if (!full.startsWith(join(p.dir, "data") + sep)) throw new Error("package.read is limited to the plugin's data/ folder");
+          return binary ? readFileSync(full) : readFileSync(full, "utf8");
+        },
+        // files under a folder of data/, recursively, as paths relative to that folder
+        list: async (path) => {
+          const base = normalize(join(p.dir, path));
+          if (base !== join(p.dir, "data") && !base.startsWith(join(p.dir, "data") + sep)) throw new Error("package.list is limited to the plugin's data/ folder");
+          const walk = (d, pre = "") => (existsSync(d) ? readdirSync(d).sort().flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f), `${pre}${f}/`) : [`${pre}${f}`])) : []);
+          return walk(base);
+        },
+      },
+      haxcms: { ...backend.haxcms },
+      plugin: { id: p.id, version: p.manifest.version, scope: "system" },
+      // site.url: the public base URL with a trailing slash (site.json metadata.site.domain, else the deployment's)
+      site: backend.siteInfo(),
+      now: () => backend.now,
+      user: backend.userFor(p),
+      log: Object.fromEntries(["info", "warn", "error"].map((level) => [level, (message, data) => backend.log.push({ level, plugin: p.id, message, data })])),
+      fetch: async (url, init = {}) => backend.fetchFor(p, url, init),
+      config: { save: async (values) => backend.saveConfig(p.id, values) },
+      // the only sanctioned way to run a process (spec/13): commands outside the exec list are refused
+      exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
+      archive: { read: async (data, opts = {}) => readZip(data, opts) },
+      // call a core contract another plugin implements (a site importer hands markdown to import.file); the callee
+      // runs with its own ctx and capabilities. Returns the implementer's result (or { error }).
+      contracts: {
+        call: async (name, op, input, opts = {}) => {
+          try { const r = await backend.callContract(name, op, input, { only: opts.plugin }); return r.length ? r[0].result : { error: `no active implementer of ${name}` }; }
+          catch (e) { return { error: e.message }; }
+        },
+      },
+      // merged registries (core plus active plugins), read-only
+      registries: { theme: async (element) => backend.themeEntry(element) },
+      plugins: { contract: async (opts = {}) => backend.unifiedContract(opts), list: async () => backend.activeList(), skills: async (audience) => backend.pluginSkills(audience), operations: async (filter = {}) => backend.pluginOperations(filter), prompts: async () => backend.pluginPrompts() },
+      files: {
+        writeManaged: async (path, content) => backend.writeManaged(p, path, content),
+        readManaged: async (path) => (backend.managed.get(path) || {}).content ?? null,
+        // a site's own files (uploads) live under files/; needs files:write
+        put: async (path, data) => backend.putSiteFile(p, path, data),
+        remove: async (path) => backend.removeSiteFile(p, path),
+      },
+      assets: { url: (path) => backend.assetUrl(p, path) },
+      entities: {
+        get: async (type, id) => {
+          backend.requireCap(p, type, "read");
+          if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
+          const key = type === "site" ? id || backend.site.id : id;
+          const r = (backend.records[type] || {})[key];
+          readRevs.set(`${type}:${key}`, backend.rev(type, key));
+          return r ? structuredClone(r) : null;
+        },
+        // query `listed: true` on pages: what an anonymous visitor can open (published, not hidden from the menu, not a
+        // fragment such as region content); feeds, sitemaps, search and llms.txt all use the same rule (spec/13)
+        list: async (type, query = {}) => { backend.requireCap(p, type, "read"); if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.listRecords(type, query).map((r) => structuredClone(r)); },
+        delete: async (type, id) => { backend.requireCap(p, type, "write"); if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.deleteEntity(type, id); },
+        save: async (type, record) => {
+          backend.requireCap(p, type, "write");
+          if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
+          const key = type === "site" ? record.id || backend.site.id : record.id || record.uuid;
+          const seen = readRevs.get(`${type}:${key}`);
+          // a copy read before someone else changed the record is refused rather than silently overwriting their change
+          if (seen !== undefined && seen !== backend.rev(type, key)) {
+            backend.log.push({ level: "error", plugin: p.id, message: `stale ${type} ${key}: changed since it was read; re-read and try again` });
+            return { record: structuredClone((backend.records[type] || {})[key]), conflict: true };
+          }
+          const r = await backend.saveEntity(type, record);
+          readRevs.set(`${type}:${key}`, backend.rev(type, key));
+          return r;
+        },
+      },
+      pluginEnabled: (id) => backend.active(id),
+      transaction: Object.defineProperty(tx, "run", { value: (fn, opts = {}) => backend.transaction(fn, opts), enumerable: false, configurable: true }),
+      hooks: {
+        fire: async (name, subject, opts = {}) => {
+          const core = CORE_HOOKS.find((c) => c.name === name);
+          if (!p.hookDefs[name] && !(core && core.definedBy === p.id)) throw new Error(`${p.id} can only fire hooks it defines (not "${name}")`);
+          return backend.fire(name, subject, { ...opts, transaction: tx });
+        },
+      },
+      __warnings: warnings,
+    };
+    return ctx;
+  }
+
+  // skills of active plugins for one audience, with their files (SKILL.md first); .md/.json/.txt only
+  pluginSkills(audience) {
+    const out = [];
+    for (const x of this.plugins.filter((q) => q.status === "active")) for (const sk of x.manifest.skills || []) {
+      if (sk.audience !== audience) continue;
+      const dir = join(x.dir, "skills", sk.name);
+      if (!existsSync(join(dir, "SKILL.md"))) continue;
+      const md = readFileSync(join(dir, "SKILL.md"), "utf8");
+      const fm = /^---\n([\s\S]*?)\n---/.exec(md);
+      const meta = fm ? parse(fm[1]) : {};
+      const walk = (d, pre = "") => readdirSync(d).sort().flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f), `${pre}${f}/`) : [`${pre}${f}`]));
+      const files = walk(dir).filter((f) => /\.(md|json|txt)$/.test(f)).sort((a, b) => (a === "SKILL.md" ? -1 : b === "SKILL.md" ? 1 : a.localeCompare(b))).map((f) => ({ path: f, content: readFileSync(join(dir, f), "utf8") }));
+      out.push({ plugin: x.id, name: sk.name, description: meta.description || "", files });
+    }
+    return out;
+  }
+  // managed files: only with output:managedFiles and only paths matching the manifest's managedFiles patterns
+  writeManaged(p, path, content) {
+    const caps = p.manifest.capabilities || [];
+    if (!caps.includes("output:managedFiles")) throw new Error(`${p.id} needs output:managedFiles to write ${path}`);
+    const ok = (p.manifest.managedFiles || []).map((x) => (typeof x === "string" ? x : x.path)).some((pat) => new RegExp("^" + pat.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*\*/g, "\u0000").replace(/\*/g, "[^/]*").replace(/\u0000/g, ".*") + "$").test(path));
+    if (!ok || path.includes("..")) throw new Error(`${p.id} may not write ${path}: not in its managedFiles`);
+    const owner = this.managed.get(path);
+    if (owner && owner.plugin !== p.id) throw new Error(`${path} is managed by ${owner.plugin}`);
+    this.managed.set(path, { plugin: p.id, content: String(content) });
+    return { path };
+  }
+  sitePath(p, path) {
+    const clean = String(path).replace(/^\/+/, "");
+    if (!/^files\/[A-Za-z0-9._\/-]+$/.test(clean) || clean.includes("..")) throw new Error(`${p.id}: site files live under files/ (${path})`);
+    this.requireSite(`${p.id}: site files`);
+    return join(this.site.path, clean);
+  }
+  putSiteFile(p, path, data) {
+    this.requireCap(p, "file", "write");
+    const full = this.sitePath(p, path);
+    this.rememberFile(full);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, Buffer.isBuffer(data) ? data : Buffer.from(String(data), "base64"));
+    return { path };
+  }
+  rememberFile(full) {
+    const snap = this.currentTx && this.currentTx.__snap;
+    if (snap && !snap.files.has(full)) snap.files.set(full, existsSync(full) ? readFileSync(full) : null);
+  }
+  removeSiteFile(p, path) {
+    this.requireCap(p, "file", "write");
+    const full = this.sitePath(p, path);
+    this.rememberFile(full);
+    try { rmSync(full); return { removed: true }; } catch { return { removed: false }; }
+  }
+  // operations of active plugins, for discovery (the MCP plugin lists those with x-hax-mcp)
+  pluginOperations({ mcp } = {}) {
+    const out = [];
+    for (const x of this.plugins.filter((q) => q.status === "active")) {
+      if (!x.manifest.openapi) continue;
+      const api = readAny(join(x.dir, x.manifest.openapi));
+      for (const [path, verbs] of Object.entries(api.paths || {})) for (const [verb, op] of Object.entries(verbs)) {
+        if (!op || !op.operationId) continue;
+        if (mcp && op["x-hax-mcp"] !== true) continue;
+        const scope = op["x-hax-scope"] || api["x-hax-scope"] || "site";
+        out.push({ plugin: x.id, operationId: op.operationId, method: verb.toUpperCase(), path: `${scope === "system" ? "/system/api" : "/x/api"}/v1/plugins/${x.id}${path}`, summary: op.summary || "", readOnly: verb === "get", mcp: op["x-hax-mcp"] === true });
+      }
+    }
+    return out;
+  }
+  // prompts of active plugins: docs/prompts.yaml, then register.before.prompts (spec/07, plugin screen)
+  staticPrompts() {
+    const list = [];
+    for (const x of this.plugins.filter((q) => q.status === "active")) if (x.manifest.docs && x.manifest.docs.prompts && existsSync(join(x.dir, x.manifest.docs.prompts))) list.push(...(readAny(join(x.dir, x.manifest.docs.prompts)).prompts || []).map((pr) => ({ plugin: x.id, ...pr })));
+    return list;
+  }
+  async pluginPrompts() {
+    if (this.collectingPrompts) return this.collectingPrompts; // a prompts hook asking for prompts gets the list so far
+    let list = this.staticPrompts();
+    this.collectingPrompts = list;
+    try { list = (await this.fire("register.before.prompts", list)).subject; } finally { this.collectingPrompts = null; }
+    return list;
+  }
+  activeList() {
+    // implements: contract names only (an entry may be { name, accepts }), so a contract's definer can list its implementers
+    return this.plugins.filter((x) => x.status === "active").map((x) => ({ id: x.id, version: x.manifest.version, privacy: this.effectivePrivacy(x), capabilities: x.manifest.capabilities || [], skills: x.manifest.skills || [], implements: (x.manifest.implements || []).map((i) => (typeof i === "string" ? i : i.name)) }));
+  }
+  assetUrl(p, path) {
+    if (!/^frontend\/dist\/[A-Za-z0-9._\/-]+$/.test(path) || path.includes("..")) throw new Error(`${p.id}: assets.url only serves files under frontend/dist`);
+    return `x/api/v1/plugins/${p.id}/assets/${path.slice("frontend/dist/".length)}`;
+  }
+
+  // ---- rebuild (spec/07 managed files): plugins mark fragment pages, then write their own files ----
+  async rebuild(reason = "save") {
+    this.requireSite("rebuild");
+    const before = await this.fire("rebuild.before", { scope: "site", siteId: this.site.id, reason, fragments: [] });
+    if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
+    const fragments = [...new Set(before.subject.fragments || [])];
+    this.fragments = fragments;
+    const pages = Object.values(this.records.page || {});
+    const listed = pages.filter((pg) => this.isListed(pg));
+    let llms = listed.map((pg) => `- [${pg.title}](${pg.slug || pg.id})`).join("\n");
+    // authoring side: the block list comes from active plugins only; the element registry keeps every installed
+    // element so placed blocks keep hydrating after their pack is turned off (spec/07)
+    const blocks = this.plugins.filter((x) => x.status === "active").flatMap((x) => this.elements(x).filter((e) => e.role === "block").map((e) => e.tag)).sort();
+    const registry = Object.fromEntries(this.plugins.filter((x) => x.status !== "refused").flatMap((x) => this.elements(x).map((e) => [e.tag, e.path.startsWith("frontend/dist/") ? this.assetUrl(x, e.path) : e.path])).sort(([a], [b]) => a.localeCompare(b)));
+    await this.fire("rebuild.after", { scope: "site", siteId: this.site.id, reason, files: ["llms.txt", "wc-registry.json", "appstore.json"] });
+    // advertised managed files of active plugins (written during rebuild.after) are listed; core names none itself
+    const resources = this.plugins.filter((x) => x.status === "active").flatMap((x) => (x.manifest.managedFiles || []).filter((e) => typeof e === "object" && e.title && this.managed.has(e.path)).map((e) => `- [${e.title}](${e.path})`));
+    if (resources.length) llms += `\n\n## Resources\n${resources.join("\n")}`;
+    const appstore = this.plugins.filter((x) => x.status === "active").flatMap((x) => { const d = join(x.dir, "registries/appstore"); return existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".json")).sort().flatMap((f) => readAny(join(d, f)).apps || []) : []; });
+    return { status: 200, body: { fragments, llms, blocks, registry, apps: appstore.map((a) => a.details && a.details.title).filter(Boolean) } };
+  }
+
+  // ---- core entities (spec/13 ctx.entities) ----
+  requireCap(p, type, action) {
+    const area = { site: "site", page: "items", file: "files", config: "settings" }[type];
+    if (!area) return;
+    const caps = p.manifest.capabilities || [];
+    const ok = caps.includes(`${area}:${action}`) || (action === "read" && caps.includes(`${area}:write`));
+    if (!ok) throw new Error(`${p.id} needs the ${area}:${action} capability to ${action} ${type} records`);
+  }
+  // pages and site.json are files in a HAXcms site; writing them lets plugins that work with files (git) see real changes
+  writeToDisk(type, record) {
+    if (!this.site) return;
+    try {
+      if (type === "page") { const d = join(this.site.path, "pages", String(record.id)); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), String(record.content ?? record.title ?? "")); }
+      if (type === "site") writeFileSync(join(this.site.path, "site.json"), JSON.stringify(record, null, 2));
+    } catch { /* the folder is a stand-in; ignore */ }
+  }
+  bump(type, id) { const k = `${type}:${id}`; this.revs.set(k, (this.revs.get(k) || 0) + 1); }
+  rev(type, id) { return this.revs.get(`${type}:${id}`) || 0; }
+  async saveEntity(type, record) {
+    if (["site", "page", "file"].includes(type)) this.requireSite(`${type} records`);
+    const id = type === "site" ? record.id || this.site.id : record.id || record.uuid;
+    const store = (this.records[type] = this.records[type] || {});
+    const previous = store[id] ? structuredClone(store[id]) : undefined;
+    const op = previous ? "update" : "create";
+    const before = await this.fire(`entity.before.${op}`, { ...record, id }, { entity: type, previous });
+    if (before.veto) return { record: previous || null, veto: before.veto, warnings: before.warnings || [] };
+    const metaWarnings = this.checkPluginMetadata(type, before.subject);
+    store[id] = structuredClone(before.subject);
+    this.bump(type, id);
+    await this.writeToDisk(type, store[id]); // a host may write asynchronously
+    const after = await this.fire(`entity.after.${op}`, structuredClone(store[id]), { entity: type, previous });
+    // before-hook warnings travel back to whoever saved (the editor shows them; spec/06)
+    return { record: after.subject, warnings: [...(before.warnings || []), ...metaWarnings] };
+  }
+
+  async deleteEntity(type, id) {
+    const store = this.records[type] || {};
+    const previous = store[id];
+    if (!previous) return { deleted: false };
+    const before = await this.fire("entity.before.delete", structuredClone(previous), { entity: type });
+    if (before.veto) return { deleted: false, veto: before.veto };
+    delete store[id];
+    this.bump(type, id);
+    await this.fire("entity.after.delete", structuredClone(previous), { entity: type });
+    return { deleted: true };
+  }
+
+  // ---- personal data (spec/04): core exports and erases personalData stores by user id ----
+  personalStores() {
+    const out = [];
+    for (const p of this.plugins) for (const s of Object.values(p.stores)) if (s.personalData && s.scope !== "package" && (this.site || !SITE_SCOPES.includes(s.scope))) out.push({ p, s, key: s.userKey || "userId" });
+    return out;
+  }
+  // export and erase are core operations with before/after hooks (spec/04); plugins that keep personal data outside
+  // personalData stores answer through the privacy.export / privacy.delete contracts
+  async exportUser(userId) {
+    const before = await this.fire("user.before.export", { userId });
+    if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
+    const out = {};
+    for (const { p, s, key } of this.personalStores()) {
+      const v = this.readStore(p, s.id);
+      const rows = Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : [];
+      const mine = rows.filter((r) => r && r[key] === userId);
+      if (mine.length) out[`${p.id}.${s.id}`] = mine;
+    }
+    for (const r of await this.callContract("privacy.export", "export", { userId })) if (r.result != null) out[r.plugin] = r.result;
+    await this.fire("user.after.export", { userId, stores: Object.keys(out) });
+    return { status: 200, body: out };
+  }
+  // one transaction, so a before hook can leave marks for its after hook (the records are gone by then)
+  async eraseUser(userId) { return this.transaction(() => this.eraseUserNow(userId), { bulk: false, origin: "privacy" }); }
+  async eraseUserNow(userId) {
+    const before = await this.fire("user.before.erase", { userId });
+    if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
+    let removed = 0;
+    const by = {};
+    for (const { p, s, key } of this.personalStores()) {
+      const v = this.readStore(p, s.id);
+      let n = 0;
+      if (Array.isArray(v)) { const keep = v.filter((r) => !(r && r[key] === userId)); n = v.length - keep.length; if (n) this.writeStore(p, s.id, keep); }
+      else if (v && typeof v === "object") { const keep = Object.fromEntries(Object.entries(v).filter(([, r]) => !(r && r[key] === userId))); n = Object.keys(v).length - Object.keys(keep).length; if (n) this.writeStore(p, s.id, keep); }
+      if (n) by[`${p.id}.${s.id}`] = n;
+      removed += n;
+    }
+    for (const r of await this.callContract("privacy.delete", "delete", { userId })) { const n = (r.result && r.result.removed) || 0; if (n) by[r.plugin] = n; removed += n; }
+    await this.fire("user.after.erase", { userId, removed: by });
+    return { status: 200, body: { removed } };
+  }
+
+  // ---- upgrade steps (spec/13): every step newer than the installed version, in order ----
+  async upgrade(id, fromVersion) {
+    const p = this.get(id);
+    let versions;
+    if (this.runtime === "nodejs") versions = Object.keys((p.entry && p.entry.upgrades) || {});
+    else versions = ((await this.invoke(p, "list", "__list_upgrades", this.makeCtx(p))).value || []).map((m) => m.replace(/^upgrade_/, "").replace(/_/g, "."));
+    versions = versions.filter((v) => cmpVersion(v, fromVersion) > 0 && cmpVersion(v, p.manifest.version) <= 0).sort(cmpVersion);
+    const subject = { id, version: p.manifest.version, scope: "system" };
+    try {
+      await this.transaction(async (tx) => {
+        const b = await this.fire("plugin.before.upgrade", subject, { previous: fromVersion, strict: true, transaction: tx });
+        if (b.veto) throw new Error(b.veto.message);
+        for (const v of versions) {
+          const ctx = this.makeCtx(p, { transaction: tx, previous: fromVersion });
+          const r = this.runtime === "nodejs" ? { value: await p.entry.upgrades[v](ctx) } : await this.invoke(p, "upgrade", `upgrade_${v.replace(/\./g, "_")}`, ctx);
+          this.log.push({ level: "info", plugin: id, message: `upgrade step ${v} ran` });
+          if (r && r.missing) throw new Error(`upgrade step ${v} missing`);
+        }
+        await this.fire("plugin.after.upgrade", subject, { previous: fromVersion, transaction: tx });
+      }, { bulk: true, origin: "upgrade" });
+      return { status: 200, body: { id, ran: versions } };
+    } catch (e) {
+      p.status = "failed"; p.reason = `upgrade failed: ${e.message}`;
+      this.log.push({ level: "error", plugin: id, message: p.reason });
+      return { status: 409, body: { error: e.message, status: "failed" } };
+    }
+  }
+
+  // ---- transactions (spec/06): nested ones join the outer one ----
+  // atomic (opt-in): every record, store and site file the transaction wrote is put back if it fails, and no commit is
+  // made; the default stays as before (writes that happened stay), which is what the outline editor relies on
+  async transaction(fn, { bulk = true, origin = "harness", atomic = false } = {}) {
+    if (this.currentTx) {
+      if (atomic && !this.currentTx.atomic) throw new Error(`an atomic transaction cannot join the open non-atomic one (${this.currentTx.origin})`);
+      return fn(this.currentTx);
+    }
+    const tx = { id: `t${this.log.length}-${Date.now()}`, origin, bulk, atomic, operations: [], marks: {} };
+    const snap = atomic ? { records: structuredClone(this.records), memory: new Map([...this.memory].map(([k, v]) => [k, structuredClone(v)])), revs: new Map(this.revs), managed: new Map(this.managed), files: new Map() } : null;
+    Object.defineProperty(tx, "__snap", { value: snap, enumerable: false });
+    this.currentTx = tx;
+    const rollBack = async (message, status) => {
+      // restored in place: ctx objects made earlier hold references to these
+      for (const k of Object.keys(this.records)) delete this.records[k];
+      Object.assign(this.records, snap.records);
+      for (const [m, from] of [[this.memory, snap.memory], [this.revs, snap.revs], [this.managed, snap.managed]]) { m.clear(); for (const [k, v] of from) m.set(k, v); }
+      for (const [full, before] of snap.files) { if (before === null) rmSync(full, { force: true }); else { mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, before); } }
+      tx.ok = false; tx.failed = { message, status };
+      tx.marks = {}; // marked work (a commit, a reindex) is dropped with the writes
+      await this.fire("transaction.after.end", tx, { transaction: tx });
+      const e = new Error(message); e.rolledBack = true; e.status = status; throw e;
+    };
+    try {
+      await this.fire("transaction.before.start", tx, { transaction: tx });
+      await this.fire("transaction.after.start", tx, { transaction: tx });
+      let result;
+      try { result = await fn(tx); } catch (e) { if (atomic && !e.rolledBack) return await rollBack(String(e && e.message), e && e.status ? e.status : 500); throw e; }
+      if (atomic && result && result.__veto) return await rollBack(result.message, result.status || 409);
+      const end = await this.fire("transaction.before.end", tx, { transaction: tx });
+      if (atomic && end.veto) return await rollBack(end.veto.message, end.veto.status || 409);
+      tx.ok = !end.veto;
+      await this.fire("transaction.after.end", tx, { transaction: tx });
+      return result;
+    } finally {
+      this.currentTx = null;
+    }
+  }
+
+  // ---- invoking plugin code in the configured runtime ----
+  async invoke(p, kind, name, ctx, args = []) {
+    if (this.runtime === "nodejs") {
+      if (!p.entry) return { missing: true };
+      let fn;
+      if (kind === "operation") fn = p.entry.operations && p.entry.operations[name];
+      else if (kind === "hook") fn = p.entry.hooks && p.entry.hooks[name];
+      else if (kind === "contract") { const [c, op] = name.split("#"); fn = p.entry.contracts && p.entry.contracts[c] && p.entry.contracts[c][op]; }
+      else fn = p.entry[name];
+      if (!fn) return { missing: true };
+      return { value: await fn(ctx, ...args) };
+    }
+    const storeState = {};
+    for (const id of Object.keys(p.stores)) if (p.stores[id].scope !== "package" && (this.site || !SITE_SCOPES.includes(p.stores[id].scope))) storeState[id] = this.readStore(p, id);
+    const input = {
+      entry: join(p.dir, p.manifest.entry.php), class: studly(p.id), method: kind === "hook" ? camelHook(name) : kind === "contract" ? contractMethod(...name.split("#")) : name, args,
+      capabilities: p.manifest.capabilities || [], records: this.records, listedPages: Object.values(this.records.page || {}).filter((pg) => this.isListed(pg)).map((pg) => pg.id), currentSite: this.site ? this.site.id : null, pluginId: p.id, activePlugins: this.activeList(), operations: this.pluginOperations({}), prompts: this.staticPrompts(), skillsByAudience: { site: this.pluginSkills("site"), system: this.pluginSkills("system") }, managedFiles: Object.fromEntries([...this.managed].map(([k, v]) => [k, v.content])),
+      pluginDir: p.dir, packageStores: Object.fromEntries(Object.values(p.stores).filter((s) => s.scope === "package").map((s) => [s.id, s.file])),
+      overrides: p.storeOverrides || {},
+      // the system engine has no site, so a site-bound store refuses (the same message the reference throws)
+      refusedStores: this.site ? {} : Object.fromEntries(Object.values(p.stores).filter((st) => SITE_SCOPES.includes(st.scope)).map((st) => [st.id, `${p.id}: store "${st.id}" (${st.scope} scope): needs a site; this is the system engine`])),
+      contractImpls: Object.fromEntries(Object.keys(CORE_CONTRACTS).map((n) => [n, this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, n) && x.manifest.entry && x.manifest.entry.php).map((x) => ({ plugin: x.id, entry: join(x.dir, x.manifest.entry.php), class: studly(x.id), method: contractMethod(n, CORE_CONTRACTS[n].operations[0]), accepts: implEntry(x.manifest, n).accepts || null, dispatch: CORE_CONTRACTS[n].dispatch || "all" }))])),
+      fetch: { egress: (p.manifest.capabilities || []).includes("network:egress") ? this.egressHosts(p) : [], fakes: this.fetchFakes || {} },
+      exec: { allowed: (p.manifest.capabilities || []).includes("exec:run") ? p.manifest.exec || [] : [], fakes: this.execFakes || {} },
+      ctx: { now: this.now, entityType: ctx.entityType, subject: ctx.subject, previous: ctx.previous, settings: ctx.settings, haxcms: ctx.haxcms, plugin: ctx.plugin, site: ctx.site, user: ctx.user, transaction: { id: ctx.transaction.id, origin: ctx.transaction.origin, bulk: ctx.transaction.bulk, marks: ctx.transaction.marks }, stores: storeState, enabled: this.plugins.filter((x) => x.status === "active").map((x) => x.id) },
+    };
+    const out = await this.runPhp(input, p, ctx);
+    if (out.missing) return { missing: true };
+    if (out.thrown !== undefined) {
+      for (const call of out.execCalls || []) this.execCalls.push({ plugin: p.id, ...call });
+      for (const l of out.logs || []) this.log.push({ ...l, plugin: p.id });
+      throw new Error(out.thrown);
+    }
+    for (const [path, b64] of Object.entries(out.sitePuts || {})) this.putSiteFile(p, path, b64);
+    for (const path of out.siteRemoves || []) this.removeSiteFile(p, path);
+    for (const values of out.configSaves || []) await this.saveConfig(p.id, values);
+    for (const [path, content] of Object.entries(out.managedWrites || {})) this.writeManaged(p, path, content);
+
+    for (const call of out.execCalls || []) this.execCalls.push({ plugin: p.id, ...call });
+    for (const call of out.fetchCalls || []) this.fetchCalls.push({ plugin: p.id, ...call });
+    if (out.execError) throw new Error(out.execError);
+    for (const l of out.logs || []) this.log.push({ ...l, plugin: p.id });
+    ctx.__warnings.push(...(out.warnings || []));
+    Object.assign(ctx.transaction.marks, out.transaction && out.transaction.marks ? out.transaction.marks : {});
+    return { value: out.result };
+  }
+
+  // One PHP call. The bridge sends RPC lines for effects other plugins must see during the call (entity saves and
+  // deletes with their hooks and vetoes, store writes, hooks the plugin fires, contracts it calls, transactions);
+  // each runs here through the same ctx a Node plugin would use, and the reply goes back on stdin.
+  runPhp(input, p, ctx) {
+    return new Promise((resolve, reject) => {
+      const child = spawn("php", [join(here(), "php/bridge.php")], { stdio: ["pipe", "pipe", "pipe"] });
+      let buf = "", final = "", err = "", queue = Promise.resolve();
+      const txEnds = [];
+      const handle = async (msg) => {
+        const [a, b, c] = msg.args || [];
+        switch (msg.rpc) {
+          case "entities.save": return ctx.entities.save(a, b);
+          case "entities.delete": return ctx.entities.delete(a, b);
+          case "storage.write": await ctx.storage.write(a, b); return true;
+          case "hooks.fire": return ctx.hooks.fire(a, b, c || {});
+          case "contracts.call": return ctx.contracts.call(a, b, c, msg.args[3] || {});
+          case "fetch": { const r = await ctx.fetch(a, b || {}); const text = await r.text(); return { status: r.status, headers: Object.fromEntries(r.headers || []), body: text }; }
+          case "tx.begin": {
+            // open (or join) a transaction and hold it until tx.end
+            let release; const held = new Promise((r) => { release = r; });
+            let started; const ready = new Promise((r) => { started = r; });
+            let failure = null;
+            const done = this.transaction(async () => { started(); await held; if (failure) { const e = new Error(failure.message); e.status = failure.status; throw e; } }, { bulk: a && a.bulk !== false, origin: (a && a.origin) || "plugin", atomic: !!(a && a.atomic) });
+            done.catch(() => {});
+            await Promise.race([ready, done]);
+            txEnds.push({ release, done, fail: (m) => { failure = m; } });
+            return true;
+          }
+          case "tx.end": { const t = txEnds.pop(); if (t) { if (a && a.failed) t.fail({ message: a.failed, status: a.status || 500 }); t.release(); try { await t.done; } catch (e) { if (!e.rolledBack) throw e; return { rolledBack: true, error: e.message }; } } return true; }
+          default: throw new Error(`unknown rpc ${msg.rpc}`);
+        }
+      };
+      child.stdout.on("data", (chunk) => {
+        buf += chunk;
+        let i;
+        while ((i = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 1);
+          let msg = null; try { msg = JSON.parse(line); } catch { msg = null; }
+          if (msg && typeof msg === "object" && msg.rpc) {
+            queue = queue.then(async () => {
+              let reply;
+              try { reply = { result: (await handle(msg)) ?? null }; } catch (e) { reply = { error: String(e && e.message) }; }
+              child.stdin.write(JSON.stringify(reply) + "\n");
+            });
+          } else final += line + "\n";
+        }
+      });
+      child.stderr.on("data", (d) => { err += d; });
+      child.stdin.on("error", () => {});
+      child.on("error", reject);
+      child.on("close", async (code) => {
+        await queue;
+        final += buf;
+        if (code !== 0) return reject(new Error(`php bridge failed: ${err || final}`));
+        try { resolve(JSON.parse(final.trim())); } catch (e) { reject(new Error(`php bridge output: ${e.message}: ${final.slice(0, 300)} ${err}`)); }
+      });
+      child.stdin.write(JSON.stringify(input) + "\n");
+    });
+  }
+
+  // ---- contracts: core (or a plugin) calls every active implementer (spec/06, spec/13) ----
+  async callContract(name, op, input, { only } = {}) {
+    const results = [];
+    const def = CORE_CONTRACTS[name] || {};
+    if (def.dispatch === "chosen" && !only) throw new Error(`${name} calls one implementer the caller picks; choose one of: ${this.contractImplementers(name).map((x) => x.id).join(", ") || "none active"}`);
+    if (def.dispatch === "accepts" && !only) {
+      const ext = (String((input && input.name) || "").toLowerCase().match(/\.[a-z0-9]+$/) || [""])[0];
+      const p = this.plugins.find((x) => x.status === "active" && ((implEntry(x.manifest, name) || {}).accepts || []).includes(ext));
+      if (!p) throw new Error(`no active ${name} implementer accepts ${ext || "files without an extension"}`);
+      only = p.id;
+    }
+    // provides: call only the implementers that produce one of the named results asked for (input.provides);
+    // none named calls every implementer, like dispatch all
+    const wanted = def.dispatch === "provides" && input && Array.isArray(input.provides) && input.provides.length ? input.provides : null;
+    for (const p of this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, name) && (!only || x.id === only) && (!wanted || (implEntry(x.manifest, name).provides || []).some((v) => wanted.includes(v))))) {
+      const ctx = this.makeCtx(p, { subject: input });
+      // deployment host aliases (HAXiam: iam. sites are served from oer.) are applied to input.url by core, so
+      // importers stay deployment-neutral; then egress { input: url } opens that host for this call only
+      // a URL without a scheme gets https:// before anything else, so the reachable host is the one meant
+      if (input && typeof input.url === "string" && input.url.trim() && !/^[a-z][a-z0-9+.-]*:\/\//i.test(input.url.trim())) input = { ...input, url: `https://${input.url.trim()}` };
+      if (input && input.url && (this.urlAliases || []).length) { let u = String(input.url); for (const a of this.urlAliases) u = u.replace(new RegExp(a.from), a.to); input = { ...input, url: u }; }
+      let inputHost = null; try { inputHost = input && input.url ? new URL(input.url).hostname : null; } catch { inputHost = null; }
+      p.inputHost = inputHost;
+      try {
+        const r = await this.invoke(p, "contract", `${name}#${op}`, ctx, [input]);
+        if (!r.missing) results.push({ plugin: p.id, result: r.value ?? null });
+      } catch (e) { this.log.push({ level: "error", plugin: p.id, message: `${name}.${op}: ${e.message}` }); }
+      finally { p.inputHost = null; }
+    }
+    return results;
+  }
+  // entries written since the last flush go to log.sink implementers (never their own entries, to avoid loops)
+  async flushLog() {
+    const start = this.flushed || 0;
+    this.flushed = this.log.length;
+    const sinks = this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, "log.sink"));
+    if (!sinks.length) return;
+    for (const entry of this.log.slice(start, this.flushed)) for (const sink of sinks) {
+      if (entry.plugin === sink.id) continue;
+      await this.callContract("log.sink", "write", { time: new Date(0).toISOString(), scope: "system", ...entry }, { only: sink.id });
+    }
+    this.flushed = this.log.length;
+  }
+
+  // ---- operations (spec/13 section 5) ----
+  // `client` is who is calling when nobody is signed in: the request's address, as the backend's own limiter sees it
+  async call(operationId, request = {}, { credentials = "both", client = null } = {}) {
+    const p = this.plugins.find((x) => x.ops[operationId]);
+    if (!p || p.status !== "active") return { status: 404, body: { error: "not found" } };
+    const op = p.ops[operationId];
+    // `optional` auth (spec/05): an empty requirement {} next to the others lets anonymous calls through; the
+    // handler sees ctx.user = null and applies its own setting-based filter
+    const optional = op.security.some((req) => req && Object.keys(req).length === 0);
+    if (!op.public && !(optional && credentials === "none")) {
+      const needsJwt = op.security.some((req) => "bearerAuth" in req);
+      const needsUser = op.security.some((req) => "userTokenHeader" in req || "siteTokenHeader" in req);
+      if (needsJwt && credentials === "none") return { status: 401, body: { error: "unauthorized" } };
+      if (needsUser && credentials !== "both") return { status: 401, body: { error: op.security.some((req) => "siteTokenHeader" in req) ? "X-HAXCMS-Site-Token header is required for this endpoint" : USER_TOKEN_REQUIRED } };
+    }
+    // anonymous calls are limited per operation and client (spec/05): 60 a minute unless x-hax-rate-limit says otherwise
+    if (credentials === "none" && (op.public || optional)) {
+      const lim = op.rateLimit && Number(op.rateLimit.requests) > 0 ? op.rateLimit : RATE_DEFAULT;
+      const win = RATE_WINDOWS[lim.per] || RATE_WINDOWS.minute;
+      const key = `${operationId}|${client || "-"}`;
+      const slot = this.rate.get(key);
+      if (!slot || this.now - slot.start >= win) this.rate.set(key, { start: this.now, count: 1 });
+      else if (slot.count >= Number(lim.requests)) return { status: 429, headers: { "retry-after": String(Math.max(1, Math.ceil((slot.start + win - this.now) / 1000))) }, body: { error: "too many requests" } };
+      else slot.count++;
+    }
+    let req = { params: {}, query: {}, body: {}, headers: {}, files: [], ...request };
+    const before = await this.fire("rest.before.request", { method: op.verb.toUpperCase(), path: op.path, operationId, plugin: p.id, ...req });
+    if (before.veto) return { status: before.veto.status || 403, body: { error: before.veto.message } };
+    req = { ...req, ...before.subject };
+    if (op.proxy) {
+      const res = await this.proxy(p, op, req);
+      const after = await this.fire("rest.after.request", { status: res.status, headers: {}, body: res.body });
+      return { ...res, ...after.subject };
+    }
+    const makeOpCtx = () => { const c = this.makeCtx(p, { request: req }); if (credentials === "none") c.user = null; return c; }; // no credentials, no user, even on a public route
+    let ctx = op.atomic ? null : makeOpCtx();
+    try {
+      // x-hax-transaction: atomic wraps the whole operation; a veto it returns or a throw rolls everything back
+      const r = op.atomic
+        ? await this.transaction(async () => { ctx = makeOpCtx(); const out = await this.invoke(p, "operation", operationId, ctx, [req]); return out.value && out.value.__veto ? out.value : out; }, { bulk: true, atomic: true, origin: `operation:${operationId}` })
+        : await this.invoke(p, "operation", operationId, ctx, [req]);
+      if (r.missing) return { status: 501, body: { error: `operation ${operationId} is not implemented in ${this.runtime}` } };
+      const v = r.value;
+      // a response envelope has a numeric status and only status/headers/body keys (spec/13); anything else is a body,
+      // so a record with its own status and body fields (a comment: status "pending") is not mistaken for one
+      const envelope = v && typeof v === "object" && !Array.isArray(v) && Number.isInteger(v.status) && Object.keys(v).every((k) => ["status", "headers", "body"].includes(k));
+      const res = envelope ? v : { status: 200, body: v };
+      if (Buffer.isBuffer(res.body)) res.body = res.body.toString("utf8");
+      const after = await this.fire("rest.after.request", { status: res.status, headers: res.headers || {}, body: res.body });
+      return { ...res, ...after.subject, warnings: ctx.__warnings };
+    } catch (e) {
+      this.log.push({ level: "error", plugin: p.id, message: String(e && e.message) });
+      // a rolled-back atomic operation: a veto keeps its status and message, anything else stays a generic 500
+      if (e && e.rolledBack && e.status && e.status !== 500) return { status: e.status, body: { error: e.message, rolledBack: true } };
+      return { status: 500, body: { error: "internal error", ...(e && e.rolledBack ? { rolledBack: true } : {}) } };
+    }
+  }
+
+  // ---- hooks (spec/13 section 6) ----
+  lineage(entity) { const out = []; let e = entity; while (e) { out.unshift(e); e = this.entityParents[e]; } return out; } // parent first
+  subscribers(name, { entity, subject, previous, only, includeInactive, configOf } = {}) {
+    const out = [];
+    const lineage = entity ? this.lineage(entity) : [];
+    this.plugins.forEach((p, order) => {
+      if (only && p.id !== only) return;
+      const ownConfig = name.startsWith("config.") && configOf === p.id && p.status === "inactive";
+      if (!(p.status === "active" || ownConfig || (includeInactive && p.status === "inactive") || (includeInactive && p.status === "enabled"))) return;
+      for (const sub of p.manifest.hooks || []) {
+        let depthMatch = 0;
+        let matches = false;
+        const entityOk = (list) => { if (!list || !entity) return true; const i = lineage.findIndex((t) => list.includes(t)); depthMatch = i; return i >= 0; };
+        if (sub.name === name) matches = entityOk(sub.entities);
+        else {
+          const c = this.hookContract(sub.name);
+          if (c && c.aliasOf) matches = c.aliasOf.some((a) => a.hook === name && entityOk(a.entities) && (!a.changed || a.changed.some((path) => JSON.stringify(getPath(subject, path)) !== JSON.stringify(getPath(previous, path)))));
+        }
+        if (matches && name.startsWith("config.")) {
+          const scope = sub.config || [p.id];
+          matches = scope.includes("*") || scope.includes(configOf);
+        }
+        if (matches) out.push({ p, sub, order, depth: depthMatch });
+      }
+    });
+    // named stages first (contracts that define them, such as render.after), then priority, then the cascade
+    const stages = (this.hookContract(name) || {}).stages || [];
+    const stageOf = (x) => (stages.length ? Math.max(0, stages.indexOf(x.sub.stage || stages[0])) : 0);
+    return out.sort((a, b) => a.depth - b.depth || stageOf(a) - stageOf(b) || (b.sub.priority || 0) - (a.sub.priority || 0) || a.order - b.order);
+  }
+
+  requiredFieldsFor(entity) {
+    for (const t of this.lineage(entity).reverse()) for (const p of this.plugins) if (p.entities[t] && p.entities[t].requiredFields) return p.entities[t].requiredFields;
+    return null;
+  }
+
+  async fire(name, subject, opts = {}) {
+    let current = structuredClone(subject);
+    const warnings = [];
+    const setBy = {}; // top-level field -> plugin that last set it
+    const phase = (this.hookContract(name) || {}).phase || (name.includes(".after") || name.endsWith(".after") ? "after" : "before");
+    for (const { p, sub } of this.subscribers(name, { ...opts, subject })) {
+      // no re-entry (spec/06): a subscriber already running this hook further up the stack is skipped for the nested
+      // event (changelog saving a page from git.after.commit makes git commit and fire git.after.commit again)
+      const key = `${p.id}\u0000${sub.name}`;
+      this.running = this.running || new Set();
+      if (this.running.has(key)) { this.log.push({ level: "info", plugin: p.id, message: `${sub.name}: not re-entered while it is already running` }); continue; }
+      this.running.add(key);
+      const ctx = this.makeCtx(p, { subject: structuredClone(current), previous: opts.previous, transaction: opts.transaction, entityType: opts.entity });
+      try {
+        const limit = sub.timeout || this.hookTimeout;
+        const r = await withTimeout(this.invoke(p, "hook", sub.name, ctx), limit, `${p.id} ${sub.name}`);
+        warnings.push(...ctx.__warnings.map((w) => ({ ...w, plugin: p.id })));
+        if (r.missing) continue;
+        let v = r.value;
+        if (v && v.__veto) {
+          if (phase === "after") { this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: after hooks cannot veto; ignored` }); continue; }
+          return { subject: current, veto: { message: v.message, status: v.status || 409, plugin: p.id }, warnings, transaction: opts.transaction };
+        }
+        if (v && v.__respond !== undefined) return { subject: current, respond: v.__respond, warnings };
+        if (v !== undefined && v !== null) {
+          const req = opts.entity && name.startsWith("entity.") ? this.requiredFieldsFor(opts.entity) : null;
+          if (req && typeof v === "object" && req.some((f) => !(f in v))) { this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: returned ${opts.entity} is missing required fields; discarded` }); continue; }
+          // core's own check of what one subscriber returned, with that plugin's id (spec/06 core checks): it answers
+          // the value to keep, or null to discard this subscriber's change
+          if (typeof opts.check === "function") {
+            v = opts.check(v, p.id, structuredClone(current));
+            if (v === undefined || v === null) { this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: core refused what ${p.id} returned` }); continue; }
+          }
+          if (v && typeof v === "object" && current && typeof current === "object" && !Array.isArray(v)) {
+            for (const k of Object.keys(v)) {
+              if (JSON.stringify(v[k]) !== JSON.stringify(current[k])) {
+                if (setBy[k] && setBy[k] !== p.id) this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: ${p.id} overwrote "${k}" set by ${setBy[k]}` });
+                setBy[k] = p.id;
+              }
+            }
+          }
+          current = v;
+        }
+      } catch (e) {
+        this.log.push({ level: "error", plugin: p.id, message: `${sub.name}: ${e && e.message}` });
+        if (opts.strict) throw e;
+      } finally {
+        this.running.delete(key);
+      }
+    }
+    return { subject: current, warnings, transaction: opts.transaction };
+  }
+
+  // ---- render pipeline (spec/06): the same stages run for live pages and static publish ----
+  // mode: dynamic (served by the server), preview (the editor's preview) or publish (static output); spec/06
+  async render(page, { theme = "clean-one", mode = "dynamic" } = {}) {
+    this.requireSite("rendering");
+    // cacheable: a plugin whose output differs per visitor sets it to false, so caches skip the page (spec/06)
+    const ctx0 = { site: { id: this.site.id, name: this.site.name }, page, theme, mode, cacheable: true, head: [], content: page.content || "", body: { start: [], end: [] }, html: null };
+    const before = await this.fire("render.before", ctx0);
+    if (before.respond !== undefined) return { html: before.respond, cached: true };
+    let c = before.subject;
+    c.head.push(await this.describe(page, mode));
+    for (const stage of ["render.before.head", "render.after.head", "render.before.content", "render.after.content", "render.before.body", "render.after.body"]) c = (await this.fire(stage, c)).subject;
+    c.html = `<!doctype html><html><head>${c.head.join("")}</head><body>${c.body.start.join("")}<main>${c.content}</main>${c.body.end.join("")}</body></html>`;
+    c = (await this.fire("render.after", c)).subject;
+    return { html: c.html, cached: false };
+  }
+
+  // the site's machine-readable description (spec/06 describe.*): core's schema.org graph, which plugins may extend,
+  // written into the head as JSON a hook cannot break out of. A public site says it is free to read; a plugin that
+  // sells something adds its own Offers, or changes that one
+  async describe(page, mode) {
+    const url = `https://${this.site.name}.example/`;
+    const priv = !!(this.site.private);
+    const webSite = { "@type": "WebSite", "@id": `${url}#website`, url, name: this.site.name };
+    if (!priv) {
+      webSite.isAccessibleForFree = true;
+      webSite.offers = { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url, description: "Free to read; no account or payment needed." };
+    }
+    const graph = [webSite];
+    if (page) graph.push({ "@type": "WebPage", "@id": `${url}${page.slug || page.id}#webpage`, url: `${url}${page.slug || page.id}`, isPartOf: { "@id": webSite["@id"] } });
+    const subject = { siteId: this.site.id, page: page ? { id: page.id, slug: page.slug || null } : null, mode, private: priv, graph };
+    const out = (await this.fire("describe.before", subject)).subject;
+    // core keeps a changed graph only while it is still a list of typed nodes
+    const ok = out && Array.isArray(out.graph) && out.graph.every((n) => n && typeof n === "object" && !Array.isArray(n) && typeof n["@type"] === "string");
+    if (!ok) this.log.push({ level: "warn", plugin: "core", message: "describe.before: a hook returned a graph that is not a list of typed nodes; core's graph is used" });
+    const final = { ...subject, graph: ok ? out.graph : graph };
+    await this.fire("describe.after", final);
+    const json = JSON.stringify({ "@context": "https://schema.org", "@graph": final.graph }).replace(/</g, "\\u003c");
+    return `<script type="application/ld+json">${json}</script>`;
+  }
+}

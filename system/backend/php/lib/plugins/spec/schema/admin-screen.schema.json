@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/admin-screen.schema.json",
+  "title": "Plugin screen document - DRAFT",
+  "description": "What a plugin's screen operation (config/admin.yaml screen.operation) answers. The backend plugin builds it for the query it was called with; the workbench draws it with HAX elements (simple-fields for filters, its own table, buttons and confirm dialog), so plugins ship no admin code and every screen looks and behaves like the rest of the admin area. Every string is plain text: the workbench never renders a value as HTML.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "blocks"],
+  "properties": {
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "query": {
+      "type": "object",
+      "description": "The query values this screen was built for (page, pageSize, filter values), after the plugin applied its defaults and limits. The workbench keeps them in the address so a reload or a shared link returns to the same view.",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/notice" },
+          { "$ref": "#/$defs/stats" },
+          { "$ref": "#/$defs/filters" },
+          { "$ref": "#/$defs/table" },
+          { "$ref": "#/$defs/actions" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "notice" },
+        "level": { "enum": ["info", "warning", "error", "success"], "default": "info" },
+        "text": { "type": "string" }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "description": "A row of labelled counts.",
+      "properties": {
+        "type": { "const": "stats" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string" },
+              "value": { "type": ["string", "number"] },
+              "level": { "enum": ["info", "warning", "error", "success"] }
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["property", "title", "inputMethod"],
+      "description": "One simple-fields field, in the HAXSchema shape settings forms use.",
+      "properties": {
+        "property": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "inputMethod": { "enum": ["textfield", "select", "number", "boolean"] },
+        "options": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "fields"],
+      "description": "Fields whose values are sent back to the screen operation as query values. Changing a filter returns to page 1.",
+      "properties": {
+        "type": { "const": "filters" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+        "values": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "caption", "columns", "rows"],
+      "properties": {
+        "type": { "const": "table" },
+        "caption": { "type": "string", "description": "Accessible name of the table." },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "label"],
+            "properties": {
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "kind": { "enum": ["text", "time", "level", "code", "number"], "default": "text", "description": "time: an ISO date shown in the viewer's locale; level: a pill for info, warn or error; code: monospace, wrapped." }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } }
+        },
+        "rowKey": { "type": "string", "description": "Column whose value identifies a row; required when select is true." },
+        "select": { "type": "boolean", "default": false, "description": "Rows can be checked; actions with selection send the checked rowKey values." },
+        "empty": { "type": "string", "description": "Shown when there are no rows." },
+        "paging": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["page", "pageSize", "total"],
+          "description": "Previous and next call the screen operation again with page set; the page size picker sets pageSize.",
+          "properties": {
+            "page": { "type": "integer", "minimum": 1 },
+            "pageSize": { "type": "integer", "minimum": 1 },
+            "total": { "type": "integer", "minimum": 0 },
+            "pageSizes": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+          }
+        }
+      },
+      "if": { "properties": { "select": { "const": true } }, "required": ["select"] },
+      "then": { "required": ["rowKey"] }
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "actions" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "operation"],
+            "description": "A button (icon plus label) that calls one of the plugin's own operations. After a call that is not a download, the workbench shows the answer's message, if any, and calls the screen operation again with the same query.",
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "label": { "type": "string" },
+              "icon": { "type": "string" },
+              "variant": { "enum": ["default", "primary", "danger"], "default": "default" },
+              "operation": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+              "body": { "type": "object", "description": "Sent as the request body (non-GET operations)." },
+              "filters": { "type": "boolean", "default": false, "description": "Send the current filter values: as query values for a GET, inside the body as filters otherwise." },
+              "selection": { "enum": ["none", "required"], "default": "none", "description": "required: the button is disabled until rows are checked, and the checked rowKey values are sent as ids." },
+              "confirm": { "type": "string", "description": "Ask before calling; the call happens only when the person confirms." },
+              "download": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["formats"],
+                "description": "The operation answers a file. The workbench offers the formats, sends the chosen one as the query value named by param, and saves the answer under the name its Content-Disposition gives.",
+                "properties": {
+                  "param": { "type": "string", "default": "format" },
+                  "formats": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["value", "label"],
+                      "properties": { "value": { "type": "string" }, "label": { "type": "string" } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -12,9 +12,11 @@
  *   node scripts/sync-openapi-specs.js
  *   HAXCMS_NODEJS_ROOT=/path/to/haxcms-nodejs node scripts/sync-openapi-specs.js
  *
- * This is a manually invoked utility. It is NOT wired into any build step, the
- * ubiquity script, or any CI run. Run it after the NodeJS specs change and you
- * want the PHP backends to serve the updated contract.
+ * The ubiquity release makes the same copy (webcomponents
+ * scripts/ubiquity-push.sh STEP 3.2, haxtheweb/issues#3450), and the nightly
+ * backend-parity workflow reports any drift between releases. Run this by hand
+ * after the NodeJS specs change and you want the PHP backend to serve the
+ * updated contract before the next release.
  */
 const fs = require('fs')
 const path = require('path')

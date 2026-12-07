@@ -1,0 +1,47 @@
+{
+  "contracts": {
+    "import.platform": {
+      "description": "Turn content from another platform into pages for a new site",
+      "dispatch": "chosen",
+      "operations": [
+        "convert"
+      ]
+    },
+    "import.file": {
+      "description": "Turn an uploaded file (docx, pdf, pptx, xlsx, markdown, html) into pages of the current or a new site",
+      "dispatch": "accepts",
+      "operations": [
+        "convert"
+      ]
+    },
+    "log.sink": {
+      "description": "Receive every entry core and plugins write to the log",
+      "dispatch": "all",
+      "operations": [
+        "write"
+      ]
+    },
+    "privacy.export": {
+      "description": "Export what a plugin keeps about a user outside personalData stores",
+      "dispatch": "all",
+      "operations": [
+        "export"
+      ]
+    },
+    "privacy.delete": {
+      "description": "Erase what a plugin keeps about a user outside personalData stores",
+      "dispatch": "all",
+      "operations": [
+        "delete"
+      ]
+    },
+    "insights.check": {
+      "description": "Add checks to the Insights screen that core cannot make from stored content alone",
+      "dispatch": "provides",
+      "advertise": true,
+      "operations": [
+        "check"
+      ]
+    }
+  }
+}

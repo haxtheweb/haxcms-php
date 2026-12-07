@@ -1,0 +1,60 @@
+name: plugin spec copy
+# system/backend/php/lib/plugins/spec is a copy of haxtheweb/haxcms-plugins (the plugin spec,
+# its schemas, reference engine, conformance suite and core plugins), made by
+# the ubiquity release with that repository's scripts/contract-copy.mjs
+# (haxtheweb/issues#3450). It is never edited by hand: a change lands in
+# haxcms-plugins and arrives with the next copy.
+#
+# This makes a fresh copy from haxcms-plugins at the commit the copy names in
+# its CONTRACT.json and fails when the two differ in any byte, any file, or
+# CONTRACT.json itself. haxcms-nodejs runs the same check on its own copy, so both
+# backends carry exactly what haxcms-plugins published at that commit.
+on:
+  push:
+    branches: [master]
+  # No branch filter: stacked PRs (base is another feature branch) must run too.
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  COPY: system/backend/php/lib/plugins/spec
+jobs:
+  check:
+    name: The copy is haxcms-plugins at the commit it names
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The commit the copy names
+        id: source
+        run: |
+          set -euo pipefail
+          commit="$(jq -r '.commit' "$COPY/CONTRACT.json")"
+          if ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error file=$COPY/CONTRACT.json::CONTRACT.json does not name a commit; make the copy with scripts/contract-copy.mjs in haxtheweb/haxcms-plugins"
+            exit 1
+          fi
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Checkout haxcms-plugins at that commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: haxtheweb/haxcms-plugins
+          ref: ${{ steps.source.outputs.commit }}
+          path: .plugin-spec-source
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+      - name: Make a fresh copy and compare
+        run: |
+          set -euo pipefail
+          node .plugin-spec-source/scripts/contract-copy.mjs "$RUNNER_TEMP/fresh"
+          if ! diff -r --no-dereference "$COPY" "$RUNNER_TEMP/fresh"; then
+            echo "::error::$COPY is not haxcms-plugins@${{ steps.source.outputs.commit }}. Never edit the copy by hand: change haxcms-plugins, then copy again with its scripts/contract-copy.mjs (the ubiquity release does this)."
+            exit 1
+          fi
+          echo "$COPY is haxcms-plugins@${{ steps.source.outputs.commit }}"

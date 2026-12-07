@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/plugin-deployment.schema.json",
+  "title": "HAXcms plugin deployment config (<systemConfig>/plugins/plugins.yaml)",
+  "description": "The deployment's plugin policy for every site: what is locked on and what is blocked (spec/03, The plugin registry). Written by the deployment (an administrator, HAXiam, haxcms-browser at boot); core only reads it. What each scope enabled is not here: it is each plugin's record on the plugin entity (plugin-record.schema.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": { "const": 1 },
+    "locked": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" }, "description": "Enabled, and cannot be turned off here or in any site." },
+    "blocked": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" }, "description": "Cannot be enabled anywhere in this deployment." }
+  },
+  "$defs": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" } }
+}
