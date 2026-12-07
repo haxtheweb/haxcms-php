@@ -3085,6 +3085,28 @@ class HAXCMSSite
       }
       return array('registry' => $registry, 'custom' => $custom);
     }
+    /**
+     * haxtheweb/issues#3468: cross-document view transitions between HAX
+     * documents (the workbench, a site, another site).
+     *
+     * The markup is viewTransitions.html next to this file, kept
+     * byte-identical with haxcms-nodejs src/lib/viewTransitions.html.
+     * getSiteMetadata writes it into the managed head of every site shell,
+     * so existing sites get it without a change to their own files; the
+     * dashboard shell (index.html at the root) carries the same markup inline.
+     *
+     * Invariants: the script is inline and classic (pagereveal fires before
+     * any module runs); it holds no value from a site or a request, the same
+     * bytes on every page; motion is off under prefers-reduced-motion.
+     */
+    public static function viewTransitionsMarkup() {
+      static $markup = null;
+      if ($markup === null) {
+        $read = @file_get_contents(__DIR__ . '/viewTransitions.html');
+        $markup = $read === false ? '' : rtrim($read, "\n");
+      }
+      return $markup;
+    }
     public static function bootImportsMarkup($base = './', $themePath = '') {
       $base = (string) $base;
       if (!preg_match('/^(?:\.\/|https?:\/\/[a-z0-9.-]+(?::[0-9]+)?\/(?:[a-z0-9._~%-]+\/)*)$/i', $base)) {
@@ -3321,6 +3343,7 @@ class HAXCMSSite
 ' . $shellModulepreload . '
 ' . $themePreload . $contentPreload . $pageDataPreload . '
 ' . $bootImports . '
+' . self::viewTransitionsMarkup() . '
   <link rel="preload" href="' . $base . 'build/es6/node_modules/@haxtheweb/haxcms-elements/lib/base.css" as="style" />' . $fontPreload . '
   <link rel="llms" href="llms.txt" title="LLM Content Map" />
   <link rel="alternate" type="text/markdown" href="llms.txt" title="Markdown Summary" />
