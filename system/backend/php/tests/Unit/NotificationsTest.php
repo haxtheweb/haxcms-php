@@ -154,11 +154,8 @@ class NotificationsTest extends TestCase
             $methods .= '  public function ' . HAXCMSPluginEngine::camelHook($hook) . '($ctx) { ' . $body . " }\n";
         }
         file_put_contents($dir . '/src/php/Plugin.php', "<?php\nclass " . HAXCMSPluginEngine::studly($id) . " {\n" . $methods . "}\n");
-        $file = $this->pluginRoot . '/_config/plugins/plugins.yaml';
-        $reg = is_file($file) ? \Symfony\Component\Yaml\Yaml::parseFile($file) : array();
-        $enabled = isset($reg['enabled']) ? $reg['enabled'] : array();
-        $enabled[] = $id;
-        file_put_contents($file, \Symfony\Component\Yaml\Yaml::dump(array('enabled' => $enabled)));
+        // enabled for the system: its record on the plugin entity
+        file_put_contents($this->pluginRoot . '/_config/plugins/' . $id . '.json', json_encode(array('enabled' => true)));
         HAXCMSPluginSystem::rescan();
         return $id;
     }

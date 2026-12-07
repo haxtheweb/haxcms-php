@@ -1,0 +1,13 @@
+specVersion: "0.1.0"
+id: fx-describe
+uuid: 975c0cf4-8535-47de-8e7a-2246b96868ce
+title: fx-describe (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+hooks:
+  - name: describe.before
+  - name: describe.after

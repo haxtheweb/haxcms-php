@@ -20,11 +20,14 @@
  *   - system contrib: <HAXCMS_ROOT>/_plugins/<id>/
  *   - site:           <site>/_plugins/<id>/
  *   - development and tests: HAXCMS_PLUGIN_DIRS (path list); these are on without being listed
- * What is on: <HAXCMS_ROOT>/_config/plugins/plugins.yaml for the system and <site>/_config/plugins/plugins.yaml for one
- * site, each { version: 1, enabled: [ids], plugins: {...} }; the system file also carries locked and blocked. A plugin
- * that is installed and not enabled is "available": the engine reads its manifest and loads none of its code.
+ * What is on: each plugin's record on the plugin entity (HAXCMSPluginRecords): <systemConfig>/plugins/<id>.json for the
+ * system, <systemConfig>/siteData/<site uuid>/plugins/<id>.json for one site, never in a site folder; systemConfig is
+ * HAXcms's system config folder (configDirOf). The deployment's policy (locked, blocked) is
+ * <systemConfig>/plugins/plugins.yaml, which core only reads. A plugin that is installed and not enabled is
+ * "available": the engine reads its manifest and loads none of its code.
  */
 require_once __DIR__ . '/HAXCMSPluginHost.php';
+require_once __DIR__ . '/HAXCMSPluginRecords.php';
 
 class HAXCMSPluginSystem
 {
@@ -32,6 +35,8 @@ class HAXCMSPluginSystem
     private static $hosts = [];
     /** @var string|null where HAXcms lives when set by configure(); otherwise HAXCMS_ROOT */
     private static $root = null;
+    /** @var string|null the system config folder when set by configure() and it is not <root>/_config */
+    private static $configDirectory = null;
 
     /**
      * Where this backend's HAXcms lives, for a test that sets it up before any request. Cached engines are dropped
@@ -40,6 +45,7 @@ class HAXCMSPluginSystem
     public static function configure(array $opts = [])
     {
         self::$root = !empty($opts['root']) ? (string) $opts['root'] : null;
+        self::$configDirectory = !empty($opts['configDirectory']) ? (string) $opts['configDirectory'] : null;
         self::reset();
     }
 
@@ -86,10 +92,33 @@ class HAXCMSPluginSystem
 
     const ID = '/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/';
 
-    // ---- the registry files (spec/03) ----
-    public static function registryFile($scopeRoot)
+    /**
+     * HAXcms's system config folder, where plugin records, secrets, system stores and the deployment config live: the
+     * folder the rest of HAXcms's config uses ($HAXCMS->configDirectory, <HAXCMS_ROOT>/_config). A root given by the
+     * caller or by configure() means <that root>/_config, as tests set it up. Mirrors configDirOf() in haxcms-nodejs.
+     */
+    public static function configDirOf(array $opts = [])
     {
-        return rtrim($scopeRoot, '/') . '/_config/plugins/plugins.yaml';
+        if (!empty($opts['root'])) {
+            return rtrim((string) $opts['root'], '/') . '/_config';
+        }
+        if (self::$configDirectory !== null) {
+            return self::$configDirectory;
+        }
+        if (self::$root !== null) {
+            return rtrim(self::$root, '/') . '/_config';
+        }
+        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+        if (is_object($haxcms) && isset($haxcms->configDirectory) && is_string($haxcms->configDirectory) && $haxcms->configDirectory !== '') {
+            return rtrim($haxcms->configDirectory, '/');
+        }
+        return rtrim(defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd(), '/') . '/_config';
+    }
+
+    // ---- the deployment config (spec/03): locked and blocked, for every site ----
+    public static function deploymentFile($configDir)
+    {
+        return rtrim($configDir, '/') . '/plugins/plugins.yaml';
     }
 
     private static function idList($v)
@@ -103,11 +132,11 @@ class HAXCMSPluginSystem
         return $out;
     }
 
-    /** One scope's registry file, with every list present. A missing or unreadable file is an empty registry. */
-    public static function readRegistryFile($scopeRoot)
+    /** The deployment config, with every list present. A missing or unreadable file locks and blocks nothing. */
+    public static function readDeploymentFile($configDir)
     {
         $d = [];
-        $file = self::registryFile($scopeRoot);
+        $file = self::deploymentFile($configDir);
         if (is_file($file)) {
             try {
                 $parsed = \Symfony\Component\Yaml\Yaml::parseFile($file);
@@ -118,39 +147,16 @@ class HAXCMSPluginSystem
         }
         return [
             'version' => 1,
-            'enabled' => self::idList($d['enabled'] ?? null),
             'locked' => self::idList($d['locked'] ?? null),
             'blocked' => self::idList($d['blocked'] ?? null),
-            'plugins' => is_array($d['plugins'] ?? null) ? $d['plugins'] : [],
         ];
     }
 
-    /** Written whole to a temp file and renamed, so a reader never sees half a registry. */
-    public static function writeRegistryFile($scopeRoot, array $reg)
+    /** What the deployment decided for every site: its locks and blocks, and what the system enabled. */
+    public static function deploymentConfig(array $opts = [])
     {
-        $file = self::registryFile($scopeRoot);
-        if (!is_dir(dirname($file))) {
-            mkdir(dirname($file), 0775, true);
-        }
-        $enabled = $reg['enabled'];
-        sort($enabled, SORT_STRING);
-        $out = ['version' => 1, 'enabled' => $enabled];
-        if ($reg['locked']) {
-            $out['locked'] = $reg['locked'];
-        }
-        if ($reg['blocked']) {
-            $out['blocked'] = $reg['blocked'];
-        }
-        $out['plugins'] = $reg['plugins'] ?: new \stdClass();
-        $tmp = $file . '.' . getmypid() . '.tmp';
-        file_put_contents($tmp, \Symfony\Component\Yaml\Yaml::dump($out, 4, 2, \Symfony\Component\Yaml\Yaml::DUMP_OBJECT_AS_MAP));
-        rename($tmp, $file);
-    }
-
-    /** What the deployment decided for every site: the system registry (enabled, locked, blocked). */
-    public static function deploymentConfig($root)
-    {
-        return self::readRegistryFile($root);
+        $config = self::configDirOf($opts);
+        return self::readDeploymentFile($config) + ['enabled' => HAXCMSPluginRecords::enabledIds($config, null)];
     }
 
     /**
@@ -185,11 +191,14 @@ class HAXCMSPluginSystem
         return ['dirs' => $out, 'dev' => $dev];
     }
 
-    /** The ids enabled for a scope: the system's list, that site's own list, locked ones and development folders. */
-    public static function enabledFor($siteDirectory, $root, array $dev)
+    /**
+     * The ids enabled for a scope: the system's records, that site's own records, locked ones and development folders.
+     * $site is a HAXCMSSite or [siteDirectory, id], or null for the system.
+     */
+    public static function enabledFor($site, $configDir, array $dev)
     {
-        $system = self::readRegistryFile($root);
-        $own = $siteDirectory ? self::readRegistryFile($siteDirectory)['enabled'] : [];
+        $system = self::readDeploymentFile($configDir) + ['enabled' => HAXCMSPluginRecords::enabledIds($configDir, null)];
+        $own = $site ? HAXCMSPluginRecords::enabledIds($configDir, $site) : [];
         $ids = array_values(array_unique(array_merge($system['enabled'], $system['locked'], $own, $dev)));
         return [
             'enabled' => array_values(array_diff($ids, $system['blocked'])),
@@ -205,8 +214,12 @@ class HAXCMSPluginSystem
         return $opts['root'] ?? (self::$root ?? (defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd()));
     }
 
-    /** Saved settings: <root>/_config/plugins/config/<id>.json, then the site's own copy (site wins). */
-    public static function pluginSettings(array $dirs, $siteDirectory, $root, $siteUuid = null)
+    /**
+     * Saved settings (spec/13 section 7): the system record's settings, then the site record's (site wins), then the
+     * secret fields from their own files (HAXCMSPluginRecords::secretsFile). Records and secrets are all at the system
+     * level: nothing is read from a site folder.
+     */
+    public static function pluginSettings(array $dirs, $site, $configDir)
     {
         $out = [];
         foreach ($dirs as $d) {
@@ -214,11 +227,11 @@ class HAXCMSPluginSystem
             if (!preg_match(self::ID, $id)) {
                 continue;
             }
-            $system = self::readJson("$root/_config/plugins/config/$id.json", []);
-            $local = $siteDirectory ? self::readJson("$siteDirectory/_config/plugins/config/$id.json", []) : [];
-            // secret fields are kept outside every site folder (spec/13 section 1)
-            $secrets = self::readJson("$root/_config/plugins/secrets/$id.json", []);
-            $siteSecrets = $siteUuid ? self::readJson("$root/_config/siteData/$siteUuid/plugins/$id.secrets.json", []) : [];
+            $system = HAXCMSPluginRecords::settingsOf($configDir, null, $id);
+            $local = $site ? HAXCMSPluginRecords::settingsOf($configDir, $site, $id) : [];
+            $secrets = self::readJson((string) HAXCMSPluginRecords::secretsFile($configDir, null, $id), []);
+            $siteSecretsFile = $site ? HAXCMSPluginRecords::secretsFile($configDir, $site, $id) : null;
+            $siteSecrets = $siteSecretsFile ? self::readJson($siteSecretsFile, []) : [];
             $all = array_merge($system, $local, $secrets, $siteSecrets);
             if ($all) {
                 $out[$id] = $all;
@@ -263,6 +276,7 @@ class HAXCMSPluginSystem
         }
         $dir = self::siteDirectory($site);
         $root = $opts['root'] ?? (self::$root ?? (defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd()));
+        $config = self::configDirOf($opts);
         $h = self::$hosts[$dir] ?? null;
         if (!$h) {
             $version = '0.0.0';
@@ -273,6 +287,7 @@ class HAXCMSPluginSystem
                 'manifest' => $site->manifest,
                 'siteDirectory' => $dir,
                 'root' => $root,
+                'configDir' => $config,
                 'version' => $version,
                 'user' => $opts['user'] ?? null,
                 'liveNetwork' => true,
@@ -280,12 +295,13 @@ class HAXCMSPluginSystem
                 'hydrate' => false,
             ]);
             $found = self::pluginDirsFor($dir, $root);
-            $on = self::enabledFor($dir, $root, $found['dev']);
+            $siteRef = ['siteDirectory' => $dir, 'id' => (string) ($site->manifest->id ?? '')];
+            $on = self::enabledFor($siteRef, $config, $found['dev']);
             $h->load($found['dirs'], [
                 'enabled' => $on['enabled'],
                 'blocked' => $on['blocked'],
                 'required' => $on['locked'],
-                'settings' => self::pluginSettings($found['dirs'], $dir, $root, (string) ($site->manifest->id ?? '')),
+                'settings' => self::pluginSettings($found['dirs'], $siteRef, $config),
             ]);
             self::$hosts[$dir] = $h;
         }
@@ -312,6 +328,7 @@ class HAXCMSPluginSystem
             return null;
         }
         $root = $opts['root'] ?? (self::$root ?? (defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd()));
+        $config = self::configDirOf($opts);
         $key = "\0system:$root";
         $h = self::$hosts[$key] ?? null;
         if (!$h) {
@@ -322,18 +339,19 @@ class HAXCMSPluginSystem
             $h = new HAXCMSPluginHost([
                 'manifest' => null,
                 'root' => $root,
+                'configDir' => $config,
                 'version' => $version,
                 'user' => $opts['user'] ?? null,
                 'liveNetwork' => true,
                 'liveExec' => true,
             ]);
             $found = self::pluginDirsFor(null, $root);
-            $on = self::enabledFor(null, $root, $found['dev']);
+            $on = self::enabledFor(null, $config, $found['dev']);
             $h->load($found['dirs'], [
                 'enabled' => $on['enabled'],
                 'blocked' => $on['blocked'],
                 'required' => $on['locked'],
-                'settings' => self::pluginSettings($found['dirs'], null, $root),
+                'settings' => self::pluginSettings($found['dirs'], null, $config),
             ]);
             self::$hosts[$key] = $h;
         }
@@ -717,8 +735,8 @@ class HAXCMSPluginSystem
     }
 
     // ---- the registry (spec/03) ----
-    /** Sites that enabled a plugin themselves: [pluginId => [site folder names]], from each site's registry file. */
-    public static function sitesUsing($root, $sitesDirectory = '_sites')
+    /** Sites that enabled a plugin themselves: [pluginId => [site folder names]], from each site's plugin records. */
+    public static function sitesUsing($root, $configDir, $sitesDirectory = '_sites')
     {
         $out = [];
         $base = rtrim($root, '/') . '/' . $sitesDirectory;
@@ -728,10 +746,14 @@ class HAXCMSPluginSystem
         $names = scandir($base) ?: [];
         sort($names, SORT_STRING);
         foreach ($names as $name) {
-            if ($name[0] === '.' || !is_file(self::registryFile("$base/$name"))) {
+            if ($name[0] === '.') {
                 continue;
             }
-            foreach (self::readRegistryFile("$base/$name")['enabled'] as $id) {
+            $manifest = self::readJson("$base/$name/site.json", []);
+            if (!isset($manifest['id']) || !is_scalar($manifest['id'])) {
+                continue;
+            }
+            foreach (HAXCMSPluginRecords::enabledIds($configDir, ['siteDirectory' => "$base/$name", 'id' => (string) $manifest['id']]) as $id) {
                 $out[$id][] = $name;
             }
         }
@@ -749,9 +771,10 @@ class HAXCMSPluginSystem
         if (!$h) {
             return [];
         }
-        $system = self::readRegistryFile($root);
-        $own = $site ? self::readRegistryFile(self::siteDirectory($site))['enabled'] : [];
-        $using = $site ? [] : self::sitesUsing($root, $opts['sitesDirectory'] ?? '_sites');
+        $config = self::configDirOf($opts);
+        $system = self::deploymentConfig($opts);
+        $own = $site ? HAXCMSPluginRecords::enabledIds($config, $site) : [];
+        $using = $site ? [] : self::sitesUsing($root, $config, $opts['sitesDirectory'] ?? '_sites');
         $out = [];
         foreach ($h->registry() as $e) {
             $e['locked'] = in_array($e['id'], $system['locked'], true);
@@ -777,16 +800,15 @@ class HAXCMSPluginSystem
 
     /**
      * Enable a plugin for the system ($site null) or for one site. Runs the engine's enable (install hooks on a first
-     * enable, plugin.before.enable, requirements) and writes the registry file only when that succeeded.
+     * enable, plugin.before.enable, requirements) and records it on the plugin entity only when that succeeded.
      * @return array{status: int, body: mixed}
      */
     public static function enable($site, $id, array $opts = [])
     {
-        $root = self::rootOf($opts);
         if (!is_string($id) || !preg_match(self::ID, $id)) {
             return ['status' => 404, 'body' => ['error' => 'not installed']];
         }
-        $system = self::readRegistryFile($root);
+        $system = self::deploymentConfig($opts);
         if (in_array($id, $system['blocked'], true)) {
             return ['status' => 409, 'body' => ['error' => 'blocked by deployment config']];
         }
@@ -804,17 +826,10 @@ class HAXCMSPluginSystem
         if ($r['status'] !== 200) {
             return $r;
         }
-        $scopeRoot = $site ? self::siteDirectory($site) : $root;
-        $reg = self::readRegistryFile($scopeRoot);
-        if (!in_array($id, $reg['enabled'], true)) {
-            $reg['enabled'][] = $id;
-        }
-        $reg['plugins'][$id] = [
+        HAXCMSPluginRecords::markEnabled(self::configDirOf($opts), $site, $id, [
             'version' => (string) ($p->manifest['version'] ?? ''),
-            'enabledAt' => gmdate('Y-m-d\\TH:i:s\\Z'),
             'by' => (string) ($opts['user']['name'] ?? ''),
-        ];
-        self::writeRegistryFile($scopeRoot, $reg);
+        ]);
         if (!$site) {
             // every site's engine has to see the new system list
             self::reset();
@@ -825,11 +840,10 @@ class HAXCMSPluginSystem
     /** Disable a plugin for the system or for one site. Refusals come from the engine (required, dependents). */
     public static function disable($site, $id, array $opts = [])
     {
-        $root = self::rootOf($opts);
         if (!is_string($id) || !preg_match(self::ID, $id)) {
             return ['status' => 404, 'body' => ['error' => 'not installed']];
         }
-        $system = self::readRegistryFile($root);
+        $system = self::deploymentConfig($opts);
         $h = $site ? self::host($site, $opts + ['hydrate' => true]) : self::systemHost($opts);
         $p = $h ? $h->get($id) : null;
         if (!$p) {
@@ -845,11 +859,7 @@ class HAXCMSPluginSystem
         if ($r['status'] !== 200) {
             return $r;
         }
-        $scopeRoot = $site ? self::siteDirectory($site) : $root;
-        $reg = self::readRegistryFile($scopeRoot);
-        $reg['enabled'] = array_values(array_diff($reg['enabled'], [$id]));
-        unset($reg['plugins'][$id]);
-        self::writeRegistryFile($scopeRoot, $reg);
+        HAXCMSPluginRecords::markDisabled(self::configDirOf($opts), $site, $id);
         self::reset();
         $entry = self::entryOf($site, $id, $opts);
         if (!empty($r['body']['inUse']) && is_array($entry)) {

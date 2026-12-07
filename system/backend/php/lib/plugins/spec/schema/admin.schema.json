@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/admin.schema.json",
+  "title": "Plugin admin area (config/admin.yaml) - DRAFT",
+  "description": "Where a plugin appears in the workbench's Plugins area (spec/07, Plugin screens). The plugin list shows every installed plugin; an active plugin with a settings form or a screen gets a Configure button that opens admin/plugins/<id>.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "panel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "description": "How the plugin is listed in the Plugins area.",
+      "properties": {
+        "title": { "type": "string", "description": "Heading of the plugin's own page; translatable through the plugin's locale overlay." },
+        "group": { "type": "string", "description": "Group heading the plugin is listed under (Administration, Examples)." }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation"],
+      "description": "The plugin's own dashboard. The workbench calls this GET operation and draws the screen document it answers (schema/admin-screen.schema.json); paging, filters and actions call it again with new query values, so the backend plugin decides what is shown. The validator checks the operation exists, is a GET, is system scope and requires both credentials.",
+      "properties": {
+        "operation": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" }
+      }
+    }
+  }
+}

@@ -148,6 +148,11 @@ class HAXCMSApiMessageCodesTest extends TestCase
             if (substr($file->getFilename(), -4) !== '.php') {
                 continue;
             }
+            // lib/plugins/spec is a copy of haxtheweb/haxcms-plugins (haxtheweb/issues#3450): its test plugins' text is
+            // theirs, like any plugin's
+            if (strpos($file->getPathname(), '/lib/plugins/spec/') !== false) {
+                continue;
+            }
             // DRAFT plugin platform (haxtheweb/issues#3356): what the engine answers (`'error'`) and what its routes
             // send get codes like any API message; its log lines (`'message'` in log entries) stay English, as the
             // spec's conformance cases assert them, and text a plugin writes (vetoes, its own errors) is the plugin's

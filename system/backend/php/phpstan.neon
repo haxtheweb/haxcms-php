@@ -35,6 +35,11 @@ parameters:
         - scripts
         - ../../api.php
         - ../../api/v1
+    # lib/plugins/spec is a copy of haxtheweb/haxcms-plugins (its harness and
+    # test plugins), checked byte for byte against that repository
+    # (haxtheweb/issues#3450): analysed there, not here.
+    excludePaths:
+        - lib/plugins/spec/*
     # Docblocks in lib/ are loose; a defensive check against a wrong @param
     # type must not fail CI. Native types are still trusted.
     treatPhpDocTypesAsCertain: false

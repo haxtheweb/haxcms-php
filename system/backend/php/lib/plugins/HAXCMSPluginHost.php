@@ -5,8 +5,9 @@
  * The plugin engine for one HAXcms site: HAXCMSPluginEngine with this site's real storage.
  *   - page and site records come from site.json and the page files, and saves write them back;
  *   - plugin stores live where spec/04 puts them (site: <site>/_config/data/<plugin>/, siteData:
- *     <root>/_config/siteData/<site uuid>/<plugin>/, system: <root>/_config/systemData/<plugin>/);
- *   - settings are saved to <root>/_config/plugins/config/<id>.json;
+ *     <systemConfig>/siteData/<site uuid>/<plugin>/ as the storage resolver gives it, system:
+ *     <systemConfig>/systemData/<plugin>/), systemConfig being HAXcms's system config folder;
+ *   - saved settings go to the plugin's record on the plugin entity (HAXCMSPluginRecords), never a site folder;
  *   - managed files are written into the site folder;
  *   - ctx->fetch goes to the network through SsrfGuard when liveNetwork is on, with the plugin's egress list checked
  *     again on every redirect hop;
@@ -16,6 +17,7 @@
  * files, store files, managed files, plugin settings), not only the in-memory records.
  */
 require_once __DIR__ . '/HAXCMSPluginEngine.php';
+require_once __DIR__ . '/HAXCMSPluginRecords.php';
 
 class HAXCMSPluginHost extends HAXCMSPluginEngine
 {
@@ -23,13 +25,15 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public $manifest;
     public $siteDirectory;
     public $root;
+    /** HAXcms's system config folder: plugin records, secrets, siteData and system stores */
+    public $configDir;
     public $liveNetwork = false;
     public $liveExec = false;
 
     /**
      * @param array $o manifest (a loaded JSONOutlineSchema, or null for the system engine: HAXcms-wide work with no
-     *   site, spec/13 section 8b), siteDirectory, root (HAXcms root for siteData, system stores and plugin settings),
-     *   version, user (omitted: the engine's default admin), hookTimeout, liveNetwork, liveExec, specDir, now (null:
+     *   site, spec/13 section 8b), siteDirectory, root (HAXcms root), configDir (HAXcms's system config folder for
+     *   plugin records, secrets, siteData and system stores; default <root>/_config), version, user (omitted: the engine's default admin), hookTimeout, liveNetwork, liveExec, specDir, now (null:
      *   the real clock)
      */
     public function __construct(array $o)
@@ -59,6 +63,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $this->manifest = $m;
         $this->siteDirectory = $m ? rtrim($o['siteDirectory'], '/') : null;
         $this->root = rtrim($o['root'], '/');
+        $this->configDir = rtrim($o['configDir'] ?? ($this->root . '/_config'), '/');
         $this->liveNetwork = !empty($o['liveNetwork']);
         $this->liveExec = !empty($o['liveExec']);
         // HAXcms reads the site's records only once a plugin is active (HAXCMSPluginSystem::host); test hosts read now
@@ -190,7 +195,8 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             // test hosts keep the counts in memory, like the reference
             return parent::countAnonymousCall($key, $max, $windowMs);
         }
-        $file = "{$this->root}/_config/plugins/rate.json";
+        // a dot file, so it is never listed as a plugin record (the records share this folder)
+        $file = "{$this->configDir}/plugins/.rate.json";
         return $this->withFileLock($file, function () use ($file, $key, $max, $windowMs) {
             $all = is_file($file) ? json_decode((string) file_get_contents($file), true) : [];
             $now = $this->now();
@@ -286,23 +292,16 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         return $info;
     }
 
-    // ---- settings: <root>/_config/plugins/config/<id>.json ----
-    public function configFile($id)
-    {
-        return "{$this->root}/_config/plugins/config/$id.json";
-    }
-    /**
-     * Where a plugin's settings are saved (spec/13 sections 1 and 7): config in the scope's _config/plugins/config, and
-     * secret fields (x-secret) never there: system secrets in <root>/_config/plugins/secrets/<id>.json, a site's in
-     * <root>/_config/siteData/<site uuid>/plugins/<id>.secrets.json, outside every site folder and its git history.
-     */
-    public function settingsFiles($p)
+    // ---- settings (spec/13 sections 1 and 7): what was saved goes to the plugin's record on the plugin entity
+    // (HAXCMSPluginRecords), at system scope or, for a plugin whose settingsScope is site or both, the site's siteData
+    // scope; secret fields (x-secret) never go in a record: they are kept in their own file
+    // (HAXCMSPluginRecords::secretsFile), outside every site folder and its git history, readable by the server's
+    // user only.
+    /** The site whose record a plugin's settings are saved in, or null for the system record. */
+    public function settingsSite($p)
     {
         $perSite = $this->site !== null && in_array($p->manifest['settingsScope'] ?? 'system', ['site', 'both'], true);
-        return [
-            'config' => $perSite ? "{$this->siteDirectory}/_config/plugins/config/{$p->id}.json" : $this->configFile($p->id),
-            'secrets' => $perSite ? "{$this->root}/_config/siteData/{$this->site['id']}/plugins/{$p->id}.secrets.json" : "{$this->root}/_config/plugins/secrets/{$p->id}.json",
-        ];
+        return $perSite ? ['siteDirectory' => $this->siteDirectory, 'id' => (string) $this->site['id']] : null;
     }
     /** @return array<string, bool> the settings fields marked x-secret */
     public function secretFields($p)
@@ -321,7 +320,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $p = $this->get($id);
         if ($r['status'] === 200 && $p) {
             $secret = $this->secretFields($p);
-            $files = $this->settingsFiles($p);
+            $site = $this->settingsSite($p);
             $plain = [];
             $hidden = [];
             foreach (array_keys($p->explicit) as $k) {
@@ -331,10 +330,19 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
                     $plain[$k] = $p->settings[$k] ?? null;
                 }
             }
-            $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
-            $this->writeFile($files['config'], json_encode((object) $plain, $flags) . "\n");
+            // a transaction that fails puts the record back too
+            $record = HAXCMSPluginRecords::recordFile($this->configDir, $site, $p->id);
+            if ($record !== null) {
+                $this->rememberFile($record);
+            }
+            HAXCMSPluginRecords::saveSettings($this->configDir, $site, $p->id, $plain);
             if ($secret) {
-                $this->writeFile($files['secrets'], json_encode((object) $hidden, $flags) . "\n", 0600);
+                $file = HAXCMSPluginRecords::secretsFile($this->configDir, $site, $p->id);
+                if ($file === null) {
+                    throw new RuntimeException("{$p->id}: this site's private folder is not available for its secret settings");
+                }
+                $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+                $this->writeFile($file, json_encode((object) $hidden, $flags) . "\n", 0600);
             }
         }
         return $r;
@@ -370,9 +378,14 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             case 'site':
                 return "{$this->siteDirectory}/_config/data/{$p->id}/$file";
             case 'siteData':
-                return "{$this->root}/_config/siteData/{$this->site['id']}/{$p->id}/$file";
+                // through the storage resolver, so a site id claimed by another site folder reaches nothing
+                $dir = HAXCMSPluginRecords::siteDataDirectory($this->configDir, ['siteDirectory' => $this->siteDirectory, 'id' => (string) $this->site['id']]);
+                if ($dir === null) {
+                    throw new RuntimeException("{$p->id}: store \"{$s['id']}\": this site's private folder is not available");
+                }
+                return "$dir/{$p->id}/$file";
             case 'system':
-                return "{$this->root}/_config/systemData/{$p->id}/$file";
+                return "{$this->configDir}/systemData/{$p->id}/$file";
         }
         return null;
     }

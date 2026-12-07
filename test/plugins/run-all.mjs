@@ -7,7 +7,8 @@
 // difference is a bug in one of them or a gap in the spec, never noise.
 //   node test/plugins/run-all.mjs            all of it
 //   node test/plugins/run-all.mjs feeds      one plugin (folder name under core-plugins/, contrib-plugins/, conformance/reference/)
-// The spec comes from HAXCMS_PLUGIN_SPEC_DIR, else node_modules/@haxtheweb/haxcms-plugin-spec.
+// The spec comes from HAXCMS_PLUGIN_SPEC_DIR (a haxcms-plugins checkout with its npm dependencies installed, which
+// the spec's runners need), else the copy this backend carries (system/backend/php/lib/plugins/spec).
 import { spawnSync } from "node:child_process";
 import { readdirSync, existsSync, readFileSync, mkdtempSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -15,7 +16,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = process.env.HAXCMS_PLUGIN_SPEC_DIR || join(here, "..", "..", "node_modules", "@haxtheweb", "haxcms-plugin-spec");
+const spec = process.env.HAXCMS_PLUGIN_SPEC_DIR || join(here, "..", "..", "system", "backend", "php", "lib", "plugins", "spec");
 if (!existsSync(join(spec, "schema", "plugin.schema.json"))) {
   console.error(`plugin spec not found at ${spec} (set HAXCMS_PLUGIN_SPEC_DIR)`);
   process.exit(2);

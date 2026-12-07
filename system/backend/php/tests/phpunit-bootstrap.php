@@ -60,6 +60,11 @@ foreach ($rit as $file) {
         continue;
     }
     $path = $file->getPathname();
+    // lib/plugins/spec is a copy of haxtheweb/haxcms-plugins (haxtheweb/issues#3450): the spec's harness scripts and
+    // its test plugins, loaded by the plugin engine when a case needs them, never as HAXcms code
+    if (strpos($path, '/lib/plugins/spec/') !== false) {
+        continue;
+    }
     // Skip the operations/ traits and Operations.php itself: Operations.php
     // loads the traits in a specific order (MethodMap -> foreach trait file ->
     // OperationsMethods which `use`s them) that the alphabetical glob would

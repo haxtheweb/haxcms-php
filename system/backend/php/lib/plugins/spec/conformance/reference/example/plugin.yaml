@@ -1,0 +1,181 @@
+# plugin.yaml: the manifest. Everything the platform needs to know about a plugin before running any of its code.
+# Validated by hax-plugin-validate (schema/plugin.schema.json). Unknown keys are refused, so typos fail early.
+# This is the comprehensive teaching example: it uses every key and every hook. A real plugin uses a handful.
+
+# --- Identity --------------------------------------------------------------
+specVersion: "0.1.0"        # which version of the plugin spec this manifest follows (semver)
+id: example                  # must equal the folder name; also the namespace for routes, skills and hooks it defines
+uuid: 2f5d3a0e-7c1b-4a52-9d5a-3b1f6e8c9a10   # generated once by `hax plugin create`, never changes
+title: Example (awesome)
+description: Exercises every hook and extension point. Not core, so it is off until someone enables it.
+version: 0.1.0               # the plugin's own version; HAXcms itself uses calendar versions (26.8.1)
+group: Examples              # dashboard grouping
+lifecycle: experimental      # stable | experimental | deprecated | obsolete; shows as the derived tag not-stable
+license: Apache-2.0
+redistribution: allowed      # default for assets; restricted assets are left out of exports
+
+# --- How it is found and described (the audit requires category, icon, README and AGENTS.md) ---
+category: developer          # exactly one, from schema/categories.json ("other" when nothing fits)
+icon: frontend/dist/icon.svg # an iconset name (icons:flare) or a file in the plugin
+tags: [example, reference]   # up to three of your own; derived tags (needs-server, runs-commands, ...) are added for you
+siteTypes: [documentation]   # reserved for recommendations ("sites like yours also use ...")
+screenshots:
+  - src: frontend/dist/screenshot-dashboard.svg
+    alt: The example plugin's settings panel in the dashboard
+docs:
+  readme: README.md          # for people
+  agents: AGENTS.md          # for agents: purpose, layout, rules, how to test and diagnose
+  prompts: docs/prompts.yaml # copyable prompts on the plugin screen; also served through MCP when that plugin is on
+  help: https://github.com/haxtheweb/haxcms-plugins
+skills:                      # agent skills under skills/<name>/SKILL.md; names start with the plugin id
+  - name: example-authoring
+    audience: site           # published into a site's .well-known/agent-skills while enabled there
+  - name: example-plugin-dev
+    audience: developer      # read from the package by tools; never published
+
+# --- Code --------------------------------------------------------------------
+runtimes: [nodejs, php]      # core and first-party plugins ship both; the CLI tests Node at install
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+# tests: tests              # default folder; required unless `untested: true` (shown as the derived tag untested)
+
+# --- What it adds to the platform -------------------------------------------
+openapi: config/openapi.yaml         # routes, mounted at /v1/plugins/example/; secured unless x-hax-public
+entities: config/entities.yaml       # new entity types (awesomeFile extends file) and annotations on core ones
+contracts: config/contracts.yaml     # provider contracts other plugins can implement
+hookDefinitions: config/hooks.yaml   # hooks this plugin fires, plus an alias, for other plugins to subscribe to
+datastores: config/datastores.yaml   # where its data lives (site, siteData, system or manifest scope)
+settings: config/settings.schema.json # its settings panel; values live in plugin config (CMI), not site.json
+admin: config/admin.yaml             # its admin panel placement
+tagPrefix: awesome-                  # every element and theme tag it ships must start with this (one namespace per plugin)
+# Registries are found by folder, no keys needed: registries/{themes,elements,skeletons,merlin,appstore,locales}
+
+# --- Safety and pillars (shown to admins; several become derived tags) -------
+staticCapable: false         # routes and the Merlin api program need a server: shown as "needs a server"
+capabilities: ["items:read", "files:read", "output:inject", "settings:secret", "exec:run", "network:egress"]
+egress: [example.invalid]      # the only host ctx.fetch may reach (the appstore broker)
+exec: [rsync]                # the only commands it may run (needs exec:run); the validator scans code for others
+privacy:
+  tracking: false            # true would require categories and consent
+
+# --- Relationships ------------------------------------------------------------
+# dependencies: [git]        # hard: cannot enable without them (and they cannot be disabled while this is on)
+# suggests: [google-analytics] # soft: adds something when present; check with ctx.pluginEnabled("google-analytics")
+# conflicts: [other-explosions] # known not to work together: allowed with a warning
+
+# --- Scheduled jobs (run by `hax plugin schedule run` from cron) -------------
+schedules:
+  - id: tidy
+    cron: "17 3 * * *"       # 03:17 daily, system time zone
+    handler: tidy            # exported by src/nodejs/index.js and a method in src/php/Plugin.php
+    scope: site              # once per site where the plugin is enabled
+
+# --- Hook subscriptions -------------------------------------------------------
+# Generated from schema/hook-contracts.json by scripts/gen-example-hooks.py so the example covers every hook.
+# Options per subscription: entities (entity hooks), config (whose config: own by default, ids, or "*"),
+# priority (higher runs first, default 0), detached (after hooks that may run after the response), timeout (ms).
+hooks:
+  - name: entity.before.create
+    entities: [awesomeFile]
+  - name: entity.after.create
+    entities: [awesomeFile]
+  - name: entity.before.read
+    entities: [awesomeFile]
+  - name: entity.after.read
+    entities: [awesomeFile]
+  - name: entity.before.update
+    entities: [awesomeFile]
+  - name: entity.after.update
+    entities: [awesomeFile]
+  - name: entity.before.delete
+    entities: [awesomeFile]
+  - name: entity.after.delete
+    entities: [awesomeFile]
+  - name: page.before.save
+  - name: page.after.save
+  - name: page.before.delete
+  - name: page.after.delete
+  - name: manifest.before.save
+  - name: manifest.after.save
+  - name: theme.before.change
+  - name: theme.after.change
+  - name: file.before.save
+  - name: file.after.save
+  - name: file.before.delete
+  - name: file.after.delete
+  - name: config.before.read
+    config: ["*"]
+  - name: config.after.read
+    config: ["*"]
+  - name: config.before.save
+  - name: config.after.save
+    config: ["*"]
+  - name: git.before.commit
+  - name: git.after.commit
+    detached: true
+  - name: transaction.before.start
+  - name: transaction.after.start
+  - name: transaction.before.end
+  - name: transaction.after.end
+  - name: rest.before.request
+  - name: rest.after.request
+  - name: plugin.before.requirements
+  - name: plugin.after.requirements
+  - name: plugin.before.install
+  - name: plugin.after.install
+  - name: plugin.before.enable
+  - name: plugin.after.enable
+  - name: plugin.before.disable
+  - name: plugin.after.disable
+  - name: plugin.before.uninstall
+  - name: plugin.after.uninstall
+  - name: plugin.before.upgrade
+  - name: plugin.after.upgrade
+  - name: site.before.create
+  - name: site.after.create
+  - name: site.before.duplicate
+  - name: site.after.duplicate
+  - name: site.before.archive
+  - name: site.after.archive
+  - name: site.before.delete
+  - name: site.after.delete
+  - name: site.before.export
+  - name: site.after.export
+  - name: user.before.login
+  - name: user.after.login
+  - name: user.before.logout
+  - name: user.after.logout
+  - name: user.before.export
+  - name: user.after.export
+  - name: user.before.erase
+  - name: user.after.erase
+  - name: register.before.routes
+  - name: register.after.routes
+  - name: register.before.entities
+  - name: register.after.entities
+  - name: register.before.contracts
+  - name: register.after.contracts
+  - name: register.before.prompts
+  - name: register.after.prompts
+  - name: render.before
+  - name: render.before.head
+  - name: render.after.head
+  - name: render.before.content
+  - name: render.after.content
+  - name: render.before.body
+  - name: render.after.body
+  - name: render.after
+  - name: describe.before
+  - name: describe.after
+  - name: rebuild.before
+  - name: rebuild.after
+  - name: schedule.before.run
+  - name: schedule.after.run
+  - name: notifications.before.read
+  - name: notifications.after.read
+  - name: announcements.before.read
+  - name: announcements.after.read
+  - name: example.before.explode
+  - name: example.after.explode
+  - name: example.before.awesomeSave

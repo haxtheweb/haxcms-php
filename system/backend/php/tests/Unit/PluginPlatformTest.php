@@ -167,7 +167,7 @@ class PluginPlatformTest extends TestCase
         $this->assertSame($s['dir'] . '/_config/data/fx-scheduled/ticks.json', $file);
     }
 
-    public function testSettingsAreSavedUnderPluginConfig(): void
+    public function testSettingsAreSavedInThePluginRecord(): void
     {
         $s = $this->site();
         $h = $this->host($s);
@@ -175,7 +175,8 @@ class PluginPlatformTest extends TestCase
         $this->assertSame('inactive', $h->get('fx-needs-token')->status);
         $r = $h->saveConfig('fx-needs-token', ['token' => 'abc']);
         $this->assertSame('active', $r['body']['status']);
-        $this->assertSame(['token' => 'abc'], json_decode(file_get_contents($s['root'] . '/_config/plugins/config/fx-needs-token.json'), true));
+        // the plugin's record on the plugin entity, at system scope
+        $this->assertSame(['settings' => ['token' => 'abc']], json_decode(file_get_contents($s['root'] . '/_config/plugins/fx-needs-token.json'), true));
     }
 
     public function testPluginSystemFiresEntityHooksAroundCoreSaves(): void
@@ -268,8 +269,9 @@ class PluginPlatformTest extends TestCase
     {
         $root = HAXCMSPluginEngine::tempDir('haxcms-plugin-test-');
         $this->tmp[] = $root;
-        mkdir("$root/_config/plugins/config", 0775, true);
-        file_put_contents("$root/_config/plugins/config/fx-well-known.json", json_encode(['issuer' => 'https://cms.example.edu']));
+        // its settings are part of its record on the plugin entity
+        mkdir("$root/_config/plugins", 0775, true);
+        file_put_contents("$root/_config/plugins/fx-well-known.json", json_encode(['settings' => ['issuer' => 'https://cms.example.edu']]));
         putenv('HAXCMS_PLUGIN_DIRS=' . $this->fx('fx-well-known'));
         $this->assertSame('active', HAXCMSPluginSystem::systemHost(['root' => $root])->get('fx-well-known')->status);
         // not reserved, another base path, or not a GET: never a plugin's
@@ -472,7 +474,7 @@ class PluginPlatformTest extends TestCase
         $this->assertSame([], $h->records['page'] ?? [], 'pages were read with nothing listening');
     }
 
-    /** The registry (spec/03): installed is not enabled; enable and disable write plugins.yaml per scope. */
+    /** The registry (spec/03): installed is not enabled; enable and disable write the plugin's record per scope. */
     public function testRegistryEnableAndDisablePerScope(): void
     {
         $s = $this->site();
@@ -497,22 +499,26 @@ class PluginPlatformTest extends TestCase
         $this->assertSame(['backend', 'process'], $e['needs']);
         $this->assertSame(['server' => 'full', 'desktop' => 'full', 'cli' => 'full', 'browser' => 'no'], $e['targets']);
 
-        // for the system: written to <root>/_config/plugins/plugins.yaml, on in every site, a site cannot turn it off
+        // for the system: its record on the plugin entity, on in every site, a site cannot turn it off
+        $config = $s['root'] . '/_config';
         $on = HAXCMSPluginSystem::enable(null, 'fx-exec', $o);
         $this->assertSame(200, $on['status'], json_encode($on));
         $this->assertSame('active', $on['body']['status']);
         $this->assertSame('system', $on['body']['scope']);
-        $reg = HAXCMSPluginSystem::readRegistryFile($s['root']);
-        $this->assertSame(['fx-exec'], $reg['enabled']);
-        $this->assertSame('admin', $reg['plugins']['fx-exec']['by']);
+        $record = json_decode(file_get_contents("$config/plugins/fx-exec.json"), true);
+        $this->assertTrue($record['enabled']);
+        $this->assertSame('admin', $record['by']);
+        $this->assertSame(['fx-exec'], HAXCMSPluginRecords::enabledIds($config, null));
         $this->assertSame('active', $entry(HAXCMSPluginSystem::registry($s['site'], $o), 'fx-exec')['status']);
         $this->assertSame(409, HAXCMSPluginSystem::disable($s['site'], 'fx-exec', $o)['status']);
 
-        // for one site: written to the site's own file and counted by the system
+        // for one site: its record is private (siteData), never in the site folder, and counted by the system
         $site = HAXCMSPluginSystem::enable($s['site'], 'fx-optional', $o);
         $this->assertSame(200, $site['status'], json_encode($site));
         $this->assertSame('site', $site['body']['scope']);
-        $this->assertSame(['fx-optional'], HAXCMSPluginSystem::readRegistryFile($s['dir'])['enabled']);
+        $this->assertSame(['fx-optional'], HAXCMSPluginRecords::enabledIds($config, $s['site']));
+        $this->assertFileExists("$config/siteData/" . $s['site']->manifest->id . '/plugins/fx-optional.json');
+        $this->assertDirectoryDoesNotExist($s['dir'] . '/_config/plugins', 'nothing about the site\'s plugins is in the site folder');
         $system = $entry(HAXCMSPluginSystem::registry(null, $o), 'fx-optional');
         $this->assertSame('available', $system['status']);
         $this->assertSame(['demo'], $system['sites']);
@@ -521,14 +527,15 @@ class PluginPlatformTest extends TestCase
         $off = HAXCMSPluginSystem::disable(null, 'fx-exec', $o);
         $this->assertSame(200, $off['status'], json_encode($off));
         $this->assertFalse($off['body']['enabled']);
-        $this->assertSame([], HAXCMSPluginSystem::readRegistryFile($s['root'])['enabled']);
+        $this->assertSame([], HAXCMSPluginRecords::enabledIds($config, null));
+        $this->assertFalse(HAXCMSPluginRecords::read($config, null, 'fx-exec')['enabled']);
         $this->assertSame(200, HAXCMSPluginSystem::disable($s['site'], 'fx-optional', $o)['status']);
-        $this->assertSame([], HAXCMSPluginSystem::readRegistryFile($s['dir'])['enabled']);
+        $this->assertSame([], HAXCMSPluginRecords::enabledIds($config, $s['site']));
         $this->assertSame(404, HAXCMSPluginSystem::enable(null, 'no-such-plugin', $o)['status']);
         $this->assertSame(404, HAXCMSPluginSystem::enable(null, '../etc', $o)['status']);
 
         // a blocked plugin cannot be enabled
-        file_put_contents($s['root'] . '/_config/plugins/plugins.yaml', "version: 1\nenabled: []\nblocked: [fx-exec]\n");
+        file_put_contents($s['root'] . '/_config/plugins/plugins.yaml', "version: 1\nblocked: [fx-exec]\n");
         HAXCMSPluginSystem::reset();
         $this->assertSame(409, HAXCMSPluginSystem::enable(null, 'fx-exec', $o)['status']);
     }
@@ -566,7 +573,9 @@ class PluginPlatformTest extends TestCase
         $secrets = $s['root'] . '/_config/plugins/secrets/example.json';
         $this->assertSame('k-12345-secret', json_decode(file_get_contents($secrets), true)['apiKey']);
         $this->assertSame(0, fileperms($secrets) & 0077, 'the secrets file is readable by others');
-        $this->assertStringNotContainsString('k-12345-secret', file_get_contents($s['root'] . '/_config/plugins/config/example.json'));
+        // the record keeps the plain settings and never the secret
+        $this->assertFileExists($s['root'] . '/_config/plugins/example.json');
+        $this->assertStringNotContainsString('k-12345-secret', file_get_contents($s['root'] . '/_config/plugins/example.json'));
         // a new request reads the secret back from its own file; sending it empty keeps it
         HAXCMSPluginSystem::reset();
         $again = HAXCMSPluginSystem::saveSettings(null, 'example', ['apiKey' => ''], $o);

@@ -152,13 +152,18 @@ class HAXCMSPluginEngine
     }
 
     // ---- spec files ----
+    /**
+     * The plugin spec this backend carries: lib/plugins/spec, a copy of haxtheweb/haxcms-plugins made by the ubiquity
+     * release and checked by CI (haxtheweb/issues#3450). HAXCMS_PLUGIN_SPEC_DIR points somewhere else, for working
+     * on the spec itself.
+     */
     public static function defaultSpecDir()
     {
         $env = getenv('HAXCMS_PLUGIN_SPEC_DIR');
         if ($env) {
             return $env;
         }
-        return dirname(__DIR__, 5) . '/node_modules/@haxtheweb/haxcms-plugin-spec';
+        return __DIR__ . '/spec';
     }
     private static function spec($dir)
     {

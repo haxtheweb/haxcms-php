@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "name": "awesome",
+    "machineName": "awesome",
+    "priority": 0,
+    "description": "A two-unit course starter.",
+    "version": "1.0.0",
+    "created": "2026-10-13T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Awesome explosions",
+    "useCaseDescription": "A page full of explosions.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg",
+    "category": [
+      "Example"
+    ],
+    "tags": [
+      "awesome"
+    ],
+    "attributes": []
+  },
+  "choices": [
+    {
+      "id": "courseName",
+      "label": "Course name",
+      "type": "text",
+      "default": "Awesome explosions"
+    },
+    {
+      "id": "theme",
+      "label": "Look",
+      "type": "theme",
+      "options": [
+        {
+          "value": "awesome-explosions-theme",
+          "label": "Awesome explosions"
+        },
+        {
+          "value": "clean-one",
+          "label": "Clean One"
+        }
+      ],
+      "default": "awesome-explosions-theme"
+    }
+  ],
+  "site": {
+    "name": "awesome",
+    "description": "A page full of explosions.",
+    "theme": "awesome-explosions-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "pathauto": true
+    },
+    "plugins": [
+      "example"
+    ]
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "boom",
+        "title": "Boom",
+        "slug": "boom",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "content": "<awesome-explosion></awesome-explosion>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      }
+    ],
+    "files": []
+  },
+  "theme": {
+    "hexCode": "#006699",
+    "cssVariable": "--simple-colors-default-theme-light-blue-7",
+    "icon": "icons:book",
+    "image": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-one-thumb.jpg"
+  }
+}
