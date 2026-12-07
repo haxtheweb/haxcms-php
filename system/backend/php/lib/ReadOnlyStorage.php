@@ -74,6 +74,10 @@ abstract class ReadOnlyStorage implements EntityStorage
         return $entities;
     }
 
+    /**
+     * @param string $key
+     * @return Entity|null one record, or null when there is none
+     */
     public function load($key)
     {
         foreach ($this->records() as $record) {
@@ -126,6 +130,10 @@ class SiteStorage extends ReadOnlyStorage
         return self::toArray($this->operations()->siteEntityRecords());
     }
 
+    /**
+     * @param string $key
+     * @return Entity|null one record, or null when there is none
+     */
     public function load($key)
     {
         // the folder is the machine name; never let a key leave the sites folder
@@ -155,6 +163,10 @@ class ItemStorage extends ReadOnlyStorage
         return array();
     }
 
+    /**
+     * @param string $key
+     * @return Entity|null one record, or null when there is none
+     */
     public function load($key)
     {
         $records = $this->records();
