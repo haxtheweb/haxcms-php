@@ -615,6 +615,21 @@
       "note": "The site's own theme and elements."
     },
     {
+      "path": "_config/entities/*.json",
+      "status": "optional",
+      "owner": "authored",
+      "public": true,
+      "rule": "jos-index",
+      "note": "Index of one kind of site config entity (regions.json, templates.json): a JSON Outline Schema list whose items point by `location` to a file under `_config/`. Written through the entity layer. Public: cloned with the site and published."
+    },
+    {
+      "path": "_config/**",
+      "status": "optional",
+      "owner": "authored",
+      "public": true,
+      "note": "Site configuration (CMI): the portable site definition (regions, templates, theme settings). Public: cloned with the site, committed and published in static builds. Never holds secrets, plugin enablement or private records; those live in the HAXcms-level private cascade, keyed by site UUID (see ENTITIES.md)."
+    },
+    {
       "path": "assets/babel-top.js",
       "status": "retired",
       "owner": "deployment",

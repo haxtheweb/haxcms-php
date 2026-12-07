@@ -1,0 +1,167 @@
+{
+  "title": "Config entities (storage.type: config)",
+  "spec": "ENTITIES.md#config-entities-storagetype-config",
+  "definition": {
+    "type": "conformance-config",
+    "scope": "system",
+    "description": "A config entity used only by these cases",
+    "primaryKey": "key",
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "location": "settings/{key}.json",
+      "keys": ["alpha", "beta"]
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "auth": "internal",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "CFG-01",
+      "title": "save then load returns the same document",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1, "b": "two" } },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": { "value": { "a": 1, "b": "two" } }
+        }
+      ]
+    },
+    {
+      "id": "CFG-02",
+      "title": "the file is JSON with a two-space indent and one trailing newline",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "bytes": "{\n  \"a\": 1\n}\n" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-03",
+      "title": "a key that is not declared is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "key": "gamma",
+          "value": { "a": 1 },
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "../alpha",
+          "value": { "a": 1 },
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/gamma.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-04",
+      "title": "a missing document loads as null",
+      "steps": [{ "op": "load", "key": "beta", "expect": { "value": null } }]
+    },
+    {
+      "id": "CFG-05",
+      "title": "a document that does not parse loads as an empty document",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/beta.json",
+          "bytes": "{ not json"
+        },
+        { "op": "load", "key": "beta", "expect": { "value": {} } }
+      ]
+    },
+    {
+      "id": "CFG-06",
+      "title": "a save leaves no temporary file behind",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        { "op": "save", "key": "alpha", "value": { "a": 2 } },
+        {
+          "op": "listDir",
+          "path": "{system}/settings",
+          "expect": { "names": ["alpha.json"] }
+        }
+      ]
+    },
+    {
+      "id": "CFG-07",
+      "title": "list returns declared keys that have a document, and nothing else in the folder",
+      "steps": [
+        { "op": "save", "key": "beta", "value": { "b": 1 } },
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/apiKeys.json",
+          "bytes": "{\"secret\":\"x\"}\n"
+        },
+        { "op": "list", "expect": { "keys": ["beta"] } }
+      ]
+    },
+    {
+      "id": "CFG-08",
+      "title": "delete removes the document; deleting again is not an error",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        { "op": "delete", "key": "alpha" },
+        { "op": "delete", "key": "alpha" },
+        { "op": "load", "key": "alpha", "expect": { "value": null } }
+      ]
+    },
+    {
+      "id": "CFG-09",
+      "title": "a secret entity writes its files 0600",
+      "secret": true,
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "token": "x" } },
+        {
+          "op": "fileMode",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "mode": "0600" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-10",
+      "title": "a site-scope config entity writes under the public site _config",
+      "scope": "site",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/settings/alpha.json",
+          "expect": { "exists": true }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-11",
+      "title": "a siteData-scope config entity never writes under the site folder",
+      "scope": "siteData",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/settings/alpha.json",
+          "expect": { "exists": true }
+        },
+        { "op": "siteFolderHasNo", "path": "settings/alpha.json" }
+      ]
+    }
+  ]
+}

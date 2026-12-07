@@ -27,14 +27,14 @@ class EntityRegistryTest extends TestCase
         foreach ($definitions as $definition) {
             $types[] = $definition->getType();
         }
-        // All 6 types are present, merged across site + system scopes.
+        // All 7 types are present, merged across site + system scopes.
         $this->assertContains('file', $types);
         $this->assertContains('item', $types);
         $this->assertContains('theme', $types);
         $this->assertContains('skeleton', $types);
         $this->assertContains('site', $types);
         $this->assertContains('system', $types);
-        $this->assertSame(6, count($definitions));
+        $this->assertSame(7, count($definitions));
     }
 
     /**
@@ -182,7 +182,7 @@ class EntityRegistryTest extends TestCase
             $types[] = $definition->getType();
         }
         sort($types);
-        $this->assertSame(array('site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(array('config', 'site', 'skeleton', 'system', 'theme'), $types);
     }
 
     public function testRegisterStorageReturnsRealAdapterForFileType(): void

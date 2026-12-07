@@ -1,0 +1,60 @@
+{
+  "title": "Site write lock",
+  "spec": "ENTITIES.md#the-site-write-lock",
+  "lockFile": "{system}/siteData/{siteUuid}/.haxcms-write.lock",
+  "cases": [
+    {
+      "id": "LOCK-01",
+      "title": "work runs inside the lock and the lock is released after",
+      "steps": [
+        { "op": "transaction", "expect": { "ran": true } },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-02",
+      "title": "a nested transaction for the same site does not wait for itself",
+      "steps": [{ "op": "nestedTransaction", "expect": { "ran": true } }]
+    },
+    {
+      "id": "LOCK-03",
+      "title": "the lock is released when work throws",
+      "steps": [
+        { "op": "transactionThrows", "expect": { "error": "work-failed" } },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-04",
+      "title": "a writer that cannot get the lock in time fails with site-locked",
+      "timeoutMs": 200,
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        { "op": "transaction", "expect": { "error": "site-locked" } }
+      ]
+    },
+    {
+      "id": "LOCK-05",
+      "title": "the lock file is never inside the site folder",
+      "steps": [
+        { "op": "transaction", "expect": { "ran": true } },
+        { "op": "siteFolderHasNo", "path": ".haxcms-write.lock" }
+      ]
+    },
+    {
+      "id": "LOCK-06",
+      "title": "a site-scope config save takes the lock",
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        {
+          "op": "configSave",
+          "scope": "site",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "timeoutMs": 200,
+          "expect": { "error": "site-locked" }
+        }
+      ]
+    }
+  ]
+}

@@ -3632,9 +3632,13 @@ components:
         Declares how an entity type is (or will be) persisted. storage.type
         vocabulary: datastore (writable file-backed index), jos (JSON Outline
         Schema manifest), jos.items (nodes in a JOS items[]), webcomponent
-        (theme settings), file (files on disk), config (system configuration).
-        storage.enabled declares whether a real adapter is implemented; only
-        `datastore` entities support save()/delete().
+        (theme settings), file (files on disk), config (CMI: one JSON document
+        per declared key under the scope folder; with a `source` it is a
+        read-only view of an existing store). storage.scope is site (the
+        public site _config), siteData (private, per site), system or user.
+        storage.enabled declares whether a real adapter is implemented;
+        `datastore` and `config` entities without a `source` support
+        save()/delete(). Spec: json-outline-schema ENTITIES.md.
       properties:
         type:
           type: string
@@ -3652,6 +3656,14 @@ components:
           type: string
         source:
           type: string
+        keys:
+          type: array
+          description: config entities only; the keys the entity accepts.
+          items:
+            type: string
+        secret:
+          type: boolean
+          description: config entities only; written 0600 and never served.
     ErrorEnvelope:
       type: object
       required:

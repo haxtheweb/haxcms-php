@@ -1,0 +1,95 @@
+{
+  "title": "Storage resolver: resolve(scope, { site, user })",
+  "spec": "ENTITIES.md#the-storage-resolver",
+  "cases": [
+    {
+      "id": "RES-01",
+      "title": "site scope is the public site _config",
+      "scope": "site",
+      "withSite": true,
+      "expect": { "directory": "{site}/_config", "public": true }
+    },
+    {
+      "id": "RES-02",
+      "title": "siteData scope is private and keyed by site UUID",
+      "scope": "siteData",
+      "withSite": true,
+      "expect": { "directory": "{system}/siteData/{siteUuid}", "public": false }
+    },
+    {
+      "id": "RES-03",
+      "title": "system scope is the HAXcms-level _config",
+      "scope": "system",
+      "withSite": false,
+      "expect": { "directory": "{system}", "public": false }
+    },
+    {
+      "id": "RES-04",
+      "title": "user scope resolves at the HAXcms level",
+      "scope": "user",
+      "withSite": false,
+      "expect": { "directory": "{system}/user", "public": false }
+    },
+    {
+      "id": "RES-05",
+      "title": "site scope without a site is refused",
+      "scope": "site",
+      "withSite": false,
+      "expect": { "error": "site-required" }
+    },
+    {
+      "id": "RES-06",
+      "title": "siteData scope without a site is refused",
+      "scope": "siteData",
+      "withSite": false,
+      "expect": { "error": "site-required" }
+    },
+    {
+      "id": "RES-07",
+      "title": "an unknown scope is refused",
+      "scope": "everywhere",
+      "withSite": true,
+      "expect": { "error": "unknown-scope" }
+    },
+    {
+      "id": "RES-08",
+      "title": "a site UUID that could name another folder is refused",
+      "scope": "siteData",
+      "withSite": true,
+      "siteUuid": "../escape",
+      "expect": { "error": "invalid-site-uuid" }
+    },
+    {
+      "id": "RES-09",
+      "title": "an empty site UUID is refused",
+      "scope": "siteData",
+      "withSite": true,
+      "siteUuid": "",
+      "expect": { "error": "invalid-site-uuid" }
+    },
+    {
+      "id": "RES-10",
+      "title": "a private scope inside the site folder is refused",
+      "scope": "system",
+      "withSite": true,
+      "systemInsideSite": true,
+      "expect": { "error": "private-inside-site" }
+    },
+    {
+      "id": "RES-11",
+      "title": "siteData inside the site folder is refused",
+      "scope": "siteData",
+      "withSite": true,
+      "systemInsideSite": true,
+      "expect": { "error": "private-inside-site" }
+    },
+    {
+      "id": "RES-12",
+      "title": "site scope still resolves when the system folder is elsewhere",
+      "scope": "site",
+      "withSite": true,
+      "systemInsideSite": false,
+      "expect": { "directory": "{site}/_config", "public": true }
+    }
+  ]
+}

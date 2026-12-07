@@ -117,3 +117,21 @@ entities:
     formats: [json]
     auth: authenticated
     enabled: true
+  config:
+    type: config
+    scope: system
+    description: A system setting document (CMI), one JSON file per declared key under the system _config
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      location: "settings/{key}.json"
+      keys: [media]
+    supportedOperations: [load, list, save, delete]
+    endpoints: ["/system/api/v1/configuration/media"]
+    formats: [json]
+    auth: authenticated
+    enabled: true
