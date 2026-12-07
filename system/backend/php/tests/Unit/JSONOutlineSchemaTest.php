@@ -297,6 +297,35 @@ class JSONOutlineSchemaTest extends TestCase
      * It returns the tree order, the same as the NodeJS backend for the same
      * items (haxcms-nodejs test/unit/json-outline-schema-order-tree.test.cjs).
      */
+    /**
+     * A page whose order is missing or not a number sorts as order 0, the same
+     * as in haxcms-nodejs: both read tests/fixtures/outline-order-vectors.json.
+     */
+    public function testOrderValueAndOrderTreeMatchTheSharedVectors(): void
+    {
+        $vectors = json_decode(file_get_contents(dirname(__DIR__) . '/fixtures/outline-order-vectors.json'), true);
+        foreach ($vectors['orderValues'] as $case) {
+            $this->assertEquals($case['value'], JSONOutlineSchema::orderValue($case['input']), json_encode($case['input']));
+        }
+        $this->assertGreaterThanOrEqual(100, count($vectors['trees']));
+        foreach ($vectors['trees'] as $tree) {
+            $jos = new JSONOutlineSchema();
+            foreach ($tree['items'] as $row) {
+                $item = $jos->newItem();
+                $item->id = $row['id'];
+                $item->parent = $row['parent'];
+                if (array_key_exists('order', $row)) {
+                    $item->order = $row['order'];
+                } else {
+                    unset($item->order);
+                }
+                $jos->addItem($item);
+            }
+            $ids = array_map(function ($i) { return $i->id; }, $jos->orderTree($jos->items));
+            $this->assertSame($tree['orderedIds'], $ids, json_encode($tree['items']));
+        }
+    }
+
     public function testOrderTreeWhenTheFirstPageIsASubPage(): void
     {
         $jos = new JSONOutlineSchema();
