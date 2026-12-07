@@ -41,6 +41,9 @@ DirectoryIndex index.php index.html
   # served from its own vhost/docroot. .git stays readable on the server for
   # HAXcms tooling and site zip downloads. /.well-known/ stays reachable.
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
+  # A site's _config/ reaches readers through rendered pages and the site
+  # API, never as raw files (the same rule haxcms-nodejs app.js applies).
+  RewriteRule "(^|/)_config(/|$)" - [R=404,L]
   # Set "protossl" to "s" if we were accessed via https://.  This is used later
   # if you enable "www." stripping or enforcement, in order to ensure that
   # you don't bounce between http and https.

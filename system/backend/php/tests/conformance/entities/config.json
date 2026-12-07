@@ -1,0 +1,766 @@
+{
+  "title": "Config entities (storage.type: config)",
+  "spec": "ENTITIES.md#config-entities-storagetype-config",
+  "definition": {
+    "type": "conformance-config",
+    "scope": "system",
+    "description": "A config entity used only by these cases",
+    "primaryKey": "key",
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "location": "settings/{key}.json",
+      "keys": ["alpha", "beta"]
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "auth": "internal",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "CFG-01",
+      "title": "save then load returns the same document",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1, "b": "two" } },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": { "value": { "a": 1, "b": "two" } }
+        }
+      ]
+    },
+    {
+      "id": "CFG-02",
+      "title": "the file is JSON with a two-space indent and one trailing newline",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "bytes": "{\n  \"a\": 1\n}\n" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-03",
+      "title": "a key that is not declared is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "key": "gamma",
+          "value": { "a": 1 },
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "../alpha",
+          "value": { "a": 1 },
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/gamma.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-04",
+      "title": "a missing document loads as null",
+      "steps": [{ "op": "load", "key": "beta", "expect": { "value": null } }]
+    },
+    {
+      "id": "CFG-05",
+      "title": "a document that does not parse loads as an empty document",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/beta.json",
+          "bytes": "{ not json"
+        },
+        { "op": "load", "key": "beta", "expect": { "value": {} } }
+      ]
+    },
+    {
+      "id": "CFG-06",
+      "title": "a save leaves no temporary file behind",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        { "op": "save", "key": "alpha", "value": { "a": 2 } },
+        {
+          "op": "listDir",
+          "path": "{system}/settings",
+          "expect": { "names": ["alpha.json"] }
+        }
+      ]
+    },
+    {
+      "id": "CFG-07",
+      "title": "list returns declared keys that have a document, and nothing else in the folder",
+      "steps": [
+        { "op": "save", "key": "beta", "value": { "b": 1 } },
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/apiKeys.json",
+          "bytes": "{\"secret\":\"x\"}\n"
+        },
+        { "op": "list", "expect": { "keys": ["beta"] } }
+      ]
+    },
+    {
+      "id": "CFG-08",
+      "title": "delete removes the document; deleting again is not an error",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        { "op": "delete", "key": "alpha" },
+        { "op": "delete", "key": "alpha" },
+        { "op": "load", "key": "alpha", "expect": { "value": null } }
+      ]
+    },
+    {
+      "id": "CFG-09",
+      "title": "a secret entity writes its files 0600",
+      "secret": true,
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "token": "x" } },
+        {
+          "op": "fileMode",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "mode": "0600" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-10",
+      "title": "a site-scope config entity writes under the public site _config",
+      "scope": "site",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/settings/alpha.json",
+          "expect": { "exists": true }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-11",
+      "title": "a siteData-scope config entity never writes under the site folder",
+      "scope": "siteData",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/settings/alpha.json",
+          "expect": { "exists": true }
+        },
+        { "op": "siteFolderHasNo", "path": "settings/alpha.json" }
+      ]
+    },
+    {
+      "id": "CFG-12",
+      "title": "a machine-name key is accepted without being declared",
+      "pattern": true,
+      "steps": [
+        { "op": "save", "key": "hax-analytics", "value": { "enabled": true } },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "expect": { "value": { "enabled": true } }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/plugins/hax-analytics.json",
+          "expect": { "exists": true }
+        }
+      ]
+    },
+    {
+      "id": "CFG-13",
+      "title": "a key that is not a machine name is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "../escape",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "Upper",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "a/b",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "-lead",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "trail-",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        },
+        {
+          "op": "save",
+          "key": "",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-14",
+      "title": "list returns machine-name documents in key order and skips other files",
+      "pattern": true,
+      "steps": [
+        { "op": "save", "key": "zeta", "value": { "z": 1 } },
+        { "op": "save", "key": "alpha-two", "value": { "a": 2 } },
+        {
+          "op": "writeFile",
+          "path": "{system}/plugins/Not-A-Key.json",
+          "bytes": "{}\n"
+        },
+        {
+          "op": "writeFile",
+          "path": "{system}/plugins/notes.txt",
+          "bytes": "x"
+        },
+        { "op": "list", "expect": { "keys": ["alpha-two", "zeta"] } }
+      ]
+    },
+    {
+      "id": "CFG-15",
+      "title": "a caller can store in another allowed scope, and the scopes stay apart",
+      "pattern": true,
+      "steps": [
+        { "op": "save", "key": "hax-analytics", "value": { "enabled": true } },
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "scope": "siteData",
+          "value": { "enabled": false }
+        },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "expect": { "value": { "enabled": true } }
+        },
+        {
+          "op": "load",
+          "key": "hax-analytics",
+          "scope": "siteData",
+          "expect": { "value": { "enabled": false } }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/plugins/hax-analytics.json",
+          "expect": { "exists": true }
+        },
+        { "op": "siteFolderHasNo", "path": "hax-analytics.json" }
+      ]
+    },
+    {
+      "id": "CFG-16",
+      "title": "a scope the entity does not list is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "hax-analytics",
+          "scope": "site",
+          "value": {},
+          "expect": { "error": "scope-not-allowed" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/plugins/hax-analytics.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-17",
+      "title": "a key of 129 characters is refused",
+      "pattern": true,
+      "steps": [
+        {
+          "op": "save",
+          "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "value": {},
+          "expect": { "error": "unknown-key" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-18",
+      "title": "a document saved again without a change keeps its bytes: {} stays an object, [] stays a list",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/alpha.json",
+          "bytes": "{\n  \"a\": {},\n  \"b\": [],\n  \"c\": {\n    \"d\": {},\n    \"url\": \"https://hax.cloud/é\"\n  }\n}\n"
+        },
+        { "op": "resave", "key": "alpha" },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": {
+            "bytes": "{\n  \"a\": {},\n  \"b\": [],\n  \"c\": {\n    \"d\": {},\n    \"url\": \"https://hax.cloud/é\"\n  }\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CFG-19",
+      "title": "update loads, changes and saves in one step",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "b": 2 },
+          "expect": { "value": { "a": 1, "b": 2 } }
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": { "value": { "a": 1, "b": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "CFG-20",
+      "title": "update on a missing document starts from nothing; an undeclared key is refused",
+      "steps": [
+        {
+          "op": "update",
+          "key": "beta",
+          "merge": { "b": 2 },
+          "expect": { "value": { "b": 2 } }
+        },
+        {
+          "op": "update",
+          "key": "gamma",
+          "merge": { "b": 2 },
+          "expect": { "error": "unknown-key" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-21",
+      "title": "a linked file in a site _config is never read or written through",
+      "scope": "site",
+      "links": true,
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/private.json",
+          "bytes": "{\"secret\":\"x\"}\n"
+        },
+        {
+          "op": "symlink",
+          "path": "{site}/_config/settings/alpha.json",
+          "target": "{system}/private.json"
+        },
+        { "op": "load", "key": "alpha", "expect": { "error": "unsafe-path" } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "expect": { "error": "unsafe-path" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "a": 1 },
+          "expect": { "error": "unsafe-path" }
+        },
+        {
+          "op": "delete",
+          "key": "alpha",
+          "expect": { "error": "unsafe-path" }
+        },
+        { "op": "list", "expect": { "error": "unsafe-path" } },
+        {
+          "op": "readFile",
+          "path": "{system}/private.json",
+          "expect": { "bytes": "{\"secret\":\"x\"}\n" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-22",
+      "title": "a linked folder in a site _config is never written through",
+      "scope": "site",
+      "links": true,
+      "steps": [
+        {
+          "op": "symlink",
+          "path": "{site}/_config/settings",
+          "target": "{system}/elsewhere"
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "expect": { "error": "unsafe-path" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/elsewhere/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-23",
+      "title": "a site whose _config is itself a link is refused",
+      "scope": "site",
+      "links": true,
+      "steps": [
+        {
+          "op": "symlink",
+          "path": "{site}/_config",
+          "target": "{system}/elsewhere"
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "expect": { "error": "unsafe-path" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/elsewhere/settings/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-24",
+      "title": "folders made for a private scope are for the owner only",
+      "scope": "siteData",
+      "modes": true,
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileMode",
+          "path": "{system}/siteData/{siteUuid}",
+          "expect": { "mode": "0700" }
+        },
+        {
+          "op": "fileMode",
+          "path": "{system}/siteData/{siteUuid}/settings",
+          "expect": { "mode": "0700" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-25",
+      "title": "a document is an object: a list, a single value or a whole-number key is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": [1, 2],
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": "text",
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "rows": { "2": "b", "10": "a" } },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "rows": { "2": "b", "10": "a" } },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    },
+    {
+      "id": "CFG-26",
+      "title": "nesting stops at 32 levels",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "n": {
+              "n": {
+                "n": {
+                  "n": {
+                    "n": {
+                      "n": {
+                        "n": {
+                          "n": {
+                            "n": {
+                              "n": {
+                                "n": {
+                                  "n": {
+                                    "n": {
+                                      "n": {
+                                        "n": {
+                                          "n": {
+                                            "n": {
+                                              "n": {
+                                                "n": {
+                                                  "n": {
+                                                    "n": {
+                                                      "n": {
+                                                        "n": {
+                                                          "n": {
+                                                            "n": {
+                                                              "n": {
+                                                                "n": {
+                                                                  "n": {
+                                                                    "n": {
+                                                                      "n": {
+                                                                        "n": {
+                                                                          "n": {
+                                                                            "n": {
+                                                                              "a": 1
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "n": {
+              "n": {
+                "n": {
+                  "n": {
+                    "n": {
+                      "n": {
+                        "n": {
+                          "n": {
+                            "n": {
+                              "n": {
+                                "n": {
+                                  "n": {
+                                    "n": {
+                                      "n": {
+                                        "n": {
+                                          "n": {
+                                            "n": {
+                                              "n": {
+                                                "n": {
+                                                  "n": {
+                                                    "n": {
+                                                      "n": {
+                                                        "n": {
+                                                          "n": {
+                                                            "n": {
+                                                              "n": {
+                                                                "n": {
+                                                                  "n": {
+                                                                    "n": {
+                                                                      "n": {
+                                                                        "n": {
+                                                                          "a": 1
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "exists": true }
+        }
+      ]
+    },
+    {
+      "id": "CFG-27",
+      "title": "a document over 262144 bytes is refused and the file stays as it was",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {},
+          "fill": { "field": "big", "length": 262144 },
+          "expect": { "error": "document-too-large" }
+        },
+        {
+          "op": "save",
+          "key": "beta",
+          "value": {},
+          "fill": { "field": "big", "length": 262000 }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "bytes": "{\n  \"a\": 1\n}\n" }
+        }
+      ]
+    },
+    {
+      "id": "CFG-28",
+      "title": "a second site folder with the same id gets nothing of the first one's private data",
+      "scope": "siteData",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/.haxcms-owner.json",
+          "expect": { "exists": true }
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "as": "otherSite",
+          "expect": { "error": "site-id-claimed" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "as": "otherSite",
+          "value": { "a": 2 },
+          "expect": { "error": "site-id-claimed" }
+        },
+        {
+          "op": "delete",
+          "key": "alpha",
+          "as": "otherSite",
+          "expect": { "error": "site-id-claimed" }
+        },
+        { "op": "load", "key": "alpha", "expect": { "value": { "a": 1 } } }
+      ]
+    },
+    {
+      "id": "CFG-29",
+      "title": "a site folder that was renamed keeps its private data",
+      "scope": "siteData",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "a": 1 } },
+        { "op": "renameSite", "to": "otherSite" },
+        {
+          "op": "load",
+          "key": "alpha",
+          "as": "otherSite",
+          "expect": { "value": { "a": 1 } }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "as": "otherSite",
+          "value": { "a": 2 }
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "as": "otherSite",
+          "expect": { "value": { "a": 2 } }
+        }
+      ]
+    }
+  ],
+  "patternDefinition": {
+    "type": "conformance-records",
+    "scope": "system",
+    "description": "A machine-name keyed config entity used only by these cases",
+    "primaryKey": "id",
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "scopes": ["system", "siteData"],
+      "location": "plugins/{key}.json",
+      "keyPattern": "machine-name"
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "auth": "internal",
+    "enabled": true
+  }
+}

@@ -1,0 +1,497 @@
+{
+  "title": "Config documents: shape, schema, version",
+  "spec": "ENTITIES.md#what-a-config-document-may-hold",
+  "definition": {
+    "type": "conformance-document",
+    "scope": "system",
+    "description": "Config entity with a value schema and a version",
+    "primaryKey": "key",
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "location": "settings/{key}.json",
+      "keys": ["alpha", "beta"],
+      "version": 2,
+      "valueSchema": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 5 },
+          "count": { "type": "integer", "minimum": 0, "maximum": 10 },
+          "ratio": { "type": "number" },
+          "on": { "type": "boolean" },
+          "nothing": { "type": "null" },
+          "mode": { "enum": ["a", "b", 1, true, null] },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": { "type": "string" }
+          },
+          "nested": {
+            "type": "object",
+            "properties": { "x": { "type": "integer" } },
+            "additionalProperties": { "type": "string" }
+          },
+          "note": { "type": ["string", "null"], "maxLength": 3 }
+        }
+      },
+      "valueSchemas": { "beta": { "required": ["count"] } }
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "auth": "internal",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "DOC-01",
+      "title": "a document that follows its schema is saved with schemaVersion stamped",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": {
+            "name": "héllo",
+            "count": 10,
+            "ratio": 0.5,
+            "on": false,
+            "nothing": null,
+            "mode": "b",
+            "tags": ["x", "y"],
+            "nested": { "x": 1, "other": "s" }
+          }
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": {
+            "value": {
+              "name": "héllo",
+              "count": 10,
+              "ratio": 0.5,
+              "on": false,
+              "nothing": null,
+              "mode": "b",
+              "tags": ["x", "y"],
+              "nested": { "x": 1, "other": "s" },
+              "schemaVersion": 2
+            }
+          }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "a" } },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": {
+            "bytes": "{\n  \"name\": \"a\",\n  \"schemaVersion\": 2\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DOC-02",
+      "title": "type: each kind of value is told apart, and a list of types takes any of them",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "count": "1" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "count": 1.5 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "count": 2.0, "ratio": 3 }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "ratio": "1" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "on": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nothing": false },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": "x" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": { "x": "y" } },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nested": ["x"] },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nested": "x" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "note": null }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "note": "abc" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "note": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "note": "abcd" },
+          "expect": { "error": "invalid-document" }
+        }
+      ]
+    },
+    {
+      "id": "DOC-03",
+      "title": "required and additionalProperties: false",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "count": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "extra": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "a" } }
+      ]
+    },
+    {
+      "id": "DOC-04",
+      "title": "additionalProperties as a schema checks the fields properties does not list",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nested": { "other": 1 } },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nested": { "x": "1" } },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "nested": { "x": 1, "p": "s", "q": "t" } }
+        }
+      ]
+    },
+    {
+      "id": "DOC-05",
+      "title": "minLength and maxLength count characters, not bytes",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "héllo!" },
+          "expect": { "error": "invalid-document" }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "ééééé" } },
+        { "op": "save", "key": "alpha", "value": { "name": "😀😀😀😀😀" } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "😀😀😀😀😀😀" },
+          "expect": { "error": "invalid-document" }
+        }
+      ]
+    },
+    {
+      "id": "DOC-06",
+      "title": "minimum and maximum",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "count": -1 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "count": 11 },
+          "expect": { "error": "invalid-document" }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "a", "count": 0 } },
+        { "op": "save", "key": "alpha", "value": { "name": "a", "count": 10 } }
+      ]
+    },
+    {
+      "id": "DOC-07",
+      "title": "enum",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "mode": "c" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "mode": "1" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "mode": false },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "mode": ["a"] },
+          "expect": { "error": "invalid-document" }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "a", "mode": "a" } },
+        { "op": "save", "key": "alpha", "value": { "name": "a", "mode": 1 } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "mode": true }
+        },
+        { "op": "save", "key": "alpha", "value": { "name": "a", "mode": null } }
+      ]
+    },
+    {
+      "id": "DOC-08",
+      "title": "items, minItems and maxItems",
+      "steps": [
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": [] },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": ["x", "y", "z"] },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": ["x", 2] },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "a", "tags": ["x"] }
+        }
+      ]
+    },
+    {
+      "id": "DOC-09",
+      "title": "a refused document leaves the file as it was; update is checked too",
+      "steps": [
+        { "op": "save", "key": "alpha", "value": { "name": "a" } },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "toolong" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "count": 99 },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "count": 3 },
+          "expect": { "value": { "name": "a", "schemaVersion": 2, "count": 3 } }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": {
+            "bytes": "{\n  \"name\": \"a\",\n  \"schemaVersion\": 2,\n  \"count\": 3\n}\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DOC-10",
+      "title": "a schema for one key is checked along with the schema for every document",
+      "steps": [
+        {
+          "op": "save",
+          "key": "beta",
+          "value": { "name": "a" },
+          "expect": { "error": "invalid-document" }
+        },
+        {
+          "op": "save",
+          "key": "beta",
+          "value": { "count": 1 },
+          "expect": { "error": "invalid-document" }
+        },
+        { "op": "save", "key": "beta", "value": { "name": "a", "count": 1 } }
+      ]
+    },
+    {
+      "id": "DOC-11",
+      "title": "loading never validates, and a document without a version is version 1 until it is saved",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/alpha.json",
+          "bytes": "{\n  \"name\": 7,\n  \"extra\": true\n}\n"
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": {
+            "value": { "name": 7, "extra": true, "schemaVersion": 2 }
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "bytes": "{\n  \"name\": 7,\n  \"extra\": true\n}\n" }
+        }
+      ]
+    },
+    {
+      "id": "DOC-12",
+      "title": "load upgrades an older document in memory, one registered step per version",
+      "upgrades": [{ "from": 1, "set": { "count": 1 } }],
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/alpha.json",
+          "bytes": "{\n  \"name\": \"a\"\n}\n"
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": { "value": { "name": "a", "count": 1, "schemaVersion": 2 } }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "bytes": "{\n  \"name\": \"a\"\n}\n" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "on": true },
+          "expect": {
+            "value": { "name": "a", "count": 1, "schemaVersion": 2, "on": true }
+          }
+        },
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/beta.json",
+          "bytes": "{\n  \"name\": \"b\",\n  \"count\": 5,\n  \"schemaVersion\": 2\n}\n"
+        },
+        {
+          "op": "load",
+          "key": "beta",
+          "expect": { "value": { "name": "b", "count": 5, "schemaVersion": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "DOC-13",
+      "title": "a newer document loads as it is and is never written over",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{system}/settings/alpha.json",
+          "bytes": "{\n  \"name\": \"a\",\n  \"schemaVersion\": 3\n}\n"
+        },
+        {
+          "op": "load",
+          "key": "alpha",
+          "expect": { "value": { "name": "a", "schemaVersion": 3 } }
+        },
+        {
+          "op": "save",
+          "key": "alpha",
+          "value": { "name": "b" },
+          "expect": { "error": "newer-version" }
+        },
+        {
+          "op": "update",
+          "key": "alpha",
+          "merge": { "count": 1 },
+          "expect": { "error": "newer-version" }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/settings/alpha.json",
+          "expect": {
+            "bytes": "{\n  \"name\": \"a\",\n  \"schemaVersion\": 3\n}\n"
+          }
+        },
+        { "op": "delete", "key": "alpha" },
+        {
+          "op": "fileExists",
+          "path": "{system}/settings/alpha.json",
+          "expect": { "exists": false }
+        }
+      ]
+    }
+  ]
+}

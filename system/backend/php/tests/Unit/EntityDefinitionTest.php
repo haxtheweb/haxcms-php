@@ -104,7 +104,7 @@ class EntityDefinitionTest extends TestCase
         $this->assertSame('jos', $def->getStorageType());
         // site is jos (non-datastore) => read-only + not implemented this plan.
         $this->assertTrue($def->isReadOnly());
-        $this->assertFalse($def->isImplemented());
+        $this->assertTrue($def->isImplemented());
         $this->assertSame(array('/system/api/v1/sites'), $def->getEndpoints());
         // site declares no filterable/sortable fields in entities.yaml.
         $this->assertSame(array(), $def->getFilterableFields());
@@ -136,7 +136,7 @@ class EntityDefinitionTest extends TestCase
         $this->assertSame(array('id', 'slug'), $descriptor['uniqueKeys']);
         $this->assertSame(array('id', 'title', 'slug', 'location'), $descriptor['requiredFields']);
         $this->assertSame('jos.items', $descriptor['storage']['type']);
-        $this->assertFalse($descriptor['storage']['enabled']);
+        $this->assertTrue($descriptor['storage']['enabled']);
         $this->assertContains('/x/api/v1/items', $descriptor['endpoints']);
         $this->assertContains('load', $descriptor['supportedOperations']);
         $this->assertTrue($descriptor['enabled']);

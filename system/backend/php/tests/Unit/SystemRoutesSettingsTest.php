@@ -287,14 +287,32 @@ class SystemRoutesSettingsTest extends TestCase
         ));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(6, $result['data']['data']['count']);
+        $this->assertSame(8, $result['data']['data']['count']);
         $entities = $result['data']['data']['entities'];
-        $this->assertCount(6, $entities);
-        // entities.yaml order: file, item, theme, skeleton, site, system.
+        $this->assertCount(8, $entities);
+        // entities.yaml order: file, item, theme, skeleton, site, system, config, plugin.
         $this->assertSame('file', $entities[0]['type']);
         $this->assertSame('site', $entities[0]['scope']);
         $this->assertSame('system', $entities[5]['type']);
         $this->assertSame('/system/api/entities', $result['data']['data']['links']['self']);
+    }
+
+    // v1/entities/{type}[/{key}]: records through the read-only adapters (#3055)
+    public function testEntityRecordsGetListsAndLoadsSystem(): void
+    {
+        $result = $this->runHandler('v1/entities/system', 'GET', array(), array('type' => 'system'));
+        $this->assertSame(200, $result['data']['status']);
+        $this->assertSame('system', $result['data']['data']['type']);
+        $this->assertSame(1, $result['data']['data']['count']);
+        $one = $this->runHandler('v1/entities/system/haxcms', 'GET', array(), array('type' => 'system', 'key' => 'haxcms'));
+        $this->assertSame('haxcms', $one['data']['data']['name']);
+        $this->assertSame('php', $one['data']['data']['backend']);
+    }
+
+    public function testEntityRecordsGetAnswers404ForSiteLevelTypes(): void
+    {
+        $result = $this->runHandler('v1/entities/item', 'GET', array(), array('type' => 'item'));
+        $this->assertSame(404, $result['code']);
     }
 
     public function testEntitiesGetFiltersByScopeFromBodyParam(): void
@@ -304,7 +322,7 @@ class SystemRoutesSettingsTest extends TestCase
         ));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(4, $result['data']['data']['count']);
+        $this->assertSame(6, $result['data']['data']['count']);
         $this->assertSame('theme', $result['data']['data']['entities'][0]['type']);
     }
 

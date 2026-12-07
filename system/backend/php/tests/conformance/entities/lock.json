@@ -1,0 +1,140 @@
+{
+  "title": "Write locks",
+  "spec": "ENTITIES.md#the-write-locks",
+  "lockFile": "{system}/siteData/{siteUuid}/.haxcms-write.lock",
+  "systemLockFile": "{system}/.haxcms-write.lock",
+  "cases": [
+    {
+      "id": "LOCK-01",
+      "title": "work runs inside the lock and the lock is released after",
+      "steps": [
+        { "op": "transaction", "expect": { "ran": true } },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-02",
+      "title": "a nested transaction for the same site does not wait for itself",
+      "steps": [{ "op": "nestedTransaction", "expect": { "ran": true } }]
+    },
+    {
+      "id": "LOCK-03",
+      "title": "the lock is released when work throws",
+      "steps": [
+        { "op": "transactionThrows", "expect": { "error": "work-failed" } },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-04",
+      "title": "a writer that cannot get the lock in time fails with site-locked",
+      "timeoutMs": 200,
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        { "op": "transaction", "expect": { "error": "site-locked" } }
+      ]
+    },
+    {
+      "id": "LOCK-05",
+      "title": "the lock file is never inside the site folder",
+      "steps": [
+        { "op": "transaction", "expect": { "ran": true } },
+        { "op": "siteFolderHasNo", "path": ".haxcms-write.lock" }
+      ]
+    },
+    {
+      "id": "LOCK-06",
+      "title": "a site-scope config save takes the lock",
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        {
+          "op": "configSave",
+          "scope": "site",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "timeoutMs": 200,
+          "expect": { "error": "site-locked" }
+        }
+      ]
+    },
+    {
+      "id": "LOCK-07",
+      "title": "a lock left by a writer that is no longer running is taken over",
+      "steps": [
+        { "op": "leaveLock", "owner": "gone" },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-08",
+      "title": "a lock left by an earlier run that had this process's id is taken over",
+      "steps": [
+        { "op": "leaveLock", "owner": "earlier-self" },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-09",
+      "title": "a lock that was not refreshed for 60 seconds is taken over, whatever process it names",
+      "steps": [
+        { "op": "leaveLock", "owner": "running", "ageSeconds": 120 },
+        { "op": "transaction", "expect": { "ran": true } }
+      ]
+    },
+    {
+      "id": "LOCK-10",
+      "title": "a lock held by a running writer and refreshed is not taken over",
+      "timeoutMs": 200,
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        { "op": "transaction", "expect": { "error": "site-locked" } },
+        { "op": "transaction", "expect": { "error": "site-locked" } }
+      ]
+    },
+    {
+      "id": "LOCK-11",
+      "title": "a system-scope config save takes the system write lock",
+      "steps": [
+        { "op": "holdLockElsewhere", "lock": "system" },
+        {
+          "op": "configSave",
+          "scope": "system",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "timeoutMs": 200,
+          "expect": { "error": "system-locked" }
+        }
+      ]
+    },
+    {
+      "id": "LOCK-12",
+      "title": "a user-scope config save takes the system write lock",
+      "steps": [
+        { "op": "holdLockElsewhere", "lock": "system" },
+        {
+          "op": "configSave",
+          "scope": "user",
+          "key": "alpha",
+          "value": { "a": 1 },
+          "timeoutMs": 200,
+          "expect": { "error": "system-locked" }
+        }
+      ]
+    },
+    {
+      "id": "LOCK-13",
+      "title": "a config update holds the lock from load to save",
+      "steps": [
+        { "op": "holdLockElsewhere" },
+        {
+          "op": "configUpdate",
+          "scope": "site",
+          "key": "alpha",
+          "merge": { "a": 1 },
+          "timeoutMs": 200,
+          "expect": { "error": "site-locked" }
+        }
+      ]
+    }
+  ]
+}

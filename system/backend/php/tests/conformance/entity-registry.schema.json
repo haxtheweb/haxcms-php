@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/haxtheweb/json-outline-schema/master/schema/entity-registry.schema.json",
+  "title": "HAXcms entity registry (entities.yaml)",
+  "description": "The format of entities.yaml in haxcms-nodejs (src/lib/entities.yaml) and haxcms-php (system/backend/php/lib/entities.yaml). Both files are byte-identical. See ENTITIES.md for scopes, the storage resolver and storage types.",
+  "type": "object",
+  "required": ["schema", "entities"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "HAXCMS-ENTITY-REGISTRY-V1"
+    },
+    "entities": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/entity"
+      }
+    }
+  },
+  "$defs": {
+    "scope": {
+      "description": "site: the public site _config. siteData: private, per site, keyed by site UUID. system: the private HAXcms-level _config. user: per user (HAXcms level today).",
+      "enum": ["site", "siteData", "system", "user"]
+    },
+    "fieldList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "type",
+        "scope",
+        "description",
+        "primaryKey",
+        "storage",
+        "supportedOperations",
+        "auth",
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueKeys": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "requiredFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        },
+        "supportedOperations": {
+          "type": "array",
+          "items": {
+            "enum": ["load", "list", "save", "delete", "reconcile"]
+          },
+          "uniqueItems": true
+        },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^/"
+          }
+        },
+        "filterableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "sortableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "selectableFields": {
+          "$ref": "#/$defs/fieldList"
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "enum": ["json", "md", "yaml", "xml", "html"]
+          },
+          "uniqueItems": true
+        },
+        "auth": {
+          "enum": ["public", "authenticated", "authenticated-site", "internal"]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "description": "A secret entity is never reachable through an HTTP route.",
+          "if": {
+            "properties": {
+              "storage": {
+                "properties": {
+                  "secret": {
+                    "const": true
+                  }
+                },
+                "required": ["secret"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "auth": {
+                "const": "internal"
+              }
+            },
+            "not": {
+              "required": ["endpoints"]
+            }
+          }
+        }
+      ]
+    },
+    "storage": {
+      "type": "object",
+      "required": ["type", "enabled", "scope"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "datastore",
+            "config",
+            "jos",
+            "jos.items",
+            "jos.index",
+            "webcomponent",
+            "file"
+          ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "False while no adapter is wired: the entity is declared but every call reports it is not implemented."
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where documents live. For config and jos.index, relative to the scope folder (no leading /, no segment that starts with a dot), with {key} for the document key. A config location never starts with entities/; at system scope never with siteData/ or user/; at user scope never with files/. Older types use {siteDirectory} or {skeletonsDirectory}."
+        },
+        "source": {
+          "type": "string"
+        },
+        "storeSchema": {
+          "type": "string"
+        },
+        "collectionKey": {
+          "type": "string"
+        },
+        "indexKey": {
+          "type": "string"
+        },
+        "keys": {
+          "$ref": "#/$defs/fieldList",
+          "description": "config: the only keys the entity accepts."
+        },
+        "keyPattern": {
+          "description": "config: instead of a fixed key list, accept any key of this form. machine-name is ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ up to 128 characters (the plugin id format), so a key can never be a path.",
+          "enum": ["machine-name"]
+        },
+        "secret": {
+          "type": "boolean",
+          "description": "config: files are written 0600 and never served through a route (the entity must be auth: internal with no endpoints)."
+        },
+        "scopes": {
+          "description": "config: the scopes a caller may store documents in, when more than one (a plugin record lives at system and per site). Must include storage.scope, the default.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/scope"
+          }
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "config: the version of the entity's documents. Storage stamps it as schemaVersion on every save and refuses to write over a newer one."
+        },
+        "valueSchema": {
+          "$ref": "#/$defs/valueSchema",
+          "description": "config: what every document of the entity must follow on save."
+        },
+        "valueSchemas": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-zA-Z0-9-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/valueSchema"
+          },
+          "description": "config: what the document of one declared key must follow on save."
+        }
+      },
+      "allOf": [
+        {
+          "description": "A config entity stores its own documents unless it names a `source` (a read-only view of a store HAXcms already has, like the system entity).",
+          "if": {
+            "properties": {
+              "type": {
+                "const": "config"
+              }
+            },
+            "not": {
+              "required": ["source"]
+            }
+          },
+          "then": {
+            "required": ["location"],
+            "properties": {
+              "location": {
+                "pattern": "^(?!/)(?!entities/)(?!.*(^|/)\\.)[^\\\\]*\\{key\\}[^\\\\/]*$",
+                "description": "Relative to the scope folder, no segment that starts with a dot, not under entities/, with {key} in the last path segment."
+              },
+              "keys": {
+                "minItems": 1,
+                "items": {
+                  "pattern": "^[a-z][a-zA-Z0-9-]*$"
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": ["keys"],
+                "not": {
+                  "required": ["keyPattern"]
+                }
+              },
+              {
+                "required": ["keyPattern"],
+                "not": {
+                  "required": ["keys"]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "secret": {
+                "const": true
+              }
+            },
+            "required": ["secret"]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "not": {
+                  "const": "site"
+                }
+              },
+              "scopes": {
+                "not": {
+                  "contains": {
+                    "const": "site"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A config location used at system scope stays out of the siteData and user scope folders.",
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "type": {
+                    "const": "config"
+                  }
+                },
+                "required": ["location"]
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "scope": {
+                        "const": "system"
+                      }
+                    },
+                    "required": ["scope"]
+                  },
+                  {
+                    "properties": {
+                      "scopes": {
+                        "contains": {
+                          "const": "system"
+                        }
+                      }
+                    },
+                    "required": ["scopes"]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "not": {
+                  "pattern": "^(siteData|user)(/|$)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "description": "A config location used at user scope stays out of the public uploads folder.",
+          "if": {
+            "allOf": [
+              {
+                "properties": {
+                  "type": {
+                    "const": "config"
+                  }
+                },
+                "required": ["location"]
+              },
+              {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "scope": {
+                        "const": "user"
+                      }
+                    },
+                    "required": ["scope"]
+                  },
+                  {
+                    "properties": {
+                      "scopes": {
+                        "contains": {
+                          "const": "user"
+                        }
+                      }
+                    },
+                    "required": ["scopes"]
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "location": {
+                "not": {
+                  "pattern": "^files(/|$)"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "valueSchema": {
+      "description": "The subset of JSON Schema a config document can be checked against. Both backends implement every keyword; no other keyword is accepted.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "object",
+                "array",
+                "string",
+                "number",
+                "integer",
+                "boolean",
+                "null"
+              ]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "object",
+                  "array",
+                  "string",
+                  "number",
+                  "integer",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          ]
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/valueSchema"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "const": false
+            },
+            {
+              "$ref": "#/$defs/valueSchema"
+            }
+          ]
+        },
+        "items": {
+          "$ref": "#/$defs/valueSchema"
+        },
+        "enum": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": ["string", "number", "boolean", "null"]
+          }
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

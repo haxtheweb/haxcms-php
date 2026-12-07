@@ -68,8 +68,8 @@ class EntitiesEndpointTest extends TestCase
         $result = invokeSiteRouteHandler('entities.php', $context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(6, $data['count']);
-        $this->assertSame(6, count($data['entities']));
+        $this->assertSame(8, $data['count']);
+        $this->assertSame(8, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -88,7 +88,7 @@ class EntitiesEndpointTest extends TestCase
         $this->assertSame(2, $data['count']);
     }
 
-    public function testSiteEntitiesScopeSystemFiltersToThemeSkeletonSiteSystem(): void
+    public function testSiteEntitiesScopeSystemFiltersToConfigThemeSkeletonSiteSystem(): void
     {
         $_GET['scope'] = 'system';
         $site = new SiteRoutesFakeSite();
@@ -97,8 +97,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('site', 'skeleton', 'system', 'theme'), $types);
-        $this->assertSame(4, $data['count']);
+        $this->assertSame(array('config', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(6, $data['count']);
     }
 
     public function testSiteEntitiesDescriptorShapeMatchesExtendedEntityDescriptor(): void
@@ -151,8 +151,8 @@ class EntitiesEndpointTest extends TestCase
         $result = $this->invokeSystemSettingsHandler($context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(6, $data['count']);
-        $this->assertSame(6, count($data['entities']));
+        $this->assertSame(8, $data['count']);
+        $this->assertSame(8, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -171,7 +171,7 @@ class EntitiesEndpointTest extends TestCase
         $this->assertSame(2, $data['count']);
     }
 
-    public function testSystemEntitiesScopeSystemFiltersToThemeSkeletonSiteSystem(): void
+    public function testSystemEntitiesScopeSystemFiltersToConfigThemeSkeletonSiteSystem(): void
     {
         $_GET['scope'] = 'system';
         $GLOBALS['HAXCMS'] = new EntitiesEndpointTestHaxcms();
@@ -180,8 +180,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('site', 'skeleton', 'system', 'theme'), $types);
-        $this->assertSame(4, $data['count']);
+        $this->assertSame(array('config', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(6, $data['count']);
     }
 
     public function testSystemEntitiesDescriptorShapeMatchesExtendedEntityDescriptor(): void
@@ -204,7 +204,7 @@ class EntitiesEndpointTest extends TestCase
         $this->assertSame(array('element'), $themeEntity['uniqueKeys']);
         $this->assertSame(array('element'), $themeEntity['requiredFields']);
         $this->assertSame('webcomponent', $themeEntity['storage']['type']);
-        $this->assertFalse($themeEntity['storage']['enabled']);
+        $this->assertTrue($themeEntity['storage']['enabled']);
         $this->assertSame('themeSettings', $themeEntity['storage']['source']);
         $this->assertSame(array('/system/api/v1/themes'), $themeEntity['endpoints']);
         $this->assertTrue($themeEntity['enabled']);

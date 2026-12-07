@@ -169,7 +169,14 @@ class EntityDefinition
      */
     public function isReadOnly()
     {
-        return $this->getStorageType() !== 'datastore';
+        $type = $this->getStorageType();
+        if ($type === 'datastore') {
+            return false;
+        }
+        // a config entity stores its own documents unless it is a view of an
+        // existing store (a storage.source, like the system entity)
+        $storage = $this->getStorageBlock();
+        return !($type === 'config' && !isset($storage['source']));
     }
 
     /**

@@ -1131,6 +1131,83 @@ paths:
                 $ref: "#/components/schemas/ApiEnvelope"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/entities/{type}:
+    get:
+      tags:
+        - settings
+      operationId: systemEntityRecordsGet
+      summary: List the records of a system entity type
+      description: >
+        Reads every record of one entity type through its storage adapter
+        (haxtheweb/issues#3055). Served for enabled types whose default scope
+        is system and whose storage is wired: theme, skeleton, site, system,
+        config and plugin. Site-level types (item, file) have their own site
+        routes. Secret and internal entities answer 404.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: An entity type from /system/api/v1/entities.
+      responses:
+        "200":
+          description: The records
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecordCollection"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /system/api/v1/entities/{type}/{key}:
+    get:
+      tags:
+        - settings
+      operationId: systemEntityRecordGet
+      summary: Load one record of a system entity type
+      description: >
+        Loads one record by its primary key (a theme element, skeleton name,
+        site machine name, config key or plugin id) through the type's
+        storage adapter. Same types as /system/api/v1/entities/{type}.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The record
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /system/api/v1/schemas:
     get:
       tags:
@@ -4084,9 +4161,13 @@ components:
         Declares how an entity type is (or will be) persisted. storage.type
         vocabulary: datastore (writable file-backed index), jos (JSON Outline
         Schema manifest), jos.items (nodes in a JOS items[]), webcomponent
-        (theme settings), file (files on disk), config (system configuration).
-        storage.enabled declares whether a real adapter is implemented; only
-        `datastore` entities support save()/delete().
+        (theme settings), file (files on disk), config (CMI: one JSON document
+        per declared key under the scope folder; with a `source` it is a
+        read-only view of an existing store). storage.scope is site (the
+        public site _config), siteData (private, per site), system or user.
+        storage.enabled declares whether a real adapter is implemented;
+        `datastore` and `config` entities without a `source` support
+        save()/delete(). Spec: json-outline-schema ENTITIES.md.
       properties:
         type:
           type: string
@@ -4104,6 +4185,27 @@ components:
           type: string
         source:
           type: string
+        keys:
+          type: array
+          description: config entities only; the keys the entity accepts.
+          items:
+            type: string
+        secret:
+          type: boolean
+          description: config entities only; written 0600 and never served.
+    EntityRecordCollection:
+      type: object
+      required: [type, count, items]
+      properties:
+        type:
+          type: string
+        count:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
     ErrorEnvelope:
       type: object
       required:

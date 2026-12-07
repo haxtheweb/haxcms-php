@@ -1,4 +1,6 @@
 <?php
+include_once dirname(__FILE__) . "/EntityRegistry.php";
+include_once dirname(__FILE__) . "/ConfigStorage.php";
 class HAXCMSMediaSettingsService
 {
   const MIN_JPEG_QUALITY = 1;
@@ -248,29 +250,27 @@ class HAXCMSMediaSettingsService
     return !is_null(self::normalizeAcceptedFormatsValue($value));
   }
 
+  /**
+   * media.json is the first config entity (haxtheweb/issues#3467): the same
+   * file as before, read and written through ConfigStorage, so the write is
+   * now atomic and the path comes from the one storage resolver.
+   */
+  private static function mediaConfigStorage($haxcms)
+  {
+    $registry = new EntityRegistry();
+    return new ConfigStorage($registry->getDefinition('config'), array(
+      'systemDirectory' => dirname(dirname(self::getMediaSettingsFilePath($haxcms))),
+    ));
+  }
+
   public static function readMediaSettings($haxcms)
   {
-    $filePath = self::getMediaSettingsFilePath($haxcms);
-    $existing = array();
-    if (file_exists($filePath) && is_file($filePath)) {
-      $raw = @file_get_contents($filePath);
-      if (is_string($raw) && trim($raw) !== '') {
-        $decoded = json_decode($raw, true);
-        if (is_array($decoded)) {
-          $existing = $decoded;
-        }
-      }
-    }
-    return self::normalizeMediaSettings($existing);
+    $existing = self::mediaConfigStorage($haxcms)->read('media');
+    return self::normalizeMediaSettings($existing === null ? array() : $existing);
   }
 
   public static function writeMediaSettings($haxcms, $settings = array())
   {
-    $filePath = self::getMediaSettingsFilePath($haxcms);
-    $directory = dirname($filePath);
-    if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
-      throw new Exception('Unable to create media settings directory');
-    }
     $source = array();
     if (is_object($settings)) {
       $source = (array) $settings;
@@ -278,30 +278,31 @@ class HAXCMSMediaSettingsService
     else if (is_array($settings)) {
       $source = $settings;
     }
-    $normalized = self::readMediaSettings($haxcms);
-    if (array_key_exists('jpegQuality', $source)) {
-      $normalized['jpegQuality'] = self::normalizeJpegQualityValue(
-        $source['jpegQuality']
-      );
+    // load, change and save in one step, so two saves never lose each
+    // other's fields
+    try {
+      return self::mediaConfigStorage($haxcms)->update('media', function ($existing) use ($source) {
+        $normalized = self::normalizeMediaSettings($existing === null ? array() : $existing);
+        if (array_key_exists('jpegQuality', $source)) {
+          $normalized['jpegQuality'] = self::normalizeJpegQualityValue(
+            $source['jpegQuality']
+          );
+        }
+        if (array_key_exists('maxUploadSizeMb', $source)) {
+          $normalized['maxUploadSizeMb'] = self::normalizeMaxUploadSizeMbValue(
+            $source['maxUploadSizeMb']
+          );
+        }
+        if (array_key_exists('acceptedFormats', $source)) {
+          $normalized['acceptedFormats'] = self::normalizeAcceptedFormatsValue(
+            $source['acceptedFormats']
+          );
+        }
+        return $normalized;
+      });
     }
-    if (array_key_exists('maxUploadSizeMb', $source)) {
-      $normalized['maxUploadSizeMb'] = self::normalizeMaxUploadSizeMbValue(
-        $source['maxUploadSizeMb']
-      );
-    }
-    if (array_key_exists('acceptedFormats', $source)) {
-      $normalized['acceptedFormats'] = self::normalizeAcceptedFormatsValue(
-        $source['acceptedFormats']
-      );
-    }
-    $json = json_encode($normalized, JSON_PRETTY_PRINT);
-    if (!is_string($json)) {
-      throw new Exception('Unable to encode media settings');
-    }
-    $written = @file_put_contents($filePath, $json . PHP_EOL);
-    if ($written === false) {
+    catch (RuntimeException $e) {
       throw new Exception('Unable to write media settings');
     }
-    return $normalized;
   }
 }

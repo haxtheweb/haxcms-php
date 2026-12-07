@@ -19,10 +19,7 @@
       "description": "Runnable plus every file a HAXcms backend writes and rebuilds, so a backend can take the folder over without a first-save rewrite."
     }
   ],
-  "ignore": [
-    ".git",
-    "node_modules"
-  ],
+  "ignore": [".git", "node_modules"],
   "entries": [
     {
       "path": "site.json",
@@ -140,7 +137,7 @@
       "level": "managed",
       "boilerplate": true,
       "policy": "replace",
-      "note": "Site shell variant used when publishing to GitHub Pages."
+      "note": "The site shell for static hosts: it finds its base path and the front-end build without a HAXcms server. Both backends rebuild it (haxtheweb/issues#3351). Still read from the site folder, so it stays managed (haxtheweb/issues#3447): the HAX CLI's surge, netlify and vercel publish swap it in as index.html in the site folder itself (haxtheweb/issues#3104), haxcms-browser's publish serves it as index.html, and site:build-static's renderer uses the site's copy before the boilerplate's and falls back to it when a page can't render."
     },
     {
       "path": "offline.html",
@@ -613,6 +610,21 @@
       "status": "optional",
       "owner": "authored",
       "note": "The site's own theme and elements."
+    },
+    {
+      "path": "_config/entities/*.json",
+      "status": "optional",
+      "owner": "authored",
+      "public": true,
+      "rule": "jos-index",
+      "note": "Index of one kind of site config entity (regions.json, templates.json): a JSON Outline Schema list whose items point by `location` to a file under `_config/`. Written through the entity layer. Public: cloned with the site and published."
+    },
+    {
+      "path": "_config/**",
+      "status": "optional",
+      "owner": "authored",
+      "public": true,
+      "note": "Site configuration (CMI): the portable site definition (regions, templates, theme settings). Public: cloned with the site, committed and published in static builds. Never holds secrets, plugin enablement or private records; those live in the HAXcms-level private cascade, keyed by site UUID (see ENTITIES.md)."
     },
     {
       "path": "assets/babel-top.js",

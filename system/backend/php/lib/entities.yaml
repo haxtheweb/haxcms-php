@@ -32,7 +32,7 @@ entities:
     requiredFields: [id, title, slug, location]
     storage:
       type: jos.items
-      enabled: false
+      enabled: true
       scope: site
       location: "{siteDirectory}/site.json"
       collectionKey: items
@@ -54,7 +54,7 @@ entities:
     requiredFields: [element]
     storage:
       type: webcomponent
-      enabled: false
+      enabled: true
       scope: system
       source: themeSettings
     supportedOperations: [load, list]
@@ -72,7 +72,7 @@ entities:
     requiredFields: [name]
     storage:
       type: file
-      enabled: false
+      enabled: true
       scope: system
       location: "{skeletonsDirectory}"
       indexKey: name
@@ -90,7 +90,7 @@ entities:
     requiredFields: [id, metadata.site.name, items]
     storage:
       type: jos
-      enabled: false
+      enabled: true
       scope: site
       location: "{siteDirectory}/site.json"
       indexKey: metadata.site.name
@@ -109,11 +109,54 @@ entities:
     requiredFields: [name]
     storage:
       type: config
-      enabled: false
+      enabled: true
       scope: system
       source: systemConfig
     supportedOperations: [load, list]
     endpoints: ["/system/api/v1/system"]
+    formats: [json]
+    auth: authenticated
+    enabled: true
+  config:
+    type: config
+    scope: system
+    description: A system setting document (CMI), one JSON file per declared key under the system _config
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      location: "settings/{key}.json"
+      keys: [media]
+      valueSchemas:
+        media:
+          type: object
+          properties:
+            jpegQuality: { type: [integer, "null"], minimum: 1, maximum: 100 }
+            maxUploadSizeMb: { type: [integer, "null"], minimum: 1, maximum: 10240 }
+            acceptedFormats: { type: [string, "null"] }
+    supportedOperations: [load, list, save, delete]
+    endpoints: ["/system/api/v1/configuration/media"]
+    formats: [json]
+    auth: authenticated
+    enabled: true
+  plugin:
+    type: plugin
+    scope: system
+    description: A plugin's record (enabled, version, settings) for the whole install or for one site, one JSON document per plugin machine name
+    primaryKey: id
+    uniqueKeys: [id]
+    requiredFields: [id]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      scopes: [system, siteData]
+      location: "plugins/{key}.json"
+      keyPattern: machine-name
+    supportedOperations: [load, list, save, delete]
     formats: [json]
     auth: authenticated
     enabled: true
