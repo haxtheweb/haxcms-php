@@ -2740,6 +2740,36 @@ class HAXCMSPluginEngine
             $clen = $u16($p + 32);
             $off = $u32($p + 42);
             $name = substr($buf, $p + 46, $nlen);
+            // Zip64 (Canvas course exports use it even for small files): a 32-bit field of 0xffffffff means the real
+            // value is in the extra field 0x0001, in the order uncompressed size, compressed size, local header offset.
+            // Same rule as the spec's reference engine (harness/memory-backend.mjs readZip).
+            if ($usize === 0xffffffff || $csize === 0xffffffff || $off === 0xffffffff) {
+                $x = $p + 46 + $nlen;
+                $xEnd = $x + $elen;
+                while ($x + 4 <= $xEnd) {
+                    $id = $u16($x);
+                    $len = $u16($x + 2);
+                    if ($id === 0x0001) {
+                        $q = $x + 4;
+                        $u64 = function ($i) use ($buf) {
+                            return unpack('P', substr($buf, $i, 8))[1];
+                        };
+                        if ($usize === 0xffffffff) {
+                            $usize = $u64($q);
+                            $q += 8;
+                        }
+                        if ($csize === 0xffffffff) {
+                            $csize = $u64($q);
+                            $q += 8;
+                        }
+                        if ($off === 0xffffffff) {
+                            $off = $u64($q);
+                        }
+                        break;
+                    }
+                    $x += 4 + $len;
+                }
+            }
             $p += 46 + $nlen + $elen + $clen;
             if (substr($name, -1) === '/' || !preg_match($re, $name)) {
                 continue;
