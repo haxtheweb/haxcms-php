@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "bf2bbfc9ab35190f20e9d10461db8ec620c145f1",
+  "commit": "483c77a604795e55e924437fbb35dc8dd2bf38c7",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -287,7 +287,7 @@
     "harness/check/fixtures/broken-plugin/src/php/Plugin.php": "92e6649ddd1361a4bf9ce2ee68d8f52e05de2d3a2e606db799714f3cf2f43186",
     "harness/check/fixtures/broken-plugin/tests/php/BrokenPluginTest.php": "428a563a8e2d3fb0cebb89eb65acdb7f1fbd09015dbf82408a90c6bb2b8183e2",
     "harness/check/frontend.mjs": "2b8a0146b953058788af3566952e8553ccb6f0a6e50a9165ba639c36d89172b4",
-    "harness/check/live-nodejs.cjs": "6991a68639224b44c1bc441958566f747a857ee394fb8699a8e9d3097c90906c",
+    "harness/check/live-nodejs.cjs": "bf0724d32117b790ba862aacb3ffe2c14f5c13fa70b752f370ef6c60e209217c",
     "harness/check/phpstan-baseline.neon": "da1093a312c7b9e364c1c6026c7f5097deb1c8e3ed7f53ffff5f2229e4b0b012",
     "harness/check/phpstan.neon": "a198a6ff80aa904da29d1f497cd488b629287df7e6eba26eb23c4d82a7020bf1",
     "harness/check/phpstan.sh": "dd350b4c5e875ee4b2bd16687235fc5501207b7bf70481f047fbc55481efb4e0",
