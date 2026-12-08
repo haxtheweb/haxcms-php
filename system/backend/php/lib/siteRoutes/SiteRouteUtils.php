@@ -107,6 +107,64 @@ class SiteRouteUtils
         );
     }
 
+    /**
+     * Whether a site API caller reads as signed in for this site: signed in
+     * and sending a valid X-HAXCMS-Site-Token for this site (bearer JWT +
+     * site token, bound to user and site), or the CLI. Used by the routes
+     * that are open at the gate but give a signed-in caller more: the entity
+     * descriptor listing and entity record reads (haxtheweb/issues#3408).
+     * Anyone not signed in is array('full' => false, 'status' => 0); a
+     * signed-in caller without a valid site token for this site gets the
+     * same 403 messages as the authenticated-site routes. Mirrors
+     * haxcms-nodejs resolveEntityListingAccess (src/siteRoutes/v1/entities.js).
+     *
+     * @return array array('full' => bool, 'status' => int, 'message' => string)
+     */
+    public static function entityReadAccess($context, $site)
+    {
+        $authenticated = isset($context->auth) &&
+            is_array($context->auth) &&
+            !empty($context->auth['authenticated']);
+        if (!$authenticated) {
+            return array('full' => false, 'status' => 0, 'message' => '');
+        }
+        $haxcms = isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
+        $isCli = ($haxcms && method_exists($haxcms, 'isCLI'))
+            ? ($haxcms->isCLI() === true)
+            : (PHP_SAPI === 'cli');
+        if ($isCli) {
+            return array('full' => true, 'status' => 0, 'message' => '');
+        }
+        $siteToken = method_exists($context, 'getHeader') ? $context->getHeader('X-HAXCMS-Site-Token') : null;
+        $userName = isset($context->auth['userName']) ? (string) $context->auth['userName'] : '';
+        $siteName = '';
+        if (
+            isset($site->manifest->metadata) &&
+            isset($site->manifest->metadata->site) &&
+            isset($site->manifest->metadata->site->name)
+        ) {
+            $siteName = (string) $site->manifest->metadata->site->name;
+        } elseif (isset($site->name)) {
+            $siteName = (string) $site->name;
+        }
+        $message = '';
+        if (is_null($siteToken) || $siteToken === '') {
+            $message = 'X-HAXCMS-Site-Token header is required for this endpoint';
+        } elseif ($userName === '' || $siteName === '') {
+            $message = 'Unable to resolve site token context';
+        } elseif (
+            !$haxcms ||
+            !method_exists($haxcms, 'validateRequestToken') ||
+            !$haxcms->validateRequestToken($siteToken, $userName . ':' . $siteName)
+        ) {
+            $message = 'Invalid X-HAXCMS-Site-Token header';
+        }
+        if ($message !== '') {
+            return array('full' => false, 'status' => 403, 'message' => $message);
+        }
+        return array('full' => true, 'status' => 0, 'message' => '');
+    }
+
     public static function getRequestPath()
     {
         if (isset($_SERVER['REQUEST_URI'])) {

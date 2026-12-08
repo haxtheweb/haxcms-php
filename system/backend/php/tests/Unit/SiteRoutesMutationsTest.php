@@ -1060,9 +1060,13 @@ class SiteRoutesMutationsTest extends TestCase
 
     // haxtheweb/issues#3055: /x/api/v1/entities/{type}[/{key}] for regions
     // and templates; the answers themselves are the routes.json cases
-    private function entityRequest($method, $params, $body = null, $query = array())
+    private function entityRequest($method, $params, $body = null, $query = array(), $signedIn = true)
     {
         $context = $this->makeContext(array(), $method, $params, 'v1/entities/' . implode('/', array_values($params)));
+        if ($signedIn) {
+            // what the route gate hands a signed-in caller (CLI mode here)
+            $context->auth = array('authenticated' => true, 'userName' => 'testuser');
+        }
         $context->injectedRawBody = $body === null ? '' : json_encode($body);
         $savedGet = $_GET;
         $_GET = $query;
@@ -1127,21 +1131,42 @@ class SiteRoutesMutationsTest extends TestCase
         $this->assertSame(404, $plugin['data']['status'], $plugin['raw']);
     }
 
-    public function testEntityRecordRoutesNeedTheSiteTokenOnEveryMethod(): void
+    public function testEntityRecordWritesNeedTheSiteTokenAndReadsAreOpenAtTheGate(): void
     {
         foreach (array(
-            array('v1/entities/:type', 'GET'),
-            array('v1/entities/:type', 'POST'),
-            array('v1/entities/:type/:key', 'GET'),
-            array('v1/entities/:type/:key', 'PUT'),
-            array('v1/entities/:type/:key', 'DELETE'),
+            array('v1/entities/:type', 'POST', 'authenticated-site'),
+            array('v1/entities/:type/:key', 'PUT', 'authenticated-site'),
+            array('v1/entities/:type/:key', 'DELETE', 'authenticated-site'),
+            // reads: the handler limits anyone not signed in to site scope
+            // (haxtheweb/issues#3408)
+            array('v1/entities/:type', 'GET', 'public'),
+            array('v1/entities/:type/:key', 'GET', 'public'),
         ) as $route) {
             $this->assertSame(
-                'authenticated-site',
+                $route[2],
                 SiteRouteUtils::getSiteApiRouteAuthPolicy($route[0], $route[1]),
                 $route[1] . ' ' . $route[0]
             );
         }
+    }
+
+    public function testAVisitorReadsSiteScopeRegionRecordsOnly(): void
+    {
+        $saved = $this->entityRequest('PUT', array('type' => 'region', 'key' => 'call-us'), array(
+            'title' => 'Call us',
+            'metadata' => array('region' => 'footer', 'visibility' => 'everywhere'),
+            'content' => '<p>Call 555-0100</p>',
+        ));
+        $this->assertSame(200, $saved['data']['status'], $saved['raw']);
+        $listed = $this->entityRequest('GET', array('type' => 'region'), null, array(), false);
+        $this->assertSame(200, $listed['data']['status'], $listed['raw']);
+        $this->assertSame(1, $listed['data']['data']['total']);
+        $loaded = $this->entityRequest('GET', array('type' => 'region', 'key' => 'call-us'), null, array(), false);
+        $this->assertSame(200, $loaded['data']['status'], $loaded['raw']);
+        $this->assertStringContainsString('555-0100', $loaded['data']['data']['content']);
+        $mine = $this->entityRequest('GET', array('type' => 'template'), null, array('scope' => 'user'), false);
+        $this->assertSame(401, $mine['data']['status'], $mine['raw']);
+        $this->assertSame('sign-in-required', $mine['data']['data']['reason']);
     }
 
     public function testPageBasedRegionsMoveToRegionRecordsOnTheRealSite(): void
