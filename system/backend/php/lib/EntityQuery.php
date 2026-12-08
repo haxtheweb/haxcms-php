@@ -300,4 +300,33 @@ class EntityQuery
             'selectableFields' => $definition->getSelectableFields(),
         );
     }
+
+    /**
+     * The query from a request's address query (already parsed, as $_GET):
+     * filter[field]=value, filter[field][]=value once per value, sort,
+     * offset, limit, fields=a,b. Anything else is not part of the query.
+     * Mirrors queryFromRequest in haxcms-nodejs src/lib/entityQuery.js.
+     */
+    public static function fromRequest($params = array())
+    {
+        $query = array();
+        $filter = array();
+        if (!is_array($params)) {
+            return $query;
+        }
+        foreach ($params as $name => $raw) {
+            $name = (string) $name;
+            if ($name === 'filter' && is_array($raw) && ($raw === array() || !array_is_list($raw))) {
+                foreach ($raw as $field => $value) {
+                    $filter[(string) $field] = $value;
+                }
+            } elseif (in_array($name, array('sort', 'offset', 'limit', 'fields'), true)) {
+                $query[$name] = is_array($raw) ? end($raw) : $raw;
+            }
+        }
+        if (count($filter) > 0) {
+            $query['filter'] = $filter;
+        }
+        return $query;
+    }
 }
