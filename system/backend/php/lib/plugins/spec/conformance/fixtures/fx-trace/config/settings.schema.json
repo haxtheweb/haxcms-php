@@ -1,0 +1,4 @@
+{"configure": [
+  {"property": "label", "title": "Label", "inputMethod": "textfield"},
+  {"property": "token", "title": "Token", "inputMethod": "textfield", "x-secret": true}
+]}

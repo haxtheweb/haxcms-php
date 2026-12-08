@@ -129,7 +129,11 @@ class JSONOutlineSchemaItem
             if ($resolved === false || !haxcmsPathWithinBase($resolved, $resolvedBase) || !is_file($resolved)) {
                 return false;
             }
-            return @file_put_contents($resolved, $body, LOCK_EX);
+            $written = @file_put_contents($resolved, $body, LOCK_EX);
+            if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
+                HAXCMSPluginTrace::file('write', $resolved);
+            }
+            return $written;
         }
         if (is_link($candidate)) {
             return false;
@@ -138,7 +142,11 @@ class JSONOutlineSchemaItem
         if ($resolvedFolder === false || !is_dir($resolvedFolder) || !haxcmsPathWithinBase($resolvedFolder, $resolvedBase)) {
             return false;
         }
-        return @file_put_contents($resolvedFolder . '/' . basename($candidate), $body, LOCK_EX);
+        $written = @file_put_contents($resolvedFolder . '/' . basename($candidate), $body, LOCK_EX);
+        if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
+            HAXCMSPluginTrace::file('write', $resolvedFolder . '/' . basename($candidate));
+        }
+        return $written;
     }
     /**
      * Generate a UUID (RFC 4122 v4).

@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info: { title: Log, version: 0.1.0 }
+x-hax-scope: system
+paths:
+  /entries:
+    get:
+      operationId: logList
+      summary: Log entries, newest first, one page at a time
+      x-hax-mcp: true
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: plugin, in: query, schema: { type: string } }
+        - { name: level, in: query, description: lowest level shown, schema: { enum: [info, warn, error] } }
+        - { name: q, in: query, description: text the message contains (any case), schema: { type: string, maxLength: 200 } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: "{ items, total, page, pageSize }" } }
+  /entries/delete:
+    post:
+      operationId: logDelete
+      summary: Delete chosen entries, the entries matching filters, or all entries
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids: { type: array, items: { type: integer } }
+                filters: { type: object, properties: { plugin: { type: string }, level: { enum: [info, warn, error] }, q: { type: string } } }
+                all: { type: boolean }
+      responses:
+        "200": { description: "{ removed, remaining, message }" }
+        "400": { description: nothing to delete was named }
+  /entries/export:
+    get:
+      operationId: logExport
+      summary: Download the entries matching the filters as JSON, CSV, NDJSON or plain text
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: format, in: query, schema: { enum: [json, csv, ndjson, txt] } }
+        - { name: plugin, in: query, schema: { type: string } }
+        - { name: level, in: query, schema: { enum: [info, warn, error] } }
+        - { name: q, in: query, schema: { type: string, maxLength: 200 } }
+      responses:
+        "200": { description: "the file, with Content-Disposition naming it" }
+        "400": { description: unknown format }
+  /screen:
+    get:
+      operationId: logScreen
+      summary: The log's screen in the workbench (schema/admin-screen.schema.json)
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: plugin, in: query, schema: { type: string } }
+        - { name: level, in: query, schema: { enum: [info, warn, error] } }
+        - { name: q, in: query, schema: { type: string, maxLength: 200 } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: a screen document } }

@@ -307,6 +307,9 @@ class JSONOutlineSchema
             @unlink($temp);
             throw new RuntimeException('JSONOutlineSchema: unable to write ' . basename($target));
         }
+        if (class_exists('HAXCMSPluginTrace', false)) {
+            HAXCMSPluginTrace::file('write', $target);
+        }
         return $written;
     }
     /**

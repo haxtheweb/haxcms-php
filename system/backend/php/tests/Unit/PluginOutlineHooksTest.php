@@ -226,9 +226,14 @@ class PluginOutlineHooksTest extends TestCase
         // a, a1 and the new page are saves; b is a delete, which the probe does not listen for
         $this->assertSame(3, $this->seen($log, 'fx-probe-a:page.before.save'));
         $this->assertSame(3, $this->seen($log, 'fx-probe-a:page.after.save'));
-        // two transactions: the before hooks, then the after hooks, each started once
-        $this->assertSame(2, $this->seen($log, 'fx-probe-a:transaction.before.start'));
+        // one transaction for the whole save (spec/06): started once, and ended once, after the last after hook
+        $this->assertSame(1, $this->seen($log, 'fx-probe-a:transaction.before.start'));
+        $this->assertSame(1, $this->seen($log, 'fx-probe-a:transaction.after.end'));
         $this->assertSame('fx-probe-a:transaction.before.start', $log[0]);
+        $this->assertLessThan(
+            array_search('fx-probe-a:transaction.after.end', $log, true),
+            max(array_keys($log, 'fx-probe-a:page.after.save', true))
+        );
         $lastBefore = max(array_keys($log, 'fx-probe-a:page.before.save', true));
         $firstAfter = min(array_keys($log, 'fx-probe-a:page.after.save', true));
         $this->assertLessThan($firstAfter, $lastBefore);
@@ -404,6 +409,76 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame($stored, $this->siteJson());
     }
 
+    /** the trace subscriber's last delivery (fx-trace keeps it in its system store) */
+    private function traced(): array
+    {
+        $file = $this->tmpRoot . '/_config/systemData/fx-trace/traces.json';
+        $this->assertFileExists($file);
+        return json_decode(file_get_contents($file), true);
+    }
+
+    /**
+     * spec/06 Traces (haxtheweb/issues#3485): an outline save is one transaction for the whole request, and its
+     * trace shows the site lock, the before hooks, core's real file writes, the after hooks and the response, in
+     * that order, with paths relative to their scope (never absolute). Mirrors "an outline save's trace" in
+     * haxcms-nodejs test/unit/plugin-platform.test.cjs.
+     */
+    public function testAnOutlineSaveTraceIsOneTransactionWithTheWritesBetweenTheHooks(): void
+    {
+        $site = $this->buildSite();
+        $this->plugins(array('fx-probe-a', 'fx-trace'));
+        SiteWriteLock::$requestWaitedMs = 7;
+        try {
+            $result = $this->runOutline($this->sent());
+        } finally {
+            SiteWriteLock::$requestWaitedMs = null;
+        }
+        $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
+        $t = $this->traced();
+        $this->assertTrue($t['hasTrace']);
+        $this->assertSame('saveOutline', $t['origin']);
+        $ev = $t['events'];
+        $this->assertSame(array('request', 'saveOutline'), array($ev[0]['kind'], $ev[0]['op'] ?? null));
+        $this->assertSame(array('lock', 'acquired', 'site', 7), array($ev[1]['kind'], $ev[1]['lock'], $ev[1]['scope'], $ev[1]['waitedMs']));
+        $last = $ev[count($ev) - 1];
+        $this->assertSame(array('response', 'saveOutline', 200), array($last['kind'], $last['op'] ?? null, $last['status']));
+        $this->assertSame(array('lock', 'released'), array($ev[count($ev) - 2]['kind'], $ev[count($ev) - 2]['lock']));
+        $hooks = array_values(array_map(function ($e) {
+            return $e['hook'];
+        }, array_filter($ev, function ($e) {
+            return $e['kind'] === 'hook';
+        })));
+        $this->assertSame(1, count(array_keys($hooks, 'transaction.before.start', true)));
+        $this->assertSame(1, count(array_keys($hooks, 'transaction.before.end', true)));
+        $lastBefore = -1;
+        $firstAfter = PHP_INT_MAX;
+        foreach ($ev as $i => $e) {
+            if (strpos($e['hook'] ?? '', 'entity.before.') === 0) {
+                $lastBefore = $i;
+            }
+            if (strpos($e['hook'] ?? '', 'entity.after.') === 0 && $i < $firstAfter) {
+                $firstAfter = $i;
+            }
+        }
+        $sitePaths = array();
+        foreach ($ev as $i => $e) {
+            if (isset($e['path'])) {
+                $this->assertStringStartsNotWith('/', $e['path']);
+                $this->assertStringEndsNotWith('.tmp', $e['path']);
+            }
+            if (in_array($e['kind'], array('write', 'delete'), true) && $e['scope'] === 'site') {
+                $sitePaths[] = $e['kind'] . ' ' . $e['path'];
+                $this->assertGreaterThan($lastBefore, $i, $e['path']);
+                $this->assertLessThan($firstAfter, $i, $e['path']);
+            }
+        }
+        $this->assertContains('write site.json', $sitePaths);
+        // b is deleted: its page leaves the site folder
+        $this->assertContains('delete pages/b/index.html', $sitePaths, json_encode($sitePaths));
+        $this->assertNotEmpty(preg_grep('#^write pages/.+/index\.html$#', $sitePaths), json_encode($sitePaths));
+        $this->assertStringNotContainsString($this->tmpRoot, json_encode($ev));
+    }
+
     public function testCreateNodeWithItemsFiresOneBulkTransactionAndAVetoAddsNoPage(): void
     {
         $site = $this->buildSite();
@@ -416,7 +491,8 @@ class PluginOutlineHooksTest extends TestCase
         $log = $this->messages($site);
         $this->assertSame(2, $this->seen($log, 'fx-probe-a:page.before.save'));
         $this->assertSame(2, $this->seen($log, 'fx-probe-a:page.after.save'));
-        $this->assertSame(2, $this->seen($log, 'fx-probe-a:transaction.before.start'));
+        // one transaction for the whole request (spec/06)
+        $this->assertSame(1, $this->seen($log, 'fx-probe-a:transaction.before.start'));
         $stored = $this->siteJson();
         $no = $this->createNode(array('items' => array(
             array('id' => 'n3', 'title' => 'Fine', 'parent' => null, 'indent' => 0, 'order' => 7),

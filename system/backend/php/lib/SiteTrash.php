@@ -107,6 +107,13 @@ class SiteTrash {
       self::removeTree($entryDirectory);
       throw new RuntimeException('Could not move the page into the trash');
     }
+    // spec/06 traces: the trash entry is written and the page leaves the site folder
+    if (class_exists('HAXCMSPluginTrace', false)) {
+      HAXCMSPluginTrace::file('write', $entryDirectory . '/entry.json');
+      if (isset($page->location) && is_string($page->location) && $page->location !== '') {
+        HAXCMSPluginTrace::file('delete', $site->directory . '/' . $site->manifest->metadata->site->name . '/' . $page->location);
+      }
+    }
     return $entryId;
   }
 

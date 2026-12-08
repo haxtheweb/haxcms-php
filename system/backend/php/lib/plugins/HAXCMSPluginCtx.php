@@ -12,6 +12,15 @@ class HAXCMSPluginTransaction extends ArrayObject
 {
     /** @var array|null snapshot for atomic rollback (engine-private) */
     public $snap = null;
+    /** @var array|null the trace (spec/06, Traces), engine-private: only a trace subscriber is handed it */
+    public $trace = null;
+    public $traceStart = 0.0;
+    /** @var array|null ['waitedMs'] when the request layer holds the site write lock for this transaction */
+    public $lock = null;
+    /** @var string|null the operation the trace names */
+    public $op = null;
+    /** @var callable|null the status the request was answered with, for the trace's response */
+    public $statusOf = null;
     public function toArray()
     {
         return $this->getArrayCopy();
@@ -39,6 +48,10 @@ class HAXCMSPluginCtxStorage
     }
     public function read($id)
     {
+        // a plugin's own read is traced here, not in readStore, which core also uses
+        if ($this->e->tracing() && isset($this->p->stores[$id])) {
+            $this->e->trace('read', $this->e->storePlace($this->p, $id));
+        }
         return $this->e->readStore($this->p, $id);
     }
     public function write($id, $value)

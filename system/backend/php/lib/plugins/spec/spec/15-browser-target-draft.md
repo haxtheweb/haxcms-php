@@ -122,7 +122,7 @@ Open:
 
 ## Release order
 
-The plugin platform is not in the upcoming HAXcms release; the specification is still being assessed. The release after it is planned to carry it with two plugins: `announcements`, on by default, and `log`, off by default. The browser work in this chapter follows that.
+The plugin platform is not in the upcoming HAXcms release; the specification is still being assessed. The release after it is planned to carry it with two plugins: haxcms-browser's `browser-notifications`, locked on there, and `log`, shipped with both backends and off by default. What's New and tips are core and reached through hooks (spec/12). The browser work in this chapter follows that.
 
 ## Not verified
 

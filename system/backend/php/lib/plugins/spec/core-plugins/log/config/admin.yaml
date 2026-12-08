@@ -1,0 +1,6 @@
+# Listed in the workbench's Plugins area; Configure opens admin/plugins/log with the settings form and this screen.
+panel:
+  title: Log
+  group: Administration
+screen:
+  operation: logScreen

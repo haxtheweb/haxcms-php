@@ -1,0 +1,4 @@
+{ "configure": [
+  { "property": "maxEntries", "title": "Entries to keep", "description": "Oldest entries are dropped beyond this", "inputMethod": "number" },
+  { "property": "level", "title": "Lowest level kept", "description": "Warnings and errors by default; info keeps everything, for watching a local install while you work", "inputMethod": "select", "options": { "info": "Info", "warn": "Warnings", "error": "Errors" } }
+] }

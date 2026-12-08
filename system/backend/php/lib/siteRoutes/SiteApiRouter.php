@@ -182,7 +182,10 @@ class SiteApiRouter
         // never held up (see SiteWriteLock)
         $writeLock = null;
         if (!SiteWriteLock::isReadMethod($context->method)) {
+            $lockAsked = microtime(true);
             $writeLock = SiteWriteLock::acquire($context->site);
+            // spec/06 traces: how long this write waited for the site write lock
+            SiteWriteLock::$requestWaitedMs = (int) round((microtime(true) - $lockAsked) * 1000);
             if ($writeLock === false) {
                 if (PHP_SAPI !== 'cli' && !headers_sent()) {
                     header('Retry-After: ' . SiteWriteLock::RETRY_AFTER_SECONDS);

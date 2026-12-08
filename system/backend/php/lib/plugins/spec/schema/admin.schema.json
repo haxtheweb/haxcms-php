@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/admin.schema.json",
   "title": "Plugin admin area (config/admin.yaml) - DRAFT",
-  "description": "Where a plugin appears in the workbench's Plugins area (spec/07, Plugin screens). The plugin list shows every installed plugin; an active plugin with a settings form or a screen gets a Configure button that opens admin/plugins/<id>.",
+  "description": "Where a plugin appears in the workbench's Plugins area (spec/07, Plugin screens). The plugin list shows every installed plugin; an active plugin with a settings form or a screen gets a Configure button that opens admin/plugins/<id>, and so does an inactive one with a settings form, so a missing setting can be filled in.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

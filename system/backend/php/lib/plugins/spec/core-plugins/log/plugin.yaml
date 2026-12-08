@@ -1,0 +1,29 @@
+# Log: core, optional, off until a system admin enables it. Health chips work without it (core keeps counts and the
+# last message); this plugin keeps the history. Core hands it every entry through the log.sink contract, its own
+# server-side failures included (spec/13, Core writes to the log), so core never names it.
+specVersion: "0.1.0"
+id: log
+uuid: 2d4f6a8c-0e2a-4d4f-6a8c-0e2a4d6f8a0c
+title: Log
+description: Keeps a history of server-side warnings and errors from HAXcms and its plugins, with a screen to page through, delete and export it.
+version: 0.1.0
+category: administration
+icon: icons:list
+tags: [log, health]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+settings: config/settings.schema.json
+datastores: config/datastores.yaml
+admin: config/admin.yaml
+implements: [log.sink]
+staticCapable: false
+schedules:
+  - id: rotate
+    cron: "0 0 1 * *"      # monthly; writes already cap the size, this trims a backlog after maxEntries is lowered
+    handler: rotate
