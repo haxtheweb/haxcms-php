@@ -22,6 +22,11 @@ set_error_handler(function ($no, $str, $file, $line) {
     if (!(error_reporting() & $no)) {
         return false;
     }
+    // a deprecation inside a third-party library (vendor/) is that library's to fix, not a bug in the engine or a
+    // plugin: newer PHP versions deprecate what older libraries still do (markdown-it-php on PHP 8.4)
+    if (($no === E_DEPRECATED || $no === E_USER_DEPRECATED) && strpos(str_replace('\\', '/', (string) $file), '/vendor/') !== false) {
+        return true;
+    }
     throw new ErrorException($str, 0, $no, $file, $line);
 });
 
