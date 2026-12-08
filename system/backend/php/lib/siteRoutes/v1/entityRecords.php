@@ -43,7 +43,13 @@ return function ($context) {
             'query' => $_GET,
             'body' => $body,
         ),
-        array('site' => $site)
+        // HAXiam's user scope is one folder for every user until it resolves
+        // per user (haxtheweb/issues#2479)
+        array(
+            'site' => $site,
+            'sharedUserScope' => isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) &&
+                isset($GLOBALS['HAXCMS']->config->iam) && $GLOBALS['HAXCMS']->config->iam ? true : false,
+        )
     );
     if (isset($result['retryAfter']) && PHP_SAPI !== 'cli' && !headers_sent()) {
         header('Retry-After: ' . intval($result['retryAfter']));

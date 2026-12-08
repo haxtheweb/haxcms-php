@@ -13,7 +13,11 @@
  * - every read and write goes through JosIndexStorage, so ids are keys,
  *   locations come from storage, content is sanitized and writes are locked;
  * - a refusal answers its code; anything unexpected is a fixed 500 message,
- *   so no path or internal detail reaches the caller.
+ *   so no path or internal detail reaches the caller;
+ * - when the host's user scope is one folder for every user
+ *   ($context['sharedUserScope'], HAXiam until haxtheweb/issues#2479), the
+ *   user scope is refused before anything is read or written, so one
+ *   person's records never show up as another's.
  */
 include_once dirname(__FILE__) . '/JosIndexStorage.php';
 include_once dirname(__FILE__) . '/EntityQuery.php';
@@ -91,7 +95,8 @@ class EntityRecordsRequest
      * @param array $request array('method', 'key', 'query', 'body'): key is
      *   null for the collection; query is the parsed address query; body is
      *   the JSON body decoded without associative arrays
-     * @param array $context array('site', 'systemDirectory', 'lockTimeoutMs')
+     * @param array $context array('site', 'systemDirectory', 'lockTimeoutMs',
+     *   'sharedUserScope')
      * @return array array('status' => int, 'data' => mixed, 'retryAfter' => int?)
      */
     public static function answer($definition, $request = array(), $context = array())
@@ -112,6 +117,9 @@ class EntityRecordsRequest
                     ? array('scope' => $query['scope'])
                     : array()
             );
+            if ($scope === 'user' && isset($context['sharedUserScope']) && $context['sharedUserScope'] === true) {
+                return self::refusal('scope-not-allowed', 'the user scope is not per user on this host');
+            }
             $options = array('scope' => $scope);
             if (!$hasKey && $method === 'GET') {
                 $found = $storage->query(EntityQuery::fromRequest($query), $options);

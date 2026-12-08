@@ -392,6 +392,9 @@ class EntityJosIndexConformanceTest extends TestCase
             $this->held[] = $handle;
             $context['lockTimeoutMs'] = 300;
         }
+        if (isset($case['context']) && is_array($case['context'])) {
+            $context = array_merge($context, $case['context']);
+        }
         $rawCase = null;
         foreach ($rawDoc->cases as $candidate) {
             if ($candidate->id === $case['id']) {

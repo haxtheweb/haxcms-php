@@ -1,7 +1,7 @@
 {
   "title": "Entity routes for jos.index types (/x/api/v1/entities/{type})",
   "spec": "ENTITIES.md#routes",
-  "about": "Each runner answers a request through the function its route uses, with this definition and a site and system folder of its own. query is the address query as written; the runner parses it the way its platform parses a request. definitionChanges are merged into the definition (storage merged one level down) for that step. holdLock: another process holds that lock for the whole case, and the runner gives the storage a lock timeout under a second.",
+  "about": "Each runner answers a request through the function its route uses, with this definition and a site and system folder of its own. query is the address query as written; the runner parses it the way its platform parses a request. definitionChanges are merged into the definition (storage merged one level down) for that step. holdLock: another process holds that lock for the whole case, and the runner gives the storage a lock timeout under a second. context: members merged into the context the runner passes to the route function (sharedUserScope: true is a host whose user scope is one folder shared by every user).",
   "definition": {
     "type": "conformance-route",
     "scope": "site",
@@ -861,6 +861,55 @@
           "path": "{site}/_config/blocks/blk-a.html",
           "expect": {
             "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-15",
+      "title": "on a host whose user scope is shared by every user, ?scope=user is refused and writes nothing; the site scope still answers",
+      "context": {
+        "sharedUserScope": true
+      },
+      "steps": [
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "scope=user",
+          "expect": {
+            "status": 400,
+            "reason": "scope-not-allowed"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "query": "scope=user",
+          "body": {
+            "title": "Mine"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "scope-not-allowed"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/user/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "scope": "site",
+              "total": 0
+            }
           }
         }
       ]

@@ -912,7 +912,9 @@ paths:
           description: >
             One of the type's storage scopes (default: its storage scope).
             template takes site (this site's) or user (the signed-in user's
-            own). Any other is 400 (scope-not-allowed).
+            own). Any other is 400 (scope-not-allowed), and so is user on a
+            host whose user scope is shared by every user (HAXiam, until
+            https://github.com/haxtheweb/issues/issues/2479).
         - name: sort
           in: query
           required: false
@@ -991,7 +993,9 @@ paths:
           description: >
             One of the type's storage scopes (default: its storage scope).
             template takes site (this site's) or user (the signed-in user's
-            own). Any other is 400 (scope-not-allowed).
+            own). Any other is 400 (scope-not-allowed), and so is user on a
+            host whose user scope is shared by every user (HAXiam, until
+            https://github.com/haxtheweb/issues/issues/2479).
       requestBody:
         required: true
         content:
@@ -1081,7 +1085,9 @@ paths:
           description: >
             One of the type's storage scopes (default: its storage scope).
             template takes site (this site's) or user (the signed-in user's
-            own). Any other is 400 (scope-not-allowed).
+            own). Any other is 400 (scope-not-allowed), and so is user on a
+            host whose user scope is shared by every user (HAXiam, until
+            https://github.com/haxtheweb/issues/issues/2479).
       responses:
         "200":
           description: The record with its content
@@ -1145,7 +1151,9 @@ paths:
           description: >
             One of the type's storage scopes (default: its storage scope).
             template takes site (this site's) or user (the signed-in user's
-            own). Any other is 400 (scope-not-allowed).
+            own). Any other is 400 (scope-not-allowed), and so is user on a
+            host whose user scope is shared by every user (HAXiam, until
+            https://github.com/haxtheweb/issues/issues/2479).
       requestBody:
         required: true
         content:
@@ -1231,7 +1239,9 @@ paths:
           description: >
             One of the type's storage scopes (default: its storage scope).
             template takes site (this site's) or user (the signed-in user's
-            own). Any other is 400 (scope-not-allowed).
+            own). Any other is 400 (scope-not-allowed), and so is user on a
+            host whose user scope is shared by every user (HAXiam, until
+            https://github.com/haxtheweb/issues/issues/2479).
       responses:
         "200":
           description: The record is gone
