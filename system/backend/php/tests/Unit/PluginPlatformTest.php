@@ -363,6 +363,39 @@ class PluginPlatformTest extends TestCase
      * A Zip64 entry the way Canvas writes it, even for small files: 0xffffffff in the 32-bit sizes and offset, the
      * real values in extra field 0x0001. Before, the reader took the entry for 4 GB and refused the archive.
      */
+    /**
+     * Core answers import.file for the extensions the contract lists as core (Markdown) with its own MarkdownImport,
+     * the same steps as the importMd route: front matter title off, markdown-it HTML, empty and binary refused.
+     */
+    public function testCoreImportFileUsesCoreMarkdownImport(): void
+    {
+        $e = new HAXCMSPluginEngine(['specDir' => $this->spec]);
+        $md = "---\ntitle: \"Field notes\"\n---\nHello *there*.\n\n# Part two\n\nMore `code` here.\n";
+        $this->assertSame(
+            ['html' => "<p>Hello <em>there</em>.</p>\n<h1>Part two</h1>\n<p>More <code>code</code> here.</p>\n", 'title' => 'Field notes'],
+            $e->coreImportFile(['name' => 'notes.md', 'data' => base64_encode($md)])
+        );
+        $this->assertSame(['html' => "<p>No front matter.</p>\n"], $e->coreImportFile(['name' => 'a.markdown', 'data' => base64_encode("No front matter.\n")]));
+        $this->assertSame(['error' => 'Uploaded file is empty'], $e->coreImportFile(['name' => 'empty.md', 'data' => '']));
+        $this->assertSame(['error' => 'Uploaded file is not a valid text file.'], $e->coreImportFile(['name' => 'bin.md', 'data' => base64_encode("a\0b")]));
+    }
+
+    /**
+     * A plugin's contracts.call for a file type import.file lists as `core` is answered by core, with no plugin
+     * implementing it. The contract list is set here as the spec gives it (haxtheweb/haxcms-plugins#38), so the
+     * dispatch is tested whichever spec copy is carried.
+     */
+    public function testCoreAnswersImportFileForMarkdown(): void
+    {
+        $e = new HAXCMSPluginEngine(['specDir' => $this->spec]);
+        $prop = new ReflectionProperty(HAXCMSPluginEngine::class, 'coreContracts');
+        $contracts = $prop->getValue($e);
+        $contracts['import.file']['core'] = ['.md', '.markdown'];
+        $prop->setValue($e, $contracts);
+        $r = $e->callContract('import.file', 'convert', ['name' => 'page.md', 'data' => base64_encode("\nHello *there*.\n")]);
+        $this->assertSame([['plugin' => 'core', 'result' => ['html' => "<p>Hello <em>there</em>.</p>\n"]]], $r);
+    }
+
     public function testArchiveReaderTakesZip64SizesFromTheExtraField(): void
     {
         $build = function (array $files) {

@@ -20,6 +20,8 @@
  */
 require_once __DIR__ . '/HAXCMSPluginSchema.php';
 require_once __DIR__ . '/HAXCMSPluginCtx.php';
+// core's Markdown import, which answers import.file for the extensions the contract lists as core
+require_once dirname(__DIR__) . '/MarkdownImport.php';
 
 use Symfony\Component\Yaml\Yaml;
 
@@ -969,6 +971,30 @@ class HAXCMSPluginEngine
             return $f[0] !== '.' && preg_match($re, $f);
         }));
         sort($out, SORT_STRING);
+        return $out;
+    }
+
+    /**
+     * Core's own answer to import.file for the extensions the contract lists as `core` (Markdown): the same steps as
+     * the importMd route (MarkdownImport: bytes as UTF-8 or Windows-1252, BOM dropped, a leading front matter title
+     * taken off, markdown-it 14 with html on, linkify off and footnotes), matching the spec's reference engine and
+     * haxcms-nodejs. Core sanitizes page HTML when it saves, as for every import.
+     * @return array ['html' => string, 'title' => string?] or ['error' => string]
+     */
+    public function coreImportFile($input)
+    {
+        $bytes = base64_decode((string) ($input['data'] ?? ''), true);
+        if ($bytes === false || $bytes === '') {
+            return ['error' => 'Uploaded file is empty'];
+        }
+        if (strpos($bytes, "\0") !== false) {
+            return ['error' => 'Uploaded file is not a valid text file.'];
+        }
+        $split = MarkdownImport::splitFrontMatter(MarkdownImport::decodeText($bytes));
+        $out = ['html' => MarkdownImport::render($split['body'])];
+        if ($split['title'] !== '') {
+            $out['title'] = $split['title'];
+        }
         return $out;
     }
 
@@ -2234,6 +2260,10 @@ class HAXCMSPluginEngine
         }
         if ($dispatch === 'accepts' && !$only) {
             $ext = preg_match('/\.[a-z0-9]+$/', strtolower((string) ($input['name'] ?? '')), $mm) ? $mm[0] : '';
+            // core answers its own file types itself (import.file `core`), for an upload and a plugin's call alike
+            if (in_array($ext, $def['core'] ?? [], true)) {
+                return [['plugin' => 'core', 'result' => $this->coreImportFile($input)]];
+            }
             foreach ($this->activePlugins() as $x) {
                 if (in_array($ext, self::implEntry($x->manifest, $name)['accepts'] ?? [], true)) {
                     $only = $x->id;
