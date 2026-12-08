@@ -1315,7 +1315,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -1610,7 +1609,6 @@ paths:
                           "updated": 1760095000,
                           "tags": "biology,plants",
                         },
-                      "region": null,
                       "tags": ["biology", "plants"],
                       "published": true,
                       "links":
@@ -1994,7 +1992,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -2743,7 +2740,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -3135,7 +3131,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -3204,7 +3199,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -3247,7 +3241,6 @@ paths:
         - $ref: "#/components/parameters/FilterTags"
         - $ref: "#/components/parameters/FilterPublished"
         - $ref: "#/components/parameters/FilterPageType"
-        - $ref: "#/components/parameters/FilterRegion"
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -3917,12 +3910,6 @@ components:
       required: false
       schema:
         type: string
-    FilterRegion:
-      name: filter.region
-      in: query
-      required: false
-      schema:
-        type: string
     FilterTag:
       name: filter.tag
       in: query
@@ -4561,9 +4548,6 @@ components:
             out of the set automatically. Legacy pages may have an older
             object-shape array (full FileRecord objects); those self-heal to
             uuid strings on the next page save.
-        region:
-          type: string
-          nullable: true
         tags:
           type: array
           items:

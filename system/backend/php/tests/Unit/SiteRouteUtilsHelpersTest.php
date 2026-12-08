@@ -995,7 +995,8 @@ class SiteRouteUtilsHelpersTest extends TestCase
         $this->assertSame(2, $summary['order']);
         $this->assertSame('pages/id-1/index.html', $summary['location']);
         $this->assertSame('Description', $summary['description']);
-        $this->assertSame('header', $summary['region']);
+        // page-based regions are retired (haxtheweb/issues#3408)
+        $this->assertArrayNotHasKey('region', $summary);
         $this->assertSame(array('A', 'B'), $summary['tags']);
         $this->assertTrue($summary['published']);
         $this->assertSame('/x/api/v1/items/slug-one', $summary['links']['self']);
@@ -1019,7 +1020,6 @@ class SiteRouteUtilsHelpersTest extends TestCase
         $this->assertSame(0, $summary['order']);
         $this->assertSame('', $summary['location']);
         $this->assertSame(array(), $summary['metadata']);
-        $this->assertNull($summary['region']);
         $this->assertSame(array(), $summary['tags']);
         $this->assertTrue($summary['published']);
         $this->assertNull($summary['links']['parent']);
@@ -1223,14 +1223,15 @@ class SiteRouteUtilsHelpersTest extends TestCase
         $this->assertSame(array('l'), array_column($out, 'id'));
     }
 
-    public function testApplyItemFiltersRegionFilter(): void
+    public function testApplyItemFiltersIgnoresRetiredRegionFilter(): void
     {
         $_GET = array('filter.region' => 'header');
         $header = makeSiteRouteItem('h', 'h', 'H', '', 0, 0, '', '', array('region' => 'header'));
         $footer = makeSiteRouteItem('f', 'f', 'F', '', 0, 0, '', '', array('region' => 'footer'));
         $none = makeSiteRouteItem('n', 'n', 'N');
+        // filter.region went with page-based regions (haxtheweb/issues#3408)
         $out = SiteRouteUtils::applyItemFilters(array($header, $footer, $none), null, null);
-        $this->assertSame(array('h'), array_column($out, 'id'));
+        $this->assertSame(array('h', 'f', 'n'), array_column($out, 'id'));
     }
 
     // ------------------------------------------------------------------

@@ -1841,7 +1841,6 @@ class SiteRouteUtils
             'location' => isset($item->location) ? $item->location : '',
             'description' => isset($item->description) ? $item->description : '',
             'metadata' => $metadata,
-            'region' => array_key_exists('region', $metadata) ? (string) $metadata['region'] : null,
             'tags' => array_key_exists('tags', $metadata) ? self::normalizeTagList($metadata['tags']) : array(),
             'published' => !array_key_exists('published', $metadata) || $metadata['published'] !== false,
             'links' => array(
@@ -2105,7 +2104,6 @@ class SiteRouteUtils
         $filterTags = array_map('strtolower', self::getCsvQuery('filter.tags'));
         $filterPublished = self::getBooleanQuery('filter.published', null);
         $filterPageType = trim((string) self::getQueryValue('filter.pageType', ''));
-        $filterRegion = trim((string) self::getQueryValue('filter.region', ''));
         if ($filterAncestor != '' && isset($site) && isset($site->manifest) && method_exists($site->manifest, 'findBranch')) {
             try {
                 $branch = $site->manifest->findBranch($filterAncestor);
@@ -2179,14 +2177,6 @@ class SiteRouteUtils
                     return false;
                 }
                 return (string) $item->metadata->pageType === $filterPageType;
-            }));
-        }
-        if ($filterRegion != '') {
-            $output = array_values(array_filter($output, function ($item) use ($filterRegion) {
-                if (!isset($item->metadata) || !is_object($item->metadata) || !isset($item->metadata->region)) {
-                    return false;
-                }
-                return (string) $item->metadata->region === $filterRegion;
             }));
         }
         return $output;

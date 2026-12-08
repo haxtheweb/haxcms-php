@@ -125,17 +125,6 @@ return function ($context) {
         if (!is_array($viewQuery)) {
             return $records;
         }
-        if (isset($viewQuery['region']) && trim((string) $viewQuery['region']) != '') {
-            $regionValue = trim((string) $viewQuery['region']);
-            $records = array_values(array_filter($records, function ($item) use ($regionValue) {
-                return (
-                    isset($item->metadata) &&
-                    is_object($item->metadata) &&
-                    isset($item->metadata->region) &&
-                    (string) $item->metadata->region === $regionValue
-                );
-            }));
-        }
         if (isset($viewQuery['tags']) && trim((string) $viewQuery['tags']) != '') {
             $tagList = array_map('strtolower', array_values(array_filter(array_map('trim', explode(',', (string) $viewQuery['tags'])))));
             $records = array_values(array_filter($records, function ($item) use ($tagList) {
