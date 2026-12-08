@@ -16,17 +16,15 @@ if (getenv('HAXCMS_PLUGIN_ADAPTER_ENGINE') !== 'reference') {
 }
 ini_set('display_errors', 'stderr');
 error_reporting(E_ALL);
-$vendorDir = (realpath($backend . '/vendor') ?: $backend . '/vendor') . DIRECTORY_SEPARATOR;
-set_error_handler(function ($no, $str, $file, $line) use ($vendorDir) {
+set_error_handler(function ($no, $str, $file, $line) {
     // a PHP warning inside the engine or a plugin is a bug in one of them: fail the step loudly
     // (unless the call was silenced with @, which leaves error_reporting() without that level)
     if (!(error_reporting() & $no)) {
         return false;
     }
-    // A deprecation raised by a third-party library under vendor/ is neither the engine nor a plugin, and
-    // production leaves it to PHP's own handling. Example: kaoken/markdown-it-php's implicitly nullable
-    // parameters, deprecated from PHP 8.4, which core's Markdown import (import.file) loads.
-    if (($no & (E_DEPRECATED | E_USER_DEPRECATED)) && str_starts_with((string) $file, $vendorDir)) {
+    // a deprecation inside a third-party library (vendor/) is that library's to fix, not a bug in the engine or a
+    // plugin: newer PHP versions deprecate what older libraries still do (markdown-it-php on PHP 8.4)
+    if (($no === E_DEPRECATED || $no === E_USER_DEPRECATED) && strpos(str_replace('\\', '/', (string) $file), '/vendor/') !== false) {
         return true;
     }
     throw new ErrorException($str, 0, $no, $file, $line);
