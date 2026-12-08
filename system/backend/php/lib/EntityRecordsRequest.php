@@ -17,7 +17,11 @@
  * - an anonymous caller (request caller "anonymous") only reads, and only at
  *   site scope: the site's public _config, the same records a static host
  *   serves as files. Anything else is 401 sign-in-required, before any file
- *   is touched.
+ *   is touched;
+ * - when the host's user scope is one folder for every user
+ *   ($context['sharedUserScope'], HAXiam until haxtheweb/issues#2479), the
+ *   user scope is refused before anything is read or written, so one
+ *   person's records never show up as another's.
  */
 include_once dirname(__FILE__) . '/JosIndexStorage.php';
 include_once dirname(__FILE__) . '/EntityQuery.php';
@@ -97,7 +101,8 @@ class EntityRecordsRequest
      *   key is null for the collection; query is the parsed address query;
      *   body is the JSON body decoded without associative arrays; caller is
      *   "anonymous" for a caller who is not signed in
-     * @param array $context array('site', 'systemDirectory', 'lockTimeoutMs')
+     * @param array $context array('site', 'systemDirectory', 'lockTimeoutMs',
+     *   'sharedUserScope')
      * @return array array('status' => int, 'data' => mixed, 'retryAfter' => int?)
      */
     public static function answer($definition, $request = array(), $context = array())
@@ -133,6 +138,9 @@ class EntityRecordsRequest
             );
             if ($anonymous && $scope !== 'site') {
                 return self::refusal('sign-in-required', 'sign in to read this scope');
+            }
+            if ($scope === 'user' && isset($context['sharedUserScope']) && $context['sharedUserScope'] === true) {
+                return self::refusal('scope-not-allowed', 'the user scope is not per user on this host');
             }
             $options = array('scope' => $scope);
             if (!$hasKey && $method === 'GET') {
