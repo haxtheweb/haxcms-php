@@ -64,6 +64,8 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $this->siteDirectory = $m ? rtrim($o['siteDirectory'], '/') : null;
         $this->root = rtrim($o['root'], '/');
         $this->configDir = rtrim($o['configDir'] ?? ($this->root . '/_config'), '/');
+        // traces (spec/06): this host records the files it and core really write, not the engine's names
+        $this->tracesFiles = true;
         $this->liveNetwork = !empty($o['liveNetwork']);
         $this->liveExec = !empty($o['liveExec']);
         // HAXcms reads the site's records only once a plugin is active (HAXCMSPluginSystem::host); test hosts read now
@@ -154,6 +156,47 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             @unlink($tmp);
             throw new RuntimeException('could not write ' . basename($full));
         }
+        $this->traceFile('write', $full);
+    }
+    /**
+     * A file written or removed, as a trace event: its scope and its path relative to that scope's root (spec/06).
+     * Only the site folder, the site's siteData folder and the system config folder are named; anything else (and so
+     * any absolute path) is left out.
+     */
+    public function traceFile($kind, $full)
+    {
+        if (!$this->tracing()) {
+            return;
+        }
+        $abs = self::absolute((string) $full);
+        $roots = [];
+        if ($this->manifest && $this->site) {
+            $data = HAXCMSPluginRecords::siteDataDirectory($this->configDir, ['siteDirectory' => $this->siteDirectory, 'id' => (string) $this->site['id']]);
+            if ($data !== null) {
+                $roots[] = ['siteData', $data];
+            }
+            $roots[] = ['site', $this->siteDirectory];
+        }
+        if ($this->configDir) {
+            $roots[] = ['system', $this->configDir];
+        }
+        foreach ($roots as [$scope, $root]) {
+            $base = rtrim(self::absolute($root), '/');
+            if (strpos($abs, $base . '/') === 0) {
+                $this->trace($kind, ['scope' => $scope, 'path' => substr($abs, strlen($base) + 1)]);
+                return;
+            }
+        }
+    }
+    /** A path with . and .. resolved, without touching the disk (the file may be gone). */
+    private static function absolute($path)
+    {
+        $real = @realpath($path);
+        if ($real !== false) {
+            return $real;
+        }
+        $dir = @realpath(dirname($path));
+        return ($dir !== false ? $dir : dirname($path)) . '/' . basename($path);
     }
 
     /** Run $fn holding an exclusive lock named after $file, so requests in other processes wait their turn. */
@@ -271,6 +314,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
                 $this->rememberFile($full);
                 unlink($full);
                 @rmdir(dirname($full));
+                $this->traceFile('delete', $full);
             }
         }
         $this->saveManifest();
@@ -404,12 +448,17 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public function writeStore($p, $id, $value)
     {
         $s = $p->stores[$id] ?? null;
+        // the resolver decides where a site-bound store goes; without a site there is nowhere, and nothing is written
+        if ($s && in_array($s['scope'], self::SITE_SCOPES, true) && !$this->site && $this->tracing()) {
+            $this->trace('write', $this->storePlace($p, $id) + ['result' => 'refused']);
+        }
         $file = $s ? $this->storeFile($p, $s) : null;
         if (!$file) {
             parent::writeStore($p, $id, $value);
             return;
         }
         unset($p->storeOverrides[$id]);
+        $this->traceResolve($p, $id);
         $this->writeFile($file, json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION) . "\n");
     }
 

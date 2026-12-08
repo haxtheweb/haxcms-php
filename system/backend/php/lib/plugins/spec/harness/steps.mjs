@@ -69,7 +69,7 @@ export async function step(backend, raw, vars = {}) {
   else if (s.clock) { backend.now = Date.parse(s.clock); }
   else if (s.transaction) {
     let marks;
-    await backend.transaction(async (tx) => { for (const inner of s.transaction.steps || []) { const r = await step(backend, inner, vars); if (r.errors.length) throw new Error(r.errors.join("; ")); } marks = tx.marks; }, { bulk: s.transaction.bulk !== false, origin: s.transaction.origin || "case" });
+    await backend.transaction(async (tx) => { for (const inner of s.transaction.steps || []) { const r = await step(backend, inner, vars); if (r.errors.length) throw new Error(r.errors.join("; ")); } marks = tx.marks; }, { bulk: s.transaction.bulk !== false, origin: s.transaction.origin || "case", ...(s.transaction.lock ? { lock: s.transaction.lock } : {}) });
     out.marks = marks;
   }
   if (backend.flushLog) await backend.flushLog();

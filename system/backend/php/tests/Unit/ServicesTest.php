@@ -370,8 +370,27 @@ class ServicesTest extends TestCase
         $this->assertSame(80, $result['jpegQuality']);
         $this->assertSame(100, $result['maxUploadSizeMb']);
         $this->assertSame('jpg,png', $result['acceptedFormats']);
+        // a list saved from Media settings is a choice, kept as given
+        $this->assertTrue($result['acceptedFormatsChosen']);
         $read = HAXCMSMediaSettingsService::readMediaSettings($haxcms);
         $this->assertSame($result, $read);
+        $effective = HAXCMSMediaSettingsService::getEffectiveMediaSettings($read);
+        $this->assertSame('jpg,png', $effective['acceptedFormats']);
+    }
+
+    public function testMediaSavingOtherFieldsKeepsChosenMarkAndClearingDropsIt(): void
+    {
+        $haxcms = $this->makeHaxcms();
+        HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('acceptedFormats' => 'png'));
+        HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('jpegQuality' => 60));
+        $read = HAXCMSMediaSettingsService::readMediaSettings($haxcms);
+        $this->assertTrue($read['acceptedFormatsChosen']);
+        $effective = HAXCMSMediaSettingsService::getEffectiveMediaSettings($read);
+        $this->assertSame('png', $effective['acceptedFormats']);
+        HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('acceptedFormats' => null));
+        $read = HAXCMSMediaSettingsService::readMediaSettings($haxcms);
+        $this->assertNull($read['acceptedFormats']);
+        $this->assertArrayNotHasKey('acceptedFormatsChosen', $read);
     }
 
     public function testMediaWriteSettingsMergesPartialUpdateWithExistingFile(): void

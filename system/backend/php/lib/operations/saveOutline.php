@@ -302,526 +302,381 @@ trait OperationsRouteSaveOutline {
           $pluginChanges = HAXCMSPluginSystem::outlineChanges($original, $normalizedItems);
         }
       }
-      if (count($pluginChanges) > 0) {
-        $pre = HAXCMSPluginSystem::beforeMany($site, 'page', $pluginChanges, $pluginOpts);
-        if (!empty($pre['veto'])) {
-          return HAXCMSPluginSystem::vetoFailure($pre['veto']);
+      // spec/06: the whole save is one plugin transaction (before hooks, the
+      // writes, after hooks), so transaction.after.end fires once, after the
+      // files are written. With no active plugin this is just the save.
+      $run = function () use (&$site, &$siteDirectory, &$original, &$originalLocationMap, &$safeLocationMap, &$normalizedItems, &$pluginOpts, &$pluginChanges) {
+        if (count($pluginChanges) > 0) {
+          $pre = HAXCMSPluginSystem::beforeMany($site, 'page', $pluginChanges, $pluginOpts);
+          if (!empty($pre['veto'])) {
+            return HAXCMSPluginSystem::vetoFailure($pre['veto']);
+          }
         }
-      }
-      $this->rawParams['items'] = $normalizedItems;
-      $items = $this->rawParams['items'];
-      $itemMap = array();
-      // pages this save deletes, as they were: (object) id, parent, order
-      $deleted = array();
-      // page id => the trash entry its folder went to
-      $trashed = array();
-      // ids of the pages that were locked and stay locked through this save
-      $keptLocked = array();
-      $pageAlternateContentMap = array();
-      $normalizeOutlineSlug = function ($slug, $page = null, $pathAuto = false) use ($site) {
-        // no segment may be the reserved "x" route (getUniqueSlugName
-        // applies the same rule); an empty slug becomes "blank"
-        $normalizedSlug = HAXCMSSite::reserveSlugRoutes(
-          $GLOBALS['HAXCMS']->generateSlugName($slug)
-        );
-        if ($normalizedSlug == '') {
-          $normalizedSlug = 'blank';
-        }
-        return $site->getUniqueSlugName($normalizedSlug, $page, $pathAuto);
-      };
-      $pathautoEnabled = $site->isPathautoEnabled();
-      // #3114: the manifest is updated in memory per item and written, along
-      // with the RSS / Atom / sitemap / llms.txt / search index rebuild, once
-      // per request instead of once per item. $pendingPersist tracks whether
-      // an early error return must still flush so the persisted site.json and
-      // generated files match what per-item saving used to leave behind.
-      //
-      // Same result as the NodeJS backend for the same request: site.json
-      // holds every page handled so far, new pages included (so a failure
-      // never leaves a new page's folder on disk without its outline entry),
-      // and the feeds are rebuilt from the items as of the last EXISTING
-      // page. $savedItems and $feedItems are those arrays; flushing writes
-      // them, not whatever is in memory, so the checkpoint and every failure
-      // leave the same site.json and feeds on both backends.
-      $pendingPersist = false;
-      $feedsPending = false;
-      $savedItems = null;
-      $feedItems = null;
-      // Invariant: a page folder exists only for a page site.json lists.
-      // $createdFolders holds the folders this request created (page id =>
-      // folder); $listedItems is what site.json lists (what it was loaded
-      // with, then what each successful write of it held). A failure
-      // removes every created folder site.json does not list
-      // (removeUnlistedPageFolders below).
-      $createdFolders = array();
-      $listedItems = $original;
-      $flushPending = function () use ($site, &$pendingPersist, &$feedsPending, &$savedItems, &$feedItems, &$listedItems) {
-        // attempted once: the error handler does not retry a failed write,
-        // nor rebuild the feeds over it
-        if ($pendingPersist) {
-          $pendingPersist = false;
-          $live = $site->manifest->items;
-          $site->manifest->items = $savedItems;
-          try {
-            $site->manifest->save(false);
-            $listedItems = $savedItems;
-          } catch (Throwable $e) {
+        $this->rawParams['items'] = $normalizedItems;
+        $items = $this->rawParams['items'];
+        $itemMap = array();
+        // pages this save deletes, as they were: (object) id, parent, order
+        $deleted = array();
+        // page id => the trash entry its folder went to
+        $trashed = array();
+        // ids of the pages that were locked and stay locked through this save
+        $keptLocked = array();
+        $pageAlternateContentMap = array();
+        $normalizeOutlineSlug = function ($slug, $page = null, $pathAuto = false) use ($site) {
+          // no segment may be the reserved "x" route (getUniqueSlugName
+          // applies the same rule); an empty slug becomes "blank"
+          $normalizedSlug = HAXCMSSite::reserveSlugRoutes(
+            $GLOBALS['HAXCMS']->generateSlugName($slug)
+          );
+          if ($normalizedSlug == '') {
+            $normalizedSlug = 'blank';
+          }
+          return $site->getUniqueSlugName($normalizedSlug, $page, $pathAuto);
+        };
+        $pathautoEnabled = $site->isPathautoEnabled();
+        // #3114: the manifest is updated in memory per item and written, along
+        // with the RSS / Atom / sitemap / llms.txt / search index rebuild, once
+        // per request instead of once per item. $pendingPersist tracks whether
+        // an early error return must still flush so the persisted site.json and
+        // generated files match what per-item saving used to leave behind.
+        //
+        // Same result as the NodeJS backend for the same request: site.json
+        // holds every page handled so far, new pages included (so a failure
+        // never leaves a new page's folder on disk without its outline entry),
+        // and the feeds are rebuilt from the items as of the last EXISTING
+        // page. $savedItems and $feedItems are those arrays; flushing writes
+        // them, not whatever is in memory, so the checkpoint and every failure
+        // leave the same site.json and feeds on both backends.
+        $pendingPersist = false;
+        $feedsPending = false;
+        $savedItems = null;
+        $feedItems = null;
+        // Invariant: a page folder exists only for a page site.json lists.
+        // $createdFolders holds the folders this request created (page id =>
+        // folder); $listedItems is what site.json lists (what it was loaded
+        // with, then what each successful write of it held). A failure
+        // removes every created folder site.json does not list
+        // (removeUnlistedPageFolders below).
+        $createdFolders = array();
+        $listedItems = $original;
+        $flushPending = function () use ($site, &$pendingPersist, &$feedsPending, &$savedItems, &$feedItems, &$listedItems) {
+          // attempted once: the error handler does not retry a failed write,
+          // nor rebuild the feeds over it
+          if ($pendingPersist) {
+            $pendingPersist = false;
+            $live = $site->manifest->items;
+            $site->manifest->items = $savedItems;
+            try {
+              $site->manifest->save(false);
+              $listedItems = $savedItems;
+            } catch (Throwable $e) {
+              $feedsPending = false;
+              throw $e;
+            } finally {
+              $site->manifest->items = $live;
+            }
+          }
+          if ($feedsPending) {
             $feedsPending = false;
-            throw $e;
-          } finally {
-            $site->manifest->items = $live;
-          }
-        }
-        if ($feedsPending) {
-          $feedsPending = false;
-          $live = $site->manifest->items;
-          $site->manifest->items = $feedItems;
-          try {
-            $site->updateAlternateFormats();
-          } finally {
-            $site->manifest->items = $live;
-          }
-        }
-      };
-      // a failure part-way through must not lose what per-item saving would
-      // already have written: persist what is in memory, then fail as before
-      try {
-        // items from the POST
-        foreach ($items as $key => $item) {
-          // a page that was locked and stays locked keeps its title and
-          // content; it can still move (and get a new slug) like any page.
-          // A save that locks or unlocks a page applies the rest of its
-          // changes to it, as the outline designer showed them.
-          $keepTitle = false;
-          // an existing page keeps the slug it has unless this save changes
-          // its title or its parent (haxtheweb/issues#3466): outline-designer
-          // sends every page, and regenerating untouched pages' slugs from
-          // their titles changed addresses nobody asked to change
-          $previousState = null;
-          // get a fake item of the existing
-          if (!($page = $site->loadNode($item->id))) {
-            $page = $GLOBALS['HAXCMS']->outlineSchema->newItem();
-            // we don't trust the front end UUID if it wasn't existing already
-            $itemMap[$item->id] = $page->id;
-          }
-          else {
-            $previousState = (object) array(
-              'title' => isset($page->title) ? (string) $page->title : '',
-              'parent' => (string) OutlineUpkeep::parentOf($page),
-              'slug' => isset($page->slug) && is_string($page->slug) ? $page->slug : '',
-            );
-            if (OutlineUpkeep::isLocked($page) && $this->lockedAfterSave($page, $item)) {
-              $keepTitle = true;
-              $keptLocked[(string) $page->id] = true;
+            $live = $site->manifest->items;
+            $site->manifest->items = $feedItems;
+            try {
+              $site->updateAlternateFormats();
+            } finally {
+              $site->manifest->items = $live;
             }
           }
-          // set a title if we have one
-          if ($item->title != '' && $item->title && !$keepTitle) {
-            // Security (SEC-SANITIZE): titles are plain text, same as saveNode;
-            // a title that is nothing but markup keeps the existing title
-            $plainTitle = SanitizeContent::plainText($item->title);
-            if ($plainTitle !== '') {
-              // the text "null" or only white space is no title
-              // stored without leading or trailing white space
-              $page->title = SanitizeContent::isBlankPageTitle($plainTitle) ? SanitizeContent::DEFAULT_PAGE_TITLE : SanitizeContent::trimTitle($plainTitle);
+        };
+        // a failure part-way through must not lose what per-item saving would
+        // already have written: persist what is in memory, then fail as before
+        try {
+          // items from the POST
+          foreach ($items as $key => $item) {
+            // a page that was locked and stays locked keeps its title and
+            // content; it can still move (and get a new slug) like any page.
+            // A save that locks or unlocks a page applies the rest of its
+            // changes to it, as the outline designer showed them.
+            $keepTitle = false;
+            // an existing page keeps the slug it has unless this save changes
+            // its title or its parent (haxtheweb/issues#3466): outline-designer
+            // sends every page, and regenerating untouched pages' slugs from
+            // their titles changed addresses nobody asked to change
+            $previousState = null;
+            // get a fake item of the existing
+            if (!($page = $site->loadNode($item->id))) {
+              $page = $GLOBALS['HAXCMS']->outlineSchema->newItem();
+              // we don't trust the front end UUID if it wasn't existing already
+              $itemMap[$item->id] = $page->id;
             }
-          }
-          // description belongs to the JSON Outline Schema item; same handling
-          // as the setDescription node operation
-          // (mirrors the NodeJS saveOutline fix, haxcms-nodejs PR #46)
-          if (isset($item->description) && is_string($item->description)) {
-            $page->description = ($item->description === '') ? '' : strip_tags($item->description);
-          }
-          $cleanTitle = $GLOBALS['HAXCMS']->cleanTitle($page->title);
-          if ($item->parent == null) {
-            $page->parent = null;
-            $page->indent = 0;
-          } else {
-            // check the item map as backend dictates unique ID
-            if (isset($itemMap[$item->parent])) {
-              $page->parent = $itemMap[$item->parent];
-            } else {
-              // set to the parent id
-              $page->parent = $item->parent;
-            }
-            // move it one indentation below the parent; this can be changed later if desired
-            $page->indent = $item->indent;
-          }
-          if (isset($item->order)) {
-            $page->order = (int)$item->order;
-          } else {
-            $page->order = (int)$key;
-          }
-          // location is backend-controlled to prevent arbitrary writes
-          if (isset($originalLocationMap[$page->id]) && $originalLocationMap[$page->id]) {
-            $page->location = $originalLocationMap[$page->id];
-          } else {
-            // generate a logical page slug
-            $page->location = 'pages/' . $page->id . '/index.html';
-          }
-          // Check for per-page overridePathauto flag
-          $overridePathauto = false;
-          if (isset($item->metadata) && is_object($item->metadata) && isset($item->metadata->overridePathauto) && $item->metadata->overridePathauto === true) {
-            $overridePathauto = true;
-          }
-          $slugUnchanged = $previousState !== null &&
-            $previousState->slug !== '' &&
-            $previousState->title === (string) $page->title &&
-            $previousState->parent === (string) OutlineUpkeep::parentOf($page);
-          // Determine slug based on pathauto and overridePathauto
-          if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
-            // nothing that builds the address changed: keep it
-            $page->slug = $previousState->slug;
-          }
-          else if ($pathautoEnabled && !$overridePathauto) {
-            // Pathauto is on and user has not overridden: auto-generate from title
-            $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
-          } else {
-            // Pathauto is off, or user has overridden: use client-provided slug or generate from title
-            if (isset($item->slug) && $item->slug != '') {
-              $page->slug = $normalizeOutlineSlug($item->slug, $page, false);
-            } else {
-              $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
-            }
-          }
-          // verify this exists, front end could have set what they wanted
-          // or it could have just been renamed
-          // if it doesn't exist currently make sure the name is unique
-          if (!$site->loadNode($page->id)) {
-            $pageFolder = $siteDirectory . '/' . str_replace('/index.html', '', $page->location);
-            $folderExisted = file_exists($pageFolder);
-            $site->recurseCopy(
-                HAXCMS_ROOT . '/system/boilerplate/page/default',
-                $pageFolder
-            );
-            if (!$folderExisted && is_dir($pageFolder)) {
-              $createdFolders[$page->id] = $pageFolder;
-            }
-            $pageAlternateContentMap[$page->id] = '';
-          }
-          // this would imply existing item, lets see if it moved or needs moved
-          else {
-              $moved = false;
-              foreach ($original as $key => $tmpItem) {
-                  // see if this is something moving as opposed to brand new
-                  if (
-                      JSONOutlineSchema::sameOutlineId($tmpItem->id, $page->id) &&
-                      $tmpItem->slug != ''
-                  ) {
-                      // core support for automatically managing paths to make them nice
-                      if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
-                          $moved = true;
-                      }
-                      else if ($pathautoEnabled && !$overridePathauto) {
-                          $moved = true;
-                          $page->slug = $normalizeOutlineSlug(
-                            $GLOBALS['HAXCMS']->cleanTitle($page->title),
-                            $page,
-                            true
-                          );
-                      }
-                      else if ($tmpItem->slug != $page->slug) {
-                          $moved = true;
-                          $page->slug = $normalizeOutlineSlug($page->slug, $page, false);
-                      }
-                  }
+            else {
+              $previousState = (object) array(
+                'title' => isset($page->title) ? (string) $page->title : '',
+                'parent' => (string) OutlineUpkeep::parentOf($page),
+                'slug' => isset($page->slug) && is_string($page->slug) ? $page->slug : '',
+              );
+              if (OutlineUpkeep::isLocked($page) && $this->lockedAfterSave($page, $item)) {
+                $keepTitle = true;
+                $keptLocked[(string) $page->id] = true;
               }
-              // it wasn't moved and it doesn't exist... let's fix that
-              // this is beyond an edge case
-              if (
-                  !$moved &&
-                  !file_exists($siteDirectory . '/' . $page->location)
-              ) {
-                  $pAuto = false;
-                  if ($pathautoEnabled && !$overridePathauto) {
-                    $pAuto = true;
-                  }
-                  $tmpTitle = $normalizeOutlineSlug($cleanTitle, $page, $pAuto);
-                  $page->location = 'pages/' . $page->id . '/index.html';
-                  $page->slug = $tmpTitle;
-                  $pageFolder = $siteDirectory . '/' . str_replace('/index.html', '', $page->location);
-                  $folderExisted = file_exists($pageFolder);
-                  $site->recurseCopy(
-                      HAXCMS_ROOT . '/system/boilerplate/page/default',
-                      $pageFolder
-                  );
-                  if (!$folderExisted && is_dir($pageFolder)) {
-                    $createdFolders[$page->id] = $pageFolder;
-                  }
-                  $pageAlternateContentMap[$page->id] = '';
+            }
+            // set a title if we have one
+            if ($item->title != '' && $item->title && !$keepTitle) {
+              // Security (SEC-SANITIZE): titles are plain text, same as saveNode;
+              // a title that is nothing but markup keeps the existing title
+              $plainTitle = SanitizeContent::plainText($item->title);
+              if ($plainTitle !== '') {
+                // the text "null" or only white space is no title
+                // stored without leading or trailing white space
+                $page->title = SanitizeContent::isBlankPageTitle($plainTitle) ? SanitizeContent::DEFAULT_PAGE_TITLE : SanitizeContent::trimTitle($plainTitle);
               }
-          }
-          if (!isset($page->slug) || !is_string($page->slug) || $page->slug == '') {
+            }
+            // description belongs to the JSON Outline Schema item; same handling
+            // as the setDescription node operation
+            // (mirrors the NodeJS saveOutline fix, haxcms-nodejs PR #46)
+            if (isset($item->description) && is_string($item->description)) {
+              $page->description = ($item->description === '') ? '' : strip_tags($item->description);
+            }
+            $cleanTitle = $GLOBALS['HAXCMS']->cleanTitle($page->title);
+            if ($item->parent == null) {
+              $page->parent = null;
+              $page->indent = 0;
+            } else {
+              // check the item map as backend dictates unique ID
+              if (isset($itemMap[$item->parent])) {
+                $page->parent = $itemMap[$item->parent];
+              } else {
+                // set to the parent id
+                $page->parent = $item->parent;
+              }
+              // move it one indentation below the parent; this can be changed later if desired
+              $page->indent = $item->indent;
+            }
+            if (isset($item->order)) {
+              $page->order = (int)$item->order;
+            } else {
+              $page->order = (int)$key;
+            }
+            // location is backend-controlled to prevent arbitrary writes
+            if (isset($originalLocationMap[$page->id]) && $originalLocationMap[$page->id]) {
+              $page->location = $originalLocationMap[$page->id];
+            } else {
+              // generate a logical page slug
+              $page->location = 'pages/' . $page->id . '/index.html';
+            }
+            // Check for per-page overridePathauto flag
+            $overridePathauto = false;
+            if (isset($item->metadata) && is_object($item->metadata) && isset($item->metadata->overridePathauto) && $item->metadata->overridePathauto === true) {
+              $overridePathauto = true;
+            }
+            $slugUnchanged = $previousState !== null &&
+              $previousState->slug !== '' &&
+              $previousState->title === (string) $page->title &&
+              $previousState->parent === (string) OutlineUpkeep::parentOf($page);
+            // Determine slug based on pathauto and overridePathauto
+            if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
+              // nothing that builds the address changed: keep it
+              $page->slug = $previousState->slug;
+            }
+            else if ($pathautoEnabled && !$overridePathauto) {
+              // Pathauto is on and user has not overridden: auto-generate from title
               $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
+            } else {
+              // Pathauto is off, or user has overridden: use client-provided slug or generate from title
+              if (isset($item->slug) && $item->slug != '') {
+                $page->slug = $normalizeOutlineSlug($item->slug, $page, false);
+              } else {
+                $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
+              }
+            }
+            // verify this exists, front end could have set what they wanted
+            // or it could have just been renamed
+            // if it doesn't exist currently make sure the name is unique
+            if (!$site->loadNode($page->id)) {
+              $pageFolder = $siteDirectory . '/' . str_replace('/index.html', '', $page->location);
+              $folderExisted = file_exists($pageFolder);
+              $site->recurseCopy(
+                  HAXCMS_ROOT . '/system/boilerplate/page/default',
+                  $pageFolder
+              );
+              if (!$folderExisted && is_dir($pageFolder)) {
+                $createdFolders[$page->id] = $pageFolder;
+              }
+              $pageAlternateContentMap[$page->id] = '';
+            }
+            // this would imply existing item, lets see if it moved or needs moved
+            else {
+                $moved = false;
+                foreach ($original as $key => $tmpItem) {
+                    // see if this is something moving as opposed to brand new
+                    if (
+                        JSONOutlineSchema::sameOutlineId($tmpItem->id, $page->id) &&
+                        $tmpItem->slug != ''
+                    ) {
+                        // core support for automatically managing paths to make them nice
+                        if ($slugUnchanged && $pathautoEnabled && !$overridePathauto) {
+                            $moved = true;
+                        }
+                        else if ($pathautoEnabled && !$overridePathauto) {
+                            $moved = true;
+                            $page->slug = $normalizeOutlineSlug(
+                              $GLOBALS['HAXCMS']->cleanTitle($page->title),
+                              $page,
+                              true
+                            );
+                        }
+                        else if ($tmpItem->slug != $page->slug) {
+                            $moved = true;
+                            $page->slug = $normalizeOutlineSlug($page->slug, $page, false);
+                        }
+                    }
+                }
+                // it wasn't moved and it doesn't exist... let's fix that
+                // this is beyond an edge case
+                if (
+                    !$moved &&
+                    !file_exists($siteDirectory . '/' . $page->location)
+                ) {
+                    $pAuto = false;
+                    if ($pathautoEnabled && !$overridePathauto) {
+                      $pAuto = true;
+                    }
+                    $tmpTitle = $normalizeOutlineSlug($cleanTitle, $page, $pAuto);
+                    $page->location = 'pages/' . $page->id . '/index.html';
+                    $page->slug = $tmpTitle;
+                    $pageFolder = $siteDirectory . '/' . str_replace('/index.html', '', $page->location);
+                    $folderExisted = file_exists($pageFolder);
+                    $site->recurseCopy(
+                        HAXCMS_ROOT . '/system/boilerplate/page/default',
+                        $pageFolder
+                    );
+                    if (!$folderExisted && is_dir($pageFolder)) {
+                      $createdFolders[$page->id] = $pageFolder;
+                    }
+                    $pageAlternateContentMap[$page->id] = '';
+                }
+            }
+            if (!isset($page->slug) || !is_string($page->slug) || $page->slug == '') {
+                $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
+            }
+            $safeLocationMap[$page->id] = $page->location;
+            // check for any metadata keys that did come over
+            if (isset($item->metadata) && (is_object($item->metadata) || is_array($item->metadata))) {
+              // Security (SEC-SANITIZE): route client metadata through the same
+              // per-field sanitisation saveNode applies instead of mass-assigning
+              SanitizeContent::applyPageMetadata(
+                $page,
+                $item->metadata,
+                $GLOBALS['HAXCMS']->getThemes()
+              );
+            }
+            // safety check for new things
+            if (!isset($page->metadata->created)) {
+                $page->metadata->created = time();
+                $page->metadata->images = array();
+                $page->metadata->videos = array();
+            }
+            // always update at this time
+            $page->metadata->updated = time();
+            $existing = (bool) $site->loadNode($page->id);
+            if ($existing) {
+                $site->updateNode($page, false);
+            } else {
+                $site->manifest->addItem($page);
+            }
+            // site.json as of this page, and the feeds as of the last
+            // existing one (as the NodeJS backend writes them)
+            $pendingPersist = true;
+            $savedItems = $site->manifest->items;
+            if ($existing) {
+                $feedsPending = true;
+                $feedItems = $savedItems;
+            }
           }
-          $safeLocationMap[$page->id] = $page->location;
-          // check for any metadata keys that did come over
-          if (isset($item->metadata) && (is_object($item->metadata) || is_array($item->metadata))) {
-            // Security (SEC-SANITIZE): route client metadata through the same
-            // per-field sanitisation saveNode applies instead of mass-assigning
-            SanitizeContent::applyPageMetadata(
-              $page,
-              $item->metadata,
-              $GLOBALS['HAXCMS']->getThemes()
-            );
+          // a page's address is built from its ancestors' as they were when
+          // the page was processed. A save that lists a page before an
+          // ancestor it renames or moves leaves that page under the ancestor's
+          // old address: re-slug those, top-down. outline-designer sends
+          // parents first, so its saves have nothing stale here and are
+          // written as before.
+          if ($site->isPathautoEnabled()) {
+            $sentIds = array();
+            foreach ($items as $sentItem) {
+              $sentId = isset($itemMap[$sentItem->id]) ? $itemMap[$sentItem->id] : $sentItem->id;
+              $sentIds[(string) $sentId] = true;
+            }
+            $live = $site->manifest->items;
+            $entries = array();
+            $position = 0;
+            foreach ($live as $liveItem) {
+              if (!is_object($liveItem) || !isset($sentIds[(string) $liveItem->id])) {
+                continue;
+              }
+              $depth = 0;
+              $seen = array((string) $liveItem->id => true);
+              $up = $liveItem;
+              while (isset($up->parent) && $up->parent !== '' && ($up = $site->loadNode($up->parent)) && !isset($seen[(string) $up->id])) {
+                $seen[(string) $up->id] = true;
+                $depth++;
+              }
+              $entries[] = array('item' => $liveItem, 'position' => $position++, 'depth' => $depth);
+            }
+            usort($entries, function ($x, $y) {
+              if ($x['depth'] !== $y['depth']) {
+                return $x['depth'] - $y['depth'];
+              }
+              return $x['position'] - $y['position'];
+            });
+            foreach ($entries as $entry) {
+              if ($this->hasStaleAncestorSlug($site, $entry['item'])) {
+                OutlineUpkeep::reslugPageAndBranch($site, $entry['item'], $live);
+              }
+            }
           }
-          // safety check for new things
-          if (!isset($page->metadata->created)) {
-              $page->metadata->created = time();
-              $page->metadata->images = array();
-              $page->metadata->videos = array();
+          // siblings that share an order are told apart by their position in
+          // the manifest; keep the order the request sent them in (the order
+          // the outline showed), so a tie never depends on how the save ran.
+          // Only sent siblings that share a parent and an order move, and only
+          // between the slots they already hold, so saves without ties write
+          // exactly what they always did
+          $requested = array();
+          foreach ($items as $position => $sent) {
+            $sentId = isset($itemMap[$sent->id]) ? $itemMap[$sent->id] : $sent->id;
+            if (!isset($requested[$sentId])) {
+              $requested[$sentId] = $position;
+            }
           }
-          // always update at this time
-          $page->metadata->updated = time();
-          $existing = (bool) $site->loadNode($page->id);
-          if ($existing) {
-              $site->updateNode($page, false);
-          } else {
-              $site->manifest->addItem($page);
-          }
-          // site.json as of this page, and the feeds as of the last
-          // existing one (as the NodeJS backend writes them)
-          $pendingPersist = true;
-          $savedItems = $site->manifest->items;
-          if ($existing) {
-              $feedsPending = true;
-              $feedItems = $savedItems;
-          }
-        }
-        // a page's address is built from its ancestors' as they were when
-        // the page was processed. A save that lists a page before an
-        // ancestor it renames or moves leaves that page under the ancestor's
-        // old address: re-slug those, top-down. outline-designer sends
-        // parents first, so its saves have nothing stale here and are
-        // written as before.
-        if ($site->isPathautoEnabled()) {
-          $sentIds = array();
-          foreach ($items as $sentItem) {
-            $sentId = isset($itemMap[$sentItem->id]) ? $itemMap[$sentItem->id] : $sentItem->id;
-            $sentIds[(string) $sentId] = true;
-          }
-          $live = $site->manifest->items;
-          $entries = array();
-          $position = 0;
-          foreach ($live as $liveItem) {
-            if (!is_object($liveItem) || !isset($sentIds[(string) $liveItem->id])) {
+          $tied = array();
+          foreach ($site->manifest->items as $slot => $manifestItem) {
+            if (!isset($requested[$manifestItem->id])) {
               continue;
             }
-            $depth = 0;
-            $seen = array((string) $liveItem->id => true);
-            $up = $liveItem;
-            while (isset($up->parent) && $up->parent !== '' && ($up = $site->loadNode($up->parent)) && !isset($seen[(string) $up->id])) {
-              $seen[(string) $up->id] = true;
-              $depth++;
-            }
-            $entries[] = array('item' => $liveItem, 'position' => $position++, 'depth' => $depth);
+            $tieKey = (string) $manifestItem->parent . "\0" . (string) $manifestItem->order;
+            $tied[$tieKey][] = $slot;
           }
-          usort($entries, function ($x, $y) {
-            if ($x['depth'] !== $y['depth']) {
-              return $x['depth'] - $y['depth'];
+          foreach ($tied as $slots) {
+            if (count($slots) < 2) {
+              continue;
             }
-            return $x['position'] - $y['position'];
-          });
-          foreach ($entries as $entry) {
-            if ($this->hasStaleAncestorSlug($site, $entry['item'])) {
-              OutlineUpkeep::reslugPageAndBranch($site, $entry['item'], $live);
+            $group = array();
+            foreach ($slots as $slot) {
+              $group[] = $site->manifest->items[$slot];
+            }
+            usort($group, function ($a, $b) use ($requested) {
+              return $requested[$a->id] <=> $requested[$b->id];
+            });
+            foreach ($slots as $k => $slot) {
+              $site->manifest->items[$slot] = $group[$k];
             }
           }
-        }
-        // siblings that share an order are told apart by their position in
-        // the manifest; keep the order the request sent them in (the order
-        // the outline showed), so a tie never depends on how the save ran.
-        // Only sent siblings that share a parent and an order move, and only
-        // between the slots they already hold, so saves without ties write
-        // exactly what they always did
-        $requested = array();
-        foreach ($items as $position => $sent) {
-          $sentId = isset($itemMap[$sent->id]) ? $itemMap[$sent->id] : $sent->id;
-          if (!isset($requested[$sentId])) {
-            $requested[$sentId] = $position;
-          }
-        }
-        $tied = array();
-        foreach ($site->manifest->items as $slot => $manifestItem) {
-          if (!isset($requested[$manifestItem->id])) {
-            continue;
-          }
-          $tieKey = (string) $manifestItem->parent . "\0" . (string) $manifestItem->order;
-          $tied[$tieKey][] = $slot;
-        }
-        foreach ($tied as $slots) {
-          if (count($slots) < 2) {
-            continue;
-          }
-          $group = array();
-          foreach ($slots as $slot) {
-            $group[] = $site->manifest->items[$slot];
-          }
-          usort($group, function ($a, $b) use ($requested) {
-            return $requested[$a->id] <=> $requested[$b->id];
-          });
-          foreach ($slots as $k => $slot) {
-            $site->manifest->items[$slot] = $group[$k];
-          }
-        }
-        // checkpoint: write the structure once here, as per-item saving had
-        // it by this point, so a failure in the content or delete phase
-        // below leaves the same site.json and feeds behind
-        $flushPending();
-        // process any duplicate / contents requests we had now that structure is sane
-        // including potentially duplication of material from something
-        // we are about to act on and now that we have the map
-        $items = $this->rawParams['items'];
-        foreach ($items as $key => $item) {
-          // load the item, or the item as built out of the itemMap
-          // since we reset the UUID on creation
-          if (!($page = $site->loadNode($item->id))) {
-            if (isset($itemMap[$item->id])) {
-              $page = $site->loadNode($itemMap[$item->id]);
-            }
-          }
-          if (!$page) {
-            $flushPending();
-            return array(
-              '__failed' => array(
-                'status' => 400,
-                'message' => 'invalid page reference',
-              )
-            );
-          }
-          $expectedLocation = null;
-          if (isset($safeLocationMap[$page->id]) && $safeLocationMap[$page->id]) {
-            $expectedLocation = $safeLocationMap[$page->id];
-          } else {
-            $expectedLocation = $this->normalizeOutlineLocation($page->location);
-          }
-          if (!$expectedLocation) {
-            $flushPending();
-            return array(
-              '__failed' => array(
-                'status' => 400,
-                'message' => 'invalid page location',
-              )
-            );
-          }
-          // location is backend-controlled based on page id, ignore client input
-          if (!$this->getValidatedOutlineWriteTarget($siteDirectory, $expectedLocation)) {
-            $flushPending();
-            return array(
-              '__failed' => array(
-                'status' => 400,
-                'message' => 'invalid write target',
-              )
-            );
-          }
-          $page->location = $expectedLocation;
-          // a page that was locked before this save and is still locked
-          // after it keeps its content
-          $keepContent = isset($keptLocked[(string) $page->id]);
-          $alternateContent = '';
-          $shouldWriteAlternate = false;
-          if (isset($pageAlternateContentMap[$page->id])) {
-            $shouldWriteAlternate = true;
-          }
-          if (isset($item->duplicate) && !$keepContent) {
-            // load the node we are duplicating with support for the same map needed for page loading
-            if (!$nodeToDuplicate = $site->loadNode($item->duplicate)) {
-              if (isset($itemMap[$item->duplicate])) {
-                $nodeToDuplicate = $site->loadNode($itemMap[$item->duplicate]);
-              }
-            }
-            if (!$nodeToDuplicate) {
-              $flushPending();
-              return array(
-                '__failed' => array(
-                  'status' => 400,
-                  'message' => 'invalid duplicate source',
-                )
-              );
-            }
-            $content = $site->getPageContent($nodeToDuplicate);
-            if (!$this->isLikelyHtmlContent($content)) {
-              $flushPending();
-              return array(
-                '__failed' => array(
-                  'status' => 400,
-                  'message' => 'invalid duplicate content',
-                )
-              );
-            }
-            // write it to the file system
-            $alternateContent = SanitizeContent::sanitizeHTMLForStorage($content);
-            $bytes = $page->writeLocation(
-              $alternateContent,
-              HAXCMS_ROOT .
-              '/' .
-              $GLOBALS['HAXCMS']->sitesDirectory .
-              '/' .
-              $site->manifest->metadata->site->name .
-              '/'
-            );
-            if ($bytes === false) {
-              $flushPending();
-              return array(
-                '__failed' => array(
-                  'status' => 500,
-                  'message' => 'failed to write',
-                )
-              );
-            }
-            $shouldWriteAlternate = true;
-          }
-          // contents that were shipped across, and not null, take priority over a dup request
-          if (!$keepContent && isset($item->contents) && $item->contents && $item->contents != '') {
-            if (!$this->isLikelyHtmlContent($item->contents)) {
-              $flushPending();
-              return array(
-                '__failed' => array(
-                  'status' => 400,
-                  'message' => 'invalid page contents',
-                )
-              );
-            }
-            // write it to the file system
-            $alternateContent = SanitizeContent::sanitizeHTMLForStorage($item->contents);
-            $bytes = $page->writeLocation(
-              $alternateContent,
-              HAXCMS_ROOT .
-              '/' .
-              $GLOBALS['HAXCMS']->sitesDirectory .
-              '/' .
-              $site->manifest->metadata->site->name .
-              '/'
-            );
-            if ($bytes === false) {
-              $flushPending();
-              return array(
-                '__failed' => array(
-                  'status' => 500,
-                  'message' => 'failed to write',
-                )
-              );
-            }
-            $shouldWriteAlternate = true;
-          }
-          if ($shouldWriteAlternate) {
-            $site->writePageAlternateFormats($page, $alternateContent);
-          }
-          // #3043: rebuild page.metadata.files from a content path-scan so
-          // the uuid set stays in sync. If content was just written, scan that;
-          // otherwise read the current on-disk content so moved pages keep
-          // their uuid refs and legacy object-shape entries self-heal.
-          $scanContent = $shouldWriteAlternate ? $alternateContent : '';
-          if ($scanContent === '' && method_exists($site, 'getPageContent')) {
-            $scanContent = (string) $site->getPageContent($page);
-          }
-          FileContentScanner::rebuildPageFilesUuids($site, $page, $scanContent);
-        }
-        $items = $this->rawParams['items'];
-        // now, we can finally delete as content operations have finished
-        foreach ($items as $key => $item) {
-          // verify if we were told to delete this item via flag not in the real spec
-          if (isset($item->delete) && $item->delete == TRUE) {
+          // checkpoint: write the structure once here, as per-item saving had
+          // it by this point, so a failure in the content or delete phase
+          // below leaves the same site.json and feeds behind
+          $flushPending();
+          // process any duplicate / contents requests we had now that structure is sane
+          // including potentially duplication of material from something
+          // we are about to act on and now that we have the map
+          $items = $this->rawParams['items'];
+          foreach ($items as $key => $item) {
             // load the item, or the item as built out of the itemMap
             // since we reset the UUID on creation
             if (!($page = $site->loadNode($item->id))) {
@@ -830,167 +685,324 @@ trait OperationsRouteSaveOutline {
               }
             }
             if (!$page) {
-              continue;
+              $flushPending();
+              return array(
+                '__failed' => array(
+                  'status' => 400,
+                  'message' => 'invalid page reference',
+                )
+              );
             }
-            $deleted[] = (object) array(
-              'id' => $page->id,
-              'parent' => isset($page->parent) ? $page->parent : null,
-              'order' => isset($page->order) ? $page->order : 0,
-            );
-            // its folder goes to the site's trash first and comes back if the
-            // outline cannot be saved (haxtheweb/issues#3466). A folder that
-            // cannot be moved leaves the page where it was, as before.
-            $pageFolder = SiteTrash::pageFolder($site, $page, $site->manifest->items);
-            $trashId = null;
-            try {
-              $trashId = SiteTrash::trashPage($site, $page, 'saveOutline', $site->manifest->items);
-            } catch (Throwable $trashError) {
-              $trashId = null;
+            $expectedLocation = null;
+            if (isset($safeLocationMap[$page->id]) && $safeLocationMap[$page->id]) {
+              $expectedLocation = $safeLocationMap[$page->id];
+            } else {
+              $expectedLocation = $this->normalizeOutlineLocation($page->location);
             }
-            try {
-              $site->deleteNode($page);
-            } catch (Throwable $deleteError) {
-              if ($trashId !== null) {
-                SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
+            if (!$expectedLocation) {
+              $flushPending();
+              return array(
+                '__failed' => array(
+                  'status' => 400,
+                  'message' => 'invalid page location',
+                )
+              );
+            }
+            // location is backend-controlled based on page id, ignore client input
+            if (!$this->getValidatedOutlineWriteTarget($siteDirectory, $expectedLocation)) {
+              $flushPending();
+              return array(
+                '__failed' => array(
+                  'status' => 400,
+                  'message' => 'invalid write target',
+                )
+              );
+            }
+            $page->location = $expectedLocation;
+            // a page that was locked before this save and is still locked
+            // after it keeps its content
+            $keepContent = isset($keptLocked[(string) $page->id]);
+            $alternateContent = '';
+            $shouldWriteAlternate = false;
+            if (isset($pageAlternateContentMap[$page->id])) {
+              $shouldWriteAlternate = true;
+            }
+            if (isset($item->duplicate) && !$keepContent) {
+              // load the node we are duplicating with support for the same map needed for page loading
+              if (!$nodeToDuplicate = $site->loadNode($item->duplicate)) {
+                if (isset($itemMap[$item->duplicate])) {
+                  $nodeToDuplicate = $site->loadNode($itemMap[$item->duplicate]);
+                }
               }
-              throw $deleteError;
+              if (!$nodeToDuplicate) {
+                $flushPending();
+                return array(
+                  '__failed' => array(
+                    'status' => 400,
+                    'message' => 'invalid duplicate source',
+                  )
+                );
+              }
+              $content = $site->getPageContent($nodeToDuplicate);
+              if (!$this->isLikelyHtmlContent($content)) {
+                $flushPending();
+                return array(
+                  '__failed' => array(
+                    'status' => 400,
+                    'message' => 'invalid duplicate content',
+                  )
+                );
+              }
+              // write it to the file system
+              $alternateContent = SanitizeContent::sanitizeHTMLForStorage($content);
+              $bytes = $page->writeLocation(
+                $alternateContent,
+                HAXCMS_ROOT .
+                '/' .
+                $GLOBALS['HAXCMS']->sitesDirectory .
+                '/' .
+                $site->manifest->metadata->site->name .
+                '/'
+              );
+              if ($bytes === false) {
+                $flushPending();
+                return array(
+                  '__failed' => array(
+                    'status' => 500,
+                    'message' => 'failed to write',
+                  )
+                );
+              }
+              $shouldWriteAlternate = true;
             }
-            if ($trashId !== null) {
-              $trashed[(string) $page->id] = $trashId;
+            // contents that were shipped across, and not null, take priority over a dup request
+            if (!$keepContent && isset($item->contents) && $item->contents && $item->contents != '') {
+              if (!$this->isLikelyHtmlContent($item->contents)) {
+                $flushPending();
+                return array(
+                  '__failed' => array(
+                    'status' => 400,
+                    'message' => 'invalid page contents',
+                  )
+                );
+              }
+              // write it to the file system
+              $alternateContent = SanitizeContent::sanitizeHTMLForStorage($item->contents);
+              $bytes = $page->writeLocation(
+                $alternateContent,
+                HAXCMS_ROOT .
+                '/' .
+                $GLOBALS['HAXCMS']->sitesDirectory .
+                '/' .
+                $site->manifest->metadata->site->name .
+                '/'
+              );
+              if ($bytes === false) {
+                $flushPending();
+                return array(
+                  '__failed' => array(
+                    'status' => 500,
+                    'message' => 'failed to write',
+                  )
+                );
+              }
+              $shouldWriteAlternate = true;
             }
-            $site->gitCommit(
-              'Page deleted: ' . $page->title . ' (' . $page->id . ')'
-            );
+            if ($shouldWriteAlternate) {
+              $site->writePageAlternateFormats($page, $alternateContent);
+            }
+            // #3043: rebuild page.metadata.files from a content path-scan so
+            // the uuid set stays in sync. If content was just written, scan that;
+            // otherwise read the current on-disk content so moved pages keep
+            // their uuid refs and legacy object-shape entries self-heal.
+            $scanContent = $shouldWriteAlternate ? $alternateContent : '';
+            if ($scanContent === '' && method_exists($site, 'getPageContent')) {
+              $scanContent = (string) $site->getPageContent($page);
+            }
+            FileContentScanner::rebuildPageFilesUuids($site, $page, $scanContent);
           }
-        }
-      } catch (Throwable $e) {
-        try {
-          $flushPending();
-        } catch (Throwable $flushError) {
-          // the original failure is the one to report
-        }
-        $this->removeUnlistedPageFolders($site, $createdFolders, $listedItems);
-        throw $e;
-      }
-      $site->manifest->save();
-      // a deleted page's children that this save keeps move up one level,
-      // into its place, with addresses and depths to match. outline-designer
-      // deletes a page's whole branch, so its saves leave no such children
-      // and are written exactly as before. A deleted page inside another
-      // deleted page hands its children on, so they end up under the nearest
-      // page that is kept: innermost first, so each deleted page hands all
-      // of its children on once.
-      $deletedById = array();
-      foreach ($deleted as $d) {
-        $deletedById[(string) $d->id] = $d;
-      }
-      $nesting = array();
-      foreach ($deleted as $position => $d) {
-        $depth = 0;
-        $seen = array((string) $d->id => true);
-        $p = $d->parent;
-        while ($p !== null && $p !== '' && isset($deletedById[(string) $p]) && !isset($seen[(string) $p])) {
-          $seen[(string) $p] = true;
-          $depth++;
-          $p = $deletedById[(string) $p]->parent;
-        }
-        $nesting[] = array('d' => $d, 'position' => $position, 'depth' => $depth);
-      }
-      usort($nesting, function ($x, $y) {
-        if ($x['depth'] !== $y['depth']) {
-          return $y['depth'] - $x['depth'];
-        }
-        return $x['position'] - $y['position'];
-      });
-      $adopted = array();
-      foreach ($nesting as $entry) {
-        foreach (OutlineUpkeep::adoptChildren($site->manifest->items, $entry['d']) as $movedPage) {
-          $adopted[] = $movedPage;
-        }
-      }
-      if (count($adopted) > 0) {
-        $live = $site->manifest->items;
-        $seenAdopted = array();
-        foreach ($adopted as $movedPage) {
-          if (isset($seenAdopted[(string) $movedPage->id])) {
-            continue;
+          $items = $this->rawParams['items'];
+          // now, we can finally delete as content operations have finished
+          foreach ($items as $key => $item) {
+            // verify if we were told to delete this item via flag not in the real spec
+            if (isset($item->delete) && $item->delete == TRUE) {
+              // load the item, or the item as built out of the itemMap
+              // since we reset the UUID on creation
+              if (!($page = $site->loadNode($item->id))) {
+                if (isset($itemMap[$item->id])) {
+                  $page = $site->loadNode($itemMap[$item->id]);
+                }
+              }
+              if (!$page) {
+                continue;
+              }
+              $deleted[] = (object) array(
+                'id' => $page->id,
+                'parent' => isset($page->parent) ? $page->parent : null,
+                'order' => isset($page->order) ? $page->order : 0,
+              );
+              // its folder goes to the site's trash first and comes back if the
+              // outline cannot be saved (haxtheweb/issues#3466). A folder that
+              // cannot be moved leaves the page where it was, as before.
+              $pageFolder = SiteTrash::pageFolder($site, $page, $site->manifest->items);
+              $trashId = null;
+              try {
+                $trashId = SiteTrash::trashPage($site, $page, 'saveOutline', $site->manifest->items);
+              } catch (Throwable $trashError) {
+                $trashId = null;
+              }
+              try {
+                $site->deleteNode($page);
+              } catch (Throwable $deleteError) {
+                if ($trashId !== null) {
+                  SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
+                }
+                throw $deleteError;
+              }
+              if ($trashId !== null) {
+                $trashed[(string) $page->id] = $trashId;
+              }
+              $site->gitCommit(
+                'Page deleted: ' . $page->title . ' (' . $page->id . ')'
+              );
+            }
           }
-          $seenAdopted[(string) $movedPage->id] = true;
-          OutlineUpkeep::reslugPageAndBranch($site, $movedPage, $live);
+        } catch (Throwable $e) {
+          try {
+            $flushPending();
+          } catch (Throwable $flushError) {
+            // the original failure is the one to report
+          }
+          $this->removeUnlistedPageFolders($site, $createdFolders, $listedItems);
+          throw $e;
         }
-        OutlineUpkeep::syncIndentToDepth($live);
         $site->manifest->save();
-        // the feeds follow, as the orphan rescue below does, so a failure in
-        // the managed files rebuild leaves feeds that match site.json
-        $site->updateAlternateFormats();
-      }
-      // now, we need to look for orphans if we deleted anything
-      $orphanCheck = $site->manifest->items;
-      $orphansRescued = false;
-      foreach ($orphanCheck as $key => $item) {
-        // just to be safe..
-        if ($page = $site->loadNode($item->id)) {
-          // ensure that parent is valid to rescue orphan items
-          if ($page->parent != null && !($parentPage = $site->loadNode($page->parent))) {
-            $page->parent = null;
-            // force to bottom of things while still being in old order if lots of things got axed
-            $page->order = (int)$page->order + count($site->manifest->items) - 1;
-            // in memory only: the save and rebuild below cover every orphan
-            $site->updateNode($page, false);
-            $orphansRescued = true;
+        // a deleted page's children that this save keeps move up one level,
+        // into its place, with addresses and depths to match. outline-designer
+        // deletes a page's whole branch, so its saves leave no such children
+        // and are written exactly as before. A deleted page inside another
+        // deleted page hands its children on, so they end up under the nearest
+        // page that is kept: innermost first, so each deleted page hands all
+        // of its children on once.
+        $deletedById = array();
+        foreach ($deleted as $d) {
+          $deletedById[(string) $d->id] = $d;
+        }
+        $nesting = array();
+        foreach ($deleted as $position => $d) {
+          $depth = 0;
+          $seen = array((string) $d->id => true);
+          $p = $d->parent;
+          while ($p !== null && $p !== '' && isset($deletedById[(string) $p]) && !isset($seen[(string) $p])) {
+            $seen[(string) $p] = true;
+            $depth++;
+            $p = $deletedById[(string) $p]->parent;
+          }
+          $nesting[] = array('d' => $d, 'position' => $position, 'depth' => $depth);
+        }
+        usort($nesting, function ($x, $y) {
+          if ($x['depth'] !== $y['depth']) {
+            return $y['depth'] - $x['depth'];
+          }
+          return $x['position'] - $y['position'];
+        });
+        $adopted = array();
+        foreach ($nesting as $entry) {
+          foreach (OutlineUpkeep::adoptChildren($site->manifest->items, $entry['d']) as $movedPage) {
+            $adopted[] = $movedPage;
           }
         }
-      }
-      // per-item saving wrote site.json and rebuilt the feeds after every
-      // rescued orphan; doing that once leaves the same feeds (and service
-      // worker, which hashes site.json) if rebuildManagedFiles() below fails
-      if ($orphansRescued) {
-        $site->manifest->save(false);
-        $site->updateAlternateFormats();
-      }
-      $site->manifest->metadata->site->updated = time();
-      $site->manifest->save();
-      // rebuild managed files after manifest changes that may affect generated output
-      $site->rebuildManagedFiles();
-      $site->gitCommit('Managed files updated');
-      // update alt formats like rss as we did massive changes
-      $site->updateAlternateFormats();
-      $site->gitCommit('Outline updated in bulk');
-      // DRAFT plugin platform: the page after hooks, with each page as it was
-      // stored (a new page under its server id)
-      if (count($pluginChanges) > 0) {
-        try {
-          foreach ($pluginChanges as $pluginIndex => $pluginChange) {
-            if ($pluginChange['op'] === 'delete') {
+        if (count($adopted) > 0) {
+          $live = $site->manifest->items;
+          $seenAdopted = array();
+          foreach ($adopted as $movedPage) {
+            if (isset($seenAdopted[(string) $movedPage->id])) {
               continue;
             }
-            $pluginId = $pluginChange['record']['id'];
-            $storedPage = $site->loadNode(isset($itemMap[$pluginId]) ? $itemMap[$pluginId] : $pluginId);
-            if ($storedPage) {
-              $pluginChanges[$pluginIndex]['record'] = HAXCMSPluginEngine::json($storedPage);
+            $seenAdopted[(string) $movedPage->id] = true;
+            OutlineUpkeep::reslugPageAndBranch($site, $movedPage, $live);
+          }
+          OutlineUpkeep::syncIndentToDepth($live);
+          $site->manifest->save();
+          // the feeds follow, as the orphan rescue below does, so a failure in
+          // the managed files rebuild leaves feeds that match site.json
+          $site->updateAlternateFormats();
+        }
+        // now, we need to look for orphans if we deleted anything
+        $orphanCheck = $site->manifest->items;
+        $orphansRescued = false;
+        foreach ($orphanCheck as $key => $item) {
+          // just to be safe..
+          if ($page = $site->loadNode($item->id)) {
+            // ensure that parent is valid to rescue orphan items
+            if ($page->parent != null && !($parentPage = $site->loadNode($page->parent))) {
+              $page->parent = null;
+              // force to bottom of things while still being in old order if lots of things got axed
+              $page->order = (int)$page->order + count($site->manifest->items) - 1;
+              // in memory only: the save and rebuild below cover every orphan
+              $site->updateNode($page, false);
+              $orphansRescued = true;
             }
           }
-          HAXCMSPluginSystem::afterMany($site, 'page', $pluginChanges, $pluginOpts);
-        } catch (Throwable $e) {
-          // the outline is saved; a plugin failing afterwards never turns
-          // that into an error
-          error_log('HAXcms plugins: outline after hooks failed: ' . $e->getMessage());
         }
+        // per-item saving wrote site.json and rebuilt the feeds after every
+        // rescued orphan; doing that once leaves the same feeds (and service
+        // worker, which hashes site.json) if rebuildManagedFiles() below fails
+        if ($orphansRescued) {
+          $site->manifest->save(false);
+          $site->updateAlternateFormats();
+        }
+        $site->manifest->metadata->site->updated = time();
+        $site->manifest->save();
+        // rebuild managed files after manifest changes that may affect generated output
+        $site->rebuildManagedFiles();
+        $site->gitCommit('Managed files updated');
+        // update alt formats like rss as we did massive changes
+        $site->updateAlternateFormats();
+        $site->gitCommit('Outline updated in bulk');
+        // DRAFT plugin platform: the page after hooks, with each page as it was
+        // stored (a new page under its server id)
+        if (count($pluginChanges) > 0) {
+          try {
+            foreach ($pluginChanges as $pluginIndex => $pluginChange) {
+              if ($pluginChange['op'] === 'delete') {
+                continue;
+              }
+              $pluginId = $pluginChange['record']['id'];
+              $storedPage = $site->loadNode(isset($itemMap[$pluginId]) ? $itemMap[$pluginId] : $pluginId);
+              if ($storedPage) {
+                $pluginChanges[$pluginIndex]['record'] = HAXCMSPluginEngine::json($storedPage);
+              }
+            }
+            HAXCMSPluginSystem::afterMany($site, 'page', $pluginChanges, $pluginOpts);
+          } catch (Throwable $e) {
+            // the outline is saved; a plugin failing afterwards never turns
+            // that into an error
+            error_log('HAXcms plugins: outline after hooks failed: ' . $e->getMessage());
+          }
+        }
+        // D49: return items wrapped in an object with 'items' key so the
+        // siteMutation.php wrapper produces {status:200, data:{items:[...]}}
+        // matching the Node canonical outline success shape.
+        // idMap (client id -> server id for new items) lets clients update
+        // their own references to the pages they created
+        // (mirrors the NodeJS saveOutline fix, haxcms-nodejs PR #46).
+        // Cast to object so an empty map serializes as {} (site-spec declares
+        // idMap as type: object) and numeric client ids stay object keys.
+        return array(
+          'items' => $site->manifest->items,
+          'idMap' => (object) $itemMap,
+          // page id => trash entry id for each page this save deleted
+          'trashed' => (object) $trashed,
+        );
+      };
+      if (getenv('HAXCMS_PLUGINS') === 'off') {
+        return $run();
       }
-      // D49: return items wrapped in an object with 'items' key so the
-      // siteMutation.php wrapper produces {status:200, data:{items:[...]}}
-      // matching the Node canonical outline success shape.
-      // idMap (client id -> server id for new items) lets clients update
-      // their own references to the pages they created
-      // (mirrors the NodeJS saveOutline fix, haxcms-nodejs PR #46).
-      // Cast to object so an empty map serializes as {} (site-spec declares
-      // idMap as type: object) and numeric client ids stay object keys.
-      return array(
-        'items' => $site->manifest->items,
-        'idMap' => (object) $itemMap,
-        // page id => trash entry id for each page this save deleted
-        'trashed' => (object) $trashed,
-      );
+      return HAXCMSPluginSystem::operation($site, $pluginOpts + array(
+        'op' => 'saveOutline',
+        'statusOf' => array('HAXCMSPluginSystem', 'statusOfResult'),
+      ), $run);
     } else {
       return array(
         '__failed' => array(

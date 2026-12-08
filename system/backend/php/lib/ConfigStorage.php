@@ -393,8 +393,12 @@ class ConfigStorage implements EntityStorage
         $this->pathFor($key, $options);
         $this->locked($this->scopeFor($options), function () use ($key, $options) {
             $file = $this->pathFor($key, $options);
-            if (is_file($file) && !@unlink($file) && is_file($file)) {
+            $existed = is_file($file);
+            if ($existed && !@unlink($file) && is_file($file)) {
                 throw new RuntimeException('Unable to delete ' . basename($file));
+            }
+            if ($existed && class_exists('HAXCMSPluginTrace', false)) {
+                HAXCMSPluginTrace::file('delete', $file);
             }
         });
     }
@@ -466,6 +470,9 @@ class ConfigStorage implements EntityStorage
         if (!$ok || !@rename($temp, $target)) {
             @unlink($temp);
             throw new RuntimeException('Unable to write ' . basename($target));
+        }
+        if (class_exists('HAXCMSPluginTrace', false)) {
+            HAXCMSPluginTrace::file('write', $target);
         }
     }
 
