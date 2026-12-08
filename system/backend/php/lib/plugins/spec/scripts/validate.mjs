@@ -457,6 +457,8 @@ function validatePlugin(manifestPath) {
     const def = coreContracts[n];
     if (def && def.dispatch === "accepts" && !(e && e.accepts)) err(`/implements/${i}`, `${n} dispatches by file type: list the extensions you convert ({ name: ${n}, accepts: [.ext] })`);
     if (e && e.accepts && def && def.dispatch !== "accepts") err(`/implements/${i}/accepts`, `${n} does not dispatch by file type`);
+    // core answers its own file types (import.file `core`); a plugin cannot take one over (spec/03)
+    for (const x of (e && e.accepts) || []) if (def && (def.core || []).includes(String(x).toLowerCase())) err(`/implements/${i}/accepts`, `core imports ${x} files itself; a plugin cannot replace a core importer (spec/03)`);
     if (def && def.dispatch === "provides" && !(e && e.provides)) err(`/implements/${i}`, `${n} dispatches by named result: list what you provide ({ name: ${n}, provides: [area.result] })`);
     if (e && e.provides && def && def.dispatch !== "provides") err(`/implements/${i}/provides`, `${n} does not dispatch by named result`);
     // a contract the caller chooses an implementer for (import.platform) is offered to people on the import screens,

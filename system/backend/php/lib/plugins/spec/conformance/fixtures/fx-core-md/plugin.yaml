@@ -1,0 +1,10 @@
+specVersion: "0.1.0"
+id: fx-core-md
+uuid: c9abbc50-4bac-56ec-8259-7e6f9fd513e8
+title: fx-core-md (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md. Deliberately invalid.
+version: 0.1.0
+runtimes: [nodejs]
+# claims a file type core imports itself (.md), next to one it may take (.docx)
+implements:
+  - { name: import.file, accepts: [.docx, .md] }

@@ -19,6 +19,11 @@ Entry format:
 - Upgrade recipe: nothing changes for a plugin. A backend with real files sets `tracesFiles` on its host and records each file it writes (haxcms-nodejs inherits the reference's hook, resolve and update-lock events), and its request layer passes the site lock's wait. A core operation that changes many records (outline save, bulk site edit, page create) opens one transaction for the whole request, before hooks, writes, then after hooks, so `transaction.after.end` fires once after the writes; a backend that answers inside it passes `statusOf` for the `response` status.
 - Fixture: conformance/fixtures/fx-trace and fx-trace-plain; conformance/cases/hooks.yaml hook-105 to hook-108 (105 to 107 were prose).
 
+### Core answers import.file for the file types it imports (0.1.0 draft)
+- Change: `import.file` in `schema/core-contracts.yaml` lists `core: [.md, .markdown]`. Core answers those itself, for an upload and for a plugin's `ctx.contracts.call` alike, with its own Markdown import (markdown-it 14, html on, linkify off, footnotes; front matter `title`), and the result names `plugin: "core"`. The validator refuses a plugin that implements `import.file` for a core extension. The reference engine gains `coreImportFile(input)`, which a host replaces with its own core code; markdown-it and markdown-it-footnote (MIT) are dependencies and load only when it runs. spec/06 6.2 and spec/13 describe it.
+- Upgrade recipe: a plugin that implemented `import.file` for `.md` or `.markdown` drops that entry and lets core answer.
+- Fixture: conformance cases plat-019 and plat-020; `conformance/fixtures/fx-core-md`.
+
 ### Configure for a plugin waiting on a setting (0.1.0 draft)
 - Change: spec/07 7.1a step 6 gives an inactive plugin with a settings form a Configure button too. Inactive usually means a requirement is unmet, most often a setting such as an API key, and the plugin's page is the only place to fill it in; the screen is still drawn only while the plugin is active. The workbench does this in https://github.com/haxtheweb/webcomponents/pull/1761.
 - Upgrade recipe: nothing changes for a plugin. A workbench offers Configure when `status` is `inactive` and `settingsForm` is true.

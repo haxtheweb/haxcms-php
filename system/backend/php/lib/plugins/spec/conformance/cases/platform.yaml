@@ -259,3 +259,34 @@
   run:
     validate: fx-chooser-hidden
     expect: { errors: ["is chosen by the caller: say what to ask for", "this entry asks for no file", "a hidden plugin is never offered"] }
+- id: plat-019
+  title: "core imports Markdown itself, for an upload and for a plugin's call alike"
+  spec: spec/06-hooks-and-contracts.md
+  given: "no plugins; a Markdown file with a front matter title, a paragraph, then a heading and its paragraph"
+  when: "import it as a site, then call import.file convert for it the way a site importer does"
+  then: "core answers both: pages split by heading with the front matter title, and the HTML markdown-it renders"
+  run:
+    steps:
+      - importFile: { name: notes.md, method: site, data: "LS0tCnRpdGxlOiAiRmllbGQgbm90ZXMiCi0tLQpIZWxsbyAqdGhlcmUqLgoKIyBQYXJ0IHR3bwoKTW9yZSBgY29kZWAgaGVyZS4K" }
+        expect:
+          status: 200
+          body:
+            plugin: core
+            title: Field notes
+            items:
+              - { title: Field notes }
+              - { title: Part two }
+          contains: ["<p>Hello <em>there</em>.</p>", "<p>More <code>code</code> here.</p>"]
+      - contract: { name: import.file, op: convert, input: { name: page.md, data: "LS0tCnRpdGxlOiAiRmllbGQgbm90ZXMiCi0tLQpIZWxsbyAqdGhlcmUqLgoKIyBQYXJ0IHR3bwoKTW9yZSBgY29kZWAgaGVyZS4K" } }
+        expect: { body: [{ plugin: core, result: { title: Field notes, html: "<p>Hello <em>there</em>.</p>\n<h1>Part two</h1>\n<p>More <code>code</code> here.</p>\n" } }] }
+      - contract: { name: import.file, op: convert, input: { name: empty.markdown, data: "" } }
+        expect: { body: [{ plugin: core, result: { error: "Uploaded file is empty" } }] }
+- id: plat-020
+  title: "a plugin cannot take over a file type core imports"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a plugin implementing import.file for .docx and .md"
+  when: "validate"
+  then: "an error for .md only"
+  run:
+    validate: fx-core-md
+    expect: { errors: ["core imports .md files itself; a plugin cannot replace a core importer"] }

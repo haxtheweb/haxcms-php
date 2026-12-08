@@ -30,6 +30,10 @@ contracts:
     #   { error }
     # An implementer converts; it never writes pages. Files it finds (images) may be returned as files: [{ path, data }].
     operations: [convert]
+    # core answers these extensions with its own importer (both backends: markdown-it 14, html on, linkify off,
+    # footnotes; a leading front matter title becomes the title), for an upload and for a plugin's contracts.call alike.
+    # A plugin cannot implement import.file for them: a core importer is not overridden (spec/03).
+    core: [.md, .markdown]
   log.sink:
     description: Receive every entry core and plugins write to the log
     dispatch: all

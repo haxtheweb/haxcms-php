@@ -24,6 +24,8 @@ import SPEC_PACKAGE from "../package.json" with { type: "json" };
 const here = () => dirname(fileURLToPath(import.meta.url));
 const readAny = (p) => (p.endsWith(".json") ? JSON.parse(readFileSync(p, "utf8")) : parse(readFileSync(p, "utf8")));
 const CORE_CONTRACTS = CORE_CONTRACTS_FILE.contracts;
+// core's Markdown renderer for import.file (coreImportFile), made on first use
+let coreMarkdown = null;
 // a plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group, screen
 // operation, nothing else; null when it has none
 const adminOf = (a) => {
@@ -412,6 +414,35 @@ export class MemoryBackend {
     const title = r.result.title || String(input.name || "import").replace(/\.[^.]+$/, "");
     const items = r.result.items || outlineFromHtml(r.result.html || "", { method: input.method || "site", type: input.type || "", parentId: input.parentId || null, titleValue: title });
     return { status: 200, body: { plugin: r.plugin, title, items, ...(r.result.files ? { files: r.result.files.map((f) => f.path) } : {}) } };
+  }
+  // core's own answer to import.file for the extensions the contract lists as `core` (Markdown): the same steps as the
+  // backends' Markdown import (bytes as UTF-8, or Windows-1252 when they are not; BOM dropped; a leading front matter
+  // title taken off; markdown-it 14 with html on, linkify off and footnotes). Core sanitizes page HTML when it saves, as
+  // for every import. A host replaces this with its own core code (haxcms-nodejs src/lib/markdownImport.js,
+  // haxcms-php MarkdownImport.php); markdown-it loads only when this runs, so a host that replaces it never loads it.
+  async coreImportFile(input) {
+    const bytes = Buffer.from(String((input && input.data) || ""), "base64");
+    if (!bytes.length) return { error: "Uploaded file is empty" };
+    if (bytes.includes(0)) return { error: "Uploaded file is not a valid text file." };
+    let text;
+    try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { text = new TextDecoder("windows-1252").decode(bytes); }
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    text = text.replace(/\r\n?/g, "\n");
+    let title = "", body = text;
+    const fm = /^---[ \t]*\n([\s\S]*?)\n(?:---|\.\.\.)[ \t]*(?:\n|$)/.exec(text);
+    if (fm) {
+      body = text.slice(fm[0].length);
+      for (const line of fm[1].split("\n")) {
+        if (!line.startsWith("title:") || line === "title:") continue;
+        title = line.slice(6).replace(/^[ \t]+|[ \t]+$/g, "").replace(/^(["'])(.*)\1$/, "$2").trim();
+        break;
+      }
+    }
+    if (!coreMarkdown) {
+      const [{ default: MarkdownIt }, { default: footnote }] = await Promise.all([import("markdown-it"), import("markdown-it-footnote")]);
+      coreMarkdown = new MarkdownIt({ html: true, linkify: false }).use(footnote);
+    }
+    return { html: coreMarkdown.render(body), ...(title ? { title } : {}) };
   }
   // what an import screen (or any chooser) lists for a contract. opts.surface (admin, cli, mcp) keeps the implementers
   // offered there; a hidden plugin is never offered for a contract the caller chooses (spec/07, Choices)
@@ -1355,6 +1386,8 @@ export class MemoryBackend {
     if (def.dispatch === "chosen" && !only) throw new Error(`${name} calls one implementer the caller picks; choose one of: ${this.contractImplementers(name).map((x) => x.id).join(", ") || "none active"}`);
     if (def.dispatch === "accepts" && !only) {
       const ext = (String((input && input.name) || "").toLowerCase().match(/\.[a-z0-9]+$/) || [""])[0];
+      // core answers its own file types itself (import.file `core`), for an upload and a plugin's call alike
+      if ((def.core || []).includes(ext)) return [{ plugin: "core", result: await this.coreImportFile(input) }];
       const p = this.plugins.find((x) => x.status === "active" && ((implEntry(x.manifest, name) || {}).accepts || []).includes(ext));
       if (!p) throw new Error(`no active ${name} implementer accepts ${ext || "files without an extension"}`);
       only = p.id;

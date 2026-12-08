@@ -12,6 +12,10 @@
       "dispatch": "accepts",
       "operations": [
         "convert"
+      ],
+      "core": [
+        ".md",
+        ".markdown"
       ]
     },
     "log.sink": {
