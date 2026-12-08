@@ -1143,4 +1143,21 @@ class SiteRoutesMutationsTest extends TestCase
             );
         }
     }
+
+    public function testPageBasedRegionsMoveToRegionRecordsOnTheRealSite(): void
+    {
+        require_once dirname(__DIR__, 2) . '/lib/Regions.php';
+        $this->site->manifest->metadata->theme->regions = (object) array('footerPrimary' => array('item-b'));
+        $this->assertTrue(Regions::hasPageRegions($this->site->manifest));
+        $this->assertSame(1, Regions::moveSitePageRegions($this->site));
+        $id = Regions::movedRegionId('footerPrimary', 'item-b');
+        $this->assertSame('<p>Content B</p>', file_get_contents($this->siteDir() . '/_config/regions/' . $id . '.html'));
+        $saved = $this->readPersistedManifest();
+        $this->assertEquals(new stdClass(), $saved->metadata->theme->regions);
+        $page = $this->readPersistedItem('item-b');
+        $this->assertFalse($page->metadata->published);
+        $this->assertTrue($page->metadata->hideInMenu);
+        // nothing left to move: a second run touches nothing
+        $this->assertSame(0, Regions::moveSitePageRegions($this->site));
+    }
 }
