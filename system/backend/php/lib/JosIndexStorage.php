@@ -345,7 +345,7 @@ class JosIndexStorage implements EntityStorage
     {
         $scope = $this->scopeFor($options);
         $metadata = $this->check($record);
-        $id = isset($record['id']) && $record['id'] !== null ? $record['id'] : $this->type . '-' . self::uuid4();
+        $id = isset($record['id']) ? $record['id'] : $this->type . '-' . self::uuid4();
         $content = SanitizeContent::sanitizeHTMLForStorage(isset($record['content']) ? $record['content'] : '');
         if (!is_string($content)) {
             $content = '';
