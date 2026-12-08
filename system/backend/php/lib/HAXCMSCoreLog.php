@@ -123,7 +123,7 @@ class HAXCMSCoreLog
         $reason = $error !== null ? self::errorMessage($error) : '';
         if ($reason === '') {
             $last = error_get_last();
-            $reason = $last && isset($last['message']) ? self::cleanMessage($last['message']) : 'the write did not complete';
+            $reason = $last !== null ? self::cleanMessage($last['message']) : 'the write did not complete';
         }
         $op = self::currentOperation();
         return self::write(
