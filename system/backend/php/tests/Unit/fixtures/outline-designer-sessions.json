@@ -1,6 +1,6 @@
 {
   "description": "outline-designer getData() output for real editing sessions, captured from haxtheweb/webcomponents",
-  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/59f6b145873e1531b1439359b501b70907e93663/elements/outline-designer/outline-designer.js",
+  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/70cac4ea83fd5f7b55b88f8568b78444716a3551/elements/outline-designer/outline-designer.js",
   "initial": [
     {
       "id": "item-welcome",
@@ -582,8 +582,7 @@
           "indent": 1,
           "metadata": {
             "locked": false
-          },
-          "delete": true
+          }
         },
         {
           "id": "item-configure",
@@ -595,8 +594,7 @@
           "indent": 1,
           "metadata": {
             "locked": false
-          },
-          "delete": true
+          }
         },
         {
           "id": "item-advanced",
@@ -608,8 +606,7 @@
           "indent": 2,
           "metadata": {
             "locked": false
-          },
-          "delete": true
+          }
         },
         {
           "id": "item-lessons",
@@ -674,6 +671,9 @@
       ],
       "shown": [
         "Welcome<root",
+        "Install<Getting started",
+        "Configure<Getting started",
+        "Advanced configuration<Configure",
         "Lessons<root",
         "Lesson 1<Lessons",
         "Lesson 2<Lessons",
@@ -1406,7 +1406,8 @@
           "indent": 0,
           "metadata": {
             "locked": true
-          }
+          },
+          "modified": true
         }
       ],
       "shown": [

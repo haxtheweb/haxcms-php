@@ -9,6 +9,7 @@ by uuid. Each file may hold `types`, `releases` ([{ uuid, items }]) and
 captured in webcomponents (elements/app-hax/whats-new) and named here by
 `visual.file`.
 
-haxcms-nodejs keeps the same files in src/coreConfig/entities/notifications.
+haxcms-php keeps the same files in system/coreConfig/entities/notifications.
 A runtime that can't do something listed here drops it with
-Notifications::registerAlter (system/backend/php/lib/Notifications.php).
+registerNotificationAlter (src/lib/notifications.js), as haxcms-browser
+does for git.

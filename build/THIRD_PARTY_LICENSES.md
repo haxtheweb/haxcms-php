@@ -292,6 +292,7 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/tagging-question | Apache-2.0 | License text 57 |
 | @haxtheweb/tailwind-theme | Apache-2.0 | License text 75 |
 | @haxtheweb/terrible-themes | Apache-2.0 | License text 8 |
+| @haxtheweb/timeline-player | Apache-2.0 | License text 5 |
 | @haxtheweb/training-theme | Apache-2.0 | License text 8 |
 | @haxtheweb/twenty-six-theme | Apache-2.0 | License text 9 |
 | @haxtheweb/twitter-embed | Apache-2.0 | License text 4 |
@@ -1015,7 +1016,7 @@ Source files: LICENSE
 
 ### License text 5: Apache-2.0
 
-Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/future-traveler-ar, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/pocket-theme, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
+Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/future-traveler-ar, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/pocket-theme, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/timeline-player, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
 
 Source files: LICENSE
 
