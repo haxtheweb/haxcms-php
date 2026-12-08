@@ -2950,6 +2950,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3021,6 +3024,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3072,6 +3078,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3123,6 +3132,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3174,6 +3186,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3225,6 +3240,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3276,6 +3294,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3327,6 +3348,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3378,6 +3402,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3555,6 +3582,15 @@ paths:
         - actions
       operationId: siteImportByPlatform
       summary: Import a site from a supported platform by platform name
+      description: >-
+        Runs one of core's importers, or an enabled import.platform plugin
+        (haxtheweb/issues#3364). A plugin is named by its id (importer-hugo) or
+        its id without "importer-" (hugo); only importers a person can pick
+        answer (GET /system/api/v1/plugins/contributions lists them under
+        choices["import.platform"], with the inputs each takes). A plugin is
+        given only the inputs it declares: `url`, or one uploaded file of a type
+        it lists. A site made from an uploaded file is named after the file
+        (`filename`); the source's own title comes back as `site.title`.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -3564,7 +3600,10 @@ paths:
           required: true
           schema:
             type: string
-          description: Platform identifier (haxcms, html, pressbooks, gitbook, notion, wordpress, elmsln, drupal, plone, openstax, vitepress, quarto)
+          description: >-
+            Platform identifier: haxcms, html, pressbooks, gitbook, notion,
+            wordpress, elmsln, drupal, plone, openstax, vitepress, quarto, or an
+            enabled importer plugin's id (or its id without "importer-")
       requestBody:
         required: false
         content:
@@ -3575,6 +3614,9 @@ paths:
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
+                url:
+                  type: string
+                  description: Same as repoUrl (importer plugins accept either)
                 method:
                   type: string
                   description: Import method (site, branch, or page)
@@ -3592,6 +3634,12 @@ paths:
                   type: string
                   format: binary
                   description: Uploaded file for import (supported by some platforms)
+                upload:
+                  type: string
+                  format: binary
+                  description: >-
+                    Uploaded file for import, the field name the dashboard
+                    uses; one file is read
                 repoUrl:
                   type: string
                   description: URL to fetch for remote platform import
@@ -4994,6 +5042,21 @@ components:
             additionalProperties: true
         filename:
           type: string
+          description: >-
+            The name for the new site. An import from an uploaded file is named
+            after the file; site.title carries the source's own title.
+        importer:
+          type: string
+          description: The importer plugin that answered (siteImportByPlatform only)
+        truncated:
+          type: boolean
+          description: True when the importer stopped at its page limit
+        stats:
+          type: object
+          additionalProperties: true
+          description: >-
+            What the importer counted, including what it did not convert
+            (stats.unmapped, stats.skipped), from importer plugins
         files:
           type: object
           additionalProperties: true
@@ -5011,7 +5074,9 @@ components:
                 cc0, mit), or null when the source states none HAX can apply.
             title:
               type: string
-              description: Site title (haxcmsToSite from an uploaded zip)
+              description: >-
+                The source's own site title (haxcmsToSite from an uploaded zip,
+                importer plugins)
             description:
               type: string
               description: Site description (haxcmsToSite from an uploaded zip)

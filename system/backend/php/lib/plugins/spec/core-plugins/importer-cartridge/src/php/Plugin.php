@@ -307,24 +307,34 @@ class ImporterCartridgePlugin {
       return $el('matching-question', '', $pairs);
     }
     // fill in blanks and dropdowns: [name] in the prompt becomes [a~b] (any of these) or [right|wrong|wrong] (pick one);
-    // fill-in-the-blanks splits its statement on spaces, so a blank whose answer has a space cannot be written yet
+    // a blank may hold several words (haxtheweb/issues#3492); whitespace runs become one space, as the element reads them,
+    // and an answer holding [ ] | or ~ cannot be written, so its question keeps its prompt
     $statement = $prompt;
     foreach ($lids as $lid) {
       $name = $lid['label'] !== '' ? $lid['label'] : preg_replace('/^response_/', '', $lid['ident']);
       $right = [];
-      foreach ($lid['choices'] as $c) { if ($isRight($lid['ident'], $c['ident'])) { $right[] = $c['text']; } }
+      foreach ($lid['choices'] as $c) { if ($isRight($lid['ident'], $c['ident'])) { $right[] = self::blankText($c['text']); } }
       if (!$right) { return $keep; }
       $words = $right;
       if ($kind === 'dd') {
         $words = [$right[0]];
-        foreach ($lid['choices'] as $c) { if ($c['text'] !== $right[0]) { $words[] = $c['text']; } }
+        foreach ($lid['choices'] as $c) { $t = self::blankText($c['text']); if ($t !== $right[0]) { $words[] = $t; } }
       }
-      foreach ($words as $w) { if ($w === '' || preg_match('/[\s\[\]|~]/', $w)) { return $keep; } }
+      foreach ($words as $w) { if ($w === '' || preg_match('/[\[\]|~]/', $w)) { return $keep; } }
       if (strpos($statement, '[' . $name . ']') === false) { return $keep; }
       $statement = str_replace('[' . $name . ']', '[' . implode($kind === 'dd' ? '|' : '~', $words) . ']', $statement);
     }
     if (!$lids) { return $keep; }
     return ['html' => '<fill-in-the-blanks question="' . self::escAttr($kind === 'dd' ? 'Choose the right words' : 'Fill in the blanks') . '" statement="' . self::escAttr($statement) . '">' . $slots . '</fill-in-the-blanks>', 'type' => $type];
+  }
+  /**
+   * A blank's answer as fill-in-the-blanks reads it: runs of whitespace as one space, trimmed. Matches
+   * JavaScript's \s (ASCII whitespace, Unicode space separators and U+FEFF) so both backends agree.
+   */
+  private static function blankText($text) {
+    $out = preg_replace('/[\s\p{Z}\x{FEFF}]+/u', ' ', (string) $text);
+    if ($out === null) { $out = preg_replace('/\s+/', ' ', (string) $text); }
+    return trim($out);
   }
   /** A quiz's page: its description, then each item as a question element; what converted. */
   private static function quizPage($qti, $description) {
