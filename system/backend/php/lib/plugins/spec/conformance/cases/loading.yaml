@@ -217,3 +217,20 @@
   run:
     plugins: [fx-only-php]
     expect: { status_of: { fx-only-php: refused }, log: { contains: ["no nodejs implementation: this plugin ships php only"] } }
+- id: load-122
+  title: "the registry says which plugins have a settings form and an admin panel, so the workbench knows where to offer Configure"
+  spec: spec/07-registries-settings-assets.md
+  given: "the system engine with fx-admin (a settings form, and config/admin.yaml with a panel and a screen) and fx-routes (neither)"
+  when: "read the registry, call the screen operation"
+  then: "fx-admin has settingsForm true and admin with its panel title and group and its screen operation; fx-routes has settingsForm false and admin null; the screen answers a screen document"
+  run:
+    system: true
+    plugins: [fx-admin, fx-routes]
+    steps:
+      - registry: true
+        expect:
+          body:
+            fx-admin: { settingsForm: true, admin: { panel: { title: Admin probe, group: Conformance }, screen: { operation: fxAdminScreen } } }
+            fx-routes: { settingsForm: false, admin: null }
+      - call: { operation: fxAdminScreen }
+        expect: { status: 200, body: { title: Admin probe, blocks: [{ type: notice, text: hello }] } }

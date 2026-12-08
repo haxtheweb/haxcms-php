@@ -5320,6 +5320,30 @@ components:
           type: array
           items:
             type: string
+        settingsForm:
+          type: boolean
+          description: The plugin declares a settings form with at least one field
+        admin:
+          type: object
+          nullable: true
+          description: >-
+            Where the plugin appears in the workbench's Plugins area, from its
+            config/admin.yaml (panel title and group, screen operation), or null
+            when it has none. The screen operation is resolved in the plugin's
+            own OpenAPI document.
+          properties:
+            panel:
+              type: object
+              properties:
+                title:
+                  type: string
+                group:
+                  type: string
+            screen:
+              type: object
+              properties:
+                operation:
+                  type: string
         locked:
           type: boolean
           description: The deployment keeps this plugin on

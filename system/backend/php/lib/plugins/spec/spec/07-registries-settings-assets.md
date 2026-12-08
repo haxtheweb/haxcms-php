@@ -38,11 +38,11 @@ Plugins get admin UI in one place, the workbench's **Plugins** area, without shi
 3. Save sends `POST .../plugins/<id>/enable` or `.../disable` for each change, dependencies first. Turning on a plugin that needs others lists them and asks before enabling them too.
 4. When every call succeeds, the list reloads from the registry in place, at admin/plugins, with a confirmation naming what changed. Nothing else in the workbench moves.
 5. When a call is refused (409 with `dependencies` or `dependents`, a failed install), the list still reloads so it shows the real state, and the refusal is shown with its reason. Changes that did succeed stay.
-6. An **active** plugin with a settings form or a screen gets a **Configure** button (icon plus label) that opens admin/plugins/`<id>`. A plugin that is off, inactive or failed has none.
+6. An **active** plugin with a settings form or a screen gets a **Configure** button (icon plus label) that opens admin/plugins/`<id>`. A plugin that is off, inactive or failed has none. The registry says which: each entry's `settingsForm` and `admin` (spec/03), so the list needs no call per plugin.
 
 **The plugin's page (admin/plugins/`<id>`).** Its `panel.title`, status and health, then its settings form (7.1) when it has one, then its screen when `admin.yaml` names one, then its README, skills and prompts (below).
 
-**The screen.** `admin.yaml` `screen.operation` names one of the plugin's own GET operations: system scope, both credentials (the validator checks all three). The workbench calls it and draws the answer, a screen document (`schema/admin-screen.schema.json`):
+**The screen.** `admin.yaml` `screen.operation` names one of the plugin's own GET operations: system scope, both credentials (the validator checks all three). The workbench finds it, and every operation an action names, by operation id in the plugin's own document (`GET /system/api/v1/plugins/<id>/openapi.json`, spec/13 section 5), calls it and draws the answer, a screen document (`schema/admin-screen.schema.json`):
 
 | Block | What the workbench draws | What it sends back |
 |---|---|---|

@@ -39,6 +39,8 @@ class HAXCMSPluginRecord
     /** @var array<string, bool> settings someone saved (a default does not count) */
     public $explicit = [];
     public $form = [];
+    /** config/admin.yaml as the registry serves it (panel, screen), or null */
+    public $admin = null;
     public $storeOverrides = [];
     /** @var object|null the plugin's PHP class instance */
     public $instance = null;
@@ -180,6 +182,27 @@ class HAXCMSPluginEngine
             ];
         }
         return self::$specCache[$dir];
+    }
+    /**
+     * A plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group,
+     * screen operation, nothing else; null when it has none.
+     */
+    public static function adminOf($a)
+    {
+        if (!is_array($a)) {
+            return null;
+        }
+        $out = [];
+        if (isset($a['panel']) && is_array($a['panel']) && is_string($a['panel']['title'] ?? null)) {
+            $out['panel'] = ['title' => $a['panel']['title']];
+            if (is_string($a['panel']['group'] ?? null)) {
+                $out['panel']['group'] = $a['panel']['group'];
+            }
+        }
+        if (isset($a['screen']) && is_array($a['screen']) && is_string($a['screen']['operation'] ?? null)) {
+            $out['screen'] = ['operation' => $a['screen']['operation']];
+        }
+        return $out ? $out : null;
     }
     public static function readAny($path)
     {
@@ -480,6 +503,8 @@ class HAXCMSPluginEngine
             $p->settings = array_merge($p->settings, $settings[$p->id] ?? []);
             $p->explicit = array_fill_keys(array_keys($settings[$p->id] ?? []), true);
             $p->form = !empty($m['settings']) && is_file("{$p->dir}/{$m['settings']}") ? (self::readAny("{$p->dir}/{$m['settings']}")['configure'] ?? []) : [];
+            // where it appears in the workbench's Plugins area (spec/07 7.1a): config/admin.yaml's panel and screen, only those keys
+            $p->admin = self::adminOf(!empty($m['admin']) && is_file("{$p->dir}/{$m['admin']}") ? self::readAny("{$p->dir}/{$m['admin']}") : null);
             $p->storeOverrides = $stores[$p->id] ?? [];
             // code of a plugin that is not enabled is never loaded; enable() loads it then
             if ($p->status !== 'available') {
@@ -762,6 +787,9 @@ class HAXCMSPluginEngine
                 'suggests' => array_map(function ($d) {
                     return explode('@', $d)[0];
                 }, $m['suggests'] ?? []),
+                // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
+                'settingsForm' => count($p->form ?: []) > 0,
+                'admin' => $p->admin,
             ];
         }
         return $out;

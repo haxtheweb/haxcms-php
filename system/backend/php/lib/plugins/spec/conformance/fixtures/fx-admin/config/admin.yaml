@@ -1,0 +1,5 @@
+panel:
+  title: Admin probe
+  group: Conformance
+screen:
+  operation: fxAdminScreen

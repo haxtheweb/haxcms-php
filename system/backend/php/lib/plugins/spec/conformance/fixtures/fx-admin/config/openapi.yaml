@@ -1,0 +1,6 @@
+openapi: 3.1.0
+info: { title: fx-admin, version: 0.1.0 }
+x-hax-scope: system
+paths:
+  /screen:
+    get: { operationId: fxAdminScreen, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
