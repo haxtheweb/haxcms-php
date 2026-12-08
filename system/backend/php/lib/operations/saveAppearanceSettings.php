@@ -58,14 +58,21 @@ trait OperationsRouteSaveAppearanceSettings {
       if (is_object($themeParams)) {
         $themeParams = (array) $themeParams;
       }
-      $regionFieldMap = array(
-        'manifest-metadata-theme-regions-header' => 'header',
-        'manifest-metadata-theme-regions-sidebarFirst' => 'sidebarFirst',
-        'manifest-metadata-theme-regions-sidebarSecond' => 'sidebarSecond',
-        'manifest-metadata-theme-regions-contentTop' => 'contentTop',
-        'manifest-metadata-theme-regions-contentBottom' => 'contentBottom',
-        'manifest-metadata-theme-regions-footerPrimary' => 'footerPrimary',
-        'manifest-metadata-theme-regions-footerSecondary' => 'footerSecondary',
+      // The old page-per-region fields. Regions are region records now
+      // (haxtheweb/issues#3408), written through the entity routes and
+      // edited where they show; metadata.theme.regions is not written here.
+      // An older client still sends these: they are accepted, so the rest of
+      // its save goes through, and ignored, so no new page-based regions
+      // appear (they would be moved to records, and their pages hidden, on
+      // the next write).
+      $retiredRegionFields = array(
+        'manifest-metadata-theme-regions-header',
+        'manifest-metadata-theme-regions-sidebarFirst',
+        'manifest-metadata-theme-regions-sidebarSecond',
+        'manifest-metadata-theme-regions-contentTop',
+        'manifest-metadata-theme-regions-contentBottom',
+        'manifest-metadata-theme-regions-footerPrimary',
+        'manifest-metadata-theme-regions-footerSecondary',
       );
       $allowedThemeKeys = array_merge(
         array(
@@ -78,7 +85,7 @@ trait OperationsRouteSaveAppearanceSettings {
           'manifest-metadata-theme-variables-icon',
           'manifest-metadata-theme-designSystem',
         ),
-        array_keys($regionFieldMap)
+        $retiredRegionFields
       );
       if (!$this->hasOnlyAllowedKeys($themeParams, $allowedThemeKeys)) {
         return array(
@@ -169,9 +176,6 @@ trait OperationsRouteSaveAppearanceSettings {
 
       if (!isset($site->manifest->metadata->theme->variables) || !is_object($site->manifest->metadata->theme->variables)) {
         $site->manifest->metadata->theme->variables = new stdClass();
-      }
-      if (!isset($site->manifest->metadata->theme->regions) || !is_object($site->manifest->metadata->theme->regions)) {
-        $site->manifest->metadata->theme->regions = new stdClass();
       }
 
       if (array_key_exists('manifest-metadata-theme-variables-image', $themeParams)) {
@@ -292,21 +296,6 @@ trait OperationsRouteSaveAppearanceSettings {
           );
         }
         $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($iconValue);
-      }
-
-      foreach ($regionFieldMap as $field => $regionName) {
-        if (array_key_exists($field, $themeParams)) {
-          $cleanRegionIds = $this->sanitizeAppearanceRegionIds($themeParams[$field]);
-          if ($cleanRegionIds === false) {
-            return array(
-              '__failed' => array(
-                'status' => 400,
-                'message' => 'invalid region value',
-              )
-            );
-          }
-          $site->manifest->metadata->theme->regions->{$regionName} = $cleanRegionIds;
-        }
       }
 
       $site->manifest->metadata->site->updated = time();

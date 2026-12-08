@@ -42,8 +42,6 @@ class SiteRoutesMap
                 'v1/blocks' => dirname(__FILE__) . '/v1/blocks.php',
                 'v1/blocks/:webcomponentName' => dirname(__FILE__) . '/v1/blocks.php',
                 'v1/blocks/:webcomponentName/usage' => dirname(__FILE__) . '/v1/blocks.php',
-                'v1/regions' => dirname(__FILE__) . '/v1/regions.php',
-                'v1/regions/:regionName' => dirname(__FILE__) . '/v1/regions.php',
                 'v1/themes' => dirname(__FILE__) . '/v1/themes.php',
                 'v1/themes/active' => dirname(__FILE__) . '/v1/themes.php',
                 'v1/themes/:themeName' => dirname(__FILE__) . '/v1/themes.php',

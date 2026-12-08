@@ -75,9 +75,6 @@ function runSecurityLayerTests()
     $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/blocks', 'GET');
     $runner->assert($result['allowed'] === true, 'GET v1/blocks should be public');
 
-    $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/regions', 'GET');
-    $runner->assert($result['allowed'] === true, 'GET v1/regions should be public');
-
     $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/themes', 'GET');
     $runner->assert($result['allowed'] === true, 'GET v1/themes should be public');
 

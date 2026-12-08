@@ -354,32 +354,6 @@ class Operations {
     return $name;
   }
   /**
-   * Validate and sanitize region ids for appearance settings.
-   */
-  private function sanitizeAppearanceRegionIds($value) {
-    if (!is_array($value)) {
-      return false;
-    }
-    $cleanIds = array();
-    foreach ($value as $id) {
-      if (!is_string($id)) {
-        return false;
-      }
-      $cleanId = SanitizeContent::sanitizeSettingText($id);
-      if (!is_string($cleanId)) {
-        return false;
-      }
-      $cleanId = trim($cleanId);
-      if ($cleanId === '') {
-        return false;
-      }
-      if (!in_array($cleanId, $cleanIds, true)) {
-        $cleanIds[] = $cleanId;
-      }
-    }
-    return $cleanIds;
-  }
-  /**
    * Validate and normalize a bulk import file name.
    */
   private function normalizeBulkImportName($locationName) {
