@@ -142,12 +142,54 @@ class ImporterCartridgePlugin {
     }
     return 'files/' . implode('/', $parts);
   }
-  // Canvas writes links to course files as $IMS-CC-FILEBASE$/<path>; they become the file's place in the new site
-  private static function relink($html) {
-    return preg_replace_callback('/(?:\$|%24)IMS-CC-FILEBASE(?:\$|%24)\/([^"\'<>\s?#]+)(?:\?[^"\'<>\s#]*)?/', function ($m) { return self::sitePath(rawurldecode($m[1])); }, $html);
-  }
   private static function clean($html) {
-    return trim(self::relink(self::cleanHtml(self::body((string) ($html ?? '')), ['script', 'style'], ['html', 'head', 'meta', 'title', 'body'], false)));
+    return trim(self::cleanHtml(self::body((string) ($html ?? '')), ['script', 'style'], ['html', 'head', 'meta', 'title', 'body'], false));
+  }
+
+  // A course's links to itself are tokens in place of a URL, written as $TOKEN$ or %24TOKEN%24:
+  //   IMS-CC-FILEBASE/<path>                 a course file (IMS_CC_FILEBASE: an older Canvas spelling, still in exports)
+  //   WIKI_REFERENCE/pages/<page>            a page (wiki_content/<page>.html)
+  //   CANVAS_OBJECT_REFERENCE/<kind>/<id>    a resource by its identifier (a module has no page of its own)
+  //   CANVAS_COURSE_REFERENCE/<place>        a place in the course's navigation
+  const TOKEN = '/^(?:\$|%24)(IMS[-_]CC[-_]FILEBASE|WIKI_REFERENCE|CANVAS_OBJECT_REFERENCE|CANVAS_COURSE_REFERENCE)(?:\$|%24)\/([^?#]*)/';
+  const MISSING = '#cartridge-missing';
+
+  /**
+   * Points a page's links at the new site: a course file at its place under files/, a page or resource at the page
+   * made from it. A link that has nowhere to go (a file the export left out, a module, the course's navigation) is
+   * unwrapped to its text, an image of a missing file removed, and both counted. Canvas's data-api-* attributes,
+   * which hold the old course's API addresses, go.
+   *
+   * @param string $html   A page's cleaned content.
+   * @param array  $where  [media => [path => data], slugs => [resource id => slug], pages => [wiki file => resource id]]
+   * @param array  $links  Counts, added to: [pages, files, unresolved, missingFiles].
+   * @return string
+   */
+  private static function relink($html, $where, &$links) {
+    $resolve = function ($value) use ($where, &$links) {
+      if (!preg_match(self::TOKEN, $value, $m)) { return $value; }
+      $token = $m[1];
+      $path = rawurldecode($m[2]);
+      if (substr($token, -8) === 'FILEBASE') {
+        // web_resources/files/<x> is how the canvas_cc gem names web_resources/<x>
+        foreach (['web_resources/' . $path, strpos($path, 'files/') === 0 ? 'web_resources/' . substr($path, 6) : ''] as $p) {
+          if ($p !== '' && array_key_exists($p, $where['media'])) { $links['files']++; return self::sitePath($p); }
+        }
+        $links['missingFiles']++;
+        return self::MISSING;
+      }
+      $id = '';
+      if ($token === 'WIKI_REFERENCE' && strpos($path, 'pages/') === 0) { $id = $where['pages']['wiki_content/' . preg_replace('/\/$/', '', substr($path, 6)) . '.html'] ?? ''; }
+      if ($token === 'CANVAS_OBJECT_REFERENCE') { $id = explode('/', $path)[1] ?? ''; }
+      if ($id !== '' && isset($where['slugs'][$id])) { $links['pages']++; return $where['slugs'][$id]; }
+      $links['unresolved']++;
+      return self::MISSING;
+    };
+    $html = preg_replace('/\sdata-api-[a-z-]+="[^"]*"/', '', $html);
+    $html = preg_replace_callback('/(\s(?:href|src|poster|data)=)"([^"]*)"/', function ($m) use ($resolve) { return $m[1] . '"' . $resolve($m[2]) . '"'; }, $html);
+    $html = preg_replace('/<a\b[^>]*\shref="#cartridge-missing"[^>]*>([\s\S]*?)<\/a\s*>/', '$1', $html);
+    $html = preg_replace('/<img\b[^>]*\ssrc="#cartridge-missing"[^>]*>/', '', $html);
+    return preg_replace('/\s(?:href|src|poster|data)="#cartridge-missing"/', '', $html);
   }
 
   /** The manifest's resources, in file order: [id, type, href, files, deps]. */
@@ -510,6 +552,16 @@ class ImporterCartridgePlugin {
       $converted += $e['questions']['converted'];
       foreach ($e['questions']['unconverted'] as $k => $n) { $unconverted[$k] = ($unconverted[$k] ?? 0) + $n; }
     }
+    // links last, once every page has its slug
+    $bySource = [];
+    foreach ($items as $it) { $src = $itemSource[$it['id']] ?? ''; if ($src !== '' && !isset($bySource[$src])) { $bySource[$src] = $it['slug']; } }
+    $pages = [];
+    foreach ($resources as $r) {
+      foreach (array_merge([$r['href']], $r['files']) as $p) { if ($p !== '' && strpos($p, 'wiki_content/') === 0 && !isset($pages[$p])) { $pages[$p] = $r['id']; } }
+    }
+    $links = ['pages' => 0, 'files' => 0, 'unresolved' => 0, 'missingFiles' => 0];
+    $where = ['media' => $media, 'slugs' => $bySource, 'pages' => $pages];
+    foreach ($items as $i => $it) { $items[$i]['content'] = self::relink($it['content'], $where, $links); }
     $paths = array_values(array_filter(array_map('strval', array_keys($media)), function ($p) { return strpos($p, 'course_settings/') !== 0; }));
     sort($paths, SORT_STRING);
     $files = [];
@@ -521,7 +573,7 @@ class ImporterCartridgePlugin {
     $out = ['title' => $title, 'items' => $items];
     if ($files) { $out['files'] = $files; }
     if ($course !== '') { $out['site'] = ['description' => $course]; }
-    $out['stats'] = ['flavor' => $canvas ? 'canvas' : 'ims', 'version' => self::tag($manifest, 'schemaversion'), 'kinds' => $counts, 'files' => count($files), 'questions' => ['converted' => $converted, 'unconverted' => $unconverted ?: new \stdClass()], 'skipped' => $skipped];
+    $out['stats'] = ['flavor' => $canvas ? 'canvas' : 'ims', 'version' => self::tag($manifest, 'schemaversion'), 'kinds' => $counts, 'files' => count($files), 'links' => $links, 'questions' => ['converted' => $converted, 'unconverted' => $unconverted ?: new \stdClass()], 'skipped' => $skipped];
     return $out;
   }
 

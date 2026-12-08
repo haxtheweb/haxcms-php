@@ -21,7 +21,15 @@ The one place site importers turn a page's front matter and a site's configurati
 
 ## The shape of `data`
 
-Every map is a map, every list is a list, and **every other value is a string**. `draft: true`, `weight = 10` and an unquoted TOML date come back as `"true"`, `"10"` and `"2026-03-09T14:30:00+02:00"`, the same from all three formats and from both runtimes. An empty value is `null`. An importer compares against the strings it expects (`"true"`, `"false"`) and parses numbers and dates itself.
+Every map is a map and every list is a list. Scalars are typed by one rule for all three formats and both runtimes:
+
+- A plain (unquoted) `true` or `false` is a boolean (YAML also takes `True` and `TRUE`). `draft: true` and `draft = true` are `true`.
+- A plain decimal number is a number: `weight: 10` is `10`, `ratio: 1.50` is `1.5`, and `3.0` is the integer `3`. TOML's `1_000` is `1000`.
+- YAML's `null` and `~`, and an empty value, are `null`.
+- **Everything else is a string**: quoted values (`"10"`), dates (`2026-03-09T14:30:00+02:00`), numbers with a leading zero (`007`), hex and octal (`0x1F`), `inf`, `nan` and YAML 1.1 words like `yes`.
+- A whole number too large to be exact in JavaScript (past 2^53) stays a string of its digits. In JSON, a number written with a fraction or exponent that is past 2^53 (`9007199254740993.0`, `1e400`) is `null`, since PHP cannot recover its digits.
+
+An importer that only wants text reads values through a helper that turns a boolean or number back into the text it was written with (`scalarText` in each importer: `true` is `"true"`, `10` is `"10"`), so `title: 2024` and `tags: [2024]` are kept.
 
 ## What is read
 

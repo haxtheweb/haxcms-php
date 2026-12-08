@@ -64,6 +64,17 @@ export function docblocks(dir, rt, handlers = {}) {
   return out;
 }
 
+/** Whether any runtime entry of the plugin has a contract operation (the same test the validator uses). */
+function hasContractOp(dir, m, name, op) {
+  const phpName = name.split(/[.-]/).map((x, i) => (i ? x[0].toUpperCase() + x.slice(1) : x)).join("") + op[0].toUpperCase() + op.slice(1);
+  return Object.entries(m.entry || {}).some(([rt, entry]) => {
+    const f = join(dir, entry);
+    if (!existsSync(f)) return false;
+    const code = readFileSync(f, "utf8");
+    return rt === "php" ? code.includes(`function ${phpName}`) : code.includes(`"${name}"`) && new RegExp(`\\b${op}\\b`).test(code);
+  });
+}
+
 /** What a plugin must document: one entry per hook, operation, contract operation, schedule and upgrade. */
 export function implementations(dir, m) {
   const list = [];
@@ -77,7 +88,12 @@ export function implementations(dir, m) {
   }
   for (const e of m.implements || []) {
     const name = typeof e === "string" ? e : e.name;
-    for (const opName of (coreContracts[name] || {}).operations || []) list.push({ key: `contract:${name}#${opName}`, kind: "contract", name, opName, accepts: e.accepts });
+    const def = coreContracts[name] || {};
+    for (const opName of def.operations || []) {
+      // an optional operation (core-contracts `optional`) is documented only where the plugin has it
+      if ((def.optional || []).includes(opName) && !hasContractOp(dir, m, name, opName)) continue;
+      list.push({ key: `contract:${name}#${opName}`, kind: "contract", name, opName, accepts: e.accepts });
+    }
   }
   for (const s of m.schedules || []) list.push({ key: `schedule:${s.id}`, kind: "schedule", name: s.id, s });
   return list;

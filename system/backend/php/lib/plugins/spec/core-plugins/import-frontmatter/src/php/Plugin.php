@@ -1,9 +1,42 @@
 <?php
 // Import front matter (PHP). Mirrors src/nodejs/index.js; both return identical results.
 // Page front matter (YAML between ---, TOML between +++, or a JSON object) and site configuration files, read as data
-// for the site importers. Every scalar comes back as a string, so an importer sees the same shape whichever format a
-// site was written in and whichever runtime it runs on.
+// for the site importers. A plain (unquoted) true or false comes back as a boolean, a plain decimal number as a number
+// and YAML's null or ~ as null; everything else, quoted values and dates included, is a string. The rules are the same
+// for all three formats and both runtimes (typeOf below), so an importer sees one shape whichever format a site was
+// written in and whichever runtime it runs on.
 class ImportFrontmatterPlugin {
+  // the largest whole number held exactly by both runtimes (2^53 - 1, JavaScript's Number.MAX_SAFE_INTEGER)
+  const SAFE = 9007199254740991;
+
+  // ---- typed scalars (twin in index.js) ----
+
+  /**
+   * A float JSON wrote: a whole number within SAFE becomes an int, so both runtimes print it the same; a whole number
+   * beyond it (9007199254740993.0, 1e300) or one that does not fit (1e400) is null, as in index.js.
+   */
+  private static function number(float $n) {
+    if (is_nan($n) || is_infinite($n)) { return null; }
+    if ($n == floor($n)) { return abs($n) <= self::SAFE ? (int) $n : null; }
+    return $n;
+  }
+  /**
+   * The value plain text stands for: a boolean, a number, null (YAML) or the text itself. A whole number is an integer
+   * only while it is exact (within 2^53); a larger one, or a number that does not fit at all, stays the text it was.
+   */
+  public static function typeOf($text, $format) {
+    $t = (string) $text;
+    if ($t === 'true' || ($format === 'yaml' && ($t === 'True' || $t === 'TRUE'))) { return true; }
+    if ($t === 'false' || ($format === 'yaml' && ($t === 'False' || $t === 'FALSE'))) { return false; }
+    if ($format === 'yaml' && in_array($t, ['null', 'Null', 'NULL', '~'], true)) { return null; }
+    $digits = ($format === 'toml' && preg_match('/^[-+]?[0-9]+(_[0-9]+)*(\.[0-9]+(_[0-9]+)*)?([eE][-+]?[0-9]+(_[0-9]+)*)?$/D', $t)) ? str_replace('_', '', $t) : $t;
+    if (!preg_match('/^[-+]?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][-+]?[0-9]+)?$/D', $digits)) { return $t; }
+    $n = (float) $digits;
+    if (is_nan($n) || is_infinite($n)) { return $t; }
+    if ($n == floor($n)) { return abs($n) <= self::SAFE ? (int) $n : $t; }
+    return $n;
+  }
+
   const KEY = '/^("[^"]*"|\'[^\']*\'|[^\s"\'#][^:#]*?)\s*:(?:\s+(.*))?$/';
 
   private static function isObject($v) { return is_array($v) && $v !== [] && !array_is_list($v); }
@@ -13,16 +46,17 @@ class ImportFrontmatterPlugin {
 
   private static function isItem($t) { return $t === '-' || strpos($t, '- ') === 0; }
   private static function stripComment($v) { return preg_match('/^["\']/', $v) ? $v : trim(preg_replace('/\s+#.*$/', '', $v)); }
-  private static function scalar($v) {
+  // $typed: a value (plain text is read by typeOf); not typed: a key, which is always text
+  private static function scalar($v, $typed = false) {
     $v = trim($v);
     if (self::first($v) === '"') { return preg_match('/^"((?:\\\\.|[^"\\\\])*)"/', $v, $m) ? preg_replace('/\\\\(.)/', '$1', $m[1]) : substr($v, 1); }
     if (self::first($v) === "'") { return preg_match("/^'((?:''|[^'])*)'/", $v, $m) ? str_replace("''", "'", $m[1]) : substr($v, 1); }
     $v = self::stripComment($v);
     if (self::first($v) === '[' && substr($v, -1) === ']') {
       $inner = trim(substr($v, 1, -1));
-      return $inner === '' ? [] : array_map([self::class, 'scalar'], explode(',', $inner));
+      return $inner === '' ? [] : array_map(function ($x) use ($typed) { return self::scalar($x, $typed); }, explode(',', $inner));
     }
-    return $v;
+    return $typed ? self::typeOf($v, 'yaml') : $v;
   }
   private static function yamlBlock(&$st, $indent) {
     $l = $st['lines'][$st['i']] ?? null;
@@ -39,7 +73,7 @@ class ImportFrontmatterPlugin {
       if ($rest === '') { $st['i']++; $n = $st['lines'][$st['i']] ?? null; $out[] = ($n && $n['indent'] > $indent) ? self::yamlBlock($st, $n['indent']) : null; continue; }
       if (self::isItem($rest) || preg_match(self::KEY, $rest)) { $st['lines'][$st['i']] = ['indent' => $indent + $offset, 'text' => $rest]; $out[] = self::yamlBlock($st, $indent + $offset); continue; }
       $st['i']++;
-      $out[] = self::scalar($rest);
+      $out[] = self::scalar($rest, true);
     }
     return $out;
   }
@@ -60,7 +94,7 @@ class ImportFrontmatterPlugin {
         $parts = [];
         while ($st['i'] < count($st['lines']) && $st['lines'][$st['i']]['indent'] > $indent) { $parts[] = $st['lines'][$st['i']++]['text']; }
         $out[$key] = implode($v[0] === '|' ? "\n" : ' ', $parts);
-      } else { $out[$key] = self::scalar($v); }
+      } else { $out[$key] = self::scalar($v, true); }
     }
     return $out;
   }
@@ -187,11 +221,11 @@ class ImportFrontmatterPlugin {
         elseif (self::at($s, $p) !== '}') { return null; }
       }
     }
-    // a number, boolean or date: kept as written
+    // a number, boolean or date: typed by typeOf, a date kept as written
     $e = $p;
     while ($e < $n && strpos(",]}#\n\r", $s[$e]) === false) { $e++; }
     $raw = trim(substr($s, $p, $e - $p));
-    return $raw === '' ? null : [$raw, $e];
+    return $raw === '' ? null : [self::typeOf($raw, 'toml'), $e];
   }
 
   /** A key, possibly dotted (a.b."c d"): [parts, p], or null. */
@@ -280,19 +314,20 @@ class ImportFrontmatterPlugin {
     return $root;
   }
 
-  // ---- JSON, with every scalar as a string like the other two ----
+  // ---- JSON, with numbers held to the same rules as the other two ----
 
-  private static function stringify($v) {
-    if (is_array($v)) { $out = []; foreach ($v as $x) { $out[] = self::stringify($x); } return $out; }
-    if (is_object($v)) { $out = []; foreach (get_object_vars($v) as $k => $x) { if ($k !== '__proto__') { $out[(string) $k] = self::stringify($x); } } return $out; }
-    if ($v === null) { return null; }
-    if (is_bool($v)) { return $v ? 'true' : 'false'; }
-    if (is_float($v)) { return ($v == floor($v) && abs($v) < 1e15) ? (string) (int) $v : (string) json_encode($v); }
-    return (string) $v;
+  // a number JSON wrote is held to typeOf's rules: a whole number is an integer while it is exact; a larger one
+  // written as digits is those digits, as text (JSON_BIGINT_AS_STRING); any other number that is not exact is null
+  private static function normalize($v) {
+    if (is_array($v)) { $out = []; foreach ($v as $x) { $out[] = self::normalize($x); } return $out; }
+    if (is_object($v)) { $out = []; foreach (get_object_vars($v) as $k => $x) { if ($k !== '__proto__') { $out[(string) $k] = self::normalize($x); } } return $out; }
+    if (is_float($v)) { return self::number($v); }
+    if (is_int($v) && abs($v) > self::SAFE) { return (string) $v; }
+    return $v;
   }
   public static function parseJson($text) {
-    $v = json_decode((string) $text);
-    return is_object($v) ? self::stringify($v) : null;
+    $v = json_decode((string) $text, false, 512, JSON_BIGINT_AS_STRING);
+    return is_object($v) ? self::normalize($v) : null;
   }
 
   /** Where the JSON object that opens the text ends (just past its closing brace), or -1. */

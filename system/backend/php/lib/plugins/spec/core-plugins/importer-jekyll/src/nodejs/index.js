@@ -32,7 +32,12 @@ function titleSlug(title) {
 const ucfirst = (s) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const escAttr = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const stringOf = (v) => (typeof v === "string" ? v.trim() : "");
+// a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read
+// back as the text they were written with ("true", "10"); maps, lists and null are no text
+const scalarText = (v) => (typeof v === "string" ? v : typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v)) ? String(v) : "");
+// a value Liquid or a shortcode can print: text, or a typed boolean or number (printed as written, scalarText)
+const isScalar = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
+const stringOf = (v) => scalarText(v).trim();
 const isExternal = (ref) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(ref);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 /** encodeURIComponent per path segment, the same in PHP (rawurlencode with !*'() kept). */
@@ -136,8 +141,8 @@ function normalizePath(path) {
 
 // ---- Jekyll helpers ----
 
-const isTrue = (v) => String(v ?? "").trim().toLowerCase() === "true";
-const isFalse = (v) => String(v ?? "").trim().toLowerCase() === "false";
+const isTrue = (v) => scalarText(v).trim().toLowerCase() === "true";
+const isFalse = (v) => scalarText(v).trim().toLowerCase() === "false";
 const mapOf = (v) => (isObject(v) ? v : {});
 const lower = (s) => s.replace(/[A-Z]/g, (c) => c.toLowerCase());
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -153,8 +158,9 @@ const pad2 = (n) => (n < 10 ? `0${n}` : String(n));
 function stringList(v, words) {
   const out = [];
   for (const x of Array.isArray(v) ? v : [v]) {
-    if (typeof x !== "string") continue;
-    for (const w of words ? x.split(/\s+/) : [x]) if (w.trim() !== "") out.push(w.trim());
+    const text = scalarText(x);
+    if (text === "") continue;
+    for (const w of words ? text.split(/\s+/) : [text]) if (w.trim() !== "") out.push(w.trim());
   }
   return out;
 }
@@ -175,7 +181,7 @@ function headingOne(line) {
 }
 /** A number written in front matter (nav_order: 2, 2.5, -1), or null. */
 function numberOf(v) {
-  const s = String(v ?? "").trim();
+  const s = scalarText(v).trim();
   return /^-?\d{1,9}(\.\d{1,9})?$/.test(s) ? Number(s) : null;
 }
 
@@ -184,7 +190,7 @@ function numberOf(v) {
  * A date with no offset is read as UTC. null when the text does not start with a date.
  */
 export function parseDate(text) {
-  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(String(text ?? "").trim());
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(scalarText(text).trim());
   if (!m) return null;
   const mo = Number(m[2]);
   const d = Number(m[3]);
@@ -308,9 +314,9 @@ function liquidValue(expr, doc, st) {
   const v = expr.trim();
   if (/^"[^"]*"$|^'[^']*'$/.test(v)) return v.slice(1, -1);
   if (v === "site.baseurl" || v === "site.url" || v === "site.github.url") return "";
-  if (v.startsWith("site.") && /^[A-Za-z0-9_]+$/.test(v.slice(5)) && typeof st.config[v.slice(5)] === "string") return st.config[v.slice(5)];
+  if (v.startsWith("site.") && /^[A-Za-z0-9_]+$/.test(v.slice(5)) && isScalar(st.config[v.slice(5)])) return scalarText(st.config[v.slice(5)]);
   if (v === "page.title") return doc.title;
-  if (v.startsWith("page.") && /^[A-Za-z0-9_]+$/.test(v.slice(5)) && typeof doc.data[v.slice(5)] === "string") return doc.data[v.slice(5)];
+  if (v.startsWith("page.") && /^[A-Za-z0-9_]+$/.test(v.slice(5)) && isScalar(doc.data[v.slice(5)])) return scalarText(doc.data[v.slice(5)]);
   return null;
 }
 

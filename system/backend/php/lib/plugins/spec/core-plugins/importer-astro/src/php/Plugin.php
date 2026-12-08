@@ -32,7 +32,16 @@ class ImporterAstroPlugin {
   private static function ucfirst($s) { return preg_match('/^[a-z]/', $s) ? strtoupper($s[0]) . substr($s, 1) : $s; }
   private static function escAttr($v) { return str_replace(['&', '<', '>', '"'], ['&amp;', '&lt;', '&gt;', '&quot;'], (string) $v); }
   private static function isObject($v) { return is_array($v) && $v !== [] && !array_is_list($v); }
-  private static function stringOf($v) { return is_string($v) ? trim($v) : ''; }
+  // a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read back
+  // as the text they were written with ("true", "10"), the same as index.js; maps, lists and null are no text
+  private static function scalarText($v) {
+    if (is_string($v)) { return $v; }
+    if (is_bool($v)) { return $v ? 'true' : 'false'; }
+    if (is_int($v)) { return (string) $v; }
+    if (is_float($v) && is_finite($v)) { return (string) json_encode($v); }
+    return '';
+  }
+  private static function stringOf($v) { return trim(self::scalarText($v)); }
   private static function isExternal($ref) { return (bool) preg_match('/^([a-z][a-z0-9+.-]*:|\/\/)/i', (string) $ref); }
   // byte order, never PHP's numeric comparison of digit-only names
   private static function byText($a, $b) { $c = strcmp((string) $a, (string) $b); return $c < 0 ? -1 : ($c > 0 ? 1 : 0); }
@@ -265,7 +274,7 @@ class ImporterAstroPlugin {
   // ---- Astro helpers ----
 
   private static function isSpace($c) { return $c === ' ' || $c === "\t" || $c === "\n" || $c === "\r" || $c === "\v" || $c === "\f"; }
-  private static function isTrue($v) { return strtolower(trim(is_scalar($v) ? (string) $v : '')) === 'true'; }
+  private static function isTrue($v) { return strtolower(trim(self::scalarText($v))) === 'true'; }
   private static function mapOf($v) { return self::isObject($v) ? $v : []; }
   private static function withoutQuery($ref) { return explode('?', explode('#', $ref)[0])[0]; }
   private static function dirOf($path) { $cut = strrpos($path, '/'); return $cut === false ? '' : substr($path, 0, $cut); }
@@ -278,7 +287,7 @@ class ImporterAstroPlugin {
   }
   /** A number written in front matter (order: 2, 2.5, -1), or null. */
   private static function numberOf($v) {
-    $s = trim(is_scalar($v) ? (string) $v : '');
+    $s = trim(self::scalarText($v));
     return preg_match('/^-?\d{1,9}(\.\d{1,9})?$/D', $s) ? (float) $s : null;
   }
   /** Astro's slug for a path: lower case, spaces and anything unsafe as dashes, index dropped. */
@@ -301,7 +310,7 @@ class ImporterAstroPlugin {
    * A date with no offset is read as UTC. null when the text does not start with a date.
    */
   public static function parseDate($text) {
-    if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/', trim(is_scalar($text) ? (string) $text : ''), $m, PREG_UNMATCHED_AS_NULL)) { return null; }
+    if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/', trim(self::scalarText($text)), $m, PREG_UNMATCHED_AS_NULL)) { return null; }
     $mo = (int) $m[2];
     $d = (int) $m[3];
     $h = ($m[4] ?? null) === null ? 0 : (int) $m[4];

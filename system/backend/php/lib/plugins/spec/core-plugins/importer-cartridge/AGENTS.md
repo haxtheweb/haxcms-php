@@ -18,4 +18,5 @@ IMS Common Cartridge (.imscc) to JSON Outline Schema items via import.platform.
 - A quiz page keeps a question's prompt as text: its type has no HAX element yet (essay, file upload, calculated), or a blank's answer holds `[`, `]`, `|` or `~`; `stats.questions.unconverted` says which.
 - A quiz has fewer questions than in Canvas: the cartridge has no `non_cc_assessments/*.qti`, so the IMS CC QTI was read, which Canvas writes only for the types CC supports.
 - No announcements: by design; see `stats.skipped.announcement`.
-- A link to a course file is broken: the file's extension is not in the media list at the top of the source.
+- A link to a course file became plain text: the export left the file out (counted in stats.links.missingFiles), or its extension is not in the media list at the top of the source.
+- A link to a page became plain text: the page was not exported, or the link is to a module or the course navigation, which have no page of their own (stats.links.unresolved).
