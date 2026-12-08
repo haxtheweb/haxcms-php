@@ -410,9 +410,10 @@ class PluginOutlineHooksTest extends TestCase
     }
 
     /** the trace subscriber's last delivery (fx-trace keeps it in its system store) */
-    private function traced(): array
+    private function traced($site): array
     {
-        $file = $this->tmpRoot . '/_config/systemData/fx-trace/traces.json';
+        // the system config folder the site's engine writes to (where a test run puts it can differ)
+        $file = HAXCMSPluginSystem::host($site)->configDir . '/systemData/fx-trace/traces.json';
         $this->assertFileExists($file);
         return json_decode(file_get_contents($file), true);
     }
@@ -434,7 +435,7 @@ class PluginOutlineHooksTest extends TestCase
             SiteWriteLock::$requestWaitedMs = null;
         }
         $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
-        $t = $this->traced();
+        $t = $this->traced($site);
         $this->assertTrue($t['hasTrace']);
         $this->assertSame('saveOutline', $t['origin']);
         $ev = $t['events'];
