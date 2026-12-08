@@ -4905,7 +4905,11 @@ components:
             Comma-separated file extensions uploads may use. It narrows the
             server's safe upload list and never widens it: every route into
             files/ checks it, and saveMediaSettingsPatch answers 400 for a
-            format outside that list.
+            format outside that list. A list of image formats only that was
+            stored before uploads honored this setting, and never saved
+            here since, reads as the default. An upload of a format this
+            setting turns off is refused with ".<ext> uploads are turned off
+            in Media settings".
       additionalProperties: true
     LocalizationSettingsData:
       type: object

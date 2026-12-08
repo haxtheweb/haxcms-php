@@ -39,6 +39,53 @@ class MediaSettingsAcceptedFormatsTest extends TestCase
         }
     }
 
+    public function testUnchosenImagesOnlyListReadsAsTheDefault(): void
+    {
+        // haxtheweb/issues#3488: any images-only list stored before uploads
+        // honored the setting, not only the two earlier defaults
+        foreach (array('png', 'jpg,png,gif', 'gif,webp,jpeg', 'JPG, PNG') as $saved) {
+            $settings = HAXCMSMediaSettingsService::normalizeMediaSettings(array('acceptedFormats' => $saved));
+            $this->assertTrue(HAXCMSMediaSettingsService::isUnchosenImagesOnlyList($settings), $saved);
+            $effective = HAXCMSMediaSettingsService::getEffectiveMediaSettings($settings);
+            $this->assertSame(HAXCMSMediaSettingsService::getDefaultAcceptedFormats(), $effective['acceptedFormats'], $saved);
+            foreach (array('mp4', 'pdf', 'png') as $ext) {
+                $this->assertTrue(HAXCMSMediaSettingsService::isUploadFormatAccepted($settings, $ext), $ext);
+            }
+        }
+    }
+
+    public function testChosenImagesOnlyListIsKept(): void
+    {
+        $settings = HAXCMSMediaSettingsService::normalizeMediaSettings(array(
+            'acceptedFormats' => 'jpg,png',
+            'acceptedFormatsChosen' => true,
+        ));
+        $this->assertTrue($settings['acceptedFormatsChosen']);
+        $this->assertFalse(HAXCMSMediaSettingsService::isUnchosenImagesOnlyList($settings));
+        $this->assertTrue(HAXCMSMediaSettingsService::isUploadFormatAccepted($settings, 'png'));
+        $this->assertFalse(HAXCMSMediaSettingsService::isUploadFormatAccepted($settings, 'mp4'));
+    }
+
+    public function testNarrowedListWithOtherFormatsIsKeptEvenIfNeverMarked(): void
+    {
+        $settings = HAXCMSMediaSettingsService::normalizeMediaSettings(array('acceptedFormats' => 'jpg,png,pdf'));
+        $this->assertFalse(HAXCMSMediaSettingsService::isUnchosenImagesOnlyList($settings));
+        $this->assertTrue(HAXCMSMediaSettingsService::isUploadFormatAccepted($settings, 'pdf'));
+        $this->assertFalse(HAXCMSMediaSettingsService::isUploadFormatAccepted($settings, 'mp4'));
+    }
+
+    public function testChosenMarkIsOnlyKeptWithAListAndOnlyWhenTrue(): void
+    {
+        $this->assertArrayNotHasKey(
+            'acceptedFormatsChosen',
+            HAXCMSMediaSettingsService::normalizeMediaSettings(array('acceptedFormatsChosen' => true))
+        );
+        $this->assertArrayNotHasKey(
+            'acceptedFormatsChosen',
+            HAXCMSMediaSettingsService::normalizeMediaSettings(array('acceptedFormats' => 'png', 'acceptedFormatsChosen' => 'yes'))
+        );
+    }
+
     public function testSavedEarlierDefaultReadsAsTheDefault(): void
     {
         foreach (array('jpg,jpeg,png,gif,webp,svg', 'jpg,jpeg,png,webp,gif') as $legacy) {

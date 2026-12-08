@@ -62,10 +62,20 @@ class HAXCMSFileTest extends TestCase
         $this->assertSame($expected, HAXCMSFile::getAllowedMimeByExtension($ext));
     }
 
+    public function testFormatTurnedOffMessageNamesTheFormat(): void
+    {
+        // same text as haxcms-nodejs HAXCMSFile.formatTurnedOffMessage
+        $this->assertSame(
+            '.mp4 uploads are turned off in Media settings',
+            HAXCMSFile::formatTurnedOffMessage('hax-in-a-minute_1.MP4')
+        );
+    }
+
     public function testUploadRejectionStatusRefusedFilesAre400FailedWritesStay500(): void
     {
         // same rule as haxcms-nodejs HAXCMSFile.uploadRejectionStatus
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('File type not allowed'));
+        $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('.mp4 uploads are turned off in Media settings'));
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Detected MIME type text/plain does not match allowed type for .png'));
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Invalid image file content'));
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Invalid subfolder'));

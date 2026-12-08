@@ -92,6 +92,10 @@ trait OperationsRouteSaveMediaSettings {
     }
     try {
       $mediaSettings = HAXCMSMediaSettingsService::writeMediaSettings($GLOBALS['HAXCMS'], $payload);
+      // acceptedFormatsChosen is storage bookkeeping (an images-only list
+      // saved before uploads honored it reads as the default); the answer
+      // keeps its documented shape, as haxcms-nodejs saveMediaSettings does
+      unset($mediaSettings['acceptedFormatsChosen']);
       return array(
         'status' => 200,
         'data' => $mediaSettings,
