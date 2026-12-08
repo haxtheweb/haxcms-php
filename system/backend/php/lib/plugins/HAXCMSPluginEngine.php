@@ -801,6 +801,8 @@ class HAXCMSPluginEngine
             $out[] = [
                 'id' => $p->id, 'title' => $m['title'] ?? $p->id, 'description' => $m['description'] ?? null, 'version' => $m['version'] ?? null, 'tier' => $p->tier, 'kind' => $m['kind'] ?? 'plugin',
                 'status' => $p->status, 'reason' => $p->reason, 'enabled' => $on($p), 'required' => ($m['required'] ?? null) === true,
+                // a helper other plugins depend on (spec/03): a plugin list leaves it out, a confirmation names it
+                'hidden' => ($m['hidden'] ?? null) === true,
                 'unmet' => $p->unmet ?: [], 'limited' => $on($p) ? $p->limited : [],
                 'needs' => $p->needs, 'targets' => $p->status === 'refused' ? [] : $this->targetSummary($m, $p->needs),
                 'staticCapable' => array_key_exists('staticCapable', $m) ? $m['staticCapable'] === true : !in_array('backend', $p->needs, true),

@@ -5769,6 +5769,9 @@ components:
           type: boolean
         required:
           type: boolean
+        hidden:
+          type: boolean
+          description: A helper other plugins depend on, with nothing for a person to choose (the manifest's hidden). A plugin list leaves it out; a screen turns it on with the plugin that needs it, after the same confirmation as any dependency
         unmet:
           type: array
           items:
