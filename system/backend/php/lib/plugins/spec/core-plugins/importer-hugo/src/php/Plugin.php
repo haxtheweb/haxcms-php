@@ -36,7 +36,18 @@ class ImporterHugoPlugin {
   private static function ucfirst($s) { return preg_match('/^[a-z]/', $s) ? strtoupper($s[0]) . substr($s, 1) : $s; }
   private static function escAttr($v) { return str_replace(['&', '<', '>', '"'], ['&amp;', '&lt;', '&gt;', '&quot;'], (string) $v); }
   private static function isObject($v) { return is_array($v) && $v !== [] && !array_is_list($v); }
-  private static function stringOf($v) { return is_string($v) ? trim($v) : ''; }
+  // a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read back
+  // as the text they were written with ("true", "10"), the same as index.js; maps, lists and null are no text
+  private static function scalarText($v) {
+    if (is_string($v)) { return $v; }
+    if (is_bool($v)) { return $v ? 'true' : 'false'; }
+    if (is_int($v)) { return (string) $v; }
+    if (is_float($v) && is_finite($v)) { return (string) json_encode($v); }
+    return '';
+  }
+  // a value Liquid or a shortcode can print: text, or a typed boolean or number (printed as written, scalarText)
+  private static function isScalar($v) { return is_string($v) || is_bool($v) || is_int($v) || (is_float($v) && is_finite($v)); }
+  private static function stringOf($v) { return trim(self::scalarText($v)); }
   private static function isExternal($ref) { return (bool) preg_match('/^([a-z][a-z0-9+.-]*:|\/\/)/i', (string) $ref); }
   // byte order, never PHP's numeric comparison of digit-only names
   private static function byText($a, $b) { $c = strcmp((string) $a, (string) $b); return $c < 0 ? -1 : ($c > 0 ? 1 : 0); }
@@ -138,16 +149,16 @@ class ImporterHugoPlugin {
 
   // ---- Hugo helpers ----
 
-  private static function isTrue($v) { return strtolower(trim(is_scalar($v) ? (string) $v : '')) === 'true'; }
+  private static function isTrue($v) { return strtolower(trim(self::scalarText($v))) === 'true'; }
   private static function mapOf($v) { return self::isObject($v) ? $v : []; }
   private static function withoutQuery($ref) { return explode('?', explode('#', $ref)[0])[0]; }
   private static function dirOf($path) { $cut = strrpos($path, '/'); return $cut === false ? '' : substr($path, 0, $cut); }
   private static function baseOf($path) { $cut = strrpos($path, '/'); return $cut === false ? $path : substr($path, $cut + 1); }
-  private static function intOf($v) { $s = trim(is_scalar($v) ? (string) $v : ''); return preg_match('/^-?\d{1,9}$/D', $s) ? (int) $s : 0; }
+  private static function intOf($v) { $s = trim(self::scalarText($v)); return preg_match('/^-?\d{1,9}$/D', $s) ? (int) $s : 0; }
   /** A list of non-empty strings out of a list or a single value. */
   private static function stringList($v) {
     $out = [];
-    foreach ((is_array($v) && array_is_list($v)) ? $v : [$v] as $x) { if (is_string($x) && trim($x) !== '') { $out[] = trim($x); } }
+    foreach ((is_array($v) && array_is_list($v)) ? $v : [$v] as $x) { if (trim(self::scalarText($x)) !== '') { $out[] = trim(self::scalarText($x)); } }
     return $out;
   }
   private static function titleFromName($name) {
@@ -168,7 +179,7 @@ class ImporterHugoPlugin {
    * A date with no offset is read as UTC. null when the text does not start with a date.
    */
   public static function parseDate($text) {
-    if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/', trim(is_scalar($text) ? (string) $text : ''), $m, PREG_UNMATCHED_AS_NULL)) { return null; }
+    if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/', trim(self::scalarText($text)), $m, PREG_UNMATCHED_AS_NULL)) { return null; }
     $mo = (int) $m[2];
     $d = (int) $m[3];
     $h = ($m[4] ?? null) === null ? 0 : (int) $m[4];
@@ -387,7 +398,7 @@ class ImporterHugoPlugin {
         if (preg_match('/^[A-Za-z0-9_-]+$/D', $id)) { return "\n\n<video-player source=\"" . ($name === 'youtube' ? 'https://www.youtube.com/watch?v=' : 'https://vimeo.com/') . $id . "\"></video-player>\n\n"; }
       }
       if ($name === 'highlight' && isset($closers[$name])) { return "\n" . self::FENCE . (preg_match('/^[A-Za-z0-9_+-]+$/D', $first) ? $first : '') . "\n"; }
-      if ($name === 'param' && is_string($st['params'][$first] ?? null)) { return $st['params'][$first]; }
+      if ($name === 'param' && self::isScalar($st['params'][$first] ?? null)) { return self::scalarText($st['params'][$first]); }
       self::bump($st, 'shortcode:' . $name);
       // a shortcode that wraps content keeps its title (a tab's label, a details summary): the text under it is the
       // author's and reads wrong without it. The title is a named title, label or summary, or a quoted first argument.

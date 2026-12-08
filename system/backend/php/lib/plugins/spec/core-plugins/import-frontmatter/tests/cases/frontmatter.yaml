@@ -4,20 +4,20 @@
   title: "a page splits into its front matter and its body, whichever of the three formats it is written in"
   given: "the same page written with YAML (---), TOML (+++) and a JSON object; and a page with no front matter"
   when: "split each"
-  then: "the same data from all three, every scalar a string (true, 10 and the date included), lists as lists, maps as maps; the body is what follows; the page without front matter is all body"
+  then: "the same data from all three: true a boolean, 10 a number, the date and quoted text strings; lists as lists, maps as maps; the body is what follows; the page without front matter is all body"
   run:
     steps:
       - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "---\ntitle: \"Ridge Loop\"\ndate: 2026-03-09T14:30:00+02:00\ndraft: true\nweight: 10\ntags: [steep, views]\nmenu:\n  main:\n    weight: 2\n---\nSix miles.\n" } }
         expect:
           body:
             - plugin: import-frontmatter
-              result: { format: yaml, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: "true", weight: "10", tags: [steep, views], menu: { main: { weight: "2" } } }, body: "Six miles.\n" }
+              result: { format: yaml, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: true, weight: 10, tags: [steep, views], menu: { main: { weight: 2 } } }, body: "Six miles.\n" }
       - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "+++\ntitle = \"Ridge Loop\"\ndate = 2026-03-09T14:30:00+02:00\ndraft = true\nweight = 10\ntags = [\"steep\", \"views\"]\n[menu.main]\nweight = 2\n+++\nSix miles.\n" } }
         expect:
-          body: [{ result: { format: toml, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: "true", weight: "10", tags: [steep, views], menu: { main: { weight: "2" } } }, body: "Six miles.\n" } }]
+          body: [{ result: { format: toml, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: true, weight: 10, tags: [steep, views], menu: { main: { weight: 2 } } }, body: "Six miles.\n" } }]
       - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "{\n  \"title\": \"Ridge Loop\",\n  \"date\": \"2026-03-09T14:30:00+02:00\",\n  \"draft\": true,\n  \"weight\": 10,\n  \"tags\": [\"steep\", \"views\"],\n  \"menu\": { \"main\": { \"weight\": 2 } }\n}\nSix miles.\n" } }
         expect:
-          body: [{ result: { format: json, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: "true", weight: "10", tags: [steep, views], menu: { main: { weight: "2" } } }, body: "Six miles.\n" } }]
+          body: [{ result: { format: json, data: { title: Ridge Loop, date: "2026-03-09T14:30:00+02:00", draft: true, weight: 10, tags: [steep, views], menu: { main: { weight: 2 } } }, body: "Six miles.\n" } }]
       - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "# Plain page\n\n---\n\nA rule, not front matter.\n" } }
         expect:
           body: [{ result: { format: none, data: {}, body: "# Plain page\n\n---\n\nA rule, not front matter.\n" } }]
@@ -25,7 +25,7 @@
   title: "a TOML site configuration is read: tables, arrays of tables, inline tables, the string kinds"
   given: "a hugo.toml with comments, a multi-line array, [params] and a nested table, two [[menus.main]] entries (the second with its own table), an inline table, a literal string, a multi-line string, an escaped quote and \\u00e9, a dotted key, and a line that is not TOML"
   when: "parse with format toml"
-  then: "the nesting holds; the menu is a list of two maps; numbers and booleans are strings; the bad line is skipped and the rest still reads"
+  then: "the nesting holds; the menu is a list of two maps; numbers and booleans are typed; the bad line is skipped and the rest still reads"
   run:
     steps:
       - contract:
@@ -41,12 +41,12 @@
                 data:
                   baseURL: "https://example.org/"
                   title: Field Notes
-                  paginate: "10"
-                  enableEmoji: "true"
+                  paginate: 10
+                  enableEmoji: true
                   taxonomies: [tag, category]
-                  params: { description: "Day \"hikes\" café", social: { handle: lake }, author: { name: Lake Club, links: { site: "https://example.org", count: "2" } } }
-                  menus: { main: [{ name: Home, pageRef: "/", weight: "1" }, { name: Trails, params: { icon: map } }] }
-                  markup: { goldmark: { renderer: { unsafe: "true", note: "line one\nline two" } } }
+                  params: { description: "Day \"hikes\" café", social: { handle: lake }, author: { name: Lake Club, links: { site: "https://example.org", count: 2 } } }
+                  menus: { main: [{ name: Home, pageRef: "/", weight: 1 }, { name: Trails, params: { icon: map } }] }
+                  markup: { goldmark: { renderer: { unsafe: true, note: "line one\nline two" } } }
           absent: [this]
 - id: import-frontmatter-003
   title: "many pages split in one call; awkward starts are handled"
@@ -63,7 +63,7 @@
                   - { format: yaml, data: {}, body: "Body only.\n" }
                   - { format: yaml, data: { title: Marked }, body: "Line one.\nLine two.\n" }
                   - { format: none, data: {}, body: "+++\ntitle = \"Never closed\"\nBody?\n" }
-                  - { format: json, data: { title: "Braces } in { strings", n: "1.5" }, body: "\nAfter.\n" }
+                  - { format: json, data: { title: "Braces } in { strings", n: 1.5 }, body: "\nAfter.\n" }
                   - { format: none, data: {}, body: "" }
 - id: import-frontmatter-004
   title: "configuration in YAML and JSON reads the same way; what cannot be read is an error"
@@ -73,10 +73,26 @@
   run:
     steps:
       - contract: { name: import-frontmatter.data, op: parse, plugin: import-frontmatter, input: { format: yaml, text: "title: Field Notes\nbaseurl: /notes\ncollections:\n  guides:\n    output: true\nexclude:\n  - Gemfile\n  - vendor\n" } }
-        expect: { body: [{ result: { data: { title: Field Notes, baseurl: /notes, collections: { guides: { output: "true" } }, exclude: [Gemfile, vendor] } } }] }
+        expect: { body: [{ result: { data: { title: Field Notes, baseurl: /notes, collections: { guides: { output: true } }, exclude: [Gemfile, vendor] } } }] }
       - contract: { name: import-frontmatter.data, op: parse, plugin: import-frontmatter, input: { format: json, text: "{ \"title\": \"Field Notes\", \"paginate\": 10, \"params\": { \"dark\": false, \"none\": null } }" } }
-        expect: { body: [{ result: { data: { title: Field Notes, paginate: "10", params: { dark: "false", none: null } } } }] }
+        expect: { body: [{ result: { data: { title: Field Notes, paginate: 10, params: { dark: false, none: null } } } }] }
       - contract: { name: import-frontmatter.data, op: parse, plugin: import-frontmatter, input: { format: json, text: "[1, 2]" } }
         expect: { body: [{ result: { error: "the text is not a JSON object" } }] }
       - contract: { name: import-frontmatter.data, op: parse, plugin: import-frontmatter, input: { format: ini, text: "a=1" } }
         expect: { body: [{ result: { error: "format must be yaml, toml or json" } }] }
+- id: import-frontmatter-005
+  title: "plain booleans and decimal numbers are typed the same way from all three formats; everything else stays text"
+  given: "YAML, TOML and JSON front matter with quoted and plain numbers, a number with a leading zero, a date, YAML's ~ and True, yes, a float, an integral float, a number past 2^53, TOML's 1_000 and 0x1F, and a JSON number past 2^53 written as digits and as a float"
+  when: "split each"
+  then: "plain true/True and decimal numbers are typed and 3.0 is the integer 3; quoted values, 007, the date, yes and 0x1F stay text; ~ is null; a whole number past 2^53 stays the digits it was written with, and a JSON float past 2^53 is null"
+  run:
+    steps:
+      - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "---\nquoted: \"10\"\nplain: 10\nzip: 007\nwhen: 2026-03-09\nnothing: ~\nyes_word: yes\ncaps: True\nratio: 1.50\nwhole: 3.0\nhuge: 99999999999999999999\nlist: [1, \"2\", false]\n---\n" } }
+        expect:
+          body: [{ result: { format: yaml, data: { quoted: "10", plain: 10, zip: "007", when: "2026-03-09", nothing: null, yes_word: "yes", caps: true, ratio: 1.5, whole: 3, huge: "99999999999999999999", list: [1, "2", false] } } }]
+      - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "+++\nquoted = \"10\"\nplain = 10\nthousand = 1_000\nhex = 0x1F\nwhen = 2026-03-09\ncaps = True\nwhole = 3.0\n+++\n" } }
+        expect:
+          body: [{ result: { format: toml, data: { quoted: "10", plain: 10, thousand: 1000, hex: "0x1F", when: "2026-03-09", caps: "True", whole: 3 } } }]
+      - contract: { name: import-frontmatter.data, op: split, plugin: import-frontmatter, input: { text: "{ \"quoted\": \"10\", \"plain\": 10, \"whole\": 3.0, \"huge\": 99999999999999999999, \"hugeFloat\": 9007199254740993.0, \"flag\": false }\n" } }
+        expect:
+          body: [{ result: { format: json, data: { quoted: "10", plain: 10, whole: 3, huge: "99999999999999999999", hugeFloat: null, flag: false } } }]

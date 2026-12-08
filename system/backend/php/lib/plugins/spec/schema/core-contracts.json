@@ -4,7 +4,11 @@
       "description": "Turn content from another platform into pages for a new site",
       "dispatch": "chosen",
       "operations": [
-        "convert"
+        "convert",
+        "inspect"
+      ],
+      "optional": [
+        "inspect"
       ]
     },
     "import.file": {

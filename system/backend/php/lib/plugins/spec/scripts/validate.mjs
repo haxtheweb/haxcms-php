@@ -478,7 +478,8 @@ function validatePlugin(manifestPath) {
   for (const c of implNames) {
     const def = coreContracts[c];
     if (!def) continue; // a plugin-defined contract; checked against its definer when that plugin is present
-    for (const op of def.operations) for (const [rt, entry] of Object.entries(m.entry || {})) {
+    // an optional operation (core-contracts `optional`) is checked only where the plugin has it
+    for (const op of def.operations.filter((o) => !(def.optional || []).includes(o))) for (const [rt, entry] of Object.entries(m.entry || {})) {
       const f = join(dir, entry); if (!existsSync(f)) continue;
       const code = readFileSync(f, "utf8");
       const phpName = c.split(/[.-]/).map((x, i) => (i ? x[0].toUpperCase() + x.slice(1) : x)).join("") + op[0].toUpperCase() + op.slice(1);

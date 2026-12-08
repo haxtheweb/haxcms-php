@@ -1,21 +1,46 @@
 // Import front matter (Node). Mirrored in src/php/Plugin.php; both return identical results.
 // Page front matter (YAML between ---, TOML between +++, or a JSON object) and site configuration files, read as data
-// for the site importers. Every scalar comes back as a string, so an importer sees the same shape whichever format a
-// site was written in and whichever runtime it runs on.
+// for the site importers. A plain (unquoted) true or false comes back as a boolean, a plain decimal number as a number
+// and YAML's null or ~ as null; everything else, quoted values and dates included, is a string. The rules are the same
+// for all three formats and both runtimes (typeOf below), so an importer sees one shape whichever format a site was
+// written in and whichever runtime it runs on.
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+// ---- typed scalars (twin in Plugin.php) ----
+// a decimal number written plainly: no leading zeros (007 stays text), no hex, octal, inf or nan
+const NUMBER = /^[-+]?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][-+]?[0-9]+)?$/;
+// TOML puts underscores between digits (1_000); they are dropped before the number is read
+const TOML_DIGITS = /^[-+]?[0-9]+(_[0-9]+)*(\.[0-9]+(_[0-9]+)*)?([eE][-+]?[0-9]+(_[0-9]+)*)?$/;
+/**
+ * The value plain text stands for: a boolean, a number, null (YAML) or the text itself. A whole number is an integer
+ * only while it is exact (within 2^53); a larger one, or a number that does not fit at all, stays the text it was.
+ */
+export function typeOf(text, format) {
+  const t = String(text);
+  if (t === "true" || (format === "yaml" && (t === "True" || t === "TRUE"))) return true;
+  if (t === "false" || (format === "yaml" && (t === "False" || t === "FALSE"))) return false;
+  if (format === "yaml" && (t === "null" || t === "Null" || t === "NULL" || t === "~")) return null;
+  const digits = format === "toml" && TOML_DIGITS.test(t) ? t.replace(/_/g, "") : t;
+  if (!NUMBER.test(digits)) return t;
+  const n = Number(digits);
+  if (!Number.isFinite(n)) return t;
+  if (Number.isInteger(n)) return Number.isSafeInteger(n) ? (Object.is(n, -0) ? 0 : n) : t;
+  return n;
+}
 
 // ---- a YAML subset: block maps, block lists, scalars, [a, b] lists, | and > text. Enough for page front matter and site configuration. ----
 
 const KEY = /^("[^"]*"|'[^']*'|[^\s"'#][^:#]*?)\s*:(?:\s+(.*))?$/;
 const isItem = (t) => t === "-" || t.startsWith("- ");
 const stripComment = (v) => (/^["']/.test(v) ? v : v.replace(/\s+#.*$/, "").trim());
-function scalar(v) {
+// typed: a value (plain text is read by typeOf); not typed: a key, which is always text
+function scalar(v, typed = false) {
   v = v.trim();
   if (v.startsWith('"')) { const m = /^"((?:\\.|[^"\\])*)"/.exec(v); return m ? m[1].replace(/\\(.)/g, "$1") : v.slice(1); }
   if (v.startsWith("'")) { const m = /^'((?:''|[^'])*)'/.exec(v); return m ? m[1].replace(/''/g, "'") : v.slice(1); }
   v = stripComment(v);
-  if (v.startsWith("[") && v.endsWith("]")) { const inner = v.slice(1, -1).trim(); return inner === "" ? [] : inner.split(",").map((x) => scalar(x)); }
-  return v;
+  if (v.startsWith("[") && v.endsWith("]")) { const inner = v.slice(1, -1).trim(); return inner === "" ? [] : inner.split(",").map((x) => scalar(x, typed)); }
+  return typed ? typeOf(v, "yaml") : v;
 }
 function yamlBlock(st, indent) {
   const l = st.lines[st.i];
@@ -32,7 +57,7 @@ function yamlList(st, indent) {
     if (rest === "") { st.i++; const n = st.lines[st.i]; out.push(n && n.indent > indent ? yamlBlock(st, n.indent) : null); continue; }
     if (isItem(rest) || KEY.test(rest)) { st.lines[st.i] = { indent: indent + offset, text: rest }; out.push(yamlBlock(st, indent + offset)); continue; }
     st.i++;
-    out.push(scalar(rest));
+    out.push(scalar(rest, true));
   }
   return out;
 }
@@ -54,7 +79,7 @@ function yamlMap(st, indent) {
       const parts = [];
       while (st.i < st.lines.length && st.lines[st.i].indent > indent) parts.push(st.lines[st.i++].text);
       out[key] = parts.join(v[0] === "|" ? "\n" : " ");
-    } else out[key] = scalar(v);
+    } else out[key] = scalar(v, true);
   }
   return out;
 }
@@ -71,7 +96,8 @@ export function parseYaml(text) {
 }
 
 // ---- a TOML subset: tables, arrays of tables, dotted and quoted keys, strings (basic, literal, multi-line), arrays,
-// inline tables; numbers, booleans and dates are kept as the text they were written with. ----
+// inline tables; booleans and decimal numbers are typed (typeOf), dates and the rest are kept as the text they were
+// written with. ----
 
 const isSpace = (c) => c === " " || c === "\t";
 const isBare = (c) => /^[A-Za-z0-9_-]$/.test(c);
@@ -167,11 +193,11 @@ function tomlValue(s, p) {
       else if (s[p] !== "}") return null;
     }
   }
-  // a number, boolean or date: kept as written
+  // a number, boolean or date: typed by typeOf, a date kept as written
   let e = p;
   while (e < s.length && !",]}#\n\r".includes(s[e])) e++;
   const raw = s.slice(p, e).trim();
-  return raw === "" ? null : { value: raw, p: e };
+  return raw === "" ? null : { value: typeOf(raw, "toml"), p: e };
 }
 
 /** A key, possibly dotted (a.b."c d"): { parts, p }, or null. */
@@ -255,17 +281,31 @@ export function parseToml(text) {
   return root;
 }
 
-// ---- JSON, with every scalar as a string like the other two ----
+// ---- JSON, with numbers held to the same rules as the other two ----
 
-function stringify(v) {
-  if (Array.isArray(v)) return v.map(stringify);
-  if (isObject(v)) { const out = {}; for (const k of Object.keys(v)) if (k !== "__proto__") out[k] = stringify(v[k]); return out; }
-  return v === null ? null : String(v);
+// a copy without __proto__ keys
+function normalize(v) {
+  if (Array.isArray(v)) return v.map(normalize);
+  if (isObject(v)) { const out = {}; for (const k of Object.keys(v)) if (k !== "__proto__") out[k] = normalize(v[k]); return out; }
+  return v;
 }
 export function parseJson(text) {
   let v;
-  try { v = JSON.parse(String(text)); } catch { return null; }
-  return isObject(v) ? stringify(v) : null;
+  try {
+    // a number JSON wrote is held to typeOf's rules: a whole number is an integer while it is exact; a larger one
+    // written as digits is those digits, as text; any other number that is not exact (1e400, 9007199254740993.0) is
+    // null. The digits come from the source text where the runtime gives it (JSON.parse source text access).
+    v = JSON.parse(String(text), (k, x, context) => {
+      if (typeof x !== "number") return x;
+      if (!Number.isFinite(x)) return null;
+      if (Number.isInteger(x) && !Number.isSafeInteger(x)) {
+        const src = context && typeof context.source === "string" ? context.source : "";
+        return /^-?[0-9]+$/.test(src) ? src : null;
+      }
+      return Object.is(x, -0) ? 0 : x;
+    });
+  } catch { return null; }
+  return isObject(v) ? normalize(v) : null;
 }
 
 /** Where the JSON object that opens the text ends (just past its closing brace), or -1. */

@@ -30,7 +30,10 @@ function titleSlug(title) {
 const ucfirst = (s) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const escAttr = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const stringOf = (v) => (typeof v === "string" ? v.trim() : "");
+// a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read
+// back as the text they were written with ("true", "10"); maps, lists and null are no text
+const scalarText = (v) => (typeof v === "string" ? v : typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v)) ? String(v) : "");
+const stringOf = (v) => scalarText(v).trim();
 const isExternal = (ref) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(ref);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 /** encodeURIComponent per path segment, the same in PHP (rawurlencode with !*'() kept). */
@@ -270,7 +273,7 @@ export function parseJsLiteral(text) {
 
 // ---- Astro helpers ----
 
-const isTrue = (v) => String(v ?? "").trim().toLowerCase() === "true";
+const isTrue = (v) => scalarText(v).trim().toLowerCase() === "true";
 const mapOf = (v) => (isObject(v) ? v : {});
 const lower = (s) => s.replace(/[A-Z]/g, (c) => c.toLowerCase());
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -289,7 +292,7 @@ function titleFromName(name) {
 }
 /** A number written in front matter (order: 2, 2.5, -1), or null. */
 function numberOf(v) {
-  const s = String(v ?? "").trim();
+  const s = scalarText(v).trim();
   return /^-?\d{1,9}(\.\d{1,9})?$/.test(s) ? Number(s) : null;
 }
 /** Astro's slug for a path: lower case, spaces and anything unsafe as dashes, index dropped. */
@@ -311,7 +314,7 @@ export function normKey(path) {
  * A date with no offset is read as UTC. null when the text does not start with a date.
  */
 export function parseDate(text) {
-  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(String(text ?? "").trim());
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(scalarText(text).trim());
   if (!m) return null;
   const mo = Number(m[2]);
   const d = Number(m[3]);
@@ -743,7 +746,7 @@ async function importSite(ctx, src) {
       if (d.hidden) metadata.hideInMenu = true;
       if (isTrue(d.data.draft)) metadata.published = false;
       if (d.created !== null) metadata.created = d.created;
-      const tags = Array.isArray(d.data.tags) ? d.data.tags.filter((t) => typeof t === "string" && t.trim() !== "").map((t) => t.trim()) : [];
+      const tags = Array.isArray(d.data.tags) ? d.data.tags.map((t) => scalarText(t).trim()).filter((t) => t !== "") : [];
       if (tags.length) metadata.tags = tags;
     } else if (d.link) metadata.astro.link = d.link;
     const item = { id: `item-${items.length + 1}`, title: d.title, slug, parent: parentItem ? parentItem.id : null, order, indent: depth, content: "<p></p>", metadata };

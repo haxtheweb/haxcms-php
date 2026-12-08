@@ -27,7 +27,10 @@ function titleSlug(title) {
 const ucfirst = (s) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const escAttr = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const stringOf = (v) => (typeof v === "string" ? v.trim() : "");
+// a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read
+// back as the text they were written with ("true", "10"); maps, lists and null are no text
+const scalarText = (v) => (typeof v === "string" ? v : typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v)) ? String(v) : "");
+const stringOf = (v) => scalarText(v).trim();
 const isExternal = (ref) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(ref);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 /** encodeURIComponent per path segment, the same in PHP (rawurlencode with !*'() kept). */
@@ -131,14 +134,14 @@ function normalizePath(path) {
 
 // ---- Grav helpers ----
 
-const isFalse = (v) => ["false", "0", "no", "off"].includes(String(v ?? "").trim().toLowerCase());
-const isTrue = (v) => ["true", "1", "yes", "on"].includes(String(v ?? "").trim().toLowerCase());
+const isFalse = (v) => ["false", "0", "no", "off"].includes(scalarText(v).trim().toLowerCase());
+const isTrue = (v) => ["true", "1", "yes", "on"].includes(scalarText(v).trim().toLowerCase());
 const mapOf = (v) => (isObject(v) ? v : {});
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 /** A list of non-empty strings out of a YAML list or a single value. */
 function stringList(v) {
   const out = [];
-  for (const x of Array.isArray(v) ? v : [v]) if (typeof x === "string" && x.trim() !== "") out.push(x.trim());
+  for (const x of Array.isArray(v) ? v : [v]) if (scalarText(x).trim() !== "") out.push(scalarText(x).trim());
   return out;
 }
 /** A folder name: its ordering prefix (01.), the name Grav routes by, and whether it is a module (_name). */
@@ -170,7 +173,7 @@ function headingOne(line) {
  * and 09-03-2026 or 09.03.2026 (day-month-year). null when the text is none of them.
  */
 export function parseDate(text) {
-  const s = String(text ?? "").trim();
+  const s = scalarText(text).trim();
   let y = 0, mo = 0, d = 0;
   let m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
   if (m) { y = Number(m[1]); mo = Number(m[2]); d = Number(m[3]); }

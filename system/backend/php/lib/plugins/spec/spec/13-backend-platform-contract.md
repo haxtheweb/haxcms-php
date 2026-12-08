@@ -140,7 +140,7 @@ A plugin that changes its data shape between versions ships one step per version
 
 ## 7a. Core writes to the log
 
-Core hands its own server-side failures to the backend's log call, the same way plugins use `ctx.log`, so the log plugin sees what went wrong while someone works without core ever naming it. With no `log.sink` implementer on, the call does nothing and costs nothing (section 8c); core also keeps writing to the runtime's own error output as it does today.
+Core hands its own server-side failures, and at `info` what it did, to the backend's log call, the same way plugins use `ctx.log`, so the log plugin sees what went wrong while someone works without core ever naming it. With no `log.sink` implementer on, the call does nothing and costs nothing (section 8c); core also keeps writing to the runtime's own error output as it does today.
 
 | Where | Level | What the entry says |
 |---|---|---|
@@ -149,11 +149,16 @@ Core hands its own server-side failures to the backend's log call, the same way 
 | A plugin fails to load, enable, install or upgrade (status `failed`) | `error` | plugin id, the step, the reason |
 | A hook subscriber throws, times out or is discarded; a schedule run fails | `warn` | plugin id, hook or schedule, the reason |
 | A site's `site.json` is refused on load (does not parse to an outline) | `error` | the site's name, the reason |
-| A site lists a plugin that is missing or inactive here (spec/14) | `warn` | the site's name, the plugin id |
+| A site lists a plugin that is missing, inactive or limited here (spec/14) | `warn` | the site's name, the plugin id, which of the three |
+| A page, file or the site's settings is created, saved or deleted (the entity after hooks) | `info` | the record's title and id (a site by its name), on which site |
+| An outline save or bulk page change (one entry per operation, not per page) | `info` | the operation, the site, how many pages were created, saved and deleted |
+| A site is created, duplicated, archived (with the name it was archived as) or exported | `info` | the site's name |
 
 - **Server-side only.** Browser console errors are not collected.
 - **Nothing private.** An entry never carries a request body, a token, a header value, a setting marked secret or page content. A person is named by user id only. Paths are relative to the site or `HAXCMS_ROOT`, never absolute.
-- **One line.** Messages are a single line, at most 2,000 characters; the plugin is `core`; `scope` is `system`, or the site's name when a site is involved.
+- **One line.** Messages are a single line, at most 2,000 characters; the plugin is `core`; `scope` is `system`, or `site:<uuid>` when the entry comes from a site's engine.
+- **Activity is opt-in by level.** The `info` rows are written only while a plugin is listening; the log plugin keeps them when its level is `info` (its default, `warn`, drops them). Sign-ins and sign-outs are not activity entries: they would name people.
+- **A plugin's query is the client's.** A backend never hands a plugin a query value of its own routing: haxcms-php's Apache rewrite adds `op=<path>`, which its plugin routes leave out, so an operation can take an `op` parameter (the log plugin's trace filter).
 - **Never fails the request.** A log call that throws is swallowed; the request answers as it would have.
 - Both backends write the same entries for the same failure, checked by the parity tests with the fault-injection scenario ids (`FI-*`).
 

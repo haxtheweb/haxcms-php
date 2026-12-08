@@ -113,9 +113,54 @@ const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 // where a file of the cartridge lives in the new site: files/<path under web_resources>, each segment made safe
 const sitePath = (p) => `files/${String(p).replace(/^web_resources\//, "").split("/").map((x) => x.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^\.+/, "")).filter(Boolean).join("/")}`;
 const unescapePath = (p) => { try { return decodeURIComponent(p); } catch (e) { return p; } };
-// Canvas writes links to course files as $IMS-CC-FILEBASE$/<path>; they become the file's place in the new site
-const relink = (html) => html.replace(/(?:\$|%24)IMS-CC-FILEBASE(?:\$|%24)\/([^"'<>\s?#]+)(?:\?[^"'<>\s#]*)?/g, (m, p) => sitePath(unescapePath(p)));
-const clean = (html) => relink(cleanHtml(body(String(html ?? "")), ["script", "style"], ["html", "head", "meta", "title", "body"], false)).trim();
+const clean = (html) => cleanHtml(body(String(html ?? "")), ["script", "style"], ["html", "head", "meta", "title", "body"], false).trim();
+
+// A course's links to itself are tokens in place of a URL, written as $TOKEN$ or %24TOKEN%24:
+//   IMS-CC-FILEBASE/<path>                 a course file (IMS_CC_FILEBASE: an older Canvas spelling, still in exports)
+//   WIKI_REFERENCE/pages/<page>            a page (wiki_content/<page>.html)
+//   CANVAS_OBJECT_REFERENCE/<kind>/<id>    a resource by its identifier (a module has no page of its own)
+//   CANVAS_COURSE_REFERENCE/<place>        a place in the course's navigation
+const TOKEN = /^(?:\$|%24)(IMS[-_]CC[-_]FILEBASE|WIKI_REFERENCE|CANVAS_OBJECT_REFERENCE|CANVAS_COURSE_REFERENCE)(?:\$|%24)\/([^?#]*)/;
+const MISSING = "#cartridge-missing";
+
+/**
+ * Points a page's links at the new site: a course file at its place under files/, a page or resource at the page
+ * made from it. A link that has nowhere to go (a file the export left out, a module, the course's navigation) is
+ * unwrapped to its text, an image of a missing file removed, and both counted. Canvas's data-api-* attributes,
+ * which hold the old course's API addresses, go.
+ *
+ * @param {string} html   A page's cleaned content.
+ * @param {object} where  { media: { path: data }, slugs: { resource id: slug }, pages: { wiki file: resource id } }
+ * @param {object} links  Counts, added to: { pages, files, unresolved, missingFiles }.
+ * @returns {string}
+ */
+const relink = (html, where, links) => {
+  const resolve = (value) => {
+    const m = TOKEN.exec(value);
+    if (!m) return value;
+    const [, token, rest] = m;
+    const path = unescapePath(rest);
+    if (/FILEBASE$/.test(token)) {
+      // web_resources/files/<x> is how the canvas_cc gem names web_resources/<x>
+      const found = [`web_resources/${path}`, path.startsWith("files/") ? `web_resources/${path.slice(6)}` : ""].find((p) => p && where.media[p] !== undefined);
+      if (found) { links.files++; return sitePath(found); }
+      links.missingFiles++;
+      return MISSING;
+    }
+    let id = "";
+    if (token === "WIKI_REFERENCE" && path.startsWith("pages/")) id = where.pages[`wiki_content/${path.slice(6).replace(/\/$/, "")}.html`] || "";
+    if (token === "CANVAS_OBJECT_REFERENCE") id = path.split("/")[1] || "";
+    if (id && where.slugs[id]) { links.pages++; return where.slugs[id]; }
+    links.unresolved++;
+    return MISSING;
+  };
+  return html
+    .replace(/\sdata-api-[a-z-]+="[^"]*"/g, "")
+    .replace(/(\s(?:href|src|poster|data)=)"([^"]*)"/g, (m, a, v) => `${a}"${resolve(v)}"`)
+    .replace(/<a\b[^>]*\shref="#cartridge-missing"[^>]*>([\s\S]*?)<\/a\s*>/g, "$1")
+    .replace(/<img\b[^>]*\ssrc="#cartridge-missing"[^>]*>/g, "")
+    .replace(/\s(?:href|src|poster|data)="#cartridge-missing"/g, "");
+};
 
 /** The manifest's resources, in file order: { id, type, href, files, deps }. */
 const readResources = (manifest) => [...manifest.matchAll(/<resource\b([^>]*?)(?:\/>|>([\s\S]*?)<\/resource>)/g)].map((m) => ({
@@ -417,13 +462,20 @@ export function convert(texts, media, name, include) {
     questions.converted += e.questions.converted;
     for (const [k, n] of Object.entries(e.questions.unconverted)) questions.unconverted[k] = (questions.unconverted[k] || 0) + n;
   }
+  // links last, once every page has its slug
+  const bySource = {};
+  for (const it of items) if (itemSource[it.id] && bySource[itemSource[it.id]] === undefined) bySource[itemSource[it.id]] = it.slug;
+  const pages = {};
+  for (const r of resources) for (const p of [r.href, ...r.files]) if (p && p.startsWith("wiki_content/") && pages[p] === undefined) pages[p] = r.id;
+  const links = { pages: 0, files: 0, unresolved: 0, missingFiles: 0 };
+  for (const it of items) it.content = relink(it.content, { media, slugs: bySource, pages }, links);
   const files = Object.keys(media).filter((p) => !p.startsWith("course_settings/")).sort().map((p) => ({ path: sitePath(p), data: media[p] }));
   const course = text(tag(tag(manifest, "lomimscc:title") || tag(manifest, "lom:title"), "lomimscc:string") || tag(tag(manifest, "lom:title"), "lom:string"));
   const title = String(name || "").replace(/\.(imscc|zip)$/i, "").trim() || course || "Imported course";
   const out = { title, items };
   if (files.length) out.files = files;
   if (course !== "") out.site = { description: course };
-  out.stats = { flavor: canvas ? "canvas" : "ims", version: tag(manifest, "schemaversion"), kinds: counts, files: files.length, questions, skipped };
+  out.stats = { flavor: canvas ? "canvas" : "ims", version: tag(manifest, "schemaversion"), kinds: counts, files: files.length, links, questions, skipped };
   return out;
 }
 

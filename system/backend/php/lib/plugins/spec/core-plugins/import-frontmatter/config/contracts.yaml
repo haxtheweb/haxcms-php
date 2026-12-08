@@ -6,6 +6,8 @@ contracts:
     # split  input { text } -> { format: yaml | toml | json | none, data, body }
     #        input { texts: [..] } -> { results: [{ format, data, body }, ..] }   (many pages in one call)
     # parse  input { format: yaml | toml | json, text } -> { data } or { error }
-    # In `data` every map is a map, every list a list, and every other value a string: true, 10 and 2026-03-09 come
-    # back as "true", "10" and "2026-03-09" whichever format they were written in. An empty value is null.
+    # In `data` every map is a map and every list a list. A plain (unquoted) true or false is a boolean, a plain decimal
+    # number a number (10, 1.5; 3.0 is 3) and YAML's null or ~ null; everything else is a string: quoted values, dates
+    # (2026-03-09), 007, 0x1F, yes, and a whole number too large to be exact (past 2^53, kept as its digits). The same
+    # rules for all three formats and both runtimes. An empty value is null.
     operations: [split, parse]

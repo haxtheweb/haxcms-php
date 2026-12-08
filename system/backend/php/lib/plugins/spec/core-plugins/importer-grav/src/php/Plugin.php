@@ -30,7 +30,16 @@ class ImporterGravPlugin {
   private static function ucfirst($s) { return preg_match('/^[a-z]/', $s) ? strtoupper($s[0]) . substr($s, 1) : $s; }
   private static function escAttr($v) { return str_replace(['&', '<', '>', '"'], ['&amp;', '&lt;', '&gt;', '&quot;'], (string) $v); }
   private static function isObject($v) { return is_array($v) && $v !== [] && !array_is_list($v); }
-  private static function stringOf($v) { return is_string($v) ? trim($v) : ''; }
+  // a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read back
+  // as the text they were written with ("true", "10"), the same as index.js; maps, lists and null are no text
+  private static function scalarText($v) {
+    if (is_string($v)) { return $v; }
+    if (is_bool($v)) { return $v ? 'true' : 'false'; }
+    if (is_int($v)) { return (string) $v; }
+    if (is_float($v) && is_finite($v)) { return (string) json_encode($v); }
+    return '';
+  }
+  private static function stringOf($v) { return trim(self::scalarText($v)); }
   private static function isExternal($ref) { return (bool) preg_match('/^([a-z][a-z0-9+.-]*:|\/\/)/i', (string) $ref); }
   // byte order, never PHP's numeric comparison of digit-only names
   private static function byText($a, $b) { $c = strcmp((string) $a, (string) $b); return $c < 0 ? -1 : ($c > 0 ? 1 : 0); }
@@ -132,13 +141,13 @@ class ImporterGravPlugin {
 
   // ---- Grav helpers ----
 
-  private static function isFalse($v) { return in_array(strtolower(trim(is_scalar($v) ? (string) $v : '')), ['false', '0', 'no', 'off'], true); }
-  private static function isTrue($v) { return in_array(strtolower(trim(is_scalar($v) ? (string) $v : '')), ['true', '1', 'yes', 'on'], true); }
+  private static function isFalse($v) { return in_array(strtolower(trim(self::scalarText($v))), ['false', '0', 'no', 'off'], true); }
+  private static function isTrue($v) { return in_array(strtolower(trim(self::scalarText($v))), ['true', '1', 'yes', 'on'], true); }
   private static function mapOf($v) { return self::isObject($v) ? $v : []; }
   /** A list of non-empty strings out of a YAML list or a single value. */
   private static function stringList($v) {
     $out = [];
-    foreach ((is_array($v) && array_is_list($v)) ? $v : [$v] as $x) { if (is_string($x) && trim($x) !== '') { $out[] = trim($x); } }
+    foreach ((is_array($v) && array_is_list($v)) ? $v : [$v] as $x) { if (trim(self::scalarText($x)) !== '') { $out[] = trim(self::scalarText($x)); } }
     return $out;
   }
   /** A folder name: its ordering prefix (01.), the name Grav routes by, and whether it is a module (_name). */
@@ -172,7 +181,7 @@ class ImporterGravPlugin {
    * and 09-03-2026 or 09.03.2026 (day-month-year). null when the text is none of them.
    */
   public static function parseDate($text) {
-    $s = trim(is_scalar($text) ? (string) $text : '');
+    $s = trim(self::scalarText($text));
     if (preg_match('/(\d{4})-(\d{1,2})-(\d{1,2})/', $s, $m)) { $y = (int) $m[1]; $mo = (int) $m[2]; $d = (int) $m[3]; }
     elseif (preg_match('/(\d{1,2})\/(\d{1,2})\/(\d{4})/', $s, $m)) { $mo = (int) $m[1]; $d = (int) $m[2]; $y = (int) $m[3]; }
     elseif (preg_match('/(\d{1,2})[-.](\d{1,2})[-.](\d{4})/', $s, $m)) { $d = (int) $m[1]; $mo = (int) $m[2]; $y = (int) $m[3]; }

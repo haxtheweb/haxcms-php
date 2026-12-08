@@ -9,6 +9,7 @@
 # (input.provides), or every implementer when none are named ({ name: insights.check, provides: [link.status] }).
 # advertise: true lists the contract in the front-end contributions responses (spec/07) as its name and the result
 # names active implementers provide, so a core screen can turn a feature on without naming a plugin.
+# optional: operations an implementer may leave out (the validator and the docs check skip them when absent).
 contracts:
   import.platform:
     description: Turn content from another platform into pages for a new site
@@ -20,7 +21,14 @@ contracts:
     # owns placement: where the new pages go (a new site, or under a parent page) is not the importer's concern.
     # Before the call core gives input.url a scheme (https:// when missing) and applies deployment host aliases, so
     # egress { input: url } opens the host that will really be fetched.
-    operations: [convert]
+    # inspect (optional; haxtheweb/issues/3364, GAPS 30): the same input as convert ->
+    #   { title?, kinds: { <kind>: count, .. }, outline?: [{ title, kind?, children?: [..] }], warnings?: [..] } or
+    #   { error }: what convert would bring over, counted ("10 lessons, 5 quizzes, 120 files"), with no page content
+    #   and no file data, so a screen can show it before anything is imported. An importer that has no inspect is
+    #   called for convert alone; core shows its stats after the import instead.
+    operations: [convert, inspect]
+    # operations an implementer may leave out; core calls one only where the implementer has it
+    optional: [inspect]
   import.file:
     description: Turn an uploaded file (docx, pdf, pptx, xlsx, markdown, html) into pages of the current or a new site
     dispatch: accepts

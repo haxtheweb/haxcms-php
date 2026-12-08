@@ -96,3 +96,24 @@
                 files: [{ path: files/Uploaded-Media/cell-diagram.png }]
                 stats: { kinds: { quiz: 2 }, questions: { converted: 12, unconverted: { essay_question: 1, calculated_question: 1, "cc.essay.v0p1": 1 } }, skipped: { lti: 0, announcement: 1 } }
           notContains: ["bad()", "Cell quiz (cartridge title)", "Nothing at all", "Hi all", "Welcome", "<script"]
+- id: importer-cartridge-006
+  title: "a course's links to itself point at the new site; links with nowhere to go become their text"
+  given: "tests/fixtures/canvas-links.imscc: two pages and an assignment in a module; links written as $WIKI_REFERENCE$, $CANVAS_OBJECT_REFERENCE$ (an assignment, a module), $CANVAS_COURSE_REFERENCE$, and $IMS-CC-FILEBASE$ in both spellings, encoded and not, to a file in the cartridge (by the canvas_cc files/ name) and to two it left out; Canvas data-api attributes"
+  when: "convert"
+  then: "page and assignment links point at the pages made from them; the image points at files/; the module, navigation, left-out page and left-out file links are unwrapped to their text, the missing image removed; data-api attributes gone; stats.links counts each"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-links.imscc }] } }
+        expect:
+          status: 200
+          body:
+            - plugin: importer-cartridge
+              result:
+                items:
+                  - { id: item-1, title: Week 1, slug: week-1, parent: null }
+                  - { id: item-2, title: Start here, slug: start-here, parent: item-1, content: "<p>Read <a href=\"next-steps\">the next steps</a> and write <a title=\"Essay\" href=\"essay\">the essay</a>.</p>\n<p>The diagram: <img src=\"files/diagram.png\" alt=\"Diagram\"></p>\n<p>Print the handout, then go back to the module or your grades.</p>" }
+                  - { id: item-3, title: Next steps, slug: next-steps, parent: item-1, content: "<p>Back to <a href=\"start-here\">the start</a> or a page left out.</p>" }
+                  - { id: item-4, title: Essay, slug: essay, parent: item-1, content: "<p>500 words.</p>" }
+                files: [{ path: files/diagram.png }]
+                stats: { flavor: canvas, links: { pages: 3, files: 1, unresolved: 3, missingFiles: 2 } }
+          notContains: ["$IMS", "%24", "REFERENCE", "data-api", "#cartridge-missing", "example.instructure.com"]

@@ -29,7 +29,12 @@ function titleSlug(title) {
 const ucfirst = (s) => (/^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const escAttr = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const stringOf = (v) => (typeof v === "string" ? v.trim() : "");
+// a front matter value as text: import-frontmatter types plain booleans and numbers (true, 10), so they are read
+// back as the text they were written with ("true", "10"); maps, lists and null are no text
+const scalarText = (v) => (typeof v === "string" ? v : typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v)) ? String(v) : "");
+// a value Liquid or a shortcode can print: text, or a typed boolean or number (printed as written, scalarText)
+const isScalar = (v) => typeof v === "string" || typeof v === "boolean" || (typeof v === "number" && Number.isFinite(v));
+const stringOf = (v) => scalarText(v).trim();
 const isExternal = (ref) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(ref);
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 /** encodeURIComponent per path segment, the same in PHP (rawurlencode with !*'() kept). */
@@ -133,7 +138,7 @@ function normalizePath(path) {
 
 // ---- Hugo helpers ----
 
-const isTrue = (v) => String(v ?? "").trim().toLowerCase() === "true";
+const isTrue = (v) => scalarText(v).trim().toLowerCase() === "true";
 const mapOf = (v) => (isObject(v) ? v : {});
 const lower = (s) => s.replace(/[A-Z]/g, (c) => c.toLowerCase());
 const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -144,11 +149,11 @@ const trimSlashes = (s) => ltrim(rtrim(s, "/"), "/");
 const withoutQuery = (ref) => ref.split("#")[0].split("?")[0];
 const dirOf = (path) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "");
 const baseOf = (path) => path.slice(path.lastIndexOf("/") + 1);
-const intOf = (v) => (/^-?\d{1,9}$/.test(String(v ?? "").trim()) ? Number(String(v).trim()) : 0);
+const intOf = (v) => (/^-?\d{1,9}$/.test(scalarText(v).trim()) ? Number(scalarText(v).trim()) : 0);
 /** A list of non-empty strings out of a list or a single value. */
 function stringList(v) {
   const out = [];
-  for (const x of Array.isArray(v) ? v : [v]) if (typeof x === "string" && x.trim() !== "") out.push(x.trim());
+  for (const x of Array.isArray(v) ? v : [v]) if (scalarText(x).trim() !== "") out.push(scalarText(x).trim());
   return out;
 }
 function titleFromName(name) {
@@ -170,7 +175,7 @@ function headingOne(line) {
  * A date with no offset is read as UTC. null when the text does not start with a date.
  */
 export function parseDate(text) {
-  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(String(text ?? "").trim());
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?[ ]?(Z|[+-]\d{2}:?\d{2})?)?/.exec(scalarText(text).trim());
   if (!m) return null;
   const mo = Number(m[2]);
   const d = Number(m[3]);
@@ -374,7 +379,7 @@ function shortcodes(text, node, st, pageClosers = null) {
       if (/^[A-Za-z0-9_-]+$/.test(id)) return `\n\n<video-player source="${name === "youtube" ? "https://www.youtube.com/watch?v=" : "https://vimeo.com/"}${id}"></video-player>\n\n`;
     }
     if (name === "highlight" && closers.has(name)) return `\n\`\`\`${/^[A-Za-z0-9_+-]+$/.test(first) ? first : ""}\n`;
-    if (name === "param" && typeof st.params[first] === "string" && Object.prototype.hasOwnProperty.call(st.params, first)) return st.params[first];
+    if (name === "param" && Object.prototype.hasOwnProperty.call(st.params, first) && isScalar(st.params[first])) return scalarText(st.params[first]);
     bump(st, `shortcode:${name}`);
     // a shortcode that wraps content keeps its title (a tab's label, a details summary): the text under it is the
     // author's and reads wrong without it. The title is a named title, label or summary, or a quoted first argument.
