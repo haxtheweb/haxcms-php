@@ -1,0 +1,1289 @@
+{
+  "title": "Lineage (the lineage entity) and the attribution notice",
+  "spec": "ENTITIES.md#lineage-the-lineage-entity",
+  "definition": {
+    "type": "lineage",
+    "scope": "site",
+    "description": "Where a site made from a remixed Kit came from (kit-schema lineage), kept in the site's public _config so attribution travels with it",
+    "primaryKey": "key",
+    "uniqueKeys": ["key"],
+    "requiredFields": ["key"],
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "site",
+      "location": "{key}.json",
+      "keys": ["lineage"],
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entries"],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "source",
+                "author",
+                "license",
+                "modified",
+                "date"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "author": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name"],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    }
+                  }
+                },
+                "assembledBy": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name"],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    }
+                  }
+                },
+                "generator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name"],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    }
+                  }
+                },
+                "license": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "url"],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "url": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    }
+                  }
+                },
+                "kit": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["supplier", "id"],
+                  "properties": {
+                    "supplier": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 63
+                    }
+                  }
+                },
+                "modified": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 10
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "supportedOperations": ["load", "save"],
+    "endpoints": ["/x/api/v1/lineage"],
+    "formats": ["json"],
+    "auth": "public",
+    "enabled": true
+  },
+  "notes": "save (what PUT /x/api/v1/lineage does), load and read work on the site's lineage (read is what GET /x/api/v1/lineage answers in data). remixAllowed checks an offered lineage the way the Workbench does before taking a payload. notice and stampNotice build and place the attribution notice; their expected strings are exact.",
+  "cases": [
+    {
+      "id": "LIN-01",
+      "title": "the lineage entity in entities.yaml is this file's definition",
+      "steps": [
+        {
+          "op": "definitionMatches",
+          "expect": {
+            "matches": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-02",
+      "title": "a valid lineage is saved at the site's _config/lineage.json and loads back",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/lineage.json",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "entries": [
+                {
+                  "title": "Intro to the Web",
+                  "source": "https://course.example.edu/intro-to-the-web/",
+                  "author": {
+                    "name": "Example University",
+                    "url": "https://example.edu/"
+                  },
+                  "license": {
+                    "id": "CC-BY-SA-4.0",
+                    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                  },
+                  "kit": {
+                    "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                    "id": "intro-to-the-web"
+                  },
+                  "modified": false,
+                  "date": "2026-09-01"
+                },
+                {
+                  "title": "Intro to the Web, community college edition",
+                  "source": "https://cc.example.org/web-101/",
+                  "author": {
+                    "name": "A. Teacher"
+                  },
+                  "assembledBy": {
+                    "name": "Example Community College",
+                    "url": "https://cc.example.org/"
+                  },
+                  "license": {
+                    "id": "CC-BY-SA-4.0",
+                    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                  },
+                  "modified": true,
+                  "date": "2026-11-20",
+                  "generator": {
+                    "name": "Remix this site",
+                    "url": "https://cc.example.org/web-101/"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-03",
+      "title": "no lineage loads as no entries",
+      "steps": [
+        {
+          "op": "load",
+          "expect": {
+            "value": null
+          }
+        },
+        {
+          "op": "read",
+          "expect": {
+            "entries": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-04",
+      "title": "an address that is not http or https is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "javascript:alert(1)",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "x",
+                  "url": "ftp://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-4.0",
+                  "url": "data:text/html,x"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "file:///etc/passwd",
+                  "id": "x"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/lineage.json",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-05",
+      "title": "a license id, date or first entry that breaks the rules is refused",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC BY 4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026/09/01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": true,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": []
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-06",
+      "title": "nothing may follow an entry whose license allows no derivatives",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Closed Lab",
+                "source": "https://lab.example.edu/",
+                "author": {
+                  "name": "Lab"
+                },
+                "license": {
+                  "id": "CC-BY-NC-ND-4.0",
+                  "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+                },
+                "modified": false,
+                "date": "2026-10-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Open Lab",
+                "source": "https://lab.example.edu/",
+                "author": {
+                  "name": "Lab"
+                },
+                "license": {
+                  "id": "CC-BY-4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "modified": false,
+                "date": "2026-10-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-07",
+      "title": "remixing is refused when the last license allows no derivatives, ignoring case",
+      "steps": [
+        {
+          "op": "remixAllowed",
+          "entries": [
+            {
+              "title": "Closed Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "CC-BY-NC-ND-4.0",
+                "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "error": "license-forbids-remix"
+          }
+        },
+        {
+          "op": "remixAllowed",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "cc-by-nd-4.0",
+                "url": "https://creativecommons.org/licenses/by-nd/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "error": "license-forbids-remix"
+          }
+        },
+        {
+          "op": "remixAllowed",
+          "entries": [
+            {
+              "title": "Intro to the Web",
+              "source": "https://course.example.edu/intro-to-the-web/",
+              "author": {
+                "name": "Example University",
+                "url": "https://example.edu/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "kit": {
+                "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                "id": "intro-to-the-web"
+              },
+              "modified": false,
+              "date": "2026-09-01"
+            },
+            {
+              "title": "Intro to the Web, community college edition",
+              "source": "https://cc.example.org/web-101/",
+              "author": {
+                "name": "A. Teacher"
+              },
+              "assembledBy": {
+                "name": "Example Community College",
+                "url": "https://cc.example.org/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "modified": true,
+              "date": "2026-11-20",
+              "generator": {
+                "name": "Remix this site",
+                "url": "https://cc.example.org/web-101/"
+              }
+            }
+          ],
+          "expect": {
+            "allowed": true
+          }
+        },
+        {
+          "op": "remixAllowed",
+          "entries": [
+            {
+              "title": "Intro to the Web",
+              "source": "javascript:x",
+              "author": {
+                "name": "Example University",
+                "url": "https://example.edu/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "kit": {
+                "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                "id": "intro-to-the-web"
+              },
+              "modified": false,
+              "date": "2026-09-01"
+            }
+          ],
+          "expect": {
+            "error": "invalid-lineage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-08",
+      "title": "a lineage is ShareAlike when any entry's license has an SA part",
+      "steps": [
+        {
+          "op": "shareAlike",
+          "entries": [
+            {
+              "title": "Intro to the Web",
+              "source": "https://course.example.edu/intro-to-the-web/",
+              "author": {
+                "name": "Example University",
+                "url": "https://example.edu/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "kit": {
+                "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                "id": "intro-to-the-web"
+              },
+              "modified": false,
+              "date": "2026-09-01"
+            },
+            {
+              "title": "Intro to the Web, community college edition",
+              "source": "https://cc.example.org/web-101/",
+              "author": {
+                "name": "A. Teacher"
+              },
+              "assembledBy": {
+                "name": "Example Community College",
+                "url": "https://cc.example.org/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "modified": true,
+              "date": "2026-11-20",
+              "generator": {
+                "name": "Remix this site",
+                "url": "https://cc.example.org/web-101/"
+              }
+            }
+          ],
+          "expect": {
+            "shareAlike": true
+          }
+        },
+        {
+          "op": "shareAlike",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "CC-BY-4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "shareAlike": false
+          }
+        },
+        {
+          "op": "shareAlike",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "cc-by-nc-sa-4.0",
+                "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            },
+            {
+              "title": "Intro to the Web, community college edition",
+              "source": "https://cc.example.org/web-101/",
+              "author": {
+                "name": "A. Teacher"
+              },
+              "assembledBy": {
+                "name": "Example Community College",
+                "url": "https://cc.example.org/"
+              },
+              "license": {
+                "id": "CC-BY-4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              "modified": true,
+              "date": "2026-11-20",
+              "generator": {
+                "name": "Remix this site",
+                "url": "https://cc.example.org/web-101/"
+              }
+            }
+          ],
+          "expect": {
+            "shareAlike": true
+          }
+        },
+        {
+          "op": "shareAlike",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "MIT-SAMPLE",
+                "url": "https://example.org/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "shareAlike": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-09",
+      "title": "the attribution notice lists every entry, oldest first, with author links, licenses and changed",
+      "steps": [
+        {
+          "op": "notice",
+          "entries": [
+            {
+              "title": "Intro to the Web",
+              "source": "https://course.example.edu/intro-to-the-web/",
+              "author": {
+                "name": "Example University",
+                "url": "https://example.edu/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "kit": {
+                "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                "id": "intro-to-the-web"
+              },
+              "modified": false,
+              "date": "2026-09-01"
+            },
+            {
+              "title": "Intro to the Web, community college edition",
+              "source": "https://cc.example.org/web-101/",
+              "author": {
+                "name": "A. Teacher"
+              },
+              "assembledBy": {
+                "name": "Example Community College",
+                "url": "https://cc.example.org/"
+              },
+              "license": {
+                "id": "CC-BY-SA-4.0",
+                "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+              },
+              "modified": true,
+              "date": "2026-11-20",
+              "generator": {
+                "name": "Remix this site",
+                "url": "https://cc.example.org/web-101/"
+              }
+            }
+          ],
+          "expect": {
+            "html": "<aside class=\"haxcms-attribution\" data-haxcms-attribution aria-label=\"Attribution\"><p>This site is a remix of:</p><ul><li><a href=\"https://course.example.edu/intro-to-the-web/\">Intro to the Web</a> by <a href=\"https://example.edu/\">Example University</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license\">CC-BY-SA-4.0</a></li><li><a href=\"https://cc.example.org/web-101/\">Intro to the Web, community college edition</a> by A. Teacher, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license\">CC-BY-SA-4.0</a>, changed</li></ul></aside>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-10",
+      "title": "the attribution notice escapes every text and attribute",
+      "steps": [
+        {
+          "op": "notice",
+          "entries": [
+            {
+              "title": "<script>alert(1)</script> & \"quotes\"",
+              "source": "https://evil.example/?a=1&b=\"2\"",
+              "author": {
+                "name": "<b>Me</b>",
+                "url": "https://evil.example/\"onmouseover=\"x"
+              },
+              "license": {
+                "id": "CC-BY-4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "html": "<aside class=\"haxcms-attribution\" data-haxcms-attribution aria-label=\"Attribution\"><p>This site is a remix of:</p><ul><li><a href=\"https://evil.example/?a=1&amp;b=&quot;2&quot;\">&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;</a> by <a href=\"https://evil.example/&quot;onmouseover=&quot;x\">&lt;b&gt;Me&lt;/b&gt;</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC-BY-4.0</a></li></ul></aside>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-11",
+      "title": "no lineage, no notice",
+      "steps": [
+        {
+          "op": "notice",
+          "entries": [],
+          "expect": {
+            "html": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-12",
+      "title": "the notice is stamped as the last child of footerPrimary, or before </body> when the theme draws none",
+      "steps": [
+        {
+          "op": "stampNotice",
+          "markup": "<div><site-region name=\"header\"></site-region><site-region name=\"footerPrimary\"><p>records</p></site-region></div>",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "CC-BY-4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "markup": "<div><site-region name=\"header\"></site-region><site-region name=\"footerPrimary\"><p>records</p><aside class=\"haxcms-attribution\" data-haxcms-attribution aria-label=\"Attribution\"><p>This site is a remix of:</p><ul><li><a href=\"https://lab.example.edu/\">Open Lab</a> by Lab, <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC-BY-4.0</a></li></ul></aside></site-region></div>"
+          }
+        },
+        {
+          "op": "stampNotice",
+          "markup": "<html><body><main>page</main></body></html>",
+          "entries": [
+            {
+              "title": "Open Lab",
+              "source": "https://lab.example.edu/",
+              "author": {
+                "name": "Lab"
+              },
+              "license": {
+                "id": "CC-BY-4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/"
+              },
+              "modified": false,
+              "date": "2026-10-01"
+            }
+          ],
+          "expect": {
+            "markup": "<html><body><main>page</main><aside class=\"haxcms-attribution\" data-haxcms-attribution aria-label=\"Attribution\"><p>This site is a remix of:</p><ul><li><a href=\"https://lab.example.edu/\">Open Lab</a> by Lab, <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC-BY-4.0</a></li></ul></aside></body></html>"
+          }
+        },
+        {
+          "op": "stampNotice",
+          "markup": "<html><body><main>page</main></body></html>",
+          "entries": [],
+          "expect": {
+            "markup": "<html><body><main>page</main></body></html>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LIN-13",
+      "title": "a save may only extend the stored lineage: every stored entry kept, unchanged and in order, at the start",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Open Lab",
+                "source": "https://lab.example.edu/",
+                "author": {
+                  "name": "Lab"
+                },
+                "license": {
+                  "id": "CC-BY-4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "modified": false,
+                "date": "2026-10-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "lineage-not-extended"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              }
+            ]
+          },
+          "expect": {
+            "error": "lineage-not-extended"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Renamed",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "error": "lineage-not-extended"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "entries": [
+              {
+                "title": "Intro to the Web",
+                "source": "https://course.example.edu/intro-to-the-web/",
+                "author": {
+                  "name": "Example University",
+                  "url": "https://example.edu/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "kit": {
+                  "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                  "id": "intro-to-the-web"
+                },
+                "modified": false,
+                "date": "2026-09-01"
+              },
+              {
+                "title": "Intro to the Web, community college edition",
+                "source": "https://cc.example.org/web-101/",
+                "author": {
+                  "name": "A. Teacher"
+                },
+                "assembledBy": {
+                  "name": "Example Community College",
+                  "url": "https://cc.example.org/"
+                },
+                "license": {
+                  "id": "CC-BY-SA-4.0",
+                  "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "modified": true,
+                "date": "2026-11-20",
+                "generator": {
+                  "name": "Remix this site",
+                  "url": "https://cc.example.org/web-101/"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "entries": [
+                {
+                  "title": "Intro to the Web",
+                  "source": "https://course.example.edu/intro-to-the-web/",
+                  "author": {
+                    "name": "Example University",
+                    "url": "https://example.edu/"
+                  },
+                  "license": {
+                    "id": "CC-BY-SA-4.0",
+                    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                  },
+                  "kit": {
+                    "supplier": "https://course.example.edu/.well-known/kit-supplier.json",
+                    "id": "intro-to-the-web"
+                  },
+                  "modified": false,
+                  "date": "2026-09-01"
+                },
+                {
+                  "title": "Intro to the Web, community college edition",
+                  "source": "https://cc.example.org/web-101/",
+                  "author": {
+                    "name": "A. Teacher"
+                  },
+                  "assembledBy": {
+                    "name": "Example Community College",
+                    "url": "https://cc.example.org/"
+                  },
+                  "license": {
+                    "id": "CC-BY-SA-4.0",
+                    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+                  },
+                  "modified": true,
+                  "date": "2026-11-20",
+                  "generator": {
+                    "name": "Remix this site",
+                    "url": "https://cc.example.org/web-101/"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
