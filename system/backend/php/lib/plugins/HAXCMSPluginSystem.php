@@ -209,6 +209,69 @@ class HAXCMSPluginSystem
         ];
     }
 
+    // ---- core's activity in the log (spec/13 section 7a) ----
+    // What core did, at info level, next to the failures it logs: a page, file or site settings saved, created or
+    // deleted, an outline or bulk change, a site created, duplicated, archived or exported. Written only where a
+    // plugin is listening (the log plugin keeps it when its level is info), named by titles, ids and site names:
+    // never page content, user names or absolute paths. haxcms-nodejs writes the same words (pluginSystem.activity).
+    const ACTIVITY_PAST = ['create' => 'created', 'update' => 'saved', 'delete' => 'deleted'];
+    const ACTIVITY_LABEL_MAX = 80;
+
+    public static function activityName($value)
+    {
+        $text = trim(preg_replace('/[\x00-\x1f\x7f]+/', ' ', $value === null ? '' : (is_scalar($value) ? (string) $value : '')));
+        if ($text === '') {
+            return '(unnamed)';
+        }
+        return mb_strlen($text) <= self::ACTIVITY_LABEL_MAX ? $text : mb_substr($text, 0, self::ACTIVITY_LABEL_MAX) . '…';
+    }
+
+    /** A record as a person knows it: its title and id, or its name. */
+    public static function activityLabel($type, $record)
+    {
+        $r = is_array($record) ? $record : [];
+        if ($type === 'site') {
+            $meta = isset($r['metadata']['site']) && is_array($r['metadata']['site']) ? $r['metadata']['site'] : [];
+            return self::activityName(($meta['name'] ?? null) ?: (($r['title'] ?? null) ?: ($r['id'] ?? null)));
+        }
+        $title = ($r['title'] ?? null) ?: (($r['name'] ?? null) ?: '');
+        $id = isset($r['id']) && is_scalar($r['id']) ? (string) $r['id'] : '';
+        if ($title !== '' && $id !== '' && (string) $title !== $id) {
+            return self::activityName($title) . ' (' . self::activityName($id) . ')';
+        }
+        return self::activityName($title !== '' ? $title : $id);
+    }
+
+    private static function onSite($site)
+    {
+        $name = ($site && isset($site->manifest->metadata->site->name)) ? $site->manifest->metadata->site->name : (($site && isset($site->name)) ? $site->name : '');
+        return ($name !== '' && is_scalar($name)) ? ' on site ' . self::activityName($name) : '';
+    }
+
+    /** The entry a site event writes, or null for an event that writes none. */
+    public static function activityEvent($hook, $subject)
+    {
+        $s = is_array($subject) ? $subject : [];
+        switch ($hook) {
+            case 'site.after.create':
+                return 'site created: ' . self::activityName($s['name'] ?? null);
+            case 'site.after.duplicate':
+                return 'site duplicated: ' . self::activityName($s['source'] ?? null) . ' to ' . self::activityName($s['name'] ?? null);
+            case 'site.after.archive':
+                return 'site archived: ' . self::activityName($s['name'] ?? null)
+                    . (!empty($s['archivedName']) && $s['archivedName'] !== ($s['name'] ?? null) ? ' (as ' . self::activityName($s['archivedName']) . ')' : '');
+            case 'site.after.export':
+                return 'site exported: ' . self::activityName($s['name'] ?? null);
+        }
+        return null;
+    }
+
+    private static function activity($h, $text)
+    {
+        include_once __DIR__ . '/../HAXCMSCoreLog.php';
+        $h->log[] = ['level' => 'info', 'plugin' => 'core', 'message' => HAXCMSCoreLog::cleanMessage($text)];
+    }
+
     /**
      * A site that lists a plugin missing or not running here (a site moved between a server and the browser, or a
      * plugin removed since): one warning per plugin in the log (spec/13 section 7a, spec/14), once per engine load.
@@ -468,6 +531,8 @@ class HAXCMSPluginSystem
         }
         $op = !empty($opts['delete']) ? 'delete' : ($previous ? 'update' : 'create');
         $r = $h->fire("entity.after.$op", HAXCMSPluginEngine::json($record), ['entity' => $type, 'previous' => HAXCMSPluginEngine::json($previous)]);
+        self::activity($h, ($type === 'site' ? 'site settings' : $type) . ' ' . self::ACTIVITY_PAST[$op] . ': '
+            . self::activityLabel($type, HAXCMSPluginEngine::json($record !== null ? $record : $previous)) . self::onSite($site));
         self::settle($h);
         return ['warnings' => $r['warnings']];
     }
@@ -519,6 +584,14 @@ class HAXCMSPluginSystem
             }
             return null;
         }, ['bulk' => true, 'origin' => $opts['origin'] ?? 'core']);
+        $counts = [];
+        foreach (['create', 'update', 'delete'] as $op) {
+            $n = count(array_filter($changes, function ($c) use ($op) { return ($c['op'] ?? null) === $op; }));
+            if ($n > 0) {
+                $counts[] = $n . ' ' . self::ACTIVITY_PAST[$op];
+            }
+        }
+        self::activity($h, ($opts['origin'] ?? 'bulk change') . self::onSite($site) . ': ' . $type . 's ' . implode(', ', $counts));
         self::settle($h);
         return ['warnings' => $warnings];
     }
@@ -542,6 +615,10 @@ class HAXCMSPluginSystem
                 return $none;
             }
             $r = $h->fire($hook, HAXCMSPluginEngine::json($subject), $opts['extra'] ?? []);
+            $said = self::activityEvent($hook, HAXCMSPluginEngine::json($subject));
+            if ($said !== null) {
+                self::activity($h, $said);
+            }
             self::settle($h);
             return ['veto' => $r['veto'] ?? null, 'warnings' => $r['warnings'] ?? []];
         } catch (\Throwable $e) {

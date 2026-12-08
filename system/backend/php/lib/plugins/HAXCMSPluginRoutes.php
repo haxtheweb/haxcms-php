@@ -308,7 +308,7 @@ class HAXCMSPluginRoutes
                 foreach ((is_array($api) ? ($api['paths'] ?? []) : []) as $verbs) {
                     $op = is_array($verbs) ? ($verbs['get'] ?? null) : null;
                     if (is_array($op) && ($op['x-hax-well-known'] ?? null) === $name && isset($op['operationId'])) {
-                        $r = $h->call($op['operationId'], ['params' => [], 'query' => $_GET, 'body' => [], 'headers' => self::requestHeaders()], 'none');
+                        $r = $h->call($op['operationId'], ['params' => [], 'query' => self::requestQuery(), 'body' => [], 'headers' => self::requestHeaders()], 'none');
                         self::send($r['status'] ?? 200, array_key_exists('body', $r) ? $r['body'] : null);
                         return true;
                     }
@@ -388,6 +388,27 @@ class HAXCMSPluginRoutes
         return is_array($json) ? $json : [];
     }
 
+    /**
+     * The request's query values as the client sent them. Apache rewrites every API request to
+     * api.php?op=<path> (system/.htaccess, QSA), so $_GET carries that path as "op" unless the client sent an "op"
+     * of its own (which then wins). That routing value is never handed to a plugin: an operation with an "op"
+     * parameter (the log plugin's trace filter) would otherwise filter by the route path. haxcms-nodejs has no such
+     * value (req.query is the client's).
+     */
+    public static function requestQuery(?array $get = null, $requestUri = null)
+    {
+        $query = $get ?? $_GET;
+        if (!isset($query['op']) || !is_string($query['op'])) {
+            return $query;
+        }
+        $path = (string) parse_url((string) ($requestUri ?? ($_SERVER['REQUEST_URI'] ?? '')), PHP_URL_PATH);
+        $routed = ltrim($query['op'], '/');
+        if ($routed !== '' && substr(rtrim($path, '/'), -strlen(rtrim($routed, '/'))) === rtrim($routed, '/')) {
+            unset($query['op']);
+        }
+        return $query;
+    }
+
     private static function requestHeaders()
     {
         $out = [];
@@ -419,7 +440,7 @@ class HAXCMSPluginRoutes
             }
             $r = $h->call($match['operationId'], [
                 'params' => $match['params'],
-                'query' => $_GET,
+                'query' => self::requestQuery(),
                 'body' => self::requestBody($context),
                 'headers' => self::requestHeaders(),
             // an anonymous call is counted against the caller's address (spec/05)

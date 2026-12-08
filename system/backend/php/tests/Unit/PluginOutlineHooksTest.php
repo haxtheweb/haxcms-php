@@ -409,6 +409,79 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame($stored, $this->siteJson());
     }
 
+    /**
+     * spec/13 7a, core's activity: with the log plugin on at info, an outline save writes one info entry naming the
+     * site and what changed, and with Record traces on its trace is kept (haxtheweb/issues#3485). Mirrors "core's
+     * activity reaches the log" in haxcms-nodejs test/unit/plugin-platform.test.cjs.
+     */
+    public function testAnOutlineSaveIsAnInfoEntryAndATraceInTheLogPlugin(): void
+    {
+        $site = $this->buildSite();
+        putenv('HAXCMS_PLUGIN_DIRS');
+        HAXCMSPluginSystem::reset();
+        $this->assertSame(200, HAXCMSPluginSystem::enable(null, 'log', array())['status']);
+        $this->assertSame(200, HAXCMSPluginSystem::saveSettings(null, 'log', array('traces' => true, 'level' => 'info', 'maxEntries' => 2000, 'maxTraces' => 200))['status']);
+        HAXCMSPluginSystem::reset();
+        try {
+            $this->outlineSaveIsLogged($site);
+        } finally {
+            // the plugin is on in the system records; leave none on for the tests after this one
+            HAXCMSPluginSystem::disable(null, 'log', array());
+            HAXCMSPluginSystem::reset();
+        }
+    }
+
+    private function outlineSaveIsLogged($site): void
+    {
+        $result = $this->runOutline($this->sent());
+        $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
+        $sys = HAXCMSPluginSystem::systemHost();
+        $entries = $sys->call('logList', array('query' => array('plugin' => 'core')), 'both')['body']['items'];
+        $messages = array_map(function ($e) { return $e['message']; }, $entries);
+        $name = $site->manifest->metadata->site->name;
+        $this->assertContains('saveOutline on site ' . $name . ': pages 1 created, 2 saved, 1 deleted', $messages, json_encode($messages));
+        // the activity entry is info, from the site's engine (other core entries, such as a failure the environment
+        // causes, may sit beside it: printed, not asserted)
+        foreach ($entries as $e) {
+            if (strpos($e['message'], 'saveOutline on site ') === 0) {
+                $this->assertSame('info', $e['level']);
+                $this->assertStringStartsWith('site:', $e['scope']);
+            } elseif ($e['level'] !== 'info') {
+                fwrite(STDERR, 'core log entry beside the activity: [' . $e['level'] . '] ' . $e['message'] . "\n");
+            }
+        }
+        $traces = $sys->call('logTraceList', array('query' => array()), 'both')['body'];
+        $this->assertSame(1, $traces['total'], json_encode($traces));
+        $this->assertSame('saveOutline', $traces['items'][0]['op']);
+        $this->assertSame(200, $traces['items'][0]['status']);
+    }
+
+    /**
+     * Apache rewrites every API request to api.php?op=<path>; that routing value never reaches a plugin's query (the
+     * log plugin's op filter matched the route path and hid every trace), while an op the client sent does.
+     */
+    public function testThePluginQueryLeavesOutTheRewritesOp(): void
+    {
+        include_once __DIR__ . '/../../lib/plugins/HAXCMSPluginRoutes.php';
+        $uri = '/system/api/v1/plugins/log/traces?page=2';
+        $this->assertSame(array('page' => '2'), HAXCMSPluginRoutes::requestQuery(array('op' => 'api/v1/plugins/log/traces', 'page' => '2'), $uri));
+        $this->assertSame(array('op' => 'saveOutline'), HAXCMSPluginRoutes::requestQuery(array('op' => 'saveOutline'), $uri));
+        $this->assertSame(array('flag' => 'veto'), HAXCMSPluginRoutes::requestQuery(array('flag' => 'veto'), $uri));
+    }
+
+    public function testCoreActivityNamesRecordsByTitleAndIdAndSiteEventsByName(): void
+    {
+        $this->assertSame('Intro (item-1)', HAXCMSPluginSystem::activityLabel('page', array('id' => 'item-1', 'title' => 'Intro')));
+        $this->assertSame('my-site', HAXCMSPluginSystem::activityLabel('site', array('id' => 'u', 'metadata' => array('site' => array('name' => 'my-site')))));
+        $this->assertSame(81, mb_strlen(HAXCMSPluginSystem::activityName(str_repeat('x', 200))));
+        $this->assertSame('(unnamed)', HAXCMSPluginSystem::activityName(''));
+        $this->assertSame('site created: a', HAXCMSPluginSystem::activityEvent('site.after.create', array('name' => 'a')));
+        $this->assertSame('site duplicated: a to b', HAXCMSPluginSystem::activityEvent('site.after.duplicate', array('source' => 'a', 'name' => 'b')));
+        $this->assertSame('site archived: a (as a-2)', HAXCMSPluginSystem::activityEvent('site.after.archive', array('name' => 'a', 'archivedName' => 'a-2')));
+        $this->assertSame('site exported: a', HAXCMSPluginSystem::activityEvent('site.after.export', array('name' => 'a')));
+        $this->assertNull(HAXCMSPluginSystem::activityEvent('user.after.login', array('name' => 'ada')));
+    }
+
     /** the trace subscriber's last delivery (fx-trace keeps it in its system store) */
     private function traced($site): array
     {
