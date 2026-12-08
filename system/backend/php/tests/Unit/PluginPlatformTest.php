@@ -527,6 +527,8 @@ class PluginPlatformTest extends TestCase
         // the Plugins screen reads the manifest's description and suggests from each entry (spec/03)
         $this->assertArrayHasKey('description', $e);
         $this->assertIsArray($e['suggests']);
+        // hidden is the manifest's hidden: true (a helper the plugin list leaves out); conformance load-123 covers true
+        $this->assertFalse($e['hidden']);
         $this->assertSame('available', $e['status']);
         $this->assertFalse($e['enabled']);
         $this->assertSame(['backend', 'process'], $e['needs']);
