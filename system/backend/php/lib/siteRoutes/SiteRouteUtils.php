@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/../UnicodeTables.php';
 include_once dirname(__FILE__) . '/../CanonicalFormat.php';
 include_once dirname(__FILE__) . '/../HAXCMSApiMessageCodes.php';
 include_once dirname(__FILE__) . '/../OpenApiSpecCache.php';
+include_once dirname(__FILE__) . '/../HAXCMSCoreLog.php';
 class SiteRouteUtils
 {
     /**
@@ -11,6 +12,9 @@ class SiteRouteUtils
      * envelope.
      */
     const ROUTE_HANDLER_ERROR_MESSAGE = 'Server error';
+
+    /** The Throwable the 500 being sent is for, so the plugin log names its message (HAXCMSCoreLog). */
+    private static $routeError = null;
 
     /**
      * Invariant: a Throwable raised inside a system or site API route handler
@@ -93,8 +97,10 @@ class SiteRouteUtils
         @error_log('haxcms: error in API route ' . substr(trim($label), 0, 120) . ': ' . get_class($error) . ': ' . $error->getMessage());
         // a response the handler already started cannot be replaced
         if (PHP_SAPI !== 'cli' && headers_sent()) {
+            HAXCMSCoreLog::routeAnswered(500, trim($label), $error);
             return;
         }
+        self::$routeError = $error;
         self::sendFormattedResponse(
             array('message' => self::ROUTE_HANDLER_ERROR_MESSAGE),
             array(
@@ -977,9 +983,29 @@ class SiteRouteUtils
             else {
                 print self::serializePayload($rawValue, $format);
             }
+            self::logServerError($statusCode, $resourcePath, $payload);
             return;
         }
         print self::serializePayload($payload, $format);
+        self::logServerError($statusCode, $resourcePath, $payload);
+    }
+
+    /**
+     * A 5xx answer goes to the plugin log (spec/13 section 7a): the route,
+     * the status and the error's message (the Throwable a handler raised,
+     * else the message the envelope sent). Only reads what was answered.
+     */
+    private static function logServerError($statusCode, $resourcePath, $payload)
+    {
+        $error = self::$routeError;
+        self::$routeError = null;
+        if ($statusCode < 500) {
+            return;
+        }
+        $said = is_array($payload) && isset($payload['data']) && is_array($payload['data']) && isset($payload['data']['message']) && is_string($payload['data']['message'])
+            ? $payload['data']['message']
+            : '';
+        HAXCMSCoreLog::routeAnswered($statusCode, $resourcePath, $error !== null ? $error : $said);
     }
     public static function setRepresentationHeaders($resourcePath, $allowedFormats, $selectedFormat)
     {

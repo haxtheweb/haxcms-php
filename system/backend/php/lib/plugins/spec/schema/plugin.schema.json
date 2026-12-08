@@ -410,6 +410,11 @@
             "default": false,
             "description": "transaction.after.end only: also receive the transaction's ordered trace events in ctx.subject.trace (spec/06, Traces). Honoured for core and system-tier plugins only; anywhere else the loader reports the subscription as limited and sends no trace."
           },
+          "traceSetting": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+            "description": "With trace: true only: a boolean field of the plugin's settings form that turns the trace on. While it is off, core records nothing for this subscription and the hook runs without a trace (the log plugin's traces setting; spec/06, Traces)."
+          },
           "stage": {
             "type": "string",
             "description": "For hooks whose contract lists stages (render.after: transform, seal, store): which stage this subscription belongs to. Stages run in the contract's order; priority orders subscriptions within a stage. Default: the contract's first stage."

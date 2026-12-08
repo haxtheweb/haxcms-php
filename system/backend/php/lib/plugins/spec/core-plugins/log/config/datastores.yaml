@@ -1,3 +1,6 @@
 stores:
   # one log for the deployment: { next, items }; next is the id the next entry gets, so ids never repeat after a delete
   - { id: entries, scope: system, file: entries.json }
+  # trace mode (spec/13 7b): one record per transaction, { next, items }, capped at maxTraces; kept when traces is
+  # turned off, until deleted
+  - { id: traces, scope: system, file: traces.json }
