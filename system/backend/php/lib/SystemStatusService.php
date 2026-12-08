@@ -137,6 +137,18 @@ class HAXCMSSystemStatusService
             );
         }
         if (!file_exists($directoryPath)) {
+            // archiving a site and downloading one create their folder the first time
+            // they run, so a fresh install without them is complete
+            if (!empty($directory['createdOnUse'])) {
+                return array(
+                    'key' => $key,
+                    'tone' => 'info',
+                    'title' => $title,
+                    'value' => 'Not created yet',
+                    'description' => 'Created the first time it is needed: ' . $directoryPath,
+                    'required' => $required,
+                );
+            }
             return array(
                 'key' => $key,
                 'tone' => $required ? 'error' : 'warning',
@@ -571,12 +583,14 @@ class HAXCMSSystemStatusService
                 ),
                 array(
                     'key' => 'published-directory',
+                    'createdOnUse' => true,
                     'title' => 'Published directory',
                     'path' => self::joinPath($rootPath, $publishedDirectoryName),
                     'required' => true,
                 ),
                 array(
                     'key' => 'archived-directory',
+                    'createdOnUse' => true,
                     'title' => 'Archived directory',
                     'path' => self::joinPath($rootPath, $archivedDirectoryName),
                     'required' => true,
@@ -658,12 +672,14 @@ class HAXCMSSystemStatusService
                 ),
                 array(
                     'key' => 'published-directory',
+                    'createdOnUse' => true,
                     'title' => 'Published directory',
                     'path' => self::joinPath($normalizedRootPath, '_published'),
                     'required' => true,
                 ),
                 array(
                     'key' => 'archived-directory',
+                    'createdOnUse' => true,
                     'title' => 'Archived directory',
                     'path' => self::joinPath($normalizedRootPath, '_archived'),
                     'required' => true,

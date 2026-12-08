@@ -78,6 +78,20 @@ class SystemStatusServiceGapsTest extends TestCase
         $this->assertSame('unknown', $report['summary']['haxcmsVersionCurrent']);
     }
 
+    public function testFoldersCreatedOnUseAreNotErrorsWhileMissing(): void
+    {
+        $report = HAXCMSSystemStatusService::buildInstallerStatusReport($this->tmp);
+        foreach (array('published-directory', 'archived-directory') as $key) {
+            $row = $this->row($report['rows'], $key);
+            $this->assertSame('info', $row['tone'], $key);
+            $this->assertSame('Not created yet', $row['value'], $key);
+            $this->assertArrayNotHasKey('suggestedCommand', $row, $key);
+        }
+        // a folder that must exist still fails when missing
+        $this->assertSame('Missing', $this->row($report['rows'], 'sites-directory')['value']);
+        $this->assertSame('error', $this->row($report['rows'], 'sites-directory')['tone']);
+    }
+
     public function testDirectoryRowWithoutPathIsUnavailable(): void
     {
         $owner = array('uid' => null, 'gid' => null);
