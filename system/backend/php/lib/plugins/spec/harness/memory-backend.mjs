@@ -24,6 +24,8 @@ import SPEC_PACKAGE from "../package.json" with { type: "json" };
 const here = () => dirname(fileURLToPath(import.meta.url));
 const readAny = (p) => (p.endsWith(".json") ? JSON.parse(readFileSync(p, "utf8")) : parse(readFileSync(p, "utf8")));
 const CORE_CONTRACTS = CORE_CONTRACTS_FILE.contracts;
+// core's Markdown renderer for import.file (coreImportFile), made on first use
+let coreMarkdown = null;
 // a plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group, screen
 // operation, nothing else; null when it has none
 const adminOf = (a) => {
@@ -87,9 +89,27 @@ export function readZip(b64, { match = ".*", maxEntries = 5000, maxBytes = 100 *
   let p = buf.readUInt32LE(eocd + 16);
   for (let n = 0; n < count; n++) {
     if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error("corrupt zip central directory");
-    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), usize = buf.readUInt32LE(p + 24);
-    const nlen = buf.readUInt16LE(p + 28), elen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
+    const method = buf.readUInt16LE(p + 10), csize32 = buf.readUInt32LE(p + 20), usize32 = buf.readUInt32LE(p + 24);
+    const nlen = buf.readUInt16LE(p + 28), elen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32), off32 = buf.readUInt32LE(p + 42);
     const name = buf.toString("utf8", p + 46, p + 46 + nlen);
+    // Zip64 (Canvas course exports use it even for small files): a 32-bit field of 0xffffffff means the real value is
+    // in the extra field 0x0001, in the order uncompressed size, compressed size, local header offset
+    let usize = usize32, csize = csize32, off = off32;
+    if (usize32 === 0xffffffff || csize32 === 0xffffffff || off32 === 0xffffffff) {
+      let x = p + 46 + nlen;
+      const xEnd = x + elen;
+      while (x + 4 <= xEnd) {
+        const id = buf.readUInt16LE(x), len = buf.readUInt16LE(x + 2);
+        if (id === 0x0001) {
+          let q = x + 4;
+          if (usize32 === 0xffffffff) { usize = Number(buf.readBigUInt64LE(q)); q += 8; }
+          if (csize32 === 0xffffffff) { csize = Number(buf.readBigUInt64LE(q)); q += 8; }
+          if (off32 === 0xffffffff) off = Number(buf.readBigUInt64LE(q));
+          break;
+        }
+        x += 4 + len;
+      }
+    }
     p += 46 + nlen + elen + clen;
     if (name.endsWith("/") || !re.test(name)) continue;
     total += usize;
@@ -393,8 +413,60 @@ export class MemoryBackend {
     const items = r.result.items || outlineFromHtml(r.result.html || "", { method: input.method || "site", type: input.type || "", parentId: input.parentId || null, titleValue: title });
     return { status: 200, body: { plugin: r.plugin, title, items, ...(r.result.files ? { files: r.result.files.map((f) => f.path) } : {}) } };
   }
-  // what an import screen (or any chooser) lists for a contract
-  contractImplementers(name) { return this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, name)).map((x) => ({ id: x.id, title: x.manifest.title, description: x.manifest.description, ...(implEntry(x.manifest, name).accepts ? { accepts: implEntry(x.manifest, name).accepts } : {}), ...(implEntry(x.manifest, name).provides ? { provides: implEntry(x.manifest, name).provides } : {}) })); }
+  // core's own answer to import.file for the extensions the contract lists as `core` (Markdown): the same steps as the
+  // backends' Markdown import (bytes as UTF-8, or Windows-1252 when they are not; BOM dropped; a leading front matter
+  // title taken off; markdown-it 14 with html on, linkify off and footnotes). Core sanitizes page HTML when it saves, as
+  // for every import. A host replaces this with its own core code (haxcms-nodejs src/lib/markdownImport.js,
+  // haxcms-php MarkdownImport.php); markdown-it loads only when this runs, so a host that replaces it never loads it.
+  async coreImportFile(input) {
+    const bytes = Buffer.from(String((input && input.data) || ""), "base64");
+    if (!bytes.length) return { error: "Uploaded file is empty" };
+    if (bytes.includes(0)) return { error: "Uploaded file is not a valid text file." };
+    let text;
+    try { text = new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { text = new TextDecoder("windows-1252").decode(bytes); }
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    text = text.replace(/\r\n?/g, "\n");
+    let title = "", body = text;
+    const fm = /^---[ \t]*\n([\s\S]*?)\n(?:---|\.\.\.)[ \t]*(?:\n|$)/.exec(text);
+    if (fm) {
+      body = text.slice(fm[0].length);
+      for (const line of fm[1].split("\n")) {
+        if (!line.startsWith("title:") || line === "title:") continue;
+        title = line.slice(6).replace(/^[ \t]+|[ \t]+$/g, "").replace(/^(["'])(.*)\1$/, "$2").trim();
+        break;
+      }
+    }
+    if (!coreMarkdown) {
+      const [{ default: MarkdownIt }, { default: footnote }] = await Promise.all([import("markdown-it"), import("markdown-it-footnote")]);
+      coreMarkdown = new MarkdownIt({ html: true, linkify: false }).use(footnote);
+    }
+    return { html: coreMarkdown.render(body), ...(title ? { title } : {}) };
+  }
+  // what an import screen (or any chooser) lists for a contract. opts.surface (admin, cli, mcp) keeps the implementers
+  // offered there; a hidden plugin is never offered for a contract the caller chooses (spec/07, Choices)
+  contractImplementers(name, opts = {}) {
+    const chosen = (CORE_CONTRACTS[name] || {}).dispatch === "chosen";
+    const out = [];
+    for (const x of this.plugins) {
+      const e = x.status === "active" && implEntry(x.manifest, name);
+      if (!e || (chosen && x.manifest.hidden === true)) continue;
+      if (opts && opts.surface && !(e.surfaces || ["admin", "cli", "mcp"]).includes(opts.surface)) continue;
+      const row = { id: x.id, title: x.manifest.title, description: x.manifest.description };
+      for (const k of ["accepts", "provides", "input", "uploads", "surfaces"]) if (e[k]) row[k] = e[k];
+      out.push(row);
+    }
+    return out;
+  }
+  // choices (spec/07): for every core contract the caller chooses one implementer for, what one surface offers
+  contractChoices(surface) {
+    const out = {};
+    for (const [name, def] of Object.entries(CORE_CONTRACTS)) {
+      if (def.dispatch !== "chosen") continue;
+      const impl = this.contractImplementers(name, { surface }).map(({ surfaces, ...rest }) => (void surfaces, rest));
+      if (impl.length) out[name] = impl;
+    }
+    return out;
+  }
   // what the front end is told (spec/07, Front-end extension points): contract name -> the named results active
   // implementers provide; plugin titles only for display, so core screens key on contract and result names
   advertisedContracts() {
@@ -1222,6 +1294,8 @@ export class MemoryBackend {
     if (def.dispatch === "chosen" && !only) throw new Error(`${name} calls one implementer the caller picks; choose one of: ${this.contractImplementers(name).map((x) => x.id).join(", ") || "none active"}`);
     if (def.dispatch === "accepts" && !only) {
       const ext = (String((input && input.name) || "").toLowerCase().match(/\.[a-z0-9]+$/) || [""])[0];
+      // core answers its own file types itself (import.file `core`), for an upload and a plugin's call alike
+      if ((def.core || []).includes(ext)) return [{ plugin: "core", result: await this.coreImportFile(input) }];
       const p = this.plugins.find((x) => x.status === "active" && ((implEntry(x.manifest, name) || {}).accepts || []).includes(ext));
       if (!p) throw new Error(`no active ${name} implementer accepts ${ext || "files without an extension"}`);
       only = p.id;

@@ -2,9 +2,9 @@
 
 Part of the HAXcms plugin specification (decision source: https://github.com/haxtheweb/issues/issues/3176).
 
-**Drafted so far: 70 plugins** to find the topology and its rough edges (any may be removed after review). Core (35, `core-plugins/`): agent-skills, announcements, author-profile, cookie-consent, feeds, files, game-pack, git, google-analytics, import-docx, import-html, import-markdown, import-pdf, import-pptx, import-xlsx, importer-drupal, importer-elmsln, importer-gitbook, importer-haxcms, importer-html, importer-notion, importer-openstax, importer-plone, importer-pressbooks, importer-quarto, importer-vitepress, importer-wordpress, log, mcp, oauth, outline, page-cache, pwa, search, sitemap. Community (35, `contrib-plugins/`): a11y-check, api-docs, appstore-cc-mixter, appstore-dailymotion, appstore-nasa, appstore-sketchfab, appstore-wikipedia, changelog, comments, csp-headers, dark-mode-toggle, flickr, giphy, glossary, link-checker, maintenance-mode, media-library, minify-html, music-blocks, neon-theme-pack, notifications, onboarding-tour, plausible-analytics, publish-scheduler, reading-time, rsync-deploy, seo-meta, site-stats, spam-guard, unsplash, vimeo, webhooks, workshop-skeleton-pack, xapi-statements, youtube. File importers (`import-*`) implement the `import.file` contract and are picked by file extension; site importers (`importer-*`) implement `import.platform` and the person picks one. Showcase integrations (NASA and the other keyless appstore apps, YouTube, Vimeo, Giphy, Unsplash, Flickr) are contrib and off by default; each is its own plugin. What each batch forced the spec to add is in GAPS.md (items 1k to 1r).
+**Where the plugins are.** This repository's base holds the engine, the spec and conformance only (spec/10, landing order). Each plugin lands through its own pull request against `main`, into `core-plugins/` or `contrib-plugins/`, and from there is copied into both backends with a release and published standalone. This chapter is the candidate list, not an inventory: a plugin's pull request does not edit it. File importers (`import-*`) implement the `import.file` contract and are picked by file extension; site importers (`importer-*`) implement `import.platform` and the person picks one (spec/07, Choices). Showcase integrations (NASA and the other keyless appstore apps, YouTube, Vimeo, Giphy, Unsplash, Flickr) are contrib and off by default; each is its own plugin.
 
-A working list for scoping the refactor, built from the hook examples in spec/06. Nothing here is committed: it shows which extension points real plugins would lean on, which current core features could move out, and in what order. Announcements (https://github.com/haxtheweb/issues/issues/3172) is always the first vehicle.
+A working list for scoping the refactor, built from the hook examples in spec/06. Nothing here is committed: it shows which extension points real plugins would lean on, which current core features could move out, and in what order. What's New and HAX Tips (announcements) are core, not a plugin (https://github.com/haxtheweb/issues/issues/3172): core defines `announcements.*.read` and `notifications.*.read` so a plugin can change what is shown. The first plugin to land is haxcms-browser's `browser-notifications`, which uses those hooks; `log` is the second (spec/10, landing order).
 
 **Where it comes from:** "extract" means the behavior exists in HAXcms core today and would move into a plugin (its settings migrate through `plugin.after.install`); "new" means it does not exist yet.
 
@@ -14,7 +14,6 @@ A working list for scoping the refactor, built from the hook examples in spec/06
 
 | Plugin | What it does | From | Key hooks and registries |
 |---|---|---|---|
-| `announcements` | What's New and HAX Tips for users and site owners (`core-plugins/announcements`) | new | package stores, system-scope routes, `plugin.before.enable`, `plugin.after.upgrade`, Merlin `api` programs, a dashboard contribution (no front-end code) |
 | `agent-skills` | publishes `site` and `system` skills from enabled plugins into `.well-known/agent-skills` | extract (`rebuildAgentSkills`) | `rebuild.after`, `plugin.after.enable` / `.disable` |
 | default theme pack | the default theme (today `clean-two`) and its siblings as a `pack` | extract | theme registry only |
 | `outline` | the outline editor: page tree operations and the editor UI; depends on `git` | extract | see below |
@@ -75,7 +74,7 @@ Element packs enabled per site and chosen by skeletons (spec/07): instructional 
 
 ## Priority
 
-1. **Vehicle:** `announcements`, with the fixtures and `log` alongside so health, requirements and tests are exercised from the start. The required core plugins (`outline`, `git`, `files`, `agent-skills`) are carved out as the refactor reaches each area.
+1. **Vehicle:** haxcms-browser's `browser-notifications` on the core announcements and notifications hooks, then `log`, shipped with both backends and enabled afterwards, so health, requirements and tests are exercised from the start. The required core plugins (`outline`, `git`, `files`, `agent-skills`) are carved out as the refactor reaches each area.
 2. **Prove settings migration and output injection on small extractions:** `cookie-consent` + `google-analytics`, `author-profile`, one appstore provider.
 3. **Platform features that test the hard hooks:** `page-cache`, `ssr`, `search`, `views`, `comments`, `agent-skills`, `mcp`, `scheduler-timer`.
 4. **Bulk extractions and contrib:** importers, exporters, remaining appstore providers, `pwa`, `seo-plus`, deploy targets, contrib ideas.

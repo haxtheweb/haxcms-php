@@ -1,0 +1,3 @@
+stores:
+  # one log for the deployment: { next, items }; next is the id the next entry gets, so ids never repeat after a delete
+  - { id: entries, scope: system, file: entries.json }
