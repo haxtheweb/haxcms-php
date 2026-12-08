@@ -117,6 +117,22 @@ class HAXCMSFile
         return implode('/', $parts);
     }
     /**
+     * The message for a safe file type that Media settings turned off, e.g.
+     * ".mp4 uploads are turned off in Media settings". Only called after the
+     * name passed the safe allowlist, so the extension is [a-z0-9]. Mirrors
+     * haxcms-nodejs HAXCMSFile.formatTurnedOffMessage.
+     */
+    public static function formatTurnedOffMessage($name)
+    {
+        $extension = preg_replace(
+            '/[^a-z0-9]/',
+            '',
+            strtolower((string) pathinfo((string) $name, PATHINFO_EXTENSION))
+        );
+        return '.' . $extension . ' uploads are turned off in Media settings';
+    }
+
+    /**
      * The HTTP status for a save() failure, from its message. A file the
      * caller sent that is refused for what it is (its type, its content, its
      * size, where it was asked to go) is the caller's to fix: 400. Anything
@@ -128,6 +144,7 @@ class HAXCMSFile
         $text = is_string($message) ? $message : '';
         $patterns = array(
             '/^File type not allowed$/',
+            '/^\\.[a-z0-9]+ uploads are turned off in Media settings$/',
             '/^Detected MIME type .+ does not match allowed type for \\..+$/',
             '/^Unable to determine uploaded file MIME type$/',
             '/^Invalid image file content$/',
@@ -687,12 +704,15 @@ class HAXCMSFile
         catch (Exception $e) {}
         $isAllowedExtension = preg_match($this->allowedUploadPattern, $name);
         // haxtheweb/issues#3054: the media settings' accepted formats narrow
-        // the safe list above (an operator can turn off, say, csv uploads)
+        // the safe list above (an operator can turn off, say, csv uploads);
+        // say so, so a refused upload is not mistaken for an unsafe file
+        $isTurnedOffInSettings = false;
         if ($isAllowedExtension) {
             $isAllowedExtension = HAXCMSMediaSettingsService::isUploadFormatAccepted(
                 HAXCMSMediaSettingsService::readMediaSettings($HAXCMS),
                 pathinfo((string) $name, PATHINFO_EXTENSION)
             );
+            $isTurnedOffInSettings = !$isAllowedExtension;
         }
         $passesMimeValidation = false;
         if ($isUploadSourceValid && $isAllowedExtension) {
@@ -702,6 +722,9 @@ class HAXCMSFile
                 $validationError,
                 $detectedMimeType
             );
+        }
+        else if ($isUploadSourceValid && $isTurnedOffInSettings) {
+            $validationError = self::formatTurnedOffMessage($name);
         }
         else if ($isUploadSourceValid && !$isAllowedExtension) {
             $validationError = 'File type not allowed';

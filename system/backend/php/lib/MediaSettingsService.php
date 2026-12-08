@@ -17,13 +17,13 @@ class HAXCMSMediaSettingsService
     'ppt', 'pptx', 'xlsx', 'doc', 'xls', 'docx', 'pdf', 'rtf', 'txt', 'vtt',
     'html', 'md', 'xml', 'ics', 'vcf', 'h5p',
   );
-  // defaults earlier releases stored or showed while the setting was not yet
-  // applied to uploads; a saved copy of one means "not chosen", so it reads as
-  // the default instead of suddenly blocking documents and media
-  const LEGACY_DEFAULT_ACCEPTED_FORMATS = array(
-    'jpg,jpeg,png,gif,webp,svg',
-    'jpg,jpeg,png,webp,gif',
-  );
+  // Earlier releases stored or showed an images-only list while the setting
+  // was not yet applied to uploads, so a saved list made only of these
+  // formats that was never confirmed as a choice (acceptedFormatsChosen)
+  // means "not chosen" and reads as the default, instead of suddenly
+  // blocking documents and media. A list saved from now on is marked chosen
+  // and kept as given. Parity with Node LEGACY_IMAGE_FORMATS.
+  const LEGACY_IMAGE_FORMATS = array('jpg', 'jpeg', 'png', 'gif', 'webp', 'svg');
 
   /**
    * The one upload allowlist as a file-name pattern. Every route that writes
@@ -72,7 +72,7 @@ class HAXCMSMediaSettingsService
     $acceptedFormats = (isset($source['acceptedFormats']) && !is_null($source['acceptedFormats']))
       ? $source['acceptedFormats']
       : null;
-    if (is_null($acceptedFormats) || in_array($acceptedFormats, self::LEGACY_DEFAULT_ACCEPTED_FORMATS, true)) {
+    if (is_null($acceptedFormats) || self::isUnchosenImagesOnlyList($source)) {
       $acceptedFormats = self::getDefaultAcceptedFormats();
     }
     return array(
@@ -84,6 +84,34 @@ class HAXCMSMediaSettingsService
         : self::DEFAULT_MAX_UPLOAD_SIZE_MB,
       'acceptedFormats' => $acceptedFormats,
     );
+  }
+
+  /**
+   * Whether a saved acceptedFormats value is a list left over from before
+   * the setting applied to uploads: only image formats, never confirmed as
+   * a choice. Such a list reads as the default (haxtheweb/issues#3488).
+   * Parity with Node isUnchosenImagesOnlyList.
+   */
+  public static function isUnchosenImagesOnlyList($source)
+  {
+    if (!is_array($source)) {
+      return false;
+    }
+    if (array_key_exists('acceptedFormatsChosen', $source) && $source['acceptedFormatsChosen'] === true) {
+      return false;
+    }
+    $normalized = self::normalizeAcceptedFormatsValue(
+      array_key_exists('acceptedFormats', $source) ? $source['acceptedFormats'] : null
+    );
+    if (is_null($normalized)) {
+      return false;
+    }
+    foreach (explode(',', $normalized) as $format) {
+      if (!in_array($format, self::LEGACY_IMAGE_FORMATS, true)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /**
@@ -197,7 +225,7 @@ class HAXCMSMediaSettingsService
     else if (is_array($input)) {
       $source = $input;
     }
-    return array(
+    $normalized = array(
       'jpegQuality' => self::normalizeJpegQualityValue(
         array_key_exists('jpegQuality', $source) ? $source['jpegQuality'] : null
       ),
@@ -208,6 +236,15 @@ class HAXCMSMediaSettingsService
         array_key_exists('acceptedFormats', $source) ? $source['acceptedFormats'] : null
       ),
     );
+    // kept only alongside a list, and only when true
+    if (
+      !is_null($normalized['acceptedFormats']) &&
+      array_key_exists('acceptedFormatsChosen', $source) &&
+      $source['acceptedFormatsChosen'] === true
+    ) {
+      $normalized['acceptedFormatsChosen'] = true;
+    }
+    return $normalized;
   }
 
   public static function hasSupportedMediaSettingsPayload($input = array())
@@ -297,6 +334,14 @@ class HAXCMSMediaSettingsService
           $normalized['acceptedFormats'] = self::normalizeAcceptedFormatsValue(
             $source['acceptedFormats']
           );
+          // a list saved now is a choice, even an images-only one; clearing
+          // the list goes back to the default
+          if (is_null($normalized['acceptedFormats'])) {
+            unset($normalized['acceptedFormatsChosen']);
+          }
+          else {
+            $normalized['acceptedFormatsChosen'] = true;
+          }
         }
         return $normalized;
       });
