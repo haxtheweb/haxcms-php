@@ -227,3 +227,46 @@ entities:
     formats: [json]
     auth: authenticated-site
     enabled: true
+  job:
+    type: job
+    scope: system
+    description: Long-running work started by a route (site download, export, Waypoint beam), one document per job, private to the person who started it
+    primaryKey: id
+    uniqueKeys: [id]
+    requiredFields: [id]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      location: "jobs/{key}.json"
+      keyPattern: machine-name
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [kind, owner, state, createdAt]
+        properties:
+          kind: { type: string, minLength: 1, maxLength: 64 }
+          owner: { type: string, minLength: 1, maxLength: 256 }
+          state: { enum: [queued, working, done, failed, cancelled] }
+          steps: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 64 } }
+          step: { type: [string, "null"], maxLength: 64 }
+          progress:
+            type: [object, "null"]
+            additionalProperties: false
+            properties:
+              done: { type: integer, minimum: 0 }
+              total: { type: [integer, "null"], minimum: 1 }
+          input: { type: object }
+          result: { type: [object, "null"] }
+          error: { type: [string, "null"], maxLength: 500 }
+          cancelRequested: { type: boolean }
+          timeLimitSeconds: { type: integer, minimum: 1, maximum: 86400 }
+          createdAt: { type: string, maxLength: 64 }
+          startedAt: { type: [string, "null"], maxLength: 64 }
+          heartbeatAt: { type: [string, "null"], maxLength: 64 }
+          finishedAt: { type: [string, "null"], maxLength: 64 }
+    supportedOperations: [load, list, save, delete]
+    endpoints: ["/system/api/v1/jobs", "/system/api/v1/jobs/{jobId}"]
+    formats: [json]
+    auth: authenticated
+    enabled: true

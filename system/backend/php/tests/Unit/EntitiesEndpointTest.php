@@ -68,8 +68,8 @@ class EntitiesEndpointTest extends TestCase
         $result = invokeSiteRouteHandler('entities.php', $context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(10, $data['count']);
-        $this->assertSame(10, count($data['entities']));
+        $this->assertSame(11, $data['count']);
+        $this->assertSame(11, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -97,8 +97,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('config', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
-        $this->assertSame(6, $data['count']);
+        $this->assertSame(array('config', 'job', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(7, $data['count']);
     }
 
     public function testSiteEntitiesDescriptorShapeMatchesExtendedEntityDescriptor(): void
@@ -151,8 +151,8 @@ class EntitiesEndpointTest extends TestCase
         $result = $this->invokeSystemSettingsHandler($context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(10, $data['count']);
-        $this->assertSame(10, count($data['entities']));
+        $this->assertSame(11, $data['count']);
+        $this->assertSame(11, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -180,8 +180,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('config', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
-        $this->assertSame(6, $data['count']);
+        $this->assertSame(array('config', 'job', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(7, $data['count']);
     }
 
     public function testSystemEntitiesDescriptorShapeMatchesExtendedEntityDescriptor(): void
