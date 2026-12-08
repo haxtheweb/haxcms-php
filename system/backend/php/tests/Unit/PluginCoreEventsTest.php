@@ -3,6 +3,7 @@ use PHPUnit\Framework\TestCase;
 require_once __DIR__ . '/OperationsTestHaxcms.php';
 require_once __DIR__ . '/PluginOutlineHooksTest.php';
 require_once __DIR__ . '/../../lib/plugins/HAXCMSPluginSystem.php';
+require_once __DIR__ . '/../../lib/HAXCMSCoreLog.php';
 
 /**
  * DRAFT plugin platform: files, site lifecycle, sign-in and git commits fire
@@ -271,6 +272,63 @@ class PluginCoreEventsTest extends TestCase
         putenv('HAXCMS_PLUGINS=off');
         HAXCMSPluginSystem::reset();
         $this->assertFalse(HAXCMSPluginSystem::log(null, 'info', 'x'));
+    }
+
+    public function testCoreFailuresReachTheLogPluginWithTheirTimeAndNoAbsolutePath(): void
+    {
+        $this->buildSite();
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/core-plugins/log');
+        HAXCMSPluginSystem::reset();
+        $siteJson = HAXCMS_ROOT . '/_sites/moved/site.json';
+        HAXCMSCoreLog::writeFailed('writing', $siteJson, new RuntimeException('ENOSPC: no space left writing ' . $siteJson));
+        HAXCMSCoreLog::siteRefused($siteJson, new RuntimeException('JSONOutlineSchema: site.json is not a valid JSON outline'));
+        HAXCMSCoreLog::routeAnswered(500, '/x/api/site/outline', 'Server error');
+        $listed = HAXCMSPluginSystem::systemHost()->call('logList', array('query' => array()), 'both');
+        $this->assertSame(200, $listed['status'] ?? 200, json_encode($listed));
+        $items = $listed['body']['items'] ?? $listed['items'] ?? array();
+        $messages = array_map(function ($e) { return $e['message']; }, $items);
+        $this->assertContains('writing _sites/moved/site.json failed: ENOSPC: no space left writing _sites/moved/site.json', $messages, json_encode($messages));
+        $this->assertContains('site moved: site.json (_sites/moved/site.json) was refused on load: JSONOutlineSchema: site.json is not a valid JSON outline', $messages);
+        $this->assertContains('/x/api/site/outline answered 500: Server error', $messages);
+        foreach ($items as $e) {
+            $this->assertSame('error', $e['level']);
+            $this->assertSame('core', $e['plugin']);
+            $this->assertSame('system', $e['scope']);
+            $this->assertNotSame('1970-01-01T00:00:00.000Z', $e['time']);
+            $this->assertGreaterThan(strtotime('2026-01-01T00:00:00Z'), strtotime($e['time']));
+            $this->assertStringNotContainsString(HAXCMS_ROOT, $e['message']);
+        }
+    }
+
+    public function testASiteThatListsAPluginMissingHereGetsOneWarningPerPlugin(): void
+    {
+        $h = new class {
+            public $log = array();
+            public function get($id)
+            {
+                $all = array(
+                    'on' => (object) array('status' => 'active', 'limited' => array()),
+                    'off' => (object) array('status' => 'disabled', 'limited' => array()),
+                    'part' => (object) array('status' => 'active', 'limited' => array(array('key' => 'x'))),
+                );
+                return $all[$id] ?? null;
+            }
+        };
+        HAXCMSPluginSystem::siteListWarnings($h, 'moved', array('on', 'off', 'gone', 'part', 'gone'));
+        $this->assertSame(array(
+            array('level' => 'warn', 'plugin' => 'core', 'message' => 'site moved lists the plugin gone, which is not installed here'),
+            array('level' => 'warn', 'plugin' => 'core', 'message' => 'site moved lists the plugin off, which is disabled here'),
+            array('level' => 'warn', 'plugin' => 'core', 'message' => 'site moved lists the plugin part, which is limited here'),
+        ), $h->log);
+    }
+
+    public function testCoreLogNamesFilesInsideTheRootNeverByAbsolutePath(): void
+    {
+        $root = rtrim(realpath(HAXCMS_ROOT), '/');
+        $this->assertSame('_sites/a/site.json', HAXCMSCoreLog::relativePath($root . '/_sites/a/site.json'));
+        $this->assertSame('secret.txt', HAXCMSCoreLog::relativePath('/elsewhere/secret.txt'));
+        $this->assertSame("EACCES: open '_sites/a/site.json' next line", HAXCMSCoreLog::cleanMessage("EACCES: open '" . $root . "/_sites/a/site.json'\nnext line"));
+        $this->assertSame(301, mb_strlen(HAXCMSCoreLog::cleanMessage(str_repeat('x', 400))));
     }
 
     public function testWithPluginsOffNothingFiresAndNothingIsRefused(): void

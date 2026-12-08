@@ -1,7 +1,7 @@
 {
   "title": "Entity routes for jos.index types (/x/api/v1/entities/{type})",
   "spec": "ENTITIES.md#routes",
-  "about": "Each runner answers a request through the function its route uses, with this definition and a site and system folder of its own. query is the address query as written; the runner parses it the way its platform parses a request. definitionChanges are merged into the definition (storage merged one level down) for that step. holdLock: another process holds that lock for the whole case, and the runner gives the storage a lock timeout under a second.",
+  "about": "Each runner answers a request through the function its route uses, with this definition and a site and system folder of its own. query is the address query as written; the runner parses it the way its platform parses a request. definitionChanges are merged into the definition (storage merged one level down) for that step. holdLock: another process holds that lock for the whole case, and the runner gives the storage a lock timeout under a second. caller: \"anonymous\" answers for a caller who is not signed in; without it the caller is signed in with this site's token (the route checks the token before the function runs).",
   "definition": {
     "type": "conformance-route",
     "scope": "site",
@@ -861,6 +861,170 @@
           "path": "{site}/_config/blocks/blk-a.html",
           "expect": {
             "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-15",
+      "title": "an anonymous caller lists the site-scope records",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "Footer note",
+            "content": "<p>Call us</p>"
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "caller": "anonymous",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "type": "conformance-route",
+              "scope": "site",
+              "total": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-16",
+      "title": "an anonymous caller loads one site-scope record with its content",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "Footer note",
+            "content": "<p>Call us</p>"
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "blk-a",
+          "caller": "anonymous",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "id": "blk-a",
+              "title": "Footer note"
+            },
+            "contentHas": ["Call us"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-17",
+      "title": "an anonymous caller asking for any other scope is 401",
+      "steps": [
+        {
+          "op": "request",
+          "method": "GET",
+          "caller": "anonymous",
+          "query": "scope=user",
+          "expect": {
+            "status": 401,
+            "reason": "sign-in-required"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "blk-a",
+          "caller": "anonymous",
+          "query": "scope=user",
+          "expect": {
+            "status": 401,
+            "reason": "sign-in-required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-18",
+      "title": "an anonymous caller can't write, and nothing changes",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "Footer note",
+            "content": "<p>Call us</p>"
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "POST",
+          "caller": "anonymous",
+          "body": {
+            "title": "x"
+          },
+          "expect": {
+            "status": 401,
+            "reason": "sign-in-required"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "caller": "anonymous",
+          "body": {
+            "title": "Changed"
+          },
+          "expect": {
+            "status": 401,
+            "reason": "sign-in-required"
+          }
+        },
+        {
+          "op": "request",
+          "method": "DELETE",
+          "key": "blk-a",
+          "caller": "anonymous",
+          "expect": {
+            "status": 401,
+            "reason": "sign-in-required"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "blk-a",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "title": "Footer note"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "total": 1
+            }
           }
         }
       ]

@@ -2,6 +2,7 @@
 include_once dirname(__FILE__) . "/../vendor/autoload.php";
 include_once dirname(__FILE__) . "/MediaSettingsService.php";
 include_once dirname(__FILE__) . "/FilesDataStore.php";
+include_once dirname(__FILE__) . "/HAXCMSCoreLog.php";
 include_once dirname(__FILE__) . "/HAXCMSImageResize.php";
 
 // a site object
@@ -838,7 +839,11 @@ class HAXCMSFile
             else {
                 $fullpath = $path . $name;
             }            
-            if ($size = @file_put_contents($fullpath, $filedata, LOCK_EX)) {
+            $size = @file_put_contents($fullpath, $filedata, LOCK_EX);
+            if ($size === false) {
+                HAXCMSCoreLog::writeFailed('saving the upload to', $fullpath);
+            }
+            if ($size) {
                 $storedMimeType = $detectedMimeType;
                 if ($storedMimeType === 'image/jpeg') {
                     $this->applyConfiguredJpegUploadQuality($fullpath);

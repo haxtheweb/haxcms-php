@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/HAXCMSCoreLog.php';
 /**
  * JSONOutlineSchemaItem - a single item without an outline of items.
  */
@@ -130,6 +131,9 @@ class JSONOutlineSchemaItem
                 return false;
             }
             $written = @file_put_contents($resolved, $body, LOCK_EX);
+            if ($written === false) {
+                HAXCMSCoreLog::writeFailed('writing', $resolved);
+            }
             if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
                 HAXCMSPluginTrace::file('write', $resolved);
             }
@@ -143,6 +147,9 @@ class JSONOutlineSchemaItem
             return false;
         }
         $written = @file_put_contents($resolvedFolder . '/' . basename($candidate), $body, LOCK_EX);
+        if ($written === false) {
+            HAXCMSCoreLog::writeFailed('writing', $resolvedFolder . '/' . basename($candidate));
+        }
         if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
             HAXCMSPluginTrace::file('write', $resolvedFolder . '/' . basename($candidate));
         }

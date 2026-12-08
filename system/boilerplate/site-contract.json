@@ -617,14 +617,14 @@
       "owner": "authored",
       "public": true,
       "rule": "jos-index",
-      "note": "Index of one kind of site config entity (regions.json, templates.json): a JSON Outline Schema list whose items point by `location` to a file under `_config/`. Written through the entity layer. Public: cloned with the site and published."
+      "note": "Index of one kind of site config entity (regions.json, templates.json): a JSON Outline Schema list whose items point by `location` to a file under `_config/`. Written through the entity layer. Public: cloned with the site and published, never served raw by a HAXcms server; there readers get it from the site API (GET /x/api/v1/entities/{type}, open to anyone at site scope), and a static build copies it as is."
     },
     {
       "path": "_config/**",
       "status": "optional",
       "owner": "authored",
       "public": true,
-      "note": "Site configuration (CMI): the portable site definition (regions, templates, theme settings). Public: cloned with the site, committed and published in static builds. Never holds secrets, plugin enablement or private records; those live in the HAXcms-level private cascade, keyed by site UUID (see ENTITIES.md)."
+      "note": "Site configuration (CMI): the portable site definition (regions, templates, theme settings). Public: cloned with the site, committed and published in static builds. A HAXcms server never serves it raw (404 for any `_config` path); readers get it through rendered pages and the site API. Never holds secrets, plugin enablement or private records; those live in the HAXcms-level private cascade, keyed by site UUID (see ENTITIES.md)."
     },
     {
       "path": "assets/babel-top.js",

@@ -209,6 +209,31 @@ class HAXCMSPluginSystem
         ];
     }
 
+    /**
+     * A site that lists a plugin missing or not running here (a site moved between a server and the browser, or a
+     * plugin removed since): one warning per plugin in the log (spec/13 section 7a, spec/14), once per engine load.
+     * haxcms-nodejs writes the same words (pluginSystem.siteListWarnings).
+     */
+    public static function siteListWarnings($h, $name, array $own)
+    {
+        $ids = array_values(array_unique(array_map('strval', $own)));
+        sort($ids, SORT_STRING);
+        foreach ($ids as $id) {
+            $p = $h->get($id);
+            $state = null;
+            if (!$p) {
+                $state = 'not installed';
+            } elseif ($p->status !== 'active') {
+                $state = $p->status ?: 'not active';
+            } elseif (is_array($p->limited) && count($p->limited)) {
+                $state = 'limited';
+            }
+            if ($state !== null) {
+                $h->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => 'site ' . $name . ' lists the plugin ' . $id . ', which is ' . $state . ' here'];
+            }
+        }
+    }
+
     private static function rootOf(array $opts)
     {
         return $opts['root'] ?? (self::$root ?? (defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd()));
@@ -303,6 +328,7 @@ class HAXCMSPluginSystem
                 'required' => $on['locked'],
                 'settings' => self::pluginSettings($found['dirs'], $siteRef, $config),
             ]);
+            self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own']);
             self::$hosts[$dir] = $h;
         }
         // core reloads the site during a request; keep the engine's view of site.json and pages current. The

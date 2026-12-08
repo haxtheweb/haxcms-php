@@ -1,4 +1,6 @@
 { "configure": [
   { "property": "maxEntries", "title": "Entries to keep", "description": "Oldest entries are dropped beyond this", "inputMethod": "number" },
-  { "property": "level", "title": "Lowest level kept", "description": "Warnings and errors by default; info keeps everything, for watching a local install while you work", "inputMethod": "select", "options": { "info": "Info", "warn": "Warnings", "error": "Errors" } }
+  { "property": "level", "title": "Lowest level kept", "description": "Warnings and errors by default; info keeps everything, for watching a local install while you work", "inputMethod": "select", "options": { "info": "Info", "warn": "Warnings", "error": "Errors" } },
+  { "property": "traces", "title": "Record traces", "description": "Keep the trace of every transaction: each hook, the storage scope, the site lock and each file read or written. For a local install or a test deployment while you work; off by default", "inputMethod": "boolean" },
+  { "property": "maxTraces", "title": "Traces to keep", "description": "Oldest traces are dropped beyond this", "inputMethod": "number" }
 ] }

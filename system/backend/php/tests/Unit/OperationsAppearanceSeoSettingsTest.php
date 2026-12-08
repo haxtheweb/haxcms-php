@@ -403,7 +403,8 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
     {
         // an older client still sends them: its save goes through, and no
         // page-based regions are written (haxtheweb/issues#3408)
-        $before = $this->persisted()->metadata->theme;
+        $persisted = $this->persisted()->metadata;
+        $before = isset($persisted->theme) ? $persisted->theme : new stdClass();
         $hadRegions = isset($before->regions) ? json_encode($before->regions) : null;
         $result = $this->runAppearance(array(
             'manifest-metadata-theme-variables-icon' => 'icons:home',

@@ -1,0 +1,11 @@
+specVersion: "0.1.0"
+id: fx-needs-helper
+uuid: f494bfa3-5027-4eae-a7cf-e18b8f0c9dbe
+title: fx-needs-helper (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+dependencies: [fx-helper-hidden]

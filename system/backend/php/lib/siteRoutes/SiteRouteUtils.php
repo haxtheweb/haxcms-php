@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/../UnicodeTables.php';
 include_once dirname(__FILE__) . '/../CanonicalFormat.php';
 include_once dirname(__FILE__) . '/../HAXCMSApiMessageCodes.php';
 include_once dirname(__FILE__) . '/../OpenApiSpecCache.php';
+include_once dirname(__FILE__) . '/../HAXCMSCoreLog.php';
 class SiteRouteUtils
 {
     /**
@@ -11,6 +12,9 @@ class SiteRouteUtils
      * envelope.
      */
     const ROUTE_HANDLER_ERROR_MESSAGE = 'Server error';
+
+    /** The Throwable the 500 being sent is for, so the plugin log names its message (HAXCMSCoreLog). */
+    private static $routeError = null;
 
     /**
      * Invariant: a Throwable raised inside a system or site API route handler
@@ -93,8 +97,10 @@ class SiteRouteUtils
         @error_log('haxcms: error in API route ' . substr(trim($label), 0, 120) . ': ' . get_class($error) . ': ' . $error->getMessage());
         // a response the handler already started cannot be replaced
         if (PHP_SAPI !== 'cli' && headers_sent()) {
+            HAXCMSCoreLog::routeAnswered(500, trim($label), $error);
             return;
         }
+        self::$routeError = $error;
         self::sendFormattedResponse(
             array('message' => self::ROUTE_HANDLER_ERROR_MESSAGE),
             array(
@@ -105,6 +111,64 @@ class SiteRouteUtils
             is_object($context) && isset($context->routeSuffix) && is_string($context->routeSuffix) ? $context->routeSuffix : '',
             is_object($context) && isset($context->apiBasePath) ? $context->apiBasePath : '/x/api'
         );
+    }
+
+    /**
+     * Whether a site API caller reads as signed in for this site: signed in
+     * and sending a valid X-HAXCMS-Site-Token for this site (bearer JWT +
+     * site token, bound to user and site), or the CLI. Used by the routes
+     * that are open at the gate but give a signed-in caller more: the entity
+     * descriptor listing and entity record reads (haxtheweb/issues#3408).
+     * Anyone not signed in is array('full' => false, 'status' => 0); a
+     * signed-in caller without a valid site token for this site gets the
+     * same 403 messages as the authenticated-site routes. Mirrors
+     * haxcms-nodejs resolveEntityListingAccess (src/siteRoutes/v1/entities.js).
+     *
+     * @return array array('full' => bool, 'status' => int, 'message' => string)
+     */
+    public static function entityReadAccess($context, $site)
+    {
+        $authenticated = isset($context->auth) &&
+            is_array($context->auth) &&
+            !empty($context->auth['authenticated']);
+        if (!$authenticated) {
+            return array('full' => false, 'status' => 0, 'message' => '');
+        }
+        $haxcms = isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
+        $isCli = ($haxcms && method_exists($haxcms, 'isCLI'))
+            ? ($haxcms->isCLI() === true)
+            : (PHP_SAPI === 'cli');
+        if ($isCli) {
+            return array('full' => true, 'status' => 0, 'message' => '');
+        }
+        $siteToken = method_exists($context, 'getHeader') ? $context->getHeader('X-HAXCMS-Site-Token') : null;
+        $userName = isset($context->auth['userName']) ? (string) $context->auth['userName'] : '';
+        $siteName = '';
+        if (
+            isset($site->manifest->metadata) &&
+            isset($site->manifest->metadata->site) &&
+            isset($site->manifest->metadata->site->name)
+        ) {
+            $siteName = (string) $site->manifest->metadata->site->name;
+        } elseif (isset($site->name)) {
+            $siteName = (string) $site->name;
+        }
+        $message = '';
+        if (is_null($siteToken) || $siteToken === '') {
+            $message = 'X-HAXCMS-Site-Token header is required for this endpoint';
+        } elseif ($userName === '' || $siteName === '') {
+            $message = 'Unable to resolve site token context';
+        } elseif (
+            !$haxcms ||
+            !method_exists($haxcms, 'validateRequestToken') ||
+            !$haxcms->validateRequestToken($siteToken, $userName . ':' . $siteName)
+        ) {
+            $message = 'Invalid X-HAXCMS-Site-Token header';
+        }
+        if ($message !== '') {
+            return array('full' => false, 'status' => 403, 'message' => $message);
+        }
+        return array('full' => true, 'status' => 0, 'message' => '');
     }
 
     public static function getRequestPath()
@@ -977,9 +1041,29 @@ class SiteRouteUtils
             else {
                 print self::serializePayload($rawValue, $format);
             }
+            self::logServerError($statusCode, $resourcePath, $payload);
             return;
         }
         print self::serializePayload($payload, $format);
+        self::logServerError($statusCode, $resourcePath, $payload);
+    }
+
+    /**
+     * A 5xx answer goes to the plugin log (spec/13 section 7a): the route,
+     * the status and the error's message (the Throwable a handler raised,
+     * else the message the envelope sent). Only reads what was answered.
+     */
+    private static function logServerError($statusCode, $resourcePath, $payload)
+    {
+        $error = self::$routeError;
+        self::$routeError = null;
+        if ($statusCode < 500) {
+            return;
+        }
+        $said = is_array($payload) && isset($payload['data']) && is_array($payload['data']) && isset($payload['data']['message']) && is_string($payload['data']['message'])
+            ? $payload['data']['message']
+            : '';
+        HAXCMSCoreLog::routeAnswered($statusCode, $resourcePath, $error !== null ? $error : $said);
     }
     public static function setRepresentationHeaders($resourcePath, $allowedFormats, $selectedFormat)
     {

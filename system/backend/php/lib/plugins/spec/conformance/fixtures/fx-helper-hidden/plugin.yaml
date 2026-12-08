@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-helper-hidden
+uuid: 388106a0-0aba-4b37-a769-e73371d08098
+title: fx-helper-hidden (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+# a helper other plugins depend on, with nothing for a person to choose (as import-source and import-frontmatter are)
+hidden: true

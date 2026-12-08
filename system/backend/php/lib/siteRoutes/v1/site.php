@@ -1,5 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
+include_once dirname(__FILE__) . '/../../EntityRegistry.php';
+include_once dirname(__FILE__) . '/../../JosIndexStorage.php';
 return function ($context) {
     $site = isset($context->site) ? $context->site : null;
     $apiBasePath = isset($context->apiBasePath) ? $context->apiBasePath : '/x/api';
@@ -24,6 +26,21 @@ return function ($context) {
                 $tagSet[$tag] = true;
             }
         }
+    }
+    // how many region records the site has (haxtheweb/issues#3408); 0 when
+    // it has none or the index can't be read. Mirrors haxcms-nodejs
+    // countRegionRecords (src/siteRoutes/v1/site.js).
+    $regionCount = 0;
+    try {
+        $registry = new EntityRegistry($site);
+        $regionDefinition = $registry->getDefinition('region');
+        if ($regionDefinition) {
+            $regionStorage = new JosIndexStorage($regionDefinition, array('site' => $site));
+            $regionFound = $regionStorage->query(array(), array('scope' => 'site'));
+            $regionCount = intval($regionFound['total']);
+        }
+    } catch (Throwable $e) {
+        $regionCount = 0;
     }
     $siteDirectory = SiteRouteUtils::getSiteDirectory($site);
     $siteFiles = SiteRouteUtils::collectSiteFiles($site, $siteDirectory . '/files');
@@ -72,6 +89,7 @@ return function ($context) {
             'items' => count($items),
             'publishedItems' => $publishedItems,
             'tags' => count($tagSet),
+            'regions' => $regionCount,
             'files' => count($siteFiles),
         ),
         'links' => $links,
@@ -118,6 +136,11 @@ return function ($context) {
                     '@type' => 'PropertyValue',
                     'name' => 'tags',
                     'value' => intval(count($tagSet)),
+                ),
+                array(
+                    '@type' => 'PropertyValue',
+                    'name' => 'regions',
+                    'value' => intval($regionCount),
                 ),
                 array(
                     '@type' => 'PropertyValue',
