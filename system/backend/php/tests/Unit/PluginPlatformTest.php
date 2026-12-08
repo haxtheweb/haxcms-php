@@ -380,14 +380,18 @@ class PluginPlatformTest extends TestCase
         $this->assertSame(['error' => 'Uploaded file is not a valid text file.'], $e->coreImportFile(['name' => 'bin.md', 'data' => base64_encode("a\0b")]));
     }
 
-    /** A plugin's contracts.call for a .md file is answered by core, with no plugin implementing it. */
-    public function testCoreAnswersImportFileForMarkdownWhenTheSpecListsIt(): void
+    /**
+     * A plugin's contracts.call for a file type import.file lists as `core` is answered by core, with no plugin
+     * implementing it. The contract list is set here as the spec gives it (haxtheweb/haxcms-plugins#38), so the
+     * dispatch is tested whichever spec copy is carried.
+     */
+    public function testCoreAnswersImportFileForMarkdown(): void
     {
-        $contracts = \Symfony\Component\Yaml\Yaml::parseFile($this->spec . '/schema/core-contracts.yaml')['contracts'] ?? [];
-        if (!in_array('.md', $contracts['import.file']['core'] ?? [], true)) {
-            $this->markTestSkipped('the plugin spec in use does not list core file types for import.file yet (haxtheweb/haxcms-plugins#23)');
-        }
         $e = new HAXCMSPluginEngine(['specDir' => $this->spec]);
+        $prop = new ReflectionProperty(HAXCMSPluginEngine::class, 'coreContracts');
+        $contracts = $prop->getValue($e);
+        $contracts['import.file']['core'] = ['.md', '.markdown'];
+        $prop->setValue($e, $contracts);
         $r = $e->callContract('import.file', 'convert', ['name' => 'page.md', 'data' => base64_encode("\nHello *there*.\n")]);
         $this->assertSame([['plugin' => 'core', 'result' => ['html' => "<p>Hello <em>there</em>.</p>\n"]]], $r);
     }
