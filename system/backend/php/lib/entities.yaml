@@ -135,7 +135,8 @@ entities:
           type: object
           properties:
             jpegQuality: { type: [integer, "null"], minimum: 1, maximum: 100 }
-            maxUploadSizeMb: { type: [integer, "null"], minimum: 1, maximum: 10240 }
+            maxUploadSizeMb:
+              { type: [integer, "null"], minimum: 1, maximum: 10240 }
             acceptedFormats: { type: [string, "null"] }
             acceptedFormatsChosen: { type: [boolean, "null"] }
     supportedOperations: [load, list, save, delete]
