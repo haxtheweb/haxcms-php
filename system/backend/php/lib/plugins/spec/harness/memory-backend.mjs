@@ -322,6 +322,8 @@ export class MemoryBackend {
       return {
         id: p.id, title: m.title || p.id, description: m.description || null, version: m.version || null, tier: p.tier, kind: m.kind || "plugin",
         status: p.status, reason: p.reason, enabled: on, required: m.required === true,
+        // a helper other plugins depend on (spec/03): a plugin list leaves it out, a confirmation names it
+        hidden: m.hidden === true,
         unmet: p.unmet || [], limited: on ? p.limited || [] : [],
         needs: p.needs || [], targets: p.status === "refused" ? {} : targetSummary(m, p.needs || []),
         staticCapable: m.staticCapable === undefined ? !(p.needs || []).includes("backend") : m.staticCapable === true,
@@ -1165,8 +1167,10 @@ export class MemoryBackend {
   // trace: true; with none, nothing below does any work. Events never hold bodies, header values, tokens, secret
   // settings, content, user names or absolute paths: only kinds, hook names, plugin ids, entity types and ids,
   // scopes, paths relative to their scope's root, lock steps and statuses.
+  // traceSetting: the subscription asks only while that boolean setting of its plugin is on (the log plugin's
+  // traces setting), so with it off core keeps no recorder
   traceWanted() {
-    return this.plugins.some((p) => p.status === "active" && p.tier !== "site" && (p.manifest.hooks || []).some((h) => h && h.name === "transaction.after.end" && h.trace === true));
+    return this.plugins.some((p) => p.status === "active" && p.tier !== "site" && (p.manifest.hooks || []).some((h) => h && h.name === "transaction.after.end" && h.trace === true && (!h.traceSetting || (p.settings || {})[h.traceSetting] === true)));
   }
   trace(kind, fields = {}) {
     const tx = this.currentTx;
@@ -1418,9 +1422,13 @@ export class MemoryBackend {
     this.flushed = this.log.length;
     const sinks = this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, "log.sink"));
     if (!sinks.length) return;
+    // when it was handed over, by the engine's clock (the real one in a backend, fixed in the reference), and where
+    // it came from: the system, or the site by its UUID; an entry that names either keeps its own
+    const time = new Date(this.now).toISOString();
+    const scope = this.site && this.site.id ? `site:${this.site.id}` : "system";
     for (const entry of this.log.slice(start, this.flushed)) for (const sink of sinks) {
       if (entry.plugin === sink.id) continue;
-      await this.callContract("log.sink", "write", { time: new Date(0).toISOString(), scope: "system", ...entry }, { only: sink.id });
+      await this.callContract("log.sink", "write", { time, scope, ...entry }, { only: sink.id });
     }
     this.flushed = this.log.length;
   }

@@ -150,3 +150,134 @@
         expect: { status: 401 }
       - call: { operation: logScreen, credentials: none }
         expect: { status: 401 }
+- id: log-010
+  title: "with traces off (the default) nothing is recorded and the screen shows entries alone"
+  operation: logTraceList
+  given: "the default settings"
+  when: "a transaction saves a page, then the traces and the screen are read"
+  then: "no trace was kept and the screen has no Show filter"
+  run:
+    steps:
+      - transaction:
+          origin: case
+          steps:
+            - save: { type: page, record: { id: p1, title: One, content: "<p>one</p>" } }
+      - call: { operation: logTraceList }
+        expect: { status: 200, body: { total: 0, items: [] } }
+      - call: { operation: logScreen }
+        expect: { status: 200, body: { query: { level: "", plugin: "", q: "" }, blocks: [{ type: stats }, { type: filters, fields: [{ property: level }, { property: plugin }, { property: q }] }] }, notContains: ['"view"'] }
+- id: log-011
+  title: "with traces on, each transaction is kept with its events and nothing private"
+  operation: logTraceList
+  given: "traces on"
+  when: "a transaction saves a page with content, then the traces are read"
+  then: "one trace is kept: its origin, its status, the hooks it fired and the page write (a path inside the site), but not the page content"
+  parityIgnore: [ms, waitedMs, durationMs, trace]
+  run:
+    settings: { traces: true }
+    steps:
+      - transaction:
+          origin: case
+          steps:
+            - save: { type: page, record: { id: p1, title: One, location: pages/one/index.html, content: "<p>private words</p>" } }
+      - call: { operation: logTraceList }
+        expect:
+          status: 200
+          body: { total: 1, items: [{ id: 1, time: "2026-01-01T00:00:00.000Z", origin: case, status: 200, veto: false, refused: false }] }
+          contains: ['"kind":"request"', '"hook":"transaction.before.start"', '"hook":"entity.before.create"', '"scope":"site","path":"', 'index.html"', '"kind":"response"']
+          notContains: [private words, '"path":"/']
+- id: log-012
+  title: "traces are capped at maxTraces, and the rotate job trims a backlog"
+  operation: logTraceList
+  given: "traces on, maxTraces 2"
+  when: "three transactions run, then traces is turned off with maxTraces lowered to 1, and rotate runs"
+  then: "the two newest stay; turning traces off keeps them and records no more, and rotate leaves only the newest"
+  parityIgnore: [ms, waitedMs, durationMs, trace, events]
+  run:
+    settings: { traces: true, maxTraces: 2 }
+    steps:
+      - transaction: { origin: one, steps: [{ save: { type: page, record: { id: p1, title: One } } }] }
+      - transaction: { origin: two, steps: [{ save: { type: page, record: { id: p2, title: Two } } }] }
+      - transaction: { origin: three, steps: [{ save: { type: page, record: { id: p3, title: Three } } }] }
+      - call: { operation: logTraceList }
+        expect: { body: { total: 2, items: [{ id: 3, origin: three }, { id: 2, origin: two }] } }
+      - config: { plugin: log, values: { traces: false, maxTraces: 1 } }
+      - schedule: { plugin: log, id: rotate }
+        expect: { status: 200, body: { ran: true, ok: true } }
+      - call: { operation: logTraceList }
+        expect: { body: { total: 1, items: [{ origin: three }] } }
+- id: log-013
+  title: "the traces screen: filters by operation and by what happened, and says when recording is off"
+  operation: logScreen
+  given: "three kept traces, one vetoed and one with a refused write, and traces off"
+  when: "the screen is asked for the traces view, then filtered"
+  then: "it notes recording is off, counts the traces, offers a Show filter and the operations seen, and lists the matching rows"
+  run:
+    stores:
+      traces:
+        next: 4
+        items:
+          - { id: 1, time: "2026-12-01T09:00:00.000Z", trace: t1, origin: "operation:saveOutline", op: saveOutline, site: null, status: 200, durationMs: 4, veto: false, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveOutline }, { seq: 1, ms: 4, kind: response, op: saveOutline, status: 200 }] }
+          - { id: 2, time: "2026-12-01T09:01:00.000Z", trace: t2, origin: "operation:saveNode", op: saveNode, site: null, status: 409, durationMs: 2, veto: true, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveNode }, { seq: 1, ms: 1, kind: hook, hook: entity.before.update, result: veto, plugins: [x] }, { seq: 2, ms: 2, kind: response, op: saveNode, status: 409 }] }
+          - { id: 3, time: "2026-12-01T09:02:00.000Z", trace: t3, origin: "operation:saveOutline", op: saveOutline, site: null, status: 200, durationMs: 3, veto: false, refused: true, events: [{ seq: 0, ms: 0, kind: request, op: saveOutline }, { seq: 1, ms: 1, kind: write, scope: site, path: "../x", result: refused }, { seq: 2, ms: 3, kind: response, op: saveOutline, status: 200 }] }
+    steps:
+      - call: { operation: logScreen }
+        expect: { status: 200, body: { query: { view: entries }, blocks: [{ type: stats }, { type: filters, fields: [{ property: view }, { property: level }, { property: plugin }, { property: q }], values: { view: entries } }] } }
+      - call: { operation: logScreen, query: { view: traces } }
+        expect:
+          status: 200
+          body:
+            query: { view: traces, op: "", flag: "", page: 1, pageSize: 50 }
+            blocks:
+              - { type: notice, level: info }
+              - { type: stats, items: [{ label: Traces, value: 3 }, { label: Vetoed, value: 1 }, { label: Refused writes, value: 1 }] }
+              - { type: filters, fields: [{ property: view }, { property: op, options: { "": Any, saveNode: saveNode, saveOutline: saveOutline } }, { property: flag }] }
+              - { type: actions, items: [{ id: export-traces, operation: logTraceExport }, { id: delete-selected-traces, selection: required }, { id: delete-matching-traces, filters: true }, { id: delete-all-traces, body: { all: true } }] }
+              - { type: table, caption: Traces, rowKey: id, select: true, rows: [{ id: 3, op: saveOutline, events: 3, happened: refused }, { id: 2, op: saveNode, status: 409, happened: veto }, { id: 1, events: 2, happened: "" }], paging: { total: 3 } }
+      - call: { operation: logScreen, query: { view: traces, op: saveOutline, flag: refused } }
+        expect: { status: 200, body: { query: { op: saveOutline, flag: refused }, blocks: [{ type: notice }, { type: stats }, { type: filters }, { type: actions }, { type: table, rows: [{ id: 3 }], paging: { total: 1 } }] } }
+      - call: { operation: logTraceList, query: { flag: veto } }
+        expect: { status: 200, body: { total: 1, items: [{ id: 2, trace: t2 }] } }
+- id: log-014
+  title: "traces export as NDJSON in the spec/06 format, and delete by id, by filters and all"
+  operation: logTraceExport
+  given: "two kept traces, one vetoed"
+  when: "the traces are exported, in a format that does not exist, then deleted three ways and with nothing named"
+  then: "the file holds one transaction per line, newest first, as { trace, origin, site, events }; the other format is refused; the right traces go"
+  run:
+    stores:
+      traces:
+        next: 3
+        items:
+          - { id: 1, time: "2026-12-01T09:00:00.000Z", trace: t1, origin: case, op: saveOutline, site: 6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f, status: 200, durationMs: 1, veto: false, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveOutline }, { seq: 1, ms: 1, kind: response, op: saveOutline, status: 200 }] }
+          - { id: 2, time: "2026-12-01T09:01:00.000Z", trace: t2, origin: case, op: saveNode, site: null, status: 409, durationMs: 1, veto: true, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveNode }, { seq: 1, ms: 1, kind: response, op: saveNode, status: 409 }] }
+    steps:
+      - call: { operation: logTraceExport }
+        expect: { status: 200, contains: ["{\"trace\":\"t2\",\"origin\":\"case\",\"site\":null,\"events\":[{\"seq\":0,\"ms\":0,\"kind\":\"request\",\"op\":\"saveNode\"},", "\n{\"trace\":\"t1\",\"origin\":\"case\",\"site\":\"6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f\",\"events\":["], notContains: ["\"veto\"", "\"durationMs\""] }
+      - call: { operation: logTraceExport, query: { op: saveOutline } }
+        expect: { status: 200, notContains: ["\"t2\""] }
+      - call: { operation: logTraceExport, query: { format: csv } }
+        expect: { status: 400, message: "traces export as ndjson" }
+      - call: { operation: logTraceDelete, body: {} }
+        expect: { status: 400, message: "name the traces to delete" }
+      - call: { operation: logTraceDelete, body: { filters: { flag: veto } } }
+        expect: { status: 200, body: { removed: 1, remaining: 1, message: "Deleted 1 trace." } }
+      - call: { operation: logTraceDelete, body: { ids: [1] } }
+        expect: { body: { removed: 1, remaining: 0 } }
+      - call: { operation: logTraceDelete, body: { all: true } }
+        expect: { body: { removed: 0, remaining: 0, message: "Deleted 0 traces." } }
+- id: log-015
+  title: "an entry is stamped with the time it was handed over, by the engine's clock"
+  operation: logList
+  given: "a plugin that logs in a hook, level info, and the engine's clock"
+  when: "the hook runs, then the log is read"
+  then: "the entry's time is the engine's time, not the epoch, and its scope names the site it came from by UUID"
+  runtimes: [nodejs]
+  run:
+    settings: { level: info }
+    with: [conformance/fixtures/fx-notes, conformance/fixtures/fx-probe-a]
+    steps:
+      - fire: { hook: entity.before.create, entity: note, subject: { title: Hi } }
+        expect: {}
+      - call: { operation: logList, query: { plugin: fx-probe-a } }
+        expect: { status: 200, body: { items: [{ time: "2026-01-01T00:00:00.000Z", plugin: fx-probe-a }] }, contains: ['"scope":"site:'], notContains: ['"scope":"system"', "1970-01-01"] }

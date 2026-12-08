@@ -45,12 +45,56 @@ paths:
       responses:
         "200": { description: "the file, with Content-Disposition naming it" }
         "400": { description: unknown format }
+  /traces:
+    get:
+      operationId: logTraceList
+      summary: Kept traces (spec/06 format), newest first, one page at a time
+      x-hax-mcp: true
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: op, in: query, description: the operation that started the transaction, schema: { type: string } }
+        - { name: flag, in: query, description: only traces where a veto or a refused write happened, schema: { enum: [veto, refused] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: "{ items, total, page, pageSize }" } }
+  /traces/delete:
+    post:
+      operationId: logTraceDelete
+      summary: Delete chosen traces, the traces matching filters, or all traces
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids: { type: array, items: { type: integer } }
+                filters: { type: object, properties: { op: { type: string }, flag: { enum: [veto, refused] } } }
+                all: { type: boolean }
+      responses:
+        "200": { description: "{ removed, remaining, message }" }
+        "400": { description: nothing to delete was named }
+  /traces/export:
+    get:
+      operationId: logTraceExport
+      summary: Download the traces matching the filters as newline-delimited JSON in the spec/06 trace format
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: format, in: query, schema: { enum: [ndjson] } }
+        - { name: op, in: query, schema: { type: string } }
+        - { name: flag, in: query, schema: { enum: [veto, refused] } }
+      responses:
+        "200": { description: "the file, with Content-Disposition naming it" }
+        "400": { description: unknown format }
   /screen:
     get:
       operationId: logScreen
       summary: The log's screen in the workbench (schema/admin-screen.schema.json)
       security: [{ bearerAuth: [], userTokenHeader: [] }]
       parameters:
+        - { name: view, in: query, description: "entries (default) or traces, when trace mode is on or traces are kept", schema: { enum: [entries, traces] } }
+        - { name: op, in: query, description: "traces view: the operation", schema: { type: string } }
+        - { name: flag, in: query, description: "traces view: only traces where this happened", schema: { enum: [veto, refused] } }
         - { name: plugin, in: query, schema: { type: string } }
         - { name: level, in: query, schema: { enum: [info, warn, error] } }
         - { name: q, in: query, schema: { type: string, maxLength: 200 } }

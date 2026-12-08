@@ -102,6 +102,27 @@
         expect: { status: 200 }
       - enable: fx-dependent
         expect: { status: 200, status_of: { fx-dependent: active } }
+- id: load-123
+  title: "a hidden helper is reported hidden, is named among a plugin's dependencies, and is turned on and off like any plugin"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-helper-hidden (hidden: true) and fx-needs-helper (depends on it) installed, nothing enabled"
+  when: "the registry is read; enable fx-needs-helper; enable the helper, then fx-needs-helper; disable the helper"
+  then: "the registry says which is hidden; the first enable is refused naming the hidden helper; both then enable; the helper cannot be turned off while its dependent is on"
+  run:
+    plugins: [fx-helper-hidden, fx-needs-helper]
+    load: { enabled: [] }
+    expect: { status_of: { fx-helper-hidden: available, fx-needs-helper: available } }
+    steps:
+      - registry: true
+        expect: { body: { fx-helper-hidden: { hidden: true, status: available, dependents: [] }, fx-needs-helper: { hidden: false, dependencies: [fx-helper-hidden] } } }
+      - enable: fx-needs-helper
+        expect: { status: 409, body: { dependencies: [fx-helper-hidden] }, status_of: { fx-needs-helper: available } }
+      - enable: fx-helper-hidden
+        expect: { status: 200, status_of: { fx-helper-hidden: active } }
+      - enable: fx-needs-helper
+        expect: { status: 200, status_of: { fx-needs-helper: active } }
+      - disable: fx-helper-hidden
+        expect: { status: 409, body: { dependents: [fx-needs-helper] }, status_of: { fx-helper-hidden: active } }
 - id: target-005
   title: "on the command line a plugin that runs commands is active and one that needs visitors is limited"
   spec: spec/14-deployment-targets.md

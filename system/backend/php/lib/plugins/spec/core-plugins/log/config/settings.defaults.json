@@ -1,1 +1,1 @@
-{ "maxEntries": 2000, "level": "warn" }
+{ "maxEntries": 2000, "level": "warn", "traces": false, "maxTraces": 200 }

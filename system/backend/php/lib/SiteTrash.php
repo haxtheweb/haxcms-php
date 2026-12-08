@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/HAXCMSCoreLog.php';
 /**
  * A site's trash: pages deleted from a site, kept outside the served tree so
  * they can be restored (haxtheweb/issues#3466). Mirrors lib/siteTrash.js in
@@ -102,8 +103,13 @@ class SiteTrash {
       'deletedBy' => (string) $GLOBALS['HAXCMS']->getActiveUserName(),
       'via' => $via === 'saveOutline' ? 'saveOutline' : 'deleteNode',
     );
-    if (@file_put_contents($entryDirectory . '/entry.json', json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX) === false
-      || !self::moveFolder($folder, $entryDirectory . '/page')) {
+    if (@file_put_contents($entryDirectory . '/entry.json', json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX) === false) {
+      HAXCMSCoreLog::writeFailed('deleting the page, writing', $entryDirectory . '/entry.json');
+      self::removeTree($entryDirectory);
+      throw new RuntimeException('Could not move the page into the trash');
+    }
+    if (!self::moveFolder($folder, $entryDirectory . '/page')) {
+      HAXCMSCoreLog::writeFailed('deleting the page, moving', $folder, 'the folder could not be moved into the trash');
       self::removeTree($entryDirectory);
       throw new RuntimeException('Could not move the page into the trash');
     }

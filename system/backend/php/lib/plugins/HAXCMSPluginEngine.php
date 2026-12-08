@@ -2192,7 +2192,10 @@ class HAXCMSPluginEngine
                 continue;
             }
             foreach ($p->manifest['hooks'] ?? [] as $h) {
-                if (is_array($h) && ($h['name'] ?? null) === 'transaction.after.end' && ($h['trace'] ?? null) === true) {
+                // traceSetting: the subscription asks only while that boolean setting of its plugin is on (the log
+                // plugin's traces setting), so with it off core keeps no recorder
+                if (is_array($h) && ($h['name'] ?? null) === 'transaction.after.end' && ($h['trace'] ?? null) === true
+                    && (empty($h['traceSetting']) || (is_array($p->settings) && ($p->settings[$h['traceSetting']] ?? null) === true))) {
                     return true;
                 }
             }
@@ -2472,12 +2475,17 @@ class HAXCMSPluginEngine
         if (!$sinks) {
             return;
         }
+        // when it was handed over, by the engine's clock (real in a backend, fixed in tests), and where it came from:
+        // the system, or the site by its UUID; an entry that names either keeps its own (mirrors the reference engine)
+        $ms = (int) $this->now();
+        $time = gmdate('Y-m-d\TH:i:s', intdiv($ms, 1000)) . sprintf('.%03dZ', $ms % 1000);
+        $scope = is_array($this->site) && !empty($this->site['id']) ? 'site:' . $this->site['id'] : 'system';
         foreach (array_slice($this->log, $start, $this->flushed - $start) as $entry) {
             foreach ($sinks as $sink) {
                 if (($entry['plugin'] ?? null) === $sink->id) {
                     continue;
                 }
-                $this->callContract('log.sink', 'write', array_merge(['time' => '1970-01-01T00:00:00.000Z', 'scope' => 'system'], $entry), ['only' => $sink->id]);
+                $this->callContract('log.sink', 'write', array_merge(['time' => $time, 'scope' => $scope], $entry), ['only' => $sink->id]);
             }
         }
         $this->flushed = count($this->log);
