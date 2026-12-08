@@ -61,7 +61,7 @@ class SiteRoutesEntitiesAnalyticsTest extends TestCase
         }
         $this->assertNotNull($itemEntity);
         $this->assertContains('/x/api/v1/items', $itemEntity['endpoints']);
-        $this->assertContains('tags', $itemEntity['filterableFields']);
+        $this->assertContains('metadata.tags', $itemEntity['filterableFields']);
     }
 
     public function testEntitiesFileEntityDeclaresDatastoreStorage(): void

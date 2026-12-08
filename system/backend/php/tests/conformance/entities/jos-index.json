@@ -1,0 +1,709 @@
+{
+  "title": "JOS index entities (storage.type: jos.index)",
+  "spec": "ENTITIES.md#jos-index-entities-storagetype-josindex",
+  "definition": {
+    "type": "conformance-index",
+    "scope": "site",
+    "description": "A jos.index entity used only by these cases",
+    "primaryKey": "id",
+    "storage": {
+      "type": "jos.index",
+      "enabled": true,
+      "scope": "site",
+      "scopes": ["site", "user"],
+      "location": "blocks/{key}.html",
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "filterableFields": [
+      "id",
+      "title",
+      "order",
+      "metadata.group",
+      "metadata.tags"
+    ],
+    "sortableFields": ["id", "title", "order", "metadata.group"],
+    "selectableFields": ["id", "title", "location", "order", "metadata"],
+    "auth": "internal",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "IDX-01",
+      "title": "save then load returns the record, with its location set by storage",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "order": 2,
+            "metadata": {
+              "group": "g1"
+            },
+            "content": "<p>Hello</p>"
+          },
+          "expect": {
+            "record": {
+              "id": "blk-a",
+              "title": "First",
+              "location": "blocks/blk-a.html",
+              "order": 2,
+              "metadata": {
+                "group": "g1"
+              },
+              "content": "<p>Hello</p>"
+            }
+          }
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "record": {
+              "id": "blk-a",
+              "title": "First",
+              "location": "blocks/blk-a.html",
+              "order": 2,
+              "metadata": {
+                "group": "g1"
+              },
+              "content": "<p>Hello</p>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-02",
+      "title": "the index is JSON with a two-space indent, items in a fixed field order, one trailing newline",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>x</p>"
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{site}/_config/entities/conformance-indexs.json",
+          "expect": {
+            "bytes": "{\n  \"items\": [\n    {\n      \"id\": \"blk-a\",\n      \"title\": \"First\",\n      \"location\": \"blocks/blk-a.html\",\n      \"order\": 0,\n      \"metadata\": {}\n    }\n  ]\n}\n"
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "bytes": "<p>x</p>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-03",
+      "title": "a save without an id makes a new record named after the type",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "title": "New one"
+          },
+          "expect": {
+            "idPattern": "^conformance-index-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          }
+        },
+        {
+          "op": "list",
+          "expect": {
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-04",
+      "title": "an id that could be a path is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "../escape",
+            "title": "x"
+          },
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": ".hidden",
+            "title": "x"
+          },
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "a/b",
+            "title": "x"
+          },
+          "expect": {
+            "error": "unknown-key"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/entities/conformance-indexs.json",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-05",
+      "title": "a record that breaks the rules is refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": ""
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "location": "elsewhere.html"
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "order": -1
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "order": 1.5
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "metadata": {
+              "unknown": 1
+            }
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "metadata": {
+              "2": "numbered"
+            }
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "content": 7
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "extra": true
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/entities/conformance-indexs.json",
+          "expect": {
+            "exists": false
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-06",
+      "title": "content over the size limit is refused",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x"
+          },
+          "fillContent": 1048577,
+          "expect": {
+            "error": "content-too-large"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-07",
+      "title": "content is sanitized like page content before it is written",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "content": "<p onclick=\"steal()\">Hi</p><script>steal()</script>"
+          }
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "contentHasNo": ["<script", "onclick", "steal()"],
+            "contentHas": ["Hi"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-08",
+      "title": "saving again keeps the item's place and replaces its content",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>1</p>"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-b",
+            "title": "Second",
+            "content": "<p>2</p>"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First again",
+            "content": "<p>3</p>"
+          }
+        },
+        {
+          "op": "indexIds",
+          "expect": {
+            "keys": ["blk-a", "blk-b"]
+          }
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "title": "First again",
+            "content": "<p>3</p>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-09",
+      "title": "delete takes the item out of the index and removes its file; an unknown id changes nothing",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>1</p>"
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-b",
+            "title": "Second",
+            "content": "<p>2</p>"
+          }
+        },
+        {
+          "op": "delete",
+          "key": "blk-a"
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "value": null
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        },
+        {
+          "op": "delete",
+          "key": "blk-missing"
+        },
+        {
+          "op": "indexIds",
+          "expect": {
+            "keys": ["blk-b"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-10",
+      "title": "an index item whose file is missing loads with empty content",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>1</p>"
+          }
+        },
+        {
+          "op": "removeFile",
+          "path": "{site}/_config/blocks/blk-a.html"
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "content": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-11",
+      "title": "an index that does not parse reads as empty, and the next save replaces it",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{site}/_config/entities/conformance-indexs.json",
+          "bytes": "{ not json"
+        },
+        {
+          "op": "list",
+          "expect": {
+            "count": 0
+          }
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First"
+          }
+        },
+        {
+          "op": "indexIds",
+          "expect": {
+            "keys": ["blk-a"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-12",
+      "title": "index items whose id is not a key are skipped",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{site}/_config/entities/conformance-indexs.json",
+          "bytes": "{\"items\":[{\"id\":\"../x\",\"title\":\"bad\"},{\"title\":\"no id\"},{\"id\":\"blk-a\",\"title\":\"ok\",\"location\":\"blocks/blk-a.html\",\"order\":0,\"metadata\":{}}]}"
+        },
+        {
+          "op": "list",
+          "expect": {
+            "keys": ["blk-a"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-13",
+      "title": "a failed index write puts the replaced file back",
+      "failIndexWrite": true,
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>before</p>"
+          }
+        },
+        {
+          "op": "armFailure"
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "Changed",
+            "content": "<p>after</p>"
+          },
+          "expect": {
+            "errorAny": true
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "bytes": "<p>before</p>"
+          }
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "title": "First"
+          }
+        },
+        {
+          "op": "listDir",
+          "path": "{site}/_config/blocks",
+          "expect": {
+            "names": ["blk-a.html"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-14",
+      "title": "a failed index write removes the new file",
+      "failIndexWrite": true,
+      "steps": [
+        {
+          "op": "armFailure"
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>x</p>"
+          },
+          "expect": {
+            "errorAny": true
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-15",
+      "title": "a link in the site's _config is never written through",
+      "links": true,
+      "steps": [
+        {
+          "op": "symlink",
+          "path": "{site}/_config/blocks",
+          "target": "{system}"
+        },
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "x",
+            "content": "<p>x</p>"
+          },
+          "expect": {
+            "error": "unsafe-path"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-16",
+      "title": "the user scope is the HAXcms-level user folder and nothing lands in the site",
+      "steps": [
+        {
+          "op": "save",
+          "scope": "user",
+          "record": {
+            "id": "blk-a",
+            "title": "Mine",
+            "content": "<p>m</p>"
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{system}/user/blocks/blk-a.html",
+          "expect": {
+            "bytes": "<p>m</p>"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/user/entities/conformance-indexs.json",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "siteFolderHasNo",
+          "path": "blk-a.html"
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "value": null
+          }
+        },
+        {
+          "op": "load",
+          "scope": "user",
+          "key": "blk-a",
+          "expect": {
+            "title": "Mine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-17",
+      "title": "a scope the entity does not list is refused",
+      "steps": [
+        {
+          "op": "save",
+          "scope": "system",
+          "record": {
+            "id": "blk-a",
+            "title": "x"
+          },
+          "expect": {
+            "error": "scope-not-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "IDX-18",
+      "title": "list answers records without content",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>1</p>"
+          }
+        },
+        {
+          "op": "listRecords",
+          "expect": {
+            "records": [
+              {
+                "id": "blk-a",
+                "title": "First",
+                "location": "blocks/blk-a.html",
+                "order": 0,
+                "metadata": {}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

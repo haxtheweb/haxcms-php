@@ -7,6 +7,7 @@
  * record or null; list() answers every record; save() and delete() refuse
  * with code "read-only".
  */
+include_once dirname(__FILE__) . '/EntityQuery.php';
 include_once dirname(__FILE__) . '/EntityStorage.php';
 include_once dirname(__FILE__) . '/EntityDefinition.php';
 include_once dirname(__FILE__) . '/Entity.php';
@@ -178,6 +179,17 @@ class ItemStorage extends ReadOnlyStorage
             }
         }
         return null;
+    }
+
+    /**
+     * The shared list query (EntityQuery.php), the same one regions and
+     * templates use.
+     *
+     * @return array array('items' => array, 'total' => int)
+     */
+    public function query($query = array())
+    {
+        return EntityQuery::records($this->records(), $query, EntityQuery::fieldsOfDefinition($this->definition));
     }
 }
 
