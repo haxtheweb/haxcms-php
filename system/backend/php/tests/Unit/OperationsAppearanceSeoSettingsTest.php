@@ -399,23 +399,26 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertSame('invalid icon value', $bad['__failed']['message']);
     }
 
-    public function testAppearanceRegionIdsWriteAndRejectInvalidEntries(): void
+    public function testAppearanceOldRegionFieldsAreAcceptedAndIgnored(): void
     {
+        // an older client still sends them: its save goes through, and no
+        // page-based regions are written (haxtheweb/issues#3408)
+        $before = $this->persisted()->metadata->theme;
+        $hadRegions = isset($before->regions) ? json_encode($before->regions) : null;
         $result = $this->runAppearance(array(
+            'manifest-metadata-theme-variables-icon' => 'icons:home',
             'manifest-metadata-theme-regions-header' => array('block-one', 'block-two'),
-            'manifest-metadata-theme-regions-sidebarFirst' => array('block-three'),
-        ));
-        $this->assertSame(200, $result['status']);
-        $regions = $this->persisted()->metadata->theme->regions;
-        $this->assertSame(array('block-one', 'block-two'), (array) $regions->header);
-        $this->assertSame(array('block-three'), (array) $regions->sidebarFirst);
-
-        // a blank entry inside the list is refused
-        $bad = $this->runAppearance(array(
+            'manifest-metadata-theme-regions-sidebarFirst' => 'not a list',
             'manifest-metadata-theme-regions-footerPrimary' => array('block-one', ''),
         ));
-        $this->assertSame(400, $bad['__failed']['status']);
-        $this->assertSame('invalid region value', $bad['__failed']['message']);
+        $this->assertSame(200, $result['status']);
+        $theme = $this->persisted()->metadata->theme;
+        $this->assertSame('icons:home', $theme->variables->icon);
+        $this->assertSame(
+            $hadRegions,
+            isset($theme->regions) ? json_encode($theme->regions) : null,
+            'the regions map is left as it was'
+        );
     }
 
     public function testAppearanceFullSaveCommitsTwice(): void

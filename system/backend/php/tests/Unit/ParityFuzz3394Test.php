@@ -470,23 +470,6 @@ class ParityFuzz3394Test extends TestCase
 
     // found by the longer run (300 runs)
 
-    public function test22RegionsTrimAndBlankIsNotFound(): void
-    {
-        $this->assertError(
-            $this->send('regions.php', 'GET', 'v1/regions/%20', '', array('regionName' => '  ')),
-            404,
-            'Region not found',
-            'REGION_NOT_FOUND'
-        );
-        $this->assertError(
-            $this->send('regions.php', 'GET', 'v1/regions/x', '', array('regionName' => ' ! ')),
-            404,
-            'Region "!" not found',
-            'REGION_NOT_FOUND',
-            array('name' => '!')
-        );
-    }
-
     public function test23ReportsTrimAndBlankIsNotFound(): void
     {
         $this->assertError(
