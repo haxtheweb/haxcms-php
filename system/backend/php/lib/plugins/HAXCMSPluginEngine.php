@@ -20,6 +20,7 @@
  */
 require_once __DIR__ . '/HAXCMSPluginSchema.php';
 require_once __DIR__ . '/HAXCMSPluginCtx.php';
+require_once __DIR__ . '/HAXCMSPluginTrace.php';
 // core's Markdown import, which answers import.file for the extensions the contract lists as core
 require_once dirname(__DIR__) . '/MarkdownImport.php';
 
@@ -98,6 +99,8 @@ class HAXCMSPluginEngine
     public $records;
     /** @var HAXCMSPluginTransaction|null */
     public $currentTx = null;
+    /** a host with real files records each file it writes in a trace instead of the names the engine gives (spec/06) */
+    public $tracesFiles = false;
     public $fragments = [];
     public $lastRuns = [];
     public $flushed = 0;
@@ -457,6 +460,15 @@ class HAXCMSPluginEngine
             $fit = $this->targetFit($m, $p->needs, $this->target);
             $p->targetUnmet = $fit['unmet'];
             $p->limited = $fit['limited'];
+            // traces are for core and system plugins (spec/06, Traces): a site plugin that asks runs without one
+            if ($p->tier === 'site') {
+                foreach ($m['hooks'] ?? [] as $h) {
+                    if (is_array($h) && ($h['trace'] ?? null) === true) {
+                        $p->limited[] = ['key' => 'hook.trace', 'message' => 'Traces are for core and system plugins; this site plugin gets no trace.'];
+                        break;
+                    }
+                }
+            }
             if ($api !== null) {
                 foreach ($api['paths'] ?? [] as $path => $verbs) {
                     foreach ($verbs as $verb => $op) {
@@ -620,11 +632,22 @@ class HAXCMSPluginEngine
         if (($p->stores[$id]['scope'] ?? null) === 'package') {
             throw new RuntimeException("{$p->id}: store \"$id\" is read-only (package scope)");
         }
-        $next = $fn($this->readStore($p, $id));
-        if ($next !== null) {
-            $this->writeStore($p, $id, self::json($next));
+        $place = $this->tracing() ? $this->storePlace($p, $id) : null;
+        if ($place) {
+            // one PHP process runs one step at a time: a host with store files waited for the file lock before here
+            $this->trace('lock', ['lock' => 'acquired', 'scope' => $place['scope'], 'path' => $place['path'], 'waitedMs' => 0]);
         }
-        return $next === null ? $this->readStore($p, $id) : self::json($next);
+        try {
+            $next = $fn($this->readStore($p, $id));
+            if ($next !== null) {
+                $this->writeStore($p, $id, self::json($next));
+            }
+            return $next === null ? $this->readStore($p, $id) : self::json($next);
+        } finally {
+            if ($place) {
+                $this->trace('lock', ['lock' => 'released', 'scope' => $place['scope'], 'path' => $place['path']]);
+            }
+        }
     }
 
     /**
@@ -1604,6 +1627,10 @@ class HAXCMSPluginEngine
         foreach (array_keys($values) as $k) {
             $p->explicit[$k] = true;
         }
+        // the plugin's record (spec/03): one JSON document per plugin in the system config folder
+        if (!$this->tracesFiles) {
+            $this->trace('write', ['scope' => 'system', 'path' => "plugins/$id.json"]);
+        }
         $this->fire('config.after.save', $before['subject'], ['previous' => $prev, 'configOf' => $id]);
         if ($p->status === 'active' || $p->status === 'inactive') {
             $this->refreshStatus($p);
@@ -1648,6 +1675,18 @@ class HAXCMSPluginEngine
         }
         unset($p->storeOverrides[$id]);
         $value = self::json($value);
+        if ($this->tracing() && isset($p->stores[$id])) {
+            $place = $this->storePlace($p, $id);
+            // the resolver decides where a site-bound store goes; without a site there is nowhere, and nothing is written
+            if (in_array($p->stores[$id]['scope'], self::SITE_SCOPES, true) && !$this->site) {
+                $this->trace('write', $place + ['result' => 'refused']);
+            } else {
+                $this->traceResolve($p, $id);
+                if (!$this->tracesFiles) {
+                    $this->trace('write', $place);
+                }
+            }
+        }
         if (isset($p->stores[$id]) && $p->stores[$id]['scope'] === 'manifest') {
             $this->requireSite("{$p->id}: store \"$id\" (manifest scope)");
             $this->bump('site', $this->site['id']);
@@ -1966,6 +2005,10 @@ class HAXCMSPluginEngine
         $this->records[$type][$id] = $subject;
         $this->bump($type, $id);
         $this->writeToDisk($type, $this->records[$type][$id]);
+        // the engine names where a record would go; a host with real files (tracesFiles) records each file it writes
+        if ($this->tracing() && !$this->tracesFiles) {
+            $this->trace('write', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $this->records[$type][$id]));
+        }
         $after = $this->fire("entity.after.$op", $this->records[$type][$id], ['entity' => $type, 'previous' => $previous]);
         return ['record' => $after['subject'], 'warnings' => array_merge($before['warnings'], $metaWarnings)];
     }
@@ -1982,6 +2025,9 @@ class HAXCMSPluginEngine
         unset($this->records[$type][$id]);
         $this->bump($type, $id);
         $this->removeFromDisk($type, $id, $previous);
+        if ($this->tracing() && !$this->tracesFiles) {
+            $this->trace('delete', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $previous));
+        }
         $this->fire('entity.after.delete', $previous, ['entity' => $type]);
         return ['deleted' => true];
     }
@@ -2132,6 +2178,93 @@ class HAXCMSPluginEngine
             }
         }
     }
+    // ---- traces (spec/06, Traces) ----
+    // A trace is recorded only while an active core or system plugin subscribes to transaction.after.end with
+    // trace: true; with none, nothing below does any work. Events never hold bodies, header values, tokens, secret
+    // settings, content, user names or absolute paths: only kinds, hook names, plugin ids, entity types and ids,
+    // scopes, paths relative to their scope's root, lock steps and statuses. Mirrors the reference engine.
+    public function traceWanted()
+    {
+        foreach ($this->plugins as $p) {
+            if ($p->status !== 'active' || $p->tier === 'site') {
+                continue;
+            }
+            foreach ($p->manifest['hooks'] ?? [] as $h) {
+                if (is_array($h) && ($h['name'] ?? null) === 'transaction.after.end' && ($h['trace'] ?? null) === true) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    /** Whether the open transaction records a trace. */
+    public function tracing()
+    {
+        return $this->currentTx !== null && is_array($this->currentTx->trace);
+    }
+    public function trace($kind, array $fields = [])
+    {
+        if (!$this->tracing()) {
+            return;
+        }
+        $tx = $this->currentTx;
+        $ev = ['seq' => count($tx->trace), 'ms' => max(0, (int) round((microtime(true) - $tx->traceStart) * 1000)), 'kind' => $kind];
+        foreach ($fields as $k => $v) {
+            if ($v !== null) {
+                $ev[$k] = $v;
+            }
+        }
+        $tx->trace[] = $ev;
+    }
+    /** Before a write to a site-bound store: the scope the storage resolver gave it. */
+    public function traceResolve($p, $id)
+    {
+        $s = $p->stores[$id] ?? null;
+        if ($s && in_array($s['scope'], self::SITE_SCOPES, true) && $this->tracing()) {
+            $this->trace('resolve', ['scope' => $this->storePlace($p, $id)['scope']]);
+        }
+    }
+    /** Where a store lives, relative to its scope's root (spec/04): the scope and path a trace names. */
+    public function storePlace($p, $id)
+    {
+        $s = $p->stores[$id] ?? ['scope' => 'system', 'file' => "$id.json"];
+        $file = !empty($s['file']) ? $s['file'] : "$id.json";
+        switch ($s['scope']) {
+            case 'site':
+                return ['scope' => 'site', 'path' => "_config/data/{$p->id}/$file"];
+            case 'manifest':
+                return ['scope' => 'site', 'path' => 'site.json'];
+            case 'package':
+                return ['scope' => 'package', 'path' => "data/$file"];
+            case 'system':
+                return ['scope' => 'system', 'path' => "systemData/{$p->id}/$file"];
+        }
+        return ['scope' => $s['scope'], 'path' => "{$p->id}/$file"];
+    }
+    /** Where a core record lives, relative to the site folder; a host with real files answers its own. */
+    public function entityPlace($type, $record)
+    {
+        $id = is_array($record) ? ($record['id'] ?? null) : null;
+        if ($type === 'page') {
+            return ['scope' => 'site', 'path' => is_array($record) && is_string($record['location'] ?? null) && $record['location'] !== '' ? $record['location'] : "pages/$id/index.html"];
+        }
+        if ($type === 'site') {
+            return ['scope' => 'site', 'path' => 'site.json'];
+        }
+        if ($type === 'file') {
+            return ['scope' => 'site', 'path' => 'files/' . (is_array($record) ? ($record['name'] ?? $id) : $id)];
+        }
+        return ['scope' => $this->site ? 'siteData' : 'system', 'path' => "entities/$type/$id.json"];
+    }
+    /** The trace's last events and the delivery: the lock's release, the response, then transaction.after.end. */
+    private function finishTrace($tx, $status)
+    {
+        if ($tx->lock !== null) {
+            $this->trace('lock', ['lock' => 'released', 'scope' => 'site']);
+        }
+        $this->trace('response', ['op' => $tx->op, 'status' => $status]);
+    }
+
     /**
      * Opens a transaction (or joins the open one: returns null then). Pair with endTransaction(). transaction() is
      * the usual way; the split form exists for callers that cannot wrap the work in a closure (test adapters).
@@ -2147,7 +2280,23 @@ class HAXCMSPluginEngine
         }
         $tx = new HAXCMSPluginTransaction(['id' => 't' . count($this->log) . '-' . (int) (microtime(true) * 1000), 'origin' => $o['origin'] ?? 'harness', 'bulk' => array_key_exists('bulk', $o) ? (bool) $o['bulk'] : true, 'atomic' => $atomic, 'operations' => [], 'marks' => []]);
         $tx->snap = $atomic ? $this->snapshot() : null;
+        // the trace is not part of the transaction plugins see: only a trace subscriber is handed it
+        if ($this->traceWanted()) {
+            $tx->trace = [];
+            $tx->traceStart = microtime(true);
+            // core's write chokepoints report to the engine whose transaction is open (HAXCMSPluginTrace)
+            HAXCMSPluginTrace::$engine = $this;
+        }
+        $origin = (string) ($o['origin'] ?? 'harness');
+        // the operation a trace names: a plugin operation's id, or the core operation a backend names (op)
+        $tx->op = !empty($o['op']) ? (string) $o['op'] : (strpos($origin, 'operation:') === 0 ? substr($origin, strlen('operation:')) : null);
+        $tx->lock = isset($o['lock']) && is_array($o['lock']) ? $o['lock'] : null;
+        $tx->statusOf = isset($o['statusOf']) && is_callable($o['statusOf']) ? $o['statusOf'] : null;
         $this->currentTx = $tx;
+        $this->trace('request', ['op' => $tx->op]);
+        if ($tx->lock !== null) {
+            $this->trace('lock', ['lock' => 'acquired', 'scope' => 'site', 'waitedMs' => (int) ($tx->lock['waitedMs'] ?? 0)]);
+        }
         try {
             $this->fire('transaction.before.start', $tx->toArray(), ['transaction' => $tx]);
             $this->fire('transaction.after.start', $tx->toArray(), ['transaction' => $tx]);
@@ -2161,7 +2310,7 @@ class HAXCMSPluginEngine
      * Ends the transaction begun by beginTransaction(). $failure ['message', 'status'] (or a returned veto) rolls an
      * atomic one back and throws HAXCMSPluginRolledBack.
      */
-    public function endTransaction($tx, $failure = null)
+    public function endTransaction($tx, $failure = null, $result = null)
     {
         if ($tx === null) {
             return;
@@ -2178,7 +2327,10 @@ class HAXCMSPluginEngine
                 $this->rollBack($tx, $end['veto']['message'], $end['veto']['status'] ?: 409);
             }
             $tx['ok'] = empty($end['veto']);
-            $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx]);
+            // statusOf: a backend whose operation answers the request inside the transaction names the status it sent
+            $sent = $tx->statusOf ? (int) call_user_func($tx->statusOf, $result) : 0;
+            $this->finishTrace($tx, $sent ?: (!empty($end['veto']) ? (($end['veto']['status'] ?? 0) ?: 409) : 200));
+            $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace]);
         } finally {
             $this->currentTx = null;
         }
@@ -2189,7 +2341,8 @@ class HAXCMSPluginEngine
         $tx['ok'] = false;
         $tx['failed'] = ['message' => $message, 'status' => $status];
         $tx['marks'] = [];
-        $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx]);
+        $this->finishTrace($tx, $status);
+        $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace]);
         throw new HAXCMSPluginRolledBack($message, $status);
     }
     /**
@@ -2221,7 +2374,7 @@ class HAXCMSPluginEngine
         if ($tx->snap !== null && is_array($result) && !empty($result['__veto'])) {
             $this->endTransaction($tx, ['message' => $result['message'], 'status' => $result['status'] ?? 409]);
         }
-        $this->endTransaction($tx);
+        $this->endTransaction($tx, null, $result);
         return $result;
     }
 
@@ -2540,6 +2693,21 @@ class HAXCMSPluginEngine
         $current = $subject;
         $warnings = [];
         $setBy = [];
+        // a trace event for this hook: which plugins ran and how it ended (spec/06, Traces); transaction.after.end
+        // is the delivery, not part of the trace
+        $traced = $name !== 'transaction.after.end' && $this->tracing();
+        $ran = [];
+        $traceEnd = function ($vetoed, array $ran, array $warnings, $current) use (&$traced, $name, $o) {
+            if (!$traced) {
+                return;
+            }
+            $traced = false;
+            $entityId = !empty($o['entity']) && is_array($current) && isset($current['id']) ? (string) $current['id'] : null;
+            $result = $vetoed ? 'veto' : ($warnings ? 'warn' : 'ok');
+            $this->trace('hook', ['hook' => $name, 'result' => $result, 'plugins' => $ran, 'entity' => $o['entity'] ?? null, 'id' => $entityId]);
+        };
+        // only a core or system subscriber that asked for it is handed the trace
+        $fullTrace = $name === 'transaction.after.end' && isset($o['trace']) && is_array($o['trace']) ? $o['trace'] : null;
         $phase = $this->hookContract($name)['phase'] ?? (strpos($name, '.after') !== false ? 'after' : 'before');
         foreach ($this->subscribers($name, $o + ['subject' => $subject]) as $s) {
             $p = $s['p'];
@@ -2551,7 +2719,11 @@ class HAXCMSPluginEngine
                 continue;
             }
             $this->running[$key] = true;
-            $ctx = $this->makeCtx($p, ['subject' => $current, 'previous' => $o['previous'] ?? null, 'transaction' => $o['transaction'] ?? null, 'entityType' => $o['entity'] ?? null]);
+            $handed = $current;
+            if ($fullTrace !== null && ($sub['trace'] ?? null) === true && $p->tier !== 'site' && is_array($handed)) {
+                $handed['trace'] = $fullTrace;
+            }
+            $ctx = $this->makeCtx($p, ['subject' => $handed, 'previous' => $o['previous'] ?? null, 'transaction' => $o['transaction'] ?? null, 'entityType' => $o['entity'] ?? null]);
             try {
                 $limit = $sub['timeout'] ?? $this->hookTimeout;
                 $t0 = microtime(true);
@@ -2565,16 +2737,22 @@ class HAXCMSPluginEngine
                 if (!empty($r['missing'])) {
                     continue;
                 }
+                $ran[] = $p->id;
                 $v = self::json($r['value'] ?? null);
                 if (is_array($v) && !empty($v['__veto'])) {
                     if ($phase === 'after') {
                         $this->log[] = ['level' => 'warn', 'plugin' => $p->id, 'message' => "{$sub['name']}: after hooks cannot veto; ignored"];
                         continue;
                     }
+                    $traceEnd(true, $ran, $warnings, $current);
                     return ['subject' => $current, 'veto' => ['message' => $v['message'], 'status' => $v['status'] ?? 409, 'plugin' => $p->id], 'warnings' => $warnings, 'transaction' => $o['transaction'] ?? null];
                 }
                 if (is_array($v) && array_key_exists('__respond', $v)) {
+                    $traceEnd(false, $ran, $warnings, $current);
                     return ['subject' => $current, 'respond' => $v['__respond'], 'warnings' => $warnings];
+                }
+                if ($fullTrace !== null && is_array($v) && array_key_exists('trace', $v)) {
+                    unset($v['trace']);
                 }
                 if ($v !== null) {
                     $req = !empty($o['entity']) && strpos($name, 'entity.') === 0 ? $this->requiredFieldsFor($o['entity']) : null;
@@ -2616,6 +2794,7 @@ class HAXCMSPluginEngine
                 unset($this->running[$key]);
             }
         }
+        $traceEnd(false, $ran, $warnings, $current);
         return ['subject' => $current, 'warnings' => $warnings, 'transaction' => $o['transaction'] ?? null];
     }
 

@@ -163,6 +163,11 @@ class SiteWriteLock
      * Mirrors lib/siteWriteLock.js in haxcms-nodejs.
      */
     const WAIT_SECONDS = 15;
+    /**
+     * How long this request waited for its site write lock, in ms (null when it holds none): the plugin trace
+     * records it (spec/06, Traces; haxtheweb/issues#3485).
+     */
+    public static $requestWaitedMs = null;
     const RETRY_AFTER_SECONDS = 2;
 
     /** methods that never take the lock */

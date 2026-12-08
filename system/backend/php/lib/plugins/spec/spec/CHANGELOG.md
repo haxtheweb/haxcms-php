@@ -14,10 +14,42 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Traces are recorded (0.1.0 draft)
+- Change: the reference engine records the spec/06 trace for a transaction while a core or system plugin subscribes to `transaction.after.end` with `trace: true`, and hands it to that subscriber only. spec/06 now says what is recorded: one `hook` event per hook fired (with the plugins that ran), file events with scope-relative paths and the scope roots, `resolve` before site-bound writes, the site write lock as the request layer holds it (the first event after `request`, the last before `response`; a request layer opens the transaction with `lock: { waitedMs }`) and the `ctx.storage.update` lock (in PHP too: the bridge's update holds the engine's lock), a `response` with the transaction's status, and `result: "refused"` for a write outside its scope. A site-tier plugin that asks is listed under `limited` (`hook.trace`). Work for the backends: https://github.com/haxtheweb/issues/issues/3485.
+- Upgrade recipe: nothing changes for a plugin. A backend with real files sets `tracesFiles` on its host and records each file it writes (haxcms-nodejs inherits the reference's hook, resolve and update-lock events), and its request layer passes the site lock's wait. A core operation that changes many records (outline save, bulk site edit, page create) opens one transaction for the whole request, before hooks, writes, then after hooks, so `transaction.after.end` fires once after the writes; a backend that answers inside it passes `statusOf` for the `response` status.
+- Fixture: conformance/fixtures/fx-trace and fx-trace-plain; conformance/cases/hooks.yaml hook-105 to hook-108 (105 to 107 were prose).
+
+### Configure for a plugin waiting on a setting (0.1.0 draft)
+- Change: spec/07 7.1a step 6 gives an inactive plugin with a settings form a Configure button too. Inactive usually means a requirement is unmet, most often a setting such as an API key, and the plugin's page is the only place to fill it in; the screen is still drawn only while the plugin is active. The workbench does this in https://github.com/haxtheweb/webcomponents/pull/1761.
+- Upgrade recipe: nothing changes for a plugin. A workbench offers Configure when `status` is `inactive` and `settingsForm` is true.
+- Fixture: none in this package (front-end behavior); covered by the app-hax tests in that pull request.
+
+### The front-end check has the HAX pieces elements are built from (0.1.0 draft)
+- Change: `@haxtheweb/d-d-d`, `@haxtheweb/i18n-manager`, `@haxtheweb/simple-icon` and `@haxtheweb/user-action` are dev dependencies, next to `lit`, so `hax-plugin-check`'s front-end check loads a plugin element built with DDD, i18n, icons and xAPI the way a site's import map would. Before, those imports were answered with an empty module and any element importing a name from them failed to load.
+- Upgrade recipe: none. A plugin that imports another HAX package still points `HAX_PLUGIN_CHECK_MODULES` at a folder that has it.
+
+### Validator notes: --strict fails on defects, not on disclosures (0.1.0 draft)
+- Change: `hax-plugin-validate` reports gain `notes`. Findings a derived tag already discloses (single runtime, egress to any host, egress to hosts from a setting) and findings about what could not be checked where the validator ran (a package specifier or haxProperties file that is not installed) move from `warnings` to `notes`. `--strict` fails on errors and warnings only (spec/09).
+- Upgrade recipe: nothing changes for a plugin. A tool that reads the JSON report and wants these facts reads `notes` or `derivedTags`.
+
+### Candidates chapter: announcements is core, plugins land one pull request each (0.1.0 draft)
+- Change: spec/12 no longer lists an `announcements` plugin or an inventory of drafted plugin folders. What's New and tips are core and changed through the `announcements.*.read` and `notifications.*.read` hooks; the first plugin is haxcms-browser's `browser-notifications`, then `log`. Each plugin lands through its own pull request against `main` and does not edit spec/12. spec/15 names the same two plugins.
+- Upgrade recipe: none; documentation only.
+
+### Choosing an importer on every surface (0.1.0 draft)
+- Change: an implementer of a contract the caller chooses (`import.platform`) says what to ask for in its `implements` entry: `input` (url, upload, html, xml), `uploads` (file types for a picker) and optional `surfaces` (admin, cli, mcp). Both contributions responses carry `choices` for `admin`; the CLI and MCP list `cli` and `mcp`. A hidden plugin is never offered. Engines gain `contractImplementers(name, { surface })` and `contractChoices(surface)`; cases gain `choices` and `implementers: { name, surface }` steps.
+- Upgrade recipe: a plugin that implements `import.platform` replaces `implements: [import.platform]` with `- { name: import.platform, input: [...] }`, listing the inputs its convert reads (`input.url` → url, `input.files` → upload, `input.html` → html, `input.xml` → xml) and, for file inputs, `uploads: [.ext]`. The validator now refuses a chosen implementer without `input`, and one that is `hidden`. A backend adds `choices` to its contributions responses and the `contractChoices` adapter method.
+- Fixture: `conformance/fixtures/fx-chooser`, `fx-chooser-hidden` (plat-017, plat-018).
+
 ### The registry says where to offer Configure (0.1.0 draft)
 - Change: each plugin registry entry (spec/03) gains `settingsForm` (it declares a settings form with at least one field) and `admin` (its `config/admin.yaml` panel and screen, or null), so the workbench's Plugins area can show Configure and group plugins without a call per plugin. The workbench resolves the screen operation, and the operations its actions name, from the plugin's own OpenAPI document (spec/07 7.1a).
 - Upgrade recipe: nothing changes for a plugin. A backend adds both fields to its registry entries and to `PluginRegistryEntry` in its system and site OpenAPI documents.
 - Fixture: conformance/fixtures/fx-admin; conformance/cases/loading.yaml load-122.
+
+### Trace mode for the log plugin (0.1.0 draft)
+- Change: spec/13 section 7b specifies the log plugin's trace mode: a `traces` setting (off by default) subscribes it to `transaction.after.end` with `trace: true`, keeps one record per transaction in a `traces` store capped by `maxTraces`, lists them on its screen and exports NDJSON in the spec/06 trace format. It is specified with `core-plugins/log` (step 3 of the landing order, spec/10) and turns on once the engines record traces: the reference engine, haxcms-nodejs and haxcms-php do not build one yet.
+- Upgrade recipe: none; the setting is off by default.
+- Fixture: conformance cases hook-105 to hook-107; `core-plugins/log` (log-001 to log-009).
 
 ### Backends carry a copy of this package (0.1.0 draft)
 - Change: haxcms-nodejs and haxcms-php no longer install the spec package; each carries a copy made by the ubiquity release with `scripts/contract-copy.mjs` (`src/lib/plugins/spec/`, `system/backend/php/lib/plugins/spec/`), checked in CI with `--check` (spec/13, Where things live; https://github.com/haxtheweb/issues/issues/3450). `core-plugins/` is part of what the package publishes, so shipped core plugins arrive in both backends with the spec.

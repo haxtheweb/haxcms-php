@@ -1,0 +1,2 @@
+stores:
+  - { id: traces, scope: system, file: traces.json }

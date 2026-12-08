@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // hax-plugin-validate: validate HAXcms plugin manifests and their registries.
 // Usage: hax-plugin-validate [--json] [--strict] <plugin.yaml | plugin folder> [...]
-// JSON output matches the other HAX validators: [{ file, errors: [{path,message}], warnings: [...] }]
+// JSON output matches the other HAX validators: [{ file, errors: [{path,message}], warnings: [...] }], plus notes
+// (facts that are not defects; --strict fails on warnings, never on notes) and derivedTags
 import { ajv, compileOwn, validateManifest } from "./manifest-schema.mjs";
 import { parse, parseDocument, parseAllDocuments, isMap, isPair, isScalar, visit } from "yaml";
 import { createRequire } from "node:module";
@@ -159,10 +160,15 @@ function validatePlugin(manifestPath) {
   const warnings = [];
   const err = (path, message) => errors.push({ path, message });
   const warn = (path, message) => warnings.push({ path, message });
+  // notes: facts about a plugin that are not defects, so --strict never fails on them. A fact a derived tag already
+  // discloses to admins and deployments (single-runtime, reaches-any-host, admin-chosen-hosts) is a note, and so is
+  // what this validator could not check where it runs (a package that is not installed here).
+  const notes = [];
+  const note = (path, message) => notes.push({ path, message });
   const rel = (f) => f.slice(dir.length + 1);
   const rel2 = rel;
   let m;
-  try { m = readAny(manifestPath); } catch (e) { err("/", `cannot parse: ${e.message}`); return { file: manifestPath, errors, warnings }; }
+  try { m = readAny(manifestPath); } catch (e) { err("/", `cannot parse: ${e.message}`); return { file: manifestPath, errors, warnings, notes }; }
   // every YAML file the plugin ships must read the same in both backends
   {
     const skip = new Set(["node_modules", ".git", "vendor"]);
@@ -170,7 +176,7 @@ function validatePlugin(manifestPath) {
     for (const f of all(dir).filter((x) => /\.ya?ml$/.test(x))) for (const problem of yamlProblems(readFileSync(f, "utf8"))) err(rel(f), `YAML both backends must read alike: ${problem}`);
   }
   if (!validators.manifest(m)) fmt(validators.manifest.errors).forEach((e) => err(e.path, e.message));
-  if (!m || typeof m !== "object") return { file: manifestPath, errors, warnings };
+  if (!m || typeof m !== "object") return { file: manifestPath, errors, warnings, notes };
   if (m.id && basename(dir) !== m.id) err("/id", `id "${m.id}" must equal the plugin folder name "${basename(dir)}"`);
   for (const key of ["openapi", "entities", "contracts", "datastores", "settings", "admin", "hookDefinitions"]) {
     if (m[key] && !existsSync(join(dir, m[key]))) err(`/${key}`, `file not found: ${m[key]}`);
@@ -185,7 +191,7 @@ function validatePlugin(manifestPath) {
   if (m.runtimes && m.runtimes.length < 2 && m.kind !== "pack") {
     const other = ["nodejs", "php"].filter((r) => !m.runtimes.includes(r)).join(" and ");
     if (m.core) err("/runtimes", `core plugins must provide both nodejs and php (missing ${other})`);
-    else warn("/runtimes", `single runtime: ${other} backends refuse this plugin (no ${other} implementation)`);
+    else note("/runtimes", `single runtime: ${other} backends refuse this plugin (no ${other} implementation)`);
   }
   if (m.targets && m.kind === "pack") warn("/targets", "a pack has no backend code, so it runs on every target; targets has no effect");
   for (const t of m.targets || []) if ((m.runtimes || []).length && !["nodejs"].some((r) => m.runtimes.includes(r)) && t !== "server") err("/targets", `${t} runs haxcms-nodejs: a plugin without a nodejs runtime cannot list it`);
@@ -303,11 +309,11 @@ function validatePlugin(manifestPath) {
     // a path is a file this plugin ships (frontend/dist/...) or a package specifier resolved through the import map
     const isSpecifier = (x) => /^@?[a-z0-9][\w.-]*\/[\w./-]+$/.test(x) && !x.startsWith("frontend/");
     if (!isSpecifier(t.path) && !existsSync(join(dir, t.path))) err(rel(f), `element file not found: ${t.path}`);
-    if (isSpecifier(t.path) && !resolvePkg(t.path)) warn(rel(f), `${t.path} is a package specifier that is not installed here; it resolves through the site's import map`);
+    if (isSpecifier(t.path) && !resolvePkg(t.path)) note(rel(f), `${t.path} is a package specifier that is not installed here; it resolves through the site's import map`);
     if (t.haxProperties && isSpecifier(t.haxProperties)) {
       const found = resolvePkg(t.haxProperties);
       const v = extValidator("haxProperties", "@haxtheweb/hax-schema/schema/haxProperties.schema.json");
-      if (!found) warn(rel(f), `${t.haxProperties} not installed here; not validated`);
+      if (!found) note(rel(f), `${t.haxProperties} not installed here; not validated`);
       else if (v && !v(readJson(found))) fmt(v.errors).forEach((e) => err(`${t.haxProperties}${e.path === "/" ? "" : e.path}`, e.message));
     } else if (t.haxProperties) {
       const hp = join(dir, t.haxProperties);
@@ -453,6 +459,12 @@ function validatePlugin(manifestPath) {
     if (e && e.accepts && def && def.dispatch !== "accepts") err(`/implements/${i}/accepts`, `${n} does not dispatch by file type`);
     if (def && def.dispatch === "provides" && !(e && e.provides)) err(`/implements/${i}`, `${n} dispatches by named result: list what you provide ({ name: ${n}, provides: [area.result] })`);
     if (e && e.provides && def && def.dispatch !== "provides") err(`/implements/${i}/provides`, `${n} does not dispatch by named result`);
+    // a contract the caller chooses an implementer for (import.platform) is offered to people on the import screens,
+    // the CLI and MCP: each implementer says what it asks for, so no surface has to know a plugin to build its form
+    if (def && def.dispatch === "chosen" && !(e && e.input)) err(`/implements/${i}`, `${n} is chosen by the caller: say what to ask for ({ name: ${n}, input: [url, upload] })`);
+    for (const k of ["input", "uploads", "surfaces"]) if (e && e[k] && def && def.dispatch !== "chosen") err(`/implements/${i}/${k}`, `${n} is not chosen by the caller`);
+    if (e && e.uploads && !(e.input || []).some((v) => v !== "url")) err(`/implements/${i}/uploads`, "uploads lists file types for upload, html or xml input; this entry asks for no file");
+    if (def && def.dispatch === "chosen" && m.hidden === true) err(`/implements/${i}`, `${n} is chosen by people, and a hidden plugin is never offered: drop hidden or the contract`);
   }
   for (const c of implNames) {
     const def = coreContracts[c];
@@ -528,12 +540,12 @@ function validatePlugin(manifestPath) {
       for (const k of Object.keys(readJson(dp))) if (!props.has(k)) err(rel(dp), `default for "${k}", which is not a field in ${m.settings}`);
     }
   }
-  for (const [i, e] of (m.egress || []).entries()) if (typeof e === "object" && e.any) warn(`/egress/${i}`, `reaches any public host (${e.reason}); core still refuses private and link-local addresses, and deployments may refuse the plugin`);
+  for (const [i, e] of (m.egress || []).entries()) if (typeof e === "object" && e.any) note(`/egress/${i}`, `reaches any public host (${e.reason}); core still refuses private and link-local addresses, and deployments may refuse the plugin`);
   for (const [i, e] of (m.egress || []).entries()) if (typeof e === "object" && e.input && !(m.implements || []).length) err(`/egress/${i}`, "egress { input: url } opens the host of a contract call's input URL; the plugin implements no contract");
   for (const [i, e] of (m.egress || []).entries()) if (typeof e === "object" && !e.any && !e.input) {
     const f = m.settings && existsSync(join(dir, m.settings)) ? (readJson(join(dir, m.settings)).configure || []).find((x) => x.property === e.setting) : null;
     if (!f) err(`/egress/${i}`, `egress setting "${e.setting}" is not a field in the settings form`);
-    else warn(`/egress/${i}`, `destinations come from the "${e.setting}" setting: admins choose where data goes, and deployments may forbid that`);
+    else note(`/egress/${i}`, `destinations come from the "${e.setting}" setting: admins choose where data goes, and deployments may forbid that`);
   }
   // x-secret-egress (spec/07): which egress hosts a secret field's value may travel to
   if (m.settings && existsSync(join(dir, m.settings))) {
@@ -561,7 +573,7 @@ function validatePlugin(manifestPath) {
   }
   // every hook, operation, contract operation and schedule has an "Implements ..." docblock in each runtime (spec/02)
   for (const x of missingDocblocks(dir, m)) err("/docs", `${x} (see scripts/plugin-docs.mjs for the convention)`);
-  return { file: manifestPath, errors, warnings, derivedTags: derivedTags(m, dir) };
+  return { file: manifestPath, errors, warnings, notes, derivedTags: derivedTags(m, dir) };
 }
 
 const reports = [];
@@ -578,6 +590,7 @@ else {
     console.log(`${r.errors.length ? "FAIL" : "PASS"} ${r.file}${r.derivedTags && r.derivedTags.length ? `  [${r.derivedTags.join(", ")}]` : ""}`);
     r.errors.forEach((e) => console.log(`  error   ${e.path}: ${e.message}`));
     r.warnings.forEach((w) => console.log(`  warning ${w.path}: ${w.message}`));
+    (r.notes || []).forEach((n) => console.log(`  note    ${n.path}: ${n.message}`));
   }
 }
 // exit once what was printed has been handed over: exiting at once cuts a long --json report off at the pipe's

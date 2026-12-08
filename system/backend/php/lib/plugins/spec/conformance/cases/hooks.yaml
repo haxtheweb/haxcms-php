@@ -542,23 +542,101 @@
       - record: { type: page, id: p9 }
         expect: { subject: null }
 - id: hook-105
-  title: "with no trace subscription, core records no trace"
+  title: "a transaction.after.end subscriber that did not ask for a trace is never handed one"
   spec: spec/06-hooks-and-contracts.md
-  given: "plugins enabled, none subscribed to transaction.after.end with trace: true"
-  when: "save a page and an outline"
-  then: "no trace events are built (the trace recorder is never called) and the responses are identical to a run with no plugins"
+  given: "fx-trace-plain subscribed to transaction.after.end without trace: true, and no plugin asking for a trace"
+  when: "save a page in a transaction, then read what the subscriber was handed"
+  then: "it ran once and its subject had no trace; with no trace subscriber core keeps no trace either (the recorder is only made while one is active)"
+  run:
+    plugins: [fx-trace-plain]
+    steps:
+      - transaction:
+          origin: case
+          steps:
+            - save: { type: page, record: { id: p1, title: One, content: "<p>one</p>" } }
+      - call: { operation: fxTracePlainLast }
+        expect: { status: 200, body: { handed: 1, hasTrace: false } }
 - id: hook-106
-  title: "a trace carries the resolver scope, the lock and every file touched, and nothing private"
+  title: "a trace carries the resolver scope, the lock and every file touched, in order, and nothing private"
   spec: spec/06-hooks-and-contracts.md
-  given: "a system plugin subscribed to transaction.after.end with trace: true; a site with a plugin enabled for it"
-  when: "save a plugin setting for the site, then save a page"
-  then: "the first trace has a resolve event with scope siteData and a write whose path is relative to siteData, none under the site folder; the second has lock acquired and released around the writes; no event holds a body, token, secret or absolute path"
+  given: "fx-trace (system tier) subscribed to transaction.after.end with trace: true"
+  when: "in one transaction: save its settings (with a secret), update its siteData store, save a page with content"
+  then: "the flow is request, the plugin record write (system, plugins/fx-trace.json), the store's update lock around resolve siteData and its write (fx-trace/notes.json), the page write, then response, with the transaction, config and entity hooks between; it holds no secret, no content and no absolute path"
+  run:
+    plugins: [fx-trace]
+    steps:
+      - transaction:
+          origin: case
+          steps:
+            - config: { plugin: fx-trace, values: { label: Traced, token: s3cr3t-fx } }
+            - call: { operation: fxTraceNote }
+            - save: { type: page, record: { id: p1, title: One, location: pages/one/index.html, content: "<p>private words</p>" } }
+      - call: { operation: fxTraceLast }
+        expect:
+          status: 200
+          body:
+            handed: 1
+            hasTrace: true
+            origin: case
+            flow:
+              - request
+              - write system
+              - lock acquired siteData
+              - resolve siteData
+              - write siteData
+              - lock released siteData
+              - write site
+              - response
+            hooks: [transaction.before.start, transaction.after.start, config.before.save]
+          contains: ['"path":"plugins/fx-trace.json"', '"path":"fx-trace/notes.json"', '"hook entity.before.create"', '"hook entity.after.create"', '"hook transaction.before.end"']
+          notContains: [s3cr3t-fx, private words, Traced, '"path":"/']
+- id: hook-108
+  title: "a site plugin that asks for a trace runs without one, and the registry says so"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-trace loaded at the site tier"
+  when: "read the registry, then run a transaction that saves a page"
+  then: "fx-trace is active with a hook.trace limit, runs on transaction.after.end and is handed no trace"
+  run:
+    plugins: [{ path: fx-trace, tier: site }]
+    steps:
+      - registry: true
+        expect: { body: { fx-trace: { status: active, limited: [{ key: hook.trace }] } } }
+      - transaction:
+          origin: case
+          steps:
+            - save: { type: page, record: { id: p1, title: One } }
+      - call: { operation: fxTraceLast }
+        expect: { status: 200, body: { handed: 1, hasTrace: false } }
 - id: hook-107
-  title: "both backends produce the same trace for the same request"
+  title: "every engine produces the same trace for the same transaction"
   spec: spec/06-hooks-and-contracts.md
-  given: "the same fixture site in haxcms-nodejs and haxcms-php, each with a trace subscriber"
-  when: "run updateSiteOutline with a reorder and a rename"
-  then: "the two traces match event for event (kind, hook, result, scope, path, lock, status), ignoring ms and waitedMs"
+  given: "fx-trace (system tier) and two pages"
+  when: "in one transaction opened the way a site write request opens it (holding the site write lock): reorder the pages and rename one"
+  then: "the site lock is taken right after the request and released right before the response, around both page writes; the events match in every engine, kind by kind and field by field apart from ms and waitedMs (the cross-engine comparison checks the whole answer)"
+  run:
+    plugins: [fx-trace]
+    steps:
+      - save: { type: page, record: { id: a, title: Alpha, order: 0, location: pages/alpha/index.html } }
+      - save: { type: page, record: { id: b, title: Beta, order: 1, location: pages/beta/index.html } }
+      - transaction:
+          origin: operation:saveOutline
+          lock: { waitedMs: 0 }
+          steps:
+            - save: { type: page, record: { id: a, title: Alpha, order: 1, location: pages/alpha/index.html } }
+            - save: { type: page, record: { id: b, title: Beta renamed, order: 0, location: pages/beta/index.html } }
+      - call: { operation: fxTraceLast }
+        expect:
+          status: 200
+          body:
+            hasTrace: true
+            flow:
+              - request
+              - lock acquired site
+              - write site
+              - lock released site
+              - response
+            hooks: [transaction.before.start, transaction.after.start, entity.before.update, entity.after.update, entity.before.update, entity.after.update, transaction.before.end]
+          notContains: [Beta renamed, Alpha]
 - id: hook-104
   title: "every subscribed hook has a handler in every runtime the plugin ships"
   spec: spec/13-backend-platform-contract.md

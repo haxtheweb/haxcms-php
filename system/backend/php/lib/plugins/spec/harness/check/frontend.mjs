@@ -56,7 +56,8 @@ const pages = new Map();
 // A site resolves these through its import map (spec/07, Authoring). Here the local server does the same job: a bare
 // specifier in any module it serves is pointed at the installed package, looked for next to the importing file, in
 // the folders named by HAX_PLUGIN_CHECK_MODULES (a path list of node_modules folders, for example a webcomponents
-// checkout's), then in this package's own node_modules (which has lit). A package that is installed nowhere is
+// checkout's), then in this package's own node_modules (which has lit and the HAX pieces a plugin element is built
+// from: @haxtheweb/d-d-d, i18n-manager, simple-icon and user-action, as dev dependencies). A package that is installed nowhere is
 // answered with an empty module and reported as a note: an import for its side effect still loads, and an element
 // that needs a name from it fails with the browser's own message.
 const NM = "/__node_modules__";

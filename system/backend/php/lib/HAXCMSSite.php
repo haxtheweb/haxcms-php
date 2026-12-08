@@ -4300,6 +4300,22 @@ class HAXCMSSite
      */
     public function recurseCopy($src, $dst, $skip = array())
     {
+        // spec/06 traces: the outermost copy reports the files it wrote, once, for the whole folder
+        $this->recurseCopyDepth++;
+        try {
+            $copied = $this->recurseCopyInto($src, $dst, $skip);
+        } finally {
+            $this->recurseCopyDepth--;
+        }
+        if ($copied !== false && $this->recurseCopyDepth === 0 && class_exists('HAXCMSPluginTrace', false)) {
+            HAXCMSPluginTrace::tree('write', $dst);
+        }
+        return $copied;
+    }
+    /** @var int how deep recurseCopy is in its own recursion */
+    private $recurseCopyDepth = 0;
+    private function recurseCopyInto($src, $dst, $skip)
+    {
         // Security (SEC-PATH): reject traversal in the destination
         // before creating any directories. The previous code had no filter on
         // $dst, so a caller-controlled id could escape the site tree. We block

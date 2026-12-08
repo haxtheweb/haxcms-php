@@ -32,8 +32,16 @@ class HarnessStorage {
   }
   /** Read, change and write one store as a single step (spec/04). $fn gets the stored value and returns the new one. */
   public function update($id, callable $fn) {
-    $next = $fn($this->read($id));
-    if ($next !== null) { $this->write($id, $next); }
+    if (isset($this->refused[$id])) { throw new Exception($this->refused[$id]); }
+    if (isset($this->packageStores[$id])) { throw new Exception("store \"$id\" is read-only (package scope)"); }
+    // the engine holds the store's update lock (spec/04) while this runs, and hands back the value as stored now
+    $this->state[$id] = harness_rpc('storage.lock', [$id, 'acquire']);
+    try {
+      $next = $fn($this->read($id));
+      if ($next !== null) { $this->write($id, $next); }
+    } finally {
+      harness_rpc('storage.lock', [$id, 'release']);
+    }
     return $next === null ? $this->read($id) : $next;
   }
 }

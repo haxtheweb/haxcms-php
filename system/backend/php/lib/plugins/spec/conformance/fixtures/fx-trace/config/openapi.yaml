@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info: { title: fx-trace, version: 0.1.0 }
+paths:
+  /note:
+    post: { operationId: fxTraceNote, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /last:
+    get: { operationId: fxTraceLast, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }

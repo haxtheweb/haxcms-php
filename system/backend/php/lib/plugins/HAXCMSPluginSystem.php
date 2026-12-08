@@ -475,7 +475,10 @@ class HAXCMSPluginSystem
         return ['veto' => $veto, 'warnings' => $warnings];
     }
 
-    /** The after hooks for the same changes, once core has written all of them, again as one bulk transaction. */
+    /**
+     * The after hooks for the same changes, once core has written all of them. Inside operation() they join the
+     * operation's transaction (one for the whole request); called alone, they open a bulk transaction of their own.
+     */
     public static function afterMany($site, $type, array $changes, array $opts = [])
     {
         $h = $changes ? self::host($site, $opts) : null;
@@ -668,6 +671,43 @@ class HAXCMSPluginSystem
     }
 
     /** True when a plugin is active for this site, so an operation can skip building what only hooks would read. */
+    /**
+     * One core operation that changes many records (the outline save, a bulk site edit, creating pages) as one
+     * plugin transaction for the whole request (spec/06): its before hooks, core's writes, then its after hooks, so
+     * transaction.after.end fires once, after the files are written. beforeMany, afterMany, before and after called
+     * inside $fn join it (host() answers the same engine for the site). $opts: origin, op (the name a trace gives
+     * it), user, statusOf (the status the request is answered with, from what $fn returns). The site write lock's
+     * wait comes from the request layer (SiteWriteLock::$requestWaitedMs). With no plugin active, or plugins off,
+     * $fn runs as it always did and nothing else happens. Mirrors pluginSystem.operation in haxcms-nodejs.
+     */
+    public static function operation($site, array $opts, callable $fn)
+    {
+        $h = self::enabled() ? self::host($site, $opts) : null;
+        if (!$h || !$h->hasActive() || $h->currentTx !== null) {
+            return $fn();
+        }
+        $waited = class_exists('SiteWriteLock', false) ? SiteWriteLock::$requestWaitedMs : null;
+        try {
+            return $h->transaction(function () use ($fn) {
+                return $fn();
+            }, [
+                'bulk' => true,
+                'origin' => $opts['origin'] ?? 'core',
+                'op' => $opts['op'] ?? null,
+                'lock' => is_int($waited) ? ['waitedMs' => max(0, $waited)] : null,
+                'statusOf' => $opts['statusOf'] ?? null,
+            ]);
+        } finally {
+            self::settle($h);
+        }
+    }
+
+    /** The status a core operation answered with: a __failed result's status, else 200 (for operation's statusOf). */
+    public static function statusOfResult($result)
+    {
+        return is_array($result) && isset($result['__failed']['status']) ? (int) $result['__failed']['status'] : 200;
+    }
+
     public static function listening($site, array $opts = [])
     {
         $h = self::host($site, $opts);

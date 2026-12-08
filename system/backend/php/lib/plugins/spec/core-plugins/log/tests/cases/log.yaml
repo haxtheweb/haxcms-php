@@ -1,0 +1,152 @@
+- id: log-001
+  title: "entries from other plugins arrive through log.sink and are listed newest first"
+  operation: logList
+  given: "a plugin that logs in a hook, level info"
+  when: "the hook runs, then the log is read"
+  then: "the entry is in the log, attributed to that plugin"
+  runtimes: [nodejs]
+  run:
+    settings: { level: info }
+    with: [conformance/fixtures/fx-notes, conformance/fixtures/fx-probe-a]
+    steps:
+      - fire: { hook: entity.before.create, entity: note, subject: { title: Hi } }
+        expect: {}
+      - call: { operation: logList, query: { plugin: fx-probe-a } }
+        expect: { status: 200, body: { items: [{ plugin: fx-probe-a, level: info, message: "fx-probe-a:entity.before.create" }] } }
+- id: log-002
+  title: "by default only warnings and errors are kept"
+  operation: logList
+  given: "the default settings"
+  when: "an info, a warn and an error entry arrive"
+  then: "the warn and the error are kept, newest first"
+  run:
+    steps:
+      - contract: { name: log.sink, op: write, input: { level: info, plugin: x, message: "just saying" } }
+        expect: {}
+      - contract: { name: log.sink, op: write, input: { level: warn, plugin: x, message: "careful" } }
+        expect: {}
+      - contract: { name: log.sink, op: write, input: { level: error, plugin: core, message: "saveNode failed: EACCES" } }
+        expect: {}
+      - call: { operation: logList }
+        expect: { body: { total: 2, page: 1, pageSize: 50, items: [{ id: 2, level: error, plugin: core }, { id: 1, level: warn, message: careful }] } }
+- id: log-003
+  title: "the log keeps at most maxEntries"
+  operation: logList
+  given: "maxEntries 2"
+  when: "three entries arrive"
+  then: "the oldest is dropped"
+  run:
+    settings: { maxEntries: 2 }
+    steps:
+      - contract: { name: log.sink, op: write, input: { level: warn, plugin: x, message: one } }
+        expect: {}
+      - contract: { name: log.sink, op: write, input: { level: warn, plugin: x, message: two } }
+        expect: {}
+      - contract: { name: log.sink, op: write, input: { level: warn, plugin: x, message: three } }
+        expect: {}
+      - call: { operation: logList }
+        expect: { body: { total: 2, items: [{ id: 3, message: three }, { id: 2, message: two }] } }
+- id: log-004
+  title: "the rotate schedule trims a backlog to maxEntries"
+  given: "three stored entries, maxEntries 2"
+  when: "the rotate job runs"
+  then: "the two newest remain"
+  run:
+    settings: { maxEntries: 2 }
+    stores: { entries: { next: 4, items: [{ id: 1, time: "2025-01-01T00:00:00.000Z", level: warn, plugin: x, scope: system, message: one }, { id: 2, time: "2025-06-01T00:00:00.000Z", level: warn, plugin: x, scope: system, message: two }, { id: 3, time: "2026-01-01T00:00:00.000Z", level: warn, plugin: x, scope: system, message: three }] } }
+    steps:
+      - schedule: { plugin: log, id: rotate }
+        expect: { status: 200, body: { ran: true, ok: true } }
+      - call: { operation: logList }
+        expect: { body: { total: 2, items: [{ message: three }, { message: two }] } }
+- id: log-005
+  title: "pages, filters and a page past the end"
+  operation: logList
+  given: "five entries from two sources"
+  when: "the log is read two at a time, by level, by source and by text"
+  then: "each page holds the right entries and a page past the end shows the last page"
+  run:
+    stores: { entries: { next: 6, items: [{ id: 1, time: null, level: warn, plugin: core, scope: system, message: "disk nearly full" }, { id: 2, time: null, level: error, plugin: core, scope: system, message: "saveOutline failed: ENOSPC" }, { id: 3, time: null, level: warn, plugin: feeds, scope: system, message: "feed skipped a page" }, { id: 4, time: null, level: error, plugin: feeds, scope: system, message: "Feed write FAILED" }, { id: 5, time: null, level: warn, plugin: core, scope: system, message: "slow request" }] } }
+    steps:
+      - call: { operation: logList, query: { pageSize: 2, page: 2 } }
+        expect: { body: { total: 5, page: 2, pageSize: 2, items: [{ id: 3 }, { id: 2 }] } }
+      - call: { operation: logList, query: { pageSize: 2, page: 9 } }
+        expect: { body: { page: 3, items: [{ id: 1 }] } }
+      - call: { operation: logList, query: { level: error } }
+        expect: { body: { total: 2, items: [{ id: 4 }, { id: 2 }] } }
+      - call: { operation: logList, query: { plugin: feeds, q: "failed" } }
+        expect: { body: { total: 1, items: [{ id: 4 }] } }
+- id: log-006
+  title: "deleting by id, by filters and all, and refusing an empty request"
+  operation: logDelete
+  given: "four entries"
+  when: "entries are deleted three ways, then with nothing named"
+  then: "the right entries go, ids are not reused, and an empty request changes nothing"
+  run:
+    stores: { entries: { next: 5, items: [{ id: 1, time: null, level: warn, plugin: core, scope: system, message: a }, { id: 2, time: null, level: error, plugin: core, scope: system, message: b }, { id: 3, time: null, level: warn, plugin: feeds, scope: system, message: c }, { id: 4, time: null, level: error, plugin: feeds, scope: system, message: d }] } }
+    steps:
+      - call: { operation: logDelete, body: {} }
+        expect: { status: 400, message: "name the entries to delete" }
+      - call: { operation: logDelete, body: { filters: {} } }
+        expect: { status: 400, message: "filters named nothing" }
+      - call: { operation: logDelete, body: { ids: [1, 99] } }
+        expect: { status: 200, body: { removed: 1, remaining: 3, message: "Deleted 1 entry." } }
+      - call: { operation: logDelete, body: { filters: { plugin: feeds } } }
+        expect: { body: { removed: 2, remaining: 1 } }
+      - call: { operation: logDelete, body: { all: true } }
+        expect: { body: { removed: 1, remaining: 0, message: "Deleted 1 entry." } }
+      - contract: { name: log.sink, op: write, input: { level: error, plugin: core, message: "after the clear" } }
+        expect: {}
+      - call: { operation: logList }
+        expect: { body: { total: 1, items: [{ id: 5, message: "after the clear" }] } }
+- id: log-007
+  title: "exports in each format, with spreadsheet formulas neutralised"
+  operation: logExport
+  given: "two entries, one whose message starts with ="
+  when: "the log is exported as CSV, text, NDJSON and JSON, and in a format that does not exist"
+  then: "each file holds the entries newest first, the CSV cell starting with = is prefixed, and the unknown format is refused"
+  run:
+    stores: { entries: { next: 3, items: [{ id: 1, time: "2026-11-30T10:00:00.000Z", level: warn, plugin: core, scope: system, message: "slow \"save\"" }, { id: 2, time: "2026-12-01T09:00:00.000Z", level: error, plugin: core, scope: system, message: "=HYPERLINK(\"http://x\")" }] } }
+    steps:
+      - call: { operation: logExport, query: { format: csv } }
+        expect: { status: 200, contains: ["\"id\",\"time\",\"level\",\"plugin\",\"scope\",\"message\"\r\n\"2\",", "\"'=HYPERLINK(\"\"http://x\"\")\"", "\"slow \"\"save\"\"\""] }
+      - call: { operation: logExport, query: { format: txt, level: error } }
+        expect: { status: 200, contains: ["2026-12-01T09:00:00.000Z [error] core (system): =HYPERLINK"], notContains: ["slow"] }
+      - call: { operation: logExport, query: { format: ndjson } }
+        expect: { status: 200, contains: ["{\"id\":2,\"time\":\"2026-12-01T09:00:00.000Z\",\"level\":\"error\""] }
+      - call: { operation: logExport, query: { format: json } }
+        expect: { status: 200, contains: ["[\n  {\n    \"id\": 2,"] }
+      - call: { operation: logExport, query: { format: xlsx } }
+        expect: { status: 400, message: "unknown format" }
+- id: log-008
+  title: "the screen document for the workbench"
+  operation: logScreen
+  given: "three entries"
+  when: "the screen is asked for page 1 of errors, two at a time"
+  then: "it carries counts, filters with their values, export and delete actions, and one page of selectable rows"
+  run:
+    stores: { entries: { next: 4, items: [{ id: 1, time: null, level: error, plugin: core, scope: system, message: a }, { id: 2, time: null, level: warn, plugin: feeds, scope: system, message: b }, { id: 3, time: null, level: error, plugin: core, scope: system, message: c }] } }
+    steps:
+      - call: { operation: logScreen, query: { level: error, pageSize: 2 } }
+        expect:
+          status: 200
+          body:
+            title: Log
+            query: { level: error, plugin: "", q: "", page: 1, pageSize: 2 }
+            blocks:
+              - { type: stats, items: [{ label: Entries, value: 3 }, { label: Errors, value: 2 }, { label: Warnings, value: 1 }] }
+              - { type: filters, values: { level: error }, fields: [{ property: level }, { property: plugin, options: { core: core, feeds: feeds } }, { property: q }] }
+              - { type: actions, items: [{ id: export, operation: logExport }, { id: delete-selected, selection: required }, { id: delete-matching, filters: true }, { id: delete-all, body: { all: true } }] }
+              - { type: table, rowKey: id, select: true, rows: [{ id: 3, message: c }, { id: 1, message: a }], paging: { page: 1, pageSize: 2, total: 2 } }
+- id: log-009
+  title: "the log's routes need both credentials"
+  operation: logList
+  given: "a caller with only a JWT"
+  when: "it reads the log"
+  then: "it is refused"
+  run:
+    steps:
+      - call: { operation: logList, credentials: jwt }
+        expect: { status: 401 }
+      - call: { operation: logScreen, credentials: none }
+        expect: { status: 401 }

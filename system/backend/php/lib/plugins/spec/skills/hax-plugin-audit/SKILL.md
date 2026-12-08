@@ -14,7 +14,7 @@ Spec: https://github.com/haxtheweb/haxcms-plugins. Diagnose only; hand fixes to 
 
 ## Run
 
-1. `hax plugin validate <folder>` (or `node scripts/validate.mjs <folder>` from the spec repo). Record errors, warnings and derived tags.
+1. `hax plugin validate <folder>` (or `node scripts/validate.mjs <folder>` from the spec repo). Record errors, warnings, notes and derived tags. Errors and warnings are the author's to fix; notes are facts the tags already disclose or things the validator could not check where it ran, not findings.
 2. Run the plugin's tests: `hax-plugin-test <folder>` for executable cases in both runtimes (parity included), and `tests/nodejs/*.test.mjs` with `node --test`. Note `untested: true` and cases with no `run` block.
 3. `hax audit schema <folder>` when available, for the HAX schemas inside it (haxProperties, skeletons, appstore, Merlin).
 
