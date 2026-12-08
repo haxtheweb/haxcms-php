@@ -40,8 +40,6 @@ tags:
     description: Custom element registry and descriptor endpoints.
   - name: blocks
     description: Block catalog, usage analytics, and block descriptor endpoints.
-  - name: regions
-    description: Region listing and region member endpoints.
   - name: themes
     description: Theme listing and active theme endpoints.
   - name: reports
@@ -890,11 +888,16 @@ paths:
         any of several, sort (one field, -field for descending), offset,
         limit (1 to 500, 50 by default) and fields (names separated by
         commas; id is always returned). Only the type's filterableFields,
-        sortableFields and selectableFields may be used. Spec:
+        sortableFields and selectableFields may be used. Anyone may read
+        site-scope records (the site's public _config, which a HAXcms server
+        never serves as files); a signed-in caller must also send this site's
+        X-HAXCMS-Site-Token (403 without it), and any other scope needs one
+        (401 sign-in-required for an anonymous caller). Spec:
         https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#routes
       security:
         - bearerAuth: []
           siteTokenHeader: []
+        - {}
       parameters:
         - name: type
           in: path
@@ -1057,9 +1060,14 @@ paths:
         - entities
       operationId: getEntityRecord
       summary: Load one record of a jos.index type, with its content
+      description: >
+        Anyone may load a site-scope record; a signed-in caller must also
+        send this site's X-HAXCMS-Site-Token (403 without it), and any other
+        scope needs one (401 sign-in-required for an anonymous caller).
       security:
         - bearerAuth: []
           siteTokenHeader: []
+        - {}
       parameters:
         - name: type
           in: path
@@ -2913,57 +2921,6 @@ paths:
                         $ref: "#/components/schemas/BlockRecord"
         "404":
           $ref: "#/components/responses/NotFound"
-  /x/api/v1/regions:
-    get:
-      tags:
-        - regions
-      operationId: listRegions
-      summary: List regions and item counts
-      parameters:
-        - $ref: "#/components/parameters/PageLimit"
-        - $ref: "#/components/parameters/PageOffset"
-        - $ref: "#/components/parameters/Sort"
-        - $ref: "#/components/parameters/Fields"
-      responses:
-        "200":
-          description: Region collection
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/ApiEnvelope"
-                  - type: object
-                    properties:
-                      data:
-                        $ref: "#/components/schemas/RegionCollection"
-        "404":
-          $ref: "#/components/responses/NotFound"
-  /x/api/v1/regions/{regionName}:
-    get:
-      tags:
-        - regions
-      operationId: getRegionByName
-      summary: Get one region and member item records
-      parameters:
-        - $ref: "#/components/parameters/RegionName"
-        - $ref: "#/components/parameters/PageLimit"
-        - $ref: "#/components/parameters/PageOffset"
-        - $ref: "#/components/parameters/Sort"
-        - $ref: "#/components/parameters/Fields"
-      responses:
-        "200":
-          description: Region detail
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: "#/components/schemas/ApiEnvelope"
-                  - type: object
-                    properties:
-                      data:
-                        $ref: "#/components/schemas/RegionDetail"
-        "404":
-          $ref: "#/components/responses/NotFound"
   /x/api/v1/themes:
     get:
       tags:
@@ -3896,12 +3853,6 @@ components:
           - epub
     WebcomponentName:
       name: webcomponentName
-      in: path
-      required: true
-      schema:
-        type: string
-    RegionName:
-      name: regionName
       in: path
       required: true
       schema:
@@ -5139,49 +5090,6 @@ components:
           items:
             type: object
             additionalProperties: true
-    RegionCollection:
-      type: object
-      properties:
-        count:
-          type: integer
-        total:
-          type: integer
-        page:
-          $ref: "#/components/schemas/PageInfo"
-        regions:
-          type: array
-          items:
-            $ref: "#/components/schemas/RegionRecord"
-        links:
-          type: object
-          additionalProperties:
-            type: string
-    RegionRecord:
-      type: object
-      properties:
-        name:
-          type: string
-        count:
-          type: integer
-        links:
-          type: object
-          additionalProperties:
-            type: string
-    RegionDetail:
-      type: object
-      properties:
-        region:
-          $ref: "#/components/schemas/RegionRecord"
-        page:
-          $ref: "#/components/schemas/PageInfo"
-        items:
-          type: array
-          items:
-            $ref: "#/components/schemas/ItemRecord"
-        links:
-          type: object
-          additionalProperties:
-            type: string
     ThemeCollection:
       type: object
       properties:

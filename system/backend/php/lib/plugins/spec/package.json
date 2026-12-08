@@ -30,13 +30,16 @@
     "skills/",
     "harness/",
     "scripts/",
-    "core-plugins/"
+    "core-plugins/",
+    "contrib-plugins/"
   ],
   "exports": {
     "./schema/*": "./schema/*",
     "./harness/*": "./harness/*",
     "./conformance/*": "./conformance/*",
     "./scripts/*": "./scripts/*",
+    "./core-plugins/*": "./core-plugins/*",
+    "./contrib-plugins/*": "./contrib-plugins/*",
     "./conformance/reference/*": "./conformance/reference/*",
     "./package.json": "./package.json"
   },

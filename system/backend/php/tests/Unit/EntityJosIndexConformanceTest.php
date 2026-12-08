@@ -437,6 +437,7 @@ class EntityJosIndexConformanceTest extends TestCase
                     'key' => isset($step['key']) ? $step['key'] : null,
                     'query' => $query,
                     'body' => $body,
+                    'caller' => isset($step['caller']) ? $step['caller'] : null,
                 ),
                 $context
             );

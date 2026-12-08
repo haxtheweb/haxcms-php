@@ -1,5 +1,5 @@
 # Log: core, optional, off until a system admin enables it. Health chips work without it (core keeps counts and the
-# last message); this plugin keeps the history. Core hands it every entry through the log.sink contract, its own
+# last message); this plugin keeps the history, and with its traces setting on, the trace of each transaction. Core hands it every entry through the log.sink contract, its own
 # server-side failures included (spec/13, Core writes to the log), so core never names it.
 specVersion: "0.1.0"
 id: log
@@ -22,8 +22,14 @@ settings: config/settings.schema.json
 datastores: config/datastores.yaml
 admin: config/admin.yaml
 implements: [log.sink]
+# trace mode (spec/13 7b): one subscription that hands over the whole trace of each transaction, only while the traces
+# setting is on, so with it off core keeps no recorder (spec/06, Traces)
+hooks:
+  - name: transaction.after.end
+    trace: true
+    traceSetting: traces
 staticCapable: false
 schedules:
   - id: rotate
-    cron: "0 0 1 * *"      # monthly; writes already cap the size, this trims a backlog after maxEntries is lowered
+    cron: "0 0 1 * *"      # monthly; writes already cap the size, this trims a backlog after maxEntries or maxTraces is lowered
     handler: rotate

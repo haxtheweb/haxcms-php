@@ -258,6 +258,13 @@ function validatePlugin(manifestPath) {
   }
   for (const [i, h] of (m.hooks || []).entries()) if (h.stage !== undefined) { const st = (hookContracts[h.name] || {}).stages; if (!st) err(`/hooks/${i}/stage`, `${h.name} has no stages`); else if (!st.includes(h.stage)) err(`/hooks/${i}/stage`, `${h.name} stages are ${st.join(", ")}`); }
   for (const [i, h] of (m.hooks || []).entries()) if (h.trace && h.name !== "transaction.after.end") err(`/hooks/${i}/trace`, `${h.name} cannot carry trace; only transaction.after.end does (spec/06, Traces)`);
+  for (const [i, h] of (m.hooks || []).entries()) {
+    if (!h.traceSetting) continue;
+    if (h.trace !== true) { err(`/hooks/${i}/traceSetting`, "traceSetting needs trace: true on the same subscription"); continue; }
+    const f = m.settings && existsSync(join(dir, m.settings)) ? (readJson(join(dir, m.settings)).configure || []).find((x) => x.property === h.traceSetting) : null;
+    if (!f) err(`/hooks/${i}/traceSetting`, `"${h.traceSetting}" is not a field in the settings form`);
+    else if (f.inputMethod !== "boolean") err(`/hooks/${i}/traceSetting`, `"${h.traceSetting}" must be a boolean field`);
+  }
   for (const [i, h] of (m.hooks || []).entries()) if (h.detached && hookContracts[h.name] && !hookContracts[h.name].detachable) err(`/hooks/${i}/detached`, `${h.name} cannot be detached (${hookContracts[h.name].phase === "before" ? "before hooks run in the save path" : "the caller waits for its result"})`);
   const related = new Set([...(m.dependencies || []), ...(m.suggests || [])].map((d) => d.split("@")[0]));
   for (const [i, h] of (m.hooks || []).entries()) {

@@ -97,7 +97,7 @@ class OperationsSaveManifestMutationTest extends TestCase
                 // PHP 8.3 refuses to auto-vivify through an UNDEFINED
                 // metadata->theme ("Attempt to assign property on null"), so
                 // the legacy branch ships an empty theme object for
-                // saveManifest to create variables/regions on.
+                // saveManifest to create variables on.
                 'theme' => (object)array(),
             ),
             // one valid item so the homePageId validation can pass
@@ -238,7 +238,7 @@ class OperationsSaveManifestMutationTest extends TestCase
         // homePageId validated against the fixture item before being set
         $this->assertSame('item-uuid-1', $result->metadata->site->homePageId);
 
-        // theme block: variables/regions auto-created on the empty theme object
+        // theme block: variables auto-created on the empty theme object
         $this->assertSame('--simple-colors-default-theme-grey-7', $result->metadata->theme->variables->cssVariable);
         $this->assertSame('icons:save', $result->metadata->theme->variables->icon);
         $this->assertSame('files/banner.jpg', $result->metadata->theme->variables->image);
@@ -247,7 +247,8 @@ class OperationsSaveManifestMutationTest extends TestCase
         $this->assertSame('grey', $result->metadata->theme->variables->palette);
         // the design system sits on the theme, lowercased
         $this->assertSame('carbon', $result->metadata->theme->designSystem);
-        $this->assertSame(array('block-1'), $result->metadata->theme->regions->header);
+        // the old page-per-region fields are ignored (haxtheweb/issues#3408)
+        $this->assertFalse(isset($result->metadata->theme->regions));
 
         // seo settings parsed through their filters
         $this->assertTrue($result->metadata->site->settings->private);

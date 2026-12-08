@@ -8,6 +8,8 @@ class LogPlugin {
   const PAGE_SIZES = [25, 50, 100, 200];
   const MESSAGE_MAX = 2000;
   const COLUMNS = ['id', 'time', 'level', 'plugin', 'scope', 'message'];
+  const TRACE_FLAGS = ['veto', 'refused'];
+  const TRACES_DEFAULT = 200;
 
   /**
    * Implements contract log.sink, operation write.
@@ -22,6 +24,25 @@ class LogPlugin {
     if (!self::kept($ctx->settings, $entry['level'] ?? null)) { return null; }
     $settings = $ctx->settings;
     $ctx->storage->update('entries', function ($stored) use ($entry, $settings) { return self::append($stored, $entry, $settings); });
+    return null;
+  }
+
+  /**
+   * Implements hook transaction.after.end.
+   *
+   * With the traces setting on, keeps the trace core hands over (spec/06, Traces) as one record per transaction, capped at maxTraces. Subscribed with trace: true and traceSetting: traces, so with the setting off core records nothing and this returns at once.
+   *
+   * @param object $ctx  Platform context (spec/13); $ctx->subject is the transaction, $ctx->subject['trace'] its events.
+   * @return null
+   */
+  public function transactionAfterEnd($ctx) {
+    $subject = is_array($ctx->subject) ? $ctx->subject : [];
+    $events = $subject['trace'] ?? null;
+    if (($ctx->settings['traces'] ?? null) !== true || !is_array($events)) { return null; }
+    $site = is_array($ctx->site) && !empty($ctx->site['id']) ? (string) $ctx->site['id'] : null;
+    $record = self::traceRecord($subject, array_values($events), $site, self::iso($ctx->now()));
+    $settings = $ctx->settings;
+    $ctx->storage->update('traces', function ($stored) use ($record, $settings) { return self::appendTrace($stored, $record, $settings); });
     return null;
   }
 
@@ -88,13 +109,66 @@ class LogPlugin {
    * @return array  A screen document (schema/admin-screen.schema.json).
    */
   public function logScreen($ctx, $req) {
-    return self::screen($ctx->storage->read('entries'), $req['query'] ?? []);
+    return self::screen($ctx->storage->read('entries'), $req['query'] ?? [], $ctx->storage->read('traces'), ($ctx->settings['traces'] ?? null) === true);
+  }
+
+  /**
+   * Implements operation logTraceList.
+   *
+   * Returns one page of kept traces, newest first, filtered by operation and by whether a veto or a refused write happened.
+   *
+   * @param object $ctx  Platform context (spec/13).
+   * @param array  $req  query: [op, flag (veto | refused), page, pageSize (default 50, at most 200)].
+   * @return array  [items, total, page, pageSize].
+   */
+  public function logTraceList($ctx, $req) {
+    $view = self::tracePage(self::normalize($ctx->storage->read('traces'))['items'], $req['query'] ?? []);
+    return ['items' => $view['items'], 'total' => $view['total'], 'page' => $view['page'], 'pageSize' => $view['pageSize']];
+  }
+
+  /**
+   * Implements operation logTraceDelete.
+   *
+   * Deletes the traces named by id, the traces matching filters, or all of them, and says how many went.
+   *
+   * @param object $ctx  Platform context (spec/13).
+   * @param array  $req  body: [ids] | [filters] | [all => true].
+   * @return array  [removed, remaining, message], or 400 when nothing was named.
+   */
+  public function logTraceDelete($ctx, $req) {
+    $result = null;
+    $body = $req['body'] ?? [];
+    $ctx->storage->update('traces', function ($stored) use ($body, &$result) {
+      $t = self::normalize($stored);
+      $result = self::removeTraces($t['items'], $body);
+      return isset($result['error']) ? $stored : ['next' => $t['next'], 'items' => $result['keepItems']];
+    });
+    if (isset($result['error'])) { return ['status' => 400, 'body' => ['error' => $result['error']]]; }
+    $n = $result['removed'];
+    return ['removed' => $n, 'remaining' => count($result['keepItems']), 'message' => 'Deleted ' . $n . ' ' . ($n === 1 ? 'trace' : 'traces') . '.'];
+  }
+
+  /**
+   * Implements operation logTraceExport.
+   *
+   * Answers the traces matching the filters, newest first, as newline-delimited JSON in the spec/06 trace format, one transaction per line, in a file named for today.
+   *
+   * @param object $ctx  Platform context (spec/13).
+   * @param array  $req  query: [format (ndjson, the default and only one), op, flag].
+   * @return array  [status, headers, body].
+   */
+  public function logTraceExport($ctx, $req) {
+    $q = $req['query'] ?? [];
+    $format = isset($q['format']) && $q['format'] !== '' ? (string) $q['format'] : 'ndjson';
+    if ($format !== 'ndjson') { return ['status' => 400, 'body' => ['error' => 'unknown format "' . $format . '"; traces export as ndjson']]; }
+    $body = self::renderTraces(self::matchingTraces(self::normalize($ctx->storage->read('traces'))['items'], self::traceFiltersFrom($q)));
+    return ['status' => 200, 'headers' => ['content-type' => 'application/x-ndjson', 'content-disposition' => 'attachment; filename="haxcms-traces-' . self::day($ctx->now()) . '.ndjson"'], 'body' => $body];
   }
 
   /**
    * Implements schedule rotate.
    *
-   * Keeps only the newest maxEntries; writes already cap the size, and this trims a backlog after the setting is lowered.
+   * Keeps only the newest maxEntries entries and maxTraces traces; writes already cap the size, and this trims a backlog after a setting is lowered.
    *
    * @param object $ctx  Platform context (spec/13).
    * @return null
@@ -104,6 +178,12 @@ class LogPlugin {
     $ctx->storage->update('entries', function ($stored) use ($settings) {
       $log = self::normalize($stored);
       return ['next' => $log['next'], 'items' => array_slice($log['items'], -self::keep($settings))];
+    });
+    // traces kept from when trace mode was on, after maxTraces is lowered; nothing to do when none were ever kept
+    if ($ctx->storage->read('traces') === null) { return null; }
+    $ctx->storage->update('traces', function ($stored) use ($settings) {
+      $t = self::normalize($stored);
+      return ['next' => $t['next'], 'items' => array_slice($t['items'], -self::keepTraces($settings))];
     });
     return null;
   }
@@ -229,7 +309,17 @@ class LogPlugin {
     return gmdate('Y-m-d', intdiv((int) $ms, 1000));
   }
 
-  private static function screen($stored, $query) {
+  const VIEW_FIELD = ['property' => 'view', 'title' => 'Show', 'inputMethod' => 'select', 'options' => ['entries' => 'Entries', 'traces' => 'Traces']];
+
+  private static function screen($stored, $query, $traces = null, $tracesOn = false) {
+    $q = is_array($query) ? $query : [];
+    $kept = self::normalize($traces)['items'];
+    $switchable = $tracesOn === true || count($kept) > 0;
+    if ($switchable && ($q['view'] ?? null) === 'traces') { return self::tracesScreen($kept, $q, $tracesOn === true); }
+    return self::entriesScreen($stored, $q, $switchable);
+  }
+
+  private static function entriesScreen($stored, $query, $switchable) {
     $log = self::normalize($stored);
     $view = self::page($log['items'], is_array($query) ? $query : []);
     $count = function ($lvl) use ($log) { return count(array_filter($log['items'], function ($e) use ($lvl) { return $e['level'] === $lvl; })); };
@@ -237,7 +327,7 @@ class LogPlugin {
     sort($plugins, SORT_STRING);
     $from = ['' => 'Anything'];
     foreach ($plugins as $p) { $from[$p] = $p; }
-    $values = ['level' => $view['filters']['level'] ?? '', 'plugin' => $view['filters']['plugin'] ?? '', 'q' => $view['filters']['q'] ?? ''];
+    $values = ($switchable ? ['view' => 'entries'] : []) + ['level' => $view['filters']['level'] ?? '', 'plugin' => $view['filters']['plugin'] ?? '', 'q' => $view['filters']['q'] ?? ''];
     $rows = array_map(function ($e) { return ['id' => $e['id'], 'time' => $e['time'] ?? null, 'level' => $e['level'], 'plugin' => $e['plugin'], 'message' => $e['message']]; }, $view['items']);
     return [
       'title' => 'Log',
@@ -247,11 +337,11 @@ class LogPlugin {
         ['type' => 'stats', 'items' => [['label' => 'Entries', 'value' => count($log['items'])], ['label' => 'Errors', 'value' => $count('error'), 'level' => 'error'], ['label' => 'Warnings', 'value' => $count('warn'), 'level' => 'warning']]],
         [
           'type' => 'filters',
-          'fields' => [
+          'fields' => array_merge($switchable ? [self::VIEW_FIELD] : [], [
             ['property' => 'level', 'title' => 'Lowest level', 'inputMethod' => 'select', 'options' => ['' => 'Any', 'info' => 'Info', 'warn' => 'Warnings', 'error' => 'Errors']],
             ['property' => 'plugin', 'title' => 'From', 'inputMethod' => 'select', 'options' => $from],
             ['property' => 'q', 'title' => 'Message contains', 'inputMethod' => 'textfield'],
-          ],
+          ]),
           'values' => $values,
         ],
         [
@@ -274,6 +364,162 @@ class LogPlugin {
           'paging' => ['page' => $view['page'], 'pageSize' => $view['pageSize'], 'total' => $view['total'], 'pageSizes' => self::PAGE_SIZES],
         ],
       ],
+    ];
+  }
+  // ---- trace mode, mirroring the trace functions in src/nodejs/log.js ----
+
+  private static function iso($ms) {
+    $ms = (int) $ms;
+    return gmdate('Y-m-d\TH:i:s', intdiv($ms, 1000)) . sprintf('.%03dZ', $ms % 1000);
+  }
+
+  private static function keepTraces($settings) {
+    $n = self::intOr($settings['maxTraces'] ?? null, 0);
+    return max(1, $n !== 0 ? $n : self::TRACES_DEFAULT);
+  }
+
+  private static function traceRecord($subject, $events, $site, $time) {
+    $request = null;
+    $response = null;
+    $duration = 0;
+    $veto = false;
+    $refused = false;
+    foreach ($events as $e) {
+      if (!is_array($e)) { continue; }
+      if ($request === null && ($e['kind'] ?? null) === 'request') { $request = $e; }
+      if (($e['kind'] ?? null) === 'response') { $response = $e; }
+      if (isset($e['ms']) && (is_int($e['ms']) || is_float($e['ms'])) && $e['ms'] > $duration) { $duration = $e['ms']; }
+      if (($e['result'] ?? null) === 'veto') { $veto = true; }
+      if (($e['result'] ?? null) === 'refused') { $refused = true; }
+    }
+    $op = ($request['op'] ?? null) ?: (($response['op'] ?? null) ?: null);
+    return [
+      'time' => $time,
+      'trace' => isset($subject['id']) ? (string) $subject['id'] : null,
+      'origin' => isset($subject['origin']) ? (string) $subject['origin'] : null,
+      'op' => $op === null ? null : (string) $op,
+      'site' => $site,
+      'status' => $response !== null && is_int($response['status'] ?? null) ? $response['status'] : null,
+      'durationMs' => $duration,
+      'veto' => $veto,
+      'refused' => $refused,
+      'events' => $events,
+    ];
+  }
+
+  private static function appendTrace($stored, $record, $settings) {
+    $t = self::normalize($stored);
+    $t['items'][] = ['id' => $t['next']] + $record;
+    return ['next' => $t['next'] + 1, 'items' => array_slice($t['items'], -self::keepTraces($settings))];
+  }
+
+  private static function traceFiltersFrom($src) {
+    $f = [];
+    if (isset($src['op']) && is_string($src['op']) && $src['op'] !== '') { $f['op'] = $src['op']; }
+    if (isset($src['flag']) && in_array($src['flag'], self::TRACE_FLAGS, true)) { $f['flag'] = $src['flag']; }
+    return $f;
+  }
+
+  private static function matchingTraces($items, $f) {
+    $out = array_values(array_filter($items, function ($t) use ($f) {
+      return (!isset($f['op']) || ($t['op'] ?? null) === $f['op']) && (!isset($f['flag']) || ($t[$f['flag']] ?? null) === true);
+    }));
+    return array_reverse($out);
+  }
+
+  private static function tracePage($items, $query) {
+    $f = self::traceFiltersFrom($query);
+    $all = self::matchingTraces($items, $f);
+    $size = self::intOr($query['pageSize'] ?? null, 0);
+    $pageSize = min(200, max(1, $size !== 0 ? $size : self::PAGE_SIZE));
+    $pages = max(1, (int) ceil(count($all) / $pageSize));
+    $req = self::intOr($query['page'] ?? null, 0);
+    $p = min($pages, max(1, $req !== 0 ? $req : 1));
+    return ['filters' => $f, 'items' => array_slice($all, ($p - 1) * $pageSize, $pageSize), 'total' => count($all), 'page' => $p, 'pageSize' => $pageSize];
+  }
+
+  private static function removeTraces($items, $body) {
+    $b = is_array($body) ? $body : [];
+    if (($b['all'] ?? null) === true) { return ['keepItems' => [], 'removed' => count($items)]; }
+    if (isset($b['ids']) && is_array($b['ids']) && count($b['ids'])) {
+      $ids = array_map(function ($x) { return (float) $x; }, $b['ids']);
+      $keepItems = array_values(array_filter($items, function ($t) use ($ids) { return !in_array((float) $t['id'], $ids, true); }));
+      return ['keepItems' => $keepItems, 'removed' => count($items) - count($keepItems)];
+    }
+    if (isset($b['filters']) && is_array($b['filters'])) {
+      $f = self::traceFiltersFrom($b['filters']);
+      if (!$f) { return ['error' => 'filters named nothing to match; send all: true to delete everything']; }
+      $gone = array_map(function ($t) { return $t['id']; }, self::matchingTraces($items, $f));
+      $keepItems = array_values(array_filter($items, function ($t) use ($gone) { return !in_array($t['id'], $gone, true); }));
+      return ['keepItems' => $keepItems, 'removed' => count($items) - count($keepItems)];
+    }
+    return ['error' => 'name the traces to delete: ids, filters, or all: true'];
+  }
+
+  private static function renderTraces($items) {
+    return implode('', array_map(function ($t) {
+      return self::json(['trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null, 'events' => isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : []], false) . "\n";
+    }, $items));
+  }
+
+  private static function tracesScreen($items, $query, $tracesOn) {
+    $view = self::tracePage($items, $query);
+    $ops = [];
+    foreach ($items as $t) { if (isset($t['op']) && is_string($t['op']) && $t['op'] !== '') { $ops[$t['op']] = true; } }
+    $ops = array_keys($ops);
+    sort($ops, SORT_STRING);
+    $opOptions = ['' => 'Any'];
+    foreach ($ops as $o) { $opOptions[$o] = $o; }
+    $values = ['view' => 'traces', 'op' => $view['filters']['op'] ?? '', 'flag' => $view['filters']['flag'] ?? ''];
+    $count = function ($k) use ($items) { return count(array_filter($items, function ($t) use ($k) { return ($t[$k] ?? null) === true; })); };
+    $rows = array_map(function ($t) {
+      $happened = implode(', ', array_values(array_filter(self::TRACE_FLAGS, function ($k) use ($t) { return ($t[$k] ?? null) === true; })));
+      return ['id' => $t['id'], 'time' => $t['time'] ?? null, 'origin' => $t['origin'] ?? null, 'op' => $t['op'] ?? null, 'status' => $t['status'] ?? null, 'events' => isset($t['events']) && is_array($t['events']) ? count($t['events']) : 0, 'durationMs' => $t['durationMs'] ?? 0, 'happened' => $happened];
+    }, $view['items']);
+    $blocks = [];
+    if (!$tracesOn) { $blocks[] = ['type' => 'notice', 'level' => 'info', 'text' => 'Trace recording is off. These are the traces kept from when it was on; turn on Record traces in the settings to record more.']; }
+    $blocks[] = ['type' => 'stats', 'items' => [['label' => 'Traces', 'value' => count($items)], ['label' => 'Vetoed', 'value' => $count('veto'), 'level' => 'warning'], ['label' => 'Refused writes', 'value' => $count('refused'), 'level' => 'error']]];
+    $blocks[] = [
+      'type' => 'filters',
+      'fields' => [
+        self::VIEW_FIELD,
+        ['property' => 'op', 'title' => 'Operation', 'inputMethod' => 'select', 'options' => $opOptions],
+        ['property' => 'flag', 'title' => 'Happened', 'inputMethod' => 'select', 'options' => ['' => 'Anything', 'veto' => 'A veto', 'refused' => 'A refused write']],
+      ],
+      'values' => $values,
+    ];
+    $blocks[] = [
+      'type' => 'actions',
+      'items' => [
+        ['id' => 'export-traces', 'label' => 'Export', 'icon' => 'icons:file-download', 'operation' => 'logTraceExport', 'filters' => true, 'download' => ['param' => 'format', 'formats' => [['value' => 'ndjson', 'label' => 'NDJSON']]]],
+        ['id' => 'delete-selected-traces', 'label' => 'Delete selected', 'icon' => 'icons:delete', 'variant' => 'danger', 'operation' => 'logTraceDelete', 'selection' => 'required', 'confirm' => 'Delete the selected traces? This cannot be undone.'],
+        ['id' => 'delete-matching-traces', 'label' => 'Delete matching', 'icon' => 'icons:delete-sweep', 'variant' => 'danger', 'operation' => 'logTraceDelete', 'filters' => true, 'confirm' => 'Delete every trace matching the filters? This cannot be undone.'],
+        ['id' => 'delete-all-traces', 'label' => 'Delete all', 'icon' => 'icons:delete-forever', 'variant' => 'danger', 'operation' => 'logTraceDelete', 'body' => ['all' => true], 'confirm' => 'Delete every trace? This cannot be undone.'],
+      ],
+    ];
+    $blocks[] = [
+      'type' => 'table',
+      'caption' => 'Traces',
+      'columns' => [
+        ['key' => 'time', 'label' => 'Time', 'kind' => 'time'],
+        ['key' => 'origin', 'label' => 'Origin', 'kind' => 'code'],
+        ['key' => 'op', 'label' => 'Operation', 'kind' => 'code'],
+        ['key' => 'status', 'label' => 'Status', 'kind' => 'number'],
+        ['key' => 'events', 'label' => 'Events', 'kind' => 'number'],
+        ['key' => 'durationMs', 'label' => 'Duration (ms)', 'kind' => 'number'],
+        ['key' => 'happened', 'label' => 'Happened'],
+      ],
+      'rows' => array_values($rows),
+      'rowKey' => 'id',
+      'select' => true,
+      'empty' => $view['filters'] ? 'No traces match these filters.' : ($tracesOn ? 'No traces yet: each request that runs a transaction adds one.' : 'No traces are kept.'),
+      'paging' => ['page' => $view['page'], 'pageSize' => $view['pageSize'], 'total' => $view['total'], 'pageSizes' => self::PAGE_SIZES],
+    ];
+    return [
+      'title' => 'Log',
+      'description' => 'One trace per transaction, newest first: every hook, the storage scope, the site lock and each file read or written.',
+      'query' => $values + ['page' => $view['page'], 'pageSize' => $view['pageSize']],
+      'blocks' => $blocks,
     ];
   }
 }

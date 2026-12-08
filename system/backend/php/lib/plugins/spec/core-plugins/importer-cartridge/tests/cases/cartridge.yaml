@@ -1,0 +1,98 @@
+- id: importer-cartridge-001
+  title: "a Canvas course without modules: syllabus first, then assignments and discussions grouped by kind; announcements are counted, not imported"
+  given: "tests/fixtures/canvas-no-modules.imscc: a syllabus, two assignments (one unpublished), a discussion, two announcements, an image"
+  when: "core calls import.platform convert on importer-cartridge"
+  then: "the site is named after the file; six items in the course's order; the unpublished assignment stays unpublished; the two announcements are in stats.skipped and nowhere in the items; the image is in files and linked; scripts and handlers are gone"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-no-modules.imscc }] } }
+        expect:
+          status: 200
+          body:
+            - plugin: importer-cartridge
+              result:
+                title: canvas-no-modules
+                site: { description: "Biology 101 & Lab" }
+                items:
+                  - { id: item-1, title: Syllabus, slug: syllabus, parent: null, order: 0, content: "<h2>Class</h2>\n<p>We meet in <strong>Room 12</strong>.</p>" }
+                  - { id: item-2, title: Assignments, parent: null, content: "" }
+                  - { id: item-3, title: Lab report, parent: item-2, content: "<p>Report on lab 1.</p>", metadata: { published: false } }
+                  - { id: item-4, title: Essay, parent: item-2, content: "<p>Write 500 words on the cell. See <img src=\"files/Uploaded-Media/cell-diagram.png\" alt=\"A cell\"></p>" }
+                  - { id: item-5, title: Discussions, parent: null }
+                  - { id: item-6, title: Introduce yourself, parent: item-5, content: "<p>Say hello &amp; share one goal.</p>" }
+                files: [{ path: files/Uploaded-Media/cell-diagram.png }]
+                stats: { flavor: canvas, version: "1.1.0", kinds: { syllabus: 1, page: 0, assignment: 2, discussion: 1, quiz: 0, link: 0 }, files: 1, skipped: { lti: 0, announcement: 2 } }
+          notContains: ["track()", onclick, canvas_export, "IMS-CC-FILEBASE", Announcements, Week 2 reminder, item-7]
+- id: importer-cartridge-002
+  title: "a generic cartridge with modules: modules become parent pages, loose pages follow, LTI links are counted and dropped"
+  given: "tests/fixtures/ims-modules.imscc: two modules holding pages, a quiz, a web link and an LTI link, plus one page in no module"
+  when: "convert"
+  then: "seven items; the quiz's two items have no question type, so the page says so and stats count them; the LTI link is in stats.skipped"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/ims-modules.imscc }] } }
+        expect:
+          body:
+            - result:
+                title: ims-modules
+                items:
+                  - { id: item-1, title: "Unit 1: Cells", slug: unit-1-cells, parent: null, content: "" }
+                  - { id: item-2, title: "What is a cell?", parent: item-1, content: "<p>The cell is the unit of life.</p>" }
+                  - { id: item-3, title: Cell quiz, parent: item-1, content: "<p>2 questions could not be made into question elements; their prompts are above.</p>" }
+                  - { id: item-4, title: "Unit 2: Genes", parent: null }
+                  - { id: item-5, title: DNA basics, parent: item-4 }
+                  - { id: item-6, title: Genome browser, parent: item-4, content: "<p><a href=\"https://genome.example.org/?a=1&amp;b=2\">Genome browser</a></p>" }
+                  - { id: item-7, title: Credits, parent: null }
+                stats: { flavor: ims, kinds: { page: 3, quiz: 1, link: 1 }, files: 0, questions: { converted: 0, unconverted: { unknown: 2 } }, skipped: { lti: 1 } }
+          notContains: [Lab simulator, item-8]
+- id: importer-cartridge-003
+  title: "include limits what comes over"
+  given: "the Canvas fixture"
+  when: "convert with include: [syllabus, assignment]"
+  then: "the syllabus and the assignments only; no discussion or announcement pages"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { include: [syllabus, assignment], files: [{ file: tests/fixtures/canvas-no-modules.imscc }] } }
+        expect:
+          body: [{ result: { items: [{ title: Syllabus }, { title: Assignments }, { title: Lab report }, { id: item-4, title: Essay }], stats: { kinds: { assignment: 2, discussion: 0 } } } }]
+          notContains: [Announcements, Introduce yourself, item-5]
+- id: importer-cartridge-004
+  title: "files that are not a cartridge are errors, never exceptions"
+  given: "no file, a file that is not a zip, and a zip without a manifest"
+  when: "convert"
+  then: "three error results"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: {} }
+        expect: { body: [{ result: { error: "a Common Cartridge (.imscc) file is required" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ name: course.imscc, data: "bm90IGEgemlw" }] } }
+        expect: { body: [{ result: { error: "the file is not a zip archive" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/not-a-cartridge.zip }] } }
+        expect: { body: [{ result: { error: "the file is not a Common Cartridge (no imsmanifest.xml)" } }] }
+- id: importer-cartridge-005
+  title: "quiz questions become HAX question elements, with their answers and feedback; what has no element yet keeps its prompt and is counted"
+  given: "tests/fixtures/canvas-quizzes.imscc (synthetic): a Canvas quiz whose full QTI is in non_cc_assessments/ (multiple choice with an image and feedback, multiple answers, true/false, short answer, two numeric questions, matching with a distractor, fill in blanks, dropdowns, a blank whose answer has a space, essay, text only, calculated), a generic IMS CC quiz (cc_profile) with multiple choice, fill in the blank and essay, and one announcement"
+  when: "convert"
+  then: "the Canvas quiz takes its title and description from assessment_meta.xml (scripts dropped); each convertible question becomes multiple-choice, true-false-question, short-answer-question, numeric-question, matching-question or fill-in-the-blanks with data-correct on the right answers; essay, calculated and the multi-word blank keep their prompts; stats count 11 converted and 4 unconverted by type; the announcement is skipped"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-quizzes.imscc }] } }
+        expect:
+          status: 200
+          body:
+            - plugin: importer-cartridge
+              result:
+                title: canvas-quizzes
+                items:
+                  - { id: item-1, title: Quizzes, parent: null, content: "" }
+                  - id: item-2
+                    title: Cell quiz
+                    parent: item-1
+                    content: "<p>Ten minutes, open book.</p>\n<multiple-choice question=\"Which organelle makes energy?\" single-option><div slot=\"content\"><p>Which organelle makes energy? <img src=\"files/Uploaded-Media/cell-diagram.png\" alt=\"A cell\"></p></div><div slot=\"feedbackCorrect\"><p>Yes, the powerhouse.</p></div><div slot=\"feedbackIncorrect\"><p>Look at the diagram again.</p></div><input type=\"checkbox\" value=\"Nucleus\"><input type=\"checkbox\" value=\"Mitochondria\" data-correct=\"true\"><input type=\"checkbox\" value=\"Ribosome\"></multiple-choice>\n<multiple-choice question=\"Which are primary colours &amp; light?\"><input type=\"checkbox\" value=\"Red\" data-correct=\"true\"><input type=\"checkbox\" value=\"Green\" data-correct=\"true\"><input type=\"checkbox\" value=\"Orange\"></multiple-choice>\n<true-false-question question=\"Cells divide.\"><input type=\"checkbox\" value=\"True\" data-correct=\"true\"><input type=\"checkbox\" value=\"False\"></true-false-question>\n<short-answer-question question=\"Name the &quot;control centre&quot; of the cell.\"><input type=\"checkbox\" value=\"nucleus\" data-correct=\"true\"><input type=\"checkbox\" value=\"the nucleus\" data-correct=\"true\"></short-answer-question>\n<numeric-question question=\"How many chromosomes do humans have?\" tolerance=\"0.5\" tolerance-type=\"absolute\"><input type=\"checkbox\" value=\"46.0\" data-correct=\"true\"></numeric-question>\n<numeric-question question=\"Body temperature in Celsius?\" tolerance=\"1\" tolerance-type=\"absolute\"><input type=\"checkbox\" value=\"37\" data-correct=\"true\"></numeric-question>\n<matching-question question=\"Match the organelle to its job.\"><input value=\"Mitochondria\" data-correct=\"true\"><input value=\"Energy\"><input value=\"Ribosome\" data-correct=\"true\"><input value=\"Proteins\"></matching-question>\n<fill-in-the-blanks question=\"Fill in the blanks\" statement=\"DNA is a [helix~spiral] made of [nucleotides].\"></fill-in-the-blanks>\n<fill-in-the-blanks question=\"Choose the right words\" statement=\"Plants make food by [photosynthesis|respiration|digestion].\"></fill-in-the-blanks>\n<p>The [part] holds the DNA.</p>\n<p>Explain osmosis in your own words.</p>\n<h3>Part 2</h3>\n<p>What is [x] + 2?</p>\n<p>3 questions could not be made into question elements; their prompts are above.</p>"
+                  - id: item-3
+                    title: Moodle check-in
+                    parent: item-1
+                    content: "<multiple-choice question=\"2 + 2?\" single-option><input type=\"checkbox\" value=\"3\"><input type=\"checkbox\" value=\"4\" data-correct=\"true\"></multiple-choice>\n<short-answer-question question=\"Capital of France?\"><input type=\"checkbox\" value=\"Paris\" data-correct=\"true\"></short-answer-question>\n<p>Reflect on the week.</p>\n<p>1 question could not be made into question elements; its prompt is above.</p>"
+                files: [{ path: files/Uploaded-Media/cell-diagram.png }]
+                stats: { kinds: { quiz: 2 }, questions: { converted: 11, unconverted: { fill_in_multiple_blanks_question: 1, essay_question: 1, calculated_question: 1, "cc.essay.v0p1": 1 } }, skipped: { lti: 0, announcement: 1 } }
+          notContains: ["bad()", "Cell quiz (cartridge title)", "Nothing at all", "Hi all", "Welcome", "<script"]

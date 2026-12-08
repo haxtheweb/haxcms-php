@@ -7,8 +7,9 @@
 // system/backend/php/lib/plugins/spec), made by the ubiquity release from this
 // repository, the same way the OpenAPI specs and compiled assets are copied.
 //
-//   node scripts/contract-copy.mjs <target folder>    make the copy
-//   node scripts/contract-copy.mjs --check <folder>   check a copy
+//   node scripts/contract-copy.mjs <target folder>                 make the copy
+//   node scripts/contract-copy.mjs --pre-release <target folder>   make it from a commit main does not have yet
+//   node scripts/contract-copy.mjs --check <folder>                check a copy
 //
 // The copy is exactly the files this package publishes (package.json "files",
 // plus package.json, README.md and LICENSE.md), as git has them committed, and
@@ -18,6 +19,10 @@
 // Invariants:
 // - a copy is made only from a clean checkout, so the commit it names is
 //   what was copied;
+// - a copy is made only from a commit that main already has (origin/main), so
+//   both backends carry published spec, never a feature branch's. Copying
+//   anything else (seeding the CDN with what is next, testing ahead) takes
+//   --pre-release or HAX_SPEC_COPY_PRE_RELEASE=1, and says so;
 // - making a copy replaces the target folder whole: no file of an older copy
 //   is left behind;
 // - --check fails when any file is missing, changed or not in CONTRACT.json.
@@ -61,12 +66,43 @@ export function contractFiles(root) {
   return [...out].sort();
 }
 
-function copy(target) {
+/**
+ * Whether main has this commit: "yes", "no", or "unknown" when this checkout has no origin/main to ask
+ * (a CI checkout of one commit). A shallow clone may not hold enough history to answer "yes"; fetch main.
+ */
+export function onMain(root, commit) {
+  try {
+    git(root, ["rev-parse", "--verify", "--quiet", "refs/remotes/origin/main"]);
+  } catch {
+    return "unknown";
+  }
+  try {
+    git(root, ["merge-base", "--is-ancestor", commit, "refs/remotes/origin/main"]);
+    return "yes";
+  } catch {
+    return "no";
+  }
+}
+
+function copy(target, { preRelease = false } = {}) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   if (git(root, ["status", "--porcelain"]).trim() !== "") {
     throw new Error(`${root} has uncommitted changes: commit or stash them, so the copy is what the commit says`);
   }
   const commit = git(root, ["rev-parse", "HEAD"]).trim();
+  const published = onMain(root, commit);
+  if (published === "no" && !preRelease) {
+    throw new Error(
+      `${commit.slice(0, 12)} is not on main (origin/main): the backends carry published spec only. ` +
+        "Check out main and pull, or run git fetch origin main if it is already merged. " +
+        "To copy it anyway on purpose (a pre-release), pass --pre-release or set HAX_SPEC_COPY_PRE_RELEASE=1.",
+    );
+  }
+  if (published === "no") {
+    console.warn(`contract-copy: PRE-RELEASE copy of ${commit.slice(0, 12)}, which main does not have yet`);
+  } else if (published === "unknown") {
+    console.warn("contract-copy: no origin/main in this checkout, so whether main has this commit was not checked");
+  }
   const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
   const dest = resolve(target);
   if (dest === root || root.startsWith(dest + sep)) {
@@ -143,12 +179,14 @@ function main(argv) {
     );
     return 1;
   }
-  if (argv[0] && !argv[0].startsWith("-")) {
-    const manifest = copy(argv[0]);
-    console.log(`copied ${Object.keys(manifest.files).length} files (spec ${manifest.version}, ${manifest.commit.slice(0, 12)}) to ${argv[0]}`);
+  const preRelease = argv.includes("--pre-release") || process.env.HAX_SPEC_COPY_PRE_RELEASE === "1";
+  const rest = argv.filter((a) => a !== "--pre-release");
+  if (rest.length === 1 && !rest[0].startsWith("-")) {
+    const manifest = copy(rest[0], { preRelease });
+    console.log(`copied ${Object.keys(manifest.files).length} files (spec ${manifest.version}, ${manifest.commit.slice(0, 12)}) to ${rest[0]}`);
     return 0;
   }
-  console.error("usage: contract-copy.mjs <target folder> | --check <folder>");
+  console.error("usage: contract-copy.mjs [--pre-release] <target folder> | --check <folder>");
   return 2;
 }
 

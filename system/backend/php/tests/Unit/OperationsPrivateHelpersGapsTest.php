@@ -150,10 +150,6 @@ class OperationsPrivateHelpersGapsTest extends TestCase
     public function testAppearanceNormalizersRejectBadInput(): void
     {
         $this->assertFalse($this->call('normalizeAppearanceCssVariable', 5));
-        $this->assertFalse($this->call('sanitizeAppearanceRegionIds', 'x'));
-        $this->assertFalse($this->call('sanitizeAppearanceRegionIds', array(1)));
-        $this->assertFalse($this->call('sanitizeAppearanceRegionIds', array('  ')));
-        $this->assertSame(array('a'), $this->call('sanitizeAppearanceRegionIds', array('a', 'a')));
     }
 
     public function testBulkImportAndSiteFileNormalizers(): void

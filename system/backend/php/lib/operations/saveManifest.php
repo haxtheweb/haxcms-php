@@ -171,28 +171,14 @@ trait OperationsRouteSaveManifest {
             ''
           );
         }
-        // REGIONS SUPPORT
-        if (!isset($site->manifest->metadata->theme->regions)) {
-          $site->manifest->metadata->theme->regions = new stdClass();
-        }
-        // look for a match so we can set the correct data
-        $validRegions = array(
-          "header",
-          "sidebarFirst",
-          "sidebarSecond",
-          "contentTop",
-          "contentBottom",
-          "footerPrimary",
-          "footerSecondary"
-        );
-        foreach ($validRegions as $i => $value) {
-          if (isset($this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value])) {
-            foreach ($this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value] as $j => $id) {
-              $this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value][$j] = SanitizeContent::sanitizeSettingText($id);
-            }
-            $site->manifest->metadata->theme->regions->{$value} = $this->params['manifest']['theme']['manifest-metadata-theme-regions-' . $value];
-          }
-        }
+        // Regions are region records (haxtheweb/issues#3408), written
+        // through the entity routes and edited where they show. The old
+        // page-per-region map (metadata.theme.regions) is not written from
+        // here: an older client that still sends
+        // manifest-metadata-theme-regions-* has them ignored, so no new
+        // page-based regions appear (they would be moved to records, and
+        // their pages hidden, on the next write). A map already in
+        // site.json is left as it is until it moves.
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode'])) {
           $site->manifest->metadata->theme->variables->hexCode = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode']);
         }

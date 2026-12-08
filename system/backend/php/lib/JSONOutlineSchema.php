@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/CanonicalFormat.php';
+include_once dirname(__FILE__) . '/HAXCMSCoreLog.php';
 /**
  * JSONOutlineSchema - An object for interfacing with the JSON Outline schema
  * specification. @see https://github.com/haxtheweb/json-outline-schema
@@ -149,7 +150,9 @@ class JSONOutlineSchema
             // can go on to save the default "New site" outline over it
             // (haxcms-nodejs: JSON.parse throws in JSONOutlineSchema.load).
             if (!is_object($fileData)) {
-                throw new RuntimeException('JSONOutlineSchema: ' . basename($location) . ' is not a valid JSON outline');
+                $refused = new RuntimeException('JSONOutlineSchema: ' . basename($location) . ' is not a valid JSON outline');
+                HAXCMSCoreLog::siteRefused($location, $refused);
+                throw $refused;
             }
             $vars = get_object_vars($fileData);
             // Security: only the schema's own top-level keys are read from
@@ -273,6 +276,7 @@ class JSONOutlineSchema
         // 'x': never follow or reuse something already at the temp path
         $handle = @fopen($temp, 'xb');
         if ($handle === false) {
+            HAXCMSCoreLog::writeFailed('writing', $target);
             throw new RuntimeException('JSONOutlineSchema: unable to write ' . basename($target));
         }
         $length = strlen($data);
@@ -304,6 +308,7 @@ class JSONOutlineSchema
             @chmod($temp, $mode);
         }
         if ($failed || !@rename($temp, $target)) {
+            HAXCMSCoreLog::writeFailed('writing', $target);
             @unlink($temp);
             throw new RuntimeException('JSONOutlineSchema: unable to write ' . basename($target));
         }

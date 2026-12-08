@@ -14,6 +14,10 @@
  *   locations come from storage, content is sanitized and writes are locked;
  * - a refusal answers its code; anything unexpected is a fixed 500 message,
  *   so no path or internal detail reaches the caller;
+ * - an anonymous caller (request caller "anonymous") only reads, and only at
+ *   site scope: the site's public _config, the same records a static host
+ *   serves as files. Anything else is 401 sign-in-required, before any file
+ *   is touched;
  * - when the host's user scope is one folder for every user
  *   ($context['sharedUserScope'], HAXiam until haxtheweb/issues#2479), the
  *   user scope is refused before anything is read or written, so one
@@ -26,6 +30,7 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
 class EntityRecordsRequest
 {
     private static $refusals = array(
+        'sign-in-required' => 401,
         'invalid-document' => 400,
         'unknown-key' => 400,
         'scope-not-allowed' => 400,
@@ -92,9 +97,10 @@ class EntityRecordsRequest
      * Answer one entity record request.
      *
      * @param EntityDefinition|null $definition the requested type
-     * @param array $request array('method', 'key', 'query', 'body'): key is
-     *   null for the collection; query is the parsed address query; body is
-     *   the JSON body decoded without associative arrays
+     * @param array $request array('method', 'key', 'query', 'body', 'caller'):
+     *   key is null for the collection; query is the parsed address query;
+     *   body is the JSON body decoded without associative arrays; caller is
+     *   "anonymous" for a caller who is not signed in
      * @param array $context array('site', 'systemDirectory', 'lockTimeoutMs',
      *   'sharedUserScope')
      * @return array array('status' => int, 'data' => mixed, 'retryAfter' => int?)
@@ -110,6 +116,19 @@ class EntityRecordsRequest
         $hasKey = isset($request['key']) && is_string($request['key']) && $request['key'] !== '';
         $key = $hasKey ? $request['key'] : null;
         $body = array_key_exists('body', $request) ? $request['body'] : null;
+        $anonymous = isset($request['caller']) && $request['caller'] === 'anonymous';
+        if ($anonymous && $method !== 'GET') {
+            return self::refusal('sign-in-required', 'sign in to change records');
+        }
+        if (
+            $anonymous &&
+            isset($query['scope']) &&
+            is_string($query['scope']) &&
+            $query['scope'] !== '' &&
+            $query['scope'] !== 'site'
+        ) {
+            return self::refusal('sign-in-required', 'sign in to read this scope');
+        }
         $storage = new JosIndexStorage($definition, $context);
         try {
             $scope = $storage->scopeFor(
@@ -117,6 +136,9 @@ class EntityRecordsRequest
                     ? array('scope' => $query['scope'])
                     : array()
             );
+            if ($anonymous && $scope !== 'site') {
+                return self::refusal('sign-in-required', 'sign in to read this scope');
+            }
             if ($scope === 'user' && isset($context['sharedUserScope']) && $context['sharedUserScope'] === true) {
                 return self::refusal('scope-not-allowed', 'the user scope is not per user on this host');
             }
