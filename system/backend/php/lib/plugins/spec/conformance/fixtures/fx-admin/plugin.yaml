@@ -1,0 +1,13 @@
+specVersion: "0.1.0"
+id: fx-admin
+uuid: 6f1c2d8e-3b4a-4c5d-9e6f-7a8b9c0d1e2f
+title: fx-admin (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+settings: config/settings.schema.json
+admin: config/admin.yaml

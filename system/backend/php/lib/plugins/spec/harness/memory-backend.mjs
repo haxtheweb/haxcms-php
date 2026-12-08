@@ -24,6 +24,15 @@ import SPEC_PACKAGE from "../package.json" with { type: "json" };
 const here = () => dirname(fileURLToPath(import.meta.url));
 const readAny = (p) => (p.endsWith(".json") ? JSON.parse(readFileSync(p, "utf8")) : parse(readFileSync(p, "utf8")));
 const CORE_CONTRACTS = CORE_CONTRACTS_FILE.contracts;
+// a plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group, screen
+// operation, nothing else; null when it has none
+const adminOf = (a) => {
+  if (!a || typeof a !== "object") return null;
+  const out = {};
+  if (a.panel && typeof a.panel.title === "string") out.panel = { title: a.panel.title, ...(typeof a.panel.group === "string" ? { group: a.panel.group } : {}) };
+  if (a.screen && typeof a.screen.operation === "string") out.screen = { operation: a.screen.operation };
+  return Object.keys(out).length ? out : null;
+};
 // core's shared HTML-to-pages step (haxcms-nodejs importHtmlToItems): site splits at the highest heading level and its
 // next level; branch at the highest level only; page keeps one page. Text before the first heading becomes a page
 // titled after the file, so nothing is lost.
@@ -234,6 +243,8 @@ export class MemoryBackend {
       Object.assign(p.settings, settings[p.id] || {});
       p.explicit = new Set(Object.keys(settings[p.id] || {}));
       p.form = m.settings && existsSync(join(p.dir, m.settings)) ? readAny(join(p.dir, m.settings)).configure || [] : [];
+      // where it appears in the workbench's Plugins area (spec/07 7.1a): config/admin.yaml's panel and screen, only those keys
+      p.admin = adminOf(m.admin && existsSync(join(p.dir, m.admin)) ? readAny(join(p.dir, m.admin)) : null);
       p.storeOverrides = { ...(stores[p.id] || {}) };
       // code of a plugin that is not enabled is never loaded; enable() loads it then
       if (p.status !== "available") await this.loadEntry(p);
@@ -295,6 +306,9 @@ export class MemoryBackend {
         dependencies: (m.dependencies || []).map((d) => d.split("@")[0]),
         // works better with these (spec/02): a screen offers them, never turns them on
         suggests: (m.suggests || []).map((d) => d.split("@")[0]),
+        // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
+        settingsForm: (p.form || []).length > 0,
+        admin: p.admin || null,
         dependents: this.plugins.filter((x) => (x.status === "active" || x.status === "inactive") && (x.manifest.dependencies || []).some((d) => d.split("@")[0] === p.id)).map((x) => x.id),
       };
     });

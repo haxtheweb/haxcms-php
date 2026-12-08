@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### The registry says where to offer Configure (0.1.0 draft)
+- Change: each plugin registry entry (spec/03) gains `settingsForm` (it declares a settings form with at least one field) and `admin` (its `config/admin.yaml` panel and screen, or null), so the workbench's Plugins area can show Configure and group plugins without a call per plugin. The workbench resolves the screen operation, and the operations its actions name, from the plugin's own OpenAPI document (spec/07 7.1a).
+- Upgrade recipe: nothing changes for a plugin. A backend adds both fields to its registry entries and to `PluginRegistryEntry` in its system and site OpenAPI documents.
+- Fixture: conformance/fixtures/fx-admin; conformance/cases/loading.yaml load-122.
+
 ### Backends carry a copy of this package (0.1.0 draft)
 - Change: haxcms-nodejs and haxcms-php no longer install the spec package; each carries a copy made by the ubiquity release with `scripts/contract-copy.mjs` (`src/lib/plugins/spec/`, `system/backend/php/lib/plugins/spec/`), checked in CI with `--check` (spec/13, Where things live; https://github.com/haxtheweb/issues/issues/3450). `core-plugins/` is part of what the package publishes, so shipped core plugins arrive in both backends with the spec.
 - Upgrade recipe: nothing changes for a plugin. A tool that found the spec at `node_modules/@haxtheweb/haxcms-plugin-spec` inside a backend reads the copy instead.

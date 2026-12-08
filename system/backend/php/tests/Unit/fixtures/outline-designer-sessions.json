@@ -545,7 +545,7 @@
     },
     {
       "name": "delete-parent-with-children",
-      "description": "Delete \"Getting started\"; its sub-pages are deleted with it",
+      "description": "Delete \"Getting started\"; its sub-pages move to the top level",
       "sent": [
         {
           "id": "item-welcome",
@@ -671,8 +671,8 @@
       ],
       "shown": [
         "Welcome<root",
-        "Install<Getting started",
-        "Configure<Getting started",
+        "Install<root",
+        "Configure<root",
         "Advanced configuration<Configure",
         "Lessons<root",
         "Lesson 1<Lessons",
