@@ -15,6 +15,7 @@ require_once __DIR__ . '/../../lib/JosIndexStorage.php';
 require_once __DIR__ . '/../../lib/EntityQuery.php';
 require_once __DIR__ . '/../../lib/ReadOnlyStorage.php';
 require_once __DIR__ . '/../../lib/EntityRecordsRequest.php';
+require_once __DIR__ . '/../../lib/Regions.php';
 
 class EntityJosIndexConformanceTest extends TestCase
 {
@@ -465,5 +466,113 @@ class EntityJosIndexConformanceTest extends TestCase
                 $this->assertFalse(strpos($data['content'], $text) !== false, 'content has no ' . $text);
             }
         }
+    }
+
+    public static function regionCases()
+    {
+        $out = array();
+        foreach (self::cases('regions')['cases'] as $case) {
+            $out[$case['id'] . ' ' . $case['title']] = array($case);
+        }
+        return $out;
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('regionCases')]
+    public function testRegions($case)
+    {
+        $doc = self::cases('regions');
+        if ($case['kind'] === 'resolve') {
+            $ids = array();
+            foreach (Regions::forPage($doc['records'], $doc['items'], $case['page']) as $name => $records) {
+                $ids[$name] = array_map(function ($record) {
+                    return $record['id'];
+                }, $records);
+            }
+            ksort($ids);
+            $expect = $case['expect'];
+            ksort($expect);
+            $this->assertSame($expect, $ids, $case['id']);
+            return;
+        }
+        if ($case['kind'] === 'orphans') {
+            $this->assertSame($case['expect'], Regions::orphans($doc['records'], $doc['items']), $case['id']);
+            return;
+        }
+        $roots = $this->roots();
+        $raw = json_decode(file_get_contents(__DIR__ . '/../conformance/entities/regions.json'));
+        $rawCase = null;
+        foreach ($raw->cases as $candidate) {
+            if ($candidate->id === $case['id']) {
+                $rawCase = $candidate;
+            }
+        }
+        $manifest = new stdClass();
+        $manifest->metadata = new stdClass();
+        $manifest->metadata->theme = new stdClass();
+        $manifest->items = $raw->migrateItems;
+        if ($rawCase->themeRegions !== null) {
+            $manifest->metadata->theme->regions = $rawCase->themeRegions;
+        }
+        $siteJson = $roots['siteDirectory'] . '/site.json';
+        $encode = function () use ($manifest) {
+            return json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+        };
+        $before = $encode();
+        file_put_contents($siteJson, $before);
+        foreach ($doc['migratePages'] as $id => $html) {
+            foreach ($doc['migrateItems'] as $item) {
+                if ($item['id'] === $id) {
+                    @mkdir(dirname($roots['siteDirectory'] . '/' . $item['location']), 0777, true);
+                    file_put_contents($roots['siteDirectory'] . '/' . $item['location'], $html);
+                }
+            }
+        }
+        $registry = new EntityRegistry($roots['site']);
+        $storage = new JosIndexStorage(
+            $registry->getDefinition('region'),
+            array('site' => $roots['site'], 'systemDirectory' => $roots['system'])
+        );
+        if (!empty($case['failIndexWrite'])) {
+            $storage->indexWriter = function () {
+                throw new RuntimeException('injected');
+            };
+        }
+        $readPage = function ($item) use ($roots) {
+            return file_get_contents($roots['siteDirectory'] . '/' . $item->location);
+        };
+        $saveManifest = function () use ($siteJson, $encode) {
+            file_put_contents($siteJson, $encode());
+        };
+        if (!empty($case['expect']['error'])) {
+            $threw = false;
+            try {
+                Regions::movePageRegions($manifest, $readPage, $saveManifest, $storage);
+            } catch (Throwable $e) {
+                $threw = true;
+            }
+            $this->assertTrue($threw, $case['id'] . ': expected a failure');
+            $this->assertSame($before, file_get_contents($siteJson), $case['id']);
+            return;
+        }
+        Regions::movePageRegions($manifest, $readPage, $saveManifest, $storage);
+        if (!empty($case['expect']['untouched'])) {
+            $this->assertSame($before, file_get_contents($siteJson), $case['id']);
+            $this->assertFalse(file_exists($roots['siteDirectory'] . '/_config'), $case['id']);
+            return;
+        }
+        $stored = array();
+        foreach ($storage->readIndex('site') as $record) {
+            $stored[] = self::plain($storage->get($record['id'], array('scope' => 'site')));
+        }
+        $this->assertEquals($case['expect']['records'], $stored, $case['id']);
+        $saved = json_decode(file_get_contents($siteJson), true);
+        foreach ($case['expect']['itemMetadata'] as $id => $metadata) {
+            foreach ($saved['items'] as $item) {
+                if ($item['id'] === $id) {
+                    $this->assertEquals($metadata, $item['metadata'], $case['id'] . ' ' . $id);
+                }
+            }
+        }
+        $this->assertEquals($case['expect']['themeRegions'], $saved['metadata']['theme']['regions'], $case['id']);
     }
 }

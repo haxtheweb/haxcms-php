@@ -210,6 +210,19 @@ class SiteApiRouter
                     // the handler reloads and answers the unreadable outline
                 }
             }
+            // haxtheweb/issues#3408: a site with page-based regions
+            // (site.json metadata.theme.regions) moves them to region
+            // records inside the lock, before the first site API write that
+            // reaches it. A failure is logged and the write goes ahead;
+            // site.json is left as it was, so the next write tries again.
+            try {
+                include_once dirname(__FILE__) . '/../Regions.php';
+                if (isset($context->site->manifest) && Regions::hasPageRegions($context->site->manifest)) {
+                    Regions::moveSitePageRegions($context->site);
+                }
+            } catch (Throwable $e) {
+                @error_log('haxcms: unable to move page-based regions to region records: ' . $e->getMessage());
+            }
         }
         try {
             SiteRouteUtils::invokeRouteHandler($handler, $context);
