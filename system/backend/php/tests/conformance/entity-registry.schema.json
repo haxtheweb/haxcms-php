@@ -190,7 +190,7 @@
           "description": "config: files are written 0600 and never served through a route (the entity must be auth: internal with no endpoints)."
         },
         "scopes": {
-          "description": "config: the scopes a caller may store documents in, when more than one (a plugin record lives at system and per site). Must include storage.scope, the default.",
+          "description": "config and jos.index: the scopes a caller may store documents in, when more than one (a plugin record lives at system and per site; a template at site and user). Must include storage.scope, the default.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

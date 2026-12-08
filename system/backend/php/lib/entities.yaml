@@ -39,9 +39,9 @@ entities:
       indexKey: id
     supportedOperations: [load, list]
     endpoints: ["/x/api/v1/items", "/x/api/v1/items/{idOrSlug}"]
-    filterableFields: [parent, published, tags, pageType, region]
-    sortableFields: [title, slug, order, indent]
-    selectableFields: [id, title, slug, parent, location, description, metadata, published, tags]
+    filterableFields: [id, title, parent, order, metadata.published, metadata.tags, metadata.pageType]
+    sortableFields: [id, title, slug, order, indent]
+    selectableFields: [id, title, slug, parent, order, location, description, metadata, published, tags]
     formats: [json, md, yaml, xml, html]
     auth: public
     enabled: true
@@ -168,4 +168,58 @@ entities:
     supportedOperations: [load, list, save, delete]
     formats: [json]
     auth: authenticated
+    enabled: true
+  region:
+    type: region
+    scope: site
+    description: Content placed in a theme region (header, footer, sidebar...), shown everywhere, on one page, or on a page and its children; a JOS item kept in the site's _config
+    primaryKey: id
+    uniqueKeys: [id]
+    requiredFields: [title]
+    storage:
+      type: jos.index
+      enabled: true
+      scope: site
+      location: "regions/{key}.html"
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [region, visibility]
+        properties:
+          region: { type: string, minLength: 1, maxLength: 64 }
+          visibility: { enum: [everywhere, page, pageAndChildren] }
+          page: { type: [string, "null"], maxLength: 128 }
+    supportedOperations: [load, list, save, delete]
+    filterableFields: [id, title, order, metadata.region, metadata.visibility, metadata.page]
+    sortableFields: [id, title, order, metadata.region]
+    selectableFields: [id, title, location, order, metadata]
+    formats: [json]
+    auth: authenticated-site
+    enabled: true
+  template:
+    type: template
+    scope: site
+    description: A saved group of blocks to insert into pages, this site's (site scope, cloned and published with it) or the signed-in user's own (user scope)
+    primaryKey: id
+    uniqueKeys: [id]
+    requiredFields: [title]
+    storage:
+      type: jos.index
+      enabled: true
+      scope: site
+      scopes: [site, user]
+      location: "templates/{key}.html"
+      valueSchema:
+        type: object
+        additionalProperties: false
+        properties:
+          description: { type: string, maxLength: 500 }
+          tags: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 64 } }
+          designSystem: { type: [string, "null"], maxLength: 64 }
+    supportedOperations: [load, list, save, delete]
+    filterableFields: [id, title, order, metadata.tags, metadata.designSystem]
+    sortableFields: [id, title, order]
+    selectableFields: [id, title, location, order, metadata]
+    formats: [json]
+    auth: authenticated-site
     enabled: true

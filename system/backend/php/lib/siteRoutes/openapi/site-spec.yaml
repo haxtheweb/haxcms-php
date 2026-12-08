@@ -4010,11 +4010,13 @@ components:
         Schema manifest), jos.items (nodes in a JOS items[]), webcomponent
         (theme settings), file (files on disk), config (CMI: one JSON document
         per declared key under the scope folder; with a `source` it is a
-        read-only view of an existing store). storage.scope is site (the
-        public site _config), siteData (private, per site), system or user.
-        storage.enabled declares whether a real adapter is implemented;
-        `datastore` and `config` entities without a `source` support
-        save()/delete(). Spec: json-outline-schema ENTITIES.md.
+        read-only view of an existing store), jos.index (regions and
+        templates: a JOS index at entities/<type>s.json plus one HTML file
+        per item). storage.scope is site (the public site _config), siteData
+        (private, per site), system or user. storage.enabled declares whether
+        a real adapter is implemented; `datastore`, `jos.index` and `config`
+        entities without a `source` support save()/delete(). Spec:
+        json-outline-schema ENTITIES.md.
       properties:
         type:
           type: string

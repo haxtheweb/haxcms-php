@@ -1,0 +1,279 @@
+{
+  "title": "The shared query (list filters, sort, paging, field selection)",
+  "spec": "ENTITIES.md#querying-a-list",
+  "fields": {
+    "primaryKey": "id",
+    "filterableFields": [
+      "id",
+      "title",
+      "order",
+      "metadata.group",
+      "metadata.tags",
+      "metadata.flag"
+    ],
+    "sortableFields": ["id", "title", "order", "metadata.group"],
+    "selectableFields": ["id", "title", "order", "metadata"]
+  },
+  "records": [
+    {
+      "id": "r1",
+      "title": "Alpha",
+      "order": 2,
+      "metadata": {
+        "group": "g1",
+        "tags": ["a", "b"],
+        "flag": true
+      }
+    },
+    {
+      "id": "r2",
+      "title": "Bravo",
+      "order": 1,
+      "metadata": {
+        "group": "g2",
+        "tags": ["b"],
+        "flag": false
+      }
+    },
+    {
+      "id": "r3",
+      "title": "Charlie",
+      "order": 1,
+      "metadata": {
+        "group": "g1",
+        "tags": [],
+        "flag": null
+      }
+    },
+    {
+      "id": "r4",
+      "title": "Delta",
+      "order": 3,
+      "metadata": {
+        "tags": ["c"]
+      }
+    }
+  ],
+  "manyRecords": {
+    "count": 60,
+    "idPrefix": "m"
+  },
+  "cases": [
+    {
+      "id": "QRY-01",
+      "title": "no query: every record, in order then id",
+      "query": {},
+      "expect": {
+        "ids": ["r2", "r3", "r1", "r4"],
+        "total": 4
+      }
+    },
+    {
+      "id": "QRY-02",
+      "title": "a filter on a metadata field",
+      "query": {
+        "filter": {
+          "metadata.group": "g1"
+        }
+      },
+      "expect": {
+        "ids": ["r3", "r1"],
+        "total": 2
+      }
+    },
+    {
+      "id": "QRY-03",
+      "title": "a filter with several values matches any of them",
+      "query": {
+        "filter": {
+          "metadata.group": ["g1", "g2"]
+        }
+      },
+      "expect": {
+        "ids": ["r2", "r3", "r1"],
+        "total": 3
+      }
+    },
+    {
+      "id": "QRY-04",
+      "title": "a filter on a list field matches when any of its values does",
+      "query": {
+        "filter": {
+          "metadata.tags": "b"
+        }
+      },
+      "expect": {
+        "ids": ["r2", "r1"],
+        "total": 2
+      }
+    },
+    {
+      "id": "QRY-05",
+      "title": "numbers, booleans and null compare as the text JSON writes",
+      "query": {
+        "filter": {
+          "order": "1",
+          "metadata.flag": "false"
+        }
+      },
+      "expect": {
+        "ids": ["r2"],
+        "total": 1
+      }
+    },
+    {
+      "id": "QRY-06",
+      "title": "null matches a null value, not a missing one",
+      "query": {
+        "filter": {
+          "metadata.flag": "null"
+        }
+      },
+      "expect": {
+        "ids": ["r3"],
+        "total": 1
+      }
+    },
+    {
+      "id": "QRY-07",
+      "title": "several filters must all match",
+      "query": {
+        "filter": {
+          "metadata.group": "g1",
+          "order": "2"
+        }
+      },
+      "expect": {
+        "ids": ["r1"],
+        "total": 1
+      }
+    },
+    {
+      "id": "QRY-08",
+      "title": "sort ascending, ties keep order then id",
+      "query": {
+        "sort": "order"
+      },
+      "expect": {
+        "ids": ["r2", "r3", "r1", "r4"]
+      }
+    },
+    {
+      "id": "QRY-09",
+      "title": "sort descending",
+      "query": {
+        "sort": "-title"
+      },
+      "expect": {
+        "ids": ["r4", "r3", "r2", "r1"]
+      }
+    },
+    {
+      "id": "QRY-10",
+      "title": "records without the sort field come first",
+      "query": {
+        "sort": "metadata.group"
+      },
+      "expect": {
+        "ids": ["r4", "r3", "r1", "r2"]
+      }
+    },
+    {
+      "id": "QRY-11",
+      "title": "paging: total counts every match",
+      "query": {
+        "offset": 1,
+        "limit": 2
+      },
+      "expect": {
+        "ids": ["r3", "r1"],
+        "total": 4
+      }
+    },
+    {
+      "id": "QRY-12",
+      "title": "field selection always keeps the primary key",
+      "query": {
+        "fields": ["title"]
+      },
+      "expect": {
+        "first": {
+          "id": "r2",
+          "title": "Bravo"
+        }
+      }
+    },
+    {
+      "id": "QRY-13",
+      "title": "a field the entity does not list is refused",
+      "query": {
+        "filter": {
+          "metadata.secret": "x"
+        }
+      },
+      "expect": {
+        "error": "unknown-field"
+      }
+    },
+    {
+      "id": "QRY-14",
+      "title": "sorting by a field that is not sortable is refused",
+      "query": {
+        "sort": "metadata.tags"
+      },
+      "expect": {
+        "error": "unknown-field"
+      }
+    },
+    {
+      "id": "QRY-15",
+      "title": "selecting a field that is not selectable is refused",
+      "query": {
+        "fields": ["content"]
+      },
+      "expect": {
+        "error": "unknown-field"
+      }
+    },
+    {
+      "id": "QRY-16",
+      "title": "a bad limit or offset is refused",
+      "query": {
+        "limit": 0
+      },
+      "expect": {
+        "error": "invalid-query"
+      }
+    },
+    {
+      "id": "QRY-17",
+      "title": "a limit over 500 is refused",
+      "query": {
+        "limit": 501
+      },
+      "expect": {
+        "error": "invalid-query"
+      }
+    },
+    {
+      "id": "QRY-18",
+      "title": "a negative offset is refused",
+      "query": {
+        "offset": -1
+      },
+      "expect": {
+        "error": "invalid-query"
+      }
+    },
+    {
+      "id": "QRY-19",
+      "title": "limit defaults to 50",
+      "records": "many",
+      "query": {},
+      "expect": {
+        "count": 50,
+        "total": 60
+      }
+    }
+  ]
+}

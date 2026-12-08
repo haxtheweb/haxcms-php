@@ -27,14 +27,14 @@ class EntityRegistryTest extends TestCase
         foreach ($definitions as $definition) {
             $types[] = $definition->getType();
         }
-        // All 8 types are present, merged across site + system scopes.
+        // All 10 types are present, merged across site + system scopes.
         $this->assertContains('file', $types);
         $this->assertContains('item', $types);
         $this->assertContains('theme', $types);
         $this->assertContains('skeleton', $types);
         $this->assertContains('site', $types);
         $this->assertContains('system', $types);
-        $this->assertSame(8, count($definitions));
+        $this->assertSame(10, count($definitions));
     }
 
     /**
@@ -171,7 +171,7 @@ class EntityRegistryTest extends TestCase
             $types[] = $definition->getType();
         }
         sort($types);
-        $this->assertSame(array('file', 'item'), $types);
+        $this->assertSame(array('file', 'item', 'region', 'template'), $types);
     }
 
     public function testScopeFilterSystemReturnsThemeSkeletonSiteSystem(): void
