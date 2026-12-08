@@ -422,6 +422,17 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame(200, HAXCMSPluginSystem::enable(null, 'log', array())['status']);
         $this->assertSame(200, HAXCMSPluginSystem::saveSettings(null, 'log', array('traces' => true, 'level' => 'info', 'maxEntries' => 2000, 'maxTraces' => 200))['status']);
         HAXCMSPluginSystem::reset();
+        try {
+            $this->outlineSaveIsLogged($site);
+        } finally {
+            // the plugin is on in the system records; leave none on for the tests after this one
+            HAXCMSPluginSystem::disable(null, 'log', array());
+            HAXCMSPluginSystem::reset();
+        }
+    }
+
+    private function outlineSaveIsLogged($site): void
+    {
         $result = $this->runOutline($this->sent());
         $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
         $sys = HAXCMSPluginSystem::systemHost();
