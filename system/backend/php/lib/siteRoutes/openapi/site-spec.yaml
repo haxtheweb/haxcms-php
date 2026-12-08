@@ -888,11 +888,16 @@ paths:
         any of several, sort (one field, -field for descending), offset,
         limit (1 to 500, 50 by default) and fields (names separated by
         commas; id is always returned). Only the type's filterableFields,
-        sortableFields and selectableFields may be used. Spec:
+        sortableFields and selectableFields may be used. Anyone may read
+        site-scope records (the site's public _config, which a HAXcms server
+        never serves as files); a signed-in caller must also send this site's
+        X-HAXCMS-Site-Token (403 without it), and any other scope needs one
+        (401 sign-in-required for an anonymous caller). Spec:
         https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#routes
       security:
         - bearerAuth: []
           siteTokenHeader: []
+        - {}
       parameters:
         - name: type
           in: path
@@ -1051,9 +1056,14 @@ paths:
         - entities
       operationId: getEntityRecord
       summary: Load one record of a jos.index type, with its content
+      description: >
+        Anyone may load a site-scope record; a signed-in caller must also
+        send this site's X-HAXCMS-Site-Token (403 without it), and any other
+        scope needs one (401 sign-in-required for an anonymous caller).
       security:
         - bearerAuth: []
           siteTokenHeader: []
+        - {}
       parameters:
         - name: type
           in: path

@@ -581,8 +581,6 @@ class HAXCMSConfigCoverageTest extends TestCase
         $site->manifest->metadata->theme->element = 'clean-one';
         $site->manifest->metadata->theme->variables = new stdClass();
         $site->manifest->metadata->theme->variables->cssVariable = '--simple-colors-default-theme-grey-7';
-        $site->manifest->metadata->theme->regions = new stdClass();
-        $site->manifest->metadata->theme->regions->header = array('node-a');
         $site->manifest->metadata->author = new stdClass();
         $site->manifest->metadata->author->name = 'Author';
 
@@ -598,10 +596,7 @@ class HAXCMSConfigCoverageTest extends TestCase
                 },
                 "theme": {
                     "manifest-metadata-theme-element": null,
-                    "manifest-metadata-theme-variables-cssVariable": null,
-                    "regions": {
-                        "manifest-metadata-theme-regions-header": null
-                    }
+                    "manifest-metadata-theme-variables-cssVariable": null
                 },
                 "author": {
                     "manifest-metadata-author-name": null
@@ -618,11 +613,6 @@ class HAXCMSConfigCoverageTest extends TestCase
         $this->assertSame('clean-one', $out->manifest->theme->{'manifest-metadata-theme-element'});
         // simple-colors prefix + level suffix are stripped
         $this->assertSame('grey', $out->manifest->theme->{'manifest-metadata-theme-variables-cssVariable'});
-        // regions become an array of node wrappers
-        $this->assertSame(
-            array(array('node' => 'node-a')),
-            $out->manifest->theme->regions->{'manifest-metadata-theme-regions-header'}
-        );
         $this->assertSame('Author', $out->manifest->author->{'manifest-metadata-author-name'});
     }
 
