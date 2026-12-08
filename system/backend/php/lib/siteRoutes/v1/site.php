@@ -14,7 +14,6 @@ return function ($context) {
     }
     $items = SiteRouteUtils::normalizeManifestItems($site);
     $tagSet = array();
-    $regionSet = array();
     $publishedItems = 0;
     foreach ($items as $item) {
         if (!isset($item->metadata) || !is_object($item->metadata) || !isset($item->metadata->published) || $item->metadata->published !== false) {
@@ -24,9 +23,6 @@ return function ($context) {
             foreach (SiteRouteUtils::normalizeTagList($item->metadata->tags) as $tag) {
                 $tagSet[$tag] = true;
             }
-        }
-        if (isset($item->metadata) && is_object($item->metadata) && isset($item->metadata->region) && $item->metadata->region != '') {
-            $regionSet[(string) $item->metadata->region] = true;
         }
     }
     $siteDirectory = SiteRouteUtils::getSiteDirectory($site);
@@ -76,7 +72,6 @@ return function ($context) {
             'items' => count($items),
             'publishedItems' => $publishedItems,
             'tags' => count($tagSet),
-            'regions' => count($regionSet),
             'files' => count($siteFiles),
         ),
         'links' => $links,
@@ -123,11 +118,6 @@ return function ($context) {
                     '@type' => 'PropertyValue',
                     'name' => 'tags',
                     'value' => intval(count($tagSet)),
-                ),
-                array(
-                    '@type' => 'PropertyValue',
-                    'name' => 'regions',
-                    'value' => intval(count($regionSet)),
                 ),
                 array(
                     '@type' => 'PropertyValue',
