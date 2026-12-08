@@ -7835,7 +7835,7 @@
     "@haxtheweb/clean-two": {
       "files": {
         "clean-two.js": ["5f243c541ff057de6f6f733d1ad131a7", "3e5a239d7cd12e7e98087e668c9a504e"],
-        "lib/clean-two.docs.json": ["948aaeb2a8640e33844c9ffc20db4ba6", "948aaeb2a8640e33844c9ffc20db4ba6"]
+        "lib/clean-two.docs.json": ["1f1d717d19638a1c9756da0f49027b18", "1f1d717d19638a1c9756da0f49027b18"]
       },
       "source": "elements/clean-two",
       "version": "26.12.0"
@@ -15121,7 +15121,7 @@
     },
     "@haxtheweb/fill-in-the-blanks": {
       "files": {
-        "fill-in-the-blanks.js": ["bdc6f53339d8b692c87f355faa1eb4e1", "62340304eac9ea172f420acc3d4bd4d4"],
+        "fill-in-the-blanks.js": ["7e5f3958976a69a4b8d55b75f6631107", "8bd98a5588943540cb88e093111b8ac2"],
         "lib/fill-in-the-blanks.docs.json": ["1fa5417c2b78453377cfe1a7ae1dedeb", "1fa5417c2b78453377cfe1a7ae1dedeb"],
         "lib/fill-in-the-blanks.haxProperties.json": ["5ed631203e0953b5e96c995161c27bc8", "5ed631203e0953b5e96c995161c27bc8"],
         "lib/fill-in-the-blanks.motion.json": ["d758b1d972b7d192b2fcb04fa8d5d5e5", "d758b1d972b7d192b2fcb04fa8d5d5e5"],
@@ -18532,7 +18532,7 @@
         "lib/hax-app-search.js": ["fda6e315da5ada9b7c3aaa991d7d6dc5", "849e0113c88aaeafa228d6d9fd65d1c7"],
         "lib/hax-app.js": ["2836a32a4f06f308851958ab9c2d70bc", "93ab4bf134e3ed6b5264b290d6cece70"],
         "lib/hax-autoloader.js": ["ffa4f721825b266c22de0d6989f0a3ba", "b9804adbad8be83c9013cf540487d8bb"],
-        "lib/hax-body.docs.json": ["be3ebe1e8c72e74a9d85b1744038ae70", "be3ebe1e8c72e74a9d85b1744038ae70"],
+        "lib/hax-body.docs.json": ["8b5846c9a278f0839a70389495d39a4e", "8b5846c9a278f0839a70389495d39a4e"],
         "lib/hax-cancel-dialog.js": ["f38a79c6327ec10b616b0972c8b2ab07", "1cbd6ec13bc31a2ae762298833edde68"],
         "lib/hax-community.js": ["2e38d4a28185f4acff98b50747ce6055", "1c4d5e1a798456ab215d705d31fe9da7"],
         "lib/hax-context-behaviors.js": ["3771eae26ed3c88dfbc3dae01b472715", "74f0a7f260d35f8d428508c97aab90f2"],
@@ -26079,7 +26079,7 @@
         "lib/hax-future-traveler-registry.js": ["82092b7d492f75259291a666af79afc9", "a773a85288810c59ce9c7d39498a18a9"],
         "lib/hax-future-traveler.js": ["43e039b793e58417d43a740f4885cee7", "edb49c0e8e077d5311ce3049b7e37e13"],
         "lib/hax-goggles-contribute.js": ["6b878ca33a4f1372ed6f234208edd2c8", "11d9d41914614c58b34e1d6e5842cc6b"],
-        "lib/hax-network-bar.docs.json": ["62499f932a2ec7e8e60560a4c7f94d5f", "62499f932a2ec7e8e60560a4c7f94d5f"],
+        "lib/hax-network-bar.docs.json": ["195ff12926dd1ef71256a5f68e98f550", "195ff12926dd1ef71256a5f68e98f550"],
         "lib/hax-network.js": ["73b354070f6b16ac1e77b414d274bedf", "d511765f29a5b0d45cea56b7b84644c9"],
         "lib/hax-traveler-era.js": ["3155620edd38d43320c9d52b1def7a79", "f5ad3e168259602a98bc47cf2dec0f26"],
         "lib/hax-workbench-mark.js": ["da05ce4a44f2628c598a8576a84aa689", "eb3a9b2138795a56dada6c10f3859ceb"],
@@ -26230,7 +26230,7 @@
         "lib/core/haxcms-site-builder.js": ["3560c329bc36d3de7a242934d2d596d6", "9c34ce78315613df1ad5146a0b120e71"],
         "lib/core/haxcms-site-dashboard.js": ["b57d514ca72cb5f6059368374f944236", "e8ab35a7c2e2bc9c455a62629fe63e2c"],
         "lib/core/haxcms-site-details-dialog.js": ["becd865f5be5167eaf0e74af3c984dc2", "4a0719a6c9a4bacb5cc715af76d2de8e"],
-        "lib/core/haxcms-site-editor-ui.js": ["eb7ddd56b25cb6cd11cb61470d948d2c", "d13b5f9d05a36470bd8e211d91b55579"],
+        "lib/core/haxcms-site-editor-ui.js": ["a0a76433b379c5ab98ec4d906d502df9", "cf01ffcda30db20453c68ed70a939ae5"],
         "lib/core/haxcms-site-editor.js": ["c4af98bc5ee50f63cf39a1d884cd82a8", "79b15e9770d4c4411ada365ed74f173a"],
         "lib/core/haxcms-site-import-export-dashboard.js": ["608e5f33f9983c06eacaa388185e0b7c", "b92e0c8eaf275bbe4e1f177f652726c7"],
         "lib/core/haxcms-site-router.js": ["6b5b5f93cd53c43629824d8aa4b96872", "51098900b18294b9fafaf03bc20c298c"],
@@ -26377,7 +26377,7 @@
         "lib/core/utils/urlHost.js": ["14d3349e69d87ff3d661ebbfb4096799", "f25715abf623c046d9cc9b90407c3d07"],
         "lib/designSystems.json": ["4957d247f3727b7f259239659dbbe3be", "4957d247f3727b7f259239659dbbe3be"],
         "lib/development/haxcms-dev-theme.js": ["3d6a7d69aa841ccda30dc1c69b22343b", "dc739463dbad68a2da8e53f319e5fb6d"],
-        "lib/hax-elements-registry.json": ["e61b25c1d304797aacbb6e855c61f90c", "dcb5e844d355b07dae3c38fb52f91b9e"],
+        "lib/hax-elements-registry.json": ["dcb5e844d355b07dae3c38fb52f91b9e", "dcb5e844d355b07dae3c38fb52f91b9e"],
         "lib/haxcms-api-codes.json": ["10c18592b63a41cbb2cd4ed2c3486664", "10c18592b63a41cbb2cd4ed2c3486664"],
         "lib/haxcms-elements.add-blocks.motion.json": ["79751ecae34f26fcf9f267ad5b8b43d6", "79751ecae34f26fcf9f267ad5b8b43d6"],
         "lib/haxcms-elements.configure.motion.json": ["867ffc25e4988b4e80402ab5ff1c23e2", "867ffc25e4988b4e80402ab5ff1c23e2"],
@@ -26542,7 +26542,7 @@
         "lib/ui-components/layout/site-modal.js": ["f4b2ed9734fdd186ae92e35004f0ea24", "e923e1e5054584e940145aefea4137f8"],
         "lib/ui-components/layout/site-region.js": ["2e73dcbdd1a8a366f63ed92a58875668", "4904d62320a52c0852c13c2e4d7c4ca6"],
         "lib/ui-components/lesson-overview/lesson-end-cap.js": ["994bcdd2437e9e64eb9294f060ba94b7", "0687e9637127f2502c70b64487f43c16"],
-        "lib/ui-components/lesson-overview/lesson-overview.js": ["437118ec768c3db3e5852f51706ac86a", "a5d7c59945513fd6e3c7d3679c344e7b"],
+        "lib/ui-components/lesson-overview/lesson-overview.js": ["d597caae48aaeebc78f4c6641992db45", "d86a0c17eccc8eb91073703be74d44ab"],
         "lib/ui-components/lesson-overview/lib/lesson-end-cap.haxProperties.json": ["c693a72c0fedb4ce95d69513885c65fd", "c693a72c0fedb4ce95d69513885c65fd"],
         "lib/ui-components/lesson-overview/lib/lesson-highlight.haxProperties.json": ["062001616727b91fdf6c2e202d2bf896", "062001616727b91fdf6c2e202d2bf896"],
         "lib/ui-components/lesson-overview/lib/lesson-highlight.js": ["08c11dd1e57d97b684b450de2b80bc84", "e2620c61e4fc035f247c9a9afe19939c"],
@@ -26588,7 +26588,7 @@
         "lib/ui-components/site/site-title.js": ["0cdf105ec95bcb7e2b428f6d7b3332cb", "6cfaa13a1c86db874f7833420659d5db"],
         "lib/ui-components/site/site-uuid-link.haxProperties.json": ["11bd39248d2b2cb6d91ff427f72e95f3", "11bd39248d2b2cb6d91ff427f72e95f3"],
         "lib/ui-components/site/site-uuid-link.js": ["3041e67f3b3342f1fbd6edd3e2770705", "cd2c4b8b78c27138c076c217186da703"],
-        "lib/ui-components/templates/basic-template.js": ["200fa84d486944ae9872ef6ee45ec0e2", "379c995693c5d84e27066ad6a6805046"],
+        "lib/ui-components/templates/basic-template.js": ["200fa84d486944ae9872ef6ee45ec0e2", "3fa9e91d52f48420665ef5244ca8e0a2"],
         "lib/ui-components/utilities/site-available-themes.js": ["3baeba43fdfd0d29949b25c71126e6a8", "1e0102cd965786f5b6aa041732b4a84f"],
         "locales/app-hax-top-bar.af.json": ["9fb56836ffb64593b6050d472e7bbf60", "9fb56836ffb64593b6050d472e7bbf60"],
         "locales/app-hax-top-bar.am.json": ["f7d24942e961a7670997527eb1645d51", "f7d24942e961a7670997527eb1645d51"],
@@ -30110,7 +30110,7 @@
         "locales/haxcms.da.json": ["5c39cc5e55ee1d694af7bd9f11676600", "5c39cc5e55ee1d694af7bd9f11676600"],
         "locales/haxcms.de.json": ["4d2e4b3632e3d02f6e963453c956738c", "4d2e4b3632e3d02f6e963453c956738c"],
         "locales/haxcms.el.json": ["cf55787e193fdf31e66cb0b055ac0463", "cf55787e193fdf31e66cb0b055ac0463"],
-        "locales/haxcms.en.json": ["eaff1c27924d1372999bfff941992247", "eaff1c27924d1372999bfff941992247"],
+        "locales/haxcms.en.json": ["52553bccdc24b4f3a62e75e11873ff30", "52553bccdc24b4f3a62e75e11873ff30"],
         "locales/haxcms.eo.json": ["cf39cfed1664be6c53b3e63bca4b587c", "cf39cfed1664be6c53b3e63bca4b587c"],
         "locales/haxcms.es.json": ["02a8785bafe283596ae95fcf07a765eb", "02a8785bafe283596ae95fcf07a765eb"],
         "locales/haxcms.et.json": ["c269752a5a8fce25c449d2fbb14cbaa5", "c269752a5a8fce25c449d2fbb14cbaa5"],
@@ -34476,7 +34476,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["babb3ace762afe8989f80eedbad8413f", "babb3ace762afe8989f80eedbad8413f"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["8feed826afdde23c895a0336202b36a5", "990116cd25b8ca7561592babab79a79f"]
+        "lib/translation-manifest.json": ["33557898b1337fe6d6b290d89f762525", "990116cd25b8ca7561592babab79a79f"]
       },
       "source": "elements/i18n-manager",
       "version": "26.12.0"
@@ -36249,7 +36249,7 @@
         "lib/journey-menu.js": ["fe9f326b8230a161c620d57c9f32175f", "1200e8d5e99ab9604a463c32c31e33d7"],
         "lib/journey-sidebar-theme-styles.js": ["e9587f43625c48cf2104d6e327c7f69e", "3ec20efeb2affd792cc44c8727a29424"],
         "lib/journey-sidebar-theme.js": ["b5163cd56a87f4da27ca1b54ace9abf3", "d61d7058212be9c7d5f626139d7c4f72"],
-        "lib/journey-theme.docs.json": ["81da594a9a8ebb77b81e77543485b9be", "81da594a9a8ebb77b81e77543485b9be"],
+        "lib/journey-theme.docs.json": ["7de35b790ddc0fb5368ff6fc866eb5dd", "7de35b790ddc0fb5368ff6fc866eb5dd"],
         "lib/journey-topbar-theme-styles.js": ["f31b97454bc1bf02569b70a6c05d7330", "638bf544f59dd0fa6f0cbd9df7c6bf44"],
         "lib/journey-topbar-theme.js": ["3bd9ee63e2d87f3cb8608dfb633d5ef9", "911420be666e62ea817b70f871106c22"],
         "locales/journey-menu.af.json": ["e5d290cc085140a2159003e7f5ddbbae", "e5d290cc085140a2159003e7f5ddbbae"],
@@ -39224,7 +39224,7 @@
         "lib/map-menu-item.js": ["2821b544e9dfa2159e21c4819d190d57", "1edf08c46990dbc521458f78d8fc2359"],
         "lib/map-menu-submenu.js": ["a2056ceaeaede0adeb4f1616f058b929", "daa8e63d7dd9c35e60e36faa48b0926d"],
         "lib/map-menu-tree.js": ["587b66273b0ebb1c62371112ff5c339d", "495dd3f145ce2d609fe83d5397efcb43"],
-        "lib/map-menu.docs.json": ["acefeca11b92ff91a7737f3a05644c9d", "acefeca11b92ff91a7737f3a05644c9d"],
+        "lib/map-menu.docs.json": ["7dfc087396888603d3a38b91dc2e6757", "7dfc087396888603d3a38b91dc2e6757"],
         "lib/map-menu.motion.json": ["ee3b57b50c061250eac5479ac74f6b06", "ee3b57b50c061250eac5479ac74f6b06"],
         "locales/map-menu.af.json": ["b1409dfd7acdc7713fdc07d2b2f7d68a", "b1409dfd7acdc7713fdc07d2b2f7d68a"],
         "locales/map-menu.am.json": ["e900e2f23f75c996c1195a6ed674d3c6", "e900e2f23f75c996c1195a6ed674d3c6"],
@@ -40537,8 +40537,8 @@
     },
     "@haxtheweb/media-playlist": {
       "files": {
-        "lib/media-playlist.docs.json": ["53a4b02d3b3c8d907aa0e20497ab8adb", "53a4b02d3b3c8d907aa0e20497ab8adb"],
-        "lib/media-playlist.haxProperties.json": ["a04041be2fbfb81dc1a849c604876ed4", "a04041be2fbfb81dc1a849c604876ed4"],
+        "lib/media-playlist.docs.json": ["e83fd34c1033e3346afdcb150b497166", "e83fd34c1033e3346afdcb150b497166"],
+        "lib/media-playlist.haxProperties.json": ["9f28fd3c91e4d63b2dcbbc7a7d3737da", "9f28fd3c91e4d63b2dcbbc7a7d3737da"],
         "lib/media-playlist.motion.json": ["ef730bda9418dfc4782e1a72bf71e1fa", "ef730bda9418dfc4782e1a72bf71e1fa"],
         "locales/media-playlist.af.json": ["fcce1096bdfc594dd6b76baefbef901f", "fcce1096bdfc594dd6b76baefbef901f"],
         "locales/media-playlist.am.json": ["9b6be14930d81d2c384cb77af94b26db", "9b6be14930d81d2c384cb77af94b26db"],
@@ -40555,7 +40555,7 @@
         "locales/media-playlist.da.json": ["e7e64872bbf55a5d745a9628a62b2430", "e7e64872bbf55a5d745a9628a62b2430"],
         "locales/media-playlist.de.json": ["a0e1b5b597674fd7e29fa1084c2e037d", "a0e1b5b597674fd7e29fa1084c2e037d"],
         "locales/media-playlist.el.json": ["cc1b3212f00630584ca602e43a92e4ea", "cc1b3212f00630584ca602e43a92e4ea"],
-        "locales/media-playlist.en.json": ["e341773e1d627937356585a6b9df01b6", "e341773e1d627937356585a6b9df01b6"],
+        "locales/media-playlist.en.json": ["383cdcecd403ccc167e27c84b75b4701", "383cdcecd403ccc167e27c84b75b4701"],
         "locales/media-playlist.eo.json": ["134d61ac760d00516469f1719df08be0", "134d61ac760d00516469f1719df08be0"],
         "locales/media-playlist.es.json": ["e0427bf20934c646fd5778fb36f87efb", "e0427bf20934c646fd5778fb36f87efb"],
         "locales/media-playlist.et.json": ["e57cfe173afefb041b31460341c40468", "e57cfe173afefb041b31460341c40468"],
@@ -40745,7 +40745,7 @@
         "locales/media-playlist.yo.json": ["93b990e847e7a643d0fcb476f123a3c0", "93b990e847e7a643d0fcb476f123a3c0"],
         "locales/media-playlist.zh.json": ["eeff90f48f62067b0b41fb3e0b7d9242", "eeff90f48f62067b0b41fb3e0b7d9242"],
         "locales/media-playlist.zu.json": ["e2df251b7641b3a9402fbd0d43bac9c3", "e2df251b7641b3a9402fbd0d43bac9c3"],
-        "media-playlist.js": ["a9863324ab6d04d99afc12316a36bea3", "014485b115fae6e2c2ca8e65935d1927"]
+        "media-playlist.js": ["10da3e621bd1c3dbf602528ac12884cb", "661f718aa1cece4dd7a091d3dbc65d2c"]
       },
       "source": "elements/media-playlist",
       "version": "26.12.0"
@@ -58978,7 +58978,7 @@
     "@haxtheweb/user-scaffold": {
       "files": {
         "lib/user-scaffold-storage.js": ["2eba3ae2c0708d2e02c5537f71b25b32", "c621a74a1d92d7bba7e61b7b04b697ba"],
-        "lib/user-scaffold.docs.json": ["50eb5862b6a241b15df62ccc6a89c8bf", "50eb5862b6a241b15df62ccc6a89c8bf"],
+        "lib/user-scaffold.docs.json": ["9908ff398af296ed08e0d4ad531d6c42", "9908ff398af296ed08e0d4ad531d6c42"],
         "user-scaffold.js": ["a60c1f80d8e79362ffab7b3817b6c5e3", "824e93dccb58b5689b7023d072a21e4f"]
       },
       "source": "elements/user-scaffold",
@@ -61817,7 +61817,7 @@
     }
   },
   "source": {
-    "commit": "adc7933879693e13dea24888748036b795c2f752",
+    "commit": "3f8b570426ae58dd001cecf30994ed3effc68c11",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
