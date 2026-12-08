@@ -254,13 +254,15 @@ const qtiItem = (item) => {
     return el("matching-question", "", pairs.join(""));
   }
   // fill in blanks and dropdowns: [name] in the prompt becomes [a~b] (any of these) or [right|wrong|wrong] (pick one);
-  // fill-in-the-blanks splits its statement on spaces, so a blank whose answer has a space cannot be written yet
+  // a blank may hold several words (haxtheweb/issues#3492); whitespace runs become one space, as the element reads them,
+  // and an answer holding [ ] | or ~ cannot be written, so its question keeps its prompt
   let statement = prompt;
   for (const lid of lids) {
     const name = lid.label || lid.ident.replace(/^response_/, "");
-    const right = lid.choices.filter((c) => isRight(lid.ident, c.ident)).map((c) => c.text);
-    const words = kind === "dd" ? [right[0], ...lid.choices.map((c) => c.text).filter((t) => t !== right[0])] : right;
-    if (!right.length || words.some((w) => w === "" || /[\s[\]|~]/.test(w)) || !statement.includes(`[${name}]`)) return keep;
+    const text = (c) => c.text.replace(/\s+/g, " ").trim();
+    const right = lid.choices.filter((c) => isRight(lid.ident, c.ident)).map(text);
+    const words = kind === "dd" ? [right[0], ...lid.choices.map(text).filter((t) => t !== right[0])] : right;
+    if (!right.length || words.some((w) => w === "" || /[[\]|~]/.test(w)) || !statement.includes(`[${name}]`)) return keep;
     statement = statement.split(`[${name}]`).join(`[${words.join(kind === "dd" ? "|" : "~")}]`);
   }
   if (!lids.length) return keep;

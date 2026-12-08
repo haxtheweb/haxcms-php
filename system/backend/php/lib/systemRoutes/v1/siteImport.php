@@ -13,13 +13,16 @@ include_once dirname(__FILE__) . '/imports/convertPloneToSite.php';
 include_once dirname(__FILE__) . '/imports/convertVitepressToSite.php';
 include_once dirname(__FILE__) . '/imports/convertQuartoToSite.php';
 include_once dirname(__FILE__) . '/imports/convertOpenstaxToSite.php';
+include_once dirname(__FILE__) . '/imports/convertPluginToSite.php';
 
 /**
  * POST /system/api/v1/site/import/:platform
  * Dispatcher that routes platform import requests to the correct converter.
  *
  * Supported platforms: haxcms, html, pressbooks, gitbook, notion, wordpress,
- * elmsln, drupal, plone, vitepress, quarto, openstax.
+ * elmsln, drupal, plone, vitepress, quarto, openstax, and any enabled
+ * import.platform plugin by its id (importer-hugo) or the id without
+ * "importer-" (hugo); see imports/convertPluginToSite.php (haxtheweb/issues#3364).
  * Returns { status: 200, data: { items: [...], filename: string, ... } }
  */
 return function ($context) {
@@ -64,6 +67,9 @@ return function ($context) {
             haxcmsImportConvertOpenstaxToSite($context);
             break;
         default:
+            if (haxcmsImportConvertPluginToSite($context, $platform) !== false) {
+                break;
+            }
             SiteRouteUtils::sendFormattedResponse(
                 array('status' => 400, 'data' => array(
                     'error'    => 'Unsupported import platform "' . $platform . '"',

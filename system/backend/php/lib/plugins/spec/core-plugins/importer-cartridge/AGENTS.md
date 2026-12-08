@@ -15,7 +15,7 @@ IMS Common Cartridge (.imscc) to JSON Outline Schema items via import.platform.
 
 ## Diagnose
 - No module pages: the cartridge's organization is empty (a Canvas course that never used Modules); content is grouped by kind instead.
-- A quiz page keeps a question's prompt as text: its type has no HAX element yet (essay, file upload, calculated), or a blank's answer has a space; `stats.questions.unconverted` says which.
+- A quiz page keeps a question's prompt as text: its type has no HAX element yet (essay, file upload, calculated), or a blank's answer holds `[`, `]`, `|` or `~`; `stats.questions.unconverted` says which.
 - A quiz has fewer questions than in Canvas: the cartridge has no `non_cc_assessments/*.qti`, so the IMS CC QTI was read, which Canvas writes only for the types CC supports.
 - No announcements: by design; see `stats.skipped.announcement`.
 - A link to a course file is broken: the file's extension is not in the media list at the top of the source.
