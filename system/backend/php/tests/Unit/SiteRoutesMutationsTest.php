@@ -17,6 +17,12 @@ class SiteMutationRouteTestContext extends SiteApiRequestContext
 {
     public $injectedBody = array();
     public $injectedHeaders = array();
+    public $injectedRawBody = null;
+
+    public function getRawBody()
+    {
+        return is_string($this->injectedRawBody) ? $this->injectedRawBody : parent::getRawBody();
+    }
 
     public function getBody()
     {
@@ -1049,6 +1055,92 @@ class SiteRoutesMutationsTest extends TestCase
                 }
             }
             $this->assertCount(0, $remaining);
+        }
+    }
+
+    // haxtheweb/issues#3055: /x/api/v1/entities/{type}[/{key}] for regions
+    // and templates; the answers themselves are the routes.json cases
+    private function entityRequest($method, $params, $body = null, $query = array())
+    {
+        $context = $this->makeContext(array(), $method, $params, 'v1/entities/' . implode('/', array_values($params)));
+        $context->injectedRawBody = $body === null ? '' : json_encode($body);
+        $savedGet = $_GET;
+        $_GET = $query;
+        try {
+            return $this->invoke('entityRecords.php', $context);
+        } finally {
+            $_GET = $savedGet;
+        }
+    }
+
+    public function testEntityRecordRoutesSaveListLoadAndDeleteARegion(): void
+    {
+        $record = array(
+            'title' => 'Call us',
+            'metadata' => array('region' => 'footer', 'visibility' => 'everywhere'),
+            'content' => '<p>Call 555-0100</p><script>alert(1)</script>',
+        );
+        $saved = $this->entityRequest('PUT', array('type' => 'region', 'key' => 'call-us'), $record);
+        $this->assertSame(200, $saved['data']['status'], $saved['raw']);
+        $this->assertSame('regions/call-us.html', $saved['data']['data']['location']);
+        $this->assertStringNotContainsString('<script', $saved['data']['data']['content']);
+        $this->assertFileExists($this->siteDir() . '/_config/regions/call-us.html');
+
+        $taken = $this->entityRequest('POST', array('type' => 'region'), array_merge(array('id' => 'call-us'), $record));
+        $this->assertSame(409, $taken['data']['status'], $taken['raw']);
+        $this->assertSame('key-exists', $taken['data']['data']['reason']);
+
+        $listed = $this->entityRequest('GET', array('type' => 'region'), null, array('filter' => array('metadata.region' => 'footer'), 'fields' => 'title'));
+        $this->assertSame(200, $listed['data']['status'], $listed['raw']);
+        $this->assertSame(array(array('id' => 'call-us', 'title' => 'Call us')), $listed['data']['data']['items']);
+
+        $loaded = $this->entityRequest('GET', array('type' => 'region', 'key' => 'call-us'));
+        $this->assertSame(200, $loaded['data']['status'], $loaded['raw']);
+        $this->assertStringContainsString('555-0100', $loaded['data']['data']['content']);
+
+        $removed = $this->entityRequest('DELETE', array('type' => 'region', 'key' => 'call-us'));
+        $this->assertSame(array('type' => 'region', 'scope' => 'site', 'id' => 'call-us'), $removed['data']['data']);
+        $this->assertFileDoesNotExist($this->siteDir() . '/_config/regions/call-us.html');
+    }
+
+    public function testEntityRecordRoutesKeepUserTemplatesOutOfTheSite(): void
+    {
+        $mine = $this->entityRequest('POST', array('type' => 'template'), array('title' => 'My opener', 'content' => '<h2>Hi</h2>'), array('scope' => 'user'));
+        $this->assertSame(201, $mine['data']['status'], $mine['raw']);
+        $id = $mine['data']['data']['id'];
+        $this->assertMatchesRegularExpression('/^template-/', $id);
+        $this->assertFileExists($this->haxcms->configDirectory . '/user/templates/' . $id . '.html');
+        $siteList = $this->entityRequest('GET', array('type' => 'template'));
+        $this->assertSame(0, $siteList['data']['data']['total']);
+        $userList = $this->entityRequest('GET', array('type' => 'template'), null, array('scope' => 'user'));
+        $this->assertSame(1, $userList['data']['data']['total']);
+    }
+
+    public function testEntityRecordRoutesRefuseABodyThatIsNotAnObjectAndUnservedTypes(): void
+    {
+        $context = $this->makeContext(array(), 'PUT', array('type' => 'region', 'key' => 'x'), 'v1/entities/region/x');
+        $context->injectedRawBody = '["x"]';
+        $listBody = $this->invoke('entityRecords.php', $context);
+        $this->assertSame(400, $listBody['data']['status'], $listBody['raw']);
+        $this->assertSame('invalid-document', $listBody['data']['data']['reason']);
+        $plugin = $this->entityRequest('GET', array('type' => 'plugin'));
+        $this->assertSame(404, $plugin['data']['status'], $plugin['raw']);
+    }
+
+    public function testEntityRecordRoutesNeedTheSiteTokenOnEveryMethod(): void
+    {
+        foreach (array(
+            array('v1/entities/:type', 'GET'),
+            array('v1/entities/:type', 'POST'),
+            array('v1/entities/:type/:key', 'GET'),
+            array('v1/entities/:type/:key', 'PUT'),
+            array('v1/entities/:type/:key', 'DELETE'),
+        ) as $route) {
+            $this->assertSame(
+                'authenticated-site',
+                SiteRouteUtils::getSiteApiRouteAuthPolicy($route[0], $route[1]),
+                $route[1] . ' ' . $route[0]
+            );
         }
     }
 }

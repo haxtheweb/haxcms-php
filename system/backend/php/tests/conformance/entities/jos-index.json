@@ -704,6 +704,57 @@
           }
         }
       ]
+    },
+    {
+      "id": "IDX-19",
+      "title": "a save with create only adds: an id already there is refused and nothing changes",
+      "steps": [
+        {
+          "op": "save",
+          "record": {
+            "id": "blk-a",
+            "title": "First",
+            "content": "<p>first</p>"
+          }
+        },
+        {
+          "op": "save",
+          "create": true,
+          "record": {
+            "id": "blk-a",
+            "title": "Second",
+            "content": "<p>second</p>"
+          },
+          "expect": {
+            "error": "key-exists"
+          }
+        },
+        {
+          "op": "load",
+          "key": "blk-a",
+          "expect": {
+            "title": "First",
+            "content": "<p>first</p>"
+          }
+        },
+        {
+          "op": "save",
+          "create": true,
+          "record": {
+            "id": "blk-b",
+            "title": "New"
+          },
+          "expect": {
+            "title": "New"
+          }
+        },
+        {
+          "op": "indexIds",
+          "expect": {
+            "keys": ["blk-a", "blk-b"]
+          }
+        }
+      ]
     }
   ]
 }

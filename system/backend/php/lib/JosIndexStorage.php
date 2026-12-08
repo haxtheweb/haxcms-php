@@ -43,6 +43,7 @@ class JosIndexStorageException extends RuntimeException
     {
         parent::__construct($message !== '' ? $message : $errorCode);
         $this->errorCode = $errorCode;
+        $this->status = $errorCode === 'key-exists' ? 409 : ($errorCode === 'content-too-large' ? 413 : 400);
     }
 }
 
@@ -338,6 +339,8 @@ class JosIndexStorage implements EntityStorage
 
     /**
      * Save a record. Without an id it is a new record named <type>-<uuid>.
+     * With $options['create'] it only adds: an id already in the index is
+     * refused (key-exists), checked inside the lock.
      *
      * @return array the record as stored
      */
@@ -351,7 +354,8 @@ class JosIndexStorage implements EntityStorage
             $content = '';
         }
         $order = isset($record['order']) ? self::wholeOrNull($record['order']) : 0;
-        return $this->locked($scope, function () use ($scope, $id, $record, $metadata, $content, $order) {
+        $create = is_array($options) && isset($options['create']) && $options['create'] === true;
+        return $this->locked($scope, function () use ($scope, $id, $record, $metadata, $content, $order, $create) {
             $items = $this->readIndex($scope);
             $next = $this->entry(array(
                 'id' => $id,
@@ -365,6 +369,9 @@ class JosIndexStorage implements EntityStorage
                     $at = $index;
                     break;
                 }
+            }
+            if ($at !== -1 && $create) {
+                throw new JosIndexStorageException('key-exists', '"' . $id . '" is already a ' . $this->type);
             }
             if ($at === -1) {
                 $items[] = $next;

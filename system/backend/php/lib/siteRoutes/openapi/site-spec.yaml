@@ -877,6 +877,398 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/entities/{type}:
+    get:
+      tags:
+        - entities
+      operationId: listEntityRecords
+      summary: List the records of a jos.index type (regions, templates)
+      description: >
+        Lists the records of a jos.index entity type through the shared
+        query, without content. The query comes from the address:
+        filter[<field>]=<value>, filter[<field>][]=<value> once per value for
+        any of several, sort (one field, -field for descending), offset,
+        limit (1 to 500, 50 by default) and fields (names separated by
+        commas; id is always returned). Only the type's filterableFields,
+        sortableFields and selectableFields may be used. Spec:
+        https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#routes
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            A jos.index entity type (region, template). Any type that is not
+            an enabled, non-secret, non-internal jos.index type is 404.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            One of the type's storage scopes (default: its storage scope).
+            template takes site (this site's) or user (the signed-in user's
+            own). Any other is 400 (scope-not-allowed).
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+        - name: fields
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The matching records and how many there are before paging
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecordCollection"
+        "400":
+          description: A refusal; data.reason is invalid-document, unknown-key, scope-not-allowed, unknown-field or invalid-query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    post:
+      tags:
+        - entities
+      operationId: createEntityRecord
+      summary: Add a record to a jos.index type
+      description: >
+        Saves a new record. Without an id it is named <type>-<uuid>; an id
+        that is already taken is 409 (key-exists) and nothing changes.
+        Content is sanitized like page content before it is stored.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            A jos.index entity type (region, template). Any type that is not
+            an enabled, non-secret, non-internal jos.index type is 404.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            One of the type's storage scopes (default: its storage scope).
+            template takes site (this site's) or user (the signed-in user's
+            own). Any other is 400 (scope-not-allowed).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntityRecordInput"
+      responses:
+        "201":
+          description: The record as stored
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecord"
+        "400":
+          description: A refusal; data.reason is invalid-document, unknown-key, scope-not-allowed, unknown-field or invalid-query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: The id is already taken (data.reason key-exists); nothing was written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: content is over 1048576 bytes (data.reason content-too-large); nothing was written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Another change holds the lock (data.reason site-locked or system-locked); nothing was written
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /x/api/v1/entities/{type}/{key}:
+    get:
+      tags:
+        - entities
+      operationId: getEntityRecord
+      summary: Load one record of a jos.index type, with its content
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            A jos.index entity type (region, template). Any type that is not
+            an enabled, non-secret, non-internal jos.index type is 404.
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            The record id (^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$). Any other value
+            is 404 on GET and DELETE and 400 (unknown-key) on PUT.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            One of the type's storage scopes (default: its storage scope).
+            template takes site (this site's) or user (the signed-in user's
+            own). Any other is 400 (scope-not-allowed).
+      responses:
+        "200":
+          description: The record with its content
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecord"
+        "400":
+          description: A refusal; data.reason is invalid-document, unknown-key, scope-not-allowed, unknown-field or invalid-query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    put:
+      tags:
+        - entities
+      operationId: saveEntityRecord
+      summary: Save the record at this id, new or replaced
+      description: >
+        The record takes its id from the address; an id in the body that
+        differs is 400 (invalid-document). A site member in the body is
+        ignored. Content is sanitized like page content before it is stored.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            A jos.index entity type (region, template). Any type that is not
+            an enabled, non-secret, non-internal jos.index type is 404.
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            The record id (^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$). Any other value
+            is 404 on GET and DELETE and 400 (unknown-key) on PUT.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            One of the type's storage scopes (default: its storage scope).
+            template takes site (this site's) or user (the signed-in user's
+            own). Any other is 400 (scope-not-allowed).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EntityRecordInput"
+      responses:
+        "200":
+          description: The record as stored
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecord"
+        "400":
+          description: A refusal; data.reason is invalid-document, unknown-key, scope-not-allowed, unknown-field or invalid-query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "413":
+          description: content is over 1048576 bytes (data.reason content-too-large); nothing was written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Another change holds the lock (data.reason site-locked or system-locked); nothing was written
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      tags:
+        - entities
+      operationId: deleteEntityRecord
+      summary: Delete a record and its HTML file
+      description: >
+        Takes the record out of the index and removes its HTML file. Deleting
+        an id that is not there changes nothing and answers the same.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            A jos.index entity type (region, template). Any type that is not
+            an enabled, non-secret, non-internal jos.index type is 404.
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            The record id (^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$). Any other value
+            is 404 on GET and DELETE and 400 (unknown-key) on PUT.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            One of the type's storage scopes (default: its storage scope).
+            template takes site (this site's) or user (the signed-in user's
+            own). Any other is 400 (scope-not-allowed).
+      responses:
+        "200":
+          description: The record is gone
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/EntityRecordDeleted"
+        "400":
+          description: A refusal; data.reason is invalid-document, unknown-key, scope-not-allowed, unknown-field or invalid-query
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Another change holds the lock (data.reason site-locked or system-locked); nothing was written
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/ServerError"
   /x/api/v1/schemas:
     get:
       tags:
@@ -3774,6 +4166,96 @@ components:
         data:
           type: object
           additionalProperties: true
+    EntityRecord:
+      type: object
+      description: >
+        A jos.index record (region, template): a JSON Outline Schema item kept
+        in its type's index, plus its HTML. Storage sets location.
+      required:
+        - id
+        - title
+        - location
+        - order
+        - metadata
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        location:
+          type: string
+        order:
+          type: integer
+          minimum: 0
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Checked against the type's storage.valueSchema.
+        content:
+          type: string
+          description: The sanitized HTML (single records only, never in a list).
+    EntityRecordInput:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        order:
+          type: integer
+          minimum: 0
+        metadata:
+          type: object
+          additionalProperties: true
+        content:
+          type: string
+          description: HTML, at most 1048576 bytes; sanitized before it is stored.
+        site:
+          $ref: "#/components/schemas/SiteReference"
+    EntityRecordCollection:
+      type: object
+      required:
+        - type
+        - scope
+        - total
+        - items
+      properties:
+        type:
+          type: string
+        scope:
+          type: string
+        total:
+          type: integer
+          minimum: 0
+          description: Every match before paging.
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            description: Index records without content, with the fields asked for (id always).
+    EntityRecordDeleted:
+      type: object
+      required:
+        - type
+        - scope
+        - id
+      properties:
+        type:
+          type: string
+        scope:
+          type: string
+        id:
+          type: string
     ApiError:
       type: object
       required:

@@ -14,15 +14,22 @@ require_once __DIR__ . '/../../lib/EntityRegistry.php';
 require_once __DIR__ . '/../../lib/JosIndexStorage.php';
 require_once __DIR__ . '/../../lib/EntityQuery.php';
 require_once __DIR__ . '/../../lib/ReadOnlyStorage.php';
+require_once __DIR__ . '/../../lib/EntityRecordsRequest.php';
 
 class EntityJosIndexConformanceTest extends TestCase
 {
     const SITE_UUID = '3c2f6a1e-8b7d-4e55-9f0a-5d1b2c3e4f60';
 
     private $base;
+    private $held = array();
 
     protected function tearDown(): void
     {
+        foreach ($this->held as $handle) {
+            @flock($handle, LOCK_UN);
+            @fclose($handle);
+        }
+        $this->held = array();
         if ($this->base && is_dir($this->base)) {
             self::rrmdir($this->base);
         }
@@ -127,7 +134,7 @@ class EntityJosIndexConformanceTest extends TestCase
                         if (isset($step['fillContent'])) {
                             $record['content'] = str_repeat('x', $step['fillContent']);
                         }
-                        return $storage->put($record, $scoped);
+                        return $storage->put($record, !empty($step['create']) ? array_merge(array('create' => true), $scoped) : $scoped);
                     case 'load':
                         return $storage->get($step['key'], $scoped);
                     case 'delete':
@@ -336,6 +343,127 @@ class EntityJosIndexConformanceTest extends TestCase
         }
         if (isset($case['expect']['first'])) {
             $this->assertSame($case['expect']['first'], $answer['items'][0], $case['id']);
+        }
+    }
+
+    public static function routeCases()
+    {
+        $out = array();
+        foreach (self::cases('routes')['cases'] as $case) {
+            $out[$case['id'] . ' ' . $case['title']] = array($case);
+        }
+        return $out;
+    }
+
+    // the definition for one step: definitionChanges merged in, storage one
+    // level down
+    private static function changedDefinition($base, $changes)
+    {
+        foreach ($changes as $name => $value) {
+            if ($name === 'storage') {
+                $base['storage'] = array_merge($base['storage'], $value);
+            } else {
+                $base[$name] = $value;
+            }
+        }
+        return $base;
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('routeCases')]
+    public function testRoutes($case)
+    {
+        $doc = self::cases('routes');
+        // the definition as a JSON object, so an empty {} stays one
+        $rawDoc = json_decode(file_get_contents(__DIR__ . '/../conformance/entities/routes.json'));
+        $roots = $this->roots();
+        $fill = $roots['fill'];
+        $context = array('site' => $roots['site'], 'systemDirectory' => $roots['system']);
+        if (!empty($case['holdLock'])) {
+            // a second open file description: its flock conflicts with the
+            // one the save takes, as another process's would
+            $options = array('systemDirectory' => $roots['system']);
+            $lockPath = $case['holdLock'] === 'system'
+                ? SiteWriteLock::systemLockPathFor($options)
+                : SiteWriteLock::lockPathFor($roots['site'], $options);
+            @mkdir(dirname($lockPath), 0700, true);
+            $handle = fopen($lockPath, 'c');
+            $this->assertTrue(flock($handle, LOCK_EX | LOCK_NB));
+            $this->held[] = $handle;
+            $context['lockTimeoutMs'] = 300;
+        }
+        $rawCase = null;
+        foreach ($rawDoc->cases as $candidate) {
+            if ($candidate->id === $case['id']) {
+                $rawCase = $candidate;
+            }
+        }
+        foreach ($case['steps'] as $index => $step) {
+            $expect = isset($step['expect']) ? $step['expect'] : array();
+            if ($step['op'] === 'fileExists') {
+                $this->assertSame($expect['exists'], file_exists($fill($step['path'])), $case['id'] . ' ' . $step['path']);
+                continue;
+            }
+            if ($step['op'] === 'readFile') {
+                $bytes = file_get_contents($fill($step['path']));
+                foreach (isset($expect['hasNo']) ? $expect['hasNo'] : array() as $text) {
+                    $this->assertFalse(strpos($bytes, $text) !== false, 'file has no ' . $text);
+                }
+                continue;
+            }
+            $definition = new EntityDefinition(self::changedDefinition(
+                $doc['definition'],
+                isset($step['definitionChanges']) ? $step['definitionChanges'] : array()
+            ));
+            // the body decoded as the route decodes it (objects as stdClass)
+            $rawStep = $rawCase->steps[$index];
+            $body = property_exists($rawStep, 'body') ? $rawStep->body : null;
+            if (isset($step['fillContent'])) {
+                $body = $body instanceof stdClass ? clone $body : new stdClass();
+                $body->content = str_repeat('x', $step['fillContent']);
+            }
+            // the address query, parsed as PHP parses a request's
+            $query = array();
+            if (isset($step['query'])) {
+                parse_str($step['query'], $query);
+            }
+            $result = EntityRecordsRequest::answer(
+                $definition,
+                array(
+                    'method' => $step['method'],
+                    'key' => isset($step['key']) ? $step['key'] : null,
+                    'query' => $query,
+                    'body' => $body,
+                ),
+                $context
+            );
+            $label = $case['id'] . ' ' . $step['method'] . ' ' . (isset($step['key']) ? $step['key'] : '');
+            $data = self::plain($result['data']);
+            $this->assertSame($expect['status'], $result['status'], $label . ': ' . json_encode($result['data']));
+            if (isset($expect['data'])) {
+                $this->assertEquals($expect['data'], $data, $label);
+                // the bytes too: an empty metadata object is {}
+                $this->assertSame(json_encode($rawStep->expect->data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), json_encode($result['data'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), $label . ' as JSON');
+            }
+            if (isset($expect['dataHas'])) {
+                foreach ($expect['dataHas'] as $name => $value) {
+                    $this->assertEquals($value, $data[$name], $label . '.' . $name);
+                }
+            }
+            if (isset($expect['reason'])) {
+                $this->assertSame($expect['reason'], $data['reason'], $label);
+            }
+            if (isset($expect['idPattern'])) {
+                $this->assertMatchesRegularExpression('/' . $expect['idPattern'] . '/', $data['id'], $label);
+            }
+            if (isset($expect['retryAfter'])) {
+                $this->assertSame($expect['retryAfter'], $result['retryAfter'], $label);
+            }
+            foreach (isset($expect['contentHas']) ? $expect['contentHas'] : array() as $text) {
+                $this->assertTrue(strpos($data['content'], $text) !== false, 'content has ' . $text);
+            }
+            foreach (isset($expect['contentHasNo']) ? $expect['contentHasNo'] : array() as $text) {
+                $this->assertFalse(strpos($data['content'], $text) !== false, 'content has no ' . $text);
+            }
         }
     }
 }

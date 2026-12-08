@@ -21,6 +21,8 @@ class SiteRoutesMap
                 'v1/site' => dirname(__FILE__) . '/v1/site.php',
                 'v1/site/export/:format' => dirname(__FILE__) . '/v1/exports.php',
                 'v1/entities' => dirname(__FILE__) . '/v1/entities.php',
+                'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
+                'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/schemas' => dirname(__FILE__) . '/v1/schemas.php',
                 'v1/items' => dirname(__FILE__) . '/v1/items.php',
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/items.php',
@@ -56,6 +58,7 @@ class SiteRoutesMap
                 'v1/trash' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'POST' => array(
+                'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/items' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/items/:idOrSlug/revisions/:revisionId/restore' => dirname(__FILE__) . '/v1/revisionsMutation.php',
                 'v1/files' => dirname(__FILE__) . '/v1/filesMutation.php',
@@ -66,6 +69,9 @@ class SiteRoutesMap
                 'v1/site/check-links' => dirname(__FILE__) . '/v1/siteCheckLinks.php',
                 'v1/site/page-check' => dirname(__FILE__) . '/v1/sitePageCheck.php',
                 'v1/trash/:trashId/restore' => dirname(__FILE__) . '/v1/trash.php',
+            ),
+            'PUT' => array(
+                'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
             ),
             'PATCH' => array(
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
@@ -83,6 +89,7 @@ class SiteRoutesMap
                 'v1/files/:fileUuid' => dirname(__FILE__) . '/v1/filesMutation.php',
             ),
             'DELETE' => array(
+                'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/files/:fileUuid' => dirname(__FILE__) . '/v1/filesMutation.php',
                 'v1/trash' => dirname(__FILE__) . '/v1/trash.php',

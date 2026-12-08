@@ -1,0 +1,869 @@
+{
+  "title": "Entity routes for jos.index types (/x/api/v1/entities/{type})",
+  "spec": "ENTITIES.md#routes",
+  "about": "Each runner answers a request through the function its route uses, with this definition and a site and system folder of its own. query is the address query as written; the runner parses it the way its platform parses a request. definitionChanges are merged into the definition (storage merged one level down) for that step. holdLock: another process holds that lock for the whole case, and the runner gives the storage a lock timeout under a second.",
+  "definition": {
+    "type": "conformance-route",
+    "scope": "site",
+    "description": "A jos.index entity served by the entity routes, used only by these cases",
+    "primaryKey": "id",
+    "storage": {
+      "type": "jos.index",
+      "enabled": true,
+      "scope": "site",
+      "scopes": ["site", "user"],
+      "location": "blocks/{key}.html",
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "filterableFields": [
+      "id",
+      "title",
+      "order",
+      "metadata.group",
+      "metadata.tags"
+    ],
+    "sortableFields": ["id", "title", "order", "metadata.group"],
+    "selectableFields": ["id", "title", "location", "order", "metadata"],
+    "auth": "authenticated-site",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "RTE-01",
+      "title": "POST without an id makes a record named after the type and answers 201",
+      "steps": [
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "title": "New one",
+            "content": "<p>x</p>"
+          },
+          "expect": {
+            "status": 201,
+            "idPattern": "^conformance-route-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+            "dataHas": {
+              "title": "New one",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>x</p>"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "type": "conformance-route",
+              "scope": "site",
+              "total": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-02",
+      "title": "POST with an id that is taken is 409 and changes nothing",
+      "steps": [
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "id": "blk-a",
+            "title": "First",
+            "metadata": {
+              "group": "g1"
+            },
+            "content": "<p>a</p>"
+          },
+          "expect": {
+            "status": 201,
+            "data": {
+              "id": "blk-a",
+              "title": "First",
+              "location": "blocks/blk-a.html",
+              "order": 0,
+              "metadata": {
+                "group": "g1"
+              },
+              "content": "<p>a</p>"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "id": "blk-a",
+            "title": "Second"
+          },
+          "expect": {
+            "status": 409,
+            "reason": "key-exists"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "blk-a",
+          "expect": {
+            "status": 200,
+            "data": {
+              "id": "blk-a",
+              "title": "First",
+              "location": "blocks/blk-a.html",
+              "order": 0,
+              "metadata": {
+                "group": "g1"
+              },
+              "content": "<p>a</p>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-03",
+      "title": "PUT saves the record at its address, new or replaced",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "First",
+            "metadata": {
+              "group": "g1"
+            },
+            "content": "<p>a</p>"
+          },
+          "expect": {
+            "status": 200,
+            "data": {
+              "id": "blk-a",
+              "title": "First",
+              "location": "blocks/blk-a.html",
+              "order": 0,
+              "metadata": {
+                "group": "g1"
+              },
+              "content": "<p>a</p>"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "id": "blk-a",
+            "title": "Changed",
+            "order": 3,
+            "content": "<p>b</p>"
+          },
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "id": "blk-a",
+              "title": "Changed",
+              "order": 3,
+              "metadata": {},
+              "content": "<p>b</p>"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "blk-a",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "title": "Changed",
+              "content": "<p>b</p>"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "total": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-04",
+      "title": "PUT refuses a body id that differs from the address and a body that is not an object; a site member is ignored",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "id": "blk-b",
+            "title": "x"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": ["x"],
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": "text",
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "site": {
+              "name": "demo"
+            },
+            "title": "Kept"
+          },
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "id": "blk-a",
+              "title": "Kept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-05",
+      "title": "a record that breaks the rules is 400 and nothing is written",
+      "steps": [
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "id": "blk-a",
+            "title": "x",
+            "location": "elsewhere.html"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": ""
+          },
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "x",
+            "metadata": {
+              "unknown": 1
+            }
+          },
+          "expect": {
+            "status": 400,
+            "reason": "invalid-document"
+          }
+        },
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "id": "../escape",
+            "title": "x"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "unknown-key"
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/entities/conformance-routes.json",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-06",
+      "title": "a key that is not an id is 404 on GET and DELETE and 400 on PUT; a missing record is 404",
+      "steps": [
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "missing",
+          "expect": {
+            "status": 404
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "..",
+          "expect": {
+            "status": 404
+          }
+        },
+        {
+          "op": "request",
+          "method": "DELETE",
+          "key": "a.b",
+          "expect": {
+            "status": 404
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "a.b",
+          "body": {
+            "title": "x"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "unknown-key"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-07",
+      "title": "DELETE removes the record and its file, and answers the same when there is nothing to delete",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "First",
+            "content": "<p>a</p>"
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "DELETE",
+          "key": "blk-a",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "site",
+              "id": "blk-a"
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        },
+        {
+          "op": "request",
+          "method": "DELETE",
+          "key": "blk-a",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "site",
+              "id": "blk-a"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "total": 0,
+              "items": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-08",
+      "title": "the list takes its query from the address",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "r1",
+          "body": {
+            "title": "One",
+            "order": 0,
+            "metadata": {
+              "group": "g1",
+              "tags": ["a"]
+            }
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "r2",
+          "body": {
+            "title": "Two",
+            "order": 1,
+            "metadata": {
+              "group": "g2",
+              "tags": ["b"]
+            }
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "r3",
+          "body": {
+            "title": "Three",
+            "order": 2,
+            "metadata": {
+              "group": "g1",
+              "tags": ["a", "b"]
+            }
+          },
+          "expect": {
+            "status": 200
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "filter[metadata.group]=g1&sort=-order&fields=title",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "site",
+              "total": 2,
+              "items": [
+                {
+                  "id": "r3",
+                  "title": "Three"
+                },
+                {
+                  "id": "r1",
+                  "title": "One"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "filter[metadata.group][]=g1&filter[metadata.group][]=g2&offset=1&limit=1&fields=order",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "site",
+              "total": 3,
+              "items": [
+                {
+                  "id": "r2",
+                  "order": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "filter[metadata.tags]=b&fields=id",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "site",
+              "total": 2,
+              "items": [
+                {
+                  "id": "r2"
+                },
+                {
+                  "id": "r3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "unrelated=1&fields=id",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "total": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-09",
+      "title": "a query the type does not allow is 400",
+      "steps": [
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "filter[content]=x",
+          "expect": {
+            "status": 400,
+            "reason": "unknown-field"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "sort=location",
+          "expect": {
+            "status": 400,
+            "reason": "unknown-field"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "limit=0",
+          "expect": {
+            "status": 400,
+            "reason": "invalid-query"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "limit=501",
+          "expect": {
+            "status": 400,
+            "reason": "invalid-query"
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "offset=-1",
+          "expect": {
+            "status": 400,
+            "reason": "invalid-query"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-10",
+      "title": "?scope= picks one of the type's scopes; any other is 400",
+      "steps": [
+        {
+          "op": "request",
+          "method": "POST",
+          "query": "scope=user",
+          "body": {
+            "id": "mine",
+            "title": "Mine"
+          },
+          "expect": {
+            "status": 201,
+            "dataHas": {
+              "id": "mine"
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/user/blocks/mine.html",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "scope=user",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "scope": "user",
+              "total": 1
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "scope": "site",
+              "total": 0
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "key": "mine",
+          "query": "scope=user",
+          "expect": {
+            "status": 200,
+            "dataHas": {
+              "title": "Mine"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "DELETE",
+          "key": "mine",
+          "query": "scope=user",
+          "expect": {
+            "status": 200,
+            "data": {
+              "type": "conformance-route",
+              "scope": "user",
+              "id": "mine"
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "query": "scope=system",
+          "expect": {
+            "status": 400,
+            "reason": "scope-not-allowed"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "x",
+          "query": "scope=siteData",
+          "body": {
+            "title": "x"
+          },
+          "expect": {
+            "status": 400,
+            "reason": "scope-not-allowed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-11",
+      "title": "content over the size limit is 413",
+      "steps": [
+        {
+          "op": "request",
+          "method": "POST",
+          "body": {
+            "id": "blk-a",
+            "title": "x"
+          },
+          "expect": {
+            "status": 413,
+            "reason": "content-too-large"
+          },
+          "fillContent": 1048577
+        }
+      ]
+    },
+    {
+      "id": "RTE-12",
+      "title": "content is sanitized before it is stored and answered",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "x",
+            "content": "<p>ok</p><script>alert(1)</script>"
+          },
+          "expect": {
+            "status": 200,
+            "contentHas": ["<p>ok</p>"],
+            "contentHasNo": ["<script"]
+          }
+        },
+        {
+          "op": "readFile",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "hasNo": ["<script"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-13",
+      "title": "a type that is internal, secret, disabled or not jos.index is not served",
+      "steps": [
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 404
+          },
+          "definitionChanges": {
+            "auth": "internal"
+          }
+        },
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "x"
+          },
+          "expect": {
+            "status": 404
+          },
+          "definitionChanges": {
+            "storage": {
+              "secret": true
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 404
+          },
+          "definitionChanges": {
+            "enabled": false
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 404
+          },
+          "definitionChanges": {
+            "storage": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "op": "request",
+          "method": "GET",
+          "expect": {
+            "status": 404
+          },
+          "definitionChanges": {
+            "storage": {
+              "type": "config"
+            }
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "RTE-14",
+      "title": "a write while another process holds the site lock is 503 with Retry-After",
+      "holdLock": "site",
+      "steps": [
+        {
+          "op": "request",
+          "method": "PUT",
+          "key": "blk-a",
+          "body": {
+            "title": "x"
+          },
+          "expect": {
+            "status": 503,
+            "reason": "site-locked",
+            "retryAfter": 2
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/blocks/blk-a.html",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    }
+  ]
+}
