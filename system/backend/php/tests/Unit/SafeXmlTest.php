@@ -46,11 +46,45 @@ class SafeXmlTest extends TestCase
         $this->assertFalse(SafeXml::loadInto(new DOMDocument(), null));
     }
 
+    public function testADoctypeIsRefusedInAnyEncoding(): void
+    {
+        $xml = $this->documentXml('&lol9;', '<!DOCTYPE w:document [<!ENTITY lol "lol"><!ENTITY lol9 "&lol;&lol;&lol;">]>');
+        $xml = str_replace('<?xml version="1.0"?>', '<?xml version="1.0" encoding="UTF-16"?>', $xml);
+        $encodings = array(
+            'UTF-16LE with BOM' => "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8'),
+            'UTF-16BE with BOM' => "\xFE\xFF" . mb_convert_encoding($xml, 'UTF-16BE', 'UTF-8'),
+        );
+        foreach ($encodings as $label => $bytes) {
+            $this->assertFalse(SafeXml::declaresDoctypeOrEntity($bytes), $label . ': the bytes do not spell it');
+            $doc = new DOMDocument();
+            $this->assertFalse(SafeXml::loadInto($doc, $bytes), $label);
+            $this->assertNull($doc->documentElement, $label . ': nothing is left behind');
+            $this->assertNull($doc->doctype, $label);
+            $this->assertNull(SafeXml::parse($bytes, LIBXML_PARSEHUGE, true), $label . ': lenient parse too');
+            $this->assertStringNotContainsString('lol', haxcmsImportConvertDocxXmlToHtml($bytes), $label);
+        }
+        // a DOCTYPE with no entities is refused as well: no part ever needs one
+        $this->assertFalse(SafeXml::loadInto(new DOMDocument(), "\xFF\xFE" . mb_convert_encoding('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE r><r/>', 'UTF-16LE', 'UTF-8')));
+        // an ordinary part in UTF-16 still loads
+        $plain = str_replace('<?xml version="1.0"?>', '<?xml version="1.0" encoding="UTF-16"?>', $this->documentXml('Wide'));
+        $doc = new DOMDocument();
+        $this->assertTrue(SafeXml::loadInto($doc, "\xFF\xFE" . mb_convert_encoding($plain, 'UTF-16LE', 'UTF-8')));
+        $this->assertStringContainsString('Wide', $doc->textContent);
+    }
+
+    public function testParseKeepsTheCallersRecoverSetting(): void
+    {
+        $doc = new DOMDocument();
+        $doc->recover = false;
+        SafeXml::loadInto($doc, '<r><a></r>', 0, true);
+        $this->assertFalse($doc->recover);
+    }
+
     public function testNoUploadedXmlIsParsedOutsideTheHardenedLoaders(): void
     {
-        // PptxToHtml and OdtToHtml do their own DOCTYPE/ENTITY rejection with
-        // LIBXML_NONET; ExportConverters parses the site's own sanitized HTML
-        $allowed = array('SafeXml.php', 'PptxToHtml.php', 'OdtToHtml.php', 'ExportConverters.php');
+        // every uploaded part goes through SafeXml (PptxToHtml and OdtToHtml
+        // included); ExportConverters parses the site's own sanitized HTML
+        $allowed = array('SafeXml.php', 'ExportConverters.php');
         $libDir = dirname(__DIR__, 2) . '/lib';
         $found = array();
         $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($libDir, FilesystemIterator::SKIP_DOTS));
