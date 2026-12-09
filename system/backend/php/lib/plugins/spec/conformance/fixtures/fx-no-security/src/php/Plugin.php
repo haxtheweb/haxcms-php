@@ -1,4 +1,5 @@
 <?php
-// No backend behavior; this fixture tests loading, settings or metadata (mirrors src/nodejs/index.js)
+// An operation that declares no security (mirrors src/nodejs/index.js)
 class FxNoSecurityPlugin {
+  public function fxNoSecurityOpen($ctx) { return ['ok' => true]; }
 }

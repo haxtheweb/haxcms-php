@@ -86,6 +86,11 @@
         ]
       },
       "description": "Color schemes the theme supports through DDD tokens. Plugins that switch schemes (a dark mode toggle) act only on themes that list more than one. Omitted means light only."
+    },
+    "settings": {
+      "type": "string",
+      "pattern": "^(\\./)?[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*\\.json$",
+      "description": "Path to the theme's settings form ({ configure: [...] } HAXSchema fields, the same file a plugin's settings names), relative to the theme's package folder; settings.defaults.json beside it holds defaults. Values are kept per site in _config/themes/<element>.json (json-outline-schema ENTITIES.md, Theme settings)."
     }
   }
 }
