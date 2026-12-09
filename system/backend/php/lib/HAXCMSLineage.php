@@ -235,6 +235,16 @@ class HAXCMSLineage
         );
     }
 
+    // Security (SEC-SANITIZE): a link in the notice is an http(s) address or it is not a link. Entries are checked
+    // when they are saved, and checked again here, because the notice is built from the file on disk and is stamped
+    // into every page, published static copies included. Anything else is shown as its text.
+    private static function noticeLink($url, $text, $attributes = '')
+    {
+        return self::isHttpUrl($url)
+            ? '<a href="' . self::escape($url) . '"' . $attributes . '>' . $text . '</a>'
+            : $text;
+    }
+
     /** The attribution notice for these entries, '' when there are none. */
     public static function notice($entries)
     {
@@ -243,16 +253,14 @@ class HAXCMSLineage
         }
         $items = '';
         foreach ($entries as $entry) {
+            $entry = is_array($entry) ? $entry : array();
             $author = isset($entry['author']) && is_array($entry['author']) ? $entry['author'] : array('name' => '');
-            $name = self::escape(isset($author['name']) ? $author['name'] : '');
-            $by = isset($author['url']) && is_string($author['url']) && $author['url'] !== ''
-                ? '<a href="' . self::escape($author['url']) . '">' . $name . '</a>'
-                : $name;
+            $by = self::noticeLink(isset($author['url']) ? $author['url'] : '', self::escape(isset($author['name']) ? $author['name'] : ''));
             $license = isset($entry['license']) && is_array($entry['license']) ? $entry['license'] : array();
-            $items .= '<li><a href="' . self::escape(isset($entry['source']) ? $entry['source'] : '') . '">'
-                . self::escape(isset($entry['title']) ? $entry['title'] : '') . '</a> by ' . $by . ', '
-                . '<a href="' . self::escape(isset($license['url']) ? $license['url'] : '') . '" rel="license">'
-                . self::escape(isset($license['id']) ? $license['id'] : '') . '</a>'
+            $items .= '<li>'
+                . self::noticeLink(isset($entry['source']) ? $entry['source'] : '', self::escape(isset($entry['title']) ? $entry['title'] : ''))
+                . ' by ' . $by . ', '
+                . self::noticeLink(isset($license['url']) ? $license['url'] : '', self::escape(isset($license['id']) ? $license['id'] : ''), ' rel="license"')
                 . (isset($entry['modified']) && $entry['modified'] === true ? ', changed' : '')
                 . '</li>';
         }
