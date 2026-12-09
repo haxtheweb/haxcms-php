@@ -10,6 +10,14 @@ class FxTracePlugin {
     return implode(' ', array_values(array_filter($parts, function ($x) { return $x !== null && $x !== ''; })));
   }
   public function fxTraceNote($ctx) { $ctx->storage->update('notes', function ($v) { return ['count' => (($v['count'] ?? 0) + 1)]; }); return ['ok' => true]; }
+  public function fxTraceInfo($ctx) {
+    $t = $ctx->storage->read('traces') ?: [];
+    $info = $t['info'] ?? null;
+    if (!is_array($info)) { return ['hasInfo' => false]; }
+    $keys = array_keys($info);
+    sort($keys);
+    return ['hasInfo' => true, 'format' => $info['format'] ?? null, 'version' => $info['haxcms']['version'] ?? null, 'target' => $info['haxcms']['target'] ?? null, 'ownRuntime' => ($info['haxcms']['runtime'] ?? null) === (is_object($ctx->haxcms) ? ($ctx->haxcms->runtime ?? null) : ($ctx->haxcms['runtime'] ?? null)), 'caller' => $info['caller'] ?? null, 'keys' => $keys];
+  }
   public function fxTraceLast($ctx) {
     $t = $ctx->storage->read('traces') ?: ['handed' => 0, 'hasTrace' => false, 'events' => []];
     $events = array_map(function ($e) { unset($e['ms'], $e['waitedMs']); return $e; }, $t['events'] ?? []);
@@ -22,7 +30,8 @@ class FxTracePlugin {
   public function transactionAfterEnd($ctx) {
     $before = $ctx->storage->read('traces') ?: ['handed' => 0];
     $trace = $ctx->subject['trace'] ?? null;
-    $ctx->storage->write('traces', ['handed' => ($before['handed'] ?? 0) + 1, 'hasTrace' => is_array($trace), 'origin' => $ctx->subject['origin'] ?? null, 'events' => is_array($trace) ? $trace : []]);
+    $info = isset($ctx->subject['traceInfo']) && is_array($ctx->subject['traceInfo']) ? $ctx->subject['traceInfo'] : null;
+    $ctx->storage->write('traces', ['handed' => ($before['handed'] ?? 0) + 1, 'hasTrace' => is_array($trace), 'origin' => $ctx->subject['origin'] ?? null, 'events' => is_array($trace) ? $trace : [], 'info' => $info]);
     return null;
   }
 }

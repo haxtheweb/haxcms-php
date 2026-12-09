@@ -19,6 +19,7 @@ import { backendNeeds, targetFit, targetSummary, TARGETS } from "../scripts/back
 import CORE_CONTRACTS_FILE from "../schema/core-contracts.json" with { type: "json" };
 import CORE_HOOKS from "../schema/hook-contracts.json" with { type: "json" };
 import SPEC_PACKAGE from "../package.json" with { type: "json" };
+import TRACE_CALLERS from "../schema/trace-callers.json" with { type: "json" };
 
 // this module's folder, only where the PHP bridge needs it (Node on disk)
 const here = () => dirname(fileURLToPath(import.meta.url));
@@ -1344,6 +1345,22 @@ export class MemoryBackend {
   traceWanted() {
     return this.plugins.some((p) => p.status === "active" && p.tier !== "site" && (p.manifest.hooks || []).some((h) => h && h.name === "transaction.after.end" && h.trace === true && (!h.traceSetting || (p.settings || {})[h.traceSetting] === true)));
   }
+  // where a trace came from (spec/06, Traces): the client a request names in X-HAX-Client, as one of the names in
+  // schema/trace-callers.json and a version matching its pattern; anything else is "unknown". The raw value is
+  // never kept, and it is a claim, not a credential: nothing a request may do or gets back depends on it.
+  static declaredCaller(value) {
+    if (value === undefined || value === null || value === "") return null;
+    const raw = String(Array.isArray(value) ? value[0] : value);
+    const m = raw.length <= TRACE_CALLERS.maxLength ? /^([a-z][a-z0-9-]{0,40})\/(.+)$/.exec(raw) : null;
+    if (!m || !Object.hasOwn(TRACE_CALLERS.callers, m[1]) || !new RegExp(TRACE_CALLERS.versionPattern).test(m[2])) return { name: "unknown", declared: true };
+    return { name: m[1], version: m[2], declared: true };
+  }
+  static callerHeader(headers) {
+    if (!headers || typeof headers !== "object") return null;
+    const want = TRACE_CALLERS.header.toLowerCase();
+    const key = Object.keys(headers).find((k) => k.toLowerCase() === want);
+    return key === undefined ? null : headers[key];
+  }
   trace(kind, fields = {}) {
     const tx = this.currentTx;
     const events = tx && tx.__trace;
@@ -1381,7 +1398,8 @@ export class MemoryBackend {
   // ---- transactions (spec/06): nested ones join the outer one ----
   // atomic (opt-in): every record, store and site file the transaction wrote is put back if it fails, and no commit is
   // made; the default stays as before (writes that happened stay), which is what the outline editor relies on
-  async transaction(fn, { bulk = true, origin = "harness", atomic = false, lock = null, statusOf = null, op: opName = null } = {}) {
+  // caller: the X-HAX-Client value of the request that opened the transaction, when a client sent one (spec/06, Traces)
+  async transaction(fn, { bulk = true, origin = "harness", atomic = false, lock = null, statusOf = null, op: opName = null, caller = null } = {}) {
     if (this.currentTx) {
       if (atomic && !this.currentTx.atomic) throw new Error(`an atomic transaction cannot join the open non-atomic one (${this.currentTx.origin})`);
       return fn(this.currentTx);
@@ -1391,6 +1409,10 @@ export class MemoryBackend {
     if (this.traceWanted()) {
       Object.defineProperty(tx, "__trace", { value: [], enumerable: false });
       Object.defineProperty(tx, "__traceStart", { value: Date.now(), enumerable: false });
+      // where the trace came from: the backend that recorded it, which it knows about itself, and the client the
+      // request declared, if any (spec/06, Traces)
+      const declared = MemoryBackend.declaredCaller(caller);
+      Object.defineProperty(tx, "__traceInfo", { value: { format: TRACE_CALLERS.format, haxcms: { ...this.haxcms }, ...(declared ? { caller: declared } : {}) }, enumerable: false });
     }
     // the operation a trace names: a plugin operation's id, or the core operation a backend names (op)
     const op = opName || (String(origin).startsWith("operation:") ? String(origin).slice("operation:".length) : undefined);
@@ -1660,7 +1682,7 @@ export class MemoryBackend {
     try {
       // x-hax-transaction: atomic wraps the whole operation; a veto it returns or a throw rolls everything back
       const r = op.atomic
-        ? await this.transaction(async () => { ctx = makeOpCtx(); const out = await this.invoke(p, "operation", operationId, ctx, [req]); return out.value && out.value.__veto ? out.value : out; }, { bulk: true, atomic: true, origin: `operation:${operationId}` })
+        ? await this.transaction(async () => { ctx = makeOpCtx(); const out = await this.invoke(p, "operation", operationId, ctx, [req]); return out.value && out.value.__veto ? out.value : out; }, { bulk: true, atomic: true, origin: `operation:${operationId}`, caller: MemoryBackend.callerHeader(req.headers) })
         : await this.invoke(p, "operation", operationId, ctx, [req]);
       if (r.missing) return { status: 501, body: { error: `operation ${operationId} is not implemented in ${this.runtime}` } };
       const v = r.value;
@@ -1731,6 +1753,7 @@ export class MemoryBackend {
     };
     // only a core or system subscriber that asked for it is handed the trace
     const fullTrace = name === "transaction.after.end" && subject && subject.__trace ? subject.__trace : null;
+    const traceInfo = fullTrace && subject.__traceInfo ? subject.__traceInfo : null;
     const setBy = {}; // top-level field -> plugin that last set it
     const phase = (this.hookContract(name) || {}).phase || (name.includes(".after") || name.endsWith(".after") ? "after" : "before");
     for (const { p, sub } of this.subscribers(name, { ...opts, subject })) {
@@ -1741,7 +1764,10 @@ export class MemoryBackend {
       if (this.running.has(key)) { this.log.push({ level: "info", plugin: p.id, message: `${sub.name}: not re-entered while it is already running` }); continue; }
       this.running.add(key);
       const handed = structuredClone(current);
-      if (fullTrace && sub.trace === true && p.tier !== "site" && handed && typeof handed === "object") handed.trace = structuredClone(fullTrace);
+      if (fullTrace && sub.trace === true && p.tier !== "site" && handed && typeof handed === "object") {
+        handed.trace = structuredClone(fullTrace);
+        if (traceInfo) handed.traceInfo = structuredClone(traceInfo);
+      }
       const ctx = this.makeCtx(p, { subject: handed, previous: opts.previous, transaction: opts.transaction, entityType: opts.entity });
       try {
         const limit = sub.timeout || this.hookTimeout;
@@ -1757,7 +1783,7 @@ export class MemoryBackend {
           return { subject: current, veto: { message: v.message, status: v.status || 409, plugin: p.id }, warnings, transaction: opts.transaction };
         }
         if (v && v.__respond !== undefined) { traceEnd(); return { subject: current, respond: v.__respond, warnings }; }
-        if (fullTrace && v && typeof v === "object" && "trace" in v) { v = { ...v }; delete v.trace; }
+        if (fullTrace && v && typeof v === "object" && ("trace" in v || "traceInfo" in v)) { v = { ...v }; delete v.trace; delete v.traceInfo; }
         if (v !== undefined && v !== null) {
           const req = opts.entity && name.startsWith("entity.") ? this.requiredFieldsFor(opts.entity) : null;
           if (req && typeof v === "object" && req.some((f) => !(f in v))) { this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: returned ${opts.entity} is missing required fields; discarded` }); continue; }

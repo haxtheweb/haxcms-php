@@ -10,6 +10,8 @@ class LogPlugin {
   const COLUMNS = ['id', 'time', 'level', 'plugin', 'scope', 'message'];
   const TRACE_FLAGS = ['veto', 'refused'];
   const TRACES_DEFAULT = 200;
+  // the trace export line's format (spec/06, Format; schema/trace-callers.json)
+  const TRACE_FORMAT = 1;
 
   /**
    * Implements contract log.sink, operation write.
@@ -378,6 +380,41 @@ class LogPlugin {
     return max(1, $n !== 0 ? $n : self::TRACES_DEFAULT);
   }
 
+  // where a trace came from (spec/06, Traces), from the traceInfo core hands a trace subscriber: only the known
+  // fields, as plain strings; mirrors traceSource in src/nodejs/log.js
+  private static function traceSource($info) {
+    $i = is_array($info) ? $info : [];
+    $h = isset($i['haxcms']) && is_array($i['haxcms']) ? $i['haxcms'] : null;
+    $c = isset($i['caller']) && is_array($i['caller']) ? $i['caller'] : null;
+    $str = function ($v) { return is_string($v) && $v !== '' ? $v : null; };
+    $caller = null;
+    if ($c !== null && $str($c['name'] ?? null) !== null) {
+      $caller = ['name' => $str($c['name'])];
+      if ($str($c['version'] ?? null) !== null) { $caller['version'] = $str($c['version']); }
+      $caller['declared'] = true;
+    }
+    return [
+      'haxcms' => $h !== null ? ['version' => $str($h['version'] ?? null), 'runtime' => $str($h['runtime'] ?? null), 'target' => $str($h['target'] ?? null)] : null,
+      'caller' => $caller,
+    ];
+  }
+
+  // one line for the screen: the backend, its version and target, and the declared client; mirrors generatedBy
+  private static function generatedBy($t) {
+    $h = $t['haxcms'] ?? null;
+    $c = $t['caller'] ?? null;
+    $backend = '';
+    if (is_array($h)) {
+      $backend = implode(' ', array_values(array_filter([$h['runtime'] ?? null, $h['version'] ?? null], function ($x) { return $x !== null && $x !== ''; })));
+      if (($h['target'] ?? null) !== null && $h['target'] !== '') { $backend .= ' (' . $h['target'] . ')'; }
+    }
+    $via = '';
+    if (is_array($c)) {
+      $via = 'via ' . (($c['name'] ?? '') === 'unknown' ? 'an unknown client' : implode(' ', array_values(array_filter([$c['name'] ?? null, $c['version'] ?? null], function ($x) { return $x !== null && $x !== ''; }))));
+    }
+    return implode(', ', array_values(array_filter([$backend, $via], function ($x) { return $x !== ''; })));
+  }
+
   private static function traceRecord($subject, $events, $site, $time) {
     $request = null;
     $response = null;
@@ -399,6 +436,7 @@ class LogPlugin {
       'origin' => isset($subject['origin']) ? (string) $subject['origin'] : null,
       'op' => $op === null ? null : (string) $op,
       'site' => $site,
+    ] + self::traceSource($subject['traceInfo'] ?? null) + [
       'status' => $response !== null && is_int($response['status'] ?? null) ? $response['status'] : null,
       'durationMs' => $duration,
       'veto' => $veto,
@@ -458,7 +496,12 @@ class LogPlugin {
 
   private static function renderTraces($items) {
     return implode('', array_map(function ($t) {
-      return self::json(['trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null, 'events' => isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : []], false) . "\n";
+      // one transaction per line (spec/06, Format); haxcms and caller only when they were recorded
+      $line = ['format' => self::TRACE_FORMAT, 'trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null];
+      if (!empty($t['haxcms'])) { $line['haxcms'] = $t['haxcms']; }
+      if (!empty($t['caller'])) { $line['caller'] = $t['caller']; }
+      $line['events'] = isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : [];
+      return self::json($line, false) . "\n";
     }, $items));
   }
 
@@ -474,7 +517,7 @@ class LogPlugin {
     $count = function ($k) use ($items) { return count(array_filter($items, function ($t) use ($k) { return ($t[$k] ?? null) === true; })); };
     $rows = array_map(function ($t) {
       $happened = implode(', ', array_values(array_filter(self::TRACE_FLAGS, function ($k) use ($t) { return ($t[$k] ?? null) === true; })));
-      return ['id' => $t['id'], 'time' => $t['time'] ?? null, 'origin' => $t['origin'] ?? null, 'op' => $t['op'] ?? null, 'status' => $t['status'] ?? null, 'events' => isset($t['events']) && is_array($t['events']) ? count($t['events']) : 0, 'durationMs' => $t['durationMs'] ?? 0, 'happened' => $happened];
+      return ['id' => $t['id'], 'time' => $t['time'] ?? null, 'origin' => $t['origin'] ?? null, 'op' => $t['op'] ?? null, 'generatedBy' => self::generatedBy($t), 'status' => $t['status'] ?? null, 'events' => isset($t['events']) && is_array($t['events']) ? count($t['events']) : 0, 'durationMs' => $t['durationMs'] ?? 0, 'happened' => $happened];
     }, $view['items']);
     $blocks = [];
     if (!$tracesOn) { $blocks[] = ['type' => 'notice', 'level' => 'info', 'text' => 'Trace recording is off. These are the traces kept from when it was on; turn on Record traces in the settings to record more.']; }
@@ -504,6 +547,7 @@ class LogPlugin {
         ['key' => 'time', 'label' => 'Time', 'kind' => 'time'],
         ['key' => 'origin', 'label' => 'Origin', 'kind' => 'code'],
         ['key' => 'op', 'label' => 'Operation', 'kind' => 'code'],
+        ['key' => 'generatedBy', 'label' => 'Generated by'],
         ['key' => 'status', 'label' => 'Status', 'kind' => 'number'],
         ['key' => 'events', 'label' => 'Events', 'kind' => 'number'],
         ['key' => 'durationMs', 'label' => 'Duration (ms)', 'kind' => 'number'],

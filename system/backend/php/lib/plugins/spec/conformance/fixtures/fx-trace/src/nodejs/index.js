@@ -8,6 +8,14 @@ const line = (e) => [e.kind, e.hook || e.lock || e.scope, e.lock ? e.scope : nul
 export default {
   operations: {
     async fxTraceNote(ctx) { await ctx.storage.update("notes", (v) => ({ count: ((v && v.count) || 0) + 1 })); return { ok: true }; },
+    // where the last trace came from (spec/06, Traces), with the runtime compared rather than named, so every engine
+    // answers the same
+    async fxTraceInfo(ctx) {
+      const t = (await ctx.storage.read("traces")) || {};
+      const info = t.info || null;
+      if (!info) return { hasInfo: false };
+      return { hasInfo: true, format: info.format, version: info.haxcms.version, target: info.haxcms.target, ownRuntime: info.haxcms.runtime === ctx.haxcms.runtime, caller: info.caller || null, keys: Object.keys(info).sort() };
+    },
     async fxTraceLast(ctx) {
       const t = (await ctx.storage.read("traces")) || { handed: 0, hasTrace: false, events: [] };
       const events = t.events.map((e) => { const { ms, waitedMs, ...rest } = e; void ms; void waitedMs; return rest; });
@@ -18,7 +26,8 @@ export default {
     async "transaction.after.end"(ctx) {
       const before = (await ctx.storage.read("traces")) || { handed: 0 };
       const trace = ctx.subject && ctx.subject.trace;
-      await ctx.storage.write("traces", { handed: (before.handed || 0) + 1, hasTrace: Array.isArray(trace), origin: ctx.subject.origin, events: Array.isArray(trace) ? trace : [] });
+      const info = ctx.subject && ctx.subject.traceInfo ? ctx.subject.traceInfo : null;
+      await ctx.storage.write("traces", { handed: (before.handed || 0) + 1, hasTrace: Array.isArray(trace), origin: ctx.subject.origin, events: Array.isArray(trace) ? trace : [], info });
       return null;
     },
   },

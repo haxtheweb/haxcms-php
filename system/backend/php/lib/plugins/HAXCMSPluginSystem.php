@@ -779,7 +779,8 @@ class HAXCMSPluginSystem
      * plugin transaction for the whole request (spec/06): its before hooks, core's writes, then its after hooks, so
      * transaction.after.end fires once, after the files are written. beforeMany, afterMany, before and after called
      * inside $fn join it (host() answers the same engine for the site). $opts: origin, op (the name a trace gives
-     * it), user, statusOf (the status the request is answered with, from what $fn returns). The site write lock's
+     * it), user, statusOf (the status the request is answered with, from what $fn returns), caller (the request's
+     * X-HAX-Client; read from the request when not given). The site write lock's
      * wait comes from the request layer (SiteWriteLock::$requestWaitedMs). With no plugin active, or plugins off,
      * $fn runs as it always did and nothing else happens. Mirrors pluginSystem.operation in haxcms-nodejs.
      */
@@ -799,6 +800,8 @@ class HAXCMSPluginSystem
                 'op' => $opts['op'] ?? null,
                 'lock' => is_int($waited) ? ['waitedMs' => max(0, $waited)] : null,
                 'statusOf' => $opts['statusOf'] ?? null,
+                // the client the request declared, for a trace only (spec/06, Traces); never read for anything else
+                'caller' => array_key_exists('caller', $opts) ? $opts['caller'] : ($_SERVER['HTTP_X_HAX_CLIENT'] ?? null),
             ]);
         } finally {
             self::settle($h);

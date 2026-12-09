@@ -513,7 +513,7 @@
     "phase": "after",
     "definedBy": "core",
     "when": "the transaction closed",
-    "subject": "the transaction: `{ id, origin, bulk, operations: [{ hook, entity?, id? }], marks: {} }` (origin is what started it: outline editor, import, CLI, a single save) plus `ok`; a subscription with `trace: true` also gets `trace`, the ordered trace events of the transaction (Traces, below)",
+    "subject": "the transaction: `{ id, origin, bulk, operations: [{ hook, entity?, id? }], marks: {} }` (origin is what started it: outline editor, import, CLI, a single save) plus `ok`; a subscription with `trace: true` also gets `trace`, the ordered trace events of the transaction, and `traceInfo`, where the trace came from (Traces, below)",
     "previous": "none",
     "returns": "nothing",
     "veto": false,

@@ -607,6 +607,8 @@
             - save: { type: page, record: { id: p1, title: One } }
       - call: { operation: fxTraceLast }
         expect: { status: 200, body: { handed: 1, hasTrace: false } }
+      - call: { operation: fxTraceInfo }
+        expect: { status: 200, body: { hasInfo: false } }
 - id: hook-107
   title: "every engine produces the same trace for the same transaction"
   spec: spec/06-hooks-and-contracts.md
@@ -637,6 +639,53 @@
               - response
             hooks: [transaction.before.start, transaction.after.start, entity.before.update, entity.after.update, entity.before.update, entity.after.update, transaction.before.end]
           notContains: [Beta renamed, Alpha]
+- id: hook-109
+  title: "a trace says where it came from: the backend that recorded it and the client the request declared"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-trace (system tier) subscribed to transaction.after.end with trace: true"
+  when: "a transaction opened for a request that sent X-HAX-Client: haxcms-mcp/1.4.0 saves a page"
+  then: "the subscriber is handed traceInfo next to the trace: format 1, haxcms with the backend's own version, runtime and target, and caller { name: haxcms-mcp, version: 1.4.0, declared: true }"
+  run:
+    plugins: [fx-trace]
+    steps:
+      - transaction:
+          origin: case
+          caller: haxcms-mcp/1.4.0
+          steps:
+            - save: { type: page, record: { id: p1, title: One } }
+      - call: { operation: fxTraceInfo }
+        expect:
+          status: 200
+          body: { hasInfo: true, format: 1, version: 26.10.1, target: server, ownRuntime: true, caller: { name: haxcms-mcp, version: 1.4.0, declared: true }, keys: [caller, format, haxcms] }
+- id: hook-110
+  title: "a caller a backend does not know, or a malformed one, is recorded as unknown and never copied; with no header there is no caller"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-trace (system tier) subscribed to transaction.after.end with trace: true"
+  when: "three transactions save a page: one whose request named a client not in schema/trace-callers.json, one whose value carried markup, and one with no header"
+  then: "the first two record caller { name: unknown, declared: true } and nothing of what was sent; the last records no caller at all"
+  run:
+    plugins: [fx-trace]
+    steps:
+      - transaction:
+          origin: case
+          caller: my-scraper/2.0.0
+          steps:
+            - save: { type: page, record: { id: p1, title: One } }
+      - call: { operation: fxTraceInfo }
+        expect: { status: 200, body: { hasInfo: true, caller: { name: unknown, declared: true }, keys: [caller, format, haxcms] }, notContains: [my-scraper, "2.0.0"] }
+      - transaction:
+          origin: case
+          caller: "haxcms-mcp/<img src=x onerror=alert(1)>"
+          steps:
+            - save: { type: page, record: { id: p2, title: Two } }
+      - call: { operation: fxTraceInfo }
+        expect: { status: 200, body: { hasInfo: true, caller: { name: unknown, declared: true } }, notContains: ["<img", onerror] }
+      - transaction:
+          origin: case
+          steps:
+            - save: { type: page, record: { id: p3, title: Three } }
+      - call: { operation: fxTraceInfo }
+        expect: { status: 200, body: { hasInfo: true, caller: null, keys: [format, haxcms] } }
 - id: hook-104
   title: "every subscribed hook has a handler in every runtime the plugin ships"
   spec: spec/13-backend-platform-contract.md

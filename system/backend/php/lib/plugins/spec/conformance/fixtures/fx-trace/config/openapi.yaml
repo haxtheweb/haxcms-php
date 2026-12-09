@@ -5,3 +5,5 @@ paths:
     post: { operationId: fxTraceNote, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
   /last:
     get: { operationId: fxTraceLast, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /info:
+    get: { operationId: fxTraceInfo, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
