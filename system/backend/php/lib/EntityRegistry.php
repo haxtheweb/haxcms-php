@@ -2,6 +2,7 @@
 include_once dirname(__FILE__) . '/EntityDefinition.php';
 include_once dirname(__FILE__) . '/EntityStorage.php';
 include_once dirname(__FILE__) . '/NotImplementedStorage.php';
+include_once dirname(__FILE__) . '/OpenApiSpecCache.php';
 /**
  * Single entry point for the entity system. Loads the merged entities.yaml
  * registry and serves definitions + storage adapters for every entity type
@@ -125,11 +126,11 @@ class EntityRegistry
         $path = $yamlPath !== null
             ? (string) $yamlPath
             : dirname(__FILE__) . '/entities.yaml';
-        $contents = file_get_contents($path);
-        if ($contents === false || $contents === '') {
-            return;
-        }
-        $data = $this->parseYaml($contents);
+        // Performance: a registry is built many times per request (every
+        // plugin record read builds one), so entities.yaml is parsed once and
+        // then served from the in-request memo and the hash-checked JSON copy
+        // OpenApiSpecCache keeps for the API specs.
+        $data = OpenApiSpecCache::load($path);
         if (!is_array($data) || !isset($data['entities']) || !is_array($data['entities'])) {
             return;
         }
@@ -148,20 +149,5 @@ class EntityRegistry
             }
             $this->definitions[(string) $type] = new EntityDefinition($entry, $resolver);
         }
-    }
-
-    /**
-     * Parse YAML text using symfony/yaml when available (it is a declared
-     * composer dependency). Mirrors the pattern in convertYamlToJson.php.
-     *
-     * @param string $yamlText
-     * @return array|null
-     */
-    private function parseYaml($yamlText)
-    {
-        if (class_exists('\\Symfony\\Component\\Yaml\\Yaml')) {
-            return \Symfony\Component\Yaml\Yaml::parse($yamlText);
-        }
-        return null;
     }
 }
