@@ -130,6 +130,18 @@ trait OperationsRouteSaveOutline {
       // the number is OutlineUpkeep::MAX_MENU_DEPTH
       return 'Pages can be nested at most 10 levels deep';
     }
+    // Invariant: a save never changes where an existing page's file is. A page the save sends whose stored
+    // location is not one the outline can write (a path under pages/ or content/ with no empty, "." or ".." part)
+    // is refused here, before anything is written: carrying on gave the page a new location with no file, so
+    // site.json stopped pointing at its content. A page with no stored location has no file to lose and is
+    // given one by the save, as before. Same rule and message in haxcms-nodejs.
+    foreach ($items as $item) {
+      $existing = $site->loadNode($item->id);
+      if ($existing && isset($existing->location) && is_string($existing->location)
+        && trim($existing->location) !== '' && !$this->normalizeOutlineLocation($existing->location)) {
+        return 'invalid page location';
+      }
+    }
     return null;
   }
 
@@ -452,7 +464,9 @@ trait OperationsRouteSaveOutline {
               $page->indent = $item->indent;
             }
             if (isset($item->order)) {
-              $page->order = (int)$item->order;
+              // an order that is not a whole number JSON can hold is 0, as in haxcms-nodejs
+              $sentOrder = is_scalar($item->order) ? (int)$item->order : 0;
+              $page->order = abs($sentOrder) > 9007199254740991 ? 0 : $sentOrder;
             } else {
               $page->order = (int)$key;
             }

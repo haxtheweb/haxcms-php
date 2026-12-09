@@ -639,7 +639,11 @@ paths:
         and no page may become its own ancestor (the site's parents with the
         sent ones applied); an invalid payload answers 400 and changes
         nothing. An existing id sent twice is one page (the last entry wins);
-        a parent that does not exist puts the page at the top level.
+        a parent that does not exist puts the page at the top level. A save
+        never changes where an existing page's file is: a page the save sends
+        whose stored location is set and is not a path under `pages/` or
+        `content/` answers 400 `invalid page location` and changes nothing. An `order`
+        that is not a whole number is stored as 0.
 
         The save is checkpointed, not atomic as a whole: the new structure
         (titles, parents, order, new pages) is written to site.json in one

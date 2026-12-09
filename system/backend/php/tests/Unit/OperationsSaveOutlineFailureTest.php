@@ -452,6 +452,114 @@ class OperationsSaveOutlineFailureTest extends TestCase
         $this->assertSame(1, FailingSaveManifest::$saves, 'the failed write is not retried');
         $this->assertSame($before, file_get_contents($siteJson));
     }
+
+    // a save never changes where an existing page's file is. A page the save sends whose stored location the
+    // outline cannot write (not a path under pages/ or content/) is a 400 before anything is written: carrying on
+    // gave the page a new location with no file, so site.json stopped pointing at its content (haxcms-nodejs
+    // save-outline-failure-parity.test.cjs mirrors these)
+    private function moveStoredLocation(FailureTestSite $site, string $pageId, string $location): string
+    {
+        $siteDir = $this->tmpRoot . '/' . $this->siteName;
+        $to = $siteDir . '/' . $location;
+        @mkdir(dirname($to), 0777, true);
+        rename($this->pageFile($pageId), $to);
+        $json = json_decode(file_get_contents($siteDir . '/site.json'));
+        foreach ($json->items as $item) {
+            if ($item->id === $pageId) {
+                $item->location = $location;
+            }
+        }
+        file_put_contents($siteDir . '/site.json', json_encode($json, JSON_PRETTY_PRINT));
+        $site->load($this->tmpRoot, '/', $this->siteName);
+        return $to;
+    }
+
+    private function siteJson(): string
+    {
+        return file_get_contents($this->tmpRoot . '/' . $this->siteName . '/site.json');
+    }
+
+    private function storedLocation(string $pageId): string
+    {
+        foreach (json_decode($this->siteJson())->items as $item) {
+            if ($item->id === $pageId) {
+                return $item->location;
+            }
+        }
+        return '';
+    }
+
+    public static function unwritableStoredLocations(): array
+    {
+        return array(array('docs/a2/index.html'), array('a2.html'), array('pages/../a2.html'));
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unwritableStoredLocations')]
+    public function testSentPageWithAStoredLocationTheOutlineCannotWriteIsA400AndNothingChanges(string $stored): void
+    {
+        $site = $this->buildSite();
+        $file = $this->moveStoredLocation($site, 'a2', $stored);
+        $before = $this->siteJson();
+        $folders = scandir($this->tmpRoot . '/' . $this->siteName . '/pages');
+        $result = $this->runOutline($this->editRequest());
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('invalid page location', $result['__failed']['message']);
+        $this->assertSame($before, $this->siteJson());
+        $this->assertSame($folders, scandir($this->tmpRoot . '/' . $this->siteName . '/pages'));
+        $this->assertSame('<p>A2</p>', file_get_contents($file));
+    }
+
+    public function testDeletingAPageWithAStoredLocationTheOutlineCannotWriteIsTheSame400(): void
+    {
+        $site = $this->buildSite();
+        $file = $this->moveStoredLocation($site, 'a2', 'docs/a2/index.html');
+        $before = $this->siteJson();
+        $result = $this->runOutline(array(array('id' => 'a2', 'delete' => true)));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('invalid page location', $result['__failed']['message']);
+        $this->assertSame($before, $this->siteJson());
+        $this->assertFileExists($file);
+    }
+
+    public function testPageTheSaveDoesNotSendKeepsItsStoredLocation(): void
+    {
+        $site = $this->buildSite();
+        $file = $this->moveStoredLocation($site, 'a2', 'docs/a2/index.html');
+        $result = $this->runOutline(array(
+            array('id' => 'b', 'title' => 'B edited', 'parent' => null, 'indent' => 0, 'order' => 1, 'metadata' => array()),
+        ));
+        $this->assertArrayNotHasKey('__failed', $result);
+        $this->assertSame('docs/a2/index.html', $this->storedLocation('a2'));
+        $this->assertContains('B edited<root', $this->savedTree());
+        $this->assertFileExists($file);
+    }
+
+    public function testPageStoredFlatUnderPagesStillSavesAndKeepsItsLocation(): void
+    {
+        $site = $this->buildSite();
+        $file = $this->moveStoredLocation($site, 'a2', 'pages/a2.html');
+        $result = $this->runOutline($this->editRequest());
+        $this->assertArrayNotHasKey('__failed', $result);
+        $this->assertSame($this->edited, $this->savedTree());
+        $this->assertSame('pages/a2.html', $this->storedLocation('a2'));
+        $this->assertSame('<p>A2 new contents</p>', file_get_contents($file));
+    }
+
+    public function testAnOrderThatIsNotANumberIsSavedAsZero(): void
+    {
+        $this->buildSite();
+        foreach (array('abc', array(), str_repeat('9', 400)) as $order) {
+            $result = $this->runOutline(array(
+                array('id' => 'c', 'title' => 'C', 'parent' => null, 'indent' => 0, 'order' => $order, 'metadata' => array()),
+            ));
+            $this->assertArrayNotHasKey('__failed', $result);
+            foreach (json_decode($this->siteJson())->items as $item) {
+                if ($item->id === 'c') {
+                    $this->assertSame(0, $item->order);
+                }
+            }
+        }
+    }
 }
 
 class FailureTestHaxcms extends OperationsTestHaxcms
