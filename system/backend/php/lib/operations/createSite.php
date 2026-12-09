@@ -9,6 +9,7 @@ include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 include_once dirname(__FILE__) . '/../KitConfig.php';
+include_once dirname(__FILE__) . '/../HAXCMSLineage.php';
 trait OperationsRouteCreateSite {
   private function isSystemV1Request()
   {
@@ -165,6 +166,25 @@ trait OperationsRouteCreateSite {
         isset($build->structure) &&
         $build->structure === 'from-skeleton' &&
         is_array($trustedSkeleton);
+      // An imported site brings back its own site config and lineage (what a
+      // site zip's _config held; json-outline-schema ENTITIES.md, "Importing
+      // a site zip carries its site config"). The person is making their own
+      // site from their own upload, so this is the same as saving each record
+      // through the routes afterwards, and it goes through the same entity
+      // layer checks. Never alongside a Kit: a Kit's config comes only from
+      // the Kit resolved here. Parity: haxcms-nodejs createSite.js.
+      $importConfig = null;
+      $importLineage = null;
+      if (!$useTrustedSkeleton && is_object($build) && isset($build->structure) && $build->structure === 'import') {
+        if (isset($this->params['build']['config']) && is_array($this->params['build']['config'])
+          && (count($this->params['build']['config']) === 0 || !array_is_list($this->params['build']['config']))) {
+          $importConfig = $this->params['build']['config'];
+        }
+        if (isset($this->params['build']['lineage']) && is_array($this->params['build']['lineage'])
+          && array_is_list($this->params['build']['lineage'])) {
+          $importLineage = $this->params['build']['lineage'];
+        }
+      }
       // sanitize name
       $name = $GLOBALS['HAXCMS']->generateMachineName($this->params['site']['name']);
       // DRAFT plugin platform: site.before.create on the system engine (the site does not exist yet); a veto
@@ -571,11 +591,23 @@ trait OperationsRouteCreateSite {
       }
       // a Kit's site config, once the pages exist and the theme is set; what
       // the entity layer refuses is skipped and reported, the site still made
-      if ($useTrustedSkeleton && $kitConfig !== null) {
+      $siteConfig = $useTrustedSkeleton ? $kitConfig : $importConfig;
+      if ($siteConfig !== null) {
         $buildFileWarnings = array_merge(
           $buildFileWarnings,
-          KitConfig::apply($site, $kitConfig, array('themes' => $GLOBALS['HAXCMS']->getThemes()))
+          KitConfig::apply($site, $siteConfig, array('themes' => $GLOBALS['HAXCMS']->getThemes()))
         );
+      }
+      // the lineage it was remixed from, checked like a PUT to the lineage
+      // route; a refused lineage is reported and the site still made
+      if ($importLineage !== null) {
+        try {
+          HAXCMSLineage::save($site, $importLineage);
+        } catch (HAXCMSLineageException $e) {
+          $buildFileWarnings[] = array('type' => 'lineage', 'id' => 'lineage', 'reason' => $e->errorCode);
+        } catch (ConfigStorageException $e) {
+          $buildFileWarnings[] = array('type' => 'lineage', 'id' => 'lineage', 'reason' => $e->errorCode);
+        }
       }
       // main site schema doesn't care about publishing settings
       unset($schema->metadata->site->git);

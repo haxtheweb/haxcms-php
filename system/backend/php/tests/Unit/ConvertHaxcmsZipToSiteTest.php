@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
  * answers only while site zip import is on.
  */
 require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertHaxcmsToSite.php';
+require_once __DIR__ . '/../../lib/KitConfig.php';
 
 class ConvertHaxcmsZipToSiteTest extends TestCase
 {
@@ -279,5 +280,88 @@ class ConvertHaxcmsZipToSiteTest extends TestCase
         $this->assertSame('', HAXCMSSiteZip::siteRelativePath('files\\a.png'));
         $this->assertSame('', HAXCMSSiteZip::siteRelativePath(''));
         $this->assertSame('', HAXCMSSiteZip::siteRelativePath(null));
+    }
+
+    // Importing a site zip carries its site config (haxtheweb/issues#2743).
+    // Parity: haxcms-nodejs test/unit/site-zip-config-import.test.cjs.
+    private const LINEAGE = array(array(
+        'title' => 'Intro to the Web',
+        'source' => 'https://course.example.edu/intro-to-the-web/',
+        'author' => array('name' => 'Example University', 'url' => 'https://example.edu/'),
+        'license' => array('id' => 'CC-BY-SA-4.0', 'url' => 'https://creativecommons.org/licenses/by-sa/4.0/'),
+        'modified' => false,
+        'date' => '2026-09-01',
+    ));
+    private const REGION = array('id' => 'r-footer', 'title' => 'r-footer', 'order' => 0,
+        'metadata' => array('region' => 'footerPrimary', 'visibility' => 'everywhere', 'page' => null),
+        'content' => '<p>Footer</p>');
+    private const TEMPLATE = array('id' => 't-intro', 'title' => 't-intro', 'order' => 0,
+        'metadata' => array('templateType' => 'area'), 'content' => '<h2>Intro</h2>');
+
+    /** a site's _config as the storage classes write it, added to the zip */
+    private function zipWithConfig(?array $lineage, ?callable $extra = null): string
+    {
+        $dir = $this->tmpBase . '/source-' . uniqid();
+        mkdir($dir, 0755, true);
+        $site = new stdClass();
+        $site->siteDirectory = $dir;
+        $site->manifest = new stdClass();
+        $site->manifest->id = 'source-' . uniqid();
+        foreach (array('region' => self::REGION, 'template' => self::TEMPLATE) as $type => $record) {
+            $registry = new EntityRegistry($site);
+            $storage = new JosIndexStorage($registry->getDefinition($type), array('site' => $site));
+            $storage->put($record, array('scope' => 'site'));
+        }
+        mkdir($dir . '/_config/themes', 0755, true);
+        file_put_contents($dir . '/_config/themes/clean-one.json', json_encode(array('values' => array('tagline' => 'Hi'), 'schemaVersion' => 1)));
+        file_put_contents($dir . '/_config/themes/other-theme.json', json_encode(array('values' => array('x' => 'y'), 'schemaVersion' => 1)));
+        if ($lineage !== null) {
+            file_put_contents($dir . '/_config/lineage.json', json_encode(array('entries' => $lineage)));
+        }
+        if ($extra !== null) {
+            $extra($dir);
+        }
+        return $this->makeZip('', null, function ($zip) use ($dir) {
+            $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir . '/_config', FilesystemIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                $zip->addFromString(substr($file->getPathname(), strlen($dir) + 1), file_get_contents($file->getPathname()));
+            }
+        });
+    }
+
+    public function testTheZipsConfigAndLineageComeBackWithTheActiveThemesSettingsOnly(): void
+    {
+        $response = $this->importZip($this->zipWithConfig(self::LINEAGE));
+        $this->assertSame(200, $response['status'], json_encode($response));
+        $this->assertEquals(array(
+            'regions' => array(self::REGION),
+            'templates' => array(self::TEMPLATE),
+            'themeSettings' => array('clean-one' => array('values' => array('tagline' => 'Hi'))),
+        ), $response['data']['config']);
+        $this->assertSame(self::LINEAGE, $response['data']['lineage']);
+        $this->assertSame(array(), glob($this->tmpBase . '/config/tmp/imports/site-config-*'), 'the copy of _config is removed');
+    }
+
+    public function testAZipWithNoConfigGivesNullAndABrokenLineageIsLeftOut(): void
+    {
+        $none = $this->importZip($this->makeZip(''));
+        $this->assertNull($none['data']['config']);
+        $this->assertNull($none['data']['lineage']);
+        $broken = self::LINEAGE;
+        $broken[0]['modified'] = true;
+        $response = $this->importZip($this->zipWithConfig($broken));
+        $this->assertNull($response['data']['lineage']);
+        $this->assertNotNull($response['data']['config'], 'the rest still comes back');
+    }
+
+    public function testOnlyTheSiteConfigFilesAreRead(): void
+    {
+        $response = $this->importZip($this->zipWithConfig(null, function ($dir) {
+            file_put_contents($dir . '/_config/config.json', json_encode(array('secret' => 'x')));
+            file_put_contents($dir . '/_config/entities/users.json', json_encode(array('items' => array(array('id' => 'admin')))));
+        }));
+        $text = json_encode($response['data']['config']);
+        $this->assertStringNotContainsString('secret', $text);
+        $this->assertStringNotContainsString('admin', $text);
     }
 }

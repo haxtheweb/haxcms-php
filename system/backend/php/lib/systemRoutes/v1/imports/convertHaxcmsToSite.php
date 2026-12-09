@@ -175,7 +175,10 @@ if (!function_exists('haxcmsImportConvertHaxcmsZipToSite')) {
      * The same import from an uploaded HAXcms site zip. Returns the URL
      * import's shape plus `site` (title, description, theme); the site's
      * custom build comes back in siteFiles as a staged file, which createSite
-     * writes only while site zip import is on.
+     * writes only while site zip import is on. The site config kept in the
+     * zip's _config (config: regions, templates, the active theme's settings,
+     * shaped like a Kit's build.config) and its lineage come back too, null
+     * when the zip has none, for the caller to pass to createSite.
      * Parity: haxcms-nodejs convertHaxcmsZipToSite.
      */
     function haxcmsImportConvertHaxcmsZipToSite($context, $file)
@@ -225,6 +228,8 @@ if (!function_exists('haxcmsImportConvertHaxcmsZipToSite')) {
                 'files'     => (object) $read['files'],
                 'siteFiles' => (object) $read['siteFiles'],
                 'site'      => $read['site'],
+                'config'    => $read['config'],
+                'lineage'   => $read['lineage'],
             )),
             array('statusCode' => 200, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix, $apiBasePath

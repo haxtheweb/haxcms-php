@@ -3065,8 +3065,12 @@ paths:
         data.reason DISABLED otherwise), because the zip can carry the site's
         own JavaScript. site.json must be a HAXcms site outline or the zip is
         refused (400, data.reason INVALID_SITE). A zip import also returns
-        site.title, site.description and site.theme, and the site's custom
-        build in siteFiles as a staged file.
+        site.title, site.description and site.theme, the site's custom
+        build in siteFiles as a staged file, and what the zip's _config
+        kept: config (its region and template records and the active
+        theme's settings, shaped like a Kit's build.config) and lineage
+        (its kit-schema lineage, when valid), each null when the zip has
+        none. Pass them to createSite as build.config and build.lineage.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -4621,6 +4625,16 @@ components:
               type: object
               additionalProperties: true
               description: Map of theme/custom file URLs to download from another HAXcms instance. A .js file (the site's own JavaScript) is written only while site zip import is on (config security.siteZipImport or HAXCMS_SITE_ZIP_IMPORT=true); otherwise it is skipped and a theme that needs it falls back to the default theme.
+            config:
+              type: object
+              additionalProperties: true
+              description: "structure=import only: the imported site's own config ({ regions, templates, themeSettings }, as haxcmsToSite returns it from a zip). Each record and the active theme's settings are saved through the entity layer, checked exactly as a save through their routes; one that is refused is skipped and recorded in data.warnings as { type, id, reason }. Ignored for any other structure: a Kit's config comes only from the Kit the server resolves."
+            lineage:
+              type: array
+              items:
+                type: object
+                additionalProperties: true
+              description: "structure=import only: the lineage the new site was remixed from (kit-schema format, oldest first), saved as its _config/lineage.json with the lineage rules (json-outline-schema ENTITIES.md, Lineage). A lineage that breaks them is not saved and is recorded in data.warnings as { type: lineage, id: lineage, reason: invalid-lineage | invalid-document }."
           additionalProperties: true
       additionalProperties: true
     ApiKeysSettings:
@@ -5447,6 +5461,24 @@ components:
         siteFiles:
           type: object
           additionalProperties: true
+        config:
+          type: object
+          nullable: true
+          additionalProperties: true
+          description: >-
+            haxcmsToSite from an uploaded zip: the site config the zip's
+            _config kept ({ regions, templates, themeSettings }, the shape of
+            a Kit's build.config), or null when it kept none
+        lineage:
+          type: array
+          nullable: true
+          items:
+            type: object
+            additionalProperties: true
+          description: >-
+            haxcmsToSite from an uploaded zip: the zip's lineage
+            (_config/lineage.json entries, kit-schema format, oldest first),
+            or null when it has none or it breaks the lineage rules
         site:
           type: object
           properties:
