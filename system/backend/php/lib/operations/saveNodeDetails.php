@@ -54,8 +54,13 @@ trait OperationsRouteSaveNodeDetails {
         );
       }
       // Store original count for safety check
-      // a locked page is changed by nothing but unlocking it
-      if (OutlineUpkeep::isLocked($page) && $operation !== 'setLocked') {
+      // a lock keeps a page's title and content; it can still move, the same
+      // as an outline save moves it. Anything else waits for it to be unlocked.
+      if (
+        OutlineUpkeep::isLocked($page) &&
+        $operation !== 'setLocked' &&
+        !in_array($operation, array('moveUp', 'moveDown', 'indent', 'outdent', 'setParent'), true)
+      ) {
         return array(
           '__failed' => array(
             'status' => 423,

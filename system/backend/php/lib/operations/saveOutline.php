@@ -33,6 +33,26 @@ trait OperationsRouteSaveOutline {
   }
 
   /**
+   * Whether this save changed the address of the page or of one of its
+   * ancestors (haxtheweb/issues#3466).
+   */
+  private function inChangedBranch($site, $page, $changed) {
+    $seen = array();
+    $up = $page;
+    while ($up && !isset($seen[(string) $up->id])) {
+      if (isset($changed[(string) $up->id])) {
+        return true;
+      }
+      $seen[(string) $up->id] = true;
+      if (!isset($up->parent) || $up->parent === null || $up->parent === '') {
+        return false;
+      }
+      $up = $site->loadNode($up->parent);
+    }
+    return false;
+  }
+
+  /**
    * Whether the ancestor part of a page's address no longer matches its
    * ancestors: every segment before the last is an ancestor's last segment,
    * nearest last (how getUniqueSlugName builds a pathauto address).
@@ -333,6 +353,12 @@ trait OperationsRouteSaveOutline {
         $trashed = array();
         // ids of the pages that were locked and stay locked through this save
         $keptLocked = array();
+        // ids of the pages whose address this save changes: new pages, pages
+        // given a new slug or a new parent. Only those, and the pages under
+        // them, have their ancestor part re-checked below, so a page whose
+        // branch this save leaves alone keeps its address even when it does
+        // not follow the canonical slug rule (a Kit's starter pages)
+        $addressChanged = array();
         $pageAlternateContentMap = array();
         $normalizeOutlineSlug = function ($slug, $page = null, $pathAuto = false) use ($site) {
           // no segment may be the reserved "x" route (getUniqueSlugName
@@ -572,6 +598,13 @@ trait OperationsRouteSaveOutline {
             if (!isset($page->slug) || !is_string($page->slug) || $page->slug == '') {
                 $page->slug = $normalizeOutlineSlug($cleanTitle, $page, true);
             }
+            if (
+              $previousState === null ||
+              $previousState->slug !== $page->slug ||
+              $previousState->parent !== (string) OutlineUpkeep::parentOf($page)
+            ) {
+              $addressChanged[(string) $page->id] = true;
+            }
             $safeLocationMap[$page->id] = $page->location;
             // check for any metadata keys that did come over
             if (isset($item->metadata) && (is_object($item->metadata) || is_array($item->metadata))) {
@@ -641,7 +674,10 @@ trait OperationsRouteSaveOutline {
               return $x['position'] - $y['position'];
             });
             foreach ($entries as $entry) {
-              if ($this->hasStaleAncestorSlug($site, $entry['item'])) {
+              if (
+                $this->inChangedBranch($site, $entry['item'], $addressChanged) &&
+                $this->hasStaleAncestorSlug($site, $entry['item'])
+              ) {
                 OutlineUpkeep::reslugPageAndBranch($site, $entry['item'], $live);
               }
             }

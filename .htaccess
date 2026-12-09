@@ -138,8 +138,9 @@ DirectoryIndex index.php index.html
   # Content-Security-Policy: sandbox is the second wall: if a browser or proxy
   # ever renders one of these files inline anyway, it runs in an opaque
   # origin with scripts, forms and same-origin access off, so it cannot reach
-  # HAXcms sessions or site data. "append" keeps any server-level CSP; each
-  # policy is enforced.
+  # HAXcms sessions or site data. "merge" keeps any server-level CSP (each
+  # policy is enforced) and adds sandbox only once, so this rule and a site's
+  # files/.htaccess together never send "sandbox, sandbox".
   # Requires AllowOverride FileInfo (or All) for this directory.
   <IfModule mod_authz_core.c>
     # Apache 2.4+ (<If> is 2.4-only; mod_authz_core is the existing 2.4 marker
@@ -147,7 +148,7 @@ DirectoryIndex index.php index.html
     <If "%{REQUEST_URI} =~ m#/files/.*\.(?:html?|xhtml|xml|svg)$#i">
       Header always set Content-Disposition "attachment"
       Header always set X-Content-Type-Options nosniff
-      Header always append Content-Security-Policy "sandbox"
+      Header always merge Content-Security-Policy "sandbox"
     </If>
     # Security: markup under a site's custom/ and (legacy) theme/ directories
     # is never rendered inline either. .html is not listed: sites created
@@ -156,7 +157,7 @@ DirectoryIndex index.php index.html
     <If "%{REQUEST_URI} =~ m#/(?:custom|theme)/.*\.(?:xhtml|xml|svg)$#i">
       Header always set Content-Disposition "attachment"
       Header always set X-Content-Type-Options nosniff
-      Header always append Content-Security-Policy "sandbox"
+      Header always merge Content-Security-Policy "sandbox"
     </If>
   </IfModule>
   <IfModule !mod_authz_core.c>
@@ -165,7 +166,7 @@ DirectoryIndex index.php index.html
     SetEnvIfNoCase Request_URI "/files/.*\.(html?|xhtml|xml|svg)$" force_html_download=1
     SetEnvIfNoCase Request_URI "/(custom|theme)/.*\.(xhtml|xml|svg)$" force_html_download=1
     Header always set Content-Disposition "attachment" env=force_html_download
-    Header always append Content-Security-Policy "sandbox" env=force_html_download
+    Header always merge Content-Security-Policy "sandbox" env=force_html_download
   </IfModule>
 </IfModule>
 # Browser cache policy, the same as haxcms-nodejs. Build modules

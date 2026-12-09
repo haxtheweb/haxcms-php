@@ -182,6 +182,22 @@ trait OperationsRouteCreateNode {
       else {
         // generate a new item based on the site
         $item = $site->itemFromParams($nodeParams);
+        // the outline is never deeper than MAX_MENU_DEPTH levels; a page under
+        // a parent already at the last level is refused before anything is
+        // written, the same as an outline save (haxtheweb/issues#3466)
+        if (
+          isset($item->parent) && $item->parent !== null && $item->parent !== '' &&
+          OutlineUpkeep::levelUnder($site->manifest->items, $item->parent) > OutlineUpkeep::MAX_MENU_DEPTH
+        ) {
+          return array(
+            '__failed' => array(
+              'status' => 400,
+              // the number is OutlineUpkeep::MAX_MENU_DEPTH
+              'message' => 'Pages can be nested at most 10 levels deep',
+              'reason' => 'tooDeep',
+            )
+          );
+        }
         // DRAFT plugin page.before.save for the new page: a veto refuses it
         // before anything is copied
         $pluginsOn = getenv('HAXCMS_PLUGINS') !== 'off';

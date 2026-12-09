@@ -382,11 +382,11 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertSame(2, (int) $byId['item-c']->indent);
     }
 
-    public function testALockedPageRefusesEveryOperationButUnlocking(): void
+    public function testALockedPageRefusesEveryChangeButMovingAndUnlocking(): void
     {
         $site = $this->haxcms->loadedSite;
         $site->loadNode('item-a')->metadata->locked = true;
-        foreach (array('moveDown', 'indent', 'setParent', 'setTitle', 'setTags', 'setPublished', 'setSlug') as $operation) {
+        foreach (array('setTitle', 'setTags', 'setPublished', 'setSlug') as $operation) {
             $result = $this->runOperation('item-a', array(
                 'operation' => $operation, 'title' => 'x', 'tags' => 'x', 'published' => false, 'slug' => 'x', 'parent' => 'item-b',
             ));
@@ -398,12 +398,23 @@ class OperationsSaveNodeDetailsTest extends TestCase
         // moving another page around a locked one is fine
         $moved = $this->runOperation('item-b', array('operation' => 'moveUp'));
         $this->assertSame(200, $moved['status']);
-        // unlocking works, and then the page can change again
+        // a lock keeps title and content, not position: the locked page moves,
+        // the same as an outline save moves it, and stays locked
+        $movedLocked = $this->runOperation('item-a', array('operation' => 'moveUp'));
+        $this->assertSame(200, $movedLocked['status']);
+        $this->assertSame(0, (int) $movedLocked['data']->order);
+        $this->assertTrue($movedLocked['data']->metadata->locked);
+        $nested = $this->runOperation('item-a', array('operation' => 'setParent', 'parent' => 'item-b'));
+        $this->assertSame(200, $nested['status']);
+        $this->assertSame('item-b', $nested['data']->parent);
+        $this->assertTrue($nested['data']->metadata->locked);
+        // unlocking works, and then every change is allowed again
         $unlocked = $this->runOperation('item-a', array('operation' => 'setLocked', 'locked' => false));
         $this->assertSame(200, $unlocked['status']);
         $this->assertFalse($unlocked['data']->metadata->locked);
-        $again = $this->runOperation('item-a', array('operation' => 'moveUp'));
-        $this->assertSame(200, $again['status']);
+        $renamed = $this->runOperation('item-a', array('operation' => 'setTitle', 'title' => 'Renamed'));
+        $this->assertSame(200, $renamed['status']);
+        $this->assertSame('Renamed', $renamed['data']->title);
     }
 
     public function testSetParentWithEmptyStringParentClearsParentAndIndent(): void
