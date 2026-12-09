@@ -1,0 +1,129 @@
+name: server-load
+# Server load regression gate. PHP rebuilds everything on every request, so a
+# cost added to each request (a file parsed again, an engine rebuilt) shows up
+# as lost capacity here long before a test fails. This measures the code a PR
+# starts from and the code it ends with, back to back on the same runner, and
+# fails when the PR's code sustains under 70% of the base's requests a second
+# in any scenario, or fails the concurrent-save check.
+#
+# The harness is haxcms-nodejs's test/perf/server.cjs (one harness for both
+# backends, checked out from its main branch): it builds the seeded 500 page
+# site through the HTTP API on the DDEV project (http://haxcms.ddev.site
+# resolves to 127.0.0.1 inside the runner; no live deployment is touched) and
+# steps page landings, signed-in reads and page saves through 1 and 4 users.
+# Both measurements share the runner with the load generator, so only the
+# ratio between them means anything; the absolute numbers do not size a server.
+#
+# Manual runs compare the chosen branch with any tag, branch or commit
+# (default v26.12.0), which is how a release is compared with the last one.
+on:
+  pull_request:
+    paths:
+      - "system/backend/php/**"
+      - "index.php"
+      - ".htaccess"
+      - ".ddev/**"
+      - ".github/workflows/server-load.yml"
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "tag, branch or commit to compare against"
+        required: false
+        default: "v26.12.0"
+permissions:
+  contents: read
+concurrency:
+  group: server-load-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  server-load:
+    name: "server load (base vs head)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASELINE: ${{ github.event.pull_request.base.sha || github.event.inputs.baseline || 'v26.12.0' }}
+      HARNESS_ARGS: >-
+        land,read,save,integrity --base-url http://haxcms.ddev.site
+        --sites-dir sites --concurrency 1,4 --duration 10 --integrity-users 4
+      HAXCMS_PERF_USERNAME: admin
+      HAXCMS_PERF_PASSWORD: admin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the load harness from haxcms-nodejs main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: haxtheweb/haxcms-nodejs
+          ref: main
+          path: .perf/haxcms-nodejs
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            test/perf
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Install harness dependencies
+        # Only what test/perf/server.cjs loads, at the versions haxcms-nodejs pins.
+        working-directory: .perf/haxcms-nodejs
+        run: |
+          deps=$(node -e 'const p=require("./package.json");const all=Object.assign({},p.dependencies,p.devDependencies);console.log(["axios","minimist"].map(n=>n+"@"+all[n]).join(" "))')
+          echo "installing $deps"
+          npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund $deps
+      - name: Switch the code to the base
+        # .perf/ is untracked, so the harness stays in place across checkouts.
+        run: |
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git fetch --depth=1 origin "$BASELINE"
+          git checkout -f FETCH_HEAD
+          echo "base is $BASELINE ($(git rev-parse --short HEAD))"
+      - name: Set up DDEV and start the project on the base
+        # ddev start runs the .ddev post-start hooks, which seed admin / admin.
+        uses: ddev/github-action-setup-ddev@fdf2f5c97943bae638f31df6df86f1defa6210c0 # v1.12.1
+      - name: Measure the base
+        # Exit 1 is the base failing its own concurrent-save check; the gate
+        # below is about the head, so that alone does not stop the run.
+        working-directory: .perf/haxcms-nodejs
+        run: |
+          code=0
+          node test/perf/server.cjs $HARNESS_ARGS --label base --out "$RUNNER_TEMP/base.json" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+      - name: Switch the code to the head and restart
+        # Runtime data (_config, _sites) is untracked and stays, so the head
+        # serves the site the base built, as an upgraded install would.
+        run: |
+          git checkout -f "$HEAD_SHA"
+          ddev restart
+      - name: Measure the head
+        working-directory: .perf/haxcms-nodejs
+        run: node test/perf/server.cjs $HARNESS_ARGS --label head --out "$RUNNER_TEMP/head.json"
+      - name: Compare (fails under 70% of the base)
+        working-directory: .perf/haxcms-nodejs
+        run: |
+          if ! grep -q -- "fail-below" test/perf/server.cjs; then
+            echo "::error::haxcms-nodejs main's test/perf/server.cjs has no --fail-below yet, so there is no gate"
+            exit 1
+          fi
+          node test/perf/server.cjs --compare "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" \
+            --fail-below 0.7 --report "$RUNNER_TEMP/compare.md"
+      - name: Job summary
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP/compare.md" "$RUNNER_TEMP/base.md" "$RUNNER_TEMP/head.md"; do
+            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
+          done
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: server-load-results
+          path: |
+            ${{ runner.temp }}/base.json
+            ${{ runner.temp }}/head.json
+            ${{ runner.temp }}/compare.md
+          if-no-files-found: ignore
+          retention-days: 30
