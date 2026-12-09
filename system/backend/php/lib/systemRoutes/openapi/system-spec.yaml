@@ -425,6 +425,14 @@ paths:
         - lifecycle
       operationId: listSites
       summary: List all sites available to the authenticated user
+      description: >-
+        Each item is the site's site.json without its items, with its
+        location, slug and page count. `metadata.site.status.pageCheck`
+        carries its page check results when it has them
+        (haxtheweb/issues#3455), and `metadata.site.status.remixedFrom`
+        ({ title, source, author, license }, the last entry of its lineage)
+        when it has attribution turned on and holds a lineage
+        (haxtheweb/issues#2743).
       security:
         - bearerAuth: []
           userTokenHeader: []
