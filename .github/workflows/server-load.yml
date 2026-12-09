@@ -110,16 +110,23 @@ jobs:
         # ddev start runs the .ddev post-start hooks, which seed admin / admin.
         uses: ddev/github-action-setup-ddev@fdf2f5c97943bae638f31df6df86f1defa6210c0 # v1.12.1
       - name: Runtime (PHP-FPM, opcache, APCu)
+        # a script file (.perf/ is untracked, inside the mounted project) keeps
+        # the quoting out of ddev exec
         env:
           RUNTIME_MD: ${{ runner.temp }}/runtime.md
         run: |
+          cat > .perf/runtime.sh <<'SH'
+          fpm=$(ls /usr/sbin/php-fpm* | head -1)
+          echo "$fpm"
+          "$fpm" -i 2>/dev/null | grep -E "^(PHP Version|Server API|opcache\.enable|opcache\.memory_consumption|opcache\.max_accelerated_files|opcache\.validate_timestamps|opcache\.jit|apc\.enabled|apc\.shm_size|realpath_cache_size) "
+          SH
           {
             echo '```'
-            ddev exec bash -c 'fpm=$(ls /usr/sbin/php-fpm* | head -1); echo "$fpm"; $fpm -i 2>/dev/null | grep -E "^(PHP Version|Server API|opcache\.enable|opcache\.memory_consumption|opcache\.max_accelerated_files|opcache\.validate_timestamps|opcache\.jit|apc\.enabled|apc\.shm_size|realpath_cache_size) "'
+            ddev exec bash .perf/runtime.sh
             echo '```'
           } | tee "$RUNTIME_MD"
           { echo "### Runtime"; cat "$RUNTIME_MD"; } >> "$GITHUB_STEP_SUMMARY"
-          ddev exec bash -c 'fpm=$(ls /usr/sbin/php-fpm* | head -1); $fpm -i 2>/dev/null | grep -qE "^apc\.enabled => On" && $fpm -i 2>/dev/null | grep -qE "^opcache\.enable => On"' \
+          grep -qE "^apc\.enabled => On" "$RUNTIME_MD" && grep -qE "^opcache\.enable => On" "$RUNTIME_MD" \
             || { echo "::error::PHP-FPM in DDEV is not running with opcache and APCu on"; exit 1; }
       - name: Measure the base
         # Exit 1 is the base failing its own concurrent-save check; the gate
