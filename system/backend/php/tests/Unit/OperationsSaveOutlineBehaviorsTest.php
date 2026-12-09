@@ -322,6 +322,65 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
         $this->assertSame('parent/child/grand-child', $this->byTitle('Grand Child')->slug);
     }
 
+    /**
+     * A Kit ships starter pages whose slugs do not follow the canonical rule
+     * (lesson-1-introduction under lesson-1) (haxtheweb/issues#3466).
+     */
+    private function buildKitLikeSite(): void
+    {
+        $this->buildSite(true);
+        $result = $this->save(array(
+            $this->newPage('l', 'Lesson 1'),
+            $this->newPage('i', 'Introduction', array('parent' => 'l', 'indent' => 1)),
+            $this->newPage('s', 'Start Here', array('order' => 1)),
+            $this->newPage('o', 'Other', array('order' => 2)),
+        ));
+        $this->assertArrayHasKey('items', $result);
+        $file = $this->siteDir() . '/site.json';
+        $json = json_decode(file_get_contents($file));
+        foreach ($json->items as $item) {
+            if ($item->title === 'Introduction') {
+                $item->slug = 'lesson-1-introduction';
+            }
+        }
+        file_put_contents($file, json_encode($json, JSON_PRETTY_PRINT));
+    }
+
+    #[TestDox('slugs: a save that leaves a branch alone keeps its non-canonical slugs')]
+    public function testASaveThatLeavesABranchAloneKeepsItsNonCanonicalSlugs(): void
+    {
+        $this->buildKitLikeSite();
+        $items = $this->readItems();
+        $startHere = $this->byTitle('Start Here');
+        $sent = array();
+        foreach ($items as $item) {
+            $sent[] = $item->title === 'Other'
+                ? $this->sent($item, array('parent' => $startHere->id, 'indent' => 1, 'order' => 0))
+                : $this->sent($item);
+        }
+        $result = $this->save($sent);
+        $this->assertArrayHasKey('items', $result);
+        $this->assertSame('lesson-1-introduction', $this->byTitle('Introduction')->slug);
+        $this->assertSame('lesson-1', $this->byTitle('Lesson 1')->slug);
+        $this->assertSame('start-here/other', $this->byTitle('Other')->slug);
+    }
+
+    #[TestDox('slugs: renaming a parent re-slugs its non-canonical children')]
+    public function testRenamingAParentReslugsItsNonCanonicalChildren(): void
+    {
+        $this->buildKitLikeSite();
+        $sent = array();
+        foreach ($this->readItems() as $item) {
+            $sent[] = $item->title === 'Lesson 1'
+                ? $this->sent($item, array('title' => 'Lesson One', 'slug' => ''))
+                : $this->sent($item);
+        }
+        $result = $this->save($sent);
+        $this->assertArrayHasKey('items', $result);
+        $this->assertSame('lesson-one', $this->byTitle('Lesson One')->slug);
+        $this->assertSame('lesson-one/introduction', $this->byTitle('Introduction')->slug);
+    }
+
     #[TestDox("slugs: pathauto off keeps a child's slug flat")]
     public function testPathautoOffKeepsAChildSlugFlat(): void
     {

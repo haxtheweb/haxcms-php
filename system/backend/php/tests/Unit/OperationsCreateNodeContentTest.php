@@ -175,6 +175,74 @@ class OperationsCreateNodeContentTest extends TestCase
         return file_get_contents($this->siteDir() . '/pages/' . $id . '/index.html');
     }
 
+    /**
+     * Replace the outline with a chain l1 > l2 > ... > l<depth> and reload
+     * the site from disk.
+     */
+    private function buildChain(int $depth): void
+    {
+        $file = $this->siteDir() . '/site.json';
+        $manifest = json_decode(file_get_contents($file));
+        $manifest->items = array();
+        for ($level = 1; $level <= $depth; $level++) {
+            $id = 'l' . $level;
+            if (!is_dir($this->siteDir() . '/pages/' . $id)) {
+                mkdir($this->siteDir() . '/pages/' . $id, 0777, true);
+            }
+            file_put_contents($this->siteDir() . '/pages/' . $id . '/index.html', '<p>' . $id . '</p>');
+            $manifest->items[] = (object) array(
+                'id' => $id,
+                'indent' => $level - 1,
+                'location' => 'pages/' . $id . '/index.html',
+                'slug' => $id,
+                'order' => 0,
+                'parent' => $level === 1 ? null : 'l' . ($level - 1),
+                'title' => 'Level ' . $level,
+                'description' => '',
+                'metadata' => (object) array('created' => 1000000, 'updated' => 1000000),
+            );
+        }
+        file_put_contents($file, json_encode($manifest, JSON_PRETTY_PRINT));
+        $site = new CreateNodeContentTestSite();
+        $site->load($this->tmpRoot, '/', $this->siteName);
+        $this->haxcms->loadedSite = $site;
+    }
+
+    private function createUnder(string $parent, array $node): array
+    {
+        $this->ops->params = array(
+            'site_token' => 'accepted-by-double',
+            'site' => array('name' => $this->siteName),
+            'node' => $node,
+            'parent' => $parent,
+        );
+        return $this->ops->createNode();
+    }
+
+    // =========================================================================
+    // depth cap (haxtheweb/issues#3466; haxcms-nodejs create-node-depth)
+    // =========================================================================
+
+    public function testAPageAtTheTenthLevelIsCreated(): void
+    {
+        $this->buildChain(9);
+        $result = $this->createUnder('l9', array('title' => 'New Child'));
+        $this->assertSame(200, $result['status']);
+        $this->assertSame('l9', $result['data']->parent);
+    }
+
+    public function testAnEleventhLevelIsRefusedAndNothingIsWritten(): void
+    {
+        $this->buildChain(10);
+        $before = file_get_contents($this->siteDir() . '/site.json');
+        $pagesBefore = scandir($this->siteDir() . '/pages');
+        $result = $this->createUnder('l10', array('title' => 'New Child'));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('tooDeep', $result['__failed']['reason']);
+        $this->assertSame($before, file_get_contents($this->siteDir() . '/site.json'));
+        $this->assertSame($pagesBefore, scandir($this->siteDir() . '/pages'));
+    }
+
     // =========================================================================
     // duplicate
     // =========================================================================

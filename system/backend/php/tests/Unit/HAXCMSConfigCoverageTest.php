@@ -381,6 +381,27 @@ class HAXCMSConfigCoverageTest extends TestCase
         @unlink(HAXCMS_ROOT . '/.version');
     }
 
+    public function testGetHAXCMSVersionFallsBackToPackageJson()
+    {
+        // no version file: the package.json version is answered, never null
+        $this->haxcms->staticCache('getHAXCMSVersion', null, true);
+        @unlink(HAXCMS_ROOT . '/.version');
+        @unlink(HAXCMS_ROOT . '/VERSION.txt');
+        $hadPackage = file_exists(HAXCMS_ROOT . '/package.json');
+        $previous = $hadPackage ? file_get_contents(HAXCMS_ROOT . '/package.json') : null;
+        file_put_contents(HAXCMS_ROOT . '/package.json', json_encode(array('version' => '8.8.8-pkg')));
+        try {
+            $this->assertSame('8.8.8-pkg', $this->haxcms->getHAXCMSVersion());
+        } finally {
+            if ($hadPackage) {
+                file_put_contents(HAXCMS_ROOT . '/package.json', $previous);
+            } else {
+                @unlink(HAXCMS_ROOT . '/package.json');
+            }
+            $this->haxcms->staticCache('getHAXCMSVersion', null, true);
+        }
+    }
+
     public function testGetCDNForDynamic()
     {
         $this->assertSame('./', $this->haxcms->getCDNForDynamic());

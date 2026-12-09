@@ -791,8 +791,20 @@ class HAXCMS
         );
         foreach ($versionFiles as $vFile) {
           if (file_exists($vFile)) {
-            $version = filter_var(file_get_contents($vFile));
+            $version = trim((string) filter_var(file_get_contents($vFile)));
             break;
+          }
+        }
+        // an install with no version file (a git checkout, a HAXiam deploy)
+        // answers the version its package.json carries, never null
+        if (!isset($version) || $version === '') {
+          $version = null;
+          $package = HAXCMS_ROOT . '/package.json';
+          if (file_exists($package)) {
+            $json = json_decode(file_get_contents($package));
+            if (is_object($json) && isset($json->version) && is_string($json->version) && $json->version !== '') {
+              $version = $json->version;
+            }
           }
         }
       }

@@ -280,10 +280,14 @@ class SecurityAuditFixesTest extends TestCase
     public function testDownloadGuardsAlsoSandboxTheResponse(): void
     {
         $htaccess = (string) file_get_contents($this->repoRoot . '/.htaccess');
-        $this->assertSame(2, substr_count($htaccess, 'Header always append Content-Security-Policy "sandbox"' . "\n"));
-        $this->assertStringContainsString('Header always append Content-Security-Policy "sandbox" env=force_html_download', $htaccess);
+        // "merge", not "append": the root rule and a site's files/.htaccess
+        // both match an upload, and append sent "sandbox, sandbox"
+        $this->assertSame(2, substr_count($htaccess, 'Header always merge Content-Security-Policy "sandbox"' . "\n"));
+        $this->assertStringContainsString('Header always merge Content-Security-Policy "sandbox" env=force_html_download', $htaccess);
+        $this->assertStringNotContainsString('append Content-Security-Policy', $htaccess);
         $files = (string) file_get_contents($this->repoRoot . '/system/boilerplate/site/files/.htaccess');
-        $this->assertStringContainsString('Header always append Content-Security-Policy "sandbox"', $files);
+        $this->assertStringContainsString('Header always merge Content-Security-Policy "sandbox"', $files);
+        $this->assertStringNotContainsString('append Content-Security-Policy', $files);
         foreach (array('/scripts/nginx/haxcms-nginx.conf', '/.ddev/nginx-site.conf') as $conf) {
             $body = (string) file_get_contents($this->repoRoot . $conf);
             // every markup download location (they all end in "xml|svg)$ {")
