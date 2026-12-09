@@ -1,8 +1,9 @@
 #!/bin/bash
 # Read-only check of the PHP runtime settings HAXcms performance depends on,
-# compared with what HAXcms ships (scripts/docker/opcache.ini, apcu.ini and
-# scripts/install/fpm-pool-size.sh). Run it on each box (dev, staging,
-# production); it changes nothing and serves nothing over HTTP.
+# compared with what HAXcms ships (scripts/docker/opcache.ini, apcu.ini and the
+# pool sizing in scripts/haxcms-tune.sh, which applies them). Run it on each
+# box (dev, staging, production); it changes nothing and serves nothing over
+# HTTP.
 #
 #   sudo bash scripts/perf-check.sh            # sudo lets it read the FPM pool
 #   sudo bash scripts/perf-check.sh 8.3        # pick a PHP version when several are installed
@@ -104,8 +105,6 @@ fi
 echo "To change:"
 for p in "${problems[@]}"; do echo "  - $p"; done
 echo
-echo "The settings HAXcms ships: scripts/docker/opcache.ini and scripts/docker/apcu.ini"
-echo "(copy into /etc/php/<version>/fpm/conf.d/), the pool lines from"
-echo "scripts/install/haxcms-fpm-pool.conf plus 'bash scripts/install/fpm-pool-size.sh'"
-echo "(append to the pool file), then restart PHP-FPM."
+echo "To apply them: sudo bash scripts/haxcms-tune.sh (it only raises settings, sizes the"
+echo "pool for this machine, backs up the pool file and reloads PHP-FPM)."
 exit 1
