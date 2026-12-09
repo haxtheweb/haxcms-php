@@ -22,7 +22,8 @@
           { "$ref": "#/$defs/stats" },
           { "$ref": "#/$defs/filters" },
           { "$ref": "#/$defs/table" },
-          { "$ref": "#/$defs/actions" }
+          { "$ref": "#/$defs/actions" },
+          { "$ref": "#/$defs/trace" }
         ]
       }
     }
@@ -111,6 +112,17 @@
         },
         "rowKey": { "type": "string", "description": "Column whose value identifies a row; required when select is true." },
         "select": { "type": "boolean", "default": false, "description": "Rows can be checked; actions with selection send the checked rowKey values." },
+        "rowAction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "param"],
+          "description": "A button (icon plus label) on every row that calls the screen operation again with the query value named by param set to the row's rowKey value (the log plugin's Replay). Needs rowKey.",
+          "properties": {
+            "label": { "type": "string" },
+            "icon": { "type": "string" },
+            "param": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" }
+          }
+        },
         "empty": { "type": "string", "description": "Shown when there are no rows." },
         "paging": {
           "type": "object",
@@ -125,7 +137,7 @@
           }
         }
       },
-      "if": { "properties": { "select": { "const": true } }, "required": ["select"] },
+      "if": { "anyOf": [{ "properties": { "select": { "const": true } }, "required": ["select"] }, { "required": ["rowAction"] }] },
       "then": { "required": ["rowKey"] }
     },
     "actions": {
@@ -173,6 +185,32 @@
             }
           }
         }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "caption", "trace"],
+      "description": "A trace drawn by the trace player (haxcms-trace-player): lanes for the request, hooks, locks and each storage scope, with play, step and a scrubber, and the same events as an ordered list. With compare, the two side by side with their differences marked, ignoring ms and waitedMs. Every string is drawn as text.",
+      "properties": {
+        "type": { "const": "trace" },
+        "caption": { "type": "string", "description": "Accessible name of the player." },
+        "trace": { "$ref": "#/$defs/traceLine" },
+        "compare": { "$ref": "#/$defs/traceLine", "description": "A second transaction to compare with trace, event by event." }
+      }
+    },
+    "traceLine": {
+      "type": "object",
+      "description": "One transaction in the spec/06 export format (Traces, Format).",
+      "required": ["trace", "events"],
+      "properties": {
+        "format": { "type": "integer" },
+        "trace": { "type": ["string", "null"] },
+        "origin": { "type": ["string", "null"] },
+        "site": { "type": ["string", "null"] },
+        "haxcms": { "type": "object" },
+        "caller": { "type": "object" },
+        "events": { "type": "array", "items": { "type": "object" } }
       }
     }
   }

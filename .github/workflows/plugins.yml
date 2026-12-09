@@ -55,3 +55,23 @@ jobs:
         env:
           HAXCMS_PLUGIN_SPEC_DIR: ${{ runner.temp }}/plugin-spec
         run: node test/plugins/run-all.mjs
+      # haxcms-plugins spec/06, Comparing engines in CI: the same cases recorded by this engine and by the reference,
+      # every transaction a spec/06 trace line, compared step by step (--flow: file names may differ). Both files are
+      # uploaded; open one in the trace player (haxcms-trace-player) and Compare a trace with the same one from the other.
+      - name: Record and compare traces
+        if: matrix.php-version == '8.4' && hashFiles('system/backend/php/lib/plugins/spec/scripts/export-traces.mjs') != ''
+        env:
+          HAXCMS_PLUGIN_SPEC_DIR: ${{ runner.temp }}/plugin-spec
+        run: |
+          set -euo pipefail
+          node "$HAXCMS_PLUGIN_SPEC_DIR/scripts/export-traces.mjs" --out traces --runtime php --backend test/plugins/haxcms-php-adapter.mjs --label haxcms-php
+          node "$HAXCMS_PLUGIN_SPEC_DIR/scripts/export-traces.mjs" --out traces --runtime php
+          node "$HAXCMS_PLUGIN_SPEC_DIR/scripts/trace-diff.mjs" traces/reference-php.ndjson traces/haxcms-php-php.ndjson --flow --summary "$GITHUB_STEP_SUMMARY"
+      - name: Upload the traces
+        if: always() && matrix.php-version == '8.4' && hashFiles('traces/*.ndjson') != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: plugin-traces
+          path: traces/*.ndjson
+          retention-days: 14
+          if-no-files-found: ignore

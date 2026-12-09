@@ -802,6 +802,8 @@ class HAXCMSPluginSystem
                 'statusOf' => $opts['statusOf'] ?? null,
                 // the client the request declared, for a trace only (spec/06, Traces); never read for anything else
                 'caller' => array_key_exists('caller', $opts) ? $opts['caller'] : ($_SERVER['HTTP_X_HAX_CLIENT'] ?? null),
+                // who the request said drove it (X-HAX-Actor, agent or human); like caller, only ever recorded on a trace
+                'actor' => array_key_exists('actor', $opts) ? $opts['actor'] : ($_SERVER['HTTP_X_HAX_ACTOR'] ?? null),
             ]);
         } finally {
             self::settle($h);

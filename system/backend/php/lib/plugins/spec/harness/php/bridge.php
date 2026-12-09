@@ -20,6 +20,11 @@ class HarnessStorage {
   public function __construct($state, $pluginDir, $packageStores, $overrides, $refused = []) { $this->state = $state; $this->pluginDir = $pluginDir; $this->packageStores = $packageStores; $this->overrides = $overrides; $this->refused = $refused; }
   public function read($id) {
     if (isset($this->refused[$id])) { throw new Exception($this->refused[$id]); }
+    // the engine records the read on the open trace (spec/06, Traces), as it does for a Node plugin
+    harness_rpc('storage.read', [$id]);
+    return $this->stored($id);
+  }
+  private function stored($id) {
     if (array_key_exists($id, $this->overrides)) { return $this->overrides[$id]; }
     if (isset($this->packageStores[$id])) { return json_decode(file_get_contents($this->pluginDir . '/data/' . $this->packageStores[$id]), true); }
     return $this->state[$id] ?? null;
@@ -37,12 +42,12 @@ class HarnessStorage {
     // the engine holds the store's update lock (spec/04) while this runs, and hands back the value as stored now
     $this->state[$id] = harness_rpc('storage.lock', [$id, 'acquire']);
     try {
-      $next = $fn($this->read($id));
+      $next = $fn($this->stored($id));
       if ($next !== null) { $this->write($id, $next); }
     } finally {
       harness_rpc('storage.lock', [$id, 'release']);
     }
-    return $next === null ? $this->read($id) : $next;
+    return $next === null ? $this->stored($id) : $next;
   }
 }
 

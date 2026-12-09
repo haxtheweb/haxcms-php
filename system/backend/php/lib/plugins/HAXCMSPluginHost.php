@@ -442,38 +442,37 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         }
         return $out;
     }
-    public function saveConfig($id, $values)
+    /**
+     * Writes a plugin's saved settings: the engine calls this between config.before.save and config.after.save, so
+     * they are on disk before an after hook runs (spec/06: config.after.save fires once configuration was written).
+     */
+    public function persistConfig($p)
     {
-        $r = parent::saveConfig($id, $values);
-        $p = $this->get($id);
-        if ($r['status'] === 200 && $p) {
-            $secret = $this->secretFields($p);
-            $site = $this->settingsSite($p);
-            $plain = [];
-            $hidden = [];
-            foreach (array_keys($p->explicit) as $k) {
-                if (isset($secret[$k])) {
-                    $hidden[$k] = $p->settings[$k] ?? null;
-                } else {
-                    $plain[$k] = $p->settings[$k] ?? null;
-                }
-            }
-            // a transaction that fails puts the record back too
-            $record = HAXCMSPluginRecords::recordFile($this->configDir, $site, $p->id);
-            if ($record !== null) {
-                $this->rememberFile($record);
-            }
-            HAXCMSPluginRecords::saveSettings($this->configDir, $site, $p->id, $plain);
-            if ($secret) {
-                $file = HAXCMSPluginRecords::secretsFile($this->configDir, $site, $p->id);
-                if ($file === null) {
-                    throw new RuntimeException("{$p->id}: this site's private folder is not available for its secret settings");
-                }
-                $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
-                $this->writeFile($file, json_encode((object) $hidden, $flags) . "\n", 0600);
+        $secret = $this->secretFields($p);
+        $site = $this->settingsSite($p);
+        $plain = [];
+        $hidden = [];
+        foreach (array_keys($p->explicit) as $k) {
+            if (isset($secret[$k])) {
+                $hidden[$k] = $p->settings[$k] ?? null;
+            } else {
+                $plain[$k] = $p->settings[$k] ?? null;
             }
         }
-        return $r;
+        // a transaction that fails puts the record back too
+        $record = HAXCMSPluginRecords::recordFile($this->configDir, $site, $p->id);
+        if ($record !== null) {
+            $this->rememberFile($record);
+        }
+        HAXCMSPluginRecords::saveSettings($this->configDir, $site, $p->id, $plain);
+        if ($secret) {
+            $file = HAXCMSPluginRecords::secretsFile($this->configDir, $site, $p->id);
+            if ($file === null) {
+                throw new RuntimeException("{$p->id}: this site's private folder is not available for its secret settings");
+            }
+            $flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+            $this->writeFile($file, json_encode((object) $hidden, $flags) . "\n", 0600);
+        }
     }
     /** A plugin's settings for a screen: the form, and the values with every secret replaced by whether it is set. */
     public function settingsView($id)

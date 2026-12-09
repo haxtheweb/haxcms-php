@@ -2,6 +2,7 @@
 // Runs the executable spec conformance cases (conformance/cases/*.yaml with a `run` block) against the
 // reference harness. A real backend runs the same cases through its own adapter (spec/13 section 9).
 // Usage: node conformance/run.mjs [--json] [--case <id>] [--runtime nodejs|php] [--backend <adapter module>]
+//        [--traces <file> [--trace-label <engine>]]   every case's transactions as spec/06 trace lines, labelled <engine>-<runtime>
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,7 @@ import { parse } from "yaml";
 import { MemoryBackend } from "../harness/memory-backend.mjs";
 import { check } from "../harness/expect.mjs";
 import { step } from "../harness/steps.mjs";
+import { traceFileArg, traceLabelArg, startTraceFile, recordTraces, saveCaseTraces } from "../harness/trace-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -18,6 +20,9 @@ const backendFactory = backendArg ? await import((await import("node:url")).path
 const only = args.includes("--case") ? args[args.indexOf("--case") + 1] : null;
 // --runtime php runs the fixtures' PHP entries (through harness/php/bridge.php in the reference); default nodejs
 const runtime = args.includes("--runtime") ? args[args.indexOf("--runtime") + 1] : "nodejs";
+const traceFile = traceFileArg(args);
+const traceLabel = traceLabelArg(args, backendArg ? "backend" : "reference");
+startTraceFile(traceFile);
 const fx = (p) => (typeof p === "string" ? join(root, p.includes("/") ? p : `conformance/fixtures/${p}`) : { ...p, path: join(root, p.path.includes("/") ? p.path : `conformance/fixtures/${p.path}`) });
 
 async function runCase(c) {
@@ -40,6 +45,7 @@ async function runCase(c) {
     if (backend.close) backend.close();
     return null;
   }
+  if (traceFile) recordTraces(backend);
   await backend.load((r.plugins || []).map(fx), r.load || {});
   backend.execFakes = r.exec || {};
   backend.fetchFakes = r.fetch || {};
@@ -49,6 +55,7 @@ async function runCase(c) {
   if (r.expect) errors.push(...check({ statusOf: Object.fromEntries(backend.status().map((x) => [x.id, x.status])), log: backend.log }, r.expect));
   const vars = {};
   for (const [i, s] of (r.steps || []).entries()) { const res = await step(backend, s, vars); errors.push(...res.errors.map((e) => `step ${i + 1}: ${e}`)); }
+  await saveCaseTraces(traceFile, backend, c.id, `${traceLabel}-${backendRuntime}`);
   return errors;
 }
 

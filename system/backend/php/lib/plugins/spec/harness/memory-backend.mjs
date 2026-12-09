@@ -883,6 +883,12 @@ export class MemoryBackend {
   }
 
   // ---- settings (spec/13 section 7) ----
+  // where a backend writes a plugin's saved settings (its record, and any secrets); the reference keeps them in memory
+  // and names the file. Called between config.before.save and config.after.save.
+  async persistConfig(p) {
+    // the plugin's record (spec/03): one JSON document per plugin in the system config folder
+    if (!this.tracesFiles) this.trace("write", { scope: "system", path: `plugins/${p.id}.json` });
+  }
   async saveConfig(id, values) {
     const p = this.get(id);
     const subject = { plugin: id, scope: "system", values: { ...p.settings, ...values } };
@@ -890,9 +896,9 @@ export class MemoryBackend {
     if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
     const prev = { ...p.settings };
     p.settings = { ...before.subject.values };
-    // the plugin's record (spec/03): one JSON document per plugin in the system config folder
-    if (!this.tracesFiles) this.trace("write", { scope: "system", path: `plugins/${id}.json` });
     for (const k of Object.keys(values)) p.explicit.add(k);
+    // the settings are written before config.after.save fires, so an after hook finds them saved
+    await this.persistConfig(p);
     await this.fire("config.after.save", { ...before.subject }, { previous: prev, configOf: id });
     if (p.status === "active" || p.status === "inactive") await this.refreshStatus(p);
     return { status: 200, body: { status: p.status }, warnings: before.warnings || [] };
@@ -1342,7 +1348,10 @@ export class MemoryBackend {
   // scopes, paths relative to their scope's root, lock steps and statuses.
   // traceSetting: the subscription asks only while that boolean setting of its plugin is on (the log plugin's
   // traces setting), so with it off core keeps no recorder
+  // traceAll: record every transaction's trace whether or not a plugin subscribes, and keep each as a spec/06 export
+  // line in exportedTraces (spec/06, Comparing engines in CI). A subscriber is still handed a trace only as before.
   traceWanted() {
+    if (this.traceAll) return true;
     return this.plugins.some((p) => p.status === "active" && p.tier !== "site" && (p.manifest.hooks || []).some((h) => h && h.name === "transaction.after.end" && h.trace === true && (!h.traceSetting || (p.settings || {})[h.traceSetting] === true)));
   }
   // where a trace came from (spec/06, Traces): the client a request names in X-HAX-Client, as one of the names in
@@ -1355,11 +1364,29 @@ export class MemoryBackend {
     if (!m || !Object.hasOwn(TRACE_CALLERS.callers, m[1]) || !new RegExp(TRACE_CALLERS.versionPattern).test(m[2])) return { name: "unknown", declared: true };
     return { name: m[1], version: m[2], declared: true };
   }
-  static callerHeader(headers) {
+  static callerHeader(headers, name = TRACE_CALLERS.header) {
     if (!headers || typeof headers !== "object") return null;
-    const want = TRACE_CALLERS.header.toLowerCase();
+    const want = name.toLowerCase();
     const key = Object.keys(headers).find((k) => k.toLowerCase() === want);
     return key === undefined ? null : headers[key];
+  }
+  // who the client says drove the request (X-HAX-Actor): one of the actors in schema/trace-callers.json, or nothing.
+  // Like the client, a claim recorded on a trace and never a credential.
+  static declaredActor(value) {
+    if (value === undefined || value === null || value === "") return null;
+    const raw = String(Array.isArray(value) ? value[0] : value).trim().toLowerCase();
+    return TRACE_CALLERS.actors.includes(raw) ? raw : null;
+  }
+  static actorHeader(headers) {
+    return MemoryBackend.callerHeader(headers, TRACE_CALLERS.actorHeader);
+  }
+  // one finished transaction as a spec/06 export line, kept when traceAll is on
+  // `upTo`: the events before transaction.after.end fired, which is not in the trace (spec/06, What is recorded)
+  exportTrace(tx, upTo) {
+    if (!this.traceAll || !tx || !tx.__trace) return;
+    const info = tx.__traceInfo || {};
+    this.exportedTraces = this.exportedTraces || [];
+    this.exportedTraces.push({ format: TRACE_CALLERS.format, trace: tx.id, origin: tx.origin, site: this.site && this.site.id ? String(this.site.id) : null, ...(info.haxcms ? { haxcms: info.haxcms } : {}), ...(info.caller ? { caller: info.caller } : {}), ...(info.actor ? { actor: info.actor } : {}), events: structuredClone(tx.__trace.slice(0, upTo)) });
   }
   trace(kind, fields = {}) {
     const tx = this.currentTx;
@@ -1398,8 +1425,8 @@ export class MemoryBackend {
   // ---- transactions (spec/06): nested ones join the outer one ----
   // atomic (opt-in): every record, store and site file the transaction wrote is put back if it fails, and no commit is
   // made; the default stays as before (writes that happened stay), which is what the outline editor relies on
-  // caller: the X-HAX-Client value of the request that opened the transaction, when a client sent one (spec/06, Traces)
-  async transaction(fn, { bulk = true, origin = "harness", atomic = false, lock = null, statusOf = null, op: opName = null, caller = null } = {}) {
+  // caller / actor: the X-HAX-Client and X-HAX-Actor values of the request that opened the transaction, when a client sent them (spec/06, Traces)
+  async transaction(fn, { bulk = true, origin = "harness", atomic = false, lock = null, statusOf = null, op: opName = null, caller = null, actor = null } = {}) {
     if (this.currentTx) {
       if (atomic && !this.currentTx.atomic) throw new Error(`an atomic transaction cannot join the open non-atomic one (${this.currentTx.origin})`);
       return fn(this.currentTx);
@@ -1412,7 +1439,8 @@ export class MemoryBackend {
       // where the trace came from: the backend that recorded it, which it knows about itself, and the client the
       // request declared, if any (spec/06, Traces)
       const declared = MemoryBackend.declaredCaller(caller);
-      Object.defineProperty(tx, "__traceInfo", { value: { format: TRACE_CALLERS.format, haxcms: { ...this.haxcms }, ...(declared ? { caller: declared } : {}) }, enumerable: false });
+      const who = MemoryBackend.declaredActor(actor);
+      Object.defineProperty(tx, "__traceInfo", { value: { format: TRACE_CALLERS.format, haxcms: { ...this.haxcms }, ...(declared ? { caller: declared } : {}), ...(who ? { actor: who } : {}) }, enumerable: false });
     }
     // the operation a trace names: a plugin operation's id, or the core operation a backend names (op)
     const op = opName || (String(origin).startsWith("operation:") ? String(origin).slice("operation:".length) : undefined);
@@ -1429,7 +1457,9 @@ export class MemoryBackend {
       tx.marks = {}; // marked work (a commit, a reindex) is dropped with the writes
       if (lock) this.trace("lock", { lock: "released", scope: "site" });
       this.trace("response", { op, status });
+      const traced = tx.__trace ? tx.__trace.length : 0;
       await this.fire("transaction.after.end", tx, { transaction: tx });
+      this.exportTrace(tx, traced);
       const e = new Error(message); e.rolledBack = true; e.status = status; throw e;
     };
     try {
@@ -1447,7 +1477,9 @@ export class MemoryBackend {
       // statusOf: a backend whose operation answers the request inside the transaction names the status it sent
       const sent = typeof statusOf === "function" ? Number(statusOf(result)) || undefined : undefined;
       this.trace("response", { op, status: sent || (tx.ok ? 200 : (end.veto && end.veto.status) || 409) });
+      const traced = tx.__trace ? tx.__trace.length : 0;
       await this.fire("transaction.after.end", tx, { transaction: tx });
+      this.exportTrace(tx, traced);
       return result;
     } finally {
       this.currentTx = null;
@@ -1516,6 +1548,8 @@ export class MemoryBackend {
           case "entities.save": return ctx.entities.save(a, b);
           case "entities.delete": return ctx.entities.delete(a, b);
           case "storage.write": await ctx.storage.write(a, b); return true;
+          // a PHP plugin reads its stores from the state it was handed; this only records the read on the trace
+          case "storage.read": if (this.currentTx && this.currentTx.__trace && p.stores[a]) this.trace("read", this.storePlace(p, a)); return true;
           // ctx->storage->update in PHP: the engine takes the store's update lock (the same queue a Node plugin's
           // update waits in) and holds it until PHP has read, changed and written the value
           case "storage.lock": {
@@ -1682,7 +1716,7 @@ export class MemoryBackend {
     try {
       // x-hax-transaction: atomic wraps the whole operation; a veto it returns or a throw rolls everything back
       const r = op.atomic
-        ? await this.transaction(async () => { ctx = makeOpCtx(); const out = await this.invoke(p, "operation", operationId, ctx, [req]); return out.value && out.value.__veto ? out.value : out; }, { bulk: true, atomic: true, origin: `operation:${operationId}`, caller: MemoryBackend.callerHeader(req.headers) })
+        ? await this.transaction(async () => { ctx = makeOpCtx(); const out = await this.invoke(p, "operation", operationId, ctx, [req]); return out.value && out.value.__veto ? out.value : out; }, { bulk: true, atomic: true, origin: `operation:${operationId}`, caller: MemoryBackend.callerHeader(req.headers), actor: MemoryBackend.actorHeader(req.headers) })
         : await this.invoke(p, "operation", operationId, ctx, [req]);
       if (r.missing) return { status: 501, body: { error: `operation ${operationId} is not implemented in ${this.runtime}` } };
       const v = r.value;
@@ -1764,7 +1798,8 @@ export class MemoryBackend {
       if (this.running.has(key)) { this.log.push({ level: "info", plugin: p.id, message: `${sub.name}: not re-entered while it is already running` }); continue; }
       this.running.add(key);
       const handed = structuredClone(current);
-      if (fullTrace && sub.trace === true && p.tier !== "site" && handed && typeof handed === "object") {
+      // a subscriber with a traceSetting gets the trace only while that setting is on, whatever else asked for one
+      if (fullTrace && sub.trace === true && p.tier !== "site" && (!sub.traceSetting || (p.settings || {})[sub.traceSetting] === true) && handed && typeof handed === "object") {
         handed.trace = structuredClone(fullTrace);
         if (traceInfo) handed.traceInfo = structuredClone(traceInfo);
       }
