@@ -79,6 +79,11 @@ class GitAutoPushAfterReleaseTest extends TestCase
         $remote = $this->tmpRoot . '/remote.git';
         exec('git init -q --bare ' . escapeshellarg($remote));
         $this->git($siteDir, 'init -q -b main');
+        // an identity of its own, so gitCommit never falls back to the
+        // placeholder identity (GitWrapperTest covers that, and its
+        // environment would outlive these tests on a machine without one)
+        $this->git($siteDir, 'config user.name Tester');
+        $this->git($siteDir, 'config user.email tester@example.com');
         $this->git($siteDir, 'add -A');
         $this->git($siteDir, 'commit -q -m start');
         $this->git($siteDir, 'remote add origin ' . escapeshellarg($remote));
