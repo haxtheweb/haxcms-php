@@ -1,6 +1,7 @@
 <?php
 use PHPUnit\Framework\TestCase;
 require_once __DIR__ . '/OperationsTestHaxcms.php';
+require_once __DIR__ . '/../../lib/StorageResolver.php';
 
 /**
  * Characterization tests for the Operations site-lifecycle route seam:
@@ -172,6 +173,159 @@ class OperationsSiteLifecycleTest extends TestCase
     {
         // OperationsTestHaxcms::getUniqueName appends '-copy'.
         return $this->siteName . '-copy';
+    }
+
+    // =========================================================================
+    // Site _config travels with the site; the private scopes never do
+    // (haxtheweb/issues#3447, json-outline-schema ENTITIES.md "The rule").
+    // Parity: haxcms-nodejs test/unit/site-config-travels.test.cjs.
+    // =========================================================================
+
+    private const PRIVATE_MARKER = 'private-record-never-published';
+
+    private function publicConfigFiles(): array
+    {
+        return array(
+            '_config/entities/regions.json' => json_encode(array(
+                'items' => array(array('id' => 'footer-note', 'location' => '_config/regions/footer-note.html')),
+            )),
+            '_config/regions/footer-note.html' => '<p>Made with HAX</p>',
+        );
+    }
+
+    /**
+     * A site with public region records in its _config and a private record
+     * in its siteData folder (in the HAXcms-level config, outside the site).
+     * Returns the siteData folder.
+     */
+    private function seedConfigAndPrivateData(string $name): string
+    {
+        $siteDir = $this->buildMinimalSiteFixture($name);
+        foreach ($this->publicConfigFiles() as $rel => $body) {
+            @mkdir(dirname($siteDir . '/' . $rel), 0777, true);
+            file_put_contents($siteDir . '/' . $rel, $body);
+        }
+        $resolved = StorageResolver::resolve('siteData', array(
+            'site' => array('siteDirectory' => $siteDir, 'id' => 'orig-' . $name),
+            'systemDirectory' => $this->configDir,
+        ));
+        @mkdir($resolved['directory'] . '/plugins', 0777, true);
+        file_put_contents(
+            $resolved['directory'] . '/plugins/example.json',
+            json_encode(array('secret' => self::PRIVATE_MARKER))
+        );
+        return $resolved['directory'];
+    }
+
+    private function assertPublicConfig(string $folder, string $label): void
+    {
+        foreach ($this->publicConfigFiles() as $rel => $body) {
+            $this->assertSame($body, @file_get_contents($folder . '/' . $rel), $label . ' keeps ' . $rel);
+        }
+    }
+
+    private function assertNoPrivateData(string $folder, string $label): void
+    {
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($folder, FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($it as $file) {
+            if ($file->isLink() || !$file->isFile()) {
+                continue;
+            }
+            $rel = substr($file->getPathname(), strlen($folder) + 1);
+            $this->assertStringNotContainsString('siteData/', $rel, $label . ' holds no private scope folder');
+            $this->assertStringEndsNotWith('.haxcms-owner.json', $rel, $label . ' holds no owner record');
+            $this->assertStringNotContainsString(
+                self::PRIVATE_MARKER,
+                (string) file_get_contents($file->getPathname()),
+                $label . ' holds no private record (' . $rel . ')'
+            );
+        }
+    }
+
+    private function assertPrivateDataKept(string $siteData): void
+    {
+        $record = json_decode((string) @file_get_contents($siteData . '/plugins/example.json'), true);
+        $this->assertSame(self::PRIVATE_MARKER, $record['secret'] ?? null, 'the private data stays where it was');
+    }
+
+    public function testCloneKeepsSiteConfigAndCarriesNoPrivateData(): void
+    {
+        $siteData = $this->seedConfigAndPrivateData($this->siteName);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName));
+
+        $result = $this->ops->cloneSite();
+
+        $this->assertSame(200, $result['status']);
+        $cloneDir = HAXCMS_ROOT . '/_sites/' . $this->cloneName();
+        $this->assertPublicConfig($cloneDir, 'the clone');
+        $this->assertNoPrivateData($cloneDir, 'the clone');
+        $cloned = json_decode(file_get_contents($this->siteJsonPath($this->cloneName())));
+        $this->assertNotSame('orig-' . $this->siteName, $cloned->id, 'the clone has a new id');
+        $cloneSiteData = StorageResolver::resolve('siteData', array(
+            'site' => array('siteDirectory' => $cloneDir, 'id' => (string) $cloned->id),
+            'systemDirectory' => $this->configDir,
+        ));
+        $this->assertDirectoryDoesNotExist($cloneSiteData['directory'], 'the clone starts with no private data');
+        $this->assertPrivateDataKept($siteData);
+    }
+
+    public function testExportZipHoldsSiteConfigAndNothingPrivate(): void
+    {
+        if (!class_exists('ZipArchive')) {
+            $this->markTestSkipped('ZipArchive extension not available');
+        }
+        $this->seedConfigAndPrivateData($this->siteName);
+        @mkdir(HAXCMS_ROOT . '/_published', 0777, true);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName));
+
+        $result = $this->ops->downloadSite();
+
+        $this->assertSame(200, $result['status']);
+        $zip = new ZipArchive();
+        $this->assertTrue($zip->open(HAXCMS_ROOT . '/_published/' . basename($result['data']['link'])) === true);
+        // the zip's entries are relative to the site folder, with or without a
+        // leading folder name; match on the end of the entry name
+        $found = array();
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = $zip->getNameIndex($i);
+            $this->assertStringNotContainsString('siteData/', $name, 'the zip holds no private scope folder');
+            $this->assertStringEndsNotWith('.haxcms-owner.json', $name);
+            $body = $zip->getFromIndex($i);
+            if (is_string($body)) {
+                $this->assertStringNotContainsString(self::PRIVATE_MARKER, $body, 'the zip holds no private record (' . $name . ')');
+            }
+            foreach ($this->publicConfigFiles() as $rel => $expected) {
+                if ($name === $rel || substr($name, -strlen('/' . $rel)) === '/' . $rel) {
+                    $found[$rel] = $body;
+                }
+            }
+        }
+        $zip->close();
+        foreach ($this->publicConfigFiles() as $rel => $expected) {
+            $this->assertSame($expected, $found[$rel] ?? null, 'the zip has ' . $rel);
+        }
+    }
+
+    public function testArchiveKeepsSiteConfigAndLeavesPrivateDataBehind(): void
+    {
+        $siteData = $this->seedConfigAndPrivateData($this->siteName);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName));
+
+        $result = $this->ops->archiveSite();
+
+        $this->assertSame(200, $result['status']);
+        $archived = HAXCMS_ROOT . '/_archived/' . $result['data']['archivedName'];
+        $this->assertPublicConfig($archived, 'the archive');
+        $this->assertNoPrivateData($archived, 'the archive');
+        $this->assertPrivateDataKept($siteData);
     }
 
     // =========================================================================
