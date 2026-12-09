@@ -197,6 +197,16 @@ XML;
         )));
     }
 
+    public function testOdtRefusesADoctypeWrittenInUtf16()
+    {
+        $xml = '<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE x [<!ENTITY a "aaaa">]><office:document-content ' . self::NS
+            . '><office:body><office:text><text:p>&a;</text:p></office:text></office:body></office:document-content>';
+        $bytes = "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8');
+        $this->assertSame(0, preg_match('/<!DOCTYPE|<!ENTITY/i', $bytes), 'the bytes do not spell the declaration');
+        $this->expectExceptionMessageMatches('/not valid OpenDocument XML/');
+        OdtToHtml::convertFile($this->buildOdt(array('noContent' => true, 'raw' => $bytes)));
+    }
+
     public function testOdtNumberedHeadingsInsideAListStayHeadings()
     {
         $body = '<text:list text:style-name="L1"><text:list-item><text:h text:outline-level="1">First</text:h></text:list-item>'

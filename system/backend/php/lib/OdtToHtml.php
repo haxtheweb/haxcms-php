@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/BoundedZip.php';
+require_once __DIR__ . '/SafeXml.php';
 /**
  * OpenDocument Text (.odt) to semantic HTML.
  *
@@ -1020,20 +1021,11 @@ class OdtToHtml
         if ($xml === false || strlen($xml) > self::MAX_XML_BYTES) {
             throw new \Exception('The .' . $ext . ' file\'s ' . $path . ' is too large to import.');
         }
-        // Security: no DTD / entity declarations (billion laughs); ODF never needs them
-        if (preg_match('/<!DOCTYPE|<!ENTITY/i', $xml)) {
-            throw new \Exception('The .' . $ext . ' file\'s ' . $path . ' is not valid OpenDocument XML.');
-        }
-        $dom = new \DOMDocument();
-        $dom->preserveWhiteSpace = true;
-        // lenient like the Node parser (htmlparser2), so a slightly broken
-        // file still imports the same way on both backends
-        $dom->recover = true;
-        $previous = libxml_use_internal_errors(true);
-        $loaded = $dom->loadXML($xml, LIBXML_NONET | LIBXML_COMPACT | LIBXML_PARSEHUGE);
-        libxml_clear_errors();
-        libxml_use_internal_errors($previous);
-        if (!$loaded) {
+        // Security (SEC-DOS): no DTD, in any encoding (SafeXml); ODF never needs
+        // one. Lenient like the Node parser (htmlparser2), so a slightly broken
+        // file still imports the same way on both backends.
+        $dom = \SafeXml::parse($xml, LIBXML_COMPACT | LIBXML_PARSEHUGE, true);
+        if ($dom === null) {
             throw new \Exception('The .' . $ext . ' file\'s ' . $path . ' is not valid OpenDocument XML.');
         }
         return $dom;

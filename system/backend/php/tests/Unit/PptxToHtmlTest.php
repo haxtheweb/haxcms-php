@@ -114,4 +114,34 @@ class PptxToHtmlTest extends TestCase
         $this->expectExceptionMessageMatches('/not valid PowerPoint XML/');
         PptxToHtml::convertFile($path);
     }
+
+    /**
+     * A slide written in UTF-16 does not spell "<!DOCTYPE" in its bytes, but
+     * libxml still reads its DOCTYPE and entities; it is refused all the same,
+     * before any entity is expanded.
+     */
+    public function testRefusesADoctypeWrittenInUtf16()
+    {
+        $dtd = '<!ENTITY e0 "AAAAAAAAAA">';
+        for ($i = 1; $i <= 5; $i++) {
+            $dtd .= '<!ENTITY e' . $i . ' "' . str_repeat('&e' . ($i - 1) . ';', 10) . '">';
+        }
+        $utf8 = '<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE p:sld [' . $dtd . ']><p:sld ' . self::NS
+            . '><p:cSld><p:spTree>' . $this->shape('title', array('&e5;')) . '</p:spTree></p:cSld></p:sld>';
+        foreach (array("\xFF\xFE" . mb_convert_encoding($utf8, 'UTF-16LE', 'UTF-8'), "\xFE\xFF" . mb_convert_encoding($utf8, 'UTF-16BE', 'UTF-8')) as $slide) {
+            $this->assertSame(0, preg_match('/<!DOCTYPE|<!ENTITY/i', $slide), 'the bytes do not spell the declaration');
+            $path = $this->zipOf(array('ppt/slides/slide1.xml' => $slide));
+            try {
+                PptxToHtml::convertFile($path);
+                $this->fail('a UTF-16 DOCTYPE must be refused');
+            } catch (\Exception $e) {
+                $this->assertStringContainsString('not valid PowerPoint XML', $e->getMessage());
+            }
+        }
+        // an ordinary slide in UTF-16 still converts
+        $plain = '<?xml version="1.0" encoding="UTF-16"?><p:sld ' . self::NS . '><p:cSld><p:spTree>'
+            . $this->shape('title', array('Wide title')) . '</p:spTree></p:cSld></p:sld>';
+        $path = $this->zipOf(array('ppt/slides/slide1.xml' => "\xFF\xFE" . mb_convert_encoding($plain, 'UTF-16LE', 'UTF-8')));
+        $this->assertSame('<h1>Wide title</h1>', PptxToHtml::convertFile($path));
+    }
 }
