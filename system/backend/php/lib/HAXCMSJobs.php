@@ -60,18 +60,21 @@ class HAXCMSJobStopped extends RuntimeException
 {
 }
 
-/** What a runner gets: the job id, its input and step(). */
+/** What a runner gets: the job id, its input, who started it and step(). */
 class HAXCMSJobContext
 {
     public $id;
     public $input;
+    // who started the job: what it does, it does as them
+    public $owner;
     private $jobs;
 
-    public function __construct($jobs, $id, $input)
+    public function __construct($jobs, $id, $input, $owner = '')
     {
         $this->jobs = $jobs;
         $this->id = $id;
         $this->input = $input;
+        $this->owner = is_string($owner) ? $owner : '';
     }
 
     /** Report a step, with optional progress array('done' => n, 'total' => n|null). */
@@ -478,7 +481,7 @@ class HAXCMSJobs
             if (!$kind) {
                 throw new RuntimeException('job kind "' . $record['kind'] . '" is not registered');
             }
-            $result = call_user_func($kind['run'], $input, new HAXCMSJobContext($this, $id, $input));
+            $result = call_user_func($kind['run'], $input, new HAXCMSJobContext($this, $id, $input, isset($record['owner']) ? $record['owner'] : ''));
             $outcome = array(
                 'state' => 'done',
                 'result' => is_array($result) && count($result) > 0 && array_keys($result) !== range(0, count($result) - 1)

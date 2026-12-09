@@ -1,0 +1,74 @@
+<?php
+/**
+ * The kinds of long-running job this backend runs (haxtheweb/issues#3460).
+ * Every file that can run a job (the routes that start one, and the job
+ * routes, which run queued jobs a finished one made room for) includes this
+ * file, so a kind is always registered before a job of that kind runs.
+ * Mirrors haxcms-nodejs src/lib/jobKinds.js.
+ *
+ * site-download: zip a site into the published directory.
+ * - Input is array('siteName') only. Who may download the site was checked by
+ *   the route that started the job; the job runs as the person who started it.
+ * - Steps: collect (load the site), zip (build the archive).
+ * - Result: array('link', 'name'), the same as the download route's direct
+ *   answer.
+ * - The archive keeps its unguessable name and is swept like any other
+ *   download (lib/SiteExport.php); removing the job removes it too.
+ */
+include_once dirname(__FILE__) . '/HAXCMSJobs.php';
+include_once dirname(__FILE__) . '/SiteExport.php';
+
+class HAXCMSJobKinds
+{
+    // a published archive name: <site>-<32 hex>.zip (SiteExport::randomName)
+    const ARCHIVE_NAME = '/^[A-Za-z0-9._-]+-[0-9a-f]{32}\.zip$/';
+
+    /** The archive a download link names, or null for anything else. */
+    public static function archivePathFromLink($link)
+    {
+        $name = basename((string) $link);
+        if (preg_match(self::ARCHIVE_NAME, $name) !== 1) {
+            return null;
+        }
+        return HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->publishedDirectory . '/' . $name;
+    }
+
+    public static function register()
+    {
+        HAXCMSJobs::registerKind('site-download', array(
+            'steps' => array('collect', 'zip'),
+            'run' => function ($input, $ctx) {
+                $ctx->step('collect');
+                $siteName = is_array($input) && isset($input['siteName']) ? (string) $input['siteName'] : '';
+                $site = $siteName !== '' ? $GLOBALS['HAXCMS']->loadSite($siteName) : null;
+                $name = $site && isset($site->manifest->metadata->site->name) ? $site->manifest->metadata->site->name : '';
+                $dir = HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $name;
+                if ($name === '' || !is_dir($dir)) {
+                    throw new HAXCMSJobError('This site could not be found.');
+                }
+                $ctx->step('zip');
+                $export = SiteExport::export($dir, $name);
+                if ($export === false) {
+                    throw new HAXCMSJobError('Unable to download site');
+                }
+                include_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+                HAXCMSPluginSystem::event($site, 'site.after.export', HAXCMSPluginSystem::siteSummary($site), array(
+                    'user' => HAXCMSPluginSystem::userRecord($ctx->owner),
+                    'extra' => array('format' => 'zip'),
+                ));
+                return array('link' => $export['link'], 'name' => $export['name']);
+            },
+            'cleanup' => function ($job) {
+                $link = is_array($job) && isset($job['result']) && is_array($job['result']) && isset($job['result']['link'])
+                    ? $job['result']['link']
+                    : '';
+                $file = self::archivePathFromLink($link);
+                if ($file !== null && is_file($file)) {
+                    @unlink($file);
+                }
+            },
+        ));
+    }
+}
+
+HAXCMSJobKinds::register();

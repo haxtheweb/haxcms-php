@@ -1,6 +1,8 @@
 <?php
 include_once dirname(__FILE__) . '/../../siteRoutes/SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../HAXCMSJobs.php';
+// job kinds must be registered wherever a queued job can be run
+include_once dirname(__FILE__) . '/../../HAXCMSJobKinds.php';
 /**
  * Long-running jobs (haxtheweb/issues#3460):
  * GET  v1/jobs                 the signed-in person's jobs, newest first

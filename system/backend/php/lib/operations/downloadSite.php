@@ -33,6 +33,24 @@ trait OperationsRouteDownloadSite {
         return HAXCMSPluginSystem::vetoFailure($pre['veto']);
       }
       $siteName = $site->manifest->metadata->site->name;
+      // haxtheweb/issues#3460: a client that asks for a job ("job": true)
+      // gets the job at once and polls GET /jobs/{jobId}; the zip is built by
+      // the site-download job kind (lib/HAXCMSJobKinds.php). Without it the
+      // answer is the zip link, as before, for the CLI, MCP and older front ends.
+      if (isset($this->params['job']) && $this->params['job'] === true) {
+        include_once __DIR__ . '/../HAXCMSJobKinds.php';
+        $owner = $GLOBALS['HAXCMS']->getActiveUserName();
+        $job = HAXCMSJobs::startJob(
+          $GLOBALS['HAXCMS'],
+          'site-download',
+          array('siteName' => $siteName),
+          is_string($owner) ? $owner : ''
+        );
+        return array(
+          'status' => 200,
+          'data' => array('job' => $job)
+        );
+      }
       $dir = HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $siteName;
       // Security: unguessable name, stale exports swept (lib/SiteExport.php)
       SiteExport::$ttlSeconds = self::$downloadZipTtlSeconds;
