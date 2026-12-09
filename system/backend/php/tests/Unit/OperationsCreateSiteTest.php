@@ -463,6 +463,78 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertSame('<h2>Intro</h2>', file_get_contents($this->siteDir() . '/_config/templates/t-intro.html'));
     }
 
+    // An import's own config and lineage (haxtheweb/issues#2743). Parity:
+    // haxcms-nodejs test/unit/site-zip-config-import.test.cjs.
+    private function importLineage(): array
+    {
+        return array(array(
+            'title' => 'Intro to the Web',
+            'source' => 'https://course.example.edu/intro-to-the-web/',
+            'author' => array('name' => 'Example University'),
+            'license' => array('id' => 'CC-BY-SA-4.0', 'url' => 'https://creativecommons.org/licenses/by-sa/4.0/'),
+            'modified' => false,
+            'date' => '2026-09-01',
+        ));
+    }
+
+    public function testAnImportsConfigAndLineageAreSavedThroughTheEntityLayer(): void
+    {
+        $result = $this->runCreateSite(
+            array('name' => 'Imported Site', 'theme' => 'my-theme'),
+            array(
+                'structure' => 'import',
+                'items' => array(),
+                'config' => array(
+                    'regions' => array(array('id' => 'r-footer', 'title' => 'r-footer', 'order' => 0,
+                        'metadata' => array('region' => 'footerPrimary', 'visibility' => 'everywhere', 'page' => null),
+                        'content' => '<p>Footer</p><script>alert(1)</script>')),
+                    'templates' => array(array('id' => 't-intro', 'title' => 'Intro', 'order' => 0,
+                        'metadata' => array('templateType' => 'area'), 'content' => '<h2>Intro</h2>')),
+                ),
+                'lineage' => $this->importLineage(),
+            )
+        );
+        $this->assertSame(200, $result['status']);
+        $regions = json_decode(file_get_contents($this->siteDir() . '/_config/entities/regions.json'), true);
+        $this->assertSame(array('r-footer'), array_column($regions['items'], 'id'));
+        $this->assertStringNotContainsString('<script', file_get_contents($this->siteDir() . '/_config/regions/r-footer.html'));
+        $templates = json_decode(file_get_contents($this->siteDir() . '/_config/entities/templates.json'), true);
+        $this->assertSame(array('t-intro'), array_column($templates['items'], 'id'));
+        $lineage = json_decode(file_get_contents($this->siteDir() . '/_config/lineage.json'), true);
+        $this->assertSame($this->importLineage(), $lineage['entries']);
+    }
+
+    public function testAnImportedLineageThatBreaksTheRulesIsReportedAndTheSiteStillMade(): void
+    {
+        $lineage = $this->importLineage();
+        $lineage[0]['source'] = 'javascript:alert(1)';
+        $result = $this->runCreateSite(
+            array('name' => 'Imported Site', 'theme' => 'my-theme'),
+            array('structure' => 'import', 'items' => array(), 'lineage' => $lineage)
+        );
+        $this->assertSame(200, $result['status']);
+        $this->assertEquals(
+            array(array('type' => 'lineage', 'id' => 'lineage', 'reason' => 'invalid-lineage')),
+            $result['data']->warnings
+        );
+        $this->assertFileDoesNotExist($this->siteDir() . '/_config/lineage.json');
+    }
+
+    public function testConfigAndLineageAreIgnoredForAnyStructureButImport(): void
+    {
+        $result = $this->runCreateSite(
+            array('name' => 'Course Site', 'theme' => 'my-theme'),
+            array(
+                'structure' => 'course',
+                'config' => array('templates' => array(array('id' => 't-forged', 'title' => 'Forged', 'content' => '<p>no</p>'))),
+                'lineage' => $this->importLineage(),
+            )
+        );
+        $this->assertSame(200, $result['status']);
+        $this->assertFileDoesNotExist($this->siteDir() . '/_config/entities/templates.json');
+        $this->assertFileDoesNotExist($this->siteDir() . '/_config/lineage.json');
+    }
+
     // Kit answers (haxtheweb/issues#3434)
     private function writeKitSkeleton(): void
     {
