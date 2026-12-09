@@ -251,6 +251,57 @@ class PluginRouteSecurityTest extends TestCase
         $this->assertIsArray(HAXCMSPluginRoutes::operationAccess($unknown, array('jwt' => true, 'userToken' => true, 'siteToken' => true), 'site'));
     }
 
+    // ---- the engine holds the same line for a caller that does not come through the routes ----
+
+    public function testTheEngineKeepsAnUndeclaredOperationClosed(): void
+    {
+        $spec = HAXCMSPluginEngine::defaultSpecDir();
+        $fixture = $spec . '/conformance/fixtures/fx-no-security';
+        if (!is_dir($fixture)) {
+            $this->markTestSkipped('the spec copy has no fx-no-security fixture');
+        }
+        $engine = new HAXCMSPluginEngine(array('specDir' => $spec));
+        $engine->load(array($fixture));
+        $this->assertSame('active', $engine->get('fx-no-security')->status);
+        $none = $engine->call('fxNoSecurityOpen', array(), 'none', '192.0.2.44');
+        $this->assertSame(401, $none['status']);
+        $jwt = $engine->call('fxNoSecurityOpen', array(), 'jwt');
+        $this->assertSame(401, $jwt['status']);
+        $this->assertSame(HAXCMSPluginEngine::USER_TOKEN_REQUIRED, $jwt['body']['error']);
+        $this->assertNotSame(401, $engine->call('fxNoSecurityOpen', array(), 'both')['status']);
+    }
+
+    public function testPluginSiteFilesAreNeverServerFiles(): void
+    {
+        $engine = new HAXCMSPluginEngine(array('specDir' => HAXCMSPluginEngine::defaultSpecDir()));
+        $plugin = new stdClass();
+        $plugin->id = 'probe';
+        $refused = array(
+            'files/.htaccess', 'files/media/.user.ini', 'files/.hidden/photo.jpg',
+            'files/shell.php', 'files/shell.PHP.jpg', 'files/deep/run.phtml', 'files/a.phar', '/files/x.cgi',
+            'files/../site.json', 'pages/x.html',
+        );
+        foreach ($refused as $path) {
+            try {
+                $engine->sitePath($plugin, $path);
+                $this->fail($path . ' must be refused');
+            } catch (RuntimeException $e) {
+                $this->assertStringContainsString('probe', $e->getMessage(), $path);
+                $this->assertStringNotContainsString('needs a site', $e->getMessage(), $path);
+            }
+        }
+        // an ordinary name gets past the name rules (and stops only because this engine has no site)
+        foreach (array('files/notes.v2.txt', 'files/media/photo.jpg', 'files/phpinfo-notes.md') as $path) {
+            try {
+                $engine->sitePath($plugin, $path);
+            } catch (RuntimeException $e) {
+                $this->assertStringNotContainsString('starts with a dot', $e->getMessage(), $path);
+                $this->assertStringNotContainsString('never a script', $e->getMessage(), $path);
+                $this->assertStringNotContainsString('live under files/', $e->getMessage(), $path);
+            }
+        }
+    }
+
     // ---- what is on for the whole system changes only for the superUser ----
 
     private function dispatchSystem($method, $suffix)
