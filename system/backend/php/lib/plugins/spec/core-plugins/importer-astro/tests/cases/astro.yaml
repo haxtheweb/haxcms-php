@@ -41,9 +41,9 @@
                   - { id: item-13, title: API, slug: reference/api, parent: item-12, order: 0, content: "<stop-note status=\"stop\" title=\"Breaking\"><div slot=\"message\"><p>Version 2 changed the calls.</p>\n</div></stop-note><p>Current version: .</p>\n<p><strong>npm</strong></p>\n<p>npm install trail</p>\n<pre><code class=\"language-js\">const x = { a: 1 };\n</code></pre>" }
                   - { id: item-14, title: Notes, slug: notes, parent: null, order: 5, content: "<p>Not in the sidebar.</p>", metadata: { hideInMenu: true } }
                 files:
-                  - { path: files/trail.jpg, data: "/9j/4AAQSkZJRgkIBw==" }
-                  - { path: files/map.png, data: "iVBORw0KGgoBAgP/" }
-                  - { path: files/favicon.svg, data: "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4K" }
+                  - { path: files/trail.jpg, entry: "trail-docs-main/src/assets/trail.jpg" }
+                  - { path: files/map.png, entry: "trail-docs-main/src/assets/map.png" }
+                  - { path: files/favicon.svg, entry: "trail-docs-main/public/favicon.svg" }
                 stats: { pages: 14, media: 3, languageFiles: 1, starlight: true, unmapped: { "component:Card": 1, "component:CardGrid": 1, "component:TabItem": 1, "component:Tabs": 1, export: 1, expression: 1 } }
           notContains: [item-15, Bienvenue, ":::", "import ", "export ", "slot=\"message\"></p>"]
           fetch: { count: 0 }

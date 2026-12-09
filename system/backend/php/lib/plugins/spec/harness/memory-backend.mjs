@@ -5,7 +5,7 @@
 // runs the render pipeline and transactions, and builds the ctx object. Plugin code runs in Node directly, or in
 // PHP through harness/php/bridge.php, so the same cases can run against both runtimes.
 // It is a test double for plugins and for the spec, not a server: no HTTP, no disk writes, no network.
-import { readFileSync, existsSync, mkdtempSync, readdirSync, statSync, mkdirSync, writeFileSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync, existsSync, mkdtempSync, readdirSync, statSync, mkdirSync, writeFileSync, rmSync, realpathSync, openSync, readSync, fstatSync, closeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname, normalize, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -73,25 +73,67 @@ export function outlineFromHtml(html, { method = "site", parentId = null, titleV
   }
   return items;
 }
-// ctx.archive.read (spec/13): a bounded zip reader core owns, so importers of docx, pptx, xlsx and site exports do not
-// each ship their own (and their own zip-bomb mistakes). Returns { path: utf8 text } for entries matching `match`.
-export function readZip(b64, { match = ".*", maxEntries = 5000, maxBytes = 100 * 1024 * 1024, binary = false } = {}) {
-  const buf = Buffer.from(String(b64 || ""), "base64");
-  if (buf.length < 22 || buf.readUInt32LE(0) !== 0x04034b50) throw new Error("not a zip archive");
+// ctx.archive (spec/13): a bounded zip reader core owns, so importers of docx, pptx, xlsx and site exports do not each
+// ship their own (and their own zip-bomb mistakes). An archive is a base64 string, a file entry from input.files
+// ({ name, data } or { name, upload }), or a path on disk (core's own use). An upload is read from the file core
+// saved it to, a part at a time, so the archive is never held in memory as a whole (haxtheweb/issues/3493).
+export const ZIP_LIMITS = Object.freeze({
+  maxEntries: 5000,
+  // what one read hands back in memory (text, or base64 with binary)
+  maxBytes: 100 * 1024 * 1024,
+  // one entry, however it is read or streamed
+  maxEntryBytes: 1024 * 1024 * 1024,
+  // an entry that expands this many times over, past 1 MB, is taken for a zip bomb and refused
+  maxRatio: 200,
+});
+const RATIO_FLOOR = 1024 * 1024;
+
+/** Random access to an archive: { size, read(offset, length) -> Buffer, close() }. */
+function zipReader(source) {
+  if (Buffer.isBuffer(source)) {
+    return { size: source.length, read: (o, n) => source.subarray(o, Math.min(o + n, source.length)), close() {} };
+  }
+  if (source && typeof source === "object" && typeof source.path === "string") {
+    let fs;
+    try { fs = { openSync, readSync, fstatSync, closeSync }; } catch { fs = null; }
+    if (!fs || typeof fs.openSync !== "function") return zipReader(readFileSync(source.path));
+    const fd = fs.openSync(source.path, "r");
+    const size = fs.fstatSync(fd).size;
+    return {
+      size,
+      read: (o, n) => { const len = Math.max(0, Math.min(n, size - o)); const b = Buffer.alloc(len); let got = 0; while (got < len) { const r = fs.readSync(fd, b, got, len - got, o + got); if (r <= 0) break; got += r; } return got === len ? b : b.subarray(0, got); },
+      close: () => { try { fs.closeSync(fd); } catch { /* closed already */ } },
+    };
+  }
+  return zipReader(Buffer.from(String(source || ""), "base64"));
+}
+
+/** The central directory: [{ name, method, csize, usize, off }] (directories left out). */
+function zipIndex(r, maxEntries) {
+  const head = r.read(0, 4);
+  if (r.size < 22 || head.length < 4 || head.readUInt32LE(0) !== 0x04034b50) throw new Error("not a zip archive");
+  const tailLen = Math.min(r.size, 65557);
+  const tail = r.read(r.size - tailLen, tailLen);
   let eocd = -1;
-  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  for (let i = tail.length - 22; i >= 0; i--) if (tail.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
   if (eocd < 0) throw new Error("zip archive has no central directory");
-  const count = buf.readUInt16LE(eocd + 10);
+  let count = tail.readUInt16LE(eocd + 10);
+  let cdSize = tail.readUInt32LE(eocd + 12);
+  let cdOff = tail.readUInt32LE(eocd + 16);
+  // Zip64 end of central directory (a 4 GB archive, or one Canvas wrote with Zip64 fields): its locator sits just before
+  if ((cdOff === 0xffffffff || count === 0xffff || cdSize === 0xffffffff) && eocd >= 20 && tail.readUInt32LE(eocd - 20) === 0x07064b50) {
+    const z = r.read(Number(tail.readBigUInt64LE(eocd - 12)), 56);
+    if (z.length === 56 && z.readUInt32LE(0) === 0x06064b50) { count = Number(z.readBigUInt64LE(32)); cdSize = Number(z.readBigUInt64LE(40)); cdOff = Number(z.readBigUInt64LE(48)); }
+  }
   if (count > maxEntries) throw new Error(`zip archive has ${count} entries (limit ${maxEntries})`);
-  const re = new RegExp(match);
-  const out = {};
-  let total = 0;
-  let p = buf.readUInt32LE(eocd + 16);
+  const cd = r.read(cdOff, cdSize);
+  const out = [];
+  let p = 0;
   for (let n = 0; n < count; n++) {
-    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error("corrupt zip central directory");
-    const method = buf.readUInt16LE(p + 10), csize32 = buf.readUInt32LE(p + 20), usize32 = buf.readUInt32LE(p + 24);
-    const nlen = buf.readUInt16LE(p + 28), elen = buf.readUInt16LE(p + 30), clen = buf.readUInt16LE(p + 32), off32 = buf.readUInt32LE(p + 42);
-    const name = buf.toString("utf8", p + 46, p + 46 + nlen);
+    if (p + 46 > cd.length || cd.readUInt32LE(p) !== 0x02014b50) throw new Error("corrupt zip central directory");
+    const method = cd.readUInt16LE(p + 10), csize32 = cd.readUInt32LE(p + 20), usize32 = cd.readUInt32LE(p + 24);
+    const nlen = cd.readUInt16LE(p + 28), elen = cd.readUInt16LE(p + 30), clen = cd.readUInt16LE(p + 32), off32 = cd.readUInt32LE(p + 42);
+    const name = cd.toString("utf8", p + 46, p + 46 + nlen);
     // Zip64 (Canvas course exports use it even for small files): a 32-bit field of 0xffffffff means the real value is
     // in the extra field 0x0001, in the order uncompressed size, compressed size, local header offset
     let usize = usize32, csize = csize32, off = off32;
@@ -99,28 +141,132 @@ export function readZip(b64, { match = ".*", maxEntries = 5000, maxBytes = 100 *
       let x = p + 46 + nlen;
       const xEnd = x + elen;
       while (x + 4 <= xEnd) {
-        const id = buf.readUInt16LE(x), len = buf.readUInt16LE(x + 2);
+        const id = cd.readUInt16LE(x), len = cd.readUInt16LE(x + 2);
         if (id === 0x0001) {
           let q = x + 4;
-          if (usize32 === 0xffffffff) { usize = Number(buf.readBigUInt64LE(q)); q += 8; }
-          if (csize32 === 0xffffffff) { csize = Number(buf.readBigUInt64LE(q)); q += 8; }
-          if (off32 === 0xffffffff) off = Number(buf.readBigUInt64LE(q));
+          if (usize32 === 0xffffffff) { usize = Number(cd.readBigUInt64LE(q)); q += 8; }
+          if (csize32 === 0xffffffff) { csize = Number(cd.readBigUInt64LE(q)); q += 8; }
+          if (off32 === 0xffffffff) off = Number(cd.readBigUInt64LE(q));
           break;
         }
         x += 4 + len;
       }
     }
     p += 46 + nlen + elen + clen;
-    if (name.endsWith("/") || !re.test(name)) continue;
-    total += usize;
-    if (total > maxBytes) throw new Error(`zip archive expands beyond ${maxBytes} bytes`);
-    const start = off + 30 + buf.readUInt16LE(off + 26) + buf.readUInt16LE(off + 28);
-    const raw = buf.subarray(start, start + csize);
-    const data = method === 0 ? raw : method === 8 ? inflateRawSync(raw, { maxOutputLength: Math.max(usize, 1) }) : null;
-    if (!data) throw new Error(`zip entry ${name} uses unsupported compression ${method}`);
-    out[name] = data.toString(binary ? "base64" : "utf8");
+    if (!name.endsWith("/")) out.push({ name, method, csize, usize, off });
   }
   return out;
+}
+
+/** Refuses an entry too large on its own, or one that expands like a zip bomb. */
+function guardEntry(e, { maxEntryBytes = ZIP_LIMITS.maxEntryBytes, maxRatio = ZIP_LIMITS.maxRatio } = {}) {
+  if (e.usize > maxEntryBytes) throw new Error(`zip entry ${e.name} expands beyond ${maxEntryBytes} bytes`);
+  if (e.usize > RATIO_FLOOR && e.usize > e.csize * maxRatio) throw new Error(`zip entry ${e.name} expands more than ${maxRatio} times; refused as a zip bomb`);
+  if (e.method !== 0 && e.method !== 8) throw new Error(`zip entry ${e.name} uses unsupported compression ${e.method}`);
+}
+
+/** Where an entry's data starts: after its local header (whose name and extra lengths can differ from the directory's). */
+function dataStart(r, e) {
+  const h = r.read(e.off, 30);
+  if (h.length < 30 || h.readUInt32LE(0) !== 0x04034b50) throw new Error(`zip entry ${e.name} has no local header`);
+  return e.off + 30 + h.readUInt16LE(26) + h.readUInt16LE(28);
+}
+
+/** An archive argument as zipReader takes it: a file entry from input.files resolves its upload through `uploads`. */
+export function zipSource(source, uploads = null) {
+  if (source && typeof source === "object" && !Buffer.isBuffer(source)) {
+    if (typeof source.upload === "string" && source.upload !== "") {
+      const path = uploads && typeof uploads.get === "function" ? uploads.get(source.upload) : null;
+      if (!path) throw new Error("the uploaded file is no longer available");
+      return { path };
+    }
+    if (typeof source.path === "string") return { path: source.path };
+    return String(source.data || "");
+  }
+  return source;
+}
+
+/** ctx.archive.read: { path: utf8 text } (or base64 with binary) for entries whose path matches `match`. */
+export function readZip(source, { match = ".*", maxEntries = ZIP_LIMITS.maxEntries, maxBytes = ZIP_LIMITS.maxBytes, maxEntryBytes, maxRatio, binary = false } = {}) {
+  const r = zipReader(source);
+  try {
+    const re = new RegExp(match);
+    const out = {};
+    let total = 0;
+    for (const e of zipIndex(r, maxEntries)) {
+      if (!re.test(e.name)) continue;
+      guardEntry(e, { maxEntryBytes, maxRatio });
+      total += e.usize;
+      if (total > maxBytes) throw new Error(`zip archive expands beyond ${maxBytes} bytes`);
+      const raw = r.read(dataStart(r, e), e.csize);
+      const data = e.method === 0 ? raw : inflateRawSync(raw, { maxOutputLength: Math.max(e.usize, 1) });
+      out[e.name] = data.toString(binary ? "base64" : "utf8");
+    }
+    return out;
+  } finally { r.close(); }
+}
+
+/** ctx.archive.list: { path: expanded size } for entries whose path matches `match`; nothing is decompressed. */
+export function listZip(source, { match = ".*", maxEntries = ZIP_LIMITS.maxEntries } = {}) {
+  const r = zipReader(source);
+  try {
+    const re = new RegExp(match);
+    const out = {};
+    for (const e of zipIndex(r, maxEntries)) if (re.test(e.name)) out[e.name] = e.usize;
+    return out;
+  } finally { r.close(); }
+}
+
+/**
+ * Core's side of files: [{ path, entry }] (import.platform): one entry of an archive written to `dest`, read and
+ * inflated a part at a time, so a large file never sits in memory. The same guards as archive.read, and the bytes
+ * written are counted against the entry's stated size. Resolves to the number of bytes written.
+ */
+export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIMITS.maxEntries, maxEntryBytes, maxRatio } = {}) {
+  const r = zipReader(source);
+  let fd = null;
+  try {
+    const e = zipIndex(r, maxEntries).find((x) => x.name === name);
+    if (!e) throw new Error(`the archive has no entry ${name}`);
+    guardEntry(e, { maxEntryBytes, maxRatio });
+    const { openSync: open, writeSync: write } = await import("node:fs");
+    const { createInflateRaw } = await import("node:zlib");
+    fd = open(dest, "w");
+    let written = 0;
+    const put = (chunk) => {
+      written += chunk.length;
+      if (written > e.usize) throw new Error(`zip entry ${name} expands beyond its stated size`);
+      write(fd, chunk);
+    };
+    let at = dataStart(r, e);
+    const end = at + e.csize;
+    const STEP = 256 * 1024;
+    if (e.method === 0) {
+      while (at < end) { const n = Math.min(STEP, end - at); put(r.read(at, n)); at += n; }
+    } else {
+      const inflate = createInflateRaw();
+      const done = new Promise((resolve, reject) => {
+        inflate.on("data", (chunk) => { try { put(chunk); } catch (err) { inflate.destroy(err); } });
+        inflate.on("error", reject);
+        inflate.on("end", resolve);
+      });
+      const pump = async () => {
+        while (at < end && !inflate.destroyed) {
+          const n = Math.min(STEP, end - at);
+          const chunk = r.read(at, n);
+          at += n;
+          if (!inflate.write(chunk)) await new Promise((ok) => { inflate.once("drain", ok); inflate.once("close", ok); });
+        }
+        if (!inflate.destroyed) inflate.end();
+      };
+      await Promise.all([pump(), done]);
+    }
+    if (written !== e.usize) throw new Error(`zip entry ${name} is ${written} bytes, not the ${e.usize} it states`);
+    return written;
+  } finally {
+    if (fd !== null) { const { closeSync: close } = await import("node:fs"); try { close(fd); } catch { /* closed already */ } }
+    r.close();
+  }
 }
 // implements entries are a name or { name, accepts }
 const implEntry = (m, name) => (m.implements || []).map((e) => (typeof e === "string" ? { name: e } : e)).find((e) => e.name === name) || null;
@@ -176,6 +322,8 @@ export class MemoryBackend {
     // a real, empty folder stands in for the site directory, so plugins that run commands there (git) can be tested
     if (site && (!site.path || site.path === "/sites/test-site")) site = { ...site, path: mkdtempSync(join(tmpdir(), "hax-site-")) };
     this.runtime = runtime;
+    // uploads core saved to disk, by the handle input.files carries ({ name, upload }); ctx.archive reads them in place
+    this.uploads = new Map();
     this.site = site;
     // fixed clock for byte-identical output across runtimes (ctx.now); a case may set run.now
     this.now = Date.parse("2026-01-01T00:00:00Z");
@@ -869,7 +1017,11 @@ export class MemoryBackend {
       config: { save: async (values) => backend.saveConfig(p.id, values) },
       // the only sanctioned way to run a process (spec/13): commands outside the exec list are refused
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
-      archive: { read: async (data, opts = {}) => readZip(data, opts) },
+      // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
+      archive: {
+        read: async (source, opts = {}) => readZip(zipSource(source, backend.uploads), opts),
+        list: async (source, opts = {}) => listZip(zipSource(source, backend.uploads), opts),
+      },
       // call a core contract another plugin implements (a site importer hands markdown to import.file); the callee
       // runs with its own ctx and capabilities. Returns the implementer's result (or { error }).
       contracts: {
@@ -1339,6 +1491,8 @@ export class MemoryBackend {
           }
           case "hooks.fire": return ctx.hooks.fire(a, b, c || {});
           case "contracts.call": return ctx.contracts.call(a, b, c, msg.args[3] || {});
+          // an upload handle from input.files, resolved to the file core saved (PHP reads it with ZipArchive in place)
+          case "upload.path": { const path = this.uploads.get(String(a || "")); if (!path) throw new Error("the uploaded file is no longer available"); return path; }
           case "fetch": { const r = await ctx.fetch(a, b || {}); const text = await r.text(); return { status: r.status, headers: Object.fromEntries(r.headers || []), body: text }; }
           case "tx.begin": {
             // open (or join) a transaction and hold it until tx.end
@@ -1382,6 +1536,16 @@ export class MemoryBackend {
       child.stdin.write(JSON.stringify(input) + "\n");
     });
   }
+
+  // an upload core saved to disk, for a plugin to read through ctx.archive: the handle goes in input.files as
+  // { name, upload, size }, so the file is never handed over as base64 (haxtheweb/issues/3493)
+  // (a test may name the handle; core lets the engine choose it)
+  registerUpload(path, id = null) {
+    if (typeof id !== "string" || id === "") id = `upload-${createHash("sha256").update(`${path}:${this.uploads.size}:${Date.now()}`).digest("hex").slice(0, 16)}`;
+    this.uploads.set(id, path);
+    return id;
+  }
+  forgetUpload(id) { this.uploads.delete(id); }
 
   // ---- contracts: core (or a plugin) calls every active implementer (spec/06, spec/13) ----
   async callContract(name, op, input, { only } = {}) {

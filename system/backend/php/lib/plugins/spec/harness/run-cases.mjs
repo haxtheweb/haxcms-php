@@ -3,7 +3,8 @@
 // reference harness, in Node, in PHP, or both. With both, every case must also give the same result in each.
 // Usage: node harness/run-cases.mjs <plugin folder> [--runtime nodejs|php|both] [--target <target>] [--json [--outputs]] [--backend <adapter module>]
 // --target runs the cases as that deployment target (spec/14); a case written for one target (run.target) runs only there.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -57,6 +58,14 @@ async function runCase(c, runtime) {
   backend.execFakes = r.exec || {};
   backend.caseDir = dir;
   backend.fetchFakes = r.fetch || {};
+  // run.uploads: { <handle>: <base64> } saved to files the way core saves an upload, so input.files can carry
+  // { name, upload: <handle> } as a real backend hands it (haxtheweb/issues/3493)
+  for (const [id, b64] of Object.entries(r.uploads || {})) {
+    const dir = mkdtempSync(join(tmpdir(), "hax-upload-"));
+    const file = join(dir, "upload.bin");
+    writeFileSync(file, Buffer.from(String(b64), "base64"));
+    backend.registerUpload(file, id);
+  }
   backend.urlAliases = r.urlAliases || [];
   if (r.now) backend.now = Date.parse(r.now);
   // a single call/fire with expect, or a list of steps each with its own expect

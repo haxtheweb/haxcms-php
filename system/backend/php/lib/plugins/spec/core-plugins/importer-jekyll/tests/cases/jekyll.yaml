@@ -17,7 +17,7 @@
   title: "a zip of a Jekyll blog becomes the site: pages by folder, a collection, posts newest first, its media"
   given: "lake-notes.zip"
   when: "convert with files: [lake-notes.zip]"
-  then: "the site title and description from _config.yml; the home page first and titled by the site; pages nested by folder in nav_order then title order; the guides collection as a page holding its documents in nav_order; a Posts page holding both posts newest first; the README, Gemfile, excluded folder, includes, drafts, the 404 page and HTML without front matter are not pages; Liquid tags with a plain equivalent are converted and the rest counted; kramdown attributes and the TOC list are gone; links through post_url, link, baseurl and the site's url reach the new slugs; the three files pages use are handed over as data; nothing fetched"
+  then: "the site title and description from _config.yml; the home page first and titled by the site; pages nested by folder in nav_order then title order; the guides collection as a page holding its documents in nav_order; a Posts page holding both posts newest first; the README, Gemfile, excluded folder, includes, drafts, the 404 page and HTML without front matter are not pages; Liquid tags with a plain equivalent are converted and the rest counted; kramdown attributes and the TOC list are gone; links through post_url, link, baseurl and the site's url reach the new slugs; the three files pages use are named by their entries in the zip for core to copy; nothing fetched"
   run:
     with: [core-plugins/import-frontmatter, core-plugins/import-source]
     steps:
@@ -46,9 +46,9 @@
                   - { id: item-9, title: Second Walk, slug: posts/second-walk, parent: item-8, order: 0, indent: 1, content: '<p><media-image source="files/ridge.jpg" alt="Ridge"></media-image></p>', metadata: { jekyll: { kind: post }, created: 1769954400 } }
                   - { id: item-10, title: First Walk, slug: posts/first-walk, parent: item-8, order: 1, content: '<p>Short. Back to <a href="about">about</a>.</p>', metadata: { created: 1768003200, tags: [easy, hike] } }
                 files:
-                  - { path: files/map.pdf, data: "JVBERi0xLjQKJXN5bnRoZXRpYwo=" }
-                  - { path: files/logo.png, data: "iVBORw0KGgoBAgP/" }
-                  - { path: files/ridge.jpg, data: "/9j/4AAQSkZJRgkIBw==" }
+                  - { path: files/map.pdf, entry: "lake-notes-main/assets/files/map.pdf" }
+                  - { path: files/logo.png, entry: "lake-notes-main/assets/img/logo.png" }
+                  - { path: files/ridge.jpg, entry: "lake-notes-main/assets/img/ridge.jpg" }
                 stats: { pages: 10, posts: 2, media: 3, drafts: 1, unmapped: { "liquid:if": 1, "liquid:include": 1, "liquid:output": 1 } }
           notContains: [item-11, "Lake notes repository", "Build script", "Not found", "Careful", "Not yet", "TOC", ".note", ".btn", hideInMenu]
           fetch: { count: 0 }

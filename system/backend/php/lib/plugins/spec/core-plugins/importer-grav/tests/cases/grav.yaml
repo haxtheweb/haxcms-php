@@ -15,7 +15,7 @@
   title: "a zip of a whole Grav install becomes the site: one page per folder, in Grav's order, with its media"
   given: "trail-guide.zip"
   when: "convert with files: [trail-guide.zip]"
-  then: "the site title and description from site.yaml; the home alias page first; pages by numeric prefix; the listing's children newest first and left in the menu; hidden and unpublished pages marked; modules folded into their page in its custom order; links pointed at the new slugs; images as media-image; the three files pages use handed over as data; Twig and the shortcode counted; nothing fetched"
+  then: "the site title and description from site.yaml; the home alias page first; pages by numeric prefix; the listing's children newest first and left in the menu; hidden and unpublished pages marked; modules folded into their page in its custom order; links pointed at the new slugs; images as media-image; the three files pages use named by their entries in the zip for core to copy; Twig and the shortcode counted; nothing fetched"
   run:
     with: [core-plugins/import-frontmatter, core-plugins/import-source]
     steps:
@@ -77,9 +77,9 @@
                     content: '<p><a href="https://park.example.org/">Park Service</a></p>'
                     metadata: { grav: { template: external } }
                 files:
-                  - { path: files/lake.jpg, data: "/9j/4AAQSkZJRgkIBw==" }
-                  - { path: files/trail-map.pdf, data: "JVBERi0xLjQKJXN5bnRoZXRpYwo=" }
-                  - { path: files/logo.png, data: "iVBORw0KGgoBAgP/" }
+                  - { path: files/lake.jpg, entry: "trail-guide-main/user/pages/welcome/lake.jpg" }
+                  - { path: files/trail-map.pdf, entry: "trail-guide-main/user/pages/01.trails/ridge-loop/trail-map.pdf" }
+                  - { path: files/logo.png, entry: "trail-guide-main/user/images/logo.png" }
                 stats: { pages: 7, modules: 2, media: 3, languageFiles: 1, unmapped: { "shortcode:section": 1, twig: 3 } }
           # the listing's children stay in the menu; the French page, index.php and the summary delimiter are not imported
           notContains: ['"template":"item"},"hideInMenu"', Sentiers, "item-8", "===", "page.title"]
@@ -122,7 +122,7 @@
   title: "a zip of just the pages folder imports, titled by the upload"
   given: "handbook.zip: 01.intro (no header, titled by its heading) with pic.gif, and 02.more, which shows that picture by the other page's route and links to its page file"
   when: "convert with files: [handbook.zip]"
-  then: "two pages in prefix order; the heading becomes the title and leaves the body; the picture is found beside the other page and handed over as data; the link to default.md reaches the page"
+  then: "two pages in prefix order; the heading becomes the title and leaves the body; the picture is found beside the other page and named by its entry in the zip for core to copy; the link to default.md reaches the page"
   run:
     with: [core-plugins/import-frontmatter, core-plugins/import-source]
     steps:
@@ -134,7 +134,7 @@
                 items:
                   - { id: item-1, title: Intro, slug: intro, order: 0, content: "<p>Hello.</p>", metadata: { grav: { path: 01.intro/default.md } } }
                   - { id: item-2, title: More, slug: more, order: 1, content: "<p><media-image source=\"files/pic.gif\" alt=\"A picture\"></media-image></p>\n<p>Back to <a href=\"intro\">the intro</a>.</p>" }
-                files: [{ path: files/pic.gif, data: "R0lGODlhAQABAP8=" }]
+                files: [{ path: files/pic.gif, entry: "01.intro/pic.gif" }]
                 stats: { pages: 2, modules: 0, media: 1, languageFiles: 0 }
           absent: [site, truncated]
           notContains: [unmapped, hideInMenu]

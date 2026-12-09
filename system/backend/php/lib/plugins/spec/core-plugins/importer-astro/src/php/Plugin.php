@@ -351,7 +351,7 @@ class ImporterAstroPlugin {
     };
     $rawBase = $listed['rawBase'] ?? null;
     $rawUrl = $rawBase ? function ($p) use ($rawBase) { return $rawBase . '/' . self::encPath($p); } : null;
-    return ['name' => (string) ($listed['name'] ?? 'site'), 'repo' => $listed['repo'] ?? null, 'branch' => $listed['branch'] ?? null, 'list' => $list, 'paths' => $paths, 'readMany' => $readMany, 'rawUrl' => $rawUrl];
+    return ['name' => (string) ($listed['name'] ?? 'site'), 'repo' => $listed['repo'] ?? null, 'branch' => $listed['branch'] ?? null, 'list' => $list, 'paths' => $paths, 'readMany' => $readMany, 'rawUrl' => $rawUrl, 'entry' => $upload ? (string) ($listed['prefix'] ?? '') : null];
   }
 
   /** The Astro site in the files: the shallowest folder holding astro.config.*. [dir, config] or null. */
@@ -990,17 +990,13 @@ class ImporterAstroPlugin {
       $items[$o['index']]['content'] = $html === '' ? '<p></p>' : $html;
     }
 
-    // media: a repository's files are fetched by core from their URLs; a zip's are read here and handed over as data
+    // media: a repository's files are fetched by core from their URLs; a zip's never pass through here
     $files = [];
     // inspect counts the media and reads none of it
     if ($inspecting) { $files = []; }
     elseif ($src['rawUrl']) { foreach ($st['media'] as $f) { $files[] = ['path' => $f['path'], 'url' => ($src['rawUrl'])($f['repoPath'])]; } }
-    elseif ($st['media']) {
-      $wantedMedia = [];
-      foreach ($st['media'] as $f) { $wantedMedia[] = $f['repoPath']; }
-      $data = ($src['readMany'])($wantedMedia, true);
-      foreach ($st['media'] as $f) { if (is_string($data[$f['repoPath']] ?? null)) { $files[] = ['path' => $f['path'], 'data' => $data[$f['repoPath']]]; } }
-    }
+    // a zip's are named by their entry, and core copies each straight from the upload into the new site
+    else { foreach ($st['media'] as $f) { $files[] = ['path' => $f['path'], 'entry' => $src['entry'] . $f['repoPath']]; } }
 
     $out = ['title' => $st['siteTitle'], 'items' => $items, 'files' => $files];
     if ($truncated) { $out['truncated'] = true; }

@@ -489,7 +489,7 @@ class ImporterCartridgePlugin {
    * Turns the text entries of a cartridge into the import.platform result.
    *
    * @param array  $texts    [path => text] for the manifest and every .xml and .html entry.
-   * @param array  $media    [path => base64] for the media entries.
+   * @param array  $media    [path => size] for the media entries (listed, never read: core copies them from the upload).
    * @param string $name     The uploaded file's name.
    * @param array  $include  The kinds to bring over; empty means all.
    * @return array  [title, items, files?, site, stats] or [error].
@@ -565,7 +565,7 @@ class ImporterCartridgePlugin {
     $paths = array_values(array_filter(array_map('strval', array_keys($media)), function ($p) { return strpos($p, 'course_settings/') !== 0; }));
     sort($paths, SORT_STRING);
     $files = [];
-    foreach ($paths as $p) { $files[] = ['path' => self::sitePath($p), 'data' => $media[$p]]; }
+    foreach ($paths as $p) { $files[] = ['path' => self::sitePath($p), 'entry' => $p]; }
     $lom = self::tag($manifest, 'lomimscc:title');
     $course = self::text($lom !== '' ? self::tag($lom, 'lomimscc:string') : self::tag(self::tag($manifest, 'lom:title'), 'lom:string'));
     $title = trim(preg_replace('/\.(imscc|zip)$/i', '', (string) $name));
@@ -582,7 +582,7 @@ class ImporterCartridgePlugin {
    *
    * Turns a Common Cartridge (.imscc) into pages: the syllabus, the module outline, then pages, assignments, discussions, quizzes and links that no module holds, grouped by kind. Quiz questions become HAX question elements; announcements are counted, not imported. Media goes to files for core to write.
    *
-   * @param object $ctx    Platform context (spec/13); archive->read unpacks the cartridge.
+   * @param object $ctx    Platform context (spec/13); archive->read reads its text and archive->list names its media, which core copies from the upload.
    * @param array  $input  [files => [[name, data (base64)]], include? => [kinds]] with one .imscc.
    * @return array  [title, items, files?, site?, stats] or [error].
    */
@@ -608,8 +608,9 @@ class ImporterCartridgePlugin {
     $f = (is_array($input['files'] ?? null) && count($input['files'])) ? ($input['files'][0] ?? []) : null;
     if ($f === null) { return ['error' => 'a Common Cartridge (.imscc) file is required']; }
     try {
-      $texts = $ctx->archive->read((string) ($f['data'] ?? ''), ['match' => '(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$']);
-      $media = $ctx->archive->read((string) ($f['data'] ?? ''), ['match' => self::MEDIA, 'binary' => true]);
+      // the file entry itself goes to ctx->archive ([name, data] or [name, upload]); media is only listed
+      $texts = $ctx->archive->read($f, ['match' => '(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$']);
+      $media = $ctx->archive->list($f, ['match' => self::MEDIA]);
     } catch (\Throwable $e) { return ['error' => 'the file is not a zip archive']; }
     $include = is_array($input['include'] ?? null) ? array_values(array_filter($input['include'], function ($k) { return in_array($k, self::KINDS, true); })) : [];
     return $this->convert($texts, $media, (string) ($f['name'] ?? ''), $include);

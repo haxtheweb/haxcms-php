@@ -72,9 +72,56 @@ if (!function_exists('haxcmsImportNameFromUpload')) {
     }
 }
 
+if (!function_exists('haxcmsImportForgetUploads')) {
+    /** The upload handles a request's input carries, forgotten once the plugin has answered. */
+    function haxcmsImportForgetUploads($input)
+    {
+        foreach ((is_array($input) && isset($input['files']) && is_array($input['files'])) ? $input['files'] : array() as $f) {
+            if (is_array($f) && isset($f['upload']) && is_string($f['upload'])) {
+                HAXCMSPluginEngine::forgetUpload($f['upload']);
+            }
+        }
+    }
+}
+
+if (!function_exists('haxcmsImportStageArchiveEntry')) {
+    /**
+     * Copy one entry of the uploaded zip into the bulk-import staging root, a part at a time, under ctx->archive's
+     * per-entry guards (haxtheweb/issues#3493). Returns [path] or [error]. Parity: haxcms-nodejs stageArchiveEntry.
+     */
+    function haxcmsImportStageArchiveEntry($archivePath, $entry, $relPath)
+    {
+        $root = haxcms_import_get_staging_root();
+        if ($root === false) {
+            return array('problem' => 'copy failed');
+        }
+        // Security (SEC-SSRF, SEC-UPLOAD): an allowlisted extension, an unguessable name, created exclusively and
+        // readable by the server user only, as haxcms_import_stage_bytes does
+        $ext = haxcms_import_staged_extension($relPath);
+        $staged = $root . '/haxbi_' . bin2hex(random_bytes(16)) . ($ext !== '' ? '.' . $ext : '');
+        $h = @fopen($staged, 'xb');
+        if ($h === false) {
+            return array('problem' => 'copy failed');
+        }
+        fclose($h);
+        @chmod($staged, 0600);
+        try {
+            HAXCMSPluginEngine::extractZipEntry(array('path' => $archivePath), (string) $entry, $staged);
+            return array('path' => $staged);
+        } catch (\Throwable $e) {
+            @unlink($staged);
+            // Security (SEC-ROUTE): only the reader's own message (an entry name and a limit), never a path
+            return array('problem' => str_replace($root, '', $e->getMessage()));
+        }
+    }
+}
+
 if (!function_exists('haxcmsImportPluginFiles')) {
-    /** build.files for createSite from the plugin's files: a URL stays a URL, data is staged here. */
-    function haxcmsImportPluginFiles($list)
+    /**
+     * build.files for createSite from the plugin's files: a URL stays a URL, data is staged here, and an entry of the
+     * uploaded archive is copied out of it into the staging root (haxtheweb/issues#3493).
+     */
+    function haxcmsImportPluginFiles($list, $archivePath = null)
     {
         $files = array();
         $warnings = array();
@@ -95,6 +142,13 @@ if (!function_exists('haxcmsImportPluginFiles')) {
                     $files[$name] = $staged;
                 } else {
                     $warnings[] = array('file' => $name, 'reason' => 'File could not be staged');
+                }
+            } elseif (isset($entry['entry']) && is_string($entry['entry']) && $entry['entry'] !== '') {
+                $staged = $archivePath ? haxcmsImportStageArchiveEntry($archivePath, $entry['entry'], $name) : array('problem' => 'no uploaded archive to copy it from');
+                if (isset($staged['path'])) {
+                    $files[$name] = $staged['path'];
+                } else {
+                    $warnings[] = array('file' => $name, 'reason' => 'File could not be copied from the upload: ' . ($staged['problem'] ?? 'unknown'));
                 }
             }
         }
@@ -132,6 +186,7 @@ if (!function_exists('haxcmsImportPluginRequest')) {
             }
         }
         $siteName = null;
+        $uploadPath = null;
         if ($upload) {
             if (!in_array('upload', $accepts, true)) {
                 haxcmsImportPluginSendError($context, 400, $title . ' does not take an uploaded file', 'INPUT');
@@ -145,23 +200,21 @@ if (!function_exists('haxcmsImportPluginRequest')) {
                 haxcmsImportPluginSendError($context, 400, $title . ' takes ' . implode(', ', $uploads) . ' files', 'INPUT');
                 return null;
             }
-            // Security (SEC-DOS): the conversion upload cap; the file is read into memory
+            // Security (SEC-DOS): the conversion upload cap, on the file as saved
             $maxBytes = HAXCMSSiteZip::maxUploadBytes();
             $size = @filesize($upload['tmp_name']);
-            if ($size !== false && $size > $maxBytes) {
-                haxcmsImportPluginSendError($context, 400, 'File exceeds the maximum upload size of ' . round($maxBytes / (1024 * 1024)) . ' MB', 'UPLOAD_SIZE');
-                return null;
-            }
-            $bytes = @file_get_contents($upload['tmp_name']);
-            if (!is_string($bytes)) {
+            if ($size === false) {
                 haxcmsImportPluginSendError($context, 400, 'Unable to read uploaded file');
                 return null;
             }
-            if (strlen($bytes) > $maxBytes) {
+            if ($size > $maxBytes) {
                 haxcmsImportPluginSendError($context, 400, 'File exceeds the maximum upload size of ' . round($maxBytes / (1024 * 1024)) . ' MB', 'UPLOAD_SIZE');
                 return null;
             }
-            $input = array('files' => array(array('name' => $fileName, 'data' => base64_encode($bytes))));
+            // the plugin gets a handle to the saved file, never its bytes: ctx->archive reads it in place and media comes
+            // back as entries for core to copy (haxtheweb/issues#3493)
+            $uploadPath = $upload['tmp_name'];
+            $input = array('files' => array(array('name' => $fileName, 'upload' => HAXCMSPluginEngine::registerUpload($upload['tmp_name']), 'size' => $size)));
             $siteName = haxcmsImportNameFromUpload($fileName);
         } elseif ($url !== '') {
             if (!in_array('url', $accepts, true)) {
@@ -173,7 +226,7 @@ if (!function_exists('haxcmsImportPluginRequest')) {
             haxcmsImportPluginSendError($context, 400, in_array('upload', $accepts, true) ? 'missing `url` param or uploaded file' : 'missing `url` param', 'INPUT');
             return null;
         }
-        return array($h, $importer, $title, $input, $siteName);
+        return array($h, $importer, $title, $input, $siteName, $uploadPath);
     }
 }
 
@@ -192,13 +245,15 @@ if (!function_exists('haxcmsImportConvertPluginToSite')) {
         if ($ask === null) {
             return true;
         }
-        list($h, $importer, $title, $input, $siteName) = $ask;
+        list($h, $importer, $title, $input, $siteName, $uploadPath) = $ask;
         try {
             $answers = $h->callContract('import.platform', 'convert', $input, array('only' => $importer['id']));
         } catch (\Throwable $e) {
             // Security (SEC-ROUTE): what went wrong inside the engine is not shown to the caller
             haxcmsImportPluginSendError($context, 422, $title . ' could not import this');
             return true;
+        } finally {
+            haxcmsImportForgetUploads($input);
         }
         $result = null;
         foreach ((array) $answers as $a) {
@@ -220,7 +275,7 @@ if (!function_exists('haxcmsImportConvertPluginToSite')) {
             haxcmsImportPluginSendError($context, 422, $title . ' found no pages to import');
             return true;
         }
-        list($files, $warnings) = haxcmsImportPluginFiles($result['files'] ?? null);
+        list($files, $warnings) = haxcmsImportPluginFiles($result['files'] ?? null, $uploadPath);
         $sourceTitle = isset($result['title']) && is_string($result['title']) && trim($result['title']) !== '' ? trim($result['title']) : null;
         $site = isset($result['site']) && is_array($result['site']) ? $result['site'] : array();
         if ($sourceTitle !== null && empty($site['title'])) {
@@ -321,6 +376,8 @@ if (!function_exists('haxcmsImportInspectPlugin')) {
             // Security (SEC-ROUTE): what went wrong inside the engine is not shown to the caller
             haxcmsImportPluginSendError($context, 422, $title . ' could not read this');
             return true;
+        } finally {
+            haxcmsImportForgetUploads($input);
         }
         $result = null;
         foreach ((array) $answers as $a) {
