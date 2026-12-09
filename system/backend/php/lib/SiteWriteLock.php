@@ -109,17 +109,7 @@ class SiteWriteLock
             throw new RuntimeException('Unable to open the site lock');
         }
         $deadline = microtime(true) + ($timeoutMs / 1000);
-        $locked = false;
-        while (true) {
-            if (@flock($handle, LOCK_EX | LOCK_NB)) {
-                $locked = true;
-                break;
-            }
-            if (microtime(true) >= $deadline) {
-                break;
-            }
-            usleep(self::RETRY_MS * 1000);
-        }
+        $locked = self::waitInTurn($handle, $lockPath, $deadline) === true;
         if (!$locked) {
             fclose($handle);
             throw $lockedException();
@@ -155,8 +145,9 @@ class SiteWriteLock
      * - The lock is flock() on <_config>/tmp/site-locks/<site id>.lock, so it
      *   covers every PHP worker on the host and is released by the OS if a
      *   worker dies.
-     * - A request waits up to WAIT_SECONDS for the lock, then is answered 503
-     *   with Retry-After instead of queueing without end.
+     * - A request waits up to WAIT_SECONDS for the lock, in the order requests
+     *   arrived (waitInTurn), then is answered 503 with Retry-After instead of
+     *   queueing without end.
      * - Where the lock file cannot be made or flock() is not supported (a
      *   filesystem without locks), the request goes ahead unlocked, as before
      *   this existed; it is logged, never refused for that reason.
@@ -213,21 +204,190 @@ class SiteWriteLock
             return true;
         }
         $deadline = microtime(true) + max(0, (float) $waitSeconds);
-        do {
-            $wouldBlock = 0;
-            if (@flock($handle, LOCK_EX | LOCK_NB, $wouldBlock)) {
-                return $handle;
-            }
-            if (!$wouldBlock) {
-                // flock is not supported here: go ahead as before
-                @fclose($handle);
-                @error_log('haxcms: site write lock unsupported for ' . basename($path) . '; continuing without it');
-                return true;
-            }
-            usleep(50000);
-        } while (microtime(true) < $deadline);
+        $got = self::waitInTurn($handle, $path, $deadline);
+        if ($got === true) {
+            return $handle;
+        }
         @fclose($handle);
+        if ($got === null) {
+            // flock is not supported here: go ahead as before
+            @error_log('haxcms: site write lock unsupported for ' . basename($path) . '; continuing without it');
+            return true;
+        }
         return false;
+    }
+
+    /**
+     * Take the exclusive flock on $handle (the lock file at $lockPath), waiting
+     * until $deadline, in the order writers arrived. Answers true when held,
+     * false when the deadline passed, null when flock is not supported there.
+     *
+     * Invariants:
+     * - Only flock() on the lock file decides who may write. The queue below
+     *   only decides who tries next, so nothing about it (a ticket lost, a
+     *   folder that cannot be made, a filesystem without locks) can ever let
+     *   two writers in together; at worst the wait falls back to plain retrying.
+     * - Writers take the lock in arrival order. A writer that finds the lock
+     *   busy, or others already waiting, leaves a ticket named for its arrival
+     *   time in <lock file>.queue/ and tries the lock only while its ticket is
+     *   the first one. Retrying without an order let a waiting save keep
+     *   missing the moment the lock was free and time out behind later saves
+     *   (haxcms-nodejs queues its writers in order too).
+     * - A waiter that dies never holds the queue up: it keeps an flock on its
+     *   own ticket, which the operating system drops with the process, and the
+     *   others remove a first ticket whose flock they can take.
+     * - A writer leaves no ticket behind: it removes its own on taking the
+     *   lock and on giving up. An uncontended write makes no ticket at all.
+     */
+    private static function waitInTurn($handle, $lockPath, $deadline)
+    {
+        $queueDir = $lockPath . '.queue';
+        $ticket = null;
+        $ticketHandle = null;
+        // false once there is nowhere to queue: plain retrying, as before
+        $ordered = true;
+        $ticketsLost = 0;
+        try {
+            while (true) {
+                $pause = self::RETRY_MS;
+                $try = false;
+                if (!$ordered) {
+                    $try = true;
+                } else {
+                    $waiting = self::tickets($queueDir);
+                    if ($ticket === null) {
+                        // just arrived: straight in when nobody is waiting
+                        if (count($waiting) === 0) {
+                            $wouldBlock = 0;
+                            if (@flock($handle, LOCK_EX | LOCK_NB, $wouldBlock)) {
+                                return true;
+                            }
+                            if (!$wouldBlock) {
+                                return null;
+                            }
+                        }
+                        list($ticket, $ticketHandle) = self::takeTicket($queueDir);
+                        $ordered = $ticket !== null;
+                        continue;
+                    }
+                    if (!in_array($ticket, $waiting, true)) {
+                        // our ticket was removed from under us: queue again, a
+                        // few times at most (a filesystem that cannot hold a
+                        // ticket's flock would lose it every time)
+                        self::dropTicket($queueDir, $ticket, $ticketHandle);
+                        $ticket = null;
+                        $ticketHandle = null;
+                        if (++$ticketsLost >= 3) {
+                            $ordered = false;
+                        }
+                        continue;
+                    }
+                    if ($waiting[0] === $ticket) {
+                        $try = true;
+                        $pause = self::TURN_RETRY_MS;
+                    } else if (self::removeIfAbandoned($queueDir, $waiting[0])) {
+                        continue;
+                    }
+                }
+                if ($try) {
+                    $wouldBlock = 0;
+                    if (@flock($handle, LOCK_EX | LOCK_NB, $wouldBlock)) {
+                        return true;
+                    }
+                    if (!$wouldBlock) {
+                        return null;
+                    }
+                }
+                if (microtime(true) >= $deadline) {
+                    return false;
+                }
+                usleep($pause * 1000);
+            }
+        }
+        finally {
+            self::dropTicket($queueDir, $ticket, $ticketHandle);
+        }
+    }
+
+    /** the first writer in line retries this often, so a freed lock is taken at once */
+    const TURN_RETRY_MS = 5;
+
+    /** ticket names in arrival order (the name starts with the arrival time) */
+    private static function tickets($queueDir)
+    {
+        if (!is_dir($queueDir)) {
+            return array();
+        }
+        $names = @scandir($queueDir);
+        if (!is_array($names)) {
+            return array();
+        }
+        $tickets = array();
+        foreach ($names as $name) {
+            // a ticket still being made starts with a dot and is not in line yet
+            if ($name !== '' && $name[0] !== '.') {
+                $tickets[] = $name;
+            }
+        }
+        sort($tickets, SORT_STRING);
+        return $tickets;
+    }
+
+    /** array(name, handle) of a new ticket this process holds an flock on, or array(null, null) */
+    private static function takeTicket($queueDir)
+    {
+        if (!is_dir($queueDir) && !@mkdir($queueDir, 0775, true) && !is_dir($queueDir)) {
+            return array(null, null);
+        }
+        try {
+            $suffix = bin2hex(random_bytes(6));
+        } catch (Throwable $e) {
+            return array(null, null);
+        }
+        // 20 digits of microseconds sort as text in arrival order
+        $name = sprintf('%020d-%s', (int) round(microtime(true) * 1000000), $suffix);
+        // made under a dot name and flocked before it is in line, so nobody
+        // can mistake it for a ticket whose writer died
+        $making = $queueDir . '/.' . $name;
+        $handle = @fopen($making, 'c');
+        if ($handle === false) {
+            return array(null, null);
+        }
+        if (!@flock($handle, LOCK_EX | LOCK_NB) || !@rename($making, $queueDir . '/' . $name)) {
+            @fclose($handle);
+            @unlink($making);
+            return array(null, null);
+        }
+        return array($name, $handle);
+    }
+
+    private static function dropTicket($queueDir, $ticket, $ticketHandle)
+    {
+        if ($ticket !== null) {
+            @unlink($queueDir . '/' . $ticket);
+        }
+        if (is_resource($ticketHandle)) {
+            @flock($ticketHandle, LOCK_UN);
+            @fclose($ticketHandle);
+        }
+    }
+
+    /** remove $ticket when the writer that made it is gone (its flock can be taken); true when removed */
+    private static function removeIfAbandoned($queueDir, $ticket)
+    {
+        $path = $queueDir . '/' . $ticket;
+        $handle = @fopen($path, 'r');
+        if ($handle === false) {
+            // already gone
+            return !file_exists($path);
+        }
+        $abandoned = @flock($handle, LOCK_EX | LOCK_NB);
+        if ($abandoned) {
+            @unlink($path);
+            @flock($handle, LOCK_UN);
+        }
+        @fclose($handle);
+        return $abandoned;
     }
 
     /** Release a handle acquire() returned; anything else is ignored. */
