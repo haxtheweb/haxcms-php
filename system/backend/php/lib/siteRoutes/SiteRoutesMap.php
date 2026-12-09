@@ -46,6 +46,7 @@ class SiteRoutesMap
                 'v1/themes' => dirname(__FILE__) . '/v1/themes.php',
                 'v1/themes/active' => dirname(__FILE__) . '/v1/themes.php',
                 'v1/themes/:themeName' => dirname(__FILE__) . '/v1/themes.php',
+                'v1/themes/:themeName/settings' => dirname(__FILE__) . '/v1/themeSettings.php',
                 'v1/reports' => dirname(__FILE__) . '/v1/reports.php',
                 'v1/reports/:report' => dirname(__FILE__) . '/v1/reports.php',
                 'v1/analytics' => dirname(__FILE__) . '/v1/analytics.php',
@@ -58,6 +59,7 @@ class SiteRoutesMap
             ),
             'POST' => array(
                 'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
+                'v1/themes/:themeName/settings' => dirname(__FILE__) . '/v1/themeSettings.php',
                 'v1/items' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/items/:idOrSlug/revisions/:revisionId/restore' => dirname(__FILE__) . '/v1/revisionsMutation.php',
                 'v1/files' => dirname(__FILE__) . '/v1/filesMutation.php',

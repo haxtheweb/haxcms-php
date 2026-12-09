@@ -171,6 +171,31 @@ entities:
     formats: [json]
     auth: authenticated
     enabled: true
+  theme-settings:
+    type: theme-settings
+    scope: site
+    description: A theme's settings for one site (values for the form the theme declares), one JSON document per theme element under the site _config
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: site
+      location: "themes/{key}.json"
+      keyPattern: machine-name
+      version: 1
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [values]
+        properties:
+          values: { type: object }
+    supportedOperations: [load, list]
+    endpoints: ["/x/api/v1/themes/{themeName}/settings"]
+    formats: [json]
+    auth: authenticated-site
+    enabled: true
   region:
     type: region
     scope: site
