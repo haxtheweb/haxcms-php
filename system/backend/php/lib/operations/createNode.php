@@ -186,7 +186,7 @@ trait OperationsRouteCreateNode {
         // a parent already at the last level is refused before anything is
         // written, the same as an outline save (haxtheweb/issues#3466)
         if (
-          isset($item->parent) && $item->parent !== null && $item->parent !== '' &&
+          isset($item->parent) && $item->parent !== '' &&
           OutlineUpkeep::levelUnder($site->manifest->items, $item->parent) > OutlineUpkeep::MAX_MENU_DEPTH
         ) {
           return array(

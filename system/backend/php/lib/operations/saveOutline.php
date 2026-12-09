@@ -44,7 +44,7 @@ trait OperationsRouteSaveOutline {
         return true;
       }
       $seen[(string) $up->id] = true;
-      if (!isset($up->parent) || $up->parent === null || $up->parent === '') {
+      if (!isset($up->parent) || $up->parent === '') {
         return false;
       }
       $up = $site->loadNode($up->parent);
