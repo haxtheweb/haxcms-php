@@ -951,7 +951,7 @@
       "match": [
         "error processing (?<format>.+?)(?: import| document)?: (?<detail>.+)",
         "unable to import (?:site|the vitepress site|the quarto project|this openstax book)",
-        "error converting (?:gitbook|notion): (?<detail>.+)"
+        "error converting (?:elmsln|gitbook|notion): (?<detail>.+)"
       ]
     },
     {
