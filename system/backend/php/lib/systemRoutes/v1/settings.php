@@ -30,7 +30,13 @@ if (!function_exists('haxcmsSystemEntityRecords')) {
             return $notFound('entity type not found');
         }
         $storageBlock = $definition->getStorageBlock();
-        if (empty($storageBlock['enabled']) || !empty($storageBlock['secret']) ||
+        // Security (SEC-ROUTE): an entity whose records each belong to one person (its value schema requires an
+        // owner, as the job entity's does) is read only through its own routes, which check that owner. This route
+        // has no owner check, so it never lists or loads such a type.
+        $valueSchema = isset($storageBlock['valueSchema']) && is_array($storageBlock['valueSchema']) ? $storageBlock['valueSchema'] : array();
+        $recordsHaveOwner = isset($valueSchema['required']) && is_array($valueSchema['required'])
+            && in_array('owner', $valueSchema['required'], true);
+        if (empty($storageBlock['enabled']) || !empty($storageBlock['secret']) || $recordsHaveOwner ||
             $definition->getAuth() === 'internal' || $definition->getScope() !== 'system') {
             return $notFound('entity type not found');
         }
