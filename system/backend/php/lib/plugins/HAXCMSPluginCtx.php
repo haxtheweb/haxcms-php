@@ -15,6 +15,8 @@ class HAXCMSPluginTransaction extends ArrayObject
     /** @var array|null the trace (spec/06, Traces), engine-private: only a trace subscriber is handed it */
     public $trace = null;
     public $traceStart = 0.0;
+    /** @var array|null where the trace came from (spec/06, Traces): format, haxcms, caller; handed only with the trace */
+    public $traceInfo = null;
     /** @var array|null ['waitedMs'] when the request layer holds the site write lock for this transaction */
     public $lock = null;
     /** @var string|null the operation the trace names */

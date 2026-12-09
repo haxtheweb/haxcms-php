@@ -2300,6 +2300,55 @@ class HAXCMSPluginEngine
         }
         return ['scope' => $this->site ? 'siteData' : 'system', 'path' => "entities/$type/$id.json"];
     }
+    /** @var array<string, array> schema/trace-callers.json by spec folder, read the first time a trace needs it */
+    private static $traceCallersCache = [];
+
+    /**
+     * Where a trace came from (spec/06, Traces): the client a request names in X-HAX-Client, as one of the names in
+     * schema/trace-callers.json and a version matching its pattern; anything else is "unknown", and null when nothing
+     * was sent. The raw value is never kept, and it is a claim, not a credential: nothing a request may do or gets
+     * back depends on it. Mirrors MemoryBackend.declaredCaller in the spec's reference engine.
+     */
+    public function declaredCaller($value)
+    {
+        if (is_array($value)) {
+            $value = $value[0] ?? null;
+        }
+        if ($value === null || $value === '' || !is_scalar($value)) {
+            return null;
+        }
+        $raw = (string) $value;
+        if (!isset(self::$traceCallersCache[$this->specDir])) {
+            self::$traceCallersCache[$this->specDir] = json_decode((string) @file_get_contents("{$this->specDir}/schema/trace-callers.json"), true) ?: [];
+        }
+        $c = self::$traceCallersCache[$this->specDir];
+        $unknown = ['name' => 'unknown', 'declared' => true];
+        $max = (int) ($c['maxLength'] ?? 64);
+        // D: $ is the end of the string, as in JavaScript, never before a trailing newline
+        if (strlen($raw) > $max || !preg_match('~^([a-z][a-z0-9-]{0,40})/(.+)$~D', $raw, $m)) {
+            return $unknown;
+        }
+        $pattern = (string) ($c['versionPattern'] ?? '');
+        if (!is_array($c['callers'] ?? null) || !array_key_exists($m[1], $c['callers']) || $pattern === '' || !preg_match('~' . $pattern . '~D', $m[2])) {
+            return $unknown;
+        }
+        return ['name' => $m[1], 'version' => $m[2], 'declared' => true];
+    }
+
+    /** The X-HAX-Client value of a request's headers, whatever their case; null when there is none. */
+    public static function callerHeader($headers)
+    {
+        if (!is_array($headers)) {
+            return null;
+        }
+        foreach ($headers as $k => $v) {
+            if (strtolower((string) $k) === 'x-hax-client') {
+                return $v;
+            }
+        }
+        return null;
+    }
+
     /** The trace's last events and the delivery: the lock's release, the response, then transaction.after.end. */
     private function finishTrace($tx, $status)
     {
@@ -2328,6 +2377,10 @@ class HAXCMSPluginEngine
         if ($this->traceWanted()) {
             $tx->trace = [];
             $tx->traceStart = microtime(true);
+            // where the trace came from: the backend that recorded it, which it knows about itself, and the client
+            // the request declared, if any (spec/06, Traces)
+            $declared = $this->declaredCaller($o['caller'] ?? null);
+            $tx->traceInfo = ['format' => 1, 'haxcms' => $this->haxcms] + ($declared !== null ? ['caller' => $declared] : []);
             // core's write chokepoints report to the engine whose transaction is open (HAXCMSPluginTrace)
             HAXCMSPluginTrace::$engine = $this;
         }
@@ -2374,7 +2427,7 @@ class HAXCMSPluginEngine
             // statusOf: a backend whose operation answers the request inside the transaction names the status it sent
             $sent = $tx->statusOf ? (int) call_user_func($tx->statusOf, $result) : 0;
             $this->finishTrace($tx, $sent ?: (!empty($end['veto']) ? (($end['veto']['status'] ?? 0) ?: 409) : 200));
-            $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace]);
+            $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace, 'traceInfo' => $tx->traceInfo]);
         } finally {
             $this->currentTx = null;
         }
@@ -2386,7 +2439,7 @@ class HAXCMSPluginEngine
         $tx['failed'] = ['message' => $message, 'status' => $status];
         $tx['marks'] = [];
         $this->finishTrace($tx, $status);
-        $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace]);
+        $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace, 'traceInfo' => $tx->traceInfo]);
         throw new HAXCMSPluginRolledBack($message, $status);
     }
     /**
@@ -2610,7 +2663,7 @@ class HAXCMSPluginEngine
                     $ctx = $makeOpCtx();
                     $out = $this->invoke($p, 'operation', $operationId, $ctx, [$req]);
                     return is_array($out['value'] ?? null) && !empty($out['value']['__veto']) ? $out['value'] : $out;
-                }, ['bulk' => true, 'atomic' => true, 'origin' => "operation:$operationId"]);
+                }, ['bulk' => true, 'atomic' => true, 'origin' => "operation:$operationId", 'caller' => self::callerHeader($req['headers'] ?? null)]);
             } else {
                 $r = $this->invoke($p, 'operation', $operationId, $ctx, [$req]);
             }
@@ -2765,6 +2818,7 @@ class HAXCMSPluginEngine
         };
         // only a core or system subscriber that asked for it is handed the trace
         $fullTrace = $name === 'transaction.after.end' && isset($o['trace']) && is_array($o['trace']) ? $o['trace'] : null;
+        $traceInfo = $fullTrace !== null && isset($o['traceInfo']) && is_array($o['traceInfo']) ? $o['traceInfo'] : null;
         $phase = $this->hookContract($name)['phase'] ?? (strpos($name, '.after') !== false ? 'after' : 'before');
         foreach ($this->subscribers($name, $o + ['subject' => $subject]) as $s) {
             $p = $s['p'];
@@ -2779,6 +2833,9 @@ class HAXCMSPluginEngine
             $handed = $current;
             if ($fullTrace !== null && ($sub['trace'] ?? null) === true && $p->tier !== 'site' && is_array($handed)) {
                 $handed['trace'] = $fullTrace;
+                if ($traceInfo !== null) {
+                    $handed['traceInfo'] = $traceInfo;
+                }
             }
             $ctx = $this->makeCtx($p, ['subject' => $handed, 'previous' => $o['previous'] ?? null, 'transaction' => $o['transaction'] ?? null, 'entityType' => $o['entity'] ?? null]);
             try {
@@ -2808,8 +2865,8 @@ class HAXCMSPluginEngine
                     $traceEnd(false, $ran, $warnings, $current);
                     return ['subject' => $current, 'respond' => $v['__respond'], 'warnings' => $warnings];
                 }
-                if ($fullTrace !== null && is_array($v) && array_key_exists('trace', $v)) {
-                    unset($v['trace']);
+                if ($fullTrace !== null && is_array($v) && (array_key_exists('trace', $v) || array_key_exists('traceInfo', $v))) {
+                    unset($v['trace'], $v['traceInfo']);
                 }
                 if ($v !== null) {
                     $req = !empty($o['entity']) && strpos($name, 'entity.') === 0 ? $this->requiredFieldsFor($o['entity']) : null;

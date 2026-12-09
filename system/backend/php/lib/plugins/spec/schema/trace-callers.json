@@ -1,0 +1,13 @@
+{
+  "$comment": "Where a trace came from (spec/06, Traces). A HAX client that calls a backend over HTTP may name itself in the header below as <name>/<version>. A backend records it on a trace only as one of these names and a version matching versionPattern; any other value is recorded as the name unknown, and the raw header value is never kept. It is declared by the caller, not verified: it never changes what a request may do or how it is answered.",
+  "format": 1,
+  "header": "X-HAX-Client",
+  "maxLength": 64,
+  "versionPattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,6}(-[0-9A-Za-z.]{1,20})?$",
+  "callers": {
+    "workbench": "the HAXcms site dashboard (app-hax)",
+    "hax-editor": "the HAX page editor",
+    "hax-cli": "the hax command line tool, when it calls a backend over HTTP",
+    "haxcms-mcp": "the HAXcms MCP server (https://github.com/haxtheweb/haxcms-mcp)"
+  }
+}

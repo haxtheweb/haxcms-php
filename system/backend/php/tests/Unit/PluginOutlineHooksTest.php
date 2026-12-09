@@ -553,6 +553,63 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertStringNotContainsString($this->tmpRoot, json_encode($ev));
     }
 
+    /**
+     * spec/06 Traces, "Where it came from" (haxtheweb/issues#3486): the trace subscriber is handed traceInfo with the
+     * backend that recorded it and the client the request declared in X-HAX-Client, read by the request layer. Mirrors
+     * "a trace says where it came from" in haxcms-nodejs test/unit/plugin-platform.test.cjs.
+     */
+    public function testAnOutlineSaveTraceSaysWhereItCameFrom(): void
+    {
+        $site = $this->buildSite();
+        $this->plugins(array('fx-trace'));
+        $_SERVER['HTTP_X_HAX_CLIENT'] = 'haxcms-mcp/1.4.0';
+        try {
+            $result = $this->runOutline($this->sent());
+        } finally {
+            unset($_SERVER['HTTP_X_HAX_CLIENT']);
+        }
+        $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
+        $info = $this->traced($site)['info'];
+        $this->assertSame(1, $info['format']);
+        $this->assertSame(array('php', 'server'), array($info['haxcms']['runtime'], $info['haxcms']['target']));
+        $this->assertIsString($info['haxcms']['version']);
+        $this->assertSame(array('name' => 'haxcms-mcp', 'version' => '1.4.0', 'declared' => true), $info['caller']);
+    }
+
+    /** A request with no X-HAX-Client records no caller; the save answers exactly as with one. */
+    public function testAnOutlineSaveWithNoDeclaredClientRecordsNoCaller(): void
+    {
+        $site = $this->buildSite();
+        $this->plugins(array('fx-trace'));
+        unset($_SERVER['HTTP_X_HAX_CLIENT']);
+        $result = $this->runOutline($this->sent());
+        $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
+        $info = $this->traced($site)['info'];
+        $this->assertArrayNotHasKey('caller', $info);
+        $this->assertSame('php', $info['haxcms']['runtime']);
+    }
+
+    /**
+     * The caller rule (schema/trace-callers.json): a known name with a valid version is kept; anything else is
+     * "unknown" and never copied, including a trailing newline that PHP's $ would otherwise let through.
+     */
+    public function testADeclaredCallerIsKeptOnlyAsAKnownNameAndVersion(): void
+    {
+        $engine = new HAXCMSPluginEngine(array('site' => null));
+        $unknown = array('name' => 'unknown', 'declared' => true);
+        $this->assertSame(array('name' => 'workbench', 'version' => '26.12.0', 'declared' => true), $engine->declaredCaller('workbench/26.12.0'));
+        $this->assertSame(array('name' => 'hax-cli', 'version' => '1.0.0-beta.2', 'declared' => true), $engine->declaredCaller(array('hax-cli/1.0.0-beta.2')));
+        $this->assertNull($engine->declaredCaller(null));
+        $this->assertNull($engine->declaredCaller(''));
+        $this->assertSame($unknown, $engine->declaredCaller('my-scraper/2.0.0'));
+        $this->assertSame($unknown, $engine->declaredCaller('haxcms-mcp/<img src=x onerror=alert(1)>'));
+        $this->assertSame($unknown, $engine->declaredCaller("haxcms-mcp/1.4.0\n"));
+        $this->assertSame($unknown, $engine->declaredCaller('haxcms-mcp'));
+        $this->assertSame($unknown, $engine->declaredCaller('haxcms-mcp/1.4.0' . str_repeat('0', 60)));
+        $this->assertSame('x', HAXCMSPluginEngine::callerHeader(array('X-Hax-Client' => 'x')));
+        $this->assertNull(HAXCMSPluginEngine::callerHeader(array('Accept' => 'x')));
+    }
+
     public function testCreateNodeWithItemsFiresOneBulkTransactionAndAVetoAddsNoPage(): void
     {
         $site = $this->buildSite();
