@@ -1217,6 +1217,177 @@ paths:
           $ref: "#/components/responses/NotFound"
         "500":
           $ref: "#/components/responses/ServerError"
+  /x/api/v1/templates/{key}/files:
+    post:
+      tags:
+        - entities
+      operationId: carryTemplateFiles
+      summary: Copy the site files a template uses into the template
+      description: >
+        The template keeps copies of every files/ name its HTML uses that is
+        a regular file in this site's files/ folder (haxtheweb/issues#3499,
+        json-outline-schema ENTITIES.md "Templates carry the files they
+        use"), in templates/{key}.files/, replacing what it carried before,
+        and its metadata.files lists them ({ path, size }). At most 50 files
+        (400 too-many-files) and 25 MB together (413 files-too-large); when
+        refused nothing is copied and what it carried stays.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            The template id (^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$). Any other
+            value, or a template that doesn't exist, is 404.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            site (this site's, the default) or user (the signed-in user's
+            own), as for the entity routes. Any other is 400
+            (scope-not-allowed), and so is user on a host whose user scope is
+            shared by every user.
+      responses:
+        "200":
+          description: The files the template carries now
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      scope:
+                        type: string
+                      id:
+                        type: string
+                      files:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            path:
+                              type: string
+                            size:
+                              type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          description: The site or system is locked; Retry-After says when to try again
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "413":
+          description: The files are more than 25 MB together (files-too-large)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+  /x/api/v1/templates/{key}/use:
+    post:
+      tags:
+        - entities
+      operationId: useTemplate
+      summary: A template's HTML for this site, with the files it carries put into it
+      description: >
+        Each file the template carries goes into this site's files/ at its
+        path; when a different file is already there it goes to the first
+        free <name>-2.<ext>, <name>-3.<ext>, and a file with the same bytes
+        is used as it is. The content comes back with every reference to a
+        file that moved rewritten. A template that carries no files answers
+        its content as stored and files [], and writes nothing.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >
+            The template id (^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$). Any other
+            value, or a template that doesn't exist, is 404.
+        - name: scope
+          in: query
+          required: false
+          schema:
+            type: string
+          description: >
+            site (this site's, the default) or user (the signed-in user's
+            own), as for the entity routes. Any other is 400
+            (scope-not-allowed), and so is user on a host whose user scope is
+            shared by every user.
+      responses:
+        "200":
+          description: The template's content for this site and where its files went
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      type:
+                        type: string
+                      scope:
+                        type: string
+                      id:
+                        type: string
+                      content:
+                        type: string
+                      files:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            from:
+                              type: string
+                            to:
+                              type: string
+                            copied:
+                              type: boolean
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          description: The site or system is locked; Retry-After says when to try again
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "409":
+          description: No free name for a carried file (no-free-name)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
   /x/api/v1/entities/{type}/{key}:
     get:
       tags:

@@ -59,6 +59,8 @@ class SiteRoutesMap
             ),
             'POST' => array(
                 'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
+                'v1/templates/:key/files' => dirname(__FILE__) . '/v1/templateFiles.php',
+                'v1/templates/:key/use' => dirname(__FILE__) . '/v1/templateFiles.php',
                 'v1/themes/:themeName/settings' => dirname(__FILE__) . '/v1/themeSettings.php',
                 'v1/items' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/items/:idOrSlug/revisions/:revisionId/restore' => dirname(__FILE__) . '/v1/revisionsMutation.php',
