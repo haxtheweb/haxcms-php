@@ -3,7 +3,7 @@
   "type": "module",
   "description": "Spec, schema, reference engine and conformance suite for HAXcms plugins",
   "scripts": {
-    "test": "node scripts/core-contracts-json.mjs --check && node tests/validate-manifests.mjs && node tests/check-examples.mjs && node tests/check-conformance-cases.mjs && node scripts/hook-table.mjs --check && node scripts/plugin-docs.mjs --check && node tests/check-plugin-tests.mjs && node tests/check-admin-screens.mjs && node conformance/run.mjs && node harness/check/self-test.mjs && node tests/check-contract-copy.mjs && node tests/check-zip.mjs",
+    "test": "node scripts/core-contracts-json.mjs --check && node tests/validate-manifests.mjs && node tests/check-examples.mjs && node tests/check-conformance-cases.mjs && node scripts/hook-table.mjs --check && node scripts/plugin-docs.mjs --check && node tests/check-plugin-tests.mjs && node tests/check-admin-screens.mjs && node conformance/run.mjs && node harness/check/self-test.mjs && node tests/check-contract-copy.mjs && node tests/check-zip.mjs && node tests/check-input-host.mjs",
     "check": "node harness/check/run.mjs",
     "lint": "eslint ."
   },

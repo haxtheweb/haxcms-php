@@ -40,7 +40,14 @@ export async function step(backend, raw, vars = {}) {
     Object.assign(out, o.plugin && none ? { status: 404, body: { error: "not found" } } : { status: 200, body: { title: doc.info.title, count: Object.keys(operations).length, operations, leaked } });
   }
   else if (s.advertised) Object.assign(out, { status: 200, body: await backend.advertisedContracts() });
-  else if (s.siteFile) { const { existsSync } = await import("node:fs"); const { join } = await import("node:path"); Object.assign(out, { body: { exists: existsSync(join(backend.site.path, s.siteFile)) } }); }
+  // siteFile: whether the file is in the site folder and, when it is, its text (a backend may ship a file of its own
+  // at that path, such as files/.htaccess, so a case that a write was refused checks the bytes, not only existence)
+  else if (s.siteFile) {
+    const { existsSync, readFileSync, statSync } = await import("node:fs"); const { join } = await import("node:path");
+    const full = join(backend.site.path, s.siteFile);
+    const exists = existsSync(full);
+    Object.assign(out, { body: { exists, content: exists && statSync(full).isFile() ? readFileSync(full, "utf8") : null } });
+  }
   else if (s.rebuild) Object.assign(out, await backend.rebuild(s.rebuild.reason));
   else if (s.contract) {
     // input.files[].file: a path next to the case (tests/fixtures/...), read and sent as base64 like an upload; with

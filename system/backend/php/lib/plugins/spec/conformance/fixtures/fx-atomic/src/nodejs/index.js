@@ -2,7 +2,7 @@
 // that index. fxAtomicSaveAll is declared atomic, fxAtomicPlain is not (the default), fxAtomicRun opens an atomic
 // transaction itself through ctx.transaction.run.
 async function saveAll(ctx, body) {
-  if (body.file) await ctx.files.put(body.file, Buffer.from("written").toString("base64"));
+  if (body.file) await ctx.files.put(body.file, Buffer.from("fx-atomic-file-marker").toString("base64"));
   for (const [i, page] of (body.pages || []).entries()) {
     if (body.failAt === i) throw new Error(`fx-atomic failed at ${i}`);
     if (body.vetoAt === i) return ctx.veto(`fx-atomic refused page ${i}`, 422);

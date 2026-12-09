@@ -290,3 +290,32 @@
   run:
     validate: fx-core-md
     expect: { errors: ["core imports .md files itself; a plugin cannot replace a core importer"] }
+- id: plat-021
+  title: "ctx.files never writes or removes a file the server could run or be configured by"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-atomic puts the file its caller names under files/"
+  when: "the name starts with a dot, sits in a dot folder, or carries a script extension in any position"
+  then: "each is refused and nothing is written; an ordinary name is written. A backend may ship files/.htaccess itself (HAXcms does), so for that path the check is that the plugin's bytes (fx-atomic writes fx-atomic-file-marker) never land there"
+  run:
+    plugins: [fx-atomic]
+    steps:
+      - call: { operation: fxAtomicPlain, body: { file: files/.htaccess } }
+        expect: { status: 500 }
+      - siteFile: files/.htaccess
+        expect: { notContains: [fx-atomic-file-marker] }
+      - call: { operation: fxAtomicPlain, body: { file: files/media/.user.ini } }
+        expect: { status: 500 }
+      - call: { operation: fxAtomicPlain, body: { file: files/.hidden/photo.jpg } }
+        expect: { status: 500 }
+      - call: { operation: fxAtomicPlain, body: { file: files/shell.php } }
+        expect: { status: 500 }
+      - siteFile: files/shell.php
+        expect: { body: { exists: false } }
+      - call: { operation: fxAtomicPlain, body: { file: files/shell.PHP.jpg } }
+        expect: { status: 500 }
+      - siteFile: files/shell.PHP.jpg
+        expect: { body: { exists: false } }
+      - call: { operation: fxAtomicPlain, body: { file: files/notes.v2.txt } }
+        expect: { status: 200 }
+      - siteFile: files/notes.v2.txt
+        expect: { body: { exists: true } }

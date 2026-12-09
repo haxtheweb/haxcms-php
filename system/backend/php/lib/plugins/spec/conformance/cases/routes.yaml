@@ -144,3 +144,18 @@
         expect: { status: 404 }
       - openapi: { plugin: fx-routes, scope: system }
         expect: { status: 200, body: { count: 4 } }
+- id: routes-012
+  title: "an operation that declares no security is closed at run time too"
+  spec: spec/05-routes-and-security.md
+  given: "fx-no-security was loaded without the validator: its operation declares no security and is not x-hax-public"
+  when: "it is called with no credentials, with the access token alone, and with both"
+  then: "401 and 401; only a caller with both credentials reaches it"
+  run:
+    plugins: [fx-no-security]
+    steps:
+      - call: { operation: fxNoSecurityOpen, credentials: none }
+        expect: { status: 401 }
+      - call: { operation: fxNoSecurityOpen, credentials: jwt }
+        expect: { status: 401, message: "X-HAXCMS-User-Token header is required" }
+      - call: { operation: fxNoSecurityOpen, credentials: both }
+        expect: { status: 200 }
