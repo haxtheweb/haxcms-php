@@ -486,6 +486,12 @@ paths:
         - site
       operationId: updateSiteSeo
       summary: Update site SEO and author settings
+      description: >-
+        author.attribution (or manifest.author
+        "manifest.metadata.site.settings.attribution") turns attribution on
+        or off: opt in, stored as metadata.site.settings.attribution. It
+        stays on while the site holds a lineage (json-outline-schema
+        ENTITIES.md, Lineage), whatever is sent.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -540,9 +546,13 @@ paths:
         license list (anything else is 400). setAuthorEmail sets the author's
         email (an address, or empty to remove it); setAuthorSocialLink and
         setAuthorSocialLink2 set the author's social links through the same
-        address checks as the banner. The license, email and social links are
-        author settings (authorManifest). Changing the logo or license
-        rebuilds the site's generated files.
+        address checks as the banner. setAttribution turns attribution
+        (metadata.site.settings.attribution, opt in) on or off: true or false,
+        anything else is 400; turning it off while the site holds a lineage
+        is refused (409), so credit that came with a remix can't be switched
+        off. The license, email, social links and attribution are author
+        settings (authorManifest). Changing the logo or license rebuilds the
+        site's generated files.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -572,6 +582,7 @@ paths:
                     - setAuthorEmail
                     - setAuthorSocialLink
                     - setAuthorSocialLink2
+                    - setAttribution
                 title:
                   type: string
                 description:
@@ -604,12 +615,14 @@ paths:
                 authorSocialLink2:
                   type: string
                   nullable: true
+                attribution:
+                  type: boolean
       responses:
         "200":
           description: >-
             The site's title, description, icon, banner image, banner alt
-            text, logo, license and author name, image, email and social
-            links after the update
+            text, logo, license, attribution and author name, image, email
+            and social links after the update
           content:
             application/json:
               schema:
@@ -622,6 +635,14 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: >-
+            setAttribution false on a site that holds a lineage: attribution
+            stays on
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
   /x/api/v1/site/outline:
     patch:
       tags:
@@ -889,7 +910,9 @@ paths:
         The site's lineage (kit-schema format, oldest first; the last entry is
         the site this one was made from), from its public _config/lineage.json,
         or no entries. Open to anyone: it is published with the site.
-        site-region builds the attribution notice from it on a live server.
+        site-region builds the attribution notice from it on a live server,
+        and asks only when the site has attribution turned on
+        (metadata.site.settings.attribution).
         Spec: https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#lineage-the-lineage-entity
       security:
         - bearerAuth: []
@@ -934,7 +957,9 @@ paths:
         start of the new list (409 lineage-not-extended otherwise), so
         attribution is added to but never edited or removed. 400
         invalid-lineage or invalid-document for a lineage that breaks the
-        rules; 503 with Retry-After while the site is locked.
+        rules; 503 with Retry-After while the site is locked. Saving a
+        lineage turns the site's attribution on
+        (metadata.site.settings.attribution) and it stays on.
       security:
         - bearerAuth: []
           siteTokenHeader: []

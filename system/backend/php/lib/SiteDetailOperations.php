@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/SanitizeContent.php';
 include_once dirname(__FILE__) . '/Licenses.php';
+include_once dirname(__FILE__) . '/HAXCMSLineage.php';
 
 /**
  * Single-field site operations: the site-level counterpart of the node
@@ -30,6 +31,9 @@ include_once dirname(__FILE__) . '/Licenses.php';
  *   it. It belongs to the SEO settings (seoManifest)
  * - the license (manifest.license) is a code on the license list
  *   (Licenses.php, HAXCMSLicenses); anything else, empty included, is refused
+ * - attribution (metadata.site.settings.attribution) is true or false, an
+ *   author setting; turning it off is refused (409) while the site holds a
+ *   lineage (HAXCMSLineage.php)
  * - the author's email is a plain address, and the author's two social
  *   links pass the URL allow-list; an empty value removes either. Author
  *   settings, like the name and image
@@ -51,6 +55,7 @@ class SiteDetailOperations
         'setAuthorEmail',
         'setAuthorSocialLink',
         'setAuthorSocialLink2',
+        'setAttribution',
     );
 
     // operations whose value appears in the generated files
@@ -66,6 +71,7 @@ class SiteDetailOperations
         'setAuthorEmail' => 'authorManifest',
         'setAuthorSocialLink' => 'authorManifest',
         'setAuthorSocialLink2' => 'authorManifest',
+        'setAttribution' => 'authorManifest',
         'setLogo' => 'seoManifest',
     );
 
@@ -221,6 +227,24 @@ class SiteDetailOperations
                 }
                 $site->manifest->license = $code;
                 break;
+            case 'setAttribution':
+                // opt in to attribution (haxtheweb/issues#2743); it stays on
+                // while the site holds a lineage, so credit that came with a
+                // remix can't be switched off
+                if (!array_key_exists('attribution', $details) || !is_bool($details['attribution'])) {
+                    return self::failed(400, 'attribution must be true or false');
+                }
+                if (!$details['attribution'] && HAXCMSLineage::attributionRequired($site)) {
+                    return self::failed(409, 'This site credits work it was remixed from, so attribution stays on');
+                }
+                if (!isset($site->manifest->metadata->site) || !is_object($site->manifest->metadata->site)) {
+                    $site->manifest->metadata->site = new stdClass();
+                }
+                if (!isset($site->manifest->metadata->site->settings) || !is_object($site->manifest->metadata->site->settings)) {
+                    $site->manifest->metadata->site->settings = new stdClass();
+                }
+                $site->manifest->metadata->site->settings->attribution = $details['attribution'];
+                break;
             case 'setAuthorEmail':
                 $raw = self::optionalString($details, 'authorEmail');
                 if (is_array($raw)) {
@@ -303,6 +327,7 @@ class SiteDetailOperations
                 ? (string) $site->manifest->metadata->site->logo
                 : '',
             'license' => isset($site->manifest->license) ? (string) $site->manifest->license : '',
+            'attribution' => HAXCMSLineage::attributionOn($site),
             'authorName' => $authorValue('name'),
             'authorImage' => $authorValue('image'),
             'authorEmail' => $authorValue('email'),

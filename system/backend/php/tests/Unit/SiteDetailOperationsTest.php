@@ -18,6 +18,8 @@ class SiteDetailOperationsTest extends TestCase
             public $description = 'Old description';
             public $license = 'by-nc';
             public $metadata;
+            public $id;
+            public $items;
             public $saves = 0;
             public function save($reload = true)
             {
@@ -34,6 +36,7 @@ class SiteDetailOperationsTest extends TestCase
         )));
         return new class($manifest) {
             public $manifest;
+            public $siteDirectory;
             public $commits = array();
             public $alternateFormats = 0;
             public function __construct($manifest)
@@ -324,5 +327,89 @@ class SiteDetailOperationsTest extends TestCase
             $result = SiteDetailOperations::apply($other, $details);
             $this->assertSame(200, $result['status'], $details['operation']);
         }
+    }
+
+    // attribution is opt in (haxtheweb/issues#2743). Parity: haxcms-nodejs
+    // test/unit/attribution-opt-in.test.cjs.
+    private function siteOnDisk()
+    {
+        $site = $this->fakeSite();
+        $dir = sys_get_temp_dir() . '/hax-attribution-' . bin2hex(random_bytes(6));
+        mkdir($dir, 0700, true);
+        $site->siteDirectory = $dir;
+        $site->manifest->id = bin2hex(random_bytes(8));
+        $site->manifest->items = array();
+        return $site;
+    }
+
+    private static function lineageEntry()
+    {
+        return array(
+            'title' => 'Intro to the Web',
+            'source' => 'https://course.example.edu/intro/',
+            'author' => array('name' => 'Example University'),
+            'license' => array('id' => 'CC-BY-SA-4.0', 'url' => 'https://creativecommons.org/licenses/by-sa/4.0/'),
+            'modified' => false,
+            'date' => '2026-09-01',
+        );
+    }
+
+    public function testSetAttributionTurnsItOnAndOffOnASiteWithNoLineage()
+    {
+        $site = $this->siteOnDisk();
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAttribution', 'attribution' => true));
+        $this->assertSame(200, $result['status']);
+        $this->assertTrue($site->manifest->metadata->site->settings->attribution);
+        $this->assertTrue($result['data']['attribution']);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAttribution', 'attribution' => false));
+        $this->assertFalse($site->manifest->metadata->site->settings->attribution);
+        $this->assertFalse($result['data']['attribution']);
+    }
+
+    public function testSetAttributionTakesOnlyTrueOrFalse()
+    {
+        $result = SiteDetailOperations::apply($this->siteOnDisk(), array('operation' => 'setAttribution', 'attribution' => 'yes'));
+        $this->assertSame(400, $result['__failed']['status']);
+    }
+
+    public function testSavingALineageTurnsAttributionOnAndItCantBeTurnedOff()
+    {
+        $site = $this->siteOnDisk();
+        $this->assertFalse(HAXCMSLineage::attributionOn($site));
+        HAXCMSLineage::save($site, array(self::lineageEntry()));
+        $this->assertTrue($site->manifest->metadata->site->settings->attribution);
+        $this->assertSame(1, $site->manifest->saves);
+        // already on: extending it does not save site.json again
+        $remix = self::lineageEntry();
+        $remix['source'] = 'https://remix.example.com/';
+        $remix['modified'] = true;
+        HAXCMSLineage::save($site, array(self::lineageEntry(), $remix));
+        $this->assertSame(1, $site->manifest->saves);
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAttribution', 'attribution' => false));
+        $this->assertSame(409, $result['__failed']['status']);
+        $this->assertTrue($site->manifest->metadata->site->settings->attribution);
+    }
+
+    public function testARefusedLineageLeavesAttributionOff()
+    {
+        $site = $this->siteOnDisk();
+        $entry = self::lineageEntry();
+        $entry['modified'] = true;
+        try {
+            HAXCMSLineage::save($site, array($entry));
+            $this->fail('a modified first entry is refused');
+        } catch (HAXCMSLineageException $e) {
+            $this->assertSame('invalid-lineage', $e->errorCode);
+        }
+        $this->assertFalse(HAXCMSLineage::attributionOn($site));
+        $this->assertSame(0, $site->manifest->saves);
+    }
+
+    public function testSetAttributionIsRefusedWhenAuthorSettingsAreOff()
+    {
+        $site = $this->siteOnDisk();
+        $site->manifest->metadata->platform = json_decode(json_encode(array('features' => array('authorManifest' => false))));
+        $result = SiteDetailOperations::apply($site, array('operation' => 'setAttribution', 'attribution' => true));
+        $this->assertSame(403, $result['__failed']['status']);
     }
 }
