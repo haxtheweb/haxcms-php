@@ -225,6 +225,70 @@ class SiteWriteLockTest extends TestCase
         SiteWriteLock::release($second);
     }
 
+    // haxtheweb/issues#3293: work a write asks to run once the site is free
+    // (a git push) runs after the lock is released, so the next write does
+    // not wait on it
+    #[TestDox('write lock: work queued after release does not hold up the next write')]
+    public function testQueuedWorkRunsAfterRelease(): void
+    {
+        $lock = SiteWriteLock::acquire($this->site('site-f'));
+        $this->assertIsResource($lock);
+        SiteWriteLock::beginHold();
+        $log = array();
+        SiteWriteLock::afterRelease(function () use (&$log) {
+            // the next write can take the lock while this runs
+            $next = SiteWriteLock::acquire($this->site('site-f'), 0);
+            $log[] = is_resource($next) ? 'push:site free' : 'push:site held';
+            SiteWriteLock::release($next);
+        });
+        $log[] = 'write:end';
+        $this->assertSame(array('write:end'), $log, 'nothing ran while the lock was held');
+        SiteWriteLock::release($lock);
+        SiteWriteLock::endHold();
+        $this->assertSame(array('write:end', 'push:site free'), $log);
+    }
+
+    #[TestDox('write lock: work queued outside a locked request runs now')]
+    public function testQueuedWorkOutsideALockRunsNow(): void
+    {
+        $ran = false;
+        SiteWriteLock::afterRelease(function () use (&$ran) {
+            $ran = true;
+        });
+        $this->assertTrue($ran);
+    }
+
+    #[TestDox('write lock: work queued after release that fails never fails the write')]
+    public function testQueuedWorkThatFailsIsContained(): void
+    {
+        $lock = SiteWriteLock::acquire($this->site('site-g'));
+        SiteWriteLock::beginHold();
+        $after = false;
+        SiteWriteLock::afterRelease(function () {
+            throw new RuntimeException('remote unreachable');
+        });
+        SiteWriteLock::afterRelease(function () use (&$after) {
+            $after = true;
+        });
+        SiteWriteLock::release($lock);
+        $previous = ini_set('error_log', '/dev/null');
+        try {
+            SiteWriteLock::endHold();
+        } finally {
+            ini_set('error_log', $previous === false ? '' : $previous);
+        }
+        $this->assertTrue($after, 'the next queued work still runs');
+        $again = SiteWriteLock::acquire($this->site('site-g'), 0);
+        $this->assertIsResource($again);
+        SiteWriteLock::release($again);
+        // nothing is held any more: new work runs at once
+        $ran = false;
+        SiteWriteLock::afterRelease(function () use (&$ran) {
+            $ran = true;
+        });
+        $this->assertTrue($ran);
+    }
+
     #[TestDox('write lock: writes to different sites do not wait on each other')]
     public function testDifferentSitesDoNotWait(): void
     {

@@ -13,6 +13,7 @@ include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
 include_once dirname(__FILE__) . '/PageImageCuts.php';
 include_once dirname(__FILE__) . '/OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/ContentDerivedCache.php';
 // a site object
 class HAXCMSSite
 {
@@ -229,24 +230,7 @@ class HAXCMSSite
                   ));
                 }
               }
-              for ($i=0; $i < count($pageSchema); $i++) {
-                if ($pageSchema[$i]['template'] == 'html') {
-                  $this->addPage(
-                    $pageSchema[$i]['parent'], 
-                    $pageSchema[$i]['title'], 
-                    $pageSchema[$i]['template'], 
-                    $pageSchema[$i]['slug'],
-                    $pageSchema[$i]['id'],
-                    $pageSchema[$i]['indent'],
-                    $pageSchema[$i]['contents'],
-                    $pageSchema[$i]['order'],
-                    $pageSchema[$i]['metadata'],
-                  );
-                }
-                else {
-                  $this->addPage($pageSchema[$i]['parent'], $pageSchema[$i]['title'], $pageSchema[$i]['template'], $pageSchema[$i]['slug']);
-                }
-              }
+              $this->addPagesFromSchema($pageSchema);
             break;
             case 'course':
               $pageSchema = array(
@@ -311,24 +295,7 @@ class HAXCMSSite
                 "template" => "glossary",
                 "slug" => "glossary"
               ));*/
-              for ($i=0; $i < count($pageSchema); $i++) {
-                if ($pageSchema[$i]['template'] == 'html') {
-                  $this->addPage(
-                    $pageSchema[$i]['parent'], 
-                    $pageSchema[$i]['title'], 
-                    $pageSchema[$i]['template'], 
-                    $pageSchema[$i]['slug'],
-                    $pageSchema[$i]['id'],
-                    $pageSchema[$i]['indent'],
-                    $pageSchema[$i]['contents'],
-                    $pageSchema[$i]['order'],
-                    $pageSchema[$i]['metadata'],
-                  );
-                }
-                else {
-                  $this->addPage($pageSchema[$i]['parent'], $pageSchema[$i]['title'], $pageSchema[$i]['template'], $pageSchema[$i]['slug']);
-                }
-              }
+              $this->addPagesFromSchema($pageSchema);
             break;
             case 'blog':
               $this->addPage(null, 'Article 1', 'init', 'article-1');
@@ -893,7 +860,30 @@ class HAXCMSSite
             HAXCMSPluginSystem::event($this, 'git.after.commit', $pluginCommit);
         }
         if (isset($this->manifest->metadata->site->git->autoPush) && $this->manifest->metadata->site->git->autoPush && isset($this->manifest->metadata->site->git->branch)) {
-            $repo->push('origin', $this->manifest->metadata->site->git->branch);
+            // haxtheweb/issues#3293: the push to the remote runs once the
+            // site write lock is released, so a slow remote never holds up
+            // the next save to this site; pushes to one site run one at a
+            // time (their own lock file, next to the write lock)
+            $branch = $this->manifest->metadata->site->git->branch;
+            $site = $this;
+            $push = function () use ($repo, $branch, $site) {
+                include_once __DIR__ . '/SiteWriteLock.php';
+                $lockFile = SiteWriteLock::lockPath($site);
+                $handle = is_string($lockFile) ? @fopen($lockFile . '.push', 'c') : false;
+                if (is_resource($handle)) {
+                    @flock($handle, LOCK_EX);
+                }
+                try {
+                    $repo->push('origin', $branch);
+                } finally {
+                    if (is_resource($handle)) {
+                        @flock($handle, LOCK_UN);
+                        @fclose($handle);
+                    }
+                }
+            };
+            include_once __DIR__ . '/SiteWriteLock.php';
+            SiteWriteLock::afterRelease($push);
         }
         return true;
     }
@@ -1249,6 +1239,63 @@ class HAXCMSSite
             $this->updateAlternateFormats();
         }
         return $page;
+    }
+    /**
+     * Add the pages of a site's starting structure (an import, a skeleton, a
+     * course outline) in order. haxtheweb/issues#3293: site.json is written
+     * and the generated files rebuilt once for all of them (addPage's $bulk
+     * argument), not once per page, which made an N-page import cost O(N^2).
+     * If a page fails part way, the pages added before it are kept, as the
+     * per-page writes kept them, and the error is thrown. Mirrors
+     * haxcms-nodejs HAXCMSSite.addPagesFromSchema.
+     */
+    public function addPagesFromSchema($pageSchema) {
+        $bulk = new stdClass();
+        $bulk->createdFolders = array();
+        $added = 0;
+        try {
+            for ($i = 0; $i < count($pageSchema); $i++) {
+                if ($pageSchema[$i]['template'] == 'html') {
+                    $this->addPage(
+                        $pageSchema[$i]['parent'],
+                        $pageSchema[$i]['title'],
+                        $pageSchema[$i]['template'],
+                        $pageSchema[$i]['slug'],
+                        $pageSchema[$i]['id'],
+                        $pageSchema[$i]['indent'],
+                        $pageSchema[$i]['contents'],
+                        $pageSchema[$i]['order'],
+                        $pageSchema[$i]['metadata'],
+                        $bulk
+                    );
+                }
+                else {
+                    // addPage's own defaults, as the four-argument call this
+                    // replaces had
+                    $this->addPage(
+                        $pageSchema[$i]['parent'],
+                        $pageSchema[$i]['title'],
+                        $pageSchema[$i]['template'],
+                        $pageSchema[$i]['slug'],
+                        null,
+                        null,
+                        '<p></p>',
+                        null,
+                        null,
+                        $bulk
+                    );
+                }
+                $added++;
+            }
+        } catch (Throwable $e) {
+            if ($added > 0 || count($bulk->createdFolders) > 0) {
+                $this->finishBulkAddPages($bulk);
+            }
+            throw $e;
+        }
+        if ($added > 0) {
+            $this->finishBulkAddPages($bulk);
+        }
     }
     /**
      * End a bulk add (see addPage's $bulk argument): write site.json once and
@@ -1915,7 +1962,15 @@ class HAXCMSSite
         if (is_file($sidecar)) {
           $markdown = @file_get_contents($sidecar);
           if (is_string($markdown)) {
-            $source = $this->getLLMSPlainTextFromMarkdown($markdown);
+            // haxtheweb/issues#3293: derived once per distinct content
+            $source = ContentDerivedCache::derive(
+              'llms-md',
+              $markdown,
+              function ($content) {
+                return $this->getLLMSPlainTextFromMarkdown($content);
+              },
+              self::derivedTextCode()
+            );
           }
         }
       }
@@ -1923,13 +1978,31 @@ class HAXCMSSite
         try {
           $html = $this->getPageContent($item);
           if (is_string($html) && $html != '') {
-            $source = $this->getLLMSSafeText(html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            // haxtheweb/issues#3293: derived once per distinct content
+            $source = ContentDerivedCache::derive(
+              'llms-html',
+              $html,
+              function ($content) {
+                return $this->getLLMSSafeText(html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', $content)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+              },
+              self::derivedTextCode()
+            );
           }
         }
         catch (Exception $e) {
         }
       }
-      $summary = $this->getLLMSLeadingSentences($source);
+      // haxtheweb/issues#3293: the same text gives the same sentences
+      $summary = $source === ''
+        ? $this->getLLMSLeadingSentences($source)
+        : ContentDerivedCache::derive(
+          'llms-lead',
+          $source,
+          function ($text) {
+            return $this->getLLMSLeadingSentences($text);
+          },
+          self::derivedTextCode()
+        );
       if ($summary != '') {
         return $summary;
       }
@@ -1938,6 +2011,20 @@ class HAXCMSSite
     /**
      * Strip markdown syntax down to readable text for summaries.
      */
+    /**
+     * The code and data that page-derived text (search words, llms.txt
+     * summary text) is computed by: ContentDerivedCache keys on their
+     * SHA-1s, so an upgrade never reuses text older code derived.
+     * @return string[]
+     */
+    public static function derivedTextCode()
+    {
+        return array(
+            __FILE__,
+            __DIR__ . '/UnicodeTables.php',
+            __DIR__ . '/unicode-tables.json',
+        );
+    }
     public function getLLMSPlainTextFromMarkdown($markdown = '')
     {
       $text = (string) $markdown;
@@ -2153,7 +2240,15 @@ class HAXCMSSite
           $contents = @file_get_contents($resolvedLocation);
           // a page whose file cannot be read is still found by its title
           if (is_string($contents)) {
-            $lunrSearchItem['text'] = $this->cleanSearchData($contents);
+            // haxtheweb/issues#3293: cleaned once per distinct content
+            $lunrSearchItem['text'] = ContentDerivedCache::derive(
+              'search',
+              $contents,
+              function ($content) {
+                return $this->cleanSearchData($content);
+              },
+              self::derivedTextCode()
+            );
           }
         }
 
@@ -4169,13 +4264,17 @@ class HAXCMSSite
      * Delete a page from the manifest
      * @return JSONOutlineSchemaItem or FALSE
      */
-    public function deleteNode($page)
+    public function deleteNode($page, $rebuild = true)
     {
         foreach ($this->manifest->items as $key => $item) {
             if ($item->id === $page->id) {
                 unset($this->manifest->items[$key]);
                 $this->manifest->save(false);
-                $this->updateAlternateFormats();
+                // $rebuild false: the caller rebuilds the generated files
+                // itself, once for many deletes (saveOutline)
+                if ($rebuild) {
+                    $this->updateAlternateFormats();
+                }
                 return true;
             }
         }

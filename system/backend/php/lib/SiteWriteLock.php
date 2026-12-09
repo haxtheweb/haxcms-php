@@ -397,4 +397,53 @@ class SiteWriteLock
             @fclose($handle);
         }
     }
+
+    /**
+     * @var callable[]|null work queued to run once this request's site write
+     * lock is released (afterRelease); null when no request holds it
+     */
+    private static $afterward = null;
+
+    /**
+     * The request layer calls this once it holds the site's lock, so
+     * afterRelease() queues instead of running at once.
+     */
+    public static function beginHold() {
+        self::$afterward = array();
+    }
+
+    /**
+     * The request layer calls this after release(): runs what was queued, in
+     * order. A queued callable that fails is logged and never fails the
+     * request, which has already been answered.
+     */
+    public static function endHold() {
+        $work = is_array(self::$afterward) ? self::$afterward : array();
+        self::$afterward = null;
+        foreach ($work as $fn) {
+            try {
+                call_user_func($fn);
+            } catch (Throwable $e) {
+                @error_log('haxcms: work after the site write lock failed: ' . $e->getMessage());
+            }
+        }
+    }
+
+    /**
+     * Run $fn once this request's site write lock is released: work that does
+     * not change the site and may take long (a git push to a remote), so the
+     * next writer to the site does not wait on it (haxtheweb/issues#3293).
+     * Outside a locked request (the CLI, a job) $fn runs now.
+     *
+     * Invariant: only work that writes nothing other writers read or write
+     * goes here; a writer that comes next may already be changing the site
+     * while it runs. Mirrors afterRelease in haxcms-nodejs siteWriteLock.js.
+     */
+    public static function afterRelease(callable $fn) {
+        if (is_array(self::$afterward)) {
+            self::$afterward[] = $fn;
+            return;
+        }
+        call_user_func($fn);
+    }
 }

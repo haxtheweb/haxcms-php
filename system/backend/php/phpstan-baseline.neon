@@ -535,12 +535,6 @@ parameters:
 			path: lib/HAXCMSFile.php
 
 		-
-			message: '#^Loose comparison using \=\= between ''html'' and ''html'' will always evaluate to true\.$#'
-			identifier: equal.alwaysTrue
-			count: 1
-			path: lib/HAXCMSSite.php
-
-		-
 			message: '#^Method HAXCMSSite\:\:deleteNode\(\) should return JSONOutlineSchemaItem but returns false\.$#'
 			identifier: return.type
 			count: 1

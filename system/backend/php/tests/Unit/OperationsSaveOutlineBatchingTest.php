@@ -239,6 +239,81 @@ class OperationsSaveOutlineBatchingTest extends TestCase
         $this->assertSame(array(3, 2), $counts[12]);
     }
 
+    /** payload with the given root pages flagged for delete */
+    private function deletePayload(int $count, array $doomed): array
+    {
+        $items = $this->payload($count, false);
+        foreach ($items as $index => $item) {
+            if (in_array($item['id'], $doomed, true)) {
+                $items[$index]['delete'] = true;
+            }
+        }
+        return $items;
+    }
+
+    private function restoreSite(string $snapshot, int $count): void
+    {
+        $siteDir = $this->tmpRoot . '/' . $this->siteName;
+        file_put_contents($siteDir . '/site.json', $snapshot);
+        for ($i = 0; $i < $count; $i++) {
+            @mkdir($siteDir . '/pages/page-' . $i, 0777, true);
+            file_put_contents($siteDir . '/pages/page-' . $i . '/index.html', '<p>Content ' . $i . '</p>');
+        }
+    }
+
+    /**
+     * haxtheweb/issues#3293: each deleted page used to rebuild every
+     * generated file; site.json is still written, and a commit made, per
+     * deleted page, and the generated files are rebuilt once. Same name as
+     * the haxcms-nodejs test.
+     */
+    public function testDeletingManyPagesRebuildsOnceWithTheSameSiteAndCommits(): void
+    {
+        $doomed = array('page-3', 'page-5', 'page-6', 'page-8', 'page-11');
+        $this->buildSite(12);
+        $snapshot = file_get_contents($this->tmpRoot . '/' . $this->siteName . '/site.json');
+
+        $batched = $this->loadSite(false);
+        $batchedResult = $this->runOutline($this->deletePayload(12, $doomed));
+        $this->assertArrayNotHasKey('__failed', $batchedResult);
+        $batchedJson = $this->normalizedSiteJson();
+        $batchedCommits = $batched->gitCommits;
+
+        $this->restoreSite($snapshot, 12);
+        $legacy = $this->loadSite(true);
+        $legacyResult = $this->runOutline($this->deletePayload(12, $doomed));
+        $this->assertArrayNotHasKey('__failed', $legacyResult);
+
+        $this->assertSame($this->normalizedSiteJson(), $batchedJson, 'persisted site.json is identical');
+        foreach ($doomed as $id) {
+            $this->assertStringNotContainsString('"' . $id . '"', $batchedJson, $id . ' is deleted');
+        }
+        $this->assertSame($legacy->gitCommits, $batchedCommits, 'same git commits, in order');
+        $this->assertCount(
+            count($doomed),
+            array_filter($batchedCommits, function ($m) { return strpos($m, 'Page deleted: ') === 0; })
+        );
+        // the checkpoint, every deleted page together, and the final rebuild
+        $this->assertSame(3, $batched->alternateFormatRebuilds);
+        $this->assertGreaterThanOrEqual(
+            $batched->alternateFormatRebuilds + count($doomed) - 1,
+            $legacy->alternateFormatRebuilds
+        );
+    }
+
+    public function testDeletingMorePagesDoesNotCostMoreRebuilds(): void
+    {
+        $counts = array();
+        foreach (array(array('page-3'), array('page-3', 'page-4', 'page-5', 'page-6')) as $doomed) {
+            $this->buildSite(8);
+            $site = $this->loadSite(false);
+            $result = $this->runOutline($this->deletePayload(8, $doomed));
+            $this->assertArrayNotHasKey('__failed', $result);
+            $counts[count($doomed)] = $site->alternateFormatRebuilds;
+        }
+        $this->assertSame($counts[1], $counts[4]);
+    }
+
     public function testEarlyErrorStillFlushesPendingSaveAndRebuild(): void
     {
         $this->buildSite(3);
@@ -322,6 +397,12 @@ class BatchingTestSite extends HAXCMSSite
     public function updateNode($page, $persist = true)
     {
         return parent::updateNode($page, $this->legacy ? true : $persist);
+    }
+
+    // pre-#3293: deleteNode always rebuilt the generated files
+    public function deleteNode($page, $rebuild = true)
+    {
+        return parent::deleteNode($page, $this->legacy ? true : $rebuild);
     }
 
     public function gitCommit($msg = 'Committed changes')
