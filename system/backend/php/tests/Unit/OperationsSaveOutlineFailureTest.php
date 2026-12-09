@@ -613,12 +613,12 @@ class FailureTestSite extends HAXCMSSite
         return true;
     }
 
-    public function deleteNode($page)
+    public function deleteNode($page, $rebuild = true)
     {
         if ($this->throwOnDelete) {
             throw new Exception('disk failure');
         }
-        return parent::deleteNode($page);
+        return parent::deleteNode($page, $rebuild);
     }
 
     public function recurseCopy($src, $dst, $skip = array())

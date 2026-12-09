@@ -297,9 +297,149 @@ class HAXCMSSiteNewSiteTest extends TestCase
                 'metadata->files must be empty or absent when no inline images were materialized'
             );
         }
-        // lifecycle: one updateAlternateFormats per addPage (3x null), one
-        // 'llms' from the full managed-file rebuild, one final null from newSite
-        $this->assertSame(array(null, null, null, 'llms', null), $this->site->updateAlternateFormatsCalls);
+        // lifecycle: one updateAlternateFormats for all the pages together
+        // (haxtheweb/issues#3293; it was one per addPage), one 'llms' from the
+        // full managed-file rebuild, one final null from newSite
+        $this->assertSame(array(null, 'llms', null), $this->site->updateAlternateFormatsCalls);
+    }
+
+    /**
+     * haxtheweb/issues#3293: an import, skeleton or course outline adds its
+     * pages in bulk (one site.json write and one rebuild). The old
+     * page-by-page flow is replayed (addPage without $bulk) and must give
+     * the same site on disk. Same scenarios as haxcms-nodejs
+     * test/unit/site-build-bulk.test.cjs.
+     */
+    private function importBuild(int $count): stdClass
+    {
+        $build = new stdClass();
+        $build->structure = 'import';
+        $build->items = array();
+        for ($i = 0; $i < $count; $i++) {
+            $build->items[] = array(
+                'id' => 'item-bulk-' . $i,
+                'parent' => ($i > 0 && $i % 4 === 0) ? 'item-bulk-' . ($i - 1) : null,
+                'title' => 'Imported page ' . $i,
+                'slug' => $i === 3 ? 'imported-page-2' : 'imported-page-' . $i,
+                'indent' => ($i > 0 && $i % 4 === 0) ? 1 : 0,
+                'order' => $i,
+                'contents' => '<p>Body of page ' . $i . ' about vectors and forces.</p>',
+            );
+        }
+        return $build;
+    }
+
+    /** site.json items and every page file, without the generated ids and times */
+    private function onDisk(string $name, string $title): array
+    {
+        $manifest = $this->manifestJson($name);
+        $generated = array();
+        foreach ($manifest->items as $item) {
+            if (strpos($item->id, 'item-bulk-') !== 0) {
+                $generated[] = $item->id;
+            }
+        }
+        $neutral = function ($text) use ($generated, $name, $title) {
+            $text = str_replace(array($name, $title), 'SITE', $text);
+            // clock times in the page sidecars
+            $text = preg_replace('/\b1[0-9]{9}\b/', 'TIME', $text);
+            foreach ($generated as $index => $id) {
+                $text = str_replace($id, 'GENERATED-' . $index, $text);
+            }
+            return $text;
+        };
+        $items = json_decode(json_encode($manifest->items), true);
+        array_walk_recursive($items, function (&$v, $k) {
+            if ($k === 'updated' || $k === 'created') {
+                $v = 0;
+            }
+        });
+        $out = array('items' => $neutral(json_encode($items)), 'pages' => array());
+        foreach ($manifest->items as $item) {
+            $folder = $this->siteDir($name) . '/' . dirname($item->location);
+            $files = scandir($folder);
+            sort($files);
+            foreach ($files as $file) {
+                if ($file === '.' || $file === '..') {
+                    continue;
+                }
+                $out['pages'][$neutral($item->id) . '/' . $file] = $neutral(file_get_contents($folder . '/' . $file));
+            }
+        }
+        return $out;
+    }
+
+    public static function bulkBuildProvider(): array
+    {
+        return array(
+            'an import' => array('import'),
+            'a docx course import' => array('docx'),
+            'a 6 week course' => array('6w'),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('bulkBuildProvider')]
+    public function testABuildMakesTheSameSiteAsAddingPageByPage(string $kind): void
+    {
+        $build = function () use ($kind) {
+            if ($kind === 'import') {
+                return $this->importBuild(9);
+            }
+            $course = new stdClass();
+            $course->structure = 'course';
+            if ($kind === 'docx') {
+                $course->type = 'docx import';
+                $course->items = $this->importBuild(5)->items;
+            } else {
+                $course->type = '6w';
+            }
+            return $course;
+        };
+        $this->createSite('Bulk Site', new stdClass(), null, $build());
+        $bulkRebuilds = count($this->site->updateAlternateFormatsCalls);
+
+        $this->site = new HAXCMSNewSiteTestPerPageSite();
+        $this->createSite('Legacy Site', new stdClass(), null, $build());
+        $legacyRebuilds = count($this->site->updateAlternateFormatsCalls);
+
+        $this->assertSame($this->onDisk('legacy-site', 'Legacy Site'), $this->onDisk('bulk-site', 'Bulk Site'));
+        $this->assertLessThan($legacyRebuilds, $bulkRebuilds);
+    }
+
+    public function testAnImportsRebuildsDoNotGrowWithItsPageCount(): void
+    {
+        $counts = array();
+        foreach (array(3, 15) as $size) {
+            $this->site = new HAXCMSNewSiteTestSite();
+            $this->createSite('Count ' . $size, new stdClass(), null, $this->importBuild($size));
+            $counts[$size] = count($this->site->updateAlternateFormatsCalls);
+        }
+        $this->assertSame($counts[3], $counts[15]);
+    }
+
+    public function testAPageThatFailsPartWayKeepsThePagesAddedBeforeIt(): void
+    {
+        $this->createSite('Fail Site');
+        $site = new HAXCMSNewSiteTestFailingSite();
+        $site->load($this->tmpRoot, '/', 'fail-site');
+        $before = count($site->manifest->items);
+        $site->failOnCall = 3;
+        $schema = array();
+        foreach ($this->importBuild(5)->items as $item) {
+            $item['template'] = 'html';
+            $item['metadata'] = null;
+            $schema[] = $item;
+        }
+        try {
+            $site->addPagesFromSchema($schema);
+            $this->fail('the failure is thrown');
+        } catch (RuntimeException $e) {
+            $this->assertSame('disk failure', $e->getMessage());
+        }
+        $saved = $this->manifestJson('fail-site');
+        $this->assertCount($before + 2, $saved->items, 'the two pages before it');
+        $ids = array_map(function ($i) { return $i->id; }, array_slice($saved->items, -2));
+        $this->assertSame(array('item-bulk-0', 'item-bulk-1'), $ids);
     }
 
     public function testNewSiteFromSkeletonWithNumericIdsKeepsParentsAsStrings(): void
@@ -420,6 +560,31 @@ class HAXCMSNewSiteTestSite extends HAXCMSSite
     {
         $this->updateAlternateFormatsCalls[] = $format;
         return null;
+    }
+}
+
+/** pre-#3293: every page wrote site.json and rebuilt on its own */
+class HAXCMSNewSiteTestPerPageSite extends HAXCMSNewSiteTestSite
+{
+    public function addPage($parent = null, $title = 'New page', $template = "default", $slug = 'welcome', $id = null, $indent = null, $html = '<p></p>', $order = null, $metadata = null, $bulk = null)
+    {
+        return parent::addPage($parent, $title, $template, $slug, $id, $indent, $html, $order, $metadata, null);
+    }
+}
+
+/** addPage fails on the given call, as a failed disk write would */
+class HAXCMSNewSiteTestFailingSite extends HAXCMSNewSiteTestSite
+{
+    public $failOnCall = 0;
+    private $calls = 0;
+
+    public function addPage($parent = null, $title = 'New page', $template = "default", $slug = 'welcome', $id = null, $indent = null, $html = '<p></p>', $order = null, $metadata = null, $bulk = null)
+    {
+        $this->calls++;
+        if ($this->calls === $this->failOnCall) {
+            throw new RuntimeException('disk failure');
+        }
+        return parent::addPage($parent, $title, $template, $slug, $id, $indent, $html, $order, $metadata, $bulk);
     }
 }
 

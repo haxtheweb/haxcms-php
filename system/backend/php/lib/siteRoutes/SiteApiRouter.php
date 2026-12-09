@@ -227,10 +227,18 @@ class SiteApiRouter
                 @error_log('haxcms: unable to move page-based regions to region records: ' . $e->getMessage());
             }
         }
+        if ($writeLock !== null) {
+            SiteWriteLock::beginHold();
+        }
         try {
             SiteRouteUtils::invokeRouteHandler($handler, $context);
         } finally {
             SiteWriteLock::release($writeLock);
+            if ($writeLock !== null) {
+                // haxtheweb/issues#3293: what the request queued to run once
+                // the site is free again (a git push), after release
+                SiteWriteLock::endHold();
+            }
         }
         return true;
     }

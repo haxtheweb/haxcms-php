@@ -1825,12 +1825,12 @@ class OperationsNodeTestSite extends HAXCMSSite
     // set to make the page delete itself fail, as a failed write would
     public $failDeleteNode = false;
 
-    public function deleteNode($page)
+    public function deleteNode($page, $rebuild = true)
     {
         if ($this->failDeleteNode) {
             return false;
         }
-        return parent::deleteNode($page);
+        return parent::deleteNode($page, $rebuild);
     }
 
     public function gitCommit($msg = 'Committed changes')

@@ -866,13 +866,20 @@ trait OperationsRouteSaveOutline {
                 $trashId = null;
               }
               try {
-                $site->deleteNode($page);
+                // haxtheweb/issues#3293: site.json is written per deleted
+                // page as before; the generated files are rebuilt once,
+                // after the last one ($flushPending below), instead of once
+                // per page. A failure part-way rebuilds them from the last
+                // site.json written, as per-page rebuilding left them.
+                $site->deleteNode($page, false);
               } catch (Throwable $deleteError) {
                 if ($trashId !== null) {
                   SiteTrash::undoTrashPage($site, $trashId, $pageFolder);
                 }
                 throw $deleteError;
               }
+              $feedsPending = true;
+              $feedItems = $site->manifest->items;
               if ($trashId !== null) {
                 $trashed[(string) $page->id] = $trashId;
               }
@@ -881,6 +888,8 @@ trait OperationsRouteSaveOutline {
               );
             }
           }
+          // the generated files the deletes above put off, once
+          $flushPending();
         } catch (Throwable $e) {
           try {
             $flushPending();
