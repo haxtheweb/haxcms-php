@@ -331,6 +331,31 @@ class SiteDetailOperationsTest extends TestCase
 
     // attribution is opt in (haxtheweb/issues#2743). Parity: haxcms-nodejs
     // test/unit/attribution-opt-in.test.cjs.
+    // folders the tests below made: the site and its lock record in siteData
+    private $made = array();
+
+    protected function tearDown(): void
+    {
+        foreach ($this->made as $dir) {
+            $this->removeTree($dir);
+        }
+        $this->made = array();
+    }
+
+    private function removeTree($dir)
+    {
+        if (!is_dir($dir) || is_link($dir)) {
+            return;
+        }
+        foreach (scandir($dir) as $name) {
+            if ($name !== '.' && $name !== '..') {
+                $path = $dir . '/' . $name;
+                is_dir($path) && !is_link($path) ? $this->removeTree($path) : @unlink($path);
+            }
+        }
+        @rmdir($dir);
+    }
+
     private function siteOnDisk()
     {
         $site = $this->fakeSite();
@@ -339,6 +364,8 @@ class SiteDetailOperationsTest extends TestCase
         $site->siteDirectory = $dir;
         $site->manifest->id = bin2hex(random_bytes(8));
         $site->manifest->items = array();
+        $this->made[] = $dir;
+        $this->made[] = dirname(__DIR__, 2) . '/_config/siteData/' . $site->manifest->id;
         return $site;
     }
 
