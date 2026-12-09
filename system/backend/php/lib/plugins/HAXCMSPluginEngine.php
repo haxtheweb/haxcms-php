@@ -71,6 +71,12 @@ class HAXCMSPluginEngine
     /** What a new site's site.json carries besides its id and title (boilerplate/site/site.json); the same in haxcms-nodejs. */
     const NEW_SITE = ['author' => '', 'description' => '', 'license' => 'by-sa'];
     const USER_TOKEN_REQUIRED = 'X-HAXCMS-User-Token header is required for this endpoint';
+    /**
+     * Security (SEC-UPLOAD): file extensions a server may run. ctx files never writes or removes a name that carries
+     * one, in any position (shell.php, shell.php.jpg). The reference engine's list, which is the one core's own
+     * uploads strip (HAXCMSFile).
+     */
+    const EXECUTABLE_FILE_EXTENSIONS = ['php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'phpt', 'phps', 'pht', 'cgi', 'pl', 'py', 'rb', 'sh', 'bash', 'zsh', 'ksh', 'csh', 'tcsh', 'asp', 'aspx', 'jsp', 'exe', 'dll', 'com', 'bat', 'cmd', 'msi'];
 
     public $specDir;
     public $specVersion;
@@ -1791,6 +1797,20 @@ class HAXCMSPluginEngine
         if (!preg_match('#^files/[A-Za-z0-9._/-]+$#', $clean) || strpos($clean, '..') !== false) {
             throw new RuntimeException("{$p->id}: site files live under files/ ($path)");
         }
+        // Security (SEC-UPLOAD): files/ is served to visitors, so a plugin's file is held to what an upload is. No
+        // part of the path starts with a dot (.htaccess, .user.ini: files that change how the server treats the
+        // folder), and the name carries no extension a server may run. Refused, never renamed: the plugin asked for
+        // that exact path.
+        $segments = explode('/', $clean);
+        foreach ($segments as $part) {
+            if ($part !== '' && $part[0] === '.') {
+                throw new RuntimeException("{$p->id}: no part of a site file's path starts with a dot ($path)");
+            }
+        }
+        $extensions = array_slice(explode('.', strtolower($segments[count($segments) - 1])), 1);
+        if (array_intersect($extensions, self::EXECUTABLE_FILE_EXTENSIONS)) {
+            throw new RuntimeException("{$p->id}: a site file is never a script the server may run ($path)");
+        }
         $this->requireSite("{$p->id}: site files");
         return $this->site['path'] . '/' . $clean;
     }
@@ -2509,14 +2529,22 @@ class HAXCMSPluginEngine
             return ['status' => 404, 'body' => ['error' => 'not found']];
         }
         $op = $p->ops[$operationId];
+        // Security (SEC-ROUTE): fail closed (spec/05). An operation that declares no requirement, or {} alone, is not
+        // open: only x-hax-public opens one. It asks for both credentials, and {} makes an operation optional only
+        // next to a real requirement. The validator refuses such a plugin; this holds for one loaded without it.
+        $declared = false;
         $optional = false;
         foreach ($op['security'] as $req) {
             if (is_array($req) && count($req) === 0) {
                 $optional = true;
+            } elseif (is_array($req)) {
+                $declared = true;
             }
         }
+        $optional = $optional && $declared;
         if (!$op['public'] && !($optional && $credentials === 'none')) {
-            $needsJwt = $needsUser = $needsSite = false;
+            $needsJwt = $needsUser = !$declared;
+            $needsSite = false;
             foreach ($op['security'] as $req) {
                 $needsJwt = $needsJwt || array_key_exists('bearerAuth', (array) $req);
                 $needsUser = $needsUser || array_key_exists('userTokenHeader', (array) $req) || array_key_exists('siteTokenHeader', (array) $req);

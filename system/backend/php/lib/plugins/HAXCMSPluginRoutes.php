@@ -109,6 +109,19 @@ class HAXCMSPluginRoutes
         return $scope === 'site' ? ($site && $auth['jwt'] && $auth['siteToken']) : ($auth['jwt'] && $auth['userToken']);
     }
 
+    /**
+     * Security (SEC-ROUTE): what is on for the whole system, and a system plugin's settings, change only for the
+     * superUser, the rule SystemApiSecurity keeps for the other system-admin routes (themes, blocks, API keys). A
+     * site's own plugins change for whoever holds that site's token. Reads keep allowed().
+     */
+    private static function allowedToChange($scope, array $auth, $site)
+    {
+        if (!self::allowed($scope, $auth, $site)) {
+            return false;
+        }
+        return $scope === 'site' || !empty($auth['admin']);
+    }
+
     private static function registry($site, $context)
     {
         $auth = self::resolveAuth($context, $site);
@@ -196,6 +209,10 @@ class HAXCMSPluginRoutes
         $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
         try {
             if ($context->method === 'POST') {
+                if (!self::allowedToChange($scope, $auth, $site)) {
+                    self::send(403, ['status' => 403, 'data' => ['message' => 'Admin access required']]);
+                    return true;
+                }
                 $body = self::requestBody($context);
                 $r = HAXCMSPluginSystem::saveSettings($site, $m[1], is_array($body) && array_key_exists('values', $body) ? $body['values'] : $body, $opts);
             } else {
@@ -248,6 +265,10 @@ class HAXCMSPluginRoutes
         $auth = self::resolveAuth($context, $site);
         if (!self::allowed($scope, $auth, $site)) {
             self::send(401, ['status' => 401, 'data' => ['message' => 'access denied']]);
+            return true;
+        }
+        if (!self::allowedToChange($scope, $auth, $site)) {
+            self::send(403, ['status' => 403, 'data' => ['message' => 'Admin access required']]);
             return true;
         }
         $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
@@ -308,7 +329,7 @@ class HAXCMSPluginRoutes
                 foreach ((is_array($api) ? ($api['paths'] ?? []) : []) as $verbs) {
                     $op = is_array($verbs) ? ($verbs['get'] ?? null) : null;
                     if (is_array($op) && ($op['x-hax-well-known'] ?? null) === $name && isset($op['operationId'])) {
-                        $r = $h->call($op['operationId'], ['params' => [], 'query' => self::requestQuery(), 'body' => [], 'headers' => self::requestHeaders()], 'none');
+                        $r = $h->call($op['operationId'], ['params' => [], 'query' => self::requestQuery(), 'body' => [], 'headers' => self::requestHeaders()], 'none', self::clientAddress());
                         self::send($r['status'] ?? 200, array_key_exists('body', $r) ? $r['body'] : null);
                         return true;
                     }
@@ -331,20 +352,129 @@ class HAXCMSPluginRoutes
         $haxcms = $GLOBALS['HAXCMS'] ?? null;
         $cli = $haxcms && method_exists($haxcms, 'isCLI') && $haxcms->isCLI();
         $userName = '';
+        $rawUserName = '';
         if ($cli) {
             $userName = 'admin';
         } elseif ($haxcms && !is_null(SiteRouteUtils::getBearerTokenFromRequest())) {
             $userName = (string) $haxcms->getBearerTokenUserName();
+            $rawUserName = method_exists($haxcms, 'getBearerTokenRawUserName') ? (string) $haxcms->getBearerTokenRawUserName() : $userName;
+        }
+        // Security (SEC-ROUTE, SEC-SESSION): on HAXiam every tenant shares one signing key, so a credential is an
+        // identity only in the tenant the request is rooted in, compared exactly as written: the rule the site router
+        // (SiteApiSecurity) and the system router (validateIAMRouteAuthorization) keep. Anywhere else the caller is
+        // anonymous here, public operations included.
+        if (!$cli && $userName !== '' && !self::credentialMatchesTenant($haxcms, $rawUserName, $site)) {
+            $userName = '';
+            $rawUserName = '';
         }
         $userToken = (string) $context->getHeader('X-HAXCMS-User-Token');
         $siteToken = (string) $context->getHeader('X-HAXCMS-Site-Token');
         $siteName = $site && isset($site->manifest->metadata->site->name) ? (string) $site->manifest->metadata->site->name : '';
         return [
             'userName' => $userName,
+            // the superUser, by the name exactly as written in the credential (never its machine name)
+            'admin' => $cli || ($rawUserName !== '' && $haxcms && isset($haxcms->superUser->name) && is_string($haxcms->superUser->name) && $rawUserName === $haxcms->superUser->name),
             'jwt' => $cli || $userName !== '',
             'userToken' => $cli || ($userToken !== '' && $userName !== '' && $haxcms->validateRequestToken($userToken, $userName)),
             'siteToken' => $cli || ($siteToken !== '' && $userName !== '' && $siteName !== '' && $haxcms->validateSiteToken($siteName, $siteToken)),
         ];
+    }
+
+    /**
+     * Security (SEC-ROUTE): true unless this is a HAXiam deployment and the credential belongs to someone other than
+     * the tenant the request is rooted in. A site request takes the site router's rule, a system request the system
+     * router's.
+     */
+    private static function credentialMatchesTenant($haxcms, $rawUserName, $site)
+    {
+        if (!$haxcms || !(isset($haxcms->config->iam) && $haxcms->config->iam)) {
+            return true;
+        }
+        if ($site) {
+            return method_exists($haxcms, 'siteRequestUserMatchesTenant') && $haxcms->siteRequestUserMatchesTenant($rawUserName);
+        }
+        if (!method_exists($haxcms, 'validateIAMRouteAuthorization')) {
+            return false;
+        }
+        $authorization = $haxcms->validateIAMRouteAuthorization(true);
+        return !(is_array($authorization) && isset($authorization['allowed']) && !$authorization['allowed']);
+    }
+
+    /**
+     * Security (SEC-ROUTE): what an operation's declared security asks of this request, decided here before the
+     * engine is called. Returns null when the call may go ahead as it is, 'none' when it goes ahead as an anonymous
+     * call, or the 401 body that refuses it.
+     *  - x-hax-public: nothing is asked;
+     *  - a requirement is met when every scheme in it is: bearerAuth by the access token, siteTokenHeader by this
+     *    site's token (a user token never stands in for it), userTokenHeader by the user token or, on a site route,
+     *    by that site's token; a scheme this backend does not know is never met;
+     *  - an empty requirement next to a real one ({} with { bearerAuth }) makes the operation optional: a caller who
+     *    meets none of the real ones is anonymous;
+     *  - no security at all, or {} alone, fails closed: the full credentials of the scope are required.
+     * @return null|string|array
+     */
+    public static function operationAccess(array $op, array $auth, $scope)
+    {
+        if (!empty($op['public'])) {
+            return null;
+        }
+        $scopeAll = $scope === 'site' ? ['bearerAuth' => [], 'siteTokenHeader' => []] : ['bearerAuth' => [], 'userTokenHeader' => []];
+        $real = [];
+        $optional = false;
+        foreach (is_array($op['security'] ?? null) ? $op['security'] : [] as $req) {
+            if (is_array($req) && count($req) === 0) {
+                $optional = true;
+            } elseif (is_array($req)) {
+                $real[] = $req;
+            }
+        }
+        if (!$real) {
+            $real = [$scopeAll];
+            $optional = false;
+        }
+        $has = [
+            'bearerAuth' => !empty($auth['jwt']),
+            'siteTokenHeader' => !empty($auth['jwt']) && !empty($auth['siteToken']),
+            'userTokenHeader' => !empty($auth['jwt']) && (!empty($auth['userToken']) || ($scope === 'site' && !empty($auth['siteToken']))),
+        ];
+        $needsSite = false;
+        foreach ($real as $req) {
+            $met = true;
+            foreach (array_keys($req) as $scheme) {
+                $met = $met && !empty($has[$scheme]);
+                $needsSite = $needsSite || $scheme === 'siteTokenHeader';
+            }
+            if ($met) {
+                return null;
+            }
+        }
+        if ($optional) {
+            return 'none';
+        }
+        if (empty($auth['jwt'])) {
+            return ['error' => 'unauthorized'];
+        }
+        return ['error' => $needsSite ? 'X-HAXCMS-Site-Token header is required for this endpoint' : HAXCMSPluginEngine::USER_TOKEN_REQUIRED];
+    }
+
+    /**
+     * Security (SEC-RATELIMIT): who an anonymous call is counted against: the client address as the rest of HAXcms
+     * resolves it (trusted proxies only), so callers behind one proxy are not one caller.
+     */
+    private static function clientAddress()
+    {
+        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+        if ($haxcms && method_exists($haxcms, 'resolveClientIP')) {
+            try {
+                $ip = (string) $haxcms->resolveClientIP();
+                if ($ip !== '') {
+                    return $ip;
+                }
+            } catch (\Throwable $e) {
+                // fall through to the connection's own address
+            }
+        }
+        return (string) ($_SERVER['REMOTE_ADDR'] ?? '');
     }
 
     public static function credentialsOf(array $auth)
@@ -409,7 +539,19 @@ class HAXCMSPluginRoutes
         return $query;
     }
 
-    private static function requestHeaders()
+    /**
+     * Security (SEC-SESSION): the request's headers as a plugin gets them. The Cookie header carries the HttpOnly
+     * refresh token, which is core's alone, so it is never handed over; Authorization is (spec/12: a plugin that
+     * issues its own tokens reads them there).
+     */
+    public static function requestHeaders()
+    {
+        $out = self::rawRequestHeaders();
+        unset($out['cookie']);
+        return $out;
+    }
+
+    private static function rawRequestHeaders()
     {
         $out = [];
         foreach (function_exists('getallheaders') ? (getallheaders() ?: []) : [] as $k => $v) {
@@ -438,13 +580,22 @@ class HAXCMSPluginRoutes
                 self::send(404, ['status' => 404, 'data' => ['message' => 'not found']]);
                 return;
             }
+            $credentials = self::credentialsOf($auth);
+            $access = self::operationAccess($p->ops[$match['operationId']], $auth, $scope);
+            if (is_array($access)) {
+                self::send(401, $access);
+                return;
+            }
+            if ($access === 'none') {
+                $credentials = 'none';
+            }
             $r = $h->call($match['operationId'], [
                 'params' => $match['params'],
                 'query' => self::requestQuery(),
                 'body' => self::requestBody($context),
                 'headers' => self::requestHeaders(),
             // an anonymous call is counted against the caller's address (spec/05)
-            ], self::credentialsOf($auth), (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+            ], $credentials, self::clientAddress());
             // what the operation logged goes to the log sinks
             HAXCMSPluginSystem::settle($h);
             self::send($r['status'] ?? 200, array_key_exists('body', $r) ? $r['body'] : null, $r['headers'] ?? []);
