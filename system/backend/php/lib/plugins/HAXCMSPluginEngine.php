@@ -21,6 +21,7 @@
 require_once __DIR__ . '/HAXCMSPluginSchema.php';
 require_once __DIR__ . '/HAXCMSPluginCtx.php';
 require_once __DIR__ . '/HAXCMSPluginTrace.php';
+require_once dirname(__DIR__) . '/OpenApiSpecCache.php';
 // core's Markdown import, which answers import.file for the extensions the contract lists as core
 require_once dirname(__DIR__) . '/MarkdownImport.php';
 
@@ -218,7 +219,14 @@ class HAXCMSPluginEngine
             }
             return $v;
         }
-        return Yaml::parseFile($path);
+        // Performance: plugin YAML is read on every request (the engine loads
+        // for every page view), so an existing file comes from the same
+        // hash-checked parse cache as the API specs; a missing one still
+        // throws Symfony's ParseException.
+        if (!is_file($path)) {
+            return Yaml::parseFile($path);
+        }
+        return \OpenApiSpecCache::load($path);
     }
     public static function tempDir($prefix)
     {

@@ -152,4 +152,42 @@ class OpenApiSpecCacheTest extends TestCase
         $this->assertSame(array(), SiteRouteUtils::assertSiteApiMutationRoutesAreSecured(SiteRoutesMap::getRoutesMap()));
         $this->assertNotSame('', CommitContext::getOperationId('site', 'patch', 'v1/site/outline'));
     }
+
+    public function testEntitiesYamlMatchesAFreshParseThroughTheCache(): void
+    {
+        $path = dirname(__DIR__, 2) . '/lib/entities.yaml';
+        $expected = \Symfony\Component\Yaml\Yaml::parseFile($path);
+        $this->assertSame($expected, OpenApiSpecCache::load($path));
+        OpenApiSpecCache::reset();
+        $this->assertSame($expected, OpenApiSpecCache::load($path));
+    }
+
+    public function testEntityRegistryReadsItsYamlThroughTheCache(): void
+    {
+        include_once dirname(__DIR__, 2) . '/lib/EntityRegistry.php';
+        $yamlPath = $this->writeSpec('entities.yaml', "entities:\n  file:\n    scope: site\n");
+        new EntityRegistry(null, $yamlPath);
+        $cacheFile = OpenApiSpecCache::getCacheFilePath($yamlPath);
+        $this->assertFileExists($cacheFile);
+        // the next registry (same request, or the next one) uses the copy, not a parse
+        $copy = json_decode(file_get_contents($cacheFile), true);
+        $copy['spec'] = array('entities' => array('marker' => array('scope' => 'site')));
+        file_put_contents($cacheFile, json_encode($copy));
+        OpenApiSpecCache::reset();
+        $registry = new EntityRegistry(null, $yamlPath);
+        $this->assertNotNull($registry->getDefinition('marker'));
+        $this->assertNull($registry->getDefinition('file'));
+    }
+
+    public function testPluginEngineReadAnyMatchesAParseAndStillThrowsForAMissingFile(): void
+    {
+        include_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginEngine.php';
+        $path = dirname(__DIR__, 2) . '/lib/plugins/spec/schema/core-contracts.yaml';
+        $expected = \Symfony\Component\Yaml\Yaml::parseFile($path);
+        $this->assertSame($expected, HAXCMSPluginEngine::readAny($path));
+        OpenApiSpecCache::reset();
+        $this->assertSame($expected, HAXCMSPluginEngine::readAny($path));
+        $this->expectException(\Symfony\Component\Yaml\Exception\ParseException::class);
+        HAXCMSPluginEngine::readAny($this->tmpDir . '/missing.yaml');
+    }
 }

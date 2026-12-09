@@ -1,7 +1,7 @@
 <?php
 /**
  * Parsed OpenAPI spec (site-spec.yaml / system-spec.yaml) shared across
- * requests.
+ * requests. EntityRegistry reads entities.yaml through it as well.
  *
  * The specs are ~120KB of YAML and Symfony Yaml takes ~40ms to parse one.
  * They are read on every request (route auth policies, the mutation guard,
