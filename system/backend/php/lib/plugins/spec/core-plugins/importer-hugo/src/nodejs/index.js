@@ -218,7 +218,7 @@ async function openSource(ctx, input) {
     for (const f of (got && Array.isArray(got.files) ? got.files : [])) out.set(f.path, f.data);
     return out;
   };
-  return { name: listed.name, repo: listed.repo, branch: listed.branch, list: listed.paths, paths: new Set(listed.paths), readMany, rawUrl: listed.rawBase ? (p) => `${listed.rawBase}/${encPath(p)}` : null };
+  return { name: listed.name, repo: listed.repo, branch: listed.branch, list: listed.paths, paths: new Set(listed.paths), readMany, rawUrl: listed.rawBase ? (p) => `${listed.rawBase}/${encPath(p)}` : null, entry: upload ? (p) => `${listed.prefix || ""}${p}` : null };
 }
 
 /**
@@ -640,15 +640,13 @@ async function importSite(ctx, src, inspecting = false) {
     item.content = html === "" ? "<p></p>" : html;
   }
 
-  // media: a repository's files are fetched by core from their URLs; a zip's are read here and handed over as data
+  // media: a repository's files are fetched by core from their URLs; a zip's never pass through here
   let files = [];
   // inspect counts the media and reads none of it
   if (inspecting) files = [];
   else if (src.rawUrl) files = st.media.map((f) => ({ path: f.path, url: src.rawUrl(f.repoPath) }));
-  else if (st.media.length) {
-    const data = await src.readMany(st.media.map((f) => f.repoPath), true);
-    for (const f of st.media) if (typeof data.get(f.repoPath) === "string") files.push({ path: f.path, data: data.get(f.repoPath) });
-  }
+  // a zip's are named by their entry, and core copies each straight from the upload into the new site
+  else files = st.media.map((f) => ({ path: f.path, entry: src.entry(f.repoPath) }));
 
   // content in formats Hugo converts with outside tools is not read; it is counted, per format
   for (const p of src.list) { const m = p.startsWith(contentRoot) ? OTHER_FORMAT.exec(p) : null; if (m) bump(st, `format:${m[1]}`); }

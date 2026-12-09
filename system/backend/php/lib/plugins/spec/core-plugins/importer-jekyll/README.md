@@ -35,7 +35,7 @@ Turns a [Jekyll](https://jekyllrb.com) site (including a GitHub Pages site) into
 | `{% comment %}…{% endcomment %}` | Removed with its text. |
 | Any other Liquid tag (`include`, `if`, `for`, `assign`, …) or value | Removed, its block's text kept, and counted in `stats.unmapped` as `liquid:<tag>` or `liquid:output`. |
 | kramdown `{: .class}` attribute lists, `{::options}` and the `* TOC` / `{:toc}` list | Removed. |
-| Images and documents a page uses: beside it, or from the site's root (`/assets/…`), written with or without `baseurl` or `url` | Listed in `files` and linked as `files/<name>`; images become `media-image`. From a repository they are listed by URL for core to fetch; from a zip they are handed over as data. |
+| Images and documents a page uses: beside it, or from the site's root (`/assets/…`), written with or without `baseurl` or `url` | Listed in `files` and linked as `files/<name>`; images become `media-image`. From a repository they are listed by URL for core to fetch; from a zip they are named by their entry in the zip (`entry`), and core copies each one from the upload into the new site, so media never passes through the plugin. |
 | Links between pages: by address (`/docs/setup/`, `setup.html`), by file (`setup.md`), through `permalink` or `redirect_from`, with or without `baseurl` | The imported page's slug. Post addresses follow `permalink` in `_config.yml` (`date`, `pretty`, `ordinal`, `none` or a `:placeholder` pattern). |
 
 Left out of the site, as Jekyll leaves them out: names starting with `_`, `.` or `#`, `exclude` in `_config.yml`, `node_modules`, `vendor`, `Gemfile`, `_drafts` (counted in `stats.drafts`), `404` pages, and HTML without front matter. `include` in `_config.yml` brings a name back.

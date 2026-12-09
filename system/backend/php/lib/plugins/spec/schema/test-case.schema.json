@@ -233,6 +233,13 @@
               "additionalProperties": false
             }
           },
+          "uploads": {
+            "type": "object",
+            "description": "Uploads saved to files the way core saves them, by handle: { <handle>: <base64> }. input.files can then carry { name, upload: <handle> } as a real backend hands it (spec/13 archive, haxtheweb/issues/3493).",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
           "now": {
             "type": "string",
             "format": "date-time",

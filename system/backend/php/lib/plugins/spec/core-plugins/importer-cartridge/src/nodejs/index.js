@@ -130,7 +130,7 @@ const MISSING = "#cartridge-missing";
  * which hold the old course's API addresses, go.
  *
  * @param {string} html   A page's cleaned content.
- * @param {object} where  { media: { path: data }, slugs: { resource id: slug }, pages: { wiki file: resource id } }
+ * @param {object} where  { media: { path: size }, slugs: { resource id: slug }, pages: { wiki file: resource id } }
  * @param {object} links  Counts, added to: { pages, files, unresolved, missingFiles }.
  * @returns {string}
  */
@@ -403,7 +403,7 @@ const classify = (resources, texts) => {
  * Turns the text entries of a cartridge into the import.platform result.
  *
  * @param {object} texts    { path: text } for the manifest and every .xml and .html entry.
- * @param {object} media    { path: base64 } for the media entries.
+ * @param {object} media    { path: size } for the media entries (listed, never read: core copies them from the upload).
  * @param {string} name     The uploaded file's name.
  * @param {string[]} include  The kinds to bring over; empty means all.
  * @returns {object}  { title, items, files?, site, stats } or { error }.
@@ -469,7 +469,7 @@ export function convert(texts, media, name, include) {
   for (const r of resources) for (const p of [r.href, ...r.files]) if (p && p.startsWith("wiki_content/") && pages[p] === undefined) pages[p] = r.id;
   const links = { pages: 0, files: 0, unresolved: 0, missingFiles: 0 };
   for (const it of items) it.content = relink(it.content, { media, slugs: bySource, pages }, links);
-  const files = Object.keys(media).filter((p) => !p.startsWith("course_settings/")).sort().map((p) => ({ path: sitePath(p), data: media[p] }));
+  const files = Object.keys(media).filter((p) => !p.startsWith("course_settings/")).sort().map((p) => ({ path: sitePath(p), entry: p }));
   const course = text(tag(tag(manifest, "lomimscc:title") || tag(manifest, "lom:title"), "lomimscc:string") || tag(tag(manifest, "lom:title"), "lom:string"));
   const title = String(name || "").replace(/\.(imscc|zip)$/i, "").trim() || course || "Imported course";
   const out = { title, items };
@@ -523,8 +523,9 @@ async function runImport(ctx, input) {
   let texts;
   let media;
   try {
-    texts = await ctx.archive.read(String(f.data || ""), { match: "(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$" });
-    media = await ctx.archive.read(String(f.data || ""), { match: MEDIA, binary: true });
+    // the file entry itself goes to ctx.archive ({ name, data } or { name, upload }); media is only listed
+    texts = await ctx.archive.read(f, { match: "(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$" });
+    media = await ctx.archive.list(f, { match: MEDIA });
   } catch (e) { return { error: "the file is not a zip archive" }; }
   const include = Array.isArray(input.include) ? input.include.filter((k) => KINDS.includes(k)) : [];
   return convert(texts, media, String(f.name || ""), include);
@@ -538,7 +539,7 @@ export default {
        *
        * Turns a Common Cartridge (.imscc) into pages: the syllabus, the module outline, then pages, assignments, discussions, quizzes and links that no module holds, grouped by kind. Quiz questions become HAX question elements; announcements are counted, not imported. Media goes to files for core to write.
        *
-       * @param {object} ctx    Platform context (spec/13); archive.read unpacks the cartridge.
+       * @param {object} ctx    Platform context (spec/13); archive.read reads its text and archive.list names its media, which core copies from the upload.
        * @param {object} input  { files: [{ name, data (base64) }], include?: [kinds] } with one .imscc.
        * @returns {Promise<object>}  { title, items, files?, site?, stats } or { error }.
        */

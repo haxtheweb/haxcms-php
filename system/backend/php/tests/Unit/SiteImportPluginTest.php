@@ -277,6 +277,51 @@ class SiteImportPluginTest extends TestCase
         }
     }
 
+    private function bigFilesSite(string $big): string
+    {
+        return $this->zip([
+            'site/hugo.toml' => "title = \"Big Files\"\n",
+            'site/content/_index.md' => "---\ntitle: Home\n---\n[The handbook](/handbook.pdf) and [the bomb](/bomb.pdf)\n",
+            'site/static/handbook.pdf' => $big,
+            'site/static/bomb.pdf' => "%PDF-1.4\n" . str_repeat("\0", 8 * 1024 * 1024),
+        ]);
+    }
+
+    public function testAnUploadIsHandedOverByHandleAndMediaIsCopiedOutOfTheArchive(): void
+    {
+        $this->enableHugo();
+        $big = '%PDF-1.4' . "\n" . random_bytes(6 * 1024 * 1024);
+        $this->upload('big-files.zip', $this->bigFilesSite($big));
+        $response = $this->import('hugo');
+        $this->assertSame(200, $response['status'], json_encode($response));
+        $data = $response['data'];
+        // the entry, byte for byte, staged where createSite takes it from
+        $this->assertArrayHasKey('handbook.pdf', $data['files']);
+        $this->assertSame(hash('sha256', $big), hash_file('sha256', $data['files']['handbook.pdf']));
+        // a zip bomb entry is refused and reported, never written; no server path in the message
+        $this->assertArrayNotHasKey('bomb.pdf', $data['files']);
+        $bomb = array_values(array_filter($data['warnings'] ?? [], function ($w) { return strpos($w['message'], 'bomb.pdf') === 0; }));
+        $this->assertCount(1, $bomb, json_encode($data['warnings'] ?? null));
+        $this->assertStringContainsString('zip bomb', $bomb[0]['message']);
+        $this->assertStringNotContainsString($this->root, $bomb[0]['message']);
+        // the handle is forgotten once the plugin has answered
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount());
+    }
+
+    public function testThePluginIsGivenAHandleNotTheBytes(): void
+    {
+        $this->enableHugo();
+        $this->upload('big-files.zip', $this->bigFilesSite('%PDF-1.4' . "\n"));
+        list($h, $importer, $title, $input) = haxcmsImportPluginRequest(new PluginImportDispatcherContext('hugo', []), 'hugo');
+        $this->assertSame('importer-hugo', $importer['id']);
+        $this->assertSame('big-files.zip', $input['files'][0]['name']);
+        $this->assertIsString($input['files'][0]['upload']);
+        $this->assertSame(filesize($_FILES['upload']['tmp_name']), $input['files'][0]['size']);
+        $this->assertArrayNotHasKey('data', $input['files'][0]);
+        haxcmsImportForgetUploads($input);
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount());
+    }
+
     public function testElmslnIsThePluginOffUntilEnabledThenImportsAndCounts(): void
     {
         $off = $this->import('elmsln', ['repoUrl' => 'https://courses.example.edu/sites/bio101']);

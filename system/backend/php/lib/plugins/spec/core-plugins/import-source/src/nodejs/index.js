@@ -46,15 +46,20 @@ async function listGithub(ctx, url) {
   return { kind: "github", name: gh.name, repo, branch, prefix: "", rawBase: `${RAW}/${repo}/${encPath(branch)}`, paths };
 }
 
-async function openArchive(ctx, input, binary) {
+// the uploaded file entry itself goes to ctx.archive: { name, data } or { name, upload } (a file core saved, read in place)
+async function openArchive(ctx, input, binary, listOnly = false) {
   const f = (Array.isArray(input.files) && input.files[0]) || {};
   const opts = { match: typeof input.match === "string" && input.match !== "" ? input.match : "." };
   if (binary) opts.binary = true;
-  try { return { file: f, entries: (await ctx.archive.read(String(f.data || ""), opts)) || {} }; } catch { return { error: "the file is not a zip archive" }; }
+  try {
+    // listing names only: nothing is decompressed
+    const entries = listOnly ? await ctx.archive.list(f, opts) : await ctx.archive.read(f, opts);
+    return { file: f, entries: entries || {} };
+  } catch { return { error: "the file is not a zip archive" }; }
 }
 
 async function listArchive(ctx, input) {
-  const a = await openArchive(ctx, input, false);
+  const a = await openArchive(ctx, input, false, true);
   if (a.error) return a;
   const keys = Object.keys(a.entries).sort(byText);
   const prefix = topFolder(keys);

@@ -20,7 +20,7 @@
                   - { id: item-4, title: Essay, parent: item-2, content: "<p>Write 500 words on the cell. See <img src=\"files/Uploaded-Media/cell-diagram.png\" alt=\"A cell\"></p>" }
                   - { id: item-5, title: Discussions, parent: null }
                   - { id: item-6, title: Introduce yourself, parent: item-5, content: "<p>Say hello &amp; share one goal.</p>" }
-                files: [{ path: files/Uploaded-Media/cell-diagram.png }]
+                files: [{ path: files/Uploaded-Media/cell-diagram.png, entry: "web_resources/Uploaded Media/cell diagram.png" }]
                 stats: { flavor: canvas, version: "1.1.0", kinds: { syllabus: 1, page: 0, assignment: 2, discussion: 1, quiz: 0, link: 0 }, files: 1, skipped: { lti: 0, announcement: 2 } }
           notContains: ["track()", onclick, canvas_export, "IMS-CC-FILEBASE", Announcements, Week 2 reminder, item-7]
 - id: importer-cartridge-002
@@ -93,7 +93,7 @@
                     title: Moodle check-in
                     parent: item-1
                     content: "<multiple-choice question=\"2 + 2?\" single-option><input type=\"checkbox\" value=\"3\"><input type=\"checkbox\" value=\"4\" data-correct=\"true\"></multiple-choice>\n<short-answer-question question=\"Capital of France?\"><input type=\"checkbox\" value=\"Paris\" data-correct=\"true\"></short-answer-question>\n<p>Reflect on the week.</p>\n<p>1 question could not be made into question elements; its prompt is above.</p>"
-                files: [{ path: files/Uploaded-Media/cell-diagram.png }]
+                files: [{ path: files/Uploaded-Media/cell-diagram.png, entry: "web_resources/Uploaded Media/cell diagram.png" }]
                 stats: { kinds: { quiz: 2 }, questions: { converted: 12, unconverted: { essay_question: 1, calculated_question: 1, "cc.essay.v0p1": 1 } }, skipped: { lti: 0, announcement: 1 } }
           notContains: ["bad()", "Cell quiz (cartridge title)", "Nothing at all", "Hi all", "Welcome", "<script"]
 - id: importer-cartridge-006
@@ -225,3 +225,22 @@
       notContains:
       - <p>
       - '"data"'
+- id: importer-cartridge-010
+  title: "a cartridge core saved to disk is read in place, and its media goes back as entries for core to copy"
+  given: "tests/fixtures/canvas-no-modules.imscc handed over as an upload handle ({ name, upload, size }, no data)"
+  when: "convert, then inspect"
+  then: "the same pages as from base64; the image is named by its entry in the cartridge; inspect counts the same; no file data in either answer"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-no-modules.imscc, asUpload: true }] } }
+        expect:
+          body:
+            - plugin: importer-cartridge
+              result:
+                title: canvas-no-modules
+                items: [{ title: Syllabus }, { title: Assignments }, { title: Lab report }, { title: Essay }]
+                files: [{ path: files/Uploaded-Media/cell-diagram.png, entry: "web_resources/Uploaded Media/cell diagram.png" }]
+        notContains: ['"data"']
+      - contract: { name: import.platform, op: inspect, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-no-modules.imscc, asUpload: true }] } }
+        expect:
+          body: [{ result: { kinds: { syllabus: 1, assignment: 2, discussion: 1, files: 1 } } }]

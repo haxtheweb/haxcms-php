@@ -14,10 +14,14 @@ contracts:
   import.platform:
     description: Turn content from another platform into pages for a new site
     dispatch: chosen
-    # input { html?, xml?, url?, files?: [{ name, data (base64) }] } ->
-    #   { title, items: [{ id, title, slug, parent, order, content, metadata? }], files?: [{ path, url } | { path, data }],
+    # input { html?, xml?, url?, files?: [{ name, data (base64) } | { name, upload, size }] } ->
+    #   { title, items: [{ id, title, slug, parent, order, content, metadata? }],
+    #     files?: [{ path, url } | { path, data } | { path, entry }],
     #     site?: { license?, description?, theme? }, truncated?: true, stats?: { ... } }
-    # or { error }. `files` lists media for core to fetch (url) or write (data) into the new site's files/ folder. Core
+    # or { error }. `files` lists media for core to fetch (url), write (data) or copy out of the uploaded archive (entry:
+    # a path inside input.files[0], streamed by core under ctx.archive's per-entry guards, so media never passes through
+    # the plugin; haxtheweb/issues/3493) into the new site's files/ folder. An upload core saved to disk arrives as
+    # { name, upload, size } with no data: hand the file entry itself to ctx.archive.read / ctx.archive.list. Core
     # owns placement: where the new pages go (a new site, or under a parent page) is not the importer's concern.
     # Before the call core gives input.url a scheme (https:// when missing) and applies deployment host aliases, so
     # egress { input: url } opens the host that will really be fetched.

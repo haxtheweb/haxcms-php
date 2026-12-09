@@ -8,7 +8,7 @@ The one place site importers read "a site's files" from. A person either gives a
 
 `ctx.contracts.call("import-source.tree", "list", input)`
 
-- Input: `{ url }` (`https://github.com/<owner>/<repo>`, optionally `/tree/<branch>`), or `{ files: [{ name, data (base64 zip) }], match? }`. `match` is a regular expression on the archive's own paths; only matching entries are opened (and listed).
+- Input: `{ url }` (`https://github.com/<owner>/<repo>`, optionally `/tree/<branch>`), or `{ files: [{ name, data (base64 zip) } | { name, upload }], match? }`: the uploaded file entry as core gives it, a base64 zip or a handle to the file core saved, which `ctx.archive` reads in place. `match` is a regular expression on the archive's own paths; only matching entries are listed (and opened, for `read`).
 - Output: `{ kind: github | archive, name, repo, branch, prefix, rawBase, paths }` or `{ error }`.
   - `paths`: every file, relative to the site's root. A repository's are in tree order; a zip's are sorted.
   - `prefix`: the single top folder a GitHub download wraps everything in (`<repo>-<branch>/`), already removed from `paths`; `""` when there is none. Hand it back to `read`.
@@ -25,7 +25,7 @@ Ask for everything a step needs in one `read`: a zip is opened once per call.
 ## Limits
 
 - GitHub only for repositories (other forges are not read); a branch name with a `/` cannot be given in the URL.
-- A zip is read under core's `ctx.archive.read` limits (5000 entries, 100 MB expanded). The platform has no way to list an archive without opening its entries, so `list` without `match` opens all of them; pass `match` when media is not needed yet.
+- `list` names the zip's entries with `ctx.archive.list`, so nothing is decompressed; `read` opens only the entries asked for, under core's `ctx.archive.read` limits (5000 entries, 100 MB returned per read, 1 GB and a 200:1 expansion ratio per entry). Media is never read here: an importer names it by its entry (`prefix` + path) in `files`, and core copies it from the upload (haxtheweb/issues/3493).
 - `binary` reads are for zips. A repository's media is listed by URL for core to fetch.
 
 ## What it implements

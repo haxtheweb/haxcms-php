@@ -49,16 +49,18 @@ class ImportSourcePlugin {
     return ['kind' => 'github', 'name' => $gh['name'], 'repo' => $repo, 'branch' => $branch, 'prefix' => '', 'rawBase' => self::RAW . "/$repo/" . self::encPath($branch), 'paths' => $paths];
   }
 
-  private function openArchive($ctx, $input, $binary) {
+  // the uploaded file entry itself goes to ctx->archive: [name, data] or [name, upload] (a file core saved, read in place)
+  private function openArchive($ctx, $input, $binary, $listOnly = false) {
     $f = (isset($input['files'][0]) && is_array($input['files'][0])) ? $input['files'][0] : [];
     $opts = ['match' => (isset($input['match']) && is_string($input['match']) && $input['match'] !== '') ? $input['match'] : '.'];
     if ($binary) { $opts['binary'] = true; }
-    try { $entries = $ctx->archive->read((string) ($f['data'] ?? ''), $opts); } catch (Exception $e) { return ['error' => 'the file is not a zip archive']; }
+    // listing names only: nothing is decompressed
+    try { $entries = $listOnly ? $ctx->archive->list($f, $opts) : $ctx->archive->read($f, $opts); } catch (Exception $e) { return ['error' => 'the file is not a zip archive']; }
     return ['file' => $f, 'entries' => is_array($entries) ? $entries : []];
   }
 
   private function listArchive($ctx, $input) {
-    $a = $this->openArchive($ctx, $input, false);
+    $a = $this->openArchive($ctx, $input, false, true);
     if (isset($a['error'])) { return $a; }
     $keys = array_map('strval', array_keys($a['entries']));
     usort($keys, function ($x, $y) { return $x < $y ? -1 : ($x > $y ? 1 : 0); });
