@@ -566,6 +566,43 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertSame('https://author2.example', $author->website2);
     }
 
+    // attribution is opt in (haxtheweb/issues#2743). Parity: haxcms-nodejs
+    // test/unit/attribution-opt-in.test.cjs.
+    private function seoAttribution($value): void
+    {
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'author' => array('license' => 'by-sa', 'attribution' => $value),
+        );
+        $this->ops->saveSeoSettings();
+    }
+
+    public function testSeoAttributionTurnsOnAndOff(): void
+    {
+        $this->seoAttribution(true);
+        $this->assertTrue($this->persisted()->metadata->site->settings->attribution);
+        $this->seoAttribution('false');
+        $this->assertFalse($this->persisted()->metadata->site->settings->attribution);
+    }
+
+    public function testSeoAttributionStaysOnWhileTheSiteHoldsALineage(): void
+    {
+        require_once __DIR__ . '/../../lib/HAXCMSLineage.php';
+        $site = $this->haxcms->loadedSite;
+        HAXCMSLineage::save($site, array(array(
+            'title' => 'Intro to the Web',
+            'source' => 'https://course.example.edu/intro/',
+            'author' => array('name' => 'Example University'),
+            'license' => array('id' => 'CC-BY-SA-4.0', 'url' => 'https://creativecommons.org/licenses/by-sa/4.0/'),
+            'modified' => false,
+            'date' => '2026-09-01',
+        )));
+        $this->assertTrue($this->persisted()->metadata->site->settings->attribution);
+        $this->seoAttribution(false);
+        $this->assertTrue($this->persisted()->metadata->site->settings->attribution);
+    }
+
     public function testSeoDottedManifestFormsWrite(): void
     {
         $this->ops->params = array(

@@ -4634,7 +4634,7 @@ components:
               items:
                 type: object
                 additionalProperties: true
-              description: "structure=import only: the lineage the new site was remixed from (kit-schema format, oldest first), saved as its _config/lineage.json with the lineage rules (json-outline-schema ENTITIES.md, Lineage). A lineage that breaks them is not saved and is recorded in data.warnings as { type: lineage, id: lineage, reason: invalid-lineage | invalid-document }."
+              description: "structure=import only: the lineage the new site was remixed from (kit-schema format, oldest first), saved as its _config/lineage.json with the lineage rules (json-outline-schema ENTITIES.md, Lineage), which turns its attribution on (metadata.site.settings.attribution). A lineage that breaks them is not saved and is recorded in data.warnings as { type: lineage, id: lineage, reason: invalid-lineage | invalid-document }."
           additionalProperties: true
       additionalProperties: true
     ApiKeysSettings:

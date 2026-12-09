@@ -68,6 +68,25 @@ trait OperationsRouteSaveSeoSettings {
         $site->manifest->license = SanitizeContent::sanitizeSettingText($licenseValue);
       }
 
+      // attribution (opt in, haxtheweb/issues#2743): stays on while the site
+      // holds a lineage, so credit that came with a remix can't be switched
+      // off. Parity: haxcms-nodejs saveSeoSettings.js.
+      $attributionInput = null;
+      if (array_key_exists('attribution', $author)) {
+        $attributionInput = $author['attribution'];
+      }
+      else if (array_key_exists('manifest.metadata.site.settings.attribution', $manifestAuthor)) {
+        $attributionInput = $manifestAuthor['manifest.metadata.site.settings.attribution'];
+      }
+      if (!is_null($attributionInput) && $attributionInput !== '') {
+        $attributionValue = filter_var($attributionInput, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if (!is_null($attributionValue)) {
+          include_once __DIR__ . '/../HAXCMSLineage.php';
+          $site->manifest->metadata->site->settings->attribution =
+            $attributionValue || HAXCMSLineage::attributionRequired($site);
+        }
+      }
+
       $authorImageValue = null;
       if (array_key_exists('image', $author)) {
         $authorImageValue = $author['image'];

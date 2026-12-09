@@ -19,6 +19,10 @@
  * - the notice is built only from stored entries and every text and
  *   attribute in it is escaped, so a lineage can never put markup or a
  *   script on a page; it is stamped, never stored as a region record.
+ * - attribution is opt in (metadata.site.settings.attribution, true): a
+ *   site without it is never asked for its lineage by the front end. Saving
+ *   a lineage turns it on, and it stays on while the site holds a lineage,
+ *   so credit that came with a remix can't be switched off.
  */
 include_once dirname(__FILE__) . '/EntityRegistry.php';
 include_once dirname(__FILE__) . '/ConfigStorage.php';
@@ -193,7 +197,7 @@ class HAXCMSLineage
         }
         self::checkEntries($entries);
         $entries = array_values($entries);
-        return self::storageFor($site)->update(self::KEY, function ($current) use ($entries) {
+        $saved = self::storageFor($site)->update(self::KEY, function ($current) use ($entries) {
             $stored = is_array($current) && isset($current['entries']) && is_array($current['entries'])
                 ? array_values($current['entries'])
                 : array();
@@ -207,6 +211,45 @@ class HAXCMSLineage
             }
             return array('entries' => $entries);
         });
+        self::markAttribution($site);
+        return $saved;
+    }
+
+    /** Whether the site has attribution turned on (opt in). */
+    public static function attributionOn($site)
+    {
+        return is_object($site) && isset($site->manifest->metadata->site->settings) &&
+            is_object($site->manifest->metadata->site->settings) &&
+            isset($site->manifest->metadata->site->settings->attribution) &&
+            $site->manifest->metadata->site->settings->attribution === true;
+    }
+
+    /** Whether the site holds a lineage, so its attribution must stay on. */
+    public static function attributionRequired($site)
+    {
+        return count(self::entriesOf($site)) > 0;
+    }
+
+    // turn attribution on (a lineage was saved), saving site.json when it changed
+    private static function markAttribution($site)
+    {
+        if (!is_object($site) || !isset($site->manifest) || !is_object($site->manifest) || self::attributionOn($site)) {
+            return;
+        }
+        $manifest = $site->manifest;
+        if (!isset($manifest->metadata) || !is_object($manifest->metadata)) {
+            $manifest->metadata = new stdClass();
+        }
+        if (!isset($manifest->metadata->site) || !is_object($manifest->metadata->site)) {
+            $manifest->metadata->site = new stdClass();
+        }
+        if (!isset($manifest->metadata->site->settings) || !is_object($manifest->metadata->site->settings)) {
+            $manifest->metadata->site->settings = new stdClass();
+        }
+        $manifest->metadata->site->settings->attribution = true;
+        if (method_exists($manifest, 'save')) {
+            $manifest->save(false);
+        }
     }
 
     /** The stored document, or null. */
