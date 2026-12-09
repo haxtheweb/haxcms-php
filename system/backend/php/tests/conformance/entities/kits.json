@@ -1,0 +1,555 @@
+{
+  "title": "Kits carry site config: saving a site as a Kit and making a site from one",
+  "spec": "ENTITIES.md#kits-carry-site-config",
+  "about": "collect: site is a site's _config (theme: its active theme; regions and templates: site-scope records in index order, with content; userTemplates: user-scope templates; themeSettings: the documents in _config/themes/, by element). expect.config is the skeleton's build.config, or null for none. apply: site is the new site (theme: its theme; pages: its page ids; form and defaults: the theme's settings form and settings.defaults.json, form null for none). config is the Kit's build.config. expect.regions and expect.templates are the ids in each site-scope index afterwards, in order; expect.themeSettings is the values in _config/themes/<theme>.json, or null when none was written; contentExcludes says a record's saved content must not contain a string; warnings are the create answer's warnings, in order.",
+  "cases": [
+    {
+      "id": "KIT-01",
+      "title": "Saving a Kit carries the site-scope regions and templates with their content, and the active theme's settings document only",
+      "kind": "collect",
+      "site": {
+        "theme": "geo-theme",
+        "regions": [
+          {
+            "id": "r-footer",
+            "title": "r-footer",
+            "order": 1,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Footer</p>"
+          },
+          {
+            "id": "r-side",
+            "title": "r-side",
+            "order": 0,
+            "metadata": {
+              "region": "sidebarFirst",
+              "visibility": "page",
+              "page": "home"
+            },
+            "content": "<p>Side</p>"
+          }
+        ],
+        "templates": [
+          {
+            "id": "t-intro",
+            "title": "t-intro",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<h2>Intro</h2>"
+          }
+        ],
+        "userTemplates": [
+          {
+            "id": "t-mine",
+            "title": "t-mine",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<p>Mine</p>"
+          }
+        ],
+        "themeSettings": {
+          "geo-theme": {
+            "values": {
+              "tagline": "Hi",
+              "counter": false
+            },
+            "schemaVersion": 1
+          },
+          "other-theme": {
+            "values": {
+              "x": "y"
+            },
+            "schemaVersion": 1
+          }
+        }
+      },
+      "expect": {
+        "config": {
+          "regions": [
+            {
+              "id": "r-footer",
+              "title": "r-footer",
+              "order": 1,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>Footer</p>"
+            },
+            {
+              "id": "r-side",
+              "title": "r-side",
+              "order": 0,
+              "metadata": {
+                "region": "sidebarFirst",
+                "visibility": "page",
+                "page": "home"
+              },
+              "content": "<p>Side</p>"
+            }
+          ],
+          "templates": [
+            {
+              "id": "t-intro",
+              "title": "t-intro",
+              "order": 0,
+              "metadata": {
+                "templateType": "area"
+              },
+              "content": "<h2>Intro</h2>"
+            }
+          ],
+          "themeSettings": {
+            "geo-theme": {
+              "values": {
+                "tagline": "Hi",
+                "counter": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "KIT-02",
+      "title": "A site with nothing to carry gets no config, and an empty list or a missing document is left out",
+      "kind": "collect",
+      "site": {
+        "theme": "geo-theme",
+        "regions": [],
+        "templates": [
+          {
+            "id": "t-intro",
+            "title": "t-intro",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<h2>Intro</h2>"
+          }
+        ],
+        "userTemplates": [],
+        "themeSettings": {}
+      },
+      "expect": {
+        "config": {
+          "templates": [
+            {
+              "id": "t-intro",
+              "title": "t-intro",
+              "order": 0,
+              "metadata": {
+                "templateType": "area"
+              },
+              "content": "<h2>Intro</h2>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "KIT-03",
+      "title": "Nothing at all is no config",
+      "kind": "collect",
+      "site": {
+        "theme": "geo-theme",
+        "regions": [],
+        "templates": [],
+        "userTemplates": [
+          {
+            "id": "t-mine",
+            "title": "t-mine",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<p>Mine</p>"
+          }
+        ],
+        "themeSettings": {}
+      },
+      "expect": {
+        "config": null
+      }
+    },
+    {
+      "id": "KIT-10",
+      "title": "Making a site saves the records and the theme settings through the entity layer",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home", "about"],
+        "form": {
+          "configure": [
+            {
+              "property": "tagline",
+              "title": "Tagline",
+              "inputMethod": "textfield"
+            },
+            {
+              "property": "counter",
+              "title": "Counter",
+              "inputMethod": "boolean"
+            }
+          ]
+        },
+        "defaults": {
+          "tagline": "Hello",
+          "counter": true
+        }
+      },
+      "config": {
+        "regions": [
+          {
+            "id": "r-footer",
+            "title": "r-footer",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Footer</p>"
+          },
+          {
+            "id": "r-side",
+            "title": "r-side",
+            "order": 0,
+            "metadata": {
+              "region": "sidebarFirst",
+              "visibility": "page",
+              "page": "about"
+            },
+            "content": "<p>Side</p>"
+          }
+        ],
+        "templates": [
+          {
+            "id": "t-intro",
+            "title": "t-intro",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<h2>Intro</h2>"
+          }
+        ],
+        "themeSettings": {
+          "geo-theme": {
+            "values": {
+              "tagline": "From the Kit"
+            }
+          }
+        }
+      },
+      "expect": {
+        "regions": ["r-footer", "r-side"],
+        "templates": ["t-intro"],
+        "themeSettings": {
+          "tagline": "From the Kit",
+          "counter": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "id": "KIT-11",
+      "title": "A region for a page the site does not have is skipped; everywhere regions are kept",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": null,
+        "defaults": {}
+      },
+      "config": {
+        "regions": [
+          {
+            "id": "r-footer",
+            "title": "r-footer",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Footer</p>"
+          },
+          {
+            "id": "r-gone",
+            "title": "r-gone",
+            "order": 0,
+            "metadata": {
+              "region": "sidebarFirst",
+              "visibility": "pageAndChildren",
+              "page": "dropped-unit"
+            },
+            "content": "<p>Gone</p>"
+          }
+        ]
+      },
+      "expect": {
+        "regions": ["r-footer"],
+        "templates": [],
+        "themeSettings": null,
+        "warnings": [
+          {
+            "type": "region",
+            "id": "r-gone",
+            "reason": "page-not-in-site"
+          }
+        ]
+      }
+    },
+    {
+      "id": "KIT-12",
+      "title": "A record storage refuses is skipped and the rest are saved",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": null,
+        "defaults": {}
+      },
+      "config": {
+        "regions": [
+          {
+            "id": "r-bad",
+            "title": "Bad",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "sometimes",
+              "page": null
+            },
+            "content": "<p>x</p>"
+          },
+          {
+            "id": "r-footer",
+            "title": "r-footer",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": "<p>Footer</p>"
+          }
+        ],
+        "templates": [
+          {
+            "id": "t-bad",
+            "title": "Bad",
+            "order": 0,
+            "metadata": {
+              "templateType": "poster"
+            },
+            "content": "<p>x</p>"
+          },
+          {
+            "id": "t-ok",
+            "title": "t-ok",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<p>ok</p>"
+          }
+        ]
+      },
+      "expect": {
+        "regions": ["r-footer"],
+        "templates": ["t-ok"],
+        "themeSettings": null,
+        "warnings": [
+          {
+            "type": "region",
+            "id": "r-bad",
+            "reason": "invalid-document"
+          },
+          {
+            "type": "template",
+            "id": "t-bad",
+            "reason": "invalid-document"
+          }
+        ]
+      }
+    },
+    {
+      "id": "KIT-13",
+      "title": "Content is sanitized like any record saved through the entity routes",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": null,
+        "defaults": {}
+      },
+      "config": {
+        "templates": [
+          {
+            "id": "t-script",
+            "title": "t-script",
+            "order": 0,
+            "metadata": {
+              "templateType": "area"
+            },
+            "content": "<p>Hi</p><script>alert(1)</script>"
+          }
+        ]
+      },
+      "expect": {
+        "regions": [],
+        "templates": ["t-script"],
+        "contentExcludes": {
+          "t-script": "<script"
+        },
+        "themeSettings": null,
+        "warnings": []
+      }
+    },
+    {
+      "id": "KIT-14",
+      "title": "Theme settings for a theme with no form here are skipped; other themes' settings are ignored",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": null,
+        "defaults": {}
+      },
+      "config": {
+        "themeSettings": {
+          "geo-theme": {
+            "values": {
+              "tagline": "x"
+            }
+          },
+          "other-theme": {
+            "values": {
+              "tagline": "y"
+            }
+          }
+        }
+      },
+      "expect": {
+        "regions": [],
+        "templates": [],
+        "themeSettings": null,
+        "warnings": [
+          {
+            "type": "themeSettings",
+            "id": "geo-theme",
+            "reason": "no-form"
+          }
+        ]
+      }
+    },
+    {
+      "id": "KIT-15",
+      "title": "A setting the form does not have skips the whole document",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": {
+          "configure": [
+            {
+              "property": "tagline",
+              "title": "Tagline",
+              "inputMethod": "textfield"
+            },
+            {
+              "property": "counter",
+              "title": "Counter",
+              "inputMethod": "boolean"
+            }
+          ]
+        },
+        "defaults": {
+          "tagline": "Hello",
+          "counter": true
+        }
+      },
+      "config": {
+        "themeSettings": {
+          "geo-theme": {
+            "values": {
+              "tagline": "ok",
+              "apiKey": "k"
+            }
+          }
+        }
+      },
+      "expect": {
+        "regions": [],
+        "templates": [],
+        "themeSettings": null,
+        "warnings": [
+          {
+            "type": "themeSettings",
+            "id": "geo-theme",
+            "reason": "unknown-setting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "KIT-16",
+      "title": "A value the form refuses skips the whole document",
+      "kind": "apply",
+      "site": {
+        "theme": "geo-theme",
+        "pages": ["home"],
+        "form": {
+          "configure": [
+            {
+              "property": "tagline",
+              "title": "Tagline",
+              "inputMethod": "textfield"
+            },
+            {
+              "property": "counter",
+              "title": "Counter",
+              "inputMethod": "boolean"
+            }
+          ]
+        },
+        "defaults": {
+          "tagline": "Hello",
+          "counter": true
+        }
+      },
+      "config": {
+        "themeSettings": {
+          "geo-theme": {
+            "values": {
+              "tagline": 5
+            }
+          }
+        }
+      },
+      "expect": {
+        "regions": [],
+        "templates": [],
+        "themeSettings": null,
+        "warnings": [
+          {
+            "type": "themeSettings",
+            "id": "geo-theme",
+            "reason": "invalid-document"
+          }
+        ]
+      }
+    }
+  ]
+}

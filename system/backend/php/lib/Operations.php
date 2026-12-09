@@ -990,6 +990,13 @@ class Operations {
         ),
       ),
     );
+    // the site's regions, templates and theme settings travel with the Kit
+    // (json-outline-schema ENTITIES.md, Kits carry site config)
+    include_once dirname(__FILE__) . '/KitConfig.php';
+    $kitConfig = KitConfig::collect($site);
+    if ($kitConfig !== null) {
+      $skeleton['build']['config'] = $kitConfig;
+    }
     return $skeleton;
   }
   /**

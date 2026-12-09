@@ -8,6 +8,7 @@ include_once dirname(__FILE__) . '/../FileEntity.php';
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../SkeletonChoices.php';
+include_once dirname(__FILE__) . '/../KitConfig.php';
 trait OperationsRouteCreateSite {
   private function isSystemV1Request()
   {
@@ -43,6 +44,7 @@ trait OperationsRouteCreateSite {
       $filesToDownload = Array();
       $trustedSkeleton = null;
       $trustedSkeletonFilePath = null;
+      $kitConfig = null;
       // support for build info. the details used to actually create this site originally
       if (isset($this->params['build'])) {
         $build = new stdClass();
@@ -145,6 +147,11 @@ trait OperationsRouteCreateSite {
             $build->items = (isset($trustedBuild['items']) && is_array($trustedBuild['items']))
               ? $trustedBuild['items']
               : array();
+            // the site config the Kit carries (regions, templates, theme
+            // settings); only ever from a Kit resolved here, never the request
+            if (isset($trustedBuild['config']) && (is_array($trustedBuild['config']) || is_object($trustedBuild['config']))) {
+              $kitConfig = $trustedBuild['config'];
+            }
             if (isset($trustedBuild['files']) && (is_array($trustedBuild['files']) || is_object($trustedBuild['files']))) {
               $filesToDownload = is_object($trustedBuild['files'])
                 ? (array)$trustedBuild['files']
@@ -561,6 +568,14 @@ trait OperationsRouteCreateSite {
         $schema->metadata->theme = $defaultTheme;
         $site->manifest->metadata->theme = $defaultTheme;
         $site->manifest->save(false);
+      }
+      // a Kit's site config, once the pages exist and the theme is set; what
+      // the entity layer refuses is skipped and reported, the site still made
+      if ($useTrustedSkeleton && $kitConfig !== null) {
+        $buildFileWarnings = array_merge(
+          $buildFileWarnings,
+          KitConfig::apply($site, $kitConfig, array('themes' => $GLOBALS['HAXCMS']->getThemes()))
+        );
       }
       // main site schema doesn't care about publishing settings
       unset($schema->metadata->site->git);

@@ -603,6 +603,36 @@ class OperationsSkeletonTest extends TestCase
     // buildSiteTemplateSkeleton + small template helpers
     // =========================================================================
 
+    // Kits carry site config (haxtheweb/issues#3465 Phase 4)
+    public function testBuildSiteTemplateSkeletonCarriesTheSitesRegionsTemplatesAndThemeSettings(): void
+    {
+        list($site, $siteDir) = $this->buildTemplateSiteFixture();
+        $this->haxcms->themes = array('clean-two' => array('element' => 'clean-two', 'name' => 'Clean Two'));
+        include_once __DIR__ . '/../../lib/KitConfig.php';
+        $registry = new EntityRegistry($site);
+        $context = array('site' => $site, 'systemDirectory' => $this->tmpRoot . '/_config');
+        $regions = new JosIndexStorage($registry->getDefinition('region'), $context);
+        $regions->put(array('id' => 'r-footer', 'title' => 'Footer', 'order' => 0,
+            'metadata' => array('region' => 'footerPrimary', 'visibility' => 'everywhere', 'page' => null),
+            'content' => '<p>Footer</p>'), array('scope' => 'site'));
+        $templates = new JosIndexStorage($registry->getDefinition('template'), $context);
+        $templates->put(array('id' => 't-mine', 'title' => 'Mine', 'order' => 0,
+            'metadata' => array('templateType' => 'area'), 'content' => '<p>Mine</p>'), array('scope' => 'user'));
+        mkdir($siteDir . '/_config/themes', 0777, true);
+        file_put_contents($siteDir . '/_config/themes/clean-two.json', json_encode(array('values' => array('tagline' => 'Hi'), 'schemaVersion' => 1)));
+
+        $skeleton = $this->invokePrivate('buildSiteTemplateSkeleton', array($site));
+        $this->assertEquals(
+            json_decode(json_encode(array(
+                'regions' => array(array('id' => 'r-footer', 'title' => 'Footer', 'order' => 0,
+                    'metadata' => array('region' => 'footerPrimary', 'visibility' => 'everywhere', 'page' => null),
+                    'content' => '<p>Footer</p>')),
+                'themeSettings' => array('clean-two' => array('values' => array('tagline' => 'Hi'))),
+            ))),
+            json_decode(json_encode($skeleton['build']['config']))
+        );
+    }
+
     public function testBuildSiteTemplateSkeletonBuildsFullPayloadFromRealSite(): void
     {
         list($site, $siteDir) = $this->buildTemplateSiteFixture();

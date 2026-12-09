@@ -105,6 +105,17 @@ trait OperationsRouteSaveAppearanceSettings {
       if (!isset($site->manifest->metadata->theme) || !is_object($site->manifest->metadata->theme)) {
         $site->manifest->metadata->theme = new stdClass();
       }
+      // a Kit can keep its palette (platform feature "palette" off): the save
+      // keeps the palette as it is, a theme change included
+      $platform = isset($site->manifest->metadata->platform) ? $site->manifest->metadata->platform : null;
+      $paletteLocked = is_object($platform) && isset($platform->features) && is_object($platform->features) &&
+        property_exists($platform->features, 'palette') && $platform->features->palette === false;
+      $lockedPalette = (isset($site->manifest->metadata->theme->variables) &&
+        is_object($site->manifest->metadata->theme->variables) &&
+        isset($site->manifest->metadata->theme->variables->palette) &&
+        is_string($site->manifest->metadata->theme->variables->palette))
+        ? $site->manifest->metadata->theme->variables->palette
+        : null;
 
       if (array_key_exists('manifest-metadata-theme-element', $themeParams)) {
         if (!is_string($themeParams['manifest-metadata-theme-element'])) {
@@ -306,6 +317,16 @@ trait OperationsRouteSaveAppearanceSettings {
         $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($iconValue);
       }
 
+      if ($paletteLocked) {
+        if (!isset($site->manifest->metadata->theme->variables) || !is_object($site->manifest->metadata->theme->variables)) {
+          $site->manifest->metadata->theme->variables = new stdClass();
+        }
+        if ($lockedPalette === null) {
+          unset($site->manifest->metadata->theme->variables->palette);
+        } else {
+          $site->manifest->metadata->theme->variables->palette = $lockedPalette;
+        }
+      }
       $site->manifest->metadata->site->updated = time();
       // DRAFT plugin platform: this screen writes site.json, so it is a manifest save (manifest.before.save, and
       // theme.before.change when the theme changed). A veto refuses it before anything is written.
