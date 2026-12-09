@@ -250,6 +250,106 @@ class OperationsSiteLifecycleTest extends TestCase
         $this->assertSame(self::PRIVATE_MARKER, $record['secret'] ?? null, 'the private data stays where it was');
     }
 
+    // =========================================================================
+    // Site download as a job (haxtheweb/issues#3460, step 2).
+    // Parity: haxcms-nodejs test/unit/site-download-job.test.cjs.
+    // PHPUnit runs without PHP-FPM, so a job runs inside the request that
+    // started it and the start answer already holds the finished job.
+    // =========================================================================
+
+    private function startDownloadJob(): array
+    {
+        include_once __DIR__ . '/../../lib/HAXCMSJobKinds.php';
+        $this->buildMinimalSiteFixture($this->siteName);
+        @mkdir(HAXCMS_ROOT . '/_published', 0777, true);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->haxcms->activeUserName = 'ada';
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName), 'job' => true);
+        return $this->ops->downloadSite();
+    }
+
+    public function testDownloadSiteAsJobRunsToDoneWithTheArchive(): void
+    {
+        if (!class_exists('ZipArchive')) {
+            $this->markTestSkipped('ZipArchive extension not available');
+        }
+        $result = $this->startDownloadJob();
+
+        $this->assertSame(200, $result['status']);
+        $this->assertArrayNotHasKey('link', $result['data'], 'no archive in the start answer');
+        $job = $result['data']['job'];
+        $this->assertSame('site-download', $job['kind']);
+        $this->assertMatchesRegularExpression('/^job-[0-9a-f]{20}$/', $job['id']);
+        $this->assertSame(array('collect', 'zip'), $job['steps']);
+        $this->assertArrayNotHasKey('input', $job, 'the client never sees the input');
+        $this->assertSame('done', $job['state'], json_encode($job));
+        $this->assertSame('zip', $job['step']);
+        $this->assertSame($this->siteName . '.zip', $job['result']['name']);
+        $file = HAXCMSJobKinds::archivePathFromLink($job['result']['link']);
+        $this->assertNotNull($file);
+        $zip = new ZipArchive();
+        $this->assertTrue($zip->open($file) === true);
+        $names = array();
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $names[] = $zip->getNameIndex($i);
+        }
+        $zip->close();
+        $this->assertNotEmpty(preg_grep('/(^|\/)site\.json$/', $names), 'the zip holds the site');
+
+        // only the person who started it can read it
+        $jobs = HAXCMSJobs::forHAXCMS($this->haxcms);
+        $mine = $jobs->get($job['id'], 'ada');
+        $this->assertSame('done', $mine['job']['state']);
+        try {
+            $jobs->get($job['id'], 'bob');
+            $this->fail('another person read the job');
+        } catch (HAXCMSJobsException $e) {
+            $this->assertSame(404, $e->status);
+        }
+    }
+
+    public function testDownloadJobForASiteThatIsGoneFailsWithAMessageForPeople(): void
+    {
+        include_once __DIR__ . '/../../lib/HAXCMSJobKinds.php';
+        $jobs = HAXCMSJobs::forHAXCMS($this->haxcms);
+        $started = $jobs->start('site-download', array('siteName' => 'no-such-site'), 'ada');
+        HAXCMSJobs::runLater($jobs, $started['next']);
+        $job = $jobs->get($started['job']['id'], 'ada')['job'];
+        $this->assertSame('failed', $job['state']);
+        $this->assertSame('This site could not be found.', $job['error']);
+    }
+
+    public function testRetentionSweepRemovesADownloadJobAndItsArchive(): void
+    {
+        $result = $this->startDownloadJob();
+        $job = $result['data']['job'];
+        $this->assertSame('done', $job['state'], json_encode($job));
+        $file = HAXCMSJobKinds::archivePathFromLink($job['result']['link']);
+        $this->assertFileExists($file);
+        $later = new HAXCMSJobs(array(
+            'systemDirectory' => $this->configDir,
+            'now' => function () {
+                return (int) floor(microtime(true) * 1000) + 25 * 3600 * 1000;
+            },
+        ));
+        $left = $later->listJobs('ada');
+        $ids = array_map(function ($j) {
+            return $j['id'];
+        }, $left['jobs']);
+        $this->assertNotContains($job['id'], $ids, 'the job record is gone');
+        $this->assertFileDoesNotExist($file, 'the archive is gone with it');
+    }
+
+    public function testOnlyAPublishedArchiveNameIsEverTurnedIntoAPath(): void
+    {
+        include_once __DIR__ . '/../../lib/HAXCMSJobKinds.php';
+        $this->assertNull(HAXCMSJobKinds::archivePathFromLink('../../etc/passwd'));
+        $this->assertNull(HAXCMSJobKinds::archivePathFromLink('_published/site.json'));
+        $this->assertNull(HAXCMSJobKinds::archivePathFromLink(''));
+        $this->assertNotNull(HAXCMSJobKinds::archivePathFromLink('_published/x-0123456789abcdef0123456789abcdef.zip'));
+    }
+
     public function testCloneKeepsSiteConfigAndCarriesNoPrivateData(): void
     {
         $siteData = $this->seedConfigAndPrivateData($this->siteName);

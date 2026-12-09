@@ -4,13 +4,12 @@ include_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172).
  *
- * One list, many sources. Core has its own sources (page check status of
- * your sites, the release welcome, today's tip); plugins add to the same
- * list through the plugin platform's hooks (lib/plugins/HAXCMSPluginSystem.php):
- * notifications.before.read may drop a core source and
- * notifications.after.read may add or remove items (the logging plugin's
- * "100 errors in the last 24 hours", long-running jobs,
- * haxtheweb/issues#3460).
+ * One list, many sources. Core has its own sources (your long-running
+ * jobs, page check status of your sites, the release welcome, today's tip);
+ * plugins add to the same list through the plugin platform's hooks
+ * (lib/plugins/HAXCMSPluginSystem.php): notifications.before.read may drop a
+ * core source and notifications.after.read may add or remove items (the
+ * logging plugin's "100 errors in the last 24 hours").
  *
  * Invariants:
  * - A source only says what to show. Every item is checked and normalized
@@ -185,6 +184,7 @@ if (!class_exists('Notifications')) {
         private static function coreSources()
         {
             return array(
+                'core.jobs' => array('Notifications', 'jobsSource'),
                 'core.page-check' => array('Notifications', 'pageCheckSource'),
                 'core.release' => array('Notifications', 'releaseSource'),
                 'core.tips' => array('Notifications', 'tipSource'),
@@ -597,6 +597,121 @@ if (!class_exists('Notifications')) {
         }
 
         /** core: page check findings on your sites (the same roll-up as listSites) */
+        /**
+         * What the bell says for each kind of job (haxtheweb/issues#3460); a
+         * kind that is not listed here is not shown.
+         */
+        private static function jobText()
+        {
+            return array(
+                'site-download' => array(
+                    'icon' => 'icons:file-download',
+                    'working' => array('title' => 'Downloading a site', 'key' => 'jobSiteDownload'),
+                    'steps' => array(
+                        'collect' => array('text' => 'Getting the site ready', 'key' => 'jobStepCollect'),
+                        'zip' => array('text' => 'Zipping the site', 'key' => 'jobStepZip'),
+                    ),
+                    'done' => array('title' => '{name} is ready', 'key' => 'jobSiteDownloadReady'),
+                    'doneDescription' => array('text' => 'Download it', 'key' => 'jobDownloadIt'),
+                    'failed' => array('title' => 'The site download stopped', 'key' => 'jobSiteDownloadFailed'),
+                ),
+            );
+        }
+
+        /** One job (as the client sees it) as a bell item, or null when the bell has nothing to say. */
+        public static function jobItem($job)
+        {
+            $all = self::jobText();
+            $kind = is_array($job) && isset($job['kind']) ? (string) $job['kind'] : '';
+            $state = is_array($job) && isset($job['state']) ? (string) $job['state'] : '';
+            if (!isset($all[$kind]) || $state === 'cancelled') {
+                return null;
+            }
+            $words = $all[$kind];
+            $base = array(
+                'id' => (string) $job['id'],
+                'kind' => 'job',
+                'icon' => $words['icon'],
+                // comes back (as ready or stopped) once a running job finishes
+                'fingerprint' => $state === 'queued' ? 'working' : $state,
+            );
+            if ($state === 'queued' || $state === 'working') {
+                $stepName = isset($job['step']) && is_string($job['step']) ? $job['step'] : '';
+                $step = $stepName !== '' && isset($words['steps'][$stepName]) ? $words['steps'][$stepName] : null;
+                $i18n = array('title' => $words['working']['key']);
+                if ($step) {
+                    $i18n['description'] = $step['key'];
+                }
+                $jobPart = array('state' => 'working', 'step' => $step ? $step['text'] : '');
+                if (isset($job['progress']['total']) && $job['progress']['total']) {
+                    $jobPart['progress'] = $job['progress']['done'] / $job['progress']['total'];
+                }
+                return array_merge($base, array(
+                    'severity' => 'info',
+                    'title' => $words['working']['title'],
+                    'description' => $step ? $step['text'] : '',
+                    'i18n' => $i18n,
+                    'dismiss' => 'never',
+                    'counts' => false,
+                    'job' => $jobPart,
+                ));
+            }
+            if ($state === 'done') {
+                $result = isset($job['result']) && is_array($job['result']) ? $job['result'] : array();
+                $name = isset($result['name']) ? (string) $result['name'] : '';
+                $href = isset($result['link']) ? (string) $result['link'] : '';
+                return array_merge($base, array(
+                    'severity' => 'info',
+                    'title' => str_replace('{name}', $name, $words['done']['title']),
+                    'description' => $words['doneDescription']['text'],
+                    'i18n' => array(
+                        'title' => $words['done']['key'],
+                        'description' => $words['doneDescription']['key'],
+                        'params' => array('name' => $name),
+                    ),
+                    'dismiss' => 'forever',
+                    'toast' => true,
+                    'job' => array('state' => 'done'),
+                    'action' => $href !== '' ? array('type' => 'link', 'href' => $href) : null,
+                ));
+            }
+            return array_merge($base, array(
+                'severity' => 'error',
+                'icon' => 'icons:error',
+                'title' => $words['failed']['title'],
+                'description' => isset($job['error']) ? (string) $job['error'] : '',
+                'i18n' => array('title' => $words['failed']['key']),
+                'dismiss' => 'forever',
+                'toast' => true,
+                'job' => array('state' => 'failed'),
+            ));
+        }
+
+        /**
+         * core: the person's own long-running jobs (haxtheweb/issues#3460).
+         * Reading them settles them the way GET /jobs does (a stalled job is
+         * failed), and starts any queued job that has a free slot.
+         */
+        public static function jobsSource($ctx)
+        {
+            $user = is_array($ctx) && !empty($ctx['user']) ? (string) $ctx['user'] : '';
+            if ($user === '') {
+                return array();
+            }
+            include_once dirname(__FILE__) . '/HAXCMSJobKinds.php';
+            $jobs = HAXCMSJobs::forHAXCMS($GLOBALS['HAXCMS']);
+            $listed = $jobs->listJobs($user);
+            HAXCMSJobs::runLater($jobs, $listed['next']);
+            $items = array();
+            foreach ($listed['jobs'] as $job) {
+                $item = self::jobItem($job);
+                if ($item !== null) {
+                    $items[] = $item;
+                }
+            }
+            return $items;
+        }
+
         public static function pageCheckSource($ctx)
         {
             $haxcms = $GLOBALS['HAXCMS'];

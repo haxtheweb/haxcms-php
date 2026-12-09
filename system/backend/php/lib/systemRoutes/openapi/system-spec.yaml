@@ -891,6 +891,13 @@ paths:
         - lifecycle
       operationId: downloadSite
       summary: Generate and return a downloadable site archive reference
+      description: >
+        Without `job`, the answer is the archive: `data.link` (the URL to
+        follow) and `data.name` (the file name to save it as). With
+        `"job": true` the answer is a `site-download` job (`data.job`), started
+        at once; poll `GET /system/api/v1/jobs/{jobId}` until it is finished,
+        and a `done` job's `result` holds the same `link` and `name`
+        (haxtheweb/issues#3460).
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -899,14 +906,34 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SiteActionRequest"
+              $ref: "#/components/schemas/SiteDownloadRequest"
       responses:
         "200":
-          description: Site download response
+          description: The archive, or the job building it
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ApiEnvelope"
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    oneOf:
+                      - type: object
+                        required: [link, name]
+                        properties:
+                          link:
+                            type: string
+                          name:
+                            type: string
+                        additionalProperties: true
+                      - type: object
+                        required: [job]
+                        properties:
+                          job:
+                            $ref: "#/components/schemas/Job"
+                        additionalProperties: false
+                additionalProperties: true
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -4522,6 +4549,15 @@ components:
             Existing JWT to revalidate. When supplied (body or query) the
             server validates the token and returns it if still valid.
       additionalProperties: true
+    SiteDownloadRequest:
+      description: A site action request, plus `job` to have the archive built as a job.
+      allOf:
+        - $ref: "#/components/schemas/SiteActionRequest"
+        - type: object
+          properties:
+            job:
+              type: boolean
+              description: Answer with a site-download job instead of the archive (haxtheweb/issues#3460).
     SiteActionRequest:
       type: object
       description: >

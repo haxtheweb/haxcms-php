@@ -464,6 +464,78 @@ class NotificationsTest extends TestCase
     {
         return $this->tip($uuid, $label);
     }
+
+    // ---- core.jobs: the person's own long-running jobs (haxtheweb/issues#3460) ----
+    // Parity: haxcms-nodejs test/unit/notifications.test.cjs "notifications: your jobs".
+
+    public function testAWorkingJobShowsToThePersonWhoStartedItAndToNoOneElse(): void
+    {
+        include_once __DIR__ . '/../../lib/HAXCMSJobKinds.php';
+        // started but not run: it stays working
+        HAXCMSJobs::forHAXCMS($GLOBALS['HAXCMS'])->start('site-download', array('siteName' => 'ist256'), 'ada');
+        $mine = array_values(array_filter(Notifications::collect(array('user' => 'ada')), function ($i) {
+            return $i['source'] === 'core.jobs';
+        }));
+        $this->assertCount(1, $mine);
+        $this->assertSame('job', $mine[0]['kind']);
+        $this->assertSame('Downloading a site', $mine[0]['title']);
+        $this->assertSame('working', $mine[0]['job']['state']);
+        $this->assertFalse($mine[0]['counts'], 'a running job is not a count');
+        $this->assertSame('never', $mine[0]['dismiss']);
+        $this->assertFalse($mine[0]['toast']);
+        $theirs = array_filter(Notifications::collect(array('user' => 'bob')), function ($i) {
+            return $i['source'] === 'core.jobs';
+        });
+        $this->assertCount(0, $theirs);
+    }
+
+    public function testAFinishedDownloadIsAReadyItemThatToastsAndLinksToTheZip(): void
+    {
+        $item = Notifications::normalizeItem('core.jobs', Notifications::jobItem(array(
+            'id' => 'job-0123456789abcdef0123',
+            'kind' => 'site-download',
+            'state' => 'done',
+            'result' => array('link' => '/_published/ist256-abc.zip', 'name' => 'ist256.zip'),
+        )));
+        $this->assertSame('core.jobs/job-0123456789abcdef0123', $item['id']);
+        $this->assertSame('ist256.zip is ready', $item['title']);
+        $this->assertTrue($item['toast']);
+        $this->assertSame('forever', $item['dismiss']);
+        $this->assertSame('done', $item['fingerprint']);
+        $this->assertSame(array('type' => 'link', 'href' => '/_published/ist256-abc.zip'), $item['action']);
+        $this->assertSame('jobSiteDownloadReady', $item['i18n']['title']);
+        $this->assertSame('jobDownloadIt', $item['i18n']['description']);
+        // params is an object so it encodes as {} (Notifications::normalizeI18n)
+        $this->assertSame(array('name' => 'ist256.zip'), (array) $item['i18n']['params']);
+    }
+
+    public function testAStoppedDownloadSaysWhyCancelledJobsAndUnknownKindsSayNothing(): void
+    {
+        $failed = Notifications::jobItem(array(
+            'id' => 'job-0123456789abcdef0123',
+            'kind' => 'site-download',
+            'state' => 'failed',
+            'error' => 'This site could not be found.',
+        ));
+        $this->assertSame('error', $failed['severity']);
+        $this->assertSame('This site could not be found.', $failed['description']);
+        $this->assertTrue($failed['toast']);
+        $this->assertNull(Notifications::jobItem(array('id' => 'job-1', 'kind' => 'site-download', 'state' => 'cancelled')));
+        $this->assertNull(Notifications::jobItem(array('id' => 'job-1', 'kind' => 'something-else', 'state' => 'done')));
+    }
+
+    public function testAStepShowsWhatTheJobIsDoingWithItsProgress(): void
+    {
+        $item = Notifications::normalizeItem('core.jobs', Notifications::jobItem(array(
+            'id' => 'job-0123456789abcdef0123',
+            'kind' => 'site-download',
+            'state' => 'working',
+            'step' => 'zip',
+            'progress' => array('done' => 1, 'total' => 4),
+        )));
+        $this->assertSame('Zipping the site', $item['description']);
+        $this->assertSame(array('state' => 'working', 'step' => 'Zipping the site', 'progress' => 0.25), $item['job']);
+    }
 }
 
 class NotificationsHaxcmsStub
