@@ -479,6 +479,57 @@ export function convert(texts, media, name, include) {
   return out;
 }
 
+// ---- inspect: what convert would bring over, counted, with no page content and no file data ----
+
+/** The imported pages' outline, titles only: [{ title, children? }], in the order convert lists them. */
+function outlineOf(items) {
+  const byId = new Map();
+  const top = [];
+  for (const it of items) {
+    const node = { title: it.title };
+    byId.set(it.id, node);
+    const parent = it.parent === null ? undefined : byId.get(it.parent);
+    if (parent) (parent.children || (parent.children = [])).push(node);
+    else top.push(node);
+  }
+  return top;
+}
+
+/**
+ * A converted cartridge counted: { title, kinds: { <kind>: count (those present), files }, outline, warnings? }, or
+ * the error. Warnings name what is left out: skipped kinds, question types that do not convert, links with nowhere
+ * to go and files the course links to but does not hold.
+ */
+export function inspectOf(out) {
+  if (!out || out.error) return out;
+  const s = out.stats;
+  const kinds = {};
+  for (const k of KINDS) if (s.kinds[k]) kinds[k] = s.kinds[k];
+  kinds.files = s.files;
+  const warnings = [];
+  for (const [k, n] of Object.entries(s.skipped || {})) if (n) warnings.push(`not imported: ${k} (${n})`);
+  for (const [k, n] of Object.entries((s.questions && s.questions.unconverted) || {})) warnings.push(`not converted: question type ${k} (${n})`);
+  if (s.links && s.links.unresolved) warnings.push(`links with nowhere to go become text (${s.links.unresolved})`);
+  if (s.links && s.links.missingFiles) warnings.push(`files the course links to are missing (${s.links.missingFiles})`);
+  const result = { title: out.title, kinds, outline: outlineOf(out.items) };
+  if (warnings.length) result.warnings = warnings;
+  return result;
+}
+
+/** convert and inspect: unpack the cartridge and convert it. */
+async function runImport(ctx, input) {
+  const f = input && Array.isArray(input.files) && input.files.length ? input.files[0] || {} : null;
+  if (!f) return { error: "a Common Cartridge (.imscc) file is required" };
+  let texts;
+  let media;
+  try {
+    texts = await ctx.archive.read(String(f.data || ""), { match: "(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$" });
+    media = await ctx.archive.read(String(f.data || ""), { match: MEDIA, binary: true });
+  } catch (e) { return { error: "the file is not a zip archive" }; }
+  const include = Array.isArray(input.include) ? input.include.filter((k) => KINDS.includes(k)) : [];
+  return convert(texts, media, String(f.name || ""), include);
+}
+
 export default {
   contracts: {
     "import.platform": {
@@ -492,16 +543,19 @@ export default {
        * @returns {Promise<object>}  { title, items, files?, site?, stats } or { error }.
        */
       async convert(ctx, input) {
-        const f = input && Array.isArray(input.files) && input.files.length ? input.files[0] || {} : null;
-        if (!f) return { error: "a Common Cartridge (.imscc) file is required" };
-        let texts;
-        let media;
-        try {
-          texts = await ctx.archive.read(String(f.data || ""), { match: "(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$" });
-          media = await ctx.archive.read(String(f.data || ""), { match: MEDIA, binary: true });
-        } catch (e) { return { error: "the file is not a zip archive" }; }
-        const include = Array.isArray(input.include) ? input.include.filter((k) => KINDS.includes(k)) : [];
-        return convert(texts, media, String(f.name || ""), include);
+        return runImport(ctx, input);
+      },
+      /**
+       * Implements contract import.platform, operation inspect.
+       *
+       * Converts the cartridge the same way convert does and counts what would come over: pages of each kind, the files, the outline of page titles, and what would be left out, so a screen can show "10 pages, 5 quizzes, 120 files" before importing. No page content and no file data come back.
+       *
+       * @param {object} ctx    Platform context (spec/13), as for convert.
+       * @param {object} input  The same input as convert.
+       * @returns {Promise<object>}  { title, kinds: { <kind>: count, files }, outline: [{ title, children? }], warnings? } or { error }.
+       */
+      async inspect(ctx, input) {
+        return inspectOf(await runImport(ctx, input));
       },
     },
   },

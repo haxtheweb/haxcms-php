@@ -6,6 +6,7 @@
 //   node node_modules/@haxtheweb/haxcms-plugin-spec/harness/run-cases.mjs <plugin> --runtime php --backend test/plugins/haxcms-php-adapter.mjs
 // HAXCMS_PLUGIN_ADAPTER_ENGINE=reference runs the in-memory engine instead of the HAXcms host.
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -52,6 +53,13 @@ class PhpBackend {
   set execFakes(v) { this.env.execFakes = v; }
   set fetchFakes(v) { this.env.fetchFakes = v; }
   set urlAliases(v) { this.env.urlAliases = v; }
+  // an upload saved to disk, by handle (spec/13 archive): the step runner needs the handle at once, so it is chosen
+  // here and the PHP engine learns it with the next call
+  registerUpload(path, id = null) {
+    const handle = typeof id === "string" && id !== "" ? id : `upload-${randomBytes(8).toString("hex")}`;
+    this.env.uploads = { ...(this.env.uploads || {}), [handle]: path };
+    return handle;
+  }
   rpc(m, ...a) {
     while (a.length && a[a.length - 1] === undefined) a.pop();
     const run = async () => {

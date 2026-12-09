@@ -57,6 +57,7 @@ Left out of the site, as Jekyll leaves them out: names starting with `_`, `.` or
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | contract | `import.platform` convert | core calls it (chosen) | Reads a Jekyll site from a GitHub repository (or an uploaded zip of one): its pages (nested by the parent front matter that Just the Docs and its kin use, else by folder), its collections, and its posts under one Posts page, newest first; titled, dated and tagged from front matter, with the Liquid tags that have a plain equivalent converted, links between pages pointed at the imported slugs, and the images and files pages use listed for the new site. |
+| contract | `import.platform` inspect | core calls it (chosen) | Reads the same Jekyll site convert would and counts what it would bring over (pages, files), with the outline of page titles and what would be left out, so a screen can show it before importing. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

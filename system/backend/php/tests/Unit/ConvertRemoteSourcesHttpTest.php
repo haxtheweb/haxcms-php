@@ -18,7 +18,6 @@ require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertNotionToSite.p
 require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertHaxcmsToSite.php';
 require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertWordpressToSite.php';
 require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertPloneToSite.php';
-require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertElmslnToSite.php';
 require_once __DIR__ . '/../../lib/systemRoutes/v1/imports/convertPressbooksToSite.php';
 
 class ConvertRemoteSourcesHttpTest extends TestCase
@@ -447,72 +446,6 @@ class ConvertRemoteSourcesHttpTest extends TestCase
         $res = $this->plone(array('repoUrl' => $this->base()));
         $this->assertSame(400, $res['status']);
         $this->assertSame('Invalid Plone search response', $res['data']['error']);
-    }
-
-    // ------------------------------------------------------------------
-    // ELMS:LN
-    // ------------------------------------------------------------------
-
-    private function elmsln(array $body): array
-    {
-        $client = $this->client();
-        return $this->capture(function () use ($body, $client) {
-            haxcmsImportConvertElmslnToSite($this->ctx($body), $client);
-        });
-    }
-
-    public function testElmslnRemapsIdsAndCollectsFiles(): void
-    {
-        $this->route('/course/site.json', array('title' => 'Course', 'items' => array(
-            array('id' => 'old-1', 'title' => 'Intro', 'slug' => 'intro', 'location' => '/pages/intro/index.html',
-                'order' => 5, 'description' => 'd', 'metadata' => array('files' => array(
-                    array('url' => 'files/a.pdf'), array('url' => ''), 'bad', array('url' => 7),
-                ))),
-            array('id' => 'old-2', 'parent' => 'old-1', 'title' => 'Child', 'location' => 'pages/missing.html'),
-            array('parent' => 'ghost'),
-        )));
-        $this->route('/course/pages/intro/index.html', '<p>intro</p>');
-
-        $res = $this->elmsln(array('repoUrl' => $this->base() . '/course/', 'parentId' => 'top'));
-
-        $this->assertSame(200, $res['status']);
-        $this->assertSame('Course', $res['data']['filename']);
-        $items = $res['data']['items'];
-        $this->assertNotSame('old-1', $items[0]['id']);
-        $this->assertSame('top', $items[0]['parent']);
-        $this->assertSame(5, $items[0]['order']);
-        $this->assertSame('<p>intro</p>', $items[0]['contents']);
-        $this->assertSame($items[0]['id'], $items[1]['parent']);
-        $this->assertSame('child', $items[1]['slug']);
-        $this->assertSame('', $items[1]['contents']);
-        $this->assertSame(1, $items[1]['order']);
-        $this->assertSame('Page', $items[2]['title']);
-        $this->assertSame('top', $items[2]['parent']);
-        $this->assertSame(array(), $items[2]['metadata']);
-        $this->assertSame(array('files/a.pdf' => $this->base() . '/course/files/a.pdf'), $res['data']['files']);
-    }
-
-    public function testElmslnDefaultTitle(): void
-    {
-        $this->route('/site.json', array('items' => array()));
-        $res = $this->elmsln(array('repoUrl' => $this->base()));
-        $this->assertSame(200, $res['status']);
-        $this->assertSame('elmsln-import', $res['data']['filename']);
-    }
-
-    public function testElmslnFetchFailureReturns400(): void
-    {
-        $res = $this->elmsln(array('repoUrl' => $this->base()));
-        $this->assertSame(400, $res['status']);
-        $this->assertStringStartsWith('Unable to fetch site.json from ' . $this->base() . ': ', $res['data']['error']);
-    }
-
-    public function testElmslnInvalidStructureReturns400(): void
-    {
-        $this->route('/site.json', array('title' => 'x'));
-        $res = $this->elmsln(array('repoUrl' => $this->base()));
-        $this->assertSame(400, $res['status']);
-        $this->assertSame('Invalid site.json structure at ' . $this->base(), $res['data']['error']);
     }
 
     // ------------------------------------------------------------------

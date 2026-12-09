@@ -3281,6 +3281,11 @@ paths:
         - actions
       operationId: elmslnToSite
       summary: Import an ELMSLN site as a new site
+      description: >-
+        Runs the importer-elmsln plugin (haxtheweb/issues#3364), which reads a
+        published ELMS:LN or HAXcms site's site.json, pages and listed files
+        from its address. The plugin is off until enabled; with it off this
+        answers 400 like any unsupported platform.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -3602,8 +3607,9 @@ paths:
             type: string
           description: >-
             Platform identifier: haxcms, html, pressbooks, gitbook, notion,
-            wordpress, elmsln, drupal, plone, openstax, vitepress, quarto, or an
-            enabled importer plugin's id (or its id without "importer-")
+            wordpress, drupal, plone, openstax, vitepress, quarto, or an enabled
+            importer plugin's id (or its id without "importer-"; elmsln is the
+            importer-elmsln plugin)
       requestBody:
         required: false
         content:
@@ -3671,6 +3677,88 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "422":
           description: Unprocessable entity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /system/api/v1/site/import/{platform}/inspect:
+    post:
+      tags:
+        - actions
+      operationId: siteImportInspect
+      summary: Count what an import would bring over, before importing
+      description: >-
+        Takes the same request as siteImportByPlatform and answers what that
+        import would bring over, counted ("10 pages, 5 quizzes, 120 files"),
+        with the outline of page titles and what would be left out, so a screen
+        can show it before anything is imported (import.platform inspect,
+        haxtheweb/issues#3364). No page content and no file data come back, and
+        nothing is staged. Core's own platforms, and importer plugins that do
+        not count ahead (inspect is optional), answer `counted: false`: import
+        without counts. An importer plugin is named and given input exactly as
+        for the import.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: platform
+          in: path
+          required: true
+          schema:
+            type: string
+          description: >-
+            Platform identifier, as for siteImportByPlatform: a core platform
+            name, or an enabled importer plugin's id (or its id without
+            "importer-")
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                repoUrl:
+                  type: string
+                  description: URL of the source, as for the import
+                url:
+                  type: string
+                  description: Same as repoUrl
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Uploaded file, as for the import
+                upload:
+                  type: string
+                  format: binary
+                  description: >-
+                    Uploaded file, the field name the dashboard uses; one file
+                    is read
+                repoUrl:
+                  type: string
+                  description: URL of the source, as for the import
+      responses:
+        "200":
+          description: What the import would bring over, or counted false
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/ImportInspect"
+                additionalProperties: true
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          description: The importer could not read the source
           content:
             application/json:
               schema:
@@ -5023,6 +5111,62 @@ components:
         enabled:
           type: boolean
       additionalProperties: true
+    ImportInspect:
+      type: object
+      description: >-
+        What an import would bring over, counted (siteImportInspect). With
+        counted false the importer does not count ahead and nothing else is
+        given.
+      properties:
+        counted:
+          type: boolean
+          description: False for core platforms and importers without inspect
+        importer:
+          type: string
+          nullable: true
+          description: The importer plugin that answered, or null for a core platform
+        filename:
+          type: string
+          nullable: true
+          description: >-
+            The name the site would get: the uploaded file's name without its
+            extension, else the source's title
+        title:
+          type: string
+          description: The source's own title
+        kinds:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+          description: >-
+            Counts by kind, as the importer names them (pages, posts, files,
+            quiz, assignment, ...); files is the media that would be copied
+        outline:
+          type: array
+          description: The page titles that would be created, nested
+          items:
+            $ref: "#/components/schemas/ImportInspectNode"
+        warnings:
+          type: array
+          description: What would be left out or not converted, as text for a person
+          items:
+            type: string
+      required:
+        - counted
+      additionalProperties: false
+    ImportInspectNode:
+      type: object
+      properties:
+        title:
+          type: string
+        children:
+          type: array
+          items:
+            $ref: "#/components/schemas/ImportInspectNode"
+      required:
+        - title
+      additionalProperties: false
     ImportData:
       type: object
       description: >

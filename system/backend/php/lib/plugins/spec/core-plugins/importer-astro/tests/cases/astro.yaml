@@ -108,3 +108,59 @@
         expect: { body: [{ result: { error: "url must be a GitHub repository (https://github.com/<owner>/<repo>)" } }], fetch: { count: 0 } }
       - contract: { name: import.platform, op: convert, plugin: importer-astro, input: {} }
         expect: { body: [{ result: { error: "url or files is required" } }] }
+- id: importer-astro-004
+  title: 'inspect counts the zip of an Astro site without importing it: pages, files, the outline and what is left out'
+  given: trail-docs.zip
+  when: inspect with the same input
+  then: 14 pages and 3 files as convert's stats give, the sidebar outline of titles; the other-language page and the unconverted components are warnings; no page content and no file data
+  run:
+    with:
+    - core-plugins/import-frontmatter
+    - core-plugins/import-source
+    steps:
+    - contract:
+        name: import.platform
+        op: inspect
+        plugin: importer-astro
+        input:
+          files:
+          - name: trail-docs.zip
+            data: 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cmMvY29udGVudC9kb2NzL2d1aWRlcy9oaWRkZW4ubWRQSwECFAMUAAAACAAAACFc8GqZODUAAAAzAAAALwAAAAAAAAAAAAAAgAFHBgAAdHJhaWwtZG9jcy1tYWluL3NyYy9jb250ZW50L2RvY3MvZ3VpZGVzL21hcHMubWRQSwECFAMUAAAACAAAACFcMDo3TgsBAACkAQAAKgAAAAAAAAAAAAAAgAHJBgAAdHJhaWwtZG9jcy1tYWluL3NyYy9jb250ZW50L2RvY3MvaW5kZXgubWR4UEsBAhQDFAAAAAgAAAAhXBqObVdtAAAAhQAAACsAAAAAAAAAAAAAAIABHAgAAHRyYWlsLWRvY3MtbWFpbi9zcmMvY29udGVudC9kb2NzL2luc3RhbGwubWRQSwECFAMUAAAACAAAACFc04aNjCsAAAApAAAAKQAAAAAAAAAAAAAAgAHSCAAAdHJhaWwtZG9jcy1tYWluL3NyYy9jb250ZW50L2RvY3Mvbm90ZXMubWRQSwECFAMUAAAACAAAACFcLYNZLeEAAABAAQAAMgAAAAAAAAAAAAAAgAFECQAAdHJhaWwtZG9jcy1tYWluL3NyYy9jb250ZW50L2RvY3MvcmVmZXJlbmNlL2FwaS5tZHhQSwUGAAAAABAAEACABQAAdQoAAAAA
+      expect:
+        body:
+        - plugin: importer-astro
+          result:
+            title: Trail Docs
+            kinds:
+              pages: 14
+              files: 3
+            outline:
+            - title: Welcome
+            - title: Start here
+              children:
+              - title: Getting Started
+              - title: Install
+            - title: Guides
+              children:
+              - title: Boots
+              - title: Maps
+              - title: Advanced
+                children:
+                - title: Rope work
+              - title: Old guide
+            - title: Community
+            - title: Reference
+              children:
+              - title: API
+            - title: Notes
+            warnings:
+            - 1 page in other languages not imported
+            - 'not converted: component:Card (1)'
+            - 'not converted: component:CardGrid (1)'
+            - 'not converted: component:TabItem (1)'
+            - 'not converted: component:Tabs (1)'
+            - 'not converted: export (1)'
+            - 'not converted: expression (1)'
+      notContains:
+      - <p>
+      - '"data"'

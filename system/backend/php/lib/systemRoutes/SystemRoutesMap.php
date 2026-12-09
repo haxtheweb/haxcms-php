@@ -207,6 +207,7 @@ class SystemRoutesMap
                 'v1/actions/docx-to-pdf' => dirname(__FILE__) . '/v1/convertDocxToPdf.php',
                 // Site import dispatcher (platform is a URL param)
                 'v1/site/import/:platform' => dirname(__FILE__) . '/v1/siteImport.php',
+                'v1/site/import/:platform/inspect' => dirname(__FILE__) . '/v1/siteImportInspect.php',
                 // connection-settings POST
                 'v1/session/connection-settings' => dirname(__FILE__) . '/v1/session.php',
             ),

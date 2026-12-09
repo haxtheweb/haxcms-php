@@ -51,6 +51,7 @@ Turns a [Grav](https://getgrav.org) site into a new site by reading its files as
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | contract | `import.platform` convert | core calls it (chosen) | Reads a Grav site from a GitHub repository (or an uploaded zip of one): one page per folder under its pages folder, ordered and shown in the menu by numeric prefix, titled, dated and tagged from each page header, with modules folded into their page, links between pages pointed at the imported slugs, and the images and files pages use listed for the new site. |
+| contract | `import.platform` inspect | core calls it (chosen) | Reads the same Grav site convert would and counts what it would bring over (pages, files), with the outline of page titles and what would be left out, so a screen can show it before importing. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

@@ -69,6 +69,7 @@ while (($line = fgets(STDIN)) !== false) {
             if (array_key_exists('user', $env)) { $engine->user = $env['user']; }
             if (array_key_exists('execFakes', $env)) { $engine->execFakes = $env['execFakes'] ?: []; }
             if (array_key_exists('fetchFakes', $env)) { $engine->fetchFakes = $env['fetchFakes'] ?: []; }
+            foreach (($env['uploads'] ?? []) as $handle => $path) { HAXCMSPluginEngine::registerUpload($path, $handle); }
             if (array_key_exists('urlAliases', $env)) { $engine->urlAliases = $env['urlAliases'] ?: []; }
         }
         switch ($msg['m']) {

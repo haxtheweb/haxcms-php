@@ -1,0 +1,94 @@
+# Executable cases for importer-elmsln (run by harness/run-cases.mjs in Node and PHP, with a parity check).
+# Fixtures are synthetic and served by run.fetch: a published course site at https://courses.example.edu/sites/bio101
+# whose site.json lists four pages (one nested, one whose location carries the /bio101/ prefix some ELMS:LN
+# exports write, one whose HTML is missing) and two files.
+- id: importer-elmsln-001
+  title: "a published ELMS:LN site becomes the site: its outline, page HTML, page metadata and listed files"
+  given: "bio101's site.json, three readable pages and one that answers 404"
+  when: "convert with url: the site's address (with a trailing slash)"
+  then: "four items in the site.json's order with ids item-N and the nested page under its parent; slugs kept; page metadata kept except files, which core lists again; the page with the /bio101/ prefix is read from under the address; the unreadable page keeps a link to where it was and is counted; both files are handed over by URL once; title, description and license come from site.json"
+  run:
+    fetch:
+      "https://courses.example.edu/sites/bio101/site.json":
+        status: 200
+        body:
+          id: site-1
+          title: Biology 101
+          description: Cells and systems
+          license: by-sa
+          metadata: { site: { name: bio101 } }
+          items:
+            - { id: a1, title: Welcome, slug: welcome, location: pages/welcome/index.html, order: 0, indent: 0, parent: null, metadata: { files: [{ url: files/cell.png }] } }
+            - { id: b2, title: Unit One, slug: unit-one, location: /bio101/pages/unit-one/index.html, order: 1, indent: 0, parent: null }
+            - { id: c3, title: "Lab: Cells", slug: unit-one/lab, location: pages/lab/index.html, order: 0, indent: 1, parent: b2, description: The first lab, metadata: { published: false, files: [{ url: files/cell.png }, { url: files/lab.pdf }, { url: ../secret.txt }] } }
+            - { id: d4, title: Gone, location: pages/gone/index.html, order: 2, indent: 0, parent: null }
+      "https://courses.example.edu/sites/bio101/pages/welcome/index.html": { status: 200, body: "<p>Hello, biologists.</p>\n" }
+      "https://courses.example.edu/sites/bio101/pages/unit-one/index.html": { status: 200, body: "<h2>Cells</h2><p>Unit one.</p>" }
+      "https://courses.example.edu/sites/bio101/pages/lab/index.html": { status: 200, body: "<p>Lab day.</p>" }
+      "https://courses.example.edu/sites/bio101/pages/gone/index.html": { status: 404, body: "Not Found" }
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-elmsln, input: { url: "https://courses.example.edu/sites/bio101/" } }
+        expect:
+          body:
+            - plugin: importer-elmsln
+              result:
+                title: Biology 101
+                site: { description: Cells and systems, license: by-sa }
+                items:
+                  - { id: item-1, title: Welcome, slug: welcome, parent: null, order: 0, indent: 0, content: "<p>Hello, biologists.</p>", metadata: { sourceType: elmsln, elmsln: { id: a1, location: pages/welcome/index.html } } }
+                  - { id: item-2, title: Unit One, slug: unit-one, parent: null, order: 1, content: "<h2>Cells</h2><p>Unit one.</p>", metadata: { sourceType: elmsln, elmsln: { id: b2, location: /bio101/pages/unit-one/index.html } } }
+                  - { id: item-3, title: "Lab: Cells", slug: unit-one/lab, parent: item-2, order: 0, indent: 1, description: The first lab, content: "<p>Lab day.</p>", metadata: { published: false, sourceType: elmsln } }
+                  - { id: item-4, title: Gone, slug: gone, parent: null, order: 2, content: '<p>This page could not be read from <a href="https://courses.example.edu/sites/bio101/pages/gone/index.html">https://courses.example.edu/sites/bio101/pages/gone/index.html</a>.</p>' }
+                files:
+                  - { path: files/cell.png, url: "https://courses.example.edu/sites/bio101/files/cell.png" }
+                  - { path: files/lab.pdf, url: "https://courses.example.edu/sites/bio101/files/lab.pdf" }
+                stats: { pages: 4, media: 2, unreachable: 1 }
+          fetch: { count: 5, notContains: [secret.txt, "/bio101/bio101/"] }
+          notContains: [secret.txt, truncated]
+- id: importer-elmsln-002
+  title: "inspect reads only the site.json: pages, files and the outline, before anything is fetched"
+  given: "the same site, named by its site.json address with a query"
+  when: "inspect with url: https://courses.example.edu/sites/bio101/site.json?v=2"
+  then: "4 pages and 2 files, the outline with Lab: Cells under Unit One; one request (site.json); no page content"
+  run:
+    fetch:
+      "https://courses.example.edu/sites/bio101/site.json":
+        status: 200
+        body:
+          title: Biology 101
+          metadata: { site: { name: bio101 } }
+          items:
+            - { id: a1, title: Welcome, location: pages/welcome/index.html, metadata: { files: [{ url: files/cell.png }] } }
+            - { id: b2, title: Unit One, location: pages/unit-one/index.html }
+            - { id: c3, title: "Lab: Cells", location: pages/lab/index.html, parent: b2, metadata: { files: [{ url: files/cell.png }, { url: files/lab.pdf }] } }
+            - { id: d4, title: Gone, location: pages/gone/index.html }
+    steps:
+      - contract: { name: import.platform, op: inspect, plugin: importer-elmsln, input: { url: "https://courses.example.edu/sites/bio101/site.json?v=2" } }
+        expect:
+          body:
+            - plugin: importer-elmsln
+              result:
+                title: Biology 101
+                kinds: { pages: 4, files: 2 }
+                outline: [{ title: Welcome }, { title: Unit One, children: [{ title: "Lab: Cells" }] }, { title: Gone }]
+          fetch: { count: 1, contains: [site.json] }
+          notContains: ["<p>", pages/welcome]
+- id: importer-elmsln-003
+  title: "what is not an ELMS:LN site is an error, never an exception"
+  given: "no address, an address with no site.json, a site.json without items"
+  when: "convert and inspect each"
+  then: "each answers { error } naming what was wrong"
+  run:
+    fetch:
+      "https://example.org/nothing/site.json": { status: 404, body: "Not Found" }
+      "https://example.org/odd/site.json": { status: 200, body: { title: Odd } }
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-elmsln, input: { url: "ftp://example.org/x" } }
+        expect:
+          body: [{ result: { error: "the address of an ELMS:LN or HAXcms site is required (https://...)" } }]
+      - contract: { name: import.platform, op: convert, plugin: importer-elmsln, input: { url: "https://example.org/nothing" } }
+        expect:
+          body: [{ result: { error: "no site.json could be read at https://example.org/nothing/site.json" } }]
+      - contract: { name: import.platform, op: inspect, plugin: importer-elmsln, input: { url: "https://example.org/odd" } }
+        expect:
+          body: [{ result: { error: "https://example.org/odd/site.json lists no pages (no items)" } }]

@@ -19,6 +19,7 @@ Turns a Common Cartridge course export (`.imscc`) into a new site. Canvas, Moodl
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | contract | `import.platform` convert | core calls it (chosen) | Turns a Common Cartridge (.imscc) into pages: the syllabus, the module outline, then pages, assignments, discussions, quizzes and links that no module holds, grouped by kind. |
+| contract | `import.platform` inspect | core calls it (chosen) | Converts the cartridge the same way convert does and counts what would come over: pages of each kind, the files, the outline of page titles, and what would be left out, so a screen can show "10 pages, 5 quizzes, 120 files" before importing. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

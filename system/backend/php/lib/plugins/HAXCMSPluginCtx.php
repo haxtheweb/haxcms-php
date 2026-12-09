@@ -277,9 +277,17 @@ class HAXCMSPluginCtxAssets
 
 class HAXCMSPluginCtxArchive
 {
-    public function read($b64, $opts = [])
+    // an archive is base64, or a file entry from input.files: [name, data], or [name, upload] for an upload core saved
+    // to disk and reads in place (spec/13, haxtheweb/issues#3493)
+    public function read($source, $opts = [])
     {
-        return HAXCMSPluginEngine::readZip($b64, $opts);
+        return HAXCMSPluginEngine::readZip($source, $opts);
+    }
+
+    // names and expanded sizes only; nothing is decompressed
+    public function list($source, $opts = [])
+    {
+        return HAXCMSPluginEngine::listZip($source, $opts);
     }
 }
 

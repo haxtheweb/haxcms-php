@@ -468,7 +468,7 @@ async function renderBody(ctx, body, heading, node, st) {
 
 // ---- the import ----
 
-async function importSite(ctx, src) {
+async function importSite(ctx, src, inspecting = false) {
   const root = findRoot(src.list);
   if (root === null) return { error: `no Grav pages found in ${src.repo || src.name} (expected user/pages/ or pages/ with a folder per page)` };
 
@@ -549,7 +549,9 @@ async function importSite(ctx, src) {
 
   // media: a repository's files are fetched by core from their URLs; a zip's are read here and handed over as data
   let files = [];
-  if (src.rawUrl) files = st.media.map((f) => ({ path: f.path, url: src.rawUrl(f.repoPath) }));
+  // inspect counts the media and reads none of it
+  if (inspecting) files = [];
+  else if (src.rawUrl) files = st.media.map((f) => ({ path: f.path, url: src.rawUrl(f.repoPath) }));
   else if (st.media.length) {
     const data = await src.readMany(st.media.map((f) => f.repoPath), true);
     for (const f of st.media) if (typeof data.get(f.repoPath) === "string") files.push({ path: f.path, data: data.get(f.repoPath) });
@@ -559,12 +561,63 @@ async function importSite(ctx, src) {
   const description = stringOf(mapOf(site.metadata).description);
   if (description !== "") out.site = { description };
   if (truncated) out.truncated = true;
-  out.stats = { pages: items.length, modules, media: files.length, languageFiles };
+  out.stats = { pages: items.length, modules, media: inspecting ? st.media.length : files.length, languageFiles };
   if (st.unmapped.size) {
     out.stats.unmapped = {};
     for (const k of [...st.unmapped.keys()].sort(byText)) out.stats.unmapped[k] = st.unmapped.get(k);
   }
   return out;
+}
+
+/** convert and inspect: check the input, open the site and import it (inspect counts instead of reading media). */
+async function runImport(ctx, input, inspecting) {
+  input = input || {};
+  try {
+    if (Array.isArray(input.files) && input.files.length) {
+      const f = input.files[0] || {};
+      if (!/\.zip$/i.test(String(f.name || ""))) return { error: "expected a .zip of the Grav site" };
+    } else if (!input.url) return { error: "url or files is required" };
+    const src = await openSource(ctx, input);
+    if (src.error) return src;
+    return await importSite(ctx, src, inspecting);
+  } catch (e) {
+    return { error: e.message };
+  }
+}
+
+// ---- inspect: what convert would bring over, counted, with no page content and no file data ----
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+/** The imported pages' outline, titles only: [{ title, children? }], in the order convert lists them. */
+function outlineOf(items) {
+  const byId = new Map();
+  const top = [];
+  for (const it of items) {
+    const node = { title: it.title };
+    byId.set(it.id, node);
+    const parent = it.parent === null ? undefined : byId.get(it.parent);
+    if (parent) (parent.children || (parent.children = [])).push(node);
+    else top.push(node);
+  }
+  return top;
+}
+
+/** An import counted: { title, kinds: { pages, posts?, files }, outline, warnings? }, or the error. */
+function inspectOf(out) {
+  if (!out || out.error) return out;
+  const s = out.stats || {};
+  const posts = s.posts || 0;
+  const kinds = posts ? { pages: s.pages - posts, posts } : { pages: s.pages };
+  kinds.files = s.media;
+  const warnings = [];
+  if (out.truncated) warnings.push(`only the first ${MAX_PAGES} pages are imported`);
+  if (s.languageFiles) warnings.push(`${plural(s.languageFiles, "page", "pages")} in other languages not imported`);
+  if (s.drafts) warnings.push(`${plural(s.drafts, "draft", "drafts")} not imported`);
+  for (const k of Object.keys(s.unmapped || {})) warnings.push(`not converted: ${k} (${s.unmapped[k]})`);
+  const result = { title: out.title, kinds, outline: outlineOf(out.items) };
+  if (warnings.length) result.warnings = warnings;
+  return result;
 }
 
 export default {
@@ -583,18 +636,21 @@ export default {
        * @returns {Promise<object>}  { title, items, files, site?, truncated?, stats } or { error }.
        */
       async convert(ctx, input) {
-        input = input || {};
-        try {
-          if (Array.isArray(input.files) && input.files.length) {
-            const f = input.files[0] || {};
-            if (!/\.zip$/i.test(String(f.name || ""))) return { error: "expected a .zip of the Grav site" };
-          } else if (!input.url) return { error: "url or files is required" };
-          const src = await openSource(ctx, input);
-          if (src.error) return src;
-          return await importSite(ctx, src);
-        } catch (e) {
-          return { error: e.message };
-        }
+        return await runImport(ctx, input, false);
+      },
+      /**
+       * Implements contract import.platform, operation inspect.
+       *
+       * Reads the same Grav site convert would and counts what it would bring over (pages, files), with the outline
+       * of page titles and what would be left out, so a screen can show it before importing. No page content and no
+       * file data come back, and the site's media is not read.
+       *
+       * @param {object} ctx    Platform context (spec/13), as for convert.
+       * @param {object} input  The same input as convert.
+       * @returns {Promise<object>}  { title, kinds: { pages, files }, outline: [{ title, children? }], warnings? } or { error }.
+       */
+      async inspect(ctx, input) {
+        return inspectOf(await runImport(ctx, input, true));
       },
     },
   },

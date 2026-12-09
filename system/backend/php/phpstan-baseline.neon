@@ -1231,12 +1231,6 @@ parameters:
 			path: lib/systemRoutes/v1/imports/convertDrupalToSite.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: lib/systemRoutes/v1/imports/convertElmslnToSite.php
-
-		-
 			message: '#^Access to an undefined property DOMNode\:\:\$tagName\.$#'
 			identifier: property.notFound
 			count: 2
