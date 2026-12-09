@@ -340,6 +340,48 @@ class SystemRoutesLifecycleTest extends TestCase
         $this->assertContains(array('client-token', 'testuser'), $this->haxcms()->tokenCalls);
     }
 
+    // the site a site was remixed from (haxtheweb/issues#2743). Parity:
+    // haxcms-nodejs test/unit/attribution-opt-in.test.cjs.
+    public function testSitesGetReportsTheSiteARemixCameFrom(): void
+    {
+        $this->haxcms()->writeSiteFixture($this->siteName, array($this->outlineItem('welcome')));
+        $this->haxcms()->writeSiteFixture('own-site', array($this->outlineItem('welcome')));
+        $entry = array(
+            'title' => 'Intro to the Web',
+            'source' => 'https://course.example.edu/intro/',
+            'author' => array('name' => 'Example University'),
+            'license' => array('id' => 'CC-BY-SA-4.0', 'url' => 'https://creativecommons.org/licenses/by-sa/4.0/'),
+            'modified' => false,
+            'date' => '2026-09-01',
+        );
+        foreach (array($this->siteName => true, 'own-site' => false) as $name => $optedIn) {
+            $dir = HAXCMS_ROOT . '/_sites/' . $name;
+            $manifest = json_decode(file_get_contents($dir . '/site.json'));
+            if ($optedIn) {
+                $manifest->metadata->site->settings = (object) array('attribution' => true);
+            }
+            file_put_contents($dir . '/site.json', json_encode($manifest));
+            @mkdir($dir . '/_config', 0777, true);
+            file_put_contents($dir . '/_config/lineage.json', json_encode(array('entries' => array($entry))));
+        }
+
+        $result = $this->runHandler('v1/sites', 'GET', array(), array(), array(
+            'HTTP_X_HAXCMS_USER_TOKEN' => 'client-token',
+        ));
+        $byName = array();
+        foreach ($result['data']['data']['items'] as $item) {
+            $byName[$item['metadata']['site']['name']] = $item;
+        }
+        $this->assertSame(array(
+            'title' => 'Intro to the Web',
+            'source' => 'https://course.example.edu/intro/',
+            'author' => 'Example University',
+            'license' => 'CC-BY-SA-4.0',
+        ), $byName[$this->siteName]['metadata']['site']['status']['remixedFrom']);
+        // attribution off: its lineage is never read
+        $this->assertArrayNotHasKey('status', $byName['own-site']['metadata']['site']);
+    }
+
     public function testSitesGetFailsWithInvalidClientToken(): void
     {
         $this->haxcms()->validRequestToken = false;

@@ -1,9 +1,11 @@
 <?php
 include_once dirname(__FILE__) . '/../PageCheckStatus.php';
+include_once dirname(__FILE__) . '/../HAXCMSLineage.php';
 trait OperationsRouteListSites {
   /**
    * One site's record as listSites answers it (site.json with location,
-   * slug, page count and page-check status, without items), or null when the
+   * slug, page count and status: page check, the site it was remixed from;
+   * without items), or null when the
    * folder holds no readable site. Shared with the read-only `site` entity
    * adapter (haxtheweb/issues#3055).
    */
@@ -28,16 +30,50 @@ trait OperationsRouteListSites {
         PageCheckStatus::readRecord($GLOBALS['HAXCMS']->configDirectory, isset($site->id) ? $site->id : ''),
         isset($site->items) ? $site->items : array()
       );
+      $status = array();
       if ($pageCheck !== null) {
+        $status['pageCheck'] = (object) $pageCheck;
+      }
+      $remix = $this->remixedFrom($site, $sitesRoot . '/' . $item);
+      if ($remix !== null) {
+        $status['remixedFrom'] = (object) $remix;
+      }
+      if (count($status) > 0) {
         if (!isset($site->metadata->site) || !is_object($site->metadata->site)) {
           $site->metadata->site = new stdClass();
         }
-        $site->metadata->site->status = (object) array('pageCheck' => (object) $pageCheck);
+        $site->metadata->site->status = (object) $status;
       }
     }
     // we don't need all items stored here
     unset($site->items);
     return $site;
+  }
+
+  /**
+   * The site it was remixed from (haxtheweb/issues#2743), for the
+   * Workbench's site card: the last lineage entry's title, source, author
+   * and license. Only a site with attribution on is read, so other sites
+   * cost nothing. Parity: haxcms-nodejs lib/siteRecords.js remixedFrom.
+   */
+  private function remixedFrom($manifest, $siteFolder) {
+    $record = new stdClass();
+    $record->siteDirectory = $siteFolder;
+    $record->manifest = $manifest;
+    if (!HAXCMSLineage::attributionOn($record)) {
+      return null;
+    }
+    $entries = HAXCMSLineage::entriesOf($record);
+    if (count($entries) === 0) {
+      return null;
+    }
+    $last = $entries[count($entries) - 1];
+    return array(
+      'title' => isset($last['title']) ? (string) $last['title'] : '',
+      'source' => isset($last['source']) ? (string) $last['source'] : '',
+      'author' => isset($last['author']['name']) ? (string) $last['author']['name'] : '',
+      'license' => isset($last['license']['id']) ? (string) $last['license']['id'] : '',
+    );
   }
 
   public function siteEntityRecords() {
