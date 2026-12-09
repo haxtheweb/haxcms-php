@@ -169,6 +169,17 @@ class ReadOnlyStorageTest extends TestCase
         }
     }
 
+    public function testRouteNeverServesATypeWhoseRecordsHaveAnOwner()
+    {
+        include_once __DIR__ . '/../../lib/systemRoutes/v1/settings.php';
+        $ops = new ReadOnlyStorageTestOperations();
+        foreach (array(array('job', null), array('job', 'job-0123456789abcdef0123')) as $case) {
+            $result = haxcmsSystemEntityRecords($case[0], $case[1], $ops);
+            $this->assertSame(404, $result['__failed']['status'], json_encode($case));
+            $this->assertSame('entity type not found', $result['__failed']['message']);
+        }
+    }
+
     public function testRoutesAreMappedForGet()
     {
         include_once __DIR__ . '/../../lib/systemRoutes/SystemRoutesMap.php';

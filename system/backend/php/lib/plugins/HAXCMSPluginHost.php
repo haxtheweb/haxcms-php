@@ -18,6 +18,7 @@
  */
 require_once __DIR__ . '/HAXCMSPluginEngine.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
+require_once __DIR__ . '/../SanitizeContent.php';
 
 class HAXCMSPluginHost extends HAXCMSPluginEngine
 {
@@ -282,8 +283,18 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             }
             $meta = $record['metadata'] ?? [];
             $item->metadata = $meta ? json_decode(json_encode($meta)) : new stdClass();
-            $this->writeFile($this->siteDirectory . '/' . $item->location, (string) ($record['content'] ?? ''));
-            $this->records['page'][$record['id']] = self::json(get_object_vars($item)) + ['content' => (string) ($record['content'] ?? '')];
+            // Security (SEC-PATH, SEC-SANITIZE): a plugin's page save keeps the rules of core's own page saves. The
+            // file is the page's location proven inside this site's pages/ folder, and the content is sanitized like
+            // any other page content. A location that is not is refused, and the engine's records go back to what is
+            // on disk.
+            $full = $this->pageFile($item->location);
+            if ($full === null) {
+                $this->hydrate();
+                throw new RuntimeException('page ' . $record['id'] . ': its location is not a page file inside this site');
+            }
+            $content = SanitizeContent::sanitizeHTMLForStorage((string) ($record['content'] ?? ''));
+            $this->writeFile($full, $content);
+            $this->records['page'][$record['id']] = self::json(get_object_vars($item)) + ['content' => $content];
             $this->saveManifest();
         } elseif ($type === 'site') {
             if (array_key_exists('title', $record)) {
@@ -305,19 +316,92 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         }
         $m = $this->manifest;
         $item = $m->getItemById($id);
+        $items = $m->items;
         $m->items = array_values(array_filter($m->items, function ($x) use ($id) {
             return $x->id !== $id;
         }));
-        if ($item && $item->location) {
-            $full = $this->siteDirectory . '/' . $item->location;
-            if (is_file($full)) {
-                $this->rememberFile($full);
-                unlink($full);
-                @rmdir(dirname($full));
-                $this->traceFile('delete', $full);
+        // Security (SEC-PATH): only this page's own files are removed. Its folder goes only when it is a folder of
+        // its own inside pages/ that no other page shares (the rule core's page delete keeps, SiteTrash::pageFolder);
+        // otherwise the page file alone goes, and a location outside this site's pages/ removes nothing.
+        $full = $item ? $this->pageFile($item->location) : null;
+        if ($full !== null && is_file($full)) {
+            $this->rememberFile($full);
+            $folder = $this->pageFolder($item, $items);
+            if ($folder !== null) {
+                self::removeTree($folder);
+            } else {
+                @unlink($full);
             }
+            $this->traceFile('delete', $full);
         }
         $this->saveManifest();
+    }
+
+    // Security (SEC-PATH): the file a page location names, proven inside this site's pages/ folder (no NUL, no ..
+    // segment, no link that leaves it), or null. Every page write and delete this host makes goes through it.
+    private function pageFile($location)
+    {
+        if (!$this->siteDirectory || !is_string($location) || $location === '' || strpos($location, "\0") !== false) {
+            return null;
+        }
+        $normalized = str_replace('\\', '/', $location);
+        if (in_array('..', explode('/', $normalized), true) || substr($normalized, -5) !== '.html') {
+            return null;
+        }
+        $site = realpath($this->siteDirectory);
+        if ($site === false) {
+            return null;
+        }
+        $site = rtrim(str_replace('\\', '/', $site), '/');
+        $candidate = $site . '/' . ltrim($normalized, '/');
+        if (strpos($candidate, $site . '/pages/') !== 0) {
+            return null;
+        }
+        // the nearest part of the path that exists must really be inside pages/ (or be the site folder, when pages/
+        // is still to be made), so a link on the way can not lead out
+        $probe = $candidate;
+        while (!file_exists($probe) && !is_link($probe)) {
+            $parent = dirname($probe);
+            if ($parent === $probe) {
+                return null;
+            }
+            $probe = $parent;
+        }
+        $real = realpath($probe);
+        if ($real === false) {
+            return null;
+        }
+        $real = rtrim(str_replace('\\', '/', $real), '/');
+        $pages = realpath($site . '/pages');
+        $pages = $pages === false ? null : rtrim(str_replace('\\', '/', $pages), '/');
+        if ($pages === null) {
+            return $real === $site ? $candidate : null;
+        }
+        if (strpos($pages . '/', $site . '/') !== 0 || ($real !== $pages && strpos($real, $pages . '/') !== 0)) {
+            return null;
+        }
+        return $probe === $candidate ? $real : $candidate;
+    }
+
+    // the folder holding a page's files when it is a folder of its own strictly inside pages/ that no other page in
+    // $items shares; null otherwise (the same rule as SiteTrash::pageFolder)
+    private function pageFolder($item, $items)
+    {
+        $pages = realpath($this->siteDirectory . '/pages');
+        $folder = dirname($this->siteDirectory . '/' . $item->location);
+        $resolved = realpath($folder);
+        if ($pages === false || $resolved === false || is_link($folder)
+            || strpos(str_replace('\\', '/', $resolved), str_replace('\\', '/', $pages) . '/') !== 0) {
+            return null;
+        }
+        foreach ($items as $other) {
+            if (is_object($other) && isset($other->id) && (string) $other->id !== (string) $item->id
+                && isset($other->location) && is_string($other->location)
+                && realpath(dirname($this->siteDirectory . '/' . $other->location)) === $resolved) {
+                return null;
+            }
+        }
+        return $resolved;
     }
 
     // ---- the site's public URL: its domain, else HAXCMS_PUBLIC_URL + the sites path ----
