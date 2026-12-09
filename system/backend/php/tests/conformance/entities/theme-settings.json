@@ -1,0 +1,521 @@
+{
+  "title": "Theme settings: the form, values in effect, saving and where a form may be",
+  "spec": "ENTITIES.md#theme-settings-the-theme-settings-entity",
+  "about": "Every case has a kind and uses form and defaults below (the theme's configure file and settings.defaults.json). form: expect.properties are the kept fields' properties in order. schema: expect.valueSchema is the schema a save is checked against. view: saved is the document in _config/themes/<element>.json (null: none); expect is the values in effect and whether a document exists. save: saved is the document before; submitted is what is posted ({\"$repeat\": s, \"times\": n} is s repeated n times); expect.file is the exact bytes written, expect.refused the refusal (and the document is left as it was) or null for a save that succeeds. location: registry is the theme's themes.json entry (null: not in the registry), site is site.json metadata.theme (null: not the site's own theme); expect says where the form file is (root package with the package folder, or root site) relative to that folder, or none.",
+  "form": {
+    "configure": [
+      {
+        "property": "tagline",
+        "title": "Tagline",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "intro",
+        "title": "Intro",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "counter",
+        "title": "Show a hit counter",
+        "inputMethod": "boolean"
+      },
+      {
+        "property": "counterSeed",
+        "title": "Counter starts at",
+        "inputMethod": "number"
+      },
+      {
+        "property": "wonk",
+        "title": "Wonk",
+        "inputMethod": "select",
+        "options": {
+          "mild": "Mild",
+          "wild": "Wild"
+        }
+      },
+      {
+        "property": "homepage",
+        "title": "Homepage",
+        "inputMethod": "url"
+      },
+      {
+        "property": "email",
+        "title": "Email",
+        "inputMethod": "email"
+      },
+      {
+        "property": "accent",
+        "title": "Accent",
+        "inputMethod": "colorpicker"
+      },
+      {
+        "property": "apiKey",
+        "title": "API key",
+        "inputMethod": "textfield",
+        "x-secret": true
+      },
+      {
+        "property": "logo",
+        "title": "Logo",
+        "inputMethod": "haxupload"
+      },
+      {
+        "property": "9lives",
+        "title": "Bad name",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "tagline",
+        "title": "Second tagline",
+        "inputMethod": "textarea"
+      },
+      {
+        "property": "layout",
+        "title": "Select without options",
+        "inputMethod": "select"
+      },
+      {
+        "title": "No property",
+        "inputMethod": "textfield"
+      }
+    ]
+  },
+  "defaults": {
+    "tagline": "Welcome to my homepage",
+    "counter": true,
+    "counterSeed": 1000,
+    "wonk": "mild",
+    "apiKey": "never",
+    "stray": "dropped",
+    "email": 5
+  },
+  "cases": [
+    {
+      "id": "THS-01",
+      "title": "A form keeps the supported fields, once each, in file order",
+      "kind": "form",
+      "expect": {
+        "properties": [
+          "tagline",
+          "intro",
+          "counter",
+          "counterSeed",
+          "wonk",
+          "homepage",
+          "email",
+          "accent"
+        ]
+      }
+    },
+    {
+      "id": "THS-02",
+      "title": "The value schema built from a form",
+      "kind": "schema",
+      "expect": {
+        "valueSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["values"],
+          "properties": {
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "tagline": {
+                  "type": ["string", "null"],
+                  "maxLength": 2000
+                },
+                "intro": {
+                  "type": ["string", "null"],
+                  "maxLength": 10000
+                },
+                "counter": {
+                  "type": ["boolean", "null"]
+                },
+                "counterSeed": {
+                  "type": ["number", "null"]
+                },
+                "wonk": {
+                  "enum": ["mild", "wild", null]
+                },
+                "homepage": {
+                  "type": ["string", "null"],
+                  "maxLength": 2000
+                },
+                "email": {
+                  "type": ["string", "null"],
+                  "maxLength": 2000
+                },
+                "accent": {
+                  "type": ["string", "null"],
+                  "maxLength": 2000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "THS-03",
+      "title": "With no document the values in effect are the valid defaults for the form's fields",
+      "kind": "view",
+      "saved": null,
+      "expect": {
+        "values": {
+          "tagline": "Welcome to my homepage",
+          "counter": true,
+          "counterSeed": 1000,
+          "wonk": "mild"
+        },
+        "saved": false
+      }
+    },
+    {
+      "id": "THS-04",
+      "title": "A saved document wins over the defaults; properties not in the form and values the form refuses are left out",
+      "kind": "view",
+      "saved": {
+        "values": {
+          "tagline": "Hi",
+          "wonk": "loud",
+          "stray": 1,
+          "counterSeed": 7
+        },
+        "schemaVersion": 1
+      },
+      "expect": {
+        "values": {
+          "tagline": "Hi",
+          "counter": true,
+          "counterSeed": 7,
+          "wonk": "mild"
+        },
+        "saved": true
+      }
+    },
+    {
+      "id": "THS-05",
+      "title": "A first save stores the values in effect with the submitted ones over them, coerced, in form order",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "wonk": "wild",
+        "counterSeed": "42",
+        "counter": "0",
+        "tagline": "Hi"
+      },
+      "expect": {
+        "file": "{\n  \"values\": {\n    \"tagline\": \"Hi\",\n    \"counter\": false,\n    \"counterSeed\": 42,\n    \"wonk\": \"wild\"\n  },\n  \"schemaVersion\": 1\n}\n"
+      }
+    },
+    {
+      "id": "THS-06",
+      "title": "A save changes only what is submitted",
+      "kind": "save",
+      "saved": {
+        "values": {
+          "tagline": "Hi",
+          "counter": false,
+          "counterSeed": 42,
+          "wonk": "wild"
+        },
+        "schemaVersion": 1
+      },
+      "submitted": {
+        "counterSeed": 7,
+        "homepage": "https://example.com"
+      },
+      "expect": {
+        "file": "{\n  \"values\": {\n    \"tagline\": \"Hi\",\n    \"counter\": false,\n    \"counterSeed\": 7,\n    \"wonk\": \"wild\",\n    \"homepage\": \"https://example.com\"\n  },\n  \"schemaVersion\": 1\n}\n"
+      }
+    },
+    {
+      "id": "THS-07",
+      "title": "An empty string or null drops a setting back to its default, or out when it has none",
+      "kind": "save",
+      "saved": {
+        "values": {
+          "tagline": "Hi",
+          "counter": false,
+          "counterSeed": 42,
+          "wonk": "wild",
+          "homepage": "https://example.com"
+        },
+        "schemaVersion": 1
+      },
+      "submitted": {
+        "tagline": "",
+        "wonk": null,
+        "homepage": ""
+      },
+      "expect": {
+        "file": "{\n  \"values\": {\n    \"tagline\": \"Welcome to my homepage\",\n    \"counter\": false,\n    \"counterSeed\": 42,\n    \"wonk\": \"mild\"\n  },\n  \"schemaVersion\": 1\n}\n"
+      }
+    },
+    {
+      "id": "THS-08",
+      "title": "Boolean words, in any case, are true; anything else is false",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "counter": "YES"
+      },
+      "expect": {
+        "file": "{\n  \"values\": {\n    \"tagline\": \"Welcome to my homepage\",\n    \"counter\": true,\n    \"counterSeed\": 1000,\n    \"wonk\": \"mild\"\n  },\n  \"schemaVersion\": 1\n}\n"
+      }
+    },
+    {
+      "id": "THS-09",
+      "title": "A property not in the form is refused and nothing is written, a secret field included",
+      "kind": "save",
+      "saved": {
+        "values": {
+          "tagline": "Hi",
+          "counter": false,
+          "counterSeed": 42,
+          "wonk": "wild"
+        },
+        "schemaVersion": 1
+      },
+      "submitted": {
+        "tagline": "Changed",
+        "apiKey": "k"
+      },
+      "expect": {
+        "refused": "unknown-setting"
+      }
+    },
+    {
+      "id": "THS-10",
+      "title": "A select value that is not one of its options is refused",
+      "kind": "save",
+      "saved": {
+        "values": {
+          "tagline": "Hi",
+          "counter": false,
+          "counterSeed": 42,
+          "wonk": "wild"
+        },
+        "schemaVersion": 1
+      },
+      "submitted": {
+        "wonk": "loud"
+      },
+      "expect": {
+        "refused": "invalid-document"
+      }
+    },
+    {
+      "id": "THS-11",
+      "title": "A number field given something that is not a number is refused",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "counterSeed": "many"
+      },
+      "expect": {
+        "refused": "invalid-document"
+      }
+    },
+    {
+      "id": "THS-12",
+      "title": "A text field given a number or an object is refused",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "tagline": 5
+      },
+      "expect": {
+        "refused": "invalid-document"
+      }
+    },
+    {
+      "id": "THS-13",
+      "title": "Submitted values that are not an object are refused",
+      "kind": "save",
+      "saved": null,
+      "submitted": ["tagline"],
+      "expect": {
+        "refused": "invalid-document"
+      }
+    },
+    {
+      "id": "THS-14",
+      "title": "A text field over 2000 characters is refused; a textarea takes up to 10000",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "tagline": {
+          "$repeat": "é",
+          "times": 2001
+        }
+      },
+      "expect": {
+        "refused": "invalid-document"
+      }
+    },
+    {
+      "id": "THS-15",
+      "title": "A textarea of 10000 characters is saved",
+      "kind": "save",
+      "saved": null,
+      "submitted": {
+        "intro": {
+          "$repeat": "a",
+          "times": 10000
+        }
+      },
+      "expect": {
+        "refused": null
+      }
+    },
+    {
+      "id": "THS-16",
+      "title": "A registry theme's form is in its package folder",
+      "kind": "location",
+      "registry": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js",
+        "settings": "lib/clean-one.settings.json"
+      },
+      "site": null,
+      "expect": {
+        "root": "package",
+        "package": "@haxtheweb/clean-one",
+        "file": "lib/clean-one.settings.json"
+      }
+    },
+    {
+      "id": "THS-17",
+      "title": "An unscoped package is one folder",
+      "kind": "location",
+      "registry": {
+        "element": "my-theme",
+        "path": "my-theme/my-theme.js",
+        "settings": "./settings.json"
+      },
+      "site": null,
+      "expect": {
+        "root": "package",
+        "package": "my-theme",
+        "file": "settings.json"
+      }
+    },
+    {
+      "id": "THS-18",
+      "title": "A site's own theme names its form in site.json, relative to the site folder",
+      "kind": "location",
+      "registry": null,
+      "site": {
+        "element": "custom-geocities-theme",
+        "path": "./custom/build/custom.es6.js",
+        "settings": "./custom/theme-settings.json"
+      },
+      "expect": {
+        "root": "site",
+        "file": "custom/theme-settings.json"
+      }
+    },
+    {
+      "id": "THS-19",
+      "title": "site.json cannot give a registry theme a form",
+      "kind": "location",
+      "registry": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js"
+      },
+      "site": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js",
+        "settings": "custom/theme-settings.json"
+      },
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-20",
+      "title": "A form path that climbs out is no form",
+      "kind": "location",
+      "registry": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js",
+        "settings": "../other/settings.json"
+      },
+      "site": null,
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-21",
+      "title": "An absolute form path is no form",
+      "kind": "location",
+      "registry": null,
+      "site": {
+        "element": "custom-x",
+        "path": "./custom/build/custom.es6.js",
+        "settings": "/etc/settings.json"
+      },
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-22",
+      "title": "A hidden segment in the form path is no form",
+      "kind": "location",
+      "registry": null,
+      "site": {
+        "element": "custom-x",
+        "path": "./custom/build/custom.es6.js",
+        "settings": "custom/.hidden/settings.json"
+      },
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-23",
+      "title": "A form path that is not a .json file is no form",
+      "kind": "location",
+      "registry": null,
+      "site": {
+        "element": "custom-x",
+        "path": "./custom/build/custom.es6.js",
+        "settings": "custom/settings.js"
+      },
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-24",
+      "title": "A theme that names no form has none",
+      "kind": "location",
+      "registry": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js"
+      },
+      "site": null,
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "THS-25",
+      "title": "A backslash in the form path is no form",
+      "kind": "location",
+      "registry": {
+        "element": "clean-one",
+        "path": "@haxtheweb/clean-one/clean-one.js",
+        "settings": "lib\\settings.json"
+      },
+      "site": null,
+      "expect": {
+        "none": true
+      }
+    }
+  ]
+}

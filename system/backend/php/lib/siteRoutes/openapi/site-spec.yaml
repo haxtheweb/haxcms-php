@@ -3123,6 +3123,95 @@ paths:
                         $ref: "#/components/schemas/ThemeRecord"
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/themes/{themeName}/settings:
+    get:
+      tags:
+        - themes
+      operationId: getThemeSettings
+      summary: Get a theme's settings form and this site's values
+      description: >-
+        The fields of the theme's settings form and the values in effect (the
+        theme's defaults, then the values this site saved in
+        _config/themes/<element>.json). Anyone may read them: they are
+        published with the site. 404 when the theme is not known here or has
+        no settings form.
+      parameters:
+        - $ref: "#/components/parameters/ThemeName"
+      responses:
+        "200":
+          description: Settings form and values
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ThemeSettings"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags:
+        - themes
+      operationId: saveThemeSettings
+      summary: Save this site's settings for a theme
+      description: >-
+        Saves the submitted values over the values in effect; null or an
+        empty string puts a setting back to its default. The stored document
+        holds every value in effect, defaults included, so a static copy of
+        the site shows what the server shows. Nothing is written when a value
+        is refused.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - $ref: "#/components/parameters/ThemeName"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                values:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200":
+          description: Settings as saved
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/ThemeSettings"
+        "400":
+          description: A refusal; data.reason is invalid-document or unknown-setting, and nothing was written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Another change holds the site lock (data.reason site-locked); nothing was written
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/reports:
     get:
       tags:
@@ -5231,6 +5320,25 @@ components:
           type: object
           additionalProperties:
             type: string
+    ThemeSettings:
+      type: object
+      properties:
+        theme:
+          type: string
+          description: The theme element name
+        fields:
+          type: array
+          description: The theme's settings form (HAXSchema configure fields it may use)
+          items:
+            type: object
+            additionalProperties: true
+        values:
+          type: object
+          description: The values in effect
+          additionalProperties: true
+        saved:
+          type: boolean
+          description: Whether this site has saved settings for the theme
     ThemeRecord:
       type: object
       properties:

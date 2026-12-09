@@ -253,6 +253,33 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertSame('#123456', $theme->variables->hexCode);
     }
 
+    public function testAppearanceKeepsASitesOwnThemeThatIsNotInTheRegistry(): void
+    {
+        $this->haxcms->themes = array();
+        $manifest = json_decode(file_get_contents($this->siteJsonPath()));
+        $manifest->metadata->theme = (object)array(
+            'element' => 'custom-geocities-theme',
+            'path' => './custom/build/custom.es6.js',
+            'settings' => './custom/theme-settings.json',
+        );
+        file_put_contents($this->siteJsonPath(), json_encode($manifest, JSON_PRETTY_PRINT));
+        $this->haxcms->loadedSite->manifest->metadata->theme = $manifest->metadata->theme;
+        $result = $this->runAppearance(array(
+            'manifest-metadata-theme-element' => 'custom-geocities-theme',
+            'manifest-metadata-theme-variables-icon' => 'icons:face',
+        ));
+        $this->assertSame(200, $result['status']);
+        $theme = $this->persisted()->metadata->theme;
+        $this->assertSame('custom-geocities-theme', $theme->element);
+        $this->assertSame('./custom/build/custom.es6.js', $theme->path);
+        $this->assertSame('./custom/theme-settings.json', $theme->settings);
+        $this->assertSame('icons:face', $theme->variables->icon);
+        // switching to some other unregistered element is still refused
+        $other = $this->runAppearance(array('manifest-metadata-theme-element' => 'custom-other-theme'));
+        $this->assertSame(400, $other['__failed']['status']);
+        $this->assertSame('invalid theme element', $other['__failed']['message']);
+    }
+
     // =========================================================================
     // saveAppearanceSettings — variable writes + normalization
     // =========================================================================

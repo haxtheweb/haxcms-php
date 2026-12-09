@@ -132,23 +132,31 @@ trait OperationsRouteSaveAppearanceSettings {
         else if (is_array($themes) && isset($themes[$themeElement])) {
           $themeValue = $themes[$themeElement];
         }
-        if (is_null($themeValue)) {
-          return array(
-            '__failed' => array(
-              'status' => 400,
-              'message' => 'invalid theme element',
-            )
-          );
-        }
-        // the design system is the site's choice, not the theme's: keep it
-        // when the theme changes (haxtheweb/issues#3350)
-        $keptDesignSystem = (isset($site->manifest->metadata->theme->designSystem) && is_string($site->manifest->metadata->theme->designSystem))
-          ? $site->manifest->metadata->theme->designSystem
-          : '';
-        // a copy, so edits below never change the shared theme registry entry
-        $site->manifest->metadata->theme = json_decode(json_encode($themeValue));
-        if ($keptDesignSystem !== '') {
-          $site->manifest->metadata->theme->designSystem = $keptDesignSystem;
+        // the site's own theme (custom/, not in the registry) is valid as
+        // long as it stays the theme: saving the rest of Appearance keeps it
+        // as it is
+        $keepsOwnTheme = is_null($themeValue) &&
+          isset($site->manifest->metadata->theme->element) &&
+          $site->manifest->metadata->theme->element === $themeElement;
+        if (!$keepsOwnTheme) {
+          if (is_null($themeValue)) {
+            return array(
+              '__failed' => array(
+                'status' => 400,
+                'message' => 'invalid theme element',
+              )
+            );
+          }
+          // the design system is the site's choice, not the theme's: keep it
+          // when the theme changes (haxtheweb/issues#3350)
+          $keptDesignSystem = (isset($site->manifest->metadata->theme->designSystem) && is_string($site->manifest->metadata->theme->designSystem))
+            ? $site->manifest->metadata->theme->designSystem
+            : '';
+          // a copy, so edits below never change the shared theme registry entry
+          $site->manifest->metadata->theme = json_decode(json_encode($themeValue));
+          if ($keptDesignSystem !== '') {
+            $site->manifest->metadata->theme->designSystem = $keptDesignSystem;
+          }
         }
       }
       // haxtheweb/issues#3350: the design system (color, type, corners,

@@ -68,8 +68,8 @@ class EntitiesEndpointTest extends TestCase
         $result = invokeSiteRouteHandler('entities.php', $context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(12, $data['count']);
-        $this->assertSame(12, count($data['entities']));
+        $this->assertSame(13, $data['count']);
+        $this->assertSame(13, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -84,8 +84,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('file', 'item', 'lineage', 'region', 'template'), $types);
-        $this->assertSame(5, $data['count']);
+        $this->assertSame(array('file', 'item', 'lineage', 'region', 'template', 'theme-settings'), $types);
+        $this->assertSame(6, $data['count']);
     }
 
     public function testSiteEntitiesScopeSystemFiltersToConfigThemeSkeletonSiteSystem(): void
@@ -151,8 +151,8 @@ class EntitiesEndpointTest extends TestCase
         $result = $this->invokeSystemSettingsHandler($context);
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
-        $this->assertSame(12, $data['count']);
-        $this->assertSame(12, count($data['entities']));
+        $this->assertSame(13, $data['count']);
+        $this->assertSame(13, count($data['entities']));
         foreach (array('file', 'item', 'theme', 'skeleton', 'site', 'system') as $expected) {
             $this->assertContains($expected, $types);
         }
@@ -167,8 +167,8 @@ class EntitiesEndpointTest extends TestCase
         $data = $result['data']['data'];
         $types = array_column($data['entities'], 'type');
         sort($types);
-        $this->assertSame(array('file', 'item', 'lineage', 'region', 'template'), $types);
-        $this->assertSame(5, $data['count']);
+        $this->assertSame(array('file', 'item', 'lineage', 'region', 'template', 'theme-settings'), $types);
+        $this->assertSame(6, $data['count']);
     }
 
     public function testSystemEntitiesScopeSystemFiltersToConfigThemeSkeletonSiteSystem(): void

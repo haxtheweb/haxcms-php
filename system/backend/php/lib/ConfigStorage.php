@@ -18,7 +18,8 @@
  *   same bytes haxcms-nodejs writes;
  * - a document is checked before anything is written (ConfigDocument): an
  *   object, not too deep or large, no whole-number keys, and following the
- *   entity's value schema; a refused document leaves the file as it was;
+ *   entity's value schema and any schema the caller adds for that save
+ *   (options valueSchema); a refused document leaves the file as it was;
  * - an entity with storage.version stamps schemaVersion on every save,
  *   upgrades older documents in memory on load, and never writes over a
  *   document with a newer version than it knows;
@@ -169,7 +170,12 @@ class ConfigStorage implements EntityStorage
         }
         $problem = ConfigDocument::shapeProblem($value);
         $skip = $this->version !== null ? array('schemaVersion') : array();
-        $schemas = array($this->valueSchema, isset($this->valueSchemas[$key]) ? $this->valueSchemas[$key] : null);
+        $schemas = array(
+            $this->valueSchema,
+            isset($this->valueSchemas[$key]) ? $this->valueSchemas[$key] : null,
+            // a caller's own schema for this save (a theme's settings form)
+            is_array($options) && isset($options['valueSchema']) ? $options['valueSchema'] : null,
+        );
         foreach ($schemas as $schema) {
             if ($problem === null && $schema !== null) {
                 $problem = ConfigDocument::schemaProblem($schema, $value, 'document', $skip);
