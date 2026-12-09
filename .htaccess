@@ -71,6 +71,11 @@ DirectoryIndex index.php index.html
   # Security (SEC-DEPLOY): a site's upload index (files/files.json) is
   # backend data, served to editors only through the site API
   RewriteRule "(^|/)files/files\.json$" - [F]
+  # Security (SEC-DEPLOY): a plugin folder (_plugins, the system's or a
+  # site's) holds backend code, manifests and config; nothing in it is a
+  # static file. A plugin's front-end files are served by the plugin assets
+  # route (system/api/v1/plugins/<id>/assets/..., x/api/v1/plugins/<id>/assets/...)
+  RewriteRule "(^|/)_plugins(/|$)" - [F]
   # Set "protossl" to "s" if we were accessed via https://.  This is used later
   # if you enable "www." stripping or enforcement, in order to ensure that
   # you don't bounce between http and https.

@@ -46,6 +46,10 @@ DirectoryIndex index.php index.html
   # anyone may read at site scope (GET x/api/v1/entities/{type}). The same
   # rule haxcms-nodejs app.js applies; a static build copies it as files.
   RewriteRule "(^|/)_config(/|$)" - [R=404,L]
+  # A site's _plugins/ holds its plugins' backend code, manifests and config;
+  # nothing in it is a static file. A plugin's front-end files are served by
+  # the plugin assets route (x/api/v1/plugins/<id>/assets/...).
+  RewriteRule "(^|/)_plugins(/|$)" - [R=404,L]
   # Set "protossl" to "s" if we were accessed via https://.  This is used later
   # if you enable "www." stripping or enforcement, in order to ensure that
   # you don't bounce between http and https.
