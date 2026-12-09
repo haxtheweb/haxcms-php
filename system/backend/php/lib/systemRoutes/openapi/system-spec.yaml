@@ -772,6 +772,117 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/jobs:
+    get:
+      tags:
+        - lifecycle
+      operationId: listJobs
+      summary: Your jobs, newest first
+      description: >-
+        Long-running work you started (site download, exports, Waypoint
+        beams; haxtheweb/issues#3460). Only your own jobs are listed. Jobs
+        finished more than 24 hours ago are removed. A route that does long
+        work starts its job and answers with it; poll the job until its state
+        is done, failed or cancelled.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Your jobs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      jobs:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Job"
+                    additionalProperties: false
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /system/api/v1/jobs/{jobId}:
+    parameters:
+      - $ref: "#/components/parameters/JobId"
+    get:
+      tags:
+        - lifecycle
+      operationId: getJob
+      summary: One of your jobs
+      description: >-
+        The job's state, step and progress. A working job whose process
+        stopped reporting for 300 seconds is failed here as stalled, and one
+        past its time limit as time-limit. Another person's job is answered
+        as not found.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The job
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      job:
+                        $ref: "#/components/schemas/Job"
+                    additionalProperties: false
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /system/api/v1/jobs/{jobId}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/JobId"
+    post:
+      tags:
+        - lifecycle
+      operationId: cancelJob
+      summary: Cancel one of your jobs
+      description: >-
+        A queued job is cancelled at once. A working job is marked
+        cancelRequested and stops at its next step. A finished job answers
+        409.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The job after the cancel
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      job:
+                        $ref: "#/components/schemas/Job"
+                    additionalProperties: false
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /system/api/v1/sites/{siteName}/download:
     parameters:
       - $ref: "#/components/parameters/SiteName"
@@ -4107,6 +4218,14 @@ paths:
           $ref: "#/components/responses/NotFound"
 components:
   parameters:
+    JobId:
+      name: jobId
+      in: path
+      required: true
+      description: A job id (job- and 20 hex characters)
+      schema:
+        type: string
+        pattern: "^job-[0-9a-f]{20}$"
     PluginId:
       name: plugin
       in: path
@@ -4583,6 +4702,80 @@ components:
           type: object
           additionalProperties: true
       additionalProperties: true
+    Job:
+      type: object
+      description: >
+        A long-running job as its owner sees it (haxtheweb/issues#3460).
+        state is queued, working, done, failed or cancelled; the last three
+        are finished and never change again. step is one of steps, with
+        progress done of total (total null when unknown). result is what the
+        job produced (a download URL, for example); error is a message for
+        people, "stalled" when the process running it stopped, or
+        "time-limit".
+      required:
+        [
+          id,
+          kind,
+          state,
+          steps,
+          step,
+          progress,
+          result,
+          error,
+          cancelRequested,
+          createdAt,
+          startedAt,
+          finishedAt,
+        ]
+      properties:
+        id:
+          type: string
+          pattern: "^job-[0-9a-f]{20}$"
+        kind:
+          type: string
+        state:
+          type: string
+          enum: [queued, working, done, failed, cancelled]
+        steps:
+          type: array
+          items:
+            type: string
+        step:
+          type: string
+          nullable: true
+        progress:
+          type: object
+          nullable: true
+          properties:
+            done:
+              type: integer
+              minimum: 0
+            total:
+              type: integer
+              nullable: true
+              minimum: 1
+          additionalProperties: false
+        result:
+          type: object
+          nullable: true
+          additionalProperties: true
+        error:
+          type: string
+          nullable: true
+        cancelRequested:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        startedAt:
+          type: string
+          nullable: true
+          format: date-time
+        finishedAt:
+          type: string
+          nullable: true
+          format: date-time
+      additionalProperties: false
     NotificationItem:
       type: object
       description: >
