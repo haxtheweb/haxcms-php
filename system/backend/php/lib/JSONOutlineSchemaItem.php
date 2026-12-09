@@ -36,9 +36,14 @@ class JSONOutlineSchemaItem
     /**
      * Establish defaults for a new item
      */
-    public function __construct()
+    /**
+     * @param string|null $id the item's id when the caller already has one
+     *   (loading site.json overwrites it right away), so no random id is made
+     *   for it: 500 pages were 500 random_bytes() calls per request.
+     */
+    public function __construct($id = null)
     {
-        $this->id = 'item-' . $this->generateUUID();
+        $this->id = $id !== null ? $id : 'item-' . $this->generateUUID();
         $this->indent = 0;
         $this->location = '';
         $this->slug = '';

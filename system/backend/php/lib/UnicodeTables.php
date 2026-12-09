@@ -8,6 +8,8 @@
  * scripts/generate-unicode-tables.cjs), so a slug or search word never
  * depends on the runtime.
  */
+include_once __DIR__ . '/OpenApiSpecCache.php';
+
 class UnicodeTables
 {
     /** @var array<string, mixed>|null */
@@ -65,7 +67,11 @@ class UnicodeTables
     {
         $key = 'run:' . $extra;
         if (!isset(self::$patterns[$key])) {
-            self::$patterns[$key] = '/[^' . self::classBody('letterOrNumber') . $extra . ']+/u';
+            // Performance: the class body is thousands of ranges; build it once per tables file, not per request
+            $body = OpenApiSpecCache::derived(__DIR__ . '/unicode-tables.json', 'class:letterOrNumber', function () {
+                return self::classBody('letterOrNumber');
+            }, array(__FILE__));
+            self::$patterns[$key] = '/[^' . $body . $extra . ']+/u';
         }
         return self::$patterns[$key];
     }
@@ -138,11 +144,15 @@ class UnicodeTables
     {
         $value = (string) $value;
         if (self::$lower === null) {
-            $tables = self::tables();
-            self::$lower = array();
-            foreach ($tables['lower'] as $codePoint => $lowered) {
-                self::$lower[mb_chr((int) $codePoint, 'UTF-8')] = $lowered;
-            }
+            // Performance: built once per tables file and kept, not rebuilt per request
+            self::$lower = OpenApiSpecCache::derived(__DIR__ . '/unicode-tables.json', 'map:lower', function () {
+                $tables = self::tables();
+                $lower = array();
+                foreach ($tables['lower'] as $codePoint => $lowered) {
+                    $lower[mb_chr((int) $codePoint, 'UTF-8')] = $lowered;
+                }
+                return $lower;
+            }, array(__FILE__));
         }
         // capital sigma (U+03A3) is the one character whose lowercase
         // depends on its neighbours

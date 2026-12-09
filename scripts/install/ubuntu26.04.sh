@@ -58,6 +58,17 @@ sudo echo slowlog = /var/log/php-fpm/www-slow.log >> /etc/php/8.5/fpm/pool.d/www
 sudo echo request_slowlog_timeout = 2s >> /etc/php/8.5/fpm/pool.d/www.conf
 sudo echo php_admin_value[error_log] = /var/log/php-fpm/www-error.log >> /etc/php/8.5/fpm/pool.d/www.conf
 
+# Performance: opcache tuned for HAXcms, APCu (HAXcms keeps its parsed YAML
+# and other per-request work there, shared by every FPM worker) and an FPM pool
+# sized for this machine instead of the packaged 5 workers. The same settings
+# ship in the Docker image and DDEV (scripts/docker/opcache.ini, apcu.ini).
+# The working directory is scripts/ here (see the cd at the top).
+sudo apt-get install -y php8.5-apcu
+sudo cp docker/opcache.ini /etc/php/8.5/fpm/conf.d/99-haxcms-opcache.ini
+sudo cp docker/apcu.ini /etc/php/8.5/fpm/conf.d/99-haxcms-apcu.ini
+cat install/haxcms-fpm-pool.conf | sudo tee -a /etc/php/8.5/fpm/pool.d/www.conf > /dev/null
+bash install/fpm-pool-size.sh | sudo tee -a /etc/php/8.5/fpm/pool.d/www.conf > /dev/null
+
 # restart fpm so we have access to these things
 sudo service php8.5-fpm restart
 
@@ -65,7 +76,7 @@ sudo service php8.5-fpm restart
 sudo setsebool -P httpd_can_sendmail on
 
 # make sure we allow for overrides for .htaccess files to work in the CMS area
-sudo cp $DIR/haxcms.conf /etc/apache2/conf-available/haxcms.conf
+sudo cp haxcms.conf /etc/apache2/conf-available/haxcms.conf
 sudo a2enconf haxcms
 # get this party started, one of these will work
 sudo service apache2 restart

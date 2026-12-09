@@ -445,4 +445,36 @@ class JSONOutlineSchemaTest extends TestCase
         $absent = JSONOutlineSchema::normalizeItemValues((object) array('metadata' => new stdClass()));
         $this->assertFalse(property_exists($absent->metadata, 'hideTitle'));
     }
+
+    public function testANewItemGetsAGeneratedIdAndAGivenIdIsKept(): void
+    {
+        $a = new JSONOutlineSchemaItem();
+        $b = new JSONOutlineSchemaItem();
+        $this->assertMatchesRegularExpression('/^item-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $a->id);
+        $this->assertNotSame($a->id, $b->id);
+        $this->assertSame('item-given', (new JSONOutlineSchemaItem('item-given'))->id);
+    }
+
+    public function testLoadKeepsEveryIdFromSiteJsonIncludingAMissingOne(): void
+    {
+        $tmp = sys_get_temp_dir() . '/jos_ids_' . uniqid() . '.json';
+        $item = function ($id) {
+            $out = array('indent' => 0, 'location' => 'pages/x/index.html', 'slug' => 'x', 'order' => 0,
+                'parent' => null, 'title' => 'X', 'description' => '', 'metadata' => new stdClass());
+            if ($id !== null) {
+                $out['id'] = $id;
+            }
+            return $out;
+        };
+        file_put_contents($tmp, json_encode(array('id' => 's', 'title' => 'S', 'author' => '', 'description' => '',
+            'license' => '', 'metadata' => new stdClass(),
+            'items' => array($item('item-a'), $item(7), $item(null)))));
+        $jos = new JSONOutlineSchema();
+        // a missing id reads as null (and PHP warns), never a made-up id
+        $this->assertTrue(@$jos->load($tmp));
+        unlink($tmp);
+        $this->assertSame(array('item-a', '7', null), array_map(function ($i) {
+            return $i->id;
+        }, array_values($jos->items)));
+    }
 }

@@ -2,17 +2,23 @@ name: server-load
 # Server load regression gate. PHP rebuilds everything on every request, so a
 # cost added to each request (a file parsed again, an engine rebuilt) shows up
 # as lost capacity here long before a test fails. This measures the code a PR
-# starts from and the code it ends with, back to back on the same runner, and
+# starts from, the code it ends with, then the base again (the two base runs
+# give the noise), all on the same runner. One PR comment, updated on each
+# push, gives each scenario a verdict: within noise, faster or slower. The job
 # fails when the PR's code sustains under 70% of the base's requests a second
-# in any scenario, or fails the concurrent-save check.
+# in any scenario, or fails the concurrent-save check. The comment job never
+# checks out or runs the PR's code (webcomponents' render-bench pattern); fork
+# PRs get the job summary and no comment.
 #
 # The harness is haxcms-nodejs's test/perf/server.cjs (one harness for both
 # backends, checked out from its main branch): it builds the seeded 500 page
 # site through the HTTP API on the DDEV project (http://haxcms.ddev.site
 # resolves to 127.0.0.1 inside the runner; no live deployment is touched) and
 # steps page landings, signed-in reads and page saves through 1 and 4 users.
-# Both measurements share the runner with the load generator, so only the
+# All three measurements share the runner with the load generator, so only the
 # ratio between them means anything; the absolute numbers do not size a server.
+# All three run on PHP-FPM (DDEV apache-fpm) with the opcache and APCu settings this
+# PR ships (.ddev/php/, copies of scripts/docker/), so only the code differs.
 #
 # Manual runs compare the chosen branch with any tag, branch or commit
 # (default v26.12.0), which is how a release is compared with the last one.
@@ -23,6 +29,7 @@ on:
       - "index.php"
       - ".htaccess"
       - ".ddev/**"
+      - "scripts/docker/**"
       - ".github/workflows/server-load.yml"
   workflow_dispatch:
     inputs:
@@ -37,9 +44,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   server-load:
-    name: "server load (base vs head)"
+    name: "server load (base, head, base)"
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    outputs:
+      report: ${{ steps.compare.outputs.report }}
     env:
       BASELINE: ${{ github.event.pull_request.base.sha || github.event.inputs.baseline || 'v26.12.0' }}
       HARNESS_ARGS: >-
@@ -74,16 +83,44 @@ jobs:
           deps=$(node -e 'const p=require("./package.json");const all=Object.assign({},p.dependencies,p.devDependencies);console.log(["axios","minimist"].map(n=>n+"@"+all[n]).join(" "))')
           echo "installing $deps"
           npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund $deps
+      - name: DDEV runs the PHP settings HAXcms ships
+        # .ddev/php/ holds copies of the opcache and APCu settings in
+        # scripts/docker/ (DDEV cannot read outside .ddev/), minus their
+        # two-line copy note. Checked on the head's files before the base is
+        # checked out, so the run measures what this PR ships.
+        run: |
+          for f in opcache apcu; do
+            if ! diff <(tail -n +3 ".ddev/php/zz-haxcms-$f.ini") "scripts/docker/$f.ini"; then
+              echo "::error::.ddev/php/zz-haxcms-$f.ini differs from scripts/docker/$f.ini; copy it again"
+              exit 1
+            fi
+          done
+          mkdir -p "$RUNNER_TEMP/ddev-php" && cp .ddev/php/*.ini "$RUNNER_TEMP/ddev-php/"
       - name: Switch the code to the base
         # .perf/ is untracked, so the harness stays in place across checkouts.
         run: |
           echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           git fetch --depth=1 origin "$BASELINE"
           git checkout -f FETCH_HEAD
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "base is $BASELINE ($(git rev-parse --short HEAD))"
+          # both measurements run on the head's PHP settings, so only the code differs
+          mkdir -p .ddev/php && rm -f .ddev/php/zz-haxcms-*.ini && cp "$RUNNER_TEMP"/ddev-php/*.ini .ddev/php/
       - name: Set up DDEV and start the project on the base
         # ddev start runs the .ddev post-start hooks, which seed admin / admin.
         uses: ddev/github-action-setup-ddev@fdf2f5c97943bae638f31df6df86f1defa6210c0 # v1.12.1
+      - name: Runtime (PHP-FPM, opcache, APCu)
+        env:
+          RUNTIME_MD: ${{ runner.temp }}/runtime.md
+        run: |
+          {
+            echo '```'
+            ddev exec bash -c 'fpm=$(ls /usr/sbin/php-fpm* | head -1); echo "$fpm"; $fpm -i 2>/dev/null | grep -E "^(PHP Version|Server API|opcache\.enable|opcache\.memory_consumption|opcache\.max_accelerated_files|opcache\.validate_timestamps|opcache\.jit|apc\.enabled|apc\.shm_size|realpath_cache_size) "'
+            echo '```'
+          } | tee "$RUNTIME_MD"
+          { echo "### Runtime"; cat "$RUNTIME_MD"; } >> "$GITHUB_STEP_SUMMARY"
+          ddev exec bash -c 'fpm=$(ls /usr/sbin/php-fpm* | head -1); $fpm -i 2>/dev/null | grep -qE "^apc\.enabled => On" && $fpm -i 2>/dev/null | grep -qE "^opcache\.enable => On"' \
+            || { echo "::error::PHP-FPM in DDEV is not running with opcache and APCu on"; exit 1; }
       - name: Measure the base
         # Exit 1 is the base failing its own concurrent-save check; the gate
         # below is about the head, so that alone does not stop the run.
@@ -96,34 +133,104 @@ jobs:
         # Runtime data (_config, _sites) is untracked and stays, so the head
         # serves the site the base built, as an upgraded install would.
         run: |
+          rm -f .ddev/php/zz-haxcms-*.ini
           git checkout -f "$HEAD_SHA"
           ddev restart
       - name: Measure the head
         working-directory: .perf/haxcms-nodejs
-        run: node test/perf/server.cjs $HARNESS_ARGS --label head --out "$RUNNER_TEMP/head.json"
-      - name: Compare (fails under 70% of the base)
+        run: |
+          code=0
+          node test/perf/server.cjs $HARNESS_ARGS --label head --out "$RUNNER_TEMP/head.json" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+      - name: Switch the code back to the base and restart
+        # base, head, base: the two base runs give the noise
+        run: |
+          git checkout -f "$BASE_SHA"
+          mkdir -p .ddev/php && rm -f .ddev/php/zz-haxcms-*.ini && cp "$RUNNER_TEMP"/ddev-php/*.ini .ddev/php/
+          ddev restart
+      - name: Measure the base again
         working-directory: .perf/haxcms-nodejs
         run: |
-          if ! grep -q -- "fail-below" test/perf/server.cjs; then
-            echo "::error::haxcms-nodejs main's test/perf/server.cjs has no --fail-below yet, so there is no gate"
+          code=0
+          node test/perf/server.cjs $HARNESS_ARGS --label base-again --out "$RUNNER_TEMP/base-again.json" || code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+      - name: Compare
+        id: compare
+        working-directory: .perf/haxcms-nodejs
+        run: |
+          set +e
+          if ! grep -q -- "--repeat" test/perf/server.cjs; then
+            echo "::error::haxcms-nodejs main's test/perf/server.cjs has no --repeat yet, so there is no report"
             exit 1
           fi
           node test/perf/server.cjs --compare "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" \
-            --fail-below 0.7 --report "$RUNNER_TEMP/compare.md"
-      - name: Job summary
-        if: always()
-        run: |
-          for f in "$RUNNER_TEMP/compare.md" "$RUNNER_TEMP/base.md" "$RUNNER_TEMP/head.md"; do
-            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
-          done
+            --repeat "$RUNNER_TEMP/base-again.json" --fail-below 0.7 \
+            --title "Backend performance: haxcms-php" --report "$RUNNER_TEMP/compare.md"
+          code=$?
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            process.exit(r.integrity && !r.integrity.pass ? 1 : 0);
+          ' "$RUNNER_TEMP/head.json" || code=1
+          cat "$RUNNER_TEMP/compare.md" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "report<<SERVER_LOAD_EOF"
+            cat "$RUNNER_TEMP/compare.md"
+            echo
+            echo "<details><summary>Runtime</summary>"
+            echo
+            cat "$RUNNER_TEMP/runtime.md"
+            echo
+            echo "</details>"
+            echo "SERVER_LOAD_EOF"
+          } >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: server-load-results
           path: |
-            ${{ runner.temp }}/base.json
-            ${{ runner.temp }}/head.json
+            ${{ runner.temp }}/*.json
             ${{ runner.temp }}/compare.md
           if-no-files-found: ignore
           retention-days: 30
+      - name: Gate (under 70% of the base, or a failed concurrent-save check)
+        env:
+          CODE: ${{ steps.compare.outputs.code }}
+        run: exit "${CODE:-1}"
+
+  comment:
+    name: Post the server load report
+    needs: server-load
+    if: >-
+      always() &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.server-load.outputs.report != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPORT: ${{ needs.server-load.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          {
+            echo "<!-- server-load -->"
+            printf '%s\n' "$REPORT"
+            echo
+            echo "[Run and raw results]($RUN_URL)"
+          } > comment.md
+          # update our earlier comment instead of adding one per push
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq '[.[] | select(.body | contains("<!-- server-load -->"))][0].id' 2>/dev/null || true)
+          if [[ -n "$existing" && "$existing" != "null" ]]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -F body=@comment.md >/dev/null || true
+          else
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file comment.md || true
+          fi
