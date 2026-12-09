@@ -245,6 +245,19 @@ entities:
           tags: { type: array, maxItems: 32, items: { type: string, minLength: 1, maxLength: 64 } }
           designSystem: { type: [string, "null"], maxLength: 64 }
           author: { type: string, maxLength: 200 }
+          # copies of the site files it uses are kept in templates/{key}.files/
+          # (haxtheweb/issues#3499); written only by carryTemplateFiles, a save
+          # keeps the stored list
+          files:
+            type: array
+            maxItems: 50
+            items:
+              type: object
+              additionalProperties: false
+              required: [path, size]
+              properties:
+                path: { type: string, minLength: 7, maxLength: 512 }
+                size: { type: integer, minimum: 0 }
     supportedOperations: [load, list, save, delete]
     filterableFields: [id, title, order, metadata.templateType, metadata.tags, metadata.designSystem]
     sortableFields: [id, title, order]

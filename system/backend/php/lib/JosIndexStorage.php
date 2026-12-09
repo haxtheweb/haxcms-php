@@ -21,6 +21,10 @@
  * - a save writes the HTML, then the index, inside the scope's write lock;
  *   a failed save puts back the HTML it was replacing, or removes the new
  *   one, so both files are as they were;
+ * - a type that carries files (CARRIES_FILES: templates) keeps them in
+ *   <location without .html>.files/ beside its HTML: metadata.files is
+ *   written only by setCarriedFiles (TemplateFiles.php), a save keeps the
+ *   stored list whatever it sends, and the folder goes with the record.
  * - the index is written atomically, like a config document (two-space
  *   JSON, one trailing newline), so both backends write the same bytes.
  */
@@ -56,6 +60,9 @@ class JosIndexStorage implements EntityStorage
     const KEY = '/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/';
     const TITLE_MAX = 200;
     const CONTENT_MAX_BYTES = 1048576;
+    // the types whose records carry copies of the site files they use
+    // (haxtheweb/issues#3499, TemplateFiles.php)
+    const CARRIES_FILES = array('template');
     private static $fields = array('id', 'title', 'order', 'metadata', 'content');
 
     public $primaryKey;
@@ -67,6 +74,7 @@ class JosIndexStorage implements EntityStorage
     private $location;
     private $valueSchema;
     private $indexLocation;
+    private $carriesFiles;
     // a seam for the fault-injection cases: called instead of the index write
     public $indexWriter = null;
 
@@ -89,6 +97,59 @@ class JosIndexStorage implements EntityStorage
         $primaryKey = $definition->getPrimaryKey();
         $this->primaryKey = is_string($primaryKey) && $primaryKey !== '' ? $primaryKey : 'id';
         $this->indexLocation = 'entities/' . $this->type . 's.json';
+        $this->carriesFiles = in_array($this->type, self::CARRIES_FILES, true);
+    }
+
+    /** where a record's carried files are kept (types that carry files) */
+    public function filesPath($scope, $id)
+    {
+        return preg_replace('/\.html$/', '', $this->contentPath($scope, $id)) . '.files';
+    }
+
+    // the files a stored item's metadata lists, or null
+    private static function storedFiles($item)
+    {
+        $metadata = isset($item['metadata']) ? $item['metadata'] : null;
+        if ($metadata instanceof stdClass) {
+            $metadata = get_object_vars($metadata);
+        }
+        return is_array($metadata) && isset($metadata['files']) && is_array($metadata['files']) && count($metadata['files']) > 0
+            ? $metadata['files']
+            : null;
+    }
+
+    /**
+     * Set the files a record carries (metadata.files), inside the scope's
+     * write lock; $work() runs first in the lock and its result is the list.
+     *
+     * @return array|null the list, or null when there's no record
+     */
+    public function setCarriedFiles($scope, $id, $work)
+    {
+        return $this->locked($scope, function () use ($scope, $id, $work) {
+            $items = $this->readIndex($scope);
+            $at = -1;
+            foreach ($items as $index => $item) {
+                if ($item['id'] === $id) {
+                    $at = $index;
+                    break;
+                }
+            }
+            if ($at === -1) {
+                return null;
+            }
+            $files = $work();
+            $metadata = $items[$at]['metadata'];
+            $metadata = $metadata instanceof stdClass ? get_object_vars($metadata) : (is_array($metadata) ? $metadata : array());
+            if (count($files) > 0) {
+                $metadata['files'] = $files;
+            } else {
+                unset($metadata['files']);
+            }
+            $items[$at] = $this->entry(array_merge($items[$at], array('metadata' => self::metadataValue($metadata))));
+            $this->writeIndex($scope, $items);
+            return $files;
+        });
     }
 
     /**
@@ -373,6 +434,17 @@ class JosIndexStorage implements EntityStorage
             if ($at !== -1 && $create) {
                 throw new JosIndexStorageException('key-exists', '"' . $id . '" is already a ' . $this->type);
             }
+            if ($this->carriesFiles) {
+                // the stored list stays: only setCarriedFiles writes it
+                $stored = $at === -1 ? null : self::storedFiles($items[$at]);
+                $kept = $next['metadata'] instanceof stdClass ? get_object_vars($next['metadata']) : $next['metadata'];
+                if ($stored !== null) {
+                    $kept['files'] = $stored;
+                } else {
+                    unset($kept['files']);
+                }
+                $next['metadata'] = self::metadataValue($kept);
+            }
             if ($at === -1) {
                 $items[] = $next;
             } else {
@@ -463,7 +535,28 @@ class JosIndexStorage implements EntityStorage
             if (file_exists($file) && !@unlink($file)) {
                 throw new RuntimeException('Unable to remove ' . basename($file));
             }
+            if ($this->carriesFiles) {
+                self::removeTree($this->filesPath($scope, $id));
+            }
         });
+    }
+
+    /** remove a folder and everything in it; a link is removed, never followed */
+    public static function removeTree($path)
+    {
+        if (is_link($path) || is_file($path)) {
+            @unlink($path);
+            return;
+        }
+        if (!is_dir($path)) {
+            return;
+        }
+        foreach (scandir($path) as $name) {
+            if ($name !== '.' && $name !== '..') {
+                self::removeTree($path . '/' . $name);
+            }
+        }
+        @rmdir($path);
     }
 
     /**
