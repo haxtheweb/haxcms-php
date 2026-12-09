@@ -118,6 +118,7 @@ class HAXCMSPluginEngine
     private $coreHooks;
     private $coreContracts;
     private $manifestSchema;
+    private $manifestSchemaHash = '';
     /** @var array schema/targets.json of the spec: needs and what each deployment target provides */
     private $targets;
     public $target = 'server';
@@ -134,6 +135,7 @@ class HAXCMSPluginEngine
         $this->coreHooks = $spec['hooks'];
         $this->coreContracts = $spec['contracts'];
         $this->manifestSchema = $spec['schema'];
+        $this->manifestSchemaHash = $spec['schemaHash'];
         $this->targets = $spec['targets'];
         // where this backend runs (spec/14): server, desktop or browser. haxcms-php is only ever a server; the
         // option exists so the same conformance cases run here
@@ -188,8 +190,10 @@ class HAXCMSPluginEngine
             self::$specCache[$dir] = [
                 'version' => json_decode(file_get_contents("$dir/package.json"), true)['version'],
                 'hooks' => json_decode(file_get_contents("$dir/schema/hook-contracts.json"), true),
-                'contracts' => Yaml::parseFile("$dir/schema/core-contracts.yaml")['contracts'] ?? [],
+                'contracts' => self::readAny("$dir/schema/core-contracts.yaml")['contracts'] ?? [],
                 'schema' => new HAXCMSPluginSchema(json_decode(file_get_contents("$dir/schema/plugin.schema.json"))),
+                // what a cached manifest validation depends on besides the manifest itself
+                'schemaHash' => (string) @sha1_file("$dir/schema/plugin.schema.json"),
                 'targets' => json_decode(file_get_contents("$dir/schema/targets.json"), true),
             ];
         }
@@ -446,7 +450,14 @@ class HAXCMSPluginEngine
                 $p->reason = $reason;
                 $this->log[] = ['level' => 'error', 'plugin' => $p->id, 'message' => $reason];
             };
-            $errors = $this->manifestSchema->validate(Yaml::parseFile("{$p->dir}/plugin.yaml", Yaml::PARSE_OBJECT_FOR_MAP));
+            // Performance: the engine loads on every PHP request, and the same manifest checked against the same
+            // schema by the same validator and YAML parser always gives the same errors, so the result is kept under
+            // the SHA-1s of all four (composer's installed.php changes with the parser's version). Change the
+            // variant if the way the manifest is parsed here changes.
+            $schema = $this->manifestSchema;
+            $errors = \OpenApiSpecCache::derived("{$p->dir}/plugin.yaml", 'manifest-errors:object-for-map:' . $this->manifestSchemaHash, function ($path) use ($schema) {
+                return $schema->validate(Yaml::parseFile($path, Yaml::PARSE_OBJECT_FOR_MAP));
+            }, [__DIR__ . '/HAXCMSPluginSchema.php', dirname(__DIR__, 2) . '/vendor/composer/installed.php']);
             if ($errors) {
                 $refuse('invalid manifest: ' . implode('; ', $errors));
             } elseif (self::cmpVersion($m['specVersion'], $this->specVersion) > 0) {

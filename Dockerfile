@@ -12,6 +12,14 @@ RUN apt-get update && apt-get install -y \
 # recompiled the ~290 PHP files HAXcms includes (~48ms vs ~9ms warm). Timestamp
 # checks stay on (every 2s) so mounted or in-place-upgraded code is picked up.
 COPY ./scripts/docker/opcache.ini /usr/local/etc/php/conf.d/zz-haxcms-opcache.ini
+# Performance: APCu. HAXcms keeps its parsed YAML (API specs, entities.yaml,
+# plugin files), plugin manifest checks and Unicode slug tables there, shared by
+# every Apache worker, instead of re-reading JSON copies from _config/cache on
+# every request (lib/OpenApiSpecCache.php). Pinned release from PECL.
+RUN pecl install apcu-5.1.28 \
+    && docker-php-ext-enable apcu \
+    && rm -rf /tmp/pear
+COPY ./scripts/docker/apcu.ini /usr/local/etc/php/conf.d/zz-haxcms-apcu.ini
 # Security: the official image ships no php.ini at all, which means the
 # development-leaning built-in defaults (expose_php=On, display_errors
 # follows the SAPI default, ...). Start from php.ini-production so version

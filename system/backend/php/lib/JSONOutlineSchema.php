@@ -168,7 +168,8 @@ class JSONOutlineSchema
             // also ensures data matches only what is supported
             if (isset($vars['items'])) {
                 foreach ($vars['items'] as $key => $item) {
-                    $newItem = new JSONOutlineSchemaItem();
+                    // the id is set from site.json on the next line, so none is generated
+                    $newItem = new JSONOutlineSchemaItem('');
                     // ids are strings (see normalizeOutlineId)
                     $newItem->id = self::normalizeOutlineId($item->id);
                     $newItem->indent = $item->indent;

@@ -44,15 +44,23 @@ class HAXCMSPluginRecords
         return ($dir !== '' && $id !== '') ? array('siteDirectory' => $dir, 'id' => $id) : null;
     }
 
+    /** @var EntityDefinition|null the plugin entity's definition, read-only, built once per request */
+    private static $pluginDefinition = null;
+
     private static function storageFor($configDir, $site)
     {
-        $registry = new EntityRegistry();
+        // Performance: every plugin record read used to build a whole EntityRegistry (every entity type) just for
+        // this one definition; a page view reads a record per enabled plugin.
+        if (self::$pluginDefinition === null) {
+            $registry = new EntityRegistry();
+            self::$pluginDefinition = $registry->getDefinition('plugin');
+        }
         $context = array('systemDirectory' => $configDir);
         $ref = self::siteRef($site);
         if ($ref) {
             $context['site'] = $ref;
         }
-        return new ConfigStorage($registry->getDefinition('plugin'), $context);
+        return new ConfigStorage(self::$pluginDefinition, $context);
     }
 
     private static function scopeOf($site)

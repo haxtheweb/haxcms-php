@@ -1,0 +1,49 @@
+name: docker-image
+# Builds the Docker image on PRs that change it (docker-publish.yml only builds
+# on release tags), checks opcache and APCu are loaded (the official image uses
+# one conf.d for the CLI and Apache's PHP) and that it serves the installer.
+# Nothing is pushed.
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - "scripts/docker/**"
+      - ".github/workflows/docker-image.yml"
+permissions:
+  contents: read
+concurrency:
+  group: docker-image-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: "docker image builds and serves"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: docker build -t haxcms-php:pr .
+      - name: PHP runs with opcache and APCu
+        run: |
+          {
+            echo "### Image runtime"
+            echo '```'
+            docker run --rm haxcms-php:pr php -d apc.enable_cli=1 -r 'echo "PHP ", PHP_VERSION, "\n"; foreach (["Zend OPcache", "apcu"] as $e) { echo $e, ": ", extension_loaded($e) ? "loaded" : "MISSING", "\n"; } echo "apcu enabled (cli override): ", function_exists("apcu_enabled") && apcu_enabled() ? "yes" : "no", "\n";'
+            docker run --rm haxcms-php:pr bash -c 'php -i | grep -E "^(opcache\.memory_consumption|opcache\.max_accelerated_files|apc\.enabled|apc\.shm_size|realpath_cache_size) "'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          docker run --rm haxcms-php:pr php -r 'exit(extension_loaded("apcu") && extension_loaded("Zend OPcache") ? 0 : 1);'
+      - name: Serves the installer page
+        run: |
+          docker run -d --name haxcms -p 8080:80 haxcms-php:pr
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/install.php || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "install.php answered $code"
+          docker logs haxcms 2>&1 | tail -20
+          [ "$code" = "200" ]
