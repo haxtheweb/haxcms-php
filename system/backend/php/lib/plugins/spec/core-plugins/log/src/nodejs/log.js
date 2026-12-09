@@ -289,15 +289,37 @@ export function removeTraces(items, body) {
 }
 
 /** The NDJSON export in the spec/06 trace format: one transaction per line, { trace, origin, site, events }. */
+/** One kept trace as a spec/06 export line (Format); haxcms and caller only when they were recorded. */
+export function traceLine(t) {
+  return { format: TRACE_FORMAT, trace: t.trace ?? null, origin: t.origin ?? null, site: t.site ?? null, ...(t.haxcms ? { haxcms: t.haxcms } : {}), ...(t.caller ? { caller: t.caller } : {}), events: Array.isArray(t.events) ? t.events : [] };
+}
+
 export function renderTraces(items) {
-  // one transaction per line (spec/06, Format); haxcms and caller only when they were recorded
-  return items.map((t) => JSON.stringify({ format: TRACE_FORMAT, trace: t.trace ?? null, origin: t.origin ?? null, site: t.site ?? null, ...(t.haxcms ? { haxcms: t.haxcms } : {}), ...(t.caller ? { caller: t.caller } : {}), events: Array.isArray(t.events) ? t.events : [] }) + "\n").join("");
+  // one transaction per line (spec/06, Format)
+  return items.map((t) => JSON.stringify(traceLine(t)) + "\n").join("");
+}
+
+// a kept trace by its record id (the table's rowKey), from a query value; null when it is not kept
+function keptTrace(items, value) {
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 ? items.find((t) => t.id === id) || null : null;
+}
+
+// how a kept trace is named in the Replay and Compare with pickers
+function traceOption(t) {
+  return [`#${t.id}`, t.op || t.origin || "", t.status ?? ""].filter((x) => x !== "").join(" · ");
 }
 
 function tracesScreen(items, query, tracesOn) {
   const view = tracePage(items, query);
   const ops = [...new Set(items.map((t) => t.op).filter((x) => typeof x === "string" && x !== ""))].sort();
-  const values = { view: "traces", op: view.filters.op || "", flag: view.filters.flag || "" };
+  // Replay (spec/07 7.1a, trace block): the row's Replay button sets replay; Compare with picks a second trace
+  const replay = keptTrace(items, query.replay);
+  const compare = replay ? keptTrace(items, query.compare) : null;
+  const both = compare && compare.id !== replay.id ? compare : null;
+  const asked = query.replay !== undefined && query.replay !== "";
+  const values = { view: "traces", op: view.filters.op || "", flag: view.filters.flag || "", replay: replay ? String(replay.id) : "", ...(replay ? { compare: both ? String(both.id) : "" } : {}) };
+  const pick = (none, skip) => Object.fromEntries([["", none], ...[...items].reverse().filter((t) => !skip || t.id !== skip.id).map((t) => [String(t.id), traceOption(t)])]);
   const happened = (t) => TRACE_FLAGS.filter((k) => t[k] === true).join(", ");
   return {
     title: "Log",
@@ -305,6 +327,7 @@ function tracesScreen(items, query, tracesOn) {
     query: { ...values, page: view.page, pageSize: view.pageSize },
     blocks: [
       ...(tracesOn ? [] : [{ type: "notice", level: "info", text: "Trace recording is off. These are the traces kept from when it was on; turn on Record traces in the settings to record more." }]),
+      ...(asked && !replay ? [{ type: "notice", level: "warning", text: "That trace is no longer kept." }] : []),
       { type: "stats", items: [{ label: "Traces", value: items.length }, { label: "Vetoed", value: items.filter((t) => t.veto === true).length, level: "warning" }, { label: "Refused writes", value: items.filter((t) => t.refused === true).length, level: "error" }] },
       {
         type: "filters",
@@ -312,6 +335,8 @@ function tracesScreen(items, query, tracesOn) {
           VIEW_FIELD,
           { property: "op", title: "Operation", inputMethod: "select", options: Object.fromEntries([["", "Any"], ...ops.map((o) => [o, o])]) },
           { property: "flag", title: "Happened", inputMethod: "select", options: { "": "Anything", veto: "A veto", refused: "A refused write" } },
+          { property: "replay", title: "Replay", inputMethod: "select", options: pick("None") },
+          ...(replay ? [{ property: "compare", title: "Compare with", inputMethod: "select", options: pick("Nothing", replay) }] : []),
         ],
         values,
       },
@@ -324,6 +349,7 @@ function tracesScreen(items, query, tracesOn) {
           { id: "delete-all-traces", label: "Delete all", icon: "icons:delete-forever", variant: "danger", operation: "logTraceDelete", body: { all: true }, confirm: "Delete every trace? This cannot be undone." },
         ],
       },
+      ...(replay ? [{ type: "trace", caption: `Trace ${traceOption(replay)}${both ? `, compared with ${traceOption(both)}` : ""}`, trace: traceLine(replay), ...(both ? { compare: traceLine(both) } : {}) }] : []),
       {
         type: "table",
         caption: "Traces",
@@ -340,6 +366,7 @@ function tracesScreen(items, query, tracesOn) {
         rows: view.items.map((t) => ({ id: t.id, time: t.time ?? null, origin: t.origin ?? null, op: t.op ?? null, generatedBy: generatedBy(t), status: t.status ?? null, events: Array.isArray(t.events) ? t.events.length : 0, durationMs: t.durationMs ?? 0, happened: happened(t) })),
         rowKey: "id",
         select: true,
+        rowAction: { label: "Replay", icon: "av:play-arrow", param: "replay" },
         empty: Object.keys(view.filters).length ? "No traces match these filters." : tracesOn ? "No traces yet: each request that runs a transaction adds one." : "No traces are kept.",
         paging: { page: view.page, pageSize: view.pageSize, total: view.total, pageSizes: PAGE_SIZES },
       },

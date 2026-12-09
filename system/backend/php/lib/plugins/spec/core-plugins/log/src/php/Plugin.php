@@ -494,15 +494,32 @@ class LogPlugin {
     return ['error' => 'name the traces to delete: ids, filters, or all: true'];
   }
 
+  // one kept trace as a spec/06 export line (Format); haxcms and caller only when they were recorded; mirrors traceLine
+  private static function traceLine($t) {
+    $line = ['format' => self::TRACE_FORMAT, 'trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null];
+    if (!empty($t['haxcms'])) { $line['haxcms'] = $t['haxcms']; }
+    if (!empty($t['caller'])) { $line['caller'] = $t['caller']; }
+    $line['events'] = isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : [];
+    return $line;
+  }
+
   private static function renderTraces($items) {
-    return implode('', array_map(function ($t) {
-      // one transaction per line (spec/06, Format); haxcms and caller only when they were recorded
-      $line = ['format' => self::TRACE_FORMAT, 'trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null];
-      if (!empty($t['haxcms'])) { $line['haxcms'] = $t['haxcms']; }
-      if (!empty($t['caller'])) { $line['caller'] = $t['caller']; }
-      $line['events'] = isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : [];
-      return self::json($line, false) . "\n";
-    }, $items));
+    // one transaction per line (spec/06, Format)
+    return implode('', array_map(function ($t) { return self::json(self::traceLine($t), false) . "\n"; }, $items));
+  }
+
+  // a kept trace by its record id (the table's rowKey), from a query value; null when it is not kept
+  private static function keptTrace($items, $value) {
+    if (!is_scalar($value) || !preg_match('/^[1-9][0-9]*$/D', (string) $value)) { return null; }
+    $id = (int) $value;
+    foreach ($items as $t) { if (($t['id'] ?? null) === $id) { return $t; } }
+    return null;
+  }
+
+  // how a kept trace is named in the Replay and Compare with pickers; mirrors traceOption
+  private static function traceOption($t) {
+    $parts = ['#' . $t['id'], (string) (($t['op'] ?? '') ?: ($t['origin'] ?? '')), isset($t['status']) ? (string) $t['status'] : ''];
+    return implode(' · ', array_values(array_filter($parts, function ($x) { return $x !== ''; })));
   }
 
   private static function tracesScreen($items, $query, $tracesOn) {
@@ -513,7 +530,18 @@ class LogPlugin {
     sort($ops, SORT_STRING);
     $opOptions = ['' => 'Any'];
     foreach ($ops as $o) { $opOptions[$o] = $o; }
-    $values = ['view' => 'traces', 'op' => $view['filters']['op'] ?? '', 'flag' => $view['filters']['flag'] ?? ''];
+    // Replay (spec/07 7.1a, trace block): the row's Replay button sets replay; Compare with picks a second trace
+    $replay = self::keptTrace($items, $query['replay'] ?? null);
+    $compare = $replay !== null ? self::keptTrace($items, $query['compare'] ?? null) : null;
+    $both = $compare !== null && $compare['id'] !== $replay['id'] ? $compare : null;
+    $asked = isset($query['replay']) && $query['replay'] !== '';
+    $values = ['view' => 'traces', 'op' => $view['filters']['op'] ?? '', 'flag' => $view['filters']['flag'] ?? '', 'replay' => $replay !== null ? (string) $replay['id'] : ''];
+    if ($replay !== null) { $values['compare'] = $both !== null ? (string) $both['id'] : ''; }
+    $pick = function ($none, $skip = null) use ($items) {
+      $o = ['' => $none];
+      foreach (array_reverse($items) as $t) { if ($skip === null || $t['id'] !== $skip['id']) { $o[(string) $t['id']] = self::traceOption($t); } }
+      return $o;
+    };
     $count = function ($k) use ($items) { return count(array_filter($items, function ($t) use ($k) { return ($t[$k] ?? null) === true; })); };
     $rows = array_map(function ($t) {
       $happened = implode(', ', array_values(array_filter(self::TRACE_FLAGS, function ($k) use ($t) { return ($t[$k] ?? null) === true; })));
@@ -521,6 +549,7 @@ class LogPlugin {
     }, $view['items']);
     $blocks = [];
     if (!$tracesOn) { $blocks[] = ['type' => 'notice', 'level' => 'info', 'text' => 'Trace recording is off. These are the traces kept from when it was on; turn on Record traces in the settings to record more.']; }
+    if ($asked && $replay === null) { $blocks[] = ['type' => 'notice', 'level' => 'warning', 'text' => 'That trace is no longer kept.']; }
     $blocks[] = ['type' => 'stats', 'items' => [['label' => 'Traces', 'value' => count($items)], ['label' => 'Vetoed', 'value' => $count('veto'), 'level' => 'warning'], ['label' => 'Refused writes', 'value' => $count('refused'), 'level' => 'error']]];
     $blocks[] = [
       'type' => 'filters',
@@ -528,9 +557,11 @@ class LogPlugin {
         self::VIEW_FIELD,
         ['property' => 'op', 'title' => 'Operation', 'inputMethod' => 'select', 'options' => $opOptions],
         ['property' => 'flag', 'title' => 'Happened', 'inputMethod' => 'select', 'options' => ['' => 'Anything', 'veto' => 'A veto', 'refused' => 'A refused write']],
+        ['property' => 'replay', 'title' => 'Replay', 'inputMethod' => 'select', 'options' => $pick('None')],
       ],
       'values' => $values,
     ];
+    if ($replay !== null) { $blocks[count($blocks) - 1]['fields'][] = ['property' => 'compare', 'title' => 'Compare with', 'inputMethod' => 'select', 'options' => $pick('Nothing', $replay)]; }
     $blocks[] = [
       'type' => 'actions',
       'items' => [
@@ -540,6 +571,11 @@ class LogPlugin {
         ['id' => 'delete-all-traces', 'label' => 'Delete all', 'icon' => 'icons:delete-forever', 'variant' => 'danger', 'operation' => 'logTraceDelete', 'body' => ['all' => true], 'confirm' => 'Delete every trace? This cannot be undone.'],
       ],
     ];
+    if ($replay !== null) {
+      $block = ['type' => 'trace', 'caption' => 'Trace ' . self::traceOption($replay) . ($both !== null ? ', compared with ' . self::traceOption($both) : ''), 'trace' => self::traceLine($replay)];
+      if ($both !== null) { $block['compare'] = self::traceLine($both); }
+      $blocks[] = $block;
+    }
     $blocks[] = [
       'type' => 'table',
       'caption' => 'Traces',
@@ -556,6 +592,7 @@ class LogPlugin {
       'rows' => array_values($rows),
       'rowKey' => 'id',
       'select' => true,
+      'rowAction' => ['label' => 'Replay', 'icon' => 'av:play-arrow', 'param' => 'replay'],
       'empty' => $view['filters'] ? 'No traces match these filters.' : ($tracesOn ? 'No traces yet: each request that runs a transaction adds one.' : 'No traces are kept.'),
       'paging' => ['page' => $view['page'], 'pageSize' => $view['pageSize'], 'total' => $view['total'], 'pageSizes' => self::PAGE_SIZES],
     ];

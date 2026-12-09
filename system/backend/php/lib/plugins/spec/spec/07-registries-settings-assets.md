@@ -49,8 +49,9 @@ Plugins get admin UI in one place, the workbench's **Plugins** area, without shi
 | `notice` | a message with its level | nothing |
 | `stats` | a row of labelled counts | nothing |
 | `filters` | `simple-fields` fields with their current `values` | the values as query values, page reset to 1 |
-| `table` | a table with its caption, typed columns (`time` in the viewer's locale, `level` as a pill, `code` monospace), optional row checkboxes, and paging | `page` and `pageSize` as query values; checked `rowKey` values to actions |
+| `table` | a table with its caption, typed columns (`time` in the viewer's locale, `level` as a pill, `code` monospace), optional row checkboxes, an optional `rowAction` button on every row (icon plus label), and paging | `page` and `pageSize` as query values; checked `rowKey` values to actions; a `rowAction` calls the screen again with its `param` set to the row's `rowKey` value |
 | `actions` | buttons, each an icon plus a label, with an optional confirm dialog | calls the named operation (below) |
+| `trace` | the trace player (`haxcms-trace-player`, from the element registry): one transaction in the spec/06 export format as lanes for the request, hooks, locks and each storage scope, with play, step, speed and a scrubber, and the same events as an ordered list (the default with reduced motion); with `compare`, two transactions side by side with their differences marked, ignoring `ms` and `waitedMs` | nothing; it is redrawn with the screen |
 
 - **The backend renders.** Paging, filtering and every action call the screen operation again with the new query, so what is shown is always what the plugin decided for that query. The screen's `query` echoes the values it used (after defaults and limits), and the workbench keeps them in the address, so a reload or a shared link returns to the same view.
 - **Actions** call one of the plugin's own operations: `body` as the request body, the checked rows as `ids` when `selection: required`, the current filter values when `filters: true`. A `download` action offers its formats and saves the answer under the name its `Content-Disposition` gives. Any other action shows the answer's `message`, or its `error` when refused, then redraws the screen with the same query.
@@ -58,7 +59,7 @@ Plugins get admin UI in one place, the workbench's **Plugins** area, without shi
 - **One renderer.** Every screen is drawn by the same core code with the same HAX elements, so screens match the rest of the admin area in spacing, color, dark mode and keyboard use, and fixing the renderer fixes every screen.
 - **Checked twice.** The validator checks `admin.yaml` (`schema/admin.schema.json`) and the screen operation; `tests/check-admin-screens.mjs` checks that every screen a plugin's test cases draw matches the schema, in every runtime it ships, and fails a plugin with a screen that no case draws.
 
-The log plugin (`core-plugins/log`) is the first screen: counts by level, filters by level, source and text, export as CSV, JSON, NDJSON or text, and delete selected, matching or all entries, a page at a time.
+The log plugin (`core-plugins/log`) is the first screen: counts by level, filters by level, source and text, export as CSV, JSON, NDJSON or text, and delete selected, matching or all entries, a page at a time. Its Traces view adds Replay on every row, which draws that trace in a `trace` block, and Compare with, which draws a second one beside it (spec/13 7b).
 
 ### 7.2 Merlin options and programs
 

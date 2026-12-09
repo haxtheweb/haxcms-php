@@ -304,3 +304,55 @@
         expect:
           status: 200
           contains: ['"site":null,"haxcms":{"version":"26.10.1","runtime":"nodejs","target":"cli"},"caller":{"name":"unknown","declared":true},"events":[', '"site":"6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f","haxcms":{"version":"26.10.1","runtime":"php","target":"server"},"caller":{"name":"haxcms-mcp","version":"1.4.0","declared":true},"events":[']
+- id: log-017
+  title: "the traces screen replays a trace with the trace player, and compares two"
+  operation: logScreen
+  given: "three kept traces, one recorded by haxcms-php for haxcms-mcp"
+  when: "the screen is asked for the traces view, then to replay trace 3, then to compare it with trace 1, then to replay a trace that is no longer kept"
+  then: "every row has a Replay button that sets replay; replaying adds a Compare with filter and a trace block holding the trace in the spec/06 export format; comparing adds the second trace; an unknown trace is a notice, not an error"
+  run:
+    stores:
+      traces:
+        next: 4
+        items:
+          - { id: 1, time: "2026-12-01T09:00:00.000Z", trace: t1, origin: "operation:saveOutline", op: saveOutline, site: null, status: 200, durationMs: 4, veto: false, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveOutline }, { seq: 1, ms: 4, kind: response, op: saveOutline, status: 200 }] }
+          - { id: 2, time: "2026-12-01T09:01:00.000Z", trace: t2, origin: "operation:saveNode", op: saveNode, site: null, status: 409, durationMs: 2, veto: true, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveNode }, { seq: 1, ms: 2, kind: response, op: saveNode, status: 409 }] }
+          - { id: 3, time: "2026-12-01T09:02:00.000Z", trace: t3, origin: "operation:saveOutline", op: saveOutline, site: 6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f, haxcms: { version: 26.10.1, runtime: php, target: server }, caller: { name: haxcms-mcp, version: 1.4.0, declared: true }, status: 200, durationMs: 3, veto: false, refused: false, events: [{ seq: 0, ms: 0, kind: request, op: saveOutline }, { seq: 1, ms: 1, kind: hook, hook: entity.before.update, result: ok, plugins: [fx-probe-a] }, { seq: 2, ms: 3, kind: response, op: saveOutline, status: 200 }] }
+    steps:
+      - call: { operation: logScreen, query: { view: traces } }
+        expect:
+          status: 200
+          body:
+            query: { view: traces, replay: "" }
+            blocks:
+              - { type: notice }
+              - { type: stats }
+              - { type: filters, fields: [{ property: view }, { property: op }, { property: flag }, { property: replay, title: Replay, options: { "": None, "3": "#3 · saveOutline · 200", "2": "#2 · saveNode · 409", "1": "#1 · saveOutline · 200" } }] }
+              - { type: actions }
+              - { type: table, rowKey: id, rowAction: { label: Replay, icon: "av:play-arrow", param: replay } }
+          notContains: ['"type":"trace"', '"property":"compare"']
+      - call: { operation: logScreen, query: { view: traces, replay: "3" } }
+        expect:
+          status: 200
+          body:
+            query: { view: traces, replay: "3", compare: "" }
+            blocks:
+              - { type: notice }
+              - { type: stats }
+              - { type: filters, fields: [{ property: view }, { property: op }, { property: flag }, { property: replay }, { property: compare, title: Compare with, options: { "": Nothing, "2": "#2 · saveNode · 409", "1": "#1 · saveOutline · 200" } }], values: { replay: "3", compare: "" } }
+              - { type: actions }
+              - { type: trace, caption: "Trace #3 · saveOutline · 200", trace: { format: 1, trace: t3, origin: "operation:saveOutline", site: 6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f, haxcms: { version: 26.10.1, runtime: php, target: server }, caller: { name: haxcms-mcp, version: 1.4.0, declared: true }, events: [{ seq: 0, kind: request }, { seq: 1, kind: hook, hook: entity.before.update, plugins: [fx-probe-a] }, { seq: 2, kind: response, status: 200 }] } }
+              - { type: table }
+          notContains: ['"compare":{', '"refused":false', '"time":"2026-12-01T09:02:00.000Z","trace"']
+      - call: { operation: logScreen, query: { view: traces, replay: "3", compare: "1" } }
+        expect:
+          status: 200
+          body:
+            query: { replay: "3", compare: "1" }
+            blocks: [{ type: notice }, { type: stats }, { type: filters }, { type: actions }, { type: trace, caption: "Trace #3 · saveOutline · 200, compared with #1 · saveOutline · 200", trace: { trace: t3 }, compare: { format: 1, trace: t1, site: null, events: [{ seq: 0, kind: request }, { seq: 1, kind: response }] } }, { type: table }]
+      - call: { operation: logScreen, query: { view: traces, replay: "3", compare: "3" } }
+        expect: { status: 200, body: { query: { replay: "3", compare: "" } }, notContains: ['"compare":{'] }
+      - call: { operation: logScreen, query: { view: traces, replay: "9" } }
+        expect: { status: 200, body: { query: { replay: "" }, blocks: [{ type: notice, level: info }, { type: notice, level: warning, text: "That trace is no longer kept." }, { type: stats }, { type: filters }, { type: actions }, { type: table }] }, notContains: ['"type":"trace"'] }
+      - call: { operation: logScreen, query: { view: traces, replay: "3<b>" } }
+        expect: { status: 200, body: { query: { replay: "" } }, notContains: ['"type":"trace"', "<b>"] }

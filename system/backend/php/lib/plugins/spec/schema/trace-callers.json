@@ -7,7 +7,7 @@
   "callers": {
     "workbench": "the HAXcms site dashboard (app-hax)",
     "hax-editor": "the HAX page editor",
-    "hax-cli": "the hax command line tool, when it calls a backend over HTTP",
+    "hax-cli": "the hax command line tool (in-process, through HAX_CLIENT and the haxcms-nodejs CLI bridge)",
     "haxcms-mcp": "the HAXcms MCP server (https://github.com/haxtheweb/haxcms-mcp)"
   }
 }
