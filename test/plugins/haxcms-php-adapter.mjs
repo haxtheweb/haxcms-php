@@ -53,6 +53,9 @@ class PhpBackend {
   set execFakes(v) { this.env.execFakes = v; }
   set fetchFakes(v) { this.env.fetchFakes = v; }
   set urlAliases(v) { this.env.urlAliases = v; }
+  // a runner's --traces (spec/06, Comparing engines in CI): record every transaction, then read the lines back
+  set traceAll(v) { this.env.traceAll = Boolean(v); }
+  exportTraces() { return this.rpc("exportTraces"); }
   // an upload saved to disk, by handle (spec/13 archive): the step runner needs the handle at once, so it is chosen
   // here and the PHP engine learns it with the next call
   registerUpload(path, id = null) {

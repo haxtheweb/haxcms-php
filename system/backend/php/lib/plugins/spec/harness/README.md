@@ -14,6 +14,9 @@ node harness/run-cases.mjs conformance/reference/example --runtime nodejs
 node harness/run-cases.mjs conformance/reference/example --json
 node harness/run-cases.mjs conformance/reference/example --json --outputs   # every step's output, to compare two backends case by case
 node harness/run-cases.mjs conformance/reference/example --runtime php --backend ../haxcms-php/test/plugins/haxcms-php-adapter.mjs
+node harness/run-cases.mjs conformance/reference/example --runtime php --traces traces/example.ndjson   # every transaction as a spec/06 trace line
+node scripts/export-traces.mjs --out traces --runtime nodejs && node scripts/export-traces.mjs --out traces --runtime php
+node scripts/trace-diff.mjs traces/reference-nodejs.ndjson traces/reference-php.ndjson   # first event where two engines part (spec/06, Comparing engines in CI)
 ```
 
 ## Writing an executable case

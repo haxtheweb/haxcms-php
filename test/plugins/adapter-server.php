@@ -71,6 +71,7 @@ while (($line = fgets(STDIN)) !== false) {
             if (array_key_exists('fetchFakes', $env)) { $engine->fetchFakes = $env['fetchFakes'] ?: []; }
             foreach (($env['uploads'] ?? []) as $handle => $path) { HAXCMSPluginEngine::registerUpload($path, $handle); }
             if (array_key_exists('urlAliases', $env)) { $engine->urlAliases = $env['urlAliases'] ?: []; }
+            if (array_key_exists('traceAll', $env)) { $engine->traceAll = (bool) $env['traceAll']; }
         }
         switch ($msg['m']) {
             case 'create':
@@ -103,6 +104,9 @@ while (($line = fgets(STDIN)) !== false) {
             case 'txEnd':
                 $engine->endTransaction(array_pop($openTx), $a[0] ?? null);
                 $r = true;
+                break;
+            case 'exportTraces':
+                $r = $engine->exportedTraces;
                 break;
             case 'siteFileExists':
                 $r = file_exists($engine->site['path'] . '/' . $a[0]);

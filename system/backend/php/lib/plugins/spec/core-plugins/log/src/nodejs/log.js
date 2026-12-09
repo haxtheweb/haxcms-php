@@ -195,7 +195,8 @@ export function keepTraces(settings) {
 
 /**
  * Where a trace came from (spec/06, Traces): the backend core says recorded it and the client the request declared,
- * from the traceInfo core hands a trace subscriber. Only the known fields are kept, as plain strings.
+ * from the traceInfo core hands a trace subscriber, and who the request said drove it (agent or human). Only the
+ * known fields are kept, as plain strings.
  */
 export function traceSource(info) {
   const i = info && typeof info === "object" ? info : {};
@@ -205,16 +206,18 @@ export function traceSource(info) {
   return {
     haxcms: h ? { version: str(h.version), runtime: str(h.runtime), target: str(h.target) } : null,
     caller: c && str(c.name) ? { name: str(c.name), ...(str(c.version) ? { version: str(c.version) } : {}), declared: true } : null,
+    actor: i.actor === "agent" || i.actor === "human" ? i.actor : null,
   };
 }
 
-/** One line for the screen: the backend, its version and target, and the declared client, if any. */
+/** One line for the screen: the backend, its version and target, the declared client and who drove it, if known. */
 export function generatedBy(t) {
   const h = t && t.haxcms;
   const c = t && t.caller;
   const backend = h ? [h.runtime, h.version].filter((x) => x).join(" ") + (h.target ? ` (${h.target})` : "") : "";
   const via = c ? `via ${c.name === "unknown" ? "an unknown client" : [c.name, c.version].filter((x) => x).join(" ")}` : "";
-  return [backend, via].filter((x) => x).join(", ");
+  const by = t && t.actor === "agent" ? "by an agent" : t && t.actor === "human" ? "by a person" : "";
+  return [backend, via, by].filter((x) => x).join(", ");
 }
 
 /** The record kept for one transaction: its id, where it came from, what it did and how it ended, and its events. */
@@ -289,9 +292,9 @@ export function removeTraces(items, body) {
 }
 
 /** The NDJSON export in the spec/06 trace format: one transaction per line, { trace, origin, site, events }. */
-/** One kept trace as a spec/06 export line (Format); haxcms and caller only when they were recorded. */
+/** One kept trace as a spec/06 export line (Format); haxcms, caller and actor only when they were recorded. */
 export function traceLine(t) {
-  return { format: TRACE_FORMAT, trace: t.trace ?? null, origin: t.origin ?? null, site: t.site ?? null, ...(t.haxcms ? { haxcms: t.haxcms } : {}), ...(t.caller ? { caller: t.caller } : {}), events: Array.isArray(t.events) ? t.events : [] };
+  return { format: TRACE_FORMAT, trace: t.trace ?? null, origin: t.origin ?? null, site: t.site ?? null, ...(t.haxcms ? { haxcms: t.haxcms } : {}), ...(t.caller ? { caller: t.caller } : {}), ...(t.actor ? { actor: t.actor } : {}), events: Array.isArray(t.events) ? t.events : [] };
 }
 
 export function renderTraces(items) {

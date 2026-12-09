@@ -576,6 +576,45 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame(array('name' => 'haxcms-mcp', 'version' => '1.4.0', 'declared' => true), $info['caller']);
     }
 
+    /**
+     * spec/06 Traces, "Where it came from": who the request said drove it (X-HAX-Actor), agent or human in any case,
+     * and nothing else; mirrors the actor test in haxcms-nodejs test/unit/plugin-platform.test.cjs.
+     */
+    public function testAnOutlineSaveTraceRecordsTheActor(): void
+    {
+        $site = $this->buildSite();
+        $this->plugins(array('fx-trace'));
+        $seen = array();
+        foreach (array('Agent', 'human', 'robot<b>', null) as $actor) {
+            if ($actor === null) {
+                unset($_SERVER['HTTP_X_HAX_ACTOR']);
+            } else {
+                $_SERVER['HTTP_X_HAX_ACTOR'] = $actor;
+            }
+            try {
+                $result = $this->runOutline($this->sent());
+            } finally {
+                unset($_SERVER['HTTP_X_HAX_ACTOR']);
+            }
+            $this->assertArrayNotHasKey('__failed', $result, json_encode($result));
+            $traced = $this->traced($site);
+            $seen[] = $traced['info']['actor'] ?? null;
+            $this->assertStringNotContainsString('robot', json_encode($traced));
+        }
+        $this->assertSame(array('agent', 'human', null, null), $seen);
+    }
+
+    public function testADeclaredActorIsOnlyAgentOrHuman(): void
+    {
+        $engine = new HAXCMSPluginEngine(array('site' => null));
+        $this->assertSame('agent', $engine->declaredActor('AGENT'));
+        $this->assertSame('human', $engine->declaredActor(array(' human ')));
+        $this->assertNull($engine->declaredActor('robot'));
+        $this->assertNull($engine->declaredActor(''));
+        $this->assertNull($engine->declaredActor(null));
+        $this->assertSame('agent', HAXCMSPluginEngine::actorHeader(array('X-HAX-Actor' => 'agent')));
+    }
+
     /** A request with no X-HAX-Client records no caller; the save answers exactly as with one. */
     public function testAnOutlineSaveWithNoDeclaredClientRecordsNoCaller(): void
     {

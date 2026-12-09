@@ -396,10 +396,11 @@ class LogPlugin {
     return [
       'haxcms' => $h !== null ? ['version' => $str($h['version'] ?? null), 'runtime' => $str($h['runtime'] ?? null), 'target' => $str($h['target'] ?? null)] : null,
       'caller' => $caller,
+      'actor' => (($i['actor'] ?? null) === 'agent' || ($i['actor'] ?? null) === 'human') ? $i['actor'] : null,
     ];
   }
 
-  // one line for the screen: the backend, its version and target, and the declared client; mirrors generatedBy
+  // one line for the screen: the backend, its version and target, the declared client and who drove it; mirrors generatedBy
   private static function generatedBy($t) {
     $h = $t['haxcms'] ?? null;
     $c = $t['caller'] ?? null;
@@ -412,7 +413,9 @@ class LogPlugin {
     if (is_array($c)) {
       $via = 'via ' . (($c['name'] ?? '') === 'unknown' ? 'an unknown client' : implode(' ', array_values(array_filter([$c['name'] ?? null, $c['version'] ?? null], function ($x) { return $x !== null && $x !== ''; }))));
     }
-    return implode(', ', array_values(array_filter([$backend, $via], function ($x) { return $x !== ''; })));
+    $actor = $t['actor'] ?? null;
+    $by = $actor === 'agent' ? 'by an agent' : ($actor === 'human' ? 'by a person' : '');
+    return implode(', ', array_values(array_filter([$backend, $via, $by], function ($x) { return $x !== ''; })));
   }
 
   private static function traceRecord($subject, $events, $site, $time) {
@@ -499,6 +502,7 @@ class LogPlugin {
     $line = ['format' => self::TRACE_FORMAT, 'trace' => $t['trace'] ?? null, 'origin' => $t['origin'] ?? null, 'site' => $t['site'] ?? null];
     if (!empty($t['haxcms'])) { $line['haxcms'] = $t['haxcms']; }
     if (!empty($t['caller'])) { $line['caller'] = $t['caller']; }
+    if (!empty($t['actor'])) { $line['actor'] = $t['actor']; }
     $line['events'] = isset($t['events']) && is_array($t['events']) ? array_values($t['events']) : [];
     return $line;
   }

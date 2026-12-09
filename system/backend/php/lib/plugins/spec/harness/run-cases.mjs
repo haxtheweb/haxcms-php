@@ -2,6 +2,7 @@
 // hax-plugin-test: run a plugin's executable test cases (tests/cases/*.yaml with a `run` block) through the
 // reference harness, in Node, in PHP, or both. With both, every case must also give the same result in each.
 // Usage: node harness/run-cases.mjs <plugin folder> [--runtime nodejs|php|both] [--target <target>] [--json [--outputs]] [--backend <adapter module>]
+//        [--traces <file> [--trace-label <engine>]]   every case's transactions as spec/06 trace lines, labelled <engine>-<runtime>
 // --target runs the cases as that deployment target (spec/14); a case written for one target (run.target) runs only there.
 import { readFileSync, readdirSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const backendArg = args.includes("--backend") ? args[args.indexOf("--backend") + 1] : null;
 const backendFactory = backendArg ? await import((await import("node:url")).pathToFileURL((await import("node:path")).resolve(backendArg)).href) : null;
-const dir = resolve(args.find((a, i) => !a.startsWith("--") && !["--backend", "--runtime", "--target"].includes(args[i - 1])) || ".");
+const dir = resolve(args.find((a, i) => !a.startsWith("--") && !["--backend", "--runtime", "--target", "--traces", "--trace-label"].includes(args[i - 1])) || ".");
 const targetArg = args.includes("--target") ? args[args.indexOf("--target") + 1] : null;
 const runtimeArg = (args.find((a) => a.startsWith("--runtime=")) || "").split("=")[1] || (args.includes("--runtime") ? args[args.indexOf("--runtime") + 1] : "both");
 const asJson = args.includes("--json");
@@ -48,12 +49,17 @@ function companionThatCannotRun(c) {
   return null;
 }
 import { step } from "./steps.mjs";
+import { traceFileArg, traceLabelArg, startTraceFile, recordTraces, saveCaseTraces } from "./trace-export.mjs";
+const traceFile = traceFileArg(args);
+const traceLabel = traceLabelArg(args, backendArg ? "backend" : "reference");
+startTraceFile(traceFile);
 
 async function runCase(c, runtime) {
   const r = c.run;
   const opts = { haxcmsVersion: r.haxcmsVersion || "26.10.1", runtime, ...(r.user ? { user: r.user } : {}), ...(r.target || targetArg ? { target: r.target || targetArg } : {}) };
   // --backend <module>: a real backend's adapter (spec/13 section 9) exporting createBackend(opts); default is the reference
   const backend = backendFactory ? await backendFactory.createBackend(opts) : new MemoryBackend(opts);
+  if (traceFile) recordTraces(backend);
   await backend.load([dir, ...(r.with || []).map((w) => join(root, w))], { settings: { [manifest.id]: r.settings || {} }, stores: { [manifest.id]: r.stores || {} }, records: r.records });
   backend.execFakes = r.exec || {};
   backend.caseDir = dir;
@@ -79,6 +85,7 @@ async function runCase(c, runtime) {
     const { log, statusOf, ...rest } = res.out;
     outs.push(rest);
   }
+  await saveCaseTraces(traceFile, backend, c.id, `${traceLabel}-${runtime}`);
   return { out: outs, errors };
 }
 

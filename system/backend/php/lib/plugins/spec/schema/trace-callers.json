@@ -1,13 +1,15 @@
 {
-  "$comment": "Where a trace came from (spec/06, Traces). A HAX client that calls a backend over HTTP may name itself in the header below as <name>/<version>. A backend records it on a trace only as one of these names and a version matching versionPattern; any other value is recorded as the name unknown, and the raw header value is never kept. It is declared by the caller, not verified: it never changes what a request may do or how it is answered.",
+  "$comment": "Where a trace came from (spec/06, Traces). A HAX client that calls a backend over HTTP may name itself in the header below as <name>/<version>. A backend records it on a trace only as one of these names and a version matching versionPattern; any other value is recorded as the name unknown, and the raw header value is never kept. It is declared by the caller, not verified: it never changes what a request may do or how it is answered. The actor header says who drove the request, an agent or a human; a backend records it as one of actors (any case) and drops any other value. It is a claim in the same way.",
   "format": 1,
   "header": "X-HAX-Client",
   "maxLength": 64,
   "versionPattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,6}(-[0-9A-Za-z.]{1,20})?$",
+  "actorHeader": "X-HAX-Actor",
+  "actors": ["agent", "human"],
   "callers": {
     "workbench": "the HAXcms site dashboard (app-hax)",
     "hax-editor": "the HAX page editor",
-    "hax-cli": "the hax command line tool (in-process, through HAX_CLIENT and the haxcms-nodejs CLI bridge)",
+    "hax-cli": "the hax command line tool (in-process, through HAX_CLIENT and the haxcms-nodejs CLI bridge; the backend runs as target cli)",
     "haxcms-mcp": "the HAXcms MCP server (https://github.com/haxtheweb/haxcms-mcp)"
   }
 }
