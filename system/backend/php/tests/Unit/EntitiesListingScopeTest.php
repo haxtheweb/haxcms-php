@@ -134,11 +134,11 @@ class EntitiesListingScopeTest extends TestCase
         $_SERVER['HTTP_X_HAXCMS_SITE_TOKEN'] = 'valid-site-token';
         $merged = $this->listEntities(true);
         $this->assertSame(200, $merged['status']);
-        $this->assertSame(10, $merged['data']['count']);
+        $this->assertSame(11, $merged['data']['count']);
         $system = $this->listEntities(true, 'system');
         $types = array_column($system['data']['entities'], 'type');
         sort($types);
-        $this->assertSame(array('config', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(array('config', 'job', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
     }
 
     public function testEmptyRequirementMakesAuthOptionalInAnyOrder(): void

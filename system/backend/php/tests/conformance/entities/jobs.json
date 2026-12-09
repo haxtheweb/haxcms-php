@@ -1,0 +1,952 @@
+{
+  "title": "Jobs (the job entity)",
+  "spec": "ENTITIES.md#jobs-the-job-entity",
+  "start": "2026-12-08T12:00:00.000Z",
+  "limits": {
+    "workingPerOwner": 2,
+    "stallSeconds": 300,
+    "defaultTimeLimitSeconds": 1800,
+    "retainSeconds": 86400
+  },
+  "notes": "Kinds are scripts: step reports a step (and progress), elapse moves the test clock forward inside the runner, result ends the job with that result, fail throws a job error with that message, crash throws any other error. start creates the job without running it; run runs one job's runner in the test process and returns the job and the ids of queued jobs it moved to working (next); get, list and start return next too. Every job expectation is a subset of the job as the client sees it.",
+  "definition": {
+    "type": "job",
+    "scope": "system",
+    "description": "Long-running work started by a route (site download, export, Waypoint beam), one document per job, private to the person who started it",
+    "primaryKey": "id",
+    "uniqueKeys": ["id"],
+    "requiredFields": ["id"],
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "system",
+      "location": "jobs/{key}.json",
+      "keyPattern": "machine-name",
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "owner", "state", "createdAt"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "state": {
+            "enum": ["queued", "working", "done", "failed", "cancelled"]
+          },
+          "steps": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "step": {
+            "type": ["string", "null"],
+            "maxLength": 64
+          },
+          "progress": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "done": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": ["integer", "null"],
+                "minimum": 1
+              }
+            }
+          },
+          "input": {
+            "type": "object"
+          },
+          "result": {
+            "type": ["object", "null"]
+          },
+          "error": {
+            "type": ["string", "null"],
+            "maxLength": 500
+          },
+          "cancelRequested": {
+            "type": "boolean"
+          },
+          "timeLimitSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "createdAt": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "startedAt": {
+            "type": ["string", "null"],
+            "maxLength": 64
+          },
+          "heartbeatAt": {
+            "type": ["string", "null"],
+            "maxLength": 64
+          },
+          "finishedAt": {
+            "type": ["string", "null"],
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "supportedOperations": ["load", "list", "save", "delete"],
+    "endpoints": ["/system/api/v1/jobs", "/system/api/v1/jobs/{jobId}"],
+    "formats": ["json"],
+    "auth": "authenticated",
+    "enabled": true
+  },
+  "kinds": {
+    "export": {
+      "steps": ["collect", "zip"],
+      "timeLimitSeconds": 600,
+      "script": [
+        {
+          "step": "collect"
+        },
+        {
+          "step": "zip",
+          "progress": {
+            "done": 1,
+            "total": 2
+          }
+        },
+        {
+          "step": "zip",
+          "progress": {
+            "done": 2,
+            "total": 2
+          }
+        },
+        {
+          "result": {
+            "url": "files/export.zip"
+          }
+        }
+      ]
+    },
+    "refused": {
+      "steps": ["collect"],
+      "script": [
+        {
+          "step": "collect"
+        },
+        {
+          "fail": "The site could not be read."
+        }
+      ]
+    },
+    "crashes": {
+      "steps": ["collect"],
+      "script": [
+        {
+          "step": "collect"
+        },
+        {
+          "crash": "ENOENT: no such file, open '/srv/private/site.json'"
+        }
+      ]
+    },
+    "slow": {
+      "steps": ["collect", "zip"],
+      "timeLimitSeconds": 60,
+      "script": [
+        {
+          "step": "collect"
+        },
+        {
+          "elapse": 61
+        },
+        {
+          "step": "zip"
+        },
+        {
+          "result": {}
+        }
+      ]
+    },
+    "wanders": {
+      "steps": ["collect"],
+      "script": [
+        {
+          "step": "somewhere-else"
+        },
+        {
+          "result": {}
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "JOB-01",
+      "title": "the job entity in entities.yaml is this file's definition",
+      "steps": [
+        {
+          "op": "definitionMatches",
+          "expect": {
+            "matches": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-02",
+      "title": "starting a job writes a working record with a job id, the kind's steps and its time limit",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada",
+          "input": {
+            "siteName": "demo"
+          },
+          "expect": {
+            "idPattern": "^job-[0-9a-f]{20}$",
+            "job": {
+              "kind": "export",
+              "state": "working",
+              "steps": ["collect", "zip"],
+              "step": null,
+              "progress": null,
+              "result": null,
+              "error": null,
+              "cancelRequested": false,
+              "createdAt": "2026-12-08T12:00:00.000Z",
+              "startedAt": "2026-12-08T12:00:00.000Z",
+              "finishedAt": null
+            }
+          }
+        },
+        {
+          "op": "readRecord",
+          "job": "a",
+          "expect": {
+            "record": {
+              "kind": "export",
+              "owner": "ada",
+              "state": "working",
+              "steps": ["collect", "zip"],
+              "step": null,
+              "progress": null,
+              "input": {
+                "siteName": "demo"
+              },
+              "result": null,
+              "error": null,
+              "cancelRequested": false,
+              "timeLimitSeconds": 600,
+              "createdAt": "2026-12-08T12:00:00.000Z",
+              "startedAt": "2026-12-08T12:00:00.000Z",
+              "heartbeatAt": null,
+              "finishedAt": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-03",
+      "title": "a kind that is not registered, or no owner, is refused and nothing is written",
+      "steps": [
+        {
+          "op": "start",
+          "kind": "nope",
+          "owner": "ada",
+          "expect": {
+            "error": "unknown-kind"
+          }
+        },
+        {
+          "op": "start",
+          "kind": "export",
+          "owner": "",
+          "expect": {
+            "error": "owner-required"
+          }
+        },
+        {
+          "op": "list",
+          "owner": "ada",
+          "expect": {
+            "jobs": []
+          }
+        },
+        {
+          "op": "listDir",
+          "path": "{system}/jobs",
+          "expect": {
+            "names": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-04",
+      "title": "a job runs its steps to done, with the last step, progress and result",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "done",
+              "step": "zip",
+              "progress": {
+                "done": 2,
+                "total": 2
+              },
+              "result": {
+                "url": "files/export.zip"
+              },
+              "error": null,
+              "finishedAt": "2026-12-08T12:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-05",
+      "title": "a job error fails the job with the runner's message",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "refused",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "failed",
+              "step": "collect",
+              "result": null,
+              "error": "The site could not be read."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-06",
+      "title": "any other error fails the job with a general message, never the exception's text",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "crashes",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "failed",
+              "error": "The job stopped because of an error."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-07",
+      "title": "a step the kind does not declare stops the job",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "wanders",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "failed",
+              "error": "The job stopped because of an error.",
+              "step": null
+            }
+          }
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "step",
+          "job": "b",
+          "step": "upload",
+          "expect": {
+            "error": "unknown-step"
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-08",
+      "title": "a job is only seen by its owner; anyone else gets not found",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "get",
+          "job": "a",
+          "owner": "grace",
+          "expect": {
+            "error": "not-found"
+          }
+        },
+        {
+          "op": "cancel",
+          "job": "a",
+          "owner": "grace",
+          "expect": {
+            "error": "not-found"
+          }
+        },
+        {
+          "op": "list",
+          "owner": "grace",
+          "expect": {
+            "jobs": []
+          }
+        },
+        {
+          "op": "get",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-09",
+      "title": "an id that is not a job id is not found",
+      "steps": [
+        {
+          "op": "getId",
+          "id": "../plugins/logging",
+          "owner": "ada",
+          "expect": {
+            "error": "not-found"
+          }
+        },
+        {
+          "op": "getId",
+          "id": "job-XYZ",
+          "owner": "ada",
+          "expect": {
+            "error": "not-found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-10",
+      "title": "list is the owner's jobs, newest first",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 1
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "refused",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "c",
+          "kind": "export",
+          "owner": "grace"
+        },
+        {
+          "op": "list",
+          "owner": "ada",
+          "expect": {
+            "jobs": ["b", "a"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-11",
+      "title": "an owner's third job waits; when a job finishes the oldest waiting job takes its slot",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "export",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 1
+        },
+        {
+          "op": "start",
+          "as": "c",
+          "kind": "export",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "queued",
+              "startedAt": null
+            }
+          }
+        },
+        {
+          "op": "start",
+          "as": "d",
+          "kind": "export",
+          "owner": "grace",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "done"
+            },
+            "next": ["c"]
+          }
+        },
+        {
+          "op": "get",
+          "job": "c",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working",
+              "startedAt": "2026-12-08T12:00:01.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-12",
+      "title": "cancelling a queued job cancels it at once",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "c",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "cancel",
+          "job": "c",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "cancelled",
+              "finishedAt": "2026-12-08T12:00:00.000Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-13",
+      "title": "cancelling a working job stops it at its next step report",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "cancel",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working",
+              "cancelRequested": true
+            }
+          }
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "cancelled",
+              "result": null,
+              "step": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-14",
+      "title": "a finished job cannot be cancelled and does not change",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a"
+        },
+        {
+          "op": "cancel",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "error": "job-finished"
+          }
+        },
+        {
+          "op": "get",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "done",
+              "cancelRequested": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-15",
+      "title": "a working job with no heartbeat for over 300 seconds is failed as stalled when read, and frees its slot",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "c",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "step",
+          "job": "a",
+          "step": "collect"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 290
+        },
+        {
+          "op": "step",
+          "job": "b",
+          "step": "collect"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 11
+        },
+        {
+          "op": "get",
+          "job": "b",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        },
+        {
+          "op": "get",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "failed",
+              "error": "stalled",
+              "finishedAt": "2026-12-08T12:05:01.000Z"
+            },
+            "next": ["c"]
+          }
+        },
+        {
+          "op": "readRecord",
+          "job": "a",
+          "expect": {
+            "record": {
+              "state": "failed",
+              "error": "stalled"
+            }
+          }
+        },
+        {
+          "op": "get",
+          "job": "c",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "working"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-16",
+      "title": "a queued job never stalls",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "b",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "start",
+          "as": "c",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "step",
+          "job": "a",
+          "step": "collect"
+        },
+        {
+          "op": "step",
+          "job": "b",
+          "step": "collect"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 200
+        },
+        {
+          "op": "step",
+          "job": "a",
+          "step": "zip"
+        },
+        {
+          "op": "step",
+          "job": "b",
+          "step": "zip"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 200
+        },
+        {
+          "op": "get",
+          "job": "c",
+          "owner": "ada",
+          "expect": {
+            "job": {
+              "state": "queued"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-17",
+      "title": "a step past the kind's time limit fails the job",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "slow",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a",
+          "expect": {
+            "job": {
+              "state": "failed",
+              "error": "time-limit",
+              "step": "collect"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-18",
+      "title": "finished jobs are removed 24 hours after they finish, at the next list or start",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada"
+        },
+        {
+          "op": "run",
+          "job": "a"
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 86399
+        },
+        {
+          "op": "list",
+          "owner": "ada",
+          "expect": {
+            "jobs": ["a"]
+          }
+        },
+        {
+          "op": "clock",
+          "advanceSeconds": 2
+        },
+        {
+          "op": "list",
+          "owner": "ada",
+          "expect": {
+            "jobs": []
+          }
+        },
+        {
+          "op": "listDir",
+          "path": "{system}/jobs",
+          "expect": {
+            "names": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "JOB-19",
+      "title": "what the client sees leaves out owner, input and heartbeat",
+      "steps": [
+        {
+          "op": "start",
+          "as": "a",
+          "kind": "export",
+          "owner": "ada",
+          "input": {
+            "siteName": "demo"
+          }
+        },
+        {
+          "op": "step",
+          "job": "a",
+          "step": "collect"
+        },
+        {
+          "op": "get",
+          "job": "a",
+          "owner": "ada",
+          "expect": {
+            "keys": [
+              "cancelRequested",
+              "createdAt",
+              "error",
+              "finishedAt",
+              "id",
+              "kind",
+              "progress",
+              "result",
+              "startedAt",
+              "state",
+              "step",
+              "steps"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

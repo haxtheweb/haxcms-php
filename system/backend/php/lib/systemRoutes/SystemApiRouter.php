@@ -188,6 +188,11 @@ class SystemApiRouter
             );
         }
         SiteRouteUtils::invokeRouteHandler($handler, $context);
+        // haxtheweb/issues#3460: jobs a route started run after its answer
+        // has been sent (PHP-FPM); without FPM they already ran in the route
+        if (class_exists('HAXCMSJobs', false)) {
+            HAXCMSJobs::runDeferred();
+        }
         return true;
     }
     /**
