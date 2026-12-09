@@ -587,6 +587,24 @@ class ImporterCartridgePlugin {
    * @return array  [title, items, files?, site?, stats] or [error].
    */
   public function importPlatformConvert($ctx, $input) {
+    return $this->runImport($ctx, $input);
+  }
+
+  /**
+   * Implements contract import.platform, operation inspect.
+   *
+   * Converts the cartridge the same way convert does and counts what would come over: pages of each kind, the files, the outline of page titles, and what would be left out, so a screen can show "10 pages, 5 quizzes, 120 files" before importing. No page content and no file data come back.
+   *
+   * @param object $ctx    Platform context (spec/13), as for convert.
+   * @param array  $input  The same input as convert.
+   * @return array  [title, kinds => [<kind> => count, files], outline => [[title, children?]], warnings?] or [error].
+   */
+  public function importPlatformInspect($ctx, $input) {
+    return self::inspectOf($this->runImport($ctx, $input));
+  }
+
+  /** convert and inspect: unpack the cartridge and convert it. */
+  private function runImport($ctx, $input) {
     $f = (is_array($input['files'] ?? null) && count($input['files'])) ? ($input['files'][0] ?? []) : null;
     if ($f === null) { return ['error' => 'a Common Cartridge (.imscc) file is required']; }
     try {
@@ -595,5 +613,40 @@ class ImporterCartridgePlugin {
     } catch (\Throwable $e) { return ['error' => 'the file is not a zip archive']; }
     $include = is_array($input['include'] ?? null) ? array_values(array_filter($input['include'], function ($k) { return in_array($k, self::KINDS, true); })) : [];
     return $this->convert($texts, $media, (string) ($f['name'] ?? ''), $include);
+  }
+
+  // ---- inspect: what convert would bring over, counted, with no page content and no file data ----
+
+  /** The imported pages' outline, titles only: [[title, children?]], in the order convert lists them. */
+  private static function outlineOf($items) {
+    $titles = []; $kids = []; $roots = [];
+    foreach ($items as $it) {
+      $titles[$it['id']] = $it['title'];
+      if ($it['parent'] !== null && $it['parent'] !== $it['id'] && isset($titles[$it['parent']])) { $kids[$it['parent']][] = $it['id']; }
+      else { $roots[] = $it['id']; }
+    }
+    $build = function ($id) use (&$build, $kids, $titles) {
+      $node = ['title' => $titles[$id]];
+      if (!empty($kids[$id])) { $node['children'] = array_map($build, $kids[$id]); }
+      return $node;
+    };
+    return array_map($build, $roots);
+  }
+
+  /** A converted cartridge counted: [title, kinds => [<kind> => count (those present), files], outline, warnings?], or the error. */
+  private static function inspectOf($out) {
+    if (!is_array($out) || isset($out['error'])) { return $out; }
+    $s = $out['stats'];
+    $kinds = [];
+    foreach (self::KINDS as $k) { if (!empty($s['kinds'][$k])) { $kinds[$k] = $s['kinds'][$k]; } }
+    $kinds['files'] = $s['files'];
+    $warnings = [];
+    foreach ((array) ($s['skipped'] ?? []) as $k => $n) { if ($n) { $warnings[] = 'not imported: ' . $k . ' (' . $n . ')'; } }
+    foreach ((array) ($s['questions']['unconverted'] ?? []) as $k => $n) { $warnings[] = 'not converted: question type ' . $k . ' (' . $n . ')'; }
+    if (!empty($s['links']['unresolved'])) { $warnings[] = 'links with nowhere to go become text (' . $s['links']['unresolved'] . ')'; }
+    if (!empty($s['links']['missingFiles'])) { $warnings[] = 'files the course links to are missing (' . $s['links']['missingFiles'] . ')'; }
+    $result = ['title' => $out['title'], 'kinds' => $kinds, 'outline' => self::outlineOf($out['items'])];
+    if ($warnings) { $result['warnings'] = $warnings; }
+    return $result;
   }
 }

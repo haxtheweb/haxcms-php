@@ -7,7 +7,6 @@ include_once dirname(__FILE__) . '/imports/convertPressbooksToSite.php';
 include_once dirname(__FILE__) . '/imports/convertGitbookToSite.php';
 include_once dirname(__FILE__) . '/imports/convertNotionToSite.php';
 include_once dirname(__FILE__) . '/imports/convertWordpressToSite.php';
-include_once dirname(__FILE__) . '/imports/convertElmslnToSite.php';
 include_once dirname(__FILE__) . '/imports/convertDrupalToSite.php';
 include_once dirname(__FILE__) . '/imports/convertPloneToSite.php';
 include_once dirname(__FILE__) . '/imports/convertVitepressToSite.php';
@@ -20,7 +19,7 @@ include_once dirname(__FILE__) . '/imports/convertPluginToSite.php';
  * Dispatcher that routes platform import requests to the correct converter.
  *
  * Supported platforms: haxcms, html, pressbooks, gitbook, notion, wordpress,
- * elmsln, drupal, plone, vitepress, quarto, openstax, and any enabled
+ * drupal, plone, vitepress, quarto, openstax, and any enabled
  * import.platform plugin by its id (importer-hugo) or the id without
  * "importer-" (hugo); see imports/convertPluginToSite.php (haxtheweb/issues#3364).
  * Returns { status: 200, data: { items: [...], filename: string, ... } }
@@ -47,9 +46,6 @@ return function ($context) {
             break;
         case 'wordpress':
             haxcmsImportConvertWordpressToSite($context);
-            break;
-        case 'elmsln':
-            haxcmsImportConvertElmslnToSite($context);
             break;
         case 'drupal':
             haxcmsImportConvertDrupalToSite($context);

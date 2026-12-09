@@ -58,6 +58,7 @@ Turns a [Hugo](https://gohugo.io) site into a new site by reading its files as d
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | contract | `import.platform` convert | core calls it (chosen) | Reads a Hugo site from a GitHub repository (or an uploaded zip of one): one page per section, page bundle and content file, in Hugo's own order (weight, then newest first), titled, dated and tagged from front matter in YAML, TOML or JSON, with the built-in shortcodes that have a plain equivalent converted, links between pages pointed at the imported slugs, and the images and files pages use listed for the new site. |
+| contract | `import.platform` inspect | core calls it (chosen) | Reads the same Hugo site convert would and counts what it would bring over (pages, files), with the outline of page titles and what would be left out, so a screen can show it before importing. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

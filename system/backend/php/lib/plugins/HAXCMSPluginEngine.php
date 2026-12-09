@@ -2945,26 +2945,128 @@ class HAXCMSPluginEngine
         return $items;
     }
 
-    /** ctx->archive->read: a bounded zip reader core owns (the same limits and messages as the reference). */
-    public static function readZip($b64, array $o = [])
+    // ---- ctx->archive (spec/13): the bounded zip reader core owns. An archive is base64, a file entry from
+    // input.files ([name, data] or [name, upload]), or [path] on disk; an upload is read from the file core saved, a
+    // part at a time, never as a whole (haxtheweb/issues#3493). Same parsing and guards as the spec's reference
+    // engine (harness/memory-backend.mjs): Node and PHP read every archive alike. ----
+    const ZIP_MAX_ENTRIES = 5000;
+    const ZIP_MAX_BYTES = 104857600;
+    const ZIP_MAX_ENTRY_BYTES = 1073741824;
+    const ZIP_MAX_RATIO = 200;
+    const ZIP_RATIO_FLOOR = 1048576;
+
+    /** uploads core saved to disk, by the handle input.files carries */
+    private static $uploads = [];
+
+    /** A saved upload, for a plugin to read through ctx->archive: the handle goes in input.files as [name, upload, size]. */
+    public static function registerUpload($path, $id = null)
     {
-        $match = $o['match'] ?? '.*';
-        $maxEntries = $o['maxEntries'] ?? 5000;
-        $maxBytes = $o['maxBytes'] ?? 100 * 1024 * 1024;
-        $binary = !empty($o['binary']);
-        $buf = (string) base64_decode((string) $b64);
-        $u32 = function ($i) use ($buf) {
-            return unpack('V', substr($buf, $i, 4))[1];
-        };
-        $u16 = function ($i) use ($buf) {
-            return unpack('v', substr($buf, $i, 2))[1];
-        };
-        if (strlen($buf) < 22 || $u32(0) !== 0x04034b50) {
+        // a test may name the handle; core lets the engine choose it
+        if (!is_string($id) || $id === '') {
+            $id = 'upload-' . bin2hex(random_bytes(8));
+        }
+        self::$uploads[$id] = (string) $path;
+        return $id;
+    }
+
+    public static function forgetUpload($id)
+    {
+        unset(self::$uploads[(string) $id]);
+    }
+
+    public static function uploadCount()
+    {
+        return count(self::$uploads);
+    }
+
+    /** An archive argument resolved: ['path' => file] or ['bytes' => string]. */
+    public static function zipSource($source)
+    {
+        if (is_array($source)) {
+            if (isset($source['upload']) && is_string($source['upload']) && $source['upload'] !== '') {
+                if (!isset(self::$uploads[$source['upload']])) {
+                    throw new RuntimeException('the uploaded file is no longer available');
+                }
+                return ['path' => self::$uploads[$source['upload']]];
+            }
+            if (isset($source['path']) && is_string($source['path'])) {
+                return ['path' => $source['path']];
+            }
+            return ['bytes' => (string) base64_decode((string) ($source['data'] ?? ''))];
+        }
+        return ['bytes' => (string) base64_decode((string) $source)];
+    }
+
+    /** Random access to an archive: [size, read(offset, length), close()]. */
+    private static function zipReader($source)
+    {
+        $src = self::zipSource($source);
+        if (isset($src['bytes'])) {
+            $buf = $src['bytes'];
+            return [
+                'size' => strlen($buf),
+                'read' => function ($o, $n) use ($buf) {
+                    return (string) substr($buf, (int) $o, max(0, (int) $n));
+                },
+                'close' => function () {
+                },
+            ];
+        }
+        $h = @fopen($src['path'], 'rb');
+        if (!$h) {
             throw new RuntimeException('not a zip archive');
         }
+        $st = fstat($h);
+        return [
+            'size' => (int) $st['size'],
+            'read' => function ($o, $n) use ($h) {
+                if ($n <= 0) {
+                    return '';
+                }
+                fseek($h, (int) $o);
+                $out = '';
+                while (strlen($out) < $n && !feof($h)) {
+                    $chunk = fread($h, (int) $n - strlen($out));
+                    if ($chunk === false || $chunk === '') {
+                        break;
+                    }
+                    $out .= $chunk;
+                }
+                return $out;
+            },
+            'close' => function () use ($h) {
+                @fclose($h);
+            },
+        ];
+    }
+
+    private static function u16($s, $i)
+    {
+        return unpack('v', substr($s, $i, 2))[1];
+    }
+
+    private static function u32($s, $i)
+    {
+        return unpack('V', substr($s, $i, 4))[1];
+    }
+
+    private static function u64($s, $i)
+    {
+        return unpack('P', substr($s, $i, 8))[1];
+    }
+
+    /** The central directory: [[name, method, csize, usize, off]] (directories left out). */
+    private static function zipIndex($r, $maxEntries)
+    {
+        $head = ($r['read'])(0, 4);
+        if ($r['size'] < 22 || strlen($head) < 4 || self::u32($head, 0) !== 0x04034b50) {
+            throw new RuntimeException('not a zip archive');
+        }
+        $tailLen = min($r['size'], 65557);
+        $tail = ($r['read'])($r['size'] - $tailLen, $tailLen);
         $eocd = -1;
-        for ($i = strlen($buf) - 22; $i >= max(0, strlen($buf) - 65557); $i--) {
-            if ($u32($i) === 0x06054b50) {
+        for ($i = strlen($tail) - 22; $i >= 0; $i--) {
+            if (self::u32($tail, $i) === 0x06054b50) {
                 $eocd = $i;
                 break;
             }
@@ -2972,50 +3074,56 @@ class HAXCMSPluginEngine
         if ($eocd < 0) {
             throw new RuntimeException('zip archive has no central directory');
         }
-        $count = $u16($eocd + 10);
+        $count = self::u16($tail, $eocd + 10);
+        $cdSize = self::u32($tail, $eocd + 12);
+        $cdOff = self::u32($tail, $eocd + 16);
+        // Zip64 end of central directory: its locator sits just before the end record
+        if (($cdOff === 0xffffffff || $count === 0xffff || $cdSize === 0xffffffff) && $eocd >= 20 && self::u32($tail, $eocd - 20) === 0x07064b50) {
+            $z = ($r['read'])(self::u64($tail, $eocd - 12), 56);
+            if (strlen($z) === 56 && self::u32($z, 0) === 0x06064b50) {
+                $count = self::u64($z, 32);
+                $cdSize = self::u64($z, 40);
+                $cdOff = self::u64($z, 48);
+            }
+        }
         if ($count > $maxEntries) {
             throw new RuntimeException("zip archive has $count entries (limit $maxEntries)");
         }
-        $re = '/' . str_replace('/', '\/', $match) . '/';
+        $cd = ($r['read'])($cdOff, $cdSize);
         $out = [];
-        $total = 0;
-        $p = $u32($eocd + 16);
+        $p = 0;
         for ($n = 0; $n < $count; $n++) {
-            if ($u32($p) !== 0x02014b50) {
+            if ($p + 46 > strlen($cd) || self::u32($cd, $p) !== 0x02014b50) {
                 throw new RuntimeException('corrupt zip central directory');
             }
-            $method = $u16($p + 10);
-            $csize = $u32($p + 20);
-            $usize = $u32($p + 24);
-            $nlen = $u16($p + 28);
-            $elen = $u16($p + 30);
-            $clen = $u16($p + 32);
-            $off = $u32($p + 42);
-            $name = substr($buf, $p + 46, $nlen);
+            $method = self::u16($cd, $p + 10);
+            $csize = self::u32($cd, $p + 20);
+            $usize = self::u32($cd, $p + 24);
+            $nlen = self::u16($cd, $p + 28);
+            $elen = self::u16($cd, $p + 30);
+            $clen = self::u16($cd, $p + 32);
+            $off = self::u32($cd, $p + 42);
+            $name = substr($cd, $p + 46, $nlen);
             // Zip64 (Canvas course exports use it even for small files): a 32-bit field of 0xffffffff means the real
-            // value is in the extra field 0x0001, in the order uncompressed size, compressed size, local header offset.
-            // Same rule as the spec's reference engine (harness/memory-backend.mjs readZip).
+            // value is in the extra field 0x0001, in the order uncompressed size, compressed size, local header offset
             if ($usize === 0xffffffff || $csize === 0xffffffff || $off === 0xffffffff) {
                 $x = $p + 46 + $nlen;
                 $xEnd = $x + $elen;
                 while ($x + 4 <= $xEnd) {
-                    $id = $u16($x);
-                    $len = $u16($x + 2);
+                    $id = self::u16($cd, $x);
+                    $len = self::u16($cd, $x + 2);
                     if ($id === 0x0001) {
                         $q = $x + 4;
-                        $u64 = function ($i) use ($buf) {
-                            return unpack('P', substr($buf, $i, 8))[1];
-                        };
                         if ($usize === 0xffffffff) {
-                            $usize = $u64($q);
+                            $usize = self::u64($cd, $q);
                             $q += 8;
                         }
                         if ($csize === 0xffffffff) {
-                            $csize = $u64($q);
+                            $csize = self::u64($cd, $q);
                             $q += 8;
                         }
                         if ($off === 0xffffffff) {
-                            $off = $u64($q);
+                            $off = self::u64($cd, $q);
                         }
                         break;
                     }
@@ -3023,27 +3131,156 @@ class HAXCMSPluginEngine
                 }
             }
             $p += 46 + $nlen + $elen + $clen;
-            if (substr($name, -1) === '/' || !preg_match($re, $name)) {
-                continue;
+            if (substr($name, -1) !== '/') {
+                $out[] = ['name' => $name, 'method' => $method, 'csize' => $csize, 'usize' => $usize, 'off' => $off];
             }
-            $total += $usize;
-            if ($total > $maxBytes) {
-                throw new RuntimeException("zip archive expands beyond $maxBytes bytes");
-            }
-            $start = $off + 30 + $u16($off + 26) + $u16($off + 28);
-            $raw = substr($buf, $start, $csize);
-            if ($method === 0) {
-                $data = $raw;
-            } elseif ($method === 8) {
-                $data = @gzinflate($raw, max($usize, 1));
-                if ($data === false) {
-                    throw new RuntimeException("zip entry $name could not be inflated");
-                }
-            } else {
-                throw new RuntimeException("zip entry $name uses unsupported compression $method");
-            }
-            $out[$name] = $binary ? base64_encode($data) : $data;
         }
         return $out;
+    }
+
+    /** Refuses an entry too large on its own, or one that expands like a zip bomb. */
+    private static function guardZipEntry($e, array $o)
+    {
+        $maxEntry = $o['maxEntryBytes'] ?? self::ZIP_MAX_ENTRY_BYTES;
+        $ratio = $o['maxRatio'] ?? self::ZIP_MAX_RATIO;
+        if ($e['usize'] > $maxEntry) {
+            throw new RuntimeException("zip entry {$e['name']} expands beyond $maxEntry bytes");
+        }
+        if ($e['usize'] > self::ZIP_RATIO_FLOOR && $e['usize'] > $e['csize'] * $ratio) {
+            throw new RuntimeException("zip entry {$e['name']} expands more than $ratio times; refused as a zip bomb");
+        }
+        if ($e['method'] !== 0 && $e['method'] !== 8) {
+            throw new RuntimeException("zip entry {$e['name']} uses unsupported compression {$e['method']}");
+        }
+    }
+
+    /** Where an entry's data starts: after its local header. */
+    private static function zipDataStart($r, $e)
+    {
+        $h = ($r['read'])($e['off'], 30);
+        if (strlen($h) < 30 || self::u32($h, 0) !== 0x04034b50) {
+            throw new RuntimeException("zip entry {$e['name']} has no local header");
+        }
+        return $e['off'] + 30 + self::u16($h, 26) + self::u16($h, 28);
+    }
+
+    /** ctx->archive->read: [path => utf8 text] (or base64 with binary) for entries whose path matches `match`. */
+    public static function readZip($source, array $o = [])
+    {
+        $r = self::zipReader($source);
+        try {
+            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+            $maxBytes = $o['maxBytes'] ?? self::ZIP_MAX_BYTES;
+            $out = [];
+            $total = 0;
+            foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $e) {
+                if (!preg_match($re, $e['name'])) {
+                    continue;
+                }
+                self::guardZipEntry($e, $o);
+                $total += $e['usize'];
+                if ($total > $maxBytes) {
+                    throw new RuntimeException("zip archive expands beyond $maxBytes bytes");
+                }
+                $raw = ($r['read'])(self::zipDataStart($r, $e), $e['csize']);
+                if ($e['method'] === 0) {
+                    $data = $raw;
+                } else {
+                    $data = @gzinflate($raw, max($e['usize'], 1));
+                    if ($data === false) {
+                        throw new RuntimeException("zip entry {$e['name']} could not be inflated");
+                    }
+                }
+                $out[$e['name']] = !empty($o['binary']) ? base64_encode($data) : $data;
+            }
+            return $out;
+        } finally {
+            ($r['close'])();
+        }
+    }
+
+    /** ctx->archive->list: [path => expanded size] for entries whose path matches `match`; nothing is decompressed. */
+    public static function listZip($source, array $o = [])
+    {
+        $r = self::zipReader($source);
+        try {
+            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+            $out = [];
+            foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $e) {
+                if (preg_match($re, $e['name'])) {
+                    $out[$e['name']] = $e['usize'];
+                }
+            }
+            return $out;
+        } finally {
+            ($r['close'])();
+        }
+    }
+
+    /**
+     * Core's side of files: [[path, entry]] (import.platform): one entry of an archive written to $dest, read and
+     * inflated a part at a time, under the same guards as readZip, the bytes written checked against the entry's stated
+     * size. Returns the number of bytes written. Parity: the reference engine's extractZipEntry.
+     */
+    public static function extractZipEntry($source, $name, $dest, array $o = [])
+    {
+        $r = self::zipReader($source);
+        $out = null;
+        try {
+            $e = null;
+            foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $x) {
+                if ($x['name'] === (string) $name) {
+                    $e = $x;
+                    break;
+                }
+            }
+            if ($e === null) {
+                throw new RuntimeException("the archive has no entry $name");
+            }
+            self::guardZipEntry($e, $o);
+            $out = @fopen($dest, 'wb');
+            if (!$out) {
+                throw new RuntimeException('the file could not be written');
+            }
+            $written = 0;
+            $put = function ($chunk) use (&$written, $e, $out, $name) {
+                if ($chunk === '' || $chunk === false) {
+                    return;
+                }
+                $written += strlen($chunk);
+                if ($written > $e['usize']) {
+                    throw new RuntimeException("zip entry $name expands beyond its stated size");
+                }
+                fwrite($out, $chunk);
+            };
+            $at = self::zipDataStart($r, $e);
+            $end = $at + $e['csize'];
+            $step = 262144;
+            $inflate = $e['method'] === 8 ? inflate_init(ZLIB_ENCODING_RAW) : null;
+            while ($at < $end) {
+                $n = min($step, $end - $at);
+                $chunk = ($r['read'])($at, $n);
+                $at += $n;
+                if ($inflate) {
+                    $chunk = @inflate_add($inflate, $chunk, ZLIB_SYNC_FLUSH);
+                    if ($chunk === false) {
+                        throw new RuntimeException("zip entry $name could not be inflated");
+                    }
+                }
+                $put($chunk);
+            }
+            if ($inflate) {
+                $put(@inflate_add($inflate, '', ZLIB_FINISH));
+            }
+            if ($written !== $e['usize']) {
+                throw new RuntimeException("zip entry $name is $written bytes, not the {$e['usize']} it states");
+            }
+            return $written;
+        } finally {
+            if ($out) {
+                fclose($out);
+            }
+            ($r['close'])();
+        }
     }
 }

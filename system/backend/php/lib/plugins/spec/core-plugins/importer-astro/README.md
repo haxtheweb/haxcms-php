@@ -69,6 +69,7 @@ Turns an [Astro](https://astro.build) site, including a [Starlight](https://star
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | contract | `import.platform` convert | core calls it (chosen) | Reads an Astro site from a GitHub repository (or an uploaded zip of one). |
+| contract | `import.platform` inspect | core calls it (chosen) | Reads the same Astro site convert would and counts what it would bring over (pages, files), with the outline of page titles and what would be left out, so a screen can show it before importing. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

@@ -552,7 +552,7 @@ class ImporterHugoPlugin {
 
   // ---- the import ----
 
-  private function importSite($ctx, $src) {
+  private function importSite($ctx, $src, $inspecting = false) {
     $from = $src['repo'] ?: $src['name'];
     $found = self::findSite($src['list']);
     if ($found === null) { return ['error' => "no Hugo site found in $from (expected hugo.toml, hugo.yaml or hugo.json, or config.* beside a content folder)"]; }
@@ -693,7 +693,9 @@ class ImporterHugoPlugin {
 
     // media: a repository's files are fetched by core from their URLs; a zip's are read here and handed over as data
     $files = [];
-    if ($src['rawUrl']) { foreach ($st['media'] as $f) { $files[] = ['path' => $f['path'], 'url' => ($src['rawUrl'])($f['repoPath'])]; } }
+    // inspect counts the media and reads none of it
+    if ($inspecting) { $files = []; }
+    elseif ($src['rawUrl']) { foreach ($st['media'] as $f) { $files[] = ['path' => $f['path'], 'url' => ($src['rawUrl'])($f['repoPath'])]; } }
     elseif ($st['media']) {
       $wantedMedia = [];
       foreach ($st['media'] as $f) { $wantedMedia[] = $f['repoPath']; }
@@ -709,7 +711,7 @@ class ImporterHugoPlugin {
     $description = self::stringOf($params['description'] ?? null);
     if ($description !== '') { $out['site'] = ['description' => $description]; }
     if ($truncated) { $out['truncated'] = true; }
-    $out['stats'] = ['pages' => count($items), 'media' => count($files), 'languageFiles' => $languageFiles];
+    $out['stats'] = ['pages' => count($items), 'media' => $inspecting ? count($st['media']) : count($files), 'languageFiles' => $languageFiles];
     if ($st['unmapped']) {
       $keys = array_map('strval', array_keys($st['unmapped']));
       usort($keys, [self::class, 'byText']);
@@ -717,6 +719,59 @@ class ImporterHugoPlugin {
       foreach ($keys as $k) { $out['stats']['unmapped'][$k] = $st['unmapped'][$k]; }
     }
     return $out;
+  }
+
+  /** convert and inspect: check the input, open the site and import it (inspect counts instead of reading media). */
+  private function runImport($ctx, $input, $inspecting) {
+    $input = $input ?: [];
+    try {
+      if (!empty($input['files']) && is_array($input['files'])) {
+        $f = is_array($input['files'][0] ?? null) ? $input['files'][0] : [];
+        if (!preg_match('/\.zip$/i', (string) ($f['name'] ?? ''))) { return ['error' => 'expected a .zip of the Hugo site']; }
+      } elseif (empty($input['url'])) { return ['error' => 'url or files is required']; }
+      $src = $this->openSource($ctx, $input);
+      if (isset($src['error'])) { return $src; }
+      return $this->importSite($ctx, $src, $inspecting);
+    } catch (Exception $e) {
+      return ['error' => $e->getMessage()];
+    }
+  }
+
+  // ---- inspect: what convert would bring over, counted, with no page content and no file data ----
+
+  private static function plural($n, $one, $many) { return $n . ' ' . ($n === 1 ? $one : $many); }
+
+  /** The imported pages' outline, titles only: [[title, children?]], in the order convert lists them. */
+  private static function outlineOf($items) {
+    $titles = []; $kids = []; $roots = [];
+    foreach ($items as $it) {
+      $titles[$it['id']] = $it['title'];
+      if ($it['parent'] !== null && $it['parent'] !== $it['id'] && isset($titles[$it['parent']])) { $kids[$it['parent']][] = $it['id']; }
+      else { $roots[] = $it['id']; }
+    }
+    $build = function ($id) use (&$build, $kids, $titles) {
+      $node = ['title' => $titles[$id]];
+      if (!empty($kids[$id])) { $node['children'] = array_map($build, $kids[$id]); }
+      return $node;
+    };
+    return array_map($build, $roots);
+  }
+
+  /** An import counted: [title, kinds => [pages, posts?, files], outline, warnings?], or the error. */
+  private static function inspectOf($out) {
+    if (!is_array($out) || isset($out['error'])) { return $out; }
+    $s = $out['stats'] ?? [];
+    $posts = $s['posts'] ?? 0;
+    $kinds = $posts ? ['pages' => $s['pages'] - $posts, 'posts' => $posts] : ['pages' => $s['pages']];
+    $kinds['files'] = $s['media'];
+    $warnings = [];
+    if (!empty($out['truncated'])) { $warnings[] = 'only the first ' . self::MAX_PAGES . ' pages are imported'; }
+    if (!empty($s['languageFiles'])) { $warnings[] = self::plural($s['languageFiles'], 'page', 'pages') . ' in other languages not imported'; }
+    if (!empty($s['drafts'])) { $warnings[] = self::plural($s['drafts'], 'draft', 'drafts') . ' not imported'; }
+    foreach (($s['unmapped'] ?? []) as $k => $n) { $warnings[] = 'not converted: ' . $k . ' (' . $n . ')'; }
+    $result = ['title' => $out['title'], 'kinds' => $kinds, 'outline' => self::outlineOf($out['items'])];
+    if ($warnings) { $result['warnings'] = $warnings; }
+    return $result;
   }
 
   /**
@@ -733,17 +788,21 @@ class ImporterHugoPlugin {
    * @return array  [title, items, files, site?, truncated?, stats] or [error].
    */
   public function importPlatformConvert($ctx, $input) {
-    $input = $input ?: [];
-    try {
-      if (!empty($input['files']) && is_array($input['files'])) {
-        $f = is_array($input['files'][0] ?? null) ? $input['files'][0] : [];
-        if (!preg_match('/\.zip$/i', (string) ($f['name'] ?? ''))) { return ['error' => 'expected a .zip of the Hugo site']; }
-      } elseif (empty($input['url'])) { return ['error' => 'url or files is required']; }
-      $src = $this->openSource($ctx, $input);
-      if (isset($src['error'])) { return $src; }
-      return $this->importSite($ctx, $src);
-    } catch (Exception $e) {
-      return ['error' => $e->getMessage()];
-    }
+    return $this->runImport($ctx, $input, false);
+  }
+
+  /**
+   * Implements contract import.platform, operation inspect.
+   *
+   * Reads the same Hugo site convert would and counts what it would bring over (pages, files), with the outline
+   * of page titles and what would be left out, so a screen can show it before importing. No page content and no
+   * file data come back, and the site's media is not read.
+   *
+   * @param object $ctx    Platform context (spec/13), as for convert.
+   * @param array  $input  The same input as convert.
+   * @return array  [title, kinds => [pages, files], outline => [[title, children?]], warnings?] or [error].
+   */
+  public function importPlatformInspect($ctx, $input) {
+    return self::inspectOf($this->runImport($ctx, $input, true));
   }
 }

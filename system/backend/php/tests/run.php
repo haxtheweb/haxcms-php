@@ -240,7 +240,7 @@ function runSystemRoutesMapTests()
 
     // Verify platform converter files exist
     $baseDir = dirname(dirname(__FILE__));
-    $platforms = array('haxcms', 'html', 'pressbooks', 'gitbook', 'notion', 'wordpress', 'elmsln', 'drupal', 'plone', 'vitepress', 'quarto', 'openstax');
+    $platforms = array('haxcms', 'html', 'pressbooks', 'gitbook', 'notion', 'wordpress', 'drupal', 'plone', 'vitepress', 'quarto', 'openstax');
     $platformMap = array(
         'haxcms'     => 'convertHaxcmsToSite.php',
         'html'       => 'convertHtmlToSite.php',
@@ -248,7 +248,6 @@ function runSystemRoutesMapTests()
         'gitbook'    => 'convertGitbookToSite.php',
         'notion'     => 'convertNotionToSite.php',
         'wordpress'  => 'convertWordpressToSite.php',
-        'elmsln'     => 'convertElmslnToSite.php',
         'drupal'      => 'convertDrupalToSite.php',
         'plone'      => 'convertPloneToSite.php',
         'vitepress'  => 'convertVitepressToSite.php',

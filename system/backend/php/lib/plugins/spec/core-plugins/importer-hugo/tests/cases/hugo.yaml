@@ -204,3 +204,50 @@
         expect: { status: 200, status_of: { importer-hugo: active } }
       - choices: admin
         expect: { body: { import.platform: [{ id: importer-hugo, title: Import from Hugo, input: [url, upload], uploads: [.zip] }] }, notContains: [import-source, import-frontmatter] }
+- id: importer-hugo-006
+  title: 'inspect counts the zip of a Hugo site without importing it: pages, files, the outline and what is left out'
+  given: field-notes.zip
+  when: inspect with the same input
+  then: the counts convert's stats give (9 pages, 3 files) with the outline of titles; the other-language page and the unconverted shortcodes and formats are warnings; no page content and no file data
+  run:
+    with:
+    - core-plugins/import-frontmatter
+    - core-plugins/import-source
+    steps:
+    - contract:
+        name: import.platform
+        op: inspect
+        plugin: importer-hugo
+        input:
+          files:
+          - name: field-notes.zip
+            data: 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AAAAAAAAAAAAgAEuAwAAZmllbGQtbm90ZXMtbWFpbi9jb250ZW50L3Bvc3RzL19pbmRleC5tZFBLAQIUAxQAAAAIAAAAIVwiuAIUmQAAALMAAAAsAAAAAAAAAAAAAACAAZ4DAABmaWVsZC1ub3Rlcy1tYWluL2NvbnRlbnQvcG9zdHMvZmlyc3Qtd2Fsay5tZFBLAQIUAxQAAAAIAAAAIVzuUoLI0wAAACYBAAAzAAAAAAAAAAAAAACAAYEEAABmaWVsZC1ub3Rlcy1tYWluL2NvbnRlbnQvcG9zdHMvc2Vjb25kLXdhbGsvaW5kZXgubWRQSwECFAMUAAAACAAAACFcmfVHuBYAAAAUAAAAMgAAAAAAAAAAAAAAgAGlBQAAZmllbGQtbm90ZXMtbWFpbi9jb250ZW50L3Bvc3RzL3NlY29uZC13YWxrL21hcC5wZGZQSwECFAMUAAAACAAAACFcARAx4SgAAAAmAAAAMwAAAAAAAAAAAAAAgAELBgAAZmllbGQtbm90ZXMtbWFpbi9jb250ZW50L3Bvc3RzL3NlY29uZC13YWxrL25vdGVzLm1kUEsBAhQDFAAAAAgAAAAhXH38wrIPAAAADQAAADQAAAAAAAAAAAAAAIABhAYAAGZpZWxkLW5vdGVzLW1haW4vY29udGVudC9wb3N0cy9zZWNvbmQtd2Fsay9yaWRnZS5qcGdQSwECFAMUAAAACAAAACFcVEaO2JgAAADVAAAAGgAAAAAAAAAAAAAAgAHlBgAAZmllbGQtbm90ZXMtbWFpbi9odWdvLnRvbWxQSwECFAMUAAAACAAAACFc/3IBXSkAAAAnAAAALwAAAAAAAAAAAAAAgAG1BwAAZmllbGQtbm90ZXMtbWFpbi9sYXlvdXRzL3Nob3J0Y29kZXMvbm90aWNlLmh0bWxQSwECFAMUAAAACAAAACFcYWsarg4AAAAMAAAAJwAAAAAAAAAAAAAAgAErCAAAZmllbGQtbm90ZXMtbWFpbi9zdGF0aWMvaW1hZ2VzL2xvZ28ucG5nUEsFBgAAAAAPAA8AHQUAAH4IAAAAAA==
+      expect:
+        body:
+        - plugin: importer-hugo
+          result:
+            title: Field Notes
+            kinds:
+              pages: 9
+              files: 3
+            outline:
+            - title: Welcome
+            - title: Posts
+              children:
+              - title: Second Walk
+              - title: First Walk
+            - title: About
+            - title: Gear List
+            - title: Docs
+              children:
+              - title: Setup
+                children:
+                - title: Install Guide
+            warnings:
+            - 1 page in other languages not imported
+            - 'not converted: format:adoc (1)'
+            - 'not converted: shortcode:notice (1)'
+            - 'not converted: shortcode:tweet (1)'
+      notContains:
+      - <p>
+      - '"data"'

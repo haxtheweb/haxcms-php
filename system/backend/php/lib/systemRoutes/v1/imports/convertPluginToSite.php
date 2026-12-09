@@ -102,13 +102,15 @@ if (!function_exists('haxcmsImportPluginFiles')) {
     }
 }
 
-if (!function_exists('haxcmsImportConvertPluginToSite')) {
+if (!function_exists('haxcmsImportPluginRequest')) {
     /**
-     * Run an importer plugin for the platform. Returns false when no enabled
+     * The importer plugin a request names and the input to give it:
+     * [h, importer, title, input, siteName]. Returns false when no enabled
      * importer plugin answers to that name, so the caller can refuse the
-     * platform as it always has.
+     * platform as it always has, and null once a refused input has been
+     * answered here.
      */
-    function haxcmsImportConvertPluginToSite($context, $platform)
+    function haxcmsImportPluginRequest($context, $platform)
     {
         $h = HAXCMSPluginSystem::systemHost(array('user' => HAXCMSPluginSystem::activeUser()));
         if (!$h) {
@@ -133,7 +135,7 @@ if (!function_exists('haxcmsImportConvertPluginToSite')) {
         if ($upload) {
             if (!in_array('upload', $accepts, true)) {
                 haxcmsImportPluginSendError($context, 400, $title . ' does not take an uploaded file', 'INPUT');
-                return true;
+                return null;
             }
             $fileName = isset($upload['name']) ? (string) $upload['name'] : '';
             $dot = strrpos($fileName, '.');
@@ -141,36 +143,56 @@ if (!function_exists('haxcmsImportConvertPluginToSite')) {
             $uploads = isset($importer['uploads']) && is_array($importer['uploads']) ? $importer['uploads'] : array();
             if ($uploads && !in_array($ext, $uploads, true)) {
                 haxcmsImportPluginSendError($context, 400, $title . ' takes ' . implode(', ', $uploads) . ' files', 'INPUT');
-                return true;
+                return null;
             }
             // Security (SEC-DOS): the conversion upload cap; the file is read into memory
             $maxBytes = HAXCMSSiteZip::maxUploadBytes();
             $size = @filesize($upload['tmp_name']);
             if ($size !== false && $size > $maxBytes) {
                 haxcmsImportPluginSendError($context, 400, 'File exceeds the maximum upload size of ' . round($maxBytes / (1024 * 1024)) . ' MB', 'UPLOAD_SIZE');
-                return true;
+                return null;
             }
             $bytes = @file_get_contents($upload['tmp_name']);
             if (!is_string($bytes)) {
                 haxcmsImportPluginSendError($context, 400, 'Unable to read uploaded file');
-                return true;
+                return null;
             }
             if (strlen($bytes) > $maxBytes) {
                 haxcmsImportPluginSendError($context, 400, 'File exceeds the maximum upload size of ' . round($maxBytes / (1024 * 1024)) . ' MB', 'UPLOAD_SIZE');
-                return true;
+                return null;
             }
             $input = array('files' => array(array('name' => $fileName, 'data' => base64_encode($bytes))));
             $siteName = haxcmsImportNameFromUpload($fileName);
         } elseif ($url !== '') {
             if (!in_array('url', $accepts, true)) {
                 haxcmsImportPluginSendError($context, 400, $title . ' does not take a URL', 'INPUT');
-                return true;
+                return null;
             }
             $input = array('url' => $url);
         } else {
             haxcmsImportPluginSendError($context, 400, in_array('upload', $accepts, true) ? 'missing `url` param or uploaded file' : 'missing `url` param', 'INPUT');
+            return null;
+        }
+        return array($h, $importer, $title, $input, $siteName);
+    }
+}
+
+if (!function_exists('haxcmsImportConvertPluginToSite')) {
+    /**
+     * Run an importer plugin for the platform. Returns false when no enabled
+     * importer plugin answers to that name, so the caller can refuse the
+     * platform as it always has.
+     */
+    function haxcmsImportConvertPluginToSite($context, $platform)
+    {
+        $ask = haxcmsImportPluginRequest($context, $platform);
+        if ($ask === false) {
+            return false;
+        }
+        if ($ask === null) {
             return true;
         }
+        list($h, $importer, $title, $input, $siteName) = $ask;
         try {
             $answers = $h->callContract('import.platform', 'convert', $input, array('only' => $importer['id']));
         } catch (\Throwable $e) {
@@ -230,5 +252,123 @@ if (!function_exists('haxcmsImportConvertPluginToSite')) {
             $apiBasePath
         );
         return true;
+    }
+}
+
+if (!function_exists('haxcmsImportInspectCounts')) {
+    /** The counts a plugin gave: non-negative whole numbers by kind name. */
+    function haxcmsImportInspectCounts($kinds)
+    {
+        $out = array();
+        if (!is_array($kinds)) {
+            return $out;
+        }
+        foreach ($kinds as $kind => $n) {
+            if (is_string($kind) && preg_match('/^[a-z][a-z0-9_-]{0,39}$/i', $kind) && is_int($n) && $n >= 0) {
+                $out[$kind] = $n;
+            }
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('haxcmsImportInspectOutline')) {
+    /** The outline a plugin gave, titles only, as text, no deeper than six levels. */
+    function haxcmsImportInspectOutline($list, $depth = 0)
+    {
+        if (!is_array($list) || $depth >= 6) {
+            return array();
+        }
+        $out = array();
+        foreach ($list as $node) {
+            if (!is_array($node) || !isset($node['title']) || !is_string($node['title'])) {
+                continue;
+            }
+            $entry = array('title' => $node['title']);
+            $children = haxcmsImportInspectOutline($node['children'] ?? null, $depth + 1);
+            if ($children) {
+                $entry['children'] = $children;
+            }
+            $out[] = $entry;
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('haxcmsImportInspectPlugin')) {
+    /**
+     * Count what an importer plugin would bring over, before importing
+     * (import.platform inspect, haxtheweb/issues#3364). Takes the same request
+     * as the import; nothing is staged and no file data comes back. An importer
+     * without inspect answers counted false, and the screen imports without
+     * showing counts. Returns false when no enabled importer plugin answers to
+     * that name. Parity: haxcms-nodejs inspectPluginImport.
+     */
+    function haxcmsImportInspectPlugin($context, $platform)
+    {
+        $ask = haxcmsImportPluginRequest($context, $platform);
+        if ($ask === false) {
+            return false;
+        }
+        if ($ask === null) {
+            return true;
+        }
+        list($h, $importer, $title, $input, $siteName) = $ask;
+        $data = array('importer' => $importer['id'], 'filename' => $siteName);
+        try {
+            $answers = $h->callContract('import.platform', 'inspect', $input, array('only' => $importer['id']));
+        } catch (\Throwable $e) {
+            // Security (SEC-ROUTE): what went wrong inside the engine is not shown to the caller
+            haxcmsImportPluginSendError($context, 422, $title . ' could not read this');
+            return true;
+        }
+        $result = null;
+        foreach ((array) $answers as $a) {
+            if (is_array($a) && ($a['plugin'] ?? null) === $importer['id']) {
+                $result = $a['result'] ?? null;
+                break;
+            }
+        }
+        if (!is_array($result)) {
+            // no answer: the importer has no inspect (optional), or it failed and the
+            // engine logged why; either way the import itself still runs, uncounted
+            $data['counted'] = false;
+            haxcmsImportInspectSend($context, $data);
+            return true;
+        }
+        if (isset($result['error']) && is_string($result['error']) && $result['error'] !== '') {
+            haxcmsImportPluginSendError($context, 422, $result['error']);
+            return true;
+        }
+        $data['counted'] = true;
+        $data['kinds'] = (object) haxcmsImportInspectCounts($result['kinds'] ?? null);
+        if (isset($result['title']) && is_string($result['title']) && trim($result['title']) !== '') {
+            $data['title'] = trim($result['title']);
+        }
+        if ($data['filename'] === null) {
+            $data['filename'] = isset($data['title']) ? $data['title'] : $title;
+        }
+        $data['outline'] = haxcmsImportInspectOutline($result['outline'] ?? null);
+        if (isset($result['warnings']) && is_array($result['warnings'])) {
+            $warnings = array_values(array_filter($result['warnings'], function ($w) {
+                return is_string($w) && $w !== '';
+            }));
+            $data['warnings'] = array_slice($warnings, 0, 100);
+        }
+        haxcmsImportInspectSend($context, $data);
+        return true;
+    }
+}
+
+if (!function_exists('haxcmsImportInspectSend')) {
+    function haxcmsImportInspectSend($context, array $data)
+    {
+        $apiBasePath = isset($context->apiBasePath) ? $context->apiBasePath : '/system/api';
+        SiteRouteUtils::sendFormattedResponse(
+            array('status' => 200, 'data' => $data),
+            array('statusCode' => 200, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
+            $context->routeSuffix,
+            $apiBasePath
+        );
     }
 }

@@ -117,3 +117,111 @@
                 files: [{ path: files/diagram.png }]
                 stats: { flavor: canvas, links: { pages: 3, files: 1, unresolved: 3, missingFiles: 2 } }
           notContains: ["$IMS", "%24", "REFERENCE", "data-api", "#cartridge-missing", "example.instructure.com"]
+- id: importer-cartridge-007
+  title: 'inspect counts a cartridge without importing it: pages of each kind, files, the outline and what is left out'
+  given: 'tests/fixtures/canvas-no-modules.imscc: a syllabus, two assignments (one unpublished), a discussion, two announcements, an image'
+  when: inspect with the same input
+  then: the kinds that are present (syllabus, assignments, discussion) and the file, the outline with the group pages; the announcements are a warning; no page content and no file data
+  run:
+    steps:
+    - contract:
+        name: import.platform
+        op: inspect
+        plugin: importer-cartridge
+        input:
+          files:
+          - file: tests/fixtures/canvas-no-modules.imscc
+      expect:
+        body:
+        - plugin: importer-cartridge
+          result:
+            title: canvas-no-modules
+            kinds:
+              syllabus: 1
+              assignment: 2
+              discussion: 1
+              files: 1
+            outline:
+            - title: Syllabus
+            - title: Assignments
+              children:
+              - title: Lab report
+              - title: Essay
+            - title: Discussions
+              children:
+              - title: Introduce yourself
+            warnings:
+            - 'not imported: announcement (2)'
+      notContains:
+      - <p>
+      - '"data"'
+- id: importer-cartridge-008
+  title: inspect warns about the question types that will not convert and the announcements left out
+  given: 'tests/fixtures/canvas-quizzes.imscc (synthetic): a Canvas quiz whose full QTI is in non_cc_assessments/ (multiple choice with an image and feedback, multiple answers, true/false, short answer, two numeric questions, matching with a distractor, fill in blanks, dropdowns with a multi-word option, a blank whose answer has two words, essay, text only, calculated), a generic IMS CC quiz (cc_profile) with multiple choice, fill in the blank and essay, and one announcement'
+  when: inspect with the same input
+  then: 2 quizzes and the file; essay, calculated and cc.essay questions are warnings, as is the announcement
+  run:
+    steps:
+    - contract:
+        name: import.platform
+        op: inspect
+        plugin: importer-cartridge
+        input:
+          files:
+          - file: tests/fixtures/canvas-quizzes.imscc
+      expect:
+        body:
+        - plugin: importer-cartridge
+          result:
+            title: canvas-quizzes
+            kinds:
+              quiz: 2
+              files: 1
+            outline:
+            - title: Quizzes
+              children:
+              - title: Cell quiz
+              - title: Moodle check-in
+            warnings:
+            - 'not imported: announcement (1)'
+            - 'not converted: question type essay_question (1)'
+            - 'not converted: question type calculated_question (1)'
+            - 'not converted: question type cc.essay.v0p1 (1)'
+      notContains:
+      - <p>
+      - '"data"'
+- id: importer-cartridge-009
+  title: inspect warns about links with nowhere to go and files the course links to but lacks
+  given: 'tests/fixtures/canvas-links.imscc: two pages and an assignment in a module; links written as $WIKI_REFERENCE$, $CANVAS_OBJECT_REFERENCE$ (an assignment, a module), $CANVAS_COURSE_REFERENCE$, and $IMS-CC-FILEBASE$ in both spellings, encoded and not, to a file in the cartridge (by the canvas_cc files/ name) and to two it left out; Canvas data-api attributes'
+  when: inspect with the same input
+  then: the module outline with its pages and assignment; 3 links that become text and 2 missing files are warnings
+  run:
+    steps:
+    - contract:
+        name: import.platform
+        op: inspect
+        plugin: importer-cartridge
+        input:
+          files:
+          - file: tests/fixtures/canvas-links.imscc
+      expect:
+        body:
+        - plugin: importer-cartridge
+          result:
+            title: canvas-links
+            kinds:
+              page: 2
+              assignment: 1
+              files: 1
+            outline:
+            - title: Week 1
+              children:
+              - title: Start here
+              - title: Next steps
+              - title: Essay
+            warnings:
+            - links with nowhere to go become text (3)
+            - files the course links to are missing (2)
+      notContains:
+      - <p>
+      - '"data"'

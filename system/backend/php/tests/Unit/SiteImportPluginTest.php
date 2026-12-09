@@ -155,6 +155,161 @@ class SiteImportPluginTest extends TestCase
         $this->assertNotEmpty($response['data']['error']);
     }
 
+    private function inspect(string $platform, array $body = []): array
+    {
+        $context = new PluginImportDispatcherContext($platform, $body);
+        $route = include __DIR__ . '/../../lib/systemRoutes/v1/siteImportInspect.php';
+        ob_start();
+        try {
+            $route($context);
+        } finally {
+            $printed = ob_get_clean();
+        }
+        $response = json_decode($printed, true);
+        $this->assertIsArray($response, $printed);
+        return $response;
+    }
+
+    private function stagedCount(): int
+    {
+        $root = haxcms_import_get_staging_root();
+        return is_dir($root) ? count(array_diff(scandir($root), ['.', '..'])) : 0;
+    }
+
+    public function testInspectCountsWhatAnImporterWouldBringOverWithNoContentAndNothingStaged(): void
+    {
+        $this->enableHugo();
+        $before = $this->stagedCount();
+        $this->upload('field-notes.zip', $this->hugoZip());
+        $response = $this->inspect('hugo');
+        $this->assertSame(200, $response['status'], json_encode($response));
+        $data = $response['data'];
+        $this->assertTrue($data['counted']);
+        $this->assertSame('importer-hugo', $data['importer']);
+        $this->assertSame('field-notes', $data['filename']);
+        $this->assertSame('Field Notes', $data['title']);
+        $this->assertSame(['pages' => 9, 'files' => 3], $data['kinds']);
+        $this->assertSame('Welcome', $data['outline'][0]['title']);
+        $this->assertSame(['Second Walk', 'First Walk'], array_column($data['outline'][1]['children'], 'title'));
+        $this->assertContains('not converted: shortcode:notice (1)', $data['warnings']);
+        $this->assertStringNotContainsString('<p>', json_encode($response));
+        $this->assertArrayNotHasKey('items', $data);
+        $this->assertArrayNotHasKey('files', $data);
+        $this->assertSame($before, $this->stagedCount(), 'nothing staged');
+    }
+
+    public function testInspectCorePlatformsDoNotCountAheadAndUnknownNamesAndRefusedInputAnswerAsTheImportDoes(): void
+    {
+        $this->enableHugo();
+        $core = $this->inspect('wordpress', ['url' => 'https://example.org']);
+        $this->assertSame(['status' => 200, 'data' => ['importer' => null, 'filename' => null, 'counted' => false]], $core);
+        $unknown = $this->inspect('myspace');
+        $this->assertSame(400, $unknown['status']);
+        $this->assertSame('Unsupported import platform "myspace"', $unknown['data']['error']);
+        $this->upload('notes.txt', 'hello');
+        $wrongType = $this->inspect('hugo');
+        $this->assertSame(400, $wrongType['status']);
+        $this->assertSame('INPUT', $wrongType['data']['reason']);
+    }
+
+    public function testInspectWhatTheImporterSaysIsWrongComesBackAsA422(): void
+    {
+        $this->enableHugo();
+        $this->upload('empty.zip', 'not a zip');
+        $response = $this->inspect('hugo');
+        $this->assertSame(422, $response['status']);
+        $this->assertNotEmpty($response['data']['error']);
+    }
+
+    /** a zip written the way any zip tool does: [name => bytes], deflated */
+    private function zip(array $entries): string
+    {
+        $local = ''; $central = '';
+        foreach ($entries as $name => $data) {
+            $comp = gzdeflate($data);
+            $off = strlen($local);
+            $crc = crc32($data);
+            $local .= pack('VvvvvvVVVvv', 0x04034b50, 20, 0, 8, 0, 0, $crc, strlen($comp), strlen($data), strlen($name), 0) . $name . $comp;
+            $central .= pack('VvvvvvvVVVvvvvvVV', 0x02014b50, 20, 20, 0, 8, 0, 0, $crc, strlen($comp), strlen($data), strlen($name), 0, 0, 0, 0, 0, $off) . $name;
+        }
+        return $local . $central . pack('VvvvvVVv', 0x06054b50, 0, 0, count($entries), count($entries), strlen($central), strlen($local), 0);
+    }
+
+    public function testTheEngineReadsListsAndCopiesOutOfAnArchiveByHandleUnderThePerEntryGuards(): void
+    {
+        $photo = random_bytes(700 * 1024);
+        $zip = $this->zip(['site/index.md' => "# Hello\n", 'site/img/photo.jpg' => $photo]);
+        $path = tempnam(sys_get_temp_dir(), 'hxz');
+        file_put_contents($path, $zip);
+        $handle = HAXCMSPluginEngine::registerUpload($path);
+        try {
+            // an upload handle, a [data] file entry and base64 read the same
+            $byHandle = HAXCMSPluginEngine::readZip(['name' => 'site.zip', 'upload' => $handle], ['match' => '\.md$']);
+            $this->assertSame(['site/index.md' => "# Hello\n"], $byHandle);
+            $this->assertSame($byHandle, HAXCMSPluginEngine::readZip(['name' => 'site.zip', 'data' => base64_encode($zip)], ['match' => '\.md$']));
+            $this->assertSame($byHandle, HAXCMSPluginEngine::readZip(base64_encode($zip), ['match' => '\.md$']));
+            // list names and sizes, nothing decompressed
+            $this->assertSame(['site/index.md' => 8, 'site/img/photo.jpg' => strlen($photo)], HAXCMSPluginEngine::listZip(['upload' => $handle]));
+            // one entry copied out a part at a time, byte for byte
+            $dest = tempnam(sys_get_temp_dir(), 'hxo');
+            $this->assertSame(strlen($photo), HAXCMSPluginEngine::extractZipEntry(['path' => $path], 'site/img/photo.jpg', $dest));
+            $this->assertSame($photo, file_get_contents($dest));
+            @unlink($dest);
+        } finally {
+            HAXCMSPluginEngine::forgetUpload($handle);
+            @unlink($path);
+        }
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount());
+        // a zip bomb is refused on the entry; listing it is harmless
+        $bomb = $this->zip(['bomb.bin' => str_repeat("\0", 8 * 1024 * 1024)]);
+        $this->assertSame(['bomb.bin' => 8 * 1024 * 1024], HAXCMSPluginEngine::listZip(base64_encode($bomb)));
+        try {
+            HAXCMSPluginEngine::readZip(base64_encode($bomb));
+            $this->fail('a zip bomb was read');
+        } catch (RuntimeException $e) {
+            $this->assertStringContainsString('zip bomb', $e->getMessage());
+        }
+        try {
+            HAXCMSPluginEngine::readZip(['upload' => 'gone']);
+            $this->fail('an unknown handle was read');
+        } catch (RuntimeException $e) {
+            $this->assertSame('the uploaded file is no longer available', $e->getMessage());
+        }
+    }
+
+    public function testElmslnIsThePluginOffUntilEnabledThenImportsAndCounts(): void
+    {
+        $off = $this->import('elmsln', ['repoUrl' => 'https://courses.example.edu/sites/bio101']);
+        $this->assertSame(400, $off['status']);
+        $this->assertSame('Unsupported import platform "elmsln"', $off['data']['error']);
+        $core = $this->spec . '/core-plugins';
+        putenv('HAXCMS_PLUGIN_DIRS=' . "$core/importer-elmsln");
+        HAXCMSPluginSystem::reset();
+        $h = HAXCMSPluginSystem::systemHost(['user' => HAXCMSPluginSystem::activeUser()]);
+        // the network stays shut: the plugin's guarded fetch is answered here
+        $h->liveNetwork = false;
+        $site = 'https://courses.example.edu/sites/bio101';
+        $h->fetchFakes = [
+            "$site/site.json" => ['status' => 200, 'body' => [
+                'title' => 'Biology 101', 'metadata' => ['site' => ['name' => 'bio101']],
+                'items' => [
+                    ['id' => 'a', 'title' => 'Welcome', 'location' => 'pages/welcome/index.html'],
+                    ['id' => 'b', 'title' => 'Lab', 'location' => 'pages/lab/index.html', 'parent' => 'a', 'metadata' => ['files' => [['url' => 'files/lab.pdf']]]],
+                ],
+            ]],
+            "$site/pages/welcome/index.html" => ['status' => 200, 'body' => '<p>Hello.</p>'],
+            "$site/pages/lab/index.html" => ['status' => 200, 'body' => '<p>Lab day.</p>'],
+        ];
+        $res = $this->import('elmsln', ['repoUrl' => $site]);
+        $this->assertSame(200, $res['status'], json_encode($res));
+        $this->assertSame('importer-elmsln', $res['data']['importer']);
+        $this->assertSame([['Welcome', null, '<p>Hello.</p>'], ['Lab', 'item-1', '<p>Lab day.</p>']], array_map(function ($i) { return [$i['title'], $i['parent'], $i['content']]; }, $res['data']['items']));
+        $this->assertSame(['lab.pdf' => "$site/files/lab.pdf"], $res['data']['files']);
+        $counted = $this->inspect('elmsln', ['url' => $site]);
+        $this->assertSame(['pages' => 2, 'files' => 1], $counted['data']['kinds']);
+        $this->assertSame([['title' => 'Welcome', 'children' => [['title' => 'Lab']]]], $counted['data']['outline']);
+    }
+
     public function testTheSiteNameAnUploadGives(): void
     {
         $this->assertSame('field-notes', haxcmsImportNameFromUpload('field-notes.zip'));

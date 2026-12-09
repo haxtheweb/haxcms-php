@@ -1,0 +1,27 @@
+# ELMS:LN importer: brings a published ELMS:LN (or any HAXcms) site into a new site from its address. It reads the
+# site's site.json (JSON Outline Schema), then each page's HTML and the files pages list, through the platform's
+# guarded fetch, so only the host the person gave is reached. This was core's `elmsln` platform; as a plugin it is
+# off until enabled, and `site/import/elmsln` reaches it by name once it is on.
+specVersion: "0.1.0"
+id: importer-elmsln
+uuid: bb78cf3e-3379-4679-95d4-cc449d10107e
+title: Import from ELMS:LN
+description: Turns a published ELMS:LN or HAXcms site, by its address, into a new site with the same outline and pages.
+version: 0.1.0
+category: integration
+icon: icons:file-download
+tags: [import, elmsln, haxcms]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [url] }
+capabilities: ["network:egress"]
+# only the host of the address the person gave (input.url), for this call
+egress:
+  - { input: url, reason: "Reads the site.json, pages and files of the ELMS:LN or HAXcms site the person gives by its address." }
+staticCapable: false
