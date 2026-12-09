@@ -409,6 +409,60 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertSame('by-nc-sa', $this->persistedSite()->license);
     }
 
+    // Kits carry site config (haxtheweb/issues#3465 Phase 4); the rules are
+    // the KIT-* cases (KitConfigConformanceTest)
+    public function testAKitsSiteConfigLandsAndSkippedRecordsAreReported(): void
+    {
+        $skeletonDir = $this->haxcms->configDirectory . '/user/skeletons';
+        if (!is_dir($skeletonDir)) {
+            mkdir($skeletonDir, 0777, true);
+        }
+        $region = function ($id, $visibility, $page) {
+            return array('id' => $id, 'title' => $id, 'order' => 0,
+                'metadata' => array('region' => 'footerPrimary', 'visibility' => $visibility, 'page' => $page),
+                'content' => '<p>' . $id . '</p>');
+        };
+        file_put_contents($skeletonDir . '/config-kit.json', json_encode(array(
+            'meta' => array('machineName' => 'config-kit', 'name' => 'Config Kit'),
+            'site' => array('theme' => 'my-theme'),
+            'build' => array(
+                'type' => 'skeleton',
+                'structure' => 'from-skeleton',
+                'items' => array(),
+                'files' => array(),
+                'config' => array(
+                    'regions' => array(
+                        $region('r-footer', 'everywhere', null),
+                        $region('r-page', 'page', 'item-a'),
+                        $region('r-gone', 'page', 'not-here'),
+                    ),
+                    'templates' => array(array('id' => 't-intro', 'title' => 'Intro', 'order' => 0,
+                        'metadata' => array('templateType' => 'area'), 'content' => '<h2>Intro</h2>')),
+                ),
+            ),
+        )));
+        $result = $this->runCreateSite(
+            array('name' => 'Config Kit Site', 'theme' => 'my-theme'),
+            array(
+                'structure' => 'from-skeleton',
+                'skeletonMachineName' => 'config-kit',
+                'items' => array(),
+                // what the request says is never the Kit's config
+                'config' => array('templates' => array(array('id' => 't-forged', 'title' => 'Forged', 'content' => '<p>no</p>'))),
+            )
+        );
+        $this->assertSame(200, $result['status']);
+        $this->assertEquals(
+            array(array('type' => 'region', 'id' => 'r-gone', 'reason' => 'page-not-in-site')),
+            $result['data']->warnings
+        );
+        $regions = json_decode(file_get_contents($this->siteDir() . '/_config/entities/regions.json'), true);
+        $this->assertSame(array('r-footer', 'r-page'), array_column($regions['items'], 'id'));
+        $templates = json_decode(file_get_contents($this->siteDir() . '/_config/entities/templates.json'), true);
+        $this->assertSame(array('t-intro'), array_column($templates['items'], 'id'));
+        $this->assertSame('<h2>Intro</h2>', file_get_contents($this->siteDir() . '/_config/templates/t-intro.html'));
+    }
+
     // Kit answers (haxtheweb/issues#3434)
     private function writeKitSkeleton(): void
     {

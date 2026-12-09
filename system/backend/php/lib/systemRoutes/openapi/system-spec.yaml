@@ -4925,7 +4925,11 @@ components:
         Created site schema record returned by createSite. A JSONOutlineSchemaItem
         with id, title, location, slug, and metadata. When build.files entries
         are skipped during best-effort ingestion, a `warnings` array of
-        {file, reason} objects is included detailing each skipped entry.
+        {file, reason} objects is included detailing each skipped entry. A
+        site made from a Kit whose site config had records or theme settings
+        the entity layer refused lists each as {type, id, reason}, type being
+        region, template or themeSettings (json-outline-schema ENTITIES.md,
+        Kits carry site config).
       properties:
         id:
           type: string
@@ -4941,8 +4945,9 @@ components:
         warnings:
           type: array
           description: >
-            Present only when one or more build.files entries were skipped
-            during best-effort ingestion. Each entry is {file, reason}.
+            Present only when something was skipped: a build.files entry
+            ({file, reason}) or a record or theme settings document from the
+            Kit's site config ({type, id, reason}).
           items:
             type: object
             additionalProperties: true

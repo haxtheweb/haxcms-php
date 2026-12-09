@@ -253,6 +253,31 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertSame('#123456', $theme->variables->hexCode);
     }
 
+    public function testAKitThatKeepsItsPaletteKeepsItThroughASaveAndAThemeChange(): void
+    {
+        $this->haxcms->themes = array(
+            'my-theme' => (object)array('element' => 'my-theme', 'variables' => (object)array()),
+        );
+        $manifest = json_decode(file_get_contents($this->siteJsonPath()));
+        $manifest->metadata->platform = (object)array('features' => (object)array('palette' => false));
+        $manifest->metadata->theme = (object)array(
+            'element' => 'my-theme',
+            'variables' => (object)array('palette' => 'kit-palette'),
+        );
+        file_put_contents($this->siteJsonPath(), json_encode($manifest, JSON_PRETTY_PRINT));
+        $this->haxcms->loadedSite->manifest->metadata->platform = $manifest->metadata->platform;
+        $this->haxcms->loadedSite->manifest->metadata->theme = $manifest->metadata->theme;
+        $result = $this->runAppearance(array(
+            'manifest-metadata-theme-element' => 'my-theme',
+            'manifest-metadata-theme-variables-palette' => 'other-palette',
+            'manifest-metadata-theme-variables-icon' => 'icons:face',
+        ));
+        $this->assertSame(200, $result['status']);
+        $vars = $this->persisted()->metadata->theme->variables;
+        $this->assertSame('kit-palette', $vars->palette);
+        $this->assertSame('icons:face', $vars->icon);
+    }
+
     public function testAppearanceKeepsASitesOwnThemeThatIsNotInTheRegistry(): void
     {
         $this->haxcms->themes = array();
