@@ -270,3 +270,44 @@ entities:
     formats: [json]
     auth: authenticated
     enabled: true
+  lineage:
+    type: lineage
+    scope: site
+    description: Where a site made from a remixed Kit came from (kit-schema lineage), kept in the site's public _config so attribution travels with it
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: site
+      location: "{key}.json"
+      keys: [lineage]
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [entries]
+        properties:
+          entries:
+            type: array
+            minItems: 1
+            maxItems: 100
+            items:
+              type: object
+              additionalProperties: false
+              required: [title, source, author, license, modified, date]
+              properties:
+                title: { type: string, minLength: 1, maxLength: 200 }
+                source: { type: string, minLength: 1, maxLength: 2048 }
+                author: { type: object, additionalProperties: false, required: [name], properties: { name: { type: string, minLength: 1, maxLength: 200 }, url: { type: string, minLength: 1, maxLength: 2048 } } }
+                assembledBy: { type: object, additionalProperties: false, required: [name], properties: { name: { type: string, minLength: 1, maxLength: 200 }, url: { type: string, minLength: 1, maxLength: 2048 } } }
+                generator: { type: object, additionalProperties: false, required: [name], properties: { name: { type: string, minLength: 1, maxLength: 200 }, url: { type: string, minLength: 1, maxLength: 2048 } } }
+                license: { type: object, additionalProperties: false, required: [id, url], properties: { id: { type: string, minLength: 1, maxLength: 64 }, url: { type: string, minLength: 1, maxLength: 2048 } } }
+                kit: { type: object, additionalProperties: false, required: [supplier, id], properties: { supplier: { type: string, minLength: 1, maxLength: 2048 }, id: { type: string, minLength: 1, maxLength: 63 } } }
+                modified: { type: boolean }
+                date: { type: string, minLength: 10, maxLength: 10 }
+    supportedOperations: [load, save]
+    endpoints: ["/x/api/v1/lineage"]
+    formats: [json]
+    auth: public
+    enabled: true

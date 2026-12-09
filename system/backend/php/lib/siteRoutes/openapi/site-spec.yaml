@@ -875,6 +875,140 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/lineage:
+    get:
+      tags:
+        - entities
+      operationId: getLineage
+      summary: Where this site came from, when it was made from a remixed Kit
+      description: >
+        The site's lineage (kit-schema format, oldest first; the last entry is
+        the site this one was made from), from its public _config/lineage.json,
+        or no entries. Open to anyone: it is published with the site.
+        site-region builds the attribution notice from it on a live server.
+        Spec: https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#lineage-the-lineage-entity
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+        - {}
+      responses:
+        "200":
+          description: The lineage
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      entries:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                    additionalProperties: false
+                additionalProperties: true
+        "404":
+          description: The site could not be resolved
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+    put:
+      tags:
+        - entities
+      operationId: saveLineage
+      summary: Save the lineage of a site made from a remixed Kit
+      description: >
+        Written by the Workbench after it imports a remix. The body is
+        { entries } in kit-schema lineage format. A save may only extend the
+        stored lineage: every stored entry, unchanged and in order, at the
+        start of the new list (409 lineage-not-extended otherwise), so
+        attribution is added to but never edited or removed. 400
+        invalid-lineage or invalid-document for a lineage that breaks the
+        rules; 503 with Retry-After while the site is locked.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [entries]
+              properties:
+                entries:
+                  type: array
+                  items:
+                    type: object
+                    additionalProperties: true
+      responses:
+        "200":
+          description: The lineage as stored
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      entries:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+                    additionalProperties: false
+                additionalProperties: true
+        "400":
+          description: The lineage breaks the rules
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "403":
+          description: Not this site's token
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "404":
+          description: The site could not be resolved
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "409":
+          description: The save would change or remove stored entries
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "503":
+          description: The site is locked by another change
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
   /x/api/v1/entities/{type}:
     get:
       tags:
