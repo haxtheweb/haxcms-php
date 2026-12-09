@@ -834,6 +834,36 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame(array(), (array) $byId['item-a']->metadata->files);
     }
 
+    /**
+     * haxtheweb/issues#3293: site.json is written once per page save, then
+     * the generated files are rebuilt from it, so the feeds carry this
+     * save's time. Same scenario as haxcms-nodejs save-node-seams.test.cjs.
+     */
+    public function testSaveNodeWritesSiteJsonOnceThenRebuildsFromIt(): void
+    {
+        $this->setUpBodyFixture();
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'node' => array(
+                'id' => 'item-a',
+                'body' => '<page-break title="Item A" item-id="item-a" slug="item-a"></page-break><p>Fresh body</p>',
+            ),
+        );
+        $result = $this->ops->saveNode();
+        $this->assertSame(200, $result['status']);
+        $site = $this->haxcms->loadedSite;
+        $updated = $site->manifest->metadata->site->updated;
+        $persisted = json_decode(file_get_contents($this->bodyFixtureDir . '/' . $this->siteName . '/site.json'));
+        $this->assertSame($updated, $persisted->metadata->site->updated);
+        $this->assertSame(array(
+            'updateNode persist=false',
+            'generated files from site.json updated=' . $updated,
+            'commit',
+        ), $site->order);
+    }
+
     // =========================================================================
     // saveNode — DRAFT plugin platform (haxtheweb/issues#3356, mirrors the
     // haxcms-nodejs#138 plugin-platform tests): page.before.save runs before
@@ -1822,6 +1852,14 @@ class OperationsNodeTestHaxcms extends OperationsTestHaxcms
 class OperationsNodeTestSite extends HAXCMSSite
 {
     public $gitCommits = array();
+    // what a save did, in order (haxtheweb/issues#3293)
+    public $order = array();
+
+    public function updateNode($page, $persist = true)
+    {
+        $this->order[] = 'updateNode persist=' . ($persist ? 'true' : 'false');
+        return parent::updateNode($page, $persist);
+    }
     // set to make the page delete itself fail, as a failed write would
     public $failDeleteNode = false;
 
@@ -1836,6 +1874,7 @@ class OperationsNodeTestSite extends HAXCMSSite
     public function gitCommit($msg = 'Committed changes')
     {
         $this->gitCommits[] = $msg;
+        $this->order[] = 'commit';
         return true;
     }
 
@@ -1846,6 +1885,10 @@ class OperationsNodeTestSite extends HAXCMSSite
 
     public function updateAlternateFormats($format = null)
     {
+        // what the rebuild reads: site.json as it is on disk now
+        $onDisk = json_decode((string) @file_get_contents($this->manifest->file));
+        $this->order[] = 'generated files from site.json updated='
+            . (isset($onDisk->metadata->site->updated) ? $onDisk->metadata->site->updated : 'none');
         return null;
     }
 

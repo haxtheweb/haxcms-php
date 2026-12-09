@@ -447,7 +447,13 @@ trait OperationsRouteSaveNode {
                 if ($pluginRecord && isset($pluginRecord['metadata']['plugins'])) {
                   $page->metadata->plugins = json_decode(json_encode($pluginRecord['metadata']['plugins'] ?: new stdClass()));
                 }
-                $site->updateNode($page);
+                // haxtheweb/issues#3293: site.json is written once, then the
+                // generated files are rebuilt from it (it was written,
+                // rebuilt from, then written again with the new timestamp).
+                // The feeds' build date and the service worker's site.json
+                // hash are now this save's; a failed site.json write leaves
+                // site.json and the generated files as they were.
+                $site->updateNode($page, false);
                 $site->writePageAlternateFormats($page, $sanitizedContent);
                 // stamp the site as updated and save site.json in tree order
                 // (orderTree), the same order every reordering save writes;
@@ -456,6 +462,7 @@ trait OperationsRouteSaveNode {
                   $site->manifest->metadata->site->updated = time();
                 }
                 $site->manifest->save();
+                $site->updateAlternateFormats();
                 $site->gitCommit(
                   'Page updated: ' . $page->title . ' (' . $page->id . ')'
                 );

@@ -5,10 +5,15 @@
  * derive it again for every page on every save (haxtheweb/issues#3293).
  *
  * Invariants:
- * - a value is reused only for byte-identical input and the same code: the
- *   key is the SHA-256 of the content, the kind of value, and the SHA-1s of
- *   the files that compute it, so what a rebuild writes is the same as
- *   computing it fresh, and an upgrade never reads a value old code made;
+ * - a value is reused only for the same input, from the same file, by the
+ *   same code: the key is the kind of value, the file it came from ($scope),
+ *   the content's xxh128 and the SHA-1s of the files that compute it, so
+ *   what a rebuild writes is the same as computing it fresh, and an upgrade
+ *   never reads a value old code made;
+ * - Security: xxh128 is fast, not collision-resistant. Because the key
+ *   includes the file, content made to collide can only reach the text
+ *   derived from that same file, which whoever writes it already decides;
+ *   no other page or site is affected;
  * - values are kept for the request, and in APCu when it is on (see the
  *   trust boundary noted on OpenApiSpecCache::apcuOn); nothing goes to disk;
  * - only strings are kept; anything else is computed every time.
@@ -38,9 +43,10 @@ class ContentDerivedCache
      * @param string $content the file's content
      * @param callable $compute function (string $content): mixed
      * @param string[] $dependsOn absolute paths of the code and data that compute it
+     * @param string $scope the file the content came from (its path)
      * @return mixed
      */
-    public static function derive($kind, $content, callable $compute, array $dependsOn = array())
+    public static function derive($kind, $content, callable $compute, array $dependsOn = array(), $scope = '')
     {
         $content = (string) $content;
         $code = '';
@@ -51,7 +57,9 @@ class ContentDerivedCache
             }
             $code .= ':' . $hash;
         }
-        $key = 'haxcms:content:' . (string) $kind . ':' . hash('sha256', $content) . ':' . sha1($code);
+        // haxtheweb/issues#3293: xxh128 hashes a 1,500-page site's content in
+        // about 1 ms; SHA-256 took about 13 ms for each kind of value
+        $key = 'haxcms:content:' . (string) $kind . ':' . hash('xxh128', $content) . ':' . sha1($code . "\0" . (string) $scope);
         if (array_key_exists($key, self::$memo)) {
             return self::$memo[$key];
         }

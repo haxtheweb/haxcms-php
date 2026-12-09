@@ -1969,7 +1969,8 @@ class HAXCMSSite
               function ($content) {
                 return $this->getLLMSPlainTextFromMarkdown($content);
               },
-              self::derivedTextCode()
+              self::derivedTextCode(),
+              $sidecar
             );
           }
         }
@@ -1985,7 +1986,8 @@ class HAXCMSSite
               function ($content) {
                 return $this->getLLMSSafeText(html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0 ', $content)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
               },
-              self::derivedTextCode()
+              self::derivedTextCode(),
+              $this->derivedTextScope('page:', $item)
             );
           }
         }
@@ -2001,7 +2003,8 @@ class HAXCMSSite
           function ($text) {
             return $this->getLLMSLeadingSentences($text);
           },
-          self::derivedTextCode()
+          self::derivedTextCode(),
+          $this->derivedTextScope('summary:', $item)
         );
       if ($summary != '') {
         return $summary;
@@ -2009,8 +2012,18 @@ class HAXCMSSite
       return $this->getLLMSWordBoundaryTrim($description, 240);
     }
     /**
-     * Strip markdown syntax down to readable text for summaries.
+     * The file a page's derived text comes from, for ContentDerivedCache's
+     * scope: the site's folder and the page's location, so a page in one
+     * site never shares an entry with a page at the same location in
+     * another (imported sites keep their page ids).
+     * @return string
      */
+    public function derivedTextScope($kind, $item)
+    {
+        $site = (isset($this->directory) ? (string) $this->directory : '') . '/'
+            . (isset($this->manifest->metadata->site->name) ? (string) $this->manifest->metadata->site->name : '');
+        return $kind . $site . '/' . (isset($item->location) ? (string) $item->location : '');
+    }
     /**
      * The code and data that page-derived text (search words, llms.txt
      * summary text) is computed by: ContentDerivedCache keys on their
@@ -2025,6 +2038,9 @@ class HAXCMSSite
             __DIR__ . '/unicode-tables.json',
         );
     }
+    /**
+     * Strip markdown syntax down to readable text for summaries.
+     */
     public function getLLMSPlainTextFromMarkdown($markdown = '')
     {
       $text = (string) $markdown;
@@ -2247,7 +2263,8 @@ class HAXCMSSite
               function ($content) {
                 return $this->cleanSearchData($content);
               },
-              self::derivedTextCode()
+              self::derivedTextCode(),
+              $resolvedLocation
             );
           }
         }
