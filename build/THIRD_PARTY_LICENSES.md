@@ -49,6 +49,7 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/code-editor | Apache-2.0 | License text 3 |
 | @haxtheweb/code-sample | Apache-2.0 | License text 3 |
 | @haxtheweb/collection-list | Apache-2.0 | License text 8 |
+| @haxtheweb/command-step | Apache-2.0 | License text 5 |
 | @haxtheweb/count-up | Apache-2.0 | License text 6 |
 | @haxtheweb/course-design | Apache-2.0 | License text 10 |
 | @haxtheweb/course-model | Apache-2.0 | License text 8 |
@@ -142,6 +143,7 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/hax-marketing-theme | Apache-2.0 | License text 5 |
 | @haxtheweb/hax-network-bar | Apache-2.0 | License text 5 |
 | @haxtheweb/haxcms-elements | Apache-2.0 | License text 3 |
+| @haxtheweb/haxcms-trace-player | Apache-2.0 | License text 5 |
 | @haxtheweb/haxma-theme | Apache-2.0 | License text 9 |
 | @haxtheweb/haxor-slevin | Apache-2.0 | License text 6 |
 | @haxtheweb/hex-picker | Apache-2.0 | License text 3 |
@@ -308,6 +310,7 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/vhs-blog-theme | Apache-2.0 | License text 5 |
 | @haxtheweb/video-player | Apache-2.0 | License text 3 |
 | @haxtheweb/vocab-term | Apache-2.0 | License text 10 |
+| @haxtheweb/voice-commands | Apache-2.0 | License text 5 |
 | @haxtheweb/voice-recorder | Apache-2.0 | License text 6 |
 | @haxtheweb/wc-autoload | Apache-2.0 | License text 4 |
 | @haxtheweb/web-baseline-status | Apache-2.0 | License text 5 |
@@ -1016,7 +1019,7 @@ Source files: LICENSE
 
 ### License text 5: Apache-2.0
 
-Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/future-traveler-ar, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/pocket-theme, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/timeline-player, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
+Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/command-step, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/future-traveler-ar, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/haxcms-trace-player, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/pocket-theme, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/timeline-player, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/voice-commands, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
 
 Source files: LICENSE
 
