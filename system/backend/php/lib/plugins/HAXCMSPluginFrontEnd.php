@@ -38,6 +38,10 @@ class HAXCMSPluginFrontEnd
             return self::EMPTY_LISTS;
         }
         try {
+            // every served page asks (the shell's plugin registry tag): with no plugin on, no engine is built
+            if (!HAXCMSPluginSystem::enabled() || !HAXCMSPluginSystem::anyOn($site)) {
+                return self::EMPTY_LISTS;
+            }
             $h = $site ? HAXCMSPluginSystem::host($site, ['user' => null]) : HAXCMSPluginSystem::systemHost(['user' => null]);
             if (!$h || !method_exists($h, 'frontEnd')) {
                 return self::EMPTY_LISTS;

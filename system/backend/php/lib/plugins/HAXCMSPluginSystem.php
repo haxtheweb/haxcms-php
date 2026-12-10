@@ -357,6 +357,20 @@ class HAXCMSPluginSystem
         return count(self::enabledFor($siteRef, $config, [])['enabled']) > 0;
     }
 
+    /**
+     * The engine for a core hook point, or null when no plugin is on for the site (or, with no site, the system):
+     * then nothing could listen, so no engine is built and no manifest is read. PHP builds the engine per request and
+     * a page view or save passes several hook points, so they ask this instead of host() / systemHost().
+     * @return HAXCMSPluginHost|null
+     */
+    private static function hookHost($site, array $opts = [])
+    {
+        if (!self::enabled() || !self::anyOn(($site && isset($site->manifest)) ? $site : null, $opts)) {
+            return null;
+        }
+        return ($site && isset($site->manifest)) ? self::host($site, $opts) : self::systemHost($opts);
+    }
+
     public static function siteDirectory($site)
     {
         return rtrim($site->directory, '/') . '/' . $site->manifest->metadata->site->name;
@@ -491,7 +505,7 @@ class HAXCMSPluginSystem
      */
     public static function before($site, $type, $record, $previous, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         if (!$h || !$h->hasActive()) {
             return ['record' => $record, 'veto' => null, 'warnings' => []];
         }
@@ -535,7 +549,7 @@ class HAXCMSPluginSystem
             return false;
         }
         try {
-            $h = ($site && isset($site->manifest)) ? self::host($site, $extra) : self::systemHost($extra);
+            $h = self::hookHost($site, $extra);
             if (!$h || !$h->hasActive()) {
                 return false;
             }
@@ -554,7 +568,7 @@ class HAXCMSPluginSystem
     /** Fire the after hooks once core has written (or deleted) the record. */
     public static function after($site, $type, $record, $previous, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         if (!$h || !$h->hasActive()) {
             return ['warnings' => []];
         }
@@ -574,7 +588,7 @@ class HAXCMSPluginSystem
      */
     public static function beforeMany($site, $type, array $changes, array $opts = [])
     {
-        $h = $changes ? self::host($site, $opts) : null;
+        $h = $changes ? self::hookHost($site, $opts) : null;
         if (!$h || !$h->hasActive()) {
             return ['veto' => null, 'warnings' => []];
         }
@@ -648,7 +662,7 @@ class HAXCMSPluginSystem
 
     public static function afterMany($site, $type, array $changes, array $opts = [])
     {
-        $h = $changes ? self::host($site, $opts) : null;
+        $h = $changes ? self::hookHost($site, $opts) : null;
         if (!$h || !$h->hasActive()) {
             return ['warnings' => []];
         }
@@ -693,7 +707,7 @@ class HAXCMSPluginSystem
             return $none;
         }
         try {
-            $h = ($site && isset($site->manifest)) ? self::host($site, $opts) : self::systemHost($opts);
+            $h = self::hookHost($site, $opts);
             if (!$h || !$h->hasActive()) {
                 return $none;
             }
@@ -755,7 +769,7 @@ class HAXCMSPluginSystem
             if (array_key_exists('user', $opts)) {
                 $hostOpts['user'] = $opts['user'];
             }
-            $h = self::systemHost($hostOpts);
+            $h = self::hookHost(null, $hostOpts);
             if (!$h || !$h->hasActive()) {
                 return $subject;
             }
@@ -902,7 +916,7 @@ class HAXCMSPluginSystem
 
     public static function listening($site, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         return $h && $h->hasActive();
     }
 
@@ -951,7 +965,7 @@ class HAXCMSPluginSystem
         }
         $running = true;
         try {
-            $h = self::host($site, $opts);
+            $h = self::hookHost($site, $opts);
             if (!$h || !$h->hasActive()) {
                 return null;
             }
