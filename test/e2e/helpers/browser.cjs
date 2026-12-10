@@ -82,7 +82,7 @@ async function launchBrowser(opts) {
 // (and each click) and the dashboard baselines flipped between two states.
 // Record the tour as seen for the E2E user before any page script runs, the
 // same way the dashboard records it when the tour is closed: the
-// gettingStarted preference in user-scaffold's long-term memory
+// app-hax.gettingStarted preference in user-scaffold's long-term memory
 // (localStorage "user-scaffold-ltMemory", profile v1). Existing data is kept.
 // captureScreenshot (visual.cjs) still closes the tour, with a warning, if
 // it opens anyway, so a change to that storage shows up instead of flaking.
@@ -107,11 +107,14 @@ function seedGettingStartedSeen(userName) {
       }
     }
     profile.preferences = profile.preferences || {}
-    const seen = profile.preferences.gettingStarted || {}
+    // utils/lib/user-preferences.js: "app-hax.gettingStarted" maps a user
+    // name to "done" or "skipped" (any other value fails its schema)
+    const prefKey = 'app-hax.gettingStarted'
+    const seen = profile.preferences[prefKey] || {}
     if (!seen[userName]) {
-      seen[userName] = 'e2e'
+      seen[userName] = 'done'
     }
-    profile.preferences.gettingStarted = seen
+    profile.preferences[prefKey] = seen
     memory.profile = profile
     localStorage.setItem(key, JSON.stringify(memory))
   } catch (e) {

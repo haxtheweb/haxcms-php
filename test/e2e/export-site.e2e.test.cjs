@@ -683,6 +683,37 @@ test(
         }
         t.diagnostic('download response body: ' + (downloadRespRecord.bodyText || '').substring(0, 300))
         assert.ok(body && body.data, 'download response must have data')
+        // haxtheweb/issues#3460: the dashboard asks for a site-download job and
+        // polls GET /system/api/v1/jobs/{jobId}; the finished job's result is
+        // { link, name }, the same as the direct answer. PHP can answer with a
+        // job that is already done, so the first answer counts too.
+        if (body.data.job && body.data.job.id) {
+          const finishedStates = ['done', 'failed', 'cancelled']
+          let finished = finishedStates.includes(body.data.job.state) ? body.data.job : null
+          const jobPath = '/system/api/v1/jobs/' + body.data.job.id
+          const until = Date.now() + 25000
+          while (!finished && Date.now() < until) {
+            const polls = collector.getResponsesFor(jobPath)
+            for (let i = 0; i < polls.length && !finished; i++) {
+              let polled = null
+              try {
+                polled = JSON.parse(polls[i].bodyText)
+              } catch (e) {
+                polled = null
+              }
+              const job = polled && polled.data && polled.data.job
+              if (job && finishedStates.includes(job.state)) {
+                finished = job
+              }
+            }
+            if (!finished) {
+              await new Promise((r) => setTimeout(r, 250))
+            }
+          }
+          assert.ok(finished, 'the download job finished within 25s')
+          assert.equal(finished.state, 'done', 'the download job is done')
+          body.data = finished.result || {}
+        }
         const link = body.data && typeof body.data.link === 'string' ? body.data.link : null
         const name = body.data && typeof body.data.name === 'string' ? body.data.name : null
         t.diagnostic('download returned data.link="' + link + '" data.name="' + name + '"')
