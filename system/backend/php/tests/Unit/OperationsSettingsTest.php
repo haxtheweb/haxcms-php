@@ -324,21 +324,50 @@ class OperationsSettingsTest extends TestCase
         $this->assertSame('invalid request token', $result['__failed']['message']);
     }
 
+    public function testSaveEnabledBlocksIsRefusedUnderHaxiam(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        if (!isset($this->haxcms->config) || !is_object($this->haxcms->config)) {
+            $this->haxcms->config = new stdClass();
+        }
+        $this->haxcms->config->iam = true;
+        $this->ops->params = array('user_token' => 'good', 'enabledBlocks' => array('grid-plate'));
+        $result = $this->ops->saveEnabledBlocks();
+        unset($this->haxcms->config->iam);
+        $this->assertSame(403, $result['__failed']['status']);
+        $this->assertFileDoesNotExist($this->settingsPath('enabledBlocks.json'));
+    }
+
     public function testSaveEnabledBlocksPersistsSortedJsonFile(): void
     {
         $this->haxcms->validRequestToken = true;
         $this->ops->params = array(
             'user_token' => 'good',
-            'enabledBlocks' => array('my-tag', 'grid-plate', 'My-Tag'),
+            'enabledBlocks' => array('video-player', 'grid-plate', 'Video-Player'),
         );
         $result = $this->ops->saveEnabledBlocks();
         $this->assertSame(200, $result['status']);
-        // Normalized (lowercase), unique, sorted.
-        $expected = array('grid-plate', 'my-tag');
+        // Normalized (lowercase), unique, sorted; saved as the enabledBlocks
+        // config entity document (haxtheweb/issues#2818).
+        $expected = array('grid-plate', 'video-player');
         $this->assertSame($expected, $result['data']['enabledBlocks']);
         $this->assertFileExists($this->settingsPath('enabledBlocks.json'));
         $persisted = json_decode(file_get_contents($this->settingsPath('enabledBlocks.json')), true);
-        $this->assertSame($expected, $persisted);
+        $this->assertSame(array('enabled' => $expected), $persisted);
+
+        // a block the system doesn't have is refused and nothing changes
+        $this->ops->params = array('user_token' => 'good', 'enabledBlocks' => array('my-tag'));
+        $refused = $this->ops->saveEnabledBlocks();
+        $this->assertSame(400, $refused['__failed']['status']);
+        $this->assertSame('unknown-block', $refused['__failed']['reason']);
+        $this->assertSame(array('enabled' => $expected), json_decode(file_get_contents($this->settingsPath('enabledBlocks.json')), true));
+
+        // null removes the choice
+        $this->ops->params = array('user_token' => 'good', 'enabledBlocks' => null);
+        $reset = $this->ops->saveEnabledBlocks();
+        $this->assertSame(200, $reset['status']);
+        $this->assertNull($reset['data']['enabledBlocks']);
+        $this->assertFileDoesNotExist($this->settingsPath('enabledBlocks.json'));
     }
 
     // ===== saveEnabledThemes =====
@@ -885,9 +914,13 @@ class OperationsSettingsTest extends TestCase
         $this->ops->params = array('user_token' => 'good');
         $result = $this->ops->systemBlocksList();
         $this->assertSame(200, $result['status']);
-        // No config->appStore->autoloader -> falls back to ['grid-plate'].
-        $this->assertSame(array('grid-plate'), $result['autoloader']);
-        $this->assertIsArray($result['enabledBlocks']);
+        // haxtheweb/issues#2818: every block that can be chosen (here only the
+        // ones HAXcms ships, as tag => import); with no config autoloader and
+        // nothing chosen, grid-plate is what is on.
+        $autoloader = (array) $result['autoloader'];
+        $this->assertSame('@haxtheweb/video-player/video-player.js', $autoloader['video-player']);
+        $this->assertSame(array('grid-plate'), $result['enabledBlocks']);
+        $this->assertFalse($result['chosen']);
         $this->assertIsArray($result['apps']);
         $this->assertIsArray($result['stax']);
     }

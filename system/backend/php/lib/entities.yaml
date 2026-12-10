@@ -129,8 +129,18 @@ entities:
       enabled: true
       scope: system
       location: "settings/{key}.json"
-      keys: [media]
+      keys: [media, enabledBlocks]
       valueSchemas:
+        enabledBlocks:
+          type: object
+          required: [enabled]
+          properties:
+            enabled:
+              type: array
+              minItems: 1
+              maxItems: 2000
+              items: { type: string }
+          additionalProperties: false
         media:
           type: object
           properties:
@@ -140,7 +150,7 @@ entities:
             acceptedFormats: { type: [string, "null"] }
             acceptedFormatsChosen: { type: [boolean, "null"] }
     supportedOperations: [load, list, save, delete]
-    endpoints: ["/system/api/v1/configuration/media"]
+    endpoints: ["/system/api/v1/configuration/media", "/system/api/v1/blocks"]
     formats: [json]
     auth: authenticated
     enabled: true

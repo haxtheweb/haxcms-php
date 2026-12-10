@@ -9,17 +9,32 @@ trait OperationsRouteSaveEnabledBlocks {
         )
       );
     }
-    $payload = null;
-    if (isset($this->params['enabledBlocks'])) {
-      $payload = $this->params['enabledBlocks'];
+    // haxtheweb/issues#2818: under HAXiam, which blocks the install offers
+    // is for a super admin, a role HAXiam doesn't have yet, so nobody saves
+    // it here (System settings is not shown in HAXiam either)
+    if (isset($GLOBALS['HAXCMS']->config->iam) && $GLOBALS['HAXCMS']->config->iam) {
+      return array(
+        '__failed' => array(
+          'status' => 403,
+          'message' => 'Admin access required',
+        )
+      );
     }
-    else if (isset($this->rawParams['enabledBlocks'])) {
+    $payload = null;
+    $hasPayload = false;
+    if (is_array($this->params) && array_key_exists('enabledBlocks', $this->params)) {
+      $payload = $this->params['enabledBlocks'];
+      $hasPayload = true;
+    }
+    else if (is_array($this->rawParams) && array_key_exists('enabledBlocks', $this->rawParams)) {
       $payload = $this->rawParams['enabledBlocks'];
+      $hasPayload = true;
     }
     else if (is_array($this->params)) {
       $payload = $this->params;
+      $hasPayload = true;
     }
-    if (!is_array($payload)) {
+    if (!$hasPayload) {
       return array(
         '__failed' => array(
           'status' => 400,
@@ -27,41 +42,25 @@ trait OperationsRouteSaveEnabledBlocks {
         )
       );
     }
-    $clean = array();
-    foreach ($payload as $i => $tag) {
-      if (!is_string($tag)) {
-        return array(
-          '__failed' => array(
-            'status' => 400,
-            'message' => 'Invalid enabledBlocks payload',
-          )
-        );
-      }
-      $normalized = strtolower(trim($tag));
-      if ($normalized === '' || !preg_match('/^[a-z][a-z0-9-]*$/', $normalized)) {
-        return array(
-          '__failed' => array(
-            'status' => 400,
-            'message' => 'Invalid enabledBlocks payload',
-          )
-        );
-      }
-      $clean[] = $normalized;
+    // haxtheweb/issues#2818: the choice is a config entity document
+    // (settings/enabledBlocks.json); null goes back to config.json's list
+    include_once __DIR__ . '/../HAXCMSBlockSettings.php';
+    try {
+      $saved = HAXCMSBlockSettings::saveEnabledBlocks($GLOBALS['HAXCMS'], $payload);
     }
-    $clean = array_values(array_unique($clean));
-    sort($clean);
-    $settingsDir = $GLOBALS['HAXCMS']->configDirectory . '/settings';
-    if (!is_dir($settingsDir)) {
-      @mkdir($settingsDir, 0777, true);
+    catch (HAXCMSBlockSettingsException $e) {
+      return array(
+        '__failed' => array(
+          'status' => 400,
+          'message' => $e->getMessage(),
+          'reason' => $e->reason,
+        )
+      );
     }
-    file_put_contents(
-      $settingsDir . '/enabledBlocks.json',
-      json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
-    );
     return array(
       'status' => 200,
       'data' => array(
-        'enabledBlocks' => $clean,
+        'enabledBlocks' => $saved,
       ),
     );
   }

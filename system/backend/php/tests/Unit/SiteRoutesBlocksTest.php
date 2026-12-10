@@ -330,13 +330,15 @@ class SiteRoutesBlocksTest extends TestCase
         $context = makeSiteRouteContext($this->buildSiteWithBlockUsage(), array(), 'v1/blocks');
         $result = invokeSiteRouteHandler('blocks.php', $context);
         $tags = array_column($result['data']['data']['blocks'], 'tag');
-        $this->assertContains('@haxtheweb/grid-plate', $tags);
         $this->assertContains('other-el', $tags);
         $this->assertContains('my-block', $tags);
         $this->assertNotContains('', $tags);
-        // A non-empty config autoloader REPLACES the default fallback rather
-        // than merging with it.
-        $this->assertNotContains('grid-plate', $tags);
+        // haxtheweb/issues#2818: the blocks listed are every block that can be
+        // chosen, config.json's (only tags, so not '@haxtheweb/grid-plate')
+        // plus the ones HAXcms ships
+        $this->assertContains('grid-plate', $tags);
+        $this->assertContains('video-player', $tags);
+        $this->assertNotContains('@haxtheweb/grid-plate', $tags);
     }
 
     public function testWcRegistryFromHaxcmsProvidesImportAndScopedPackage(): void

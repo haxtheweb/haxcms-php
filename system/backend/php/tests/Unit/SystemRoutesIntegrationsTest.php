@@ -352,11 +352,12 @@ class SystemRoutesIntegrationsTest extends TestCase
         $this->assertSame('conn-jwt', $result['data']['apps'][5]['jwt']);
         // No stax configured: no templates.
         $this->assertSame(array(), $result['data']['stax']);
-        // Autoloader filtered to tags enabled in enabledBlocks.json,
-        // normalized and deduplicated, order preserved from the base list.
-        $this->assertSame(
-            array('grid-plate', 'multiple-choice'),
-            $result['data']['autoloader']
-        );
+        // Autoloader filtered to tags enabled in enabledBlocks.json (an older
+        // bare-array file), normalized and deduplicated; with no config
+        // autoloader the choice is made out of the blocks HAXcms ships
+        // (haxtheweb/issues#2818).
+        $autoloader = $result['data']['autoloader'];
+        sort($autoloader);
+        $this->assertSame(array('grid-plate', 'multiple-choice'), $autoloader);
     }
 }

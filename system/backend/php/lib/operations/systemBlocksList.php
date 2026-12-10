@@ -88,34 +88,13 @@ trait OperationsRouteSystemBlocksList {
         )
       );
     }
-    $autoloader = array();
-    if (
-      isset($GLOBALS['HAXCMS']->config->appStore) &&
-      isset($GLOBALS['HAXCMS']->config->appStore->autoloader) &&
-      is_array($GLOBALS['HAXCMS']->config->appStore->autoloader)
-    ) {
-      $autoloader = array_values($GLOBALS['HAXCMS']->config->appStore->autoloader);
-    }
-    if (count($autoloader) === 0) {
-      $autoloader = array('grid-plate');
-    }
-    $enabledBlocks = array();
-    $enabledFile = $GLOBALS['HAXCMS']->configDirectory . '/settings/enabledBlocks.json';
-    if (file_exists($enabledFile)) {
-      $decoded = json_decode(file_get_contents($enabledFile));
-      if (is_array($decoded)) {
-        foreach ($decoded as $tag) {
-          if (is_string($tag)) {
-            $normalized = strtolower(trim($tag));
-            if ($normalized !== '' && preg_match('/^[a-z][a-z0-9-]*$/', $normalized)) {
-              $enabledBlocks[] = $normalized;
-            }
-          }
-        }
-      }
-    }
-    $enabledBlocks = array_values(array_unique($enabledBlocks));
-    sort($enabledBlocks);
+    // haxtheweb/issues#2818: every block that can be chosen (config.json's
+    // autoloader plus the blocks HAXcms ships) as { tag: import }, and which
+    // are on: the saved choice, or config.json's autoloader
+    include_once __DIR__ . '/../HAXCMSBlockSettings.php';
+    $autoloader = (object) HAXCMSBlockSettings::availableBlocks($GLOBALS['HAXCMS']);
+    $enabledBlocks = HAXCMSBlockSettings::effectiveEnabledBlocks($GLOBALS['HAXCMS']);
+    $chosen = HAXCMSBlockSettings::readEnabledBlocks($GLOBALS['HAXCMS']) !== null;
     // D24: apply enabled filter (ported from Node systemBlocksList.js)
     $enabledFilter = $this->resolveEnabledBlocksFilter();
     $enabledSet = array_flip($enabledBlocks);
@@ -130,6 +109,7 @@ trait OperationsRouteSystemBlocksList {
       'stax' => array(),
       'autoloader' => $filteredAutoloader,
       'enabledBlocks' => $enabledBlocks,
+      'chosen' => $chosen,
     );
   }
 }
