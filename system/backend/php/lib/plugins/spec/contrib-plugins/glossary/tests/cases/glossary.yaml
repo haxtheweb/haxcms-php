@@ -1,0 +1,56 @@
+- id: glossary-001
+  title: "terms are explained where they first appear, never inside links, headings or code"
+  hook: render.after.content
+  given: "terms API (alias APIs) and HTML"
+  when: "a page renders"
+  then: "the first API and first HTML in text are wrapped; the heading, link and code copies are not; the definition is escaped"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: API, definition: "A way for <programs> to talk", aliases: [APIs] }, { uuid: t2, term: HTML, definition: The language of web pages }] }
+    steps:
+      - render: { page: { id: p1, content: "<h2>API basics</h2><p>Many APIs return HTML. An API is <a href=/x>an API</a>.</p><code>API</code>" } }
+        expect: { contains: ['<h2>API basics</h2>', '<vocab-term term="APIs" information="A way for &lt;programs&gt; to talk" popover-mode>APIs</vocab-term>', '<vocab-term term="HTML" information="The language of web pages" popover-mode>HTML</vocab-term>', 'An API is <a href=/x>an API</a>', '<code>API</code>'] }
+- id: glossary-002
+  title: "duplicates are refused for every writer, through the entity hooks"
+  hook: entity.before.create
+  given: "API exists"
+  when: "the route adds 'api', then a term is saved directly as an entity with alias API"
+  then: "409 both times"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: API, definition: d }] }
+    steps:
+      - call: { operation: glossaryCreate, body: { term: api, definition: again } }
+        expect: { status: 409 }
+      - save: { type: glossaryTerm, record: { uuid: t9, term: Interface, definition: x, aliases: [API] } }
+        expect: { veto: true, message: "already in the glossary" }
+- id: glossary-003
+  title: "visitors may read the glossary"
+  given: "one term"
+  when: "an anonymous call lists terms"
+  then: "200"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: API, definition: d }] }
+    steps:
+      - call: { operation: glossaryList, credentials: none }
+        expect: { status: 200, body: [{ term: API }] }
+- id: glossary-004
+  title: "a later term never matches inside a definition already placed"
+  hook: render.after.content
+  given: "HTML defined as 'The language of web pages', and a term 'web'"
+  when: "a page says 'HTML for the web'"
+  then: "both are explained once each, and the HTML definition is left whole"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: HTML, definition: The language of web pages }, { uuid: t2, term: web, definition: The world wide web }] }
+    steps:
+      - render: { page: { id: p1, content: "<p>HTML for the web</p>" } }
+        expect: { contains: ['<p><vocab-term term="HTML" information="The language of web pages" popover-mode>HTML</vocab-term> for the <vocab-term term="web" information="The world wide web" popover-mode>web</vocab-term></p>'] }
+- id: glossary-005
+  title: "a > inside a quoted attribute does not end the tag"
+  hook: render.after.content
+  given: "HTML in the glossary, and an image whose alt text says see > HTML, stored the way an HTML serializer writes it"
+  when: "a page renders"
+  then: "the term is explained in the page text only, never inside the alt attribute"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: HTML, definition: The language of web pages }] }
+    steps:
+      - render: { page: { id: p1, content: '<p><img alt="see > HTML" src="a.png">HTML rocks</p>' } }
+        expect: { contains: ['<img alt="see > HTML" src="a.png"><vocab-term term="HTML" information="The language of web pages" popover-mode>HTML</vocab-term> rocks</p>'], notContains: ["see > <vocab-term"] }

@@ -23,7 +23,7 @@
 //
 // Usage:
 //   node harness/check/live-nodejs.cjs --haxcms <haxcms-nodejs checkout> <plugin folder> [...]
-//   node harness/check/live-nodejs.cjs --haxcms ../haxcms-nodejs --json core-plugins/feeds
+//   node harness/check/live-nodejs.cjs --haxcms ../haxcms-nodejs --json contrib-plugins/feeds
 //
 // The checkout must be a haxcms-nodejs with the plugin platform (today the
 // draft/plugin-platform branch, haxcms-nodejs#138) and its dependencies

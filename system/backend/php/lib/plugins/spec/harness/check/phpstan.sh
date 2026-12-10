@@ -3,7 +3,7 @@
 # level haxcms-php runs on its own backend. hax-plugin-check calls this with
 # the plugin folders to analyse; run it by hand the same way:
 #
-#   bash harness/check/phpstan.sh core-plugins/feeds
+#   bash harness/check/phpstan.sh contrib-plugins/feeds
 #   bash harness/check/phpstan.sh core-plugins contrib-plugins examples
 #   bash harness/check/phpstan.sh --generate-baseline harness/check/phpstan-baseline.neon core-plugins contrib-plugins examples
 #

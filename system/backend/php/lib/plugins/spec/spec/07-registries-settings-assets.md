@@ -107,7 +107,7 @@ From `coreConfig/siteFields.json` (the site settings form). Not part of this wor
 
 | Setting(s) today | Candidate plugin | Note |
 |---|---|---|
-| `gaID` (Google Analytics ID) | `google-analytics` | first real case; depends on cookie-consent |
+| `gaID` (Google Analytics ID) | `google-analytics` | first real case; asks through core's consent store (HaxConsent, spec/08) |
 | `sw` (service worker), `forceUpgrade` | PWA / offline | optional behavior with a policy side |
 | author contact and social links (`phone`, `location`, `website2`, `socialLink`, `socialLink2`) | author profile / social | keep name, email, image, license in core |
 | theme banner, palette, accent, icon (`theme.variables.*`) | each theme's own settings | belongs to the theme plugin that defines them |
