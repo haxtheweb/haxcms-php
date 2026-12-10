@@ -306,38 +306,15 @@ trait OperationsRouteGenerateAppStore {
         ]
         ');
       }
-      // plugin blocks go through the same enabledBlocks filter (null: no filter)
-      $pluginBlockFilter = null;
-      $enabledBlocksFile = $GLOBALS['HAXCMS']->configDirectory . '/settings/enabledBlocks.json';
-      if (file_exists($enabledBlocksFile)) {
-        $enabledRaw = json_decode(file_get_contents($enabledBlocksFile));
-        if (is_array($enabledRaw)) {
-          $enabledLookup = array();
-          foreach ($enabledRaw as $tag) {
-            if (is_string($tag)) {
-              $normalized = strtolower(trim($tag));
-              if ($normalized !== '' && preg_match('/^[a-z][a-z0-9-]*$/', $normalized)) {
-                $enabledLookup[$normalized] = true;
-              }
-            }
-          }
-          if (count($enabledLookup) > 0) {
-            $filteredAutoloader = array();
-            foreach ($autoloaderList as $tag) {
-              if (!is_string($tag)) {
-                continue;
-              }
-              $normalized = strtolower(trim($tag));
-              if ($normalized !== '' && isset($enabledLookup[$normalized])) {
-                $filteredAutoloader[] = $normalized;
-              }
-            }
-            $autoloaderList = array_values(array_unique($filteredAutoloader));
-            $pluginBlockFilter = $enabledLookup;
-          }
-        }
+      // haxtheweb/issues#2818: the blocks chosen under System settings, or
+      // config.json's autoloader when nothing was chosen
+      // (lib/HAXCMSBlockSettings.php)
+      include_once __DIR__ . '/../HAXCMSBlockSettings.php';
+      if (HAXCMSBlockSettings::readEnabledBlocks($GLOBALS['HAXCMS']) !== null) {
+        $autoloaderList = HAXCMSBlockSettings::editorAutoloader($GLOBALS['HAXCMS']);
       }
-      // what the site's enabled plugins add (haxcms-plugins spec/07 8.3): blocks, apps and stax after core's own
+      // what the site's enabled plugins add (haxcms-plugins spec/07 8.3): blocks, apps and stax after core's own.
+      // A plugin's blocks are on while the plugin is; the block chooser lists core blocks only
       include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginFrontEnd.php';
       $fe = HAXCMSPluginFrontEnd::frontEndFor(
         $GLOBALS['HAXCMS'],
@@ -351,8 +328,7 @@ trait OperationsRouteGenerateAppStore {
           'stax' => $staxList,
           'autoloader' => $autoloaderList
         ),
-        $fe,
-        $pluginBlockFilter
+        $fe
       );
     }
     return array(
