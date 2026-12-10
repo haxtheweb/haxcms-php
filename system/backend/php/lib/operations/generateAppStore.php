@@ -313,11 +313,22 @@ trait OperationsRouteGenerateAppStore {
       if (HAXCMSBlockSettings::readEnabledBlocks($GLOBALS['HAXCMS']) !== null) {
         $autoloaderList = HAXCMSBlockSettings::editorAutoloader($GLOBALS['HAXCMS']);
       }
-      return array(
+      // what the site's enabled plugins add (haxcms-plugins spec/07 8.3): blocks, apps and stax after core's own.
+      // A plugin's blocks are on while the plugin is; the block chooser lists core blocks only
+      include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginFrontEnd.php';
+      $fe = HAXCMSPluginFrontEnd::frontEndFor(
+        $GLOBALS['HAXCMS'],
+        $GLOBALS['HAXCMS']->loadSite($siteName),
+        array('siteToken' => (string) $this->params['site_token'])
+      );
+      return HAXCMSPluginFrontEnd::mergeAppStore(
+        array(
           'status' => 200,
           'apps' => $appStore,
           'stax' => $staxList,
           'autoloader' => $autoloaderList
+        ),
+        $fe
       );
     }
     return array(

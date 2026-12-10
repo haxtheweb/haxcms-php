@@ -86,6 +86,8 @@ export const ZIP_LIMITS = Object.freeze({
   maxEntryBytes: 1024 * 1024 * 1024,
   // an entry that expands this many times over, past 1 MB, is taken for a zip bomb and refused
   maxRatio: 200,
+  // everything one archive.extract writes to a site's files/
+  maxExtractBytes: 1024 * 1024 * 1024,
 });
 const RATIO_FLOOR = 1024 * 1024;
 
@@ -216,6 +218,42 @@ export function listZip(source, { match = ".*", maxEntries = ZIP_LIMITS.maxEntri
     for (const e of zipIndex(r, maxEntries)) if (re.test(e.name)) out[e.name] = e.usize;
     return out;
   } finally { r.close(); }
+}
+
+/**
+ * The entries ctx.archive.extract would write, in archive order: [{ entry, path, size }] for the ones it writes under
+ * `to`, and [{ entry, reason }] for the ones it leaves out. Nothing is decompressed. An entry is left out, never
+ * renamed, when its relative path climbs out of `to`, is absolute, uses a backslash, has a part starting with a dot,
+ * carries an extension a server may run, or uses a character a site file may not (spec/13, archive.extract).
+ */
+export function planZipExtract(source, to, { match = ".*", maxEntries = ZIP_LIMITS.maxEntries, maxTotalBytes = ZIP_LIMITS.maxExtractBytes } = {}) {
+  const r = zipReader(source);
+  try {
+    const re = new RegExp(match);
+    const write = [], skipped = [];
+    let total = 0;
+    for (const e of zipIndex(r, maxEntries)) {
+      if (!re.test(e.name)) continue;
+      const reason = extractRefusal(e.name);
+      if (reason) { skipped.push({ entry: e.name, reason }); continue; }
+      total += e.usize;
+      if (total > maxTotalBytes) throw new Error(`zip archive expands beyond ${maxTotalBytes} bytes`);
+      write.push({ entry: e.name, path: `${to}/${e.name}`, size: e.usize });
+    }
+    return { write, skipped };
+  } finally { r.close(); }
+}
+
+/** Why an entry may not become a site file (null when it may). */
+function extractRefusal(name) {
+  if (name.includes("\\")) return "path uses a backslash";
+  if (name.startsWith("/") || /^[A-Za-z]:/.test(name)) return "path is absolute";
+  const parts = name.split("/");
+  if (parts.some((x) => x === ".." || x === "." || x === "")) return "path leaves the folder it is extracted to";
+  if (parts.some((x) => x.startsWith("."))) return "a part of the path starts with a dot";
+  if (parts[parts.length - 1].toLowerCase().split(".").slice(1).some((ext) => EXECUTABLE_FILE_EXTENSIONS.has(ext))) return "a server may run a file with this extension";
+  if (!/^[A-Za-z0-9._/-]+$/.test(name)) return "path uses a character a site file may not";
+  return null;
 }
 
 /**
@@ -1039,8 +1077,10 @@ export class MemoryBackend {
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
       // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
       archive: {
-        read: async (source, opts = {}) => readZip(zipSource(source, backend.uploads), opts),
-        list: async (source, opts = {}) => listZip(zipSource(source, backend.uploads), opts),
+        read: async (source, opts = {}) => readZip(backend.archiveSource(p, source), opts),
+        list: async (source, opts = {}) => listZip(backend.archiveSource(p, source), opts),
+        // { to: "files/<folder>", match? } -> { files: { path: bytes }, skipped: [{ entry, reason }] }; needs files:write
+        extract: async (source, opts = {}) => backend.extractToSite(p, backend.archiveSource(p, source), opts),
       },
       // call a core contract another plugin implements (a site importer hands markdown to import.file); the callee
       // runs with its own ctx and capabilities. Returns the implementer's result (or { error }).
@@ -1151,6 +1191,32 @@ export class MemoryBackend {
     writeFileSync(full, Buffer.isBuffer(data) ? data : Buffer.from(String(data), "base64"));
     return { path };
   }
+  // An archive as ctx.archive takes it: base64, a file entry from input.files, or { file: "files/<path>" }, a file
+  // already in the site (an author's upload), read in place; that needs files:read and follows the site file rules.
+  archiveSource(p, source) {
+    if (source && typeof source === "object" && !Buffer.isBuffer(source) && typeof source.file === "string") {
+      this.requireCap(p, "file", "read");
+      return { path: this.sitePath(p, source.file) };
+    }
+    return zipSource(source, this.uploads);
+  }
+  // ctx.archive.extract (spec/13): entries of an archive written under a folder of the site's files/, each streamed
+  // from the archive under the per-entry guards, so the archive never passes through the plugin. Needs files:write.
+  async extractToSite(p, source, opts = {}) {
+    this.requireCap(p, "file", "write");
+    const to = String(opts.to || "").replace(/^\/+/, "").replace(/\/+$/, "");
+    // the folder is held to what a site file's path is (sitePath refuses it otherwise), before anything is read
+    this.sitePath(p, `${to}/x`);
+    const plan = planZipExtract(source, to, opts);
+    const files = {};
+    for (const w of plan.write) {
+      const full = this.sitePath(p, w.path);
+      this.rememberFile(full);
+      mkdirSync(dirname(full), { recursive: true });
+      files[w.path] = await extractZipEntry(source, w.entry, full, opts);
+    }
+    return { files, skipped: plan.skipped };
+  }
   rememberFile(full) {
     const snap = this.currentTx && this.currentTx.__snap;
     if (snap && !snap.files.has(full)) snap.files.set(full, existsSync(full) ? readFileSync(full) : null);
@@ -1196,6 +1262,64 @@ export class MemoryBackend {
   assetUrl(p, path) {
     if (!/^frontend\/dist\/[A-Za-z0-9._\/-]+$/.test(path) || path.includes("..")) throw new Error(`${p.id}: assets.url only serves files under frontend/dist`);
     return `x/api/v1/plugins/${p.id}/assets/${path.slice("frontend/dist/".length)}`;
+  }
+
+  /**
+   * Front-end delivery (spec/07, Delivery to the editor and pages): what the editor and the page shell load from
+   * plugins, with every plugin file as an absolute URL under `baseUrl`, the site's own base URL
+   * (https://host/sites/demo/). A backend merges these into payloads it already serves: `autoloader`, `apps` and
+   * `stax` into the appstore, `registry` into the site's wc-registry.json, `merlin` and `admin` into the site
+   * contributions. Blocks, apps, stax, Merlin and admin elements come from active plugins only; `registry` keeps every
+   * installed plugin's elements, so blocks already placed keep rendering after their plugin is turned off.
+   * `siteToken` is added as the X-HAXCMS-Site-Token header of apps whose connection points at their own routes. On the
+   * system engine (`scope: "system"`, the default with no site) files are under system/api/ and `baseUrl` is the
+   * HAXcms root.
+   */
+  frontEnd(baseUrl, { siteToken = "", scope = this.site ? "site" : "system" } = {}) {
+    const base = new URL(String(baseUrl || ""));
+    if (!/^https?:$/.test(base.protocol)) throw new Error("frontEnd needs an http(s) base URL");
+    const root = base.href.replace(/\/?$/, "/");
+    // the system engine (the dashboard, no site) serves the same assets under its own namespace (spec/07 8.2)
+    const api = scope === "system" ? "system/api/" : "x/api/";
+    const fileUrl = (p, path) => (String(path).startsWith("frontend/dist/") ? root + api + this.assetUrl(p, path).slice("x/api/".length) : path);
+    const active = this.plugins.filter((x) => x.status === "active");
+    const registryFiles = (p, name) => {
+      const d = join(p.dir, "registries", name);
+      return existsSync(d) ? readdirSync(d).filter((f) => /\.(ya?ml|json)$/.test(f)).sort().map((f) => readAny(join(d, f))) : [];
+    };
+    const autoloader = {};
+    const admin = [];
+    for (const x of active) {
+      for (const e of this.elements(x)) {
+        if (e.role === "block") {
+          const entry = { import: fileUrl(x, e.path) };
+          if (e.haxProperties) entry.haxProperties = readAny(join(x.dir, e.haxProperties));
+          autoloader[e.tag] = entry;
+        } else if (e.role === "admin") admin.push({ plugin: x.id, tag: e.tag, import: fileUrl(x, e.path) });
+      }
+    }
+    const registry = Object.fromEntries(this.plugins.filter((x) => x.status !== "refused").flatMap((x) => this.elements(x).map((e) => [e.tag, fileUrl(x, e.path)])).sort(([a], [b]) => a.localeCompare(b)));
+    const apps = [];
+    const stax = [];
+    for (const x of active) {
+      for (const frag of registryFiles(x, "appstore")) {
+        for (const app of frag.apps || []) {
+          const c = app.connection || {};
+          const own = `/v1/plugins/${x.id}/`;
+          // an app pointing at the plugin's own routes is rewritten to this site's API, like core's Local files app
+          if (typeof c.url === "string" && c.url.startsWith(own)) {
+            apps.push({ ...app, connection: { ...c, protocol: base.protocol.slice(0, -1), url: `${base.host}${new URL(root).pathname}x/api${c.url}`, headers: { ...(c.headers || {}), ...(siteToken ? { "X-HAXCMS-Site-Token": siteToken } : {}) } } });
+          } else apps.push(app);
+        }
+        stax.push(...(frag.stax || []));
+      }
+    }
+    const merlin = active.flatMap((x) => registryFiles(x, "merlin").map((d) => {
+      const out = { plugin: x.id, option: d.option };
+      if (d.program) out.program = d.program.kind === "module" ? { ...d.program, module: fileUrl(x, d.program.module) } : d.program;
+      return out;
+    }));
+    return { autoloader, registry, apps, stax, merlin, admin };
   }
 
   // ---- rebuild (spec/07 managed files): plugins mark fragment pages, then write their own files ----
@@ -1569,6 +1693,10 @@ export class MemoryBackend {
           case "contracts.call": return ctx.contracts.call(a, b, c, msg.args[3] || {});
           // an upload handle from input.files, resolved to the file core saved (PHP reads it with ZipArchive in place)
           case "upload.path": { const path = this.uploads.get(String(a || "")); if (!path) throw new Error("the uploaded file is no longer available"); return path; }
+          // ctx->archive->extract: the engine writes the site files, as it does for a Node plugin
+          case "archive.extract": return ctx.archive.extract(a, b || {});
+          // ctx->archive->read/list on { file }: the engine checks files:read and the path, then PHP reads it in place
+          case "archive.file": { const src = this.archiveSource(p, { file: String(a || "") }); return src.path; }
           case "fetch": { const r = await ctx.fetch(a, b || {}); const text = await r.text(); return { status: r.status, headers: Object.fromEntries(r.headers || []), body: text }; }
           case "tx.begin": {
             // open (or join) a transaction and hold it until tx.end

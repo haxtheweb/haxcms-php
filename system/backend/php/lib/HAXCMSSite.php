@@ -3704,11 +3704,21 @@ class HAXCMSSite
       $safeSocialImage = SanitizeContent::escapeHTMLAttribute($socialImageUrl);
       $alternateLinks = $this->getPageAlternateLinkTags($page);
       $canonical .= $alternateLinks;
+      // the site's plugin element registry, merged by wc-autoload after the built-in one (haxcms-plugins spec/07
+      // 8.3); only when it lists something and the page is served, since a static copy has no API to answer it
+      $pluginRegistry = '';
+      if ($mode === 'dynamic') {
+        include_once __DIR__ . '/plugins/HAXCMSPluginFrontEnd.php';
+        $fe = HAXCMSPluginFrontEnd::frontEndFor($GLOBALS['HAXCMS'], $this);
+        if (!empty($fe['registry'])) {
+          $pluginRegistry = "\n" . '  <meta name="hax-plugin-registry" content="x/api/v1/plugins/elements.json">';
+        }
+      }
       $metadata = '
   <meta charset="utf-8">' . $preconnect . '
   <link rel="preload" href="' . $base . 'build.js" as="script" />
   <link rel="preload" href="' . $base . 'build-haxcms.js" as="script" />
-  <link rel="preload" href="' . $base . 'wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
+  <link rel="preload" href="' . $base . 'wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />' . $pluginRegistry . '
 ' . $shellModulepreload . '
 ' . $themePreload . $contentPreload . $pageDataPreload . '
 ' . $bootImports . '

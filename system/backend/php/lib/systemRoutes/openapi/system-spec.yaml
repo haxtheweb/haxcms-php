@@ -4267,6 +4267,30 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+  /system/api/v1/plugins/elements.json:
+    get:
+      tags:
+        - plugins
+      operationId: getSystemPluginElements
+      summary: Get the element registry of the plugins installed for the system
+      description: >-
+        Tag to absolute URL for the elements of every installed plugin that is
+        not refused (haxcms-plugins spec/07 8.3), including plugins that are
+        off, so blocks already placed keep rendering. wc-autoload merges it
+        after the built-in wc-registry.json when the page names it in
+        `<meta name="hax-plugin-registry">`. An empty object when there are
+        none. No credentials: pages load it for every visitor.
+      security: []
+      responses:
+        "200":
+          description: The plugin element registry
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                  format: uri
   /system/api/v1/plugins/{plugin}/assets/{assetPath}:
     get:
       tags:
@@ -5747,6 +5771,37 @@ components:
         contracts:
           type: object
           additionalProperties: true
+        merlin:
+          type: array
+          description: >-
+            Merlin declarations of the plugins that are on (haxcms-plugins spec/07 8.3): the option, and for a
+            program how the host builds it; a module program's file is an absolute URL.
+          items:
+            type: object
+            required: [plugin, option]
+            properties:
+              plugin:
+                type: string
+              option:
+                type: object
+                additionalProperties: true
+              program:
+                type: object
+                additionalProperties: true
+        admin:
+          type: array
+          description: Admin elements of the plugins that are on, to load into the dashboard or editor chrome.
+          items:
+            type: object
+            required: [plugin, tag, import]
+            properties:
+              plugin:
+                type: string
+              tag:
+                type: string
+              import:
+                type: string
+                format: uri
     PluginChoice:
       type: object
       required: [id, title]

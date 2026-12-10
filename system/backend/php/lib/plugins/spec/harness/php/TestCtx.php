@@ -130,13 +130,18 @@ class PluginTestAssets {
 }
 
 class PluginTestArchive {
+  public $siteDir = null;
   const MAX_ENTRY_BYTES = 1073741824;
   const MAX_RATIO = 200;
   const RATIO_FLOOR = 1048576;
   // an archive is base64, a file entry from input.files ([name, data] or [name, upload]), or a path on disk
   private function open($source, $opts) {
     $tmp = null;
-    if (is_array($source) && isset($source['upload']) && is_string($source['upload']) && $source['upload'] !== '') {
+    if (is_array($source) && isset($source['file']) && is_string($source['file'])) {
+      // a site file: a unit test points $siteDir at a folder holding it (the engine's path rules run in the cases)
+      if ($this->siteDir === null) { throw new Exception('set $ctx->archive->siteDir to read a site file in this test'); }
+      $path = rtrim($this->siteDir, '/') . '/' . ltrim($source['file'], '/');
+    } elseif (is_array($source) && isset($source['upload']) && is_string($source['upload']) && $source['upload'] !== '') {
       $path = (function () { throw new Exception('the uploaded file is no longer available'); })();
     } elseif (is_array($source) && isset($source['path']) && is_string($source['path'])) {
       $path = $source['path'];
@@ -177,6 +182,16 @@ class PluginTestArchive {
       }
       return $out;
     } finally { $z->close(); if ($tmp) { @unlink($tmp); } }
+  }
+  // records what would be written under opts['to'] (entry => expanded size); a test reads $extracts. The path rules
+  // and guards are the engine's, run in the plugin's executable cases.
+  public $extracts = [];
+  public function extract($source, $opts = []) {
+    $to = rtrim(ltrim((string) ($opts['to'] ?? ''), '/'), '/');
+    $files = [];
+    foreach ($this->list($source, $opts) as $name => $size) { $files["$to/$name"] = $size; }
+    $this->extracts[] = ['to' => $to, 'files' => $files];
+    return ['files' => $files, 'skipped' => []];
   }
   // names and expanded sizes only; nothing is decompressed
   public function list($source, $opts = []) {

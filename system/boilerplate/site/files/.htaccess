@@ -36,7 +36,7 @@ Options -ExecCGI
     Header always set X-Content-Type-Options nosniff
     # if it is ever rendered inline anyway, it runs in an opaque origin with
     # scripts off and no access to the site's sessions or data
-    Header always append Content-Security-Policy "sandbox"
+    Header always merge Content-Security-Policy "sandbox"
   </FilesMatch>
 </IfModule>
 # Uploaded content encoding is not guaranteed; don't inherit the UTF-8

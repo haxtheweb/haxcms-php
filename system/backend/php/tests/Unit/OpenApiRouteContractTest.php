@@ -259,6 +259,9 @@ class OpenApiRouteContractTest extends TestCase
             // a plugin's listed front-end files, while it is on: pages load
             // them for every visitor (answered by HAXCMSPluginRoutes)
             'get:v1/plugins/:plugin/assets/:assetPath',
+            // the plugin element registry (haxcms-plugins spec/07 8.3): pages
+            // merge it after the built-in wc-registry.json for every visitor
+            'get:v1/plugins/elements.json',
             'post:v1/session',
             'post:v1/session/connection-settings',
             'post:v1/session/connection-test',

@@ -1964,6 +1964,104 @@ class HAXCMSPluginEngine
         return "x/api/v1/plugins/{$p->id}/assets/" . substr($path, strlen('frontend/dist/'));
     }
 
+    /**
+     * Front-end delivery (spec/07 8.3): what the editor and the page shell load from plugins, every plugin file as an
+     * absolute URL under $baseUrl, the site's own base URL (https://host/sites/demo/), or the HAXcms root for the system
+     * engine (files under system/api/). Blocks, apps, stax, Merlin and admin elements come from active plugins only;
+     * `registry` keeps every installed plugin's elements so placed blocks keep rendering after it is turned off.
+     * Parity: the reference engine's frontEnd (tests/check-front-end.mjs).
+     */
+    public function frontEnd($baseUrl, array $opts = [])
+    {
+        $parts = parse_url((string) $baseUrl);
+        if (!is_array($parts) || !in_array($parts['scheme'] ?? '', ['http', 'https'], true) || empty($parts['host'])) {
+            throw new RuntimeException('frontEnd needs an http(s) base URL');
+        }
+        $root = rtrim((string) $baseUrl, '/') . '/';
+        $hostPort = $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+        $rootPath = rtrim($parts['path'] ?? '/', '/') . '/';
+        $scope = $opts['scope'] ?? ($this->site ? 'site' : 'system');
+        $api = $scope === 'system' ? 'system/api/' : 'x/api/';
+        $siteToken = (string) ($opts['siteToken'] ?? '');
+        $fileUrl = function ($p, $path) use ($root, $api) {
+            return strpos((string) $path, 'frontend/dist/') === 0
+                ? $root . $api . substr($this->assetUrl($p, $path), strlen('x/api/'))
+                : $path;
+        };
+        $registryFiles = function ($p, $name) {
+            $d = "{$p->dir}/registries/$name";
+            return is_dir($d) ? array_map(function ($f) use ($d) {
+                return self::readAny("$d/$f");
+            }, self::listDir($d, '/\.(ya?ml|json)$/')) : [];
+        };
+        $active = $this->activePlugins();
+        $autoloader = [];
+        $admin = [];
+        foreach ($active as $x) {
+            foreach ($this->elements($x) as $e) {
+                if (($e['role'] ?? '') === 'block') {
+                    $entry = ['import' => $fileUrl($x, $e['path'])];
+                    if (!empty($e['haxProperties'])) {
+                        $entry['haxProperties'] = self::readAny("{$x->dir}/{$e['haxProperties']}");
+                    }
+                    $autoloader[$e['tag']] = $entry;
+                } elseif (($e['role'] ?? '') === 'admin') {
+                    $admin[] = ['plugin' => $x->id, 'tag' => $e['tag'], 'import' => $fileUrl($x, $e['path'])];
+                }
+            }
+        }
+        $registry = [];
+        foreach ($this->plugins as $x) {
+            if ($x->status === 'refused') {
+                continue;
+            }
+            foreach ($this->elements($x) as $e) {
+                $registry[$e['tag']] = $fileUrl($x, $e['path']);
+            }
+        }
+        ksort($registry, SORT_STRING);
+        $apps = [];
+        $stax = [];
+        foreach ($active as $x) {
+            foreach ($registryFiles($x, 'appstore') as $frag) {
+                foreach ($frag['apps'] ?? [] as $app) {
+                    $c = $app['connection'] ?? [];
+                    $own = "/v1/plugins/{$x->id}/";
+                    // an app pointing at the plugin's own routes is rewritten to this site's API, like core's Local files
+                    if (isset($c['url']) && is_string($c['url']) && strpos($c['url'], $own) === 0) {
+                        $headers = $c['headers'] ?? [];
+                        if ($siteToken !== '') {
+                            $headers['X-HAXCMS-Site-Token'] = $siteToken;
+                        }
+                        $c['protocol'] = $parts['scheme'];
+                        $c['url'] = $hostPort . $rootPath . 'x/api' . $c['url'];
+                        $c['headers'] = $headers;
+                        $app['connection'] = $c;
+                    }
+                    $apps[] = $app;
+                }
+                foreach ($frag['stax'] ?? [] as $one) {
+                    $stax[] = $one;
+                }
+            }
+        }
+        $merlin = [];
+        foreach ($active as $x) {
+            foreach ($registryFiles($x, 'merlin') as $d) {
+                $out = ['plugin' => $x->id, 'option' => $d['option'] ?? null];
+                if (!empty($d['program'])) {
+                    $program = $d['program'];
+                    if (($program['kind'] ?? '') === 'module') {
+                        $program['module'] = $fileUrl($x, $program['module']);
+                    }
+                    $out['program'] = $program;
+                }
+                $merlin[] = $out;
+            }
+        }
+        return ['autoloader' => $autoloader, 'registry' => $registry, 'apps' => $apps, 'stax' => $stax, 'merlin' => $merlin, 'admin' => $admin];
+    }
+
     // ---- rebuild (spec/07 managed files) ----
     public function rebuild($reason = 'save')
     {
