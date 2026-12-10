@@ -850,6 +850,10 @@ class HAXCMSSite
         // change after site creation failed quietly and never reached the
         // site's history. Mirrors haxcms-nodejs HAXCMSSite.gitCommit.
         $fallbackKeys = $this->gitFallbackIdentity($repo);
+        // haxtheweb/issues#3508: on a multi-user (HAXiam) install the HAX user
+        // who made the change is the commit author; the committer stays the
+        // server's identity
+        $fallbackKeys = array_merge($fallbackKeys, $this->gitHaxUserAuthor($repo));
         $repo->commit(CommitContext::formatCommitMessage($msg, $op));
         // Git::run_command putenv()s envopts when $_ENV is empty; clear them so
         // the placeholder identity never outlives this one commit
@@ -958,6 +962,36 @@ class HAXCMSSite
             $repo->setenv($key, $value);
         }
         return array_keys($fallback);
+    }
+    /**
+     * haxtheweb/issues#3508: on a multi-user (HAXiam) install, the signed-in
+     * HAX user becomes the author of this one commit (GIT_AUTHOR_NAME on this
+     * repo object only), so Page history shows who made a change rather than
+     * the server's git identity. The committer and the author email stay the
+     * server's. Single-user installs (and haxcms-nodejs, which has one user)
+     * keep the machine's git identity. Never writes git config.
+     * @return array env keys that were set
+     */
+    public function gitHaxUserAuthor($repo)
+    {
+        $haxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
+        if (!is_object($haxcms) || !isset($haxcms->config) || !is_object($haxcms->config)
+            || !isset($haxcms->config->iam) || !$haxcms->config->iam
+            || !method_exists($haxcms, 'getActiveUserName')) {
+            return array();
+        }
+        $name = $haxcms->getActiveUserName();
+        if (!is_string($name)) {
+            return array();
+        }
+        // a git author name may not hold <, >, newlines or other control
+        // characters; keep a plain user name only
+        $name = trim(preg_replace('/[^A-Za-z0-9._@ -]/', '', $name));
+        if ($name === '') {
+            return array();
+        }
+        $repo->setenv('GIT_AUTHOR_NAME', substr($name, 0, 100));
+        return array('GIT_AUTHOR_NAME');
     }
     /**
      * Basic wrapper to revert top commit of the site

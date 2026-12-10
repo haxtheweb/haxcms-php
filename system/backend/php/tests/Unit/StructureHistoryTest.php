@@ -218,12 +218,32 @@ class StructureHistoryTest extends TestCase
         $manifest = array('items' => array($this->unit('a', 'Alpha', 0), array('id' => 'b', 'title' => 'Beta', 'parent' => 'a', 'order' => 1, 'metadata' => array('hideInMenu' => true))));
         $this->assertSame(array(
             'title' => 'Beta', 'slug' => '', 'parent' => 'Alpha', 'parentId' => 'a', 'order' => '1',
-            'published' => 'false', 'hideInMenu' => 'true', 'locked' => 'false',
+            // no published flag is published (haxtheweb/issues#3508)
+            'published' => 'true', 'hideInMenu' => 'true', 'locked' => 'false',
         ), StructureHistory::itemSnapshot($manifest, 'b'));
         $this->assertNull(StructureHistory::itemSnapshot($manifest, 'missing'));
         $snap = StructureHistory::itemSnapshot($manifest, 'a');
         $this->assertSame(array(), StructureHistory::diffSnapshots(null, $snap));
         $this->assertSame(array(), StructureHistory::diffSnapshots($snap, $snap));
+    }
+
+    public function testANewPageWithNoPublishedFlagIsNotReportedAsPublished(): void
+    {
+        // haxtheweb/issues#3508: a page is created with no published flag and
+        // the first outline save writes published: true; nothing changed, so
+        // the history must not say "published false -> true"
+        $before = array('items' => array(array('id' => 'n', 'title' => 'New', 'order' => 0, 'metadata' => array())));
+        $after = array('items' => array(array('id' => 'n', 'title' => 'New', 'order' => 0, 'metadata' => array('published' => true))));
+        $this->assertSame(array(), StructureHistory::diffSnapshots(
+            StructureHistory::itemSnapshot($before, 'n'),
+            StructureHistory::itemSnapshot($after, 'n')
+        ));
+        // unpublishing is still reported
+        $off = array('items' => array(array('id' => 'n', 'title' => 'New', 'order' => 0, 'metadata' => array('published' => false))));
+        $this->assertSame(
+            array(array('field' => 'published', 'from' => 'true', 'to' => 'false')),
+            StructureHistory::diffSnapshots(StructureHistory::itemSnapshot($after, 'n'), StructureHistory::itemSnapshot($off, 'n'))
+        );
     }
 
     public function testInvalidSiteJsonVersionsAreSkipped(): void

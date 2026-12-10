@@ -5351,12 +5351,24 @@ components:
       type: object
       description: >
         Media settings returned by getMediaSettings and saveMediaSettingsPatch.
-        The front-end reads jpegQuality, maxUploadSizeMb, and acceptedFormats.
+        The front-end reads jpegQuality, maxUploadSizeMb, acceptedFormats and
+        serverMaxUploadSizeMb.
       properties:
         jpegQuality:
           type: integer
         maxUploadSizeMb:
           type: integer
+          description: >
+            The largest upload allowed, in MB. Saving never stores more than
+            serverMaxUploadSizeMb.
+        serverMaxUploadSizeMb:
+          type: integer
+          nullable: true
+          description: >
+            The largest upload the server itself accepts, in MB (haxcms-php:
+            the lower of upload_max_filesize and post_max_size; haxcms-nodejs:
+            HAXCMS_UPLOAD_LIMIT or the app's 1 GB cap). null when the server
+            sets no limit. System status warns when maxUploadSizeMb is higher.
         acceptedFormats:
           type: string
           description: >

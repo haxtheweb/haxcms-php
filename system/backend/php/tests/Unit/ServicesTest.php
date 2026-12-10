@@ -378,6 +378,45 @@ class ServicesTest extends TestCase
         $this->assertSame('jpg,png', $effective['acceptedFormats']);
     }
 
+    public function testMediaUploadSizeIsCappedAtServerLimit(): void
+    {
+        $haxcms = $this->makeHaxcms();
+        HAXCMSMediaSettingsService::$serverUploadLimitOverride = 64;
+        try {
+            $this->assertSame(64, HAXCMSMediaSettingsService::serverUploadLimitMb());
+            $result = HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('maxUploadSizeMb' => 512));
+            $this->assertSame(64, $result['maxUploadSizeMb']);
+            $result = HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('maxUploadSizeMb' => 20));
+            $this->assertSame(20, $result['maxUploadSizeMb']);
+            HAXCMSMediaSettingsService::$serverUploadLimitOverride = false;
+            $this->assertNull(HAXCMSMediaSettingsService::serverUploadLimitMb());
+            $result = HAXCMSMediaSettingsService::writeMediaSettings($haxcms, array('maxUploadSizeMb' => 512));
+            $this->assertSame(512, $result['maxUploadSizeMb']);
+        } finally {
+            HAXCMSMediaSettingsService::$serverUploadLimitOverride = null;
+        }
+    }
+
+    public function testIniSizeShorthandParses(): void
+    {
+        $this->assertSame(2 * 1024 * 1024, HAXCMSMediaSettingsService::iniSizeToBytes('2M'));
+        $this->assertSame(1024 * 1024 * 1024, HAXCMSMediaSettingsService::iniSizeToBytes('1G'));
+        $this->assertSame(512 * 1024, HAXCMSMediaSettingsService::iniSizeToBytes('512k'));
+        $this->assertSame(1000, HAXCMSMediaSettingsService::iniSizeToBytes('1000'));
+    }
+
+    public function testUploadLimitToneWarnsWhenMediaExceedsServer(): void
+    {
+        $warn = HAXCMSSystemStatusService::uploadLimitTone(array('serverMaxUploadSizeMb' => 8, 'mediaMaxUploadSizeMb' => 100));
+        $this->assertSame('warning', $warn['tone']);
+        $this->assertStringContainsString('100 MB', $warn['description']);
+        $this->assertStringContainsString('8 MB', $warn['description']);
+        $ok = HAXCMSSystemStatusService::uploadLimitTone(array('serverMaxUploadSizeMb' => 128, 'mediaMaxUploadSizeMb' => 100));
+        $this->assertSame('info', $ok['tone']);
+        $unknown = HAXCMSSystemStatusService::uploadLimitTone(array('serverMaxUploadSizeMb' => null, 'mediaMaxUploadSizeMb' => 100));
+        $this->assertSame('info', $unknown['tone']);
+    }
+
     public function testMediaSavingOtherFieldsKeepsChosenMarkAndClearingDropsIt(): void
     {
         $haxcms = $this->makeHaxcms();

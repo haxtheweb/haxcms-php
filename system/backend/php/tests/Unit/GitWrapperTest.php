@@ -318,4 +318,84 @@ class GitWrapperTest extends TestCase
         ));
         $this->assertSame('https://example.com/some/repo.git', $remoteUrl);
     }
+
+    // ---- gitHaxUserAuthor (haxtheweb/issues#3508) ----
+
+    /**
+     * A stand-in for $GLOBALS['HAXCMS'] with only what gitHaxUserAuthor reads.
+     */
+    private function withHaxcmsGlobal(bool $iam, string $user)
+    {
+        $saved = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
+        $GLOBALS['HAXCMS'] = new class($iam, $user) {
+            public $config;
+            private $user;
+            public function __construct($iam, $user)
+            {
+                $this->config = new stdClass();
+                $this->config->iam = $iam;
+                $this->user = $user;
+            }
+            public function getActiveUserName()
+            {
+                return $this->user;
+            }
+        };
+        return $saved;
+    }
+
+    private function restoreHaxcmsGlobal($saved): void
+    {
+        if ($saved === null) {
+            unset($GLOBALS['HAXCMS']);
+        } else {
+            $GLOBALS['HAXCMS'] = $saved;
+        }
+    }
+
+    public function testGitCommitOnHaxiamIsAuthoredByTheHaxUser(): void
+    {
+        mkdir($this->siteDir(), 0777, true);
+        file_put_contents($this->siteDir() . '/page.html', 'content');
+        $this->withRepoIdentity();
+        $saved = $this->withHaxcmsGlobal(true, 'bto108');
+        try {
+            $this->buildSite()->gitCommit('a change');
+        } finally {
+            $this->restoreHaxcmsGlobal($saved);
+        }
+        $who = shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log -1 --pretty=format:%an/%cn 2>&1');
+        // the HAX user authors it; the server identity still commits it
+        $this->assertSame('bto108/haxcmstest', trim((string) $who));
+        // the author never leaks into the process environment
+        $this->assertFalse(getenv('GIT_AUTHOR_NAME') === 'bto108');
+    }
+
+    public function testGitCommitOnSingleUserInstallKeepsTheGitIdentity(): void
+    {
+        mkdir($this->siteDir(), 0777, true);
+        file_put_contents($this->siteDir() . '/page.html', 'content');
+        $this->withRepoIdentity();
+        $saved = $this->withHaxcmsGlobal(false, 'admin');
+        try {
+            $this->buildSite()->gitCommit('a change');
+        } finally {
+            $this->restoreHaxcmsGlobal($saved);
+        }
+        $who = shell_exec('git -C ' . escapeshellarg($this->siteDir()) . ' log -1 --pretty=format:%an 2>&1');
+        $this->assertSame('haxcmstest', trim((string) $who));
+    }
+
+    public function testGitHaxUserAuthorDropsCharactersGitCannotHold(): void
+    {
+        mkdir($this->siteDir(), 0777, true);
+        $repo = Git::open($this->siteDir(), true);
+        $saved = $this->withHaxcmsGlobal(true, "<evil>\nname");
+        try {
+            $keys = $this->buildSite()->gitHaxUserAuthor($repo);
+        } finally {
+            $this->restoreHaxcmsGlobal($saved);
+        }
+        $this->assertSame(array('GIT_AUTHOR_NAME'), $keys);
+    }
 }

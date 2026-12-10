@@ -221,8 +221,16 @@ class StructureHistory
             'order' => self::displayValue(isset($item['order']) ? $item['order'] : null),
         );
         foreach (self::$metadataFields as $field) {
-            // unset and false read the same
-            $snapshot[$field] = (isset($metadata[$field]) && $metadata[$field] === true) ? 'true' : 'false';
+            if ($field === 'published') {
+                // a page with no published flag is published (the site API,
+                // search, RSS and the editor all read it that way), so unset
+                // reads as 'true' and only an explicit false is unpublished
+                $value = array_key_exists($field, $metadata) ? $metadata[$field] : null;
+                $snapshot[$field] = ($value === false || $value === 'false') ? 'false' : 'true';
+            } else {
+                // hideInMenu and locked: unset and false read the same
+                $snapshot[$field] = (isset($metadata[$field]) && $metadata[$field] === true) ? 'true' : 'false';
+            }
         }
         return $snapshot;
     }

@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/PlatformUpdateService.php';
+include_once dirname(__FILE__) . '/MediaSettingsService.php';
 
 class HAXCMSSystemStatusService
 {
@@ -347,6 +348,43 @@ class HAXCMSSystemStatusService
         );
     }
 
+    /**
+     * haxtheweb/issues#3508: the upload limit row is a warning when the Media
+     * setting allows bigger files than PHP accepts (those uploads would pass
+     * HAX's check and then fail), info otherwise. $options can pass
+     * mediaMaxUploadSizeMb and serverMaxUploadSizeMb (tests); otherwise they
+     * are read from the install.
+     */
+    public static function uploadLimitTone($options = array())
+    {
+        $info = array(
+            'tone' => 'info',
+            'description' => 'Increase upload limit via server settings.',
+        );
+        $server = array_key_exists('serverMaxUploadSizeMb', $options)
+            ? $options['serverMaxUploadSizeMb']
+            : (class_exists('HAXCMSMediaSettingsService') ? HAXCMSMediaSettingsService::serverUploadLimitMb() : null);
+        $media = array_key_exists('mediaMaxUploadSizeMb', $options) ? $options['mediaMaxUploadSizeMb'] : null;
+        if (is_null($media) && !array_key_exists('mediaMaxUploadSizeMb', $options)
+            && class_exists('HAXCMSMediaSettingsService') && isset($GLOBALS['HAXCMS'])) {
+            try {
+                $effective = HAXCMSMediaSettingsService::getEffectiveMediaSettings(
+                    HAXCMSMediaSettingsService::readMediaSettings($GLOBALS['HAXCMS'])
+                );
+                $media = isset($effective['maxUploadSizeMb']) ? $effective['maxUploadSizeMb'] : null;
+            } catch (Throwable $e) {
+                $media = null;
+            }
+        }
+        if (is_numeric($server) && is_numeric($media) && (int) $media > (int) $server) {
+            return array(
+                'tone' => 'warning',
+                'description' => 'Media settings allow uploads up to ' . (int) $media . ' MB, but the server accepts at most ' . (int) $server . ' MB, so larger files fail. Lower the Media setting or raise upload_max_filesize and post_max_size.',
+            );
+        }
+        return $info;
+    }
+
     public static function buildStatusReport($options = array())
     {
         $summary = array(
@@ -369,6 +407,7 @@ class HAXCMSSystemStatusService
         if ($summary['haxcmsVersionLatest'] === 'unknown' && $summary['haxcmsVersionCurrent'] !== 'unknown') {
             $summary['haxcmsVersionLatest'] = $summary['haxcmsVersionCurrent'];
         }
+        $uploadLimitRow = self::uploadLimitTone($options);
         $rows = array(
             array(
                 'key' => 'runtime',
@@ -402,10 +441,10 @@ class HAXCMSSystemStatusService
             ),
             array(
                 'key' => 'file-upload-limit',
-                'tone' => 'info',
+                'tone' => $uploadLimitRow['tone'],
                 'title' => 'File upload limit',
                 'value' => isset($options['uploadLimit']) ? $options['uploadLimit'] : self::getUploadLimitLabel(),
-                'description' => 'Increase upload limit via server settings.',
+                'description' => $uploadLimitRow['description'],
                 'links' => array(
                     array(
                         'url' => (

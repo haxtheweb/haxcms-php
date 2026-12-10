@@ -4288,6 +4288,11 @@ class HAXCMS
             $settings->haxiamAddUserAccess = $this->resolveSystemOperationPath(
               'haxiamAddUserAccess', $systemApiV1BasePath, 'haxiamAddUserAccess'
             );
+            // haxtheweb/issues#3508: the user scope is one folder for every
+            // user here (until haxtheweb/issues#2479) and entity scope=user is
+            // refused; saying so lets the editor skip it instead of getting a
+            // 400. Same as haxcms-nodejs connectionSettings.js.
+            $settings->sharedUserScope = true;
         }
         // allow for overrides in config.php
         if (isset($this->config->appJWTConnectionSettings)) {

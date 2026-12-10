@@ -96,6 +96,7 @@ trait OperationsRouteSaveMediaSettings {
       // saved before uploads honored it reads as the default); the answer
       // keeps its documented shape, as haxcms-nodejs saveMediaSettings does
       unset($mediaSettings['acceptedFormatsChosen']);
+      $mediaSettings['serverMaxUploadSizeMb'] = HAXCMSMediaSettingsService::serverUploadLimitMb();
       return array(
         'status' => 200,
         'data' => $mediaSettings,
