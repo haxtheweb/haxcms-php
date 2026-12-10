@@ -1,0 +1,226 @@
+<?php
+use PHPUnit\Framework\TestCase;
+
+/**
+ * The plugins this backend ships and the render pipeline over real page output (haxcms-plugins spec/03, spec/06).
+ * Mirrors haxcms-nodejs test/unit/plugin-render.test.cjs:
+ *   - the contrib plugins the spec copy carries are installed and available, off until enabled (spec/03)
+ *   - a <root>/_plugins copy of a shipped plugin replaces it
+ *   - with nothing enabled, no plugin runs and core's output is used as it is
+ *   - with a site's plugins enabled, a page view runs the render hooks: google-analytics adds its consent-gated
+ *     loader to the head and asks with hax-consent-gate before </body>; glossary explains a term in the content
+ *   - splice keeps core's output when nothing was added and finds an opening body tag whose attribute holds a >
+ *   - HAXSiteConfig prints the plugins' content into the shell and splices their head and body additions once the
+ *     shell is printed
+ */
+class PluginRenderTest extends TestCase
+{
+    private $spec;
+    private $tmp = [];
+
+    protected function setUp(): void
+    {
+        $this->spec = HAXCMSPluginEngine::defaultSpecDir();
+        if (!is_file($this->spec . '/schema/plugin.schema.json')) {
+            $this->markTestSkipped('plugin spec not found (set HAXCMS_PLUGIN_SPEC_DIR)');
+        }
+        if (!is_dir($this->spec . '/contrib-plugins/google-analytics')) {
+            $this->markTestSkipped('the spec copy carries no contrib plugins');
+        }
+        putenv('HAXCMS_PLUGIN_DIRS');
+        HAXCMSPluginSystem::reset();
+    }
+
+    protected function tearDown(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS');
+        putenv('HAXCMS_PLUGINS');
+        HAXCMSPluginSystem::configure([]);
+        foreach ($this->tmp as $d) {
+            $this->rrmdir($d);
+        }
+    }
+
+    private function rrmdir($dir)
+    {
+        if (!is_dir($dir) || is_link($dir)) {
+            @unlink($dir);
+            return;
+        }
+        foreach (scandir($dir) as $e) {
+            if ($e !== '.' && $e !== '..') {
+                $this->rrmdir("$dir/$e");
+            }
+        }
+        @rmdir($dir);
+    }
+
+    private function copyDir($from, $to)
+    {
+        mkdir($to, 0775, true);
+        foreach (scandir($from) as $e) {
+            if ($e === '.' || $e === '..') {
+                continue;
+            }
+            is_dir("$from/$e") ? $this->copyDir("$from/$e", "$to/$e") : copy("$from/$e", "$to/$e");
+        }
+    }
+
+    /** A real site folder with one page, loaded through JSONOutlineSchema; this root is the HAXcms the system uses. */
+    private function site()
+    {
+        $root = HAXCMSPluginEngine::tempDir('haxcms-plugin-render-');
+        $this->tmp[] = $root;
+        $dir = "$root/_sites/demo";
+        mkdir("$dir/pages/item-terms", 0775, true);
+        file_put_contents("$dir/pages/item-terms/index.html", '<p>HTML rocks, and HTML again.</p>');
+        file_put_contents("$dir/site.json", json_encode([
+            'id' => '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4c', 'title' => 'Demo', 'author' => '', 'description' => '',
+            'license' => 'by-sa', 'metadata' => ['site' => ['name' => 'demo'], 'theme' => ['element' => 'clean-one']],
+            'items' => [[
+                'id' => 'item-terms', 'indent' => 0, 'location' => 'pages/item-terms/index.html', 'order' => 0,
+                'parent' => null, 'title' => 'Terms', 'slug' => 'terms', 'description' => '', 'metadata' => new stdClass(),
+            ]],
+        ]));
+        $m = new JSONOutlineSchema();
+        $m->load("$dir/site.json");
+        $site = new stdClass();
+        $site->directory = "$root/_sites";
+        $site->manifest = $m;
+        HAXCMSPluginSystem::configure(['root' => $root]);
+        return ['root' => $root, 'dir' => $dir, 'site' => $site, 'item' => $m->items[0]];
+    }
+
+    private function entry($site, $id, array $o)
+    {
+        foreach (HAXCMSPluginSystem::registry($site, $o) as $e) {
+            if ($e['id'] === $id) {
+                return $e;
+            }
+        }
+        return null;
+    }
+
+    const SHELL = '<!doctype html><html><head><title>x</title></head><body><haxcms-site-builder>%s</haxcms-site-builder></body></html>';
+
+    public function testShippedContribPluginsAreAvailableUntilEnabled(): void
+    {
+        $s = $this->site();
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        foreach (['google-analytics', 'feeds', 'glossary', 'youtube'] as $id) {
+            $e = $this->entry($s['site'], $id, $o);
+            $this->assertNotNull($e, "$id is installed");
+            $this->assertSame('available', $e['status'], "$id is off until enabled");
+        }
+        $this->assertFalse(HAXCMSPluginSystem::listening($s['site'], $o), 'nothing is active, so nothing listens');
+    }
+
+    public function testAnInstalledCopyReplacesAShippedPlugin(): void
+    {
+        $s = $this->site();
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $installed = $s['root'] . '/_plugins/feeds';
+        $this->copyDir($this->spec . '/contrib-plugins/feeds', $installed);
+        $yaml = file_get_contents("$installed/plugin.yaml");
+        file_put_contents("$installed/plugin.yaml", preg_replace('/^version: .*$/m', 'version: 9.9.9', $yaml));
+        HAXCMSPluginSystem::reset();
+        $this->assertSame('9.9.9', $this->entry($s['site'], 'feeds', $o)['version'], 'the installed copy, not the shipped one');
+    }
+
+    public function testNothingEnabledRunsNoPlugin(): void
+    {
+        $s = $this->site();
+        $this->assertNull(HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML</p>', 'dynamic'));
+        $this->assertNull(HAXCMSPluginRender::start($s['site'], null, '', 'dynamic'), 'a page miss runs no plugin');
+    }
+
+    /** Enable google-analytics (with a measurement id) and glossary (with one term) for the site. */
+    private function enableGaAndGlossary(array $s)
+    {
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $r = HAXCMSPluginSystem::enable($s['site'], 'google-analytics', $o);
+        $this->assertSame(200, $r['status'], json_encode($r));
+        $r = HAXCMSPluginSystem::saveSettings($s['site'], 'google-analytics', ['measurementId' => 'G-ABC1234'], $o);
+        $this->assertSame(200, $r['status'], json_encode($r));
+        $r = HAXCMSPluginSystem::enable($s['site'], 'glossary', $o);
+        $this->assertSame(200, $r['status'], json_encode($r));
+        $h = HAXCMSPluginSystem::host($s['site'], $o);
+        $created = $h->call('glossaryCreate', ['body' => ['term' => 'HTML', 'definition' => 'The language of web pages']]);
+        HAXCMSPluginSystem::settle($h);
+        $this->assertLessThan(300, $created['status'] ?? 200, json_encode($created));
+    }
+
+    private function assertPluginOutput($html, $glossary = true)
+    {
+        $loader = strpos($html, 'var id="G-ABC1234"');
+        $this->assertNotFalse($loader, 'google-analytics put its loader in the page');
+        $this->assertLessThan(strpos($html, '</head>'), $loader, 'the loader is in the head');
+        $ask = strpos($html, 'createElement("hax-consent-gate")');
+        $this->assertGreaterThan(strpos($html, '<body'), $ask, 'the ask is in the body');
+        $this->assertLessThan(strrpos($html, '</body>'), $ask, 'the ask is before </body>');
+        if (!$glossary) {
+            return;
+        }
+        $this->assertSame(1, substr_count($html, '<vocab-term term="HTML" information="The language of web pages" popover-mode>HTML</vocab-term>'));
+    }
+
+    public function testAPageViewRunsTheSitesRenderHooks(): void
+    {
+        $s = $this->site();
+        $this->enableGaAndGlossary($s);
+        $started = HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML rocks, and HTML again.</p>', 'dynamic');
+        $this->assertIsArray($started);
+        $this->assertArrayHasKey('content', $started);
+        $html = HAXCMSPluginRender::finish($started, sprintf(self::SHELL, $started['content']));
+        $this->assertPluginOutput($html);
+    }
+
+    public function testSpliceKeepsCoreOutputAndFindsTheBodyTag(): void
+    {
+        $shell = '<!doctype html><html><head><title>x</title></head><body data-x="a > b"><main></main></body></html>';
+        $none = ['head' => [], 'content' => '', 'body' => ['start' => [], 'end' => []]];
+        $this->assertSame($shell, HAXCMSPluginRender::splice($shell, $none));
+        $added = HAXCMSPluginRender::splice($shell, ['head' => [], 'content' => '', 'body' => ['start' => ['<i>s</i>'], 'end' => []]]);
+        $this->assertStringContainsString("<body data-x=\"a > b\">\n<i>s</i>", $added);
+        $this->assertFalse(HAXCMSPluginRender::wellFormed(['head' => 'x', 'content' => '', 'body' => ['start' => [], 'end' => []]]));
+        $this->assertTrue(HAXCMSPluginRender::wellFormed($none));
+    }
+
+    /**
+     * The page view as index.php prints it, in its own process (the shell is finished at shutdown): HAXSiteConfig
+     * hands the shell the plugins' content and the finished page carries their head and body additions.
+     */
+    public function testHaxSiteConfigPrintsThePluginsOutput(): void
+    {
+        $s = $this->site();
+        $this->enableGaAndGlossary($s);
+        $lib = realpath(__DIR__ . '/../../lib');
+        $bootstrap = realpath(__DIR__ . '/../phpunit-bootstrap.php');
+        $script = $s['root'] . '/view.php';
+        file_put_contents($script, '<?php
+require ' . var_export($bootstrap, true) . ';
+require_once ' . var_export("$lib/HAXSiteConfig.php", true) . ';
+HAXCMSPluginSystem::configure(["root" => ' . var_export($s['root'], true) . ']);
+class ViewSite {
+  public $directory; public $manifest; public $name = "demo"; public $lastPathLookupMiss = false;
+  public function loadNodeByLocation() { return $this->manifest->items[0]; }
+  public function getPageContent($page) { return file_get_contents(' . var_export($s['dir'], true) . ' . "/" . $page->location); }
+}
+$site = new ViewSite();
+$site->directory = ' . var_export($s['root'] . '/_sites', true) . ';
+$site->manifest = new JSONOutlineSchema();
+$site->manifest->load(' . var_export($s['dir'] . '/site.json', true) . ');
+$c = new HAXSiteConfig($site);
+print "<!doctype html><html><head><title>x</title></head><body><haxcms-site-builder>" . $c->getPageContent($c->page) . "</haxcms-site-builder></body></html>";
+');
+        $out = [];
+        exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' 2>&1', $out, $code);
+        $html = implode("\n", $out);
+        $this->assertSame(0, $code, $html);
+        // glossary terms are held by the engine for the request that saved them (plugin entities are not written to
+        // their declared store yet, in the reference engine or either backend), so this process checks the loader
+        $this->assertPluginOutput($html, false);
+        $this->assertStringContainsString('<p>HTML rocks, and HTML again.</p>', $html, 'the page content is in the shell');
+        $this->assertSame(1, substr_count($html, '</html>'), 'the page is printed once');
+    }
+}

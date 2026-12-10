@@ -1,0 +1,192 @@
+<?php
+/**
+ * The render pipeline (https://github.com/haxtheweb/haxcms-plugins spec/06) over the page output core already builds.
+ * Core keeps building its own shell (the site index.php); this runs the plugins' render hooks around it, in the
+ * spec's order, and puts what they return into that shell:
+ *   render.before                (may answer with a finished document: ctx.respond)
+ *   render.before.head, render.after.head            head tags go in before </head>
+ *   render.before.content, render.after.content      the page content core places in the shell
+ *   render.before.body, render.after.body            body.start right after <body>, body.end before </body>
+ *   render.after                 the finished document (stages transform, seal, store)
+ * Mirrors haxcms-nodejs src/lib/plugins/pluginRender.js.
+ *
+ * Invariants:
+ * - with plugins off, no engine, or no plugin enabled for the site, nothing runs and core's output is used unchanged;
+ *   a page view with no plugin enabled reads the plugin records and nothing else (no manifests, no engine);
+ * - a failure in the engine or a plugin never breaks the page: the page is answered as core built it;
+ * - core uses a stage's result only while it still has the context's shape (head and body lists of strings, content a
+ *   string); otherwise it keeps what it had before that stage;
+ * - plugins only add to the shell through these lists; core places them, so a plugin never rewrites core's markup
+ *   except through render.after, which sees the whole document.
+ */
+include_once __DIR__ . '/HAXCMSPluginSystem.php';
+
+class HAXCMSPluginRender
+{
+    const STAGES = [
+        'render.before.head',
+        'render.after.head',
+        'render.before.content',
+        'render.after.content',
+        'render.before.body',
+        'render.after.body',
+    ];
+
+    // A tag's attributes may hold > inside quotes, so the opening <body> tag is matched by skipping quoted strings
+    const BODY_OPEN = '/<body\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/i';
+
+    private static function isStrings($v)
+    {
+        if (!is_array($v) || ($v !== [] && !array_is_list($v))) {
+            return false;
+        }
+        foreach ($v as $x) {
+            if (!is_string($x)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** A render context core can use: the shape spec/06 gives it. */
+    public static function wellFormed($c)
+    {
+        return is_array($c)
+            && isset($c['head'], $c['content'], $c['body'])
+            && self::isStrings($c['head'])
+            && is_string($c['content'])
+            && is_array($c['body'])
+            && isset($c['body']['start'], $c['body']['end'])
+            && self::isStrings($c['body']['start'])
+            && self::isStrings($c['body']['end']);
+    }
+
+    /** The page as the render context carries it. */
+    private static function pageRecord($item)
+    {
+        if (!$item) {
+            return null;
+        }
+        $item = (object) $item;
+        return [
+            'id' => isset($item->id) ? (string) $item->id : null,
+            'title' => isset($item->title) ? (string) $item->title : '',
+            'slug' => isset($item->slug) ? (string) $item->slug : '',
+            'location' => isset($item->location) ? (string) $item->location : '',
+        ];
+    }
+
+    /** True when some plugin is enabled for the site (or the system): only then is the engine built. */
+    private static function anyEnabled($site)
+    {
+        // development folders (HAXCMS_PLUGIN_DIRS) are on without a record
+        if (trim((string) getenv('HAXCMS_PLUGIN_DIRS')) !== '') {
+            return true;
+        }
+        $siteRef = ['siteDirectory' => HAXCMSPluginSystem::siteDirectory($site), 'id' => (string) ($site->manifest->id ?? '')];
+        $on = HAXCMSPluginSystem::enabledFor($siteRef, HAXCMSPluginSystem::configDirOf([]), []);
+        return count($on['enabled']) > 0;
+    }
+
+    /** Puts what the plugins added into a finished shell: head tags before </head>, body.start and body.end. */
+    public static function splice($html, array $c)
+    {
+        $out = (string) $html;
+        if ($c['head']) {
+            $tags = implode("\n", $c['head']);
+            $at = preg_match('/<\/head\s*>/i', $out, $m, PREG_OFFSET_CAPTURE) ? $m[0][1] : -1;
+            $out = $at === -1 ? $tags . $out : substr($out, 0, $at) . $tags . "\n" . substr($out, $at);
+        }
+        if ($c['body']['start']) {
+            $markup = implode("\n", $c['body']['start']);
+            if (preg_match(self::BODY_OPEN, $out, $m, PREG_OFFSET_CAPTURE)) {
+                $end = $m[0][1] + strlen($m[0][0]);
+                $out = substr($out, 0, $end) . "\n" . $markup . substr($out, $end);
+            } else {
+                $out = $markup . $out;
+            }
+        }
+        if ($c['body']['end']) {
+            $markup = implode("\n", $c['body']['end']);
+            $at = strripos($out, '</body');
+            $out = $at === false ? $out . $markup : substr($out, 0, $at) . $markup . "\n" . substr($out, $at);
+        }
+        return $out;
+    }
+
+    /**
+     * Runs render.before and the head, content and body stages for one page.
+     *
+     * @param object $site the HAXCMSSite
+     * @param object|array|null $item the page
+     * @param string $content the page content core would place
+     * @param string $mode dynamic, preview or publish
+     * @return array|null null when no plugin runs (use core's output as it is); ['respond' => html] when a plugin
+     *   answered with a finished document; otherwise ['content' => ..., 'context' => ..., 'host' => ...] for finish().
+     */
+    public static function start($site, $item, $content, $mode, $user = null)
+    {
+        // a site with no folder of its own is not one plugins can be loaded for (HAXCMSPluginSystem::host)
+        if (!HAXCMSPluginSystem::enabled() || !$site || !$item || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name)) {
+            return null;
+        }
+        try {
+            if (!self::anyEnabled($site)) {
+                return null;
+            }
+            $h = HAXCMSPluginSystem::host($site, ['user' => $user]);
+            if (!$h || !$h->hasActive()) {
+                return null;
+            }
+            $m = $site->manifest;
+            $c = [
+                'site' => [
+                    'id' => isset($m->id) ? (string) $m->id : null,
+                    'name' => isset($m->metadata->site->name) ? (string) $m->metadata->site->name : null,
+                ],
+                'page' => self::pageRecord($item),
+                'theme' => isset($m->metadata->theme->element) ? (string) $m->metadata->theme->element : '',
+                'mode' => $mode,
+                'cacheable' => true,
+                'head' => [],
+                'content' => is_string($content) ? $content : '',
+                'body' => ['start' => [], 'end' => []],
+                'html' => null,
+            ];
+            $before = $h->fire('render.before', $c);
+            if (is_array($before) && array_key_exists('respond', $before) && is_string($before['respond'])) {
+                HAXCMSPluginSystem::settle($h);
+                return ['respond' => $before['respond']];
+            }
+            if (is_array($before) && isset($before['subject']) && self::wellFormed($before['subject'])) {
+                $c = $before['subject'];
+            }
+            foreach (self::STAGES as $stage) {
+                $r = $h->fire($stage, $c);
+                if (is_array($r) && isset($r['subject']) && self::wellFormed($r['subject'])) {
+                    $c = $r['subject'];
+                }
+            }
+            return ['content' => $c['content'], 'context' => $c, 'host' => $h];
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: render: ' . $e->getMessage());
+            return null;
+        }
+    }
+
+    /** Puts the head and body additions into the finished shell and runs render.after; the document to send. */
+    public static function finish(array $started, $html)
+    {
+        $c = $started['context'];
+        $spliced = self::splice($html, $c);
+        try {
+            $c['html'] = $spliced;
+            $r = $started['host']->fire('render.after', $c);
+            HAXCMSPluginSystem::settle($started['host']);
+            return (is_array($r) && isset($r['subject']['html']) && is_string($r['subject']['html'])) ? $r['subject']['html'] : $spliced;
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: render.after: ' . $e->getMessage());
+            return $spliced;
+        }
+    }
+}

@@ -16,7 +16,10 @@
  *                                                            registry)
  *
  * Where plugins come from (spec/03 tiers, spec/13 section 1; the same as haxcms-nodejs):
- *   - core plugins shipped with HAXcms: the spec package's core-plugins/ folder (none in its base today)
+ *   - core plugins shipped with HAXcms: the spec package's core-plugins/ folder
+ *   - contrib plugins shipped with HAXcms: the spec package's contrib-plugins/ folder, at the system contrib tier, so
+ *     they are available (off until enabled) without anyone copying files; a <HAXCMS_ROOT>/_plugins/<id>/ copy of
+ *     the same id wins, being the one an admin installed
  *   - system contrib: <HAXCMS_ROOT>/_plugins/<id>/
  *   - site:           <site>/_plugins/<id>/
  *   - development and tests: HAXCMS_PLUGIN_DIRS (path list); these are on without being listed
@@ -171,6 +174,10 @@ class HAXCMSPluginSystem
         if ($spec) {
             foreach (self::listPluginDirs("$spec/core-plugins") as $d) {
                 $out[] = ['path' => $d, 'tier' => 'system-core'];
+            }
+            // shipped contrib: listed before <root>/_plugins so an installed copy of the same id replaces it
+            foreach (self::listPluginDirs("$spec/contrib-plugins") as $d) {
+                $out[] = ['path' => $d, 'tier' => 'system-contrib'];
             }
         }
         foreach (self::listPluginDirs(rtrim($root, '/') . '/_plugins') as $d) {
