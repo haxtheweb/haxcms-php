@@ -1842,6 +1842,26 @@ class HAXCMSPluginEngine
         $this->requireSite("{$p->id}: site files");
         return $this->site['path'] . '/' . $clean;
     }
+    // ctx->archive->extract (spec/13): entries of an archive written under a folder of the site's files/, each
+    // streamed from the archive under the per-entry guards. Needs files:write; writes join the open transaction.
+    public function extractToSite($p, $source, $opts = [])
+    {
+        $this->requireCap($p, 'file', 'write');
+        $to = rtrim(ltrim((string) ($opts['to'] ?? ''), '/'), '/');
+        // the folder is held to what a site file's path is, before anything is read
+        $this->sitePath($p, "$to/x");
+        $plan = self::planZipExtract($source, $to, $opts);
+        $files = [];
+        foreach ($plan['write'] as $w) {
+            $full = $this->sitePath($p, $w['path']);
+            $this->rememberFile($full);
+            if (!is_dir(dirname($full))) {
+                mkdir(dirname($full), 0775, true);
+            }
+            $files[$w['path']] = self::extractZipEntry($source, $w['entry'], $full, $opts);
+        }
+        return ['files' => $files, 'skipped' => $plan['skipped']];
+    }
     public function putSiteFile($p, $path, $data)
     {
         $this->requireCap($p, 'file', 'write');
@@ -3126,6 +3146,8 @@ class HAXCMSPluginEngine
     const ZIP_MAX_ENTRY_BYTES = 1073741824;
     const ZIP_MAX_RATIO = 200;
     const ZIP_RATIO_FLOOR = 1048576;
+    // everything one archive->extract writes to a site's files/
+    const ZIP_MAX_EXTRACT_BYTES = 1073741824;
 
     /** uploads core saved to disk, by the handle input.files carries */
     private static $uploads = [];
@@ -3387,6 +3409,74 @@ class HAXCMSPluginEngine
         } finally {
             ($r['close'])();
         }
+    }
+
+    /**
+     * The entries ctx->archive->extract would write, in archive order: ['write' => [[entry, path, size]], 'skipped' =>
+     * [[entry, reason]]]. Nothing is decompressed. Parity: the reference engine's planZipExtract.
+     */
+    public static function planZipExtract($source, $to, array $o = [])
+    {
+        $r = self::zipReader($source);
+        try {
+            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+            $max = $o['maxTotalBytes'] ?? self::ZIP_MAX_EXTRACT_BYTES;
+            $write = [];
+            $skipped = [];
+            $total = 0;
+            foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $e) {
+                if (!preg_match($re, $e['name'])) {
+                    continue;
+                }
+                $reason = self::extractRefusal($e['name']);
+                if ($reason !== null) {
+                    $skipped[] = ['entry' => $e['name'], 'reason' => $reason];
+                    continue;
+                }
+                $total += $e['usize'];
+                if ($total > $max) {
+                    throw new RuntimeException("zip archive expands beyond $max bytes");
+                }
+                $write[] = ['entry' => $e['name'], 'path' => "$to/{$e['name']}", 'size' => $e['usize']];
+            }
+            return ['write' => $write, 'skipped' => $skipped];
+        } finally {
+            ($r['close'])();
+        }
+    }
+
+    /**
+     * Why an archive entry may not become a site file (null when it may). Security: an entry is left out, never
+     * renamed, when it is absolute, uses a backslash, climbs out of the folder, has a dot part, carries an extension a
+     * server may run, or uses a character a site file may not.
+     */
+    private static function extractRefusal($name)
+    {
+        if (strpos($name, '\\') !== false) {
+            return 'path uses a backslash';
+        }
+        if ($name !== '' && ($name[0] === '/' || preg_match('/^[A-Za-z]:/', $name))) {
+            return 'path is absolute';
+        }
+        $parts = explode('/', $name);
+        foreach ($parts as $x) {
+            if ($x === '..' || $x === '.' || $x === '') {
+                return 'path leaves the folder it is extracted to';
+            }
+        }
+        foreach ($parts as $x) {
+            if ($x[0] === '.') {
+                return 'a part of the path starts with a dot';
+            }
+        }
+        $ext = array_slice(explode('.', strtolower($parts[count($parts) - 1])), 1);
+        if (array_intersect($ext, self::EXECUTABLE_FILE_EXTENSIONS)) {
+            return 'a server may run a file with this extension';
+        }
+        if (!preg_match('#^[A-Za-z0-9._/-]+$#', $name)) {
+            return 'path uses a character a site file may not';
+        }
+        return null;
     }
 
     /**
