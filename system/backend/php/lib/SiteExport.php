@@ -5,8 +5,9 @@
  *
  * Invariants:
  * - Exports are written to the web-served published directory under an
- *   unguessable name (<site>-<32 hex>.zip) that only the caller is told, and
- *   exports older than the TTL are swept before a new one is written.
+ *   unguessable name (<site>-<32 hex>.zip, or .pdf/.docx/.epub from a
+ *   site-export job) that only the caller is told, and exports older than
+ *   the TTL are swept before a new one is written.
  * - node_modules and .git are left out (.git is history, not site content,
  *   and can hold revisions the author removed), and so are symlinks: a
  *   scaffolded site links build, dist and wc-registry.json (and, on older
@@ -23,6 +24,23 @@ if (!class_exists('SiteExport')) {
          */
         public static $ttlSeconds = 900;
 
+        /**
+         * What a published file is called: <site>-<32 hex>.zip from a
+         * download, .pdf/.docx/.epub from a site-export job. Only these are
+         * ever swept. Matches haxcms-nodejs lib/uploadSecurity.js.
+         */
+        const PUBLISHED_FILE = '/^.+-[0-9a-f]{32}\.(zip|pdf|docx|epub)$/';
+
+        /**
+         * Any zip (legacy downloads before random names were guessable
+         * <site>.zip) or a random-named site-export file.
+         */
+        public static function isSweepable($entry)
+        {
+            return strtolower(substr((string) $entry, -4)) === '.zip'
+                || preg_match(self::PUBLISHED_FILE, (string) $entry) === 1;
+        }
+
         /** <siteName>-<32 hex chars>.zip, 128 bits from random_bytes. */
         public static function randomName($siteName)
         {
@@ -30,8 +48,9 @@ if (!class_exists('SiteExport')) {
         }
 
         /**
-         * Remove top-level *.zip files in $publishedDir older than
-         * $ttlSeconds; anything else there is left alone.
+         * Remove top-level published files (any .zip download, and
+         * <site>-<32 hex>.pdf/.docx/.epub from a site-export job) in $publishedDir
+         * older than $ttlSeconds; anything else there is left alone.
          */
         public static function sweepStale($publishedDir, $ttlSeconds)
         {
@@ -45,7 +64,7 @@ if (!class_exists('SiteExport')) {
                 return 0;
             }
             foreach ($entries as $entry) {
-                if ($entry === '.' || $entry === '..' || strtolower(substr($entry, -4)) !== '.zip') {
+                if ($entry === '.' || $entry === '..' || !self::isSweepable($entry)) {
                     continue;
                 }
                 $path = $publishedDir . '/' . $entry;

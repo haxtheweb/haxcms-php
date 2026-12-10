@@ -125,19 +125,48 @@ return function ($context) {
                 $sendTopLevelError(401, 'Authentication required for ' . $format . ' site exports');
                 return;
             }
+            // haxtheweb/issues#3460: ?job=true answers with a site-export job
+            // at once; the file is made by the site-export job kind
+            // (lib/HAXCMSJobKinds.php), run after the answer by the site API
+            // router, and the client polls GET /system/api/v1/jobs/{jobId}.
+            // Without it the answer is the file, as before.
+            if (strtolower((string) SiteRouteUtils::getQueryValue('job', '')) === 'true') {
+                include_once dirname(__FILE__) . '/../../HAXCMSJobKinds.php';
+                // the signed-in person the site API saw (the same JWT user the
+                // jobs routes read), so only they can follow the job
+                $owner = isset($context->auth['userName']) ? (string) $context->auth['userName'] : '';
+                if ($owner === '') {
+                    $owner = (string) $GLOBALS['HAXCMS']->getActiveUserName();
+                }
+                if ($owner === '') {
+                    $sendTopLevelError(401, 'Authentication required for ' . $format . ' site exports');
+                    return;
+                }
+                $job = HAXCMSJobs::startJob(
+                    $GLOBALS['HAXCMS'],
+                    'site-export',
+                    array(
+                        'siteName' => (string) $site->manifest->metadata->site->name,
+                        'format' => $format,
+                        'ancestor' => (string) $ancestor,
+                        'baseUrl' => '',
+                    ),
+                    $owner
+                );
+                SiteRouteUtils::sendFormattedResponse(
+                    array('job' => $job),
+                    array(
+                        'statusCode' => 200,
+                        'allowedFormats' => array('json'),
+                        'defaultFormat' => 'json',
+                    ),
+                    $routeSuffix,
+                    $apiBasePath
+                );
+                return;
+            }
             try {
-                if ($format == 'epub') {
-                    $output = ExportConverters::buildSiteEpubString($site, $siteBasePath, $ancestor);
-                }
-                else {
-                    $siteHtml = ExportConverters::buildSiteExportHtml($site, $ancestor, '');
-                    if ($format == 'pdf') {
-                        $output = ExportConverters::htmlToPdfString($siteHtml, $siteBasePath, $site);
-                    }
-                    else {
-                        $output = ExportConverters::htmlToDocxString($siteHtml, $siteBasePath, $site);
-                    }
-                }
+                $output = ExportConverters::buildSiteExportBinary($site, $format, $ancestor);
             }
             catch (Exception $e) {
                 @error_log('haxcms site export failed: ' . $e->getMessage());

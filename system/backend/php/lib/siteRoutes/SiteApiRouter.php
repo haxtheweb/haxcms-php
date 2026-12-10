@@ -240,6 +240,12 @@ class SiteApiRouter
                 SiteWriteLock::endHold();
             }
         }
+        // haxtheweb/issues#3460: jobs a site route started (a site export)
+        // run after its answer has been sent (PHP-FPM), outside the site
+        // write lock; without FPM they already ran in the route
+        if (class_exists('HAXCMSJobs', false)) {
+            HAXCMSJobs::runDeferred();
+        }
         return true;
     }
     public static function matchRoute($routeSuffix, $routes = array())
