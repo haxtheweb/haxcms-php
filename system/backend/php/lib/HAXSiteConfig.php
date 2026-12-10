@@ -92,7 +92,12 @@ class HAXSiteConfig {
     if ($this->pageNotFound || $this->pageUnpublished || !$this->page || !class_exists('HAXCMSPluginRender')) {
       return;
     }
-    $content = ConsentFrames::holdBack($this->site->getPageContent($this->page));
+    // the page is read here only when a plugin is on; otherwise getPageContent() reads it once, as before
+    $site = $this->site;
+    $page = $this->page;
+    $content = function () use ($site, $page) {
+      return ConsentFrames::holdBack($site->getPageContent($page));
+    };
     $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic');
     if (!$started) {
       return;

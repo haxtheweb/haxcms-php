@@ -119,7 +119,8 @@ class HAXCMSPluginRender
      *
      * @param object $site the HAXCMSSite
      * @param object|array|null $item the page
-     * @param string $content the page content core would place
+     * @param string|\Closure $content the page content core would place, or a function that reads it: a page view
+     *   with no plugin enabled then never reads it here
      * @param string $mode dynamic, preview or publish
      * @return array|null null when no plugin runs (use core's output as it is); ['respond' => html] when a plugin
      *   answered with a finished document; otherwise ['content' => ..., 'context' => ..., 'host' => ...] for finish().
@@ -137,6 +138,9 @@ class HAXCMSPluginRender
             $h = HAXCMSPluginSystem::host($site, ['user' => $user]);
             if (!$h || !$h->hasActive()) {
                 return null;
+            }
+            if ($content instanceof \Closure) {
+                $content = $content();
             }
             $m = $site->manifest;
             $c = [
