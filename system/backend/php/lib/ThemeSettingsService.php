@@ -346,6 +346,58 @@ class HAXCMSThemeSettingsService
     return '';
   }
 
+  /**
+   * The browsing fields theme discovery keeps from themes.json: sort
+   * priority, the terrible / legacy flags, and use case (category), layout,
+   * design system, inspired by and whether the theme takes another design
+   * system. listThemes (/x/api/v1/themes) sends them so the theme browser in
+   * site settings can search and filter themes the way the workbench does.
+   * A field the theme does not set is null (false for the flags), so every
+   * record has the same keys. haxcms-nodejs themeBrowsingFields
+   * (src/siteRoutes/v1/themes.js) answers the same.
+   */
+  public static function themeBrowsingFields($theme = array())
+  {
+    if (is_object($theme)) {
+      $theme = json_decode(json_encode($theme), true);
+    }
+    if (!is_array($theme)) {
+      $theme = array();
+    }
+    $text = function ($key) use ($theme) {
+      if (isset($theme[$key]) && is_string($theme[$key]) && trim($theme[$key]) !== '') {
+        return trim($theme[$key]);
+      }
+      return null;
+    };
+    $isTrue = function ($key) use ($theme) {
+      return isset($theme[$key]) && $theme[$key] === true;
+    };
+    $priority = 0;
+    if (isset($theme['priority']) && is_numeric($theme['priority'])) {
+      $priority = $theme['priority'] + 0;
+    }
+    $category = array();
+    if (isset($theme['category']) && is_array($theme['category'])) {
+      foreach ($theme['category'] as $item) {
+        if (is_string($item) && trim($item) !== '') {
+          $category[] = trim($item);
+        }
+      }
+    }
+    return array(
+      'priority' => $priority,
+      'terrible' => $isTrue('terrible'),
+      'legacy' => $isTrue('legacy') || $isTrue('deprecated') || $isTrue('isLegacy'),
+      'category' => $category,
+      'layout' => $text('layout'),
+      'designSystem' => $text('designSystem'),
+      'inspiredBy' => $text('inspiredBy'),
+      'inspiredByTheme' => $text('inspiredByTheme'),
+      'acceptsDesignSystems' => $isTrue('acceptsDesignSystems'),
+    );
+  }
+
   public static function normalizeThemeRecord($haxcms, $machineName = '', $theme = array(), $scope = 'registry')
   {
     $source = array();

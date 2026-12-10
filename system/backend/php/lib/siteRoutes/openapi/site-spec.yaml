@@ -5697,6 +5697,42 @@ components:
           description: >
             Flag from theme metadata read by the appearance dialog to flag
             legacy themes.
+        category:
+          type: array
+          description: >
+            What the theme is for (themes.json, @haxcms-theme-category), the
+            use case facet of the theme browser in site settings.
+          items:
+            type: string
+        layout:
+          type: string
+          nullable: true
+          description: >
+            Sidebar, Top nav or Single column (@haxcms-theme-layout); null
+            when the theme does not say.
+        designSystem:
+          type: string
+          nullable: true
+          description: >
+            The design system the theme is built on when it is not DDD
+            (@haxcms-theme-design-system); null for DDD.
+        inspiredBy:
+          type: string
+          nullable: true
+          description: >
+            The project the theme pays homage to, such as Jekyll or Hugo
+            (@haxcms-theme-inspired-by); null when none.
+        inspiredByTheme:
+          type: string
+          nullable: true
+          description: >
+            That project's theme, when there is one
+            (@haxcms-theme-inspired-by-theme).
+        acceptsDesignSystems:
+          type: boolean
+          description: >
+            True when the theme's chrome reads only DDD tokens, so a site can
+            give it another design system.
         links:
           type: object
           additionalProperties:
