@@ -90,6 +90,14 @@ Sites load `./custom/build/custom.es6.js` as a module with an import map scope m
 8. **Trust.** Front-end plugin code runs in every visitor's browser. HAXiam production allows it only from admin-installed tiers. Assets are same-origin with no inline script, so a CSP stays enforceable.
 9. **Small platform changes this implies:** the shell generator emits the extra registry file and import map scope; `dynamic-import-registry` accepts a verbatim path; theme and element registries merge plugin entries; the publish-time copy step.
 
+### 8.3 Delivery to the editor and pages
+A backend delivers what plugins add to the front end through the payloads it already serves, as the reference engine's `frontEnd(baseUrl, { siteToken })` computes them. Every plugin file is an absolute URL under the site's own base URL (`https://host/sites/demo/x/api/v1/plugins/<id>/assets/<file>`), because the editor and `dynamic-import-registry` otherwise resolve a path against the CDN base path:
+
+- **Appstore** (`generateAppStore`): `autoloader` gains `tag: { import, haxProperties }` for every `role: block` element of an active plugin, after core's entries and through the same `enabledBlocks` filter. `apps` and `stax` gain the plugins' `registries/appstore` fragments. An app whose `connection.url` starts `/v1/plugins/<id>/` gets the site's protocol, `<host><site path>x/api/v1/plugins/<id>/...`, and the `X-HAXCMS-Site-Token` header.
+- **Element registry**: a site's `wc-registry.json` response merges in `tag: url` for the elements of every installed plugin that is not refused, not only active ones, so blocks already placed keep rendering after their plugin is turned off (spec/07 Static delivery covers published copies).
+- **Site contributions** (`GET /x/api/v1/plugins/contributions`): `merlin` lists `{ plugin, option, program? }` for each `registries/merlin` declaration of an active plugin, a `kind: module` program's `module` as its asset URL; `admin` lists `{ plugin, tag, import }` for `role: admin` elements. The system contributions response carries the same two lists for the system engine, its files under `system/api/v1/plugins/<id>/assets/` and the HAXcms root as the base.
+- The editor imports a same-origin absolute URL as it is, and only same-origin ones: a cross-origin plugin URL is refused like any untrusted autoloader import.
+
 ### Authoring
 
 Plugins ship plain ES modules resolved through import maps, the same way custom elements work in sites today. A compile/optimize step (hash, minify, asset manifest) runs as part of `hax plugin build` when preparing to ship; there is no required build step during development.

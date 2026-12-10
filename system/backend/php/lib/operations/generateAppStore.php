@@ -306,6 +306,8 @@ trait OperationsRouteGenerateAppStore {
         ]
         ');
       }
+      // plugin blocks go through the same enabledBlocks filter (null: no filter)
+      $pluginBlockFilter = null;
       $enabledBlocksFile = $GLOBALS['HAXCMS']->configDirectory . '/settings/enabledBlocks.json';
       if (file_exists($enabledBlocksFile)) {
         $enabledRaw = json_decode(file_get_contents($enabledBlocksFile));
@@ -331,14 +333,26 @@ trait OperationsRouteGenerateAppStore {
               }
             }
             $autoloaderList = array_values(array_unique($filteredAutoloader));
+            $pluginBlockFilter = $enabledLookup;
           }
         }
       }
-      return array(
+      // what the site's enabled plugins add (haxcms-plugins spec/07 8.3): blocks, apps and stax after core's own
+      include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginFrontEnd.php';
+      $fe = HAXCMSPluginFrontEnd::frontEndFor(
+        $GLOBALS['HAXCMS'],
+        $GLOBALS['HAXCMS']->loadSite($siteName),
+        array('siteToken' => (string) $this->params['site_token'])
+      );
+      return HAXCMSPluginFrontEnd::mergeAppStore(
+        array(
           'status' => 200,
           'apps' => $appStore,
           'stax' => $staxList,
           'autoloader' => $autoloaderList
+        ),
+        $fe,
+        $pluginBlockFilter
       );
     }
     return array(

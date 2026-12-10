@@ -5711,6 +5711,37 @@ components:
         contracts:
           type: object
           additionalProperties: true
+        merlin:
+          type: array
+          description: >-
+            Merlin declarations of the plugins that are on (haxcms-plugins spec/07 8.3): the option, and for a
+            program how the host builds it; a module program's file is an absolute URL.
+          items:
+            type: object
+            required: [plugin, option]
+            properties:
+              plugin:
+                type: string
+              option:
+                type: object
+                additionalProperties: true
+              program:
+                type: object
+                additionalProperties: true
+        admin:
+          type: array
+          description: Admin elements of the plugins that are on, to load into the dashboard or editor chrome.
+          items:
+            type: object
+            required: [plugin, tag, import]
+            properties:
+              plugin:
+                type: string
+              tag:
+                type: string
+              import:
+                type: string
+                format: uri
     PluginChoice:
       type: object
       required: [id, title]

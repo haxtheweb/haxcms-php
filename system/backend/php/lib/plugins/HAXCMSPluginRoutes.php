@@ -618,7 +618,7 @@ class HAXCMSPluginRoutes
         $user = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
         $h = $surface === 'site' ? HAXCMSPluginSystem::host($site, $user) : HAXCMSPluginSystem::systemHost($user);
         if (!$h) {
-            self::send(200, ['status' => 200, 'data' => ['contributions' => [], 'choices' => new stdClass(), 'contracts' => new stdClass()]]);
+            self::send(200, ['status' => 200, 'data' => ['contributions' => [], 'choices' => new stdClass(), 'contracts' => new stdClass(), 'merlin' => [], 'admin' => []]]);
             return;
         }
         $items = [];
@@ -648,7 +648,16 @@ class HAXCMSPluginRoutes
         // screens; ?surface=cli or mcp gives what the hax CLI or haxcms-mcp offers
         $surfaceParam = isset($_GET['surface']) && is_string($_GET['surface']) ? $_GET['surface'] : '';
         $choiceSurface = in_array($surfaceParam, ['admin', 'cli', 'mcp'], true) ? $surfaceParam : 'admin';
-        self::send(200, ['status' => 200, 'data' => ['contributions' => $items, 'choices' => (object) $h->contractChoices($choiceSurface), 'contracts' => (object) $h->advertisedContracts()]]);
+        // Merlin declarations and admin elements of enabled plugins, their files at absolute URLs (spec/07 8.3)
+        $fe = ['merlin' => [], 'admin' => []];
+        try {
+            include_once __DIR__ . '/HAXCMSPluginFrontEnd.php';
+            $name = $site && isset($site->manifest->metadata->site->name) ? (string) $site->manifest->metadata->site->name : '';
+            $fe = $h->frontEnd(HAXCMSPluginFrontEnd::baseUrl($GLOBALS['HAXCMS'], $surface === 'site' ? $name : ''));
+        } catch (\Throwable $e) {
+            error_log('plugin front end: ' . $e->getMessage());
+        }
+        self::send(200, ['status' => 200, 'data' => ['contributions' => $items, 'choices' => (object) $h->contractChoices($choiceSurface), 'contracts' => (object) $h->advertisedContracts(), 'merlin' => $fe['merlin'], 'admin' => $fe['admin']]]);
     }
 
     private static function send($status, $body, array $headers = [])
