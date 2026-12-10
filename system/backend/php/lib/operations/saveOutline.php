@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../SiteTrash.php';
 include_once dirname(__FILE__) . '/../SanitizeContent.php';
+include_once dirname(__FILE__) . '/../OutlineIndex.php';
 trait OperationsRouteSaveOutline {
   /**
    * Checks a normalized saveOutline payload before anything is written.
@@ -203,6 +204,44 @@ trait OperationsRouteSaveOutline {
    * save leaves no page folder without its outline entry. Mirrors
    * removeUnlistedPageFolders() in haxcms-nodejs saveOutline.js.
    */
+  /**
+   * id => the items of $original whose id is the same outline id, in order:
+   * what scanning $original for that id finds, from a map while every id is
+   * a distinct string (haxtheweb/issues#3293)
+   */
+  private function originalItemsById($original) {
+    $scan = function ($id) use ($original) {
+      $found = array();
+      foreach ($original as $item) {
+        if (JSONOutlineSchema::sameOutlineId($item->id, $id)) {
+          $found[] = $item;
+        }
+      }
+      return $found;
+    };
+    if (!OutlineIndex::enabled()) {
+      return $scan;
+    }
+    $byId = array();
+    foreach ($original as $item) {
+      if (!is_object($item) || !isset($item->id) || !is_string($item->id) || isset($byId[$item->id])) {
+        return $scan;
+      }
+      $byId[$item->id] = array($item);
+    }
+    $check = OutlineIndex::checking();
+    return function ($id) use ($byId, $scan, $check) {
+      if (!is_string($id)) {
+        return $scan($id);
+      }
+      $found = isset($byId[$id]) ? $byId[$id] : array();
+      if ($check && $scan($id) !== $found) {
+        throw new RuntimeException('OutlineIndex mismatch: original ' . $id);
+      }
+      return $found;
+    };
+  }
+
   private function removeUnlistedPageFolders($site, $createdFolders, $listedItems) {
     $listed = array();
     foreach ($listedItems as $listedItem) {
@@ -216,6 +255,23 @@ trait OperationsRouteSaveOutline {
   }
 
   public function saveOutline() {
+    // haxtheweb/issues#3293: page lookups by id and slug answer from the
+    // request's OutlineIndex while the save runs; it is detached however the
+    // save ends
+    $this->outlineIndexSite = null;
+    try {
+      return $this->saveOutlineRun();
+    } finally {
+      if ($this->outlineIndexSite !== null) {
+        $this->outlineIndexSite->outlineIndex = null;
+        $this->outlineIndexSite = null;
+      }
+    }
+  }
+  // the site whose outlineIndex saveOutline attached (#3293)
+  private $outlineIndexSite = null;
+
+  private function saveOutlineRun() {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $GLOBALS['HAXCMS']->getActiveUserName() . ':' . $this->params['site']['name'])) {
       $site = $GLOBALS['HAXCMS']->loadSite($this->params['site']['name']);
       
@@ -229,6 +285,10 @@ trait OperationsRouteSaveOutline {
         );
       }
       $siteDirectory = $site->directory . '/' . $site->manifest->metadata->site->name;
+      if (OutlineIndex::enabled() && is_object($site)) {
+        $site->outlineIndex = new OutlineIndex($site);
+        $this->outlineIndexSite = $site;
+      }
       $original = $site->manifest->items;
       $originalLocationMap = array();
       foreach ($original as $originalItem) {
@@ -400,10 +460,14 @@ trait OperationsRouteSaveOutline {
         $flushPending = function () use ($site, &$pendingPersist, &$feedsPending, &$savedItems, &$feedItems, &$listedItems) {
           // attempted once: the error handler does not retry a failed write,
           // nor rebuild the feeds over it
+          // while another array stands in for the items, page lookups scan
+          // (#3293); the index is back once the live items are
+          $index = $site->outlineIndex;
           if ($pendingPersist) {
             $pendingPersist = false;
             $live = $site->manifest->items;
             $site->manifest->items = $savedItems;
+            $site->outlineIndex = null;
             try {
               $site->manifest->save(false);
               $listedItems = $savedItems;
@@ -412,22 +476,31 @@ trait OperationsRouteSaveOutline {
               throw $e;
             } finally {
               $site->manifest->items = $live;
+              $site->outlineIndex = $index;
             }
           }
           if ($feedsPending) {
             $feedsPending = false;
             $live = $site->manifest->items;
             $site->manifest->items = $feedItems;
+            $site->outlineIndex = null;
             try {
               $site->updateAlternateFormats();
             } finally {
               $site->manifest->items = $live;
+              $site->outlineIndex = $index;
             }
           }
         };
         // a failure part-way through must not lose what per-item saving would
         // already have written: persist what is in memory, then fail as before
+        // the pages of $original with a given id, in order (#3293)
+        $originalWithId = $this->originalItemsById($original);
         try {
+          // slugs answer from the index while pages are saved one by one
+          if ($site->outlineIndex !== null) {
+            $site->outlineIndex->enableSlugs();
+          }
           // items from the POST
           foreach ($items as $key => $item) {
             // a page that was locked and stays locked keeps its title and
@@ -546,7 +619,7 @@ trait OperationsRouteSaveOutline {
             // this would imply existing item, lets see if it moved or needs moved
             else {
                 $moved = false;
-                foreach ($original as $key => $tmpItem) {
+                foreach ($originalWithId($page->id) as $tmpItem) {
                     // see if this is something moving as opposed to brand new
                     if (
                         JSONOutlineSchema::sameOutlineId($tmpItem->id, $page->id) &&
@@ -638,6 +711,9 @@ trait OperationsRouteSaveOutline {
                 $feedsPending = true;
                 $feedItems = $savedItems;
             }
+          }
+          if ($site->outlineIndex !== null) {
+            $site->outlineIndex->disableSlugs();
           }
           // a page's address is built from its ancestors' as they were when
           // the page was processed. A save that lists a page before an
