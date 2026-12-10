@@ -12,58 +12,22 @@ return function ($context) {
         );
         return;
     }
-    $normalizeEnabledBlocks = function ($input) {
-        if (!is_array($input)) {
+    // haxtheweb/issues#2818: the blocks that are on (the choice saved under
+    // System settings, or config.json's autoloader) and every block that can
+    // be chosen, from lib/HAXCMSBlockSettings.php, the same as the system
+    // routes
+    include_once dirname(__FILE__) . '/../../HAXCMSBlockSettings.php';
+    $readEnabledBlocksSetting = function () {
+        if (!isset($GLOBALS['HAXCMS']) || !is_object($GLOBALS['HAXCMS']) || !isset($GLOBALS['HAXCMS']->configDirectory)) {
             return null;
         }
-        $output = array();
-        foreach ($input as $value) {
-            if (!is_string($value)) {
-                return null;
-            }
-            $tag = strtolower(trim($value));
-            if ($tag == '' || preg_match('/^[a-z][a-z0-9-]*$/', $tag) !== 1) {
-                return null;
-            }
-            $output[] = $tag;
-        }
-        $output = array_values(array_unique($output));
-        sort($output);
-        return $output;
-    };
-    $readEnabledBlocksSetting = function () use ($normalizeEnabledBlocks) {
-        if (
-            !isset($GLOBALS['HAXCMS']) ||
-            !is_object($GLOBALS['HAXCMS']) ||
-            !isset($GLOBALS['HAXCMS']->configDirectory)
-        ) {
-            return null;
-        }
-        $filePath = rtrim($GLOBALS['HAXCMS']->configDirectory, '/') . '/settings/enabledBlocks.json';
-        if (!file_exists($filePath)) {
-            return null;
-        }
-        $decoded = json_decode(file_get_contents($filePath), true);
-        return $normalizeEnabledBlocks($decoded);
+        return HAXCMSBlockSettings::effectiveEnabledBlocks($GLOBALS['HAXCMS']);
     };
     $getAutoloaderList = function () {
-        if (
-            isset($GLOBALS['HAXCMS']) &&
-            is_object($GLOBALS['HAXCMS']) &&
-            isset($GLOBALS['HAXCMS']->config) &&
-            isset($GLOBALS['HAXCMS']->config->appStore) &&
-            isset($GLOBALS['HAXCMS']->config->appStore->autoloader) &&
-            is_array($GLOBALS['HAXCMS']->config->appStore->autoloader)
-        ) {
-            $list = array();
-            foreach ($GLOBALS['HAXCMS']->config->appStore->autoloader as $tag) {
-                $cleanTag = strtolower(trim((string) $tag));
-                if ($cleanTag != '') {
-                    $list[] = $cleanTag;
-                }
-            }
-            if (count($list) > 0) {
-                return array_values(array_unique($list));
+        if (isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS'])) {
+            $tags = array_keys(HAXCMSBlockSettings::availableBlocks($GLOBALS['HAXCMS']));
+            if (count($tags) > 0) {
+                return $tags;
             }
         }
         return array('grid-plate');

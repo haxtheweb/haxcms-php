@@ -661,8 +661,9 @@ class SystemRoutesSettingsTest extends TestCase
         $this->assertSame(200, $result['data']['status']);
         $data = $result['data']['data'];
         $this->assertArrayNotHasKey('status', $data);
-        $this->assertSame(array('grid-plate'), $data['autoloader']);
-        $this->assertSame(array(), $data['enabledBlocks']);
+        // every block that can be chosen, as tag => import (haxtheweb/issues#2818)
+        $this->assertSame('@haxtheweb/grid-plate/grid-plate.js', $data['autoloader']['grid-plate']);
+        $this->assertSame(array('grid-plate'), $data['enabledBlocks']);
         $this->assertSame(array(), $data['apps']);
         // Empty requestTokenUserName fell back to getActiveUserName when the
         // server token was minted.
@@ -675,24 +676,29 @@ class SystemRoutesSettingsTest extends TestCase
         $result = $this->runHandler('v1/blocks', 'GET', array('enabled' => 'true'));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(array(), $result['data']['data']['autoloader']);
+        // nothing chosen and no config autoloader: grid-plate is what is on
+        $this->assertSame(array('grid-plate'), array_keys($result['data']['data']['autoloader']));
     }
 
     public function testBlocksPatchSavesEnabledBlocksAndListReadsThemBack(): void
     {
         $saved = $this->runHandler('v1/blocks', 'PATCH', array(
-            'enabledBlocks' => array('Grid-Plate', 'grid-plate', 'x'),
+            'enabledBlocks' => array('Grid-Plate', 'grid-plate', 'video-player'),
         ), array(), array(
             'HTTP_X_HAXCMS_USER_TOKEN' => 'client-token',
         ));
 
         $this->assertSame(200, $saved['data']['status']);
-        $this->assertSame(array('grid-plate', 'x'), $saved['data']['data']['enabledBlocks']);
+        $this->assertSame(array('grid-plate', 'video-player'), $saved['data']['data']['enabledBlocks']);
         $this->assertFileExists($this->configDir . '/settings/enabledBlocks.json');
 
         $listed = $this->runHandler('v1/blocks', 'GET');
-        $this->assertSame(array('grid-plate', 'x'), $listed['data']['data']['enabledBlocks']);
-        $this->assertSame(array('grid-plate'), $listed['data']['data']['autoloader']);
+        $this->assertSame(array('grid-plate', 'video-player'), $listed['data']['data']['enabledBlocks']);
+        $this->assertTrue($listed['data']['data']['chosen']);
+        $on = $this->runHandler('v1/blocks', 'GET', array('enabled' => 'true'));
+        $onTags = array_keys($on['data']['data']['autoloader']);
+        sort($onTags);
+        $this->assertSame(array('grid-plate', 'video-player'), $onTags);
     }
 
     public function testBlocksPatchRejectsInvalidTag(): void
