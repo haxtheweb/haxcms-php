@@ -13,6 +13,7 @@ include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
 include_once dirname(__FILE__) . '/PageImageCuts.php';
 include_once dirname(__FILE__) . '/OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/OutlineIndex.php';
 include_once dirname(__FILE__) . '/ContentDerivedCache.php';
 // a site object
 class HAXCMSSite
@@ -36,6 +37,8 @@ class HAXCMSSite
     // haxtheweb/issues#3116: when true, the next gitCommit() supplies a placeholder git identity if none is configured
     public $basePath = '/';
     public $lastPathLookupMiss = false;
+    // haxtheweb/issues#3293: saveOutline's OutlineIndex while it runs
+    public $outlineIndex = null;
     /**
      * Load a site based on directory and name
      */
@@ -2404,6 +2407,19 @@ class HAXCMSSite
      */
     public function loadNode($uuid)
     {
+        // saveOutline answers from its OutlineIndex while it runs (#3293)
+        if ($this->outlineIndex !== null) {
+            return $this->outlineIndex->loadNode($uuid, function () use ($uuid) {
+                return $this->scanNode($uuid);
+            });
+        }
+        return $this->scanNode($uuid);
+    }
+    /**
+     * loadNode by scanning every page
+     */
+    public function scanNode($uuid)
+    {
         foreach ($this->manifest->items as $item) {
             if (JSONOutlineSchema::sameOutlineId($item->id, $uuid) && $uuid != '') {
                 return $item;
@@ -4265,6 +4281,33 @@ class HAXCMSSite
      */
     public function updateNode($page, $persist = TRUE)
     {
+        // saveOutline finds the page from its OutlineIndex (#3293)
+        if ($this->outlineIndex !== null && is_object($page) && isset($page->id)) {
+            $indexedKey = $this->outlineIndex->keyFor($page->id);
+            if ($indexedKey !== null) {
+                if ($this->outlineIndex->check) {
+                    $scanned = false;
+                    foreach ($this->manifest->items as $key => $item) {
+                        if ($item->id === $page->id) {
+                            $scanned = $key;
+                            break;
+                        }
+                    }
+                    if ($scanned !== $indexedKey) {
+                        throw new RuntimeException('OutlineIndex mismatch: updateNode(' . $page->id . ')');
+                    }
+                }
+                // no such page: the scan below answers false
+                if ($indexedKey !== false) {
+                    $this->manifest->items[$indexedKey] = $page;
+                    if ($persist) {
+                        $this->manifest->save(false);
+                        $this->updateAlternateFormats();
+                    }
+                    return $page;
+                }
+            }
+        }
         foreach ($this->manifest->items as $key => $item) {
             if ($item->id === $page->id) {
                 $this->manifest->items[$key] = $page;
@@ -4359,7 +4402,16 @@ class HAXCMSSite
         // a parent cycle already on disk must not loop forever: each
         // ancestor is visited once (saveOutline rejects new cycles)
         $visited = array((string) $page->id => true);
-        while ($item = $this->manifest->getItemById($item->parent)) {
+        $index = $this->outlineIndex;
+        $parentOf = function ($id) use ($index) {
+            if ($index !== null) {
+                return $index->getItemById($id, function () use ($id) {
+                    return $this->manifest->getItemById($id);
+                });
+            }
+            return $this->manifest->getItemById($id);
+        };
+        while ($item = $parentOf($item->parent)) {
             if (isset($visited[(string) $item->id])) {
                 break;
             }
@@ -4376,6 +4428,23 @@ class HAXCMSSite
       // reserved front-end route segments ("x" -> "x-x")
       $slug = self::reserveSlugRoutes($slug);
       $rSlug = self::reserveSlugRoutes($rSlug);
+      // saveOutline's item loop answers from its OutlineIndex (#3293)
+      if ($this->outlineIndex !== null) {
+        $indexed = $this->outlineIndex->uniqueSlug($slug, $rSlug, $page, function () use ($slug, $rSlug, $page) {
+          return $this->scanUniqueSlug($slug, $rSlug, $page);
+        });
+        if ($indexed !== null) {
+          return $indexed;
+        }
+      }
+      return $this->scanUniqueSlug($slug, $rSlug, $page);
+    }
+    /**
+     * The uniqueness loop of getUniqueSlugName: $rSlug, or $slug-1, $slug-2...
+     * until no other page has it
+     */
+    public function scanUniqueSlug($slug, $rSlug, $page)
+    {
       $loop = 0;
       $ready = false;
       // while not ready, keep checking

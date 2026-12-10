@@ -27,6 +27,40 @@ class JSONOutlineSchemaTest extends TestCase
         $this->assertEquals(new stdClass(), $item->metadata);
     }
 
+    /**
+     * Loading again into the same outline gives exactly the file's pages.
+     * The site API refreshes the outline this way after waiting for the
+     * site write lock; a page another write removed must not linger (a
+     * later save would write it back, duplicated).
+     */
+    public function testLoadingAgainKeepsOnlyThePagesTheFileLists(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'jos-reload-');
+        $page = function ($id) {
+            return array('id' => $id, 'indent' => 0, 'location' => 'pages/' . $id . '/index.html',
+                'slug' => $id, 'order' => 0, 'parent' => null, 'title' => $id, 'description' => '',
+                'metadata' => new stdClass());
+        };
+        try {
+            file_put_contents($file, json_encode(array('id' => 's', 'title' => 'S',
+                'items' => array($page('a'), $page('b'), $page('c')))));
+            $jos = new JSONOutlineSchema();
+            $jos->load($file);
+            $this->assertCount(3, $jos->items);
+            // another write deleted "b"
+            file_put_contents($file, json_encode(array('id' => 's', 'title' => 'S',
+                'items' => array($page('a'), $page('c')))));
+            $jos->load($file);
+            $ids = array();
+            foreach ($jos->items as $item) {
+                $ids[] = $item->id;
+            }
+            $this->assertSame(array('a', 'c'), $ids);
+        } finally {
+            @unlink($file);
+        }
+    }
+
     public function testConstructorHasSpecDefaults(): void
     {
         $jos = new JSONOutlineSchema();

@@ -164,6 +164,11 @@ class JSONOutlineSchema
                     $this->{$key} = $vars[$key];
                 }
             }
+            // Invariant: after a load, items are exactly the file's. Loading
+            // again into the same outline (the site API refreshes it after
+            // waiting for the site write lock) must not keep pages the file
+            // no longer lists, or a later save would write them back.
+            $this->items = array();
             // check for items and escalate to full JSONOutlineSchemaItem object
             // also ensures data matches only what is supported
             if (isset($vars['items'])) {
