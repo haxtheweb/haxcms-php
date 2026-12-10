@@ -1839,9 +1839,20 @@ paths:
           schema:
             type: string
           description: CDN URL for HTML document wrapping mode (only used with html format)
+        - name: job
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["true"]
+          description: >-
+            pdf, docx and epub only. Answer at once with a site-export job (`data.job`) instead of the file; poll
+            `GET /system/api/v1/jobs/{jobId}` until it is finished. It reports each page (step `pages`, progress done of
+            total), then `convert` and `save`, and a `done` job's `result` is `{ link, name, format }`
+            (haxtheweb/issues#3460).
       responses:
         "200":
-          description: Site export download or descriptor metadata
+          description: Site export download, descriptor metadata, or (with job=true) the job making the file
           content:
             application/json:
               schema:
@@ -1851,6 +1862,9 @@ paths:
                     properties:
                       data:
                         type: object
+                        properties:
+                          job:
+                            $ref: "#/components/schemas/Job"
                         additionalProperties: true
             text/markdown:
               schema:
@@ -4506,6 +4520,80 @@ components:
           schema:
             $ref: "#/components/schemas/ApiError"
   schemas:
+    Job:
+      type: object
+      description: >
+        A long-running job as its owner sees it (haxtheweb/issues#3460).
+        state is queued, working, done, failed or cancelled; the last three
+        are finished and never change again. step is one of steps, with
+        progress done of total (total null when unknown). result is what the
+        job produced (a download URL, for example); error is a message for
+        people, "stalled" when the process running it stopped, or
+        "time-limit".
+      required:
+        [
+          id,
+          kind,
+          state,
+          steps,
+          step,
+          progress,
+          result,
+          error,
+          cancelRequested,
+          createdAt,
+          startedAt,
+          finishedAt,
+        ]
+      properties:
+        id:
+          type: string
+          pattern: "^job-[0-9a-f]{20}$"
+        kind:
+          type: string
+        state:
+          type: string
+          enum: [queued, working, done, failed, cancelled]
+        steps:
+          type: array
+          items:
+            type: string
+        step:
+          type: string
+          nullable: true
+        progress:
+          type: object
+          nullable: true
+          properties:
+            done:
+              type: integer
+              minimum: 0
+            total:
+              type: integer
+              nullable: true
+              minimum: 1
+          additionalProperties: false
+        result:
+          type: object
+          nullable: true
+          additionalProperties: true
+        error:
+          type: string
+          nullable: true
+        cancelRequested:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        startedAt:
+          type: string
+          nullable: true
+          format: date-time
+        finishedAt:
+          type: string
+          nullable: true
+          format: date-time
+      additionalProperties: false
     TrashEntry:
       type: object
       properties:
