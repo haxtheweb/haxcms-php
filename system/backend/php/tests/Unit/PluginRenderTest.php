@@ -130,6 +130,9 @@ class PluginRenderTest extends TestCase
     public function testNothingEnabledRunsNoPlugin(): void
     {
         $s = $this->site();
+        // a page view asks anyOn before building an engine (describe.before, the render pipeline)
+        $this->assertFalse(HAXCMSPluginSystem::anyOn($s['site']));
+        $this->assertFalse(HAXCMSPluginRender::mayRun($s['site']), 'no record: no plugin code is loaded');
         $this->assertNull(HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML</p>', 'dynamic'));
         $this->assertNull(HAXCMSPluginRender::start($s['site'], null, '', 'dynamic'), 'a page miss runs no plugin');
     }
@@ -168,6 +171,8 @@ class PluginRenderTest extends TestCase
     {
         $s = $this->site();
         $this->enableGaAndGlossary($s);
+        $this->assertTrue(HAXCMSPluginRender::mayRun($s['site']));
+        $this->assertTrue(HAXCMSPluginSystem::anyOn($s['site']));
         $started = HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML rocks, and HTML again.</p>', 'dynamic');
         $this->assertIsArray($started);
         $this->assertArrayHasKey('content', $started);

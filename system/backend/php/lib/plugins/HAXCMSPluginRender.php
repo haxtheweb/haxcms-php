@@ -81,7 +81,7 @@ class HAXCMSPluginRender
     /**
      * Whether a plugin could be on for this site, from the file system alone: a deployment config, a system record or
      * this site's records (spec/03, where HAXCMSPluginRecords keeps them), or development folders. False means no
-     * plugin is enabled, so nothing is loaded; true is followed by the real check (anyEnabled).
+     * plugin is enabled, so nothing is loaded; true is followed by the real check (HAXCMSPluginSystem::anyOn).
      */
     public static function mayRun($site)
     {
@@ -104,18 +104,6 @@ class HAXCMSPluginRender
         }
         $id = (string) ($site->manifest->id ?? '');
         return $id !== '' && strpbrk($id, '/\\*?[') === false && (bool) glob("$config/siteData/$id/plugins/*.json");
-    }
-
-    /** True when some plugin is enabled for the site (or the system): only then is the engine built. */
-    private static function anyEnabled($site)
-    {
-        // development folders (HAXCMS_PLUGIN_DIRS) are on without a record
-        if (trim((string) getenv('HAXCMS_PLUGIN_DIRS')) !== '') {
-            return true;
-        }
-        $siteRef = ['siteDirectory' => HAXCMSPluginSystem::siteDirectory($site), 'id' => (string) ($site->manifest->id ?? '')];
-        $on = HAXCMSPluginSystem::enabledFor($siteRef, HAXCMSPluginSystem::configDirOf([]), []);
-        return count($on['enabled']) > 0;
     }
 
     /** Puts what the plugins added into a finished shell: head tags before </head>, body.start and body.end. */
@@ -163,10 +151,7 @@ class HAXCMSPluginRender
         }
         try {
             require_once __DIR__ . '/HAXCMSPluginSystem.php';
-            if (!HAXCMSPluginSystem::enabled()) {
-                return null;
-            }
-            if (!self::anyEnabled($site)) {
+            if (!HAXCMSPluginSystem::enabled() || !HAXCMSPluginSystem::anyOn($site)) {
                 return null;
             }
             $h = HAXCMSPluginSystem::host($site, ['user' => $user]);

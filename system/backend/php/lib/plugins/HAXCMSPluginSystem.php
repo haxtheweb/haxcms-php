@@ -335,6 +335,28 @@ class HAXCMSPluginSystem
         return $out;
     }
 
+    /**
+     * Whether any plugin is on for a site (or the system), without building the engine: development folders, or an
+     * enabled id from the deployment config and the records. The record folders are looked at first, so a HAXcms with
+     * no plugin records answers from two directory reads. PHP builds the engine per request, so read paths that only
+     * matter when a plugin is on (a page view) ask this before host().
+     */
+    public static function anyOn($site, array $opts = [])
+    {
+        if (trim((string) getenv('HAXCMS_PLUGIN_DIRS')) !== '') {
+            return true;
+        }
+        $config = self::configDirOf($opts);
+        $id = ($site && isset($site->manifest->id)) ? (string) $site->manifest->id : '';
+        // a site's records are in <systemConfig>/siteData/<site uuid>/plugins/ (StorageResolver, siteData scope)
+        $siteRecords = $id !== '' && strpbrk($id, '/\\*?[') === false && glob("$config/siteData/$id/plugins/*.json");
+        if (!is_file(self::deploymentFile($config)) && !glob("$config/plugins/*.json") && !$siteRecords) {
+            return false;
+        }
+        $siteRef = ($site && isset($site->directory, $site->manifest->metadata->site->name)) ? ['siteDirectory' => self::siteDirectory($site), 'id' => $id] : null;
+        return count(self::enabledFor($siteRef, $config, [])['enabled']) > 0;
+    }
+
     public static function siteDirectory($site)
     {
         return rtrim($site->directory, '/') . '/' . $site->manifest->metadata->site->name;
@@ -696,7 +718,8 @@ class HAXCMSPluginSystem
      */
     public static function alter($site, $hook, $subject, array $opts = [])
     {
-        if (!self::enabled()) {
+        // a page view calls this (describe.before): with no plugin on, no engine is built for it
+        if (!self::enabled() || !self::anyOn($site, $opts)) {
             return $subject;
         }
         try {
