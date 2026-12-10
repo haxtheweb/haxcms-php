@@ -2296,7 +2296,7 @@
         "lib/v2/app-hax-darkmode-toggle.js": ["1611c07e52f86270d8c2c74253f9cfec", "037814cf2cabe241156f493115fb9e24"],
         "lib/v2/app-hax-dashboard-programs.js": ["8a86b11bc224c0e420c69e3a3b23e636", "0d0bb9e248ac25236da1e8fb6467e848"],
         "lib/v2/app-hax-design-browser.js": ["7514220d7dca13497d603af88eb6862d", "cb47e532c751c8c2b61952f55dddc84d"],
-        "lib/v2/app-hax-design-filter.js": ["4a7b08e1609b4b1b82501e247f9bb4f1", "806713956dea050178fb63bf605b31d7"],
+        "lib/v2/app-hax-design-filter.js": ["b9b51ce63cd43784225dc5eb187b9d1c", "ffbbe64ae1c98b7177bbda88262ec85b"],
         "lib/v2/app-hax-filter-tag.js": ["50db06f4034e19854f66337ef1541136", "f0c74d58dbfd6265a3d6a6b8168c6259"],
         "lib/v2/app-hax-getting-started.js": ["6410972effc217412ddfcdf45e2046fd", "3fcb308ee7f5352cd00e4813f73b5789"],
         "lib/v2/app-hax-import-summary-dialog.js": ["bb69c7bf711d5c198f60fd80d54efdae", "939e4ffcc94e431da2f2963ef5a8c934"],
@@ -26638,7 +26638,7 @@
         "lib/core/backends/haxcms-backend-php.js": ["f71dcab5cff45a8027423cbb57a47f66", "5fa790ac6e28062a7a9bc0125292edba"],
         "lib/core/backends/haxcms-backend-userfs.js": ["14ffb938756014ec2859ebbe1401ef3d", "bf8e2e1bbd9438ba121726a80df50955"],
         "lib/core/hax-router.js": ["a279169d7bac6395934094291d4367e1", "477bfa5577713a275d97e72fa9f25cea"],
-        "lib/core/haxcms-appearance-admin-dialog.js": ["21fc6e7582bd38b779e6831deb6f4d91", "d732255ae9c182419f3e97c64a910e25"],
+        "lib/core/haxcms-appearance-admin-dialog.js": ["8bbb4f90177b0df0ae89f5ba9de86797", "036ead80aca2d30da13fb4178368bd6f"],
         "lib/core/haxcms-cheat-codes.js": ["f63ef5c67b64334c6a5be62c6ae369a6", "6051346aba154204e0aa38e2edafcf0b"],
         "lib/core/haxcms-content-admin-dialog.js": ["4b0cf4546601a63f02aea24c87aeaf95", "4ac44d46b1e4d02981aa60a898c33482"],
         "lib/core/haxcms-darkmode-toggle.js": ["713b547286668c654fddbcba99939188", "e0d992b1e47a8e4693d443cecfbc84fd"],
@@ -63086,7 +63086,7 @@
     }
   },
   "source": {
-    "commit": "43a9e2dd395e0d0054c75d12f67f89b3ec30cb96",
+    "commit": "71a33ab06a070a7742cc0976e5b8f1760d30b768",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
