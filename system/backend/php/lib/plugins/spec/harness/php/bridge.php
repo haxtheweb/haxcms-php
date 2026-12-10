@@ -160,10 +160,14 @@ class HarnessArchive {
   const MAX_ENTRY_BYTES = 1073741824;
   const MAX_RATIO = 200;
   const RATIO_FLOOR = 1048576;
-  // an archive is base64, a file entry from input.files ([name, data] or [name, upload]), or a path on disk
+  // an archive is base64, a file entry from input.files ([name, data] or [name, upload]), a site file ([file]), or a
+  // path on disk
   private function open($source, $opts) {
     $tmp = null;
-    if (is_array($source) && isset($source['upload']) && is_string($source['upload']) && $source['upload'] !== '') {
+    if (is_array($source) && isset($source['file']) && is_string($source['file'])) {
+      // the engine checks files:read and the site file path rules, then hands back where the file is
+      $path = (string) harness_rpc('archive.file', [$source['file']]);
+    } elseif (is_array($source) && isset($source['upload']) && is_string($source['upload']) && $source['upload'] !== '') {
       $path = (string) harness_rpc('upload.path', [$source['upload']]);
     } elseif (is_array($source) && isset($source['path']) && is_string($source['path'])) {
       $path = $source['path'];
@@ -205,6 +209,8 @@ class HarnessArchive {
       return $out;
     } finally { $z->close(); if ($tmp) { @unlink($tmp); } }
   }
+  // the engine writes the site files (capability, path rules, per-entry guards), as it does for a Node plugin
+  public function extract($source, $opts = []) { return harness_rpc('archive.extract', [$source, $opts]); }
   // names and expanded sizes only; nothing is decompressed
   public function list($source, $opts = []) {
     list($z, $tmp) = $this->open($source, $opts);

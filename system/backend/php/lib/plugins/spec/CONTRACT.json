@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "a902d933cca67f53f0f338eaee537e54f9580943",
+  "commit": "083162e89538d5933d5c020c9247c87f5a877007",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -401,10 +401,10 @@
     "harness/fixtures/quiet-hours/src/nodejs/index.js": "18384c73ad5dbac74096ba7ed8f1e69008f197b59d5fdc6b2e3e0c1e46728e54",
     "harness/fixtures/quiet-hours/src/php/Plugin.php": "a59d6ebe1ec3d4a95e57573d760f717a450e94f05e63eaa015c097f3bc6461f6",
     "harness/fixtures/quiet-hours/tests/cases/veto.yaml": "59497e24099e9d7ba2c12a78702212ba280f2e7655c99fb9a078463b5c8974cb",
-    "harness/memory-backend.mjs": "52caf383e9081238b7fe9fd39cc954fa023f72884273b775ef5e3bfdeaeacbc0",
+    "harness/memory-backend.mjs": "925622db2bb8d02b31eb7cfa53eaacb691a00d1bac80ebc54385909ec7bd65af",
     "harness/php/PluginTestCase.php": "19374ffc7b8203b6a9e7a2b0b2a4ffac7c0735aebe69c20e39100de441bf23f4",
-    "harness/php/TestCtx.php": "3006e85b5293cbeb9e444067aa51d46758b4bbaabfbc197e996b5a06cd6b17a4",
-    "harness/php/bridge.php": "e68261a2037d9a2dddfb81af8fd13aeb88d099c9bf005219b90e21509ec0d7bd",
+    "harness/php/TestCtx.php": "48b395b22cf2454dcc619a8ebeee8764553c7f98e0a0dff8066570e6d4d1e5f1",
+    "harness/php/bridge.php": "a6bbbb8737c134aafb7faf3ba8167769740b1bad3ddc7f387265616604f6861e",
     "harness/php/phpunit-bootstrap.php": "290c6552270a3c5bab5f817fda8a96b5be9a55735a7d62d03bdaaeb07a9a5555",
     "harness/run-cases.mjs": "ffb9220b12ed9d93169505c8c39b5ddfcb4d593d7e84df19b96edc781518e27e",
     "harness/steps.mjs": "8d66c5d1446e6909b07c325327af498d873438cad49d58d9afedb22d57f56c45",
@@ -465,10 +465,10 @@
     "spec/10-examples-conformance.md": "654bf1ec22512bd94a3c39ee75bbf946be00e77fd8eec2ceee6c2b573c8daf5c",
     "spec/11-related-schemas.md": "cd9e6befa1e5bce1f81348f7eea98e519e66d0523e8468bcf393da414bdd7a38",
     "spec/12-plugin-candidates.md": "51822d4a62817a446aa34a41edafbf4339085040e1a98ff1da3af37dfdad0149",
-    "spec/13-backend-platform-contract.md": "770f9931ca5ea490f6b820dbe2d81bbede824b5abd215094701c4babd729dc2e",
+    "spec/13-backend-platform-contract.md": "7bb0444588fb31e0e00548d5aee20fd1e29119a1dd17359952c42c18d93c9c95",
     "spec/14-deployment-targets.md": "6bb3b5dc940feda36d4a2cf10e7b254c30b7edc3fa9b30953825791022ac398a",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "f7e23c207250d8ba0d9011f965a6e4603db334f72020a3aa37929c1ef1d08f1c",
+    "spec/CHANGELOG.md": "399f3385649aa776b5413d76089e1a24c91d93422426267ac37905982183f48c",
     "spec/GAPS.md": "8f75adb556934d75876bd20d39d7f0da823f80819623009fa6fd5f91ffc24bbc",
     "spec/README.md": "d8e840ea9f57a6abf9fa8038b5b5680085ff8cd6fe022529eaa8dfce78e5f8ba"
   }
