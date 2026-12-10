@@ -380,7 +380,12 @@ class ExportConverters
         print $buffer;
     }
 
-    public static function buildSiteExportHtml($site, $ancestor = '', $magic = '', $visibleOnly = false)
+    /**
+     * @param callable|null $onPage called after each page with ($done,
+     *   $total), so a site-export job can report "page 12 of 40"
+     *   (haxtheweb/issues#3460)
+     */
+    public static function buildSiteExportHtml($site, $ancestor = '', $magic = '', $visibleOnly = false, $onPage = null)
     {
         $orderedItems = SiteRouteUtils::getOrderedItems($site);
         $siteTitle = self::buildSiteExportDocumentTitle($site);
@@ -452,12 +457,19 @@ class ExportConverters
         $parts[] = '<body>';
         $parts[] = '<main data-haxcms-export="site" data-title="' . self::escapeHtmlValue($siteTitle) . '"' . self::exportItemParentsAttribute($itemsToExport) . '>';
         $parts[] = '<h1>' . self::escapeHtmlValue($siteTitle) . '</h1>';
+        $pageNumber = 0;
+        $pageTotal = count($itemsToExport);
         foreach ($itemsToExport as $item) {
             if (!$item) {
+                $pageNumber++;
                 continue;
             }
             $itemTitle = self::buildItemExportDocumentTitle($item);
             $itemContent = SiteRouteUtils::getItemContent($site, $item);
+            $pageNumber++;
+            if ($onPage !== null) {
+                call_user_func($onPage, $pageNumber, $pageTotal);
+            }
             $parts[] = '<article data-item-id="' . self::escapeHtmlValue(isset($item->id) ? (string) $item->id : '') . '" data-item-slug="' . self::escapeHtmlValue(isset($item->slug) ? (string) $item->slug : '') . '">';
             $parts[] = '<h2>' . self::escapeHtmlValue($itemTitle) . '</h2>';
             $parts[] = (string) $itemContent;
@@ -569,6 +581,26 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
             }, $html, 1);
         }
         return '<head>' . $styleTag . '</head>' . $html;
+    }
+
+    /**
+     * A whole-site pdf, docx or epub: what the export route sends and what a
+     * site-export job saves (haxtheweb/issues#3460) are the same bytes.
+     * Mirrors haxcms-nodejs exports.js buildSiteExportBinary.
+     * @param callable|null $onPage called after each page with ($done, $total)
+     * @return string the file's bytes
+     */
+    public static function buildSiteExportBinary($site, $format, $ancestor = '', $onPage = null)
+    {
+        $siteBasePath = SiteRouteUtils::getSiteBasePath($site);
+        if ($format == 'epub') {
+            return self::buildSiteEpubString($site, $siteBasePath, $ancestor, $onPage);
+        }
+        $siteHtml = self::buildSiteExportHtml($site, $ancestor, '', false, $onPage);
+        if ($format == 'pdf') {
+            return self::htmlToPdfString($siteHtml, $siteBasePath, $site);
+        }
+        return self::htmlToDocxString($siteHtml, $siteBasePath, $site);
     }
 
     public static function htmlToPdfString($html = '', $base = '/', $site = null)
@@ -1667,7 +1699,7 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         return CanonicalFormat::isoDate(microtime(true));
     }
 
-    public static function buildSiteEpubString($site, $basePath = '/', $ancestor = '')
+    public static function buildSiteEpubString($site, $basePath = '/', $ancestor = '', $onPage = null)
     {
         $orderedItems = SiteRouteUtils::getOrderedItems($site);
         $itemsToExport = $orderedItems;
@@ -1722,13 +1754,19 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
 
         $basePath = SiteRouteUtils::normalizeBasePath($basePath);
         $chapters = array();
+        $pageNumber = 0;
+        $pageTotal = count($itemsToExport);
         foreach ($itemsToExport as $item) {
+            $pageNumber++;
             if (!$item) {
                 continue;
             }
             $itemTitle = self::buildItemExportDocumentTitle($item);
             $itemContent = SiteRouteUtils::getItemContent($site, $item);
             $chapterContent = self::normalizeHtmlForDocumentExport($itemContent, $basePath, $itemsToExport, 'epub');
+            if ($onPage !== null) {
+                call_user_func($onPage, $pageNumber, $pageTotal);
+            }
             $chapters[] = array(
                 'title' => $itemTitle,
                 'content' => '',
