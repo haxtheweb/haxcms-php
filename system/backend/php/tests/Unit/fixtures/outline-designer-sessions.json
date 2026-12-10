@@ -1,6 +1,6 @@
 {
   "description": "outline-designer getData() output for real editing sessions, captured from haxtheweb/webcomponents",
-  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/70cac4ea83fd5f7b55b88f8568b78444716a3551/elements/outline-designer/outline-designer.js",
+  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/217255368439724e7b9edfd6c844a15cd2560856/elements/outline-designer/outline-designer.js",
   "initial": [
     {
       "id": "item-welcome",
@@ -989,7 +989,7 @@
           "metadata": {
             "locked": false
           },
-          "order": -1,
+          "order": 0,
           "indent": 0,
           "new": true,
           "contents": "<p></p>"
@@ -999,24 +999,26 @@
           "title": "Welcome",
           "slug": "welcome",
           "location": "pages/item-welcome/index.html",
-          "order": 0,
+          "order": 1,
           "parent": null,
           "indent": 0,
           "metadata": {
             "locked": false
-          }
+          },
+          "modified": true
         },
         {
           "id": "item-start",
           "title": "Getting started",
           "slug": "start",
           "location": "pages/item-start/index.html",
-          "order": 1,
+          "order": 2,
           "parent": null,
           "indent": 0,
           "metadata": {
             "locked": false
-          }
+          },
+          "modified": true
         },
         {
           "id": "item-install",
@@ -1059,12 +1061,13 @@
           "title": "Lessons",
           "slug": "lessons",
           "location": "pages/item-lessons/index.html",
-          "order": 2,
+          "order": 3,
           "parent": null,
           "indent": 0,
           "metadata": {
             "locked": false
-          }
+          },
+          "modified": true
         },
         {
           "id": "item-lesson-1",
@@ -1107,12 +1110,13 @@
           "title": "Glossary",
           "slug": "glossary",
           "location": "pages/item-glossary/index.html",
-          "order": 3,
+          "order": 4,
           "parent": null,
           "indent": 0,
           "metadata": {
             "locked": false
-          }
+          },
+          "modified": true
         }
       ],
       "shown": [

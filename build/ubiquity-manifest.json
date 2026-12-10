@@ -2283,7 +2283,7 @@
         "lib/assets/images/scroll-button-DM.png": ["e4440db53e07d5302a2513643f98fa43", "e4440db53e07d5302a2513643f98fa43"],
         "lib/assets/images/scroll-button-LM.png": ["483c5ab8f638a48002c7b43892943522", "483c5ab8f638a48002c7b43892943522"],
         "lib/assets/images/world-of-tomorrow.webp": ["8ab8b800d61e0f81bc8e62c63c8ef930", "8ab8b800d61e0f81bc8e62c63c8ef930"],
-        "lib/v2/AppHaxBackendAPI.js": ["f8dd2e70459202676710986825c08890", "612c732dbd35092dea5a6c015923f46a"],
+        "lib/v2/AppHaxBackendAPI.js": ["815f959d214da331b57d9aecfa1b5f1d", "3fe4d27fecab22bfc337ed6d5194b3f0"],
         "lib/v2/AppHaxRouter.js": ["0955fb7aee12da19d2ee4d7f22a831c4", "8b7dc9d40daf5e9e8eebb89ca54e2db4"],
         "lib/v2/AppHaxStore.js": ["684d328acac7e4b37e7f71cdf4c66a45", "d42d1b118fe8bd6e6d8582995d823732"],
         "lib/v2/HAXIAM_API_SPEC.md": ["381451d6e1c58f8f71cfe6dd85f29a23", "381451d6e1c58f8f71cfe6dd85f29a23"],
@@ -8165,7 +8165,7 @@
         "lib/code-pen-button.js": ["819c7d2b4d88b1cd1eea75c2ae3d4e5b", "edb9ecf558012b7afb21a51a505e9323"],
         "lib/monaco-element/LICENSE": ["b88297970e7c09539763e17712394370", "b88297970e7c09539763e17712394370"],
         "lib/monaco-element/README.md": ["776abff8a75eb2a359b54a7046d92e5e", "776abff8a75eb2a359b54a7046d92e5e"],
-        "lib/monaco-element/monaco-element.js": ["f4ebc37c99d019dfc1ec5dcedbbb2f9f", "53677140130b0bacd0612f7b8d85d880"],
+        "lib/monaco-element/monaco-element.js": ["c44a4d701c2698b8c725fd6f92a85160", "f466e8525157392cbaa2acbe7a1dc3af"],
         "locales/code-editor.af.json": ["38ce846400a8402346e28ae71a2fe062", "38ce846400a8402346e28ae71a2fe062"],
         "locales/code-editor.am.json": ["e194028d7815fde415f2b0bc7647f72d", "e194028d7815fde415f2b0bc7647f72d"],
         "locales/code-editor.ar.json": ["b07f65d85e9e03949b4f1ad58351f8ed", "b07f65d85e9e03949b4f1ad58351f8ed"],
@@ -14192,7 +14192,7 @@
     },
     "@haxtheweb/ecosystem-theme": {
       "files": {
-        "ecosystem-theme.js": ["e1e9fbe4971dcde926b028a0615394d9", "0dbd18787bb2f5e572de5d54282fc066"],
+        "ecosystem-theme.js": ["3bb48701f1a0008ed0608bbe74100c76", "dc8c90eccc46bb893c2e328f4ba2e4cf"],
         "lib/ecosystem-connect.js": ["0ee64035f23f0b7862757605d7e9dbd1", "b6afb9096873222ac2b821fd826ad526"],
         "lib/ecosystem-theme.docs.json": ["d9c1b1b301fc0c5470011e28e88c257c", "d9c1b1b301fc0c5470011e28e88c257c"]
       },
@@ -26644,7 +26644,7 @@
         "lib/core/haxcms-darkmode-toggle.js": ["713b547286668c654fddbcba99939188", "e0d992b1e47a8e4693d443cecfbc84fd"],
         "lib/core/haxcms-editor-builder.js": ["4485df2da5b4b8d4d1bd1aea4bedb3eb", "b1454dec491f55df3b7ed38bddc31977"],
         "lib/core/haxcms-era-cheat-codes.js": ["2cefce3a33140aaec369be49d7e0da97", "70c58f318af6557c7dd7ac5be7d35ff7"],
-        "lib/core/haxcms-files-admin-dialog.js": ["5ab75e6bfe75549df82475b5b6bd296b", "14535802f83a085536e25f9cf2bab88c"],
+        "lib/core/haxcms-files-admin-dialog.js": ["87dabe24629e099efe714c87961e9f1e", "742e5422e7d6df1090a9380043742e9e"],
         "lib/core/haxcms-language-picker.js": ["cbb93f18e7b8b14dec2dea2ab9f94c3e", "1ccbfdeb79a4d501ed54ce1e8817d4d0"],
         "lib/core/haxcms-learner-progress.js": ["17b2c92240da88faf9d373bfbcda08e5", "6ee98f4a415c8a09655dc0eb25daff49"],
         "lib/core/haxcms-outline-editor-dialog.js": ["b0c9d91a91f80eeb42ca46fb99151b9c", "ec66b8a33cab27cc34fa21898c1dd923"],
@@ -46568,7 +46568,7 @@
         "locales/outline-designer.yo.json": ["bc12ee0e35bd900186c9c3449e5928b9", "bc12ee0e35bd900186c9c3449e5928b9"],
         "locales/outline-designer.zh.json": ["b42469269198f98fe3053692dc8272af", "b42469269198f98fe3053692dc8272af"],
         "locales/outline-designer.zu.json": ["bb39fd1ed296bbc4c56379fdf9c99ec0", "bb39fd1ed296bbc4c56379fdf9c99ec0"],
-        "outline-designer.js": ["486b7ea9ee3cd775eee2da1bf03b58a1", "ba3158c533572ce86a8e76bc99e77287"]
+        "outline-designer.js": ["9d9fcb7bf15b500d1d47845e5fdd7308", "523ab9ca6048588403456e2ae1c8d479"]
       },
       "source": "elements/outline-designer",
       "version": "26.12.0"
@@ -53828,6 +53828,7 @@
     },
     "@haxtheweb/simple-cta": {
       "files": {
+        "lib/lrnsys-button.js": ["243fc069144a08e82a5b99df1bc77061", "eb8784e988d941c444ab69382ef6c312"],
         "lib/simple-cta.docs.json": ["4369e1ef3cbc0fdff5fafbc1de27b7ae", "4369e1ef3cbc0fdff5fafbc1de27b7ae"],
         "lib/simple-cta.haxProperties.json": ["bdcf11639e96f34750f3f79eef348644", "bdcf11639e96f34750f3f79eef348644"],
         "lib/simple-cta.motion.json": ["8439a64f41d42fe026eddad432a52590", "8439a64f41d42fe026eddad432a52590"],
@@ -63086,7 +63087,7 @@
     }
   },
   "source": {
-    "commit": "71a33ab06a070a7742cc0976e5b8f1760d30b768",
+    "commit": "657cb3cb89eaec0c13e3e88e5442f862705d703a",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
