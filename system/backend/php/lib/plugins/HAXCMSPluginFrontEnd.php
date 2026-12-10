@@ -15,6 +15,9 @@ class HAXCMSPluginFrontEnd
     /** The absolute base URL of a site (https://host/sites/demo/), or of the HAXcms root when $siteName is empty. */
     public static function baseUrl($haxcms, $siteName = '')
     {
+        if (!is_object($haxcms) || empty($haxcms->domain)) {
+            throw new RuntimeException('HAXcms has no domain to build plugin URLs from');
+        }
         $protocol = rtrim((string) ($haxcms->protocol ?: 'https'), ':');
         $base = '/' . trim((string) ($haxcms->basePath ?: '/'), '/') . '/';
         $base = $base === '//' ? '/' : $base;
@@ -31,6 +34,9 @@ class HAXCMSPluginFrontEnd
      */
     public static function frontEndFor($haxcms, $site, array $opts = [])
     {
+        if (!is_object($haxcms)) {
+            return self::EMPTY_LISTS;
+        }
         try {
             $h = $site ? HAXCMSPluginSystem::host($site, ['user' => null]) : HAXCMSPluginSystem::systemHost(['user' => null]);
             if (!$h || !method_exists($h, 'frontEnd')) {

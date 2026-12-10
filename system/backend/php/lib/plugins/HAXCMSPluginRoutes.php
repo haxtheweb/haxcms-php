@@ -44,6 +44,8 @@ class HAXCMSPluginRoutes
         ['get', '/{plugin}/openapi.json', true],
         ['get', '/{plugin}/openapi.yaml', true],
         ['get', '/{plugin}/assets/{assetPath}', false],
+        // the plugin element registry (spec/07 8.3): wc-autoload merges it after the built-in wc-registry.json
+        ['get', '/elements.json', false],
     ];
 
     /**
@@ -71,6 +73,9 @@ class HAXCMSPluginRoutes
             self::contributions('site', $site, $context);
             return true;
         }
+        if (self::elements($rest, $site, $context)) {
+            return true;
+        }
         if (self::contract('site', $rest, $site, $context) || self::toggle('site', $rest, $site, $context) || self::settings('site', $rest, $site, $context) || self::asset($rest, $site)) {
             return true;
         }
@@ -93,6 +98,9 @@ class HAXCMSPluginRoutes
         $rest = substr($suffix, strlen('v1/plugins/'));
         if ($rest === 'contributions' && $context->method === 'GET') {
             self::contributions('dashboard', null, $context);
+            return true;
+        }
+        if (self::elements($rest, null, $context)) {
             return true;
         }
         if (self::contract('system', $rest, null, $context) || self::toggle('system', $rest, null, $context) || self::settings('system', $rest, null, $context) || self::asset($rest, null)) {
@@ -228,6 +236,28 @@ class HAXCMSPluginRoutes
             return true;
         }
         self::send(200, ['status' => 200, 'data' => $r['body']]);
+        return true;
+    }
+
+    /**
+     * GET .../plugins/elements.json (spec/07 8.3): tag => absolute URL for the elements of every installed plugin that
+     * is not refused, so placed blocks render for visitors. Public, like assets; {} when there are none. A plain map,
+     * not an API envelope: wc-autoload merges it as a registry. @return bool true when answered
+     */
+    private static function elements($rest, $site, $context)
+    {
+        if ($rest !== 'elements.json' || $context->method !== 'GET') {
+            return false;
+        }
+        include_once __DIR__ . '/HAXCMSPluginFrontEnd.php';
+        $fe = HAXCMSPluginFrontEnd::frontEndFor($GLOBALS['HAXCMS'] ?? null, $site);
+        if (!headers_sent()) {
+            http_response_code(200);
+            header('Content-Type: application/json');
+            header('X-Content-Type-Options: nosniff');
+            header('Cache-Control: no-cache');
+        }
+        echo json_encode((object) ($fe['registry'] ?? []), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         return true;
     }
 

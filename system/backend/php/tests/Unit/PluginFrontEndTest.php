@@ -10,6 +10,7 @@
 use PHPUnit\Framework\TestCase;
 
 include_once __DIR__ . '/../../lib/plugins/HAXCMSPluginFrontEnd.php';
+include_once __DIR__ . '/../../lib/plugins/HAXCMSPluginRoutes.php';
 
 class PluginFrontEndTest extends TestCase
 {
@@ -101,5 +102,25 @@ class PluginFrontEndTest extends TestCase
         $haxcms = (object) ['protocol' => 'https', 'domain' => 'haxcms.example.edu', 'basePath' => '/', 'sitesDirectory' => 'sites'];
         $this->assertSame('https://haxcms.example.edu/sites/my%20site/', HAXCMSPluginFrontEnd::baseUrl($haxcms, 'my site'));
         $this->assertSame('https://haxcms.example.edu/', HAXCMSPluginFrontEnd::baseUrl($haxcms));
+    }
+
+    public function testElementsJsonAnswersTheRegistryAsAPlainPublicMap(): void
+    {
+        $m = new ReflectionMethod(HAXCMSPluginRoutes::class, 'elements');
+        $m->setAccessible(true);
+        $get = (object) ['method' => 'GET'];
+        $this->assertFalse($m->invoke(null, 'contributions', null, $get), 'another route is not answered here');
+        $this->assertFalse($m->invoke(null, 'elements.json', null, (object) ['method' => 'POST']));
+        ob_start();
+        $answered = $m->invoke(null, 'elements.json', null, $get);
+        $body = ob_get_clean();
+        $this->assertTrue($answered);
+        // a plain registry map (no API envelope), {} when no plugin has elements
+        $this->assertSame('{}', $body);
+    }
+
+    public function testPlatformRoutesListElementsJsonWithoutCredentials(): void
+    {
+        $this->assertContains(['get', '/elements.json', false], HAXCMSPluginRoutes::PLATFORM_ROUTES);
     }
 }
