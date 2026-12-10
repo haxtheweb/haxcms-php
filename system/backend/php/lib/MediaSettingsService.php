@@ -66,6 +66,78 @@ class HAXCMSMediaSettingsService
    * Saved settings with the documented defaults filled in (parity with Node
    * getEffectiveMediaSettings).
    */
+  /** tests: an MB value, or false for "no limit"; null reads PHP's ini */
+  public static $serverUploadLimitOverride = null;
+
+  /**
+   * haxtheweb/issues#3508: the largest upload PHP itself accepts, in MB: the
+   * lower of upload_max_filesize and post_max_size (a value of 0 or less
+   * means no limit). null when PHP sets no limit. A Media setting above this
+   * can never be met, so saving caps it here and Status warns about it.
+   */
+  public static function serverUploadLimitMb()
+  {
+    if (!is_null(self::$serverUploadLimitOverride)) {
+      return self::$serverUploadLimitOverride === false ? null : self::$serverUploadLimitOverride;
+    }
+    // uploads only ever come through the web server; the command line's own
+    // ini (2M by default) says nothing about them
+    if (PHP_SAPI === 'cli' || PHP_SAPI === 'phpdbg') {
+      return null;
+    }
+    $limits = array();
+    foreach (array('upload_max_filesize', 'post_max_size') as $key) {
+      $bytes = self::iniSizeToBytes(ini_get($key));
+      if (!is_null($bytes) && $bytes > 0) {
+        $limits[] = $bytes;
+      }
+    }
+    if (count($limits) === 0) {
+      return null;
+    }
+    return max(self::MIN_UPLOAD_SIZE_MB, (int) floor(min($limits) / (1024 * 1024)));
+  }
+
+  /**
+   * php.ini shorthand ("100M", "2G", "512K", "1048576") to bytes; null when
+   * it can't be read.
+   */
+  public static function iniSizeToBytes($value)
+  {
+    if (!is_string($value) && !is_numeric($value)) {
+      return null;
+    }
+    $value = trim((string) $value);
+    if (!preg_match('/^(-?\d+)\s*([KMG]?)B?$/i', $value, $m)) {
+      return null;
+    }
+    $n = (int) $m[1];
+    switch (strtoupper($m[2])) {
+      case 'G':
+        $n *= 1024;
+        // no break
+      case 'M':
+        $n *= 1024;
+        // no break
+      case 'K':
+        $n *= 1024;
+    }
+    return $n;
+  }
+
+  /**
+   * A maxUploadSizeMb value lowered to what the server accepts; unchanged
+   * when the server sets no limit or the value is already within it.
+   */
+  public static function capToServerLimit($value)
+  {
+    $server = self::serverUploadLimitMb();
+    if (is_null($value) || is_null($server) || !is_numeric($value)) {
+      return $value;
+    }
+    return min((int) $value, $server);
+  }
+
   public static function getEffectiveMediaSettings($settings = array())
   {
     $source = is_array($settings) ? $settings : array();
@@ -326,8 +398,9 @@ class HAXCMSMediaSettingsService
           );
         }
         if (array_key_exists('maxUploadSizeMb', $source)) {
-          $normalized['maxUploadSizeMb'] = self::normalizeMaxUploadSizeMbValue(
-            $source['maxUploadSizeMb']
+          // never above what PHP itself accepts (haxtheweb/issues#3508)
+          $normalized['maxUploadSizeMb'] = self::capToServerLimit(
+            self::normalizeMaxUploadSizeMbValue($source['maxUploadSizeMb'])
           );
         }
         if (array_key_exists('acceptedFormats', $source)) {

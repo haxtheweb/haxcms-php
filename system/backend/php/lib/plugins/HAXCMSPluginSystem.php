@@ -570,6 +570,53 @@ class HAXCMSPluginSystem
      * The after hooks for the same changes, once core has written all of them. Inside operation() they join the
      * operation's transaction (one for the whole request); called alone, they open a bulk transaction of their own.
      */
+    /**
+     * Whether a page's outline fields (title, slug, parent, order and the
+     * published / hideInMenu / locked flags) differ between two records.
+     * Same as haxcms-nodejs pluginSystem outlineFieldsChanged.
+     */
+    private static function outlineFieldsChanged($previous, $record)
+    {
+        $value = function ($v) {
+            if ($v === null) {
+                return '';
+            }
+            if (is_bool($v)) {
+                return $v ? 'true' : 'false';
+            }
+            return is_scalar($v) ? (string) $v : json_encode($v);
+        };
+        $previous = json_decode(json_encode($previous), true);
+        $record = json_decode(json_encode($record), true);
+        if (!is_array($previous)) {
+            return true;
+        }
+        if (!is_array($record)) {
+            $record = [];
+        }
+        foreach (['title', 'slug', 'parent', 'order'] as $f) {
+            if ($value($previous[$f] ?? null) !== $value($record[$f] ?? null)) {
+                return true;
+            }
+        }
+        $pm = isset($previous['metadata']) && is_array($previous['metadata']) ? $previous['metadata'] : [];
+        $rm = isset($record['metadata']) && is_array($record['metadata']) ? $record['metadata'] : [];
+        // no published flag is published (StructureHistory reads it the same)
+        $flag = function ($m, $f) {
+            $v = array_key_exists($f, $m) ? $m[$f] : null;
+            if ($f === 'published') {
+                return ($v === false || $v === 'false') ? 'false' : 'true';
+            }
+            return ($v === true || $v === 'true') ? 'true' : 'false';
+        };
+        foreach (['published', 'hideInMenu', 'locked'] as $f) {
+            if ($flag($pm, $f) !== $flag($rm, $f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static function afterMany($site, $type, array $changes, array $opts = [])
     {
         $h = $changes ? self::host($site, $opts) : null;
@@ -584,14 +631,21 @@ class HAXCMSPluginSystem
             }
             return null;
         }, ['bulk' => true, 'origin' => $opts['origin'] ?? 'core']);
+        // an outline save sends every page; only those whose outline fields
+        // changed count as saved, so the log matches the save's own "N pages
+        // will be updated" (haxtheweb/issues#3508). The hooks above still see
+        // them all. Same as haxcms-nodejs pluginSystem.afterMany.
+        $counted = array_filter($changes, function ($c) {
+            return ($c['op'] ?? null) !== 'update' || self::outlineFieldsChanged($c['previous'] ?? null, $c['record'] ?? null);
+        });
         $counts = [];
         foreach (['create', 'update', 'delete'] as $op) {
-            $n = count(array_filter($changes, function ($c) use ($op) { return ($c['op'] ?? null) === $op; }));
+            $n = count(array_filter($counted, function ($c) use ($op) { return ($c['op'] ?? null) === $op; }));
             if ($n > 0) {
                 $counts[] = $n . ' ' . self::ACTIVITY_PAST[$op];
             }
         }
-        self::activity($h, ($opts['origin'] ?? 'bulk change') . self::onSite($site) . ': ' . $type . 's ' . implode(', ', $counts));
+        self::activity($h, ($opts['origin'] ?? 'bulk change') . self::onSite($site) . ': ' . $type . 's ' . ($counts ? implode(', ', $counts) : 'none changed'));
         self::settle($h);
         return ['warnings' => $warnings];
     }
