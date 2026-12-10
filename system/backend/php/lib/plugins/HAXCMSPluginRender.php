@@ -12,14 +12,16 @@
  *
  * Invariants:
  * - with plugins off, no engine, or no plugin enabled for the site, nothing runs and core's output is used unchanged;
- *   a page view with no plugin enabled reads the plugin records and nothing else (no manifests, no engine);
+ *   a page view where no plugin record exists loads no plugin code and reads no page twice; one where records exist
+ *   but none is enabled for the site reads those records and nothing else (no manifests, no engine);
  * - a failure in the engine or a plugin never breaks the page: the page is answered as core built it;
  * - core uses a stage's result only while it still has the context's shape (head and body lists of strings, content a
  *   string); otherwise it keeps what it had before that stage;
  * - plugins only add to the shell through these lists; core places them, so a plugin never rewrites core's markup
  *   except through render.after, which sees the whole document.
  */
-include_once __DIR__ . '/HAXCMSPluginSystem.php';
+// the plugin system (and its engine) is loaded only when a plugin record exists: a page view on a HAXcms with no
+// plugins turned on loads none of it, as before plugins rendered (mayRun)
 
 class HAXCMSPluginRender
 {
@@ -76,6 +78,34 @@ class HAXCMSPluginRender
         ];
     }
 
+    /**
+     * Whether a plugin could be on for this site, from the file system alone: a deployment config, a system record or
+     * this site's records (spec/03, where HAXCMSPluginRecords keeps them), or development folders. False means no
+     * plugin is enabled, so nothing is loaded; true is followed by the real check (anyEnabled).
+     */
+    public static function mayRun($site)
+    {
+        if (getenv('HAXCMS_PLUGINS') === 'off') {
+            return false;
+        }
+        if (trim((string) getenv('HAXCMS_PLUGIN_DIRS')) !== '') {
+            return true;
+        }
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            $config = HAXCMSPluginSystem::configDirOf([]);
+        } else {
+            $haxcms = $GLOBALS['HAXCMS'] ?? null;
+            $config = (is_object($haxcms) && isset($haxcms->configDirectory) && is_string($haxcms->configDirectory) && $haxcms->configDirectory !== '')
+                ? rtrim($haxcms->configDirectory, '/')
+                : rtrim(defined('HAXCMS_ROOT') ? HAXCMS_ROOT : getcwd(), '/') . '/_config';
+        }
+        if (is_file("$config/plugins/plugins.yaml") || glob("$config/plugins/*.json")) {
+            return true;
+        }
+        $id = (string) ($site->manifest->id ?? '');
+        return $id !== '' && strpbrk($id, '/\\*?[') === false && (bool) glob("$config/siteData/$id/plugins/*.json");
+    }
+
     /** True when some plugin is enabled for the site (or the system): only then is the engine built. */
     private static function anyEnabled($site)
     {
@@ -128,10 +158,14 @@ class HAXCMSPluginRender
     public static function start($site, $item, $content, $mode, $user = null)
     {
         // a site with no folder of its own is not one plugins can be loaded for (HAXCMSPluginSystem::host)
-        if (!HAXCMSPluginSystem::enabled() || !$site || !$item || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name)) {
+        if (!$site || !$item || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name) || !self::mayRun($site)) {
             return null;
         }
         try {
+            require_once __DIR__ . '/HAXCMSPluginSystem.php';
+            if (!HAXCMSPluginSystem::enabled()) {
+                return null;
+            }
             if (!self::anyEnabled($site)) {
                 return null;
             }
