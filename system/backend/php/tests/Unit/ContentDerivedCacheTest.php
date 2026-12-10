@@ -325,6 +325,20 @@ class ContentDerivedCacheTest extends TestCase
         $this->assertSame(3, $calls);
     }
 
+    public function testTheSameContentFromAnotherFileIsItsOwnEntry(): void
+    {
+        $calls = 0;
+        $compute = function ($content) use (&$calls) {
+            $calls++;
+            return $content . $calls;
+        };
+        $this->assertSame('x1', ContentDerivedCache::derive('search', 'x', $compute, array(), '/sites/a/pages/1/index.html'));
+        $this->assertSame('x1', ContentDerivedCache::derive('search', 'x', $compute, array(), '/sites/a/pages/1/index.html'));
+        // same bytes in another site's page at the same location
+        $this->assertSame('x2', ContentDerivedCache::derive('search', 'x', $compute, array(), '/sites/b/pages/1/index.html'));
+        $this->assertSame(2, $calls);
+    }
+
     public function testOnlyStringsAreKept(): void
     {
         $calls = 0;

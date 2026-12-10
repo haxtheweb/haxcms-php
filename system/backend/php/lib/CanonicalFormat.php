@@ -34,18 +34,24 @@ class CanonicalFormat
 {
     const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS;
     const PLAIN_SCALAR = '/^[A-Za-z_][A-Za-z0-9_ .\/-]*$/';
+    /**
+     * In compact JSON text: a key made of digits (a possible array index),
+     * or a number with a fraction or exponent. Strings are skipped whole, so
+     * nothing inside one matches.
+     */
+    const NEEDS_ENCODE = '/"(?:0|[1-9][0-9]*)":|"(?:[^"\\\\]++|\\\\.)*+"(*SKIP)(*FAIL)|[0-9][.eE]/';
     private static $reservedWords = array('true', 'false', 'null', 'yes', 'no', 'on', 'off', 'y', 'n', 'nan', 'inf');
 
     /** Compact JSON. */
     public static function json($value)
     {
-        return self::encode(self::normalize($value), false, 0);
+        return self::write($value, false);
     }
 
     /** JSON indented 4 spaces. */
     public static function prettyJson($value)
     {
-        return self::encode(self::normalize($value), true, 0);
+        return self::write($value, true);
     }
 
     /**
@@ -60,7 +66,7 @@ class CanonicalFormat
         if (!is_string($text)) {
             return false;
         }
-        return self::encode(json_decode($text), true, 0);
+        return self::fromJsonText($text, true);
     }
 
     /** Block YAML, ending with a newline. */
@@ -171,6 +177,40 @@ class CanonicalFormat
             $wholeSeconds -= 1;
         }
         return gmdate('Y-m-d\\TH:i:s', $wholeSeconds) . '.' . sprintf('%03d', $rest) . 'Z';
+    }
+
+    /** json() / prettyJson(): the value as JSON text, then written. */
+    private static function write($value, $pretty)
+    {
+        $text = json_encode($value, self::JSON_FLAGS | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+        if (!is_string($text)) {
+            return self::encode(null, $pretty, 0);
+        }
+        return self::fromJsonText($text, $pretty);
+    }
+
+    /**
+     * Write the value $text holds (compact JSON from json_encode with
+     * JSON_FLAGS). haxtheweb/issues#3293: json_encode writes it byte for
+     * byte as encode() does (same string flags, ", " / ": " and 4-space
+     * indents, [] and {} for empty collections) unless it holds a float
+     * (PHP writes 1.0 and 1.0e-5, JavaScript 1 and 0.00001) or a key that
+     * is an array index (JavaScript puts those first, in order). PHP always
+     * writes a float with a "." or "e", so one scan of $text, outside its
+     * strings, finds both; when it finds either, or cannot tell, encode()
+     * writes it. Same output, without a PHP call per value: site.json is
+     * written this way on every save.
+     */
+    private static function fromJsonText($text, $pretty)
+    {
+        $decoded = json_decode($text);
+        if (preg_match(self::NEEDS_ENCODE, $text) === 0) {
+            $out = json_encode($decoded, self::JSON_FLAGS | ($pretty ? JSON_PRETTY_PRINT : 0));
+            if (is_string($out)) {
+                return $out;
+            }
+        }
+        return self::encode($decoded, $pretty, 0);
     }
 
     /** JSON-safe copy: lists stay lists, {} stays an object. */

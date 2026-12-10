@@ -37,6 +37,26 @@ class FaultInjectionCriticalWritesTest extends FaultInjectionTestCase
         $this->assertStillServing();
     }
 
+    // FI-NODE-04 PATCH /x/api/v1/content/{id}, ENOSPC on site.json: the page
+    // save writes site.json once and rebuilds the generated files after it
+    // (haxtheweb/issues#3293), so a failed write rebuilds and commits nothing
+    public function testFiNode04SaveContentSiteJsonEnospcChangesNothingElse(): void
+    {
+        $siteBefore = $this->siteJsonBytes();
+        $res = $this->request('contentMutation.php', $this->context(
+            array('body' => '<page-break title="Edited" item-id="b" slug="b"></page-break><p>a new searchable word</p>'),
+            'PATCH',
+            'content',
+            array('idOrSlug' => 'b')
+        ), $this->siteJsonEnospc());
+        $this->assertNotEmpty($res['fired'], 'fault fired');
+        $this->assertGreaterThanOrEqual(500, $res['status']);
+        $this->assertSame($siteBefore, $this->siteJsonBytes(), 'site.json unchanged');
+        $site = $this->haxcms->loadedSite;
+        $this->assertSame(array('updateNode persist=false'), $site->order, 'no rebuild and no commit');
+        $this->assertStillServing();
+    }
+
     // FI-NODE-02 POST /x/api/v1/items, ENOSPC on site.json
     public function testFiNode02CreatePageSiteJsonEnospc(): void
     {
