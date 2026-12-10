@@ -1075,12 +1075,6 @@ parameters:
 			path: lib/siteRoutes/v1/themes.php
 
 		-
-			message: '#^Offset ''enabled'' on array\{machineName\: string, name\: string, description\: string, enabled\: bool, active\: bool, hidden\: bool, screenshot\: string, path\: string, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
-			count: 1
-			path: lib/siteRoutes/v1/themes.php
-
-		-
 			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
 			identifier: equal.alwaysFalse
 			count: 1

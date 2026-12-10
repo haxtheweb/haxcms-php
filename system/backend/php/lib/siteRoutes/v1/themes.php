@@ -74,7 +74,9 @@ return function ($context) {
         if (is_array($supportedPalettes) && count($supportedPalettes) > 0) {
             $record['supportedPalettes'] = $supportedPalettes;
         }
-        return $record;
+        // what the theme is for, so the theme browser in site settings can
+        // search and filter it the way the workbench does
+        return array_merge($record, HAXCMSThemeSettingsService::themeBrowsingFields($theme));
     };
     $discoverThemeRecords = function () use ($site, $apiBasePath, $getActiveThemeName, $normalizeThemeRecord) {
         $records = array();
