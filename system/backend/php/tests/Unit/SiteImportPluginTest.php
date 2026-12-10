@@ -235,6 +235,87 @@ class SiteImportPluginTest extends TestCase
         return $local . $central . pack('VvvvvVVv', 0x06054b50, 0, 0, count($entries), count($entries), strlen($central), strlen($local), 0);
     }
 
+    /**
+     * ctx->archive->extract (spec/13): a package written under a site folder, entry by entry under the per-entry
+     * guards. Invariant: an entry that is absolute, uses a backslash, climbs out, has a dot part, carries an
+     * extension a server may run or a character a site file may not is left out (never renamed) and nothing is
+     * written for it; it needs files:write; the folder follows the site file rules. Parity: the reference engine's
+     * tests/check-zip.mjs (haxcms-plugins).
+     */
+    public function testArchiveExtractWritesAPackageUnderASiteFolderAndLeavesOutWhatASiteFileMayNotBe(): void
+    {
+        $photo = random_bytes(700 * 1024);
+        $zip = $this->zip([
+            'imsmanifest.xml' => '<manifest/>',
+            'content/index.html' => '<p>hi</p>',
+            'content/img/photo.jpg' => $photo,
+            '../escape.html' => 'x',
+            '/abs.html' => 'x',
+            'content/.htaccess' => 'x',
+            '__MACOSX/._index.html' => 'x',
+            'content/run.php' => 'x',
+            'content/shell.php.jpg' => 'x',
+            'content/My Image.png' => 'x',
+            "content\\win.html" => 'x',
+        ]);
+        $path = tempnam(sys_get_temp_dir(), 'hxz');
+        file_put_contents($path, $zip);
+        $siteDir = sys_get_temp_dir() . '/hax-extract-' . bin2hex(random_bytes(4));
+        mkdir($siteDir);
+        try {
+            $plan = HAXCMSPluginEngine::planZipExtract(['path' => $path], 'files/scorm/abc');
+            $this->assertSame(['files/scorm/abc/imsmanifest.xml', 'files/scorm/abc/content/index.html', 'files/scorm/abc/content/img/photo.jpg'], array_column($plan['write'], 'path'));
+            $why = array_column($plan['skipped'], 'reason', 'entry');
+            $this->assertMatchesRegularExpression('/leaves the folder/', $why['../escape.html']);
+            $this->assertMatchesRegularExpression('/absolute/', $why['/abs.html']);
+            $this->assertMatchesRegularExpression('/dot/', $why['content/.htaccess']);
+            $this->assertMatchesRegularExpression('/dot/', $why['__MACOSX/._index.html']);
+            $this->assertMatchesRegularExpression('/server may run/', $why['content/run.php']);
+            $this->assertMatchesRegularExpression('/server may run/', $why['content/shell.php.jpg']);
+            $this->assertMatchesRegularExpression('/character/', $why['content/My Image.png']);
+            $this->assertMatchesRegularExpression('/backslash/', $why["content\\win.html"]);
+            try {
+                HAXCMSPluginEngine::planZipExtract(['path' => $path], 'files/scorm/abc', ['maxTotalBytes' => 1024]);
+                $this->fail('a package past maxTotalBytes is refused');
+            } catch (RuntimeException $e) {
+                $this->assertMatchesRegularExpression('/expands beyond 1024 bytes/', $e->getMessage());
+            }
+
+            $engine = (new ReflectionClass(HAXCMSPluginEngine::class))->newInstanceWithoutConstructor();
+            $engine->site = ['path' => $siteDir];
+            $writer = (object) ['id' => 'fx', 'manifest' => ['capabilities' => ['files:write']]];
+            $out = $engine->extractToSite($writer, ['path' => $path], ['to' => 'files/scorm/abc']);
+            $this->assertSame(strlen($photo), $out['files']['files/scorm/abc/content/img/photo.jpg']);
+            $this->assertSame($photo, file_get_contents("$siteDir/files/scorm/abc/content/img/photo.jpg"));
+            $this->assertCount(8, $out['skipped']);
+            $this->assertFileDoesNotExist("$siteDir/files/escape.html");
+            $this->assertFileDoesNotExist("$siteDir/files/scorm/abc/content/run.php");
+
+            // a zip already in the site is an archive source, read in place with files:read and the path rules
+            copy($path, "$siteDir/files/pkg.zip");
+            $this->assertSame(['path' => "$siteDir/files/pkg.zip"], $engine->archiveSource($writer, ['file' => 'files/pkg.zip']));
+            $this->assertCount(11, HAXCMSPluginEngine::listZip($engine->archiveSource($writer, ['file' => 'files/pkg.zip'])));
+            try {
+                $engine->archiveSource($writer, ['file' => '../outside.zip']);
+                $this->fail('a site file source outside files/ is refused');
+            } catch (RuntimeException $e) {
+                $this->assertMatchesRegularExpression('/files\//', $e->getMessage());
+            }
+            $reader = (object) ['id' => 'fx', 'manifest' => ['capabilities' => []]];
+            foreach ([[$reader, 'files/scorm/x', '/files:write/'], [$writer, 'files/../x', '/files\//'], [$writer, 'files/.hidden', '/dot/']] as [$p, $to, $re]) {
+                try {
+                    $engine->extractToSite($p, ['path' => $path], ['to' => $to]);
+                    $this->fail("extract to $to is refused");
+                } catch (RuntimeException $e) {
+                    $this->assertMatchesRegularExpression($re, $e->getMessage());
+                }
+            }
+        } finally {
+            @unlink($path);
+            exec('rm -rf ' . escapeshellarg($siteDir));
+        }
+    }
+
     public function testTheEngineReadsListsAndCopiesOutOfAnArchiveByHandleUnderThePerEntryGuards(): void
     {
         $photo = random_bytes(700 * 1024);
