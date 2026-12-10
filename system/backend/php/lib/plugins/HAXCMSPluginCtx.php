@@ -290,20 +290,30 @@ class HAXCMSPluginCtxArchive
     // to disk and reads in place (spec/13, haxtheweb/issues#3493)
     public function read($source, $opts = [])
     {
-        return HAXCMSPluginEngine::readZip($source, $opts);
+        return HAXCMSPluginEngine::readZip($this->source($source), $opts);
     }
 
     // names and expanded sizes only; nothing is decompressed
     public function list($source, $opts = [])
     {
-        return HAXCMSPluginEngine::listZip($source, $opts);
+        return HAXCMSPluginEngine::listZip($this->source($source), $opts);
     }
 
     // entries written under opts['to'], a folder of the site's files/: ['files' => [path => bytes], 'skipped' =>
     // [[entry, reason]]]. Needs files:write (spec/13, archive.extract)
     public function extract($source, $opts = [])
     {
-        return $this->e->extractToSite($this->p, $source, $opts);
+        return $this->e->extractToSite($this->p, $this->source($source), $opts);
+    }
+
+    // ['file' => 'files/<path>']: a zip already in the site (an author's upload), read in place; needs files:read
+    // and follows the site file path rules (spec/13)
+    private function source($source)
+    {
+        if ($this->e && is_array($source) && isset($source['file']) && is_string($source['file'])) {
+            return $this->e->archiveSource($this->p, $source);
+        }
+        return $source;
     }
 }
 

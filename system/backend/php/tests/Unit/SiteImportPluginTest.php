@@ -291,6 +291,16 @@ class SiteImportPluginTest extends TestCase
             $this->assertFileDoesNotExist("$siteDir/files/escape.html");
             $this->assertFileDoesNotExist("$siteDir/files/scorm/abc/content/run.php");
 
+            // a zip already in the site is an archive source, read in place with files:read and the path rules
+            copy($path, "$siteDir/files/pkg.zip");
+            $this->assertSame(['path' => "$siteDir/files/pkg.zip"], $engine->archiveSource($writer, ['file' => 'files/pkg.zip']));
+            $this->assertCount(11, HAXCMSPluginEngine::listZip($engine->archiveSource($writer, ['file' => 'files/pkg.zip'])));
+            try {
+                $engine->archiveSource($writer, ['file' => '../outside.zip']);
+                $this->fail('a site file source outside files/ is refused');
+            } catch (RuntimeException $e) {
+                $this->assertMatchesRegularExpression('/files\//', $e->getMessage());
+            }
             $reader = (object) ['id' => 'fx', 'manifest' => ['capabilities' => []]];
             foreach ([[$reader, 'files/scorm/x', '/files:write/'], [$writer, 'files/../x', '/files\//'], [$writer, 'files/.hidden', '/dot/']] as [$p, $to, $re]) {
                 try {

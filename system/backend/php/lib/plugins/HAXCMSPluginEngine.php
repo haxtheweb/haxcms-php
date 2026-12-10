@@ -1842,6 +1842,16 @@ class HAXCMSPluginEngine
         $this->requireSite("{$p->id}: site files");
         return $this->site['path'] . '/' . $clean;
     }
+    // An archive as ctx->archive takes it: ['file' => 'files/<path>'] is a zip already in the site, read in place;
+    // that needs files:read and follows the site file path rules. Anything else goes on to zipSource.
+    public function archiveSource($p, $source)
+    {
+        if (is_array($source) && isset($source['file']) && is_string($source['file'])) {
+            $this->requireCap($p, 'file', 'read');
+            return ['path' => $this->sitePath($p, $source['file'])];
+        }
+        return $source;
+    }
     // ctx->archive->extract (spec/13): entries of an archive written under a folder of the site's files/, each
     // streamed from the archive under the per-entry guards. Needs files:write; writes join the open transaction.
     public function extractToSite($p, $source, $opts = [])
