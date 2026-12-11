@@ -63,3 +63,21 @@
   given: "theme plugin enabled; site S uses its theme"
   when: "disable the plugin"
   then: "409 listing S; after S changes theme, disable succeeds"
+- id: cascade-009
+  title: "an installed copy replaces a shipped optional plugin; a core copy outranks it"
+  spec: spec/03-tiers-and-enablement.md
+  given: "same id shipped as optional and installed in <HAXCMS_ROOT>/_plugins (system contrib)"
+  when: "load"
+  then: "the installed copy is used and the warning names the optional copy"
+  run:
+    plugins: [{ path: fx-probe-a, tier: system-optional }, { path: fx-probe-a, tier: system-contrib }]
+    expect: { log: { contains: ["system-contrib copy (0.1.0) overrides system-optional copy (0.1.0)"] } }
+- id: cascade-010
+  title: "a core copy outranks a shipped optional plugin of the same id"
+  spec: spec/03-tiers-and-enablement.md
+  given: "same id shipped as optional and as core"
+  when: "load"
+  then: "the core copy is used"
+  run:
+    plugins: [{ path: fx-probe-a, tier: system-core }, { path: fx-probe-a, tier: system-optional }]
+    expect: { log: { contains: ["system-core copy (0.1.0) overrides system-optional copy (0.1.0)"] } }

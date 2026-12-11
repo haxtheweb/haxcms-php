@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Shipped plugins are optional; contrib means installed (0.1.0 draft)
+- Change: spec/03, spec/12, spec/13. Every plugin HAXcms ships moves to `optional-plugins/` (what was `contrib-plugins/`, plus the nine in `core-plugins/`: `log`, `import-frontmatter`, `import-source` and the six `importer-*`, none of which was required). Optional plugins are a tier of their own, `system-optional`, below system core: installed with HAXcms, off until enabled, replaced by an installed copy of the same id. Core is kept for required plugins every HAXcms runs (none today). Contrib now only means plugins installed in `<HAXCMS_ROOT>/_plugins` or `<site>/_plugins`. Tier priorities become: HAXiam core 1, HAXiam contrib 2, system optional 3, system core 4, system contrib 5, site 6. Who is on by default does not change: required core plugins only.
+- Upgrade recipe: a plugin's folder moves from `contrib-plugins/<id>` or `core-plugins/<id>` to `optional-plugins/<id>`; replace those paths in its README, AGENTS.md and tests. A backend lists its copy's `optional-plugins/` with tier `system-optional` (below `core-plugins/`, `system-core`) and adds `system-optional` to its tier order.
+- Fixture: conformance/cases/cascade.yaml cascade-009, cascade-010.
+
 ### Plugin elements come from a second registry (0.1.0 draft)
 - Change: spec/07 8.3. Plugin elements no longer go into core's `wc-registry.json` response. That only worked where the backend serves the file; haxcms-php sites serve it as a symlink. A second registry now answers them: `GET /x/api/v1/plugins/elements.json` is public, returns `frontEnd().registry`, and returns `{}` when there are none. The page shell names it in `<meta name="hax-plugin-registry">`, and `wc-autoload` merges it after the built-in registry, with built-in tags winning. Plugin blocks in the appstore are no longer filtered by `enabledBlocks`: the core block chooser lists core blocks only, so the plugin being on is what turns its blocks on. spec/05 reserves `elements.json` under `/v1/plugins/`.
 - Upgrade recipe: nothing for a plugin. A backend serves the route (no credentials, `Cache-Control: no-cache`) and adds the meta tag to the page shell when the site's registry is not empty; it stops merging plugin elements into `wc-registry.json`.

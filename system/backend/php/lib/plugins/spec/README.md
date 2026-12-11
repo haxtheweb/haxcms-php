@@ -19,7 +19,8 @@ The architecture decisions and their log live in https://github.com/haxtheweb/is
 | `schema/` | JSON Schemas (`plugin.yaml`, Merlin declarations, theme and element registry entries, stores, entities, prompts, test cases, hook contracts; appstore fragments use https://github.com/haxtheweb/appstore-spec), the hook contracts (`hook-contracts.json`, source of the spec/06 table), capabilities, categories and derived tags |
 | `scripts/validate.mjs` | `hax-plugin-validate`: validates a plugin folder and its registries |
 | `scripts/check-core-config.mjs` | checks a live HAXcms `coreConfig` folder against the schemas |
-| `core-plugins/`, `contrib-plugins/` | not in this base: plugins are added one at a time on top of it, each with its own tests, and land here once reviewed. Drafts that informed the spec are in https://github.com/haxtheweb/haxcms-plugins/pull/4 |
+| `optional-plugins/` | plugins HAXcms ships that stay off until a site or administrator turns them on; each lands through its own pull request with its own tests (spec/03, spec/12) |
+| `core-plugins/` | required plugins every HAXcms runs; none today |
 | `conformance/reference/` | the comprehensive teaching `example`, `data-store`, `minimal-pack` |
 | `skills/` | draft agent skills for building, auditing, upgrading and porting plugins |
 | `scripts/gen-example-hooks.py`, `scripts/hook-table.mjs` | regenerate the example's hook stubs and the spec/06 table from the hook contracts |

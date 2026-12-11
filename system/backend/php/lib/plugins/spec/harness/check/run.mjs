@@ -61,7 +61,7 @@ const valued = new Set(["--only", "--haxcms"]);
 let targets = args.filter((a, i) => !a.startsWith("--") && !valued.has(args[i - 1])).map((p) => resolve(p));
 if (!targets.length) {
   // every plugin folder this checkout has (a spec-only checkout has conformance/reference/ alone)
-  targets = ["conformance/reference", "core-plugins", "contrib-plugins"].filter((t) => existsSync(join(root, t))).flatMap((t) =>
+  targets = ["conformance/reference", "core-plugins", "optional-plugins"].filter((t) => existsSync(join(root, t))).flatMap((t) =>
     readdirSync(join(root, t)).map((n) => join(root, t, n)).filter((d) => existsSync(join(d, "plugin.yaml"))),
   );
 }

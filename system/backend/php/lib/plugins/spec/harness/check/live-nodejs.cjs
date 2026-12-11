@@ -23,7 +23,7 @@
 //
 // Usage:
 //   node harness/check/live-nodejs.cjs --haxcms <haxcms-nodejs checkout> <plugin folder> [...]
-//   node harness/check/live-nodejs.cjs --haxcms ../haxcms-nodejs --json contrib-plugins/feeds
+//   node harness/check/live-nodejs.cjs --haxcms ../haxcms-nodejs --json optional-plugins/feeds
 //
 // The checkout must be a haxcms-nodejs with the plugin platform (today the
 // draft/plugin-platform branch, haxcms-nodejs#138) and its dependencies
@@ -253,7 +253,7 @@ function parseAppSettings(source) {
 function dependencyDirs(pluginDir, notes) {
   const root = path.join(__dirname, "..", "..");
   const byId = new Map();
-  for (const tier of ["core-plugins", "contrib-plugins", "conformance/reference", "harness/fixtures"]) {
+  for (const tier of ["core-plugins", "optional-plugins", "conformance/reference", "harness/fixtures"]) {
     const t = path.join(root, tier);
     if (!fs.existsSync(t)) continue;
     for (const name of fs.readdirSync(t)) {

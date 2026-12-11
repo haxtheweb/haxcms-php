@@ -316,7 +316,7 @@ const USER_TOKEN_REQUIRED = "X-HAXCMS-User-Token header is required for this end
 // position (shell.php, shell.php.jpg). The same list core's own uploads strip (haxcms-nodejs and haxcms-php
 // HAXCMSFile).
 const EXECUTABLE_FILE_EXTENSIONS = new Set(["php", "php3", "php4", "php5", "php7", "php8", "phtml", "phar", "phpt", "phps", "pht", "cgi", "pl", "py", "rb", "sh", "bash", "zsh", "ksh", "csh", "tcsh", "asp", "aspx", "jsp", "exe", "dll", "com", "bat", "cmd", "msi"]);
-const TIERS = { "haxiam-core": 1, "haxiam-contrib": 2, "system-core": 3, "system-contrib": 4, site: 5 };
+const TIERS = { "haxiam-core": 1, "haxiam-contrib": 2, "system-optional": 3, "system-core": 4, "system-contrib": 5, site: 6 };
 
 const studly = (id) => id.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("") + "Plugin";
 // PHP method names (spec/13): camel case across both "." and "-", so a hook a dashed plugin defines

@@ -55,7 +55,7 @@ Unknown keys are rejected. Keys marked reserved are validated and documented but
 | `hidden` | not listed in the dashboard (helpers, test fixtures) |
 | `lifecycle`, `lifecycleLink` | `stable` (default), `experimental`, `deprecated`, `obsolete`; deprecated and obsolete require a docs link. Dashboard badge and enable-time warning; obsolete is refused |
 | `license`, `redistribution` | `allowed` or `restricted` default for the plugin's assets (see 8.4) |
-| `runtimes` | `nodejs`, `php`. Core required plugins must list both. First-party contrib plugins should (the audit warns when they do not). Other plugins may list one, for example a HAXiam-specific plugin with no Node variation |
+| `runtimes` | `nodejs`, `php`. Core required plugins must list both. Optional plugins (shipped with HAXcms) should (the audit warns when they do not). Other plugins may list one, for example a HAXiam-specific plugin with no Node variation |
 | `entry` | per-runtime entry file |
 | `openapi`, `entities`, `contracts`, `datastores`, `settings`, `admin` | pointers into `config/` |
 | `implements` | provider contracts this plugin implements: a name, `{ name, accepts: [.ext] }` for contracts dispatched by file type, or `{ name, provides: [area.result] }` for contracts dispatched by named result (spec/06) |
