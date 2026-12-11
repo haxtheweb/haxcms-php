@@ -97,7 +97,7 @@ class PluginPlatformTest extends TestCase
         $this->assertContains("/ must have required property 'core'", $v->validate($read($this->fx('fx-contrib-required'))));
         $this->assertNotEmpty($v->validate($read($this->fx('fx-pack-code'))));
         // every shipped plugin is valid
-        foreach (['core-plugins', 'contrib-plugins', 'conformance/reference'] as $tier) {
+        foreach (['core-plugins', 'optional-plugins', 'conformance/reference'] as $tier) {
             foreach (glob($this->spec . "/$tier/*/plugin.yaml") as $f) {
                 $this->assertSame([], $v->validate($read(dirname($f))), $f);
             }

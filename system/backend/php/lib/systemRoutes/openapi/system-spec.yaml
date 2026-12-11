@@ -5636,7 +5636,7 @@ components:
           nullable: true
         tier:
           type: string
-          description: Where the copy in use is installed (core, system-contrib, site-contrib)
+          description: Where the copy in use is installed (system-optional, system-core, system-contrib, site)
         kind:
           type: string
         status:

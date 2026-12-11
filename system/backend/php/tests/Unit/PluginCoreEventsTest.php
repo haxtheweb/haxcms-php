@@ -277,7 +277,7 @@ class PluginCoreEventsTest extends TestCase
     public function testCoreFailuresReachTheLogPluginWithTheirTimeAndNoAbsolutePath(): void
     {
         $this->buildSite();
-        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/core-plugins/log');
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/optional-plugins/log');
         HAXCMSPluginSystem::reset();
         $siteJson = HAXCMS_ROOT . '/_sites/moved/site.json';
         HAXCMSCoreLog::writeFailed('writing', $siteJson, new RuntimeException('ENOSPC: no space left writing ' . $siteJson));

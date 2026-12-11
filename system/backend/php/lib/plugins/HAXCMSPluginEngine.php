@@ -62,7 +62,7 @@ class HAXCMSPluginRecord
 
 class HAXCMSPluginEngine
 {
-    const TIERS = ['haxiam-core' => 1, 'haxiam-contrib' => 2, 'system-core' => 3, 'system-contrib' => 4, 'site' => 5];
+    const TIERS = ['haxiam-core' => 1, 'haxiam-contrib' => 2, 'system-optional' => 3, 'system-core' => 4, 'system-contrib' => 5, 'site' => 6];
     const LIMITED_USER = ['id', 'name', 'displayName', 'roles', 'avatar'];
     /** What the assets route serves, by extension (spec/07): scripts, styles, images, fonts and data a page loads. */
     const ASSET_TYPES = ['.js' => 'text/javascript', '.mjs' => 'text/javascript', '.css' => 'text/css', '.json' => 'application/json', '.svg' => 'image/svg+xml', '.png' => 'image/png', '.jpg' => 'image/jpeg', '.jpeg' => 'image/jpeg', '.gif' => 'image/gif', '.webp' => 'image/webp', '.avif' => 'image/avif', '.woff2' => 'font/woff2', '.woff' => 'font/woff', '.txt' => 'text/plain', '.map' => 'application/json'];
