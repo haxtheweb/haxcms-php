@@ -1,15 +1,15 @@
 - id: privacy-001
-  title: "consent UI loads only when an enabled plugin declares tracking"
+  title: "nothing asks for consent when no tracker is active"
   spec: spec/08-capabilities-privacy.md
-  given: "cookie-consent enabled, no tracker"
+  given: "no enabled plugin declares privacy.tracking for the site"
   when: "render a page"
-  then: "no consent element"
+  then: "no hax-consent-gate element"
 - id: privacy-002
-  title: "enabling a tracker auto-enables cookie-consent after confirmation"
+  title: "a tracker asks through core's consent store under its own plugin id"
   spec: spec/08-capabilities-privacy.md
-  given: "google-analytics depends on cookie-consent"
-  when: "enable google-analytics"
-  then: "both enabled after confirm"
+  given: "google-analytics active with a measurement id"
+  when: "render a page"
+  then: "the loader waits for HaxConsent's google-analytics choice and the hax-consent-gate bar asks for it"
 - id: privacy-003
   title: "a tracking plugin must declare categories and requiresConsent"
   spec: spec/08-capabilities-privacy.md

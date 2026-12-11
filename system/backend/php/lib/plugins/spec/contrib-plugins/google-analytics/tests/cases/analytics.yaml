@@ -1,0 +1,53 @@
+- id: google-analytics-001
+  title: "inactive until a measurement id is set"
+  given: "no measurement id"
+  when: "load"
+  then: "status inactive; nothing added to pages"
+  run:
+    steps:
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { status_of: { google-analytics: inactive }, notContains: [googletagmanager, hax-consent-gate] }
+- id: google-analytics-002
+  title: "a malformed id is refused"
+  hook: config.before.save
+  given: "measurementId 'hello'"
+  when: "save settings"
+  then: "vetoed with an explanation"
+  run:
+    steps:
+      - config: { plugin: google-analytics, values: { measurementId: hello } }
+        expect: { status: 409, message: "is not a Google Analytics measurement id" }
+- id: google-analytics-003
+  title: "first enable moves gaID out of site.json"
+  given: "a site whose site.json has metadata.site.settings.gaID G-ABC1234"
+  when: "enable google-analytics"
+  then: "the id becomes the plugin's setting, site.json no longer has gaID, pages carry the loader"
+  run:
+    records: { site: { title: Old site, metadata: { site: { settings: { gaID: G-ABC1234, private: false } } } } }
+    steps:
+      - enable: google-analytics
+        expect: { status: 200, status_of: { google-analytics: active } }
+      - record: { type: site }
+        expect: { subject: { metadata: { site: { settings: { private: false } } } }, notContains: [gaID] }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { contains: ['var id="G-ABC1234"'] }
+- id: google-analytics-004
+  title: "the loader waits for core's consent store and core's bar asks"
+  hook: render.after.body
+  given: "measurementId G-ABC1234"
+  when: "a page renders"
+  then: "the head loads gtag only when HaxConsent says allow for google-analytics, follows hax-consent-changed, and the body asks with hax-consent-gate"
+  run:
+    settings: { measurementId: G-ABC1234 }
+    steps:
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect:
+          contains:
+            - 'localStorage.getItem("hax-consent")'
+            - 's="google-analytics"'
+            - 'if(choice()==="allow")go();'
+            - 'addEventListener("hax-consent-changed"'
+            - 'globalThis["ga-disable-"+id]=e.detail.value!=="allow"'
+            - 'createElement("hax-consent-gate")'
+            - 'setAttribute("variant","bar")'
+          notContains: [cookie-consent, HAXConsent]

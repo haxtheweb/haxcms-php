@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/siteRoutes/SiteApiRouter.php';
 include_once dirname(__FILE__) . '/ConsentFrames.php';
+include_once dirname(__FILE__) . '/plugins/HAXCMSPluginRender.php';
 // HAXSiteConfig
 // this is a bridge between HAXcms, HAXsite and page rendering in index.php
 class HAXSiteConfig {
@@ -12,6 +13,8 @@ class HAXSiteConfig {
   public $pageNotFound = false; // request resolved to shell but not a known page
   public $pageUnpublished = false; // request resolved to a page that is not published
   public $scriptNonce = ''; // per-request CSP nonce once startScriptPolicy() ran
+  private $pluginRender = null; // the plugins' render stages for this page, when any plugin is on (startPluginRender)
+  private $pluginBufferLevel = 0;
 
   // Security (SEC-HEADERS): the ONE pattern used both to stamp the
   // per-request nonce (injectScriptNonce) and to pre-mark page-content
@@ -75,6 +78,59 @@ class HAXSiteConfig {
     $cssVariable = isset($this->site->manifest->metadata->theme->variables->cssVariable) ? (string) $this->site->manifest->metadata->theme->variables->cssVariable : '';
     $this->color = self::safeCssColor($cssVariable);
     $this->name = htmlspecialchars((string) $this->site->name, ENT_QUOTES, 'UTF-8');
+    $this->startPluginRender();
+  }
+  /**
+   * The plugins' render hooks for this page view (https://github.com/haxtheweb/haxcms-plugins spec/06): with no
+   * plugin enabled nothing runs and the page is printed exactly as before. Otherwise render.before runs now (a
+   * plugin may answer with a finished document), the head, content and body stages run on the page content
+   * getPageContent() prints, and once index.php has printed the shell the plugins' head and body additions are put
+   * in and render.after runs. A page miss or an unpublished page gets no plugin output. Mirrors haxcms-nodejs
+   * renderDynamicSiteIndexResponse.
+   */
+  private function startPluginRender() {
+    if ($this->pageNotFound || $this->pageUnpublished || !$this->page || !class_exists('HAXCMSPluginRender')) {
+      return;
+    }
+    // the page is read here only when a plugin is on; otherwise getPageContent() reads it once, as before
+    $site = $this->site;
+    $page = $this->page;
+    $content = function () use ($site, $page) {
+      return ConsentFrames::holdBack($site->getPageContent($page));
+    };
+    $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic');
+    if (!$started) {
+      return;
+    }
+    if (isset($started['respond'])) {
+      print $started['respond'];
+      exit;
+    }
+    $this->pluginRender = $started;
+    ob_start();
+    $this->pluginBufferLevel = ob_get_level();
+    register_shutdown_function(array($this, 'finishPluginRender'));
+  }
+  /**
+   * Runs after index.php has printed the shell (a shutdown function, so plugin code never runs inside an output
+   * handler): splices what the plugins added, runs render.after, then stamps the script nonce when the script
+   * policy is on, so a plugin's inline loader carries it as core's own scripts do.
+   */
+  public function finishPluginRender() {
+    if (!$this->pluginRender || ob_get_level() < $this->pluginBufferLevel) {
+      return;
+    }
+    while (ob_get_level() > $this->pluginBufferLevel) {
+      ob_end_flush();
+    }
+    $html = (string) ob_get_clean();
+    $started = $this->pluginRender;
+    $this->pluginRender = null;
+    $html = HAXCMSPluginRender::finish($started, $html);
+    if ($this->scriptNonce !== '') {
+      $html = self::injectScriptNonce($html, $this->scriptNonce);
+    }
+    print $html;
   }
   /**
    * Security: response headers for a rendered site page (index.php shell).
@@ -138,6 +194,10 @@ class HAXSiteConfig {
     $this->scriptNonce = base64_encode(random_bytes(16));
     header('Content-Security-Policy: ' . self::scriptPolicy($this->scriptNonce), false);
     $nonce = $this->scriptNonce;
+    // with plugins rendering, finishPluginRender stamps the nonce after the plugins' additions are in
+    if ($this->pluginRender) {
+      return;
+    }
     ob_start(function ($html) use ($nonce) {
       return self::injectScriptNonce($html, $nonce);
     });
@@ -268,7 +328,13 @@ class HAXSiteConfig {
    * visitor's consent (ConsentFrames); the stored content is unchanged.
    */
   public function getPageContent($page = null) {
-    $content = ConsentFrames::holdBack($this->site->getPageContent($page));
+    // the page this view renders comes with what the plugins' content stages made of it
+    if ($this->pluginRender && $page === $this->page) {
+      $content = $this->pluginRender['content'];
+    }
+    else {
+      $content = ConsentFrames::holdBack($this->site->getPageContent($page));
+    }
     if ($this->scriptNonce !== '') {
       $content = self::neutralizeUntrustedScriptNonces($content);
     }

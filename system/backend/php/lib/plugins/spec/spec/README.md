@@ -11,7 +11,7 @@ Status: draft for review. Each document is a section of the decision issue https
 | [05-routes-and-security](05-routes-and-security.md) | unified OpenAPI contract, fail-closed security |
 | [06-hooks-and-contracts](06-hooks-and-contracts.md) | before/after hooks, provider contracts |
 | [07-registries-settings-assets](07-registries-settings-assets.md) | registry merging, settings panels, assets |
-| [08-capabilities-privacy](08-capabilities-privacy.md) | capabilities, privacy, cookie-consent flow |
+| [08-capabilities-privacy](08-capabilities-privacy.md) | capabilities, privacy, consent through core's HaxConsent |
 | [09-packaging-tooling](09-packaging-tooling.md) | packaging, dashboard, CLI, audit, pillar report |
 | [11-related-schemas](11-related-schemas.md) | existing HAX schemas the spec reuses |
 | [14-deployment-targets](14-deployment-targets.md) | server, desktop, command line, browser and static: what a plugin needs from a backend, what each target gives, and how core keeps track |

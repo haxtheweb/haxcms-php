@@ -1,0 +1,30 @@
+# Glossary: a site glossary as its own entity (glossaryTerm, in a site store that travels with the site), guarded by
+# entity hooks for every writer, explained in pages with core's vocab-term element (so the plugin ships no element),
+# and listed by `hax glossary list`.
+specVersion: "0.1.0"
+id: glossary
+uuid: 6a8c0e1f-3b5d-4f7a-8c0e-1f3b5d7a9c0e
+title: Glossary
+description: Keeps a site glossary and explains each term where it first appears on a page.
+version: 0.1.0
+category: content
+icon: icons:book
+tags: [glossary, terms, education]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+staticCapable: true
+staticFallback: Published pages carry each definition inside the page; only editing the glossary needs the server.
+capabilities: ["output:inject"]
+hooks:
+  - name: render.after.content
+  - name: entity.before.create
+    entities: [glossaryTerm]
+  - name: entity.before.update
+    entities: [glossaryTerm]

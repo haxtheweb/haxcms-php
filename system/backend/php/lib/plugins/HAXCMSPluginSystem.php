@@ -16,7 +16,10 @@
  *                                                            registry)
  *
  * Where plugins come from (spec/03 tiers, spec/13 section 1; the same as haxcms-nodejs):
- *   - core plugins shipped with HAXcms: the spec package's core-plugins/ folder (none in its base today)
+ *   - core plugins shipped with HAXcms: the spec package's core-plugins/ folder
+ *   - contrib plugins shipped with HAXcms: the spec package's contrib-plugins/ folder, at the system contrib tier, so
+ *     they are available (off until enabled) without anyone copying files; a <HAXCMS_ROOT>/_plugins/<id>/ copy of
+ *     the same id wins, being the one an admin installed
  *   - system contrib: <HAXCMS_ROOT>/_plugins/<id>/
  *   - site:           <site>/_plugins/<id>/
  *   - development and tests: HAXCMS_PLUGIN_DIRS (path list); these are on without being listed
@@ -171,6 +174,10 @@ class HAXCMSPluginSystem
         if ($spec) {
             foreach (self::listPluginDirs("$spec/core-plugins") as $d) {
                 $out[] = ['path' => $d, 'tier' => 'system-core'];
+            }
+            // shipped contrib: listed before <root>/_plugins so an installed copy of the same id replaces it
+            foreach (self::listPluginDirs("$spec/contrib-plugins") as $d) {
+                $out[] = ['path' => $d, 'tier' => 'system-contrib'];
             }
         }
         foreach (self::listPluginDirs(rtrim($root, '/') . '/_plugins') as $d) {
@@ -328,6 +335,42 @@ class HAXCMSPluginSystem
         return $out;
     }
 
+    /**
+     * Whether any plugin is on for a site (or the system), without building the engine: development folders, or an
+     * enabled id from the deployment config and the records. The record folders are looked at first, so a HAXcms with
+     * no plugin records answers from two directory reads. PHP builds the engine per request, so read paths that only
+     * matter when a plugin is on (a page view) ask this before host().
+     */
+    public static function anyOn($site, array $opts = [])
+    {
+        if (trim((string) getenv('HAXCMS_PLUGIN_DIRS')) !== '') {
+            return true;
+        }
+        $config = self::configDirOf($opts);
+        $id = ($site && isset($site->manifest->id)) ? (string) $site->manifest->id : '';
+        // a site's records are in <systemConfig>/siteData/<site uuid>/plugins/ (StorageResolver, siteData scope)
+        $siteRecords = $id !== '' && strpbrk($id, '/\\*?[') === false && glob("$config/siteData/$id/plugins/*.json");
+        if (!is_file(self::deploymentFile($config)) && !glob("$config/plugins/*.json") && !$siteRecords) {
+            return false;
+        }
+        $siteRef = ($site && isset($site->directory, $site->manifest->metadata->site->name)) ? ['siteDirectory' => self::siteDirectory($site), 'id' => $id] : null;
+        return count(self::enabledFor($siteRef, $config, [])['enabled']) > 0;
+    }
+
+    /**
+     * The engine for a core hook point, or null when no plugin is on for the site (or, with no site, the system):
+     * then nothing could listen, so no engine is built and no manifest is read. PHP builds the engine per request and
+     * a page view or save passes several hook points, so they ask this instead of host() / systemHost().
+     * @return HAXCMSPluginHost|null
+     */
+    private static function hookHost($site, array $opts = [])
+    {
+        if (!self::enabled() || !self::anyOn(($site && isset($site->manifest)) ? $site : null, $opts)) {
+            return null;
+        }
+        return ($site && isset($site->manifest)) ? self::host($site, $opts) : self::systemHost($opts);
+    }
+
     public static function siteDirectory($site)
     {
         return rtrim($site->directory, '/') . '/' . $site->manifest->metadata->site->name;
@@ -462,7 +505,7 @@ class HAXCMSPluginSystem
      */
     public static function before($site, $type, $record, $previous, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         if (!$h || !$h->hasActive()) {
             return ['record' => $record, 'veto' => null, 'warnings' => []];
         }
@@ -506,7 +549,7 @@ class HAXCMSPluginSystem
             return false;
         }
         try {
-            $h = ($site && isset($site->manifest)) ? self::host($site, $extra) : self::systemHost($extra);
+            $h = self::hookHost($site, $extra);
             if (!$h || !$h->hasActive()) {
                 return false;
             }
@@ -525,7 +568,7 @@ class HAXCMSPluginSystem
     /** Fire the after hooks once core has written (or deleted) the record. */
     public static function after($site, $type, $record, $previous, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         if (!$h || !$h->hasActive()) {
             return ['warnings' => []];
         }
@@ -545,7 +588,7 @@ class HAXCMSPluginSystem
      */
     public static function beforeMany($site, $type, array $changes, array $opts = [])
     {
-        $h = $changes ? self::host($site, $opts) : null;
+        $h = $changes ? self::hookHost($site, $opts) : null;
         if (!$h || !$h->hasActive()) {
             return ['veto' => null, 'warnings' => []];
         }
@@ -619,7 +662,7 @@ class HAXCMSPluginSystem
 
     public static function afterMany($site, $type, array $changes, array $opts = [])
     {
-        $h = $changes ? self::host($site, $opts) : null;
+        $h = $changes ? self::hookHost($site, $opts) : null;
         if (!$h || !$h->hasActive()) {
             return ['warnings' => []];
         }
@@ -664,7 +707,7 @@ class HAXCMSPluginSystem
             return $none;
         }
         try {
-            $h = ($site && isset($site->manifest)) ? self::host($site, $opts) : self::systemHost($opts);
+            $h = self::hookHost($site, $opts);
             if (!$h || !$h->hasActive()) {
                 return $none;
             }
@@ -689,7 +732,8 @@ class HAXCMSPluginSystem
      */
     public static function alter($site, $hook, $subject, array $opts = [])
     {
-        if (!self::enabled()) {
+        // a page view calls this (describe.before): with no plugin on, no engine is built for it
+        if (!self::enabled() || !self::anyOn($site, $opts)) {
             return $subject;
         }
         try {
@@ -725,7 +769,7 @@ class HAXCMSPluginSystem
             if (array_key_exists('user', $opts)) {
                 $hostOpts['user'] = $opts['user'];
             }
-            $h = self::systemHost($hostOpts);
+            $h = self::hookHost(null, $hostOpts);
             if (!$h || !$h->hasActive()) {
                 return $subject;
             }
@@ -872,7 +916,7 @@ class HAXCMSPluginSystem
 
     public static function listening($site, array $opts = [])
     {
-        $h = self::host($site, $opts);
+        $h = self::hookHost($site, $opts);
         return $h && $h->hasActive();
     }
 
@@ -921,7 +965,7 @@ class HAXCMSPluginSystem
         }
         $running = true;
         try {
-            $h = self::host($site, $opts);
+            $h = self::hookHost($site, $opts);
             if (!$h || !$h->hasActive()) {
                 return null;
             }

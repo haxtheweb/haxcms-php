@@ -559,7 +559,7 @@
     "veto": false,
     "detachable": false,
     "comment": "report unmet requirements; the plugin stays enabled but inactive until the list is empty",
-    "example": "**google-analytics** stays inactive until a measurement ID is set; a plugin that needs **cookie-consent** waits for it",
+    "example": "**google-analytics** stays inactive until a measurement ID is set; a plugin that needs another waits for it",
     "common": true
   },
   {
@@ -1134,7 +1134,7 @@
     "veto": false,
     "detachable": false,
     "comment": "inject singletons and scripts at the end of the body, with settings baked in from the plugin's config",
-    "example": "**cookie-consent** banner, **announcements** toast, **example** `awesome-counter` singleton with settings baked in",
+    "example": "**google-analytics** consent bar (`hax-consent-gate`), **announcements** toast, **example** `awesome-counter` singleton with settings baked in",
     "common": true
   },
   {
