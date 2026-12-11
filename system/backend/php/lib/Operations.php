@@ -100,6 +100,8 @@ class Operations {
     'html',
     'md',
     'xml',
+    'h5p',
+    'kmz',
   );
   
   /**
