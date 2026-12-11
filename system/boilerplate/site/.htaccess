@@ -50,6 +50,14 @@ DirectoryIndex index.php index.html
   # nothing in it is a static file. A plugin's front-end files are served by
   # the plugin assets route (x/api/v1/plugins/<id>/assets/...).
   RewriteRule "(^|/)_plugins(/|$)" - [R=404,L]
+  # A site's packaging and tooling files (Dockerfile, docker/, package.json,
+  # lockfiles, netlify.toml, the dev server config, and custom/'s own build
+  # tooling) are for git, site downloads, Docker and local development; no
+  # page loads them. They stay on disk and in the site repo, and are never
+  # served over HTTP. Only those exact places are matched: build/ (symlinked
+  # core), custom/build/ and files/ (uploads) keep files of the same names.
+  # The same rule as haxcms-nodejs isSitePackagingFileRequest.
+  RewriteRule "^(custom/)?(Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|^(netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|^docker(/|$)" - [R=404,L]
   # Set "protossl" to "s" if we were accessed via https://.  This is used later
   # if you enable "www." stripping or enforcement, in order to ensure that
   # you don't bounce between http and https.

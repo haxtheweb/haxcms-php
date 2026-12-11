@@ -170,6 +170,44 @@ class SecurityAuditFixesTest extends TestCase
         );
     }
 
+    // A site's packaging and tooling files are never served; build/,
+    // custom/build/ and files/ keep files of the same name
+    public function testSitePackagingFilesAreNeverServed(): void
+    {
+        $rule = 'RewriteRule "^(custom/)?(Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|^(netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|^docker(/|$)" - [R=404,L]';
+        $site = (string) file_get_contents($this->repoRoot . '/system/boilerplate/site/.htaccess');
+        $rulePos = strpos($site, $rule);
+        $this->assertNotFalse($rulePos, 'the site .htaccess must refuse its packaging files');
+        // inside the managed block (so existing sites get it on rebuild) and
+        // after RewriteEngine on
+        $this->assertGreaterThan(strpos($site, '# BEGIN HAXcms managed'), $rulePos);
+        $this->assertLessThan(strpos($site, '# END HAXcms managed'), $rulePos);
+        $this->assertGreaterThan(strpos($site, 'RewriteEngine on'), $rulePos);
+        // the site .htaccess sees paths relative to the site folder
+        $pattern = '#^(custom/)?(Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|^(netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|^docker(/|$)#';
+        foreach (array('Dockerfile', 'package.json', 'package-lock.json', 'yarn.lock', 'netlify.toml', 'web-dev-server.haxcms.config.cjs', 'docker/haxcms-site.conf', 'docker',
+            'custom/Dockerfile', 'custom/package.json', 'custom/yarn.lock', 'custom/rollup.config.js') as $denied) {
+            $this->assertSame(1, preg_match($pattern, $denied), $denied . ' must be refused');
+        }
+        foreach (array('build-haxcms.js', 'build.js', 'manifest.json', 'site.json', 'index.html', 'AGENTS.md',
+            'build/es6/node_modules/lit/package.json', 'files/package.json', 'files/Dockerfile',
+            'pages/docker/index.html', 'dockerfile-notes.md', 'package.json.bak.txt', 'dockers',
+            'custom/build/custom.es6.js', 'custom/build/package.json', 'custom/src/custom.js', 'rollup.config.js',
+            'custom/docker/x', 'pages/custom/package.json') as $allowed) {
+            $this->assertSame(0, preg_match($pattern, $allowed), $allowed . ' must stay reachable');
+        }
+        $nginx = (string) file_get_contents($this->repoRoot . '/scripts/nginx/haxcms-nginx.conf');
+        $location = 'location ~ /_sites/[^/]+/(?:(?:custom/)?(?:Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|(?:netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|docker/) {';
+        $this->assertStringContainsString($location . "\n    deny all;\n    return 404;\n}", $nginx);
+        $nginxPattern = '#/_sites/[^/]+/(?:(?:custom/)?(?:Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|(?:netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|docker/)#';
+        foreach (array('/_sites/blog/Dockerfile', '/_sites/blog/package.json', '/_sites/blog/docker/haxcms-site.conf', '/_sites/blog/custom/package.json', '/_sites/blog/custom/rollup.config.js') as $denied) {
+            $this->assertSame(1, preg_match($nginxPattern, $denied), $denied . ' must be refused by nginx');
+        }
+        foreach (array('/_sites/blog/build/es6/node_modules/lit/package.json', '/_sites/blog/files/package.json', '/package.json.txt', '/_sites/blog/build-haxcms.js', '/_sites/blog/custom/build/custom.es6.js') as $allowed) {
+            $this->assertSame(0, preg_match($nginxPattern, $allowed), $allowed . ' must stay reachable on nginx');
+        }
+    }
+
     // ---- SEC-INSTALL: exact install gate ----------------------------------
 
     public function testBoilerplateConfigSourceIsNotTemplated(): void
