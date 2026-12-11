@@ -59,6 +59,10 @@ class HAXCMSFile
         // it is stored as-is and unpacked in the browser by h5p-element, never on
         // the server, so the same archive types the office formats use are accepted
         'h5p' => array('application/zip', 'application/x-zip-compressed'),
+        // a KMZ (Google Earth) is a zip archive holding a doc.kml and its assets;
+        // it is stored as-is and only ever served as a download, so the same
+        // archive types are accepted, plus the registered KMZ type
+        'kmz' => array('application/vnd.google-earth.kmz', 'application/zip', 'application/x-zip-compressed'),
         'css' => array('text/css'),
         'js' => array('text/javascript', 'application/javascript', 'application/x-javascript', 'text/ecmascript'),
         'svg' => array('image/svg+xml'),

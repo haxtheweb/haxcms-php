@@ -604,7 +604,7 @@ class OperationsSettingsTest extends TestCase
         // Documented effective defaults (parity with Node getEffectiveMediaSettings).
         $this->assertSame(80, $result['data']['jpegQuality']);
         $this->assertSame(256, $result['data']['maxUploadSizeMb']);
-        $this->assertSame('jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p', $result['data']['acceptedFormats']);
+        $this->assertSame('jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p,kmz', $result['data']['acceptedFormats']);
     }
 
     // ===== saveLocalizationSettings =====

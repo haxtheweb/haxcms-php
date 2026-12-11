@@ -15,7 +15,7 @@ class HAXCMSMediaSettingsService
   const SAFE_UPLOAD_FORMATS = array(
     'jpg', 'jpeg', 'png', 'gif', 'webm', 'webp', 'mp4', 'mp3', 'mov', 'csv',
     'ppt', 'pptx', 'xlsx', 'doc', 'xls', 'docx', 'pdf', 'rtf', 'txt', 'vtt',
-    'html', 'md', 'xml', 'ics', 'vcf', 'h5p',
+    'html', 'md', 'xml', 'ics', 'vcf', 'h5p', 'kmz',
   );
   // Earlier releases stored or showed an images-only list while the setting
   // was not yet applied to uploads, so a saved list made only of these

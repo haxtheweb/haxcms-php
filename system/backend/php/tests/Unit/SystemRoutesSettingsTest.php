@@ -488,7 +488,7 @@ class SystemRoutesSettingsTest extends TestCase
         $this->assertSame(200, $result['data']['status']);
         $this->assertSame(80, $result['data']['data']['jpegQuality']);
         $this->assertSame(256, $result['data']['data']['maxUploadSizeMb']);
-        $this->assertSame('jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p', $result['data']['data']['acceptedFormats']);
+        $this->assertSame('jpg,jpeg,png,gif,webm,webp,mp4,mp3,mov,csv,ppt,pptx,xlsx,doc,xls,docx,pdf,rtf,txt,vtt,html,md,xml,ics,vcf,h5p,kmz', $result['data']['data']['acceptedFormats']);
     }
 
     public function testMediaSettingsPatchSavesAndPersists(): void
