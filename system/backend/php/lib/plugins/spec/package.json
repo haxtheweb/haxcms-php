@@ -31,7 +31,7 @@
     "harness/",
     "scripts/",
     "core-plugins/",
-    "contrib-plugins/"
+    "optional-plugins/"
   ],
   "exports": {
     "./schema/*": "./schema/*",
@@ -39,7 +39,7 @@
     "./conformance/*": "./conformance/*",
     "./scripts/*": "./scripts/*",
     "./core-plugins/*": "./core-plugins/*",
-    "./contrib-plugins/*": "./contrib-plugins/*",
+    "./optional-plugins/*": "./optional-plugins/*",
     "./conformance/reference/*": "./conformance/reference/*",
     "./package.json": "./package.json"
   },

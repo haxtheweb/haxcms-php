@@ -18,7 +18,7 @@ class SiteImportPluginTest extends TestCase
     protected function setUp(): void
     {
         $this->spec = HAXCMSPluginEngine::defaultSpecDir();
-        if (!is_file($this->spec . '/core-plugins/importer-hugo/plugin.yaml')) {
+        if (!is_file($this->spec . '/optional-plugins/importer-hugo/plugin.yaml')) {
             $this->markTestSkipped('the plugin spec this backend carries has no importer-hugo');
         }
         $this->root = HAXCMSPluginEngine::tempDir('haxcms-site-import-plugin-');
@@ -65,7 +65,7 @@ class SiteImportPluginTest extends TestCase
     /** importer-hugo and the helpers it depends on, on as development folders */
     private function enableHugo(): void
     {
-        $core = $this->spec . '/core-plugins';
+        $core = $this->spec . '/optional-plugins';
         putenv('HAXCMS_PLUGIN_DIRS=' . implode(PATH_SEPARATOR, ["$core/import-frontmatter", "$core/import-source", "$core/importer-hugo"]));
         HAXCMSPluginSystem::reset();
     }
@@ -73,7 +73,7 @@ class SiteImportPluginTest extends TestCase
     /** the field-notes.zip fixture from importer-hugo's own executable case */
     private function hugoZip(): string
     {
-        $yaml = (string) file_get_contents($this->spec . '/core-plugins/importer-hugo/tests/cases/hugo.yaml');
+        $yaml = (string) file_get_contents($this->spec . '/optional-plugins/importer-hugo/tests/cases/hugo.yaml');
         $this->assertSame(1, preg_match('/name: field-notes\.zip, data: "([^"]+)"/', $yaml, $m));
         return base64_decode($m[1]);
     }
@@ -408,7 +408,7 @@ class SiteImportPluginTest extends TestCase
         $off = $this->import('elmsln', ['repoUrl' => 'https://courses.example.edu/sites/bio101']);
         $this->assertSame(400, $off['status']);
         $this->assertSame('Unsupported import platform "elmsln"', $off['data']['error']);
-        $core = $this->spec . '/core-plugins';
+        $core = $this->spec . '/optional-plugins';
         putenv('HAXCMS_PLUGIN_DIRS=' . "$core/importer-elmsln");
         HAXCMSPluginSystem::reset();
         $h = HAXCMSPluginSystem::systemHost(['user' => HAXCMSPluginSystem::activeUser()]);

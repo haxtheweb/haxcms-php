@@ -38,7 +38,7 @@ const run = (name, script, extra) => {
 };
 
 run("conformance", "conformance/run.mjs", []);
-for (const tier of ["core-plugins", "contrib-plugins", "conformance/reference"]) {
+for (const tier of ["core-plugins", "optional-plugins", "conformance/reference"]) {
   if (!existsSync(join(root, tier))) continue;
   for (const name of readdirSync(join(root, tier)).sort()) {
     const dir = join(root, tier, name);

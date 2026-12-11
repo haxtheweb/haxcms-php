@@ -9,7 +9,7 @@ version: 0.1.0
 category: developer
 icon: icons:extension
 hidden: true
-untested: true                    # exercised by core-plugins/oauth cases
+untested: true                    # exercised by optional-plugins/oauth cases
 runtimes: [nodejs, php]
 entry:
   nodejs: src/nodejs/index.js

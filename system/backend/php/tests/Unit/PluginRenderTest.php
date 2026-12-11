@@ -4,7 +4,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The plugins this backend ships and the render pipeline over real page output (haxcms-plugins spec/03, spec/06).
  * Mirrors haxcms-nodejs test/unit/plugin-render.test.cjs:
- *   - the contrib plugins the spec copy carries are installed and available, off until enabled (spec/03)
+ *   - the optional plugins the spec copy carries are installed and available, off until enabled (spec/03)
  *   - a <root>/_plugins copy of a shipped plugin replaces it
  *   - with nothing enabled, no plugin runs and core's output is used as it is
  *   - with a site's plugins enabled, a page view runs the render hooks: google-analytics adds its consent-gated
@@ -24,8 +24,8 @@ class PluginRenderTest extends TestCase
         if (!is_file($this->spec . '/schema/plugin.schema.json')) {
             $this->markTestSkipped('plugin spec not found (set HAXCMS_PLUGIN_SPEC_DIR)');
         }
-        if (!is_dir($this->spec . '/contrib-plugins/google-analytics')) {
-            $this->markTestSkipped('the spec copy carries no contrib plugins');
+        if (!is_dir($this->spec . '/optional-plugins/google-analytics')) {
+            $this->markTestSkipped('the spec copy carries no optional plugins');
         }
         putenv('HAXCMS_PLUGIN_DIRS');
         HAXCMSPluginSystem::reset();
@@ -103,7 +103,7 @@ class PluginRenderTest extends TestCase
 
     const SHELL = '<!doctype html><html><head><title>x</title></head><body><haxcms-site-builder>%s</haxcms-site-builder></body></html>';
 
-    public function testShippedContribPluginsAreAvailableUntilEnabled(): void
+    public function testShippedOptionalPluginsAreAvailableUntilEnabled(): void
     {
         $s = $this->site();
         $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
@@ -111,6 +111,7 @@ class PluginRenderTest extends TestCase
             $e = $this->entry($s['site'], $id, $o);
             $this->assertNotNull($e, "$id is installed");
             $this->assertSame('available', $e['status'], "$id is off until enabled");
+            $this->assertSame('system-optional', $e['tier'], "$id is a shipped optional plugin");
         }
         $this->assertFalse(HAXCMSPluginSystem::listening($s['site'], $o), 'nothing is active, so nothing listens');
     }
@@ -120,11 +121,13 @@ class PluginRenderTest extends TestCase
         $s = $this->site();
         $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
         $installed = $s['root'] . '/_plugins/feeds';
-        $this->copyDir($this->spec . '/contrib-plugins/feeds', $installed);
+        $this->copyDir($this->spec . '/optional-plugins/feeds', $installed);
         $yaml = file_get_contents("$installed/plugin.yaml");
         file_put_contents("$installed/plugin.yaml", preg_replace('/^version: .*$/m', 'version: 9.9.9', $yaml));
         HAXCMSPluginSystem::reset();
-        $this->assertSame('9.9.9', $this->entry($s['site'], 'feeds', $o)['version'], 'the installed copy, not the shipped one');
+        $feeds = $this->entry($s['site'], 'feeds', $o);
+        $this->assertSame('9.9.9', $feeds['version'], 'the installed copy, not the shipped one');
+        $this->assertSame('system-contrib', $feeds['tier'], 'an installed copy is system contrib');
     }
 
     public function testNothingEnabledRunsNoPlugin(): void

@@ -144,7 +144,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const args = process.argv.slice(2);
   const check = args.includes("--check");
   let dirs = args.filter((a) => !a.startsWith("--")).map((d) => resolve(d));
-  if (!dirs.length) dirs = ["conformance/reference", "core-plugins", "contrib-plugins"].flatMap((g) => (existsSync(join(root, g)) ? readdirSync(join(root, g)).map((n) => join(root, g, n)).filter((d) => existsSync(join(d, "plugin.yaml"))) : []));
+  if (!dirs.length) dirs = ["conformance/reference", "core-plugins", "optional-plugins"].flatMap((g) => (existsSync(join(root, g)) ? readdirSync(join(root, g)).map((n) => join(root, g, n)).filter((d) => existsSync(join(d, "plugin.yaml"))) : []));
   let bad = 0;
   for (const dir of dirs) {
     const m = parse(readFileSync(join(dir, "plugin.yaml"), "utf8"));

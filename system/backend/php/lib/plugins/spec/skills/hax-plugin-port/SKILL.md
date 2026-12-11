@@ -16,7 +16,7 @@ Spec: https://github.com/haxtheweb/haxcms-plugins. Candidates and their priority
 
 1. Find every place the feature lives in both backends (https://github.com/haxtheweb/haxcms-nodejs and https://github.com/haxtheweb/haxcms-php), in the front end (https://github.com/haxtheweb/webcomponents) and in settings (`coreConfig`). Test against the latest main, not a published version.
 2. Map each part: settings → the plugin's settings panel, migrated from `site.json` in `plugin.after.install`; routes → its contract with `legacy` aliases for the old paths; behavior inside saves → hooks; front-end pieces → registries.
-3. Decide the tier: required core (always on), core (opt-in) or contrib. Required core plugins still declare their dependencies.
+3. Decide the tier: core (required, always on), optional (shipped, off until enabled) or contrib (installed by an administrator or a site, not shipped). Required core plugins still declare their dependencies.
 4. Build it Node first, where the CLI can validate and test; then PHP with the same cases and a parity run.
 5. Keep existing sites working: old settings migrate, old routes alias, existing content still renders.
 

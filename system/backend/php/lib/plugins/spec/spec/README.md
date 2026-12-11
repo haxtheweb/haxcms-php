@@ -17,7 +17,7 @@ Status: draft for review. Each document is a section of the decision issue https
 | [14-deployment-targets](14-deployment-targets.md) | server, desktop, command line, browser and static: what a plugin needs from a backend, what each target gives, and how core keeps track |
 | [15-browser-target-draft](15-browser-target-draft.md) | draft, nothing built: what it takes to run plugins in haxcms-browser, what will not work there, and the open decisions |
 | [13-backend-platform-contract](13-backend-platform-contract.md) | what every backend implements: layout, loader lifecycle, entry points, `ctx`, operations, hook dispatch, settings, adapters |
-| [12-plugin-candidates](12-plugin-candidates.md) | candidate core and contrib plugins, what moves out of core, priority |
+| [12-plugin-candidates](12-plugin-candidates.md) | candidate core and optional plugins, what moves out of core, priority |
 | [GAPS](GAPS.md) | open decisions and holes found while building the examples |
 | [CHANGELOG](CHANGELOG.md) | spec changes with upgrade recipes |
 | [10-examples-conformance](10-examples-conformance.md) | example set, shape checks, implement-now vs reserve |

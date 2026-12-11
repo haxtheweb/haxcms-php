@@ -59,7 +59,7 @@ Plugins get admin UI in one place, the workbench's **Plugins** area, without shi
 - **One renderer.** Every screen is drawn by the same core code with the same HAX elements, so screens match the rest of the admin area in spacing, color, dark mode and keyboard use, and fixing the renderer fixes every screen.
 - **Checked twice.** The validator checks `admin.yaml` (`schema/admin.schema.json`) and the screen operation; `tests/check-admin-screens.mjs` checks that every screen a plugin's test cases draw matches the schema, in every runtime it ships, and fails a plugin with a screen that no case draws.
 
-The log plugin (`core-plugins/log`) is the first screen: counts by level, filters by level, source and text, export as CSV, JSON, NDJSON or text, and delete selected, matching or all entries, a page at a time. Its Traces view adds Replay on every row, which draws that trace in a `trace` block, and Compare with, which draws a second one beside it (spec/13 7b).
+The log plugin (`optional-plugins/log`) is the first screen: counts by level, filters by level, source and text, export as CSV, JSON, NDJSON or text, and delete selected, matching or all entries, a page at a time. Its Traces view adds Replay on every row, which draws that trace in a `trace` block, and Compare with, which draws a second one beside it (spec/13 7b).
 
 ### 7.2 Merlin options and programs
 
