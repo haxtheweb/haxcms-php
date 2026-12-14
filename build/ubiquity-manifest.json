@@ -10506,7 +10506,7 @@
     },
     "@haxtheweb/course-model": {
       "files": {
-        "course-model.js": ["8ad6ac2bb42b74e3642abe9f7c9b2538", "0dffe1c6c6f981897dfe4eb495d2fccc"],
+        "course-model.js": ["23460b9e23ac8a6f4c997a4ba0f16d2d", "bdac620d7fac365db38d64dd4fd9b9e9"],
         "lib/course-model.docs.json": ["ad01498c955345d1acbbac27544a97c1", "ad01498c955345d1acbbac27544a97c1"],
         "lib/course-model.haxProperties.json": ["b1c4fd4ae0a4c67bddf426fa24ef14bf", "b1c4fd4ae0a4c67bddf426fa24ef14bf"],
         "lib/course-model.motion.json": ["f1bc338e1a75e1a3b35e49bd3cdd5390", "f1bc338e1a75e1a3b35e49bd3cdd5390"],
@@ -17860,7 +17860,7 @@
         "lib/GradeBookHelpers.js": ["beab911925af5614955cfb7bdd562b21", "3ec09702dd0c7d9c1394f5d36775abb2"],
         "lib/GradeBookShared.js": ["c66ee4d3859d590435f6e8898a1d762b", "19103f42e46af53338f92a0180c00aa2"],
         "lib/GradeBookUIPieces.js": ["3580af94a5f20b738d5dd87ea622bbb9", "bfce5050bcb9abd59206c48b75e3ea12"],
-        "lib/grade-book-lite.js": ["7bf1f4bd3df3304b9a6294ec97cd6b66", "d7aec6bad5b082f04db67f08469bd7ad"],
+        "lib/grade-book-lite.js": ["bfd9c784acfa4754fa2ebaf50036ae7e", "4bc5448df0ab10b8a0957cca17f328c6"],
         "lib/grade-book-pop-up.js": ["afa79c1372f7f293c429231bbc985c64", "5032f2223e9307018c489ed37140e838"],
         "lib/grade-book-store.js": ["4887d803ce945befebbe052977162fc8", "379cb3768ddf4bec0e07bac39fb82df7"],
         "lib/grade-book-student-block.js": ["0102e3cbee20da8e9022238f459ab328", "b9670f488fcc7d26f378d05a4caf7b1a"],
@@ -18512,8 +18512,8 @@
     "@haxtheweb/h5p-element": {
       "files": {
         "h5p-element.js": ["813a0ff7b965097081e43def49a15d3b", "2f6d4f700322e4ec450bfb916525d72d"],
-        "lib/h5p-element.docs.json": ["f3c0cdd0bd73dba24aee33ce27d1ffc0", "f3c0cdd0bd73dba24aee33ce27d1ffc0"],
-        "lib/h5p-element.haxProperties.json": ["7130f3871afe2f4749b59121607e44e7", "7130f3871afe2f4749b59121607e44e7"],
+        "lib/h5p-element.docs.json": ["8241cd5f77f8f53d1ccd41e7406da597", "8241cd5f77f8f53d1ccd41e7406da597"],
+        "lib/h5p-element.haxProperties.json": ["7d95348957857f57ba54a674786cb353", "7d95348957857f57ba54a674786cb353"],
         "lib/h5p-element.motion.json": ["8fe792b59ac28dc73ab2b2db8dd1683f", "8fe792b59ac28dc73ab2b2db8dd1683f"],
         "lib/h5p-l10n.js": ["b4f21a168178b15f10d39d2d0d9516f4", "fbbbfb05fcd16d8fbdd6b1985a7f81ec"],
         "lib/h5p-package-player.js": ["b9febb0ace1a1684fa5e7fd3acab0448", "3521ae41c6b7f6fbc951eb50715fa834"],
@@ -26820,7 +26820,7 @@
         "lib/core/utils/site-theme-settings.js": ["15288710d5ec28e61fd3a4dc9229c1e3", "6ca7195a9454743bcea484ddc5d48a2e"],
         "lib/core/utils/storeApply.js": ["ed7b793fd28fb16c5a0c228dfbba3ba2", "ed1809a4969271b13d3a3f7c2f77f791"],
         "lib/core/utils/urlHost.js": ["14d3349e69d87ff3d661ebbfb4096799", "f25715abf623c046d9cc9b90407c3d07"],
-        "lib/designSystems.json": ["c969c673b490adc39aebab8278c6c334", "c969c673b490adc39aebab8278c6c334"],
+        "lib/designSystems.json": ["66e592173ba45051064d03ea8a74f8dc", "c969c673b490adc39aebab8278c6c334"],
         "lib/designSystems.schema.json": ["e641ee593c9a8c2499c91b4651720fc5", "e641ee593c9a8c2499c91b4651720fc5"],
         "lib/development/haxcms-dev-theme.js": ["3d6a7d69aa841ccda30dc1c69b22343b", "dc739463dbad68a2da8e53f319e5fb6d"],
         "lib/hax-elements-registry.json": ["23526c145d52fd31f0648b62ddf9871a", "23526c145d52fd31f0648b62ddf9871a"],
@@ -26983,7 +26983,7 @@
         "lib/ui-components/blocks/site-children-block.js": ["807de8720b5b94b2ba6ae57c36f03d4f", "840f11e60b2b0553e1e37bd8940db1d9"],
         "lib/ui-components/blocks/site-outline-block.js": ["0e7d2d60e21327b224830cdb734fed5d", "dd59db416506c01523eea9875b959680"],
         "lib/ui-components/blocks/site-recent-content-block.js": ["07a38f7c90efc805016190645f5c49e7", "a71a98e7303762ee4752196b641246c8"],
-        "lib/ui-components/layout/site-drawer.js": ["2134e211195fe2c32b05fd966ebd4ce1", "93853590f93815fa15c8d9cca4170446"],
+        "lib/ui-components/layout/site-drawer.js": ["0bbe0af53f02198487bcb8400bde6483", "4f03ccc1722c72df5c9c2855a91e996d"],
         "lib/ui-components/layout/site-footer.js": ["3be03a9199514915e2822a4704fff5d7", "7c6fe4c8da15f636af38126a1448d113"],
         "lib/ui-components/layout/site-modal.js": ["f4b2ed9734fdd186ae92e35004f0ea24", "e923e1e5054584e940145aefea4137f8"],
         "lib/ui-components/layout/site-region.js": ["da3984b9d411cdb8e63f7cf283407951", "2d40805504db5963f3c7254be79341d2"],
@@ -26997,7 +26997,7 @@
         "lib/ui-components/magic/active-when-visible.js": ["552dd2a55e2c8e2ad751c145e7fdab2c", "23ee107f07a4acf62272c6ff2bf2f47f"],
         "lib/ui-components/magic/site-collection-list.haxProperties.json": ["1eea5a074d196af63a81451a89f1b248", "1eea5a074d196af63a81451a89f1b248"],
         "lib/ui-components/magic/site-collection-list.js": ["d4830b39b950c0b5a4a5bbb7d07f05ca", "d438526607a6fa528852c7bb71ca7a29"],
-        "lib/ui-components/magic/site-view.js": ["78c542e643c59623468fe837a5f3171d", "dca6ce59a68e3f75d69d5ec6b3272902"],
+        "lib/ui-components/magic/site-view.js": ["49ea9a088b8b4ef758d01b8edcd6f4d4", "d6a1a5929b49a4f2008bd472c6363e71"],
         "lib/ui-components/navigation/site-breadcrumb.js": ["ccdc1e905351bc3365e6a97c7084d99d", "160453052146f0fcf4afbe5d1486b5b7"],
         "lib/ui-components/navigation/site-dot-indicator.js": ["bc795dc4f1e1ed65c2fca3ef31cb128d", "362b46c73af955d21b1a1fbba54bb309"],
         "lib/ui-components/navigation/site-menu-button.js": ["cb9e83a6711b594c08931241b97ceb74", "2564617b9ee05bbbe351f7a8a2f77100"],
@@ -35648,7 +35648,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["babb3ace762afe8989f80eedbad8413f", "babb3ace762afe8989f80eedbad8413f"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["aeb36544ff6ca5b9720440720032fda6", "aeb36544ff6ca5b9720440720032fda6"]
+        "lib/translation-manifest.json": ["80aa7b4ec223b85836be97f8cee979e4", "aeb36544ff6ca5b9720440720032fda6"]
       },
       "source": "elements/i18n-manager",
       "version": "26.12.0"
@@ -40819,7 +40819,7 @@
         "locales/mark-the-words.yo.json": ["60798ad026740b67c2035b5b6209f190", "60798ad026740b67c2035b5b6209f190"],
         "locales/mark-the-words.zh.json": ["dee29fa13f6a9f647664d2c06682b5fa", "dee29fa13f6a9f647664d2c06682b5fa"],
         "locales/mark-the-words.zu.json": ["f3c7a0e52e94084f94f486aeeb821c8e", "f3c7a0e52e94084f94f486aeeb821c8e"],
-        "mark-the-words.js": ["975a3d2034cdade183d12e7f4f0c81bc", "da4419ecd66e071198b0bb8bd66d5890"]
+        "mark-the-words.js": ["d89b3a3fc0e2811793be1aaf5f02c55c", "d853c14afea381660494a15d18d7c2d1"]
       },
       "source": "elements/mark-the-words",
       "version": "26.12.0"
@@ -60402,7 +60402,7 @@
         "lib/url.js": ["a40634f8563da08b5a90460af43179aa", "2054602df0fe57f0291f1e0282b6a558"],
         "lib/user-preferences.js": ["57fd6fab459fe6c5d0b1aadd08b15c9e", "031bab8e9b86a153a1fed4ad553b829f"],
         "lib/utils.docs.json": ["d638beda357a6e7a3621ba23f573e0d1", "d638beda357a6e7a3621ba23f573e0d1"],
-        "utils.js": ["6bb0b000a5eb9958a81721eefd01531b", "9e96dc17d16af6b95f1b6c1ebf68c621"]
+        "utils.js": ["6bb456bc7142bc16b6f1638274437601", "947e33823b0fe4223fb75d1975777872"]
       },
       "source": "elements/utils",
       "version": "26.12.0"
@@ -60747,7 +60747,7 @@
     "@haxtheweb/video-player": {
       "files": {
         "lib/lecture-anchor.js": ["cc9f43d57202d85254a65f197ffb5397", "cf8ac73e0bb85fcbb1a81e4f7ca76d4c"],
-        "lib/lecture-player.js": ["ebbf65f887ad33c51298767c4e107dcd", "3bcbe595a8ee12cd2cc58e92aa828f7e"],
+        "lib/lecture-player.js": ["45d58877b177c938d237c0d6253bd726", "29c11675591c8afdea335d0216503cb6"],
         "lib/video-player.docs.json": ["d2d06c184a34f4174955366b1593153d", "d2d06c184a34f4174955366b1593153d"],
         "lib/video-player.haxProperties.json": ["a2b4fcf832ef11e5b5474acd68f8b375", "a2b4fcf832ef11e5b5474acd68f8b375"],
         "lib/video-player.motion.json": ["eac22991b447144d490f5cae79ca56ba", "eac22991b447144d490f5cae79ca56ba"],
@@ -60869,7 +60869,7 @@
         "locales/lecture-player.da.json": ["066c2090781a3d077fa7d9c62a6b7292", "066c2090781a3d077fa7d9c62a6b7292"],
         "locales/lecture-player.de.json": ["1b5c505d0e8a52972064348b3256a299", "1b5c505d0e8a52972064348b3256a299"],
         "locales/lecture-player.el.json": ["4a5daf24d7c9ba4bf1b1fc5b62a49004", "4a5daf24d7c9ba4bf1b1fc5b62a49004"],
-        "locales/lecture-player.en.json": ["a2e4cb830add015620e70e4a5bbadc88", "a2e4cb830add015620e70e4a5bbadc88"],
+        "locales/lecture-player.en.json": ["a4bcf5a78f46ce7ad22b50ec00772cd4", "a4bcf5a78f46ce7ad22b50ec00772cd4"],
         "locales/lecture-player.eo.json": ["bf2fcafdbac67c168f69aae83aca7e78", "bf2fcafdbac67c168f69aae83aca7e78"],
         "locales/lecture-player.es.json": ["6c12885699ea896e61cdee03e5cd1ac6", "6c12885699ea896e61cdee03e5cd1ac6"],
         "locales/lecture-player.et.json": ["4c7e80734ac3ea372ade033d11bc61fe", "4c7e80734ac3ea372ade033d11bc61fe"],
@@ -63102,7 +63102,7 @@
     }
   },
   "source": {
-    "commit": "bc24dace2393102d4179440fec68f3033989c02f",
+    "commit": "d8fb74773cfa9ff8986bf09395b62b93dbdfb637",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
