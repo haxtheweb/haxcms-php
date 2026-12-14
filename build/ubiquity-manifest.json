@@ -1361,7 +1361,7 @@
     },
     "@haxtheweb/a11y-menu-button": {
       "files": {
-        "a11y-menu-button.js": ["a76773db19399981d9523b85530c3cd2", "e959b0566705002644d4e6a50b3103ba"],
+        "a11y-menu-button.js": ["ccff9a14d5d71999cafe4d75ec64d1fc", "15e67e257937867b28757c639b7c5230"],
         "lib/a11y-menu-button-item.js": ["f3da33b823562fac4a22bed944e93f33", "65a971e220db2d5442e834934a3e2526"],
         "lib/a11y-menu-button.docs.json": ["bcd858b4877cab4b12d8df7986bd73c1", "bcd858b4877cab4b12d8df7986bd73c1"],
         "lib/a11y-menu-button.motion.json": ["f3cd4c6fee59b4d6953a8c78153e6342", "f3cd4c6fee59b4d6953a8c78153e6342"]
@@ -26690,7 +26690,7 @@
         "lib/core/insights/insights-styles.js": ["93cc0c5c7a7890307485aaffe82aacf0", "c6a19cfa308074d9df4d6c2c339a6347"],
         "lib/core/insights/insights-url-replace.js": ["e383e5da408e9abb15d7fc391e337f80", "1c525141295ec7193b52651b894b28c5"],
         "lib/core/insights/insights-worker.js": ["f31ac5de26268769aaf8e073e74b0047", "82daf4e7398607e8977e05c35e88d84a"],
-        "lib/core/insights/learning-activity-report.js": ["b5d6d613c35dd263d87fda29d17e1080", "3030557b46c72adc1d99b9da5e6fb9fe"],
+        "lib/core/insights/learning-activity-report.js": ["c7141194fc400a78e83bfc021f7a04b0", "6f8adcc058b4d5f0cf5e9d44d44cf3ee"],
         "lib/core/insights/learning-activity-scan.js": ["1c3626d5eca400ac4821be61a53ac24c", "17752cf44fe41ee6114c58bbf1ffb2de"],
         "lib/core/insights/sections/insights-accessibility.js": ["e3ccee502646e24eb20307f4a3823bc0", "11ba15738b157d733f4d8f360d40cf37"],
         "lib/core/insights/sections/insights-cadence.js": ["0175ffb807feefc6d9bcdc683a1a744a", "41e4a232444135b208b6b15fab83cecb"],
@@ -26983,7 +26983,7 @@
         "lib/ui-components/blocks/site-children-block.js": ["807de8720b5b94b2ba6ae57c36f03d4f", "840f11e60b2b0553e1e37bd8940db1d9"],
         "lib/ui-components/blocks/site-outline-block.js": ["0e7d2d60e21327b224830cdb734fed5d", "dd59db416506c01523eea9875b959680"],
         "lib/ui-components/blocks/site-recent-content-block.js": ["07a38f7c90efc805016190645f5c49e7", "a71a98e7303762ee4752196b641246c8"],
-        "lib/ui-components/layout/site-drawer.js": ["0bbe0af53f02198487bcb8400bde6483", "4f03ccc1722c72df5c9c2855a91e996d"],
+        "lib/ui-components/layout/site-drawer.js": ["8535191a9d95774257a19cd67480b60c", "0ac9e09a3f2806991dbadca880d35912"],
         "lib/ui-components/layout/site-footer.js": ["3be03a9199514915e2822a4704fff5d7", "7c6fe4c8da15f636af38126a1448d113"],
         "lib/ui-components/layout/site-modal.js": ["f4b2ed9734fdd186ae92e35004f0ea24", "e923e1e5054584e940145aefea4137f8"],
         "lib/ui-components/layout/site-region.js": ["da3984b9d411cdb8e63f7cf283407951", "2d40805504db5963f3c7254be79341d2"],
@@ -40819,7 +40819,7 @@
         "locales/mark-the-words.yo.json": ["60798ad026740b67c2035b5b6209f190", "60798ad026740b67c2035b5b6209f190"],
         "locales/mark-the-words.zh.json": ["dee29fa13f6a9f647664d2c06682b5fa", "dee29fa13f6a9f647664d2c06682b5fa"],
         "locales/mark-the-words.zu.json": ["f3c7a0e52e94084f94f486aeeb821c8e", "f3c7a0e52e94084f94f486aeeb821c8e"],
-        "mark-the-words.js": ["d89b3a3fc0e2811793be1aaf5f02c55c", "d853c14afea381660494a15d18d7c2d1"]
+        "mark-the-words.js": ["d588b50bc90dcfcb0a1219010ccf8286", "7c6553b4cc59134b9e995733b1edf120"]
       },
       "source": "elements/mark-the-words",
       "version": "26.12.0"
@@ -63102,7 +63102,7 @@
     }
   },
   "source": {
-    "commit": "d8fb74773cfa9ff8986bf09395b62b93dbdfb637",
+    "commit": "91dad798a51d20df4325441a32e3f2bd9cff0361",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
