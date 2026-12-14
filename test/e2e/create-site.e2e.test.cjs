@@ -332,7 +332,7 @@ async function runA11yOnModalElement(p) {
     if (!modal) return { found: false, violations: [] }
     if (typeof globalThis.axe === 'undefined') return { found: false, axeMissing: true, violations: [] }
     const r = await globalThis.axe.run(modal, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] },
     })
     return { found: true, violations: r.violations, passCount: r.passes ? r.passes.length : 0 }
   })

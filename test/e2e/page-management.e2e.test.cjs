@@ -855,7 +855,7 @@ test('page management e2e (add + delete page on HAXSITEAUTOMATEDTESTING)', { tim
     if (typeof globalThis.axe === 'undefined') return { found: false, reason: 'no axe' }
     try {
       var r = await globalThis.axe.run(d, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] },
       })
       return {
         found: true,
