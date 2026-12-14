@@ -28,7 +28,16 @@ async function runA11y(page, scopeSelector, opts) {
     return axe.run(context, {
       runOnly: {
         type: 'tag',
-        values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+        // WCAG 2.2 A and AA (haxtheweb/issues#3522): the 2.0 / 2.1 rules
+        // plus target size (2.5.8), which axe runs only when asked by tag
+        values: [
+          'wcag2a',
+          'wcag2aa',
+          'wcag21a',
+          'wcag21aa',
+          'wcag22a',
+          'wcag22aa',
+        ],
       },
     }).then((r) => {
       return r
