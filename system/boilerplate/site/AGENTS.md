@@ -83,7 +83,7 @@ hax site --title "Page Title" --content "<p>Initial content</p>" --slug "page-sl
 ### Content Guidelines
 - **Semantic HTML**: Use proper heading hierarchy (h1, h2, h3, etc.)
 - **HAX Components**: Leverage available web components for rich interactions
-- **Accessibility**: Ensure WCAG 2.0 AA compliance in all content
+- **Accessibility**: Ensure WCAG 2.2 AA compliance in all content
 - **Performance**: Optimize images and media before adding to `files/`
 
 ## Theme Development
