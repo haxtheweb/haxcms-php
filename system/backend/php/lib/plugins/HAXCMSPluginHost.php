@@ -19,6 +19,8 @@
 require_once __DIR__ . '/HAXCMSPluginEngine.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/../SanitizeContent.php';
+require_once __DIR__ . '/../EntityRegistry.php';
+require_once __DIR__ . '/../JosIndexStorage.php';
 
 class HAXCMSPluginHost extends HAXCMSPluginEngine
 {
@@ -105,6 +107,43 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         foreach ($m->items ?: [] as $it) {
             $this->records['page'][$it->id] = self::json(get_object_vars($it)) + ['content' => $this->readPage($it)];
         }
+        // region records (spec/13, region records): the site's own, from core's region storage
+        $this->records['region'] = [];
+        $regions = $this->regionStorage();
+        if ($regions) {
+            foreach ($regions->readIndex('site') as $item) {
+                $r = $regions->get($item['id']);
+                if ($r !== null) {
+                    $this->records['region'][$r['id']] = self::json($r);
+                }
+            }
+        }
+    }
+    /** @var JosIndexStorage|null|false core's region storage for this site (false: not looked up yet) */
+    private $regionStore = false;
+    /**
+     * Core's region storage for this site (entities.yaml `region`, a jos.index kept in the site's _config), so a
+     * plugin's region record is checked, sanitized and stored exactly like one saved by the region editor.
+     */
+    private function regionStorage()
+    {
+        if ($this->regionStore === false) {
+            $this->regionStore = null;
+            if ($this->site !== null) {
+                $site = ['siteDirectory' => $this->siteDirectory, 'id' => $this->site['id']];
+                $definition = (new EntityRegistry($site))->getDefinition('region');
+                if ($definition) {
+                    $this->regionStore = new JosIndexStorage($definition, ['site' => $site]);
+                }
+            }
+        }
+        return $this->regionStore;
+    }
+    /** The files a region record lives in (the index and its content), for transaction snapshots and traces. */
+    private function regionFiles($id)
+    {
+        $config = $this->siteDirectory . '/_config';
+        return ["$config/entities/regions.json", "$config/regions/$id.html"];
     }
     /** Re-reads site.json and the page files (records are what is on disk, not what was last held in memory). */
     public function reload()
@@ -307,10 +346,38 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
                 $m->metadata = json_decode(json_encode($record['metadata'] ?: new stdClass()));
             }
             $this->saveManifest();
+        } elseif ($type === 'region') {
+            // Security (SEC-SANITIZE): core's region storage checks the record and sanitizes its content like page
+            // content; the engine's copy becomes what was stored
+            $regions = $this->regionStorage();
+            if (!$regions) {
+                throw new RuntimeException('this site has no region storage');
+            }
+            $files = $this->regionFiles($record['id']);
+            foreach ($files as $full) {
+                $this->rememberFile($full);
+            }
+            $this->records['region'][$record['id']] = self::json($regions->put($record));
+            foreach ($files as $full) {
+                $this->traceFile('write', $full);
+            }
         }
     }
     protected function removeFromDisk($type, $id, $previous)
     {
+        if ($type === 'region' && $this->manifest) {
+            $regions = $this->regionStorage();
+            if ($regions) {
+                $files = $this->regionFiles($id);
+                foreach ($files as $full) {
+                    $this->rememberFile($full);
+                }
+                $regions->remove($id);
+                $this->traceFile('write', $files[0]);
+                $this->traceFile('delete', $files[1]);
+            }
+            return;
+        }
         if ($type !== 'page' || !$this->manifest) {
             return;
         }

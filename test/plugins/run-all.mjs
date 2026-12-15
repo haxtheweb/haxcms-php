@@ -6,7 +6,7 @@
 // and compares the two case by case: the same plugin code must give the same result on both engines, so a
 // difference is a bug in one of them or a gap in the spec, never noise.
 //   node test/plugins/run-all.mjs            all of it
-//   node test/plugins/run-all.mjs feeds      one plugin (folder name under core-plugins/, contrib-plugins/, conformance/reference/)
+//   node test/plugins/run-all.mjs feeds      one plugin (folder name under optional-plugins/, core-plugins/, contrib-plugins/, conformance/reference/)
 // The spec comes from HAXCMS_PLUGIN_SPEC_DIR (a haxcms-plugins checkout with its npm dependencies installed, which
 // the spec's runners need), else the copy this backend carries (system/backend/php/lib/plugins/spec).
 import { spawnSync } from "node:child_process";
@@ -35,7 +35,7 @@ const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && 
 const failed = [];
 const differ = [];
 if (!only && !run([join(spec, "conformance", "run.mjs"), "--backend", adapter])) failed.push("conformance");
-for (const tier of ["core-plugins", "contrib-plugins", "conformance/reference"]) {
+for (const tier of ["optional-plugins", "core-plugins", "contrib-plugins", "conformance/reference"]) {
   if (!existsSync(join(spec, tier))) continue;
   for (const name of readdirSync(join(spec, tier)).sort()) {
     const dir = join(spec, tier, name);
