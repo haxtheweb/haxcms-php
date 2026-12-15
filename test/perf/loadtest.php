@@ -120,7 +120,7 @@ $cfg = array(
   'calibrate' => (int) (isset($opt['calibrate']) ? $opt['calibrate'] : 60),
   'out' => isset($opt['out']) ? $opt['out'] : __DIR__ . '/results/load-' . date('Ymd-His') . '.json',
 );
-if ($cfg['pass'] === '') {
+if ($cfg['pass'] === '' && !isset($opt['url-list'])) {
   fwrite(STDERR, "Give the password with --pass or HAXCMS_PERF_PASSWORD.\n");
   exit(1);
 }
