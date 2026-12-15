@@ -1,0 +1,72 @@
+- id: remix-button-001
+  title: "turned on for a site, it places the button in the footer"
+  hook: plugin.after.enable
+  given: "a site without the plugin"
+  when: "the plugin is turned on for the site with no choices"
+  then: "one region record holds site-remix-button in footerPrimary, shown everywhere"
+  run:
+    steps:
+      - disable: remix-button
+      - enable: remix-button
+        expect: { status: 200, body: { options: { region: footerPrimary } }, log: { contains: ["remix-button placed in footerPrimary"] } }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: { id: remix-with-hax, content: "<site-remix-button></site-remix-button>", metadata: { region: footerPrimary, visibility: everywhere } } }
+- id: remix-button-002
+  title: "the second footer can be chosen when it is turned on"
+  hook: plugin.after.enable
+  given: "a site without the plugin"
+  when: "turned on with region footerSecondary"
+  then: "the record goes in footerSecondary"
+  run:
+    steps:
+      - disable: remix-button
+      - enable: { id: remix-button, options: { region: footerSecondary } }
+        expect: { status: 200 }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: { metadata: { region: footerSecondary } } }
+- id: remix-button-003
+  title: "turned off, it takes its button away, even after the owner moved it"
+  hook: plugin.after.disable
+  given: "the plugin on, and its record moved to the header by the owner"
+  when: "the plugin is turned off"
+  then: "the record is gone"
+  run:
+    steps:
+      - disable: remix-button
+      - enable: remix-button
+      - save: { type: region, record: { id: remix-with-hax, title: Remix with HAX, metadata: { region: header, visibility: everywhere, page: null }, content: "<site-remix-button></site-remix-button>" } }
+      - disable: remix-button
+        expect: { status: 200, log: { contains: ["remix-button removed"] } }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: null }
+- id: remix-button-004
+  title: "turning it on again never adds a second button, and leaves the owner's other regions alone"
+  hook: plugin.after.enable
+  given: "the owner's own footer region, and the plugin's record moved to footerSecondary"
+  when: "the plugin is turned on again"
+  then: "its record stays where the owner put it; the owner's region is untouched"
+  run:
+    records: { region: [{ id: owners-footer, title: Contact, metadata: { region: footerPrimary, visibility: everywhere, page: null }, content: "<p>Contact us</p>" }] }
+    steps:
+      - disable: remix-button
+      - enable: remix-button
+      - save: { type: region, record: { id: remix-with-hax, title: Remix with HAX, order: 1000, metadata: { region: footerSecondary, visibility: everywhere, page: null }, content: "<site-remix-button></site-remix-button>" } }
+      - enable: remix-button
+        expect: { status: 200 }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: { metadata: { region: footerSecondary } } }
+      - disable: remix-button
+      - record: { type: region, id: owners-footer }
+        expect: { subject: { content: "<p>Contact us</p>" } }
+- id: remix-button-005
+  title: "turned on for the whole system, it places nothing"
+  hook: plugin.after.enable
+  given: "the system engine"
+  when: "the plugin is turned on for the system"
+  then: "its site-only hooks do not run (every site is offered instead, spec/03)"
+  run:
+    system: true
+    steps:
+      - disable: remix-button
+      - enable: remix-button
+        expect: { status: 200, log: { notContains: ["remix-button placed", "enable failed"] } }

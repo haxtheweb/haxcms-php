@@ -35,7 +35,7 @@ const canon = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && 
 const failed = [];
 const differ = [];
 if (!only && !run([join(spec, "conformance", "run.mjs"), "--backend", adapter])) failed.push("conformance");
-for (const tier of ["core-plugins", "contrib-plugins", "conformance/reference"]) {
+for (const tier of ["core-plugins", "optional-plugins", "contrib-plugins", "conformance/reference"]) {
   if (!existsSync(join(spec, tier))) continue;
   for (const name of readdirSync(join(spec, tier)).sort()) {
     const dir = join(spec, tier, name);

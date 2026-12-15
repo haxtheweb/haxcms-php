@@ -144,8 +144,21 @@ class HAXCMSPluginRecords
             $doc['version'] = (string) ($opts['version'] ?? '');
             $doc['enabledAt'] = gmdate('Y-m-d\TH:i:s.v\Z');
             $doc['by'] = (string) ($opts['by'] ?? '');
+            // the enable choices it was turned on with (haxcms-plugins spec/03), handed back to its disable hooks
+            if (!empty($opts['options']) && is_array($opts['options'])) {
+                $doc['options'] = $opts['options'];
+            } else {
+                unset($doc['options']);
+            }
             return $doc;
         });
+    }
+
+    /** The enable choices a plugin was turned on with in a scope, or null (mirrors pluginRecords.optionsOf). */
+    public static function optionsOf($configDir, $site, $id)
+    {
+        $doc = self::read($configDir, $site, $id);
+        return (is_array($doc) && isset($doc['options']) && is_array($doc['options'])) ? $doc['options'] : null;
     }
 
     /** Record that a plugin was disabled in a scope. Its settings stay, so enabling it again finds them. */

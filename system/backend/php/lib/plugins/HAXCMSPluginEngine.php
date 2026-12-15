@@ -159,6 +159,9 @@ class HAXCMSPluginEngine
     }
     /** Store scopes that live with one site; the system engine has none of them. */
     const SITE_SCOPES = ['site', 'siteData', 'manifest'];
+    // a region record (spec/13, region records): the same rules core's region storage keeps
+    const REGION_FIELDS = ['id', 'title', 'order', 'metadata', 'content'];
+    const REGION_VISIBILITIES = ['everywhere', 'page', 'pageAndChildren'];
     /** The system engine has no site: site records, site stores, site files, rendering and rebuilds refuse there. */
     public function requireSite($what)
     {
@@ -841,6 +844,14 @@ class HAXCMSPluginEngine
                 }, $m['suggests'] ?? []),
                 // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
                 'settingsForm' => count($p->form ?: []) > 0,
+                // the enable choices asked in this scope, and whether its work is per site (spec/03)
+                'enableOptions' => array_values(array_map(function ($f) {
+                    unset($f['scopes']);
+                    return $f;
+                }, array_filter($m['enableOptions'] ?? [], function ($f) {
+                    return empty($f['scopes']) || in_array($this->scopeName(), $f['scopes'], true);
+                }))),
+                'everySite' => ($m['everySite'] ?? false) === true,
                 'admin' => $p->admin,
             ];
         }
@@ -1531,7 +1542,106 @@ class HAXCMSPluginEngine
     }
 
     // ---- enable / disable (spec/03) ----
-    public function enable($id)
+    /** Where this engine runs: one site's engine, or the system's (spec/06, Scopes). */
+    public function scopeName()
+    {
+        return $this->site ? 'site' : 'system';
+    }
+    /** The subject of plugin.* lifecycle hooks: which plugin, where, and the enable choices it was given. */
+    public function lifecycleSubject($p, $options = null)
+    {
+        $subject = ['id' => $p->id, 'version' => $p->manifest['version'], 'scope' => $this->scopeName()];
+        if ($this->site) {
+            $subject['siteId'] = $this->site['id'];
+        }
+        if ($options !== null) {
+            $subject['options'] = $options;
+        }
+        return $subject;
+    }
+    /**
+     * The enable choices a plugin declares for this scope (spec/03, Enable choices), checked: unknown keys and values
+     * of the wrong kind are refused; a choice left out takes its default. Returns ['options' => ...] or ['error' => ...].
+     */
+    public function enableChoices($p, $given)
+    {
+        $fields = array_values(array_filter($p->manifest['enableOptions'] ?? [], function ($f) {
+            return empty($f['scopes']) || in_array($this->scopeName(), $f['scopes'], true);
+        }));
+        $values = is_array($given) && ($given === [] || array_keys($given) !== range(0, count($given) - 1)) ? $given : [];
+        if (!$fields) {
+            return $values ? ['error' => 'this plugin has no enable choices here'] : ['options' => null];
+        }
+        $known = array_map(function ($f) {
+            return $f['property'];
+        }, $fields);
+        foreach (array_keys($values) as $k) {
+            if (!in_array((string) $k, $known, true)) {
+                return ['error' => "unknown enable choice: $k"];
+            }
+        }
+        $options = [];
+        foreach ($fields as $f) {
+            $v = array_key_exists($f['property'], $values) ? $values[$f['property']] : ($f['default'] ?? null);
+            if ($v === null) {
+                continue;
+            }
+            $method = $f['inputMethod'] ?? '';
+            if ($method === 'boolean') {
+                $ok = is_bool($v);
+            } elseif ($method === 'select') {
+                $ok = (is_string($v) || is_int($v) || is_bool($v)) && is_array($f['options'] ?? null) && array_key_exists((string) $v, $f['options']);
+            } else {
+                $ok = is_string($v) && strlen($v) <= 1000;
+            }
+            if (!$ok) {
+                return ['error' => "enable choice {$f['property']} has the wrong kind of value"];
+            }
+            $options[$f['property']] = $v;
+        }
+        return ['options' => $options];
+    }
+    /** A region record's problem, or null (spec/13, region records; mirrors the reference engine's regionRecordProblem). */
+    public static function regionRecordProblem($record)
+    {
+        if (!is_array($record)) {
+            return 'a record is an object';
+        }
+        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/D', (string) ($record['id'] ?? ''))) {
+            return 'the id is 1 to 128 letters, digits, dashes or underscores';
+        }
+        foreach (array_keys($record) as $k) {
+            if (!in_array((string) $k, self::REGION_FIELDS, true)) {
+                return "\"$k\" is not a field of a region";
+            }
+        }
+        $title = is_string($record['title'] ?? null) ? mb_strlen($record['title'], 'UTF-8') : 0;
+        if ($title < 1 || $title > 200) {
+            return 'title is text of 1 to 200 characters';
+        }
+        if (array_key_exists('order', $record) && !(is_int($record['order']) && $record['order'] >= 0)) {
+            return 'order is a whole number from 0';
+        }
+        $m = $record['metadata'] ?? null;
+        if (!is_array($m) || ($m !== [] && array_keys($m) === range(0, count($m) - 1))) {
+            return 'metadata names the region';
+        }
+        $name = is_string($m['region'] ?? null) ? mb_strlen($m['region'], 'UTF-8') : 0;
+        if ($name < 1 || $name > 64) {
+            return 'metadata.region is a region name of 1 to 64 characters';
+        }
+        if (!in_array($m['visibility'] ?? null, self::REGION_VISIBILITIES, true)) {
+            return 'metadata.visibility is one of ' . implode(', ', self::REGION_VISIBILITIES);
+        }
+        if ($m['visibility'] !== 'everywhere' && !is_string($m['page'] ?? null)) {
+            return 'metadata.page names the page it shows on';
+        }
+        if (array_key_exists('content', $record) && !is_string($record['content'])) {
+            return 'content is text';
+        }
+        return null;
+    }
+    public function enable($id, array $opts = [])
     {
         $p = $this->get($id);
         if (!$p) {
@@ -1540,7 +1650,11 @@ class HAXCMSPluginEngine
         if ($p->status === 'refused') {
             return ['status' => 409, 'body' => ['error' => $p->reason]];
         }
-        $subject = ['id' => $id, 'version' => $p->manifest['version'], 'scope' => 'system'];
+        $choices = $this->enableChoices($p, $opts['options'] ?? null);
+        if (isset($choices['error'])) {
+            return ['status' => 400, 'body' => ['error' => $choices['error']]];
+        }
+        $subject = $this->lifecycleSubject($p, $choices['options']);
         $was = $p->status;
         $this->loadEntry($p);
         if ($p->status === 'failed' && $p->instance === null && is_string($p->reason) && strpos($p->reason, 'entry failed') === 0) {
@@ -1560,7 +1674,8 @@ class HAXCMSPluginEngine
         $p->reason = null;
         $p->status = 'active';
         try {
-            $first = !isset($this->installed["$id:system"]);
+            $installKey = $id . ':' . ($this->site ? $this->site['id'] : 'system');
+            $first = !isset($this->installed[$installKey]);
             foreach (array_merge($first ? ['plugin.before.install'] : [], ['plugin.before.enable']) as $name) {
                 $r = $this->fire($name, $subject, ['strict' => true]);
                 if (!empty($r['veto'])) {
@@ -1568,14 +1683,18 @@ class HAXCMSPluginEngine
                 }
             }
             if ($first) {
-                $this->installed["$id:system"] = true;
+                $this->installed[$installKey] = true;
                 $this->markInstalled($p);
                 $this->moveLegacySettings($p);
                 $this->fire('plugin.after.install', $subject, ['strict' => true]);
             }
             $this->fire('plugin.after.enable', $subject, ['strict' => true]);
             $this->refreshStatus($p);
-            return ['status' => 200, 'body' => ['id' => $id, 'status' => $p->status]];
+            $body = ['id' => $id, 'status' => $p->status];
+            if ($choices['options'] !== null) {
+                $body['options'] = $choices['options'];
+            }
+            return ['status' => 200, 'body' => $body];
         } catch (\Throwable $e) {
             $p->status = 'failed';
             $p->reason = $e->getMessage();
@@ -1588,7 +1707,8 @@ class HAXCMSPluginEngine
     {
     }
 
-    public function disable($id)
+    /** $opts['options']: the choices it was enabled with (its record keeps them), so its disable hooks can undo them */
+    public function disable($id, array $opts = [])
     {
         $p = $this->get($id);
         if (!$p) {
@@ -1612,7 +1732,7 @@ class HAXCMSPluginEngine
         if ($dependents) {
             return ['status' => 409, 'body' => ['error' => 'other plugins depend on it', 'dependents' => $dependents]];
         }
-        $subject = ['id' => $id, 'version' => $p->manifest['version'], 'scope' => 'system'];
+        $subject = $this->lifecycleSubject($p, $opts['options'] ?? null);
         $r = $this->fire('plugin.before.disable', $subject);
         if (!empty($r['veto'])) {
             return ['status' => $r['veto']['status'] ?: 409, 'body' => ['error' => $r['veto']['message']]];
@@ -2128,7 +2248,8 @@ class HAXCMSPluginEngine
     // ---- core entities ----
     public function requireCap($p, $type, $action)
     {
-        $area = ['site' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
+        // regions are the site's own config (spec/13, region records), read and written with the site capabilities
+        $area = ['site' => 'site', 'region' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
         if (!$area) {
             return;
         }
@@ -2167,10 +2288,16 @@ class HAXCMSPluginEngine
     }
     public function saveEntity($type, $record)
     {
-        if (in_array($type, ['site', 'page', 'file'], true)) {
+        if (in_array($type, ['site', 'region', 'page', 'file'], true)) {
             $this->requireSite("$type records");
         }
         $record = self::json($record);
+        if ($type === 'region') {
+            $bad = self::regionRecordProblem($record);
+            if ($bad !== null) {
+                throw new RuntimeException("region record: $bad");
+            }
+        }
         $id = $type === 'site' ? ($record['id'] ?? $this->site['id']) : ($record['id'] ?? $record['uuid'] ?? null);
         $previous = $this->records[$type][$id] ?? null;
         $op = $previous !== null ? 'update' : 'create';
@@ -2438,6 +2565,9 @@ class HAXCMSPluginEngine
         }
         if ($type === 'file') {
             return ['scope' => 'site', 'path' => 'files/' . (is_array($record) ? ($record['name'] ?? $id) : $id)];
+        }
+        if ($type === 'region') {
+            return ['scope' => 'site', 'path' => '_config/entities/regions.json'];
         }
         return ['scope' => $this->site ? 'siteData' : 'system', 'path' => "entities/$type/$id.json"];
     }
@@ -2911,6 +3041,10 @@ class HAXCMSPluginEngine
                 continue;
             }
             foreach ($p->manifest['hooks'] ?? [] as $sub) {
+                // a subscription limited to some scopes runs only in an engine of one of them (spec/06, Scopes)
+                if (!empty($sub['scopes']) && !in_array($this->scopeName(), $sub['scopes'], true)) {
+                    continue;
+                }
                 $depthMatch = 0;
                 $entityOk = function ($list) use ($entity, $lineage, &$depthMatch) {
                     if (!$list || !$entity) {

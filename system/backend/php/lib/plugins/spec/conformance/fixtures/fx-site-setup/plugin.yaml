@@ -1,0 +1,30 @@
+specVersion: "0.1.0"
+id: fx-site-setup
+uuid: 252e306e-93a0-4ce0-a278-dbd6958615b7
+title: fx-site-setup (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+capabilities: [site:write]
+enableOptions:
+  - property: place
+    title: Place the region
+    inputMethod: boolean
+    default: true
+    scopes: [site]
+  - property: region
+    title: Which region
+    inputMethod: select
+    options: { footerPrimary: Footer, header: Header }
+    default: footerPrimary
+    scopes: [site]
+everySite: true
+hooks:
+  - name: plugin.after.enable
+  - name: plugin.after.enable
+    scopes: [site]
+  - name: plugin.after.disable
+    scopes: [site]

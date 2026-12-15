@@ -16,8 +16,9 @@ export async function step(backend, raw, vars = {}) {
     const r = await backend.fire(s.fire.hook, s.fire.subject ?? null, { previous: s.fire.previous, entity: s.fire.entity, transaction: tx });
     Object.assign(out, { subject: r.subject, veto: r.veto || null, warnings: r.warnings || [], marks: tx ? tx.marks : backend.currentTx ? backend.currentTx.marks : undefined });
   } else if (s.render) Object.assign(out, await backend.render(s.render.page, s.render));
-  else if (s.enable) Object.assign(out, await backend.enable(s.enable));
-  else if (s.disable) Object.assign(out, await backend.disable(s.disable));
+  // enable / disable: a plugin id, or { id, options } for its enable choices (spec/03)
+  else if (s.enable) Object.assign(out, typeof s.enable === "string" ? await backend.enable(s.enable) : await backend.enable(s.enable.id, { options: s.enable.options }));
+  else if (s.disable) Object.assign(out, typeof s.disable === "string" ? await backend.disable(s.disable) : await backend.disable(s.disable.id, { options: s.disable.options }));
   else if (s.config) Object.assign(out, await backend.saveConfig(s.config.plugin, s.config.values));
   else if (s.upgrade) Object.assign(out, await backend.upgrade(s.upgrade.plugin, s.upgrade.from));
   else if (s.save) { const r = await backend.saveEntity(s.save.type, s.save.record); Object.assign(out, { subject: r.record, veto: r.veto || null, warnings: r.warnings || [] }); }

@@ -682,4 +682,52 @@ class PluginPlatformTest extends TestCase
         $sent = json_decode(json_encode(HAXCMSPluginRoutes::contractForOutput($one), JSON_UNESCAPED_SLASHES), true);
         $this->assertSame('fxTallyVote', $sent['paths']['/x/api/v1/plugins/fx-tally/vote']['post']['operationId']);
     }
+
+    /** haxcms-plugins spec/13 region records: a plugin's region goes through core's region storage, on disk. */
+    public function testSiteEnableWritesAndDisableRemovesARegionRecordOnDisk(): void
+    {
+        $s = $this->site();
+        $h = $this->host($s);
+        $h->load([$this->fx('fx-site-setup')]);
+        $h->disable('fx-site-setup');
+        $r = $h->enable('fx-site-setup', ['options' => ['region' => 'header']]);
+        $this->assertSame(200, $r['status']);
+        $this->assertSame(['place' => true, 'region' => 'header'], $r['body']['options']);
+        $site = (object) ['siteDirectory' => $s['dir'], 'manifest' => $s['manifest']];
+        $storage = new JosIndexStorage((new EntityRegistry($site))->getDefinition('region'), ['site' => $site]);
+        $saved = $storage->get('fx-site-setup', ['scope' => 'site']);
+        $this->assertNotNull($saved, 'the region record is in the site\'s region storage');
+        $this->assertSame('header', ((array) $saved['metadata'])['region'] ?? null);
+        $this->assertSame('<p>fixture</p>', $saved['content']);
+        // the lifecycle subject named the site, not the system
+        $this->assertNotEmpty(array_filter($h->log, function ($l) {
+            return strpos((string) ($l['message'] ?? ''), 'fx-site-setup enabled scope=site site=6f1c2a3b') !== false;
+        }));
+        $this->assertSame(200, $h->disable('fx-site-setup')['status']);
+        $this->assertNull($storage->get('fx-site-setup', ['scope' => 'site']));
+    }
+
+    /** haxcms-plugins spec/03 enable choices: unknown keys and wrong kinds are refused before any hook runs. */
+    public function testEnableChoicesAreChecked(): void
+    {
+        $h = $this->host($this->site());
+        $h->load([$this->fx('fx-site-setup')]);
+        $h->disable('fx-site-setup');
+        $this->assertSame(400, $h->enable('fx-site-setup', ['options' => ['colour' => 'red']])['status']);
+        $this->assertSame(400, $h->enable('fx-site-setup', ['options' => ['place' => 'yes']])['status']);
+        $this->assertSame(400, $h->enable('fx-site-setup', ['options' => ['region' => 'sidebar']])['status']);
+        $ok = $h->enable('fx-site-setup', ['options' => ['place' => false]]);
+        $this->assertSame(['place' => false, 'region' => 'footerPrimary'], $ok['body']['options']);
+    }
+
+    public function testRegionRecordRules(): void
+    {
+        $good = ['id' => 'r1', 'title' => 'R', 'metadata' => ['region' => 'footerPrimary', 'visibility' => 'everywhere', 'page' => null], 'content' => ''];
+        $this->assertNull(HAXCMSPluginEngine::regionRecordProblem($good));
+        $this->assertNotNull(HAXCMSPluginEngine::regionRecordProblem(['id' => '../x'] + $good));
+        $this->assertNotNull(HAXCMSPluginEngine::regionRecordProblem($good + ['location' => 'x']));
+        $this->assertNotNull(HAXCMSPluginEngine::regionRecordProblem(['title' => ''] + $good));
+        $this->assertNotNull(HAXCMSPluginEngine::regionRecordProblem(['metadata' => ['region' => 'f', 'visibility' => 'page']] + $good));
+        $this->assertNotNull(HAXCMSPluginEngine::regionRecordProblem(['order' => -1] + $good));
+    }
 }

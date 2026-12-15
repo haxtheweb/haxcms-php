@@ -1056,6 +1056,9 @@ class HAXCMSPluginSystem
         if (in_array($id, $system['blocked'], true)) {
             return ['status' => 409, 'body' => ['error' => 'blocked by deployment config']];
         }
+        if (!$site && ($opts['everySite'] ?? false) === true) {
+            return self::enableEverySite($id, $opts);
+        }
         // install and enable hooks may read the site's records, which are not read while nothing is active
         $h = $site ? self::host($site, $opts + ['hydrate' => true]) : self::systemHost($opts);
         $p = $h ? $h->get($id) : null;
@@ -1066,19 +1069,67 @@ class HAXCMSPluginSystem
             // already on for every site: nothing to record for this one
             return ['status' => 200, 'body' => self::entryOf($site, $id, $opts)];
         }
-        $r = $p->status === 'active' || $p->status === 'inactive' ? ['status' => 200] : $h->enable($id);
+        $r = $p->status === 'active' || $p->status === 'inactive'
+            ? ['status' => 200]
+            : $h->enable($id, ['options' => $opts['options'] ?? null]);
         if ($r['status'] !== 200) {
             return $r;
         }
         HAXCMSPluginRecords::markEnabled(self::configDirOf($opts), $site, $id, [
             'version' => (string) ($p->manifest['version'] ?? ''),
             'by' => (string) ($opts['user']['name'] ?? ''),
+            'options' => $r['body']['options'] ?? null,
         ]);
         if (!$site) {
             // every site's engine has to see the new system list
             self::reset();
         }
         return ['status' => 200, 'body' => self::entryOf($site, $id, $opts)];
+    }
+
+    /**
+     * Turn a plugin with everySite on for every site instead of the system (spec/03, Every site): site by site, so each
+     * site runs its own hooks and can turn it off again, the same as hax plugin enable <id> --all-sites. Answers 409 for
+     * a plugin without everySite, and otherwise lists each site's result; a site that refuses does not stop the others.
+     * Mirrors haxcms-nodejs pluginSystem.enableEverySite.
+     */
+    public static function enableEverySite($id, array $opts = [])
+    {
+        $h = self::systemHost($opts);
+        $p = $h ? $h->get($id) : null;
+        if (!$p) {
+            return ['status' => 404, 'body' => ['error' => 'not installed']];
+        }
+        if (($p->manifest['everySite'] ?? false) !== true) {
+            return ['status' => 409, 'body' => ['error' => 'this plugin is not turned on site by site']];
+        }
+        $sitesDirectory = $opts['sitesDirectory'] ?? ($GLOBALS['HAXCMS']->sitesDirectory ?? '_sites');
+        $base = rtrim(self::rootOf($opts), '/') . '/' . $sitesDirectory;
+        $names = is_dir($base) ? array_values(array_diff(scandir($base) ?: [], ['.', '..'])) : [];
+        sort($names, SORT_STRING);
+        $sites = [];
+        foreach ($names as $name) {
+            if (!is_file("$base/$name/site.json")) {
+                continue;
+            }
+            $site = null;
+            try {
+                $site = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS']->loadSite($name) : null;
+            } catch (\Throwable $e) {
+                $site = null;
+            }
+            if (!$site || empty($site->manifest)) {
+                $sites[] = ['site' => $name, 'status' => 404];
+                continue;
+            }
+            $r = self::enable($site, $id, ['everySite' => false] + $opts);
+            $one = ['site' => $name, 'status' => $r['status']];
+            if ($r['status'] !== 200 && isset($r['body']['error'])) {
+                $one['error'] = $r['body']['error'];
+            }
+            $sites[] = $one;
+        }
+        return ['status' => 200, 'body' => ['id' => $id, 'everySite' => true, 'sites' => $sites]];
     }
 
     /** Disable a plugin for the system or for one site. Refusals come from the engine (required, dependents). */
@@ -1099,7 +1150,8 @@ class HAXCMSPluginSystem
         if ($site && in_array($id, $system['enabled'], true)) {
             return ['status' => 409, 'body' => ['error' => 'enabled for the whole system; a site cannot turn it off']];
         }
-        $r = $h->disable($id);
+        // its disable hooks get back the choices it was enabled with, to undo what they set up (spec/03)
+        $r = $h->disable($id, ['options' => HAXCMSPluginRecords::optionsOf(self::configDirOf($opts), $site, $id)]);
         if ($r['status'] !== 200) {
             return $r;
         }

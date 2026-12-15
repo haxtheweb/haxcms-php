@@ -155,6 +155,9 @@ class HAXCMSPluginCtxEntities
     public function get($type, $id = null)
     {
         $this->e->requireCap($this->p, $type, 'read');
+        if ($type === 'region') {
+            $this->e->requireSite('region records');
+        }
         $key = $type === 'site' ? ($id ?: $this->e->site['id']) : $id;
         $this->readRevs["$type:$key"] = $this->e->rev($type, $key);
         return $this->e->records[$type][$key] ?? null;
@@ -162,11 +165,17 @@ class HAXCMSPluginCtxEntities
     public function list($type, $query = [])
     {
         $this->e->requireCap($this->p, $type, 'read');
+        if ($type === 'region') {
+            $this->e->requireSite('region records');
+        }
         return $this->e->listRecords($type, $query);
     }
     public function delete($type, $id)
     {
         $this->e->requireCap($this->p, $type, 'write');
+        if ($type === 'region') {
+            $this->e->requireSite('region records');
+        }
         return $this->e->deleteEntity($type, $id);
     }
     public function save($type, $record)

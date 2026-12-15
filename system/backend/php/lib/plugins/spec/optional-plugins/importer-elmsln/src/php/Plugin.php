@@ -25,6 +25,222 @@ class ImporterElmslnPlugin {
   }
 
   /** The site's address without site.json, a trailing slash, a query or a fragment; null when it is not http(s). */
+  // --- table repair -------------------------------------------------------------------------------------------------
+  // ELMS:LN course tables often mark every cell of a body row as a header (<th>), so the numbers in them read, and
+  // look, like headers. repairTables keeps the first cell of a row as its row header and makes the rest of a row's
+  // header cells data cells (<td>), for rows that already have a data cell; a row of header cells only is a header row
+  // and stays. In <thead>, a header cell marked scope="row" is a column header (scope="col"). Rows holding a nested
+  // table are left as they are. Mirrors repairTables in src/nodejs/index.js.
+  const NAME_END = " \t\n\r\f/>";
+
+  private static function tagAt($lower, $k) {
+    $n = strlen($lower);
+    $i = $k + 1;
+    $close = $i < $n && $lower[$i] === '/';
+    if ($close) { $i++; }
+    $j = $i;
+    // a letter, then letters, digits or "-" (custom elements like lrnsys-button)
+    while ($j < $n && (($lower[$j] >= 'a' && $lower[$j] <= 'z') || ($j > $i && (($lower[$j] >= '0' && $lower[$j] <= '9') || $lower[$j] === '-')))) { $j++; }
+    if ($j === $i || ($j < $n && strpos(self::NAME_END, $lower[$j]) === false)) { return null; }
+    $end = strpos($lower, '>', $j);
+    if ($end === false) { return null; }
+    return ['close' => $close, 'name' => substr($lower, $i, $j - $i), 'end' => $end + 1];
+  }
+
+  private static function withScope($tag, $scope) {
+    $l = self::lower($tag);
+    $at = strpos($l, ' scope=');
+    $out = $tag;
+    if ($at !== false) {
+      $v = $at + 7;
+      if ($v < strlen($tag) && ($tag[$v] === '"' || $tag[$v] === "'")) {
+        $q = strpos($tag, $tag[$v], $v + 1);
+        if ($q === false) { return $tag; }
+        $stop = $q + 1;
+      } else {
+        $stop = $v;
+        while ($stop < strlen($tag) && strpos(self::NAME_END, $tag[$stop]) === false) { $stop++; }
+      }
+      $out = substr($tag, 0, $at) . substr($tag, $stop);
+    }
+    if ($scope === '') { return $out; }
+    return substr($out, 0, 3) . ' scope="' . $scope . '"' . substr($out, 3);
+  }
+
+  private static function repairRow($row, $inHead) {
+    $l = self::lower($row);
+    $hasTd = false;
+    for ($k = strpos($l, '<'); $k !== false; $k = strpos($l, '<', $k + 1)) {
+      $t = self::tagAt($l, $k);
+      if ($t && !$t['close'] && $t['name'] === 'td') { $hasTd = true; break; }
+    }
+    if (!$hasTd && !$inHead) { return $row; }
+    $out = '';
+    $from = 0;
+    $cell = 0;
+    $demoting = false;
+    for ($k = strpos($l, '<'); $k !== false; $k = strpos($l, '<', $k + 1)) {
+      $t = self::tagAt($l, $k);
+      if (!$t || ($t['name'] !== 'th' && $t['name'] !== 'td')) { continue; }
+      if ($t['close']) {
+        if ($t['name'] === 'th' && $demoting) {
+          $out .= substr($row, $from, $k - $from) . '</td>';
+          $from = $t['end'];
+          $demoting = false;
+        }
+        continue;
+      }
+      $tag = substr($row, $k, $t['end'] - $k);
+      if ($t['name'] === 'th' && $hasTd && $cell > 0) {
+        $out .= substr($row, $from, $k - $from) . '<td' . substr(self::withScope($tag, ''), 3);
+        $from = $t['end'];
+        $demoting = true;
+      } elseif ($t['name'] === 'th' && $inHead && strpos(self::lower($tag), ' scope="row"') !== false) {
+        $out .= substr($row, $from, $k - $from) . self::withScope($tag, 'col');
+        $from = $t['end'];
+      }
+      $cell++;
+    }
+    return $out . substr($row, $from);
+  }
+
+  public static function repairTables($html) {
+    $src = (string) $html;
+    $l = self::lower($src);
+    if (strpos($l, '<table') === false) { return $src; }
+    $out = '';
+    $from = 0;
+    $k = strpos($l, '<tr', 0);
+    while ($k !== false) {
+      $t = self::tagAt($l, $k);
+      if (!$t || $t['close'] || $t['name'] !== 'tr') { $k = strpos($l, '<tr', $k + 3); continue; }
+      $end = strpos($l, '</tr>', $t['end']);
+      if ($end === false) { break; }
+      $stop = $end + 5;
+      $nested = strpos(substr($l, $t['end'], $end - $t['end']), '<table') !== false;
+      if (!$nested) {
+        $before = substr($l, 0, $k);
+        $open = strrpos($before, '<thead');
+        $shut = strrpos($before, '</thead>');
+        $inHead = ($open === false ? -1 : $open) > ($shut === false ? -1 : $shut);
+        $out .= substr($src, $from, $k - $from) . self::repairRow(substr($src, $k, $stop - $k), $inHead);
+        $from = $stop;
+      }
+      $k = strpos($l, '<tr', $nested ? $t['end'] : $stop);
+    }
+    return $out . substr($src, $from);
+  }
+
+  // --- file links ---------------------------------------------------------------------------------------------------
+  // ELMS:LN shows an attached file as <span class="file">, a PDF-icon <img class="file-icon"> and a lrnsys-button
+  // labelled with the file name. repairFileLinks makes each such span one <worksheet-download> (link, file-size,
+  // title from the file name, label "File"). A span holding anything else is left as it was. Mirrors
+  // repairFileLinks in src/nodejs/index.js.
+  private static function attrOf($tag, $name) {
+    $l = self::lower($tag);
+    $from = 0;
+    while (true) {
+      $at = strpos($l, $name . '=', $from);
+      if ($at === false) { return null; }
+      $from = $at + 1;
+      if ($at === 0 || strpos(self::NAME_END, $l[$at - 1]) === false) { continue; }
+      $v = $at + strlen($name) + 1;
+      if ($v < strlen($tag) && ($tag[$v] === '"' || $tag[$v] === "'")) {
+        $q = strpos($tag, $tag[$v], $v + 1);
+        return $q === false ? null : substr($tag, $v + 1, $q - $v - 1);
+      }
+      $stop = $v;
+      while ($stop < strlen($tag) && strpos(self::NAME_END, $tag[$stop]) === false) { $stop++; }
+      return substr($tag, $v, $stop - $v);
+    }
+  }
+
+  private static function quoteAttr($s) { return str_replace('"', '&quot;', (string) $s); }
+
+  private static function fileTitle($label) {
+    $name = trim((string) $label);
+    $slash = strrpos($name, '/');
+    if ($slash !== false) { $name = substr($name, $slash + 1); }
+    $dot = strrpos($name, '.');
+    if ($dot !== false && $dot > 0 && strlen($name) - $dot <= 6) { $name = substr($name, 0, $dot); }
+    $out = '';
+    $space = false;
+    $chars = preg_split('//u', $name, -1, PREG_SPLIT_NO_EMPTY);
+    foreach ($chars as $c) {
+      $blank = $c === '_' || $c === '-' || $c === ' ' || $c === "\t" || $c === "\n";
+      if ($blank) { $space = $out !== ''; continue; }
+      if ($space) { $out .= ' '; $space = false; }
+      $out .= $c;
+    }
+    return $out;
+  }
+
+  private static function fileSize($type) {
+    $l = self::lower($type === null ? '' : $type);
+    $at = strpos($l, 'length=');
+    if ($at === false) { return ''; }
+    $i = $at + 7;
+    $digits = '';
+    while ($i < strlen($l) && $l[$i] >= '0' && $l[$i] <= '9') { $digits .= $l[$i]; $i++; }
+    return ltrim($digits, '0');
+  }
+
+  private static function fileLink($inner) {
+    $l = self::lower($inner);
+    $n = strlen($l);
+    $k = 0;
+    $skip = function () use (&$k, $l, $n) { while ($k < $n && strpos(" \t\n\r\f", $l[$k]) !== false) { $k++; } };
+    $skip();
+    $t = ($k < $n && $l[$k] === '<') ? self::tagAt($l, $k) : null;
+    if ($t && !$t['close'] && $t['name'] === 'img') {
+      $cls = self::attrOf(substr($inner, $k, $t['end'] - $k), 'class');
+      if ($cls === null || strpos(' ' . self::lower($cls) . ' ', ' file-icon ') === false) { return null; }
+      $k = $t['end'];
+      $skip();
+      $t = ($k < $n && $l[$k] === '<') ? self::tagAt($l, $k) : null;
+    }
+    if (!$t || $t['close'] || substr($l, $k + 1, 13) !== 'lrnsys-button') { return null; }
+    $open = substr($inner, $k, $t['end'] - $k);
+    $shut = strpos($l, '</lrnsys-button>', $t['end']);
+    if ($shut === false || trim(substr($l, $t['end'], $shut - $t['end'])) !== '') { return null; }
+    $k = $shut + 16;
+    $skip();
+    if ($k !== $n) { return null; }
+    $href = self::attrOf($open, 'href');
+    if ($href === null || trim($href) === '') { return null; }
+    $label = self::attrOf($open, 'label');
+    $title = self::fileTitle($label !== null ? $label : $href);
+    $size = self::fileSize(self::attrOf($open, 'type'));
+    return '<worksheet-download title="' . self::quoteAttr($title) . '" label="File"' . ($size !== '' ? ' file-size="' . $size . '"' : '') . ' link="' . self::quoteAttr(trim($href)) . '"></worksheet-download>';
+  }
+
+  public static function repairFileLinks($html) {
+    $src = (string) $html;
+    $l = self::lower($src);
+    if (strpos($l, 'lrnsys-button') === false) { return $src; }
+    $out = '';
+    $from = 0;
+    $k = strpos($l, '<span', 0);
+    while ($k !== false) {
+      $t = self::tagAt($l, $k);
+      if ($t && !$t['close'] && $t['name'] === 'span') {
+        $cls = self::attrOf(substr($src, $k, $t['end'] - $k), 'class');
+        $end = strpos($l, '</span>', $t['end']);
+        if ($cls !== null && trim(self::lower($cls)) === 'file' && $end !== false) {
+          $swap = self::fileLink(substr($src, $t['end'], $end - $t['end']));
+          if ($swap !== null) {
+            $out .= substr($src, $from, $k - $from) . $swap;
+            $from = $end + 7;
+            $k = strpos($l, '<span', $from);
+            continue;
+          }
+        }
+      }
+      $k = strpos($l, '<span', $k + 5);
+    }
+    return $out . substr($src, $from);
+  }
+
   public static function siteBase($url) {
     $u = preg_replace('/[?#].*$/s', '', trim((string) $url));
     if (!preg_match('~^https?://[^/?#\s]+~i', $u)) { return null; }
@@ -145,7 +361,7 @@ class ImporterElmslnPlugin {
         $unreachable++;
         // a page that could not be read keeps a link to where it was, so nothing is lost silently
         if ($url !== null) { $items[$k]['content'] = '<p>This page could not be read from <a href="' . self::escapeAttr($url) . '">' . self::escapeAttr($url) . '</a>.</p>'; }
-      } elseif (trim($html) !== '') { $items[$k]['content'] = trim($html); }
+      } elseif (trim($html) !== '') { $items[$k]['content'] = self::repairFileLinks(self::repairTables(trim($html))); }
     }
     $files = self::listedFiles($base, $json);
     $title = trim(self::text($json['title'] ?? null));

@@ -308,6 +308,28 @@ export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIM
   }
 }
 // implements entries are a name or { name, accepts }
+// a region record (spec/13, region records; the same rules core's region storage keeps): an id core accepts, the
+// fields a region has, a title, which region it goes in and who sees it. Returns what is wrong, or null.
+const REGION_FIELDS = ["id", "title", "order", "metadata", "content"];
+const REGION_KEY = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
+const REGION_VISIBILITIES = ["everywhere", "page", "pageAndChildren"];
+export function regionRecordProblem(record) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) return "a record is an object";
+  if (!REGION_KEY.test(String(record.id ?? ""))) return "the id is 1 to 128 letters, digits, dashes or underscores";
+  const extra = Object.keys(record).find((k) => !REGION_FIELDS.includes(k));
+  if (extra) return `"${extra}" is not a field of a region`;
+  const title = typeof record.title === "string" ? Array.from(record.title).length : 0;
+  if (title < 1 || title > 200) return "title is text of 1 to 200 characters";
+  if (record.order !== undefined && !(Number.isInteger(record.order) && record.order >= 0)) return "order is a whole number from 0";
+  const m = record.metadata;
+  if (!m || typeof m !== "object" || Array.isArray(m)) return "metadata names the region";
+  const name = typeof m.region === "string" ? Array.from(m.region).length : 0;
+  if (name < 1 || name > 64) return "metadata.region is a region name of 1 to 64 characters";
+  if (!REGION_VISIBILITIES.includes(m.visibility)) return `metadata.visibility is one of ${REGION_VISIBILITIES.join(", ")}`;
+  if (m.visibility !== "everywhere" && typeof m.page !== "string") return "metadata.page names the page it shows on";
+  if (record.content !== undefined && typeof record.content !== "string") return "content is text";
+  return null;
+}
 const implEntry = (m, name) => (m.implements || []).map((e) => (typeof e === "string" ? { name: e } : e)).find((e) => e.name === name) || null;
 const contractMethod = (name, op) => camelHook(name) + op[0].toUpperCase() + op.slice(1);
 const SPEC_VERSION = SPEC_PACKAGE.version;
@@ -351,6 +373,8 @@ export const REGISTRY_REFUSALS = Object.freeze({
   locked: "locked by deployment config",
   systemEnabled: "enabled for the whole system; a site cannot turn it off",
   settingsScope: "these settings are not saved in this scope",
+  // a system enable with everySite for a plugin whose manifest does not say everySite (spec/03, Every site)
+  notEverySite: "this plugin is not turned on site by site",
 });
 
 export class MemoryBackend {
@@ -521,6 +545,9 @@ export class MemoryBackend {
         dependencies: (m.dependencies || []).map((d) => d.split("@")[0]),
         // works better with these (spec/02): a screen offers them, never turns them on
         suggests: (m.suggests || []).map((d) => d.split("@")[0]),
+        // the enable choices asked in this scope, and whether its work is per site (spec/03)
+        enableOptions: (m.enableOptions || []).filter((f) => !f.scopes || f.scopes.includes(this.scopeName())).map(({ scopes, ...f }) => f),
+        everySite: m.everySite === true,
         // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
         settingsForm: (p.form || []).length > 0,
         admin: p.admin || null,
@@ -872,11 +899,37 @@ export class MemoryBackend {
   }
 
   // ---- enable / disable (spec/03) ----
-  async enable(id) {
+  // where this engine runs: one site's engine, or the system's (spec/06, Scopes)
+  scopeName() { return this.site ? "site" : "system"; }
+  // the subject of plugin.* lifecycle hooks: which plugin, where, and the enable choices it was given
+  lifecycleSubject(p, options) {
+    return { id: p.id, version: p.manifest.version, scope: this.scopeName(), ...(this.site ? { siteId: this.site.id } : {}), ...(options ? { options } : {}) };
+  }
+  // the enable choices a plugin declares for this scope (spec/03, Enable choices): fields of the settings-form kind,
+  // asked once when it is turned on, passed to its install and enable hooks and kept on its record. Unknown keys and
+  // values of the wrong kind are refused; a choice left out takes its default.
+  enableChoices(p, given) {
+    const fields = (p.manifest.enableOptions || []).filter((f) => !f.scopes || f.scopes.includes(this.scopeName()));
+    if (!fields.length) return given && Object.keys(given).length ? { error: "this plugin has no enable choices here" } : { options: null };
+    const values = given && typeof given === "object" && !Array.isArray(given) ? given : {};
+    for (const k of Object.keys(values)) if (!fields.some((f) => f.property === k)) return { error: `unknown enable choice: ${k}` };
+    const options = {};
+    for (const f of fields) {
+      const v = Object.prototype.hasOwnProperty.call(values, f.property) ? values[f.property] : f.default;
+      if (v === undefined) continue;
+      const ok = f.inputMethod === "boolean" ? typeof v === "boolean" : f.inputMethod === "select" ? Object.prototype.hasOwnProperty.call(f.options || {}, String(v)) : typeof v === "string" && v.length <= 1000;
+      if (!ok) return { error: `enable choice ${f.property} has the wrong kind of value` };
+      options[f.property] = v;
+    }
+    return { options };
+  }
+  async enable(id, opts = {}) {
     const p = this.get(id);
     if (!p) return { status: 404, body: { error: "not installed" } };
     if (p.status === "refused") return { status: 409, body: { error: p.reason } };
-    const subject = { id, version: p.manifest.version, scope: "system" };
+    const choices = this.enableChoices(p, opts.options);
+    if (choices.error) return { status: 400, body: { error: choices.error } };
+    const subject = this.lifecycleSubject(p, choices.options);
     const wasStatus = p.status;
     await this.loadEntry(p);
     if (p.status === "failed" && !p.entry && p.reason && p.reason.startsWith("entry failed")) return { status: 409, body: { error: p.reason, status: "failed", previous: wasStatus } };
@@ -886,15 +939,16 @@ export class MemoryBackend {
     p.reason = null;
     p.status = "active"; // hooks of the plugin itself run during its own enable
     try {
-      const first = !this.installed.has(`${id}:system`);
+      const installKey = `${id}:${this.site ? this.site.id : "system"}`;
+      const first = !this.installed.has(installKey);
       for (const name of [...(first ? ["plugin.before.install"] : []), "plugin.before.enable"]) {
         const r = await this.fire(name, subject, { strict: true });
         if (r.veto) throw new Error(r.veto.message);
       }
-      if (first) { this.installed.add(`${id}:system`); await this.moveLegacySettings(p); await this.fire("plugin.after.install", subject, { strict: true }); }
+      if (first) { this.installed.add(installKey); await this.moveLegacySettings(p); await this.fire("plugin.after.install", subject, { strict: true }); }
       await this.fire("plugin.after.enable", subject, { strict: true });
       await this.refreshStatus(p);
-      return { status: 200, body: { id, status: p.status } };
+      return { status: 200, body: { id, status: p.status, ...(choices.options ? { options: choices.options } : {}) } };
     } catch (e) {
       p.status = "failed"; p.reason = e.message;
       this.log.push({ level: "error", plugin: id, message: `enable failed: ${e.message}` });
@@ -902,13 +956,14 @@ export class MemoryBackend {
     }
   }
 
-  async disable(id) {
+  // opts.options: the choices it was enabled with (its record keeps them), so its disable hooks can undo what they set up
+  async disable(id, opts = {}) {
     const p = this.get(id);
     if (!p) return { status: 404, body: { error: "not installed" } };
     if (p.manifest.required) return { status: 409, body: { error: "required plugins cannot be disabled" } };
     const dependents = this.plugins.filter((x) => (x.status === "active" || x.status === "inactive") && (x.manifest.dependencies || []).some((d) => d.split("@")[0] === id)).map((x) => x.id);
     if (dependents.length) return { status: 409, body: { error: "other plugins depend on it", dependents } };
-    const subject = { id, version: p.manifest.version, scope: "system" };
+    const subject = this.lifecycleSubject(p, opts.options || null);
     const r = await this.fire("plugin.before.disable", subject);
     if (r.veto) return { status: r.veto.status || 409, body: { error: r.veto.message } };
     await this.fire("plugin.after.disable", subject);
@@ -1104,7 +1159,7 @@ export class MemoryBackend {
       entities: {
         get: async (type, id) => {
           backend.requireCap(p, type, "read");
-          if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
+          if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
           const key = type === "site" ? id || backend.site.id : id;
           const r = (backend.records[type] || {})[key];
           readRevs.set(`${type}:${key}`, backend.rev(type, key));
@@ -1112,11 +1167,11 @@ export class MemoryBackend {
         },
         // query `listed: true` on pages: what an anonymous visitor can open (published, not hidden from the menu, not a
         // fragment such as region content); feeds, sitemaps, search and llms.txt all use the same rule (spec/13)
-        list: async (type, query = {}) => { backend.requireCap(p, type, "read"); if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.listRecords(type, query).map((r) => structuredClone(r)); },
-        delete: async (type, id) => { backend.requireCap(p, type, "write"); if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.deleteEntity(type, id); },
+        list: async (type, query = {}) => { backend.requireCap(p, type, "read"); if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.listRecords(type, query).map((r) => structuredClone(r)); },
+        delete: async (type, id) => { backend.requireCap(p, type, "write"); if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.deleteEntity(type, id); },
         save: async (type, record) => {
           backend.requireCap(p, type, "write");
-          if (["site", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
+          if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
           const key = type === "site" ? record.id || backend.site.id : record.id || record.uuid;
           const seen = readRevs.get(`${type}:${key}`);
           // a copy read before someone else changed the record is refused rather than silently overwriting their change
@@ -1346,7 +1401,8 @@ export class MemoryBackend {
 
   // ---- core entities (spec/13 ctx.entities) ----
   requireCap(p, type, action) {
-    const area = { site: "site", page: "items", file: "files", config: "settings" }[type];
+    // regions are the site's own config (spec/13, region records), read and written with the site capabilities
+    const area = { site: "site", region: "site", page: "items", file: "files", config: "settings" }[type];
     if (!area) return;
     const caps = p.manifest.capabilities || [];
     const ok = caps.includes(`${area}:${action}`) || (action === "read" && caps.includes(`${area}:write`));
@@ -1363,7 +1419,8 @@ export class MemoryBackend {
   bump(type, id) { const k = `${type}:${id}`; this.revs.set(k, (this.revs.get(k) || 0) + 1); }
   rev(type, id) { return this.revs.get(`${type}:${id}`) || 0; }
   async saveEntity(type, record) {
-    if (["site", "page", "file"].includes(type)) this.requireSite(`${type} records`);
+    if (["site", "region", "page", "file"].includes(type)) this.requireSite(`${type} records`);
+    if (type === "region") { const bad = regionRecordProblem(record); if (bad) throw new Error(`region record: ${bad}`); }
     const id = type === "site" ? record.id || this.site.id : record.id || record.uuid;
     const store = (this.records[type] = this.records[type] || {});
     const previous = store[id] ? structuredClone(store[id]) : undefined;
@@ -1543,6 +1600,7 @@ export class MemoryBackend {
     if (type === "page") return { scope: "site", path: record && typeof record.location === "string" && record.location ? record.location : `pages/${record && record.id}/index.html` };
     if (type === "site") return { scope: "site", path: "site.json" };
     if (type === "file") return { scope: "site", path: `files/${record && (record.name || record.id)}` };
+    if (type === "region") return { scope: "site", path: "_config/entities/regions.json" };
     return { scope: this.site ? "siteData" : "system", path: `entities/${type}/${record && record.id}.json` };
   }
 
@@ -1873,6 +1931,8 @@ export class MemoryBackend {
       const ownConfig = name.startsWith("config.") && configOf === p.id && p.status === "inactive";
       if (!(p.status === "active" || ownConfig || (includeInactive && p.status === "inactive") || (includeInactive && p.status === "enabled"))) return;
       for (const sub of p.manifest.hooks || []) {
+        // a subscription limited to some scopes runs only in an engine of one of them (spec/06, Scopes)
+        if (sub.scopes && !sub.scopes.includes(this.scopeName())) continue;
         let depthMatch = 0;
         let matches = false;
         const entityOk = (list) => { if (!list || !entity) return true; const i = lineage.findIndex((t) => list.includes(t)); depthMatch = i; return i >= 0; };

@@ -4073,6 +4073,12 @@ paths:
           userTokenHeader: []
       parameters:
         - $ref: "#/components/parameters/PluginId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PluginEnableRequest"
       responses:
         "200":
           description: The plugin was enabled
@@ -4085,6 +4091,12 @@ paths:
                     properties:
                       data:
                         $ref: "#/components/schemas/PluginToggleResult"
+        "400":
+          description: An unknown enable choice, or one with the wrong kind of value
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -5692,6 +5704,18 @@ components:
         settingsForm:
           type: boolean
           description: The plugin declares a settings form with at least one field
+        enableOptions:
+          type: array
+          description: >-
+            The enable choices asked when turning it on in this scope
+            (haxcms-plugins spec/03, Enable choices); empty asks nothing
+          items:
+            $ref: "#/components/schemas/PluginEnableOption"
+        everySite:
+          type: boolean
+          description: >-
+            Its work is per site: the system screen offers to turn it on for
+            every site instead of the system (haxcms-plugins spec/03, Every site)
         admin:
           type: object
           nullable: true
@@ -5737,7 +5761,70 @@ components:
           type: string
         status:
           type: string
+        options:
+          type: object
+          description: The enable choices it was turned on with, defaults filled in
+          additionalProperties:
+            oneOf:
+              - type: boolean
+              - type: string
+        everySite:
+          type: boolean
+          description: System enable with everySite only; it was turned on site by site
+        sites:
+          type: array
+          description: System enable with everySite only; each site's result
+          items:
+            type: object
+            properties:
+              site:
+                type: string
+              status:
+                type: integer
+              error:
+                type: string
       additionalProperties: true
+    PluginEnableOption:
+      type: object
+      description: One enable choice (the manifest's enableOptions, haxcms-plugins spec/03)
+      required: [property, title, inputMethod]
+      properties:
+        property:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        inputMethod:
+          type: string
+          enum: [boolean, select, textfield]
+        options:
+          type: object
+          description: select only; value to label
+          additionalProperties:
+            type: string
+        default:
+          oneOf:
+            - type: boolean
+            - type: string
+    PluginEnableRequest:
+      type: object
+      description: The plugin's enable choices, or everySite to turn it on site by site
+      properties:
+        options:
+          type: object
+          description: Values for the plugin's enableOptions; unknown keys or values of the wrong kind are refused with 400
+          additionalProperties:
+            oneOf:
+              - type: boolean
+              - type: string
+        everySite:
+          type: boolean
+          description: >-
+            For a plugin with everySite: turn it on for every site, site by
+            site, instead of for the system (the same as hax plugin enable
+            <id> --all-sites)
+      additionalProperties: false
     PluginSettings:
       type: object
       properties:

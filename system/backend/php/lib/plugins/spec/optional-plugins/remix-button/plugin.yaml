@@ -1,0 +1,36 @@
+# Remix with HAX (https://github.com/haxtheweb/issues/issues/2743): a button in a site's footer that opens a copy of
+# the site in HAX in the browser to remix, when the site's license allows it. Turned on for a site, it places one region
+# record holding <site-remix-button> in the footer; turned off, it takes that record away again. The button itself
+# reads the site's license and hides when remixing isn't allowed.
+specVersion: "0.1.0"
+id: remix-button
+uuid: 879995c2-d231-475a-bcf2-c17d74e43c66
+title: Remix with HAX button
+description: Adds a "Remix with HAX" button to each page's footer, so visitors can open a copy of the site in HAX when its license allows it.
+version: 0.1.0
+category: content
+icon: hax:remix
+tags: [remix, lineage, footer]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true                         # ships with HAXcms; off until a site turns it on
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+staticCapable: true                # the region is stamped into published pages
+capabilities: ["site:write"]       # it writes one region record on the site (spec/13, region records)
+everySite: true                    # its work is per site: the system screen offers to turn it on for every site
+enableOptions:
+  - property: region
+    title: Where the button goes
+    description: The footer region of the site's theme. Most themes have the main footer; some also have a second one.
+    inputMethod: select
+    options: { footerPrimary: Footer, footerSecondary: Second footer }
+    default: footerPrimary
+    scopes: [site]
+hooks:
+  - name: plugin.after.enable      # place the button's region record on this site
+    scopes: [site]
+  - name: plugin.after.disable     # take it away again
+    scopes: [site]

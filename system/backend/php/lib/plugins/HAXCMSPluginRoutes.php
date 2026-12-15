@@ -302,6 +302,17 @@ class HAXCMSPluginRoutes
             return true;
         }
         $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
+        // an enable may carry the plugin's enable choices, and the system enable everySite (spec/03)
+        if ($m[2] === 'enable') {
+            $body = self::requestBody($context);
+            $body = is_array($body) ? $body : [];
+            if (isset($body['options']) && is_array($body['options']) && ($body['options'] === [] || array_keys($body['options']) !== range(0, count($body['options']) - 1))) {
+                $opts['options'] = $body['options'];
+            }
+            if ($scope === 'system' && ($body['everySite'] ?? null) === true) {
+                $opts['everySite'] = true;
+            }
+        }
         try {
             $r = $m[2] === 'enable' ? HAXCMSPluginSystem::enable($site, $m[1], $opts) : HAXCMSPluginSystem::disable($site, $m[1], $opts);
         } catch (\Throwable $e) {

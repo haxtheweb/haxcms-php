@@ -19,6 +19,8 @@
 require_once __DIR__ . '/HAXCMSPluginEngine.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/../SanitizeContent.php';
+require_once __DIR__ . '/../EntityRegistry.php';
+require_once __DIR__ . '/../JosIndexStorage.php';
 
 class HAXCMSPluginHost extends HAXCMSPluginEngine
 {
@@ -105,6 +107,61 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         foreach ($m->items ?: [] as $it) {
             $this->records['page'][$it->id] = self::json(get_object_vars($it)) + ['content' => $this->readPage($it)];
         }
+        // region records come from core's region storage (spec/13, region records)
+        $this->records['region'] = [];
+        $storage = $this->regionStorage();
+        if ($storage) {
+            foreach ($storage->readIndex('site') as $item) {
+                $full = $storage->get($item['id'], ['scope' => 'site']);
+                if ($full) {
+                    $this->records['region'][$item['id']] = self::json($full);
+                }
+            }
+        }
+    }
+    /** The site's region storage (mirrors haxcms-nodejs regions.siteRegionStorage), or null when it has none. */
+    private function regionStorage()
+    {
+        if (!$this->manifest || !$this->siteDirectory) {
+            return null;
+        }
+        try {
+            $site = (object) ['siteDirectory' => $this->siteDirectory, 'manifest' => $this->manifest];
+            $definition = (new EntityRegistry($site))->getDefinition('region');
+            if (!$definition || !$definition->isEnabled()) {
+                return null;
+            }
+            return new JosIndexStorage($definition, ['site' => $site]);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+    /**
+     * Security (SEC-SANITIZE): a plugin's region save goes through core's region storage, which checks its fields
+     * and sanitizes its content like page content; what is kept is what the storage wrote.
+     */
+    private function saveRegion($record)
+    {
+        $storage = $this->regionStorage();
+        if (!$storage) {
+            $this->hydrate();
+            throw new RuntimeException('this site has no region storage');
+        }
+        $put = [
+            'id' => $record['id'],
+            'title' => $record['title'],
+            'metadata' => $record['metadata'],
+            'content' => is_string($record['content'] ?? null) ? $record['content'] : '',
+        ];
+        if (array_key_exists('order', $record)) {
+            $put['order'] = $record['order'];
+        }
+        try {
+            $this->records['region'][$record['id']] = self::json($storage->put($put, ['scope' => 'site']));
+        } catch (\Throwable $e) {
+            $this->hydrate();
+            throw $e;
+        }
     }
     /** Re-reads site.json and the page files (records are what is on disk, not what was last held in memory). */
     public function reload()
@@ -132,6 +189,9 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         }
         foreach ($this->records['page'] ?? [] as $r) {
             $this->writeToDisk('page', $r);
+        }
+        foreach ($this->records['region'] ?? [] as $r) {
+            $this->writeToDisk('region', $r);
         }
     }
     private static function slug($t)
@@ -265,6 +325,10 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         if (!$m) {
             return;
         }
+        if ($type === 'region') {
+            $this->saveRegion($record);
+            return;
+        }
         if ($type === 'page') {
             $item = $m->getItemById($record['id']);
             if (!$item) {
@@ -311,6 +375,13 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     }
     protected function removeFromDisk($type, $id, $previous)
     {
+        if ($type === 'region' && $this->manifest) {
+            $storage = $this->regionStorage();
+            if ($storage) {
+                $storage->remove($id, ['scope' => 'site']);
+            }
+            return;
+        }
         if ($type !== 'page' || !$this->manifest) {
             return;
         }
