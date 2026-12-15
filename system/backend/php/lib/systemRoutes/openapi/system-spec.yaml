@@ -1646,6 +1646,97 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/configuration/performance:
+    get:
+      tags:
+        - settings
+      operationId: getPerformanceSettings
+      summary: Return performance settings (the page cache) and what is in effect
+      description: >
+        The page cache answers anonymous visitors' page loads from a stored
+        copy of the rendered page (haxcms-php lib/PageCache.php). It is on
+        unless turned off here, per site (site settings pageCache), or by
+        HAXCMS_PAGE_CACHE=off in the server environment. `active` and
+        `activeStorage` report what this server is doing; a backend that has
+        no page cache reports active false.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Performance settings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/PerformanceSettingsData"
+                additionalProperties: true
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags:
+        - settings
+      operationId: getPerformanceSettingsPost
+      summary: Return performance settings (read alias of GET)
+      description: >
+        Read-only alias of GET /configuration/performance. POST is accepted
+        for callers that prefer POST over GET but does not write; use PATCH to
+        update performance settings.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Performance settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    patch:
+      tags:
+        - settings
+      operationId: savePerformanceSettingsPatch
+      summary: Update performance settings (the page cache)
+      description: >
+        Write operation: turns the page cache on or off for the whole install
+        and picks where it keeps pages (auto, memory, disk). Saved in the
+        performance block of the system config, which the page cache reads
+        before HAXcms loads. A site can still opt out in its own settings.
+        Single-user deployment assumption: the NodeJS backend does not model
+        an admin/superUser tier; settings are written by the single
+        authenticated dashboard user.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PerformanceSettingsRequest"
+      responses:
+        "200":
+          description: Performance settings update response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/PerformanceSettingsData"
+                additionalProperties: true
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /system/api/v1/configuration/schema-files/operations:
     post:
       tags:
@@ -4743,6 +4834,33 @@ components:
       type: object
       description: Media settings payload
       additionalProperties: true
+    PerformanceSettingsRequest:
+      type: object
+      description: Performance settings update payload
+      required:
+        - performanceSettings
+      properties:
+        performanceSettings:
+          type: object
+          required:
+            - pageCache
+          properties:
+            pageCache:
+              type: object
+              description: Send enabled, storage or both.
+              properties:
+                enabled:
+                  type: boolean
+                  description: Whether anonymous page loads may come from the page cache.
+                storage:
+                  type: string
+                  enum: [auto, memory, disk]
+                  description: >
+                    Where pages are kept. auto picks disk on HAXiam, memory
+                    where APCu is loaded and disk otherwise.
+              additionalProperties: false
+          additionalProperties: false
+      additionalProperties: false
     LocalizationSettings:
       type: object
       description: >
@@ -5410,6 +5528,32 @@ components:
             here since, reads as the default. An upload of a format this
             setting turns off is refused with ".<ext> uploads are turned off
             in Media settings".
+      additionalProperties: true
+    PerformanceSettingsData:
+      type: object
+      description: Stored performance settings and what this server does with them
+      properties:
+        pageCache:
+          type: object
+          properties:
+            enabled:
+              type: boolean
+              description: The stored setting; true unless turned off.
+            storage:
+              type: string
+              enum: [auto, memory, disk]
+            active:
+              type: boolean
+              description: Whether this server is serving pages from the cache now.
+            activeStorage:
+              type: string
+              nullable: true
+              enum: [memory, disk, null]
+              description: Where pages are kept now; null when not active.
+            environmentOff:
+              type: boolean
+              description: HAXCMS_PAGE_CACHE=off in the environment overrides the setting.
+          additionalProperties: true
       additionalProperties: true
     LocalizationSettingsData:
       type: object

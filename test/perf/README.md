@@ -25,10 +25,11 @@ shared CPUs its own work counts against the server. Each step reports the
 generator's CPU and lag, so you can see when it is the bottleneck.
 
 Other modes: `--visit page` (only the page landing: pages/s, comparable with
-other CMSs), `--visitor-login` (every landing carries a login cookie, so no page
-cache may answer it), `--url-list <file>` (land on any URLs, any CMS), and
-`DOCKER_RUN_FLAGS="-e HAXCMS_PAGE_CACHE=off"` to run the server without the
-anonymous page cache prototype (`system/backend/php/lib/AnonymousPageCache.php`).
+other CMSs), `--visitor-login` (every landing carries a login cookie, so the
+page cache never answers it), and `--url-list <file>` (land on any URLs, any
+CMS). `DOCKER_RUN_FLAGS="-e HAXCMS_PAGE_CACHE=off"` runs the server without
+the page cache (`system/backend/php/lib/PageCache.php`), which is on by
+default; `-e HAXCMS_PAGE_CACHE=disk` forces its disk store.
 
 ## What is measured
 

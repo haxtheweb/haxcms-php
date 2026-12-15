@@ -91,7 +91,8 @@ if (!function_exists('haxcmsSystemSettingsRequiresUserTokenHeader')) {
                 $route === 'v1/blocks' ||
                 $route === 'v1/configuration/api-keys' ||
                 $route === 'v1/configuration/media' ||
-                $route === 'v1/configuration/localization'
+                $route === 'v1/configuration/localization' ||
+                $route === 'v1/configuration/performance'
             )
         ) {
             return true;
@@ -131,6 +132,7 @@ if (!function_exists('haxcmsSystemSettingsRequiresUserTokenHeader')) {
                 'v1/configuration/api-keys',
                 'v1/configuration/media',
                 'v1/configuration/localization',
+                'v1/configuration/performance',
             );
             if (in_array($route, $readRoutesGetOnly, true)) {
                 return true;
@@ -466,6 +468,18 @@ return function ($context) {
         else {
             $response = haxcmsSystemSettingsInvokeAsPost(
                 array($operations, 'saveLocalizationSettings')
+            );
+        }
+    }
+    else if ($route === 'v1/configuration/performance') {
+        if ($method === 'GET' || $method === 'POST') {
+            $response = haxcmsSystemSettingsInvokeAsPost(
+                array($operations, 'getPerformanceSettings')
+            );
+        }
+        else {
+            $response = haxcmsSystemSettingsInvokeAsPost(
+                array($operations, 'savePerformanceSettings')
             );
         }
     }

@@ -1,8 +1,6 @@
 <?php
-// PROTOTYPE: answer anonymous page loads from the page cache before
-// anything else loads (lib/AnonymousPageCache.php)
-include_once __DIR__ . '/lib/AnonymousPageCache.php';
-AnonymousPageCache::handle();
+// the page cache (lib/PageCache.php) answers visitors before HAXcms loads
+include_once __DIR__ . '/lib/PageCache.php';
 // basic global debugging
 function haxGlobalDebug()
 {
@@ -73,6 +71,8 @@ if (file_exists($here . '/_config/IAM')) {
   }
 }
 define('HAXCMS_ROOT', $here);
+// a visitor's page from the page cache ends the request here
+HAXCMSPageCache::handle(HAXCMS_ROOT);
 // the whole CMS as one object
 include_once 'lib/HAXCMS.php';
 // invoke the CMS

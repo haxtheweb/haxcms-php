@@ -17,6 +17,8 @@ class OperationsMethodMap {
       'saveMediaSettings' => dirname(__FILE__) . '/saveMediaSettings.php',
       'getLocalizationSettings' => dirname(__FILE__) . '/getLocalizationSettings.php',
       'saveLocalizationSettings' => dirname(__FILE__) . '/saveLocalizationSettings.php',
+      'getPerformanceSettings' => dirname(__FILE__) . '/getPerformanceSettings.php',
+      'savePerformanceSettings' => dirname(__FILE__) . '/savePerformanceSettings.php',
       'saveOutline' => dirname(__FILE__) . '/saveOutline.php',
       'createNode' => dirname(__FILE__) . '/createNode.php',
       'saveNode' => dirname(__FILE__) . '/saveNode.php',

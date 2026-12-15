@@ -264,6 +264,9 @@ trait OperationsRouteSaveManifest {
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade'])) {
           $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade']);
         }
+        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-pageCache'])) {
+          $site->manifest->metadata->site->settings->pageCache = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-pageCache']);
+        }
         if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID'])) {
           $site->manifest->metadata->site->settings->gaID = SanitizeContent::sanitizeSettingText($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID']);
         }

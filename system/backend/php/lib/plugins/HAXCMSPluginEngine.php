@@ -1974,6 +1974,9 @@ class HAXCMSPluginEngine
             mkdir(dirname($full), 0775, true);
         }
         file_put_contents($full, base64_decode((string) $data));
+        if (class_exists('HAXCMSPageCache', false)) {
+            HAXCMSPageCache::changed();
+        }
         return ['path' => $path];
     }
     public function rememberFile($full)

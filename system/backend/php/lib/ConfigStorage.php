@@ -364,6 +364,7 @@ class ConfigStorage implements EntityStorage
             $this->secret ? 0600 : null,
             $this->directoryMode($options)
         );
+        self::pageCacheChanged();
         return $stored;
     }
 
@@ -405,6 +406,9 @@ class ConfigStorage implements EntityStorage
             }
             if ($existed && class_exists('HAXCMSPluginTrace', false)) {
                 HAXCMSPluginTrace::file('delete', $file);
+            }
+            if ($existed) {
+                self::pageCacheChanged();
             }
         });
     }
@@ -456,6 +460,14 @@ class ConfigStorage implements EntityStorage
      * $mode is set on the temp file before anything is written to it;
      * $directoryMode is the mode for folders this write has to make.
      */
+    /** A config entity changed: pages rendered from it render fresh (lib/PageCache.php). */
+    private static function pageCacheChanged()
+    {
+        if (class_exists('HAXCMSPageCache', false)) {
+            HAXCMSPageCache::changed();
+        }
+    }
+
     public static function writeFileAtomic($target, $contents, $mode = null, $directoryMode = 0755)
     {
         $directory = dirname($target);

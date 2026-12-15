@@ -15,6 +15,8 @@ trait OperationsMethods {
   use OperationsRouteSaveMediaSettings;
   use OperationsRouteGetLocalizationSettings;
   use OperationsRouteSaveLocalizationSettings;
+  use OperationsRouteGetPerformanceSettings;
+  use OperationsRouteSavePerformanceSettings;
   use OperationsRouteSaveOutline;
   use OperationsRouteCreateNode;
   use OperationsRouteSaveNode;
