@@ -33,6 +33,17 @@
  *   --start-rate <n>        default 1     --factor <n>  default 1.3   --max-rate <n> default 400
  *   --step-seconds <n>      seconds per step (default 30)
  *   --think <s>             seconds between in-site clicks (default 1)
+ *   --visit page            a visit is only the page landing (no site.json, no
+ *                           clicks): pages/s, comparable with other systems
+ *   --visitor-cookie <c>    Cookie header visitors send on the landing, e.g. a
+ *                           HAXcms login cookie (signed-in readers, which no page
+ *                           cache may serve)
+ *   --visitor-login         log in once and send that login cookie
+ *                           (haxcms_refresh_token) with every landing: readers
+ *                           with a session, as on a site that requires login
+ *   --url-list <file>       land on these URLs (one per line) instead of the
+ *                           fixture's pages: any site, any CMS; use with --visit
+ *                           page (implied, with no editors and no calibration)
  *   --editors <n>           background editors (default 2; 0 for none)
  *   --editor-think <s>      seconds between an editor's saves (default 10)
  *   --timeout <s>           a request slower than this is an error (default 30)
@@ -65,7 +76,7 @@ require __DIR__ . '/lib/Fixture.php';
 // ------------------------------------------------------------------ options
 
 $opt = getopt('', array(
-  'base-url:', 'user:', 'pass:', 'site:', 'sites-dir:', 'rates:', 'start-rate:', 'factor:',
+  'base-url:', 'user:', 'pass:', 'visit:', 'visitor-cookie:', 'visitor-login', 'url-list:', 'site:', 'sites-dir:', 'rates:', 'start-rate:', 'factor:',
   'max-rate:', 'step-seconds:', 'think:', 'editors:', 'editor-think:', 'timeout:', 'slow-ms:',
   'painful-ms:', 'fail-ms:', 'fail-errors:', 'server-cpu-file:', 'server-cpus:',
   'fpm-status-url:', 'server-info:', 'calibrate:', 'out:', 'help',
@@ -92,6 +103,9 @@ $cfg = array(
   'maxRate' => (float) (isset($opt['max-rate']) ? $opt['max-rate'] : 400),
   'stepSeconds' => (float) (isset($opt['step-seconds']) ? $opt['step-seconds'] : 30),
   'think' => (float) (isset($opt['think']) ? $opt['think'] : 1),
+  'visit' => isset($opt['visit']) && $opt['visit'] === 'page' ? 'page' : 'full',
+  'visitorCookie' => isset($opt['visitor-cookie']) ? (string) $opt['visitor-cookie'] : '',
+  'urlList' => isset($opt['url-list']) ? array_values(array_filter(array_map('trim', file($opt['url-list'])))) : null,
   'editors' => (int) (isset($opt['editors']) ? $opt['editors'] : 2),
   'editorThink' => (float) (isset($opt['editor-think']) ? $opt['editor-think'] : 10),
   'timeout' => (float) (isset($opt['timeout']) ? $opt['timeout'] : 30),
@@ -157,6 +171,30 @@ function login(array $cfg, $site = null)
     throw new RuntimeException('login failed: HTTP ' . $r['status'] . ' ' . substr($r['body'], 0, 200));
   }
   return $r['json'];
+}
+
+/** Log in and return the Cookie header value the browser would then send. */
+function loginCookie(array $cfg)
+{
+  $cookies = array();
+  $ch = curl_init($cfg['baseUrl'] . '/system/api/v1/session/login');
+  curl_setopt_array($ch, array(
+    CURLOPT_POSTFIELDS => json_encode(array('username' => $cfg['user'], 'password' => $cfg['pass'])),
+    CURLOPT_HTTPHEADER => array('Content-Type: application/json', 'Accept: application/json'),
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HEADERFUNCTION => function ($c, $line) use (&$cookies) {
+      if (preg_match('/^Set-Cookie:\s*([^=;\s]+)=([^;]*)/i', $line, $m) && $m[2] !== '') {
+        $cookies[$m[1]] = $m[1] . '=' . $m[2];
+      }
+      return strlen($line);
+    },
+  ));
+  curl_exec($ch);
+  curl_close($ch);
+  if (!$cookies) {
+    throw new RuntimeException('login set no cookie');
+  }
+  return implode('; ', $cookies);
 }
 
 function siteHeaders(array $session)
@@ -468,12 +506,20 @@ function runStep(Loop $loop, array $cfg, array $ctx, $rate, $seconds)
       };
       $loop->at(microtime(true) + $cfg['think'], $go);
     };
-    $loop->send($ch, 'GET', $base . $deep[$n]['slug'], array('Accept' => 'text/html'), null, array(
+    $landHeaders = array('Accept' => 'text/html');
+    if ($cfg['visitorCookie'] !== '') {
+      $landHeaders['Cookie'] = $cfg['visitorCookie'];
+    }
+    $landUrl = $cfg['urlList'] ? $cfg['urlList'][$n % count($cfg['urlList'])] : $base . $deep[$n]['slug'];
+    $loop->send($ch, 'GET', $landUrl, $landHeaders, null, array(
       'scheduled' => $scheduled,
-      'done' => function ($c, $ok, $ms, $code) use ($loop, $ch, $base, $note, $nav, &$rec, $visitStart) {
+      'done' => function ($c, $ok, $ms, $code) use ($loop, $ch, $base, $note, $nav, &$rec, $visitStart, $cfg) {
         $rec['lag'][] = ($c['started'] - $c['scheduled']) * 1000;
         $note('land', $ok, $ms, $code, $c['scheduled']);
-        if (!$ok) {
+        if (!$ok || $cfg['visit'] === 'page') {
+          if ($ok) {
+            $rec['ready'][] = (microtime(true) - $visitStart) * 1000;
+          }
           curl_close($ch);
           return;
         }
@@ -675,34 +721,50 @@ function calibrate(array $cfg, array $ctx, $n)
 
 // --------------------------------------------------------------------- main
 
-$items = ensureFixture($cfg);
-$deep = array_values(array_filter($items, function ($it) {
-  return isset($it['indent']) && (int) $it['indent'] >= 2;
-}));
-if (count($deep) < max(4, $cfg['editors'] + 1)) {
-  fwrite(STDERR, "The fixture has too few deep pages.\n");
-  exit(1);
+if ($cfg['urlList']) {
+  // any site, any CMS: no fixture, no editors, no calibration
+  $cfg['editors'] = 0;
+  $cfg['calibrate'] = 0;
+  $cfg['visit'] = 'page';
+  $items = array();
+  $ctx = array('siteBase' => $cfg['baseUrl'] . '/', 'deep' => array_fill(0, count($cfg['urlList']), array()),
+    'editorPages' => array(array()), 'session' => array());
+  $probe = http('GET', $cfg['urlList'][0], array('Accept' => 'text/html'));
+} else {
+  $items = ensureFixture($cfg);
+  $deep = array_values(array_filter($items, function ($it) {
+    return isset($it['indent']) && (int) $it['indent'] >= 2;
+  }));
+  if (count($deep) < max(4, $cfg['editors'] + 1)) {
+    fwrite(STDERR, "The fixture has too few deep pages.\n");
+    exit(1);
+  }
+  // Editors own the last pages of the outline and visitors never land on them:
+  // saving a page whose slug is not canonical (the fixture's are flat) moves it
+  // to its nested canonical slug (haxtheweb/issues#3466), so its old URL 404s.
+  $editorPages = array_slice($deep, -max(1, $cfg['editors']));
+  $ctx = array(
+    'siteBase' => $cfg['baseUrl'] . '/' . $cfg['sitesDir'] . '/' . $cfg['site'] . '/',
+    'deep' => array_slice($deep, 0, count($deep) - count($editorPages)),
+    'editorPages' => $editorPages,
+    'session' => login($cfg, $cfg['site']),
+  );
+  $probe = http('GET', $ctx['siteBase'] . $deep[0]['slug'], array('Accept' => 'text/html'));
+  if ($probe['status'] !== 200) {
+    fwrite(STDERR, 'Landing on a page answered HTTP ' . $probe['status'] . "; check --sites-dir.\n");
+    exit(1);
+  }
 }
-// Editors own the last pages of the outline and visitors never land on them:
-// the harness saves a bare page-break, which (like any save without a slug)
-// moves a page to its canonical nested slug, so its old URL would 404.
-$editorPages = array_slice($deep, -max(1, $cfg['editors']));
-$ctx = array(
-  'siteBase' => $cfg['baseUrl'] . '/' . $cfg['sitesDir'] . '/' . $cfg['site'] . '/',
-  'deep' => array_slice($deep, 0, count($deep) - count($editorPages)),
-  'editorPages' => $editorPages,
-  'session' => login($cfg, $cfg['site']),
-);
-$probe = http('GET', $ctx['siteBase'] . $deep[0]['slug'], array('Accept' => 'text/html'));
-if ($probe['status'] !== 200) {
-  fwrite(STDERR, 'Landing on a page answered HTTP ' . $probe['status'] . "; check --sites-dir.\n");
-  exit(1);
+
+if (isset($opt['visitor-login'])) {
+  $cfg['visitorCookie'] = loginCookie($cfg);
+  say('visitors send a login cookie (' . strtok($cfg['visitorCookie'], '=') . ')');
 }
 
 $results = array(
   'tool' => 'haxcms-php test/perf/loadtest.php',
   'when' => date('c'),
-  'config' => array_diff_key($cfg, array('pass' => 1)),
+  'config' => array_diff_key($cfg, array('pass' => 1, 'visitorCookie' => 1, 'urlList' => 1)) + array('visitorCookieSent' => $cfg['visitorCookie'] !== ''),
   'server' => $cfg['serverInfo'] && is_readable($cfg['serverInfo']) ? json_decode(file_get_contents($cfg['serverInfo']), true) : null,
   'generator' => array('php' => PHP_VERSION, 'curl' => curl_version()['version'], 'host' => php_uname('n')),
   'site' => array('name' => $cfg['site'], 'pages' => count($items), 'landHtmlBytes' => strlen($probe['body'])),

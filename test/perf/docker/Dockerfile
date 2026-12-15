@@ -66,6 +66,10 @@ service php8.3-fpm start >/dev/null
 # the defaults under test: opcache, APCu and a pool sized from this container
 bash /var/www/html/scripts/haxcms-tune.sh 8.3 | tee /var/log/haxcms-tune.log
 service php8.3-fpm restart >/dev/null
+# docker run -e HAXCMS_PAGE_CACHE=off|file reaches PHP-FPM through Apache
+if [ -n "${HAXCMS_PAGE_CACHE:-}" ]; then
+  echo "SetEnv HAXCMS_PAGE_CACHE ${HAXCMS_PAGE_CACHE}" > /etc/apache2/conf-enabled/zz-page-cache.conf
+fi
 exec apache2ctl -D FOREGROUND
 SH
 chmod +x /usr/local/bin/haxcms-perf-start

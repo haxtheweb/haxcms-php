@@ -11,7 +11,8 @@
 # Environment: SERVER_CPUS (default 1), GEN_CPUS (default 0), MEMORY (default 4g),
 # BASE (image to build on, default ubuntu:24.04), TARGET_CORES / TARGET_RAM_GB
 # for the projection (default 8 / 32), KEEP=1 to leave the container running,
-# DOCKER_BUILD_FLAGS for extra docker build flags (e.g. --network host).
+# DOCKER_BUILD_FLAGS for extra docker build flags (e.g. --network host),
+# DOCKER_RUN_FLAGS for docker run (e.g. -e HAXCMS_PAGE_CACHE=off).
 # Needs Docker and php-cli with curl on the host; Linux (taskset, cgroups).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -29,7 +30,7 @@ mkdir -p "$(dirname "$OUT")"
 docker build -q ${DOCKER_BUILD_FLAGS:-} --build-arg BASE="$BASE" --build-arg HAXCMS_PERF_PASSWORD="$PASS" \
   -f test/perf/docker/Dockerfile -t haxcms-perf . >/dev/null
 docker rm -f "$NAME" >/dev/null 2>&1 || true
-docker run -d --name "$NAME" --cpuset-cpus="$SERVER_CPUS" --memory="$MEMORY" haxcms-perf >/dev/null
+docker run -d ${DOCKER_RUN_FLAGS:-} --name "$NAME" --cpuset-cpus="$SERVER_CPUS" --memory="$MEMORY" haxcms-perf >/dev/null
 [ "${KEEP:-0}" = 1 ] || trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$NAME")
 CID=$(docker inspect -f '{{.Id}}' "$NAME")

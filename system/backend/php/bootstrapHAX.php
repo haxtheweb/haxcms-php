@@ -1,4 +1,8 @@
 <?php
+// PROTOTYPE: answer anonymous page loads from the page cache before
+// anything else loads (lib/AnonymousPageCache.php)
+include_once __DIR__ . '/lib/AnonymousPageCache.php';
+AnonymousPageCache::handle();
 // basic global debugging
 function haxGlobalDebug()
 {

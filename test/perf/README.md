@@ -24,6 +24,12 @@ Keep the generator off the server's CPUs (`SERVER_CPUS` / `GEN_CPUS`): on
 shared CPUs its own work counts against the server. Each step reports the
 generator's CPU and lag, so you can see when it is the bottleneck.
 
+Other modes: `--visit page` (only the page landing: pages/s, comparable with
+other CMSs), `--visitor-login` (every landing carries a login cookie, so no page
+cache may answer it), `--url-list <file>` (land on any URLs, any CMS), and
+`DOCKER_RUN_FLAGS="-e HAXCMS_PAGE_CACHE=off"` to run the server without the
+anonymous page cache prototype (`system/backend/php/lib/AnonymousPageCache.php`).
+
 ## What is measured
 
 - **Visit** (the unit of load): land on a deep page (PHP renders the HTML),
