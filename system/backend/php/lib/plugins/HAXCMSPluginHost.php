@@ -197,6 +197,10 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             throw new RuntimeException('could not write ' . basename($full));
         }
         $this->traceFile('write', $full);
+        // a plugin's stored data can show up in pages: render them fresh
+        if (class_exists('HAXCMSPageCache', false)) {
+            HAXCMSPageCache::changed();
+        }
     }
     /**
      * A file written or removed, as a trace event: its scope and its path relative to that scope's root (spec/06).

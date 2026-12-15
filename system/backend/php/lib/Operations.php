@@ -164,10 +164,12 @@ class Operations {
       array_key_exists('homePageId', $params) ||
       array_key_exists('sw', $params) ||
       array_key_exists('forceUpgrade', $params) ||
+      array_key_exists('pageCache', $params) ||
       array_key_exists('manifest-title', $manifestSite) ||
       array_key_exists('manifest-metadata-site-homePageId', $manifestSite) ||
       array_key_exists('manifest-metadata-site-settings-sw', $manifestSeo) ||
-      array_key_exists('manifest-metadata-site-settings-forceUpgrade', $manifestSeo);
+      array_key_exists('manifest-metadata-site-settings-forceUpgrade', $manifestSeo) ||
+      array_key_exists('manifest-metadata-site-settings-pageCache', $manifestSeo);
     if (!$hasDetailsFields) {
       return false;
     }
@@ -275,6 +277,21 @@ class Operations {
     }
     if ($hasForceUpgradeValue) {
       $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($forceUpgradeValue);
+    }
+
+    // whether visitors' page loads may come from the page cache (lib/PageCache.php)
+    $pageCacheValue = null;
+    $hasPageCacheValue = false;
+    if (array_key_exists('manifest-metadata-site-settings-pageCache', $manifestSeo)) {
+      $pageCacheValue = $manifestSeo['manifest-metadata-site-settings-pageCache'];
+      $hasPageCacheValue = true;
+    }
+    else if (array_key_exists('pageCache', $params)) {
+      $pageCacheValue = $params['pageCache'];
+      $hasPageCacheValue = true;
+    }
+    if ($hasPageCacheValue) {
+      $site->manifest->metadata->site->settings->pageCache = SanitizeContent::settingBoolean($pageCacheValue);
     }
 
     self::stripPublicVersion($site->manifest);

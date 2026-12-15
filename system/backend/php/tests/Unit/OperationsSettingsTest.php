@@ -664,6 +664,103 @@ class OperationsSettingsTest extends TestCase
         $this->assertSame('self-hosted-multi-site', $persisted['deploymentProfile']);
     }
 
+    // ===== performance settings (the page cache) =====
+
+    public function testSavePerformanceSettingsFailsWithInvalidUserToken(): void
+    {
+        $this->haxcms->validRequestToken = false;
+        $this->ops->params = array('user_token' => 'bad');
+        $result = $this->ops->savePerformanceSettings();
+        $this->assertSame(403, $result['__failed']['status']);
+    }
+
+    public static function invalidPerformancePayloads(): array
+    {
+        return array(
+            'no payload' => array(null, 'Missing performance settings payload'),
+            'no pageCache' => array(array('other' => true), 'Missing performance settings payload'),
+            'empty pageCache' => array(array('pageCache' => array()), 'Missing performance settings payload'),
+            'enabled not boolean' => array(array('pageCache' => array('enabled' => 'yes')), 'Invalid pageCache.enabled value'),
+            'unknown storage' => array(array('pageCache' => array('storage' => 'redis')), 'Invalid pageCache.storage value'),
+        );
+    }
+
+    #[DataProvider('invalidPerformancePayloads')]
+    public function testSavePerformanceSettingsRejectsInvalidPayloads($payload, string $message): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $configPath = $this->haxcms->configDirectory . '/config.json';
+        file_put_contents($configPath, '{"keep":1}');
+        $this->ops->params = array('user_token' => 'good');
+        if ($payload !== null) {
+            $this->ops->params['performanceSettings'] = $payload;
+        }
+        $result = $this->ops->savePerformanceSettings();
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame($message, $result['__failed']['message']);
+        $this->assertSame('{"keep":1}', file_get_contents($configPath), 'a rejected payload writes nothing');
+    }
+
+    public function testSavePerformanceSettingsPersistsAndKeepsSiblings(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $configPath = $this->haxcms->configDirectory . '/config.json';
+        file_put_contents($configPath, json_encode(array(
+            'localization' => array('defaultLanguage' => 'fr-FR'),
+            'performance' => array('other' => 'kept'),
+        )));
+        $this->ops->params = array(
+            'user_token' => 'good',
+            'performanceSettings' => array('pageCache' => array('enabled' => false)),
+        );
+        $result = $this->ops->savePerformanceSettings();
+        $this->assertSame(200, $result['status']);
+        $this->assertFalse($result['data']['pageCache']['enabled']);
+        $this->assertFalse($result['data']['pageCache']['active']);
+        $this->assertNull($result['data']['pageCache']['activeStorage']);
+        $persisted = json_decode(file_get_contents($configPath), true);
+        $this->assertSame(array('enabled' => false, 'storage' => 'auto'), $persisted['performance']['pageCache']);
+        $this->assertSame('kept', $persisted['performance']['other']);
+        $this->assertSame('fr-FR', $persisted['localization']['defaultLanguage']);
+        // only storage sent: enabled stays as stored
+        $this->ops->params['performanceSettings'] = array('pageCache' => array('storage' => 'disk'));
+        $result = $this->ops->savePerformanceSettings();
+        $this->assertSame(200, $result['status']);
+        $persisted = json_decode(file_get_contents($configPath), true);
+        $this->assertSame(array('enabled' => false, 'storage' => 'disk'), $persisted['performance']['pageCache']);
+        // a save replaces the page cache stamp, so cached pages render fresh
+        $this->assertFileExists($this->haxcms->configDirectory . '/' . HAXCMSPageCache::STAMP);
+    }
+
+    public function testGetPerformanceSettingsDefaultsToOn(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array('user_token' => 'good');
+        putenv('HAXCMS_PAGE_CACHE');
+        $result = $this->ops->getPerformanceSettings();
+        $this->assertSame(200, $result['status']);
+        $this->assertTrue($result['data']['pageCache']['enabled']);
+        $this->assertSame('auto', $result['data']['pageCache']['storage']);
+        $this->assertTrue($result['data']['pageCache']['active']);
+        $this->assertContains($result['data']['pageCache']['activeStorage'], array('memory', 'disk'));
+        $this->assertFalse($result['data']['pageCache']['environmentOff']);
+    }
+
+    public function testGetPerformanceSettingsReportsTheEnvironmentOverride(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array('user_token' => 'good');
+        putenv('HAXCMS_PAGE_CACHE=off');
+        try {
+            $result = $this->ops->getPerformanceSettings();
+        } finally {
+            putenv('HAXCMS_PAGE_CACHE');
+        }
+        $this->assertTrue($result['data']['pageCache']['enabled'], 'the stored setting is still on');
+        $this->assertFalse($result['data']['pageCache']['active']);
+        $this->assertTrue($result['data']['pageCache']['environmentOff']);
+    }
+
     // ===== getLocalizationSettings =====
 
     public function testGetLocalizationSettingsFailsWithInvalidUserToken(): void

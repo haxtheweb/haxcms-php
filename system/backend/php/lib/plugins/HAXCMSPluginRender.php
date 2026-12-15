@@ -106,6 +106,14 @@ class HAXCMSPluginRender
         return $id !== '' && strpbrk($id, '/\\*?[') === false && (bool) glob("$config/siteData/$id/plugins/*.json");
     }
 
+    /** A plugin set the render context's cacheable to false (spec/06): the page cache must not keep this page. */
+    private static function uncacheable()
+    {
+        if (class_exists('HAXCMSPageCache', false)) {
+            HAXCMSPageCache::skipThisResponse();
+        }
+    }
+
     /** Puts what the plugins added into a finished shell: head tags before </head>, body.start and body.end. */
     public static function splice($html, array $c)
     {
@@ -178,6 +186,8 @@ class HAXCMSPluginRender
             ];
             $before = $h->fire('render.before', $c);
             if (is_array($before) && array_key_exists('respond', $before) && is_string($before['respond'])) {
+                // a plugin answered with its own document: the page cache never keeps it
+                self::uncacheable();
                 HAXCMSPluginSystem::settle($h);
                 return ['respond' => $before['respond']];
             }
@@ -189,6 +199,9 @@ class HAXCMSPluginRender
                 if (is_array($r) && isset($r['subject']) && self::wellFormed($r['subject'])) {
                     $c = $r['subject'];
                 }
+            }
+            if (($c['cacheable'] ?? true) === false || $mode !== 'dynamic') {
+                self::uncacheable();
             }
             return ['content' => $c['content'], 'context' => $c, 'host' => $h];
         } catch (\Throwable $e) {
@@ -205,6 +218,9 @@ class HAXCMSPluginRender
         try {
             $c['html'] = $spliced;
             $r = $started['host']->fire('render.after', $c);
+            if (is_array($r) && isset($r['subject']) && is_array($r['subject']) && ($r['subject']['cacheable'] ?? true) === false) {
+                self::uncacheable();
+            }
             HAXCMSPluginSystem::settle($started['host']);
             return (is_array($r) && isset($r['subject']['html']) && is_string($r['subject']['html'])) ? $r['subject']['html'] : $spliced;
         } catch (\Throwable $e) {
