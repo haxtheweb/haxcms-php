@@ -682,4 +682,197 @@ class PluginPlatformTest extends TestCase
         $sent = json_decode(json_encode(HAXCMSPluginRoutes::contractForOutput($one), JSON_UNESCAPED_SLASHES), true);
         $this->assertSame('fxTallyVote', $sent['paths']['/x/api/v1/plugins/fx-tally/vote']['post']['operationId']);
     }
+
+    /** A plugin that logs where its lifecycle hooks run and, on a site, places one region record (spec/03, spec/06 Scopes). */
+    private static $regionSetupDir = null;
+    private function regionSetupPlugin()
+    {
+        // one copy per run: PHP declares the plugin's class once, from one file
+        if (self::$regionSetupDir !== null) {
+            return self::$regionSetupDir;
+        }
+        $dir = HAXCMSPluginEngine::tempDir('haxcms-plugin-test-') . '/fx-region-setup';
+        self::$regionSetupDir = $dir;
+        mkdir("$dir/src/php", 0775, true);
+        file_put_contents("$dir/plugin.yaml", "specVersion: \"0.1.0\"\nid: fx-region-setup\nuuid: c7d3e2f5-8b4a-4f69-9d12-4e6f9a3b7c81\ntitle: Region setup\ndescription: Places a region on each site.\nversion: 0.1.0\nruntimes: [php]\nentry: { php: src/php/Plugin.php }\ncapabilities: [site:write]\nhooks:\n  - name: plugin.after.enable\n  - name: plugin.after.disable\n");
+        file_put_contents("$dir/src/php/Plugin.php", <<<'PHP'
+<?php
+class FxRegionSetupPlugin {
+  public function pluginAfterEnable($ctx) {
+    $s = $ctx->subject;
+    $ctx->log->info('enabled scope=' . $s['scope'] . ' site=' . (($s['siteId'] ?? '') ?: '-') . ' region=' . ($s['options']['region'] ?? '-'));
+    if ($s['scope'] === 'site') {
+      $ctx->entities->save('region', ['id' => 'fx-region', 'title' => 'Fixture', 'metadata' => ['region' => $s['options']['region'] ?? 'footerPrimary', 'visibility' => 'everywhere', 'page' => null], 'content' => '<p>hi</p><script>alert(1)</script>']);
+    }
+    return null;
+  }
+  public function pluginAfterDisable($ctx) {
+    $ctx->log->info('disabled scope=' . $ctx->subject['scope']);
+    if ($ctx->subject['scope'] === 'site') {
+      $ctx->entities->delete('region', 'fx-region');
+    }
+    return null;
+  }
+}
+PHP
+        );
+        return $dir;
+    }
+
+    private function logged($h, $needle)
+    {
+        return count(array_filter($h->log, function ($l) use ($needle) {
+            return strpos((string) ($l['message'] ?? ''), $needle) !== false;
+        })) > 0;
+    }
+
+    /**
+     * Lifecycle hooks know where they run (spec/06, Scopes): a site's engine says scope site and its id, and install
+     * hooks run once per site, not once for every site. A region record a plugin saves goes through core's region
+     * storage (checked and sanitized like the region editor's), and its disable hook can take it away again.
+     * (Conformance hooks-024 to hooks-028 run the same through the spec's runners.)
+     */
+    public function testSiteLifecycleHooksRunWithSiteScopeAndStoreRegionRecords(): void
+    {
+        $s = $this->site();
+        $h = $this->host($s);
+        $h->load([$this->regionSetupPlugin()]);
+        $this->assertSame(200, $h->disable('fx-region-setup')['status']);
+        $this->assertTrue($this->logged($h, 'disabled scope=site'));
+        $this->assertSame(200, $h->enable('fx-region-setup')['status']);
+        $this->assertTrue($this->logged($h, 'enabled scope=site site=6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b'));
+        $this->assertFalse($this->logged($h, 'scope=system'));
+        $this->assertTrue(isset($h->installed['fx-region-setup:6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b']), 'install is recorded for this site');
+        // on disk in core's region storage, content sanitized like page content; a fresh engine reads it back
+        $index = json_decode(file_get_contents($s['dir'] . '/_config/entities/regions.json'), true);
+        $this->assertSame(['fx-region'], array_column($index['items'], 'id'));
+        $content = file_get_contents($s['dir'] . '/_config/regions/fx-region.html');
+        $this->assertStringContainsString('<p>hi</p>', $content);
+        $this->assertStringNotContainsString('<script', $content);
+        $again = $this->host($s);
+        $this->assertSame('footerPrimary', $again->records['region']['fx-region']['metadata']['region'] ?? null);
+        // disable takes it away
+        $this->assertSame(200, $h->disable('fx-region-setup')['status']);
+        $this->assertSame([], array_column(json_decode(file_get_contents($s['dir'] . '/_config/entities/regions.json'), true)['items'], 'id'));
+        $this->assertFileDoesNotExist($s['dir'] . '/_config/regions/fx-region.html');
+        // a record core's region storage would refuse is refused before anything is written
+        $this->expectExceptionMessage('region record: metadata.visibility is one of everywhere, page, pageAndChildren');
+        $h->saveEntity('region', ['id' => 'bad', 'title' => 'Bad', 'metadata' => ['region' => 'header', 'visibility' => 'nowhere']]);
+    }
+
+    /**
+     * Enable choices (spec/03): defaults fill in, unknown choices and wrong values answer 400 and run nothing, the
+     * choices reach the hooks as subject.options; a subscription scoped to site does not run on the system engine,
+     * where choices scoped to site are not asked. Registry entries list the choices for that scope and everySite.
+     */
+    public function testEnableChoicesAndSubscriptionScopes(): void
+    {
+        $s = $this->site();
+        $h = $this->host($s);
+        $h->load([$this->regionSetupPlugin()]);
+        $choices = [
+            ['property' => 'region', 'title' => 'Which region', 'inputMethod' => 'select', 'options' => ['footerPrimary' => 'Footer', 'header' => 'Header'], 'default' => 'footerPrimary', 'scopes' => ['site']],
+            ['property' => 'note', 'title' => 'Note', 'inputMethod' => 'textfield'],
+        ];
+        $h->get('fx-region-setup')->manifest['enableOptions'] = $choices;
+        $h->get('fx-region-setup')->manifest['everySite'] = true;
+        $h->disable('fx-region-setup');
+        $count = count($h->log);
+        $this->assertSame(['status' => 400, 'body' => ['error' => 'unknown enable choice: colour']], $h->enable('fx-region-setup', ['options' => ['colour' => 'red']]));
+        $this->assertSame(['status' => 400, 'body' => ['error' => 'enable choice region has the wrong kind of value']], $h->enable('fx-region-setup', ['options' => ['region' => 'sidebar']]));
+        $this->assertSame(400, $h->enable('fx-region-setup', ['options' => ['note' => str_repeat('x', 1001)]])['status']);
+        $this->assertCount($count, $h->log, 'a refused enable runs nothing');
+        $r = $h->enable('fx-region-setup', ['options' => ['region' => 'header']]);
+        $this->assertSame(['region' => 'header'], $r['body']['options'] ?? null, json_encode($r));
+        $this->assertTrue($this->logged($h, 'region=header'));
+        $entry = array_values(array_filter($h->registry(), function ($e) {
+            return $e['id'] === 'fx-region-setup';
+        }))[0];
+        $this->assertTrue($entry['everySite']);
+        $this->assertSame(['region', 'note'], array_column($entry['enableOptions'], 'property'));
+        $this->assertArrayNotHasKey('scopes', $entry['enableOptions'][0]);
+
+        // the system engine: the site-only choice is not asked, a subscription scoped to site does not run
+        $root = HAXCMSPluginEngine::tempDir('haxcms-plugin-test-');
+        $this->tmp[] = $root;
+        $sys = new HAXCMSPluginHost(['manifest' => null, 'root' => $root, 'now' => 0]);
+        $sys->load([$this->regionSetupPlugin()]);
+        $p = $sys->get('fx-region-setup');
+        $p->manifest['enableOptions'] = [$choices[0]];
+        $p->manifest['hooks'][1]['scopes'] = ['site'];
+        $this->assertSame(['status' => 400, 'body' => ['error' => 'this plugin has no enable choices here']], $sys->enable('fx-region-setup', ['options' => ['region' => 'header']]));
+        $sys->disable('fx-region-setup');
+        $this->assertFalse($this->logged($sys, 'disabled scope='), 'the site-scoped disable subscription does not run on the system engine');
+        $r = $sys->enable('fx-region-setup');
+        $this->assertSame(200, $r['status']);
+        $this->assertArrayNotHasKey('options', $r['body']);
+        $this->assertTrue($this->logged($sys, 'enabled scope=system site=- region=-'));
+    }
+
+    /** Another site folder in the same HAXcms root as $s, as HAXCMSSite-like objects the plugin system takes. */
+    private function siteIn(array $s, $name)
+    {
+        $dir = $s['root'] . "/_sites/$name";
+        mkdir("$dir/pages", 0775, true);
+        file_put_contents("$dir/site.json", json_encode([
+            'id' => sprintf('%08x-0000-4000-8000-%012x', crc32($name), crc32(strrev($name))), 'title' => $name, 'author' => '',
+            'description' => '', 'license' => 'by-sa', 'metadata' => ['site' => ['name' => $name]], 'items' => [],
+        ]));
+        $m = new JSONOutlineSchema();
+        $m->load("$dir/site.json");
+        $site = new stdClass();
+        $site->directory = $s['root'] . '/_sites';
+        $site->manifest = $m;
+        return $site;
+    }
+
+    /**
+     * The enable route's layer (spec/03): a site enable checks its choices (400 runs nothing), keeps them on the
+     * plugin's record and hands them back to its disable hooks; everySite on a system enable turns it on site by site,
+     * and a plugin without everySite is refused. Mirrors haxcms-nodejs test/unit/plugin-region-records.test.cjs.
+     */
+    public function testEnableChoicesOnTheRecordAndEverySite(): void
+    {
+        $s = $this->site();
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $config = $s['root'] . '/_config';
+        $regions = function ($site) {
+            $f = StorageResolver::siteDirectoryOf($site) . '/_config/entities/regions.json';
+            return is_file($f) ? json_decode(file_get_contents($f), true)['items'] : [];
+        };
+        $refused = HAXCMSPluginSystem::enable($s['site'], 'remix-button', $o + ['options' => ['colour' => 'red']]);
+        $this->assertSame(400, $refused['status'], json_encode($refused));
+        $this->assertSame('unknown enable choice: colour', $refused['body']['error']);
+        $this->assertSame([], $regions($s['site']), 'a refused enable runs nothing');
+
+        $on = HAXCMSPluginSystem::enable($s['site'], 'remix-button', $o + ['options' => ['region' => 'footerSecondary']]);
+        $this->assertSame(200, $on['status'], json_encode($on));
+        $this->assertSame(['region' => 'footerSecondary'], $on['body']['options']);
+        $this->assertSame(['region' => 'footerSecondary'], HAXCMSPluginRecords::optionsOf($config, $s['site'], 'remix-button'));
+        $this->assertSame('footerSecondary', $regions($s['site'])[0]['metadata']['region'] ?? null);
+
+        $off = HAXCMSPluginSystem::disable($s['site'], 'remix-button', $o);
+        $this->assertSame(200, $off['status'], json_encode($off));
+        $this->assertSame([], $regions($s['site']));
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($config, $s['site'], 'remix-button'));
+
+        // every site: site by site, not for the system
+        HAXCMSPluginSystem::reset();
+        $other = $this->siteIn($s, 'other');
+        $sites = ['demo' => $s['site'], 'other' => $other];
+        $every = HAXCMSPluginSystem::enable(null, 'remix-button', $o + ['everySite' => true, 'loadSite' => function ($name) use ($sites) {
+            return $sites[$name] ?? null;
+        }]);
+        $this->assertSame(200, $every['status'], json_encode($every));
+        $this->assertSame([['site' => 'demo', 'status' => 200], ['site' => 'other', 'status' => 200]], $every['body']['siteResults']);
+        $this->assertSame(['demo', 'other'], $every['body']['sites'], 'the entry lists the sites it is on for');
+        foreach ($sites as $site) {
+            $this->assertSame(['remix-with-hax'], array_column($regions($site), 'id'));
+        }
+        $this->assertSame([], HAXCMSPluginRecords::enabledIds($config, null));
+        $this->assertSame(['remix-button'], HAXCMSPluginRecords::enabledIds($config, $other));
+        $notEvery = HAXCMSPluginSystem::enable(null, 'glossary', $o + ['everySite' => true]);
+        $this->assertSame(409, $notEvery['status']);
+        $this->assertSame('this plugin is not turned on site by site', $notEvery['body']['error']);
+    }
 }

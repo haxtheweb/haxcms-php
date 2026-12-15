@@ -56,7 +56,8 @@ startTraceFile(traceFile);
 
 async function runCase(c, runtime) {
   const r = c.run;
-  const opts = { haxcmsVersion: r.haxcmsVersion || "26.10.1", runtime, ...(r.user ? { user: r.user } : {}), ...(r.target || targetArg ? { target: r.target || targetArg } : {}) };
+  const opts = { haxcmsVersion: r.haxcmsVersion || "26.10.1", runtime, ...(r.user ? { user: r.user } : {}), ...(r.target || targetArg ? { target: r.target || targetArg } : {}), ...(r.system ? { site: null } : {}) };
+  // system: true runs the case on the system engine (no site), as conformance cases can (conformance/run.mjs)
   // --backend <module>: a real backend's adapter (spec/13 section 9) exporting createBackend(opts); default is the reference
   const backend = backendFactory ? await backendFactory.createBackend(opts) : new MemoryBackend(opts);
   if (traceFile) recordTraces(backend);

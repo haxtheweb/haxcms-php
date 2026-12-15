@@ -144,11 +144,29 @@ class HAXCMSPluginRecords
             $doc['version'] = (string) ($opts['version'] ?? '');
             $doc['enabledAt'] = gmdate('Y-m-d\TH:i:s.v\Z');
             $doc['by'] = (string) ($opts['by'] ?? '');
+            // the enable choices it was turned on with (spec/03, Enable choices), so its disable hooks get them back
+            $options = $opts['options'] ?? null;
+            if (is_array($options) && $options && !array_is_list($options)) {
+                $doc['options'] = $options;
+            } else {
+                unset($doc['options']);
+            }
             return $doc;
         });
     }
 
-    /** Record that a plugin was disabled in a scope. Its settings stay, so enabling it again finds them. */
+    /** The enable choices a plugin was turned on with in a scope, or null. */
+    public static function optionsOf($configDir, $site, $id)
+    {
+        $doc = self::read($configDir, $site, $id);
+        $options = is_array($doc) ? ($doc['options'] ?? null) : null;
+        return is_array($options) && $options && !array_is_list($options) ? $options : null;
+    }
+
+    /**
+     * Record that a plugin was disabled in a scope. Its settings stay, so enabling it again finds them; its enable
+     * choices go (choosing again means turning it off and on, spec/03).
+     */
     public static function markDisabled($configDir, $site, $id)
     {
         return self::change($configDir, $site, $id, function ($doc) {

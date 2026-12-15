@@ -264,6 +264,10 @@
               }
             }
           },
+          "system": {
+            "type": "boolean",
+            "description": "Run the case on the system engine (no site), to check what a plugin does when it is turned on for the whole system."
+          },
           "target": {
             "enum": [
               "server",

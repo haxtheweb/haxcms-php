@@ -177,6 +177,8 @@ entities:
           enabledAt: { type: string, maxLength: 64 }
           by: { type: string, maxLength: 256 }
           settings: { type: object }
+          # the enable choices it was turned on with in this scope (spec/03, Enable choices); cleared on disable
+          options: { type: object }
     supportedOperations: [load, list, save, delete]
     formats: [json]
     auth: authenticated

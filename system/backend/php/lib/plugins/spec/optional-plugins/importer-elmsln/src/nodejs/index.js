@@ -13,6 +13,224 @@ const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v)
 const text = (v) => (typeof v === "string" ? v : typeof v === "number" && Number.isFinite(v) ? String(v) : "");
 const whole = (v, fallback) => (typeof v === "number" && Number.isInteger(v) ? v : typeof v === "string" && /^-?\d+$/.test(v.trim()) ? parseInt(v.trim(), 10) : fallback);
 
+// --- table repair ---------------------------------------------------------------------------------------------------
+// ELMS:LN course tables often mark every cell of a body row as a header (<th>), so the numbers in them read, and look,
+// like headers. repairTables keeps the first cell of a row as its row header and makes the rest of a row's header cells
+// data cells (<td>), for rows that already have a data cell; a row of header cells only is a header row and stays. In
+// <thead>, a header cell marked scope="row" is a column header (scope="col"). Rows holding a nested table are left as
+// they are. Scanning is plain string work (no regular expression over the page), the same in Node and PHP.
+
+const NAME_END = " \t\n\r\f/>";
+
+// the tag at k ("<" at lower[k]): { close, name, end } or null; end is the index after ">"
+function tagAt(lower, k) {
+  let i = k + 1;
+  const close = lower[i] === "/";
+  if (close) i++;
+  let j = i;
+  // a letter, then letters, digits or "-" (custom elements like lrnsys-button)
+  while (j < lower.length && ((lower[j] >= "a" && lower[j] <= "z") || (j > i && ((lower[j] >= "0" && lower[j] <= "9") || lower[j] === "-")))) j++;
+  if (j === i || (j < lower.length && NAME_END.indexOf(lower[j]) === -1)) return null;
+  const end = lower.indexOf(">", j);
+  if (end === -1) return null;
+  return { close, name: lower.slice(i, j), end: end + 1 };
+}
+
+// an opening <th ...> tag with its scope attribute dropped or set
+function withScope(tag, scope) {
+  const l = lower(tag);
+  const at = l.indexOf(" scope=");
+  let out = tag;
+  if (at !== -1) {
+    let v = at + 7;
+    let stop;
+    if (tag[v] === '"' || tag[v] === "'") stop = tag.indexOf(tag[v], v + 1) + 1;
+    else {
+      stop = v;
+      while (stop < tag.length && NAME_END.indexOf(tag[stop]) === -1) stop++;
+    }
+    if (stop <= 0) return tag;
+    out = tag.slice(0, at) + tag.slice(stop);
+  }
+  if (scope === "") return out;
+  return out.slice(0, 3) + ` scope="${scope}"` + out.slice(3);
+}
+
+function repairRow(row, inHead) {
+  const l = lower(row);
+  let hasTd = false;
+  for (let k = l.indexOf("<"); k !== -1; k = l.indexOf("<", k + 1)) {
+    const t = tagAt(l, k);
+    if (t && !t.close && t.name === "td") { hasTd = true; break; }
+  }
+  if (!hasTd && !inHead) return row;
+  let out = "";
+  let from = 0;
+  let cell = 0;
+  let demoting = false;
+  for (let k = l.indexOf("<"); k !== -1; k = l.indexOf("<", k + 1)) {
+    const t = tagAt(l, k);
+    if (!t || (t.name !== "th" && t.name !== "td")) continue;
+    if (t.close) {
+      if (t.name === "th" && demoting) {
+        out += row.slice(from, k) + "</td>";
+        from = t.end;
+        demoting = false;
+      }
+      continue;
+    }
+    const tag = row.slice(k, t.end);
+    if (t.name === "th" && hasTd && cell > 0) {
+      out += row.slice(from, k) + "<td" + withScope(tag, "").slice(3);
+      from = t.end;
+      demoting = true;
+    } else if (t.name === "th" && inHead && lower(tag).indexOf(' scope="row"') !== -1) {
+      out += row.slice(from, k) + withScope(tag, "col");
+      from = t.end;
+    }
+    cell++;
+  }
+  return out + row.slice(from);
+}
+
+/** A page's HTML with its tables' header cells repaired (see above); anything else is returned as it was. */
+export function repairTables(html) {
+  const src = String(html);
+  const l = lower(src);
+  if (l.indexOf("<table") === -1) return src;
+  let out = "";
+  let from = 0;
+  let k = l.indexOf("<tr", 0);
+  while (k !== -1) {
+    const t = tagAt(l, k);
+    if (!t || t.close || t.name !== "tr") { k = l.indexOf("<tr", k + 3); continue; }
+    const end = l.indexOf("</tr>", t.end);
+    if (end === -1) break;
+    const stop = end + 5;
+    const nested = l.slice(t.end, end).indexOf("<table") !== -1;
+    if (!nested) {
+      const inHead = l.lastIndexOf("<thead", k) > l.lastIndexOf("</thead>", k);
+      out += src.slice(from, k) + repairRow(src.slice(k, stop), inHead);
+      from = stop;
+    }
+    k = l.indexOf("<tr", nested ? t.end : stop);
+  }
+  return out + src.slice(from);
+}
+
+// --- file links ------------------------------------------------------------------------------------------------------
+// ELMS:LN shows an attached file as <span class="file">, a PDF-icon <img class="file-icon"> (alt "PDF icon") and a
+// lrnsys-button labelled with the file name. That reads as a generic button whose name is a file name, beside an image
+// that says only "PDF icon". repairFileLinks makes each such span one <worksheet-download>: link from the button's
+// href, file-size from the length in its type, title from the file name (extension dropped, _ and - as spaces), and
+// label "File", so a reader sees what it is; people give better titles and labels in review. A span holding anything
+// else is left as it was.
+
+// an attribute's value as written in a tag (quoted or bare), or null
+function attrOf(tag, name) {
+  const l = lower(tag);
+  let from = 0;
+  for (;;) {
+    const at = l.indexOf(name + "=", from);
+    if (at === -1) return null;
+    from = at + 1;
+    if (NAME_END.indexOf(l[at - 1]) === -1) continue;
+    let v = at + name.length + 1;
+    if (tag[v] === '"' || tag[v] === "'") {
+      const q = tag.indexOf(tag[v], v + 1);
+      return q === -1 ? null : tag.slice(v + 1, q);
+    }
+    let stop = v;
+    while (stop < tag.length && NAME_END.indexOf(tag[stop]) === -1) stop++;
+    return tag.slice(v, stop);
+  }
+}
+
+const quoteAttr = (s) => String(s).replace(/"/g, "&quot;");
+
+function fileTitle(label) {
+  let name = String(label).trim();
+  const slash = name.lastIndexOf("/");
+  if (slash !== -1) name = name.slice(slash + 1);
+  const dot = name.lastIndexOf(".");
+  if (dot > 0 && name.length - dot <= 6) name = name.slice(0, dot);
+  let out = "";
+  let space = false;
+  for (const c of name) {
+    const blank = c === "_" || c === "-" || c === " " || c === "\t" || c === "\n";
+    if (blank) { space = out !== ""; continue; }
+    if (space) { out += " "; space = false; }
+    out += c;
+  }
+  return out;
+}
+
+function fileSize(type) {
+  const l = lower(type || "");
+  const at = l.indexOf("length=");
+  if (at === -1) return "";
+  let i = at + 7;
+  let digits = "";
+  while (i < l.length && l[i] >= "0" && l[i] <= "9") digits += l[i++];
+  return digits.replace(/^0+/, "");
+}
+
+// the worksheet-download for one <span class="file">'s inside, or null when it is not just an icon and a button
+function fileLink(inner) {
+  const l = lower(inner);
+  let k = 0;
+  const skipBlank = () => { while (k < l.length && " \t\n\r\f".indexOf(l[k]) !== -1) k++; };
+  skipBlank();
+  let t = l[k] === "<" ? tagAt(l, k) : null;
+  if (t && !t.close && t.name === "img") {
+    const cls = attrOf(inner.slice(k, t.end), "class");
+    if (cls === null || (" " + lower(cls) + " ").indexOf(" file-icon ") === -1) return null;
+    k = t.end;
+    skipBlank();
+    t = l[k] === "<" ? tagAt(l, k) : null;
+  }
+  if (!t || t.close || l.slice(k + 1, k + 14) !== "lrnsys-button") return null;
+  const open = inner.slice(k, t.end);
+  const shut = l.indexOf("</lrnsys-button>", t.end);
+  if (shut === -1 || l.slice(t.end, shut).trim() !== "") return null;
+  k = shut + 16;
+  skipBlank();
+  if (k !== l.length) return null;
+  const href = attrOf(open, "href");
+  if (href === null || href.trim() === "") return null;
+  const title = fileTitle(attrOf(open, "label") || href);
+  const size = fileSize(attrOf(open, "type"));
+  return `<worksheet-download title="${quoteAttr(title)}" label="File"` + (size ? ` file-size="${size}"` : "") + ` link="${quoteAttr(href.trim())}"></worksheet-download>`;
+}
+
+/** A page's HTML with ELMS:LN file links (icon + lrnsys-button in <span class="file">) as worksheet-download. */
+export function repairFileLinks(html) {
+  const src = String(html);
+  const l = lower(src);
+  if (l.indexOf("lrnsys-button") === -1) return src;
+  let out = "";
+  let from = 0;
+  let k = l.indexOf("<span", 0);
+  while (k !== -1) {
+    const t = tagAt(l, k);
+    if (t && !t.close && t.name === "span") {
+      const cls = attrOf(src.slice(k, t.end), "class");
+      const end = l.indexOf("</span>", t.end);
+      if (cls !== null && lower(cls).trim() === "file" && end !== -1) {
+        const swap = fileLink(src.slice(t.end, end));
+        if (swap !== null) {
+          out += src.slice(from, k) + swap;
+          from = end + 7;
+          k = l.indexOf("<span", from);
+          continue;
+        }
+      }
+    }
+    k = l.indexOf("<span", k + 5);
+  }
+  return out + src.slice(from);
+}
+
 /** The site's address without site.json, a trailing slash, a query or a fragment; null when it is not http(s). */
 export function siteBase(url) {
   let u = String(url || "").trim().replace(/[?#].*$/, "");
@@ -123,7 +341,7 @@ async function importSite(ctx, input) {
       unreachable++;
       // a page that could not be read keeps a link to where it was, so nothing is lost silently
       if (url !== null) it.content = `<p>This page could not be read from <a href="${escapeAttr(url)}">${escapeAttr(url)}</a>.</p>`;
-    } else if (html.trim() !== "") it.content = html.trim();
+    } else if (html.trim() !== "") it.content = repairFileLinks(repairTables(html.trim()));
   }
   const files = listedFiles(base, json);
   const out = { title: text(json.title).trim() || siteName, items, files };
