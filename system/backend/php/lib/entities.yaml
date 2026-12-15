@@ -157,7 +157,7 @@ entities:
   plugin:
     type: plugin
     scope: system
-    description: A plugin's record (enabled, version, settings) for the whole install or for one site, one JSON document per plugin machine name
+    description: A plugin's record (enabled, version, settings, enable choices) for the whole install or for one site, one JSON document per plugin machine name
     primaryKey: id
     uniqueKeys: [id]
     requiredFields: [id]
@@ -177,6 +177,8 @@ entities:
           enabledAt: { type: string, maxLength: 64 }
           by: { type: string, maxLength: 256 }
           settings: { type: object }
+          # the enable choices it was turned on with (haxcms-plugins spec/03), handed back to its disable hooks
+          options: { type: object }
     supportedOperations: [load, list, save, delete]
     formats: [json]
     auth: authenticated

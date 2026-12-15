@@ -178,4 +178,18 @@ class PluginRecordsTest extends TestCase
         HAXCMSPluginRecords::markEnabled($r['configDir'], null, 'logging', ['version' => '1']);
         $this->assertSame(['logging'], array_keys(HAXCMSPluginRecords::all($r['configDir'], null)));
     }
+
+    /** haxcms-plugins spec/03: the enable choices stay on the record for the disable hooks, and go with the disable. */
+    public function testPR11EnableChoicesAreKeptOnTheRecordUntilDisable(): void
+    {
+        $r = $this->setupRoot();
+        HAXCMSPluginRecords::markEnabled($r['configDir'], $r['site'], 'remix-button', ['version' => '0.1.0', 'options' => ['region' => 'footerSecondary']]);
+        $this->assertSame(['region' => 'footerSecondary'], HAXCMSPluginRecords::optionsOf($r['configDir'], $r['site'], 'remix-button'));
+        HAXCMSPluginRecords::markDisabled($r['configDir'], $r['site'], 'remix-button');
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($r['configDir'], $r['site'], 'remix-button'));
+        // enabling again without choices leaves none behind
+        HAXCMSPluginRecords::markEnabled($r['configDir'], null, 'logging', ['version' => '1', 'options' => ['a' => true]]);
+        HAXCMSPluginRecords::markEnabled($r['configDir'], null, 'logging', ['version' => '1']);
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($r['configDir'], null, 'logging'));
+    }
 }

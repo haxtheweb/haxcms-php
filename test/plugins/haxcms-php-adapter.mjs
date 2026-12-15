@@ -103,9 +103,9 @@ class PhpBackend {
   }
   call(op, req, opts) { return this.rpc("call", op, req, opts); }
   render(page, opts) { return this.rpc("render", page, { theme: opts && opts.theme, mode: opts && opts.mode }); }
-  // opts.options: the plugin's enable choices (haxcms-plugins spec/03)
-  enable(id, opts = {}) { return this.rpc("enable", id, opts.options ? { options: opts.options } : {}); }
-  disable(id, opts = {}) { return this.rpc("disable", id, opts.options ? { options: opts.options } : {}); }
+  // opts.options: the enable choices (spec/03); disable gets back the ones it was enabled with
+  enable(id, opts) { return this.rpc("enable", id, opts); }
+  disable(id, opts) { return this.rpc("disable", id, opts); }
   saveConfig(id, values) { return this.rpc("saveConfig", id, values); }
   upgrade(id, from) { return this.rpc("upgrade", id, from); }
   saveEntity(type, record) { return this.rpc("saveEntity", type, record); }
