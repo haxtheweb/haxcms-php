@@ -257,6 +257,85 @@
     steps:
       - call: { operation: fxDefinerPing }
         expect: { status: 200, log: { contains: ["fx-log-sink got [info] fx-suggester: fx-suggester:fx-definer.after.ping"], notContains: ["fx-log-sink got [info] fx-log-sink"] } }
+- id: hooks-024
+  title: "turning a plugin on for a site runs its lifecycle hooks with scope site and the site id"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-site-setup, which logs the scope its plugin.after.enable sees"
+  when: "it is turned off and on again for a site"
+  then: "plugin.after.enable sees scope site and the site's id, not system; its registry entry lists the site's enable choices and everySite"
+  run:
+    plugins: [fx-site-setup]
+    steps:
+      - disable: fx-site-setup
+        expect: { status: 200, log: { contains: ["fx-site-setup disabled scope=site"] } }
+      - enable: fx-site-setup
+        expect: { status: 200, log: { contains: ["fx-site-setup enabled scope=site site="], notContains: ["fx-site-setup enabled scope=system"] } }
+      - registry: true
+        expect: { body: { fx-site-setup: { everySite: true, enableOptions: [{ property: place, inputMethod: boolean, default: true }, { property: region, inputMethod: select, default: footerPrimary }] } } }
+- id: hooks-025
+  title: "a site-scoped enable hook places a region record through ctx.entities, and its disable hook takes it away"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-site-setup subscribes plugin.after.enable and plugin.after.disable with scopes [site] and has site:write"
+  when: "it is turned on for a site, then off"
+  then: "the region record is there after the enable, with the region the enable choice named, and gone after the disable"
+  run:
+    plugins: [fx-site-setup]
+    steps:
+      - disable: fx-site-setup
+      - enable: { id: fx-site-setup, options: { region: header } }
+        expect: { status: 200, body: { options: { place: true, region: header } } }
+      - record: { type: region, id: fx-site-setup }
+        expect: { subject: { id: fx-site-setup, metadata: { region: header, visibility: everywhere } } }
+      - disable: fx-site-setup
+        expect: { status: 200 }
+      - record: { type: region, id: fx-site-setup }
+        expect: { subject: null }
+- id: hooks-026
+  title: "a subscription scoped to site does not run when the plugin is turned on for the system"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-site-setup on the system engine"
+  when: "it is turned on for the system"
+  then: "only the unscoped subscription runs (scope system), and the site-only one, which would need a site, does not; no enable choices are listed there"
+  run:
+    plugins: [fx-site-setup]
+    system: true
+    steps:
+      - disable: fx-site-setup
+      - enable: fx-site-setup
+        expect: { status: 200, log: { contains: ["fx-site-setup enabled scope=system site=-"], notContains: ["fx-site-setup disabled", "needs a site", "enable failed"] } }
+      - registry: true
+        expect: { body: { fx-site-setup: { everySite: true, enableOptions: [] } } }
+- id: hooks-027
+  title: "enable choices: defaults fill in, an unknown choice or a value of the wrong kind is refused"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-site-setup declares place (boolean, default true) and region (select) for sites"
+  when: "it is turned on with no choices, with an unknown one, and with a wrong value"
+  then: "defaults are used; the others answer 400 and run nothing"
+  run:
+    plugins: [fx-site-setup]
+    steps:
+      - disable: fx-site-setup
+      - enable: { id: fx-site-setup, options: { colour: red } }
+        expect: { status: 400, body: { error: "unknown enable choice: colour" } }
+      - enable: { id: fx-site-setup, options: { region: sidebar } }
+        expect: { status: 400, body: { error: "enable choice region has the wrong kind of value" } }
+      - enable: { id: fx-site-setup, options: { place: false } }
+        expect: { status: 200, body: { options: { place: false, region: footerPrimary } } }
+      - record: { type: region, id: fx-site-setup }
+        expect: { subject: null }
+- id: hooks-028
+  title: "an enable choice limited to sites is not asked on the system"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-site-setup's choices are all scoped to site"
+  when: "it is turned on for the system with a choice"
+  then: "refused with 400: it has no enable choices there"
+  run:
+    plugins: [fx-site-setup]
+    system: true
+    steps:
+      - disable: fx-site-setup
+      - enable: { id: fx-site-setup, options: { place: true } }
+        expect: { status: 400, body: { error: "this plugin has no enable choices here" } }
 - id: render-001
   title: "render.before can short-circuit with a cached document; render.after stores it"
   spec: spec/06-hooks-and-contracts.md

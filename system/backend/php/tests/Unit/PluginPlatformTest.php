@@ -808,4 +808,71 @@ PHP
         $this->assertArrayNotHasKey('options', $r['body']);
         $this->assertTrue($this->logged($sys, 'enabled scope=system site=- region=-'));
     }
+
+    /** Another site folder in the same HAXcms root as $s, as HAXCMSSite-like objects the plugin system takes. */
+    private function siteIn(array $s, $name)
+    {
+        $dir = $s['root'] . "/_sites/$name";
+        mkdir("$dir/pages", 0775, true);
+        file_put_contents("$dir/site.json", json_encode([
+            'id' => sprintf('%08x-0000-4000-8000-%012x', crc32($name), crc32(strrev($name))), 'title' => $name, 'author' => '',
+            'description' => '', 'license' => 'by-sa', 'metadata' => ['site' => ['name' => $name]], 'items' => [],
+        ]));
+        $m = new JSONOutlineSchema();
+        $m->load("$dir/site.json");
+        $site = new stdClass();
+        $site->directory = $s['root'] . '/_sites';
+        $site->manifest = $m;
+        return $site;
+    }
+
+    /**
+     * The enable route's layer (spec/03): a site enable checks its choices (400 runs nothing), keeps them on the
+     * plugin's record and hands them back to its disable hooks; everySite on a system enable turns it on site by site,
+     * and a plugin without everySite is refused. Mirrors haxcms-nodejs test/unit/plugin-region-records.test.cjs.
+     */
+    public function testEnableChoicesOnTheRecordAndEverySite(): void
+    {
+        $s = $this->site();
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $config = $s['root'] . '/_config';
+        $regions = function ($site) {
+            $f = StorageResolver::siteDirectoryOf($site) . '/_config/entities/regions.json';
+            return is_file($f) ? json_decode(file_get_contents($f), true)['items'] : [];
+        };
+        $refused = HAXCMSPluginSystem::enable($s['site'], 'remix-button', $o + ['options' => ['colour' => 'red']]);
+        $this->assertSame(400, $refused['status'], json_encode($refused));
+        $this->assertSame('unknown enable choice: colour', $refused['body']['error']);
+        $this->assertSame([], $regions($s['site']), 'a refused enable runs nothing');
+
+        $on = HAXCMSPluginSystem::enable($s['site'], 'remix-button', $o + ['options' => ['region' => 'footerSecondary']]);
+        $this->assertSame(200, $on['status'], json_encode($on));
+        $this->assertSame(['region' => 'footerSecondary'], $on['body']['options']);
+        $this->assertSame(['region' => 'footerSecondary'], HAXCMSPluginRecords::optionsOf($config, $s['site'], 'remix-button'));
+        $this->assertSame('footerSecondary', $regions($s['site'])[0]['metadata']['region'] ?? null);
+
+        $off = HAXCMSPluginSystem::disable($s['site'], 'remix-button', $o);
+        $this->assertSame(200, $off['status'], json_encode($off));
+        $this->assertSame([], $regions($s['site']));
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($config, $s['site'], 'remix-button'));
+
+        // every site: site by site, not for the system
+        HAXCMSPluginSystem::reset();
+        $other = $this->siteIn($s, 'other');
+        $sites = ['demo' => $s['site'], 'other' => $other];
+        $every = HAXCMSPluginSystem::enable(null, 'remix-button', $o + ['everySite' => true, 'loadSite' => function ($name) use ($sites) {
+            return $sites[$name] ?? null;
+        }]);
+        $this->assertSame(200, $every['status'], json_encode($every));
+        $this->assertSame([['site' => 'demo', 'status' => 200], ['site' => 'other', 'status' => 200]], $every['body']['siteResults']);
+        $this->assertSame(['demo', 'other'], $every['body']['sites'], 'the entry lists the sites it is on for');
+        foreach ($sites as $site) {
+            $this->assertSame(['remix-with-hax'], array_column($regions($site), 'id'));
+        }
+        $this->assertSame([], HAXCMSPluginRecords::enabledIds($config, null));
+        $this->assertSame(['remix-button'], HAXCMSPluginRecords::enabledIds($config, $other));
+        $notEvery = HAXCMSPluginSystem::enable(null, 'glossary', $o + ['everySite' => true]);
+        $this->assertSame(409, $notEvery['status']);
+        $this->assertSame('this plugin is not turned on site by site', $notEvery['body']['error']);
+    }
 }

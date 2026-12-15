@@ -3830,6 +3830,29 @@ paths:
           siteTokenHeader: []
       parameters:
         - $ref: "#/components/parameters/PluginId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                options:
+                  type: object
+                  description: >-
+                    The plugin's enable choices (its registry entry's
+                    enableOptions), asked once when it is turned on. Choices
+                    left out take their defaults; they are kept on the plugin's
+                    record and handed back to its disable hooks (spec/03)
+                  additionalProperties:
+                    oneOf:
+                      - type: boolean
+                      - type: string
+                everySite:
+                  type: boolean
+                  description: >-
+                    Only on the system enable (turn it on for every site);
+                    ignored on a site's enable
       responses:
         "200":
           description: The plugin was enabled
@@ -3846,6 +3869,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "400":
+          description: "An enable choice this plugin does not have, a value of the wrong kind, or choices it does not ask here"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -6301,6 +6330,15 @@ components:
           description: Plugins this one works better with (the manifest's suggests); offered, never turned on for it
           items:
             type: string
+        enableOptions:
+          type: array
+          description: The choices asked when turning it on in this scope (fields of the settings-form kind); empty asks nothing
+          items:
+            type: object
+            additionalProperties: true
+        everySite:
+          type: boolean
+          description: Its work is per site, so a system screen offers to turn it on for every site
         dependents:
           type: array
           items:
@@ -6353,6 +6391,26 @@ components:
           type: string
         status:
           type: string
+        options:
+          type: object
+          description: The enable choices it was turned on with (enable only, when it has any)
+          additionalProperties:
+            oneOf:
+              - type: boolean
+              - type: string
+        siteResults:
+          type: array
+          description: With everySite on a system enable, each site's result (sites lists the sites it is on for)
+          items:
+            type: object
+            properties:
+              site:
+                type: string
+                description: The site's folder name
+              status:
+                type: integer
+              error:
+                type: string
       additionalProperties: true
     PluginSettings:
       type: object
