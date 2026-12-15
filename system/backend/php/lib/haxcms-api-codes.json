@@ -1109,6 +1109,11 @@
       "match": ["enable choice (?<choice>.+) has the wrong kind of value"]
     },
     {
+      "code": "PLUGIN_NOT_EVERY_SITE",
+      "en": "This plugin isn't turned on site by site.",
+      "match": ["this plugin is not turned on site by site"]
+    },
+    {
       "code": "PLUGIN_RUNTIME_MISSING",
       "en": "This plugin doesn't run on this server: it ships {runtimes} only.",
       "match": [

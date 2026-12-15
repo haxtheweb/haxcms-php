@@ -92,3 +92,53 @@
       - contract: { name: import.platform, op: inspect, plugin: importer-elmsln, input: { url: "https://example.org/odd" } }
         expect:
           body: [{ result: { error: "https://example.org/odd/site.json lists no pages (no items)" } }]
+- id: importer-elmsln-004
+  title: "a body row's header cells after the first become data cells; header rows and nested tables stay as they were"
+  given: "a page whose table, as ELMS:LN course tables often are, marks the numbers in each body row as headers (<th>), with scope=\"row\" on a column header, a row of header cells only, and a row holding a nested table"
+  when: "convert"
+  then: "in rows with a data cell, the first cell stays a row header and the other <th> become <td> (scope dropped); scope=\"row\" in <thead> becomes scope=\"col\"; the all-header row and the row with a nested table are unchanged; text, attributes and paragraphs inside cells are kept"
+  run:
+    fetch:
+      "https://courses.example.edu/sites/art101/site.json":
+        status: 200
+        body:
+          title: Art 101
+          metadata: { site: { name: art101 } }
+          items:
+            - { id: a1, title: Budget, slug: budget, location: pages/budget/index.html, order: 0, indent: 0, parent: null }
+      "https://courses.example.edu/sites/art101/pages/budget/index.html":
+        status: 200
+        body: '<table class="textbook_table_2"><caption>Lesson 9</caption><thead><tr><th scope="row"><p>Lesson</p></th><th scope="col">Required</th><th scope="col">Duration</th></tr></thead><tbody><tr><th scope="row"><p>9.1</p></th><th><p>11</p></th><td><p>2 hours</p></td></tr><tr><TH Scope=row>Totals</TH><TH class="n">19</TH><td>5 hours</td></tr><tr><th>Part</th><th>Note</th></tr><tr><th>Nested</th><td><table><tr><th>x</th><td>y</td></tr></table></td></tr></tbody></table>'
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-elmsln, input: { url: "https://courses.example.edu/sites/art101" } }
+        expect:
+          body:
+            - plugin: importer-elmsln
+              result:
+                items:
+                  - { id: item-1, title: Budget, content: '<table class="textbook_table_2"><caption>Lesson 9</caption><thead><tr><th scope="col"><p>Lesson</p></th><th scope="col">Required</th><th scope="col">Duration</th></tr></thead><tbody><tr><th scope="row"><p>9.1</p></th><td><p>11</p></td><td><p>2 hours</p></td></tr><tr><TH Scope=row>Totals</TH><td class="n">19</td><td>5 hours</td></tr><tr><th>Part</th><th>Note</th></tr><tr><th>Nested</th><td><table><tr><th>x</th><td>y</td></tr></table></td></tr></tbody></table>' }
+- id: importer-elmsln-005
+  title: "an ELMS:LN file link (PDF icon + lrnsys-button in <span class=\"file\">) becomes one worksheet-download"
+  given: "a page with file spans with and without the icon, one with extra text, one with another class, one whose image is not the file icon, and a file name with quotes"
+  when: "convert"
+  then: "each icon + button span becomes <worksheet-download> with the file name as title (extension dropped, _ and - as spaces), label File, file-size from the length in type and link from href; spans holding anything else are unchanged; quotes in a title are escaped"
+  run:
+    fetch:
+      "https://courses.example.edu/sites/art102/site.json":
+        status: 200
+        body:
+          title: Art 102
+          metadata: { site: { name: art102 } }
+          items:
+            - { id: a1, title: Files, slug: files, location: pages/files/index.html, order: 0, indent: 0, parent: null }
+      "https://courses.example.edu/sites/art102/pages/files/index.html":
+        status: 200
+        body: "<p>Read:</p><span class=\"file\"><img class=\"file-icon\" alt=\"PDF icon\" title=\"application/pdf\" src=\"files/images/application-pdf.png\"> <lrnsys-button label=\"4_1t8the_seated_scribe_louvre_museum_paris.pdf\" type=\"application/pdf; length=136579\" hover-class=\"red darken-4 white-text\" href=\"files/documents/4_1t8the_seated_scribe_louvre_museum_paris.pdf\" icon=\"\" color=\"\"></lrnsys-button></span><span class=\"file\"><lrnsys-button label=\"policies-bruhn 2020.PDF\" type=\"application/pdf; length=265818\" href=\"files/documents/policiesbruhn2020.pdf\"></lrnsys-button></span><span class=\"file\"><lrnsys-button label=\"x.pdf\" href=\"files/x.pdf\"></lrnsys-button> and more</span><span class=\"note\"><lrnsys-button label=\"y.pdf\" href=\"files/y.pdf\"></lrnsys-button></span><span class=\"file\"><img class=\"other\" src=\"a.png\"><lrnsys-button label=\"z.pdf\" href=\"z.pdf\"></lrnsys-button></span><span class=\"file\"><lrnsys-button label='Quote \"me\".pdf' href=\"files/q.pdf\"></lrnsys-button></span>"
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-elmsln, input: { url: "https://courses.example.edu/sites/art102" } }
+        expect:
+          body:
+            - plugin: importer-elmsln
+              result:
+                items:
+                  - { id: item-1, title: Files, content: "<p>Read:</p><worksheet-download title=\"4 1t8the seated scribe louvre museum paris\" label=\"File\" file-size=\"136579\" link=\"files/documents/4_1t8the_seated_scribe_louvre_museum_paris.pdf\"></worksheet-download><worksheet-download title=\"policies bruhn 2020\" label=\"File\" file-size=\"265818\" link=\"files/documents/policiesbruhn2020.pdf\"></worksheet-download><span class=\"file\"><lrnsys-button label=\"x.pdf\" href=\"files/x.pdf\"></lrnsys-button> and more</span><span class=\"note\"><lrnsys-button label=\"y.pdf\" href=\"files/y.pdf\"></lrnsys-button></span><span class=\"file\"><img class=\"other\" src=\"a.png\"><lrnsys-button label=\"z.pdf\" href=\"z.pdf\"></lrnsys-button></span><worksheet-download title=\"Quote &quot;me&quot;\" label=\"File\" link=\"files/q.pdf\"></worksheet-download>" }

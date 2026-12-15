@@ -288,6 +288,72 @@
       "default": "system",
       "description": "Where the settings form is edited and stored: system (one value for the deployment), site (each site has its own; site.json-style settings such as an analytics id), or both (system default, site override)."
     },
+    "enableOptions": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Choices asked once when the plugin is turned on (spec/03, Enable choices). Core shows them with the enable switch, refuses unknown keys and values of the wrong kind, keeps the answers on the plugin's record and passes them to its install, enable and disable hooks as subject.options. Unlike settings they are not edited later: turn the plugin off and on again to choose again.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "property",
+          "title",
+          "inputMethod"
+        ],
+        "properties": {
+          "property": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "inputMethod": {
+            "enum": [
+              "boolean",
+              "select",
+              "textfield"
+            ]
+          },
+          "options": {
+            "type": "object",
+            "description": "select only: value => label",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "default": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "site",
+                "system"
+              ]
+            },
+            "description": "Where it is asked: when the plugin is turned on for a site, for the system, or both (omitted)."
+          }
+        }
+      }
+    },
+    "everySite": {
+      "type": "boolean",
+      "default": false,
+      "description": "Turned on for the whole system, this plugin also needs each site set up (its plugin.after.enable subscription is scoped to site). The system screen then asks whether to turn it on for every site instead, which enables it site by site so each site runs its hooks and can turn it off again (spec/03, Every site). The same as hax plugin enable <id> --all-sites."
+    },
     "admin": {
       "type": "string"
     },
@@ -334,7 +400,12 @@
                 "minItems": 1,
                 "uniqueItems": true,
                 "items": {
-                  "enum": ["url", "upload", "html", "xml"]
+                  "enum": [
+                    "url",
+                    "upload",
+                    "html",
+                    "xml"
+                  ]
                 },
                 "description": "For contracts the caller chooses an implementer for (import.platform): what the chooser asks a person for. url: a link (input.url); upload: one or more files (input.files, base64); html / xml: a file or pasted text passed as input.html / input.xml. Required for those contracts."
               },
@@ -353,7 +424,11 @@
                 "minItems": 1,
                 "uniqueItems": true,
                 "items": {
-                  "enum": ["admin", "cli", "mcp"]
+                  "enum": [
+                    "admin",
+                    "cli",
+                    "mcp"
+                  ]
                 },
                 "description": "For contracts the caller chooses an implementer for: where it is offered. admin: the dashboard and site screens; cli: the hax CLI; mcp: haxcms-mcp. Defaults to all three. A hidden plugin is never offered anywhere."
               }
@@ -418,6 +493,18 @@
           "stage": {
             "type": "string",
             "description": "For hooks whose contract lists stages (render.after: transform, seal, store): which stage this subscription belongs to. Stages run in the contract's order; priority orders subscriptions within a stage. Default: the contract's first stage."
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "site",
+                "system"
+              ]
+            },
+            "description": "Where this subscription runs: in one site's engine (site) or the system's (system). Omitted means both. A plugin that sets something up on each site it is turned on for subscribes its plugin.after.enable and plugin.after.disable with [\"site\"], so turning it on for the whole system runs nothing (spec/06, Scopes)."
           }
         }
       }

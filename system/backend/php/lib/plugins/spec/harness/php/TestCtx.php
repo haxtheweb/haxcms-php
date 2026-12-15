@@ -64,7 +64,7 @@ class PluginTestEntities {
   public function __construct($records, $caps, $site, $pluginId) { $this->records = $records; $this->caps = $caps; $this->site = $site; $this->pluginId = $pluginId; }
   // the same capability rule the engine applies (spec/08): read needs :read or :write, write needs :write
   private function need($type, $action) {
-    $area = ['site' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
+    $area = ['site' => 'site', 'region' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
     if (!$area) { return; }
     if (!in_array("$area:$action", $this->caps, true) && !($action === 'read' && in_array("$area:write", $this->caps, true))) {
       throw new Exception("{$this->pluginId} needs the $area:$action capability to $action $type records");

@@ -178,4 +178,20 @@ class PluginRecordsTest extends TestCase
         HAXCMSPluginRecords::markEnabled($r['configDir'], null, 'logging', ['version' => '1']);
         $this->assertSame(['logging'], array_keys(HAXCMSPluginRecords::all($r['configDir'], null)));
     }
+
+    public function testPR11ARecordKeepsItsEnableChoicesUntilDisabled(): void
+    {
+        $r = $this->setupRoot();
+        $configDir = $r['configDir'];
+        $site = $r['site'];
+        HAXCMSPluginRecords::markEnabled($configDir, $site, 'remix-button', array('version' => '0.1.0', 'options' => array('region' => 'footerSecondary')));
+        $this->assertSame(array('region' => 'footerSecondary'), HAXCMSPluginRecords::optionsOf($configDir, $site, 'remix-button'));
+        HAXCMSPluginRecords::saveSettings($configDir, $site, 'remix-button', array('a' => 'b'));
+        HAXCMSPluginRecords::markDisabled($configDir, $site, 'remix-button');
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($configDir, $site, 'remix-button'));
+        $this->assertSame(array('a' => 'b'), HAXCMSPluginRecords::settingsOf($configDir, $site, 'remix-button'));
+        // enabled again with no choices: none on the record
+        HAXCMSPluginRecords::markEnabled($configDir, $site, 'remix-button', array('version' => '0.1.0'));
+        $this->assertNull(HAXCMSPluginRecords::optionsOf($configDir, $site, 'remix-button'));
+    }
 }

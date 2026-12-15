@@ -10,6 +10,7 @@
     "version": { "type": "string", "maxLength": 64, "description": "The plugin version that was enabled." },
     "enabledAt": { "type": "string", "maxLength": 64, "description": "ISO 8601 time of the last enable." },
     "by": { "type": "string", "maxLength": 256, "description": "User name of whoever enabled it." },
-    "settings": { "type": "object", "description": "The plugin's non-secret settings in this scope (spec/07); secret fields are kept in their own file." }
+    "settings": { "type": "object", "description": "The plugin's non-secret settings in this scope (spec/07); secret fields are kept in their own file." },
+    "options": { "type": "object", "additionalProperties": { "type": ["boolean", "string"] }, "description": "The enable choices it was turned on with in this scope (the manifest's enableOptions, spec/03). Passed back to its disable hooks; cleared when it is disabled." }
   }
 }
