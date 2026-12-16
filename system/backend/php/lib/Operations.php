@@ -165,11 +165,13 @@ class Operations {
       array_key_exists('sw', $params) ||
       array_key_exists('forceUpgrade', $params) ||
       array_key_exists('pageCache', $params) ||
+      array_key_exists('networkBar', $params) ||
       array_key_exists('manifest-title', $manifestSite) ||
       array_key_exists('manifest-metadata-site-homePageId', $manifestSite) ||
       array_key_exists('manifest-metadata-site-settings-sw', $manifestSeo) ||
       array_key_exists('manifest-metadata-site-settings-forceUpgrade', $manifestSeo) ||
-      array_key_exists('manifest-metadata-site-settings-pageCache', $manifestSeo);
+      array_key_exists('manifest-metadata-site-settings-pageCache', $manifestSeo) ||
+      array_key_exists('manifest-metadata-site-settings-networkBar', $manifestSeo);
     if (!$hasDetailsFields) {
       return false;
     }
@@ -294,7 +296,66 @@ class Operations {
       $site->manifest->metadata->site->settings->pageCache = SanitizeContent::settingBoolean($pageCacheValue);
     }
 
+    // the HAX network bar (haxtheweb/issues#3535), one site setting for
+    // every theme; saveManifest checked the deployment allows it first
+    if ($this->hasScopedNetworkBarValue($params)) {
+      self::applyNetworkBarSetting(
+        $site->manifest,
+        SanitizeContent::settingBoolean($this->scopedNetworkBarValue($params))
+      );
+    }
+
     self::stripPublicVersion($site->manifest);
+  }
+  /**
+   * Whether a scoped details payload carries the network bar setting.
+   */
+  private function hasScopedNetworkBarValue($params) {
+    if (!is_array($params)) {
+      return false;
+    }
+    if (
+      isset($params['manifest']) && is_array($params['manifest']) &&
+      isset($params['manifest']['seo']) && is_array($params['manifest']['seo']) &&
+      array_key_exists('manifest-metadata-site-settings-networkBar', $params['manifest']['seo'])
+    ) {
+      return true;
+    }
+    return array_key_exists('networkBar', $params);
+  }
+  /**
+   * The network bar value a scoped details payload carries.
+   */
+  private function scopedNetworkBarValue($params) {
+    if (
+      isset($params['manifest']) && is_array($params['manifest']) &&
+      isset($params['manifest']['seo']) && is_array($params['manifest']['seo']) &&
+      array_key_exists('manifest-metadata-site-settings-networkBar', $params['manifest']['seo'])
+    ) {
+      return $params['manifest']['seo']['manifest-metadata-site-settings-networkBar'];
+    }
+    return isset($params['networkBar']) ? $params['networkBar'] : null;
+  }
+  /**
+   * Store the HAX network bar setting as metadata.site.settings.networkBar.
+   * Older sites asked for the bar with the theme variable network: "hax"; it
+   * is still read when the setting is unset, so turning the bar off also
+   * removes that variable, and the bar is off whichever theme the site uses.
+   * Same as haxcms-nodejs saveManifest applyNetworkBarSetting.
+   */
+  public static function applyNetworkBarSetting($manifest, $enabled) {
+    $manifest->metadata->site->settings->networkBar = ($enabled === true);
+    if (
+      $enabled !== true &&
+      isset($manifest->metadata->theme) &&
+      is_object($manifest->metadata->theme) &&
+      isset($manifest->metadata->theme->variables) &&
+      is_object($manifest->metadata->theme->variables) &&
+      isset($manifest->metadata->theme->variables->network) &&
+      $manifest->metadata->theme->variables->network === 'hax'
+    ) {
+      unset($manifest->metadata->theme->variables->network);
+    }
   }
   /**
    * Remove the running HAXcms version from a manifest. site.json is served

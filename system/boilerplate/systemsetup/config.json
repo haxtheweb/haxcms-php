@@ -4,6 +4,9 @@
     "enabled": false,
     "readOnly": true
   },
+  "networkBar": {
+    "enabled": false
+  },
   "security": {
     "loginRateLimit": {
       "enabled": true,

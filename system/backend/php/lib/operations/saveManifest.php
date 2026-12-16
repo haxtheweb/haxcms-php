@@ -54,6 +54,20 @@ trait OperationsRouteSaveManifest {
       $formId = isset($this->params['haxcms_form_id']) ? $this->params['haxcms_form_id'] : null;
       if ($isScopedDetailsPayload || $GLOBALS['HAXCMS']->validateRequestToken($formToken, $formId)) {
         if ($isScopedDetailsPayload) {
+          // the HAX network bar setting is refused, before anything is
+          // written, on a deployment that hasn't turned it on (config.json
+          // networkBar.enabled)
+          if (
+            $this->hasScopedNetworkBarValue($this->params) &&
+            !$GLOBALS['HAXCMS']->networkBarAllowed()
+          ) {
+            return array(
+              '__failed' => array(
+                'status' => 403,
+                'message' => 'The HAX network bar setting is disabled for this site',
+              )
+            );
+          }
           $this->applyScopedDetailsManifestPayload($site, $this->params);
         }
         else {

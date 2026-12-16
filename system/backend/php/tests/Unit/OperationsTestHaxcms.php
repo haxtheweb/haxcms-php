@@ -37,6 +37,14 @@ class OperationsTestHaxcms
         $this->userData = new stdClass();
     }
 
+    // config.json networkBar.enabled (haxtheweb/issues#3535)
+    public $networkBarEnabled = false;
+
+    public function networkBarAllowed()
+    {
+        return $this->networkBarEnabled === true;
+    }
+
     public function validateRequestToken($token, $value)
     {
         if (count($this->requestTokenSequence) > 0) {

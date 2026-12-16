@@ -386,6 +386,82 @@ class OperationsSaveManifestMutationTest extends TestCase
         $this->assertFalse(property_exists($persisted->metadata->site, 'homePageId'));
     }
 
+    // haxtheweb/issues#3535: the HAX network bar is one site setting, which
+    // a deployment has to turn on (config.json networkBar.enabled)
+    private function networkBarPayload($value): array
+    {
+        return array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'manifest' => array(
+                'site' => array('manifest-title' => 'Network site'),
+                'seo' => array('manifest-metadata-site-settings-networkBar' => $value),
+            ),
+        );
+    }
+
+    public function testNetworkBarSettingIsRefusedWithNothingWrittenWhenTheDeploymentHasNotTurnedItOn(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->networkBarEnabled = false;
+        $before = file_get_contents($this->siteJsonPath());
+        $this->ops->params = $this->networkBarPayload(true);
+        $result = $this->ops->saveManifest();
+        $this->assertSame(403, $result['__failed']['status']);
+        $this->assertSame('The HAX network bar setting is disabled for this site', $result['__failed']['message']);
+        $this->assertSame($before, file_get_contents($this->siteJsonPath()));
+    }
+
+    public function testNetworkBarSettingIsStoredAsASiteSetting(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->networkBarEnabled = true;
+        $this->ops->params = $this->networkBarPayload(true);
+        $result = $this->ops->saveManifest();
+        $this->assertTrue($result->metadata->site->settings->networkBar);
+        $persisted = json_decode(file_get_contents($this->siteJsonPath()));
+        $this->assertTrue($persisted->metadata->site->settings->networkBar);
+    }
+
+    public function testTurningTheNetworkBarOffAlsoRemovesTheOlderThemeVariable(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->networkBarEnabled = true;
+        $site = $this->haxcms->loadedSite;
+        $site->manifest->metadata->theme = (object) array(
+            'element' => 'ecosystem-theme',
+            'variables' => (object) array('network' => 'hax', 'networkCurrent' => 'cloud', 'palette' => 2),
+        );
+        $site->manifest->save(false);
+        $this->ops->params = $this->networkBarPayload(false);
+        $result = $this->ops->saveManifest();
+        $this->assertFalse($result->metadata->site->settings->networkBar);
+        $persisted = json_decode(file_get_contents($this->siteJsonPath()));
+        $this->assertFalse($persisted->metadata->site->settings->networkBar);
+        $this->assertEquals(
+            (object) array('networkCurrent' => 'cloud', 'palette' => 2),
+            $persisted->metadata->theme->variables
+        );
+    }
+
+    public function testADetailsSaveWithoutTheNetworkBarFieldNeverNeedsTheDeploymentSwitch(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->networkBarEnabled = false;
+        $site = $this->haxcms->loadedSite;
+        $site->manifest->metadata->theme = (object) array('variables' => (object) array('network' => 'hax'));
+        $site->manifest->save(false);
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'manifest' => array('site' => array('manifest-title' => 'Just a title')),
+        );
+        $result = $this->ops->saveManifest();
+        $this->assertSame('Just a title', $result->title);
+        $persisted = json_decode(file_get_contents($this->siteJsonPath()));
+        $this->assertSame('hax', $persisted->metadata->theme->variables->network);
+    }
+
     public function testStripPublicVersionRemovesVersionsOlderSavesWrote(): void
     {
         $manifest = json_decode('{"metadata":{"site":{"name":"s","version":"26.8.1"},"build":{"structure":"course","type":"docx import","version":"26.8.1"}}}');

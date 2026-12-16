@@ -282,6 +282,16 @@ class HAXCMS
             if (!isset($this->config->mcp->readOnly)) {
                 $this->config->mcp->readOnly = TRUE;
             }
+            // the HAX network bar setting (haxtheweb/issues#3535) is for HAX
+            // network properties: an operator turns it on in config.json
+            // (networkBar.enabled) and only then do site owners see it in
+            // Details or can save it
+            if (!isset($this->config->networkBar) || !is_object($this->config->networkBar)) {
+                $this->config->networkBar = new stdClass();
+            }
+            if (!isset($this->config->networkBar->enabled) || !is_bool($this->config->networkBar->enabled)) {
+                $this->config->networkBar->enabled = FALSE;
+            }
             if (!isset($this->config->security)) {
                 $this->config->security = new stdClass();
             }
@@ -484,6 +494,8 @@ class HAXCMS
         $config->mcp = new stdClass();
         $config->mcp->enabled = FALSE;
         $config->mcp->readOnly = TRUE;
+        $config->networkBar = new stdClass();
+        $config->networkBar->enabled = FALSE;
         $config->deploymentProfile = 'single-site';
         return $config;
     }
@@ -4295,6 +4307,12 @@ class HAXCMS
             // 400. Same as haxcms-nodejs connectionSettings.js.
             $settings->sharedUserScope = true;
         }
+        // haxtheweb/issues#3535: the deployment lets site owners turn on the
+        // HAX network bar, so Details shows the switch. Same as haxcms-nodejs
+        // connectionSettings.js.
+        if ($this->networkBarAllowed()) {
+            $settings->networkBar = true;
+        }
         // allow for overrides in config.php
         if (isset($this->config->appJWTConnectionSettings)) {
             foreach ($this->config->appJWTConnectionSettings as $key => $value) {
@@ -4553,6 +4571,19 @@ class HAXCMS
         return $profile;
       }
       return 'single-site';
+    }
+    /**
+     * Whether this deployment lets site owners turn on the HAX network bar
+     * (config.json networkBar.enabled, off unless an operator turns it on;
+     * haxtheweb/issues#3535). Same as haxcms-nodejs HAXCMS.networkBarAllowed.
+     */
+    public function networkBarAllowed() {
+      return (
+        isset($this->config->networkBar) &&
+        is_object($this->config->networkBar) &&
+        isset($this->config->networkBar->enabled) &&
+        $this->config->networkBar->enabled === TRUE
+      );
     }
     /**
      * MCP availability policy.

@@ -174,6 +174,15 @@ paths:
         - site
       operationId: updateSiteSummary
       summary: Update site summary and manifest-level metadata
+      description: >
+        The Details form sends title, home page and the advanced switches
+        (manifest.seo manifest-metadata-site-settings-sw, -forceUpgrade,
+        -pageCache, -networkBar). networkBar stores whether the site shows the
+        HAX network bar (metadata.site.settings.networkBar), for every theme;
+        turning it off also removes the older theme variable network "hax".
+        A deployment allows it with config.json networkBar.enabled (off by
+        default); otherwise a payload carrying networkBar answers 403 and
+        nothing is written.
       security:
         - bearerAuth: []
           siteTokenHeader: []

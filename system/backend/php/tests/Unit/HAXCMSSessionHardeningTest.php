@@ -439,6 +439,18 @@ class HAXCMSSessionHardeningTest extends TestCase
         return $h;
     }
 
+    // haxtheweb/issues#3535: Details shows the HAX network bar switch only on
+    // a deployment that turned it on (config.json networkBar.enabled)
+    public function testConnectionSettingsSaysWhenTheDeploymentAllowsTheNetworkBar(): void
+    {
+        $h = $this->fullHaxcms();
+        $GLOBALS['HAXCMS'] = $h;
+        $h->config->networkBar = (object) array('enabled' => false);
+        $this->assertFalse(property_exists($h->appJWTConnectionSettings('/'), 'networkBar'));
+        $h->config->networkBar = (object) array('enabled' => true);
+        $this->assertTrue($h->appJWTConnectionSettings('/')->networkBar);
+    }
+
     public function testConnectionSettingsOmitsTokensForAnonymousCaller(): void
     {
         $h = $this->requireSession($this->fullHaxcms());
