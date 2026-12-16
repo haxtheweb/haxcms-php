@@ -138,6 +138,53 @@ class HAXCMSMediaSettingsService
     return min((int) $value, $server);
   }
 
+  /**
+   * The largest upload accepted, in MB: the Media setting (its default when
+   * unset), never above what the server accepts. HAXCMSFile::save refuses a
+   * larger file with this number, saveFile names it when PHP itself dropped
+   * the file, and the files list reports it, so they can never disagree
+   * (haxtheweb/issues#3542 A13). Same as haxcms-nodejs
+   * mediaSettings.effectiveUploadLimitMb.
+   */
+  public static function effectiveUploadLimitMb($settings = array())
+  {
+    $configured = self::getEffectiveMediaSettings($settings)['maxUploadSizeMb'];
+    $value = is_numeric($configured) ? (int) $configured : self::DEFAULT_MAX_UPLOAD_SIZE_MB;
+    $value = max($value, self::MIN_UPLOAD_SIZE_MB);
+    $server = self::serverUploadLimitMb();
+    return is_null($server) ? $value : min($value, $server);
+  }
+
+  /**
+   * The upload limits a client can check before sending a file: the size
+   * limit in MB and the lower-case extensions (no dot) an upload is accepted
+   * with, from the same checks the upload runs. Same as haxcms-nodejs
+   * mediaSettings.uploadLimits.
+   * @return array{maxUploadSizeMb: int, acceptedExtensions: string[]}
+   */
+  public static function uploadLimits($settings = array())
+  {
+    $accepted = array();
+    foreach (self::SAFE_UPLOAD_FORMATS as $format) {
+      if (self::isUploadFormatAccepted($settings, $format)) {
+        $accepted[] = $format;
+      }
+    }
+    return array(
+      'maxUploadSizeMb' => self::effectiveUploadLimitMb($settings),
+      'acceptedExtensions' => $accepted,
+    );
+  }
+
+  /**
+   * The message for a file over the upload limit, the same words
+   * HAXCMSFile::save and haxcms-nodejs use (code UPLOAD_TOO_LARGE).
+   */
+  public static function uploadTooLargeMessage($limitMb)
+  {
+    return 'File exceeds the maximum upload size of ' . (int) $limitMb . 'MB';
+  }
+
   public static function getEffectiveMediaSettings($settings = array())
   {
     $source = is_array($settings) ? $settings : array();

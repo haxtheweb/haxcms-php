@@ -89,9 +89,22 @@ class HAXCMSFileSizeLimitTest extends TestCase
         $this->writeMediaSettings(1); // 1 MB cap
         $file = new HAXCMSFile();
         $result = $file->save($this->makeUpload(2 * 1024 * 1024), 'system/tmp');
-        $this->assertSame(500, $result['status']);
+        $this->assertSame(413, $result['status']);
         $this->assertSame(
             'File exceeds the maximum upload size of 1MB',
+            $result['data']
+        );
+    }
+
+    public function testNoCapConfiguredEnforcesTheDefault(): void
+    {
+        // haxtheweb/issues#3542 A13: with no setting the default limit applies,
+        // the same number the files list reports
+        $file = new HAXCMSFile();
+        $result = $file->save($this->makeUpload((HAXCMSMediaSettingsService::DEFAULT_MAX_UPLOAD_SIZE_MB + 1) * 1024 * 1024), 'system/tmp');
+        $this->assertSame(413, $result['status']);
+        $this->assertSame(
+            'File exceeds the maximum upload size of ' . HAXCMSMediaSettingsService::DEFAULT_MAX_UPLOAD_SIZE_MB . 'MB',
             $result['data']
         );
     }

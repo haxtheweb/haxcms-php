@@ -292,10 +292,16 @@ return function ($context) {
         return;
     }
     if (is_array($result) && isset($result['__failed'])) {
+        $failedData = array(
+            'message' => $result['__failed']['message'],
+        );
+        // a rename refused for locked pages names them (haxtheweb/issues#3542 A3)
+        if (intval($result['__failed']['status']) === 423 && isset($result['__failed']['lockedPages']) && is_array($result['__failed']['lockedPages'])) {
+            $failedData['reason'] = 'locked';
+            $failedData['lockedPages'] = $result['__failed']['lockedPages'];
+        }
         SiteRouteUtils::sendFormattedResponse(
-            array(
-                'message' => $result['__failed']['message'],
-            ),
+            $failedData,
             array(
                 'statusCode' => intval($result['__failed']['status']),
                 'allowedFormats' => array('json'),

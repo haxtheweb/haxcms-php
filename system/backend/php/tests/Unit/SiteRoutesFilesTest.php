@@ -192,6 +192,23 @@ class SiteRoutesFilesTest extends TestCase
     // Phase 2 (#3043): files.json datastore + orphans + auto-index + stable uuid
     // ------------------------------------------------------------------
 
+    public function testListResponseIncludesUploadLimits(): void
+    {
+        // haxtheweb/issues#3542 A13: what an upload will accept, from the
+        // checks HAXCMSFile::save runs (no media settings: the defaults)
+        $site = $this->buildSiteWithFiles(array('keep.png' => 'keep-bytes'));
+        $context = makeSiteRouteContext($site, array(), 'v1/files');
+        $result = invokeSiteRouteHandler('files.php', $context);
+        $data = $result['data']['data'];
+        $this->assertSame(
+            array(
+                'maxUploadSizeMb' => HAXCMSMediaSettingsService::effectiveUploadLimitMb(array()),
+                'acceptedExtensions' => HAXCMSMediaSettingsService::SAFE_UPLOAD_FORMATS,
+            ),
+            $data['uploadLimits']
+        );
+    }
+
     public function testListResponseIncludesOrphansArray(): void
     {
         $site = $this->buildSiteWithFiles(array('keep.png' => 'keep-bytes'));

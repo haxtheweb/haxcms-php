@@ -9,7 +9,7 @@
 // file reference to the site's site.json (so the clone's path-rewrite logic has
 // something to rewrite) -> open more-vert menu -> click "Copy" -> (escalation:
 // call copySite() directly if the confirmation modal does not appear) -> click
-// "Confirm" (.button.button-confirm) -> intercept POST
+// "Copy site" (.button.button-confirm) -> intercept POST
 // /system/api/v1/sites/:siteName/clone -> assert 200 + dynamic data.name (read
 // from response, NOT hardcoded — getUniqueName returns <name>-1, <name>-2, ...)
 // -> assert clone dir exists on disk + clone's site.json metadata.site.name
@@ -266,7 +266,7 @@ test(
         assert.equal(
           modalInfo.confirmText,
           selectors.lifecycle.cloneConfirmText,
-          'confirmText should be "Confirm"',
+          'confirmText should be "Copy site"',
         )
       })
 

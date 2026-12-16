@@ -80,7 +80,8 @@ class HAXCMSFileTest extends TestCase
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Invalid image file content'));
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Invalid subfolder'));
         $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('Invalid upload source'));
-        $this->assertSame(400, HAXCMSFile::uploadRejectionStatus('File exceeds the maximum upload size of 20MB'));
+        // haxtheweb/issues#3542 A13: over the limit is 413 Content Too Large
+        $this->assertSame(413, HAXCMSFile::uploadRejectionStatus('File exceeds the maximum upload size of 20MB'));
         $this->assertSame(500, HAXCMSFile::uploadRejectionStatus('Unable to save file to target location'));
         $this->assertSame(500, HAXCMSFile::uploadRejectionStatus('Failed to download remote file source'));
         $this->assertSame(500, HAXCMSFile::uploadRejectionStatus('Unable to save file'));

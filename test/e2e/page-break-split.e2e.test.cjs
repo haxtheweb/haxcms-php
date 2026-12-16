@@ -14,14 +14,10 @@
 //
 // The server's saveNode handler runs HAXCMS.pageBreakParser(body) which splits
 // the body by <page-break> tags. Each split section becomes a pageData entry
-// with attributes + content. The first section's item-id is the active page's
-// id (so it writes to the current page file); additional sections would create
-// new pages IF their item-id matched a manifest item. Per the saveNode.js
-// comment: "a capability that is not supported currently beyond experiments".
-// For this test we verify that the SAVE succeeds (200) and that the content
-// from the first section is written to disk. We use a single page-break at the
-// start (the required separator) followed by multiple content blocks to verify
-// the pageBreakParser path runs without error and the write occurs.
+// with attributes + content. The active page is written from its own
+// page-break (the one naming its id, else the first without one); every other
+// page-break without an item-id becomes a new page right after it
+// (haxtheweb/issues#3542 A4), so the active page is never overwritten.
 //
 // NOTE: edit-content.e2e.test.cjs documents that <page-break> is REQUIRED for
 // saveNode to write the file. This test extends that by verifying the save
@@ -305,16 +301,12 @@ test(
     );
     t.diagnostic("[e2e] saveNode 200, id=" + saveBody.data.id);
 
-    // 9. Disk cross-check: the pageBreakParser splits the body by <page-break> tags.
-    //    Each section's content (the HTML AFTER each </page-break>) becomes a
-    //    pageData entry. In saveNode.js, when a section's attributes lack an
-    //    explicit item-id, it defaults to bodyParams.node.id (the active page id).
-    //    This means ALL sections without explicit item-ids write to the SAME
-    //    (active) page, and the loop OVERWRITES — so the LAST section's content
-    //    is what ends up on disk. (A second page would only be created if the
-    //    item-id didn't match a manifest item AND the addPage feature is enabled.)
-    //    We assert the save succeeded (200, pageBreakParser ran) and that the
-    //    LAST section's marker persisted to the active page file.
+    // 9. Disk cross-check (haxtheweb/issues#3542 A4): content with several
+    //    page breaks saves as separate pages. The active page is written from
+    //    its own page-break (the first one without an item-id here) and keeps
+    //    the content after it; the second page-break, with no item-id, makes
+    //    a NEW page holding the content after it. It never overwrites the
+    //    active page.
     const pageId = saveBody.data.id;
     const pageLocation =
       saveBody.data.location && typeof saveBody.data.location === "string"
@@ -327,52 +319,35 @@ test(
     );
     const pageFilePath = path.join(siteDir, pageLocation);
     t.diagnostic("[e2e] saveNode data.location=" + pageLocation);
-    let fileContent = null;
-    if (fs.pathExistsSync(pageFilePath)) {
-      fileContent = fs.readFileSync(pageFilePath, "utf8");
-    } else {
-      // Fallback: scan pages dir for any index.html containing either marker.
-      const pagesDirScan = path.join(siteDir, "pages");
-      try {
-        const entries = fs.readdirSync(pagesDirScan);
-        for (let i = 0; i < entries.length; i++) {
-          const candidate = path.join(pagesDirScan, entries[i], "index.html");
-          if (fs.pathExistsSync(candidate)) {
-            const c = fs.readFileSync(candidate, "utf8");
-            if (
-              c.indexOf(SECTION_MARKER_1) !== -1 ||
-              c.indexOf(SECTION_MARKER_2) !== -1
-            ) {
-              fileContent = c;
-              break;
-            }
-          }
-        }
-      } catch (e) {
-        t.diagnostic("[e2e] pages dir scan error: " + e.message);
-      }
-    }
-    assert.ok(fileContent, "saved page HTML file was read from disk");
-    t.diagnostic(
-      "[e2e] saved file (first 200 chars): " +
-        String(fileContent || "").substring(0, 200),
-    );
-    // The LAST section's content is what persists (both sections default to the
-    // same item-id = active page; the loop overwrites). Assert section two.
     assert.ok(
-      fileContent.indexOf(SECTION_MARKER_2) !== -1,
-      "saved page file contains section TWO marker (last section wins — both sections " +
-        "default to the active page item-id and the loop overwrites)",
+      fs.pathExistsSync(pageFilePath),
+      "active page file exists at " + pageLocation,
     );
-    t.diagnostic("[e2e] disk cross-check OK: section two (last) persisted");
-
-    // Diagnostic: section one should have been overwritten by section two on the
-    // active page (non-fatal — records the pageBreakParser overwrite behavior).
-    const section1InSavedFile = fileContent.indexOf(SECTION_MARKER_1) !== -1;
-    t.diagnostic(
-      "[e2e] section one in saved file (expected false — overwritten): " +
-        section1InSavedFile,
+    const fileContent = fs.readFileSync(pageFilePath, "utf8");
+    assert.ok(
+      fileContent.indexOf(SECTION_MARKER_1) !== -1,
+      "active page keeps section ONE (the content after its own page-break)",
     );
+    assert.ok(
+      fileContent.indexOf(SECTION_MARKER_2) === -1,
+      "section TWO is not written over the active page",
+    );
+    // section two is its own page in site.json
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(siteDir, "site.json"), "utf8"),
+    );
+    const splitPage = (manifest.items || []).find((item) => {
+      if (!item || item.id === pageId || typeof item.location !== "string") {
+        return false;
+      }
+      const candidate = path.join(siteDir, item.location);
+      return (
+        fs.pathExistsSync(candidate) &&
+        fs.readFileSync(candidate, "utf8").indexOf(SECTION_MARKER_2) !== -1
+      );
+    });
+    assert.ok(splitPage, "section TWO was saved as a new page");
+    t.diagnostic("[e2e] disk cross-check OK: split into two pages");
 
     // 10. A11y scan (non-fatal).
     let a11y = null;

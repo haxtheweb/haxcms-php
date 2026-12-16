@@ -724,7 +724,7 @@ const selectors = {
     //   confirmText = "Confirm" (.button.button-confirm)
     //   cancelText  = "Cancel" (.button.button-cancel)
     //   title       = "Copy <name>?"
-    cloneConfirmText: "Confirm",
+    cloneConfirmText: "Copy site",
     // --- Skeleton picker (create-from-template) ---
     // The use-case card element that renders skeleton/blank/import templates.
     // VERIFIED: app-hax-use-case in app-hax-use-case-filter shadowRoot. Each
