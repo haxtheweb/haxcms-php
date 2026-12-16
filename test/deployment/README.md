@@ -66,3 +66,81 @@ files read back over HTTP, never from what the screen shows.
 `operations.deploy.test.cjs` makes a new `e2e-ops-<time>` site and a copy of
 it on every run and archives both at the end, since there is no site delete.
 Clear old `e2e-ops-*` entries out of the archive now and then.
+
+## Running a row from the Claude in Chrome side panel
+
+An agent working through these rows by hand in the side panel can do every
+row the person could, including uploads (row 10). Its file tools have two
+limits that look like "uploads don't work" but are not HAX or the server:
+
+- The upload tool only accepts a file the person attached in the chat, or a
+  screenshot the agent just took. It cannot upload a file the agent made.
+- Its element finder cannot see inside shadow DOM, and a simulated drop lands
+  on the outer element. HAX's upload input and drop zones are inside shadow
+  roots (`hax-tray > hax-tray-upload > simple-file-upload > input`), so the
+  tool cannot target them directly, and dropping a screenshot on "Upload
+  Media" does nothing.
+
+The way in is HAX's own file input, reached from page JavaScript. Everything
+from that input onward is the editor's real upload path: the same request,
+checks and insert a person dragging in a file gets. Use a site whose folder
+starts with `e2e`, as the scripted checks do.
+
+1. Open the site, turn on edit mode and open the Blocks tray (the Upload
+   Media area at its top must be showing).
+2. Get a file into the page, one of three ways:
+   - **A screenshot** (an image upload with nothing attached). Add a visible
+     stepping-stone input to the page, find it, and upload the screenshot
+     to it:
+
+     ```js
+     const b = document.createElement('input')
+     b.type = 'file'
+     b.id = 'agent-upload-bridge'
+     b.setAttribute('aria-label', 'Agent upload bridge')
+     b.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:2147483647'
+     document.body.appendChild(b)
+     ```
+
+     Find "Agent upload bridge", take a screenshot, then upload it to that
+     ref with a **`.jpg`** name: screenshots arrive as JPEG, and HAX refuses
+     a file whose name and contents disagree.
+   - **A file the person attached** (a PDF, video or document, to cover
+     other types). Same stepping-stone input, filled with the attached file
+     by the file upload tool.
+   - **A file made in the page**, when neither is needed:
+
+     ```js
+     const c = document.createElement('canvas')
+     c.width = 320; c.height = 120
+     c.getContext('2d').fillText('runbook upload test', 40, 68)
+     const made = new File([await new Promise((r) => c.toBlob(r, 'image/png'))],
+       'runbook-upload-test.png', { type: 'image/png' })
+     ```
+
+3. Hand the file to HAX's input and fire `change`:
+
+   ```js
+   const inputs = []
+   const walk = (root) => root.querySelectorAll('*').forEach((el) => {
+     if (el.localName === 'input' && el.type === 'file' &&
+         el.getRootNode().host?.localName === 'simple-file-upload') inputs.push(el)
+     if (el.shadowRoot) walk(el.shadowRoot)
+   })
+   walk(document)
+   const target = inputs.find((el) => el.getRootNode().host.offsetParent)
+   const bridge = document.getElementById('agent-upload-bridge')
+   const file = bridge ? bridge.files[0] : made
+   const dt = new DataTransfer()
+   dt.items.add(file)
+   target.files = dt.files
+   target.dispatchEvent(new Event('change', { bubbles: true, composed: true }))
+   bridge?.remove()
+   ```
+
+4. Judge it the way the scripted row does, never from the screen alone:
+   `POST <site>/x/api/v1/files` answers 200 (read the network log), HAX
+   inserts the file as a block, and `<site>/files/<name>` fetched with
+   `cache: 'no-store'` answers 200 with the right type and the same size.
+   Then remove the file (Files tab) and discard or save the page as the row
+   says.
