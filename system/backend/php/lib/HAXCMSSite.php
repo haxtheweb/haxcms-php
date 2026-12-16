@@ -230,6 +230,8 @@ class HAXCMSSite
                     "contents" => isset($build->items[$i]['content']) ? $build->items[$i]['content'] : (isset($build->items[$i]['contents']) ? $build->items[$i]['contents'] : ''),
                     "order" => isset($build->items[$i]['order']) ? $build->items[$i]['order'] : $i,
                     "metadata" => isset($build->items[$i]['metadata']) ? $build->items[$i]['metadata'] : NULL,
+                    // a Kit's pages can start with their description
+                    "description" => isset($build->items[$i]['description']) ? $build->items[$i]['description'] : null,
                   ));
                 }
               }
@@ -1293,7 +1295,7 @@ class HAXCMSSite
         try {
             for ($i = 0; $i < count($pageSchema); $i++) {
                 if ($pageSchema[$i]['template'] == 'html') {
-                    $this->addPage(
+                    $addedPage = $this->addPage(
                         $pageSchema[$i]['parent'],
                         $pageSchema[$i]['title'],
                         $pageSchema[$i]['template'],
@@ -1305,6 +1307,20 @@ class HAXCMSSite
                         $pageSchema[$i]['metadata'],
                         $bulk
                     );
+                    // a starting page's description, as plain text (the same
+                    // rule as the setDescription page operation); haxcms-nodejs
+                    // does the same
+                    if ($addedPage && isset($pageSchema[$i]['description']) && is_string($pageSchema[$i]['description'])) {
+                        $text = trim(preg_replace('/\s+/u', ' ', strip_tags($pageSchema[$i]['description'])));
+                        $text = mb_substr($text, 0, 500);
+                        // the outline holds its own copy of the page (validateItem)
+                        foreach ($this->manifest->items as $stored) {
+                            if ($stored && isset($stored->id) && $stored->id === $addedPage->id) {
+                                $stored->description = $text;
+                                break;
+                            }
+                        }
+                    }
                 }
                 else {
                     // addPage's own defaults, as the four-argument call this

@@ -2,6 +2,40 @@
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 trait OperationsRouteSaveNodeDetails {
+  /**
+   * The commit message for a page details change, in words a person reads
+   * in Page history ("Page locked: Syllabus"), not the operation's code
+   * name. haxcms-nodejs nodeDetailOperations writes the same messages.
+   */
+  public static function nodeOperationMessage($operation, $page) {
+    $md = (isset($page->metadata) && is_object($page->metadata)) ? $page->metadata : new stdClass();
+    $on = function ($flag) use ($md) {
+      return isset($md->{$flag}) && ($md->{$flag} === true || $md->{$flag} === 'true');
+    };
+    $unpublished = isset($md->published) && ($md->published === false || $md->published === 'false');
+    $phrases = array(
+      'setTitle' => 'Page renamed',
+      'setDescription' => 'Page description changed',
+      'setTags' => 'Page tags changed',
+      'setIcon' => 'Page icon changed',
+      'setMedia' => 'Page image changed',
+      'setImage' => 'Page image changed',
+      'setRelatedItems' => 'Related pages changed',
+      'setLocked' => $on('locked') ? 'Page locked' : 'Page unlocked',
+      'setPublished' => $unpublished ? 'Page unpublished' : 'Page published',
+      'setHideInMenu' => $on('hideInMenu') ? 'Page hidden from the menu' : 'Page shown in the menu',
+      'setSlug' => 'Page address changed',
+      'setOverridePathauto' => 'Page address setting changed',
+      'moveUp' => 'Page moved up',
+      'moveDown' => 'Page moved down',
+      'indent' => 'Page moved in a level',
+      'outdent' => 'Page moved out a level',
+      'setParent' => 'Page moved',
+    );
+    $phrase = (is_string($operation) && isset($phrases[$operation])) ? $phrases[$operation] : 'Page details updated';
+    return $phrase . ': ' . (isset($page->title) ? $page->title : '');
+  }
+
   public function saveNodeDetails() {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $this->params['site']['name'])) {
       $site = $GLOBALS['HAXCMS']->loadSite($this->params['site']['name']);
@@ -451,7 +485,7 @@ trait OperationsRouteSaveNodeDetails {
       $site->manifest->metadata->site->updated = time();
       $site->manifest->save(false);
       $site->updateAlternateFormats();
-      $site->gitCommit('Node operation: ' . $operation . ' on ' . $page->title . ' (' . $page->id . ')');
+      $site->gitCommit(self::nodeOperationMessage($operation, $page));
       HAXCMSPluginSystem::saved($site, $pluginSave['state'], $site->loadNode($page->id) ?: null);
 
       $updated = $site->loadNode($page->id);

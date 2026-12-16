@@ -56,6 +56,16 @@ trait OperationsRouteCloneSite {
       $site = $GLOBALS['HAXCMS']->loadSite($cloneName);
       $site->manifest->metadata->site->name = $cloneName;
       $site->manifest->id = $GLOBALS['HAXCMS']->generateUUID();
+      // the copy says it is one, so the two can be told apart on the
+      // workbench, and it was made now (haxtheweb/issues#3540); haxcms-nodejs
+      // cloneSite does the same
+      $sourceTitle = (isset($site->manifest->title) && is_string($site->manifest->title) && trim($site->manifest->title) !== '')
+        ? trim($site->manifest->title)
+        : $originalSiteName;
+      $site->manifest->title = $sourceTitle . ' (copy)';
+      $nowSeconds = time();
+      $site->manifest->metadata->site->created = $nowSeconds;
+      $site->manifest->metadata->site->updated = $nowSeconds;
       // #3043: page.metadata.files is now an array of uuid strings (stable,
       // no rewrite needed). The files.json datastore is copied into the clone
       // and its path/fullUrl prefixes are rewritten inside it, PRESERVING

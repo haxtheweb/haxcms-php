@@ -290,6 +290,7 @@ assertTrue(isset($routes['GET']['v1/blocks']), 'GET v1/blocks route exists');
 assertTrue(isset($routes['GET']['v1/skeletons']), 'GET v1/skeletons route exists');
 assertTrue(isset($routes['GET']['v1/themes']), 'GET v1/themes route exists');
 assertTrue(isset($routes['POST']['v1/haxiamAddUserAccess']), 'POST v1/haxiamAddUserAccess route exists');
+assertTrue(isset($routes['POST']['v1/haxiamListUserAccess']), 'POST v1/haxiamListUserAccess route exists');
 
 // Test 4: Route pattern matching
 echo "[4/13] Route pattern matching...\n";
@@ -334,6 +335,7 @@ assertEquals('admin', $getRouteSecurity->invoke(null, 'v1/themes', 'POST'), 'v1/
 assertEquals('authenticated', $getRouteSecurity->invoke(null, 'v1/skeletons', 'GET'), 'v1/skeletons GET is authenticated');
 assertEquals('admin', $getRouteSecurity->invoke(null, 'v1/skeletons', 'POST'), 'v1/skeletons POST is admin');
 assertEquals('authenticated', $getRouteSecurity->invoke(null, 'v1/haxiamAddUserAccess', 'POST'), 'haxiamAddUserAccess is authenticated');
+assertEquals('authenticated', $getRouteSecurity->invoke(null, 'v1/haxiamListUserAccess', 'POST'), 'haxiamListUserAccess is authenticated');
 
 // Test 6: SystemApiSecurity bearer token validation stub (no real token)
 echo "[6/13] SystemApiSecurity bearer validation (no token)...\n";

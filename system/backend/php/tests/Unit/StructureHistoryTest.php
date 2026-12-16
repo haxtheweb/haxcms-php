@@ -218,6 +218,7 @@ class StructureHistoryTest extends TestCase
         $manifest = array('items' => array($this->unit('a', 'Alpha', 0), array('id' => 'b', 'title' => 'Beta', 'parent' => 'a', 'order' => 1, 'metadata' => array('hideInMenu' => true))));
         $this->assertSame(array(
             'title' => 'Beta', 'slug' => '', 'parent' => 'Alpha', 'parentId' => 'a', 'order' => '1',
+            'id' => 'b', 'siblings' => array('b'),
             // no published flag is published (haxtheweb/issues#3508)
             'published' => 'true', 'hideInMenu' => 'true', 'locked' => 'false',
         ), StructureHistory::itemSnapshot($manifest, 'b'));
@@ -225,6 +226,35 @@ class StructureHistoryTest extends TestCase
         $snap = StructureHistory::itemSnapshot($manifest, 'a');
         $this->assertSame(array(), StructureHistory::diffSnapshots(null, $snap));
         $this->assertSame(array(), StructureHistory::diffSnapshots($snap, $snap));
+    }
+
+    public function testASiblingShiftedByAnInsertIsNotMoved(): void
+    {
+        // haxtheweb/issues#3540: same as haxcms-nodejs structureHistory
+        $before = array('items' => array(
+            array('id' => 'a', 'title' => 'A', 'order' => 0),
+            array('id' => 'b', 'title' => 'B', 'order' => 1),
+        ));
+        $inserted = array('items' => array(
+            array('id' => 'new', 'title' => 'New', 'order' => 0),
+            array('id' => 'a', 'title' => 'A', 'order' => 1),
+            array('id' => 'b', 'title' => 'B', 'order' => 2),
+        ));
+        $this->assertSame(array(), StructureHistory::diffSnapshots(
+            StructureHistory::itemSnapshot($before, 'b'),
+            StructureHistory::itemSnapshot($inserted, 'b')
+        ));
+        $swapped = array('items' => array(
+            array('id' => 'a', 'title' => 'A', 'order' => 1),
+            array('id' => 'b', 'title' => 'B', 'order' => 0),
+        ));
+        $this->assertSame(
+            array(array('field' => 'order', 'from' => '1', 'to' => '0')),
+            StructureHistory::diffSnapshots(
+                StructureHistory::itemSnapshot($before, 'b'),
+                StructureHistory::itemSnapshot($swapped, 'b')
+            )
+        );
     }
 
     public function testANewPageWithNoPublishedFlagIsNotReportedAsPublished(): void

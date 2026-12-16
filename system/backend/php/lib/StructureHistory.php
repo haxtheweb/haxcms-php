@@ -219,6 +219,10 @@ class StructureHistory
                 : self::displayValue(isset($titles[$parentId]) && $titles[$parentId] !== '' ? $titles[$parentId] : $parentId),
             'parentId' => $parentId,
             'order' => self::displayValue(isset($item['order']) ? $item['order'] : null),
+            // for telling a real move from an order number shifted by a page
+            // added or removed beside it; not reported themselves
+            'id' => (string) $item['id'],
+            'siblings' => self::siblingOrder($manifest, $parentId),
         );
         foreach (self::$metadataFields as $field) {
             if ($field === 'published') {
@@ -233,6 +237,58 @@ class StructureHistory
             }
         }
         return $snapshot;
+    }
+
+    /**
+     * The ids under one parent ('' for the top level), in outline order.
+     */
+    private static function siblingOrder($manifest, $parentId)
+    {
+        $rows = array();
+        foreach ($manifest['items'] as $index => $entry) {
+            if (!is_array($entry) || !isset($entry['id'])) {
+                continue;
+            }
+            $entryParent = isset($entry['parent']) && $entry['parent'] ? (string) $entry['parent'] : '';
+            if ($entryParent === $parentId) {
+                $rows[] = array(
+                    'id' => (string) $entry['id'],
+                    'order' => isset($entry['order']) ? (int) $entry['order'] : 0,
+                    'index' => $index,
+                );
+            }
+        }
+        usort($rows, function ($a, $b) {
+            if ($a['order'] !== $b['order']) {
+                return $a['order'] - $b['order'];
+            }
+            return $a['index'] - $b['index'];
+        });
+        return array_map(function ($row) {
+            return $row['id'];
+        }, $rows);
+    }
+
+    /**
+     * Whether a page kept its place among the siblings it had before and
+     * after (an order number that only shifted because a page was added or
+     * removed around it is not a move).
+     */
+    private static function keptPlace($before, $after, $itemId)
+    {
+        if (!is_array($before) || !is_array($after)) {
+            return false;
+        }
+        $shared = array_values(array_intersect($before, $after));
+        $rank = function ($list) use ($shared, $itemId) {
+            $filtered = array_values(array_filter($list, function ($id) use ($shared) {
+                return in_array($id, $shared, true);
+            }));
+            $at = array_search($itemId, $filtered, true);
+            return $at === false ? -1 : $at;
+        };
+        $was = $rank($before);
+        return $was !== -1 && $was === $rank($after);
     }
 
     /**
@@ -256,6 +312,14 @@ class StructureHistory
                         'toId' => $after['parentId'],
                     );
                 }
+                continue;
+            }
+            if (
+                $field === 'order' &&
+                $before['parentId'] === $after['parentId'] &&
+                isset($before['id'], $before['siblings'], $after['siblings']) &&
+                self::keptPlace($before['siblings'], $after['siblings'], $before['id'])
+            ) {
                 continue;
             }
             if ($before[$field] !== $after[$field]) {

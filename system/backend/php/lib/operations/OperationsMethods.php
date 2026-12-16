@@ -50,4 +50,5 @@ trait OperationsMethods {
   use OperationsRouteSaveSiteAsTemplate;
   use OperationsRouteArchiveSite;
   use OperationsRouteHaxiamAddUserAccess;
+  use OperationsRouteHaxiamListUserAccess;
 }

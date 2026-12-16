@@ -58,6 +58,7 @@ class OperationsMethodMap {
       'saveSiteAsTemplate' => dirname(__FILE__) . '/saveSiteAsTemplate.php',
       'archiveSite' => dirname(__FILE__) . '/archiveSite.php',
       'haxiamAddUserAccess' => dirname(__FILE__) . '/haxiamAddUserAccess.php',
+      'haxiamListUserAccess' => dirname(__FILE__) . '/haxiamListUserAccess.php',
     );
   }
 }

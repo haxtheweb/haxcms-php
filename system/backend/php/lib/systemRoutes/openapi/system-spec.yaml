@@ -1139,6 +1139,65 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
+  /system/api/v1/haxiamListUserAccess:
+    post:
+      tags:
+        - settings
+      operationId: haxiamListUserAccess
+      summary: List who can open a site (HAXiam managed deployments)
+      description: >
+        PHP-only route exposed by HAXiam-managed deployments. Returns the
+        site's owner and the user names it was shared with, so the User
+        Access dialog can show who already has it. Anyone who can share the
+        site can read this list. Documented here per D57 for cross-platform
+        spec parity; NodeJS deployments that do not run HAXiam will return
+        404.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - siteName
+              properties:
+                siteName:
+                  type: string
+                  description: Machine name of a site the caller owns or has been given access to
+              additionalProperties: true
+      responses:
+        "200":
+          description: The owner and everyone the site was shared with
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  owner:
+                    type: string
+                  users:
+                    type: array
+                    items:
+                      type: string
+        "400":
+          description: Invalid request or HAXiam disabled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "403":
+          description: >
+            Invalid request token (USER_TOKEN_INVALID), or the site is neither
+            owned by nor shared with the caller (SITE_ACCESS_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
   /system/api/v1/status:
     get:
       tags:
