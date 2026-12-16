@@ -8,11 +8,16 @@ use PHPUnit\Framework\TestCase;
  * setUncachedResponseHeaders):
  *
  * - build modules (build/es6/...) except the component registry, a site's
- *   custom/build output and uploads: public, max-age=3600. The paths carry no
- *   version, so nothing longer: a page could mix old and new modules after
- *   an upgrade.
+ *   custom/build output and uploads: public, max-age=2592000 (30 days), set
+ *   outright on files that exist so a server-wide Expires rule can't change
+ *   it. The paths carry no version; build.js (revalidated) carries the build
+ *   ID that makes a browser refetch them after a deploy (haxtheweb/issues#2961).
+ * - the magic script (build.js, build-haxcms.js): public, max-age=0, set
+ *   outright on files that exist, so a server-wide Expires rule can't hide a
+ *   new build ID.
  * - every other static file: public, max-age=0 (revalidate on each use).
- * - responses PHP answers keep their own Cache-Control (setifempty).
+ * - responses PHP answers keep their own Cache-Control (setifempty for
+ *   everything else; the build rule only applies to files that exist).
  * - a site's page HTML: private, no-cache, must-revalidate; no-store when the
  *   request carries credentials.
  *
@@ -46,19 +51,29 @@ class CachePolicyConfigTest extends TestCase
         // the old default cached every static file (site.json, page content,
         // build modules) for two weeks
         $this->assertStringNotContainsString('ExpiresDefault', $conf);
-        $this->assertDoesNotMatchRegularExpression('/max-age=(?!0\b|3600\b)\d+/', $conf);
+        $this->assertDoesNotMatchRegularExpression('/max-age=(?!0\b|2592000\b)\d+/', $conf);
         $this->assertStringNotContainsString('immutable', $conf);
     }
 
     #[DataProvider('htaccessFiles')]
-    public function testBuildModulesHourEverythingElseRevalidates($file)
+    public function testBuildModulesThirtyDaysEverythingElseRevalidates($file)
     {
         $conf = self::read($file);
         $this->assertSame(
             1,
-            preg_match('/<If "([^"]*build\/[^"]*)">\s*Header setifempty Cache-Control "public, max-age=3600"\s*<\/If>\s*<Else>\s*Header setifempty Cache-Control "public, max-age=0"\s*<\/Else>/s', $conf, $m),
+            preg_match('/<If "([^"]*build\/[^"]*)">\s*Header set Cache-Control "public, max-age=2592000"\s*Header unset Expires\s*<\/If>\s*<ElseIf "([^"]*)">\s*Header set Cache-Control "public, max-age=0"\s*Header unset Expires\s*<\/ElseIf>\s*<Else>\s*Header setifempty Cache-Control "public, max-age=0"\s*<\/Else>/s', $conf, $m),
             $file . ': build/everything-else cache rule'
         );
+        // the magic script: revalidated, set outright on real files
+        $this->assertSame('%{REQUEST_URI} =~ m#(^|/)build(-haxcms)?\\.js$# && -f %{REQUEST_FILENAME}', $m[2], $file);
+        foreach (array('/_sites/s/build.js', '/build-haxcms.js') as $p) {
+            $this->assertSame(1, preg_match('#(^|/)build(-haxcms)?\.js$#', $p), $p);
+        }
+        foreach (array('/_sites/s/build/es6/x.js', '/_sites/s/custom/build.json', '/rebuild.js') as $p) {
+            $this->assertSame(0, preg_match('#(^|/)build(-haxcms)?\.js$#', $p), $p);
+        }
+        // only real files: a build/ path PHP answers keeps its own header
+        $this->assertStringEndsWith(' && -f %{REQUEST_FILENAME}', $m[1], $file);
         // %{REQUEST_URI} =~ m#...# and !~ m#...# clauses joined by &&
         preg_match_all('/%\{REQUEST_URI\} (=~|!~) m#(.+?)#/', $m[1], $clauses, PREG_SET_ORDER);
         $this->assertCount(3, $clauses, $file . ': expected three REQUEST_URI clauses');
@@ -71,7 +86,7 @@ class CachePolicyConfigTest extends TestCase
             }
             return true;
         };
-        $hour = array(
+        $long = array(
             '/_sites/s/build/es6/node_modules/@haxtheweb/wc-autoload/wc-autoload.js',
             '/build/es6/node_modules/lit/index.js',
             '/_sites/s/build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js',
@@ -89,8 +104,8 @@ class CachePolicyConfigTest extends TestCase
             '/_sites/s/theme/theme.css',
             '/_sites/s/assets/favicon.ico',
         );
-        foreach ($hour as $p) {
-            $this->assertTrue($matches($p), $file . ': an hour for ' . $p);
+        foreach ($long as $p) {
+            $this->assertTrue($matches($p), $file . ': 30 days for ' . $p);
         }
         foreach ($revalidate as $p) {
             $this->assertFalse($matches($p), $file . ': revalidate ' . $p);
