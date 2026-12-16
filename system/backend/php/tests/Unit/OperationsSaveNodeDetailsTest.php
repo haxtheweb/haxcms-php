@@ -672,6 +672,17 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertTrue($result['data']->metadata->overridePathauto);
     }
 
+    public function testCommitMessagesAreWordsNotOperationNames(): void
+    {
+        $page = (object) array('title' => 'Syllabus', 'metadata' => (object) array('locked' => true));
+        $this->assertSame('Page locked: Syllabus', Operations::nodeOperationMessage('setLocked', $page));
+        $page->metadata->locked = false;
+        $this->assertSame('Page unlocked: Syllabus', Operations::nodeOperationMessage('setLocked', $page));
+        $page->metadata->published = false;
+        $this->assertSame('Page unpublished: Syllabus', Operations::nodeOperationMessage('setPublished', $page));
+        $this->assertSame('Page moved up: Syllabus', Operations::nodeOperationMessage('moveUp', $page));
+    }
+
     public function testUnknownOperationIsANoOpThatStillSavesAndCommits(): void
     {
         $result = $this->runOperation('item-a', array('operation' => 'notARealOperation'));
@@ -682,7 +693,7 @@ class OperationsSaveNodeDetailsTest extends TestCase
         // the route still persisted + committed with the operation name
         $site = $this->haxcms->loadedSite;
         $this->assertSame(
-            'Node operation: notARealOperation on Item A (item-a)',
+            'Page details updated: Item A',
             $site->gitCommits[0]
         );
         $byId = $this->persistedById();

@@ -442,6 +442,26 @@ class HAXCMSSiteNewSiteTest extends TestCase
         $this->assertSame(array('item-bulk-0', 'item-bulk-1'), $ids);
     }
 
+    public function testAStartingPageKeepsItsDescriptionAsPlainText(): void
+    {
+        // haxtheweb/issues#3540: same as haxcms-nodejs site-build-bulk
+        $build = new stdClass();
+        $build->structure = 'from-skeleton';
+        $build->items = array(
+            array('id' => 'item-described', 'title' => 'Described', 'parent' => null, 'order' => 0, 'indent' => 0,
+              'content' => '<p>Body</p>', 'description' => "  A <b>short</b>\n summary  "),
+        );
+        $this->createSite('My Site', new stdClass(), null, $build);
+        $page = null;
+        foreach ($this->manifestJson()->items as $item) {
+            if ($item->id === 'item-described') {
+                $page = $item;
+            }
+        }
+        $this->assertNotNull($page);
+        $this->assertSame('A short summary', $page->description);
+    }
+
     public function testNewSiteFromSkeletonWithNumericIdsKeepsParentsAsStrings(): void
     {
         // a skeleton / import whose items use integer ids: every id and

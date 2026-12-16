@@ -469,6 +469,64 @@ class OperationsHaxiamAddUserAccessTest extends TestCase
         $this->assertSame($expected, $method->invoke($this->ops));
     }
 
+    // =========================================================================
+    // haxiamListUserAccess: who can open the site
+    // =========================================================================
+
+    private function listAccess(string $caller, string $site): array
+    {
+        $this->haxcms->activeUserName = $caller;
+        $this->ops->params = array(
+            'user_token' => 'good',
+            'siteName' => $site,
+        );
+        return $this->ops->haxiamListUserAccess();
+    }
+
+    public function testListUserAccessShowsOwnerAndSharedUsers(): void
+    {
+        $root = $this->makeSitesRoot(
+            array('owner', 'friend', 'other', 'zed'),
+            array('owner' => array('mysite'), 'other' => array('mysite'))
+        );
+        try {
+            $this->assertSame('success', $this->grant('zed', 'mysite')['status']);
+            $this->assertSame('success', $this->grant('friend', 'mysite')['status']);
+            $result = $this->listAccess('owner', 'mysite');
+            $this->assertSame('success', $result['status']);
+            $this->assertSame('owner', $result['owner']);
+            // "other" has its own site with the same name: not shared
+            $this->assertSame(array('friend', 'zed'), $result['users']);
+            // someone it was shared with sees the same list
+            $this->assertSame(array('friend', 'zed'), $this->listAccess('friend', 'mysite')['users']);
+        } finally {
+            $this->removeTree($this->sitesRoot);
+        }
+    }
+
+    public function testListUserAccessRefusesSitesTheCallerCannotOpen(): void
+    {
+        $this->makeSitesRoot(array('owner', 'friend'), array('owner' => array('mysite')));
+        try {
+            $result = $this->listAccess('friend', 'mysite');
+            $this->assertSame(403, $result['__failed']['status']);
+        } finally {
+            $this->removeTree($this->sitesRoot);
+        }
+    }
+
+    public function testListUserAccessNeedsIamAndAValidToken(): void
+    {
+        $this->haxcms->config->iam = false;
+        $this->assertSame(400, $this->listAccess('owner', 'mysite')['__failed']['status']);
+        $this->haxcms->config->iam = true;
+        $this->haxcms->activeUserName = 'owner';
+        $this->ops->params = array('user_token' => 'bad', 'siteName' => 'mysite');
+        $this->assertSame(403, $this->ops->haxiamListUserAccess()['__failed']['status']);
+        $this->ops->params = array('user_token' => 'good', 'siteName' => '../x');
+        $this->assertSame(400, $this->ops->haxiamListUserAccess()['__failed']['status']);
+    }
+
     public function testSitesRootHonorsConfigOverride(): void
     {
         $this->haxcms->config->iamSitesRoot = '/srv/haxiam/users_sites/';

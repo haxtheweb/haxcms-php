@@ -1091,9 +1091,12 @@ trait OperationsRouteSaveOutline {
         $site->manifest->save();
         // rebuild managed files after manifest changes that may affect generated output
         $site->rebuildManagedFiles();
-        $site->gitCommit('Managed files updated');
         // update alt formats like rss as we did massive changes
         $site->updateAlternateFormats();
+        // one commit for the whole save: the outline changes (moves,
+        // renames) belong to it, not to a separate "Managed files updated"
+        // commit, so Page history names them as the outline save that made
+        // them (haxtheweb/issues#3540). Same in haxcms-nodejs saveOutline.
         $site->gitCommit('Outline updated in bulk');
         // DRAFT plugin platform: the page after hooks, with each page as it was
         // stored (a new page under its server id)

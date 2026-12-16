@@ -186,6 +186,7 @@ class SystemRoutesMap
                 'v1/skeletons' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/themes' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/haxiamAddUserAccess' => dirname(__FILE__) . '/v1/haxiam.php',
+                'v1/haxiamListUserAccess' => dirname(__FILE__) . '/v1/haxiamListUserAccess.php',
                 'v1/actions/docx-to-html' => dirname(__FILE__) . '/v1/convertDocxToHtml.php',
                 // Group A: text/data conversions
                 'v1/actions/md-to-html' => dirname(__FILE__) . '/v1/convertMdToHtml.php',

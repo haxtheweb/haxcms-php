@@ -35,12 +35,13 @@
         "order": 0,
         "parent": null,
         "indent": 0,
-        "content": "<p data-text-align=\"center\" data-font-size=\"s\"><strong>Decoding the Bean.</strong></p><p data-text-align=\"center\">Exploring the science, the stories, and the perfect pours behind the world’s most popular fuel.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card citation=\"Freshly ground coffee beans\" alt=\"Placeholder for a photo of freshly roasted coffee beans\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Latest from the Journal</h2><ul><li><a href=\"the-journal/third-space\"><strong>Third Space:</strong></a> Why we build businesses in coffee shops</li><li><a href=\"the-journal/science-of-bloom\"><strong>Science of Bloom:</strong></a> Why your coffee needs to breathe</li><li><a href=\"the-journal/washed-vs-natural\"><strong>Washed vs. Natural:</strong></a> Finding your flavor identity</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New here? Start with <a href=\"coffee-compass\">The Coffee Compass</a> to find a bean that matches how you like your cup.</p>",
+        "content": "<p data-text-align=\"center\" data-font-size=\"s\"><strong>Decoding the Bean.</strong></p><p data-text-align=\"center\">Exploring the science, the stories, and the perfect pours behind the world’s most popular fuel.</p><media-image source=\"https://cdn.hax.cloud/cdn/build/es6/node_modules/@haxtheweb/d-d-d/lib/demo-media/placeholder-3x2.svg\" card citation=\"Freshly ground coffee beans\" alt=\"Freshly roasted coffee beans\" accent-color=\"grey\" size=\"wide\" offset=\"none\"></media-image><h2 data-style-guide=\"sectionDivider\" data-design-treatment=\"horz-md\" data-primary=\"2\" data-padding=\"xs\">Latest from the Journal</h2><ul><li><a href=\"the-journal/third-space\"><strong>Third Space:</strong></a> Why we build businesses in coffee shops</li><li><a href=\"the-journal/science-of-bloom\"><strong>Science of Bloom:</strong></a> Why your coffee needs to breathe</li><li><a href=\"the-journal/washed-vs-natural\"><strong>Washed vs. Natural:</strong></a> Finding your flavor identity</li></ul><p data-style-guide=\"calloutInfo\" data-accent=\"9\" data-border-radius=\"md\" data-padding=\"s\" data-box-shadow=\"sm\">New here? Start with <a href=\"coffee-compass\">The Coffee Compass</a> to find a bean that matches how you like your cup.</p>",
         "metadata": {
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "A coffee blog about the science, stories and pours behind the world's favorite drink."
       },
       {
         "id": "25dc88e3-5732-02ba-9640-5cd50eaf569c",
@@ -54,7 +55,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "A guide to coffee types and flavor profiles, to help you find a bean you'll like."
       },
       {
         "id": "70e4ddde-34c8-1689-8ee3-c9c7dbacdb82",
@@ -68,7 +70,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "Conversations about coffee: how it's grown, roasted, brewed and shared."
       },
       {
         "id": "36366686-4250-f436-fdaf-4f0aee38f10f",
@@ -82,7 +85,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "Where the beans come from and the farms and people behind them."
       },
       {
         "id": "b9f33e46-9b91-6a49-95f9-42ee22832376",
@@ -96,7 +100,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "The blog's latest posts on coffee culture, science and flavor."
       },
       {
         "id": "f55208f1-67cf-c16e-60bf-b2883c94f29f",
@@ -110,7 +115,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "Why so many businesses get started in coffee shops."
       },
       {
         "id": "f0232548-1c63-70fa-641e-a5aa87a80087",
@@ -124,7 +130,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "Why freshly ground coffee bubbles when the water hits it, and why that matters."
       },
       {
         "id": "c2ca6b74-665e-0a14-0ccc-1452f1343227",
@@ -138,7 +145,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "How washed and natural processing change a coffee's flavor."
       },
       {
         "id": "00d5a559-245c-59a3-809f-7cb389294dcd",
@@ -152,7 +160,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "Who writes this blog and why."
       },
       {
         "id": "4a6abb0c-c422-52d9-80aa-a6989c192ced",
@@ -166,7 +175,8 @@
           "published": true,
           "hideInMenu": false,
           "tags": []
-        }
+        },
+        "description": "How to get in touch."
       }
     ],
     "files": []

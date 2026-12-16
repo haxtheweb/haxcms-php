@@ -164,6 +164,11 @@ class CloneSiteFilesJsonTest extends TestCase
         $this->assertSame(200, $result['status']);
         $this->assertSame($this->cloneName, $result['data']['name']);
 
+        // The copy is named as one and made now (haxtheweb/issues#3540).
+        $cloneManifest = json_decode(file_get_contents($this->cloneSiteRoot . '/site.json'), true);
+        $this->assertSame('Clone Source (copy)', $cloneManifest['title']);
+        $this->assertGreaterThan(time() - 120, $cloneManifest['metadata']['site']['created']);
+
         // The clone's files.json should exist.
         $cloneFilesJsonPath = $this->cloneSiteRoot . '/files/files.json';
         $this->assertTrue(file_exists($cloneFilesJsonPath), 'Clone has files.json');
