@@ -17,7 +17,8 @@
  *   render. Access gates that run before PHP (Apache, an SSO module) are not
  *   credentials: whoever passes them gets the same cached page.
  * - What is stored: a site's own index.php page route only (never the API, the
- *   dashboard or the CLI), GET or HEAD, an HTML request, a 200, no Set-Cookie,
+ *   dashboard or the CLI), GET or HEAD, an address with no query string, an
+ *   HTML request, a 200, no Set-Cookie,
  *   no PHP error, and only when no plugin marked the render uncacheable
  *   (render context `cacheable`, plugin spec 06) or answered it itself.
  * - Freshness: a stored page is only served while what it was built from is
@@ -35,6 +36,14 @@
  *   choice is remembered against that site.json's identity, so changing it
  *   takes effect on the next request.
  *
+ * - Ceiling: memory is bounded by APCu's own size (apc.shm_size); on disk
+ *   each of the 256 folders holds at most SHARD_MAX_ENTRIES files, and a page
+ *   that would go over is rendered but not kept.
+ * - Disk folder: only a real folder this PHP user owns, that no other account
+ *   can write to, is read or written. Anything else (a link, a folder another
+ *   account made first in the shared temp folder) turns the disk cache off
+ *   for the request, so nobody else's files are ever replayed to visitors.
+ *
  * Storage: memory (APCu) or disk (gzip files under the system temp folder,
  * swept as they expire). "auto" picks disk on HAXiam (many sites, more pages
  * than APCu holds) and memory elsewhere when APCu is loaded. Pages are kept
@@ -48,11 +57,15 @@ final class HAXCMSPageCache
     const PREFIX = 'haxcms-page:';
     /** one in this many disk stores also sweeps expired files from one folder */
     const SWEEP_ONE_IN = 200;
+    /** most files one of the 256 disk folders may hold (about 32,000 pages in all) */
+    const SHARD_MAX_ENTRIES = 128;
 
     /** @var array|null what finish() needs for the response being captured */
     private static $capture = null;
     /** @var bool set when this response must not be stored */
     private static $skip = false;
+    /** @var array<string, bool> disk folders already checked in this request */
+    private static $trusted = array();
 
     // ---------------------------------------------------------------- entry
 
@@ -118,10 +131,25 @@ final class HAXCMSPageCache
         if (self::carriesCredentials($server, $cookies)) {
             return false;
         }
+        // Security (SEC-DOS): a query string is never part of a cached page.
+        // Anyone can make up as many as they like, and each would be kept as
+        // one more copy of the same page
+        if (self::hasQueryString($server)) {
+            return false;
+        }
         // the page route answers markdown, yaml or xml alternates by Accept;
         // only the HTML page a browser asks for is cached
         $accept = isset($server['HTTP_ACCEPT']) ? strtolower((string) $server['HTTP_ACCEPT']) : '';
         return strpos($accept, 'text/html') !== false || strpos($accept, 'application/xhtml+xml') !== false;
+    }
+
+    /** Whether the request's address carries a query string (even an empty "?"). */
+    public static function hasQueryString(array $server)
+    {
+        if (isset($server['QUERY_STRING']) && (string) $server['QUERY_STRING'] !== '') {
+            return true;
+        }
+        return isset($server['REQUEST_URI']) && strpos((string) $server['REQUEST_URI'], '?') !== false;
     }
 
     /** Same test as HAXCMS::requestCarriesCredentials(), usable before HAXcms loads. */
@@ -432,6 +460,9 @@ final class HAXCMSPageCache
             $value = apcu_fetch($key, $ok);
             return $ok && is_array($value) ? $value : null;
         }
+        if (!self::diskFolderIsTrusted(self::diskDirectory())) {
+            return null;
+        }
         $file = self::file($key);
         $s = @stat($file);
         if ($s === false || $s['mtime'] < time() - self::TTL) {
@@ -470,6 +501,18 @@ final class HAXCMSPageCache
         if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
             return;
         }
+        unset(self::$trusted[self::diskDirectory()]);
+        if (!self::diskFolderIsTrusted(self::diskDirectory())) {
+            return;
+        }
+        // Security (SEC-DOS): a full folder is swept, and if it is still full
+        // this page is not kept
+        if (self::entryCount($dir) >= self::SHARD_MAX_ENTRIES && !is_file($file)) {
+            self::sweep($dir);
+            if (self::entryCount($dir) >= self::SHARD_MAX_ENTRIES) {
+                return;
+            }
+        }
         $meta = isset($entry['allowed']) ? array('allowed' => (bool) $entry['allowed']) : array('headers' => $entry['headers']);
         $line = json_encode($meta, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
         if ($line === false) {
@@ -485,6 +528,52 @@ final class HAXCMSPageCache
         if (random_int(1, self::SWEEP_ONE_IN) === 1) {
             self::sweep(dirname($dir) . '/' . bin2hex(random_bytes(1)));
         }
+    }
+
+    /** How many files one disk folder holds. */
+    public static function entryCount($dir)
+    {
+        $names = @scandir($dir);
+        return is_array($names) ? max(0, count($names) - 2) : 0;
+    }
+
+    /**
+     * Security (SEC-PATH): whether the disk cache's folder is ours alone. It
+     * lives under the system temp folder, which other accounts on the server
+     * can write to, so one of them could make the folder first and fill it
+     * with pages of its own. Only a real folder (not a link) owned by this PHP
+     * user, with no write access for group or others, is used.
+     */
+    public static function diskFolderIsTrusted($dir)
+    {
+        if (isset(self::$trusted[$dir])) {
+            return self::$trusted[$dir];
+        }
+        clearstatcache(true, $dir);
+        $s = @lstat($dir);
+        $ok = is_array($s)
+            && ($s['mode'] & 0170000) === 0040000
+            && ($s['mode'] & 0022) === 0;
+        if ($ok) {
+            $uid = self::processUid();
+            $ok = $uid === null || $s['uid'] === $uid;
+        }
+        return self::$trusted[$dir] = $ok;
+    }
+
+    /** The user id PHP runs as, or null where it cannot be told (no POSIX extension, Windows). */
+    private static function processUid()
+    {
+        if (function_exists('posix_geteuid')) {
+            return posix_geteuid();
+        }
+        $probe = @tmpfile();
+        if ($probe === false) {
+            return null;
+        }
+        $s = @fstat($probe);
+        fclose($probe);
+        return (is_array($s) && isset($s['uid']) && DIRECTORY_SEPARATOR === '/') ? $s['uid'] : null;
     }
 
     /** Remove expired entries (and stray temp files) from one of the 256 folders. */

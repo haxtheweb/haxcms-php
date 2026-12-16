@@ -73,7 +73,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error converting HTML to PDF: ' . $e->getMessage(), 'contents' => null, 'filename' => $filename)),
+            array('status' => 400, 'data' => array('error' => 'Error converting HTML to PDF: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => null, 'filename' => $filename)),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

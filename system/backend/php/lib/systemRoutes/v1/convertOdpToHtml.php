@@ -51,6 +51,6 @@ return function ($context) {
     try {
         $send(200, array('contents' => OdtToHtml::convertOdpFile($tmpPath), 'filename' => $filename));
     } catch (\Throwable $e) {
-        $send(400, array('error' => 'Error processing ODP document: ' . $e->getMessage(), 'contents' => '', 'filename' => $filename));
+        $send(400, array('error' => 'Error processing ODP document: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => '', 'filename' => $filename));
     }
 };

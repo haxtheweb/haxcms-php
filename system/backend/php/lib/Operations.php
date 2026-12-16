@@ -1,6 +1,7 @@
 <?php
 include_once "JSONOutlineSchemaItem.php";
 include_once "SanitizeContent.php";
+include_once dirname(__FILE__) . "/ClientErrorMessage.php";
 include_once dirname(__FILE__) . "/MediaSettingsService.php";
 include_once dirname(__FILE__) . '/operations/OperationsMethodMap.php';
 foreach (OperationsMethodMap::getMethodsMap() as $operationsRouteFile) {

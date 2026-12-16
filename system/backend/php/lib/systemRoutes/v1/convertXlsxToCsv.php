@@ -138,7 +138,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error converting XLSX to CSV: ' . $e->getMessage(), 'contents' => '', 'filename' => $filename)),
+            array('status' => 400, 'data' => array('error' => 'Error converting XLSX to CSV: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => '', 'filename' => $filename)),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

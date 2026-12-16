@@ -163,7 +163,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error processing Excel import: ' . $e->getMessage(), 'items' => array(), 'filename' => $filename)),
+            array('status' => 400, 'data' => array('error' => 'Error processing Excel import: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => $filename)),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

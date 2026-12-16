@@ -98,12 +98,19 @@ return function ($context) {
         }
 
         // Write to temp file and read as base64
-        $tmpDocx = tempnam(sys_get_temp_dir(), 'haxcms_docx_') . '.docx';
-        $objWriter = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
-        $objWriter->save($tmpDocx);
-
-        $docxContent = @file_get_contents($tmpDocx);
-        @unlink($tmpDocx);
+        // Security (SEC-PATH): write into the file tempnam() made (0600, a
+        // name nobody else holds), never a second path next to it
+        $tmpDocx = tempnam(sys_get_temp_dir(), 'haxcms_docx_');
+        if ($tmpDocx === false) {
+            throw new \RuntimeException('Failed to read generated DOCX');
+        }
+        try {
+            $objWriter = \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007');
+            $objWriter->save($tmpDocx);
+            $docxContent = @file_get_contents($tmpDocx);
+        } finally {
+            @unlink($tmpDocx);
+        }
 
         if ($docxContent === false) {
             throw new \RuntimeException('Failed to read generated DOCX');
@@ -120,7 +127,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error converting HTML to DOCX: ' . $e->getMessage(), 'contents' => null, 'filename' => $filename)),
+            array('status' => 400, 'data' => array('error' => 'Error converting HTML to DOCX: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => null, 'filename' => $filename)),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

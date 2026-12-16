@@ -328,4 +328,79 @@ class PageCacheTest extends TestCase
         $this->assertNotEmpty($dirs);
         $this->assertSame(0700, fileperms($dirs[0]) & 0777);
     }
+
+    public function testAnAddressWithAQueryStringIsNotCached(): void
+    {
+        $this->assertTrue(HAXCMSPageCache::requestIsCacheable($this->request(array()), array()));
+        $this->assertFalse(HAXCMSPageCache::requestIsCacheable($this->request(array('QUERY_STRING' => 'n=1')), array()));
+        $uri = $this->request(array());
+        $uri['REQUEST_URI'] = (isset($uri['REQUEST_URI']) ? $uri['REQUEST_URI'] : '/') . '?n=1';
+        $this->assertFalse(HAXCMSPageCache::requestIsCacheable($uri, array()));
+    }
+
+    public function testADiskFolderOthersCanWriteToIsNotUsed(): void
+    {
+        $key = $this->key();
+        $entry = HAXCMSPageCache::entryFor(array('Content-Type: text/html'), '<p>x</p>');
+        HAXCMSPageCache::put('disk', $key, $entry);
+        $this->assertSame($entry, HAXCMSPageCache::fetch('disk', $key));
+        $folder = HAXCMSPageCache::diskDirectory();
+        $this->assertTrue(HAXCMSPageCache::diskFolderIsTrusted($folder));
+        // as if another account had made the folder: open to everyone
+        chmod($folder, 0777);
+        HAXCMSPageCache::put('disk', $key . 'b', $entry);
+        $this->assertNull(HAXCMSPageCache::fetch('disk', $key));
+        $this->assertNull(HAXCMSPageCache::fetch('disk', $key . 'b'));
+        chmod($folder, 0700);
+        HAXCMSPageCache::put('disk', $key . 'c', $entry);
+        $this->assertSame($entry, HAXCMSPageCache::fetch('disk', $key . 'c'));
+    }
+
+    public function testADiskFolderThatIsALinkIsNotUsed(): void
+    {
+        $key = $this->key();
+        $entry = HAXCMSPageCache::entryFor(array('Content-Type: text/html'), '<p>x</p>');
+        HAXCMSPageCache::put('disk', $key, $entry);
+        $folder = HAXCMSPageCache::diskDirectory();
+        rename($folder, $folder . '-real');
+        symlink($folder . '-real', $folder);
+        HAXCMSPageCache::put('disk', $key . 'b', $entry);
+        $this->assertNull(HAXCMSPageCache::fetch('disk', $key));
+        unlink($folder);
+        rename($folder . '-real', $folder);
+    }
+
+    public function testAFullDiskFolderKeepsNoMorePages(): void
+    {
+        $key = $this->key();
+        $entry = HAXCMSPageCache::entryFor(array('Content-Type: text/html'), '<p>x</p>');
+        HAXCMSPageCache::put('disk', $key, $entry);
+        $shards = glob($this->cacheDir . '/*/*', GLOB_ONLYDIR);
+        $this->assertCount(1, $shards);
+        $shard = $shards[0];
+        for ($i = HAXCMSPageCache::entryCount($shard); $i < HAXCMSPageCache::SHARD_MAX_ENTRIES; $i++) {
+            file_put_contents($shard . '/filler-' . $i, 'x');
+        }
+        // a key that lands in the same folder
+        $other = null;
+        for ($i = 0; $i < 100000 && $other === null; $i++) {
+            $candidate = 'k' . $i;
+            if (substr(hash('xxh128', $candidate), 0, 2) === basename($shard)) {
+                $other = $candidate;
+            }
+        }
+        $this->assertNotNull($other);
+        HAXCMSPageCache::put('disk', $other, $entry);
+        $this->assertNull(HAXCMSPageCache::fetch('disk', $other));
+        // the page already there is still replaced and served
+        HAXCMSPageCache::put('disk', $key, $entry);
+        $this->assertSame($entry, HAXCMSPageCache::fetch('disk', $key));
+        // once the old files expire, the folder takes pages again
+        foreach (glob($shard . '/filler-*') as $f) {
+            touch($f, time() - HAXCMSPageCache::TTL - 5);
+        }
+        clearstatcache();
+        HAXCMSPageCache::put('disk', $other, $entry);
+        $this->assertSame($entry, HAXCMSPageCache::fetch('disk', $other));
+    }
 }

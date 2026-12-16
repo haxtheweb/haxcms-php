@@ -60,7 +60,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'HTML to Markdown conversion failed: ' . $e->getMessage(), 'contents' => '')),
+            array('status' => 400, 'data' => array('error' => 'HTML to Markdown conversion failed: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => '')),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

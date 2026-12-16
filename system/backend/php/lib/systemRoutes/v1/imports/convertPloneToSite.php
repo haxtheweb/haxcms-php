@@ -56,7 +56,7 @@ if (!function_exists('haxcmsImportConvertPloneToSite')) {
             $searchData = json_decode((string) $searchResp->getBody(), true);
         } catch (\Exception $e) {
             SiteRouteUtils::sendFormattedResponse(
-                array('status' => 400, 'data' => array('error' => 'Unable to search Plone site: ' . $e->getMessage(), 'items' => array(), 'filename' => null, 'files' => array())),
+                array('status' => 400, 'data' => array('error' => 'Unable to search Plone site: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => null, 'files' => array())),
                 array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
                 $context->routeSuffix, $apiBasePath
             );

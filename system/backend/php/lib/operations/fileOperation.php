@@ -368,7 +368,7 @@ trait OperationsRouteFileOperation {
         return array(
           '__failed' => array(
             'status' => 400,
-            'message' => 'Error processing PPTX: ' . $e->getMessage(),
+            'message' => 'Error processing PPTX: ' . HAXCMSClientErrorMessage::detail($e),
           )
         );
       }

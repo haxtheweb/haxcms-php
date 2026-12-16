@@ -170,6 +170,18 @@ class ExportConvertersFsTest extends TestCase
         $zip->close();
     }
 
+    public function testBuildEpubZipStringLeavesNoTempFileBehind(): void
+    {
+        $before = glob(sys_get_temp_dir() . '/haxcms_epub_*');
+        $data = ExportConverters::buildEpubZipString(
+            array('title' => 'T', 'coverPath' => '', 'basePath' => '/', 'siteDirectory' => ''),
+            array(array('title' => 'One', 'xhtmlContent' => '<p>x</p>', 'filename' => 'chapter-1.xhtml')),
+            ''
+        );
+        $this->assertSame(0, strncmp($data, "PK\x03\x04", 4));
+        $this->assertSame($before, glob(sys_get_temp_dir() . '/haxcms_epub_*'));
+    }
+
     public function testBuildEpubZipStringXMLEscapesTitlesInOpfAndChapter(): void
     {
         // Independent source of truth: the XML escaping spec (& < > become

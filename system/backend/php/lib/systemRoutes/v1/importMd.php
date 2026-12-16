@@ -82,6 +82,6 @@ return function ($context) {
         ));
         $send(200, array('items' => $items, 'filename' => $filename));
     } catch (\Throwable $e) {
-        $send(400, array('error' => 'Error processing Markdown import: ' . $e->getMessage(), 'items' => array(), 'filename' => $filename));
+        $send(400, array('error' => 'Error processing Markdown import: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => $filename));
     }
 };

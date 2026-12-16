@@ -51,7 +51,7 @@ if (!function_exists('haxcmsImportConvertHtmlToSite')) {
             $filename = end($parts) ?: 'import.html';
         } catch (\Exception $e) {
                 SiteRouteUtils::sendFormattedResponse(
-                    array('status' => 400, 'data' => array('error' => 'Unable to fetch URL: ' . $e->getMessage(), 'items' => array(), 'filename' => null)),
+                    array('status' => 400, 'data' => array('error' => 'Unable to fetch URL: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => null)),
                     array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
                     $context->routeSuffix, $apiBasePath
                 );

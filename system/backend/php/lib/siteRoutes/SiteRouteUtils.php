@@ -4,6 +4,7 @@ include_once dirname(__FILE__) . '/../CanonicalFormat.php';
 include_once dirname(__FILE__) . '/../HAXCMSApiMessageCodes.php';
 include_once dirname(__FILE__) . '/../OpenApiSpecCache.php';
 include_once dirname(__FILE__) . '/../HAXCMSCoreLog.php';
+include_once dirname(__FILE__) . '/../ClientErrorMessage.php';
 class SiteRouteUtils
 {
     /**
@@ -1949,6 +1950,22 @@ class SiteRouteUtils
     public static function isItemVisibleToAnonymous($item = null)
     {
         return self::isItemPublished($item) && !self::isItemHiddenFromMenu($item);
+    }
+    /**
+     * Security (Route policy): the pages an item's previous/next links may
+     * name. A visitor's links skip unpublished and hidden pages, so a
+     * neighbour's link never gives away the slug of a page the same request
+     * would answer 404 for. Mirrors Node getNavigationItems.
+     */
+    public static function getNavigationItems($site, $context)
+    {
+        $orderedItems = self::getOrderedItems($site);
+        if (!self::isAnonymousSiteApiRequest($context)) {
+            return $orderedItems;
+        }
+        return array_values(array_filter($orderedItems, function ($item) {
+            return self::isItemVisibleToAnonymous($item);
+        }));
     }
     public static function isAnonymousSiteApiRequest($context)
     {

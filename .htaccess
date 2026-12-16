@@ -51,7 +51,7 @@ DirectoryIndex index.php index.html
 # Various rewrite rules.
 <IfModule mod_rewrite.c>
   RewriteEngine on
-  # Security (H-1): never serve anything inside a dot-directory or dotfile
+  # Security (SEC-DEPLOY): never serve anything inside a dot-directory or dotfile
   # over HTTP (.git history of the root and every site, .github, .ddev, ...).
   # The FilesMatch above only tests the requested file's basename, so
   # /.git/HEAD (basename "HEAD") slipped through. .git stays readable on the
