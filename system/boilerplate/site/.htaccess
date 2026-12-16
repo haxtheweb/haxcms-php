@@ -119,17 +119,29 @@ DirectoryIndex index.php index.html
 </IfModule>
 # END HAXcms managed
 # Browser cache policy, the same as haxcms-nodejs. Build modules
-# (build/es6/...) are only replaced by a HAXcms upgrade, but their paths
-# carry no version, so they are reused for at most an hour: anything longer
-# lets a page mix old and new modules after an upgrade. Everything else
-# (site.json, page content, the component registry, theme and custom build
-# files, uploads) is revalidated on every use, so an edit or upgrade shows at
-# once; ETag/Last-Modified make that a 304. setifempty: responses that PHP
-# answers keep their own Cache-Control (no-store on the system API).
+# (build/es6/...) are cached for 30 days. Their paths carry no version, so a
+# page must never run modules from two deploys: the magic script (build.js,
+# revalidated on every use) carries a build ID that changes whenever any
+# built file does, and a browser that sees a new ID fetches the build files it
+# has again before using them (haxtheweb/issues#2961). The build rule is set
+# outright on files that exist, so a server-wide Expires rule cannot change
+# it; anything PHP answers under build/ keeps its own header. The magic
+# script (build.js, build-haxcms.js) is revalidated on every use, also set
+# outright: a server-wide Expires rule that cached it would hide a new build
+# ID. Everything else (site.json, page content, the component registry, theme
+# and custom build files, uploads) is revalidated on every use, so an edit or
+# upgrade shows at once; ETag/Last-Modified make that a 304. setifempty:
+# responses that PHP answers keep their own Cache-Control (no-store on the
+# system API).
 <IfModule mod_headers.c>
-  <If "%{REQUEST_URI} =~ m#(^|/)build/# && %{REQUEST_URI} !~ m#(^|/)(files|custom/build)/# && %{REQUEST_URI} !~ m#wc-registry(-graph)?\.json$#">
-    Header setifempty Cache-Control "public, max-age=3600"
+  <If "%{REQUEST_URI} =~ m#(^|/)build/# && %{REQUEST_URI} !~ m#(^|/)(files|custom/build)/# && %{REQUEST_URI} !~ m#wc-registry(-graph)?\.json$# && -f %{REQUEST_FILENAME}">
+    Header set Cache-Control "public, max-age=2592000"
+    Header unset Expires
   </If>
+  <ElseIf "%{REQUEST_URI} =~ m#(^|/)build(-haxcms)?\.js$# && -f %{REQUEST_FILENAME}">
+    Header set Cache-Control "public, max-age=0"
+    Header unset Expires
+  </ElseIf>
   <Else>
     Header setifempty Cache-Control "public, max-age=0"
   </Else>
