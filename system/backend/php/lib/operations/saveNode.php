@@ -171,6 +171,9 @@ trait OperationsRouteSaveNode {
                 if (!isset($page->metadata)) {
                   $page->metadata = new stdClass();
                 }
+                // the title as stored before this save: pathauto below only
+                // regenerates the slug when this save renames the page
+                $titleBeforeSave = isset($page->title) ? (string)$page->title : '';
                 // update attributes in the page
                 if (isset($data["attributes"]["title"])) {
                   // decode entities and strip tags so manifest stores clean text
@@ -417,7 +420,14 @@ trait OperationsRouteSaveNode {
                 }
                 $pathautoEnabled = $site->isPathautoEnabled();
                 $overridePathauto = isset($page->metadata->overridePathauto) && $page->metadata->overridePathauto === true;
-                if ($pathautoEnabled && !$overridePathauto) {
+                // Canonical slug rule (praw KNOWLEDGE.md, haxtheweb/issues#3292):
+                // a slug is regenerated only when the page's title or parent
+                // changes, so shared URLs never move on a plain content save.
+                // A content save never changes the parent, so only a rename
+                // counts here (haxtheweb/issues#3520: a Kit page shipped as
+                // "home" was renamed on its first body save).
+                $renamedThisSave = ((string)$page->title !== $titleBeforeSave);
+                if ($pathautoEnabled && !$overridePathauto && $renamedThisSave) {
                   $cleanTitle = $GLOBALS['HAXCMS']->cleanTitle($page->title);
                   $page->slug = $site->getUniqueSlugName($cleanTitle, $page, true);
                   $items = $site->manifest->items;

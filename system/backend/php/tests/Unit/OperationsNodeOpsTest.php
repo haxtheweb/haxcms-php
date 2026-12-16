@@ -1526,6 +1526,26 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame('keep-me', $bySlug['item-c']);
     }
 
+    public function testSaveNodePathautoKeepsTheSlugWhenThePageIsNotRenamed(): void
+    {
+        // canonical slug rule: a content save that doesn't rename the page
+        // never moves its URL, even a hand-set slug that doesn't follow the
+        // title (a Kit page shipped as "home"; haxtheweb/issues#3520)
+        $this->setUpBodyFixture();
+        $site = $this->haxcms->loadedSite;
+        $site->manifest->metadata->site->settings->pathauto = true;
+        $site->manifest->items[0]->slug = 'home';
+        $title = $site->manifest->items[0]->title;
+
+        $sameTitle = $this->saveNodeBody('<page-break title="' . $title . '" item-id="item-a"></page-break><p>edited</p>');
+        $this->assertSame(200, $sameTitle['status']);
+        $this->assertSame('home', $sameTitle['data']->slug);
+
+        $noTitle = $this->saveNodeBody('<page-break item-id="item-a"></page-break><p>edited again</p>');
+        $this->assertSame(200, $noTitle['status']);
+        $this->assertSame('home', $noTitle['data']->slug);
+    }
+
     // =========================================================================
     // saveNode — nodejs parity (haxtheweb/issues#3292): auto description from
     // the page body only, and site.json written in tree order
@@ -1542,15 +1562,17 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame('a bold', $result['data']->title);
     }
 
-    public function testSaveNodeDescriptionCutsAt200CharactersAndDropsNewlines(): void
+    public function testSaveNodeDescriptionCutsAt200CharactersAndTurnsNewlinesIntoSpaces(): void
     {
         $this->setUpBodyFixture();
         $result = $this->saveNodeBody(
             '<page-break title="T" item-id="item-a"></page-break><p>' . str_repeat("日本\n", 150) . '</p>'
         );
         $this->assertSame(200, $result['status']);
-        // substr() used to cut at 200 bytes, splitting a character
-        $this->assertSame(str_repeat('日本', 100), $result['data']->description);
+        // substr() used to cut at 200 bytes, splitting a character; a line
+        // break is one space, never a join (haxtheweb/issues#3520)
+        $this->assertSame(mb_substr(str_repeat('日本 ', 67), 0, 200, 'UTF-8'), $result['data']->description);
+        $this->assertSame(200, mb_strlen($result['data']->description, 'UTF-8'));
     }
 
     public function testSaveNodeExplicitDescriptionAttributeIsKept(): void

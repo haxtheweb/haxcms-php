@@ -686,8 +686,11 @@ class SanitizeContent
      * sanitized page content (never the <page-break> element or its
      * attributes). The text of script / style / noscript / template elements
      * is dropped, tags are stripped, entities decoded, then tags stripped
-     * again so decoded markup cannot survive; every CR / LF is removed and
-     * the result is cut at 200 characters (code points, not bytes). Mirrors
+     * again so decoded markup cannot survive. Words never run together: every
+     * tag except an inline one (DESCRIPTION_INLINE_ELEMENTS) is a word break,
+     * and every run of ASCII white space (CR / LF included) becomes one
+     * space, so the result is one line with no CR / LF; it is trimmed and cut
+     * at 200 characters (code points, not bytes). Mirrors
      * pageDescriptionFromBody in haxcms-nodejs (src/lib/sanitizePageMetadata.js).
      */
     public static function pageDescription($body)
@@ -695,9 +698,25 @@ class SanitizeContent
         if (!is_string($body)) {
             return '';
         }
-        $text = self::plainText(strip_tags(self::removeNonTextElements($body)));
-        $text = str_replace(array("\r", "\n"), '', $text);
+        $spaced = preg_replace(self::descriptionBreakPattern(), ' <', self::removeNonTextElements($body));
+        $text = self::plainText(strip_tags((string)$spaced));
+        $text = trim((string)preg_replace('/[ \t\r\n\f\x0B]+/', ' ', $text), " \t\r\n\f\x0B");
         return mb_substr($text, 0, 200, 'UTF-8');
+    }
+
+    // elements that sit inside a line of text: their tags join text with no
+    // break ("Bo<b>ld</b>" is one word). Any other tag, custom elements
+    // included, separates words. Same list in haxcms-nodejs.
+    const DESCRIPTION_INLINE_ELEMENTS = array(
+        'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'data', 'del', 'dfn',
+        'em', 'font', 'i', 'ins', 'kbd', 'mark', 'q', 's', 'samp', 'small',
+        'span', 'strong', 'sub', 'sup', 'time', 'u', 'var', 'wbr',
+    );
+
+    // "<" opening or closing a tag that is not inline
+    private static function descriptionBreakPattern()
+    {
+        return '/<(?=\/?(?!(?:' . implode('|', self::DESCRIPTION_INLINE_ELEMENTS) . ')(?![A-Za-z0-9-]))[A-Za-z])/i';
     }
 
     /**

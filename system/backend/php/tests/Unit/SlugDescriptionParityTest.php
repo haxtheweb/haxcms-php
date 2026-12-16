@@ -187,10 +187,10 @@ class SlugDescriptionParityTest extends TestCase
         $this->assertTrue(mb_check_encoding($astral, 'UTF-8'));
     }
 
-    public function testDescriptionRemovesEveryNewline(): void
+    public function testDescriptionTurnsEveryLineBreakIntoOneSpace(): void
     {
         $this->assertSame(
-            'abcd',
+            'a b c d',
             SanitizeContent::pageDescription("<p>a</p>\n<p>b</p>\r\n<p>c\nd</p>")
         );
     }
