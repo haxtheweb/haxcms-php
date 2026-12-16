@@ -76,7 +76,7 @@ if (!function_exists('haxcmsImportConvertPressbooksToSite')) {
             $toc         = json_decode((string) $tocResponse->getBody(), true);
         } catch (\Exception $e) {
             SiteRouteUtils::sendFormattedResponse(
-                array('status' => 422, 'data' => array('error' => 'Unable to fetch Pressbooks TOC: ' . $e->getMessage(), 'items' => array(), 'filename' => null, 'files' => array())),
+                array('status' => 422, 'data' => array('error' => 'Unable to fetch Pressbooks TOC: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => null, 'files' => array())),
                 array('statusCode' => 422, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
                 $context->routeSuffix, $apiBasePath
             );

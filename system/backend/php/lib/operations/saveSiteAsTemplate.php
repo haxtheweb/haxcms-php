@@ -113,7 +113,7 @@ trait OperationsRouteSaveSiteAsTemplate {
         '__failed' => array(
           'status' => 500,
           'message' => 'Unable to save site skeleton',
-          'detail' => $e->getMessage(),
+          'detail' => HAXCMSClientErrorMessage::detail($e),
         )
       );
     }

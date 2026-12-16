@@ -64,7 +64,7 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
             $siteJson = json_decode((string) $response->getBody(), true);
         } catch (\Exception $e) {
             SiteRouteUtils::sendFormattedResponse(
-                array('status' => 400, 'data' => array('error' => 'Unable to fetch site.json: ' . $e->getMessage(), 'items' => array(), 'filename' => null)),
+                array('status' => 400, 'data' => array('error' => 'Unable to fetch site.json: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => null)),
                 array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
                 $context->routeSuffix, $apiBasePath
             );

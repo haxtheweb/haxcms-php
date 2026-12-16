@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # The plugin spec this backend carries is system/backend/php/lib/plugins/spec, a copy of haxcms-plugins
       # (plugin-spec-copy.yml checks it byte for byte against its source). PHPUnit runs on that copy. The spec's Node
       # runners need its npm dependencies, pinned exactly in its package.json, so they run from a scratch copy of the

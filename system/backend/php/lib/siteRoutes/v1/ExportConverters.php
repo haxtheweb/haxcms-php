@@ -1413,9 +1413,16 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         if (!is_dir($tempDir) || !is_writable($tempDir)) {
             throw new Exception('EPUB export requires a writable temp directory');
         }
-        $tmpEpub = tempnam($tempDir, 'haxcms_epub_') . '.epub';
+        // Security (SEC-PATH): build the archive in the file tempnam() made
+        // (0600, a name nobody else holds). Adding ".epub" to that name would
+        // write to a second path nothing reserved, and leave the first behind.
+        $tmpEpub = tempnam($tempDir, 'haxcms_epub_');
+        if ($tmpEpub === false) {
+            throw new Exception('Unable to create EPUB archive');
+        }
         $zip = new ZipArchive();
-        if ($zip->open($tmpEpub, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+        if ($zip->open($tmpEpub, ZipArchive::OVERWRITE) !== true) {
+            @unlink($tmpEpub);
             throw new Exception('Unable to create EPUB archive');
         }
 

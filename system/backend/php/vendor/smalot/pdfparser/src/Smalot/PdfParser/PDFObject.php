@@ -48,11 +48,30 @@ class PDFObject
     public const COMMAND = 'c';
 
     /**
-     * The recursion stack.
+     * Size of the chunks (in bytes) getSectionsText() processes a formatted
+     * stream in; bounds the per-chunk line array.
+     */
+    private const SECTIONS_CHUNK_SIZE = 1024 * 1024;
+
+    /**
+     * The XObjects the current page has invoked, unique id => true. Each
+     * XObject provides its text once per page, so XObjects that invoke each
+     * other cannot recurse without end, and forms that invoke other forms
+     * several times cannot make the number of invocations grow exponentially.
      *
-     * @var array
+     * Emptied when the text of a page is requested.
+     *
+     * @var array<string, true>
      */
     public static $recursionStack = [];
+
+    /**
+     * Number of XObjects whose content is being parsed. 0 while the content
+     * of a page is parsed.
+     *
+     * @var int
+     */
+    private static $xobjectDepth = 0;
 
     /**
      * @var Document|null
@@ -208,6 +227,10 @@ class PDFObject
      * separated by \r\n. If the given string is null, or binary data
      * is detected instead of a document stream then return an empty
      * string.
+     *
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=23 ISO 32000-1:2008, 7.3.4.2 (literal strings)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=258 ISO 32000-1:2008, 9.4.3, Table 109 (Tj, TJ)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=561 ISO 32000-1:2008, 14.6.1, Table 320 (BDC, BMC, DP, MP)
      */
     private function formatContent(?string $content): string
     {
@@ -245,8 +268,14 @@ class PDFObject
 
         // Find all inline image content and replace them so they aren't
         // affected by the next steps
+        // The search starts at $offsetBI. The content in front of $offset is
+        // collected in $processed, with each image replaced by a placeholder.
+        // No regular expression is built from the content, so the effort
+        // grows linearly with the number and the size of the images.
         $pdfInlineImages = [];
         $offsetBI = 0;
+        $offset = 0;
+        $processed = '';
         while (preg_match('/\sBI\s(\/.+?)\sID\s(.+?)\sEI(?=\s|$)/s', $content, $text, \PREG_OFFSET_CAPTURE, $offsetBI)) {
             // Attempt to detemine if this instance of the 'BI' command
             // actually occured within a (string) using the following
@@ -258,10 +287,7 @@ class PDFObject
 
             // Step 2: Remove all correctly ordered and balanced
             // parentheses from (strings)
-            do {
-                $paraTest = $para;
-                $para = preg_replace('/\(([^()]*)\)/', '$1', $paraTest);
-            } while ($para != $paraTest);
+            $para = $this->removeBalancedParentheses($para);
 
             $paraOpen = strpos($para, '(');
             $paraClose = strpos($para, ')');
@@ -288,12 +314,8 @@ class PDFObject
                     preg_replace(['/\r\n/', '/\r/', '/\n/'], ' ', $text[1][0]),
                     preg_replace(['/\r\n/', '/\r/', '/\n/'], '', $text[2][0]),
                 ];
-                $content = preg_replace(
-                    '/'.preg_quote($text[0][0], '/').'/',
-                    '^^^'.$id.'^^^',
-                    $content,
-                    1
-                );
+                $processed .= substr($content, $offset, $text[0][1] - $offset).'^^^'.$id.'^^^';
+                $offset = $offsetBI = $text[0][1] + \strlen($text[0][0]);
             } else {
                 // If there was no valid dictionary, or a height and width
                 // weren't specified, then we don't know what this is, so
@@ -302,56 +324,52 @@ class PDFObject
                 $offsetBI = (int) $text[1][1];
             }
         }
+        $content = $processed.substr($content, $offset);
 
         // Find all strings () and replace them so they aren't affected
         // by the next steps
         $pdfstrings = [];
-        $attempt = '(';
-        while (preg_match('/'.preg_quote($attempt, '/').'.*?\)/s', $content, $text)) {
-            // Remove all escaped slashes and parentheses from the target text
-            $para = str_replace(['\\\\', '\\(', '\\)'], '', $text[0]);
+        // The search starts at $offset. The content in front of $offset is
+        // collected in $processed, with each string replaced by a placeholder.
+        // Each string is scanned once, so the effort grows linearly with the
+        // number and the length of the strings, no matter how many
+        // parentheses they contain.
+        $offset = 0;
+        $processed = '';
+        while (false !== ($stringPos = strpos($content, '(', $offset))) {
+            $stringEnd = $this->findStringEnd($content, $stringPos);
 
-            // PDF strings can contain unescaped parentheses as long as
-            // they're balanced, so check for balanced parentheses
-            $left = preg_match_all('/\(/', $para);
-            $right = preg_match_all('/\)/', $para);
-
-            if (')' == $para[-1] && $left == $right) {
-                // Replace the string with a unique placeholder
-                $id = uniqid('STRING_', true);
-                $pdfstrings[$id] = $text[0];
-                $content = preg_replace(
-                    '/'.preg_quote($text[0], '/').'/',
-                    '@@@'.$id.'@@@',
-                    $content,
-                    1
-                );
-
-                // Reset to search for the next string
-                $attempt = '(';
-            } else {
-                // We had unbalanced parentheses, so use the current
-                // match as a base to find a longer string
-                $attempt = $text[0];
+            // The string is not terminated, leave the rest of the content
+            // as it is
+            if (null === $stringEnd) {
+                break;
             }
+
+            // Replace the string with a unique placeholder
+            $id = uniqid('STRING_', true);
+            $pdfstrings[$id] = substr($content, $stringPos, $stringEnd + 1 - $stringPos);
+            $processed .= substr($content, $offset, $stringPos - $offset).'@@@'.$id.'@@@';
+            $offset = $stringEnd + 1;
         }
+        $content = $processed.substr($content, $offset);
 
         // Remove all carriage returns and line-feeds from the document stream
         $content = str_replace(["\r", "\n"], ' ', trim($content));
 
         // Find all dictionary << >> commands and replace them so they
         // aren't affected by the next steps
+        // The search starts at $offset, the content in front of it is
+        // collected in $processed (see strings above).
         $dictstore = [];
-        while (preg_match('/(<<.*?>> *)(BDC|BMC|DP|MP)/s', $content, $dicttext)) {
+        $offset = 0;
+        $processed = '';
+        while (preg_match('/(<<.*?>> *)(BDC|BMC|DP|MP)/s', $content, $dicttext, \PREG_OFFSET_CAPTURE, $offset)) {
             $dictid = uniqid('DICT_', true);
-            $dictstore[$dictid] = $dicttext[1];
-            $content = preg_replace(
-                '/'.preg_quote($dicttext[0], '/').'/',
-                ' ###'.$dictid.'###'.$dicttext[2],
-                $content,
-                1
-            );
+            $dictstore[$dictid] = $dicttext[1][0];
+            $processed .= substr($content, $offset, $dicttext[0][1] - $offset).' ###'.$dictid.'###'.$dicttext[2][0];
+            $offset = $dicttext[0][1] + \strlen($dicttext[0][0]);
         }
+        $content = $processed.substr($content, $offset);
 
         // Normalize white-space in the document stream
         $content = preg_replace('/\s{2,}/', ' ', $content);
@@ -379,36 +397,42 @@ class PDFObject
             );
         }
 
-        // Restore the original content of the dictionary << >> commands
-        $dictstore = array_reverse($dictstore, true);
-        foreach ($dictstore as $id => $dict) {
-            $content = str_replace('###'.$id.'###', $dict, $content);
+        // Restore the original content of the dictionary << >> commands, all
+        // placeholders in one pass over the content
+        if ([] !== $dictstore) {
+            $dictMap = [];
+            foreach ($dictstore as $id => $dict) {
+                $dictMap['###'.$id.'###'] = $dict;
+            }
+            $content = strtr($content, $dictMap);
         }
 
-        // Restore the original string content
-        $pdfstrings = array_reverse($pdfstrings, true);
+        // Restore the original string content, all placeholders in one pass
+        // over the content
+        $stringMap = [];
         foreach ($pdfstrings as $id => $text) {
             // Strings may contain escaped newlines, or literal newlines
             // and we should clean these up before replacing the string
             // back into the content stream; this ensures no strings are
             // split between two lines (every command must be on one line)
-            $text = str_replace(
+            $stringMap['@@@'.$id.'@@@'] = str_replace(
                 ["\\\r\n", "\\\r", "\\\n", "\r", "\n"],
                 ['', '', '', '\r', '\n'],
                 $text
             );
-
-            $content = str_replace('@@@'.$id.'@@@', $text, $content);
+        }
+        if ([] !== $stringMap) {
+            $content = strtr($content, $stringMap);
         }
 
-        // Restore the original content of any inline images
-        $pdfInlineImages = array_reverse($pdfInlineImages, true);
+        // Restore the original content of any inline images, all
+        // placeholders in one pass over the content
+        $imageMap = [];
         foreach ($pdfInlineImages as $id => $image) {
-            $content = str_replace(
-                '^^^'.$id.'^^^',
-                "\r\nBI\r\n".$image[0]." ID\r\n".$image[1]." EI\r\n",
-                $content
-            );
+            $imageMap['^^^'.$id.'^^^'] = "\r\nBI\r\n".$image[0]." ID\r\n".$image[1]." EI\r\n";
+        }
+        if ([] !== $imageMap) {
+            $content = strtr($content, $imageMap);
         }
 
         $content = trim(preg_replace(['/(\r\n){2,}/', '/\r\n +/'], "\r\n", $content));
@@ -417,11 +441,107 @@ class PDFObject
     }
 
     /**
-     * getSectionsText() now takes an entire, unformatted
-     * document stream as a string, cleans it, then filters out
-     * commands that aren't needed for text positioning/extraction. It
-     * returns an array of unprocessed PDF commands, one command per
-     * element.
+     * Returns the position of the parenthesis which terminates the literal
+     * string starting at $start, or null if the string is not terminated.
+     *
+     * Balanced pairs of parentheses inside of the string are part of it, a
+     * backslash escapes the character following it. The content is scanned
+     * once, so the effort grows linearly with the length of the string.
+     *
+     * @param int $start position of the opening parenthesis
+     *
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=23 ISO 32000-1:2008, 7.3.4.2 (literal strings)
+     */
+    private function findStringEnd(string $content, int $start): ?int
+    {
+        $length = \strlen($content);
+        $depth = 0;
+        $pos = $start;
+
+        while ($pos < $length) {
+            $char = $content[$pos];
+
+            if ('\\' === $char) {
+                // Skip the escaped character
+                $pos += 2;
+            } else {
+                if ('(' === $char) {
+                    ++$depth;
+                } elseif (0 === --$depth) {
+                    return $pos;
+                }
+                ++$pos;
+            }
+
+            // Jump to the next character of interest
+            if ($pos < $length) {
+                $pos += strcspn($content, '()\\', $pos);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Removes the balanced pairs of parentheses from the given text, keeps
+     * their content and every unbalanced parenthesis.
+     *
+     * Example: "a(b(c)d))(e" becomes "abcd)(e".
+     *
+     * The text is scanned once, so the effort grows linearly with its length,
+     * no matter how deeply the parentheses are nested.
+     */
+    private function removeBalancedParentheses(string $text): string
+    {
+        $length = \strlen($text);
+        $openPositions = [];
+        $removedPositions = [];
+
+        for ($pos = strcspn($text, '()'); $pos < $length; ++$pos) {
+            if ('(' === $text[$pos]) {
+                $openPositions[] = $pos;
+            } elseif ([] !== $openPositions) {
+                $removedPositions[array_pop($openPositions)] = true;
+                $removedPositions[$pos] = true;
+            }
+
+            // Jump to the next parenthesis
+            if ($pos + 1 < $length) {
+                $pos += strcspn($text, '()', $pos + 1);
+            }
+        }
+
+        if ([] === $removedPositions) {
+            return $text;
+        }
+
+        ksort($removedPositions);
+
+        $result = '';
+        $copyFrom = 0;
+        foreach ($removedPositions as $pos => $removed) {
+            $result .= substr($text, $copyFrom, $pos - $copyFrom);
+            $copyFrom = $pos + 1;
+        }
+
+        return $result.substr($text, $copyFrom);
+    }
+
+    /**
+     * Takes an entire, unformatted document stream as a string, formats
+     * it, then filters out commands that aren't needed for text
+     * positioning/extraction. It returns an array of unprocessed PDF
+     * commands, one command per element.
+     *
+     * Commands inside of a text object (BT ... ET) are kept entirely, outside
+     * of it only the ones isKeptOutsideTextBlock() approves.
+     *
+     * The formatted stream is processed in line-aligned chunks of about
+     * SECTIONS_CHUNK_SIZE bytes, so only the lines of one chunk are held in
+     * memory at a time. The result doesn't depend on the chunk size.
+     *
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=89 ISO 32000-1:2008, 7.8.2 (content streams)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=256 ISO 32000-1:2008, 9.4.1, Table 107 (BT, ET)
      *
      * @internal
      */
@@ -429,71 +549,94 @@ class PDFObject
     {
         $sections = [];
 
-        // A cleaned stream has one command on every line, so split the
-        // cleaned stream content on \r\n into an array
-        $textCleaned = preg_split(
-            '/(\r\n|\n|\r)/',
-            $this->formatContent($content),
-            -1,
-            \PREG_SPLIT_NO_EMPTY
-        );
+        // A formatted stream has one command on every line. A graphics-heavy
+        // page can consist of hundreds of thousands of lines, of which only a
+        // handful are kept below.
+        $cleaned = $this->formatContent($content);
+        $length = \strlen($cleaned);
 
         $inTextBlock = false;
-        foreach ($textCleaned as $line) {
-            $line = trim($line);
-
-            // Skip empty lines
-            if ('' === $line) {
-                continue;
+        $chunkSize = self::SECTIONS_CHUNK_SIZE;
+        $offset = 0;
+        while ($offset < $length) {
+            // A chunk ends at the first line boundary at or after $chunkSize
+            // bytes, so a command is never split across chunks; the
+            // $inTextBlock flag carries across them.
+            $end = min($offset + $chunkSize, $length);
+            if ($end < $length) {
+                $end += strcspn($cleaned, "\r\n", $end);
             }
 
-            // If a 'BT' is encountered, set the $inTextBlock flag
-            if (preg_match('/BT$/', $line)) {
-                $inTextBlock = true;
-                $sections[] = $line;
+            // Split the chunk into lines. A stream which fits in one chunk (the
+            // common case) is used as is, which avoids copying it via substr().
+            $chunk = (0 === $offset && $length === $end)
+                ? $cleaned
+                : substr($cleaned, $offset, $end - $offset);
+            $textCleaned = preg_split('/(\r\n|\n|\r)/', $chunk, -1, \PREG_SPLIT_NO_EMPTY);
 
-                // If an 'ET' is encountered, unset the $inTextBlock flag
-            } elseif ('ET' == $line) {
-                $inTextBlock = false;
-                $sections[] = $line;
-            } elseif ($inTextBlock) {
-                // If we are inside a BT ... ET text block, save all lines
-                $sections[] = trim($line);
-            } else {
-                // Otherwise, if we are outside of a text block, only
-                // save specific, necessary lines. Care should be taken
-                // to ensure a command being checked for *only* matches
-                // that command. For instance, a simple search for 'c'
-                // may also match the 'sc' command. See the command
-                // list in the formatContent() method above.
-                // Add more commands to save here as you find them in
-                // weird PDFs!
-                if ('q' == $line[-1] || 'Q' == $line[-1]) {
-                    // Save and restore graphics state commands
+            // Advance past the chunk and the run of delimiters following it.
+            $offset = $end + strspn($cleaned, "\r\n", $end);
+
+            // Once the final chunk is split into lines, the formatted stream is
+            // no longer needed. It gets released before the lines are filtered
+            // to keep peak memory usage low.
+            if ($offset >= $length) {
+                $cleaned = $chunk = '';
+            }
+
+            // Filter lines
+            foreach ($textCleaned as $line) {
+                $line = trim($line);
+
+                // Skip empty lines
+                if ('' === $line) {
+                    continue;
+                }
+
+                // If a 'BT' is encountered, set the $inTextBlock flag
+                if (preg_match('/BT$/', $line)) {
+                    $inTextBlock = true;
                     $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)B[DM]C$/', $line)) {
-                    // Begin marked content sequence
+
+                    // If an 'ET' is encountered, unset the $inTextBlock flag
+                } elseif ('ET' == $line) {
+                    $inTextBlock = false;
                     $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)[DM]P$/', $line)) {
-                    // Marked content point
-                    $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)EMC$/', $line)) {
-                    // End marked content sequence
-                    $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)cm$/', $line)) {
-                    // Graphics position change commands
-                    $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)Tf$/', $line)) {
-                    // Font change commands
-                    $sections[] = $line;
-                } elseif (preg_match('/(?<!\w)Do$/', $line)) {
-                    // Invoke named XObject command
+
+                    // Inside a BT ... ET block keep every line; outside it, keep
+                    // only the few commands needed for positioning/extraction.
+                } elseif ($inTextBlock || $this->isKeptOutsideTextBlock($line)) {
                     $sections[] = $line;
                 }
             }
         }
 
         return $sections;
+    }
+
+    /**
+     * Whether a (trimmed, non-empty) line outside a BT...ET text block is one of
+     * the few commands worth keeping for text positioning/extraction.
+     *
+     * Care should be taken to ensure a command being checked for *only* matches
+     * that command. For instance, a simple search for 'c' may also match the
+     * 'sc' command. See the command list in the formatContent() method above.
+     * Add more commands to keep here as you find them in weird PDFs!
+     *
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=135 ISO 32000-1:2008, 8.4.4, Table 57 (q, Q, cm)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=561 ISO 32000-1:2008, 14.6.1, Table 320 (BDC, BMC, DP, MP, EMC)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=251 ISO 32000-1:2008, 9.3.1, Table 105 (Tf)
+     * @see https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=210 ISO 32000-1:2008, 8.8.1, Table 87 (Do)
+     */
+    private function isKeptOutsideTextBlock(string $line): bool
+    {
+        return 'q' == $line[-1] || 'Q' == $line[-1]   // save/restore graphics state
+            || preg_match('/(?<!\w)B[DM]C$/', $line)  // begin marked content sequence
+            || preg_match('/(?<!\w)[DM]P$/', $line)   // marked content point
+            || preg_match('/(?<!\w)EMC$/', $line)     // end marked content sequence
+            || preg_match('/(?<!\w)cm$/', $line)      // graphics position change
+            || preg_match('/(?<!\w)Tf$/', $line)      // font change
+            || preg_match('/(?<!\w)Do$/', $line);     // invoke named XObject
     }
 
     private function getDefaultFont(?Page $page = null): Font
@@ -614,6 +757,13 @@ class PDFObject
 
                     // Close numeric array
                 case ']':
+                    // Ignore a closing token without opening counterpart.
+                    // Moving down from the outermost level would turn the
+                    // result into null.
+                    if ([] === $stack) {
+                        break;
+                    }
+
                     // Revert string type arrays back to a single element
                     if (\is_array($parsed) && 1 == \count($parsed)
                         && isset($parsed[0]) && \is_string($parsed[0])
@@ -623,6 +773,11 @@ class PDFObject
                     // Close hashed array
                     // no break
                 case '>>':
+                    // See above
+                    if ([] === $stack) {
+                        break;
+                    }
+
                     $arrayTypeNumeric = false;
 
                     // Move down one level in the stack
@@ -707,7 +862,12 @@ class PDFObject
         $clipped_font = [];
         $clipped_position_cm = [];
 
-        self::$recursionStack[] = $this->getUniqueId();
+        // No XObject is being parsed, so this is the content of a page: the
+        // XObjects invoked by a previous call must not be skipped. The page
+        // itself is not invoked as an XObject.
+        if (0 === self::$xobjectDepth) {
+            self::$recursionStack = null === $page ? [] : [$page->getUniqueId() => true];
+        }
 
         foreach ($sections as $section) {
             $commands = $this->getCommandsText($section);
@@ -794,12 +954,22 @@ class PDFObject
                             break;
                         }
 
-                        // Check this is not a circular reference.
-                        if (\in_array($xobject->getUniqueId(), self::$recursionStack, true)) {
+                        // Each XObject provides its text once per page, see
+                        // self::$recursionStack. Record the XObject itself:
+                        // its getText() may parse its content with another
+                        // object (Form, Page).
+                        $xobjectId = $xobject->getUniqueId();
+                        if (isset(self::$recursionStack[$xobjectId])) {
                             break;
                         }
+                        self::$recursionStack[$xobjectId] = true;
 
-                        $objectText = $xobject->getText($page);
+                        ++self::$xobjectDepth;
+                        try {
+                            $objectText = $xobject->getText($page);
+                        } finally {
+                            --self::$xobjectDepth;
+                        }
 
                         // If the PDFObject is a Form and doesn't have any text,
                         // skip it.
@@ -827,6 +997,13 @@ class PDFObject
 
                         // Restore previous selected font and graphics matrix
                     case 'Q':
+                        // Ignore a Q without preceding q, the graphics state
+                        // stays as it is. Restoring from the empty stack would
+                        // set the font and the matrix to null.
+                        if ([] === $clipped_font) {
+                            break;
+                        }
+
                         list($current_font, $current_font_size) = array_pop($clipped_font);
                         $current_position_cm = array_pop($clipped_position_cm);
                         break;

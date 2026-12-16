@@ -17,7 +17,7 @@ return function ($context) {
     // buildItemJsonLd) live on SiteRouteUtils so they have a directly testable
     // public seam; this route just delegates to them (no behavior change).
     $orderedItems = SiteRouteUtils::getOrderedItems($site);
-    $navigationMap = SiteRouteUtils::buildItemNavigationMap($orderedItems, $apiBasePath);
+    $navigationMap = SiteRouteUtils::buildItemNavigationMap(SiteRouteUtils::getNavigationItems($site, $context), $apiBasePath);
     $includes = SiteRouteUtils::getCsvQuery('include');
     $fields = SiteRouteUtils::getCsvQuery('fields');
     $siteBasePath = SiteRouteUtils::getSiteBasePath($site);

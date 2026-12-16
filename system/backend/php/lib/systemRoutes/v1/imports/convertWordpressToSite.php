@@ -62,7 +62,7 @@ if (!function_exists('haxcmsImportConvertWordpressToSite')) {
                 $batch = json_decode((string) $resp->getBody(), true);
             } catch (\Exception $e) {
                 SiteRouteUtils::sendFormattedResponse(
-                    array('status' => 422, 'data' => array('error' => 'Unable to fetch WordPress pages: ' . $e->getMessage(), 'items' => array(), 'filename' => null, 'files' => array())),
+                    array('status' => 422, 'data' => array('error' => 'Unable to fetch WordPress pages: ' . HAXCMSClientErrorMessage::detail($e), 'items' => array(), 'filename' => null, 'files' => array())),
                     array('statusCode' => 422, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
                     $context->routeSuffix, $apiBasePath
                 );

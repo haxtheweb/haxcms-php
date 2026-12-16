@@ -40,6 +40,29 @@ class SiteRouteUtilsItemsSearchHelpersTest extends TestCase
         $this->assertSame('/x/api/v1/items/page-c', $map['b']['next']);
     }
 
+    public function testNavigationItemsForAVisitorSkipUnpublishedAndHiddenPages(): void
+    {
+        $draft = $this->item('b', 'draft-page');
+        $draft->metadata = (object) array('published' => false);
+        $hidden = $this->item('c', 'hidden-page');
+        $hidden->metadata = (object) array('hideInMenu' => true);
+        $site = new stdClass();
+        $site->manifest = new stdClass();
+        $site->manifest->items = [$this->item('a', 'page-a'), $draft, $hidden, $this->item('d', 'page-d')];
+        $visitor = (object) array('auth' => array('authenticated' => false));
+        $editor = (object) array('auth' => array('authenticated' => true));
+
+        $map = SiteRouteUtils::buildItemNavigationMap(SiteRouteUtils::getNavigationItems($site, $visitor), '/x/api');
+        $this->assertSame(array('a', 'd'), array_keys($map));
+        $this->assertSame('/x/api/v1/items/page-d', $map['a']['next']);
+        $this->assertSame('/x/api/v1/items/page-a', $map['d']['previous']);
+        $this->assertStringNotContainsString('draft-page', json_encode($map));
+        $this->assertStringNotContainsString('hidden-page', json_encode($map));
+
+        $map = SiteRouteUtils::buildItemNavigationMap(SiteRouteUtils::getNavigationItems($site, $editor), '/x/api');
+        $this->assertSame('/x/api/v1/items/draft-page', $map['a']['next']);
+    }
+
     public function testBuildItemNavigationMapFirstItemHasNoPrevious(): void
     {
         $items = [$this->item('a', 'page-a'), $this->item('b', 'page-b')];

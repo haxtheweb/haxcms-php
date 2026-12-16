@@ -61,7 +61,7 @@ return function ($context) {
         );
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error converting PPTX to HTML: ' . $e->getMessage(), 'contents' => '', 'filename' => $filename, 'files' => array())),
+            array('status' => 400, 'data' => array('error' => 'Error converting PPTX to HTML: ' . HAXCMSClientErrorMessage::detail($e), 'contents' => '', 'filename' => $filename, 'files' => array())),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

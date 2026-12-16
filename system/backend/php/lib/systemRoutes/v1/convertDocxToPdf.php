@@ -86,7 +86,7 @@ return function ($context) {
         print $pdfContent;
     } catch (\Exception $e) {
         SiteRouteUtils::sendFormattedResponse(
-            array('status' => 400, 'data' => array('error' => 'Error converting DOCX to PDF: ' . $e->getMessage())),
+            array('status' => 400, 'data' => array('error' => 'Error converting DOCX to PDF: ' . HAXCMSClientErrorMessage::detail($e))),
             array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix,
             $apiBasePath

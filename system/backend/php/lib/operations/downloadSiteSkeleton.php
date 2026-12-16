@@ -65,7 +65,7 @@ trait OperationsRouteDownloadSiteSkeleton {
         '__failed' => array(
           'status' => 500,
           'message' => 'Unable to generate site skeleton',
-          'detail' => $e->getMessage(),
+          'detail' => HAXCMSClientErrorMessage::detail($e),
         )
       );
     }
