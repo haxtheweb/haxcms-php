@@ -7,9 +7,9 @@
       "expected": "Fresh body"
     },
     {
-      "name": "newlines removed everywhere",
+      "name": "line breaks and blocks become one space",
       "body": "<p>one</p>\n<p>two</p>\n<p>three</p>\r\n<p>four</p>",
-      "expected": "onetwothreefour"
+      "expected": "one two three four"
     },
     {
       "name": "escaped markup decoded then stripped",
@@ -42,9 +42,9 @@
       "expected": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"
     },
     {
-      "name": "newlines removed before the cut",
+      "name": "line breaks become spaces before the cut",
       "body": "<p>x\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\nx\n</p>",
-      "expected": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      "expected": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x "
     },
     {
       "name": "empty body",
@@ -80,6 +80,26 @@
       "name": "similar tag names are not raw text",
       "body": "<scripts>kept</scripts> <p>too</p>",
       "expected": "kept too"
+    },
+    {
+      "name": "blocks never run words together (haxtheweb/issues#3520)",
+      "body": "<h2>Decoding the Bean.</h2><p>Exploring the world's fuel.</p><h2>Latest from the Journal</h2><ul><li><a href=\"third-space\">Third Space:</a> Why we build</li><li><a href=\"bloom\">Science of Bloom</a></li></ul>",
+      "expected": "Decoding the Bean. Exploring the world's fuel. Latest from the Journal Third Space: Why we build Science of Bloom"
+    },
+    {
+      "name": "inline tags join text",
+      "body": "<p>Bo<b>ld</b> <a href=\"x\">link</a>s and <strong>H</strong><sub>2</sub>O</p>",
+      "expected": "Bold links and H2O"
+    },
+    {
+      "name": "custom elements and br separate words",
+      "body": "<grid-plate><p>left</p></grid-plate><media-image source=\"a.jpg\"></media-image><p>line<br>two<a-thing>three</a-thing></p>",
+      "expected": "left line two three"
+    },
+    {
+      "name": "white space runs collapse and are trimmed",
+      "body": "  <p>  a \t\t b  </p>\n\n",
+      "expected": "a b"
     }
   ]
 }
