@@ -60,6 +60,28 @@ if (getenv('HAXCMS_PLUGINS') !== 'off' && strpos((string) ($_SERVER['REQUEST_URI
         exit;
     }
 }
+// haxtheweb/issues#3542 A12: a page under a site that does not exist (its
+// folder is missing, so the .htaccess sent it here) answers a real 404 page,
+// never the dashboard shell; haxcms-nodejs answers the same page
+include_once __DIR__ . '/system/backend/php/lib/MissingSitePage.php';
+if (
+    isset($_SERVER['REQUEST_URI']) &&
+    isset($_SERVER['REQUEST_METHOD']) &&
+    ($_SERVER['REQUEST_METHOD'] === 'GET' || $_SERVER['REQUEST_METHOD'] === 'HEAD')
+) {
+    $missingSiteName = MissingSitePage::missingSiteName(
+        (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),
+        isset($HAXCMS->basePath) ? $HAXCMS->basePath : '/',
+        isset($HAXCMS->sitesDirectory) ? $HAXCMS->sitesDirectory : '_sites',
+        HAXCMS_ROOT . '/' . (isset($HAXCMS->sitesDirectory) ? $HAXCMS->sitesDirectory : '_sites')
+    );
+    if ($missingSiteName !== null && !headers_sent()) {
+        http_response_code(404);
+        header('Content-Type: text/html; charset=utf-8');
+        print MissingSitePage::render(isset($HAXCMS->basePath) ? $HAXCMS->basePath : '/', $missingSiteName);
+        exit;
+    }
+}
 // The .htaccess rewrites every path that is not a file to this page. The
 // dashboard shell still renders its own "not found" view, but a path it has
 // no page for answers 404 (haxcms-nodejs does the same, lib/dashboardRoutes.js).

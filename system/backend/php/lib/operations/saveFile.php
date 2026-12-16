@@ -41,6 +41,39 @@ trait OperationsRouteSaveFile {
     }
     return $uploadCandidate;
   }
+  /**
+   * TRUE when the request body is larger than post_max_size, so PHP dropped
+   * it (no $_POST, no $_FILES). Kept as its own method so tests can say so.
+   */
+  protected function requestBodyOverServerLimit()
+  {
+    $length = isset($_SERVER['CONTENT_LENGTH']) && is_numeric($_SERVER['CONTENT_LENGTH'])
+      ? (int) $_SERVER['CONTENT_LENGTH']
+      : 0;
+    $limit = HAXCMSMediaSettingsService::iniSizeToBytes(ini_get('post_max_size'));
+    return $length > 0 && !is_null($limit) && $limit > 0 && $length > $limit;
+  }
+  /** 413 naming the upload limit, as HAXCMSFile::save gives it */
+  private function uploadTooLargeFailure()
+  {
+    $settings = array();
+    try {
+      if (isset($GLOBALS['HAXCMS'])) {
+        $settings = HAXCMSMediaSettingsService::readMediaSettings($GLOBALS['HAXCMS']);
+      }
+    }
+    catch (\Throwable $e) {
+      $settings = array();
+    }
+    return array(
+      '__failed' => array(
+        'status' => 413,
+        'message' => HAXCMSMediaSettingsService::uploadTooLargeMessage(
+          HAXCMSMediaSettingsService::effectiveUploadLimitMb(is_array($settings) ? $settings : array())
+        ),
+      )
+    );
+  }
   private function resolveUploadFromRequestFiles()
   {
     if (!isset($_FILES) || !is_array($_FILES)) {
@@ -118,6 +151,12 @@ trait OperationsRouteSaveFile {
       $this->params['node']['id'] = $nodeId;
     }
     $upload = $this->resolveUploadFromRequestFiles();
+    // haxtheweb/issues#3542 A13: PHP drops a file over upload_max_filesize
+    // (and the whole body over post_max_size) before HAXcms sees it; say
+    // that it was too large, and the limit, instead of "missing" or "failed"
+    if (is_null($upload) && $this->requestBodyOverServerLimit()) {
+      return $this->uploadTooLargeFailure();
+    }
     if (is_null($upload)) {
       return array(
         '__failed' => array(
@@ -125,6 +164,9 @@ trait OperationsRouteSaveFile {
           'message' => 'Missing file upload',
         )
       );
+    }
+    if (isset($upload['error']) && in_array(intval($upload['error']), array(UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE), true)) {
+      return $this->uploadTooLargeFailure();
     }
     if (isset($upload['error']) && intval($upload['error']) !== 0) {
       return array(

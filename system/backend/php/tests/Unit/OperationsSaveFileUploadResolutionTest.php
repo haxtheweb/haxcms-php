@@ -338,7 +338,20 @@ class OperationsSaveFileUploadResolutionTest extends TestCase
         $_FILES = array('file' => $this->single('a.txt', $this->serverFile(), UPLOAD_ERR_INI_SIZE));
         $this->ops->params = array('site_token' => 'rejected-by-double', 'site' => array('name' => $this->siteName));
         $result = $this->ops->saveFile();
-        $this->assertSame(400, $result['__failed']['status']);
+        // haxtheweb/issues#3542 A13: a file PHP dropped for its size is a 413
+        // that names the limit
+        $this->assertSame(413, $result['__failed']['status']);
+        $this->assertMatchesRegularExpression('/^File exceeds the maximum upload size of \d+MB$/', $result['__failed']['message']);
+    }
+
+    public function testBodyOverPostMaxSizeIs413(): void
+    {
+        $_FILES = array();
+        $ops = new SaveFileBodyTooLargeOperations();
+        $ops->params = array('site_token' => 'accepted-by-double', 'site' => array('name' => $this->siteName));
+        $result = $ops->saveFile();
+        $this->assertSame(413, $result['__failed']['status']);
+        $this->assertMatchesRegularExpression('/^File exceeds the maximum upload size of \d+MB$/', $result['__failed']['message']);
     }
 }
 
@@ -361,5 +374,14 @@ class SaveFileUploadResolutionTestSite extends HAXCMSSite
     public function updateAlternateFormats($format = null)
     {
         return null;
+    }
+}
+
+/** Operations double for a request body PHP dropped for being over post_max_size */
+class SaveFileBodyTooLargeOperations extends Operations
+{
+    protected function requestBodyOverServerLimit()
+    {
+        return true;
     }
 }

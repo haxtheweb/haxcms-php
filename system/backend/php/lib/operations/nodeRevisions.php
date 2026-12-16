@@ -110,6 +110,74 @@ trait OperationsRouteNodeRevisions {
     }
     return (string) $stdout;
   }
+  /** true when the commit (or commit-ish) has a file at $location */
+  private function nodeRevisionHasFile($siteRoot, $ref, $location) {
+    try {
+      $this->runNodeRevisionGitCommand($siteRoot, array('cat-file', '-e', $ref . ':' . $location));
+      return true;
+    }
+    catch (Exception $e) {
+      return false;
+    }
+  }
+  /**
+   * the page's location in the site.json of a commit, or '' when that
+   * commit's outline does not list the page (or has no readable site.json)
+   */
+  private function nodeRevisionItemLocationAt($siteRoot, $ref, $itemId) {
+    try {
+      $manifest = json_decode($this->runNodeRevisionGitCommand($siteRoot, array('show', $ref . ':site.json'), false));
+    }
+    catch (Exception $e) {
+      return '';
+    }
+    if (!is_object($manifest) || !isset($manifest->items) || !is_array($manifest->items)) {
+      return '';
+    }
+    foreach ($manifest->items as $entry) {
+      if (is_object($entry) && isset($entry->id) && (string) $entry->id === (string) $itemId && isset($entry->location) && is_string($entry->location)) {
+        $safe = $this->normalizeNodeRevisionLocation($entry->location);
+        return $safe === false ? '' : $safe;
+      }
+    }
+    return '';
+  }
+  /**
+   * Where a page's content is for one revision row (haxtheweb/issues#3542
+   * A11). A page's history can hold commits whose tree has no file at the
+   * page's current location: the commit that moved it to the trash, and every
+   * commit from before a trash restore that had to put it in a new folder.
+   * The page is read, in order, from: the commit at its current location; the
+   * commit at the location that commit's site.json gives it; the commit's
+   * first parent the same two ways (a delete row shows the page as it was
+   * deleted). When none has it, the current location at the commit is
+   * returned, so the read fails as a missing revision (404) as before. Same
+   * as haxcms-nodejs revisions.js resolveRevisionFile.
+   * Security (SEC-PATH, SEC-EXEC): $ref is a validated hash plus at most
+   * "^1"; every location is the current one or one from a committed
+   * site.json that passed normalizeNodeRevisionLocation (relative, no "..").
+   * @return array{ref: string, location: string}
+   */
+  private function resolveNodeRevisionFile($siteRoot, $itemId, $currentLocation, $hash) {
+    foreach (array($hash, $hash . '^1') as $ref) {
+      if ($this->nodeRevisionHasFile($siteRoot, $ref, $currentLocation)) {
+        return array('ref' => $ref, 'location' => $currentLocation);
+      }
+      $committed = $this->nodeRevisionItemLocationAt($siteRoot, $ref, $itemId);
+      if ($committed !== '' && $committed !== $currentLocation && $this->nodeRevisionHasFile($siteRoot, $ref, $committed)) {
+        return array('ref' => $ref, 'location' => $committed);
+      }
+    }
+    return array('ref' => $hash, 'location' => $currentLocation);
+  }
+  /** the .json variant beside a resolved page location */
+  private function nodeRevisionJsonVariantFor($site, $location) {
+    if (!method_exists($site, 'getPageAlternateLocation')) {
+      return '';
+    }
+    $variant = $site->getPageAlternateLocation($location, 'json');
+    return is_string($variant) ? trim($variant) : '';
+  }
   private function splitNodeRevisionLines($raw) {
     $lines = array();
     foreach (explode("\n", (string) $raw) as $line) {
@@ -421,7 +489,7 @@ trait OperationsRouteNodeRevisions {
     }
     return $changes;
   }
-  private function loadNodeRevisionSide($siteRoot, $location, $jsonVariantLocation, $hash) {
+  private function loadNodeRevisionSide($site, $itemId, $siteRoot, $location, $hash) {
     $metadataRaw = $this->runNodeRevisionGitCommand(
       $siteRoot,
       array(
@@ -447,12 +515,17 @@ trait OperationsRouteNodeRevisions {
       'message' => isset($parts[6]) ? $parts[6] : '',
     );
     $revision = array_merge($revision, CommitContext::parse($revision['message']));
+    $source = $this->resolveNodeRevisionFile($siteRoot, $itemId, $location, $hash);
     $content = $this->runNodeRevisionGitCommand(
       $siteRoot,
-      array('show', $hash . ':' . $location),
+      array('show', $source['ref'] . ':' . $source['location']),
       false
     );
-    $itemMetadata = $this->loadNodeRevisionItemMetadata($siteRoot, $hash, $jsonVariantLocation);
+    $itemMetadata = $this->loadNodeRevisionItemMetadata(
+      $siteRoot,
+      $source['ref'],
+      $this->nodeRevisionJsonVariantFor($site, $source['location'])
+    );
     return array(
       'revision' => $revision,
       'content' => $content,
@@ -501,8 +574,8 @@ trait OperationsRouteNodeRevisions {
       $siteRoot = $context['fileContext']['siteRoot'];
       $location = $context['fileContext']['location'];
       $jsonVariantLocation = $this->getNodeRevisionJSONVariantLocation($context['site'], $context['page']);
-      $from = $this->loadNodeRevisionSide($siteRoot, $location, $jsonVariantLocation, $fromHash);
-      $to = $this->loadNodeRevisionSide($siteRoot, $location, $jsonVariantLocation, $toHash);
+      $from = $this->loadNodeRevisionSide($context['site'], $context['page']->id, $siteRoot, $location, $fromHash);
+      $to = $this->loadNodeRevisionSide($context['site'], $context['page']->id, $siteRoot, $location, $toHash);
       if (!is_array($from) || !is_array($to)) {
         return $this->nodeRevisionFailed(404, 'Revision not found');
       }
@@ -758,11 +831,17 @@ trait OperationsRouteNodeRevisions {
       );
       // haxtheweb/issues#3191: add actor / op / txn / summary
       $revisionMetadata = array_merge($revisionMetadata, CommitContext::parse($revisionMetadata['message']));
+      $source = $this->resolveNodeRevisionFile(
+        $context['fileContext']['siteRoot'],
+        $context['page']->id,
+        $context['fileContext']['location'],
+        $hash
+      );
       $fileContent = $this->runNodeRevisionGitCommand(
         $context['fileContext']['siteRoot'],
         array(
           'show',
-          $hash . ':' . $context['fileContext']['location'],
+          $source['ref'] . ':' . $source['location'],
         ),
         false
       );
@@ -772,8 +851,8 @@ trait OperationsRouteNodeRevisions {
       );
       $itemMetadata = $this->loadNodeRevisionItemMetadata(
         $context['fileContext']['siteRoot'],
-        $hash,
-        $jsonVariantLocation
+        $source['ref'],
+        $this->nodeRevisionJsonVariantFor($context['site'], $source['location'])
       );
       $nodeSlug = $this->resolveNodeRevisionItemSlug($context['site'], $context['page']->id);
       $lookupValue = $nodeSlug !== '' ? $nodeSlug : (string) $context['page']->id;
@@ -846,11 +925,17 @@ trait OperationsRouteNodeRevisions {
       return $context;
     }
     try {
+      $source = $this->resolveNodeRevisionFile(
+        $context['fileContext']['siteRoot'],
+        $context['page']->id,
+        $context['fileContext']['location'],
+        $hash
+      );
       $revisionContent = $this->runNodeRevisionGitCommand(
         $context['fileContext']['siteRoot'],
         array(
           'show',
-          $hash . ':' . $context['fileContext']['location'],
+          $source['ref'] . ':' . $source['location'],
         ),
         false
       );
@@ -881,8 +966,8 @@ trait OperationsRouteNodeRevisions {
       );
       $itemMetadata = $this->loadNodeRevisionItemMetadata(
         $context['fileContext']['siteRoot'],
-        $hash,
-        $jsonVariantLocation
+        $source['ref'],
+        $this->nodeRevisionJsonVariantFor($context['site'], $source['location'])
       );
       $itemMetadataRestored = $this->applyNodeRevisionItemMetadataToPage(
         $context['page'],

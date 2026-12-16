@@ -139,14 +139,18 @@ class HAXCMSFile
 
     /**
      * The HTTP status for a save() failure, from its message. A file the
-     * caller sent that is refused for what it is (its type, its content, its
-     * size, where it was asked to go) is the caller's to fix: 400. Anything
-     * else (a write that failed, a source that could not be checked) stays a
-     * 500. Mirrors haxcms-nodejs HAXCMSFile.uploadRejectionStatus.
+     * caller sent that is refused for what it is (its type, its content,
+     * where it was asked to go) is the caller's to fix: 400; one refused for
+     * its size is 413 (Content Too Large). Anything else (a write that
+     * failed, a source that could not be checked) stays a 500. Mirrors
+     * haxcms-nodejs HAXCMSFile.uploadRejectionStatus.
      */
     public static function uploadRejectionStatus($message)
     {
         $text = is_string($message) ? $message : '';
+        if (preg_match('/^File exceeds the maximum upload size of .+$/', $text) === 1) {
+            return 413;
+        }
         $patterns = array(
             '/^File type not allowed$/',
             '/^\\.[a-z0-9]+ uploads are turned off in Media settings$/',
@@ -678,32 +682,28 @@ class HAXCMSFile
         // the transport hard cap; this enforces the per-site policy (which
         // may be smaller). A settings-read failure never blocks an otherwise
         // valid upload.
+        // The limit is effectiveUploadLimitMb: the setting, or its default
+        // when unset, never above the server's own cap; the files list reports
+        // the same number (haxtheweb/issues#3542 A13).
         try {
             $sizeSettings = HAXCMSMediaSettingsService::readMediaSettings($HAXCMS);
-            if (
-                is_array($sizeSettings) &&
-                isset($sizeSettings['maxUploadSizeMb']) &&
-                is_numeric($sizeSettings['maxUploadSizeMb']) &&
-                $sizeSettings['maxUploadSizeMb'] > 0
-            ) {
-                $maxMb = (int) $sizeSettings['maxUploadSizeMb'];
-                $maxBytes = $maxMb * 1024 * 1024;
-                $actualSize = 0;
-                if (isset($upload['size']) && is_numeric($upload['size']) && (int) $upload['size'] > 0) {
-                    $actualSize = (int) $upload['size'];
+            $maxMb = HAXCMSMediaSettingsService::effectiveUploadLimitMb(is_array($sizeSettings) ? $sizeSettings : array());
+            $maxBytes = $maxMb * 1024 * 1024;
+            $actualSize = 0;
+            if (isset($upload['size']) && is_numeric($upload['size']) && (int) $upload['size'] > 0) {
+                $actualSize = (int) $upload['size'];
+            }
+            else if (isset($upload['tmp_name']) && is_string($upload['tmp_name']) && @is_file($upload['tmp_name'])) {
+                $fsSize = @filesize($upload['tmp_name']);
+                if ($fsSize !== false) {
+                    $actualSize = (int) $fsSize;
                 }
-                else if (isset($upload['tmp_name']) && is_string($upload['tmp_name']) && @is_file($upload['tmp_name'])) {
-                    $fsSize = @filesize($upload['tmp_name']);
-                    if ($fsSize !== false) {
-                        $actualSize = (int) $fsSize;
-                    }
-                }
-                if ($actualSize > 0 && $actualSize > $maxBytes) {
-                    return array(
-                        'status' => 500,
-                        'data' => 'File exceeds the maximum upload size of ' . $maxMb . 'MB',
-                    );
-                }
+            }
+            if ($actualSize > 0 && $actualSize > $maxBytes) {
+                return array(
+                    'status' => 413,
+                    'data' => HAXCMSMediaSettingsService::uploadTooLargeMessage($maxMb),
+                );
             }
         }
         catch (Exception $e) {}

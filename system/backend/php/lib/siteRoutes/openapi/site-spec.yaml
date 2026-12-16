@@ -2867,6 +2867,16 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "413":
+          description: >-
+            The file is larger than the upload limit (uploadLimits on
+            listFiles). data.message names the limit: "File exceeds the
+            maximum upload size of <n>MB" (code UPLOAD_TOO_LARGE). Nothing is
+            stored.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
         "429":
           $ref: "#/components/responses/TooManyRequests"
   /x/api/v1/files/{fileUuid}:
@@ -2924,7 +2934,13 @@ paths:
       description: >-
         Supported operation values: rename, convert-jpg, scale, sepia,
         black-and-white, rotate-90, compress, duplicate. Use the DELETE
-        method for the delete operation instead.
+        method for the delete operation instead. A rename also rewrites every
+        reference to the file in the site's pages (attribute values such as
+        src, source, poster and srcset candidates, keeping their prefix, query
+        string and fragment), page metadata and site metadata, in the same
+        commit as the move; data.pagesUpdated and data.updatedPages say which
+        pages changed. A locked page that uses the file refuses the rename
+        (423) before anything moves.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -2963,6 +2979,20 @@ paths:
                       data:
                         type: object
                         additionalProperties: true
+                        properties:
+                          pagesUpdated:
+                            type: integer
+                            description: rename only; how many pages had references to the file rewritten
+                          updatedPages:
+                            type: array
+                            description: rename only; the pages whose references were rewritten
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: string
+                                title:
+                                  type: string
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -2971,6 +3001,16 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "423":
+          description: >-
+            rename only: the file is used on locked pages, so it was not
+            renamed and nothing changed. data.reason is "locked" and
+            data.lockedPages lists them ({ id, title }); data.message names
+            them. Unlock them, then rename.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
         "429":
           $ref: "#/components/responses/TooManyRequests"
     delete:
@@ -5372,9 +5412,37 @@ components:
             NOT mutated for orphans). Present on list responses only.
           items:
             $ref: "#/components/schemas/FileRecord"
+        uploadLimits:
+          $ref: "#/components/schemas/UploadLimits"
         links:
           type: object
           additionalProperties:
+            type: string
+    UploadLimits:
+      type: object
+      description: >-
+        What an upload to createFile will accept, from the same checks the
+        upload runs, so a client can refuse a file before sending it. Present
+        on list responses.
+      required:
+        - maxUploadSizeMb
+        - acceptedExtensions
+      properties:
+        maxUploadSizeMb:
+          type: integer
+          minimum: 1
+          description: >-
+            Largest accepted file in MB: the Media setting (its default when
+            unset), never above the server's own limit. A larger file is
+            answered 413 with the message "File exceeds the maximum upload
+            size of <n>MB" (code UPLOAD_TOO_LARGE).
+        acceptedExtensions:
+          type: array
+          description: >-
+            Lower-case file extensions, without a dot, that an upload is
+            accepted with (the safe upload list narrowed by the Media
+            setting's accepted formats).
+          items:
             type: string
     FileRecord:
       type: object

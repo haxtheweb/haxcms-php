@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../EntityRegistry.php';
 include_once dirname(__FILE__) . '/../../FileStorage.php';
 include_once dirname(__FILE__) . '/../../FilesDataStore.php';
+include_once dirname(__FILE__) . '/../../MediaSettingsService.php';
 if (!function_exists('haxcmsSiteFileCanonicalPath')) {
     function haxcmsSiteFileCanonicalPath($relativePath = '')
     {
@@ -232,6 +233,18 @@ return function ($context) {
     $paged = SiteRouteUtils::paginateRecords($records, 25, 500);
     $outputRecords = SiteRouteUtils::projectCollection($paged['records'], SiteRouteUtils::getCsvQuery('fields'));
     $outputOrphans = SiteRouteUtils::projectCollection($orphans, SiteRouteUtils::getCsvQuery('fields'));
+    // what an upload will accept, from the checks HAXCMSFile::save runs, so a
+    // client can refuse a file before sending it (haxtheweb/issues#3542 A13)
+    $mediaSettingsForLimits = array();
+    try {
+        if (isset($GLOBALS['HAXCMS'])) {
+            $mediaSettingsForLimits = HAXCMSMediaSettingsService::readMediaSettings($GLOBALS['HAXCMS']);
+        }
+    }
+    catch (\Throwable $e) {
+        // the defaults apply, as they do for the upload
+        $mediaSettingsForLimits = array();
+    }
     SiteRouteUtils::sendFormattedResponse(
         array(
             'count' => count($outputRecords),
@@ -239,6 +252,7 @@ return function ($context) {
             'page' => $paged['page'],
             'files' => $outputRecords,
             'orphans' => $outputOrphans,
+            'uploadLimits' => HAXCMSMediaSettingsService::uploadLimits(is_array($mediaSettingsForLimits) ? $mediaSettingsForLimits : array()),
             'links' => array('self' => $apiBasePath . '/v1/files'),
         ),
         array(

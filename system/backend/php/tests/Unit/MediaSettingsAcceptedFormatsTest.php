@@ -128,4 +128,35 @@ class MediaSettingsAcceptedFormatsTest extends TestCase
             HAXCMSMediaSettingsService::getEffectiveMediaSettings(array())
         );
     }
+
+    // haxtheweb/issues#3542 A13: what the files list reports, from the checks
+    // the upload runs; same cases as haxcms-nodejs files-routes-handlers
+    public function testUploadLimitsFollowTheSettingsAndTheServer(): void
+    {
+        $previous = HAXCMSMediaSettingsService::$serverUploadLimitOverride;
+        try {
+            HAXCMSMediaSettingsService::$serverUploadLimitOverride = false;
+            $this->assertSame(
+                array('maxUploadSizeMb' => 5, 'acceptedExtensions' => array('jpg', 'png', 'pdf')),
+                HAXCMSMediaSettingsService::uploadLimits(array(
+                    'maxUploadSizeMb' => 5,
+                    'acceptedFormats' => 'png,jpg,pdf',
+                    'acceptedFormatsChosen' => true,
+                ))
+            );
+            $this->assertSame(
+                array(
+                    'maxUploadSizeMb' => HAXCMSMediaSettingsService::DEFAULT_MAX_UPLOAD_SIZE_MB,
+                    'acceptedExtensions' => HAXCMSMediaSettingsService::SAFE_UPLOAD_FORMATS,
+                ),
+                HAXCMSMediaSettingsService::uploadLimits(array())
+            );
+            // never above what the server accepts
+            HAXCMSMediaSettingsService::$serverUploadLimitOverride = 10;
+            $this->assertSame(10, HAXCMSMediaSettingsService::uploadLimits(array())['maxUploadSizeMb']);
+        }
+        finally {
+            HAXCMSMediaSettingsService::$serverUploadLimitOverride = $previous;
+        }
+    }
 }

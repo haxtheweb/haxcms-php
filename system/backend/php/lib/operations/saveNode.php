@@ -59,20 +59,70 @@ trait OperationsRouteSaveNode {
               )
             );
           }
-          foreach($pageData as $data) {
-            // to avoid critical error in parsing, we defer to the POST's ID always
-            // this also blocks multiple page breaks if it doesn't exist as we don't allow
-            // the front end to dictate what gets created here
-            if (!isset($data["attributes"]["item-id"])) {
-              $data["attributes"]["item-id"] = $this->params['node']['id'];
+          // haxtheweb/issues#3542 A4: the POSTed page is written once, from
+          // its own page-break: the one naming its id, else the first one
+          // with no id. Any other page-break with no id is a new page after it
+          // (when pages can be added), never another write over the POSTed
+          // page, so a page-break appended to the content can't replace the
+          // page's content, title or tags. Same rule in haxcms-nodejs.
+          $postedId = (string) $page->id;
+          $postedPage = $page;
+          $postedClaimed = false;
+          foreach ($pageData as $data) {
+            if (isset($data["attributes"]["item-id"]) && $data["attributes"]["item-id"] !== '' && (string) $data["attributes"]["item-id"] === $postedId) {
+              $postedClaimed = true;
             }
+          }
+          foreach ($pageData as $key => $data) {
+            if (!isset($data["attributes"]["item-id"]) || $data["attributes"]["item-id"] === '') {
+              if (!$postedClaimed) {
+                $pageData[$key]["attributes"]["item-id"] = $postedId;
+                $postedClaimed = true;
+              }
+              else {
+                unset($pageData[$key]["attributes"]["item-id"]);
+              }
+            }
+          }
+          // refused before anything is written: a page-break naming another
+          // page that is locked, or a new page when pages can't be added
+          foreach ($pageData as $data) {
+            $target = isset($data["attributes"]["item-id"]) ? $site->loadNode($data["attributes"]["item-id"]) : null;
+            if ($target && OutlineUpkeep::isLocked($target)) {
+              return array(
+                '__failed' => array(
+                  'status' => 423,
+                  'message' => 'Page is locked',
+                  'reason' => 'locked',
+                )
+              );
+            }
+            if (!$target && !$this->platformAllows($site, 'addPage')) {
+              return array(
+                '__failed' => array(
+                  'status' => 403,
+                  'message' => 'Adding pages is disabled for this site',
+                )
+              );
+            }
+          }
+          // new pages go right after the POSTed page, under the same parent
+          $addedAfter = 0;
+          // whether this save wrote the POSTed page (a body can name only others)
+          $postedWritten = false;
+          foreach ($pageData as $data) {
+            if (isset($data["attributes"]["item-id"]) && (string) $data["attributes"]["item-id"] === $postedId) {
+              $postedWritten = true;
+            }
+          }
+          foreach($pageData as $data) {
             // a page-break with no title attribute at all says nothing about
             // the title: an existing page keeps its own (agents, imports and
             // the API can send one). A blank title, or the text "null", is a
             // title that was cleared and saves the default, as does a new page
             // with none. Same rule in haxcms-nodejs.
             if (!array_key_exists("title", $data["attributes"])) {
-              $existing = $site->loadNode($data["attributes"]["item-id"]);
+              $existing = isset($data["attributes"]["item-id"]) ? $site->loadNode($data["attributes"]["item-id"]) : null;
               if ($existing && !SanitizeContent::isBlankPageTitle($existing->title)) {
                 $data["attributes"]["title"] = $existing->title;
               }
@@ -85,7 +135,8 @@ trait OperationsRouteSaveNode {
             }
             // verify this pages does not exist; this is only possible if we parse multiple page-break
             // a capability that is not supported currently beyond experiments
-            if (!$page = $site->loadNode($data["attributes"]["item-id"])) {
+            $page = isset($data["attributes"]["item-id"]) ? $site->loadNode($data["attributes"]["item-id"]) : null;
+            if (!$page) {
               if (!$this->platformAllows($site, 'addPage')) {
                 return array(
                   '__failed' => array(
@@ -98,10 +149,19 @@ trait OperationsRouteSaveNode {
               $nodeParams = array(
                 "node" => array(
                   "title" => $data["attributes"]["title"],
-                  "id" => $data["attributes"]["item-id"],
+                  "id" => isset($data["attributes"]["item-id"]) ? $data["attributes"]["item-id"] : null,
                   "location" => $data["attributes"]["path"],
                 )
               );
+              if (!isset($data["attributes"]["item-id"])) {
+                // split from the POSTed page: placed right after it
+                $addedAfter++;
+                if (isset($postedPage->parent) && is_string($postedPage->parent) && $postedPage->parent !== '') {
+                  $nodeParams['parent'] = $postedPage->parent;
+                  $nodeParams['indent'] = isset($postedPage->indent) ? $postedPage->indent : null;
+                }
+                $nodeParams['order'] = intval(isset($postedPage->order) ? $postedPage->order : 0) + $addedAfter;
+              }
               $item = $site->itemFromParams($nodeParams);
               // generate the boilerplate to fill this page
               $site->recurseCopy(
@@ -490,9 +550,12 @@ trait OperationsRouteSaveNode {
                 }
             }
           }
+          // the answer is the POSTed page, never a page split from it; a body
+          // that only names other pages answers the last one written, as before
+          $answered = $postedWritten ? $site->loadNode($postedId) : $page;
           return array(
             'status' => 200,
-            'data' => $page
+            'data' => $answered ? $answered : $postedPage
           );
         }
       }
