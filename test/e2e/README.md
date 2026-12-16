@@ -11,6 +11,41 @@ for the key differences from the NodeJS suite.
 
 Tracks: haxtheweb/issues#2939
 
+## Shared with haxcms-nodejs
+
+The specs here are the haxcms-nodejs specs (haxtheweb/issues#3520): each file
+that starts with "Same spec as haxcms-nodejs …" is a copy, kept in step with
+the Node file. Change a spec in haxcms-nodejs first, then copy it here. What
+differs between the backends lives in one place, `helpers/flows.cjs`:
+
+- `SITE_URL_DIR` / `siteUrl()`: the editor address (`/sites/<name>/` here,
+  `/_sites/<name>/` on Node). On disk sites are in `_sites` on both.
+- `fetchSiteToken()`: the X-HAXCMS-Site-Token from the session API, as the
+  editor gets it. Specs never compute it from the server's own objects.
+- `createSiteViaApi()`: a site through the system API, for specs that need
+  no dashboard.
+- `IN_PROCESS_SERVER` (false here): steps that change the running server's
+  config (only possible in Node's in-process server) skip with a reason.
+- `PLUGIN_SPEC_DIR`: this backend's copy of the plugin spec, for sample files.
+- `patchHaxcmsRootForHarness()` / `relocateCreatedSite()`: no-ops here.
+
+The 8 specs that predate the port (login, invalid-login, create-site,
+archive-site, edit-content, export-site, export-formats-auth,
+page-management) keep their own PHP versions.
+
+The whole run shares one install, so each spec starts by clearing the sites
+the suite makes (`haxsiteautomatedtesting`, `e2e<name>`, `fuzz-smoke`,
+`fuzz-selftest`, and their numbered copies); nothing else is touched.
+
+Run against any server whose docroot is this checkout:
+
+```bash
+HAXCMS_E2E_NO_DDEV=1 HAXCMS_E2E_BASE_URL=http://127.0.0.1:8080 npm run test:e2e
+# one spec, or at another window size (visual baselines are then skipped)
+HAXCMS_E2E_NO_DDEV=1 HAXCMS_E2E_BASE_URL=http://127.0.0.1:8080 node --test test/e2e/outline-ops.e2e.test.cjs
+HAXCMS_E2E_VIEWPORT=820x900 HAXCMS_E2E_NO_DDEV=1 HAXCMS_E2E_BASE_URL=http://127.0.0.1:8080 npm run test:e2e
+```
+
 ## Prerequisites
 
 - **DDEV** installed and Docker running. The harness runs `ddev start`

@@ -90,6 +90,31 @@ class OutlineUpkeep {
     return $height;
   }
 
+  /**
+   * True when a bulk create would put one of its new pages deeper than
+   * MAX_MENU_DEPTH. Pages earlier in the list count as parents of later ones;
+   * entries marked delete are skipped (createNode does not add them). Same as
+   * haxcms-nodejs outlineUpkeep.bulkTooDeep.
+   */
+  public static function bulkTooDeep($items, $entries) {
+    $sim = is_array($items) ? array_values($items) : array();
+    $n = 0;
+    foreach ((is_array($entries) ? $entries : array()) as $entry) {
+      if (!is_array($entry) || (isset($entry['delete']) && $entry['delete'] == TRUE)) {
+        continue;
+      }
+      $parent = (isset($entry['parent']) && is_string($entry['parent']) && $entry['parent'] !== '') ? $entry['parent'] : null;
+      if ($parent !== null && self::levelUnder($sim, $parent) > self::MAX_MENU_DEPTH) {
+        return true;
+      }
+      $id = (isset($entry['id']) && (is_string($entry['id']) || is_int($entry['id'])) && (string) $entry['id'] !== '')
+        ? (string) $entry['id']
+        : "\0new-" . $n++;
+      $sim[] = (object) array('id' => $id, 'parent' => $parent);
+    }
+    return false;
+  }
+
   public static function parentOf($item) {
     if (!is_object($item) || !isset($item->parent) || $item->parent === '') {
       return null;

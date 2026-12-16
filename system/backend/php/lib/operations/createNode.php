@@ -89,6 +89,19 @@ trait OperationsRouteCreateNode {
           )
         );
       }
+      // the outline is never deeper than MAX_MENU_DEPTH levels: a bulk create
+      // that would put a page deeper is refused before anything is written,
+      // the same as one page (haxtheweb/issues#3520)
+      if ($hasItems && OutlineUpkeep::bulkTooDeep($site->manifest->items, $nodeParams['items'])) {
+        return array(
+          '__failed' => array(
+            'status' => 400,
+            // the number is OutlineUpkeep::MAX_MENU_DEPTH
+            'message' => 'Pages can be nested at most 10 levels deep',
+            'reason' => 'tooDeep',
+          )
+        );
+      }
       if ($hasItems) {
         $item = null;
         // DRAFT plugin platform: every page about to be added goes to the

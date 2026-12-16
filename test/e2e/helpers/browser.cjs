@@ -9,7 +9,18 @@ const fs = require('fs')
 const path = require('path')
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..')
-const DEFAULT_VIEWPORT = { width: 1280, height: 800 }
+// HAXCMS_E2E_VIEWPORT="820x900" runs the suite at another size, e.g. the
+// ~820px window where menus used to open over the dialog header
+// (haxtheweb/issues#3508). Visual baselines are 1280x800 renders, so
+// visual.cjs skips comparing (and writing) them at any other size. Same as
+// haxcms-nodejs.
+function viewportFromEnv(value) {
+  const m = /^\s*(\d{3,4})\s*x\s*(\d{3,4})\s*$/i.exec(String(value || ''))
+  return m ? { width: Number(m[1]), height: Number(m[2]) } : null
+}
+const BASE_VIEWPORT = { width: 1280, height: 800 }
+const DEFAULT_VIEWPORT =
+  viewportFromEnv(process.env.HAXCMS_E2E_VIEWPORT) || BASE_VIEWPORT
 // No cert flags: the DDEV dashboard is served over HTTP (http://haxcms.ddev.site)
 // and the dev refresh cookie is non-Secure, so HTTPS/cert validation is never
 // exercised. Do NOT add --ignore-certificate-errors: it swaps Chrome's cert
@@ -116,10 +127,25 @@ function seedGettingStartedSeen(userName) {
     }
     profile.preferences[prefKey] = seen
     memory.profile = profile
+    // the editor's getting started welcome opens on a timer on a first visit
+    // and takes the keyboard; on a slow runner it opened mid-typing (seen as
+    // focus in super-daemon). Mark it seen, as "Don't show this welcome
+    // again" does; the welcome's own tests live in webcomponents
+    // (haxtheweb/issues#3520)
+    memory.hasSeenHaxWelcome = true
     localStorage.setItem(key, JSON.stringify(memory))
   } catch (e) {
     // storage unavailable (opaque origin): nothing to seed
   }
+}
+
+// Pin the color scheme: without this, screenshots follow the machine's OS
+// theme, so baselines captured on a dark-mode desktop never match CI. Call it
+// on any page not made by newPage() (e.g. ctx.newPage() in an isolated context).
+async function pinColorScheme(page, colorScheme) {
+  await page.emulateMediaFeatures([
+    { name: 'prefers-color-scheme', value: colorScheme || 'light' },
+  ])
 }
 
 // Create a page with the fixed E2E viewport.
@@ -127,6 +153,7 @@ async function newPage(browser, opts) {
   opts = opts || {}
   const page = await browser.newPage()
   await page.setViewport(opts.viewport || DEFAULT_VIEWPORT)
+  await pinColorScheme(page, opts.colorScheme)
   await page.evaluateOnNewDocument(seedGettingStartedSeen, E2E_TOUR_USER)
   // Capture console + pageerrors so test failures surface useful context.
   page.on('console', (msg) => {
@@ -179,15 +206,21 @@ function createResponseCollector(page, opts) {
       return
     }
     let bodyText = ''
+    // true when the browser discarded the body before we could read it, which
+    // happens when the response triggers a navigation/reload (e.g. logout).
+    // Same as haxcms-nodejs.
+    let bodyUnavailable = false
     try {
       bodyText = await response.text()
     } catch (e) {
       bodyText = ''
+      bodyUnavailable = true
     }
     const record = {
       url,
       status: response.status(),
       bodyText,
+      bodyUnavailable,
       timestamp: Date.now(),
     }
     responses.push(record)
@@ -250,6 +283,8 @@ function createResponseCollector(page, opts) {
 }
 
 module.exports = {
+  viewportFromEnv,
+  pinColorScheme,
   launchBrowser,
   newPage,
   createResponseCollector,

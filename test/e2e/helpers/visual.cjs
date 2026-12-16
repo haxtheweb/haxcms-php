@@ -219,6 +219,17 @@ async function compareBaseline(name, currentBuffer, opts) {
   const diffNoticeThreshold =
     opts.diffThreshold != null ? opts.diffThreshold : DEFAULT_DIFF_THRESHOLD
   const regions = opts.maskRegions || []
+  // baselines are 1280x800 renders; a run at another size
+  // (HAXCMS_E2E_VIEWPORT) neither compares to them nor overwrites them
+  if (process.env.HAXCMS_E2E_VIEWPORT) {
+    return {
+      diffPixels: 0,
+      totalPixels: 0,
+      diffPercent: 0,
+      baselineExists: false,
+      skipped: true,
+    }
+  }
   const bp = baselinePath(name)
   const baselineExists = fs.pathExistsSync(bp)
   const updateBaselines =

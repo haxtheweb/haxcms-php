@@ -198,7 +198,14 @@ trait OperationsRouteSaveNode {
                   // Clear it so the page returns to automatic slug behavior.
                   $page->metadata->overridePathauto = false;
                 }
-                if (isset($data["attributes"]["slug"])) {
+                // an empty slug attribute says nothing about the slug (the page
+                // keeps its own), as in haxcms-nodejs; it used to become
+                // "blank" (haxtheweb/issues#3520)
+                if (
+                  isset($data["attributes"]["slug"]) &&
+                  is_string($data["attributes"]["slug"]) &&
+                  trim($data["attributes"]["slug"]) !== ''
+                ) {
                   // machine name should more aggressively scrub the slug than
                   // clean title; no segment may be the reserved "x" route
                   // @todo need to verify this doesn't already exist

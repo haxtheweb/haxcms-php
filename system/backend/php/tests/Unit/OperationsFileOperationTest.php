@@ -323,6 +323,34 @@ class OperationsFileOperationTest extends TestCase
         $this->assertStringContainsString('File renamed', $site->gitCommits[0]);
     }
 
+    // the response carries the uuid files.json keeps for the file, so a caller
+    // can act on it right away (a DELETE by that uuid); a rename keeps the
+    // uuid while the path changes (haxtheweb/issues#3520, as haxcms-nodejs)
+    public function testFileOperationRenameResponseKeepsTheStoredUuid(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $rename = function (string $from, string $to) {
+            $this->ops->params = array(
+                'site_token' => 'good',
+                'site' => array('name' => $this->siteName),
+                'operation' => 'rename',
+                'path' => $from,
+                'newName' => $to,
+            );
+            return $this->ops->fileOperation();
+        };
+        $first = $rename('files/test.txt', 'first.txt');
+        $this->assertSame(200, $first['status']);
+        $uuid = isset($first['data']['file']['uuid']) ? (string) $first['data']['file']['uuid'] : '';
+        $this->assertNotSame('', $uuid, 'the response names the file by uuid');
+        $second = $rename('files/first.txt', 'second.txt');
+        $this->assertSame(200, $second['status']);
+        $this->assertSame('files/second.txt', $second['data']['path']);
+        $this->assertSame($uuid, $second['data']['file']['uuid'], 'the uuid survives the rename');
+        $stored = (new FilesDataStore($this->haxcms->loadedSite))->getByPath('files/second.txt');
+        $this->assertSame($uuid, $stored['uuid'], 'files.json keeps the same uuid');
+    }
+
     public function testFileOperationRenameMissingNewNameReturns400(): void
     {
         $this->haxcms->validRequestToken = true;

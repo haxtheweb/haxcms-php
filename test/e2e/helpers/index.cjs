@@ -8,6 +8,7 @@ const browser = require('./browser.cjs')
 const axe = require('./axe.cjs')
 const visual = require('./visual.cjs')
 const selectors = require('./selectors.cjs')
+const flows = require('./flows.cjs')
 
 module.exports = {
   // harness
@@ -19,6 +20,7 @@ module.exports = {
   launchBrowser: browser.launchBrowser,
   newPage: browser.newPage,
   createResponseCollector: browser.createResponseCollector,
+  pinColorScheme: browser.pinColorScheme,
   DEFAULT_VIEWPORT: browser.DEFAULT_VIEWPORT,
   // axe
   runA11y: axe.runA11y,
@@ -32,4 +34,10 @@ module.exports = {
   FIXED_SITE_NAME: selectors.FIXED_SITE_NAME,
   deepQuery: selectors.deepQuery,
   deepQueryAll: selectors.deepQueryAll,
+  TEST_IDS: selectors.TEST_IDS,
+  testId: selectors.testId,
+  // flows (the high-level UI flows shared with haxcms-nodejs), at the top
+  // level and as a namespace, the same as haxcms-nodejs
+  flows,
+  ...flows,
 }

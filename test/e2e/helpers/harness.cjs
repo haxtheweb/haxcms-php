@@ -195,7 +195,51 @@ async function requestConnectionSettings(baseUrl, jwt) {
 // Best-effort removal of any leftover HAXSITEAUTOMATEDTESTING site so each
 // test run starts from a clean slate. DDEV bind-mounts the repo, so host-side
 // fs removal is reflected in the container. Never throws.
+// Sites the e2e specs create: the fixed site, the e2e<name> sites, the outline
+// fuzz sites, and the numbered copies any of them get (haxsiteautomatedtesting-1).
+// haxcms-nodejs starts every spec on a new empty install; this install is
+// shared by the whole run, so each spec starts by clearing what the suite
+// made before it. Nothing else in the install is touched.
+const SUITE_SITE_PATTERN = /^(haxsiteautomatedtesting|e2e[a-z0-9]+|fuzz-smoke|fuzz-selftest)(-[0-9]+)?$/
+
+function cleanupSuiteSites() {
+  const dirs = [path.join(REPO_ROOT, SITES_DIR), path.join(REPO_ROOT, ARCHIVED_DIR)]
+  for (let i = 0; i < dirs.length; i++) {
+    let names = []
+    try {
+      names = fs.readdirSync(dirs[i])
+    } catch (e) {
+      names = []
+    }
+    for (let j = 0; j < names.length; j++) {
+      if (SUITE_SITE_PATTERN.test(names[j])) {
+        try {
+          fs.removeSync(path.join(dirs[i], names[j]))
+        } catch (e) {
+          // ignore — best effort
+        }
+      }
+    }
+  }
+  let zips = []
+  try {
+    zips = fs.readdirSync(path.join(REPO_ROOT, PUBLISHED_DIR))
+  } catch (e) {
+    zips = []
+  }
+  for (let k = 0; k < zips.length; k++) {
+    if (SUITE_SITE_PATTERN.test(zips[k].replace(/\.zip$/, ''))) {
+      try {
+        fs.removeSync(path.join(REPO_ROOT, PUBLISHED_DIR, zips[k]))
+      } catch (e) {
+        // ignore — best effort
+      }
+    }
+  }
+}
+
 function cleanupFixedSite() {
+  cleanupSuiteSites()
   const candidates = [
     path.join(REPO_ROOT, SITES_DIR, FIXED_SITE_NAME_LOWER),
     path.join(REPO_ROOT, ARCHIVED_DIR, FIXED_SITE_NAME_LOWER),
@@ -271,6 +315,9 @@ async function setupE2ERuntime() {
     userTokenHeader: userTokenHeader,
     credentials: { username: E2E_USER_NAME, password: E2E_USER_PASSWORD },
     runtimeRoot: REPO_ROOT,
+    // installed Kits and other system config: <root>/_config, the same
+    // relative place as haxcms-nodejs's runtime config (_config/skeletons)
+    runtimeConfigRoot: path.join(REPO_ROOT, '_config'),
   }
 }
 
