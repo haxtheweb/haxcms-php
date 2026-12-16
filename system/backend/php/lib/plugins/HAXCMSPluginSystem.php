@@ -30,6 +30,7 @@
  */
 require_once __DIR__ . '/HAXCMSPluginHost.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
+require_once __DIR__ . '/HAXCMSSitePluginList.php';
 
 class HAXCMSPluginSystem
 {
@@ -348,6 +349,10 @@ class HAXCMSPluginSystem
         $id = ($site && isset($site->manifest->id)) ? (string) $site->manifest->id : '';
         // a site's records are in <systemConfig>/siteData/<site uuid>/plugins/ (StorageResolver, siteData scope)
         $siteRecords = $id !== '' && strpbrk($id, '/\\*?[') === false && glob("$config/siteData/$id/plugins/*.json");
+        // a single-site deployment also runs what the site's own list names (spec/03); the engine decides which count
+        if (HAXCMSSitePluginList::hasList($site)) {
+            return true;
+        }
         if (!is_file(self::deploymentFile($config)) && !glob("$config/plugins/*.json") && !$siteRecords) {
             return false;
         }
@@ -426,13 +431,20 @@ class HAXCMSPluginSystem
             $found = self::pluginDirsFor($dir, $root);
             $siteRef = ['siteDirectory' => $dir, 'id' => (string) ($site->manifest->id ?? '')];
             $on = self::enabledFor($siteRef, $config, $found['dev']);
+            // a single-site deployment also runs what the site's own list names (spec/03, "A site's own plugin
+            // list"); a shared one never reads it
+            $carried = HAXCMSSitePluginList::carried($site, $found['dirs'], $on['blocked']);
             $h->load($found['dirs'], [
-                'enabled' => $on['enabled'],
+                'enabled' => array_values(array_unique(array_merge($on['enabled'], $carried['enabled']))),
                 'blocked' => $on['blocked'],
                 'required' => $on['locked'],
                 'settings' => self::pluginSettings($found['dirs'], $siteRef, $config),
             ]);
             self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own']);
+            foreach ($carried['warnings'] as $text) {
+                // a log entry, not an API message: it is never sent to a client
+                $h->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => $text];
+            }
             self::$hosts[$dir] = $h;
         }
         // core reloads the site during a request; keep the engine's view of site.json and pages current. The
@@ -1122,6 +1134,11 @@ class HAXCMSPluginSystem
             'by' => (string) ($opts['user']['name'] ?? ''),
             'options' => $options,
         ]);
+        if ($site) {
+            // a static-capable plugin goes on the site's own list, so the site runs it when it is built from its
+            // folder alone (spec/03)
+            HAXCMSSitePluginList::record($site, $p->manifest, true);
+        }
         if (!$site) {
             // every site's engine has to see the new system list
             self::reset();
@@ -1154,6 +1171,9 @@ class HAXCMSPluginSystem
             return $r;
         }
         HAXCMSPluginRecords::markDisabled(self::configDirOf($opts), $site, $id);
+        if ($site) {
+            HAXCMSSitePluginList::record($site, $p->manifest, false);
+        }
         self::reset();
         $entry = self::entryOf($site, $id, $opts);
         if (!empty($r['body']['inUse']) && is_array($entry)) {

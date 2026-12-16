@@ -102,6 +102,11 @@ class HAXCMSPluginRender
         if (is_file("$config/plugins/plugins.yaml") || glob("$config/plugins/*.json")) {
             return true;
         }
+        // a single-site deployment also runs what the site's own list names (spec/03, "A site's own plugin list")
+        include_once __DIR__ . '/HAXCMSSitePluginList.php';
+        if (HAXCMSSitePluginList::hasList($site)) {
+            return true;
+        }
         $id = (string) ($site->manifest->id ?? '');
         return $id !== '' && strpbrk($id, '/\\*?[') === false && (bool) glob("$config/siteData/$id/plugins/*.json");
     }
