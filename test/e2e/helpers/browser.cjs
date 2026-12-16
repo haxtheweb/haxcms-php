@@ -127,6 +127,12 @@ function seedGettingStartedSeen(userName) {
     }
     profile.preferences[prefKey] = seen
     memory.profile = profile
+    // the editor's getting started welcome opens on a timer on a first visit
+    // and takes the keyboard; on a slow runner it opened mid-typing (seen as
+    // focus in super-daemon). Mark it seen, as "Don't show this welcome
+    // again" does; the welcome's own tests live in webcomponents
+    // (haxtheweb/issues#3520)
+    memory.hasSeenHaxWelcome = true
     localStorage.setItem(key, JSON.stringify(memory))
   } catch (e) {
     // storage unavailable (opaque origin): nothing to seed
