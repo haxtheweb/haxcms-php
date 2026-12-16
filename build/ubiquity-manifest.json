@@ -1,7 +1,7 @@
 {
   "files": {
     "THIRD_PARTY_LICENSES.md": ["b76d0a029103455d101cf97870e30d22"],
-    "es6/build.js": ["0366cc78fb4562e86101bda26ebab66d", "a63e0a219b2b41de070829a5f2f8a789"],
+    "es6/build.js": ["5ba09339cba64fca9f28d4fe68927dc7", "1565e73231d4ed280c0e933bebdff2b2"],
     "es6/dist/app.js": ["b61a3810b56a6ff9840e2b26615a24b6", "baa22b4f634b4b8e29868da831f2cd6f"],
     "es6/dist/build-cms.js": ["470999bd8e2768f575cb3cc17488cfb0", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-elmsln.js": ["81d35df5ed33ac472ecf55585ddc8bf6", "81d35df5ed33ac472ecf55585ddc8bf6"],
@@ -372,7 +372,7 @@
     },
     "@haxtheweb/a11y-compare-image": {
       "files": {
-        "a11y-compare-image.js": ["11a8e5fb91620d66f0817ff28fc89f0b", "4189665aa408c4acb3044c2b837291da"],
+        "a11y-compare-image.js": ["81d6caff9232a33991dd9c48af70b4bd", "25f581256fcae2c01587ad0ec532fc6c"],
         "lib/a11y-compare-image.docs.json": ["058c92ca9c27a5f8e6d4c59269063298", "058c92ca9c27a5f8e6d4c59269063298"],
         "lib/a11y-compare-image.motion.json": ["9d07a308c898e5f6a8985117e48cf96c", "9d07a308c898e5f6a8985117e48cf96c"]
       },
@@ -1026,7 +1026,7 @@
     },
     "@haxtheweb/a11y-gif-player": {
       "files": {
-        "a11y-gif-player.js": ["e01c55b20f07ac4675e8c2b6f5120072", "3fa2bc812d1656e30dfcc0e7a38236d0"],
+        "a11y-gif-player.js": ["23a0ca008670d65aad4ff5adc06659cd", "39d0b5fb961ec6724688df49116c5801"],
         "lib/a11y-gif-player.docs.json": ["4ed42cbeea7d5d458b16d0c808e5bb46", "4ed42cbeea7d5d458b16d0c808e5bb46"],
         "lib/a11y-gif-player.haxProperties.json": ["e5ca011278326a7460061eb063db8d74", "e5ca011278326a7460061eb063db8d74"],
         "lib/a11y-gif-player.motion.json": ["b8ec96f8c4240d00ba8b2855e62465ea", "b8ec96f8c4240d00ba8b2855e62465ea"],
@@ -1362,7 +1362,7 @@
     "@haxtheweb/a11y-menu-button": {
       "files": {
         "a11y-menu-button.js": ["ccff9a14d5d71999cafe4d75ec64d1fc", "15e67e257937867b28757c639b7c5230"],
-        "lib/a11y-menu-button-item.js": ["f3da33b823562fac4a22bed944e93f33", "65a971e220db2d5442e834934a3e2526"],
+        "lib/a11y-menu-button-item.js": ["10a9d0268d8c5e38deb33e179cb89992", "e412ad9bb2211d4ad8668ccb4422b809"],
         "lib/a11y-menu-button.docs.json": ["bcd858b4877cab4b12d8df7986bd73c1", "bcd858b4877cab4b12d8df7986bd73c1"],
         "lib/a11y-menu-button.motion.json": ["f3cd4c6fee59b4d6953a8c78153e6342", "f3cd4c6fee59b4d6953a8c78153e6342"]
       },
@@ -1371,7 +1371,7 @@
     },
     "@haxtheweb/a11y-tabs": {
       "files": {
-        "a11y-tabs.js": ["f72842ccd107fb7e149ee83e4187a857", "f458fbf5dbcf8e617ceb21f2cff6266f"],
+        "a11y-tabs.js": ["735f79a94dbd4e27a3ba1fa2372f029a", "a5ae09c7df693a40afba46933bcf7d4a"],
         "lib/a11y-tab.haxProperties.json": ["df7f4c8ade122af8b669d0f79e04c935", "df7f4c8ade122af8b669d0f79e04c935"],
         "lib/a11y-tab.js": ["bc59f4c67ee3b358ae2de20cea88cc5f", "eb9007a5f74b21706ac29f9cf2136ba0"],
         "lib/a11y-tabs.docs.json": ["53466374a38019b560deec039fa8cb23", "53466374a38019b560deec039fa8cb23"],
@@ -5067,7 +5067,7 @@
     },
     "@haxtheweb/bibliography-builder": {
       "files": {
-        "bibliography-builder.js": ["8c9a558369faa7c268c7c68f7fe0d670", "d32c39f633e9f7354df5bd7f34b79a02"],
+        "bibliography-builder.js": ["9ad6b87b7d8d15cf38b2f6f992ba9eea", "5ec98abeddea6c1abb4fee6109e060f8"],
         "lib/bibliography-builder.docs.json": ["88ac650bd6da20264028ee3981abea42", "88ac650bd6da20264028ee3981abea42"],
         "lib/bibliography-builder.haxProperties.json": ["766653fc1968323d82df395673428eb9", "766653fc1968323d82df395673428eb9"],
         "lib/bibliography-builder.motion.json": ["212f1b6d53fbc85303b7acdac44c8b91", "212f1b6d53fbc85303b7acdac44c8b91"],
@@ -5737,7 +5737,7 @@
         "icons/x-lg.svg": ["5ac6965c9989afaad195dc0fe739bd74", "5ac6965c9989afaad195dc0fe739bd74"],
         "icons/zoom-in.svg": ["08bc5e3a9b3e03f6a2885a5e371f3c91", "08bc5e3a9b3e03f6a2885a5e371f3c91"],
         "icons/zoom-out.svg": ["bfeacc48b97f7c5dd4ed284d3d9b07c1", "bfeacc48b97f7c5dd4ed284d3d9b07c1"],
-        "lib/BootstrapBreadcrumb.js": ["4a17dd809b983c68fbd119feb5193abf", "6db74a420df583951c0342f8510bb5ba"],
+        "lib/BootstrapBreadcrumb.js": ["60407bbd17e62442fb16d65d13e96f43", "c9b4352efe9bd77f531d7b99f76adcc4"],
         "lib/BootstrapDDDMap.js": ["aae5fa5b5eaa7eb7640b3e4d51850623", "6328bca894ae2193b54c735a9433d169"],
         "lib/BootstrapDesignSystem.js": ["d263ab6db52682f94416627f58f1af2d", "654135a57d30d3e69b232ffa5ef7a400"],
         "lib/BootstrapDesignSystemStyles.js": ["5edaf9aa2f61945847885dafcc5f16d1", "c8eb4271495668488c9b55eb7e3ec997"],
@@ -6700,7 +6700,7 @@
     },
     "@haxtheweb/carbon-theme": {
       "files": {
-        "carbon-theme.js": ["a2ce9078b795a53f05d69b87127bfe81", "a36bb64cae759bd1bad2b7dddffb8e6f"],
+        "carbon-theme.js": ["539f36434ddf0f7e9c430ce54cebb581", "0755edbb23dff0d549ec4cf9d72268cf"],
         "icons/add--alt.svg": ["27b2d2ae4d923117694ce0d029f051f9", "27b2d2ae4d923117694ce0d029f051f9"],
         "icons/add.svg": ["a01e6d04990c6c1c0b6f3a53e6ca0775", "a01e6d04990c6c1c0b6f3a53e6ca0775"],
         "icons/archive.svg": ["b430413c023c72899a2a7fd44d44a0bc", "b430413c023c72899a2a7fd44d44a0bc"],
@@ -11072,7 +11072,7 @@
         "lib/DDDStatusTokens.js": ["758bbf3b45ceb53371ff000aeab4b6a7", "3903fce899a139e86293704f1150efa9"],
         "lib/DDDStyleGuideAuthoring.js": ["1f84edc93084818ff115cfaab53e2155", "32d93d19fbbcaf61c0d1ae6bc308b90d"],
         "lib/DDDStyleGuidePresets.js": ["b0345cfd784e611a1fd7a8ab1984d04f", "f85dcea01cdcd440e2bc570b2c267c77"],
-        "lib/DDDStyles.js": ["624b61c5e5a4c5d2f787940fea2aafeb", "c3e7d48b830e99a82b4c6f106ed44cd9"],
+        "lib/DDDStyles.js": ["4b9003d4222633f1b58c4168f3a1291f", "cd241170bfe581d94034ed3b8a5a787a"],
         "lib/DDDTable.js": ["b0e8e1123897b1d71a9fef092e1d5407", "c58091ef69735bafadf7d71c9b8bee7f"],
         "lib/DDDUtilityClasses.js": ["94ffc705d3a7667a41abcd666e46dca0", "a0d4b8f11856b79db79ffd4c28e0e43e"],
         "lib/DDDViewport.js": ["4a9d9e471e8d6675ede96e6279e5e232", "20eea1d01b058460cb347e778402415e"],
@@ -13322,7 +13322,7 @@
     },
     "@haxtheweb/disqus-embed": {
       "files": {
-        "disqus-embed.js": ["bc587b0b717bdc5f57703b75c4bc4995", "91fff05d9f2eaab365a592797bece8e4"],
+        "disqus-embed.js": ["2cd31f16a86d60e1e614f9058b9cb627", "2d98de162f56650da07147d4c27da898"],
         "lib/disqus-embed.docs.json": ["e85dc11b22425a23b43681579c674a2c", "e85dc11b22425a23b43681579c674a2c"],
         "lib/disqus-embed.motion.json": ["1912274e83753f5cf9ecfead8b348a87", "1912274e83753f5cf9ecfead8b348a87"],
         "lib/haxcms-site-disqus.haxProperties.json": ["a7e89f68fd91f863a287d0e593029213", "a7e89f68fd91f863a287d0e593029213"],
@@ -13977,7 +13977,7 @@
     },
     "@haxtheweb/ecosystem-growth": {
       "files": {
-        "ecosystem-growth.js": ["3641be0344e5c94a8f100b0f7a66edb3", "107e42aceb88dcad9f00cf762836ac60"],
+        "ecosystem-growth.js": ["4d4f1917fd1e9a671f349cc6586a2f3a", "8717d556388b9816031460d7eb4d6d2c"],
         "lib/ecosystem-growth.docs.json": ["3515b40f57212f4a5f76434c7a99a80e", "3515b40f57212f4a5f76434c7a99a80e"],
         "lib/ecosystem-growth.haxProperties.json": ["badffe7be7062dd8395b6903fc0807b9", "badffe7be7062dd8395b6903fc0807b9"],
         "lib/growth-model.js": ["b904be6447130fcb382c5fc25d9d56db", "09e621c891a55b9b3abfdc9592180b15"],
@@ -14201,7 +14201,7 @@
     },
     "@haxtheweb/ecosystem-web": {
       "files": {
-        "ecosystem-web.js": ["c4f0ec133d9f13c2639b792a87b8cea9", "953d216186254d4bd80f4f82646fd0b4"],
+        "ecosystem-web.js": ["5f1d13e16f1679ca121da9c3857f907a", "933bae668b8df22f6b1b30187184f76b"],
         "lib/ecosystem-model.js": ["d1148663202681b33d2ecf28e0c00b04", "f77b76292d9bef91f9cfac22c4415636"],
         "lib/ecosystem-web.docs.json": ["6ba86418e57a9bb7da42bcb73e715e05", "6ba86418e57a9bb7da42bcb73e715e05"],
         "lib/ecosystem-web.haxProperties.json": ["4dcd4d3fba46e5c31ce8764e4627fda4", "4dcd4d3fba46e5c31ce8764e4627fda4"],
@@ -14418,7 +14418,7 @@
       "files": {
         "editable-table.js": ["42bb708114297ba7eac4977644e03003", "3528d9bdfc976d13ba17363e424e73ca"],
         "lib/editable-table-behaviors.js": ["00eb945dad436268560930cce27702c9", "8beeaef9299b3e0be0c9e53074627d5b"],
-        "lib/editable-table-display.js": ["69f174003c522e00e0183477bb6844f2", "28692698da951fb7292d39ca9808283a"],
+        "lib/editable-table-display.js": ["b09fe8f994a2480d79a2ae27c17ada69", "1ac8a29c366c6e86e3595d893cff8499"],
         "lib/editable-table-edit.js": ["deda37c6e2a8880c069814ea4af1b2c0", "a2493b1cf8eecddb00450fe6b20ec616"],
         "lib/editable-table-editor-rowcol.js": ["307b7a3ff5f8cfa4d6518b11be8666af", "844f1ce83e4739966d3d7afff398758e"],
         "lib/editable-table-filter.js": ["6e72c2c16230d584408f9ba85bcb30f3", "b2c0137b4d8c49844cad717e9b46cf77"],
@@ -16795,7 +16795,7 @@
     },
     "@haxtheweb/github-preview": {
       "files": {
-        "github-preview.js": ["d7ffcac955af29af89d127f9d93d27f9", "73c3bcc3a80c5fdf510253bacb16226e"],
+        "github-preview.js": ["49b498d5f68f9aa06797c761e3ef4fd3", "3e62c6d58063f21d629726c72608718b"],
         "lib/github-preview.docs.json": ["f9d4e396d0a2d0279e96f6228ac6dfb1", "f9d4e396d0a2d0279e96f6228ac6dfb1"],
         "lib/github-preview.haxProperties.json": ["019faddfa437e8101ea3012c2a4d6dcf", "019faddfa437e8101ea3012c2a4d6dcf"],
         "lib/github-preview.motion.json": ["27b893163f483e6ee1b051bccfd86ace", "27b893163f483e6ee1b051bccfd86ace"],
@@ -18521,7 +18521,7 @@
         "lib/h5p-package-player.js": ["b9febb0ace1a1684fa5e7fd3acab0448", "3521ae41c6b7f6fbc951eb50715fa834"],
         "lib/h5p-package.js": ["2d415d489efdd3fb131995e66f657f5f", "ccc94019ba71ac6e012d390125c26200"],
         "lib/h5p-resizer.js": ["5e446db5c8f1d2d4da9c196860b49954", "add5d534c47b7be3fb4d958d1e8d025c"],
-        "lib/h5p-wrapped-element.js": ["6358868a2f5b7e148e6e88003326dee8", "0b343bf1daf5dbdb2bfcc1f892ec0691"],
+        "lib/h5p-wrapped-element.js": ["e58cf5e07e2838938ebd306982111fb3", "942039587547ce429fe009662cf1010d"],
         "lib/h5p-xapi-bridge.js": ["01a6fbb9ff6fba43107fbe135cb99cd6", "33f5285baf6bbac01642a9d148c3f49a"],
         "locales/h5p-element.af.json": ["cbb4ff64eff2d657759fd0dd2362d9e7", "cbb4ff64eff2d657759fd0dd2362d9e7"],
         "locales/h5p-element.am.json": ["0b8855daa96c4ffd7eef7ec655daa298", "0b8855daa96c4ffd7eef7ec655daa298"],
@@ -18847,7 +18847,7 @@
     },
     "@haxtheweb/hax-app-installer": {
       "files": {
-        "hax-app-installer.js": ["3e8130c49cd60b50b5bf1d7700230f2e", "abafb8acd6279f04090447eba1a01451"],
+        "hax-app-installer.js": ["6a0d28b11573bcea03b3bcf4a003f9aa", "69e082d107b42f56860f7d8988e3759f"],
         "lib/hax-app-installer.docs.json": ["0103c02bc45cd760807f4fcb80db41e5", "0103c02bc45cd760807f4fcb80db41e5"],
         "lib/hax.png": ["637067727757056ee799c70cc909c495", "637067727757056ee799c70cc909c495"],
         "locales/hax-app-installer.af.json": ["d9cb8371f54c898816f231542a8ee216", "d9cb8371f54c898816f231542a8ee216"],
@@ -26668,7 +26668,7 @@
         "lib/core/haxcms-site-builder.js": ["ef081c9806810f6fce72c8d393b499c5", "22dece599d4582eb6d955c34f7e1abf5"],
         "lib/core/haxcms-site-dashboard.js": ["d22a5a8bba095428975bb65be523023f", "3e41e44ff756e1a8f6460330b2e9576a"],
         "lib/core/haxcms-site-details-dialog.js": ["9c5864817aaec2709c50720fb3ddb589", "2dd22de33d64bed981f57d499d2933d0"],
-        "lib/core/haxcms-site-editor-ui.js": ["05f71ed601d8363bbd63a110185ee141", "7ad3c9c33c6ad11c572b8a17816aaa3f"],
+        "lib/core/haxcms-site-editor-ui.js": ["992604601aa495083248117b9e0787ef", "8f78afe9bb81e2a61175424d668371b7"],
         "lib/core/haxcms-site-editor.js": ["8f3820fdea53fe7c72fcea3257c99bcb", "6c4ee5e3f1ac6a628e51ef8cd47dfc47"],
         "lib/core/haxcms-site-import-export-dashboard.js": ["608e5f33f9983c06eacaa388185e0b7c", "b92e0c8eaf275bbe4e1f177f652726c7"],
         "lib/core/haxcms-site-router.js": ["6b5b5f93cd53c43629824d8aa4b96872", "51098900b18294b9fafaf03bc20c298c"],
@@ -26798,7 +26798,7 @@
         "lib/core/utils/QRCodeMixin.js": ["ccf1e342a4897f32805437d298c19405", "2a88aee267fd057a40f6cccddfc0c393"],
         "lib/core/utils/SharePageProgram.js": ["6141f688be0f6e8f1ea88713b0a79420", "1686cfc9473213985487f49280de2f50"],
         "lib/core/utils/UXStudyAnalyzer.js": ["0b6e08d4b0e16badee542b61920f3d2b", "bba75114a81aa93840f0dad7c853a4cb"],
-        "lib/core/utils/UXStudyRecorder.js": ["13e64bcc5e7fe60c803caa1cf973f734", "246cdbd916e0a44df5a2b1826898a86e"],
+        "lib/core/utils/UXStudyRecorder.js": ["68e4c404b3292ecbf5fb1f1aa087c54d", "b31806096675b3f4219c764e8625afa2"],
         "lib/core/utils/editor-artifacts.js": ["ea4ca3d720ddc1150a4bce6417de5314", "d717f17f60a40ce1fb8febe33e4068d6"],
         "lib/core/utils/example-restricted-skeleton.json": ["aae29dca5479c62cb69cc5cc44479aef", "aae29dca5479c62cb69cc5cc44479aef"],
         "lib/core/utils/haxcms-admin-helpers.js": ["a7425e5920db253ede0bc59fcd8bb070", "3e57dc09a14b79b8b2dabbd198be0b1a"],
@@ -35528,7 +35528,7 @@
     "@haxtheweb/hexagon-loader": {
       "files": {
         "hexagon-loader.js": ["c439118ed7b7d5a91885bb6b53d60fb8", "ca3068ba54e7361d230b8196dca787ee"],
-        "lib/hex-a-gon.js": ["1e04d3c7d325f0e83c337ccdb7c3c059", "e8b070a641d3106bb04cd6c488067889"],
+        "lib/hex-a-gon.js": ["98759e186b21796a1ee29b7415d072b6", "cecc28e3db38deb7ba166a0ad00a1ef5"],
         "lib/hexagon-loader.docs.json": ["eb91d49b25dd37979c3f42d6d2757d68", "eb91d49b25dd37979c3f42d6d2757d68"],
         "lib/hexagon-loader.motion.json": ["891431d1e7b0ee909a506653a268ec7d", "891431d1e7b0ee909a506653a268ec7d"]
       },
@@ -36206,7 +36206,7 @@
     },
     "@haxtheweb/image-compare-slider": {
       "files": {
-        "image-compare-slider.js": ["ade39ba944ba7a72d791c741642a44d0", "c12734404a178b15005402c94bcc6138"],
+        "image-compare-slider.js": ["d4b7a9c28386c558b18af31fbb884718", "ce99793b47bfdfc083f9f6eba7330082"],
         "lib/image-compare-slider.docs.json": ["ff949e98b81bcfc1ac482c2d0b1d9a06", "ff949e98b81bcfc1ac482c2d0b1d9a06"],
         "lib/image-compare-slider.haxProperties.json": ["95e076ac2fc8343daffb100dc42ef03b", "95e076ac2fc8343daffb100dc42ef03b"],
         "lib/image-compare-slider.motion.json": ["cc3b86bd14a6fca59a38004749368655", "cc3b86bd14a6fca59a38004749368655"],
@@ -39392,7 +39392,7 @@
         "locales/lrn-vocab.yo.json": ["699bfabd03793a98bca4b5fca6d1657b", "699bfabd03793a98bca4b5fca6d1657b"],
         "locales/lrn-vocab.zh.json": ["82ea49eeff8836070f75c58ac505c135", "82ea49eeff8836070f75c58ac505c135"],
         "locales/lrn-vocab.zu.json": ["04a5c4ba48ae177cff994e09c8071e6e", "04a5c4ba48ae177cff994e09c8071e6e"],
-        "lrn-vocab.js": ["56f293bf0cf3edc6161a024ec376eabe", "a2a9a61517a8d03c2b5b0fef39a8ef53"]
+        "lrn-vocab.js": ["d6855f8dec260c8a9097ea7af957f6f6", "2977a1cd9865649285529fb833563ef5"]
       },
       "source": "elements/lrn-vocab",
       "version": "26.12.0"
@@ -41373,7 +41373,7 @@
         "locales/material-theme.yo.json": ["c51511fb8612c1b49b86fe6f76bee1ee", "c51511fb8612c1b49b86fe6f76bee1ee"],
         "locales/material-theme.zh.json": ["afa956f44fde3ae77dd2c87b749f22c8", "afa956f44fde3ae77dd2c87b749f22c8"],
         "locales/material-theme.zu.json": ["c6b93dc25583a777322b9e376d9fe971", "c6b93dc25583a777322b9e376d9fe971"],
-        "material-theme.js": ["2e0da10de9bd7863aaaee231cd73e6cc", "8ae393edbc26beeedc5db42a905a7d60"]
+        "material-theme.js": ["b83bfa0b62c20fc0cc04f2f0b026fd4c", "07055e4ac4fce823a7f12d669555f509"]
       },
       "source": "elements/material-theme",
       "version": "26.12.0"
@@ -46590,7 +46590,7 @@
         "locales/outline-designer.yo.json": ["bc12ee0e35bd900186c9c3449e5928b9", "bc12ee0e35bd900186c9c3449e5928b9"],
         "locales/outline-designer.zh.json": ["b42469269198f98fe3053692dc8272af", "b42469269198f98fe3053692dc8272af"],
         "locales/outline-designer.zu.json": ["bb39fd1ed296bbc4c56379fdf9c99ec0", "bb39fd1ed296bbc4c56379fdf9c99ec0"],
-        "outline-designer.js": ["806b582123db7fad0b9d83b9b3672afe", "4e55a56932c0749739d0fa5eee96d741"]
+        "outline-designer.js": ["0557e964cc911a5c67a0369f75de6d3b", "79cd1a20a6343d80ec58afe33fa1864e"]
       },
       "source": "elements/outline-designer",
       "version": "26.12.0"
@@ -47590,7 +47590,7 @@
         "lib/al-folio-theme.js": ["56fb05c75347b7308026a9094d5f5470", "3f451c8d5a318f9480df68520258c930"],
         "lib/astro-cactus-theme.js": ["585f62dd722eef85a7787cae04a517a8", "e4c2e198c649eea63c807a5c5ca7f8c3"],
         "lib/astrofy-theme.js": ["bfdf12c9317d2aabda30a79cc0da0f0e", "1c6a53590d0ca872c3c5c2e66a334a54"],
-        "lib/astropaper-theme.js": ["66a51c3db6b32751ed20f69cfc043e6e", "e3c16a9dcf03a46ed6fe698d12aea54f"],
+        "lib/astropaper-theme.js": ["939049b94c8d2036b445e43dca3b2063", "d2c44693fdd30d9fba2e053186cc763b"],
         "lib/astrowind-theme.js": ["75babbed4eed100c05fe2ffa09976636", "74a485b1b50607a0418d9155e56cf05d"],
         "lib/chirpy-theme.js": ["749c18bcdd33aa10633e711ac05f78d3", "2498869916b8eb3f0dc7fe00147c4b62"],
         "lib/coder-theme.js": ["cc01fdbd0f604335b7be40f390976163", "360655f6aa8eb09f3d7716113fe12cdf"],
@@ -47703,7 +47703,7 @@
         "locales/papermod-theme.yo.json": ["93dd7f1fbed7e434c89d8ec55df296f1", "93dd7f1fbed7e434c89d8ec55df296f1"],
         "locales/papermod-theme.zh.json": ["b97b55daf1b501081ac1440ac30ad310", "b97b55daf1b501081ac1440ac30ad310"],
         "locales/papermod-theme.zu.json": ["c94b570c880b9a943b7326c1d7c528ac", "c94b570c880b9a943b7326c1d7c528ac"],
-        "papermod-theme.js": ["4d729d01aacd55ee1d79d56569ed778b", "bc7465516a33e2bb9d80f25404e69451"]
+        "papermod-theme.js": ["0be5250ea818632e4a8b788b8ec95f31", "dd5cff35cb1cbd2f7e683e83d2f75909"]
       },
       "source": "elements/papermod-theme",
       "version": "26.12.0"
@@ -48815,10 +48815,10 @@
         "lib/polaris-mark.haxProperties.json": ["9383087ee9952e034ab393d0784e520c", "9383087ee9952e034ab393d0784e520c"],
         "lib/polaris-mark.js": ["714c0e8de357cf8d98f115ce4b390a70", "b6be1045ce5d409f15b7a351fde63910"],
         "lib/polaris-story-card.haxProperties.json": ["573a904839e2f6644c14421befa1620e", "573a904839e2f6644c14421befa1620e"],
-        "lib/polaris-story-card.js": ["174c89362179f6ca2c8e052d2be4ec8f", "50d6b26997050685aa4d9e95b886fab9"],
+        "lib/polaris-story-card.js": ["042dd9ea8af9d5884d86cf698bff66c4", "edd48b6df3cb1b41b9783242df220219"],
         "lib/polaris-theme.docs.json": ["9582b168fd497e511ad1e21ebeb9468f", "9582b168fd497e511ad1e21ebeb9468f"],
         "lib/polaris-tile.haxProperties.json": ["e32e53b93002fd72153740e6b1eaa8b4", "e32e53b93002fd72153740e6b1eaa8b4"],
-        "lib/polaris-tile.js": ["827c5dbf45d1359466d9757863fddce3", "5b33ad41843ee83c098b76721c845500"],
+        "lib/polaris-tile.js": ["cc91119b01b43e35733ac2ccf052fc15", "b525b61e0838e292a364fc83013db43f"],
         "locales/polaris-cta.haxProperties.af.json": ["a747c03fbd27b038749c49ac8f81650f", "a747c03fbd27b038749c49ac8f81650f"],
         "locales/polaris-cta.haxProperties.am.json": ["cf6f2c44022b22bedb7eddd27f8d6d7a", "cf6f2c44022b22bedb7eddd27f8d6d7a"],
         "locales/polaris-cta.haxProperties.ar.json": ["ae4b6e958e174e94744751bf89fa8118", "ae4b6e958e174e94744751bf89fa8118"],
@@ -51211,7 +51211,7 @@
         "locales/relative-heading.yo.json": ["ee099a870f7ee0724cafe1e1c941c3b5", "ee099a870f7ee0724cafe1e1c941c3b5"],
         "locales/relative-heading.zh.json": ["3a30af88bb47da260980fb454ea2cfb9", "3a30af88bb47da260980fb454ea2cfb9"],
         "locales/relative-heading.zu.json": ["c0cdd57e0731fdf394d1dc1f367b06bc", "c0cdd57e0731fdf394d1dc1f367b06bc"],
-        "relative-heading.js": ["38a23b85890dcc8b9867a53c1c80a377", "7b2f9a9bf4a1d0e9f69ac13e93711d0b"]
+        "relative-heading.js": ["9519ea5ccb30326d9dd4c4d853b8ce25", "e3fe9a287441b9d0777dd8dcc9036cef"]
       },
       "source": "elements/relative-heading",
       "version": "26.12.0"
@@ -51621,7 +51621,7 @@
         "lib/rich-text-editor.motion.json": ["be62496626d54602b16b534b7977fc1f", "be62496626d54602b16b534b7977fc1f"],
         "lib/singletons/rich-text-editor-clipboard.js": ["21a093fe09a503160b7e2d4e111e1ac4", "37ff47b866ee08a7a5fe43324b55b829"],
         "lib/singletons/rich-text-editor-highlight.js": ["9413dff3540cce133889b4a32807567d", "b4c7c5e88e0ba567d04724bee88de596"],
-        "lib/singletons/rich-text-editor-prompt.js": ["d1d02556480bb4696e1a389646c651aa", "eed16f89a9e8bed5caaba20664c2d99a"],
+        "lib/singletons/rich-text-editor-prompt.js": ["66b1e6caab658bfdc93b6af38a4c9eb4", "5cf613c12e342df773f0cf3a93707a54"],
         "lib/singletons/rich-text-editor-range-behaviors.js": ["995f049b72e0a691c318149438e6fbe3", "1e312a7d7e9c6ecd9dcb809b59de751c"],
         "lib/singletons/rich-text-editor-source.js": ["f9fb0efc320dcd0e44bfd3131cce34f8", "5e0d13eba1bbca785373ee30fae45185"],
         "lib/stripHtmlComments.js": ["670de4314e870d141b376d3956ff72e5", "e3a18452bb606e454d18c0ddfe4f506c"],
@@ -53492,7 +53492,7 @@
         "locales/sheet-music.yo.json": ["116711fd10410a9a7637cf1dce1bd7ce", "116711fd10410a9a7637cf1dce1bd7ce"],
         "locales/sheet-music.zh.json": ["f71c9b29bd4df2891ce6e5c3eca051dd", "f71c9b29bd4df2891ce6e5c3eca051dd"],
         "locales/sheet-music.zu.json": ["994fef01c05b202d1c912bcc9d2b9afd", "994fef01c05b202d1c912bcc9d2b9afd"],
-        "sheet-music.js": ["5dc21fa28c63082d9e80b64924cbd4a2", "55b6c8db1408b3eac5a46c83e5b7b916"]
+        "sheet-music.js": ["575bbc5dbb2355a05bef711f543d616c", "d3d289505b0ecc97833e4bc88d4fa2c6"]
       },
       "source": "elements/sheet-music",
       "version": "26.12.0"
@@ -53612,11 +53612,11 @@
     },
     "@haxtheweb/simple-blog": {
       "files": {
-        "lib/simple-blog-footer.js": ["c7cb257ae6b6055ae21d0112df532de6", "6bf5b7ac6a1ba51041a8979765de5b72"],
-        "lib/simple-blog-header.js": ["5c6536738eeb7b5bd17a2321807008a0", "525ada740028e1331412b57033403749"],
-        "lib/simple-blog-listing.js": ["0ceb4c0156fd35f2c10b3083bf351eff", "b7f6d3cf82dccaebb469cdef83458728"],
-        "lib/simple-blog-overview.js": ["8f74b39ff60feddb00cc307c67e1ff8e", "3aaac79dbfd1d58026ccd263d73f5a7e"],
-        "lib/simple-blog-post.js": ["41863ce10d16f4c620481799190a7197", "ea87876827d0959c084a078a23a1684a"],
+        "lib/simple-blog-footer.js": ["b97570148f9b110f3cef0828c3bc4d6e", "109c1a388f0256f2bbeab161b3358a82"],
+        "lib/simple-blog-header.js": ["d9a3e3843b3fd17bec09e540056858bd", "d53a2a49358cd9732a8c8ee7a11ac581"],
+        "lib/simple-blog-listing.js": ["f153380d0ea57366217f80c6a2ead139", "936aa4b119b8d64a805933e039ddd1b7"],
+        "lib/simple-blog-overview.js": ["ccb261db1158f55641e26ea6eea34569", "716c3bc46c1ffa788672e3ef6d7fa393"],
+        "lib/simple-blog-post.js": ["c0193dc7cef8bc08a8105e5ec7e88323", "3a1caabfb655d863c30ab077391df954"],
         "lib/simple-blog.docs.json": ["49c971b3d5b326f458755f31deacfb2c", "49c971b3d5b326f458755f31deacfb2c"],
         "locales/simple-blog-footer.af.json": ["3f593ceb216fd761bc2ffc6dcc02587c", "3f593ceb216fd761bc2ffc6dcc02587c"],
         "locales/simple-blog-footer.am.json": ["e81c626001840c1506c5174a4f542d5b", "e81c626001840c1506c5174a4f542d5b"],
@@ -59114,12 +59114,12 @@
         "lib/assets/movies.jpg": ["fcedde9a2e92e93f59f9ffd8de741f30", "fcedde9a2e92e93f59f9ffd8de741f30"],
         "lib/assets/productionzbg.jpg": ["65c8111cbb9e50729279033318406adb", "65c8111cbb9e50729279033318406adb"],
         "lib/assets/sidefilm.jpg": ["907727d53b007ba2a38eb1fec263a921", "907727d53b007ba2a38eb1fec263a921"],
-        "lib/terrible-best-themes.js": ["894312c41e518e371e0a573454752a09", "e3be838ac1bd4e300a439a535014a96c"],
-        "lib/terrible-outlet-themes.js": ["4889c5f6899866349a902a9703d9e997", "5d8e4a4849add27b4a472a08358fc8da"],
+        "lib/terrible-best-themes.js": ["e42221edbe1caca5b8152b257d4ab68f", "cc8a075a66703a99c88e22c6044d0007"],
+        "lib/terrible-outlet-themes.js": ["4ab5076454fbf1c47d337b542905039e", "8b472bf8f5c137fea310efb957d18c4c"],
         "lib/terrible-productionz-themes.js": ["2e7f7deef66ef5921bb31302de37c708", "301dd89fc2bd5808bb5912740e0981ef"],
         "lib/terrible-resume-themes.js": ["a7a59316e50a8d6871b2e4012f5efa3f", "6282cae2259c0c21b14279ad246d3038"],
         "lib/terrible-themes.docs.json": ["fe19e2faca37dce02852900324117244", "fe19e2faca37dce02852900324117244"],
-        "terrible-themes.js": ["92dd2e58356151caf78cfde51c9b9fa6", "204c82902f262ff3968907aabb4482ff"]
+        "terrible-themes.js": ["ca2bf7eac80f5f2b445c306520822186", "63db829c5ab7e1d213b32b956fae4607"]
       },
       "source": "elements/terrible-themes",
       "version": "26.12.0"
@@ -59344,7 +59344,7 @@
         "locales/training-theme.yo.json": ["7f67e1c9e1e3ddbcaf9db81681b47b1d", "7f67e1c9e1e3ddbcaf9db81681b47b1d"],
         "locales/training-theme.zh.json": ["fe248109617095a6166f3ca2b3534604", "fe248109617095a6166f3ca2b3534604"],
         "locales/training-theme.zu.json": ["d89de0b77109415603499cb6035ee83d", "d89de0b77109415603499cb6035ee83d"],
-        "training-theme.js": ["1f3f938e05b6d5e777c626253e18d689", "86e5ffd90e259d0267b5fbd938b8a77e"]
+        "training-theme.js": ["3d2934693dcd11c86439aed19077393a", "fb0346e10411a4e3fe5946f988a2c4e4"]
       },
       "source": "elements/training-theme",
       "version": "26.12.0"
@@ -61384,7 +61384,7 @@
         "locales/vocab-term.yo.json": ["699bfabd03793a98bca4b5fca6d1657b", "699bfabd03793a98bca4b5fca6d1657b"],
         "locales/vocab-term.zh.json": ["82ea49eeff8836070f75c58ac505c135", "82ea49eeff8836070f75c58ac505c135"],
         "locales/vocab-term.zu.json": ["e4dce5e8344233d9eb1fa4c478c07555", "e4dce5e8344233d9eb1fa4c478c07555"],
-        "vocab-term.js": ["827993fa53a8abbfad12c9f31a9d7a72", "1cb7d0a9399ebc206425ea9f64fe3c18"]
+        "vocab-term.js": ["f1549cef13e63e746a8d0a1bbabe2447", "648fc0a8c2fcd3b3ca12f576e33424f2"]
       },
       "source": "elements/vocab-term",
       "version": "26.12.0"
@@ -63109,12 +63109,12 @@
     }
   },
   "source": {
-    "commit": "76e39dce8d43bc4db6d42d67024c73951c6aa1a1",
+    "commit": "be1cfa18e51b4d53e49955e6d910d3e5f44bb2db",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.0"
   },
   "toolchain": {
-    "gulpfile.mjs": "ffec513cc2de28dcd904eecd4cd80e43",
+    "gulpfile.mjs": "0b5049b55acee3a12e13d514ba2c930e",
     "unbundled-build.config.json": "e32c6a0556abb5dd8d61ce6405db9dfd"
   }
 }
