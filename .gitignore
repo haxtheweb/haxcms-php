@@ -5,6 +5,8 @@ _sites
 _published
 _archived
 /_config
+# what PHPUnit writes while it runs (site owners, write locks); never source
+/system/backend/php/_config
 !build/es6/node_modules
 !build/es6/node_modules/**
 yarn.lock
