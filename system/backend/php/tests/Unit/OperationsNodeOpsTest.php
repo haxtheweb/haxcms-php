@@ -1526,6 +1526,24 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame('keep-me', $bySlug['item-c']);
     }
 
+    public function testSaveNodeEmptySlugAttributeKeepsTheSlug(): void
+    {
+        // an empty slug attribute is no slug: it used to store "blank"
+        // (haxtheweb/issues#3520; haxcms-nodejs skips it the same way)
+        $this->setUpBodyFixture();
+        $site = $this->haxcms->loadedSite;
+        $site->manifest->items[0]->slug = 'kept-slug';
+        $title = $site->manifest->items[0]->title;
+        foreach (array('', '   ') as $empty) {
+            $result = $this->saveNodeBody('<page-break title="' . $title . '" slug="' . $empty . '" item-id="item-a"></page-break><p>x</p>');
+            $this->assertSame(200, $result['status']);
+            $this->assertSame('kept-slug', $result['data']->slug);
+        }
+        $site->manifest->metadata->site->settings->pathauto = true;
+        $result = $this->saveNodeBody('<page-break title="' . $title . '" slug="" item-id="item-a"></page-break><p>y</p>');
+        $this->assertSame('kept-slug', $result['data']->slug);
+    }
+
     public function testSaveNodePathautoKeepsTheSlugWhenThePageIsNotRenamed(): void
     {
         // canonical slug rule: a content save that doesn't rename the page

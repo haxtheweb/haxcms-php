@@ -243,6 +243,46 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->assertSame($pagesBefore, scandir($this->siteDir() . '/pages'));
     }
 
+    // a bulk create (items: [...]) obeys the cap too: before, it went
+    // straight to addPage and could put a page at level 11
+    // (haxtheweb/issues#3520; haxcms-nodejs create-node-depth)
+    private function createBulk(array $items): array
+    {
+        $this->ops->params = array(
+            'site_token' => 'accepted-by-double',
+            'site' => array('name' => $this->siteName),
+            'items' => $items,
+        );
+        return $this->ops->createNode();
+    }
+
+    public function testABulkPageAtTheTenthLevelIsCreated(): void
+    {
+        $this->buildChain(9);
+        $result = $this->createBulk(array(
+            array('id' => 'b10', 'title' => 'Bulk ten', 'parent' => 'l9', 'indent' => 9),
+        ));
+        $this->assertSame(200, $result['status']);
+        $this->assertArrayHasKey('b10', $this->persistedById());
+    }
+
+    public function testABulkEleventhLevelIsRefusedAndNothingIsWritten(): void
+    {
+        $this->buildChain(9);
+        $before = file_get_contents($this->siteDir() . '/site.json');
+        $pagesBefore = scandir($this->siteDir() . '/pages');
+        // the tenth level is fine on its own; the page under it, in the same
+        // request, is not, so the whole request is refused
+        $result = $this->createBulk(array(
+            array('id' => 'b10', 'title' => 'Bulk ten', 'parent' => 'l9', 'indent' => 9),
+            array('id' => 'b11', 'title' => 'Bulk eleven', 'parent' => 'b10', 'indent' => 10),
+        ));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('tooDeep', $result['__failed']['reason']);
+        $this->assertSame($before, file_get_contents($this->siteDir() . '/site.json'));
+        $this->assertSame($pagesBefore, scandir($this->siteDir() . '/pages'));
+    }
+
     // =========================================================================
     // duplicate
     // =========================================================================

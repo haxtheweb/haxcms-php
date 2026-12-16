@@ -24,6 +24,7 @@ trait OperationsRouteFileOperation {
    * @param string $normalizedPath The 'files/...' API path of the file.
    * @param string|null $oldNormalizedPath For rename: the pre-rename path
    *   so the existing uuid can be carried over to the new path.
+   * @return array|null the record as stored, or null when the file is gone
    */
   private function upsertFileRecordInDataStore($site, $normalizedPath, $oldNormalizedPath = null) {
     $dataStore = new FilesDataStore($site);
@@ -38,7 +39,7 @@ trait OperationsRouteFileOperation {
     // Build a fresh record from disk (new size, dimensions, mtime, fullUrl).
     $record = $dataStore->buildFileRecordFromDisk($normalizedPath);
     if (!is_array($record)) {
-      return;
+      return null;
     }
     // Preserve the existing uuid for in-place transforms / rename (hybrid
     // model: files.json owns identity, uuid stable across content changes).
@@ -54,6 +55,18 @@ trait OperationsRouteFileOperation {
       if (is_array($oldRecord) && isset($oldRecord['uuid']) && $oldRecord['uuid'] !== $existingUuid) {
         $dataStore->removeRecord($oldRecord['uuid']);
       }
+    }
+    return $record;
+  }
+  /**
+   * The response's file record carries the uuid files.json keeps for it, so
+   * a caller can act on the file right away by that uuid (a rename keeps its
+   * uuid; the record built from disk would have a new one). Same as
+   * haxcms-nodejs files.js (haxtheweb/issues#3520).
+   */
+  private function syncResponseUuid(&$fileRecord, $stored) {
+    if (is_array($fileRecord) && is_array($stored) && isset($stored['uuid']) && (string) $stored['uuid'] !== '') {
+      $fileRecord['uuid'] = (string) $stored['uuid'];
     }
   }
   /**
@@ -520,7 +533,7 @@ trait OperationsRouteFileOperation {
       );
       // #3043: carry the uuid to the new path in files.json (uuid stable,
       // path/name/fullUrl updated; old path record scrubbed if stale).
-      $this->upsertFileRecordInDataStore($site, $renameResult['relativePath'], $pathResult['normalizedPath']);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $renameResult['relativePath'], $pathResult['normalizedPath']));
       return array(
         'status' => 200,
         'data' => array(
@@ -552,7 +565,7 @@ trait OperationsRouteFileOperation {
       $site->gitCommit('File rotated (90deg): ' . $pathResult['normalizedPath']);
       // #3043: update the uuid's metadata in files.json (in-place transform —
       // uuid preserved, size/dimensions/mtime refreshed).
-      $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']));
       return array(
         'status' => 200,
         'data' => array(
@@ -613,7 +626,7 @@ trait OperationsRouteFileOperation {
       // #3043: upsert the new/updated file's record into files.json. For a
       // new path (png -> jpg) this assigns a new uuid; for an in-place
       // re-encode (jpg -> jpg) the existing uuid is preserved.
-      $this->upsertFileRecordInDataStore($site, $outputRelativePath);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $outputRelativePath));
       return array(
         'status' => 200,
         'data' => array(
@@ -652,7 +665,7 @@ trait OperationsRouteFileOperation {
       );
       // #3043: update the uuid's metadata in files.json (in-place transform —
       // uuid preserved, size/dimensions/mtime refreshed).
-      $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']));
       return array(
         'status' => 200,
         'data' => array(
@@ -693,7 +706,7 @@ trait OperationsRouteFileOperation {
       );
       // #3043: upsert the new file's record into files.json (new path ->
       // new uuid from path+size).
-      $this->upsertFileRecordInDataStore($site, $duplicateResult['relativePath']);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $duplicateResult['relativePath']));
       return array(
         'status' => 200,
         'data' => array(
@@ -733,7 +746,7 @@ trait OperationsRouteFileOperation {
       );
       // #3043: update the uuid's metadata in files.json after compression
       // (in-place transform — uuid preserved, new size/dimensions/mtime).
-      $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']);
+      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']));
       return array(
         'status' => 200,
         'data' => array(
@@ -773,7 +786,7 @@ trait OperationsRouteFileOperation {
     );
     // #3043: update the uuid's metadata in files.json after scaling
     // (in-place transform — uuid preserved, new size/dimensions/mtime).
-    $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']);
+    $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $pathResult['normalizedPath']));
     return array(
       'status' => 200,
       'data' => array(
