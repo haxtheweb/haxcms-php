@@ -287,7 +287,7 @@ class HAXCMSPluginSystem
      * changed was renamed, and says so with both names. Same words as
      * haxcms-nodejs pluginSystem recordActivity.
      */
-    public static function recordActivity($type, $op, $record, $previous, $site)
+    public static function recordActivity($type, $op, $record, $previous, $site, $operation = null)
     {
         $r = is_array($record) ? $record : null;
         $p = is_array($previous) ? $previous : null;
@@ -298,9 +298,48 @@ class HAXCMSPluginSystem
                 return 'File renamed: ' . self::activityName($was) . ' → ' . self::activityName($now) . self::onSite($site);
             }
         }
-        $noun = $type === 'site' ? 'Site settings' : ucfirst((string) $type);
-        return $noun . ' ' . self::ACTIVITY_PAST[$op] . ': '
-            . self::activityLabel($type, $record !== null ? $record : $previous) . self::onSite($site);
+        $label = self::activityLabel($type, $record !== null ? $record : $previous);
+        // a site's own settings are about that site: naming it twice says nothing more
+        if ($type === 'site') {
+            return 'Site settings ' . self::ACTIVITY_PAST[$op] . ': ' . $label;
+        }
+        $did = self::operationActivity($type, $op, $r, $operation);
+        if ($did !== null) {
+            return $did . ': ' . $label . self::onSite($site);
+        }
+        return ucfirst((string) $type) . ' ' . self::ACTIVITY_PAST[$op] . ': ' . $label . self::onSite($site);
+    }
+
+    /** What a file operation did, in the log, rather than "File saved". */
+    const FILE_OPERATION_ACTIVITY = [
+        'rotate-90' => 'File rotated',
+        'duplicate' => 'File duplicated',
+        'convert-jpg' => 'File converted to JPG',
+        'scale' => 'File resized',
+        'sepia' => 'File made sepia',
+        'black-and-white' => 'File made black and white',
+        'compress' => 'File compressed',
+        'replace-content' => 'File content replaced',
+    ];
+
+    /** The phrase for a page or file operation, or null for a plain save. */
+    private static function operationActivity($type, $op, $record, $operation)
+    {
+        $name = $operation;
+        if (!$name && is_array($record) && isset($record['operation']) && is_string($record['operation'])) {
+            $name = $record['operation'];
+        }
+        if (!$name || $op === 'delete') {
+            return null;
+        }
+        if ($type === 'file') {
+            return self::FILE_OPERATION_ACTIVITY[$name] ?? null;
+        }
+        if ($type === 'page') {
+            include_once __DIR__ . '/../NodeOperationPhrases.php';
+            return NodeOperationPhrases::phrase($name, $record);
+        }
+        return null;
     }
 
     /**
@@ -633,7 +672,7 @@ class HAXCMSPluginSystem
         }
         $op = !empty($opts['delete']) ? 'delete' : ($previous ? 'update' : 'create');
         $r = $h->fire("entity.after.$op", HAXCMSPluginEngine::json($record), ['entity' => $type, 'previous' => HAXCMSPluginEngine::json($previous)]);
-        self::activity($h, self::recordActivity($type, $op, HAXCMSPluginEngine::json($record), HAXCMSPluginEngine::json($previous), $site));
+        self::activity($h, self::recordActivity($type, $op, HAXCMSPluginEngine::json($record), HAXCMSPluginEngine::json($previous), $site, $opts['operation'] ?? null));
         self::settle($h);
         return ['warnings' => $r['warnings']];
     }
