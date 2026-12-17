@@ -1,7 +1,7 @@
 {
   "files": {
     "THIRD_PARTY_LICENSES.md": ["b76d0a029103455d101cf97870e30d22"],
-    "es6/build.js": ["0615d3c41bb697856121066579626051", "fa5435ef331a041f29f46248efe6c8b0"],
+    "es6/build.js": ["0f3cec35afadde390dc14d3c416b2a06", "fa5435ef331a041f29f46248efe6c8b0"],
     "es6/dist/app.js": ["b61a3810b56a6ff9840e2b26615a24b6", "baa22b4f634b4b8e29868da831f2cd6f"],
     "es6/dist/build-cms.js": ["470999bd8e2768f575cb3cc17488cfb0", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-elmsln.js": ["81d35df5ed33ac472ecf55585ddc8bf6", "81d35df5ed33ac472ecf55585ddc8bf6"],
@@ -63114,7 +63114,7 @@
     }
   },
   "source": {
-    "commit": "24a9072443149108d432bd832f5d6d561a12380f",
+    "commit": "5447ff9439dff816b62b2c2f616a11a0edffd983",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.1"
   },
