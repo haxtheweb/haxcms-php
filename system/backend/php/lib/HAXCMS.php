@@ -69,6 +69,11 @@ class HAXCMS
     public $systemRequestBase;      // base path to the API backend
     public $acceptedHAXFileTypes;   // array of accepted file types via HAX types
     public $coreConfigPath;         // coreConfig path
+    // Context a site page tells the front end it runs in: "php" (ask this
+    // backend for connection settings, so editing can load) or "published"
+    // (behave as a static site: no backend request, no editor). A host that
+    // can never edit, such as a HAXiam open or vanity host, sets "published".
+    public $frontEndContext = 'php';
     /**
      * Establish defaults for HAXCMS
      */
@@ -2514,6 +2519,16 @@ class HAXCMS
      * Authorization header, a HAXcms request token header, or the refresh
      * cookie. Mirrors NodeJS src/lib/responseCache.js requestCarriesCredentials.
      */
+    /**
+     * The front-end context a site page prints as globalThis.HAXCMSContext.
+     * Only "php" and "published" are allowed; anything else is "php", the
+     * long-standing default, so a bad value can never inject script.
+     */
+    public function getFrontEndContext()
+    {
+        $context = is_string($this->frontEndContext) ? $this->frontEndContext : '';
+        return in_array($context, array('php', 'published'), true) ? $context : 'php';
+    }
     public static function requestCarriesCredentials()
     {
         $headers = array(

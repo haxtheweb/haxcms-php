@@ -87,6 +87,8 @@ The hook sections of `plugin.yaml` and both entries are generated from `schema/h
 | hook | `site.after.duplicate` | the site was duplicated | Logs the call so tests can see it, and shows the signature. |
 | hook | `site.before.archive` | a site is about to be archived | Logs the call so tests can see it, and shows the signature. |
 | hook | `site.after.archive` | the site was archived | Logs the call so tests can see it, and shows the signature. |
+| hook | `site.before.restore` | an archived site is about to be restored to the active sites | Logs the call so tests can see it, and shows the signature. |
+| hook | `site.after.restore` | the archived site was restored | Logs the call so tests can see it, and shows the signature. |
 | hook | `site.before.delete` | a site is about to be deleted | Logs the call so tests can see it, and shows the signature. |
 | hook | `site.after.delete` | the site was deleted | Logs the call so tests can see it, and shows the signature. |
 | hook | `site.before.export` | a site is about to be exported | Logs the call so tests can see it, and shows the signature. |
