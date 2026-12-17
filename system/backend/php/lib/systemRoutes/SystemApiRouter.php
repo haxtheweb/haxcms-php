@@ -4,6 +4,7 @@ include_once dirname(__FILE__) . '/SystemRoutesMap.php';
 include_once dirname(__FILE__) . '/SystemApiSecurity.php';
 include_once dirname(__FILE__) . '/../siteRoutes/SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../CommitContext.php';
+include_once dirname(__FILE__) . '/../RequestBodyGuard.php';
 class SystemApiRouter
 {
     public static function dispatch()
@@ -29,8 +30,16 @@ class SystemApiRouter
         // system/api/v1/plugins/<id>/...; the plugin engine enforces each operation's declared security
         if (getenv('HAXCMS_PLUGINS') !== 'off' && is_string($context->routeSuffix) && strpos($context->routeSuffix, 'v1/plugins') === 0) {
             include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginRoutes.php';
-            if (HAXCMSPluginRoutes::isPluginPath($context->routeSuffix) && HAXCMSPluginRoutes::dispatchSystem($context)) {
-                return true;
+            if (HAXCMSPluginRoutes::isPluginPath($context->routeSuffix)) {
+                // a body the API cannot use is refused first (haxtheweb/issues#3542 V11)
+                $bodyFailure = HAXCMSRequestBodyGuard::failureForRequest($context->method);
+                if ($bodyFailure !== null) {
+                    HAXCMSRequestBodyGuard::sendFailure($bodyFailure, $context->routeSuffix, $context->apiBasePath);
+                    return true;
+                }
+                if (HAXCMSPluginRoutes::dispatchSystem($context)) {
+                    return true;
+                }
             }
         }
         $allRoutes = SystemRoutesMap::getRoutesMap();
@@ -75,6 +84,14 @@ class SystemApiRouter
                 is_string($context->routeSuffix) ? $context->routeSuffix : '',
                 $context->apiBasePath
             );
+            return true;
+        }
+        // A JSON body that is not an object or array, does not parse, or is
+        // too large is refused before any check or action, as haxcms-nodejs's
+        // body parser does (haxtheweb/issues#3542 V11).
+        $bodyFailure = HAXCMSRequestBodyGuard::failureForRequest($context->method);
+        if ($bodyFailure !== null) {
+            HAXCMSRequestBodyGuard::sendFailure($bodyFailure, $context->routeSuffix, $context->apiBasePath);
             return true;
         }
         $routeName = $match['route'];
