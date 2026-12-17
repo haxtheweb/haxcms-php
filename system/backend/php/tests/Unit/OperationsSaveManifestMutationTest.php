@@ -166,6 +166,39 @@ class OperationsSaveManifestMutationTest extends TestCase
         // the script TAG never reaches the persisted file (only its text)
         $this->assertStringNotContainsString('<script', file_get_contents($this->siteJsonPath()));
     }
+    /**
+     * haxtheweb/issues#3542 V6: the form token is haxcms_form_token only, as
+     * in haxcms-nodejs. A full settings payload without it is refused even
+     * when the body carries a `token` that validateRequestToken() would have
+     * accepted in its place, and nothing is written.
+     */
+    public function testSaveManifestFullPayloadWithoutFormTokenIsRefusedEvenWithBodyToken(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $before = file_get_contents($this->siteJsonPath());
+        foreach (array(null, '', 123, array('x')) as $formToken) {
+            $params = array(
+                'site_token' => 'good',
+                'site' => array('name' => $this->siteName),
+                'haxcms_form_id' => 'siteManifest',
+                'token' => 'dashboard-token',
+                'manifest' => array(
+                    'site' => array('manifest-title' => 'Should Not Save'),
+                    'theme' => array(),
+                ),
+            );
+            if ($formToken !== null) {
+                $params['haxcms_form_token'] = $formToken;
+            }
+            $this->ops->params = $params;
+            $result = $this->ops->saveManifest();
+            $this->assertIsArray($result);
+            $this->assertSame(403, $result['__failed']['status']);
+            $this->assertSame('invalid request token', $result['__failed']['message']);
+        }
+        $this->assertSame($before, file_get_contents($this->siteJsonPath()));
+    }
+
     public function testSaveManifestLegacyFormPayloadAppliesFullManifestAndPersists(): void
     {
         $this->haxcms->validRequestToken = true;
