@@ -52,7 +52,13 @@ trait OperationsRouteSaveManifest {
       $isScopedDetailsPayload = $this->isScopedDetailsManifestPayload($this->params);
       $formToken = isset($this->params['haxcms_form_token']) ? $this->params['haxcms_form_token'] : null;
       $formId = isset($this->params['haxcms_form_id']) ? $this->params['haxcms_form_id'] : null;
-      if ($isScopedDetailsPayload || $GLOBALS['HAXCMS']->validateRequestToken($formToken, $formId)) {
+      // The form token comes from haxcms_form_token only, as in haxcms-nodejs
+      // (haxtheweb/issues#3542 V6). validateRequestToken() falls back to a
+      // `token` in the request body when it is handed no token, so a save
+      // without haxcms_form_token never reaches it outside the CLI.
+      $hasFormToken = is_string($formToken) && $formToken !== '';
+      $isCLI = method_exists($GLOBALS['HAXCMS'], 'isCLI') && $GLOBALS['HAXCMS']->isCLI();
+      if ($isScopedDetailsPayload || (($hasFormToken || $isCLI) && $GLOBALS['HAXCMS']->validateRequestToken($formToken, $formId))) {
         if ($isScopedDetailsPayload) {
           $this->applyScopedDetailsManifestPayload($site, $this->params);
         }
