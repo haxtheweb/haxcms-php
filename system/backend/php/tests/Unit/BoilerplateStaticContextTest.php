@@ -9,6 +9,11 @@ use PHPUnit\Framework\TestCase;
  * "published", so HAXcms neither asks for one (a request that can only 404)
  * nor loads the editor. haxcms-nodejs keeps the same rule
  * (test/unit/boilerplate-static-context.test.cjs).
+ *
+ * index.php (the live page a PHP backend renders) prints the context
+ * HAXCMS::getFrontEndContext() gives: "php" unless the deployment says this
+ * host can never edit (a HAXiam open or vanity host sets "published"), and
+ * only ever one of those two words.
  */
 class BoilerplateStaticContextTest extends TestCase
 {
@@ -28,5 +33,35 @@ class BoilerplateStaticContextTest extends TestCase
     public function testTheStaticCopyNeverAsksForABackend(): void
     {
         $this->assertSame(array('published'), $this->contexts('ghpages.html'));
+    }
+
+    public function testTheLivePhpPagePrintsTheBackendsContext(): void
+    {
+        $php = file_get_contents(__DIR__ . '/../../../../boilerplate/site/index.php');
+        $this->assertNotFalse($php);
+        $this->assertStringNotContainsString('HAXCMSContext="php"', $php);
+        $this->assertStringContainsString("getFrontEndContext()", $php);
+    }
+
+    public function testFrontEndContextDefaultsToPhp(): void
+    {
+        $haxcms = (new ReflectionClass('HAXCMS'))->newInstanceWithoutConstructor();
+        $this->assertSame('php', $haxcms->getFrontEndContext());
+    }
+
+    public function testFrontEndContextCanBePublished(): void
+    {
+        $haxcms = (new ReflectionClass('HAXCMS'))->newInstanceWithoutConstructor();
+        $haxcms->frontEndContext = 'published';
+        $this->assertSame('published', $haxcms->getFrontEndContext());
+    }
+
+    public function testFrontEndContextOnlyAllowsKnownWords(): void
+    {
+        $haxcms = (new ReflectionClass('HAXCMS'))->newInstanceWithoutConstructor();
+        foreach (array('nodejs', '"</script><script>alert(1)</script>', '', null, array('published')) as $bad) {
+            $haxcms->frontEndContext = $bad;
+            $this->assertSame('php', $haxcms->getFrontEndContext());
+        }
     }
 }
