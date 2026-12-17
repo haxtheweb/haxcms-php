@@ -478,6 +478,7 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame('Site created: a', HAXCMSPluginSystem::activityEvent('site.after.create', array('name' => 'a')));
         $this->assertSame('Site duplicated: a to b', HAXCMSPluginSystem::activityEvent('site.after.duplicate', array('source' => 'a', 'name' => 'b')));
         $this->assertSame('Site archived: a (as a-2)', HAXCMSPluginSystem::activityEvent('site.after.archive', array('name' => 'a', 'archivedName' => 'a-2')));
+        $this->assertSame('Site restored: a', HAXCMSPluginSystem::activityEvent('site.after.restore', array('name' => 'a')));
         $this->assertSame('Site exported: a', HAXCMSPluginSystem::activityEvent('site.after.export', array('name' => 'a')));
         $this->assertNull(HAXCMSPluginSystem::activityEvent('user.after.login', array('name' => 'ada')));
         // haxtheweb/issues#3542 H4: plain words, never an operation's code

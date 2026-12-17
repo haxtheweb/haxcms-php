@@ -632,7 +632,9 @@ paths:
         Moves the site back among the live sites under its own machine name
         (metadata.site.name), so an archive renamed name-1 comes back as
         name. Never overwrites: when a live site already has that name it
-        answers 409 and nothing moves.
+        answers 409 and nothing moves. A plugin can refuse the restore
+        (site.before.restore): the answer is then the plugin's status, 409
+        unless it says otherwise, with its message, and nothing moves.
       security:
         - bearerAuth: []
           userTokenHeader: []

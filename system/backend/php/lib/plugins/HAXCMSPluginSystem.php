@@ -217,7 +217,7 @@ class HAXCMSPluginSystem
 
     // ---- core's activity in the log (spec/13 section 7a) ----
     // What core did, at info level, next to the failures it logs: a page, file or site settings saved, created or
-    // deleted, an outline or bulk change, a site created, duplicated, archived or exported. Written only where a
+    // deleted, an outline or bulk change, a site created, duplicated, archived, restored or exported. Written only where a
     // plugin is listening (the log plugin keeps it when its level is info), named by titles, ids and site names:
     // never page content, user names or absolute paths. haxcms-nodejs writes the same words (pluginSystem.activity).
     const ACTIVITY_PAST = ['create' => 'created', 'update' => 'saved', 'delete' => 'deleted'];
@@ -266,6 +266,8 @@ class HAXCMSPluginSystem
             case 'site.after.archive':
                 return 'Site archived: ' . self::activityName($s['name'] ?? null)
                     . (!empty($s['archivedName']) && $s['archivedName'] !== ($s['name'] ?? null) ? ' (as ' . self::activityName($s['archivedName']) . ')' : '');
+            case 'site.after.restore':
+                return 'Site restored: ' . self::activityName($s['name'] ?? null);
             case 'site.after.export':
                 return 'Site exported: ' . self::activityName($s['name'] ?? null);
         }
@@ -750,7 +752,7 @@ class HAXCMSPluginSystem
     }
 
     /**
-     * An event that is not a record save (spec/06): a site about to be created, duplicated, archived or exported,
+     * An event that is not a record save (spec/06): a site about to be created, duplicated, archived, restored or exported,
      * a sign-in or sign-out, a git commit. With $site the site's engine answers (system plugins and that site's
      * own); with null the system engine does. Returns ['veto', 'warnings']: when veto is set on a before hook,
      * core must not go on. What a hook returns is not applied. With no active plugin nothing runs, and a failure

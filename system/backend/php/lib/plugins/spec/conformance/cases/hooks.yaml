@@ -191,6 +191,10 @@
         expect: { veto: false, log: { contains: ["fx-core-events:site.before.create"] } }
       - fire: { hook: site.before.archive, subject: { name: forbidden-site, title: Old } }
         expect: { veto: true }
+      - fire: { hook: site.before.restore, subject: { name: forbidden-site, title: Old } }
+        expect: { veto: true, log: { contains: ["fx-core-events:site.before.restore"] } }
+      - fire: { hook: site.before.restore, subject: { name: demo, title: Demo } }
+        expect: { veto: false, log: { contains: ["fx-core-events:site.before.restore"] } }
       - fire: { hook: site.before.export, subject: { name: demo, title: Demo } }
         expect: { veto: false, log: { contains: ["fx-core-events:site.before.export"] } }
       - fire: { hook: user.before.login, subject: { id: u1, name: forbidden } }
@@ -214,6 +218,8 @@
         expect: { veto: false, log: { contains: ["fx-core-events:file.after.delete"] } }
       - fire: { hook: site.after.archive, subject: { name: forbidden-site } }
         expect: { veto: false, log: { contains: ["fx-core-events:site.after.archive"] } }
+      - fire: { hook: site.after.restore, subject: { name: forbidden-site } }
+        expect: { veto: false, log: { contains: ["fx-core-events:site.after.restore"] } }
       - fire: { hook: git.after.commit, subject: { message: forbidden } }
         expect: { veto: false, log: { contains: ["fx-core-events:git.after.commit"] } }
 - id: hooks-021

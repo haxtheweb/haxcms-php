@@ -441,7 +441,7 @@ export default {
      * React once to the whole unit of work.
      * Runs when the transaction closed.
      *
-     * @param {object} ctx  subject: the transaction: { id, origin, bulk, operations: [{ hook, entity?, id? }], marks: {} } (origin is what started it: outline editor, import, CLI, a single save) plus ok; a subscription with trace: true also gets trace, the ordered trace events of the transaction (Traces, below); previous: none.
+     * @param {object} ctx  subject: the transaction: { id, origin, bulk, operations: [{ hook, entity?, id? }], marks: {} } (origin is what started it: outline editor, import, CLI, a single save) plus ok; a subscription with trace: true also gets trace, the ordered trace events of the transaction, and traceInfo, where the trace came from (Traces, below); previous: none.
      * @returns {Promise<*>}  nothing.
      */
     "transaction.after.end": async (ctx) => {
@@ -504,7 +504,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check preconditions for install; veto to refuse.
      * Runs when about to install (runs once, the first time the plugin is enabled in a scope).
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
      */
     "plugin.before.install": async (ctx) => {
@@ -516,7 +516,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: migrate settings that used to live in site.json or core config into this plugin's settings.
      * Runs when install finished.
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing.
      */
     "plugin.after.install": async (ctx) => {
@@ -528,7 +528,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check preconditions for enable; veto to refuse.
      * Runs when about to enable (runs every time the plugin is enabled in a scope).
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
      */
     "plugin.before.enable": async (ctx) => {
@@ -540,7 +540,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: set up what the plugin needs at runtime.
      * Runs when enable finished.
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing.
      */
     "plugin.after.enable": async (ctx) => {
@@ -552,7 +552,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check preconditions for disable; veto to refuse.
      * Runs when about to disable (runs when the plugin is disabled in a scope; data is kept).
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
      */
     "plugin.before.disable": async (ctx) => {
@@ -564,7 +564,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: tear down what enable set up; core clears caches and rebuilds managed outputs.
      * Runs when disable finished.
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing.
      */
     "plugin.after.disable": async (ctx) => {
@@ -576,7 +576,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check preconditions for uninstall; veto to refuse.
      * Runs when about to uninstall (runs when the plugin is uninstalled after disable; its data is purged).
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
      */
     "plugin.before.uninstall": async (ctx) => {
@@ -588,7 +588,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: remove anything outside the plugin's own stores.
      * Runs when uninstall finished.
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: none.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: none.
      * @returns {Promise<*>}  nothing.
      */
     "plugin.after.uninstall": async (ctx) => {
@@ -600,7 +600,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check preconditions for upgrade; veto to refuse.
      * Runs when about to upgrade (runs when a newer version is installed, around its upgrade steps).
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: the installed version.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: the installed version.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
      */
     "plugin.before.upgrade": async (ctx) => {
@@ -612,7 +612,7 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: prepare for or follow up on data upgrades.
      * Runs when upgrade finished.
      *
-     * @param {object} ctx  subject: { id, version, scope, siteId? } (the plugin changing state); previous: the installed version.
+     * @param {object} ctx  subject: { id, version, scope, siteId?, options? } (the plugin changing state; scope is site or system, siteId with site; options are its enable choices, spec/03); previous: the installed version.
      * @returns {Promise<*>}  nothing.
      */
     "plugin.after.upgrade": async (ctx) => {
@@ -689,6 +689,30 @@ export default {
      */
     "site.after.archive": async (ctx) => {
       log("site.after.archive", ctx);
+    },
+    /**
+     * Implements hook site.before.restore.
+     *
+     * Logs the call so tests can see it, and shows the signature. A real implementation would: check or adjust before the site is restored, or veto.
+     * Runs when an archived site is about to be restored to the active sites.
+     *
+     * @param {object} ctx  subject: the site summary: { id, name, title, path, theme, owner }; name is the name it will have once restored; previous: none.
+     * @returns {Promise<*>}  the site summary (may change it); may call ctx.veto().
+     */
+    "site.before.restore": async (ctx) => {
+      log("site.before.restore", ctx);
+    },
+    /**
+     * Implements hook site.after.restore.
+     *
+     * Logs the call so tests can see it, and shows the signature. A real implementation would: react after the site is restored.
+     * Runs when the archived site was restored.
+     *
+     * @param {object} ctx  subject: the site summary: { id, name, title, path, theme, owner } as it is after the operation; previous: none.
+     * @returns {Promise<*>}  nothing.
+     */
+    "site.after.restore": async (ctx) => {
+      log("site.after.restore", ctx);
     },
     /**
      * Implements hook site.before.delete.

@@ -154,7 +154,7 @@ Core hands its own server-side failures, and at `info` what it did, to the backe
 | A site lists a plugin that is missing, inactive or limited here (spec/14) | `warn` | the site's name, the plugin id, which of the three |
 | A page, file or the site's settings is created, saved or deleted (the entity after hooks) | `info` | the record's title and id (a site by its name), on which site |
 | An outline save or bulk page change (one entry per operation, not per page) | `info` | the operation, the site, how many pages were created, saved and deleted |
-| A site is created, duplicated, archived (with the name it was archived as) or exported | `info` | the site's name |
+| A site is created, duplicated, archived (with the name it was archived as), restored from the archive or exported | `info` | the site's name |
 
 - **Server-side only.** Browser console errors are not collected.
 - **Nothing private.** An entry never carries a request body, a token, a header value, a setting marked secret or page content. A person is named by user id only. Paths are relative to the site or `HAXCMS_ROOT`, never absolute.

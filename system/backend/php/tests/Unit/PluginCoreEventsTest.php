@@ -224,6 +224,48 @@ class PluginCoreEventsTest extends TestCase
         $this->assertSame(1, $this->heard(null, 'site.after.archive'));
     }
 
+    /** Mirrors "restore: a veto keeps the site archived; otherwise the system hears it is back" in haxcms-nodejs. */
+    public function testRestoreAVetoKeepsTheSiteArchivedOtherwiseTheSystemHearsItIsBack(): void
+    {
+        require_once __DIR__ . '/../../lib/systemRoutes/v1/archivedSites.php';
+        $this->buildSite();
+        $GLOBALS['HAXCMS']->archivedDirectory = $this->fixtureDirName . '/_archived';
+        $archived = $this->tmpRoot . '/_archived';
+        foreach (array('forbidden-restore' => 'Old', 'plain-restore' => 'Plain') as $name => $title) {
+            mkdir($archived . '/' . $name, 0777, true);
+            file_put_contents($archived . '/' . $name . '/site.json', json_encode(array(
+                'id' => $name . '-id',
+                'title' => $title,
+                'metadata' => array('site' => array('name' => $name), 'theme' => array('element' => 'clean-one')),
+                'items' => array(),
+            )));
+        }
+        // a plugin refuses: the answer is its status and message, and nothing moves
+        $no = ArchivedSites::restore('forbidden-restore');
+        $this->assertSame(409, $no[0], json_encode($no));
+        $this->assertSame('fx-core-events: forbidden', $no[1]['message']);
+        $this->assertSame('fx-core-events', $no[1]['plugin']);
+        $this->assertDirectoryExists($archived . '/forbidden-restore');
+        $this->assertDirectoryDoesNotExist($this->tmpRoot . '/forbidden-restore');
+        $this->assertSame(1, $this->heard(null, 'site.before.restore'));
+        $this->assertSame(0, $this->heard(null, 'site.after.restore'));
+        // nobody refuses: the site is back and the system engine is told once
+        $ok = ArchivedSites::restore('plain-restore');
+        $this->assertSame(200, $ok[0], json_encode($ok));
+        $this->assertSame('Site restored', $ok[1]['detail']);
+        $this->assertFileExists($this->tmpRoot . '/plain-restore/site.json');
+        $this->assertDirectoryDoesNotExist($archived . '/plain-restore');
+        $this->assertSame(2, $this->heard(null, 'site.before.restore'));
+        $this->assertSame(1, $this->heard(null, 'site.after.restore'));
+        // with plugins off nothing fires and the restore still happens
+        rename($this->tmpRoot . '/plain-restore', $archived . '/plain-restore');
+        putenv('HAXCMS_PLUGINS=off');
+        $off = ArchivedSites::restore('plain-restore');
+        putenv('HAXCMS_PLUGINS');
+        $this->assertSame(200, $off[0], json_encode($off));
+        $this->assertSame(1, $this->heard(null, 'site.after.restore'));
+    }
+
     public function testSignOutEndsTheSessionAndThenTellsPlugins(): void
     {
         $this->buildSite();

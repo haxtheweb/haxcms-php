@@ -20,6 +20,8 @@ class FxCoreEventsPlugin {
   public function siteAfterDuplicate($ctx) { return $this->seen($ctx, 'site.after.duplicate'); }
   public function siteBeforeArchive($ctx) { return $this->seen($ctx, 'site.before.archive'); }
   public function siteAfterArchive($ctx) { return $this->seen($ctx, 'site.after.archive'); }
+  public function siteBeforeRestore($ctx) { return $this->seen($ctx, 'site.before.restore'); }
+  public function siteAfterRestore($ctx) { return $this->seen($ctx, 'site.after.restore'); }
   public function siteBeforeExport($ctx) { return $this->seen($ctx, 'site.before.export'); }
   public function siteAfterExport($ctx) { return $this->seen($ctx, 'site.after.export'); }
   public function userBeforeLogin($ctx) { return $this->seen($ctx, 'user.before.login'); }
