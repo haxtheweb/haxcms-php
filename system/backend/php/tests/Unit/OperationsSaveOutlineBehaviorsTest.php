@@ -208,6 +208,279 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
     }
 
     // =========================================================================
+    // pathauto off: a nested address is kept on a save that does not change
+    // it (haxtheweb/issues#3542, checked while testing D12). Needs HAXCMS's
+    // real slug rule: the stand-in the other tests use turns "/" into "-"
+    // =========================================================================
+
+    public function testPathautoOffKeepsANestedAddressOnAnUnchangedSave(): void
+    {
+        // the real slug rule keeps "/"; the stand-in other tests use does not
+        $this->haxcms->realSlugRule = true;
+        $this->buildSite(false);
+        $result = $this->save(array(
+            $this->newPage('parent', 'Parent', array('slug' => 'parent', 'contents' => '<p>Parent</p>')),
+            $this->newPage('first', 'First child', array(
+                'parent' => 'parent',
+                'indent' => 1,
+                'slug' => 'parent/first-child',
+                'contents' => '<p>First</p>',
+            )),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        // the outline designer sends every page back as it is
+        $result = $this->save(array(
+            $this->sent($this->byTitle('Parent')),
+            $this->sent($this->byTitle('First child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent', $this->byTitle('Parent')->slug);
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        // and again, after a sibling is added under the same parent
+        $result = $this->save(array(
+            $this->sent($this->byTitle('Parent')),
+            $this->sent($this->byTitle('First child')),
+            $this->newPage('second', 'Second child', array(
+                'parent' => $this->byTitle('Parent')->id,
+                'indent' => 1,
+                'order' => 1,
+                'slug' => 'parent/second-child',
+                'contents' => '<p>Second</p>',
+            )),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        $this->assertSame('parent/second-child', $this->byTitle('Second child')->slug);
+    }
+
+    // =========================================================================
+    // order: contiguous after every save (haxtheweb/issues#3542 D12)
+    // Same scenarios, same names, in haxcms-nodejs
+    // test/unit/save-outline-order-compaction.test.cjs
+    // =========================================================================
+
+    /** Home, About, Contact, Parent (with First child, Second child). */
+    private function buildOutlineSite(): array
+    {
+        // pathauto on, as a new site has it (the haxcms-nodejs twin uses createSite)
+        $this->buildSite(true);
+        $result = $this->save(array(
+            $this->newPage('home', 'Home', array('contents' => '<p>Home body</p>')),
+            $this->newPage('about', 'About', array('order' => 1, 'contents' => '<p>About body</p>')),
+            $this->newPage('contact', 'Contact', array('order' => 2, 'contents' => '<p>Contact</p>')),
+            $this->newPage('parent', 'Parent', array('order' => 3, 'contents' => '<p>Parent</p>')),
+            $this->newPage('first', 'First child', array('parent' => 'parent', 'indent' => 1, 'order' => 0, 'contents' => '<p>First</p>')),
+            $this->newPage('second', 'Second child', array('parent' => 'parent', 'indent' => 1, 'order' => 1, 'contents' => '<p>Second</p>')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        return $this->readItems();
+    }
+
+    private function itemIn(array $items, string $title)
+    {
+        foreach ($items as $item) {
+            if ($item->title === $title) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
+    /** [title, order] for the pages under one parent, in order. */
+    private function groupOrders($parentTitle): array
+    {
+        $items = $this->readItems();
+        $parent = $parentTitle === null ? null : $this->itemIn($items, $parentTitle);
+        $group = array_values(array_filter($items, function ($i) use ($parent) {
+            $p = isset($i->parent) && $i->parent !== '' ? $i->parent : null;
+            return $p === ($parent ? $parent->id : null);
+        }));
+        usort($group, function ($a, $b) {
+            return $a->order <=> $b->order;
+        });
+        return array_map(function ($i) {
+            return array($i->title, $i->order);
+        }, $group);
+    }
+
+    private function assertContiguous(): void
+    {
+        $groups = array();
+        foreach ($this->readItems() as $i) {
+            $key = isset($i->parent) && $i->parent !== null ? (string) $i->parent : '';
+            $groups[$key][] = $i->order;
+        }
+        foreach ($groups as $key => $orders) {
+            sort($orders);
+            $this->assertSame(range(0, count($orders) - 1), $orders, 'orders under ' . ($key === '' ? 'the top level' : $key) . ' are 0..n-1');
+        }
+    }
+
+    /** a page as stored, less order and metadata.updated */
+    private function stable($item): array
+    {
+        $copy = json_decode(json_encode($item), true);
+        unset($copy['order']);
+        if (isset($copy['metadata'])) {
+            unset($copy['metadata']['updated']);
+        }
+        return $copy;
+    }
+
+    private function assertOnlyOrderChanged(array $before, array $moved): void
+    {
+        $after = $this->readItems();
+        foreach ($before as $item) {
+            if (in_array($item->title, $moved, true)) {
+                continue;
+            }
+            foreach ($after as $now) {
+                if ($now->id === $item->id) {
+                    $this->assertSame($this->stable($item), $this->stable($now), $item->title . ' unchanged');
+                }
+            }
+        }
+        foreach ($after as $i) {
+            $this->assertIsInt($i->order);
+        }
+    }
+
+    #[TestDox('order: an indent leaves no gap in the group it left')]
+    public function testOrderAnIndentLeavesNoGap(): void
+    {
+        $before = $this->buildOutlineSite();
+        $by = function ($t) use ($before) { return $this->itemIn($before, $t); };
+        $result = $this->save(array(
+            $this->sent($by('Home')),
+            $this->sent($by('About'), array('parent' => $by('Home')->id, 'indent' => 1, 'order' => 0)),
+            $this->sent($by('Contact')),
+            $this->sent($by('Parent')),
+            $this->sent($by('First child')),
+            $this->sent($by('Second child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Home', 0), array('Contact', 1), array('Parent', 2)), $this->groupOrders(null));
+        $this->assertSame(array(array('About', 0)), $this->groupOrders('Home'));
+        $this->assertContiguous();
+        $this->assertOnlyOrderChanged($before, array('About'));
+    }
+
+    #[TestDox('order: an outdent leaves no gap among the children it left')]
+    public function testOrderAnOutdentLeavesNoGap(): void
+    {
+        $before = $this->buildOutlineSite();
+        $by = function ($t) use ($before) { return $this->itemIn($before, $t); };
+        $result = $this->save(array(
+            $this->sent($by('Home')),
+            $this->sent($by('About')),
+            $this->sent($by('Contact')),
+            $this->sent($by('Parent')),
+            $this->sent($by('First child'), array('parent' => null, 'indent' => 0, 'order' => 4)),
+            $this->sent($by('Second child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Home', 0), array('About', 1), array('Contact', 2), array('Parent', 3), array('First child', 4)), $this->groupOrders(null));
+        $this->assertSame(array(array('Second child', 0)), $this->groupOrders('Parent'));
+        $this->assertContiguous();
+        $this->assertOnlyOrderChanged($before, array('First child'));
+    }
+
+    #[TestDox('order: deleting a parent moves its children up, numbered in its place')]
+    public function testOrderDeletingAParentMovesItsChildrenUp(): void
+    {
+        $before = $this->buildOutlineSite();
+        $by = function ($t) use ($before) { return $this->itemIn($before, $t); };
+        $result = $this->save(array(
+            $this->sent($by('Home')),
+            $this->sent($by('About')),
+            $this->sent($by('Contact')),
+            $this->sent($by('Parent'), array('delete' => true)),
+            $this->sent($by('First child')),
+            $this->sent($by('Second child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Home', 0), array('About', 1), array('Contact', 2), array('First child', 3), array('Second child', 4)), $this->groupOrders(null));
+        $this->assertContiguous();
+        $this->assertOnlyOrderChanged($before, array('Parent', 'First child', 'Second child'));
+        $first = $this->byTitle('First child');
+        $this->assertNull($first->parent);
+        $this->assertSame(0, $first->indent);
+    }
+
+    #[TestDox('order: deleting a page leaves no gap after it')]
+    public function testOrderDeletingAPageLeavesNoGap(): void
+    {
+        $before = $this->buildOutlineSite();
+        $by = function ($t) use ($before) { return $this->itemIn($before, $t); };
+        $result = $this->save(array(
+            $this->sent($by('Home')),
+            $this->sent($by('About'), array('delete' => true)),
+            $this->sent($by('Contact')),
+            $this->sent($by('Parent')),
+            $this->sent($by('First child')),
+            $this->sent($by('Second child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Home', 0), array('Contact', 1), array('Parent', 2)), $this->groupOrders(null));
+        $this->assertSame(array(array('First child', 0), array('Second child', 1)), $this->groupOrders('Parent'));
+        $this->assertContiguous();
+        $this->assertOnlyOrderChanged($before, array('About'));
+    }
+
+    #[TestDox('order: a new page at the top takes 0 and the others follow')]
+    public function testOrderANewPageAtTheTop(): void
+    {
+        $before = $this->buildOutlineSite();
+        $sent = array($this->newPage('brand-new', 'Brand new', array('order' => 0)));
+        foreach (array('Home', 'About', 'Contact', 'Parent', 'First child', 'Second child') as $t) {
+            $sent[] = $this->sent($this->itemIn($before, $t));
+        }
+        $result = $this->save($sent);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Brand new', 0), array('Home', 1), array('About', 2), array('Contact', 3), array('Parent', 4)), $this->groupOrders(null));
+        $this->assertContiguous();
+        $this->assertOnlyOrderChanged($before, array());
+        // the new page carries the flags the editor shows (D11)
+        $made = $this->byTitle('Brand new');
+        $this->assertTrue($made->metadata->published);
+        $this->assertFalse($made->metadata->locked);
+        $this->assertFalse($made->metadata->hideInMenu);
+    }
+
+    #[TestDox('order: a save that changes nothing leaves a contiguous outline as it was')]
+    public function testOrderASaveThatChangesNothing(): void
+    {
+        $before = $this->buildOutlineSite();
+        $result = $this->save(array_map(function ($i) { return $this->sent($i); }, $before));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        foreach ($before as $item) {
+            $this->assertSame($item->order, $this->byId($item->id)->order, $item->title . ' keeps its order');
+        }
+        $this->assertOnlyOrderChanged($before, array());
+    }
+
+    #[TestDox('order: a gap left by an older save is closed by the next one')]
+    public function testOrderAnOldGapIsClosed(): void
+    {
+        $this->buildOutlineSite();
+        $file = $this->siteDir() . '/site.json';
+        $manifest = json_decode(file_get_contents($file));
+        $set = array('Home' => 0, 'About' => 1, 'Contact' => 10, 'Parent' => 8);
+        foreach ($manifest->items as $i) {
+            if (isset($set[$i->title])) {
+                $i->order = $set[$i->title];
+            }
+        }
+        file_put_contents($file, json_encode($manifest, JSON_PRETTY_PRINT));
+        $before = $this->readItems();
+        $result = $this->save(array_map(function ($i) { return $this->sent($i); }, $before));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array(array('Home', 0), array('About', 1), array('Parent', 2), array('Contact', 3)), $this->groupOrders(null));
+        $this->assertContiguous();
+    }
+
+    // =========================================================================
     // delete flag
     // =========================================================================
 
@@ -735,6 +1008,17 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
 class SaveOutlineBehaviorsTestHaxcms extends OperationsTestHaxcms
 {
     public $outlineSchema;
+    /** use HAXCMS's own slug rule (keeps "/") instead of the test stand-in */
+    public $realSlugRule = false;
+
+    public function generateSlugName($name)
+    {
+        if (!$this->realSlugRule) {
+            return parent::generateSlugName($name);
+        }
+        $real = (new ReflectionClass('HAXCMS'))->newInstanceWithoutConstructor();
+        return $real->generateSlugName($name);
+    }
 
     public function __construct()
     {

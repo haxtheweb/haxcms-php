@@ -1,5 +1,6 @@
 <?php
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 require_once __DIR__ . '/OperationsTestHaxcms.php';
 
@@ -371,6 +372,90 @@ class OutlineLockAndOrphansTest extends TestCase
         ), $this->shape());
     }
 
+    /**
+     * P > A (A1, A2), B, C (C1, C2), D. site.json lists the sub-pages before
+     * their parents and B (as an import writes them), so where two pages end
+     * up sharing an order, position in site.json does not hide it.
+     */
+    private function buildSiblings(): void
+    {
+        $this->buildSite();
+        $kid = function ($id, $title, $parent, $order) {
+            return $this->newPage($id, $title, array('parent' => $parent, 'indent' => 2, 'order' => $order, 'contents' => '<p>' . $id . '</p>'));
+        };
+        $result = $this->save(array(
+            $this->newPage('p', 'P', array('contents' => '<p>p</p>')),
+            $this->newPage('a', 'A', array('parent' => 'p', 'indent' => 1, 'order' => 0, 'contents' => '<p>a</p>')),
+            $this->newPage('b', 'B', array('parent' => 'p', 'indent' => 1, 'order' => 1, 'contents' => '<p>b</p>')),
+            $this->newPage('c', 'C', array('parent' => 'p', 'indent' => 1, 'order' => 2, 'contents' => '<p>c</p>')),
+            $this->newPage('d', 'D', array('parent' => 'p', 'indent' => 1, 'order' => 3, 'contents' => '<p>d</p>')),
+            $kid('a1', 'A1', 'a', 0),
+            $kid('a2', 'A2', 'a', 1),
+            $kid('c1', 'C1', 'c', 0),
+            $kid('c2', 'C2', 'c', 1),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        // sub-pages first in site.json
+        $decoded = json_decode(file_get_contents($this->siteDir() . '/site.json'));
+        $kids = array();
+        $rest = array();
+        foreach ($decoded->items as $item) {
+            if ((int) $item->indent === 2) {
+                $kids[] = $item;
+            }
+            else {
+                $rest[] = $item;
+            }
+        }
+        $decoded->items = array_merge(array_reverse($kids), $rest);
+        file_put_contents($this->siteDir() . '/site.json', json_encode($decoded, JSON_PRETTY_PRINT));
+    }
+
+    /** P's children as "title:order", in order. */
+    private function childrenOf(string $title): array
+    {
+        $parent = $this->byTitle($title);
+        $kids = array();
+        foreach ($this->readItems() as $item) {
+            if ($item->parent === $parent->id) {
+                $kids[] = $item;
+            }
+        }
+        usort($kids, function ($x, $y) {
+            return (int) $x->order - (int) $y->order;
+        });
+        return array_map(function ($i) {
+            return $i->title . ':' . (int) $i->order;
+        }, $kids);
+    }
+
+    public static function siblingListings(): array
+    {
+        return array('listed as stored' => array(false), 'listed last first' => array(true));
+    }
+
+    #[TestDox('bulk delete: two deleted siblings\' children each take their own parent\'s place')]
+    #[DataProvider('siblingListings')]
+    public function testBulkDeleteTwoSiblingsEachKeepTheirPlace(bool $reversed): void
+    {
+        $this->buildSiblings();
+        $gone = array($this->byTitle('A')->id => true, $this->byTitle('C')->id => true);
+        $items = $this->readItems();
+        if ($reversed) {
+            $items = array_reverse($items);
+        }
+        $out = array();
+        foreach ($items as $i) {
+            $out[] = isset($gone[$i->id]) ? $this->sent($i, array('delete' => true)) : $this->sent($i);
+        }
+        $result = $this->save($out);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        // what outline-designer shows: each deleted page's children where it
+        // was. Handling A first used to put C's children on top of B's place
+        // (A1 A2 C1 B C2 D; haxtheweb/issues#3542)
+        $this->assertSame(array('A1:0', 'A2:1', 'B:2', 'C1:3', 'C2:4', 'D:5'), $this->childrenOf('P'));
+    }
+
     #[TestDox('bulk delete: deleting a whole branch, as outline-designer does, moves nothing')]
     public function testBulkDeleteWholeBranchMovesNothing(): void
     {
@@ -380,9 +465,11 @@ class OutlineLockAndOrphansTest extends TestCase
             return isset($gone[$i->id]) ? $this->sent($i, array('delete' => true)) : $this->sent($i);
         });
         $this->assertArrayHasKey('items', $result, json_encode($result));
+        // Quiz is Unit's only child left, so it is numbered 0: no gap where
+        // the deleted Lesson was (haxtheweb/issues#3542 D12)
         $this->assertSame(array(
             array('Next unit', null, 1, 0, 'next-unit'),
-            array('Quiz', 'Unit', 1, 1, 'unit/quiz'),
+            array('Quiz', 'Unit', 0, 1, 'unit/quiz'),
             array('Unit', null, 0, 0, 'unit'),
         ), $this->shape());
     }

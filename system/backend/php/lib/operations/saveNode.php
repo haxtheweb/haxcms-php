@@ -2,6 +2,7 @@
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../PageImageCuts.php';
+include_once dirname(__FILE__) . '/../PageSaveSummary.php';
 trait OperationsRouteSaveNode {
   public function saveNode() {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $this->params['site']['name'])) {
@@ -175,13 +176,17 @@ trait OperationsRouteSaveNode {
               // add the item back into the outline schema
               $site->manifest->addItem($item);
               $site->manifest->save();
-              $site->gitCommit('Page added:' . $item->title . ' (' . $item->id . ')');
+              $site->gitCommit('Page added: ' . $item->title . ' (' . $item->id . ')');
               // possible the item-id had to be made by back end
               $data["attributes"]["item-id"] = $item->id;
             }
             // now this should exist if it didn't a minute ago
             $page = $site->loadNode($data["attributes"]["item-id"]);
             $sanitizedContent = SanitizeContent::sanitizeHTMLForStorage($data['content']);
+            // what the page was before this save, for the commit summary
+            $sendsDescription = isset($data["attributes"]["description"]) && $data["attributes"]["description"] != '';
+            $detailsBeforeSave = PageSaveSummary::detailsSnapshot($page, $sendsDescription);
+            $contentBeforeSave = (string) $site->getPageContent($page);
             // DRAFT plugin platform (haxtheweb/issues#3356, mirrors haxcms-nodejs#138): page.before.save
             // (entity.before.update on page) may change the content or the plugin's own metadata.plugins.<id>
             // fields, or veto the save before anything is written
@@ -541,7 +546,12 @@ trait OperationsRouteSaveNode {
                 $site->manifest->save();
                 $site->updateAlternateFormats();
                 $site->gitCommit(
-                  'Page updated: ' . $page->title . ' (' . $page->id . ')'
+                  PageSaveSummary::summary(
+                    $page,
+                    $detailsBeforeSave,
+                    PageSaveSummary::detailsSnapshot($page, $sendsDescription),
+                    $contentBeforeSave !== $sanitizedContent
+                  )
                 );
                 if (getenv('HAXCMS_PLUGINS') !== 'off') {
                   $afterRecord = json_decode(json_encode($page), true);

@@ -64,6 +64,10 @@ class HAXCMSLocalizationSettingsService
     if (is_null($value) || $value === '') {
       return null;
     }
+    // an object or list is no language code (haxcms-nodejs refuses it too)
+    if (!is_scalar($value)) {
+      return null;
+    }
     $value = (string) $value;
     $known = HAXCMSLanguageRegistry::matchLanguageCode($value);
     if ($known !== null) {

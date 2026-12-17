@@ -169,9 +169,23 @@ class ThemeSettingsRouteTest extends TestCase
         $this->assertFalse(is_dir($this->site->siteDirectory . '/_config/themes'));
     }
 
-    public function testNoFormUnknownThemeAndBadNameAre404()
+    /**
+     * haxtheweb/issues#3542 E6: a site on a theme with no settings read them
+     * on every load and logged a 404 each time. Same cases in haxcms-nodejs
+     * theme-settings-routes.test.cjs.
+     */
+    public function testAThemeWithoutAFormReadsAsAnEmptyFormAndCannotBeSaved()
     {
-        foreach (array('plain-theme', 'not-a-theme', '../clean-one') as $name) {
+        $read = $this->call('GET', 'plain-theme');
+        $this->assertSame(200, $read['code']);
+        $this->assertSame(array('theme' => 'plain-theme', 'fields' => array(), 'values' => array(), 'saved' => false), $read['data']['data']);
+        http_response_code(200);
+        $this->assertSame(404, $this->call('POST', 'plain-theme', array('values' => array('tagline' => 'x')))['code']);
+    }
+
+    public function testUnknownThemeAndBadNameAre404()
+    {
+        foreach (array('not-a-theme', '../clean-one', '') as $name) {
             http_response_code(200);
             $this->assertSame(404, $this->call('GET', $name)['code'], $name);
         }
@@ -202,7 +216,11 @@ class ThemeSettingsRouteTest extends TestCase
         ));
         mkdir($this->site->siteDirectory . '/custom', 0700, true);
         file_put_contents($this->site->siteDirectory . '/custom/theme-settings.json', json_encode(self::FORM));
-        $this->assertSame(404, $this->call('GET', 'plain-theme')['code']);
+        // the registry's entry (no form) is what counts: an empty form, not
+        // the one site.json names
+        $read = $this->call('GET', 'plain-theme');
+        $this->assertSame(200, $read['code']);
+        $this->assertSame(array(), $read['data']['data']['fields']);
     }
 
     public function testAFormReachedThroughALinkOutOfTheSiteIsNoForm()
@@ -216,6 +234,11 @@ class ThemeSettingsRouteTest extends TestCase
         mkdir($outside, 0700, true);
         file_put_contents($outside . '/theme-settings.json', json_encode(self::FORM));
         symlink($outside, $this->site->siteDirectory . '/custom');
-        $this->assertSame(404, $this->call('GET', 'custom-geo-theme')['code']);
+        // the site's own theme with no readable form: an empty form
+        $read = $this->call('GET', 'custom-geo-theme');
+        $this->assertSame(200, $read['code']);
+        $this->assertSame(array(), $read['data']['data']['fields']);
+        http_response_code(200);
+        $this->assertSame(404, $this->call('POST', 'custom-geo-theme', array('values' => array('tagline' => 'x')))['code']);
     }
 }

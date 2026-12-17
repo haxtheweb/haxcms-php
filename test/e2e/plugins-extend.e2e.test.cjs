@@ -14,9 +14,11 @@
 //   I4  the dashboard's contributions now offer the Astro importer.
 //   I9  import a small Starlight site (the zip from the plugin's own test
 //       cases) through the importer: a site with its pages comes back.
-//   I3  turn Astro off. Review offers the two it no longer needs, unchecked,
-//       under "No longer needed (optional)"; pick both, Save changes. All
-//       three are off, and the importer is no longer offered or accepted.
+//   I3  turn Astro off. Review offers the two it no longer needs under
+//       "No longer needed (optional)", each switch reading "Keep <plugin> on"
+//       and switched on (haxtheweb/issues#3542 H1); switch both off, Save
+//       changes. All three are off, and the importer is no longer offered or
+//       accepted.
 //
 // Constraints honored: CommonJS (.cjs), require(), globalThis (not window),
 // node:test + node:assert/strict.
@@ -286,9 +288,11 @@ test(
       2,
       "the review offers the two plugins Astro no longer needs",
     );
+    // each switch is "Keep <plugin> on" and starts on: turning it off is
+    // the optional choice (haxtheweb/issues#3542 H1)
     assert.ok(
-      releasable.every((r) => !r.checked),
-      "they are offered unchecked",
+      releasable.every((r) => r.checked),
+      "they are offered switched on (kept)",
     );
     assert.ok(
       /No longer needed/.test(await reviewText()),
@@ -306,6 +310,7 @@ test(
         }
         return acc;
       };
+      // switching each off releases it with Astro
       walk(document, []).forEach((el) => el.click());
     });
     await clickByRole(page, "button", "Save changes");

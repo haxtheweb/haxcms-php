@@ -1180,6 +1180,8 @@ class HAXCMSSite
             $GLOBALS['HAXCMS']->getThemes()
           );
         }
+        // published, locked and hideInMenu are always written for a new page
+        SanitizeContent::applyNewPageFlags($page);
         // an imported page keeps its own created / updated times
         $times = SanitizeContent::pageTimestamps($metadata, time());
         $page->metadata->created = $times['created'];
@@ -1317,6 +1319,12 @@ class HAXCMSSite
                         foreach ($this->manifest->items as $stored) {
                             if ($stored && isset($stored->id) && $stored->id === $addedPage->id) {
                                 $stored->description = $text;
+                                // the page's generated files (.json, .md,
+                                // .yaml) carry its details too, and page
+                                // history compares against them: write them
+                                // again so the site's first commit has the
+                                // description
+                                $this->writePageAlternateFormats($stored);
                                 break;
                             }
                         }
@@ -2766,6 +2774,8 @@ class HAXCMSSite
           $cleanTitle = $GLOBALS['HAXCMS']->cleanTitle($item->title);
           $item->slug = $this->getUniqueSlugName($cleanTitle, $item, true);
         }
+        // published, locked and hideInMenu are always written for a new page
+        SanitizeContent::applyNewPageFlags($item);
         $item->metadata->created = time();
         $item->metadata->updated = time();
         return $item;

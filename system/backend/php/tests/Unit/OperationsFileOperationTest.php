@@ -497,6 +497,14 @@ class OperationsFileOperationTest extends TestCase
     // scale — happy path
     // =========================================================================
 
+    /** a PNG larger than every scale size, so scaling has something to do */
+    private function writeLargePng(string $relative, int $side = 2000): void
+    {
+        $img = imagecreatetruecolor($side, $side);
+        imagepng($img, $this->siteRoot . '/' . $relative);
+        imagedestroy($img);
+    }
+
     public function testFileOperationScaleCreatesScaledOutputAndCommits(): void
     {
         $this->haxcms->validRequestToken = true;
@@ -507,6 +515,8 @@ class OperationsFileOperationTest extends TestCase
             'path' => 'files/test.png',
             'size' => 'sm',
         );
+        // larger than sm (480px): scaling never enlarges
+        $this->writeLargePng('files/test.png');
         $result = $this->ops->fileOperation();
         $this->assertSame(200, $result['status']);
         $this->assertSame('scale', $result['data']['operation']);
@@ -579,6 +589,33 @@ class OperationsFileOperationTest extends TestCase
 
     // =========================================================================
     // scale — default preset when size key invalid
+    /**
+     * haxtheweb/issues#3542 F3: scaling never enlarges, and says so. The
+     * 20x15 fixture is smaller than xs (150px): it is skipped, not
+     * re-encoded, and nothing is committed (same in haxcms-nodejs).
+     */
+    public function testFileOperationScaleSkipsAnImageAlreadySmaller(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $before = file_get_contents($this->siteRoot . '/files/test.png');
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'operation' => 'scale',
+            'path' => 'files/test.png',
+            'size' => 'xs',
+        );
+        $result = $this->ops->fileOperation();
+        $this->assertSame(200, $result['status']);
+        $this->assertSame(0, $result['data']['scaled']);
+        $this->assertSame(1, $result['data']['skipped']);
+        $this->assertSame('already-smaller', $result['data']['skippedReason']);
+        $this->assertSame('xs', $result['data']['size']);
+        $this->assertSame('files/test.png', $result['data']['file']['path']);
+        $this->assertSame(array(), $this->haxcms->loadedSite->gitCommits);
+        $this->assertSame($before, file_get_contents($this->siteRoot . '/files/test.png'));
+    }
+
     // =========================================================================
 
     public function testFileOperationScaleDefaultsToMdPresetWhenSizeInvalid(): void
@@ -591,12 +628,15 @@ class OperationsFileOperationTest extends TestCase
             'path' => 'files/test.png',
             'size' => 'gigantic',
         );
+        // larger than md (800px): scaling never enlarges
+        $this->writeLargePng('files/test.png');
         $result = $this->ops->fileOperation();
         $this->assertSame(200, $result['status']);
         $this->assertSame('scale', $result['data']['operation']);
         $this->assertSame('files/test.png', $result['data']['path']);
 
-        // md default verified via commit message (data.size no longer returned)
+        // md default, in the commit message and data.size
+        $this->assertSame('md', $result['data']['size']);
         $site = $this->haxcms->loadedSite;
         $this->assertStringContainsString('File scaled (md)', $site->gitCommits[0]);
     }

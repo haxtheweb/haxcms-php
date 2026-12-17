@@ -1333,12 +1333,6 @@ parameters:
 			path: lib/systemRoutes/v1/imports/convertWordpressToSite.php
 
 		-
-			message: '#^Access to an undefined property DOMNode\:\:\$tagName\.$#'
-			identifier: property.notFound
-			count: 1
-			path: lib/systemRoutes/v1/imports/importUtils.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between ''application/octet…''\|''image/bmp''\|''image/gif''\|''image/jpeg''\|''image/png''\|''image/tiff''\|''image/webp'' and ''image/svg\+xml'' will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1

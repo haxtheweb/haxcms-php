@@ -242,12 +242,16 @@ trait OperationsRouteSaveFile {
       $fileResult = $file->save($upload, $site, $page, null, $subfolder);
       if ($fileResult['status'] == 500) {
         // a file refused for what it is answers 400; a failed write stays 500
-        return array(
-          '__failed' => array(
-            'status' => HAXCMSFile::uploadRejectionStatus($fileResult['data']),
-            'message' => $fileResult['data'],
-          )
+        $failed = array(
+          'status' => HAXCMSFile::uploadRejectionStatus($fileResult['data']),
+          'message' => $fileResult['data'],
         );
+        // a refused file type also says which extension was refused and
+        // which ones this site accepts (and its message code)
+        if (isset($fileResult['refusal']) && is_array($fileResult['refusal'])) {
+          $failed['refusal'] = $fileResult['refusal'];
+        }
+        return array('__failed' => $failed);
       }
       // Security (SEC-UPLOAD, SEC-EXEC): use the server-sanitized filename
       // from the save result (data.file.name) instead of the raw attacker-

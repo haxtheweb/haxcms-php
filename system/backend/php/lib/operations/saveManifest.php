@@ -56,6 +56,20 @@ trait OperationsRouteSaveManifest {
         if ($isScopedDetailsPayload) {
           $this->applyScopedDetailsManifestPayload($site, $this->params);
         }
+        else if (
+          !isset($this->params['manifest']) || !is_array($this->params['manifest']) ||
+          !isset($this->params['manifest']['site']) || !is_array($this->params['manifest']['site']) ||
+          !isset($this->params['manifest']['theme']) || !is_array($this->params['manifest']['theme'])
+        ) {
+          // the full settings form sends manifest.site and manifest.theme;
+          // without them there is nothing to save (same in haxcms-nodejs)
+          return array(
+            '__failed' => array(
+              'status' => 400,
+              'message' => 'Invalid manifest payload',
+            )
+          );
+        }
         else {
         $site->manifest->title = strip_tags(
             $this->params['manifest']['site']['manifest-title']

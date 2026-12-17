@@ -100,6 +100,31 @@
       "name": "white space runs collapse and are trimmed",
       "body": "  <p>  a \t\t b  </p>\n\n",
       "expected": "a b"
+    },
+    {
+      "name": "a page that starts with a link written as its address",
+      "body": "<p><a href=\"https://www.youtube.com/watch?v=abc123\">https://www.youtube.com/watch?v=abc123</a></p><p>Rerun new page body.</p>",
+      "expected": "Rerun new page body."
+    },
+    {
+      "name": "a page that starts with a video",
+      "body": "<video-player source=\"https://www.youtube.com/watch?v=abc123\">https://www.youtube.com/watch?v=abc123</video-player><p>Rerun new page body.</p>",
+      "expected": "Rerun new page body."
+    },
+    {
+      "name": "media embeds and their text are skipped",
+      "body": "<iframe src=\"https://example.com/embed\">Your browser cannot show this</iframe><audio-player source=\"a.mp3\">a.mp3 transcript</audio-player><video controls><a href=\"v.mp4\">Download</a></video><p>Readable text.</p>",
+      "expected": "Readable text."
+    },
+    {
+      "name": "addresses inside prose are left out, other words kept",
+      "body": "<p>See https://example.com/a?b=c and www.example.org for more: e.g. mailto works.</p>",
+      "expected": "See and for more: e.g. mailto works."
+    },
+    {
+      "name": "a video-player does not hide a later video word",
+      "body": "<p>video</p><video-player source=\"x\"></video-player><p>videos are fun</p>",
+      "expected": "video videos are fun"
     }
   ]
 }

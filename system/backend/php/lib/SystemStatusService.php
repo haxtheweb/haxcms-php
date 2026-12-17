@@ -23,9 +23,13 @@ class HAXCMSSystemStatusService
         return $normalized;
     }
 
+    /**
+     * The runtime as a person reads it: its name and full version
+     * ("PHP 8.4.1"). haxcms-nodejs answers "Node.js 24.21.0" in the same shape.
+     */
     private static function getRuntimeVersionLabel()
     {
-        return 'php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+        return 'PHP ' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION;
     }
 
     private static function getServerVersionLabel()

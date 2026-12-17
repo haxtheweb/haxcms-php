@@ -3,7 +3,8 @@
  * Page structure history (haxtheweb/issues#3191). Mirrors haxcms-nodejs
  * src/lib/structureHistory.js; keep the two in step.
  *
- * Outline saves (moves, renames, publish toggles) only change site.json, so
+ * Outline saves (moves, renames, publish toggles) and page detail changes
+ * (description, tags) only change site.json, so
  * `git log -- <page file>` never shows them in a page's revision history.
  * This reads site.json at each recent commit that touched it and reports the
  * commits where one item's outline entry changed, with before/after values.
@@ -16,8 +17,8 @@ class StructureHistory
     // how many of the most recent site.json commits are inspected per request
     const STRUCTURE_SCAN_LIMIT = 300;
 
-    private static $topLevelFields = array('title', 'slug', 'parent', 'order');
-    private static $metadataFields = array('published', 'hideInMenu', 'locked');
+    private static $topLevelFields = array('title', 'description', 'slug', 'parent', 'order');
+    private static $metadataFields = array('published', 'hideInMenu', 'locked', 'tags');
 
     /**
      * Read many blobs with one `git cat-file --batch` process. Returns an
@@ -180,6 +181,16 @@ class StructureHistory
         if (is_bool($value)) {
             return $value ? 'true' : 'false';
         }
+        if (is_array($value) && array_values($value) === $value) {
+            // a list (page tags) reads as its text entries, comma separated
+            $entries = array();
+            foreach ($value as $entry) {
+                if (is_string($entry) || is_int($entry) || is_float($entry)) {
+                    $entries[] = (string) $entry;
+                }
+            }
+            return implode(', ', $entries);
+        }
         if (is_array($value) || is_object($value)) {
             return '';
         }
@@ -213,6 +224,7 @@ class StructureHistory
         $parentId = isset($item['parent']) && $item['parent'] ? (string) $item['parent'] : '';
         $snapshot = array(
             'title' => self::displayValue(isset($item['title']) ? $item['title'] : null),
+            'description' => self::displayValue(isset($item['description']) ? $item['description'] : null),
             'slug' => self::displayValue(isset($item['slug']) ? $item['slug'] : null),
             'parent' => $parentId === ''
                 ? ''
@@ -231,6 +243,8 @@ class StructureHistory
                 // reads as 'true' and only an explicit false is unpublished
                 $value = array_key_exists($field, $metadata) ? $metadata[$field] : null;
                 $snapshot[$field] = ($value === false || $value === 'false') ? 'false' : 'true';
+            } elseif ($field === 'tags') {
+                $snapshot[$field] = self::displayValue(isset($metadata[$field]) ? $metadata[$field] : null);
             } else {
                 // hideInMenu and locked: unset and false read the same
                 $snapshot[$field] = (isset($metadata[$field]) && $metadata[$field] === true) ? 'true' : 'false';

@@ -685,6 +685,19 @@ class ServicesTest extends TestCase
     // HAXCMSSystemStatusService (lib/SystemStatusService.php)
     // ====================================================================
 
+    /**
+     * haxtheweb/issues#3542 H3: the runtime reads as its name and full
+     * version ("PHP 8.4.1"); haxcms-nodejs answers "Node.js 24.21.0".
+     */
+    public function testSystemStatusNamesTheRuntimeWithItsFullVersion(): void
+    {
+        $method = new ReflectionMethod(HAXCMSSystemStatusService::class, 'getRuntimeVersionLabel');
+        $method->setAccessible(true);
+        $label = $method->invoke(null);
+        $this->assertSame('PHP ' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.' . PHP_RELEASE_VERSION, $label);
+        $this->assertMatchesRegularExpression('/^PHP \d+\.\d+\.\d+$/', $label);
+    }
+
     public function testSystemStatusBuildStatusReportSummaryFromOptions(): void
     {
         // Pass full options so no network/exec/ini path is hit.

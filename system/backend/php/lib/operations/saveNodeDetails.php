@@ -454,6 +454,14 @@ trait OperationsRouteSaveNodeDetails {
           break;
       }
 
+      // a page details change is a change to the page: its updated time
+      // moves, the same as a content save (a move in the outline is not)
+      if (in_array($operation, $pageDetailOperations, true)) {
+        if (!isset($page->metadata)) {
+          $page->metadata = new stdClass();
+        }
+        $page->metadata->updated = time();
+      }
       // no gaps or repeats left behind in the old or the new group, and
       // indent is the page's depth, for the moved page and the branch under it
       if ($isOutlineOperation) {

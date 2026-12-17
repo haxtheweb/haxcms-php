@@ -553,9 +553,12 @@ class OperationsSaveOutlineFailureTest extends TestCase
                 array('id' => 'c', 'title' => 'C', 'parent' => null, 'indent' => 0, 'order' => $order, 'metadata' => array()),
             ));
             $this->assertArrayNotHasKey('__failed', $result);
+            // read as 0, so C ties with A (order 0) and the tie goes by
+            // position in site.json, A first: numbered 0..n-1 that makes C
+            // 1 (haxtheweb/issues#3542 D12). Never null, never text.
             foreach (json_decode($this->siteJson())->items as $item) {
                 if ($item->id === 'c') {
-                    $this->assertSame(0, $item->order);
+                    $this->assertSame(1, $item->order);
                 }
             }
         }

@@ -138,6 +138,49 @@ class HAXCMSFile
     }
 
     /**
+     * The refusal for a file whose type this site does not accept. The
+     * message names the file's extension and says the site's accepted file
+     * types decide it; the data carries the extension and the accepted
+     * extensions (from the same checks the upload runs), so the editor can
+     * list them. A type outside the safe list keeps the
+     * UPLOAD_TYPE_NOT_ALLOWED message code, with the extension and the
+     * accepted list as its params; a safe type the Media settings turned off
+     * keeps its own message, which names the setting. Same answer as
+     * haxcms-nodejs HAXCMSFile.typeRefusalData.
+     */
+    public static function typeRefusalData($name, $settings, $message = '')
+    {
+        // the text after the name's last dot ('' for a name with none, or
+        // one that only starts with a dot), lower case, letters and digits only
+        $parts = preg_split('#[/\\\\]#', (string) $name);
+        $base = (string) end($parts);
+        $dot = strrpos($base, '.');
+        $extension = ($dot !== false && $dot > 0) ? substr($base, $dot + 1) : '';
+        $extension = preg_replace('/[^a-z0-9]/', '', strtolower($extension));
+        $limits = HAXCMSMediaSettingsService::uploadLimits(is_array($settings) ? $settings : array());
+        $accepted = $limits['acceptedExtensions'];
+        if ($message !== '') {
+            return array('message' => $message, 'extension' => $extension, 'acceptedExtensions' => $accepted);
+        }
+        // matched by the UPLOAD_TYPE_NOT_ALLOWED patterns in haxcms-api-codes.json
+        $refusal = 'File type not allowed: '
+            . ($extension !== '' ? '.' . $extension . ' files are' : 'files with no extension are')
+            . " not among this site's accepted file types";
+        return array(
+            'message' => $refusal,
+            'code' => 'UPLOAD_TYPE_NOT_ALLOWED',
+            'params' => array(
+                'extension' => $extension !== '' ? '.' . $extension : '',
+                'accepted' => implode(', ', array_map(function ($format) {
+                    return '.' . $format;
+                }, $accepted)),
+            ),
+            'extension' => $extension,
+            'acceptedExtensions' => $accepted,
+        );
+    }
+
+    /**
      * The HTTP status for a save() failure, from its message. A file the
      * caller sent that is refused for what it is (its type, its content,
      * where it was asked to go) is the caller's to fix: 400; one refused for
@@ -152,7 +195,7 @@ class HAXCMSFile
             return 413;
         }
         $patterns = array(
-            '/^File type not allowed$/',
+            '/^File type not allowed(?:: .+)?$/',
             '/^\\.[a-z0-9]+ uploads are turned off in Media settings$/',
             '/^Detected MIME type .+ does not match allowed type for \\..+$/',
             '/^Unable to determine uploaded file MIME type$/',
@@ -665,6 +708,8 @@ class HAXCMSFile
             $this->stripExecutableExtensionPatterns($upload['name'])
         );
         $validationError = '';
+        // a refused file type: its extension and the accepted ones
+        $refusal = null;
         $detectedMimeType = null;
         $isBulkImport = isset($upload['bulk-import']);
         $isUploadSourceValid = false;
@@ -729,10 +774,16 @@ class HAXCMSFile
             );
         }
         else if ($isUploadSourceValid && $isTurnedOffInSettings) {
-            $validationError = self::formatTurnedOffMessage($name);
+            $refusal = self::typeRefusalData(
+                $name,
+                HAXCMSMediaSettingsService::readMediaSettings($HAXCMS),
+                self::formatTurnedOffMessage($name)
+            );
+            $validationError = $refusal['message'];
         }
         else if ($isUploadSourceValid && !$isAllowedExtension) {
-            $validationError = 'File type not allowed';
+            $refusal = self::typeRefusalData($name, HAXCMSMediaSettingsService::readMediaSettings($HAXCMS));
+            $validationError = $refusal['message'];
         }
         else if (!$isUploadSourceValid) {
             if ($isBulkImport) {
@@ -977,9 +1028,13 @@ class HAXCMSFile
                 $return = 'Unable to save file to target location';
             }
         }
-        return array(
+        $result = array(
             'status' => $status,
             'data' => $return
         );
+        if ($size === false && $refusal !== null) {
+            $result['refusal'] = $refusal;
+        }
+        return $result;
     }
 }

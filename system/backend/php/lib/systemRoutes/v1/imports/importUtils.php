@@ -48,6 +48,15 @@ if (!function_exists('haxcmsImportBuildItem')) {
     }
 }
 
+// elements that sit inside a line of text, so text beside them belongs to the
+// same paragraph. Same list as haxcms-nodejs importUtils INLINE_TAGS.
+if (!defined('HAXCMS_IMPORT_INLINE_TAGS')) {
+    define('HAXCMS_IMPORT_INLINE_TAGS', array(
+        'a', 'abbr', 'b', 'bdi', 'bdo', 'br', 'cite', 'code', 'data', 'del', 'dfn',
+        'em', 'font', 'i', 'img', 'ins', 'kbd', 'mark', 'q', 's', 'samp', 'small',
+        'span', 'strong', 'sub', 'sup', 'time', 'u', 'var', 'wbr',
+    ));
+}
 /**
  * Parse a simple HTML string into an array of element descriptors.
  * Uses body-first extraction for full HTML documents.
@@ -79,13 +88,63 @@ if (!function_exists('haxcmsImportSimpleHtmlToElements')) {
         // the way the Node backend finds them (parity with haxcms-nodejs
         // importHtmlToItems).
         $source = haxcmsImportUnwrapLoneContainer($source);
+        // haxtheweb/issues#3542 A9: text written straight into the body
+        // ("<p>One</p> Two<br>Three") is page content too. Every run of text
+        // and inline elements between blocks that holds any text becomes one
+        // paragraph, so importing keeps it instead of keeping the blocks
+        // only. A run with no text (an image or a link on its own) stays as
+        // it was. Same rule as haxcms-nodejs importUtils wrapLooseText.
+        // the source's children, grouped: a block element alone, or a run
+        // of text and inline elements between blocks
+        $groups = array();
+        $run = null;
         foreach ($source->childNodes as $child) {
-            if ($child->nodeType === XML_ELEMENT_NODE) {
+            $inline = $child->nodeType === XML_TEXT_NODE
+                || ($child instanceof DOMElement && in_array(strtolower($child->tagName), HAXCMS_IMPORT_INLINE_TAGS, true));
+            if ($inline) {
+                if ($run === null) {
+                    $run = array('nodes' => array(), 'text' => false);
+                }
+                $run['nodes'][] = $child;
+                if ($child->nodeType === XML_TEXT_NODE && preg_replace('/[ \t\n\r\f]+/', '', $child->textContent) !== '') {
+                    $run['text'] = true;
+                }
+                continue;
+            }
+            if ($run !== null) {
+                $groups[] = $run;
+                $run = null;
+            }
+            if ($child instanceof DOMElement) {
+                $groups[] = array('nodes' => array($child), 'text' => false);
+            }
+        }
+        if ($run !== null) {
+            $groups[] = $run;
+        }
+        foreach ($groups as $group) {
+            if ($group['text']) {
+                $inner = '';
+                $text = '';
+                foreach ($group['nodes'] as $node) {
+                    $inner .= $dom->saveHTML($node);
+                    $text .= $node->textContent;
+                }
                 $elements[] = array(
-                    'tagName' => strtoupper($child->tagName),
-                    'html'    => $dom->saveHTML($child),
-                    'text'    => trim($child->textContent),
+                    'tagName' => 'P',
+                    'html'    => '<p>' . trim($inner, " \t\n\r\f") . '</p>',
+                    'text'    => trim($text),
                 );
+                continue;
+            }
+            foreach ($group['nodes'] as $node) {
+                if ($node instanceof DOMElement) {
+                    $elements[] = array(
+                        'tagName' => strtoupper($node->tagName),
+                        'html'    => $dom->saveHTML($node),
+                        'text'    => trim($node->textContent),
+                    );
+                }
             }
         }
         return $elements;

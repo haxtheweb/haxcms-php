@@ -1549,6 +1549,12 @@ class Operations {
         'message' => 'Image format does not support in-place scaling',
       );
     }
+    // scaling never enlarges: an image that already fits inside the size is
+    // left as it is (not re-encoded) and reported as skipped; same in
+    // haxcms-nodejs scaleImageInPlace
+    if ($sourceWidth <= (int) $targetWidth && $sourceHeight <= (int) $targetHeight) {
+      return array('success' => true, 'scaled' => false);
+    }
     $targetWidth = max((int) $targetWidth, 1);
     $targetHeight = max((int) $targetHeight, 1);
     $ratio = min(

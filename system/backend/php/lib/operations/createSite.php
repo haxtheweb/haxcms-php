@@ -35,6 +35,18 @@ trait OperationsRouteCreateSite {
   }
   public function createSite() {
     if ($this->hasValidCreateSiteRequestToken() && $this->hasValidCreateSiteUserToken()) {
+      // the site to make is an object, and build, when sent, is one too: any
+      // other shape is answered 400 before anything is made (same in
+      // haxcms-nodejs createSite)
+      $isObjectLike = function ($value) {
+        return is_object($value) || (is_array($value) && ($value === array() || !array_is_list($value)));
+      };
+      if (!isset($this->params['site']) || !$isObjectLike($this->params['site'])) {
+        return array('__failed' => array('status' => 400, 'message' => 'Invalid site payload'));
+      }
+      if (isset($this->params['build']) && !$isObjectLike($this->params['build'])) {
+        return array('__failed' => array('status' => 400, 'message' => 'Invalid build payload'));
+      }
       $domain = null;
       // woohoo we can edit this thing!
       if (isset($this->params['site']['domain']) && $this->params['site']['domain'] != null && $this->params['site']['domain'] != '') {

@@ -2980,6 +2980,22 @@ paths:
                         type: object
                         additionalProperties: true
                         properties:
+                          scaled:
+                            type: integer
+                            description: >-
+                              scale only; files scaled (1, or 0 when the image
+                              already fits inside the size: scaling never
+                              enlarges, and nothing is changed or committed)
+                          skipped:
+                            type: integer
+                            description: scale only; files left as they were (1 or 0)
+                          skippedReason:
+                            type: string
+                            enum: ["already-smaller"]
+                            description: scale only; why the file was skipped, when it was
+                          size:
+                            type: string
+                            description: scale only; the size key used (xs, sm, md, lg or xl)
                           pagesUpdated:
                             type: integer
                             description: rename only; how many pages had references to the file rewritten
@@ -3387,8 +3403,9 @@ paths:
         The fields of the theme's settings form and the values in effect (the
         theme's defaults, then the values this site saved in
         _config/themes/<element>.json). Anyone may read them: they are
-        published with the site. 404 when the theme is not known here or has
-        no settings form.
+        published with the site. A theme this site can use that has no
+        settings form answers an empty form (no fields, no values, saved
+        false). 404 when the theme is not known here.
       parameters:
         - $ref: "#/components/parameters/ThemeName"
       responses:
@@ -3415,7 +3432,8 @@ paths:
         empty string puts a setting back to its default. The stored document
         holds every value in effect, defaults included, so a static copy of
         the site shows what the server shows. Nothing is written when a value
-        is refused.
+        is refused. 404 when the theme is not known here or has no settings
+        form.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -6118,7 +6136,8 @@ components:
           enum: ["content", "structure"]
           description: >-
             content: the commit changed the page file. structure: it only changed
-            this page's outline entry in site.json (move, rename, publish toggle).
+            this page's entry in site.json (move, rename, publish toggle,
+            description or tags).
         changes:
           type: array
           description: >-
@@ -6142,8 +6161,9 @@ components:
               "published",
               "hideInMenu",
               "locked",
+              "tags",
             ]
-          description: description only appears in compareItemRevisions results
+          description: tags is the page's tags as text, comma separated
         from:
           type: string
         to:

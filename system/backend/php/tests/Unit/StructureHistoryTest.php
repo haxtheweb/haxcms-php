@@ -213,14 +213,33 @@ class StructureHistoryTest extends TestCase
         $this->assertSame(array('structure', 'structure'), array_column($data['revisions'], 'kind'));
     }
 
+    /**
+     * haxtheweb/issues#3542 B6: saving page tags (or the description) in
+     * place only changes site.json; it is a row in the page's history too.
+     * Same case in haxcms-nodejs revisions-structure-history.test.cjs.
+     */
+    public function testATagsOrDescriptionChangeIsReported(): void
+    {
+        $before = array('items' => array(array('id' => 'n', 'title' => 'Page', 'description' => 'Old', 'parent' => null, 'order' => 0, 'metadata' => array('tags' => 'a'))));
+        $after = array('items' => array(array('id' => 'n', 'title' => 'Page', 'description' => 'New summary', 'parent' => null, 'order' => 0, 'metadata' => array('tags' => array('a', 'b', 3, array('x' => 1))))));
+        $this->assertSame(array(
+            array('field' => 'description', 'from' => 'Old', 'to' => 'New summary'),
+            array('field' => 'tags', 'from' => 'a', 'to' => 'a, b, 3'),
+        ), StructureHistory::diffSnapshots(StructureHistory::itemSnapshot($before, 'n'), StructureHistory::itemSnapshot($after, 'n')));
+        // unset and an empty list read the same
+        $none = array('items' => array(array('id' => 'n', 'title' => 'P', 'parent' => null, 'order' => 0)));
+        $empty = array('items' => array(array('id' => 'n', 'title' => 'P', 'parent' => null, 'order' => 0, 'metadata' => array('tags' => array()))));
+        $this->assertSame(array(), StructureHistory::diffSnapshots(StructureHistory::itemSnapshot($none, 'n'), StructureHistory::itemSnapshot($empty, 'n')));
+    }
+
     public function testHelpersSnapshotAndDiff(): void
     {
         $manifest = array('items' => array($this->unit('a', 'Alpha', 0), array('id' => 'b', 'title' => 'Beta', 'parent' => 'a', 'order' => 1, 'metadata' => array('hideInMenu' => true))));
         $this->assertSame(array(
-            'title' => 'Beta', 'slug' => '', 'parent' => 'Alpha', 'parentId' => 'a', 'order' => '1',
+            'title' => 'Beta', 'description' => '', 'slug' => '', 'parent' => 'Alpha', 'parentId' => 'a', 'order' => '1',
             'id' => 'b', 'siblings' => array('b'),
             // no published flag is published (haxtheweb/issues#3508)
-            'published' => 'true', 'hideInMenu' => 'true', 'locked' => 'false',
+            'published' => 'true', 'hideInMenu' => 'true', 'locked' => 'false', 'tags' => '',
         ), StructureHistory::itemSnapshot($manifest, 'b'));
         $this->assertNull(StructureHistory::itemSnapshot($manifest, 'missing'));
         $snap = StructureHistory::itemSnapshot($manifest, 'a');

@@ -1703,6 +1703,8 @@ paths:
                   data:
                     $ref: "#/components/schemas/LocalizationSettingsData"
                 additionalProperties: true
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
   /system/api/v1/configuration/performance:

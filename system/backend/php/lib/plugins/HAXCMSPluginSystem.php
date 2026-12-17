@@ -260,16 +260,63 @@ class HAXCMSPluginSystem
         $s = is_array($subject) ? $subject : [];
         switch ($hook) {
             case 'site.after.create':
-                return 'site created: ' . self::activityName($s['name'] ?? null);
+                return 'Site created: ' . self::activityName($s['name'] ?? null);
             case 'site.after.duplicate':
-                return 'site duplicated: ' . self::activityName($s['source'] ?? null) . ' to ' . self::activityName($s['name'] ?? null);
+                return 'Site duplicated: ' . self::activityName($s['source'] ?? null) . ' to ' . self::activityName($s['name'] ?? null);
             case 'site.after.archive':
-                return 'site archived: ' . self::activityName($s['name'] ?? null)
+                return 'Site archived: ' . self::activityName($s['name'] ?? null)
                     . (!empty($s['archivedName']) && $s['archivedName'] !== ($s['name'] ?? null) ? ' (as ' . self::activityName($s['archivedName']) . ')' : '');
             case 'site.after.export':
-                return 'site exported: ' . self::activityName($s['name'] ?? null);
+                return 'Site exported: ' . self::activityName($s['name'] ?? null);
         }
         return null;
+    }
+
+    // what a bulk change is called in the log, in plain words (never the
+    // operation's code name); anything else is a "Bulk change"
+    const ACTIVITY_ORIGINS = [
+        'saveOutline' => 'Outline saved',
+        'createNode' => 'Pages added',
+        'normalizeSlugs' => 'Page addresses normalized',
+    ];
+
+    /**
+     * The entry for one record saved, created or deleted. A file whose path
+     * changed was renamed, and says so with both names. Same words as
+     * haxcms-nodejs pluginSystem recordActivity.
+     */
+    public static function recordActivity($type, $op, $record, $previous, $site)
+    {
+        $r = is_array($record) ? $record : null;
+        $p = is_array($previous) ? $previous : null;
+        if ($type === 'file' && $op === 'update' && $r !== null && $p !== null) {
+            $now = ($r['path'] ?? null) ?: ($r['name'] ?? null);
+            $was = ($p['path'] ?? null) ?: ($p['name'] ?? null);
+            if ($now && $now !== $was) {
+                return 'File renamed: ' . self::activityName($was) . ' → ' . self::activityName($now) . self::onSite($site);
+            }
+        }
+        $noun = $type === 'site' ? 'Site settings' : ucfirst((string) $type);
+        return $noun . ' ' . self::ACTIVITY_PAST[$op] . ': '
+            . self::activityLabel($type, $record !== null ? $record : $previous) . self::onSite($site);
+    }
+
+    /**
+     * The entry for a bulk change: what it was, where, and how many of each
+     * ("Outline saved on site blog: 2 pages saved, 1 deleted"). $counts is a
+     * list of [op, n]. Same words as haxcms-nodejs pluginSystem bulkActivity.
+     */
+    public static function bulkActivity($type, $origin, array $counts, $site)
+    {
+        $label = (is_string($origin) && isset(self::ACTIVITY_ORIGINS[$origin])) ? self::ACTIVITY_ORIGINS[$origin] : 'Bulk change';
+        $parts = [];
+        foreach (array_values($counts) as $i => $entry) {
+            list($op, $n) = $entry;
+            $parts[] = $i === 0
+                ? $n . ' ' . $type . ($n === 1 ? '' : 's') . ' ' . self::ACTIVITY_PAST[$op]
+                : $n . ' ' . self::ACTIVITY_PAST[$op];
+        }
+        return $label . self::onSite($site) . ': ' . ($parts ? implode(', ', $parts) : 'no ' . $type . 's changed');
     }
 
     private static function activity($h, $text)
@@ -584,8 +631,7 @@ class HAXCMSPluginSystem
         }
         $op = !empty($opts['delete']) ? 'delete' : ($previous ? 'update' : 'create');
         $r = $h->fire("entity.after.$op", HAXCMSPluginEngine::json($record), ['entity' => $type, 'previous' => HAXCMSPluginEngine::json($previous)]);
-        self::activity($h, ($type === 'site' ? 'site settings' : $type) . ' ' . self::ACTIVITY_PAST[$op] . ': '
-            . self::activityLabel($type, HAXCMSPluginEngine::json($record !== null ? $record : $previous)) . self::onSite($site));
+        self::activity($h, self::recordActivity($type, $op, HAXCMSPluginEngine::json($record), HAXCMSPluginEngine::json($previous), $site));
         self::settle($h);
         return ['warnings' => $r['warnings']];
     }
@@ -695,10 +741,10 @@ class HAXCMSPluginSystem
         foreach (['create', 'update', 'delete'] as $op) {
             $n = count(array_filter($counted, function ($c) use ($op) { return ($c['op'] ?? null) === $op; }));
             if ($n > 0) {
-                $counts[] = $n . ' ' . self::ACTIVITY_PAST[$op];
+                $counts[] = [$op, $n];
             }
         }
-        self::activity($h, ($opts['origin'] ?? 'bulk change') . self::onSite($site) . ': ' . $type . 's ' . ($counts ? implode(', ', $counts) : 'none changed'));
+        self::activity($h, self::bulkActivity($type, $opts['origin'] ?? null, $counts, $site));
         self::settle($h);
         return ['warnings' => $warnings];
     }

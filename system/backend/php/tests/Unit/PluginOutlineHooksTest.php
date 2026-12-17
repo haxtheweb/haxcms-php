@@ -439,11 +439,11 @@ class PluginOutlineHooksTest extends TestCase
         $entries = $sys->call('logList', array('query' => array('plugin' => 'core')), 'both')['body']['items'];
         $messages = array_map(function ($e) { return $e['message']; }, $entries);
         $name = $site->manifest->metadata->site->name;
-        $this->assertContains('saveOutline on site ' . $name . ': pages 1 created, 2 saved, 1 deleted', $messages, json_encode($messages));
+        $this->assertContains('Outline saved on site ' . $name . ': 1 page created, 2 saved, 1 deleted', $messages, json_encode($messages));
         // the activity entry is info, from the site's engine (other core entries, such as a failure the environment
         // causes, may sit beside it: printed, not asserted)
         foreach ($entries as $e) {
-            if (strpos($e['message'], 'saveOutline on site ') === 0) {
+            if (strpos($e['message'], 'Outline saved on site ') === 0) {
                 $this->assertSame('info', $e['level']);
                 $this->assertStringStartsWith('site:', $e['scope']);
             } elseif ($e['level'] !== 'info') {
@@ -475,11 +475,29 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame('my-site', HAXCMSPluginSystem::activityLabel('site', array('id' => 'u', 'metadata' => array('site' => array('name' => 'my-site')))));
         $this->assertSame(81, mb_strlen(HAXCMSPluginSystem::activityName(str_repeat('x', 200))));
         $this->assertSame('(unnamed)', HAXCMSPluginSystem::activityName(''));
-        $this->assertSame('site created: a', HAXCMSPluginSystem::activityEvent('site.after.create', array('name' => 'a')));
-        $this->assertSame('site duplicated: a to b', HAXCMSPluginSystem::activityEvent('site.after.duplicate', array('source' => 'a', 'name' => 'b')));
-        $this->assertSame('site archived: a (as a-2)', HAXCMSPluginSystem::activityEvent('site.after.archive', array('name' => 'a', 'archivedName' => 'a-2')));
-        $this->assertSame('site exported: a', HAXCMSPluginSystem::activityEvent('site.after.export', array('name' => 'a')));
+        $this->assertSame('Site created: a', HAXCMSPluginSystem::activityEvent('site.after.create', array('name' => 'a')));
+        $this->assertSame('Site duplicated: a to b', HAXCMSPluginSystem::activityEvent('site.after.duplicate', array('source' => 'a', 'name' => 'b')));
+        $this->assertSame('Site archived: a (as a-2)', HAXCMSPluginSystem::activityEvent('site.after.archive', array('name' => 'a', 'archivedName' => 'a-2')));
+        $this->assertSame('Site exported: a', HAXCMSPluginSystem::activityEvent('site.after.export', array('name' => 'a')));
         $this->assertNull(HAXCMSPluginSystem::activityEvent('user.after.login', array('name' => 'ada')));
+        // haxtheweb/issues#3542 H4: plain words, never an operation's code
+        // name; same lines as haxcms-nodejs plugin-platform.test.cjs
+        $site = (object) array('manifest' => (object) array('metadata' => (object) array('site' => (object) array('name' => 'blog'))));
+        $this->assertSame(
+            'File renamed: files/old.png → files/new.png on site blog',
+            HAXCMSPluginSystem::recordActivity('file', 'update', array('id' => 'u2', 'name' => 'new.png', 'path' => 'files/new.png'), array('id' => 'u1', 'name' => 'old.png', 'path' => 'files/old.png'), $site)
+        );
+        $this->assertSame(
+            'File saved: a.png (u1) on site blog',
+            HAXCMSPluginSystem::recordActivity('file', 'update', array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png', 'operation' => 'scale'), array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png'), $site)
+        );
+        $this->assertSame(
+            'Site settings saved: blog on site blog',
+            HAXCMSPluginSystem::recordActivity('site', 'update', array('id' => 'u', 'metadata' => array('site' => array('name' => 'blog'))), array(), $site)
+        );
+        $this->assertSame('Outline saved on site blog: 2 pages saved, 1 deleted', HAXCMSPluginSystem::bulkActivity('page', 'saveOutline', array(array('update', 2), array('delete', 1)), $site));
+        $this->assertSame('Pages added on site blog: 1 page created', HAXCMSPluginSystem::bulkActivity('page', 'createNode', array(array('create', 1)), $site));
+        $this->assertSame('Bulk change on site blog: no pages changed', HAXCMSPluginSystem::bulkActivity('page', 'somethingElse', array(), $site));
     }
 
     /** the trace subscriber's last delivery (fx-trace keeps it in its system store) */

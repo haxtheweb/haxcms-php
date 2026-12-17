@@ -701,6 +701,9 @@ trait OperationsRouteSaveOutline {
             if ($existing) {
                 $site->updateNode($page, false);
             } else {
+                // a new page: published, locked and hideInMenu are written
+                // explicitly, as createNode and a Kit write them
+                SanitizeContent::applyNewPageFlags($page);
                 $site->manifest->addItem($page);
             }
             // site.json as of this page, and the feeds as of the last
@@ -1035,9 +1038,19 @@ trait OperationsRouteSaveOutline {
           }
           $nesting[] = array('d' => $d, 'position' => $position, 'depth' => $depth);
         }
+        // Among deleted pages at the same depth, the one furthest down goes
+        // first: taking a page's place moves the siblings after it down, and
+        // a deleted page is no longer in the outline to move with them, so
+        // handling the first one first left the next one's children in a
+        // place that was already taken (haxtheweb/issues#3542). Same in
+        // haxcms-nodejs.
         usort($nesting, function ($x, $y) {
           if ($x['depth'] !== $y['depth']) {
             return $y['depth'] - $x['depth'];
+          }
+          $byOrder = OutlineUpkeep::orderOf($y['d']) <=> OutlineUpkeep::orderOf($x['d']);
+          if ($byOrder !== 0) {
+            return $byOrder;
           }
           return $x['position'] - $y['position'];
         });
@@ -1087,6 +1100,11 @@ trait OperationsRouteSaveOutline {
           $site->manifest->save(false);
           $site->updateAlternateFormats();
         }
+        // the pages under each parent are numbered 0..n-1, in the sequence a
+        // reader sees them (by order, then position in site.json): an
+        // indent, outdent, delete or rescued orphan leaves no gap or repeat
+        // behind. Only order values change. Same in haxcms-nodejs saveOutline.
+        OutlineUpkeep::compactSiblingOrders($site->manifest->items);
         $site->manifest->metadata->site->updated = time();
         $site->manifest->save();
         // rebuild managed files after manifest changes that may affect generated output

@@ -572,6 +572,33 @@ class SanitizeContent
     }
 
     /**
+     * A new page carries its publishing, lock and menu flags explicitly,
+     * with the values the editor shows when they are missing: published, not
+     * locked, shown in the menu. A flag the request set is kept. Every way a
+     * page is made (createNode, saveNode, saveOutline, addPage) gives a page
+     * the same keys a Kit page has. Same rule as applyNewPageFlags in
+     * haxcms-nodejs (src/lib/sanitizePageMetadata.js).
+     */
+    public static function applyNewPageFlags($page)
+    {
+        if (!is_object($page)) {
+            return $page;
+        }
+        if (!isset($page->metadata) || !is_object($page->metadata)) {
+            $page->metadata = new stdClass();
+        }
+        $defaults = array('published' => true, 'locked' => false, 'hideInMenu' => false);
+        foreach ($defaults as $key => $default) {
+            if (!isset($page->metadata->{$key})) {
+                $page->metadata->{$key} = $default;
+            } elseif (!is_bool($page->metadata->{$key})) {
+                $page->metadata->{$key} = ($page->metadata->{$key} === true || $page->metadata->{$key} === 'true');
+            }
+        }
+        return $page;
+    }
+
+    /**
      * created / updated for a page being added. A page brought in from
      * somewhere else (an import, a migration) keeps the times it already had
      * when they are whole seconds since 1970 and not in the future; anything
@@ -615,6 +642,15 @@ class SanitizeContent
     // elements whose text is never page prose (raw text / inert content)
     const NON_TEXT_ELEMENTS = array('script', 'style', 'noscript', 'template');
 
+    // media embeds: whatever text they hold (a fallback address, a
+    // transcript link) is not the page's prose, so an automatic description
+    // skips them. Same list in haxcms-nodejs.
+    const MEDIA_EMBED_ELEMENTS = array('iframe', 'video', 'audio', 'object', 'video-player', 'audio-player');
+
+    // a web address written out as text ("https://…", "www.…") is not
+    // readable prose either: an automatic description leaves it out
+    const DESCRIPTION_URL_TOKEN = '/(^| )(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/|www\.)[^ ]*/';
+
     private static function isTagNameEnd($html, $pos)
     {
         if ($pos >= strlen($html)) {
@@ -624,14 +660,17 @@ class SanitizeContent
     }
 
     /**
-     * Drop script / style / noscript / template elements with everything
-     * inside them. A single linear scan (no regex) over an ASCII-lowercased
+     * Drop script / style / noscript / template elements (or the elements
+     * named in $names) with everything inside them. A single linear scan (no regex) over an ASCII-lowercased
      * copy, so offsets line up with the original. An element that is never
      * closed is dropped to the end of the input. Mirrors
      * removeNonTextElements in haxcms-nodejs (src/lib/sanitizePageMetadata.js).
      */
-    public static function removeNonTextElements($html)
+    public static function removeNonTextElements($html, $names = null)
     {
+        if (!is_array($names)) {
+            $names = self::NON_TEXT_ELEMENTS;
+        }
         $html = (string) $html;
         $lower = strtolower($html);
         $length = strlen($html);
@@ -645,7 +684,7 @@ class SanitizeContent
             }
             $out .= substr($html, $i, $open - $i);
             $name = null;
-            foreach (self::NON_TEXT_ELEMENTS as $candidate) {
+            foreach ($names as $candidate) {
                 if (
                     substr($lower, $open + 1, strlen($candidate)) === $candidate &&
                     self::isTagNameEnd($lower, $open + 1 + strlen($candidate))
@@ -686,8 +725,11 @@ class SanitizeContent
      * sanitized page content (never the <page-break> element or its
      * attributes). The text of script / style / noscript / template elements
      * is dropped, tags are stripped, entities decoded, then tags stripped
-     * again so decoded markup cannot survive. Words never run together: every
-     * tag except an inline one (DESCRIPTION_INLINE_ELEMENTS) is a word break,
+     * again so decoded markup cannot survive. Media embeds (iframe, video,
+     * audio, object, video-player, audio-player) are dropped with their text,
+     * and web addresses written out as text (a scheme followed by "://", or
+     * "www.") are left out, so the description is the page's readable text.
+     * Words never run together: every tag except an inline one (DESCRIPTION_INLINE_ELEMENTS) is a word break,
      * and every run of ASCII white space (CR / LF included) becomes one
      * space, so the result is one line with no CR / LF; it is trimmed and cut
      * at 200 characters (code points, not bytes). Mirrors
@@ -698,9 +740,15 @@ class SanitizeContent
         if (!is_string($body)) {
             return '';
         }
-        $spaced = preg_replace(self::descriptionBreakPattern(), ' <', self::removeNonTextElements($body));
+        $spaced = preg_replace(
+            self::descriptionBreakPattern(),
+            ' <',
+            self::removeNonTextElements($body, array_merge(self::NON_TEXT_ELEMENTS, self::MEDIA_EMBED_ELEMENTS))
+        );
         $text = self::plainText(strip_tags((string)$spaced));
-        $text = trim((string)preg_replace('/[ \t\r\n\f\x0B]+/', ' ', $text), " \t\r\n\f\x0B");
+        $text = (string)preg_replace('/[ \t\r\n\f\x0B]+/', ' ', $text);
+        $text = (string)preg_replace(self::DESCRIPTION_URL_TOKEN, '$1', $text);
+        $text = trim((string)preg_replace('/ {2,}/', ' ', $text), " \t\r\n\f\x0B");
         return mb_substr($text, 0, 200, 'UTF-8');
     }
 
