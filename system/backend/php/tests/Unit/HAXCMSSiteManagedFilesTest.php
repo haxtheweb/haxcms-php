@@ -445,6 +445,87 @@ class HAXCMSSiteManagedFilesTest extends TestCase
         $this->assertSame(0, $this->site->gitCommitCallCount);
     }
 
+    // ---- maybeRefreshManagedFiles (managed-files version stamp) ----
+
+    private function useConfig(): string
+    {
+        $config = $this->tmpRoot . '/_config';
+        @mkdir($config, 0777, true);
+        $this->haxcms->configDirectory = $config;
+        return $config;
+    }
+
+    public function testMaybeRefreshManagedFilesRebuildsOnceWhenThereIsNoStamp(): void
+    {
+        $config = $this->useConfig();
+        $this->assertNull(ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid'));
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertFileExists($this->siteDir() . '/.htaccess');
+        $this->assertSame(1, $this->site->gitCommitCallCount);
+        $this->assertSame('Managed files refreshed', $this->site->lastGitCommitMsg);
+        $record = ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid');
+        $this->assertSame('done', $record['state']);
+        $this->assertSame($this->site->getManagedFilesFingerprint(), $record['fingerprint']);
+        // current now: no second rebuild, even for a freshly loaded object
+        file_put_contents($this->siteDir() . '/build.js', '// edited after refresh');
+        $again = new HAXCMSManagedFilesTestSite();
+        $again->load($this->tmpRoot, '/', $this->siteName);
+        $this->assertFalse($again->maybeRefreshManagedFiles());
+        $this->assertSame(0, $again->gitCommitCallCount);
+        $this->assertSame('// edited after refresh', file_get_contents($this->siteDir() . '/build.js'));
+    }
+
+    public function testMaybeRefreshManagedFilesRebuildsWhenTheStampNamesAnotherFingerprint(): void
+    {
+        $config = $this->useConfig();
+        $this->assertTrue(ManagedFilesStamp::writeRecord($config, 'site-managed-files-uuid', str_repeat('0', 64), 'done'));
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertFileExists($this->siteDir() . '/.htaccess');
+        $this->assertSame(
+            $this->site->getManagedFilesFingerprint(),
+            ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid')['fingerprint']
+        );
+    }
+
+    public function testFailedRefreshIsStampedStartedAndNotRetried(): void
+    {
+        $config = $this->useConfig();
+        $this->site->throwOnRebuildManagedFiles = true;
+        $this->assertFalse($this->site->maybeRefreshManagedFiles());
+        $this->assertSame(1, $this->site->rebuildCallCount);
+        $this->assertSame('started', ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid')['state']);
+        $this->assertSame(0, $this->site->gitCommitCallCount);
+        $again = new HAXCMSManagedFilesTestSite();
+        $again->load($this->tmpRoot, '/', $this->siteName);
+        $again->throwOnRebuildManagedFiles = true;
+        $this->assertFalse($again->maybeRefreshManagedFiles());
+        $this->assertSame(0, $again->rebuildCallCount);
+    }
+
+    public function testNoRebuildWhenTheStampCannotBeWritten(): void
+    {
+        // a config "directory" that is a file: the stamp folder cannot be made
+        $blocker = $this->tmpRoot . '/not-a-dir';
+        file_put_contents($blocker, 'x');
+        $this->haxcms->configDirectory = $blocker;
+        $this->assertFalse($this->site->maybeRefreshManagedFiles());
+        $this->haxcms->configDirectory = '';
+        $this->assertFalse($this->site->maybeRefreshManagedFiles());
+        $this->assertSame(0, $this->site->rebuildCallCount);
+        $this->assertFileDoesNotExist($this->siteDir() . '/.htaccess');
+    }
+
+    public function testAFullRebuildStampsTheSiteCurrentAndAPartialOneDoesNot(): void
+    {
+        $config = $this->useConfig();
+        $this->site->rebuildManagedFiles(array('sw' => 'service-worker.js'));
+        $this->assertNull(ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid'));
+        $this->site->rebuildManagedFiles();
+        $record = ManagedFilesStamp::readRecord($config, 'site-managed-files-uuid');
+        $this->assertSame('done', $record['state']);
+        $this->assertFalse($this->site->maybeRefreshManagedFiles());
+    }
+
     // ---- rebuildAgentSkills ----
 
     public function testRebuildAgentSkillsCopiesIndexAndSkillMarkdownFiles(): void
@@ -529,8 +610,11 @@ class HAXCMSManagedFilesTestSite extends HAXCMSSite
         return null;
     }
 
+    public $rebuildCallCount = 0;
+
     public function rebuildManagedFiles($templates = array())
     {
+        $this->rebuildCallCount++;
         if ($this->throwOnRebuildManagedFiles) {
             throw new Exception('forced failure for maybeUpgradeLegacyBootstrap test');
         }
