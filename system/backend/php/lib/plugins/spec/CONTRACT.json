@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "06e657c277ae1fe0edb4500d16de7001db3b27a0",
+  "commit": "e32f893eb123b63ff2274b11c5b1656b0c41181e",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -10,7 +10,7 @@
     "conformance/cases/cascade.yaml": "98f42c2a6474131ad8635c9d9ab5294637d41f63e8e29caba7cfafa08840dc79",
     "conformance/cases/entities.yaml": "a989a48a6e4f451a1acf7337f83314490aaf15812c3c8a7bbb3659a7b707e01e",
     "conformance/cases/hooks.yaml": "a245852c3c7444d340b3d88342f7001eb47198aef4443a1633f51bdffc1c6362",
-    "conformance/cases/loading.yaml": "9ffbb44d39db1d7d9414d931fa84b28215cc8df5ab7270cedea28ecb8d4a13f0",
+    "conformance/cases/loading.yaml": "cdcf9c9af7e6d028a3105f40d52a80ff1268a907e817b2f7c53238056493788d",
     "conformance/cases/platform.yaml": "43c59d01b435dc4186b687dd0e285a166b5144bc883d015404eec11ebcdf04c0",
     "conformance/cases/privacy.yaml": "5e64fe583de7bdc087d2339765ac88fad98a66248143e9e05c2129e902421d6d",
     "conformance/cases/routes.yaml": "9af73bd1147b4ac6e401a2049bdf14018dce8aee9ee8f6a2c2236beb96f69e27",
@@ -467,6 +467,12 @@
     "optional-plugins/nasa/plugin.yaml": "0b80cb8dfbb59ac076640c6381f2fda2dad22e4bac1fd40afecfdcb8c45e5de4",
     "optional-plugins/nasa/registries/appstore/nasa.json": "ff26ba2fab4da2ba2fe93b71bbc3fe325518656543a82974fa294ebb9efd1dd7",
     "optional-plugins/nasa/tests/cases/app.yaml": "b0c124923567f90aeccd5f548eecf129af8bda3296da06a356437c21f0dc54b5",
+    "optional-plugins/network-bar/AGENTS.md": "9c833d083f28b37948094dec4a3efbfcabb043b30591e36ce4703a60c8d39106",
+    "optional-plugins/network-bar/README.md": "ec2d23601328d781eb4d2b6ab0a74bf1f188253caf33a439a5f5917bfa0bd0e2",
+    "optional-plugins/network-bar/plugin.yaml": "cc89ac032d6f19c6e2b90b0089011ff848051eb82d362ab12bb06b8d3df18c9a",
+    "optional-plugins/network-bar/src/nodejs/index.js": "57762cc9c79e307e1910f0771cf7ce9c92765478fa7b71017a5927450d82122e",
+    "optional-plugins/network-bar/src/php/Plugin.php": "3d97558ffa07214149357e87260ecb10904752e99705a577ac7cfd8ba4b3a9d8",
+    "optional-plugins/network-bar/tests/cases/network-bar.yaml": "d26a191645c052079a30d51bda9dccfe236b227bc01cd3d75a66ac80995f3890",
     "optional-plugins/remix-button/AGENTS.md": "46269963839b955abbf9ca9fbc2f4792b364b56f06a33149cc7026eab4c14851",
     "optional-plugins/remix-button/README.md": "54d23528f963d5e9cbc2dfd303c820acd3725aa1091adf5ed37eaf377ee252d5",
     "optional-plugins/remix-button/plugin.yaml": "290701e3f9e014faf893c64eb29cb45796115b0d6f023b696345b014d3219fb1",
@@ -545,7 +551,7 @@
     "skills/hax-plugin-upgrade/SKILL.md": "6bf3266a356cbab967c8a384ae17caec0fc0deb17e8b0420adba606e4524b2b1",
     "spec/01-principles.md": "9220d7861570393eb44432c7b7431f95f380727bd5a5eb87b6e4c8a717a06a3f",
     "spec/02-anatomy-and-manifest.md": "9a704e465f397d272415871652c15a5c9ef8ddce126cf78b385f2220442d8bc0",
-    "spec/03-tiers-and-enablement.md": "41a242359df84c95e5f72967b43e3d4577ea3a894633c72b167ebf5f5db5c1c8",
+    "spec/03-tiers-and-enablement.md": "599d9e34cf14b68dfa9db3ef99e212631024f7e568850e1aa73cb5305f4ed134",
     "spec/04-entities-data-upgrades.md": "d1d6d1782a80f1c6b55bd6e38a64204b07a74fd1934216c6f08d6eef9aca2ee9",
     "spec/05-routes-and-security.md": "fd8e4df32fddd7b7dfd453f2c27567e8ab30aaed98fdb5791bc18686320b6797",
     "spec/06-hooks-and-contracts.md": "f933d1532a5a25acd8e61579f3748e2dbc1639652c5fb965c3fbe94c20912e3e",
@@ -558,7 +564,7 @@
     "spec/13-backend-platform-contract.md": "a29feefdd895b6fbad2e284485780e53d587c9d3223b779ca485d76b2d05fce4",
     "spec/14-deployment-targets.md": "6bb3b5dc940feda36d4a2cf10e7b254c30b7edc3fa9b30953825791022ac398a",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "cf2220932c9cb6a6b79d5b1c171c4dfa7712bdae7307ff8a2d0755a48a200eae",
+    "spec/CHANGELOG.md": "6aeb9ae9467f6bfd1fcee70b4de0e5b9848d626420159dd3d8fca17854a5dbc7",
     "spec/GAPS.md": "72c4b4a4de8e6bba41c559974f3a718a305786a5f301a34425f019836fee28b1",
     "spec/README.md": "b35fb593f4e6af79eb42c2cb0e63a05c873343c13d12dfd17815e02b3bdc15eb"
   }

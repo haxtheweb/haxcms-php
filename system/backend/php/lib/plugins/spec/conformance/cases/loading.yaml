@@ -234,3 +234,33 @@
             fx-routes: { settingsForm: false, admin: null }
       - call: { operation: fxAdminScreen }
         expect: { status: 200, body: { title: Admin probe, blocks: [{ type: notice, text: hello }] } }
+- id: load-124
+  title: "turning a static-capable plugin on for a site lists it in the site's own _config"
+  spec: spec/03-tiers-and-enablement.md
+  given: "network-bar (staticCapable: true) and log (not static-capable) installed; any deployment profile"
+  when: "both are enabled for a site, then network-bar is disabled"
+  then: "after enabling, the site's _config/plugins/enabled.json is { schemaVersion: 1, enabled: [network-bar] } (log never listed); after disabling, enabled is []; the site's records stay at the system level"
+- id: load-125
+  title: "a single-site deployment turns on what the site's list names"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a single-site deployment with no plugin records (a fresh build), and the site's _config/plugins/enabled.json listing network-bar"
+  when: "the site's engine loads and a page renders for static publish"
+  then: "network-bar is active for the site and its render hooks run"
+- id: load-126
+  title: "a shared deployment never reads the site's list"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a self-hosted-multi-site (or haxiam-managed) deployment, and an imported site whose _config/plugins/enabled.json lists network-bar"
+  when: "the site's engine loads"
+  then: "network-bar is available, not enabled: only the site's records decide"
+- id: load-127
+  title: "a listed plugin still has to be installed, static-capable and not blocked"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a single-site deployment; the site's list names a blocked plugin, a plugin that isn't static-capable, and an id that isn't installed"
+  when: "the site's engine loads"
+  then: "none of the three is enabled; each is skipped with a warning in the log, and the site still builds"
+- id: load-128
+  title: "a malformed site list is skipped"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a single-site deployment; the site's _config/plugins/enabled.json isn't JSON, or enabled isn't a list of plugin ids"
+  when: "the site's engine loads"
+  then: "nothing is enabled from it, a warning is logged, and the site's records still apply"

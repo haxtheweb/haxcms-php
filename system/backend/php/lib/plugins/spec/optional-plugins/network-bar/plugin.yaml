@@ -1,0 +1,26 @@
+# HAX network bar (https://github.com/haxtheweb/issues/issues/3535): the bar that links the sites of the HAX network
+# (haxtheweb.org, hax.cloud, Make, Learn, Web components, Art), at the top of every page of a site that turns this on,
+# above whatever theme the site uses. Core knows nothing about the bar: this plugin writes it into the page shell
+# (live pages and static publish), and the element is core's own hax-network-bar from the shared build, which works
+# out from the page's address which property it is on.
+specVersion: "0.1.0"
+id: network-bar
+uuid: 3270a895-d72e-4b3e-a139-c828dbadea32
+title: HAX network bar
+description: Puts the HAX network bar at the top of every page, above the site's theme. For sites that are part of the HAX network.
+version: 0.1.0
+category: navigation
+icon: hax:hax2022
+tags: [network, navigation, header]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true                         # ships with HAXcms; off until a site turns it on
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+staticCapable: true                # the bar is written into published pages; its code comes from the shared build
+capabilities: ["output:inject"]
+hooks:
+  - name: render.before.head       # holds the bar's place at the top before its code loads
+  - name: render.before.body       # the bar itself, first in the body
