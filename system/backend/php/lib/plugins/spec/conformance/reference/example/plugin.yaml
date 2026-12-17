@@ -138,6 +138,8 @@ hooks:
   - name: site.after.duplicate
   - name: site.before.archive
   - name: site.after.archive
+  - name: site.before.restore
+  - name: site.after.restore
   - name: site.before.delete
   - name: site.after.delete
   - name: site.before.export

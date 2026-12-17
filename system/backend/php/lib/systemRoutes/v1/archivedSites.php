@@ -19,6 +19,9 @@ include_once dirname(__FILE__) . '/../../SiteExport.php';
  *   unguessable published name downloadSite gives a live site's export.
  * - A site is restored under its own machine name (metadata.site.name), so
  *   an archive renamed name-1 on a collision comes back as name.
+ * - A restore asks plugins first (site.before.restore): on a veto nothing
+ *   moves. Once the folder has moved they are told (site.after.restore). Both
+ *   go to the system engine, with the name the site has once restored.
  * - Under HAXiam the roots are the signed-in user's own (HAXCMS_ROOT is
  *   scoped to them); a root that is not answers 403.
  * Mirrors haxcms-nodejs src/systemRoutes/v1/routes/archivedSites.js.
@@ -169,9 +172,33 @@ if (!class_exists('ArchivedSites')) {
                 return array(409, array('message' => 'A site named "' . $name . '" already exists'));
             }
             $destination = self::contained($live, $name);
-            if ($destination === false || @rename($source, $destination) === false) {
+            if ($destination === false) {
                 return array(500, array('message' => 'Unable to restore site'));
             }
+            // plugin platform: site.before.restore / site.after.restore (spec/06)
+            include_once dirname(__FILE__) . '/../../plugins/HAXCMSPluginSystem.php';
+            $pluginOpts = array('user' => HAXCMSPluginSystem::userRecord(
+                method_exists($GLOBALS['HAXCMS'], 'getActiveUserName') ? $GLOBALS['HAXCMS']->getActiveUserName() : null
+            ));
+            // the site as it will be once restored: its own name, and where it lands
+            $summary = new stdClass();
+            $summary->manifest = $manifest;
+            $pluginSubject = HAXCMSPluginSystem::siteSummary($summary, array('name' => $name, 'path' => $destination));
+            $pre = HAXCMSPluginSystem::event(null, 'site.before.restore', $pluginSubject, $pluginOpts);
+            if (!empty($pre['veto'])) {
+                return array(
+                    !empty($pre['veto']['status']) ? $pre['veto']['status'] : 409,
+                    array(
+                        'message' => $pre['veto']['message'],
+                        'plugin' => isset($pre['veto']['plugin']) ? $pre['veto']['plugin'] : null,
+                    ),
+                );
+            }
+            if (@rename($source, $destination) === false) {
+                return array(500, array('message' => 'Unable to restore site'));
+            }
+            // the folder has moved: the system engine hears that the site is back
+            HAXCMSPluginSystem::event(null, 'site.after.restore', $pluginSubject, $pluginOpts);
             return array(200, array(
                 'name' => $name,
                 'archivedName' => $archivedName,

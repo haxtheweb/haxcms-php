@@ -784,6 +784,32 @@
     "example": "**search** removes the site from the system index"
   },
   {
+    "name": "site.before.restore",
+    "phase": "before",
+    "definedBy": "core",
+    "when": "an archived site is about to be restored to the active sites",
+    "subject": "the site summary: `{ id, name, title, path, theme, owner }`; name is the name it will have once restored",
+    "previous": "none",
+    "returns": "the site summary (may change it)",
+    "veto": true,
+    "detachable": false,
+    "comment": "check or adjust before the site is restored, or veto",
+    "example": "**retention** refuses to restore a site its policy has scheduled for removal"
+  },
+  {
+    "name": "site.after.restore",
+    "phase": "after",
+    "definedBy": "core",
+    "when": "the archived site was restored",
+    "subject": "the site summary: `{ id, name, title, path, theme, owner }` as it is after the operation",
+    "previous": "none",
+    "returns": "nothing",
+    "veto": false,
+    "detachable": true,
+    "comment": "react after the site is restored",
+    "example": "**search** adds the site back to the system index"
+  },
+  {
     "name": "site.before.delete",
     "phase": "before",
     "definedBy": "core",
