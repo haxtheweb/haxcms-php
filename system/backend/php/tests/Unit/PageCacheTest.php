@@ -216,6 +216,45 @@ class PageCacheTest extends TestCase
         $this->assertNotSame($beforeConfig, $this->key());
     }
 
+    public function testFlushChangesEveryKeyOfTheInstall(): void
+    {
+        $before = $this->key();
+        $this->assertTrue(HAXCMSPageCache::flush($this->root));
+        $after = $this->key();
+        $this->assertNotSame($before, $after);
+        $this->assertTrue(HAXCMSPageCache::flush($this->root));
+        $this->assertNotSame($after, $this->key(), 'each flush gives a new key');
+    }
+
+    public function testFlushWithoutAConfigFolderReportsFailure(): void
+    {
+        $this->assertFalse(HAXCMSPageCache::flush($this->root . '/nowhere'));
+    }
+
+    public function testHaxiamOperatorConfigIsPartOfTheKey(): void
+    {
+        // HAXiam layout: <root>/cores/HAXcms-x/ is the code, <root>/_iamConfig/ the operator config
+        $code = $this->root . '/iam/cores/HAXcms-1.x.x';
+        mkdir($code . '/_config', 0777, true);
+        mkdir($this->root . '/iam/_iamConfig', 0777, true);
+        $iamConfig = $this->root . '/iam/_iamConfig/iamConfig.php';
+        file_put_contents($iamConfig, '<?php // one');
+        $key = function () use ($code) {
+            $identity = HAXCMSPageCache::siteIdentity($this->site);
+            return HAXCMSPageCache::pageKey($this->request(), $this->site, $identity, $this->root, $code);
+        };
+        // not a HAXiam install: the file is not read, so it is not in the key
+        $plain = $key();
+        ConfigStorage::writeFileAtomic($iamConfig, '<?php // two');
+        $this->assertSame($plain, $key());
+        // a HAXiam install: an edit to iamConfig.php gives every page a new key
+        file_put_contents($code . '/_config/IAM', '');
+        $before = $key();
+        ConfigStorage::writeFileAtomic($iamConfig, '<?php // three');
+        $this->assertNotSame($before, $key());
+        $this->assertContains($iamConfig, HAXCMSPageCache::iamConfigFiles($code));
+    }
+
     public function testConfigEntityWritesReplaceTheStamp(): void
     {
         // ConfigStorage and the plugin host call changed() with no root: HAXCMS_ROOT

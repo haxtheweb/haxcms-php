@@ -64,4 +64,14 @@ class BoilerplateStaticContextTest extends TestCase
             $this->assertSame('php', $haxcms->getFrontEndContext());
         }
     }
+
+    public function testTheLivePhpPageSaysASiteApiIsThere(): void
+    {
+        $php = file_get_contents(__DIR__ . '/../../../../boilerplate/site/index.php');
+        $this->assertSame(1, substr_count($php, 'globalThis.HAXCMSSiteApi=true;'));
+        foreach (array('index.html', 'ghpages.html') as $file) {
+            $html = file_get_contents(__DIR__ . '/../../../../boilerplate/site/' . $file);
+            $this->assertStringNotContainsString('HAXCMSSiteApi', $html, $file);
+        }
+    }
 }

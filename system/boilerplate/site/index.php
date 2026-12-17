@@ -426,7 +426,7 @@ else {
         document.body.classList.toggle('light-mode', !dark);
       } catch (e) {}
     })();
-    globalThis.HAXCMSContext=<?php print json_encode((isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) && method_exists($GLOBALS['HAXCMS'], 'getFrontEndContext')) ? $GLOBALS['HAXCMS']->getFrontEndContext() : 'php');?>;globalThis.__appCDN=<?php print json_encode((string) $HAXSiteConfig->getCDNForDynamic(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES);?>;
+    globalThis.HAXCMSContext=<?php print json_encode((isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) && method_exists($GLOBALS['HAXCMS'], 'getFrontEndContext')) ? $GLOBALS['HAXCMS']->getFrontEndContext() : 'php');?>;globalThis.HAXCMSSiteApi=true;globalThis.__appCDN=<?php print json_encode((string) $HAXSiteConfig->getCDNForDynamic(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES);?>;
   </script>
   <script src="<?php print htmlspecialchars((string) $HAXSiteConfig->getCDNForDynamic(), ENT_QUOTES, 'UTF-8');?>build-haxcms.js"></script>
   <script src="<?php print htmlspecialchars((string) $HAXSiteConfig->getCDNForDynamic(), ENT_QUOTES, 'UTF-8');?>build.js"></script>
