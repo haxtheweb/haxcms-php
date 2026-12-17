@@ -1,0 +1,48 @@
+- id: network-bar-001
+  title: "turned on, every page gets the bar first in the body and the style that holds its place"
+  hook: render.before.body
+  given: "a site with the plugin on"
+  when: "a page renders"
+  then: "the head holds the placement style and the body opens with the pinned bar, before the page's own markup"
+  run:
+    steps:
+      - enable: network-bar
+        expect: { status: 200 }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect:
+          contains:
+            - "<style data-hax-network-bar>hax-network-bar[pinned]{display:flow-root;position:sticky;top:0;z-index:1000;min-height:65px}</style></head>"
+            - "<body><hax-network-bar pinned></hax-network-bar><main>"
+- id: network-bar-002
+  title: "a published page carries the same bar"
+  hook: render.before.body
+  given: "a site with the plugin on"
+  when: "a page renders for static publish"
+  then: "the bar and its style are in the published page, the same as live"
+  run:
+    steps:
+      - enable: network-bar
+      - render: { page: { id: p1, content: "<p>x</p>" }, mode: publish }
+        expect: { contains: ["<body><hax-network-bar pinned></hax-network-bar>", "<style data-hax-network-bar>"] }
+- id: network-bar-003
+  title: "turned off, pages carry no bar"
+  hook: render.before.body
+  given: "a site with the plugin off"
+  when: "a page renders"
+  then: "no bar and no placement style"
+  run:
+    steps:
+      - disable: network-bar
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { notContains: [hax-network-bar, data-hax-network-bar] }
+- id: network-bar-004
+  title: "the theme makes no difference"
+  hook: render.before.body
+  given: "a site with the plugin on, on a theme that is not the default"
+  when: "a page renders"
+  then: "the bar is still first in the body"
+  run:
+    steps:
+      - enable: network-bar
+      - render: { page: { id: p1, content: "<p>x</p>" }, theme: hax-marketing-theme }
+        expect: { contains: ["<body><hax-network-bar pinned></hax-network-bar>"] }

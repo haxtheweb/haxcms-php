@@ -68,7 +68,19 @@ locked: []
 blocked: [mcp]
 ```
 
-A plugin is enabled for a site when its system record or that site's record says `enabled: true`, or the deployment locks it, unless the deployment blocked it.
+A plugin is enabled for a site when its system record or that site's record says `enabled: true`, or the deployment locks it, unless the deployment blocked it. In a `single-site` deployment, a static-capable plugin is also enabled for the site when the site's own plugin list names it (below).
+
+**A site's own plugin list.** A site carries which static-capable plugins it has on in its public `_config/plugins/enabled.json`, so a site built from its folder alone (`hax site site:build-static` on a static host's build, `hax serve`, a fresh checkout) runs the plugins its owner turned on, though no system config came with it (https://github.com/haxtheweb/issues/issues/3535). It is the `site-plugins` config entity (site scope, location `plugins/{key}.json`, key `enabled`, published with the site):
+
+```json
+{ "schemaVersion": 1, "enabled": ["network-bar"] }
+```
+
+- **Core writes it, nothing else does.** Turning a plugin whose manifest says `staticCapable: true` on or off for a site adds or removes its id, inside the same site write lock as the site's record, atomically, on every kind of deployment. Ids are kept sorted and unique. A plugin that isn't static-capable is never written to it, and nothing else is: no settings, who or when (those stay on the record at the system level, which is private). A system-wide enable writes no site's list.
+- **Only a `single-site` deployment reads it**, where the site is its own HAXcms (the same rule as auth above). There a listed plugin counts as enabled for that site, as its record would. A shared deployment (`self-hosted-multi-site`, `haxiam-managed`) never reads it: importing, cloning or uploading a site never turns a plugin on there; the site's records decide, and the list is only kept up to date for when the site is built on its own.
+- **A listed id still has to be installed, static-capable and not blocked** by the deployment. Anything else in the list (an unknown id, a plugin that isn't static-capable, a malformed file) is skipped with a warning in the log, never an error, so a site always builds.
+- **Settings don't travel.** A plugin turned on only by the list has the settings the deployment has for it (none, on a fresh build). One that needs a site setting stays `inactive` there until the setting is set; a plugin meant to work from the list (`network-bar`) needs none.
+- Clone and export carry the list with the rest of `_config`; disabling a plugin on the site removes it, so the next published build drops it too.
 
 **What is served.** `GET /system/api/v1/plugins` (both credentials) and `GET /x/api/v1/plugins` (site credentials, for that site) return one entry per installed plugin:
 
