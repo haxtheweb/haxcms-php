@@ -275,12 +275,52 @@ final class HAXCMSPageCache
             self::fileStamp($config . '/config.php'),
             self::fileStamp($config . '/plugins/plugins.yaml'),
             self::fileStamp($code . '/_config/config.json'),
+            // the install-wide stamp: flush() replaces it, so every page of
+            // every site (and every HAXiam tenant) on this code is rendered fresh
+            self::fileStamp($code . '/_config/' . self::STAMP),
             self::fileStamp($code . '/BRANCH.txt'),
             self::fileStamp(__DIR__ . '/HAXCMS.php'),
             (string) getenv('HAXCMS_PLUGINS'),
             (string) getenv('HAXCMS_PLUGIN_DIRS'),
         );
+        // HAXiam's operator config runs on every request and can change what
+        // a page prints (its CDN, its front-end context), so a page rendered
+        // before an edit to it is never served after one
+        if (is_file($code . '/_config/IAM')) {
+            foreach (self::iamConfigFiles($code) as $file) {
+                $parts[] = self::fileStamp($file);
+            }
+        }
         return self::PREFIX . hash('xxh128', implode("\0", $parts));
+    }
+
+    /** The HAXiam operator config files a render reads, for a code root under cores/. */
+    public static function iamConfigFiles($code)
+    {
+        $iam = dirname(dirname(rtrim($code, '/'))) . '/_iamConfig';
+        return array($iam . '/iamConfig.php', $iam . '/HAXcmsConfig.php', '/var/IAMCONFIG.php');
+    }
+
+    /**
+     * Every stored page of this install stops matching: the install-wide
+     * stamp in the code root's _config is replaced, which is part of every
+     * page key. Works for disk and memory storage alike, and from the CLI,
+     * since nothing has to be deleted. Returns false when the stamp could not
+     * be written (no _config folder, or no write access to it).
+     *
+     * @param string|null $codeRoot the HAXcms code root; defaults to this one
+     */
+    public static function flush($codeRoot = null)
+    {
+        $code = rtrim($codeRoot === null ? self::codeRoot() : $codeRoot, '/');
+        $dir = $code . '/_config';
+        if (!is_dir($dir) || !is_writable($dir)) {
+            return false;
+        }
+        $before = self::fileStamp($dir . '/' . self::STAMP);
+        self::changed($code);
+        clearstatcache();
+        return self::fileStamp($dir . '/' . self::STAMP) !== $before;
     }
 
     private static function fileStamp($file)
@@ -289,7 +329,7 @@ final class HAXCMSPageCache
         return $s === false ? '-' : $s['ino'] . '.' . $s['size'] . '.' . $s['mtime'];
     }
 
-    private static function codeRoot()
+    public static function codeRoot()
     {
         return dirname(__DIR__, 4);
     }
