@@ -166,6 +166,15 @@ class SystemRoutesLanguagesTest extends TestCase
         $this->assertNull($n(null));
     }
 
+    public function testAnObjectOrListIsNoDefaultLanguage(): void
+    {
+        // haxcms-nodejs refuses them too; before, (string) on an object was
+        // a 500 from PATCH configuration/localization
+        $this->assertNull(HAXCMSLocalizationSettingsService::normalizeDefaultLanguageValue(new stdClass()));
+        $this->assertNull(HAXCMSLocalizationSettingsService::normalizeDefaultLanguageValue(array('en')));
+        $this->assertFalse(HAXCMSLocalizationSettingsService::isValidDefaultLanguagePayloadValue(array('en')));
+    }
+
     public function testSupportedLanguagesComeFromTheRegistry(): void
     {
         $map = HAXCMSLocalizationSettingsService::getSupportedLanguages();

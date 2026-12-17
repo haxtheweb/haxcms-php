@@ -1038,9 +1038,19 @@ trait OperationsRouteSaveOutline {
           }
           $nesting[] = array('d' => $d, 'position' => $position, 'depth' => $depth);
         }
+        // Among deleted pages at the same depth, the one furthest down goes
+        // first: taking a page's place moves the siblings after it down, and
+        // a deleted page is no longer in the outline to move with them, so
+        // handling the first one first left the next one's children in a
+        // place that was already taken (haxtheweb/issues#3542). Same in
+        // haxcms-nodejs.
         usort($nesting, function ($x, $y) {
           if ($x['depth'] !== $y['depth']) {
             return $y['depth'] - $x['depth'];
+          }
+          $byOrder = OutlineUpkeep::orderOf($y['d']) <=> OutlineUpkeep::orderOf($x['d']);
+          if ($byOrder !== 0) {
+            return $byOrder;
           }
           return $x['position'] - $y['position'];
         });

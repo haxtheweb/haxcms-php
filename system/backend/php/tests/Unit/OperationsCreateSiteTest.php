@@ -210,6 +210,28 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertSame('invalid request token', $result['__failed']['message']);
     }
 
+    public function testASiteOrBuildThatIsNotAnObjectFailsWith400(): void
+    {
+        $sitesBefore = scandir($this->tmpRoot);
+        // same answers as haxcms-nodejs createSite
+        $cases = array(
+            array(array(), 'Invalid site payload'),
+            array(array('site' => null), 'Invalid site payload'),
+            array(array('site' => 'a-site'), 'Invalid site payload'),
+            array(array('site' => array('a', 1)), 'Invalid site payload'),
+            array(array('site' => array('name' => 'Shape'), 'build' => 'course'), 'Invalid build payload'),
+            array(array('site' => array('name' => 'Shape'), 'build' => 5), 'Invalid build payload'),
+            array(array('site' => array('name' => 'Shape'), 'build' => array('x')), 'Invalid build payload'),
+        );
+        foreach ($cases as $case) {
+            $this->ops->params = $case[0];
+            $result = $this->ops->createSite();
+            $this->assertSame(400, $result['__failed']['status'], json_encode($case[0]));
+            $this->assertSame($case[1], $result['__failed']['message'], json_encode($case[0]));
+        }
+        $this->assertSame($sitesBefore, scandir($this->tmpRoot));
+    }
+
     // =========================================================================
     // Happy path (no build object)
     // =========================================================================

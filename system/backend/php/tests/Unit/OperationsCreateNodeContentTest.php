@@ -283,6 +283,29 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->assertSame($pagesBefore, scandir($this->siteDir() . '/pages'));
     }
 
+    public function testABulkItemThatIsNotAPageObjectIsRefusedAndNothingIsWritten(): void
+    {
+        $this->buildChain(1);
+        $before = file_get_contents($this->siteDir() . '/site.json');
+        $pagesBefore = scandir($this->siteDir() . '/pages');
+        // same answer as haxcms-nodejs createNode
+        foreach (array(array('a', 1, null), array(array('title' => 'ok'), 'not a page')) as $items) {
+            $result = $this->createBulk($items);
+            $this->assertSame(400, $result['__failed']['status'], json_encode($items));
+            $this->assertSame('Invalid items payload', $result['__failed']['message']);
+        }
+        $this->assertSame($before, file_get_contents($this->siteDir() . '/site.json'));
+        $this->assertSame($pagesBefore, scandir($this->siteDir() . '/pages'));
+    }
+
+    public function testANodeThatIsAListIsRefused(): void
+    {
+        $this->buildChain(1);
+        $result = $this->create(array('a', 'b'));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('Node payload is required', $result['__failed']['message']);
+    }
+
     // =========================================================================
     // duplicate
     // =========================================================================

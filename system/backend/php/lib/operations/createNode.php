@@ -70,14 +70,36 @@ trait OperationsRouteCreateNode {
       // implies we've been TOLD to create nodes
       // this is typically from a docx import
       // (same test as the items route: an empty items array is no bulk payload)
-      $hasItems = isset($nodeParams['items']) && is_array($nodeParams['items']) && count($nodeParams['items']) > 0;
-      if (!$hasItems && (!isset($nodeParams['node']) || !is_array($nodeParams['node']))) {
+      // items is a list and node an object, as haxcms-nodejs reads them
+      $hasItems = isset($nodeParams['items']) && is_array($nodeParams['items']) && array_is_list($nodeParams['items']) && count($nodeParams['items']) > 0;
+      if (
+        !$hasItems &&
+        (
+          !isset($nodeParams['node']) ||
+          !is_array($nodeParams['node']) ||
+          ($nodeParams['node'] !== array() && array_is_list($nodeParams['node']))
+        )
+      ) {
         return array(
           '__failed' => array(
             'status' => 400,
             'message' => 'Node payload is required',
           )
         );
+      }
+      // every item of a bulk create is a page object: anything else is
+      // refused before anything is written (same in haxcms-nodejs)
+      if ($hasItems) {
+        foreach ($nodeParams['items'] as $entry) {
+          if (!is_array($entry) || ($entry !== array() && array_is_list($entry))) {
+            return array(
+              '__failed' => array(
+                'status' => 400,
+                'message' => 'Invalid items payload',
+              )
+            );
+          }
+        }
       }
       // a page id that is already taken is refused before anything is written
       // (the same answer saveOutline gives a new id sent twice)
