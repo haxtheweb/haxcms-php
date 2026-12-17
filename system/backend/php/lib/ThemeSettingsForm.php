@@ -343,6 +343,35 @@ class ThemeSettingsForm
      * @param HAXCMSSite $site
      * @param string $element theme element name
      */
+    /**
+     * Whether $element names a theme this site can use: one in the registry,
+     * or the site's own theme. A known theme with no settings form reads as
+     * an empty form (emptyView), an unknown one is not found. Same rule as
+     * isKnownTheme in haxcms-nodejs.
+     */
+    public static function isKnownTheme($themes, $site, $element)
+    {
+        if (!is_string($element) || preg_match(ConfigStorage::MACHINE_NAME, $element) !== 1) {
+            return false;
+        }
+        $themes = self::fieldsOf($themes);
+        if (is_array($themes) && isset($themes[$element]) && self::isObject($themes[$element])) {
+            return true;
+        }
+        $own = isset($site->manifest->metadata->theme) ? $site->manifest->metadata->theme : null;
+        $ownFields = self::fieldsOf($own);
+        return is_array($ownFields) && isset($ownFields['element']) && $ownFields['element'] === $element;
+    }
+
+    /**
+     * What GET answers for a known theme with no settings form: nothing to
+     * set, nothing saved
+     */
+    public static function emptyView($element)
+    {
+        return array('theme' => $element, 'fields' => array(), 'values' => new stdClass(), 'saved' => false);
+    }
+
     public static function loadForm($themes, $site, $element)
     {
         if (!is_string($element) || preg_match(ConfigStorage::MACHINE_NAME, $element) !== 1) {

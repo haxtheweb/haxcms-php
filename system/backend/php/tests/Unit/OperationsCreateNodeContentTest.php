@@ -333,6 +333,58 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase('javascript:', $body);
     }
 
+    /**
+     * haxtheweb/issues#3542 A9: an HTML file dropped on Content becomes a
+     * page through the HTML importer, then createNode with its contents.
+     * Every block of a multi-paragraph document is kept, and a whole
+     * document (doctype, head, body) keeps only its body.
+     */
+    public function testAMultiParagraphImportKeepsEveryBlock(): void
+    {
+        $document = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+            . "<meta name=\"viewport\" content=\"width=device-width\">\n<title>Field Guide Import</title>\n"
+            . "<link rel=\"stylesheet\" href=\"style.css\">\n<style>body { color: red; }</style>\n</head>\n<body>\n"
+            . "<h1>Field Guide</h1>\n<p>First paragraph.</p>\n<p>Second paragraph with <strong>bold</strong>.</p>\n"
+            . "<h2>Section Two</h2>\n<ul>\n<li>Item one</li>\n<li>Item two</li>\n</ul>\n"
+            . "<ol><li>Step A</li><li>Step B</li></ol>\n<p>Third paragraph at the end.</p>\n</body>\n</html>\n";
+        foreach (array('document' => $document) as $label => $contents) {
+            $result = $this->create(array('title' => 'field-guide.html', 'contents' => $contents));
+            $this->assertSame(200, $result['status'], $label);
+            $body = $this->pageBody($result['data']->id);
+            foreach (array('Field Guide', 'First paragraph.', 'Second paragraph', 'Section Two', 'Item two', 'Step B', 'Third paragraph at the end.') as $text) {
+                $this->assertStringContainsString($text, $body, $label . ': ' . $text);
+            }
+            foreach (array('<!DOCTYPE', '<html', '<head', '<meta', '<title', 'Field Guide Import', '<link', '<style', '<body') as $leftover) {
+                $this->assertStringNotContainsStringIgnoringCase($leftover, $body, $label . ': ' . $leftover);
+            }
+        }
+    }
+
+    /**
+     * haxtheweb/issues#3542 D11: a page made by createNode has the
+     * published, locked and hideInMenu keys a Kit page has, with the values
+     * the editor shows when they are missing; flags the request sets are
+     * kept. Same cases in haxcms-nodejs new-page-flags.test.cjs.
+     */
+    public function testANewPageHasThePublishedLockedAndMenuFlags(): void
+    {
+        $result = $this->create(array('title' => 'Fresh page'));
+        $this->assertSame(200, $result['status']);
+        $page = $this->haxcms->loadedSite->loadNode($result['data']->id);
+        $this->assertTrue($page->metadata->published);
+        $this->assertFalse($page->metadata->locked);
+        $this->assertFalse($page->metadata->hideInMenu);
+        $stored = json_decode(file_get_contents($this->siteDir() . '/site.json'));
+        foreach ($stored->items as $item) {
+            if ($item->id === $result['data']->id) {
+                $this->assertSame(array(true, false, false), array($item->metadata->published, $item->metadata->locked, $item->metadata->hideInMenu));
+            }
+        }
+        $page = (object) array('metadata' => (object) array('published' => 'false', 'locked' => 'true', 'hideInMenu' => null, 'tags' => 'x'));
+        SanitizeContent::applyNewPageFlags($page);
+        $this->assertSame(array(false, true, false, 'x'), array($page->metadata->published, $page->metadata->locked, $page->metadata->hideInMenu, $page->metadata->tags));
+    }
+
     public function testContentsWithoutInlineImagesHaveNoFilesList(): void
     {
         // a page that brought no files has no files list (same as haxcms-nodejs)
@@ -526,7 +578,7 @@ class OperationsCreateNodeContentTest extends TestCase
         $result = $this->create(array('title' => 'Committed page', 'contents' => '<p>x</p>'));
         $this->assertSame(200, $result['status']);
         $this->assertContains(
-            'Page added:Committed page (' . $result['data']->id . ')',
+            'Page added: Committed page (' . $result['data']->id . ')',
             $this->haxcms->loadedSite->gitCommits
         );
     }

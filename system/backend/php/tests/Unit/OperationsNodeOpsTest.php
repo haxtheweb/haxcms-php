@@ -820,7 +820,7 @@ class OperationsNodeOpsTest extends TestCase
 
         // git collaborator recorded with the canonical message
         $site = $this->haxcms->loadedSite;
-        $this->assertSame(array('Page updated: Item A (item-a)'), $site->gitCommits);
+        $this->assertSame(array('Page content and details updated: Item A (item-a)'), $site->gitCommits);
 
         // independent source of truth: persisted site.json carries the new
         // title + the rebuilt (empty) files uuid list
@@ -939,7 +939,7 @@ class OperationsNodeOpsTest extends TestCase
 
     // =========================================================================
     // saveNode — body whose item-id does not exist yet creates the page from
-    // the boilerplate (recurseCopy + addItem + Page added:/Page updated:)
+    // the boilerplate (recurseCopy + addItem + Page added: / the content save's summary)
     // =========================================================================
 
     public function testSaveNodeBodyCreatesNewPageWhenItemIdUnknown(): void
@@ -974,10 +974,10 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertFileExists($pageFile);
         $this->assertSame('<p>Brand new body</p>', file_get_contents($pageFile));
 
-        // two commits: Page added: (no space after colon) then Page updated:
+        // two commits: Page added: then the content save's summary
         $site = $this->haxcms->loadedSite;
-        $this->assertSame('Page added:Brand New (brand-new-page)', $site->gitCommits[0]);
-        $this->assertSame('Page updated: Brand New (brand-new-page)', $site->gitCommits[1]);
+        $this->assertSame('Page added: Brand New (brand-new-page)', $site->gitCommits[0]);
+        $this->assertSame('Page content and details updated: Brand New (brand-new-page)', $site->gitCommits[1]);
     }
 
     // =========================================================================

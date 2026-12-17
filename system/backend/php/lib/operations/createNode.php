@@ -335,7 +335,7 @@ trait OperationsRouteCreateNode {
         if ($page = $site->loadNode($item->id)) {
           $site->writePageAlternateFormats($page, $alternateContent);
         }
-        $site->gitCommit('Page added:' . $item->title . ' (' . $item->id . ')'); 
+        $site->gitCommit('Page added: ' . $item->title . ' (' . $item->id . ')'); 
         if ($pluginsOn) {
           $pluginStored = $site->loadNode($item->id);
           HAXCMSPluginSystem::after($site, 'page', json_decode(json_encode($pluginStored ? $pluginStored : $item), true), null, $pluginOpts);

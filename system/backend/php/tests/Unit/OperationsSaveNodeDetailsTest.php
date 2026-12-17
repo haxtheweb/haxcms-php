@@ -529,6 +529,29 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertFalse(isset($result2['data']->metadata->tags));
     }
 
+    /**
+     * haxtheweb/issues#3542 B6: a page details change moves the page's
+     * updated time, the same as a content save, and commits with its own
+     * words. Same cases in haxcms-nodejs node-detail-operations.test.cjs.
+     */
+    public function testPageDetailOperationsStampUpdatedAndCommitOnce(): void
+    {
+        foreach (array(
+            array('operation' => 'setTags', 'tags' => 'news, events'),
+            array('operation' => 'setDescription', 'description' => 'A summary'),
+            array('operation' => 'setPublished', 'published' => false),
+        ) as $details) {
+            $page = $this->haxcms->loadedSite->loadNode('item-a');
+            $page->metadata->updated = 5;
+            $before = time();
+            $result = $this->runOperation('item-a', $details);
+            $this->assertSame(200, $result['status'], $details['operation']);
+            $this->assertGreaterThanOrEqual($before, $result['data']->metadata->updated, $details['operation']);
+        }
+        $commits = $this->haxcms->loadedSite->gitCommits;
+        $this->assertSame('Page tags changed: ' . $this->haxcms->loadedSite->loadNode('item-a')->title, $commits[0]);
+    }
+
     public function testSetTagsAcceptsAListOfTags(): void
     {
         // API clients (haxcms-mcp) send tags as a list; it means the same as

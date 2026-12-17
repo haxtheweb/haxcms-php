@@ -380,9 +380,11 @@ class OutlineLockAndOrphansTest extends TestCase
             return isset($gone[$i->id]) ? $this->sent($i, array('delete' => true)) : $this->sent($i);
         });
         $this->assertArrayHasKey('items', $result, json_encode($result));
+        // Quiz is Unit's only child left, so it is numbered 0: no gap where
+        // the deleted Lesson was (haxtheweb/issues#3542 D12)
         $this->assertSame(array(
             array('Next unit', null, 1, 0, 'next-unit'),
-            array('Quiz', 'Unit', 1, 1, 'unit/quiz'),
+            array('Quiz', 'Unit', 0, 1, 'unit/quiz'),
             array('Unit', null, 0, 0, 'unit'),
         ), $this->shape());
     }

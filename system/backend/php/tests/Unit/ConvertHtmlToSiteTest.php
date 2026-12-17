@@ -123,4 +123,46 @@ class ConvertHtmlToSiteTest extends TestCase
         $this->assertSame(200, $response['status']);
         $this->assertSame('parent-123', $response['data']['items'][0]['parent']);
     }
+
+    /**
+     * haxtheweb/issues#3542 A9: text written straight into the body is page
+     * content; it was dropped, so a file whose first paragraph was its only
+     * element kept only that paragraph. Same cases in haxcms-nodejs
+     * import-html-to-items.test.cjs.
+     */
+    public function testAPageImportKeepsTextOutsideAnyBlockInParagraphs(): void
+    {
+        $items = haxcmsImportHtmlToItems(
+            "<p>First paragraph.</p>\nSecond line as bare text.<br>\nThird line as bare text.\n<div>A div block</div>\n<span>inline span</span> and trailing text\n",
+            array('method' => 'page', 'titleValue' => 'loose')
+        );
+        $this->assertCount(1, $items);
+        $this->assertSame(
+            "<p>First paragraph.</p><p>Second line as bare text.<br>\nThird line as bare text.</p><div>A div block</div><p><span>inline span</span> and trailing text</p>",
+            $items[0]['contents']
+        );
+        $split = haxcmsImportHtmlToItems('<h1>One</h1>Text of one.<h1>Two</h1><p>Text of two.</p>', array('method' => 'site', 'titleValue' => 'import'));
+        $this->assertCount(2, $split);
+        $this->assertSame('<p>Text of one.</p>', $split[0]['contents']);
+        $this->assertSame('<p>Text of two.</p>', $split[1]['contents']);
+        $same = haxcmsImportHtmlToItems("<p>One</p>\n<img src=\"a.png\" alt=\"\">\n<ul><li>x</li></ul>", array('method' => 'page', 'titleValue' => 'same'));
+        $this->assertSame('<p>One</p><img src="a.png" alt=""><ul><li>x</li></ul>', $same[0]['contents']);
+    }
+
+    public function testAWholeDocumentImportsItsBodyOnly(): void
+    {
+        $tmp = tempnam(sys_get_temp_dir(), 'html_upload_');
+        file_put_contents($tmp, "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Doc title</title><style>p{color:red}</style></head>\n<body>\n<h1>Field Guide</h1>\n<p>First.</p>\n<p>Second.</p>\n<ul><li>Item</li></ul>\n</body></html>");
+        $_FILES['upload'] = ['name' => 'field-guide.html', 'tmp_name' => $tmp];
+        $response = $this->call($this->makeContext(array('method' => 'page')));
+        unlink($tmp);
+        $this->assertSame(200, $response['status']);
+        $contents = $response['data']['items'][0]['contents'];
+        foreach (array('Field Guide', 'First.', 'Second.', 'Item') as $text) {
+            $this->assertStringContainsString($text, $contents);
+        }
+        foreach (array('<head', '<meta', '<title', 'Doc title', '<style', '<body', '<html') as $leftover) {
+            $this->assertStringNotContainsStringIgnoringCase($leftover, $contents);
+        }
+    }
 }

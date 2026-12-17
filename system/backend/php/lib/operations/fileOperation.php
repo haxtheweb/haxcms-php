@@ -384,8 +384,22 @@ trait OperationsRouteFileOperation {
     $event = null;
     $result = $this->runFileOperation($event);
     if (is_array($event) && is_array($result) && !isset($result['__failed'])) {
+      // a rename's record is the file under its new name, so the hooks and
+      // the log see what it became ("File renamed: old → new")
+      $record = $event[1];
+      if (
+        isset($event[1]['operation']) && $event[1]['operation'] === 'rename' &&
+        isset($result['data']['file']) && is_array($result['data']['file'])
+      ) {
+        $file = $result['data']['file'];
+        $record = array_merge($event[1], array(
+          'id' => isset($file['uuid']) ? $file['uuid'] : $event[1]['id'],
+          'name' => isset($file['name']) ? (string) $file['name'] : $event[1]['name'],
+          'path' => isset($file['path']) ? (string) $file['path'] : $event[1]['path'],
+        ));
+      }
       try {
-        HAXCMSPluginSystem::after($event[0], 'file', $event[1], $event[2] ? null : $event[1], array(
+        HAXCMSPluginSystem::after($event[0], 'file', $record, $event[2] ? null : $event[1], array(
           'delete' => $event[2],
           'user' => HAXCMSPluginSystem::userRecord($this->getSiteTokenUserName()),
         ));
@@ -951,6 +965,26 @@ trait OperationsRouteFileOperation {
       $pathResult['resolvedPath'],
       $pathResult['normalizedPath']
     );
+    // already no larger than the size: nothing changed, nothing to commit.
+    // scaled / skipped count the files (one here), skippedReason says why, so
+    // the editor can say the file was already smaller (same in haxcms-nodejs)
+    if (isset($scaleResult['scaled']) && $scaleResult['scaled'] === false) {
+      // the uuid files.json already holds for it (read only: nothing is written)
+      $dataStore = new FilesDataStore($site);
+      $this->syncResponseUuid($fileRecord, $dataStore->getByPath($pathResult['normalizedPath']));
+      return array(
+        'status' => 200,
+        'data' => array(
+          'operation' => $operation,
+          'path' => $pathResult['normalizedPath'],
+          'file' => $fileRecord,
+          'size' => $presetResult['key'],
+          'scaled' => 0,
+          'skipped' => 1,
+          'skippedReason' => 'already-smaller',
+        )
+      );
+    }
     $site->gitCommit(
       'File scaled (' .
       $presetResult['key'] .
@@ -966,6 +1000,9 @@ trait OperationsRouteFileOperation {
         'operation' => $operation,
         'path' => $pathResult['normalizedPath'],
         'file' => $fileRecord,
+        'size' => $presetResult['key'],
+        'scaled' => 1,
+        'skipped' => 0,
       )
     );
   }

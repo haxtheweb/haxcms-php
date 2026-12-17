@@ -32,7 +32,14 @@ return function ($context) {
     $themes = isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS']->getThemes() : null;
     $form = ThemeSettingsForm::loadForm($themes, $site, $themeName);
     if ($form === null) {
-        // an unknown theme and a theme without a settings form answer alike
+        // a theme this site can use that has no settings form has nothing to
+        // set: reading it answers an empty form, so a site on such a theme
+        // does not log a 404 on every load. An unknown theme is not found,
+        // and nothing can be saved for a theme without a form.
+        if (strtoupper((string) $context->method) !== 'POST' && ThemeSettingsForm::isKnownTheme($themes, $site, $themeName)) {
+            $send(200, ThemeSettingsForm::emptyView($themeName));
+            return;
+        }
         $send(404, array('message' => 'Theme "' . $themeName . '" not found'));
         return;
     }

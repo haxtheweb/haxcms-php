@@ -295,6 +295,14 @@ return function ($context) {
         $failedData = array(
             'message' => $result['__failed']['message'],
         );
+        // a refused upload type names the extension and the accepted ones
+        if (isset($result['__failed']['refusal']) && is_array($result['__failed']['refusal'])) {
+            foreach (array('code', 'params', 'extension', 'acceptedExtensions') as $key) {
+                if (array_key_exists($key, $result['__failed']['refusal'])) {
+                    $failedData[$key] = $result['__failed']['refusal'][$key];
+                }
+            }
+        }
         // a rename refused for locked pages names them (haxtheweb/issues#3542 A3)
         if (intval($result['__failed']['status']) === 423 && isset($result['__failed']['lockedPages']) && is_array($result['__failed']['lockedPages'])) {
             $failedData['reason'] = 'locked';

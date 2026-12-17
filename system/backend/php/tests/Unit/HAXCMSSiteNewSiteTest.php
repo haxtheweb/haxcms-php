@@ -460,6 +460,14 @@ class HAXCMSSiteNewSiteTest extends TestCase
         }
         $this->assertNotNull($page);
         $this->assertSame('A short summary', $page->description);
+        // haxtheweb/issues#3542 B3: page history compares the page's .json
+        // file, so the site's first commit carries the description there
+        // too; D11: a starting page has the publishing, lock and menu keys
+        $sidecar = json_decode(file_get_contents($this->siteDir() . '/pages/item-described/index.json'));
+        $this->assertSame('A short summary', $sidecar->description);
+        $this->assertTrue($page->metadata->published);
+        $this->assertFalse($page->metadata->locked);
+        $this->assertFalse($page->metadata->hideInMenu);
     }
 
     public function testNewSiteFromSkeletonWithNumericIdsKeepsParentsAsStrings(): void

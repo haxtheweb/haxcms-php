@@ -71,6 +71,31 @@ class HAXCMSFileTest extends TestCase
         );
     }
 
+    /**
+     * haxtheweb/issues#3542 F2: a refused file type names its extension,
+     * says the site's accepted file types decide it and lists them; same
+     * answer as haxcms-nodejs HAXCMSFile.typeRefusalData.
+     */
+    public function testTypeRefusalNamesTheExtensionAndTheAcceptedTypes(): void
+    {
+        $refusal = HAXCMSFile::typeRefusalData('evil.EXE', array());
+        $this->assertSame("File type not allowed: .exe files are not among this site's accepted file types", $refusal['message']);
+        $this->assertSame('UPLOAD_TYPE_NOT_ALLOWED', $refusal['code']);
+        $this->assertSame('exe', $refusal['extension']);
+        $this->assertSame(HAXCMSMediaSettingsService::SAFE_UPLOAD_FORMATS, $refusal['acceptedExtensions']);
+        $this->assertSame(array(
+            'extension' => '.exe',
+            'accepted' => implode(', ', array_map(function ($f) { return '.' . $f; }, HAXCMSMediaSettingsService::SAFE_UPLOAD_FORMATS)),
+        ), $refusal['params']);
+        $this->assertSame("File type not allowed: files with no extension are not among this site's accepted file types", HAXCMSFile::typeRefusalData('.htaccess', array())['message']);
+        // a safe type the Media settings turned off keeps its own message
+        $off = HAXCMSFile::typeRefusalData('a/b.csv', array(), '.csv uploads are turned off in Media settings');
+        $this->assertSame(array('message' => '.csv uploads are turned off in Media settings', 'extension' => 'csv', 'acceptedExtensions' => HAXCMSMediaSettingsService::SAFE_UPLOAD_FORMATS), $off);
+        // both are refusals the sender can fix: 400
+        $this->assertSame(400, HAXCMSFile::uploadRejectionStatus($refusal['message']));
+        $this->assertSame('UPLOAD_TYPE_NOT_ALLOWED', HAXCMSApiMessageCodes::match($refusal['message'])['code']);
+    }
+
     public function testUploadRejectionStatusRefusedFilesAre400FailedWritesStay500(): void
     {
         // same rule as haxcms-nodejs HAXCMSFile.uploadRejectionStatus

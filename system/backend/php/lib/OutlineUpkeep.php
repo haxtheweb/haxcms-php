@@ -2,8 +2,8 @@
 /**
  * Outline upkeep shared by the single-page operations (create, move, indent,
  * outdent, set parent, delete). saveOutline writes the whole outline as the
- * outline designer sent it; it uses adoptChildren only, for the pages a
- * deleted page leaves behind.
+ * outline designer sent it; it uses adoptChildren, for the pages a deleted
+ * page leaves behind, and compactSiblingOrders once at the end.
  *
  * The rules kept here, the same in haxcms-nodejs (src/lib/outlineUpkeep.js):
  *  - after a single-page operation the pages under each parent are numbered

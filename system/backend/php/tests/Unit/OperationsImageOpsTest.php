@@ -179,9 +179,12 @@ class OperationsImageOpsTest extends TestCase
         $result = $this->invokePrivate('scaleImageInPlaceFile', [$source, 800, 800, null]);
 
         $this->assertTrue($result['success']);
-        // ratio capped at 1: never upscale beyond the original size
-        $this->assertSame(20, $result['width']);
-        $this->assertSame(15, $result['height']);
+        // never upscale: an image already inside the size is skipped and
+        // left as it was (haxtheweb/issues#3542 F3)
+        $this->assertFalse($result['scaled']);
+        $info = @getimagesize($source);
+        $this->assertSame(20, $info[0]);
+        $this->assertSame(15, $info[1]);
     }
 
     public function testScaleImageInPlaceFileRejectsNonImageSource(): void
