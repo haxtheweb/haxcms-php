@@ -208,6 +208,53 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
     }
 
     // =========================================================================
+    // pathauto off: a nested address is kept on a save that does not change
+    // it (haxtheweb/issues#3542, checked while testing D12). Needs HAXCMS's
+    // real slug rule: the stand-in the other tests use turns "/" into "-"
+    // =========================================================================
+
+    public function testPathautoOffKeepsANestedAddressOnAnUnchangedSave(): void
+    {
+        // the real slug rule keeps "/"; the stand-in other tests use does not
+        $this->haxcms->realSlugRule = true;
+        $this->buildSite(false);
+        $result = $this->save(array(
+            $this->newPage('parent', 'Parent', array('slug' => 'parent', 'contents' => '<p>Parent</p>')),
+            $this->newPage('first', 'First child', array(
+                'parent' => 'parent',
+                'indent' => 1,
+                'slug' => 'parent/first-child',
+                'contents' => '<p>First</p>',
+            )),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        // the outline designer sends every page back as it is
+        $result = $this->save(array(
+            $this->sent($this->byTitle('Parent')),
+            $this->sent($this->byTitle('First child')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent', $this->byTitle('Parent')->slug);
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        // and again, after a sibling is added under the same parent
+        $result = $this->save(array(
+            $this->sent($this->byTitle('Parent')),
+            $this->sent($this->byTitle('First child')),
+            $this->newPage('second', 'Second child', array(
+                'parent' => $this->byTitle('Parent')->id,
+                'indent' => 1,
+                'order' => 1,
+                'slug' => 'parent/second-child',
+                'contents' => '<p>Second</p>',
+            )),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame('parent/first-child', $this->byTitle('First child')->slug);
+        $this->assertSame('parent/second-child', $this->byTitle('Second child')->slug);
+    }
+
+    // =========================================================================
     // order: contiguous after every save (haxtheweb/issues#3542 D12)
     // Same scenarios, same names, in haxcms-nodejs
     // test/unit/save-outline-order-compaction.test.cjs
@@ -961,6 +1008,17 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
 class SaveOutlineBehaviorsTestHaxcms extends OperationsTestHaxcms
 {
     public $outlineSchema;
+    /** use HAXCMS's own slug rule (keeps "/") instead of the test stand-in */
+    public $realSlugRule = false;
+
+    public function generateSlugName($name)
+    {
+        if (!$this->realSlugRule) {
+            return parent::generateSlugName($name);
+        }
+        $real = (new ReflectionClass('HAXCMS'))->newInstanceWithoutConstructor();
+        return $real->generateSlugName($name);
+    }
 
     public function __construct()
     {
