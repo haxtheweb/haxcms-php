@@ -181,8 +181,11 @@ class SiteTrash {
 
   /**
    * Restore one entry: its folder goes back into pages/ and its item back
-   * into site.json under its old parent when that page still exists (else
-   * the top level), after its siblings, with a slug no other page uses.
+   * into site.json in its previous place: under its old parent at the order
+   * it had, with the page now there and those after it moved down one. When
+   * that parent is gone (or too deep) it goes to the top level, after its
+   * siblings; so does a page whose old order is past the end. It gets a slug
+   * no other page uses.
    * Returns the restored page, or an array('status', 'message') failure.
    */
   public static function restore($site, $entryId) {
@@ -203,8 +206,23 @@ class SiteTrash {
     if ($parent !== null && OutlineUpkeep::levelUnder($items, $parent) > OutlineUpkeep::MAX_MENU_DEPTH) {
       $parent = null;
     }
+    $oldParent = OutlineUpkeep::parentOf($page);
+    $was = isset($page->order) && is_numeric($page->order) ? (int) $page->order : null;
     $page->parent = $parent;
-    $page->order = OutlineUpkeep::lastSiblingOrder($items, $parent) + 1;
+    $end = OutlineUpkeep::lastSiblingOrder($items, $parent) + 1;
+    $backInPlace = ($oldParent === null ? null : (string) $oldParent) === ($parent === null ? null : (string) $parent)
+      && $was !== null && $was >= 0 && $was < $end;
+    $page->order = $backInPlace ? $was : $end;
+    // sibling orders as they are, to put back if the outline cannot be saved
+    $ordersBefore = array();
+    foreach ($items as $item) {
+      if (is_object($item)) {
+        $ordersBefore[] = array($item, isset($item->order) ? $item->order : null);
+      }
+    }
+    if ($backInPlace) {
+      OutlineUpkeep::makeRoomFor($items, $page);
+    }
     $siteDirectory = $site->directory . '/' . $site->manifest->metadata->site->name;
     $location = isset($page->location) && is_string($page->location) ? $page->location : '';
     $target = dirname($siteDirectory . '/' . $location);
@@ -224,6 +242,9 @@ class SiteTrash {
       $site->manifest->save(false);
     } catch (Throwable $e) {
       array_pop($site->manifest->items);
+      foreach ($ordersBefore as $before) {
+        $before[0]->order = $before[1];
+      }
       self::moveFolder($target, $entry . '/page');
       return array('status' => 500, 'message' => 'Could not save the site outline');
     }

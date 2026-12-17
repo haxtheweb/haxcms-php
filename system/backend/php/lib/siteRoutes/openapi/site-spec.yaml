@@ -4265,9 +4265,11 @@ paths:
       operationId: restoreTrashItem
       summary: Put a page from the site's trash back into the site
       description: >-
-        The page returns under its old parent when that page still exists,
-        otherwise at the top level, after its siblings, with a slug no other
-        page uses. It is recorded as a new commit, not a revert.
+        The page returns to its previous place: under its old parent at the
+        order it had, with the page now there and those after it moved down
+        one. When that parent is gone it goes to the top level, after its
+        siblings. It gets a slug no other page uses, and the restore is
+        recorded as a new commit, not a revert.
       security:
         - bearerAuth: []
           siteTokenHeader: []

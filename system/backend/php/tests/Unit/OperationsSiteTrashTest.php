@@ -426,11 +426,55 @@ class OperationsSiteTrashTest extends TestCase
         $this->assertSame(200, $result['status']);
         $restored = $this->byId('b');
         $this->assertSame($this->realId('a'), $restored->parent);
-        // after its siblings
-        $this->assertGreaterThan((int) $this->byId('c')->order, (int) $restored->order);
+        // back in its previous place: first, with its sibling after it
+        $this->assertSame(0, (int) $restored->order);
+        $this->assertSame(1, (int) $this->byId('c')->order);
         $this->assertStringContainsString('Child words', file_get_contents($this->siteDir() . '/' . $restored->location));
         $this->assertDirectoryDoesNotExist($this->trashDir() . '/' . $deleted['trashId']);
         $this->assertStringStartsWith('Page restored from trash: Child', end($this->haxcms->loadedSite->gitCommits));
+    }
+
+    // haxtheweb/issues#3546: a restored page came back as the last sibling
+    #[TestDox('trash: a restored page takes its previous place among its siblings')]
+    public function testRestorePreviousPlace(): void
+    {
+        $this->buildSite(false);
+        $this->save(array(
+            $this->newPage('a', 'One', array('order' => 0)),
+            $this->newPage('b', 'Two', array('order' => 1)),
+            $this->newPage('c', 'Three', array('order' => 2)),
+            $this->newPage('d', 'Four', array('order' => 3)),
+        ));
+        $deleted = $this->callOp('deleteNode', $this->node('b'));
+        $result = $this->callOp('restoreTrashItem', array('trash' => array('id' => $deleted['trashId'])));
+        $this->assertSame(200, $result['status']);
+        $pages = array();
+        $orders = array();
+        foreach (array('a', 'b', 'c', 'd') as $id) {
+            $item = $this->byId($id);
+            $pages[(int) $item->order] = $item->title;
+            $orders[] = (int) $item->order;
+        }
+        ksort($pages);
+        $this->assertSame(array('One', 'Two', 'Three', 'Four'), array_values($pages));
+        // no two siblings share an order
+        $this->assertCount(4, array_unique($orders));
+    }
+
+    #[TestDox('trash: a restored page whose old place is past the end goes last')]
+    public function testRestorePastTheEnd(): void
+    {
+        $this->buildSite(false);
+        $this->save(array(
+            $this->newPage('a', 'One', array('order' => 0)),
+            $this->newPage('b', 'Two', array('order' => 1)),
+            $this->newPage('c', 'Three', array('order' => 2)),
+        ));
+        $deleted = $this->callOp('deleteNode', $this->node('c'));
+        $this->callOp('deleteNode', $this->node('b'));
+        $result = $this->callOp('restoreTrashItem', array('trash' => array('id' => $deleted['trashId'])));
+        $this->assertSame(200, $result['status']);
+        $this->assertGreaterThan((int) $this->byId('a')->order, (int) $this->byId('c')->order);
     }
 
     #[TestDox('trash: a page whose parent is gone is restored at the top level')]
