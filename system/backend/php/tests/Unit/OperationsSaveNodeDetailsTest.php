@@ -612,6 +612,19 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertFalse(isset($result3['data']->metadata->image));
     }
 
+    public function testANewPageImageDropsTheFramingMadeForTheOldOne(): void
+    {
+        $framing = '{"sm":{"x":0.12,"y":0,"w":0.763,"h":1}}';
+        $this->runOperation('item-a', array('operation' => 'setImage', 'image' => 'files/old.jpg'));
+        $this->haxcms->loadedSite->loadNode('item-a')->metadata->imageFraming = $framing;
+        // the same image keeps it (haxtheweb/issues#2976)
+        $same = $this->runOperation('item-a', array('operation' => 'setImage', 'image' => 'files/old.jpg'));
+        $this->assertSame($framing, $same['data']->metadata->imageFraming);
+        $changed = $this->runOperation('item-a', array('operation' => 'setImage', 'image' => 'files/new.jpg'));
+        $this->assertFalse(property_exists($changed['data']->metadata, 'imageFraming'));
+        $this->assertFalse(property_exists($this->persistedById()['item-a']->metadata, 'imageFraming'));
+    }
+
     public function testSetRelatedItemsSetsAndUnsetRemovesIt(): void
     {
         $result = $this->runOperation('item-a', array(

@@ -7,7 +7,11 @@ include_once dirname(__FILE__) . '/SimpleImgVariants.php';
  * (ImageFraming) and simple-img variants (SimpleImgVariants).
  *
  * Every write of page content makes them: saveNode, createNode, addPage
- * (items import, skeletons) and HAXCMSSite::rebuildPageImages. A page written
+ * (items import, skeletons) and HAXCMSSite::rebuildPageImages. So does every
+ * write of a site-scope record kept as HTML (region records,
+ * JosIndexStorage::put; haxtheweb/issues#3408), and a page image framed in
+ * the page's metadata (metadata.imageFraming) is cut by saveNode and the
+ * rebuild (cutPageImageFraming). A page written
  * any other way would ask for files that are not there
  * (haxtheweb/issues#3439).
  *
@@ -44,14 +48,39 @@ class PageImageCuts
     }
 
     /**
+     * Make the framing files the page image in a page's metadata asks for
+     * (metadata.image framed by metadata.imageFraming), inside
+     * `$siteDirectory`. Best effort, like cut(). Returns the locations
+     * written.
+     */
+    public static function cutPageImageFraming($siteDirectory, $metadata)
+    {
+        if (!is_string($siteDirectory) || $siteDirectory === '') {
+            return array();
+        }
+        try {
+            $photos = ImageFraming::framingPhotosOfPage($metadata);
+            if (count($photos) === 0) {
+                return array();
+            }
+            return ImageFraming::cutFramingPhotos($siteDirectory, $photos);
+        } catch (\Throwable $e) {
+            // never fail a write over a cut
+            return array();
+        }
+    }
+
+    /**
      * Cut for every page in the site, reading each page's stored content.
      * Covers pages written before createNode cut, and photos copied into
-     * files/ by hand. Returns array('pages' => n, 'framings' => [...],
+     * files/ by hand, then the page images framed in metadata and the
+     * site-scope records kept as HTML under _config (region records).
+     * Returns array('pages' => n, 'records' => n, 'framings' => [...],
      * 'variants' => [...]).
      */
     public static function rebuild($siteDirectory, $items)
     {
-        $result = array('pages' => 0, 'framings' => array(), 'variants' => array());
+        $result = array('pages' => 0, 'records' => 0, 'framings' => array(), 'variants' => array());
         if (!is_array($items)) {
             return $result;
         }
@@ -69,6 +98,31 @@ class PageImageCuts
                 continue;
             }
             $result['pages']++;
+            $written = self::cut($siteDirectory, $html);
+            $result['framings'] = array_merge($result['framings'], $written['framings']);
+            $result['variants'] = array_merge($result['variants'], $written['variants']);
+        }
+        // page images framed in metadata
+        foreach ($items as $item) {
+            if (is_object($item) && isset($item->metadata)) {
+                $result['framings'] = array_merge(
+                    $result['framings'],
+                    self::cutPageImageFraming($siteDirectory, $item->metadata)
+                );
+            }
+        }
+        // site-scope records kept as HTML (region records)
+        try {
+            $records = ImageFraming::framingRecordFiles($siteDirectory);
+        } catch (\Throwable $e) {
+            $records = null;
+        }
+        foreach (is_array($records) ? $records : array() as $file) {
+            $html = @file_get_contents($file);
+            if ($html === false) {
+                continue;
+            }
+            $result['records']++;
             $written = self::cut($siteDirectory, $html);
             $result['framings'] = array_merge($result['framings'], $written['framings']);
             $result['variants'] = array_merge($result['variants'], $written['variants']);
