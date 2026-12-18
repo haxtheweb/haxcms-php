@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
+include_once dirname(__FILE__) . '/../NodeOperationPhrases.php';
 trait OperationsRouteSaveNodeDetails {
   /**
    * The commit message for a page details change, in words a person reads
@@ -8,31 +9,10 @@ trait OperationsRouteSaveNodeDetails {
    * name. haxcms-nodejs nodeDetailOperations writes the same messages.
    */
   public static function nodeOperationMessage($operation, $page) {
-    $md = (isset($page->metadata) && is_object($page->metadata)) ? $page->metadata : new stdClass();
-    $on = function ($flag) use ($md) {
-      return isset($md->{$flag}) && ($md->{$flag} === true || $md->{$flag} === 'true');
-    };
-    $unpublished = isset($md->published) && ($md->published === false || $md->published === 'false');
-    $phrases = array(
-      'setTitle' => 'Page renamed',
-      'setDescription' => 'Page description changed',
-      'setTags' => 'Page tags changed',
-      'setIcon' => 'Page icon changed',
-      'setMedia' => 'Page image changed',
-      'setImage' => 'Page image changed',
-      'setRelatedItems' => 'Related pages changed',
-      'setLocked' => $on('locked') ? 'Page locked' : 'Page unlocked',
-      'setPublished' => $unpublished ? 'Page unpublished' : 'Page published',
-      'setHideInMenu' => $on('hideInMenu') ? 'Page hidden from the menu' : 'Page shown in the menu',
-      'setSlug' => 'Page address changed',
-      'setOverridePathauto' => 'Page address setting changed',
-      'moveUp' => 'Page moved up',
-      'moveDown' => 'Page moved down',
-      'indent' => 'Page moved in a level',
-      'outdent' => 'Page moved out a level',
-      'setParent' => 'Page moved',
-    );
-    $phrase = (is_string($operation) && isset($phrases[$operation])) ? $phrases[$operation] : 'Page details updated';
+    $phrase = NodeOperationPhrases::phrase($operation, $page);
+    if ($phrase === null) {
+      $phrase = 'Page details updated';
+    }
     return $phrase . ': ' . (isset($page->title) ? $page->title : '');
   }
 
@@ -110,7 +90,8 @@ trait OperationsRouteSaveNodeDetails {
         $site,
         is_array($pluginRecord) ? array_merge($pluginRecord, array('operation' => $operation)) : $pluginRecord,
         $pluginRecord,
-        array('user' => HAXCMSPluginSystem::userRecord($this->getSiteTokenUserName()))
+        // the log says what the operation did ("Page locked")
+        array('user' => HAXCMSPluginSystem::userRecord($this->getSiteTokenUserName()), 'operation' => $operation)
       );
       if (!empty($pluginSave['veto'])) {
         return HAXCMSPluginSystem::vetoFailure($pluginSave['veto']);

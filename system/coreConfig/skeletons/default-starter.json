@@ -8,7 +8,7 @@
     "priority": 0,
     "useCaseTitle": "Default Starter",
     "useCaseDescription": "A clean slate with one page - perfect for starting your HAX site journey",
-    "useCaseImage": "@haxtheweb/haxcms-elements/lib/theme-screenshots/theme-clean-two-thumb.jpg",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-default-starter-thumb.jpg",
     "category": ["Website"],
     "tags": ["default"],
     "attributes": []

@@ -489,11 +489,28 @@ class PluginOutlineHooksTest extends TestCase
             HAXCMSPluginSystem::recordActivity('file', 'update', array('id' => 'u2', 'name' => 'new.png', 'path' => 'files/new.png'), array('id' => 'u1', 'name' => 'old.png', 'path' => 'files/old.png'), $site)
         );
         $this->assertSame(
-            'File saved: a.png (u1) on site blog',
+            'File resized: a.png (u1) on site blog',
             HAXCMSPluginSystem::recordActivity('file', 'update', array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png', 'operation' => 'scale'), array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png'), $site)
         );
+        // haxtheweb/issues#3546: an operation says what it did, not "saved"
+        foreach (array('rotate-90' => 'File rotated', 'duplicate' => 'File duplicated') as $operation => $said) {
+            $this->assertSame(
+                $said . ': a.png (u1) on site blog',
+                HAXCMSPluginSystem::recordActivity('file', 'update', array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png', 'operation' => $operation), array('id' => 'u1', 'name' => 'a.png', 'path' => 'files/a.png'), $site)
+            );
+        }
+        foreach (array(array(true, 'Page locked'), array(false, 'Page unlocked')) as $case) {
+            $this->assertSame(
+                $case[1] . ': Intro (item-1) on site blog',
+                HAXCMSPluginSystem::recordActivity('page', 'update', array('id' => 'item-1', 'title' => 'Intro', 'metadata' => array('locked' => $case[0])), array('id' => 'item-1', 'title' => 'Intro', 'metadata' => array()), $site, 'setLocked')
+            );
+        }
         $this->assertSame(
-            'Site settings saved: blog on site blog',
+            'Page saved: Intro (item-1) on site blog',
+            HAXCMSPluginSystem::recordActivity('page', 'update', array('id' => 'item-1', 'title' => 'Intro'), array('id' => 'item-1', 'title' => 'Intro'), $site)
+        );
+        $this->assertSame(
+            'Site settings saved: blog',
             HAXCMSPluginSystem::recordActivity('site', 'update', array('id' => 'u', 'metadata' => array('site' => array('name' => 'blog'))), array(), $site)
         );
         $this->assertSame('Outline saved on site blog: 2 pages saved, 1 deleted', HAXCMSPluginSystem::bulkActivity('page', 'saveOutline', array(array('update', 2), array('delete', 1)), $site));

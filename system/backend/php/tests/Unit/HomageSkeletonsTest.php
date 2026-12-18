@@ -64,7 +64,8 @@ class HomageSkeletonsTest extends TestCase
         $this->assertArrayHasKey($theme, $themes);
         $this->assertSame($themePath, $themes[$theme]['path']);
         $this->assertSame('from-skeleton', $skeleton['build']['structure']);
-        $this->assertStringContainsString('theme-' . $theme . '-thumb', $skeleton['meta']['useCaseImage']);
+        // the card shows the Kit itself (haxtheweb/issues#3546 C11)
+        $this->assertStringEndsWith('kit-screenshots/kit-' . $name . '-thumb.jpg', $skeleton['meta']['useCaseImage']);
     }
 
     #[DataProvider('cases')]
