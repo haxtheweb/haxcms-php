@@ -3266,7 +3266,12 @@ paths:
         may list { url } entries under files/ or the ids of files/files.json
         records (how a page saved since haxtheweb/issues#3043 lists them);
         the import brings the files a page lists, the files/ paths its HTML
-        names and its banner image (metadata.image). A zip import also
+        names and its banner image (metadata.image), from a zip or an
+        address alike. An address import also returns site.title,
+        site.description and site.theme, the site's custom build and its own
+        theme's settings form in siteFiles by URL, and config.themeSettings
+        with that form and the values the site published at
+        _config/themes/<element>.json, when it serves them. A zip import also
         returns site.title, site.description and site.theme, the site's
         custom build in siteFiles as a staged file (with the site's own
         theme's settings form and its settings.defaults.json, when

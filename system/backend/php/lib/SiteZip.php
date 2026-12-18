@@ -197,12 +197,21 @@ class HAXCMSSiteZip
      */
     private static function readFileIndex($read)
     {
-        $index = array();
         $bytes = $read('files/files.json');
         if ($bytes === null) {
-            return $index;
+            return array();
         }
-        $doc = json_decode($bytes, true);
+        return self::fileIndexOf(json_decode($bytes, true));
+    }
+
+    /**
+     * The id => files/ path map from a files/files.json document.
+     * @param mixed $doc
+     * @return array
+     */
+    public static function fileIndexOf($doc)
+    {
+        $index = array();
         $records = is_array($doc) && isset($doc['data']['files']) && is_array($doc['data']['files'])
             ? $doc['data']['files']
             : array();
@@ -226,7 +235,7 @@ class HAXCMSSiteZip
      * @param array $fileIndex id => files/ path
      * @return string[]
      */
-    private static function pageFilePaths($item, $contents, $fileIndex)
+    public static function pageFilePaths($item, $contents, $fileIndex)
     {
         $found = array();
         $add = function ($value) use (&$found) {
@@ -262,7 +271,7 @@ class HAXCMSSiteZip
      * @param array $siteJson
      * @return string[]
      */
-    private static function themeFormPaths($siteJson)
+    public static function themeFormPaths($siteJson)
     {
         $theme = isset($siteJson['metadata']['theme']) && is_array($siteJson['metadata']['theme'])
             ? $siteJson['metadata']['theme']
