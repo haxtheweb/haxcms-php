@@ -91,7 +91,28 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
             $siteFileKeys = array('custom/build/custom.es6.js');
             $boilerplateEs6 = '// custom comment script here';
 
+            // the site's file records, so a page that lists files by id (as
+            // pages saved since haxtheweb/issues#3043 do) brings them too
+            $fileIndex = HAXCMSSiteZip::fileIndexOf(haxcmsImportFetchJson($client, $base . '/files/files.json'));
+            // Security (SEC-DOS): an address import brings no more than a
+            // site zip may hold: the same total bytes (pages and files
+            // together) and the same number of entries, so a site.json can't
+            // make this server download without end. Over either limit the
+            // import stops, removes what it staged and answers an error, as
+            // an oversized zip does.
+            $budgetBytes = 0;
+            $budgetEntries = 0;
+            $overBudget = function ($size) use (&$budgetBytes, &$budgetEntries) {
+                $budgetBytes += $size;
+                $budgetEntries += 1;
+                return $budgetBytes > HAXCMSSiteZip::$importMaxBytes
+                    || $budgetEntries > HAXCMSSiteZip::$importMaxEntries;
+            };
+
             foreach ($siteJson['items'] as &$item) {
+                if (!is_array($item)) {
+                    continue;
+                }
                 if (isset($item['slug'])) {
                     // Security (SEC-PATH): sanitize remote-sourced slug.
                     $item['slug'] = SiteRouteUtils::cleanSlug((string) $item['slug']);
@@ -103,14 +124,22 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                     } catch (\Exception $e) {
                         $item['contents'] = '';
                     }
+                    if ($overBudget(strlen($item['contents']))) {
+                        throw new HAXCMSImportTooLarge();
+                    }
                 }
-                if (isset($item['metadata']['files']) && is_array($item['metadata']['files'])) {
-                    foreach ($item['metadata']['files'] as $fileEntry) {
-                        if (isset($fileEntry['url'])) {
-                            $stagedPath = haxcms_import_stage_remote_file($client, $base . '/' . $fileEntry['url'], $fileEntry['url']);
-                            if ($stagedPath !== false) {
-                                $downloads[$fileEntry['url']] = $stagedPath;
-                            }
+                // the same files a site zip brings: what the page lists, the
+                // files/ paths its HTML names and its banner image
+                $contents = isset($item['contents']) ? $item['contents'] : '';
+                foreach (HAXCMSSiteZip::pageFilePaths($item, $contents, $fileIndex) as $filePath) {
+                    if (isset($downloads[$filePath])) {
+                        continue;
+                    }
+                    $stagedPath = haxcms_import_stage_remote_file($client, $base . '/' . $filePath, $filePath);
+                    if ($stagedPath !== false) {
+                        $downloads[$filePath] = $stagedPath;
+                        if ($overBudget((int) @filesize($stagedPath))) {
+                            throw new HAXCMSImportTooLarge();
                         }
                     }
                 }
@@ -129,9 +158,41 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                 } catch (\Exception $e) {}
             }
 
+            // the site's own theme's settings form and its defaults, and the
+            // values the site published for it, so the new site keeps its
+            // settings (as a site zip does); createSite fetches the form
+            // through its siteFiles checks
+            $config = null;
+            $formPaths = HAXCMSSiteZip::themeFormPaths($siteJson);
+            foreach ($formPaths as $formPath) {
+                $doc = haxcmsImportFetchJson($client, $base . '/' . $formPath);
+                if (is_array($doc) && !array_is_list($doc)) {
+                    $siteFiles[$formPath] = $base . '/' . $formPath;
+                }
+            }
+            if (count($formPaths) > 0 && isset($siteFiles[$formPaths[0]])) {
+                $element = $siteJson['metadata']['theme']['element'];
+                $doc = array('form' => $formPaths[0]);
+                $published = haxcmsImportFetchJson($client, $base . '/_config/themes/' . $element . '.json');
+                if (is_array($published) && isset($published['values']) && is_array($published['values'])
+                    && ($published['values'] === array() || !array_is_list($published['values']))) {
+                    $doc['values'] = $published['values'];
+                }
+                $config = array('themeSettings' => array($element => $doc));
+            }
+
             $filename = (isset($siteJson['metadata']['site']['name']) && $siteJson['metadata']['site']['name'] !== '')
                 ? $siteJson['metadata']['site']['name']
                 : basename($path);
+        } catch (HAXCMSImportTooLarge $e) {
+            haxcms_import_unlink_staged_files(array_values($downloads));
+            // REQUEST_TOO_LARGE in the API message catalog
+            SiteRouteUtils::sendFormattedResponse(
+                array('status' => 400, 'data' => array('error' => 'File too large or too many files', 'items' => array(), 'filename' => null)),
+                array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
+                $context->routeSuffix, $apiBasePath
+            );
+            return;
         } catch (\Throwable $e) {
             haxcms_import_unlink_staged_files(array_values($downloads));
             SiteRouteUtils::sendFormattedResponse(
@@ -148,10 +209,44 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                 'filename'  => $filename,
                 'files'     => $downloads,
                 'siteFiles' => $siteFiles,
+                'config'    => $config,
+                'site'      => array(
+                    'title'       => isset($siteJson['title']) && is_string($siteJson['title']) ? $siteJson['title'] : '',
+                    'description' => isset($siteJson['description']) && is_string($siteJson['description']) ? $siteJson['description'] : '',
+                    'theme'       => isset($siteJson['metadata']['theme']['element']) && is_string($siteJson['metadata']['theme']['element'])
+                        ? $siteJson['metadata']['theme']['element']
+                        : null,
+                ),
             )),
             array('statusCode' => 200, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
             $context->routeSuffix, $apiBasePath
         );
+    }
+}
+
+if (!class_exists('HAXCMSImportTooLarge')) {
+    /** An address import went past what a site zip may hold. */
+    class HAXCMSImportTooLarge extends \Exception {}
+}
+
+if (!function_exists('haxcmsImportFetchJson')) {
+    /**
+     * A JSON document at a URL, decoded as arrays, or null (not there, not
+     * JSON, over 2 MB). Parity: haxcms-nodejs convertHaxcmsToSite fetchJson.
+     */
+    function haxcmsImportFetchJson($client, $url)
+    {
+        try {
+            $response = SsrfGuard::safeGuzzleRequest($client, 'GET', $url);
+            $text = (string) $response->getBody();
+            if (strlen($text) > 2 * 1024 * 1024) {
+                return null;
+            }
+            $doc = json_decode($text, true);
+            return is_array($doc) ? $doc : null;
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 }
 

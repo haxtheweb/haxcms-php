@@ -149,6 +149,93 @@ class ConvertHaxcmsZipToSiteTest extends TestCase
         $this->assertSame('export class GeoTheme {}', file_get_contents($staged));
     }
 
+    /**
+     * A page saved since haxtheweb/issues#3043 lists its files as the ids of
+     * files/files.json records; a page made by the CLI lists none.
+     */
+    public function testFilesComeByIdAndByWhatAPagesHtmlAndBannerName(): void
+    {
+        $siteJson = self::SITE_JSON;
+        $siteJson['items'][0]['metadata'] = array(
+            'files' => array('a1b2c3d4-0000-4000-8000-000000000001', 'not-in-the-index'),
+            'image' => './files/banner.jpg',
+        );
+        $response = $this->importZip($this->makeZip('', $siteJson, function ($zip) {
+            $zip->addFromString('pages/home/index.html', '<p>Hi</p><media-image source="files/photo.jpg"></media-image><a href="https://example.com/files/x.jpg">x</a>');
+            $zip->addFromString('files/files.json', json_encode(array('data' => array('files' => array(
+                array('uuid' => 'a1b2c3d4-0000-4000-8000-000000000001', 'path' => 'files/guestbook.gif'),
+                array('uuid' => 'a1b2c3d4-0000-4000-8000-000000000002', 'path' => '../x'),
+            )))));
+            $zip->addFromString('files/photo.jpg', 'photo');
+            $zip->addFromString('files/banner.jpg', 'banner');
+            $zip->addFromString('files/unused.jpg', 'unused');
+        }));
+        $this->assertSame(200, $response['status'], json_encode($response));
+        $keys = array_keys($response['data']['files']);
+        sort($keys);
+        $this->assertSame(array('files/banner.jpg', 'files/guestbook.gif', 'files/photo.jpg'), $keys);
+    }
+
+    public function testAPageMayListFilesAsIdsButNotAsBadValues(): void
+    {
+        $siteJson = self::SITE_JSON;
+        $siteJson['items'][0]['metadata']['files'] = array('a1b2c3d4-0000-4000-8000-000000000001', array('url' => 'files/guestbook.gif'));
+        $this->assertTrue(HAXCMSSiteZip::isSiteOutline($siteJson));
+        foreach (array('', '../files/x', 'files/x.gif', array('url' => '../x'), 5) as $bad) {
+            $siteJson['items'][0]['metadata']['files'] = array($bad);
+            $this->assertFalse(HAXCMSSiteZip::isSiteOutline($siteJson), json_encode($bad));
+        }
+    }
+
+    public function testASitesOwnThemeBringsItsSettingsFormAndTheFormsDefaults(): void
+    {
+        $siteJson = self::SITE_JSON;
+        $siteJson['metadata']['theme'] = array(
+            'element' => 'custom-geo-theme',
+            'path' => './custom/build/custom.es6.js',
+            'settings' => 'custom/geo-settings/settings.json',
+        );
+        $form = json_encode(array('configure' => array(array('property' => 'tagline', 'inputMethod' => 'textfield'))));
+        $response = $this->importZip($this->makeZip('', $siteJson, function ($zip) use ($form) {
+            $zip->addFromString('custom/build/custom.es6.js', 'export class GeoTheme {}');
+            $zip->addFromString('custom/geo-settings/settings.json', $form);
+            $zip->addFromString('custom/geo-settings/settings.defaults.json', '{"tagline":"Hello"}');
+        }));
+        $this->assertSame(200, $response['status'], json_encode($response));
+        $data = $response['data'];
+        $keys = array_keys($data['siteFiles']);
+        sort($keys);
+        $this->assertSame(array(
+            'custom/build/custom.es6.js',
+            'custom/geo-settings/settings.defaults.json',
+            'custom/geo-settings/settings.json',
+        ), $keys);
+        $this->assertSame($form, file_get_contents($data['siteFiles']['custom/geo-settings/settings.json']));
+        $this->assertSame(array('themeSettings' => array(
+            'custom-geo-theme' => array('form' => 'custom/geo-settings/settings.json'),
+        )), $data['config']);
+    }
+
+    public function testASettingsFormOutsideCustomOrForARegistryThemeDoesNotCome(): void
+    {
+        foreach (array(
+            array('element' => 'custom-geo-theme', 'path' => './custom/build/custom.es6.js', 'settings' => 'geo-settings.json'),
+            array('element' => 'clean-one', 'path' => '@haxtheweb/clean-one/clean-one.js', 'settings' => 'custom/geo-settings/settings.json'),
+        ) as $theme) {
+            $siteJson = self::SITE_JSON;
+            $siteJson['metadata']['theme'] = $theme;
+            $response = $this->importZip($this->makeZip('', $siteJson, function ($zip) {
+                $zip->addFromString('geo-settings.json', '{}');
+                $zip->addFromString('custom/geo-settings/settings.json', '{}');
+            }));
+            $this->assertSame(200, $response['status']);
+            // makeZip's custom build is the untouched boilerplate, which
+            // carries nothing: only the form could have come
+            $this->assertSame(array(), $response['data']['siteFiles']);
+            $this->assertNull($response['data']['config']);
+        }
+    }
+
     public function testSiteZipImportIsOffUnlessTheOperatorTurnsItOn(): void
     {
         putenv('HAXCMS_SITE_ZIP_IMPORT');

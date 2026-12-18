@@ -120,6 +120,47 @@ class KitConfig
     }
 
     /**
+     * A site zip carries its own theme's settings form as a site file and
+     * says which file it is (themeSettings.<element>.form). Once createSite
+     * has written that file, the new site's theme names it, so the values are
+     * saved through it and it is there to change them. Only for the site's
+     * own theme: a registry theme's form comes from its registry entry.
+     *
+     * @param mixed $site the new site (HAXCMSSite)
+     * @param string $element the active theme
+     * @param mixed $themes the theme registry
+     * @param mixed $doc themeSettings.<element>
+     */
+    private static function nameOwnThemeForm($site, $element, $themes, $doc)
+    {
+        $themeList = self::fieldsOf($themes);
+        $theme = isset($site->manifest->metadata->theme) ? $site->manifest->metadata->theme : null;
+        if (
+            !is_array($doc) || !isset($doc['form']) || !is_string($doc['form']) ||
+            (is_array($themeList) && isset($themeList[$element])) ||
+            !is_object($theme) || !isset($theme->path) || !is_string($theme->path) ||
+            strpos($theme->path, '@') === 0 ||
+            (isset($theme->settings) && is_string($theme->settings) && $theme->settings !== '')
+        ) {
+            return;
+        }
+        $where = ThemeSettingsForm::formLocation(null, array(
+            'path' => $theme->path,
+            'settings' => $doc['form'],
+        ));
+        if ($where === null || strpos($where['file'], 'custom/') !== 0) {
+            return;
+        }
+        $theme->settings = $where['file'];
+        if (ThemeSettingsForm::loadForm($themes, $site, $element) === null) {
+            // the file did not land (refused, or the zip did not have it)
+            unset($theme->settings);
+            return;
+        }
+        $site->manifest->save(false);
+    }
+
+    /**
      * Save a Kit's build.config into a new site; the warnings for what was
      * skipped
      *
@@ -186,6 +227,7 @@ class KitConfig
         if ($element !== '' && is_array($settings) && array_key_exists($element, $settings)) {
             $doc = self::fieldsOf($settings[$element]);
             $themes = isset($context['themes']) ? $context['themes'] : null;
+            self::nameOwnThemeForm($site, $element, $themes, $doc);
             $form = ThemeSettingsForm::loadForm($themes, $site, $element);
             if ($form === null) {
                 $warnings[] = array('type' => 'themeSettings', 'id' => $element, 'reason' => 'no-form');
