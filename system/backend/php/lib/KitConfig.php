@@ -137,7 +137,7 @@ class KitConfig
         $theme = isset($site->manifest->metadata->theme) ? $site->manifest->metadata->theme : null;
         if (
             !is_array($doc) || !isset($doc['form']) || !is_string($doc['form']) ||
-            (is_array($themeList) && isset($themeList[$element]) && $themeList[$element] !== null) ||
+            (is_array($themeList) && isset($themeList[$element])) ||
             !is_object($theme) || !isset($theme->path) || !is_string($theme->path) ||
             strpos($theme->path, '@') === 0 ||
             (isset($theme->settings) && is_string($theme->settings) && $theme->settings !== '')
