@@ -688,6 +688,122 @@ JSON;
         $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
     }
 
+    public function testStaticCopyDescribesItsFilesWithOpenApi(): void
+    {
+        // haxtheweb/issues#3550: the files a static copy ships are its
+        // readable data; openapi.json says how to read them
+        $doc = json_decode($this->site->getStaticOpenApi('https://meta.example.com/sites/meta/'), true);
+        $this->assertSame('3.1.0', $doc['openapi']);
+        $this->assertSame('https://meta.example.com/sites/meta', $doc['servers'][0]['url']);
+        $this->assertSame(
+            array('/site.json', '/{slug}.md', '/llms.txt', '/llms-full.txt', '/lunrSearchIndex.json'),
+            array_keys($doc['paths'])
+        );
+        foreach ($doc['paths'] as $route) {
+            // files are read, never written; a missing one is the host's page
+            $this->assertSame(array('get'), array_keys($route));
+            $this->assertSame(array(), $route['get']['security']);
+            $this->assertSame(array('text/html'), array_keys($route['get']['responses']['404']['content']));
+        }
+        $this->assertStringNotContainsString('x/api', json_encode($doc));
+        // without an absolute address the document is relative to itself
+        $relative = json_decode($this->site->getStaticOpenApi(''), true);
+        $this->assertSame('.', $relative['servers'][0]['url']);
+        // the same bytes haxcms-nodejs writes for this site (the same two
+        // numbers are in its static-pages test)
+        $this->assertSame(
+            'fb2364b3d23db33a0e1bb10b380f76c4c7154503be5b7e01cfeb4a4c96935fa5',
+            hash('sha256', $this->site->getStaticOpenApi('https://meta.example.com/sites/meta/'))
+        );
+        $this->assertSame(
+            'a10eec8cc2627ff1edf92ca8fe82258ba4343cabccf82a609e26fc35d63d98ee',
+            hash('sha256', $this->site->getStaticApiCatalog('https://meta.example.com/sites/meta/'))
+        );
+        $catalog = json_decode($this->site->getStaticApiCatalog('https://meta.example.com/sites/meta/'), true);
+        $this->assertSame('https://meta.example.com/sites/meta/', $catalog['linkset'][0]['anchor']);
+        $this->assertSame('https://meta.example.com/sites/meta/openapi.json', $catalog['linkset'][0]['service-desc'][0]['href']);
+        // the static discovery catalog and llms.txt name it only when told one ships
+        $static = json_decode($this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true, 'openapi' => true)), true);
+        $this->assertSame('urn:air:meta.example.com:api:sites.meta.site', $static['entries'][0]['identifier']);
+        $this->assertSame('https://meta.example.com/sites/meta/openapi.json', $static['entries'][0]['url']);
+        $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true)));
+        $llms = $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('staticHost' => true, 'openapi' => true));
+        $this->assertStringContainsString('- [openapi.json](https://meta.example.com/sites/meta/openapi.json): ', $llms);
+        $this->assertStringNotContainsString('openapi.json', $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('staticHost' => true)));
+        $this->assertStringNotContainsString('openapi.json', $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('openapi' => true)));
+        // relative addresses and private sites
+        $this->assertSame('', $this->site->getStaticApiCatalog('/sites/meta/'));
+        $this->site->manifest->metadata->site->settings->private = true;
+        $this->assertSame('', $this->site->getStaticOpenApi('https://meta.example.com/'));
+        $this->assertSame('', $this->site->getStaticApiCatalog('https://meta.example.com/'));
+    }
+
+    public function testKeywordsGoInTheHeadAndStructuredData(): void
+    {
+        // haxtheweb/issues#3550: same output as haxcms-nodejs
+        $this->site->manifest->metadata->site->keywords = array('HAX', 'web components', 'a "quoted" <one>');
+        $html = $this->site->getSiteMetadata($this->homePage());
+        $this->assertStringContainsString('<meta name="keywords" content="HAX, web components, a quoted one" />', $html);
+        $graph = $this->extractJsonLd($html);
+        $this->assertSame('HAX, web components, a quoted one', $this->graphNodeByType($graph, 'WebSite')['keywords']);
+        $this->assertSame(array('HAX', 'web components', 'a quoted one'), $this->graphNodeByType($graph, 'Organization')['knowsAbout']);
+        unset($this->site->manifest->metadata->site->keywords);
+        $html = $this->site->getSiteMetadata($this->homePage());
+        $this->assertStringNotContainsString('name="keywords"', $html);
+        $this->assertStringNotContainsString('knowsAbout', $html);
+    }
+
+    public function testKeywordAndMcpNormalizersMatchNode(): void
+    {
+        $this->assertSame(
+            array('HAX', 'web components', 'OER', 'scriptx/script', 'a'),
+            HAXCMSSiteDiscovery::normalizeKeywords("HAX, web  components\nOER,hax,, <script>x</script>,{a}")
+        );
+        $this->assertSame(array('A', 'b'), HAXCMSSiteDiscovery::normalizeKeywords(array('A', 3, null, 'b', 'a')));
+        $this->assertSame(array(str_repeat('é', 64)), HAXCMSSiteDiscovery::normalizeKeywords(array(str_repeat('é', 64))));
+        $this->assertSame(array(), HAXCMSSiteDiscovery::normalizeKeywords(array(str_repeat('é', 65))));
+        $this->assertSame(
+            array('https://mcp.hax.cloud/mcp', 'https://a.example/mcp', 'https://b.example/mcp', 'https://c.example/mcp'),
+            HAXCMSSiteDiscovery::normalizeMcpServers(array(
+                'https://mcp.hax.cloud/mcp', 'http://plain.example/mcp', 'https://user:pw@example.com/mcp',
+                'javascript:alert(1)', 'https://a.example/mcp', 'https://b.example/mcp',
+                'https://c.example/mcp', 'https://d.example/mcp',
+            ))
+        );
+    }
+
+    public function testListedMcpServersGetCardsAnArdEntryAndAnLlmsLine(): void
+    {
+        $this->site->manifest->metadata->site->mcp = array('https://mcp.hax.cloud/mcp', 'https://b.example/mcp');
+        $cards = $this->site->getMcpServerCards();
+        $this->assertSame(
+            array('.well-known/mcp/server-card.json', '.well-known/mcp/server-card-2.json'),
+            array_column($cards, 'path')
+        );
+        // the same bytes haxcms-nodejs writes (the numbers are in its
+        // static-pages test)
+        $this->assertSame('5beb85ec99dbfe54fd0a332ad2361539c624832fb14a23ed89b9543e167e9341', hash('sha256', $cards[0]['text'] . $cards[1]['text']));
+        $this->assertSame('9d194fdf01e96648f661e168c7747095a858c701cc6c2bc1db2db17c932f33d0', hash('sha256', $this->site->getArdCatalog('https://meta.example.com/sites/meta/')));
+        $llms = $this->site->getLLMSTxt('https://meta.example.com/sites/meta/');
+        $this->assertStringContainsString("## MCP servers\n- [mcp.hax.cloud](https://mcp.hax.cloud/mcp): ", $llms);
+        // written on rebuild and cleared when no longer listed; a site's own
+        // card is never touched
+        $folder = $this->siteDir() . '/.well-known/mcp';
+        $this->site->writeMcpServerCards();
+        $this->assertFileExists($folder . '/server-card.json');
+        $this->assertFileExists($folder . '/server-card-2.json');
+        $this->site->manifest->metadata->site->mcp = array('https://mcp.hax.cloud/mcp');
+        $this->site->writeMcpServerCards();
+        $this->assertFileDoesNotExist($folder . '/server-card-2.json');
+        file_put_contents($folder . '/server-card.json', '{"name":"mine"}');
+        $this->site->writeMcpServerCards();
+        $this->assertSame('{"name":"mine"}', file_get_contents($folder . '/server-card.json'));
+        unset($this->site->manifest->metadata->site->mcp);
+        $this->site->writeMcpServerCards();
+        $this->assertSame('{"name":"mine"}', file_get_contents($folder . '/server-card.json'));
+        $this->assertStringNotContainsString('MCP servers', $this->site->getLLMSTxt(''));
+    }
+
     public function testLlmsTxtKeepsALargeSitesPageListUnderTheBudget(): void
     {
         // same stages as haxcms-nodejs: summaries go first, then deeper
