@@ -38,7 +38,8 @@ class DepartmentSkeletonTest extends TestCase
         $this->assertSame('polaris-flex-sidebar', $skeleton['site']['theme']);
         $this->assertArrayHasKey('polaris-flex-sidebar', $themes);
         $this->assertSame('from-skeleton', $skeleton['build']['structure']);
-        $this->assertStringContainsString('theme-polaris-flex-sidebar-thumb', $skeleton['meta']['useCaseImage']);
+        // the card shows the Kit itself (haxtheweb/issues#3546 C11)
+        $this->assertStringEndsWith('kit-screenshots/kit-department-thumb.jpg', $skeleton['meta']['useCaseImage']);
     }
 
     public function testTopLevelPagesInOrder(): void
