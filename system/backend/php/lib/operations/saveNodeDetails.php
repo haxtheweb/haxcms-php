@@ -382,10 +382,16 @@ trait OperationsRouteSaveNodeDetails {
                 ''
               );
             }
+            $before = isset($page->metadata->image) ? $page->metadata->image : null;
             if (is_string($cleanImage) && trim($cleanImage) !== '') {
               $page->metadata->image = $cleanImage;
             } else {
               unset($page->metadata->image);
+            }
+            // a framing belongs to the image it framed (haxtheweb/issues#2976)
+            $after = isset($page->metadata->image) ? $page->metadata->image : null;
+            if ($after !== $before && property_exists($page->metadata, 'imageFraming')) {
+              unset($page->metadata->imageFraming);
             }
           }
           break;
