@@ -10,6 +10,7 @@ include_once dirname(__FILE__) . '/CommitContext.php';
 include_once 'MaterializeInlineImages.php';
 include_once dirname(__FILE__) . '/FilesDataStore.php';
 include_once dirname(__FILE__) . '/ManagedFiles.php';
+include_once dirname(__FILE__) . '/ManagedFilesStamp.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
 include_once dirname(__FILE__) . '/PageImageCuts.php';
 include_once dirname(__FILE__) . '/OutlineUpkeep.php';
@@ -724,7 +725,82 @@ class HAXCMSSite
           } catch (Exception $e) {
               // best effort only; llms serialization should never break managed-file rebuilds
           }
+          // any full rebuild (site creation, a settings save, a refresh on
+          // load) leaves the site current, so the next load does not rebuild
+          $this->stampManagedFilesCurrent();
       }
+    }
+    /**
+     * The managed-files fingerprint of this install: what the rebuild would
+     * render, as ManagedFilesStamp.php defines it. Null when it cannot be made.
+     */
+    public function getManagedFilesFingerprint() {
+      try {
+        $templates = array_values($this->getManagedTemplateFiles());
+        $templates[] = 'index.php';
+        $templates[] = 'config.php';
+        $version = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS']->getHAXCMSVersion() : '';
+        return ManagedFilesStamp::fingerprint(
+          HAXCMS_ROOT . '/system/boilerplate/site/',
+          $templates,
+          $version,
+          array(dirname(__FILE__) . '/ManagedFiles.php')
+        );
+      } catch (Throwable $e) {
+        return null;
+      }
+    }
+    /**
+     * Rebuild this site's managed files once when the stamp in the config
+     * cascade names another fingerprint than this install's (or there is no
+     * stamp yet). See ManagedFilesStamp.php for the invariants, including why
+     * a failed rebuild is not retried and why no stamp means no rebuild.
+     *
+     * @return bool true when a rebuild ran
+     */
+    public function maybeRefreshManagedFiles() {
+      try {
+        $siteUuid = isset($this->manifest->id) ? $this->manifest->id : null;
+        $configDirectory = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS']->configDirectory : null;
+        if (ManagedFilesStamp::recordPath($configDirectory, $siteUuid) === null) {
+          return false;
+        }
+        $fingerprint = $this->getManagedFilesFingerprint();
+        if (!is_string($fingerprint) || $fingerprint === '') {
+          return false;
+        }
+        $record = ManagedFilesStamp::readRecord($configDirectory, $siteUuid);
+        if (ManagedFilesStamp::isCurrent($record, $fingerprint)) {
+          return false;
+        }
+        // stamp first: a refresh that fails or is cut short is never retried
+        // for this fingerprint, and a stamp that cannot be written means no
+        // rebuild at all (otherwise every load would rebuild)
+        if (!ManagedFilesStamp::writeRecord($configDirectory, $siteUuid, $fingerprint, 'started')) {
+          return false;
+        }
+        // rebuildManagedFiles() stamps "done" when it completes
+        $this->rebuildManagedFiles();
+        $this->gitCommit('Managed files refreshed', 'upgradeManagedFiles');
+        return true;
+      } catch (Throwable $e) {
+        return false;
+      }
+    }
+    /**
+     * Record that this site's managed files match this install
+     * (ManagedFilesStamp.php). Best-effort: a stamp that cannot be written
+     * only means the next load tries once more.
+     */
+    public function stampManagedFilesCurrent() {
+      try {
+        $siteUuid = isset($this->manifest->id) ? $this->manifest->id : null;
+        $configDirectory = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS']->configDirectory : null;
+        $fingerprint = $this->getManagedFilesFingerprint();
+        if (is_string($fingerprint) && $fingerprint !== '') {
+          ManagedFilesStamp::writeRecord($configDirectory, $siteUuid, $fingerprint, 'done');
+        }
+      } catch (Throwable $e) {}
     }
     /**
      * Read a managed file from the site directory, or null when it is absent

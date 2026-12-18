@@ -1446,6 +1446,10 @@ class HAXCMS
                 }
               }
             }
+            // haxtheweb/issues#3549: refresh managed files once per HAXcms
+            // change; runs first so a legacy bootstrap is usually replaced
+            // by it already
+            $site->maybeRefreshManagedFiles();
             $site->maybeUpgradeLegacyBootstrap();
             return $site;
         } elseif ($create) {
