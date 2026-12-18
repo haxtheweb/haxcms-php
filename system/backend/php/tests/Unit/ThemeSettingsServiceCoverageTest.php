@@ -350,7 +350,8 @@ class ThemeSettingsServiceCoverageTest extends TestCase
             chmod($settingsDir, 0777);
         }
         $this->assertNotNull($threw);
-        $this->assertSame('Unable to write enabledThemes settings', $threw->getMessage());
+        // the config adapter's atomic write names the file it could not write
+        $this->assertSame('Unable to write enabledThemes.json', $threw->getMessage());
     }
 
     public function testNormalizeThemeRecordArrayInput()
