@@ -55,6 +55,51 @@ class ManagedFilesStampTest extends TestCase
         $this->assertNull(ManagedFilesStamp::readRecord($this->dir, self::SITE_ID));
     }
 
+    public function testTwoBuildsSharingOneConfigFolderRefreshASiteOnceEachNotOnEveryAlternation(): void
+    {
+        $cfg = $this->dir;
+        $a = str_repeat('a', 64);
+        $b = str_repeat('b', 64);
+        $rebuilds = 0;
+        for ($i = 0; $i < 10; $i++) {
+            $fingerprint = $i % 2 === 0 ? $a : $b;
+            if (!ManagedFilesStamp::isCurrent(ManagedFilesStamp::readRecord($cfg, self::SITE_ID), $fingerprint)) {
+                $this->assertTrue(ManagedFilesStamp::writeRecord($cfg, self::SITE_ID, $fingerprint, 'started'));
+                $rebuilds++;
+                ManagedFilesStamp::writeRecord($cfg, self::SITE_ID, $fingerprint, 'done');
+            }
+        }
+        $this->assertSame(2, $rebuilds);
+        $this->assertSame(array($b, $a), ManagedFilesStamp::readRecord($cfg, self::SITE_ID)['applied']);
+    }
+
+    public function testAStampRemembersTheLastAppliedKeepFingerprintsNewestFirst(): void
+    {
+        $fps = array();
+        for ($i = 0; $i < ManagedFilesStamp::APPLIED_KEEP + 2; $i++) {
+            $fps[] = str_repeat((string) $i, 8);
+            ManagedFilesStamp::writeRecord($this->dir, self::SITE_ID, $fps[$i], 'done');
+        }
+        $rec = ManagedFilesStamp::readRecord($this->dir, self::SITE_ID);
+        $this->assertCount(ManagedFilesStamp::APPLIED_KEEP, $rec['applied']);
+        $this->assertSame(end($fps), $rec['applied'][0]);
+        $this->assertFalse(ManagedFilesStamp::isCurrent($rec, $fps[0]), 'the oldest has fallen off');
+        $this->assertTrue(ManagedFilesStamp::isCurrent($rec, $fps[2]));
+    }
+
+    public function testAStampWrittenBeforeTheAppliedListStillReadsAndJunkIsDropped(): void
+    {
+        $file = ManagedFilesStamp::recordPath($this->dir, self::SITE_ID);
+        @mkdir(dirname($file), 0777, true);
+        file_put_contents($file, json_encode(array('version' => 1, 'fingerprint' => 'abc', 'state' => 'done')));
+        $this->assertSame(array('abc'), ManagedFilesStamp::readRecord($this->dir, self::SITE_ID)['applied']);
+        file_put_contents($file, json_encode(array(
+            'version' => 1, 'fingerprint' => 'abc', 'state' => 'done',
+            'applied' => array('abc', '../x', 7, 'def', 'def'),
+        )));
+        $this->assertSame(array('abc', 'def'), ManagedFilesStamp::readRecord($this->dir, self::SITE_ID)['applied']);
+    }
+
     public function testFingerprintIsStableAndChangesWithTemplatesVersionAndCode(): void
     {
         file_put_contents($this->dir . '/a.txt', 'one');

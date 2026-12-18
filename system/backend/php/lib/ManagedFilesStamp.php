@@ -25,6 +25,14 @@ include_once dirname(__FILE__) . '/JSONOutlineSchema.php';
  *   naming the current fingerprint in either state means no rebuild. A
  *   rebuild that fails is not retried until the fingerprint changes, so a
  *   broken template can never put a site into a rebuild loop.
+ * - The stamp also lists the last APPLIED_KEEP fingerprints the site was
+ *   refreshed for ("applied", newest first), and any of them counts as
+ *   current. Two servers with different HAXcms builds can share one config
+ *   folder (a rolling deploy, nodes on mixed versions); without the list each
+ *   would see the other's stamp as stale and rebuild on every request that
+ *   alternated between them. With it each build refreshes a site once. A
+ *   build the site already had (a rollback) does not refresh it again on
+ *   load; a full rebuild (saving the site's settings) still does.
  * - No stamp, no rebuild: when the stamp cannot be written (no config
  *   directory, unwritable folder, unusable UUID) the site is left as it is,
  *   because without the stamp every load would rebuild again.
@@ -41,6 +49,9 @@ class ManagedFilesStamp
     // part of every fingerprint; bump by hand only when the rebuild changes in
     // a way neither the version, the templates nor ManagedFiles.php shows
     const STAMP_REVISION = 1;
+    // how many fingerprints a stamp remembers as applied
+    const APPLIED_KEEP = 8;
+    const FINGERPRINT_PATTERN = '/^[A-Za-z0-9]{1,128}$/';
     private static $states = array('started', 'done');
     private static $memo = array();
 
@@ -72,14 +83,35 @@ class ManagedFilesStamp
                 'fingerprint' => $data['fingerprint'],
                 'state' => $data['state'],
                 'at' => (isset($data['at']) && is_string($data['at'])) ? $data['at'] : '',
+                'applied' => self::appliedList($data['fingerprint'], isset($data['applied']) ? $data['applied'] : array()),
             );
         }
         return null;
     }
 
     /**
+     * The fingerprints a stamp counts as applied: this one first, then the
+     * earlier ones it lists, without repeats, at most APPLIED_KEEP.
+     */
+    private static function appliedList($fingerprint, $earlier)
+    {
+        $list = array();
+        $candidates = array_merge(array($fingerprint), is_array($earlier) ? array_values($earlier) : array());
+        foreach ($candidates as $value) {
+            if (
+                is_string($value) && preg_match(self::FINGERPRINT_PATTERN, $value) === 1 &&
+                !in_array($value, $list, true) && count($list) < self::APPLIED_KEEP
+            ) {
+                $list[] = $value;
+            }
+        }
+        return $list;
+    }
+
+    /**
      * Write the stamp. Answers true when it is on disk, false when it could
-     * not be written (the caller must then not rebuild).
+     * not be written (the caller must then not rebuild). The fingerprints the
+     * stored stamp lists as applied are kept, this one first.
      */
     public static function writeRecord($configDirectory, $siteUuid, $fingerprint, $state, $now = null)
     {
@@ -88,6 +120,8 @@ class ManagedFilesStamp
             return false;
         }
         $time = is_int($now) ? $now : time();
+        $previous = self::readRecord($configDirectory, $siteUuid);
+        $applied = self::appliedList($fingerprint, $previous !== null ? $previous['applied'] : array());
         try {
             $directory = dirname($file);
             if (!is_dir($directory) && !@mkdir($directory, 0777, true) && !is_dir($directory)) {
@@ -98,6 +132,7 @@ class ManagedFilesStamp
                 'fingerprint' => $fingerprint,
                 'state' => $state,
                 'at' => gmdate('Y-m-d\TH:i:s.000\Z', $time),
+                'applied' => $applied,
             );
             JSONOutlineSchema::writeFileAtomic($file, json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
             return true;
@@ -107,14 +142,18 @@ class ManagedFilesStamp
     }
 
     /**
-     * Whether a stamp means the site is current for this fingerprint. A
+     * Whether a stamp means the site is current for this fingerprint: it is
+     * the stamp's fingerprint, or one the site was already refreshed for. A
      * "started" stamp counts: that refresh either finished without stamping
      * "done" or failed, and neither is retried for the same fingerprint.
      */
     public static function isCurrent($record, $fingerprint)
     {
-        return is_array($record) && is_string($fingerprint) && $fingerprint !== ''
-            && $record['fingerprint'] === $fingerprint;
+        if (!is_array($record) || !is_string($fingerprint) || $fingerprint === '') {
+            return false;
+        }
+        return $record['fingerprint'] === $fingerprint
+            || (isset($record['applied']) && is_array($record['applied']) && in_array($fingerprint, $record['applied'], true));
     }
 
     /** The fingerprint of what decides a rebuild's output. */
