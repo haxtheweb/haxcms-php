@@ -6,6 +6,7 @@ include_once dirname(__FILE__) . '/UnicodeTables.php';
 include_once dirname(__FILE__) . '/Licenses.php';
 include_once 'SanitizeContent.php';
 include_once 'HAXCMSSameAs.php';
+include_once 'HAXCMSSiteDiscovery.php';
 include_once dirname(__FILE__) . '/CommitContext.php';
 include_once 'MaterializeInlineImages.php';
 include_once dirname(__FILE__) . '/FilesDataStore.php';
@@ -1641,6 +1642,12 @@ class HAXCMSSite
           } catch (Exception $e) {
               // never hard fail a save on the discovery catalog
           }
+          // the server cards of the MCP servers the site lists (opt in)
+          try {
+              $this->writeMcpServerCards();
+          } catch (Exception $e) {
+              // never hard fail a save on a server card
+          }
       }
       // rebuild the service worker's hashed cache index because this file updated
       // this way users getting cached copies from local device will be informed
@@ -1707,6 +1714,15 @@ class HAXCMSSite
       // haxtheweb/issues#3116: point agents at AGENTS.md (older sites may not have one)
       if (isset($this->directory) && isset($this->manifest->metadata->site->name) && file_exists($this->directory . '/' . $this->manifest->metadata->site->name . '/AGENTS.md')) {
         $lines[] = '- [AGENTS.md](' . $this->getLLMSResourceURL($domain, 'AGENTS.md') . '): Instructions for AI agents working on this site\'s files.';
+      }
+      // the MCP servers the site lists for agents (opt in, HAXCMSSiteDiscovery)
+      $mcpServers = HAXCMSSiteDiscovery::siteMcpServers($this->manifest);
+      if (count($mcpServers) > 0) {
+        $lines[] = '';
+        $lines[] = '## MCP servers';
+        foreach ($mcpServers as $index => $mcpUrl) {
+          $lines[] = '- [' . HAXCMSSiteDiscovery::serverHost($mcpUrl) . '](' . $mcpUrl . '): MCP server (Streamable HTTP) agents can use with this site; its server card is [here](' . $this->getLLMSResourceURL($domain, HAXCMSSiteDiscovery::serverCardPath($index)) . ').';
+        }
       }
       $lines[] = '';
       $lines[] = '## Pages';
@@ -1932,6 +1948,18 @@ class HAXCMSSite
           'auth' => array('status' => 'none'),
         );
       }
+      // the MCP servers the site lists (opt in): their cards on this site
+      foreach (HAXCMSSiteDiscovery::siteMcpServers($this->manifest) as $index => $mcpUrl) {
+        $serverHost = HAXCMSSiteDiscovery::serverHost($mcpUrl);
+        $entries[] = array(
+          'identifier' => 'urn:air:' . $host . ':mcp:' . $urnName($serverHost),
+          'displayName' => $serverHost . ' MCP server',
+          'type' => 'application/mcp-server-card+json',
+          'url' => $this->getLLMSResourceURL($domain, HAXCMSSiteDiscovery::serverCardPath($index)),
+          'description' => 'An MCP server (Streamable HTTP) agents can use with this site: ' . $mcpUrl,
+          'tags' => array('haxcms', 'mcp'),
+        );
+      }
       // the skills the site ships (rebuildAgentSkills copies them in)
       $skills = array();
       $indexFile = $this->directory . '/' . $this->manifest->metadata->site->name . '/.well-known/agent-skills/index.json';
@@ -1976,6 +2004,83 @@ class HAXCMSSite
         ),
         'entries' => $entries,
       )) . "\n";
+    }
+    /**
+     * The server cards of the MCP servers the site lists (metadata.site.mcp,
+     * an opt in; HAXCMSSiteDiscovery): a list of array('path' => ..., 'text'
+     * => ...) with paths relative to the site folder. Empty for a private
+     * site or when none are listed. Mirrors haxcms-nodejs
+     * HAXCMSSite.getMcpServerCards, byte for byte.
+     */
+    public function getMcpServerCards()
+    {
+      if (isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private) {
+        return array();
+      }
+      $title = '';
+      if (isset($this->manifest->title)) {
+        $title = $this->getLLMSSafeText($this->manifest->title);
+      }
+      if ($title == '' && isset($this->manifest->metadata->site->name)) {
+        $title = $this->getLLMSSafeText($this->manifest->metadata->site->name);
+      }
+      if ($title == '') {
+        $title = 'HAXcms site';
+      }
+      $cards = array();
+      foreach (HAXCMSSiteDiscovery::siteMcpServers($this->manifest) as $index => $mcpUrl) {
+        $cards[] = array(
+          'path' => HAXCMSSiteDiscovery::serverCardPath($index),
+          'text' => CanonicalFormat::prettyJson(HAXCMSSiteDiscovery::serverCard($mcpUrl, $title)) . "\n",
+        );
+      }
+      return $cards;
+    }
+    /**
+     * Write the listed MCP servers' cards into the site's .well-known/mcp/ and
+     * take away the cards HAXcms wrote for servers no longer listed. A card the
+     * site placed itself (one HAXcms did not write) is never replaced or
+     * removed. Mirrors haxcms-nodejs HAXCMSSite.writeMcpServerCards.
+     */
+    public function writeMcpServerCards()
+    {
+      $siteDirectory = $this->directory . '/' . $this->manifest->metadata->site->name . '/';
+      $folder = $siteDirectory . '.well-known/mcp';
+      $cards = $this->getMcpServerCards();
+      $keep = array();
+      foreach ($cards as $card) {
+        $keep[basename($card['path'])] = true;
+      }
+      $ours = function ($file) {
+        $decoded = json_decode((string) @file_get_contents($file), true);
+        return HAXCMSSiteDiscovery::isWrittenCard($decoded);
+      };
+      if (is_dir($folder)) {
+        foreach (scandir($folder) as $name) {
+          $file = $folder . '/' . $name;
+          if (
+            preg_match('/^server-card(-\d+)?\.json$/', $name) &&
+            !isset($keep[$name]) &&
+            is_file($file) && !is_link($file) &&
+            $ours($file)
+          ) {
+            @unlink($file);
+          }
+        }
+      }
+      if (count($cards) === 0) {
+        return;
+      }
+      if (!is_dir($folder)) {
+        @mkdir($folder, 0755, true);
+      }
+      foreach ($cards as $card) {
+        $file = $siteDirectory . $card['path'];
+        if (file_exists($file) && !$ours($file)) {
+          continue;
+        }
+        @file_put_contents($file, $card['text']);
+      }
     }
     /**
      * The OpenAPI 3.1 description of what a static copy of the site answers
@@ -4181,6 +4286,12 @@ class HAXCMSSite
           $pluginRegistry = "\n" . '  <meta name="hax-plugin-registry" content="x/api/v1/plugins/elements.json">';
         }
       }
+      // the site's keywords (HAXCMSSiteDiscovery): its main subjects, for
+      // search engines and agents reading the head
+      $siteKeywords = HAXCMSSiteDiscovery::siteKeywords($this->manifest);
+      $keywordsMeta = count($siteKeywords) > 0
+        ? "\n  <meta name=\"keywords\" content=\"" . SanitizeContent::escapeHTMLAttribute(implode(', ', $siteKeywords)) . '" />'
+        : '';
       $metadata = '
   <meta charset="utf-8">' . $preconnect . '
   <link rel="preload" href="' . $base . 'build.js" as="script" />
@@ -4215,7 +4326,7 @@ class HAXCMSSite
   <meta name="msapplication-TileImage" content="' . SanitizeContent::escapeHTMLAttribute(SanitizeContent::sanitizeURLValue($this->getLogoSize('144', '144'), '')) . '" />
   <meta name="msapplication-TileColor" content="' . $hexCode . '" />
   <meta name="msapplication-tap-highlight" content="no" />
-  <meta name="description" content="' . $description . '" />
+  <meta name="description" content="' . $description . '" />' . $keywordsMeta . '
   <meta name="og:site_name" property="og:site_name" content="' . SanitizeContent::escapeHTMLAttribute($this->manifest->title) . '" />
   <meta name="og:title" property="og:title" content="' . $title . '" />
   <meta name="og:type" property="og:type" content="' . $ogType . '" />
@@ -4439,6 +4550,11 @@ class HAXCMSSite
         if (count($siteSameAs) > 0) {
           $publisherNode['sameAs'] = $siteSameAs;
         }
+        // what the site is about (metadata.site.keywords)
+        $knowsAbout = HAXCMSSiteDiscovery::siteKeywords($this->manifest);
+        if (count($knowsAbout) > 0) {
+          $publisherNode['knowsAbout'] = $knowsAbout;
+        }
         // what the site is, in its own words
         $siteDescription = isset($this->manifest->description) ? trim((string) $this->manifest->description) : '';
         if ($siteDescription != '') {
@@ -4469,6 +4585,10 @@ class HAXCMSSite
           'name' => isset($this->manifest->title) ? (string) $this->manifest->title : $rawTitle,
           'inLanguage' => $inLanguage,
         );
+        $webSiteKeywords = HAXCMSSiteDiscovery::siteKeywords($this->manifest);
+        if (count($webSiteKeywords) > 0) {
+          $webSiteNode['keywords'] = implode(', ', $webSiteKeywords);
+        }
         $searchTargetUrl = SanitizeContent::sanitizeURLValue(
           rtrim((string) $siteUrlForStructuredData, '/') . '/x/search?search={search_term_string}',
           ''

@@ -281,6 +281,48 @@ trait OperationsRouteSaveSeoSettings {
         }
       }
 
+      // the site's keywords: its main subjects (HAXCMSSiteDiscovery)
+      $keywordsSent = false;
+      $keywordsValue = null;
+      if (array_key_exists('keywords', $seo)) {
+        $keywordsSent = true;
+        $keywordsValue = $seo['keywords'];
+      }
+      else if (array_key_exists('manifest.metadata.site.keywords', $manifestSeo)) {
+        $keywordsSent = true;
+        $keywordsValue = $manifestSeo['manifest.metadata.site.keywords'];
+      }
+      if ($keywordsSent) {
+        $keywords = HAXCMSSiteDiscovery::normalizeKeywords($keywordsValue);
+        if (count($keywords) > 0) {
+          $site->manifest->metadata->site->keywords = $keywords;
+        }
+        else {
+          unset($site->manifest->metadata->site->keywords);
+        }
+      }
+
+      // MCP servers the site lists for agents (an opt in, HAXCMSSiteDiscovery)
+      $mcpSent = false;
+      $mcpValue = null;
+      if (array_key_exists('mcp', $seo)) {
+        $mcpSent = true;
+        $mcpValue = $seo['mcp'];
+      }
+      else if (array_key_exists('manifest.metadata.site.mcp', $manifestSeo)) {
+        $mcpSent = true;
+        $mcpValue = $manifestSeo['manifest.metadata.site.mcp'];
+      }
+      if ($mcpSent) {
+        $mcp = HAXCMSSiteDiscovery::normalizeMcpServers($mcpValue);
+        if (count($mcp) > 0) {
+          $site->manifest->metadata->site->mcp = $mcp;
+        }
+        else {
+          unset($site->manifest->metadata->site->mcp);
+        }
+      }
+
       $langValue = null;
       if (array_key_exists('lang', $seo)) {
         $langValue = $seo['lang'];

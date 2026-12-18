@@ -672,6 +672,42 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertObjectNotHasProperty('sameAs', $this->persisted()->metadata->site);
     }
 
+    public function testSeoKeywordsAndMcpServersAreNormalized(): void
+    {
+        // haxtheweb/issues#3550: same rules as haxcms-nodejs saveSeoSettings
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'seo' => array(
+                'keywords' => 'HAX, web components,  <b>oer</b> , hax, ' . str_repeat('x', 65),
+                'mcp' => "https://mcp.hax.cloud/mcp\nhttp://insecure.example/mcp\njavascript:alert(1)\nhttps://mcp.hax.cloud/mcp",
+            ),
+        );
+        $this->ops->saveSeoSettings();
+        $this->assertSame(array('HAX', 'web components', 'boer/b'), $this->persisted()->metadata->site->keywords);
+        $this->assertSame(array('https://mcp.hax.cloud/mcp'), $this->persisted()->metadata->site->mcp);
+        // a save that sends neither leaves them alone
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'seo' => array('lang' => 'en'),
+        );
+        $this->ops->saveSeoSettings();
+        $this->assertSame(array('HAX', 'web components', 'boer/b'), $this->persisted()->metadata->site->keywords);
+        // the dotted manifest form works too, and empty values remove them
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'manifest' => array('seo' => array(
+                'manifest.metadata.site.keywords' => '',
+                'manifest.metadata.site.mcp' => array(),
+            )),
+        );
+        $this->ops->saveSeoSettings();
+        $this->assertObjectNotHasProperty('keywords', $this->persisted()->metadata->site);
+        $this->assertObjectNotHasProperty('mcp', $this->persisted()->metadata->site);
+    }
+
     public function testSeoLogoRefusesAPathThatLeavesTheSite(): void
     {
         // the logo is read from disk to size the site's icons; same rule as
