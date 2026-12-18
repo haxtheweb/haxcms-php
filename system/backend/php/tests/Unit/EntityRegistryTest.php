@@ -34,7 +34,7 @@ class EntityRegistryTest extends TestCase
         $this->assertContains('skeleton', $types);
         $this->assertContains('site', $types);
         $this->assertContains('system', $types);
-        $this->assertSame(14, count($definitions));
+        $this->assertSame(15, count($definitions));
     }
 
     /**
@@ -182,7 +182,7 @@ class EntityRegistryTest extends TestCase
             $types[] = $definition->getType();
         }
         sort($types);
-        $this->assertSame(array('config', 'job', 'plugin', 'site', 'skeleton', 'system', 'theme'), $types);
+        $this->assertSame(array('config', 'job', 'plugin', 'secret-config', 'site', 'skeleton', 'system', 'theme'), $types);
     }
 
     public function testRegisterStorageReturnsRealAdapterForFileType(): void

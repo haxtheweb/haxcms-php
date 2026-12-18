@@ -1,4 +1,6 @@
 <?php
+include_once dirname(__FILE__) . "/ConfigStorage.php";
+include_once dirname(__FILE__) . "/SiteWriteLock.php";
 /**
  * Localization / system configuration settings service.
  *
@@ -147,6 +149,12 @@ class HAXCMSLocalizationSettingsService
    * all other top-level config keys. Returns the normalized localization
    * block that was persisted.
    */
+  /**
+   * The localization block of config.json (haxtheweb/issues#3467): read,
+   * changed and written inside the system write lock, atomically, keeping
+   * every other key. A config.json that does not parse is never written over
+   * (haxtheweb/issues#2967); the save is refused instead.
+   */
   public static function writeLocalizationSettings($haxcms, $settings = array())
   {
     $filePath = self::getLocalizationSettingsFilePath($haxcms);
@@ -160,28 +168,28 @@ class HAXCMSLocalizationSettingsService
     else if (is_array($settings)) {
       $source = $settings;
     }
-    // load the full config so we preserve sibling keys
-    $raw = @file_get_contents($filePath);
-    $config = json_decode($raw, true);
-    if (!is_array($config)) {
-      throw new Exception('Unable to parse config.json for localization settings');
-    }
-    if (!isset($config['localization']) || !is_array($config['localization'])) {
-      $config['localization'] = array();
-    }
-    if (array_key_exists('defaultLanguage', $source)) {
-      $config['localization']['defaultLanguage'] = self::normalizeDefaultLanguageValue(
-        $source['defaultLanguage']
-      );
-    }
-    $json = json_encode($config, JSON_PRETTY_PRINT);
-    if (!is_string($json)) {
-      throw new Exception('Unable to encode localization settings');
-    }
-    $written = @file_put_contents($filePath, $json . PHP_EOL, LOCK_EX);
-    if ($written === false) {
-      throw new Exception('Unable to write localization settings');
-    }
-    return self::normalizeLocalizationSettings($config['localization']);
+    return SiteWriteLock::systemTransaction(function () use ($filePath, $source) {
+      // load the full config so we preserve sibling keys
+      $raw = @file_get_contents($filePath);
+      $config = json_decode($raw, true);
+      if (!is_array($config)) {
+        throw new Exception('Unable to parse config.json for localization settings');
+      }
+      if (!isset($config['localization']) || !is_array($config['localization'])) {
+        $config['localization'] = array();
+      }
+      if (array_key_exists('defaultLanguage', $source)) {
+        $config['localization']['defaultLanguage'] = self::normalizeDefaultLanguageValue(
+          $source['defaultLanguage']
+        );
+      }
+      $json = json_encode($config, JSON_PRETTY_PRINT);
+      if (!is_string($json)) {
+        throw new Exception('Unable to encode localization settings');
+      }
+      ConfigStorage::writeFileAtomic($filePath, $json . PHP_EOL);
+      return self::normalizeLocalizationSettings($config['localization']);
+    }, array('systemDirectory' => dirname($filePath)));
   }
+
 }

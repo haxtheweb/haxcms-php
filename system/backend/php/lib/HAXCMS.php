@@ -25,6 +25,8 @@ include_once 'Git.php';
 include_once 'Cache.php';
 // system-level theme settings helpers
 include_once 'ThemeSettingsService.php';
+// the shared atomic write for the private records (refresh sessions)
+include_once dirname(__FILE__) . '/ConfigStorage.php';
 // composer...ugh
 include_once dirname(__FILE__) . "/../vendor/autoload.php";
 use Symfony\Component\Filesystem\Filesystem;
@@ -3449,25 +3451,10 @@ class HAXCMS
         if (!is_string($json)) {
           return false;
         }
-        $tmp = @tempnam($dir, '.refreshSessions.');
-        if ($tmp === false) {
-          return false;
-        }
-        // tempnam() silently falls back to the system temp dir; a rename from
-        // there would not be atomic (or could land elsewhere) -> refuse.
-        if (realpath(dirname($tmp)) !== realpath($dir)) {
-          @unlink($tmp);
-          return false;
-        }
-        if (@file_put_contents($tmp, $json) === false) {
-          @unlink($tmp);
-          return false;
-        }
-        @chmod($tmp, 0600);
-        if (!@rename($tmp, $path)) {
-          @unlink($tmp);
-          return false;
-        }
+        // the shared config adapter's atomic write (haxtheweb/issues#3467):
+        // 0600 from the temp file's first byte, renamed over the store in the
+        // same folder, so a reader never sees half a file
+        ConfigStorage::writeFileAtomic($path, $json, 0600, 0700);
         return true;
       }
       catch (Exception $e) {

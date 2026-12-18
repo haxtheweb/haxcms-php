@@ -1,6 +1,10 @@
 <?php
+include_once dirname(__FILE__) . "/SystemConfigStore.php";
 class HAXCMSAPIKeysService
 {
+  // the secret-config key whose document is settings/apiKeys.json
+  const API_KEYS_KEY = 'api';
+
   const SUPPORTED_PROVIDERS = array(
     'youtube',
     'vimeo',
@@ -83,19 +87,17 @@ class HAXCMSAPIKeysService
 
   public static function readAPIKeys($haxcms)
   {
-    $filePath = self::getAPIKeysFilePath($haxcms);
-    $existing = array();
-    if (file_exists($filePath) && is_file($filePath)) {
-      $raw = @file_get_contents($filePath);
-      if (is_string($raw) && trim($raw) !== '') {
-        $decoded = json_decode($raw, true);
-        if (is_array($decoded)) {
-          $existing = $decoded;
-        }
-      }
+    // the apiKeys secret-config entity (haxtheweb/issues#3467): a missing
+    // file reads as null and one that does not parse as an empty array
+    try {
+      $existing = SystemConfigStore::storage($haxcms, 'secret-config')->read(self::API_KEYS_KEY);
     }
-    return self::normalizeAPIKeys($existing);
+    catch (Exception $e) {
+      $existing = null;
+    }
+    return self::normalizeAPIKeys($existing === null ? array() : $existing);
   }
+
 
   public static function readConfigAPIKeys($haxcms)
   {
@@ -134,25 +136,17 @@ class HAXCMSAPIKeysService
     return self::normalizeAPIKeys($mergedAPIKeys);
   }
 
+  /**
+   * Security (SEC-INSTALL): apiKeys.json holds third-party API secrets. It is
+   * a secret-config entity, so ConfigStorage writes it atomically and
+   * owner-only (0600) from the temp file's first byte, inside the system
+   * write lock, and no entity route serves it.
+   */
   public static function writeAPIKeys($haxcms, $keys = array())
   {
-    $filePath = self::getAPIKeysFilePath($haxcms);
-    $directory = dirname($filePath);
-    if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
-      throw new Exception('Unable to create API key directory');
-    }
     $normalized = self::normalizeAPIKeys($keys);
-    $json = json_encode($normalized, JSON_PRETTY_PRINT);
-    if (!is_string($json)) {
-      throw new Exception('Unable to encode API key settings');
-    }
-    // Security (SEC-INSTALL): apiKeys.json holds third-party API secrets; restrict
-    // to 0600 and write with LOCK_EX so co-located system users cannot read them.
-    $written = @file_put_contents($filePath, $json . PHP_EOL, LOCK_EX);
-    if ($written === false) {
-      throw new Exception('Unable to write API key settings');
-    }
-    @chmod($filePath, 0600);
+    SystemConfigStore::storage($haxcms, 'secret-config')->write(self::API_KEYS_KEY, $normalized);
     return $normalized;
   }
+
 }

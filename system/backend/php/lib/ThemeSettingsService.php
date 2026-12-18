@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . "/SystemConfigStore.php";
 class HAXCMSThemeSettingsService
 {
   public static function normalizeBoolean($value, $defaultValue = true)
@@ -198,20 +199,21 @@ class HAXCMSThemeSettingsService
 
   public static function readEnabledThemeMap($haxcms)
   {
-    $filePath = self::getEnabledThemesFilePath($haxcms);
-    if (!file_exists($filePath) || !is_file($filePath)) {
+    // the enabledThemes config entity (haxtheweb/issues#3467); a missing file
+    // reads as null and one that does not parse as an empty array, both an
+    // empty map
+    try {
+      $stored = SystemConfigStore::storage($haxcms)->read('enabledThemes');
+    }
+    catch (Exception $e) {
       return array();
     }
-    $raw = @file_get_contents($filePath);
-    if (!is_string($raw) || trim($raw) === '') {
+    if ($stored === null) {
       return array();
     }
-    $decoded = json_decode($raw, true);
-    if (!is_array($decoded) && !is_object($decoded)) {
-      return array();
-    }
-    return self::normalizeEnabledThemeMap($haxcms, $decoded);
+    return self::normalizeEnabledThemeMap($haxcms, $stored);
   }
+
 
   /**
    * Listing themes fills newly detected themes into the enabled map and saves
@@ -235,26 +237,21 @@ class HAXCMSThemeSettingsService
 
   public static function writeEnabledThemeMap($haxcms, $enabledThemes = array())
   {
-    $filePath = self::getEnabledThemesFilePath($haxcms);
-    $directory = dirname($filePath);
-    if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
-      throw new Exception('Unable to create enabledThemes settings directory');
-    }
     $normalized = self::normalizeEnabledThemeMap($haxcms, $enabledThemes);
     ksort($normalized);
-    $payload = array(
-      'enabledThemes' => $normalized,
-    );
-    $json = json_encode($payload, JSON_PRETTY_PRINT);
-    if (!is_string($json)) {
-      throw new Exception('Unable to encode enabledThemes settings');
+    $sorted = array();
+    foreach ($normalized as $name => $on) {
+      $sorted[$name] = $on !== false;
     }
-    $written = @file_put_contents($filePath, $json . PHP_EOL);
-    if ($written === false) {
-      throw new Exception('Unable to write enabledThemes settings');
-    }
-    return $normalized;
+    // the same file and shape as before, now an atomic write inside the
+    // system write lock (haxtheweb/issues#3467); an empty map stays a JSON
+    // object
+    SystemConfigStore::storage($haxcms)->write('enabledThemes', array(
+      'enabledThemes' => count($sorted) === 0 ? new stdClass() : $sorted,
+    ));
+    return $sorted;
   }
+
 
   private static function normalizeThemeCategory($value)
   {

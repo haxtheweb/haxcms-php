@@ -129,8 +129,26 @@ entities:
       enabled: true
       scope: system
       location: "settings/{key}.json"
-      keys: [media, enabledBlocks]
+      keys: [media, enabledBlocks, enabledThemes, enabledSkeletons]
       valueSchemas:
+        # which themes and skeletons the install offers: an "enabled list"
+        # keyed by kind, each name on or off (haxtheweb/issues#3467)
+        enabledThemes:
+          type: object
+          required: [enabledThemes]
+          properties:
+            enabledThemes:
+              type: object
+              additionalProperties: { type: boolean }
+          additionalProperties: false
+        enabledSkeletons:
+          type: object
+          required: [enabledSkeletons]
+          properties:
+            enabledSkeletons:
+              type: object
+              additionalProperties: { type: boolean }
+          additionalProperties: false
         enabledBlocks:
           type: object
           required: [enabled]
@@ -153,6 +171,31 @@ entities:
     endpoints: ["/system/api/v1/configuration/media", "/system/api/v1/blocks"]
     formats: [json]
     auth: authenticated
+    enabled: true
+  secret-config:
+    type: secret-config
+    scope: system
+    description: A system setting document that holds secrets (third-party API keys), one JSON file per declared key under the system _config; written owner-only and never served by an entity route
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: system
+      # key "api" is the file settings/apiKeys.json, where third-party API
+      # keys have always lived; its own location, so it never shares one
+      # with the config entity
+      location: "settings/{key}Keys.json"
+      keys: [api]
+      secret: true
+      valueSchemas:
+        api:
+          type: object
+          additionalProperties: { type: string, maxLength: 4096 }
+    supportedOperations: [load, save]
+    formats: [json]
+    auth: internal
     enabled: true
   plugin:
     type: plugin

@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . "/ConfigStorage.php";
 /**
  * One-time sign-in ("magic") links for account recovery.
  *
@@ -267,15 +268,15 @@ class MagicLinkService
 
     private static function saveLinks($path, $links)
     {
-        $tmp = $path . '.' . getmypid() . '.' . bin2hex(random_bytes(4)) . '.tmp';
         // JSON_FORCE_OBJECT only on the outer map so an empty store stays {}
         $payload = '{"links":' . (empty($links) ? '{}' : json_encode($links, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) . '}';
-        if (@file_put_contents($tmp, $payload) === false) {
-            throw new RuntimeException('Unable to write the one-time link store.');
+        // the shared config adapter's atomic write (haxtheweb/issues#3467): a
+        // temp file that is 0600 from its first byte, renamed over the store;
+        // a folder it has to make is owner only
+        try {
+            ConfigStorage::writeFileAtomic($path, $payload, 0600, 0700);
         }
-        @chmod($tmp, 0600);
-        if (!@rename($tmp, $path)) {
-            @unlink($tmp);
+        catch (Exception $e) {
             throw new RuntimeException('Unable to write the one-time link store.');
         }
         self::matchSettingsOwner($path);
