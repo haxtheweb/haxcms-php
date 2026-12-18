@@ -1,6 +1,6 @@
 {
   "description": "outline-designer getData() output for real editing sessions, captured from haxtheweb/webcomponents",
-  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/217255368439724e7b9edfd6c844a15cd2560856/elements/outline-designer/outline-designer.js",
+  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/19d89032873bf53c3bd72a48a31f675a1ad90928/elements/outline-designer/outline-designer.js",
   "initial": [
     {
       "id": "item-welcome",
@@ -981,7 +981,7 @@
       "sent": [
         {
           "id": "item-new-1",
-          "title": "New item",
+          "title": "New page",
           "location": "",
           "slug": "",
           "description": "",
@@ -1120,7 +1120,7 @@
         }
       ],
       "shown": [
-        "New item<root",
+        "New page<root",
         "Welcome<root",
         "Getting started<root",
         "Install<Getting started",
