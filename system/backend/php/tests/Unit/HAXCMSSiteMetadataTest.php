@@ -688,6 +688,56 @@ JSON;
         $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
     }
 
+    public function testStaticCopyDescribesItsFilesWithOpenApi(): void
+    {
+        // haxtheweb/issues#3550: the files a static copy ships are its
+        // readable data; openapi.json says how to read them
+        $doc = json_decode($this->site->getStaticOpenApi('https://meta.example.com/sites/meta/'), true);
+        $this->assertSame('3.1.0', $doc['openapi']);
+        $this->assertSame('https://meta.example.com/sites/meta', $doc['servers'][0]['url']);
+        $this->assertSame(
+            array('/site.json', '/{slug}.md', '/llms.txt', '/llms-full.txt', '/lunrSearchIndex.json'),
+            array_keys($doc['paths'])
+        );
+        foreach ($doc['paths'] as $route) {
+            // files are read, never written; a missing one is the host's page
+            $this->assertSame(array('get'), array_keys($route));
+            $this->assertSame(array(), $route['get']['security']);
+            $this->assertSame(array('text/html'), array_keys($route['get']['responses']['404']['content']));
+        }
+        $this->assertStringNotContainsString('x/api', json_encode($doc));
+        // without an absolute address the document is relative to itself
+        $relative = json_decode($this->site->getStaticOpenApi(''), true);
+        $this->assertSame('.', $relative['servers'][0]['url']);
+        // the same bytes haxcms-nodejs writes for this site (the same two
+        // numbers are in its static-pages test)
+        $this->assertSame(
+            'fb2364b3d23db33a0e1bb10b380f76c4c7154503be5b7e01cfeb4a4c96935fa5',
+            hash('sha256', $this->site->getStaticOpenApi('https://meta.example.com/sites/meta/'))
+        );
+        $this->assertSame(
+            'a10eec8cc2627ff1edf92ca8fe82258ba4343cabccf82a609e26fc35d63d98ee',
+            hash('sha256', $this->site->getStaticApiCatalog('https://meta.example.com/sites/meta/'))
+        );
+        $catalog = json_decode($this->site->getStaticApiCatalog('https://meta.example.com/sites/meta/'), true);
+        $this->assertSame('https://meta.example.com/sites/meta/', $catalog['linkset'][0]['anchor']);
+        $this->assertSame('https://meta.example.com/sites/meta/openapi.json', $catalog['linkset'][0]['service-desc'][0]['href']);
+        // the static discovery catalog and llms.txt name it only when told one ships
+        $static = json_decode($this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true, 'openapi' => true)), true);
+        $this->assertSame('urn:air:meta.example.com:api:sites.meta.site', $static['entries'][0]['identifier']);
+        $this->assertSame('https://meta.example.com/sites/meta/openapi.json', $static['entries'][0]['url']);
+        $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/sites/meta/', array('staticHost' => true)));
+        $llms = $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('staticHost' => true, 'openapi' => true));
+        $this->assertStringContainsString('- [openapi.json](https://meta.example.com/sites/meta/openapi.json): ', $llms);
+        $this->assertStringNotContainsString('openapi.json', $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('staticHost' => true)));
+        $this->assertStringNotContainsString('openapi.json', $this->site->getLLMSTxt('https://meta.example.com/sites/meta/', array('openapi' => true)));
+        // relative addresses and private sites
+        $this->assertSame('', $this->site->getStaticApiCatalog('/sites/meta/'));
+        $this->site->manifest->metadata->site->settings->private = true;
+        $this->assertSame('', $this->site->getStaticOpenApi('https://meta.example.com/'));
+        $this->assertSame('', $this->site->getStaticApiCatalog('https://meta.example.com/'));
+    }
+
     public function testLlmsTxtKeepsALargeSitesPageListUnderTheBudget(): void
     {
         // same stages as haxcms-nodejs: summaries go first, then deeper

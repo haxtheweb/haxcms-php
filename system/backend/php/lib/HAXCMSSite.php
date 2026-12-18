@@ -26,6 +26,8 @@ class HAXCMSSite
     // fewer than characters), leaving room for the rest of the file and anything
     // a build appends. Mirrors haxcms-nodejs LLMS_PAGES_BUDGET.
     const LLMS_PAGES_BUDGET = 75000;
+    // the static copy's description of its readable files (getStaticOpenApi)
+    const STATIC_OPENAPI_FILE = 'openapi.json';
     // the line that tells agents where the rest is, when the list was trimmed
     const LLMS_TRIMMED_NOTE = '): This site is too large to list in full here; llms-full.txt has every page and sitemap.xml every address.';
     // DDD's Latin Roboto face, under build/es6/node_modules; preloaded by
@@ -1697,6 +1699,11 @@ class HAXCMSSite
       if (!$staticHost) {
         $lines[] = '- [Whole site as HTML](' . $this->getLLMSResourceURL($domain, 'x/api/v1/site/export/html') . '): Every page in one HTML document.';
       }
+      else if (isset($options['openapi']) && $options['openapi'] === true) {
+        // a static host has no API routes; the files themselves are the
+        // site's readable data, and this document says how to read them
+        $lines[] = '- [openapi.json](' . $this->getLLMSResourceURL($domain, self::STATIC_OPENAPI_FILE) . '): OpenAPI description of the files an agent can read here (site.json, each page as markdown, the search index). Read-only, no account or key.';
+      }
       // haxtheweb/issues#3116: point agents at AGENTS.md (older sites may not have one)
       if (isset($this->directory) && isset($this->manifest->metadata->site->name) && file_exists($this->directory . '/' . $this->manifest->metadata->site->name . '/AGENTS.md')) {
         $lines[] = '- [AGENTS.md](' . $this->getLLMSResourceURL($domain, 'AGENTS.md') . '): Instructions for AI agents working on this site\'s files.';
@@ -1912,6 +1919,19 @@ class HAXCMSSite
           'auth' => array('status' => 'none'),
         );
       }
+      else if (isset($options['openapi']) && $options['openapi'] === true) {
+        // the static copy's own description of its readable files
+        // (getStaticOpenApi): same identifier, a document that exists there
+        $entries[] = array(
+          'identifier' => 'urn:air:' . $host . ':api:' . $urnName('site'),
+          'displayName' => $title . ' site files',
+          'type' => 'application/vnd.oai.openapi+json',
+          'url' => $this->getLLMSResourceURL($domain, self::STATIC_OPENAPI_FILE),
+          'description' => 'Read this site\'s outline (site.json), each page as markdown and the search index. Static files, read-only, no account or key.',
+          'tags' => array('haxcms', 'openapi', 'read-only', 'static'),
+          'auth' => array('status' => 'none'),
+        );
+      }
       // the skills the site ships (rebuildAgentSkills copies them in)
       $skills = array();
       $indexFile = $this->directory . '/' . $this->manifest->metadata->site->name . '/.well-known/agent-skills/index.json';
@@ -1955,6 +1975,393 @@ class HAXCMSSite
           'documentationUrl' => $this->getLLMSResourceURL($domain, 'llms.txt'),
         ),
         'entries' => $entries,
+      )) . "\n";
+    }
+    /**
+     * The OpenAPI 3.1 description of what a static copy of the site answers
+     * (openapi.json on a static host): the files that are the site's readable
+     * data. site.json is the outline every page hangs from, each page has a
+     * markdown copy at <slug>.md, llms.txt and llms-full.txt are the guide and
+     * the whole site as markdown, and lunrSearchIndex.json is the search
+     * corpus. Nothing here is a route: every path is a file the static build
+     * ships, read with GET, no account or key, and a missing file gets the
+     * host's own 404 page. The server address is the site's when it is
+     * absolute, otherwise "." (the folder the document is in). '' for a
+     * private site. Mirrors haxcms-nodejs HAXCMSSite.getStaticOpenApi, byte
+     * for byte.
+     */
+    public function getStaticOpenApi($domain = '')
+    {
+      if (isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private) {
+        return '';
+      }
+      $title = '';
+      if (isset($this->manifest->title)) {
+        $title = $this->getLLMSSafeText($this->manifest->title);
+      }
+      if ($title == '' && isset($this->manifest->metadata->site->name)) {
+        $title = $this->getLLMSSafeText($this->manifest->metadata->site->name);
+      }
+      if ($title == '') {
+        $title = 'HAXcms site';
+      }
+      $base = $this->getLLMSBaseURL($domain);
+      // no trailing "/": the paths below start with one
+      $server = preg_match('/^https?:\/\/[^\/\s]+/i', $base) ? rtrim($base, '/') : '.';
+      // canonical JSON: the same bytes haxcms-nodejs writes
+      return CanonicalFormat::prettyJson(array(
+        'openapi' => '3.1.0',
+        'info' => array(
+          'title' => $title . ' site files',
+          'version' => '1.0.0',
+          'description' => 'The readable data of this HAX site, published as static files. site.json (JSON Outline Schema) lists every page; each page\'s content is at its slug with .md added. Read-only: every operation is a GET of a file, with no account, key or rate limit of its own. There is no server behind these addresses, so nothing can be written and a missing file gets the host\'s HTML 404 page.',
+        ),
+        'servers' => array(
+          array(
+            'url' => $server,
+            'description' => 'The published site',
+          ),
+        ),
+        'externalDocs' => array(
+          'description' => 'Guide to this site for agents',
+          'url' => $this->getLLMSResourceURL($domain, 'llms.txt'),
+        ),
+        'tags' => array(
+          array(
+            'name' => 'outline',
+            'description' => 'The site and its pages',
+          ),
+          array(
+            'name' => 'content',
+            'description' => 'Page content',
+          ),
+          array(
+            'name' => 'search',
+            'description' => 'Finding pages',
+          ),
+        ),
+        'paths' => array(
+          '/site.json' => array(
+            'get' => array(
+              'operationId' => 'getSiteOutline',
+              'tags' => array('outline'),
+              'summary' => 'The site and every page in it',
+              'description' => 'The site\'s manifest in JSON Outline Schema: its title, description and license, and one item per page with the page\'s id, parent, order, slug and where its content is. Start here.',
+              'security' => array(),
+              'responses' => array(
+                '200' => array(
+                  'description' => 'The site outline',
+                  'content' => array(
+                    'application/json' => array(
+                      'schema' => array(
+                        '$ref' => '#/components/schemas/SiteOutline',
+                      ),
+                    ),
+                  ),
+                ),
+                '404' => array(
+                  'description' => 'No such file. A static host answers with its own HTML 404 page, not JSON.',
+                  'content' => array(
+                    'text/html' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          '/{slug}.md' => array(
+            'get' => array(
+              'operationId' => 'getPageMarkdown',
+              'tags' => array('content'),
+              'summary' => 'One page as markdown',
+              'description' => 'The content of one published page as markdown. The slug is the page\'s slug in site.json (items[].slug); a slug with several segments keeps its slashes.',
+              'security' => array(),
+              'parameters' => array(
+                array(
+                  'name' => 'slug',
+                  'in' => 'path',
+                  'required' => true,
+                  'description' => 'A page\'s slug from site.json (items[].slug).',
+                  'schema' => array(
+                    'type' => 'string',
+                    'minLength' => 1,
+                    'maxLength' => 1024,
+                  ),
+                ),
+              ),
+              'responses' => array(
+                '200' => array(
+                  'description' => 'The page as markdown',
+                  'content' => array(
+                    'text/markdown' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+                '404' => array(
+                  'description' => 'No such file. A static host answers with its own HTML 404 page, not JSON.',
+                  'content' => array(
+                    'text/html' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          '/llms.txt' => array(
+            'get' => array(
+              'operationId' => 'getSiteGuide',
+              'tags' => array('outline'),
+              'summary' => 'The site\'s guide for agents',
+              'description' => 'An index of the site in the llms.txt format: what the site is and a link to each page\'s markdown.',
+              'security' => array(),
+              'responses' => array(
+                '200' => array(
+                  'description' => 'The guide',
+                  'content' => array(
+                    'text/markdown' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+                '404' => array(
+                  'description' => 'No such file. A static host answers with its own HTML 404 page, not JSON.',
+                  'content' => array(
+                    'text/html' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          '/llms-full.txt' => array(
+            'get' => array(
+              'operationId' => 'getWholeSiteMarkdown',
+              'tags' => array('content'),
+              'summary' => 'Every page in one markdown document',
+              'description' => 'The whole site as one markdown document, in outline order.',
+              'security' => array(),
+              'responses' => array(
+                '200' => array(
+                  'description' => 'The whole site',
+                  'content' => array(
+                    'text/markdown' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+                '404' => array(
+                  'description' => 'No such file. A static host answers with its own HTML 404 page, not JSON.',
+                  'content' => array(
+                    'text/html' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          '/lunrSearchIndex.json' => array(
+            'get' => array(
+              'operationId' => 'getSearchIndex',
+              'tags' => array('search'),
+              'summary' => 'The text of every page, for searching',
+              'description' => 'The site\'s search corpus: one record per page with its title, address and text. Fetch it once and search it locally; there is no search route on a static host.',
+              'security' => array(),
+              'responses' => array(
+                '200' => array(
+                  'description' => 'The search corpus',
+                  'content' => array(
+                    'application/json' => array(
+                      'schema' => array(
+                        'type' => 'array',
+                        'items' => array(
+                          '$ref' => '#/components/schemas/SearchRecord',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                '404' => array(
+                  'description' => 'No such file. A static host answers with its own HTML 404 page, not JSON.',
+                  'content' => array(
+                    'text/html' => array(
+                      'schema' => array(
+                        'type' => 'string',
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        'components' => array(
+          'schemas' => array(
+            'SiteOutline' => array(
+              'type' => 'object',
+              'description' => 'A site in JSON Outline Schema.',
+              'required' => array('id', 'title', 'items'),
+              'properties' => array(
+                'id' => array(
+                  'type' => 'string',
+                  'description' => 'The site\'s id.',
+                ),
+                'title' => array(
+                  'type' => 'string',
+                ),
+                'author' => array(
+                  'type' => 'string',
+                ),
+                'description' => array(
+                  'type' => 'string',
+                ),
+                'license' => array(
+                  'type' => 'string',
+                  'description' => 'The content license code, such as by-sa.',
+                ),
+                'metadata' => array(
+                  'type' => 'object',
+                  'description' => 'Site settings, theme and other details.',
+                  'additionalProperties' => true,
+                ),
+                'items' => array(
+                  'type' => 'array',
+                  'description' => 'Every page, in no promised order.',
+                  'items' => array(
+                    '$ref' => '#/components/schemas/OutlineItem',
+                  ),
+                ),
+              ),
+              'additionalProperties' => true,
+            ),
+            'OutlineItem' => array(
+              'type' => 'object',
+              'description' => 'One page of the site.',
+              'required' => array('id', 'title', 'slug', 'location'),
+              'properties' => array(
+                'id' => array(
+                  'type' => 'string',
+                ),
+                'title' => array(
+                  'type' => 'string',
+                ),
+                'description' => array(
+                  'type' => 'string',
+                ),
+                'slug' => array(
+                  'type' => 'string',
+                  'description' => 'The page\'s address under the site; add .md for its markdown.',
+                ),
+                'location' => array(
+                  'type' => 'string',
+                  'description' => 'The page\'s source file under the site.',
+                ),
+                'parent' => array(
+                  'type' => array('string', 'null'),
+                  'description' => 'The id of the page this one is under, if any.',
+                ),
+                'order' => array(
+                  'type' => 'number',
+                  'description' => 'Place among the pages with the same parent.',
+                ),
+                'indent' => array(
+                  'type' => 'number',
+                  'description' => 'Depth in the outline.',
+                ),
+                'metadata' => array(
+                  'type' => 'object',
+                  'description' => 'Page details: created and updated times, tags, whether it is published.',
+                  'additionalProperties' => true,
+                ),
+              ),
+              'additionalProperties' => true,
+            ),
+            'SearchRecord' => array(
+              'type' => 'object',
+              'description' => 'One page in the search corpus.',
+              'properties' => array(
+                'id' => array(
+                  'type' => 'string',
+                ),
+                'title' => array(
+                  'type' => 'string',
+                ),
+                'created' => array(
+                  'type' => 'number',
+                  'description' => 'Unix time, seconds.',
+                ),
+                'location' => array(
+                  'type' => 'string',
+                  'description' => 'The page\'s slug.',
+                ),
+                'description' => array(
+                  'type' => 'string',
+                ),
+                'text' => array(
+                  'type' => 'string',
+                  'description' => 'The page\'s words.',
+                ),
+              ),
+              'additionalProperties' => true,
+            ),
+          ),
+        ),
+      )) . "\n";
+    }
+    /**
+     * The static copy of .well-known/api-catalog (RFC 9727 linkset): the
+     * site's address as the anchor, getStaticOpenApi's document as its
+     * description and llms.txt as its documentation. '' without an absolute
+     * http(s) address (a linkset's addresses are absolute) and for a private
+     * site. Mirrors haxcms-nodejs HAXCMSSite.getStaticApiCatalog, byte for
+     * byte.
+     */
+    public function getStaticApiCatalog($domain = '')
+    {
+      if (isset($this->manifest->metadata->site->settings->private) && $this->manifest->metadata->site->settings->private) {
+        return '';
+      }
+      $base = $this->getLLMSBaseURL($domain);
+      if (!preg_match('/^https?:\/\/[^\/\s]+/i', $base)) {
+        return '';
+      }
+      return CanonicalFormat::prettyJson(array(
+        'linkset' => array(
+          array(
+            'anchor' => $base,
+            'service-desc' => array(
+              array(
+                'href' => $this->getLLMSResourceURL($domain, self::STATIC_OPENAPI_FILE),
+                'type' => 'application/vnd.oai.openapi+json',
+                'title' => 'The files an agent can read on this site',
+              ),
+            ),
+            'service-doc' => array(
+              array(
+                'href' => $this->getLLMSResourceURL($domain, 'llms.txt'),
+                'type' => 'text/plain',
+              ),
+            ),
+          ),
+        ),
       )) . "\n";
     }
     /**
