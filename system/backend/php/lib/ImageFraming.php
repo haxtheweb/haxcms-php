@@ -5,8 +5,11 @@ include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
  * Image framing: one photo framed for each screen size
  * (haxtheweb/issues#2976).
  *
- * Elements that frame a photo (the tags in TAGS) are served from files cut
- * when the page is saved, under files/haxcms-managed/framing/:
+ * Elements that frame a photo (the tags in TAGS), in page content or in
+ * site-scope records such as regions, and a page image framed in the page's
+ * metadata (metadata.imageFraming, shown by site-active-media-banner) are
+ * served from files cut when they are saved, under
+ * files/haxcms-managed/framing/:
  *
  * - width variants of the original, for the sizes left automatic:
  *   <stem>-full-<w>w.<ext> at 600, 1200, 1920 and 2880
@@ -29,8 +32,9 @@ include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
  * memory PHP has left, are left to the CSS fallback; one save cuts at most
  * MAX_PHOTOS photos and stops starting new files after MAX_SECONDS (the next
  * save carries on, since files already made are kept). When a framing
- * changes, the cuts of that photo no page uses any more are removed, so the
- * folder doesn't grow with every reframing.
+ * changes, the cuts of that photo nothing uses any more (no page, region
+ * record or page image) are removed, so the folder doesn't grow with every
+ * reframing.
  */
 class ImageFraming
 {
@@ -190,18 +194,14 @@ class ImageFraming
     }
 
     /**
-     * Every file the framed photos in this HTML are served from:
-     * a list of array(source, location, width, sizeId?, rect?).
-     * Only the first MAX_PHOTOS photos are planned, unless $limited is false
-     * (used when listing what is in use, never for cutting).
+     * The framed photos in this HTML: a list of array(source, framing), one
+     * per allowlisted element (TAGS) showing a still image under files/
      */
-    public static function framingPlan($html, $limited = true)
+    public static function framingPhotosIn($html)
     {
-        $plan = array();
-        $seen = array();
         $photos = array();
         if (!is_string($html) || strpos($html, 'source') === false || !class_exists('DOMDocument')) {
-            return $plan;
+            return $photos;
         }
         $dom = new DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
@@ -209,7 +209,7 @@ class ImageFraming
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
         if (!$loaded) {
-            return $plan;
+            return $photos;
         }
         $xpath = new DOMXPath($dom);
         foreach ($xpath->query('//*[@source]') as $el) {
@@ -228,6 +228,84 @@ class ImageFraming
             if (!self::framingSource($source)) {
                 continue;
             }
+            $photos[] = array(
+                'source' => $source,
+                'framing' => $el->hasAttribute('framing') ? $el->getAttribute('framing') : '',
+            );
+        }
+        return $photos;
+    }
+
+    /**
+     * The framed page image a page's metadata asks for: array(array(source,
+     * framing)) when metadata.image is a still image under files/ and
+     * metadata.imageFraming frames it by hand, else array(). Themes show it in
+     * site-active-media-banner. Accepts the metadata as an object or array.
+     */
+    public static function framingPhotosOfPage($metadata)
+    {
+        if (is_object($metadata)) {
+            $metadata = (array) $metadata;
+        }
+        if (!is_array($metadata)) {
+            return array();
+        }
+        $source = isset($metadata['image']) ? $metadata['image'] : null;
+        $framing = self::serializeFraming(isset($metadata['imageFraming']) ? $metadata['imageFraming'] : '');
+        if (!self::framingSource($source) || $framing === '') {
+            return array();
+        }
+        return array(array('source' => $source, 'framing' => $framing));
+    }
+
+    /**
+     * The framing value for these rects, sizes in order, numbers written the
+     * way JavaScript's JSON.stringify writes them; "" if none
+     */
+    public static function serializeFraming($value)
+    {
+        $parsed = self::parseFraming($value === null ? '' : $value);
+        $parts = array();
+        foreach (array_keys(self::SIZES) as $id) {
+            if (!isset($parsed[$id])) {
+                continue;
+            }
+            $r = $parsed[$id];
+            $nums = array();
+            foreach (array('x', 'y', 'w', 'h') as $k) {
+                $nums[] = '"' . $k . '":' . self::jsNumber($r[$k]);
+            }
+            $parts[] = '"' . $id . '":{' . implode(',', $nums) . '}';
+        }
+        return count($parts) === 0 ? '' : '{' . implode(',', $parts) . '}';
+    }
+
+    /** a 3-decimal number as JSON.stringify writes it: 0, 0.5, 0.763, 1 */
+    private static function jsNumber($n)
+    {
+        $text = rtrim(rtrim(number_format((float) $n, 3, '.', ''), '0'), '.');
+        return $text === '-0' || $text === '' ? '0' : $text;
+    }
+
+    /**
+     * Every file these framed photos are served from:
+     * a list of array(source, location, width, sizeId?, rect?).
+     * Only the first MAX_PHOTOS photos are planned, unless $limited is false
+     * (used when listing what is in use, never for cutting).
+     */
+    public static function framingPlanFor($list, $limited = true)
+    {
+        $plan = array();
+        $seen = array();
+        $photos = array();
+        if (!is_array($list)) {
+            return $plan;
+        }
+        foreach ($list as $item) {
+            $source = is_array($item) && isset($item['source']) ? $item['source'] : null;
+            if (!self::framingSource($source)) {
+                continue;
+            }
             $photo = preg_split('/[?#]/', $source)[0];
             if (!isset($photos[$photo])) {
                 if ($limited !== false && count($photos) >= self::MAX_PHOTOS) {
@@ -242,7 +320,7 @@ class ImageFraming
                     $plan[] = array('source' => $source, 'location' => $location, 'width' => $width);
                 }
             }
-            $custom = self::parseFraming($el->hasAttribute('framing') ? $el->getAttribute('framing') : '');
+            $custom = self::parseFraming(isset($item['framing']) ? $item['framing'] : '');
             foreach (array_keys(self::SIZES) as $id) {
                 if (!isset($custom[$id])) {
                     continue;
@@ -263,6 +341,12 @@ class ImageFraming
             }
         }
         return $plan;
+    }
+
+    /** every file the framed photos in this HTML are served from (framingPlanFor) */
+    public static function framingPlan($html, $limited = true)
+    {
+        return self::framingPlanFor(self::framingPhotosIn($html), $limited);
     }
 
     /**
@@ -426,8 +510,77 @@ class ImageFraming
     }
 
     /**
-     * Remove the custom cuts of the photos named by $stems that no page in
-     * the site uses any more. Only files in the framing folder whose names
+     * The HTML of the site-scope records kept as files under the site's
+     * public _config folder (region records and the like), or null when there
+     * are too many to read. They can show framed photos too
+     * (haxtheweb/issues#3408).
+     */
+    public static function framingRecordFiles($siteDirectory)
+    {
+        $out = array();
+        $root = self::containedPath($siteDirectory, '_config');
+        if ($root === false || !is_dir($root)) {
+            return $out;
+        }
+        $stack = array(array($root, 0));
+        while (count($stack) > 0) {
+            list($dir, $depth) = array_pop($stack);
+            $names = @scandir($dir);
+            if ($names === false) {
+                return null;
+            }
+            foreach ($names as $name) {
+                if ($name === '.' || $name === '..' || $name[0] === '.') {
+                    continue;
+                }
+                $full = $dir . '/' . $name;
+                if (is_link($full)) {
+                    continue;
+                }
+                if (is_dir($full)) {
+                    if ($depth >= 4) {
+                        continue;
+                    }
+                    $stack[] = array($full, $depth + 1);
+                } elseif (substr($name, -5) === '.html' && is_file($full)) {
+                    $out[] = $full;
+                    if (count($out) > self::MAX_PAGES) {
+                        return null;
+                    }
+                }
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * The framed page images site.json asks for (framingPhotosOfPage for
+     * every item), or null when site.json can't be read
+     */
+    public static function framingPagePhotos($siteDirectory)
+    {
+        $file = self::containedPath($siteDirectory, 'site.json');
+        if ($file === false || !is_file($file)) {
+            return array();
+        }
+        $text = @file_get_contents($file);
+        $manifest = $text === false ? null : json_decode($text, true);
+        if (!is_array($manifest)) {
+            return null;
+        }
+        $photos = array();
+        $items = isset($manifest['items']) && is_array($manifest['items']) ? $manifest['items'] : array();
+        foreach ($items as $item) {
+            if (is_array($item) && isset($item['metadata'])) {
+                $photos = array_merge($photos, self::framingPhotosOfPage($item['metadata']));
+            }
+        }
+        return $photos;
+    }
+
+    /**
+     * Remove the custom cuts of the photos named by $stems that nothing in
+     * the site uses any more (no page, region record or page image). Only files in the framing folder whose names
      * are cuts of those photos are ever removed; width variants of the photo
      * are kept, and so is every location listed in $keep (the save in hand).
      * Returns the locations removed.
@@ -440,13 +593,19 @@ class ImageFraming
             return $removed;
         }
         $pages = self::framingPageFiles($siteDirectory);
+        $records = self::framingRecordFiles($siteDirectory);
+        $pageImages = self::framingPagePhotos($siteDirectory);
         // can't tell what is in use: remove nothing
-        if ($pages === null) {
+        if ($pages === null || $records === null || $pageImages === null) {
             return $removed;
         }
+        $pages = array_merge($pages, $records);
         $used = array();
         foreach ($keep as $location) {
             $used[$location] = true;
+        }
+        foreach (self::framingPlanFor($pageImages, false) as $entry) {
+            $used[$entry['location']] = true;
         }
         foreach ($pages as $page) {
             $html = @file_get_contents($page);
@@ -497,8 +656,17 @@ class ImageFraming
      */
     public static function cutFramings($siteDirectory, $html, $options = array())
     {
+        return self::cutFramingPhotos($siteDirectory, self::framingPhotosIn($html), $options);
+    }
+
+    /**
+     * cutFramings for a list of framed photos (array(source, framing)), such
+     * as a page image framed in its metadata (framingPhotosOfPage)
+     */
+    public static function cutFramingPhotos($siteDirectory, $photosToCut, $options = array())
+    {
         $written = array();
-        $plan = self::framingPlan($html);
+        $plan = self::framingPlanFor($photosToCut);
         if (count($plan) === 0) {
             return $written;
         }

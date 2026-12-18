@@ -403,6 +403,22 @@ trait OperationsRouteSaveNode {
                 else if (isset($page->metadata->image)) {
                   unset($page->metadata->image);
                 }
+                // how the page image is framed at each screen size, for themes
+                // that show it as a banner (page-break image-framing;
+                // haxtheweb/issues#2976): only well-formed rects are kept, and
+                // only while the page has an image. Attribute values arrive
+                // entity-encoded: decode before parsing. Mirrors
+                // haxcms-nodejs saveNode.
+                $imageFraming = (isset($page->metadata->image) && $page->metadata->image &&
+                  isset($data["attributes"]["image-framing"]) && is_string($data["attributes"]["image-framing"]))
+                  ? ImageFraming::serializeFraming(SanitizeContent::plainText($data["attributes"]["image-framing"]))
+                  : '';
+                if ($imageFraming !== '') {
+                  $page->metadata->imageFraming = $imageFraming;
+                }
+                else if (property_exists($page->metadata, 'imageFraming')) {
+                  unset($page->metadata->imageFraming);
+                }
                 // support for defining and updating author
                 if (isset($data["attributes"]["author"]) && $data["attributes"]["author"] != '') {
                   $page->metadata->author = SanitizeContent::sanitizeMetadataValue(
@@ -535,6 +551,8 @@ trait OperationsRouteSaveNode {
                 // The feeds' build date and the service worker's site.json
                 // hash are now this save's; a failed site.json write leaves
                 // site.json and the generated files as they were.
+                // the page image's framing cuts, best effort like the content's
+                PageImageCuts::cutPageImageFraming($site->pageImageCutsDirectory(), $page->metadata);
                 $site->updateNode($page, false);
                 $site->writePageAlternateFormats($page, $sanitizedContent);
                 // stamp the site as updated and save site.json in tree order

@@ -416,7 +416,7 @@ class JosIndexStorage implements EntityStorage
         }
         $order = isset($record['order']) ? self::wholeOrNull($record['order']) : 0;
         $create = is_array($options) && isset($options['create']) && $options['create'] === true;
-        return $this->locked($scope, function () use ($scope, $id, $record, $metadata, $content, $order, $create) {
+        $saved = $this->locked($scope, function () use ($scope, $id, $record, $metadata, $content, $order, $create) {
             $items = $this->readIndex($scope);
             $next = $this->entry(array(
                 'id' => $id,
@@ -481,6 +481,30 @@ class JosIndexStorage implements EntityStorage
             $next['content'] = $content;
             return $next;
         });
+        // a site-scope record shows on the site's pages (region records), so
+        // the framing cuts and simple-img variants its content asks for are
+        // made like a page save makes them (haxtheweb/issues#3408); best
+        // effort, after the write, never failing it
+        $this->cutImages($scope, $content);
+        return $saved;
+    }
+
+    /** PageImageCuts::cut for a record written at site scope (the site's _config) */
+    private function cutImages($scope, $content)
+    {
+        if ($scope !== 'site' || !is_string($content) || $content === '') {
+            return;
+        }
+        try {
+            $siteDirectory = StorageResolver::siteDirectoryOf(isset($this->context['site']) ? $this->context['site'] : null);
+            if ($siteDirectory === '') {
+                return;
+            }
+            include_once dirname(__FILE__) . '/PageImageCuts.php';
+            PageImageCuts::cut($siteDirectory, $content);
+        } catch (Throwable $e) {
+            // never fail a write over a cut
+        }
     }
 
     /**
