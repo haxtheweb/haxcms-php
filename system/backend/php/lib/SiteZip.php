@@ -19,6 +19,8 @@
  */
 include_once dirname(__FILE__) . '/BoundedZip.php';
 include_once dirname(__FILE__) . '/stageRemoteFile.php';
+include_once dirname(__FILE__) . '/FileContentScanner.php';
+include_once dirname(__FILE__) . '/ThemeSettingsForm.php';
 
 class HAXCMSSiteZipException extends \Exception
 {
@@ -162,6 +164,12 @@ class HAXCMSSiteZip
                     return false;
                 }
                 foreach ($files as $file) {
+                    // a { url } under files/, or the id of a files/files.json
+                    // record, which is how a page saved since
+                    // haxtheweb/issues#3043 lists them
+                    if (self::isFileId($file)) {
+                        continue;
+                    }
                     if (!self::isPlainObject($file) || !isset($file['url'])
                         || !preg_match('/^files\/./', self::siteRelativePath($file['url']))) {
                         return false;
@@ -170,6 +178,111 @@ class HAXCMSSiteZip
             }
         }
         return true;
+    }
+
+    /**
+     * The id of a files/files.json record, as a saved page lists its files.
+     * @param mixed $value
+     * @return bool
+     */
+    private static function isFileId($value)
+    {
+        return is_string($value) && preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/', $value) === 1;
+    }
+
+    /**
+     * files/files.json: the site's file records, as id => files/ path.
+     * @param callable $read
+     * @return array
+     */
+    private static function readFileIndex($read)
+    {
+        $index = array();
+        $bytes = $read('files/files.json');
+        if ($bytes === null) {
+            return $index;
+        }
+        $doc = json_decode($bytes, true);
+        $records = is_array($doc) && isset($doc['data']['files']) && is_array($doc['data']['files'])
+            ? $doc['data']['files']
+            : array();
+        foreach ($records as $record) {
+            if (!is_array($record) || !isset($record['uuid']) || !self::isFileId($record['uuid'])) {
+                continue;
+            }
+            $filePath = self::siteRelativePath(isset($record['path']) ? $record['path'] : '');
+            if (preg_match('/^files\/./', $filePath)) {
+                $index[$record['uuid']] = $filePath;
+            }
+        }
+        return $index;
+    }
+
+    /**
+     * The files/ paths a page uses: what it lists, what its HTML names and
+     * its banner image.
+     * @param array $item
+     * @param string $contents the page HTML
+     * @param array $fileIndex id => files/ path
+     * @return string[]
+     */
+    private static function pageFilePaths($item, $contents, $fileIndex)
+    {
+        $found = array();
+        $add = function ($value) use (&$found) {
+            $filePath = HAXCMSSiteZip::siteRelativePath($value);
+            if (preg_match('/^files\/./', $filePath) && $filePath !== 'files/files.json') {
+                $found[$filePath] = true;
+            }
+        };
+        $metadata = isset($item['metadata']) && is_array($item['metadata']) ? $item['metadata'] : array();
+        if (isset($metadata['files']) && is_array($metadata['files'])) {
+            foreach ($metadata['files'] as $file) {
+                if (is_string($file)) {
+                    if (isset($fileIndex[$file])) {
+                        $found[$fileIndex[$file]] = true;
+                    }
+                } elseif (is_array($file) && isset($file['url']) && is_string($file['url'])) {
+                    $add($file['url']);
+                }
+            }
+        }
+        foreach (FileContentScanner::extractFileReferences($contents) as $reference) {
+            $add($reference);
+        }
+        if (isset($metadata['image']) && is_string($metadata['image'])) {
+            $add($metadata['image']);
+        }
+        return array_keys($found);
+    }
+
+    /**
+     * A site's own theme's settings form and its defaults beside it, as site
+     * paths under custom/ (where createSite writes siteFiles), or [].
+     * @param array $siteJson
+     * @return string[]
+     */
+    private static function themeFormPaths($siteJson)
+    {
+        $theme = isset($siteJson['metadata']['theme']) && is_array($siteJson['metadata']['theme'])
+            ? $siteJson['metadata']['theme']
+            : null;
+        if (
+            !is_array($theme) ||
+            !isset($theme['element']) || !is_string($theme['element']) ||
+            !isset($theme['path']) || !is_string($theme['path']) ||
+            strpos($theme['path'], '@') === 0
+        ) {
+            return array();
+        }
+        $location = ThemeSettingsForm::formLocation(null, $theme);
+        if ($location === null || strpos($location['file'], 'custom/') !== 0) {
+            return array();
+        }
+        return array(
+            $location['file'],
+            dirname($location['file']) . '/settings.defaults.json',
+        );
     }
 
     /**
@@ -362,6 +475,7 @@ class HAXCMSSiteZip
                 $data = $zip->getFromName($root . $safe);
                 return $data === false ? null : $data;
             };
+            $fileIndex = self::readFileIndex($read);
             foreach ($siteJson['items'] as $i => $item) {
                 if (!is_array($item)) {
                     continue;
@@ -370,23 +484,23 @@ class HAXCMSSiteZip
                     $page = $read($item['location']);
                     $siteJson['items'][$i]['contents'] = $page === null ? '' : $page;
                 }
-                if (isset($item['metadata']['files']) && is_array($item['metadata']['files'])) {
-                    foreach ($item['metadata']['files'] as $fileEntry) {
-                        if (!is_array($fileEntry) || !isset($fileEntry['url']) || !is_string($fileEntry['url'])) {
-                            continue;
-                        }
-                        $url = $fileEntry['url'];
-                        if (isset($files[$url])) {
-                            continue;
-                        }
-                        $bytes = $read($url);
-                        if ($bytes === null) {
-                            continue;
-                        }
-                        $staged = haxcms_import_stage_bytes($bytes, $url);
-                        if ($staged !== false) {
-                            $files[$url] = $staged;
-                        }
+                // what the page uses from files/: the files it lists (a
+                // { url }, or the id of a files/files.json record, as pages
+                // saved since haxtheweb/issues#3043 list them), the files/
+                // paths its HTML names and its banner image, so a page that
+                // lists nothing still brings what it shows
+                $contents = isset($siteJson['items'][$i]['contents']) ? $siteJson['items'][$i]['contents'] : '';
+                foreach (self::pageFilePaths($item, $contents, $fileIndex) as $filePath) {
+                    if (isset($files[$filePath])) {
+                        continue;
+                    }
+                    $bytes = $read($filePath);
+                    if ($bytes === null) {
+                        continue;
+                    }
+                    $staged = haxcms_import_stage_bytes($bytes, $filePath);
+                    if ($staged !== false) {
+                        $files[$filePath] = $staged;
                     }
                 }
             }
@@ -402,9 +516,39 @@ class HAXCMSSiteZip
                     }
                 }
             }
+            // the site's own theme's settings form and its defaults (Theme
+            // settings, haxtheweb/issues#3467), so the site keeps its
+            // settings and the form to change them; createSite writes them
+            // through the same siteFiles checks
+            $formPaths = self::themeFormPaths($siteJson);
+            foreach ($formPaths as $formPath) {
+                $bytes = $read($formPath);
+                if ($bytes === null) {
+                    continue;
+                }
+                $staged = haxcms_import_stage_bytes($bytes, $formPath);
+                if ($staged !== false) {
+                    $siteFiles[$formPath] = $staged;
+                }
+            }
             $carried = self::readSiteConfig($zip, $root, $siteJson);
+            if (count($formPaths) > 0 && isset($siteFiles[$formPaths[0]])) {
+                // which file is the form: the new site's theme names it once
+                // written
+                $element = $siteJson['metadata']['theme']['element'];
+                $config = is_array($carried['config']) ? $carried['config'] : array();
+                $settings = isset($config['themeSettings']) && is_array($config['themeSettings'])
+                    ? $config['themeSettings']
+                    : array();
+                $doc = isset($settings[$element]) && is_array($settings[$element]) ? $settings[$element] : array();
+                $doc['form'] = $formPaths[0];
+                $settings[$element] = $doc;
+                $config['themeSettings'] = $settings;
+                $carried['config'] = $config;
+            }
         } catch (\Throwable $e) {
             haxcms_import_unlink_staged_files(array_values($files));
+            haxcms_import_unlink_staged_files(array_values($siteFiles));
             throw $e;
         } finally {
             $zip->close();

@@ -3262,13 +3262,21 @@ paths:
         security.siteZipImport or HAXCMS_SITE_ZIP_IMPORT=true; 403 with
         data.reason DISABLED otherwise), because the zip can carry the site's
         own JavaScript. site.json must be a HAXcms site outline or the zip is
-        refused (400, data.reason INVALID_SITE). A zip import also returns
-        site.title, site.description and site.theme, the site's custom
-        build in siteFiles as a staged file, and what the zip's _config
-        kept: config (its region and template records and the active
-        theme's settings, shaped like a Kit's build.config) and lineage
-        (its kit-schema lineage, when valid), each null when the zip has
-        none. Pass them to createSite as build.config and build.lineage.
+        refused (400, data.reason INVALID_SITE). A page's metadata.files
+        may list { url } entries under files/ or the ids of files/files.json
+        records (how a page saved since haxtheweb/issues#3043 lists them);
+        the import brings the files a page lists, the files/ paths its HTML
+        names and its banner image (metadata.image). A zip import also
+        returns site.title, site.description and site.theme, the site's
+        custom build in siteFiles as a staged file (with the site's own
+        theme's settings form and its settings.defaults.json, when
+        metadata.theme.settings names one under custom/), and what the
+        zip's _config kept: config (its region and template records and the
+        active theme's settings, shaped like a Kit's build.config, plus
+        themeSettings.<element>.form naming that form) and lineage (its
+        kit-schema lineage, when valid), each null when the zip has none.
+        Pass them to createSite as build.siteFiles, build.config and
+        build.lineage.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -4880,7 +4888,7 @@ components:
             config:
               type: object
               additionalProperties: true
-              description: "structure=import only: the imported site's own config ({ regions, templates, themeSettings }, as haxcmsToSite returns it from a zip). Each record and the active theme's settings are saved through the entity layer, checked exactly as a save through their routes; one that is refused is skipped and recorded in data.warnings as { type, id, reason }. Ignored for any other structure: a Kit's config comes only from the Kit the server resolves."
+              description: "structure=import only: the imported site's own config ({ regions, templates, themeSettings }, as haxcmsToSite returns it from a zip). Each record and the active theme's settings are saved through the entity layer, checked exactly as a save through their routes; one that is refused is skipped and recorded in data.warnings as { type, id, reason }. When the theme is the site's own (not in the registry) and names no form, themeSettings.<element>.form (a .json path under custom/) becomes its settings form once build.siteFiles has written that file, so its values are saved through it and it can be changed later. Ignored for any other structure: a Kit's config comes only from the Kit the server resolves."
             lineage:
               type: array
               items:
@@ -5785,7 +5793,9 @@ components:
           description: >-
             haxcmsToSite from an uploaded zip: the site config the zip's
             _config kept ({ regions, templates, themeSettings }, the shape of
-            a Kit's build.config), or null when it kept none
+            a Kit's build.config; themeSettings.<element>.form names the
+            site's own theme's settings form, carried in siteFiles), or null
+            when it kept none
         lineage:
           type: array
           nullable: true

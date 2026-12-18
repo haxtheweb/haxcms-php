@@ -950,6 +950,92 @@ class OperationsCreateSiteTest extends TestCase
         }
     }
 
+    /**
+     * A site zip of a site with its own theme carries the theme's settings
+     * form; createSite writes it, the theme names it and the values are
+     * saved through it (haxtheweb/issues#3467). Mirrors haxcms-nodejs
+     * site-zip-config-import.test.cjs.
+     */
+    private function ownThemeBuild(bool $withForm): array
+    {
+        $siteFiles = array(
+            'custom/build/custom.es6.js' => haxcms_import_stage_bytes('export class GeoTheme {}', 'custom.es6.js'),
+            'custom/geo-settings/settings.defaults.json' => haxcms_import_stage_bytes('{"tagline":"Hello"}', 'settings.defaults.json'),
+        );
+        if ($withForm) {
+            $siteFiles['custom/geo-settings/settings.json'] = haxcms_import_stage_bytes(
+                json_encode(array('configure' => array(array('property' => 'tagline', 'inputMethod' => 'textfield')))),
+                'settings.json'
+            );
+        }
+        return array(
+            'structure' => 'import',
+            'items' => array(),
+            'siteFiles' => $siteFiles,
+            'config' => array('themeSettings' => array('custom-geo-theme' => array(
+                'values' => array('tagline' => 'Howdy'),
+                'form' => 'custom/geo-settings/settings.json',
+            ))),
+        );
+    }
+
+    public function testASitesOwnThemeKeepsItsSettingsAndTheFormToChangeThem(): void
+    {
+        $before = getenv('HAXCMS_SITE_ZIP_IMPORT');
+        try {
+            putenv('HAXCMS_SITE_ZIP_IMPORT=true');
+            $result = $this->runCreateSite(
+                array('name' => 'New Site', 'theme' => 'custom-geo-theme'),
+                $this->ownThemeBuild(true)
+            );
+            $this->assertSame(200, $result['status']);
+            $theme = $this->persistedSite()->metadata->theme;
+            $this->assertSame('custom-geo-theme', $theme->element);
+            $this->assertSame('custom/geo-settings/settings.json', $theme->settings);
+            $saved = json_decode(file_get_contents($this->siteDir() . '/_config/themes/custom-geo-theme.json'), true);
+            $this->assertSame(array('tagline' => 'Howdy'), $saved['values']);
+            $this->assertFalse(isset($result['data']->warnings));
+        } finally {
+            putenv($before === false ? 'HAXCMS_SITE_ZIP_IMPORT' : 'HAXCMS_SITE_ZIP_IMPORT=' . $before);
+        }
+    }
+
+    public function testAFormNamedInConfigThatWasNotWrittenIsNotNamedAndIsReported(): void
+    {
+        $before = getenv('HAXCMS_SITE_ZIP_IMPORT');
+        try {
+            putenv('HAXCMS_SITE_ZIP_IMPORT=true');
+            $result = $this->runCreateSite(
+                array('name' => 'New Site', 'theme' => 'custom-geo-theme'),
+                $this->ownThemeBuild(false)
+            );
+            $this->assertSame(200, $result['status']);
+            $this->assertFalse(isset($this->persistedSite()->metadata->theme->settings));
+            $this->assertEquals(
+                array(array('type' => 'themeSettings', 'id' => 'custom-geo-theme', 'reason' => 'no-form')),
+                $result['data']->warnings
+            );
+        } finally {
+            putenv($before === false ? 'HAXCMS_SITE_ZIP_IMPORT' : 'HAXCMS_SITE_ZIP_IMPORT=' . $before);
+        }
+    }
+
+    public function testARegistryThemeNeverTakesAFormPathFromConfig(): void
+    {
+        $result = $this->runCreateSite(
+            array('name' => 'New Site', 'theme' => 'my-theme'),
+            array('structure' => 'import', 'items' => array(), 'config' => array('themeSettings' => array(
+                'my-theme' => array('values' => array(), 'form' => 'custom/geo-settings/settings.json'),
+            )))
+        );
+        $this->assertSame(200, $result['status']);
+        $this->assertFalse(isset($this->persistedSite()->metadata->theme->settings));
+        $this->assertEquals(
+            array(array('type' => 'themeSettings', 'id' => 'my-theme', 'reason' => 'no-form')),
+            $result['data']->warnings
+        );
+    }
+
     public function testUnknownThemeWithoutCustomBuildOrValidElementNameFailsWith400(): void
     {
         $cases = array(
