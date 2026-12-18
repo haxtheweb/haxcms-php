@@ -41,6 +41,16 @@ class HAXCMSSiteZip
     const BOILERPLATE_CUSTOM_ES6 = '// custom comment script here';
     const DEFAULT_CONVERSION_MAX_UPLOAD_MB = 50;
     const MAX_CONVERSION_MAX_UPLOAD_MB = 1024;
+    // a theme element as a machine name (ConfigStorage's rule)
+    const THEME_ELEMENT = '/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/';
+
+    /**
+     * What an address import may bring in all: a site zip's limits (pages
+     * and files together). Public so tests can lower them. Parity:
+     * haxcms-nodejs convertHaxcmsToSite importLimits.
+     */
+    public static $importMaxBytes = BoundedZip::MAX_TOTAL_BYTES;
+    public static $importMaxEntries = BoundedZip::MAX_ENTRIES;
 
     /**
      * A site zip can carry custom/build/custom.es6.js: the site's own
@@ -279,6 +289,10 @@ class HAXCMSSiteZip
         if (
             !is_array($theme) ||
             !isset($theme['element']) || !is_string($theme['element']) ||
+            // the element names config documents and, in an address import,
+            // the address its saved values are read from: a machine name
+            // only, so a crafted name can't steer that fetch
+            preg_match(self::THEME_ELEMENT, $theme['element']) !== 1 ||
             !isset($theme['path']) || !is_string($theme['path']) ||
             strpos($theme['path'], '@') === 0
         ) {

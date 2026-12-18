@@ -3271,7 +3271,12 @@ paths:
         site.description and site.theme, the site's custom build and its own
         theme's settings form in siteFiles by URL, and config.themeSettings
         with that form and the values the site published at
-        _config/themes/<element>.json, when it serves them. A zip import also
+        _config/themes/<element>.json, when it serves them (only when
+        metadata.theme.element is a machine name, from a zip too). An address
+        import brings no more than a site zip may hold (256 MB and 10000
+        entries in all, pages included); past either limit it stops, removes
+        what it staged and answers 400 "File too large or too many files".
+        A zip import also
         returns site.title, site.description and site.theme, the site's
         custom build in siteFiles as a staged file (with the site's own
         theme's settings form and its settings.defaults.json, when

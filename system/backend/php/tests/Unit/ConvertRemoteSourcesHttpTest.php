@@ -345,6 +345,80 @@ class ConvertRemoteSourcesHttpTest extends TestCase
     }
 
 
+    public function testHaxcmsAddressThemeElementThatIsNotAMachineNameBringsNoFormAndSteersNoFetch(): void
+    {
+        $this->useStagingRoot();
+        foreach (array('../../private/secrets', 'Custom_Theme', 'a/b') as $element) {
+            $this->requests = array();
+            $this->route('/geo/site.json', $this->addressSite(array(
+                'element' => $element,
+                'path' => './custom/build/custom.es6.js',
+                'settings' => 'custom/geo-settings/settings.json',
+            )));
+            $this->route('/geo/pages/home/index.html', '<p>Hi</p>');
+            $this->route('/geo/custom/geo-settings/settings.json', array('configure' => array(array('property' => 'tagline', 'inputMethod' => 'textfield'))));
+            $res = $this->haxcms(array('repoUrl' => $this->base() . '/geo/'));
+            $this->assertSame(200, $res['status'], json_encode($res));
+            $this->assertNull($res['data']['config']);
+            foreach ($this->requests as $request) {
+                $this->assertStringNotContainsString('_config/', $request, 'no _config fetch for ' . $element);
+                $this->assertStringNotContainsString('geo-settings', $request, 'no form fetch for ' . $element);
+            }
+        }
+    }
+
+    public function testHaxcmsAddressOverTheTotalSizeOrFileCountStopsAndRemovesWhatItStaged(): void
+    {
+        $this->useStagingRoot();
+        $savedBytes = HAXCMSSiteZip::$importMaxBytes;
+        $savedEntries = HAXCMSSiteZip::$importMaxEntries;
+        try {
+            foreach (array(array(64, 1000), array(1024 * 1024, 3)) as $limits) {
+                HAXCMSSiteZip::$importMaxBytes = $limits[0];
+                HAXCMSSiteZip::$importMaxEntries = $limits[1];
+                $items = array();
+                for ($i = 0; $i < 4; $i++) {
+                    $items[] = array('id' => 'p' . $i, 'title' => 'P' . $i, 'location' => 'pages/p' . $i . '/index.html');
+                    $this->route('/big/pages/p' . $i . '/index.html', '<img src="files/f' . $i . '.png">');
+                    $this->route('/big/files/f' . $i . '.png', str_repeat('x', 40));
+                }
+                $this->route('/big/site.json', array('metadata' => array('site' => array('name' => 'big')), 'items' => $items));
+                $staging = $this->tmpBase . '/tmp/imports';
+                $before = is_dir($staging) ? array_values(array_diff(scandir($staging), array('.', '..'))) : array();
+                $this->requests = array();
+                $res = $this->haxcms(array('repoUrl' => $this->base() . '/big/'));
+                $this->assertSame(400, $res['status'], json_encode($limits));
+                $this->assertSame('File too large or too many files', $res['data']['error']);
+                $this->assertNotContains(self::HOST . '/big/pages/p3/index.html', $this->requests, 'stopped before the last page');
+                $after = is_dir($staging) ? array_values(array_diff(scandir($staging), array('.', '..'))) : array();
+                $this->assertSame($before, $after, 'nothing left staged');
+            }
+        } finally {
+            HAXCMSSiteZip::$importMaxBytes = $savedBytes;
+            HAXCMSSiteZip::$importMaxEntries = $savedEntries;
+        }
+    }
+
+    public function testHaxcmsAddressUnderTheLimitsImportsAsBefore(): void
+    {
+        $this->useStagingRoot();
+        $savedEntries = HAXCMSSiteZip::$importMaxEntries;
+        HAXCMSSiteZip::$importMaxEntries = 3;
+        try {
+            $this->route('/geo/site.json', $this->addressSite(array('element' => 'clean-one')));
+            $this->route('/geo/pages/home/index.html', '<img src="files/photo.jpg">');
+            $this->route('/geo/files/photo.jpg', 'photo');
+            $this->route('/geo/files/banner.jpg', 'banner');
+            $res = $this->haxcms(array('repoUrl' => $this->base() . '/geo/'));
+            $this->assertSame(200, $res['status'], json_encode($res));
+            $keys = array_keys($res['data']['files']);
+            sort($keys);
+            $this->assertSame(array('files/banner.jpg', 'files/photo.jpg'), $keys);
+        } finally {
+            HAXCMSSiteZip::$importMaxEntries = $savedEntries;
+        }
+    }
+
     public function testHaxcmsFilenameFallsBackToPathBasename(): void
     {
         $this->route('/sites/fallback/site.json', array('items' => array()));

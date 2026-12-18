@@ -94,6 +94,20 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
             // the site's file records, so a page that lists files by id (as
             // pages saved since haxtheweb/issues#3043 do) brings them too
             $fileIndex = HAXCMSSiteZip::fileIndexOf(haxcmsImportFetchJson($client, $base . '/files/files.json'));
+            // Security (SEC-DOS): an address import brings no more than a
+            // site zip may hold: the same total bytes (pages and files
+            // together) and the same number of entries, so a site.json can't
+            // make this server download without end. Over either limit the
+            // import stops, removes what it staged and answers an error, as
+            // an oversized zip does.
+            $budgetBytes = 0;
+            $budgetEntries = 0;
+            $overBudget = function ($size) use (&$budgetBytes, &$budgetEntries) {
+                $budgetBytes += $size;
+                $budgetEntries += 1;
+                return $budgetBytes > HAXCMSSiteZip::$importMaxBytes
+                    || $budgetEntries > HAXCMSSiteZip::$importMaxEntries;
+            };
 
             foreach ($siteJson['items'] as &$item) {
                 if (!is_array($item)) {
@@ -110,6 +124,9 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                     } catch (\Exception $e) {
                         $item['contents'] = '';
                     }
+                    if ($overBudget(strlen($item['contents']))) {
+                        throw new HAXCMSImportTooLarge();
+                    }
                 }
                 // the same files a site zip brings: what the page lists, the
                 // files/ paths its HTML names and its banner image
@@ -121,6 +138,9 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                     $stagedPath = haxcms_import_stage_remote_file($client, $base . '/' . $filePath, $filePath);
                     if ($stagedPath !== false) {
                         $downloads[$filePath] = $stagedPath;
+                        if ($overBudget((int) @filesize($stagedPath))) {
+                            throw new HAXCMSImportTooLarge();
+                        }
                     }
                 }
             }
@@ -164,6 +184,15 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
             $filename = (isset($siteJson['metadata']['site']['name']) && $siteJson['metadata']['site']['name'] !== '')
                 ? $siteJson['metadata']['site']['name']
                 : basename($path);
+        } catch (HAXCMSImportTooLarge $e) {
+            haxcms_import_unlink_staged_files(array_values($downloads));
+            // REQUEST_TOO_LARGE in the API message catalog
+            SiteRouteUtils::sendFormattedResponse(
+                array('status' => 400, 'data' => array('error' => 'File too large or too many files', 'items' => array(), 'filename' => null)),
+                array('statusCode' => 400, 'allowedFormats' => array('json'), 'defaultFormat' => 'json', 'envelope' => false),
+                $context->routeSuffix, $apiBasePath
+            );
+            return;
         } catch (\Throwable $e) {
             haxcms_import_unlink_staged_files(array_values($downloads));
             SiteRouteUtils::sendFormattedResponse(
@@ -193,6 +222,11 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
             $context->routeSuffix, $apiBasePath
         );
     }
+}
+
+if (!class_exists('HAXCMSImportTooLarge')) {
+    /** An address import went past what a site zip may hold. */
+    class HAXCMSImportTooLarge extends \Exception {}
 }
 
 if (!function_exists('haxcmsImportFetchJson')) {
