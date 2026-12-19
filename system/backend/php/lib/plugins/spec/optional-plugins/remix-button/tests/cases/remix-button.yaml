@@ -59,14 +59,14 @@
       - record: { type: region, id: owners-footer }
         expect: { subject: { content: "<p>Contact us</p>" } }
 - id: remix-button-005
-  title: "turned on for the whole system, it places nothing"
+  title: "it is turned on site by site only: a plain system enable is refused and places nothing"
   hook: plugin.after.enable
   given: "the system engine"
-  when: "the plugin is turned on for the system"
-  then: "its site-only hooks do not run (every site is offered instead, spec/03)"
+  when: "the plugin is turned on for the system without everySite"
+  then: "409 before any hook runs (enableScopes [site]); the system screen offers 'turn on for every site' instead (spec/03)"
   run:
     system: true
     steps:
       - disable: remix-button
       - enable: remix-button
-        expect: { status: 200, log: { notContains: ["remix-button placed", "enable failed"] } }
+        expect: { status: 409, body: { error: "this plugin is not turned on in this scope" }, log: { notContains: ["remix-button placed", "enable failed"] } }

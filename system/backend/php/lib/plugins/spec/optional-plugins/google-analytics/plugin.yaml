@@ -9,6 +9,7 @@ uuid: 9a3e6f21-4c8d-4b1e-a7f2-5d0c3b9e8a14
 title: Google Analytics
 description: Adds Google Analytics to published pages after the visitor consents, using the measurement id set for each site.
 version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
 category: analytics
 icon: icons:timeline
 tags: [analytics, tracking]

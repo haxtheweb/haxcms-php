@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'haxtheweb/haxcms',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => 'ca491e5c544bcb76d709f2940638c18a67a4685d',
+        'pretty_version' => 'dev-feat/site-plugins-static',
+        'version' => 'dev-feat/site-plugins-static',
+        'reference' => 'a813f34dd91a7248441bc0f29f6ddea739e2ae9c',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -92,9 +92,9 @@
             'dev_requirement' => false,
         ),
         'haxtheweb/haxcms' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => 'ca491e5c544bcb76d709f2940638c18a67a4685d',
+            'pretty_version' => 'dev-feat/site-plugins-static',
+            'version' => 'dev-feat/site-plugins-static',
+            'reference' => 'a813f34dd91a7248441bc0f29f6ddea739e2ae9c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -155,6 +155,40 @@ class HAXCMSPluginSystem
         ];
     }
 
+    /**
+     * The deployment's sitePlugins list (spec/03, Plugins offered to sites): which plugins its site owners are
+     * offered, the sitePlugins key of the system config entity, an "enabled list" like enabledThemes. A list is an
+     * allow list (ids), a map works like the themes list (id => bool); null offers everything: no file, a file that
+     * does not parse or has the wrong shape, an empty map, and any single-site deployment, where the site is the
+     * system. Mirrors readSitePlugins in haxcms-nodejs.
+     */
+    public static function readSitePlugins($configDir)
+    {
+        if (HAXCMSSitePluginList::readsSiteLists()) {
+            return null;
+        }
+        $file = rtrim($configDir, '/') . '/settings/sitePlugins.json';
+        if (!is_file($file)) {
+            return null;
+        }
+        // objects stay objects, so an empty map ({}) is told apart from an empty allow list ([])
+        $doc = json_decode((string) @file_get_contents($file));
+        $list = is_object($doc) && property_exists($doc, 'sitePlugins') ? $doc->sitePlugins : null;
+        if (is_array($list)) {
+            return self::idList($list);
+        }
+        if (is_object($list)) {
+            $map = [];
+            foreach (get_object_vars($list) as $id => $on) {
+                if (is_string($id) && preg_match(self::ID, $id) && is_bool($on)) {
+                    $map[$id] = $on;
+                }
+            }
+            return count($map) ? $map : null;
+        }
+        return null;
+    }
+
     /** What the deployment decided for every site: its locks and blocks, and what the system enabled. */
     public static function deploymentConfig(array $opts = [])
     {
@@ -527,6 +561,8 @@ class HAXCMSPluginSystem
                 'blocked' => $on['blocked'],
                 'required' => $on['locked'],
                 'settings' => self::pluginSettings($found['dirs'], $siteRef, $config),
+                // which plugins site owners are offered; the engine refuses a site enable of one it leaves out
+                'sitePlugins' => self::readSitePlugins($config),
             ]);
             self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own']);
             foreach ($carried['warnings'] as $text) {
@@ -582,6 +618,8 @@ class HAXCMSPluginSystem
                 'blocked' => $on['blocked'],
                 'required' => $on['locked'],
                 'settings' => self::pluginSettings($found['dirs'], null, $config),
+                // the system list says, per plugin, whether sites are offered it (spec/03)
+                'sitePlugins' => self::readSitePlugins($config),
             ]);
             self::$hosts[$key] = $h;
         }

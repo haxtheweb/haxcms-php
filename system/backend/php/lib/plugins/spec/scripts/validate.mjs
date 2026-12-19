@@ -487,6 +487,16 @@ function validatePlugin(manifestPath) {
       if (!found) err(`/implements`, `implements ${c} but ${entry} has no ${rt === "php" ? phpName : `contracts["${c}"].${op}`}`);
     }
   }
+  // where it can be turned on (spec/03): what the manifest says elsewhere has to fit its enableScopes
+  if (Array.isArray(m.enableScopes)) {
+    const sc = m.enableScopes;
+    if (m.everySite === true && !sc.includes("site")) err("/everySite", "everySite turns the plugin on site by site, and enableScopes does not include site");
+    if (!sc.includes("system") && m.settingsScope && m.settingsScope !== "site") err("/settingsScope", `a plugin turned on only for sites keeps its settings per site: settingsScope must be site, not ${m.settingsScope}`);
+    if (!sc.includes("site") && m.settingsScope && m.settingsScope !== "system") err("/settingsScope", `a plugin turned on only for the system keeps system settings: settingsScope must be system, not ${m.settingsScope}`);
+    if (m.required === true && sc.length < 2) err("/enableScopes", "a required plugin is on everywhere: leave enableScopes out");
+    for (const [i, f] of (m.enableOptions || []).entries()) for (const s of f.scopes || []) if (!sc.includes(s)) warn(`/enableOptions/${i}/scopes`, `asked when turned on for ${s}, which enableScopes does not include`);
+    for (const [i, h] of (m.hooks || []).entries()) for (const s of (h && h.scopes) || []) if (!sc.includes(s)) warn(`/hooks/${i}/scopes`, `runs only in ${s}, which enableScopes does not include`);
+  }
   if ((m.capabilities || []).includes("users:full")) for (const c of ["privacy.export", "privacy.delete"]) if (!implNames.includes(c)) err("/implements", `users:full requires implementing ${c}`);
   // schedules: handlers must exist in each runtime entry
   for (const [i, j] of (m.schedules || []).entries()) for (const [rt, entry] of Object.entries(m.entry || {})) {

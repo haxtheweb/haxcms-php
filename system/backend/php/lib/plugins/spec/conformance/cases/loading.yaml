@@ -264,3 +264,125 @@
   given: "a single-site deployment; the site's _config/plugins/enabled.json isn't JSON, or enabled isn't a list of plugin ids"
   when: "the site's engine loads"
   then: "nothing is enabled from it, a warning is logged, and the site's records still apply"
+- id: load-129
+  title: "a system-only plugin cannot be turned on for a site, and a site's list says so"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-system-only (enableScopes [system]), already on for a site from an older record"
+  when: "it is turned off for the site, then turned on again there"
+  then: "turning it off works; turning it on answers 409 before any hook runs; the site's registry says enableScopes [system] and offered false"
+  run:
+    plugins: [fx-system-only]
+    steps:
+      - registry: true
+        expect: { body: { fx-system-only: { enableScopes: [system], offered: false } } }
+      - disable: fx-system-only
+        expect: { status: 200 }
+      - enable: fx-system-only
+        expect: { status: 409, body: { error: "this plugin is not turned on in this scope", enableScopes: [system] } }
+- id: load-130
+  title: "a system-only plugin is turned on for the system"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-system-only on the system engine"
+  when: "it is turned off and on again for the system"
+  then: "both answer 200"
+  run:
+    system: true
+    plugins: [fx-system-only]
+    steps:
+      - disable: fx-system-only
+        expect: { status: 200 }
+      - enable: fx-system-only
+        expect: { status: 200, body: { status: active } }
+- id: load-131
+  title: "a site-only plugin cannot be turned on for the system, and is turned on for a site"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-site-only (enableScopes [site])"
+  when: "it is turned off and on for the system, then for a site"
+  then: "the system enable answers 409; the site enable answers 200 and the site's registry says enableScopes [site] and offered true"
+  run:
+    system: true
+    plugins: [fx-site-only]
+    steps:
+      - disable: fx-site-only
+        expect: { status: 200 }
+      - enable: fx-site-only
+        expect: { status: 409, body: { error: "this plugin is not turned on in this scope", enableScopes: [site] } }
+- id: load-132
+  title: "a site enable of a site-only plugin works, and a plugin that says nothing can be turned on in both scopes"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-site-only and fx-probe-b (no enableScopes)"
+  when: "both are turned off and on for a site"
+  then: "both answer 200; fx-probe-b's registry entry says enableScopes [site, system]"
+  run:
+    plugins: [fx-site-only, fx-probe-b]
+    steps:
+      - disable: fx-site-only
+      - enable: fx-site-only
+        expect: { status: 200 }
+      - disable: fx-probe-b
+      - enable: fx-probe-b
+        expect: { status: 200 }
+      - registry: true
+        expect: { body: { fx-site-only: { enableScopes: [site], offered: true }, fx-probe-b: { enableScopes: [site, system], offered: true } } }
+- id: load-133
+  title: "the sitePlugins allow list decides what site owners are offered"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a deployment whose sitePlugins list is [fx-site-only]; fx-site-only and fx-probe-b installed"
+  when: "both are turned off and on for a site, and the registry is read"
+  then: "fx-probe-b is not offered and its site enable answers 409 before any hook runs; fx-site-only is offered and turns on"
+  run:
+    plugins: [fx-site-only, fx-probe-b]
+    load: { sitePlugins: { sitePlugins: [fx-site-only] } }
+    steps:
+      - registry: true
+        expect: { body: { fx-site-only: { offered: true }, fx-probe-b: { offered: false } } }
+      - disable: fx-probe-b
+        expect: { status: 200 }
+      - enable: fx-probe-b
+        expect: { status: 409, body: { error: "not offered to sites by this deployment" } }
+      - disable: fx-site-only
+      - enable: fx-site-only
+        expect: { status: 200 }
+- id: load-134
+  title: "a sitePlugins map turns off only what it names"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a deployment whose sitePlugins map is { fx-probe-b: false }"
+  when: "the registry is read and fx-site-only is turned on for a site"
+  then: "fx-probe-b is not offered; fx-site-only, which the map does not name, is offered and turns on"
+  run:
+    plugins: [fx-site-only, fx-probe-b]
+    load: { sitePlugins: { sitePlugins: { fx-probe-b: false } } }
+    steps:
+      - registry: true
+        expect: { body: { fx-site-only: { offered: true }, fx-probe-b: { offered: false } } }
+      - disable: fx-site-only
+      - enable: fx-site-only
+        expect: { status: 200 }
+- id: load-135
+  title: "a plugin that is not offered to sites can still be turned on for the whole system"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a shared deployment whose sitePlugins list leaves fx-probe-b out"
+  when: "the administrator turns fx-probe-b on for the system"
+  then: "the system enable answers 200 and the plugin runs on every site, as a system enable always does; the system registry entry says offered false"
+  run:
+    system: true
+    plugins: [fx-probe-b]
+    load: { sitePlugins: { sitePlugins: [] } }
+    steps:
+      - disable: fx-probe-b
+      - enable: fx-probe-b
+        expect: { status: 200 }
+      - registry: true
+        expect: { body: { fx-probe-b: { offered: false } } }
+- id: load-136
+  title: "a site-only plugin with everySite is offered on the system screen only as 'turn on for every site'"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a plugin with enableScopes [site] and everySite true (remix-button), and two sites"
+  when: "the system enable is called without everySite, then with { everySite: true }"
+  then: "the plain system enable answers 409 (this plugin is not turned on in this scope); the every-site enable turns it on for each site that is offered it, site by site, and lists each site's result"
+- id: load-137
+  title: "a single-site deployment ignores the sitePlugins list"
+  spec: spec/03-tiers-and-enablement.md
+  given: "a single-site deployment with a sitePlugins list that leaves a plugin out"
+  when: "the plugin is turned on for the site"
+  then: "it turns on: the site is the system, so nothing is withheld from it"

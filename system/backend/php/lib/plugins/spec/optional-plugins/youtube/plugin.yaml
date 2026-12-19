@@ -10,6 +10,7 @@ uuid: 3f5b7d9e-1c2a-4e6b-8d0f-2a4c6e8b0d1f
 title: YouTube
 description: Search YouTube from the editor and insert videos. The API key stays on the server.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: mdi-action:youtube-play
 tags: [video, appstore]

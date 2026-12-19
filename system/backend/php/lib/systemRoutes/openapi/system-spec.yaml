@@ -4294,7 +4294,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
-          description: "Refused by a deployment block, a dependency that is not on, or an entry file that fails to load"
+          description: "Refused by a deployment block, a plugin that is not turned on for the system (enableScopes; a site-only plugin with everySite is turned on with everySite instead), a dependency that is not on, or an entry file that fails to load"
           content:
             application/json:
               schema:
@@ -5997,6 +5997,15 @@ components:
         everySite:
           type: boolean
           description: Its work is per site, so a system screen offers to turn it on for every site
+        enableScopes:
+          type: array
+          description: Where it can be turned on (the manifest's enableScopes; both when it says nothing). An enable anywhere else answers 409, so a screen lists only what fits
+          items:
+            type: string
+            enum: [site, system]
+        offered:
+          type: boolean
+          description: Whether site owners are offered it, from enableScopes and the deployment's sitePlugins list (always true on a single-site deployment)
         dependents:
           type: array
           items:

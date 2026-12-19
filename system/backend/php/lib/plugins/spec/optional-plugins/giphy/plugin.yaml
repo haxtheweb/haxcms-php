@@ -8,6 +8,7 @@ uuid: 7d69d2e7-6377-5076-9135-7100f3080905
 title: Giphy
 description: Search Giphy from the editor and insert animated images. The API key stays on the server.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: image:photo-library
 tags: [gif, appstore]

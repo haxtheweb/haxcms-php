@@ -7,6 +7,7 @@ uuid: 2d4f6a8c-0e2a-4d4f-6a8c-0e2a4d6f8a0c
 title: Log
 description: Keeps a history of server-side warnings and errors from HAXcms and its plugins, with a screen to page through, delete and export it.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: administration
 icon: icons:list
 tags: [log, health]
