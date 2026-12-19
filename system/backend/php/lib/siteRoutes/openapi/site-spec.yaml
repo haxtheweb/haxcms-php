@@ -1038,6 +1038,147 @@ paths:
               schema:
                 type: object
                 additionalProperties: true
+  /x/api/v1/publishing:
+    get:
+      tags:
+        - entities
+      operationId: getPublishing
+      summary: This site's publishing settings, its Waypoint wiring
+      description: >
+        Which Waypoints the site is set up with (waypoint-schema names,
+        <supplier>#<id>), whether each is locked by the install or optional,
+        whether an optional one is on, and what each last reported (status,
+        address, job). Private: kept in siteData, never in the site folder.
+        Labels (name, icon, destination, access) are not stored; they come
+        from the supplier. A site with none answers no Waypoints.
+        Spec: https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#publishing-the-publishing-entity
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The site's publishing settings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/PublishingSettings"
+                additionalProperties: true
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "403":
+          description: Not this site's token
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "404":
+          description: The site could not be resolved
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+    put:
+      tags:
+        - entities
+      operationId: savePublishing
+      summary: Save this site's publishing settings
+      description: >
+        Written by the Workbench after site creation (the Waypoints the
+        install locked and the ones the person ticked, with the job results)
+        and by Site settings. Optional Waypoints can be added, removed and
+        turned on or off; a locked Waypoint keeps its waypoint, mode, setBy
+        and on, and stays listed (409 waypoint-locked); only the install
+        locks a Waypoint. Its reported fields (status, address, job, updated)
+        may change. Addresses are plain http(s), with no user name or
+        password. 400 invalid-publishing or invalid-document for settings
+        that break the rules; 503 with Retry-After while the site is locked.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [waypoints]
+              properties:
+                waypoints:
+                  type: array
+                  maxItems: 32
+                  items:
+                    $ref: "#/components/schemas/PublishingWaypoint"
+                canonical:
+                  type: string
+                  nullable: true
+                  maxLength: 129
+      responses:
+        "200":
+          description: The settings as stored
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    $ref: "#/components/schemas/PublishingSettings"
+                additionalProperties: true
+        "400":
+          description: The settings break the rules
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "403":
+          description: Not this site's token
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "404":
+          description: The site could not be resolved
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "409":
+          description: The save would change or remove a locked Waypoint
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        "503":
+          description: The site is locked by another write; retry after the given time
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
   /x/api/v1/entities/{type}:
     get:
       tags:
@@ -4972,6 +5113,60 @@ components:
         jsonld:
           type: object
           additionalProperties: true
+    PublishingSettings:
+      type: object
+      description: >
+        A site's publishing settings, its Waypoint wiring (entity
+        "publishing", siteData scope). Never holds a credential.
+      required: [waypoints, canonical]
+      properties:
+        waypoints:
+          type: array
+          maxItems: 32
+          items:
+            $ref: "#/components/schemas/PublishingWaypoint"
+        canonical:
+          type: string
+          nullable: true
+          maxLength: 129
+          description: The Waypoint whose address is the site's canonical one; listed and on
+      additionalProperties: false
+    PublishingWaypoint:
+      type: object
+      required: [waypoint, mode, setBy, "on"]
+      properties:
+        waypoint:
+          type: string
+          minLength: 3
+          maxLength: 129
+          description: waypoint-schema name, <supplier machineName>#<id>
+        mode:
+          type: string
+          enum: [locked, optional]
+        setBy:
+          type: string
+          enum: [install, kit, site]
+        "on":
+          type: boolean
+        status:
+          type: string
+          nullable: true
+          enum: [reserved, stored, live, private, taken-down, null]
+          description: waypoint-schema site status, as last reported
+        address:
+          type: string
+          nullable: true
+          maxLength: 2048
+          description: Where the site is on this Waypoint; plain http(s), no user name or password
+        job:
+          type: string
+          nullable: true
+          maxLength: 128
+        updated:
+          type: string
+          nullable: true
+          maxLength: 64
+      additionalProperties: false
     EntityCollection:
       type: object
       properties:

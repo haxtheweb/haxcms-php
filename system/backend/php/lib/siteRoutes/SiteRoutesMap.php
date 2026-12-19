@@ -22,6 +22,7 @@ class SiteRoutesMap
                 'v1/site/export/:format' => dirname(__FILE__) . '/v1/exports.php',
                 'v1/entities' => dirname(__FILE__) . '/v1/entities.php',
                 'v1/lineage' => dirname(__FILE__) . '/v1/lineage.php',
+                'v1/publishing' => dirname(__FILE__) . '/v1/publishing.php',
                 'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/schemas' => dirname(__FILE__) . '/v1/schemas.php',
@@ -76,6 +77,7 @@ class SiteRoutesMap
             'PUT' => array(
                 'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/lineage' => dirname(__FILE__) . '/v1/lineage.php',
+                'v1/publishing' => dirname(__FILE__) . '/v1/publishing.php',
             ),
             'PATCH' => array(
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
