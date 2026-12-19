@@ -375,7 +375,26 @@ export const REGISTRY_REFUSALS = Object.freeze({
   settingsScope: "these settings are not saved in this scope",
   // a system enable with everySite for a plugin whose manifest does not say everySite (spec/03, Every site)
   notEverySite: "this plugin is not turned on site by site",
+  // an enable in a scope the manifest's enableScopes does not list (spec/03, Where a plugin can be turned on)
+  wrongScope: "this plugin is not turned on in this scope",
+  // a site enable of a plugin the deployment's sitePlugins list does not offer (spec/03, Plugins offered to sites)
+  notOffered: "not offered to sites by this deployment",
 });
+
+// where a plugin can be turned on (spec/03): the manifest's enableScopes, both scopes when it says nothing
+export function enableScopesOf(m) {
+  return Array.isArray(m && m.enableScopes) && m.enableScopes.length ? [...m.enableScopes] : ["site", "system"];
+}
+
+// the deployment's sitePlugins enabled list (spec/03, Plugins offered to sites): a list is an allow list, a map works
+// like the enabled themes (false is not offered, an id it does not name is), and null (no file) offers everything
+export function offeredBySitePlugins(sitePlugins, id) {
+  if (sitePlugins === null || sitePlugins === undefined) return true;
+  const list = sitePlugins && typeof sitePlugins === "object" && !Array.isArray(sitePlugins) && "sitePlugins" in sitePlugins ? sitePlugins.sitePlugins : sitePlugins;
+  if (Array.isArray(list)) return list.includes(id);
+  if (list && typeof list === "object") return list[id] !== false;
+  return true;
+}
 
 export class MemoryBackend {
   constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server" } = {}) {
@@ -429,9 +448,11 @@ export class MemoryBackend {
   // `enabled`, when given, is the deployment's list of enabled plugin ids (the system registry, spec/03): a plugin that
   // is not on it, not required and not locked is `available` (installed, off) and none of its code is loaded. Left out,
   // every plugin found is enabled, which is what test cases over a handful of fixtures want.
-  async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records } = {}) {
+  // `sitePlugins`, when given, is the deployment's sitePlugins enabled list (spec/03, Plugins offered to sites).
+  async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records, sitePlugins = null } = {}) {
     // what this engine was loaded with, so restart() can load a fresh engine the same way
-    this.loadedWith = { dirs, options: { settings, enabled, disabled, blocked, required } };
+    this.loadedWith = { dirs, options: { settings, enabled, disabled, blocked, required, sitePlugins } };
+    this.sitePlugins = sitePlugins;
     if (records) this.seed(records);
     const found = [];
     for (const d of dirs) {
@@ -552,6 +573,9 @@ export class MemoryBackend {
         // the enable choices asked in this scope, and whether its work is per site (spec/03)
         enableOptions: (m.enableOptions || []).filter((f) => !f.scopes || f.scopes.includes(this.scopeName())).map(({ scopes, ...f }) => f),
         everySite: m.everySite === true,
+        // where it can be turned on, and whether site owners are offered it (spec/03)
+        enableScopes: enableScopesOf(m),
+        offered: enableScopesOf(m).includes("site") && (p.tier === "site" || offeredBySitePlugins(this.sitePlugins, p.id)),
         // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
         settingsForm: (p.form || []).length > 0,
         admin: p.admin || null,
@@ -931,6 +955,11 @@ export class MemoryBackend {
     const p = this.get(id);
     if (!p) return { status: 404, body: { error: "not installed" } };
     if (p.status === "refused") return { status: 409, body: { error: p.reason } };
+    // only where the manifest says it can be turned on, and on a site only when the deployment offers it (spec/03);
+    // refused before any hook runs
+    if (!enableScopesOf(p.manifest).includes(this.scopeName())) return { status: 409, body: { error: REGISTRY_REFUSALS.wrongScope, enableScopes: enableScopesOf(p.manifest) } };
+    // a site's own copy (tier site) is the site's, not something the deployment offers
+    if (this.site && p.tier !== "site" && !offeredBySitePlugins(this.sitePlugins, id)) return { status: 409, body: { error: REGISTRY_REFUSALS.notOffered } };
     const choices = this.enableChoices(p, opts.options);
     if (choices.error) return { status: 400, body: { error: choices.error } };
     const subject = this.lifecycleSubject(p, choices.options);

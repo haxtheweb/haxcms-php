@@ -182,6 +182,8 @@
   when: "turn the helpers off (refused), the importer off, the helpers off; offer the import choices; turn the importer on (refused, naming the helpers); the helpers on; the importer on"
   then: "a helper is not turned off while the importer depends on it; the importer is not offered while off; turning it on names both helpers, the way a screen asks before turning them on with it; once they are on it turns on and is offered, and the helpers never are"
   run:
+    # importers are turned on for the whole system only (enableScopes [system], spec/03)
+    system: true
     with: [optional-plugins/import-frontmatter, optional-plugins/import-source]
     steps:
       - disable: import-source

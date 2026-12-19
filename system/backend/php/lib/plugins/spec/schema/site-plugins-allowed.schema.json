@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/site-plugins-allowed.schema.json",
+  "title": "Plugins offered to sites (<systemConfig>/settings/sitePlugins.json)",
+  "description": "Which installed plugins a shared deployment (self-hosted-multi-site, haxiam-managed) offers to site owners, as an enabled list like enabledThemes, enabledSkeletons and enabledBlocks (spec/03, Plugins offered to sites). A list is an allow list: only the ids named are offered. A map works like the themes list: an id set to false is not offered, and one not named is. With no file every installed plugin that can be turned on for a site is offered. A plugin that is not offered is left out of each site's plugin screen and a site enable answers 409; the administrator can still turn it on for the whole system. The same criteria are what a Waypoint or Kit supplier is expected to hand a HAXiam deployment later, beside its blocks, plugins and themes (https://github.com/haxtheweb/issues/issues/3512).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sitePlugins"],
+  "properties": {
+    "sitePlugins": {
+      "oneOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" },
+          "description": "An allow list: only these plugins are offered to sites."
+        },
+        {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "type": "boolean" },
+          "description": "Per plugin, on or off; a plugin that is not named is offered."
+        }
+      ]
+    }
+  },
+  "$defs": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" } }
+}

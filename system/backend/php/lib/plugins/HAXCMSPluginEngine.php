@@ -377,6 +377,9 @@ class HAXCMSPluginEngine
     /** @var array|null what load() was called with (dirs, options), for restart() */
     public $loadedWith = null;
 
+    /** @var array|null the deployment's sitePlugins enabled list (spec/03): ids (allow list), id => bool, or null */
+    public $sitePlugins = null;
+
     /**
      * What is stored, not what was last held in memory (conformance `reload` step, spec/13 section 9): plugin entity
      * records are read back from their stores. A host with real files re-reads its core records too.
@@ -440,7 +443,9 @@ class HAXCMSPluginEngine
     public function load(array $dirs, array $o = [])
     {
         // what this engine was loaded with, so restart() can load the next request's engine the same way
-        $this->loadedWith = ['dirs' => $dirs, 'options' => array_intersect_key($o, array_flip(['settings', 'enabled', 'disabled', 'blocked', 'required']))];
+        $this->loadedWith = ['dirs' => $dirs, 'options' => array_intersect_key($o, array_flip(['settings', 'enabled', 'disabled', 'blocked', 'required', 'sitePlugins']))];
+        // the deployment's sitePlugins enabled list: which plugins site owners are offered (spec/03); null offers all
+        $this->sitePlugins = array_key_exists('sitePlugins', $o) ? $o['sitePlugins'] : null;
         $settings = $o['settings'] ?? [];
         $stores = $o['stores'] ?? [];
         $disabled = $o['disabled'] ?? [];
@@ -883,6 +888,9 @@ class HAXCMSPluginEngine
                     return $f;
                 }, $this->enableFields($p))),
                 'everySite' => ($m['everySite'] ?? null) === true,
+                // where it can be turned on, and whether site owners are offered it (spec/03)
+                'enableScopes' => self::enableScopesOf($m),
+                'offered' => in_array('site', self::enableScopesOf($m), true) && ($p->tier === 'site' || self::offeredBySitePlugins($this->sitePlugins, $p->id)),
                 // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
                 'settingsForm' => count($p->form ?: []) > 0,
                 'admin' => $p->admin,
@@ -1575,6 +1583,33 @@ class HAXCMSPluginEngine
     }
 
     // ---- enable / disable (spec/03) ----
+    /** Where a plugin can be turned on (spec/03): the manifest's enableScopes, both scopes when it says nothing. */
+    public static function enableScopesOf($m)
+    {
+        $s = is_array($m) && isset($m['enableScopes']) && is_array($m['enableScopes']) ? array_values($m['enableScopes']) : [];
+        return count($s) ? $s : ['site', 'system'];
+    }
+    /**
+     * Whether the deployment's sitePlugins enabled list offers a plugin to sites (spec/03, Plugins offered to sites):
+     * a list is an allow list, a map works like the enabled themes (false is not offered, an id it does not name is),
+     * and null (no file) offers everything. Mirrors offeredBySitePlugins in the reference engine.
+     */
+    public static function offeredBySitePlugins($list, $id)
+    {
+        if ($list === null) {
+            return true;
+        }
+        if (is_array($list) && array_key_exists('sitePlugins', $list)) {
+            $list = $list['sitePlugins'];
+        }
+        if (is_array($list) && array_is_list($list)) {
+            return in_array($id, $list, true);
+        }
+        if (is_array($list)) {
+            return !(array_key_exists($id, $list) && $list[$id] === false);
+        }
+        return true;
+    }
     /** Where this engine runs: one site's engine, or the system's (spec/06, Scopes). */
     public function scopeName()
     {
@@ -1662,6 +1697,15 @@ class HAXCMSPluginEngine
         }
         if ($p->status === 'refused') {
             return ['status' => 409, 'body' => ['error' => $p->reason]];
+        }
+        // only where the manifest says it can be turned on, and on a site only when the deployment offers it
+        // (spec/03); refused before any hook runs. A site's own copy (tier site) is not the deployment's to offer.
+        $scopes = self::enableScopesOf($p->manifest);
+        if (!in_array($this->scopeName(), $scopes, true)) {
+            return ['status' => 409, 'body' => ['error' => 'this plugin is not turned on in this scope', 'enableScopes' => $scopes]];
+        }
+        if ($this->site !== null && $p->tier !== 'site' && !self::offeredBySitePlugins($this->sitePlugins, $id)) {
+            return ['status' => 409, 'body' => ['error' => 'not offered to sites by this deployment']];
         }
         $choices = $this->enableChoices($p, is_array($opts) ? ($opts['options'] ?? null) : null);
         if (isset($choices['error'])) {

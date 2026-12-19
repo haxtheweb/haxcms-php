@@ -10,6 +10,7 @@ uuid: c4a81e6f-2d97-4b3a-8f50-7e1c9a3d6b24
 title: Import from Hugo
 description: Turns a Hugo site (a GitHub repository or a zip of one) into a new site, one page per content page.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:file-upload
 tags: [import, hugo, github]

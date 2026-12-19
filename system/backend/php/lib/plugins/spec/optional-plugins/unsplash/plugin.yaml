@@ -8,6 +8,7 @@ uuid: b27df17b-c4c8-5329-9689-928cf8525299
 title: Unsplash
 description: Search Unsplash from the editor and insert open photos. The access key stays on the server.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: image:collections
 tags: [images, appstore]

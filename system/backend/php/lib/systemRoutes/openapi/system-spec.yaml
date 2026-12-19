@@ -4294,7 +4294,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
-          description: "Refused by a deployment block, a dependency that is not on, or an entry file that fails to load"
+          description: "Refused by a deployment block, a plugin that is not turned on for the system (enableScopes; a site-only plugin with everySite is turned on with everySite instead), a dependency that is not on, or an entry file that fails to load"
           content:
             application/json:
               schema:
@@ -4891,6 +4891,12 @@ components:
               type: object
               additionalProperties: true
               description: "Kit answers for a from-skeleton build, keyed by the skeleton's choice ids (the skeleton's `choices`, json-outline-schema skeleton.schema.json). text and select take a string, boolean takes true or false, pages takes a list of the choice's page ids, theme takes a theme tag. A missing or null answer takes the choice's default. The answers fill the skeleton's {{choices.<id>}} placeholders (HTML-escaped in page content, slugged in slugs), drop the listed pages that were not picked, and set the theme. Answers 400 with data.choice, before anything is written, for an unknown choice, an answer of the wrong kind, text over 500 characters, a theme that is not an option or not installed, or a required choice with no answer and no default."
+            plugins:
+              type: array
+              maxItems: 50
+              items:
+                type: string
+              description: "structure=from-skeleton only: the plugins the Kit names in its skeleton's site.plugins that the person kept checked (haxtheweb/issues#3521). Only narrows the Kit's own list: an id the Kit doesn't name is skipped (not-in-kit). Left out, every plugin the Kit names is asked for. Each is turned on for the new site through the same enable as POST /x/api/v1/plugins/{plugin}/enable, dependencies the Kit also names first, enable choices at their defaults. Nothing here fails creation: the result is in data.plugins. Anything but an array of strings answers 400 before anything is made."
             siteFiles:
               type: object
               additionalProperties: true
@@ -5295,6 +5301,46 @@ components:
         metadata:
           type: object
           additionalProperties: true
+        plugins:
+          type: object
+          description: >
+            Present when the site was made from a Kit whose skeleton names
+            plugins, or when build.plugins was sent (haxtheweb/issues#3521):
+            which plugins were turned on for the new site and which were
+            skipped. reason is not-in-kit, invalid-id, not-installed, blocked,
+            plugins-unavailable or refused (with the engine's message and any
+            missing dependencies).
+          required: [enabled, skipped]
+          properties:
+            enabled:
+              type: array
+              items:
+                type: string
+            skipped:
+              type: array
+              items:
+                type: object
+                required: [id, reason]
+                properties:
+                  id:
+                    type: string
+                  reason:
+                    type: string
+                    enum:
+                      [
+                        not-in-kit,
+                        invalid-id,
+                        not-installed,
+                        blocked,
+                        plugins-unavailable,
+                        refused,
+                      ]
+                  message:
+                    type: string
+                  dependencies:
+                    type: array
+                    items:
+                      type: string
         warnings:
           type: array
           description: >
@@ -5951,6 +5997,15 @@ components:
         everySite:
           type: boolean
           description: Its work is per site, so a system screen offers to turn it on for every site
+        enableScopes:
+          type: array
+          description: Where it can be turned on (the manifest's enableScopes; both when it says nothing). An enable anywhere else answers 409, so a screen lists only what fits
+          items:
+            type: string
+            enum: [site, system]
+        offered:
+          type: boolean
+          description: Whether site owners are offered it, from enableScopes and the deployment's sitePlugins list (always true on a single-site deployment)
         dependents:
           type: array
           items:

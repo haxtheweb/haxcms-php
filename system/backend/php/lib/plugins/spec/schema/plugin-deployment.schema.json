@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/plugin-deployment.schema.json",
   "title": "HAXcms plugin deployment config (<systemConfig>/plugins/plugins.yaml)",
-  "description": "The deployment's plugin policy for every site: what is locked on and what is blocked (spec/03, The plugin registry). Written by the deployment (an administrator, HAXiam, haxcms-browser at boot); core only reads it. What each scope enabled is not here: it is each plugin's record on the plugin entity (plugin-record.schema.json).",
+  "description": "The deployment's plugin policy for every site: what is locked on and what is blocked (spec/03, The plugin registry). Written by the deployment (an administrator, HAXiam, haxcms-browser at boot); core only reads it. What each scope enabled is not here: it is each plugin's record on the plugin entity (plugin-record.schema.json). Which plugins site owners are offered is not here either: it is the sitePlugins enabled list (site-plugins-allowed.schema.json), edited like the enabled themes, skeletons and blocks.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version"],

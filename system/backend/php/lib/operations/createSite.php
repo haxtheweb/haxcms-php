@@ -9,6 +9,7 @@ include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 include_once dirname(__FILE__) . '/../KitConfig.php';
+include_once dirname(__FILE__) . '/../KitPlugins.php';
 include_once dirname(__FILE__) . '/../HAXCMSLineage.php';
 trait OperationsRouteCreateSite {
   private function isSystemV1Request()
@@ -45,6 +46,13 @@ trait OperationsRouteCreateSite {
         return array('__failed' => array('status' => 400, 'message' => 'Invalid site payload'));
       }
       if (isset($this->params['build']) && !$isObjectLike($this->params['build'])) {
+        return array('__failed' => array('status' => 400, 'message' => 'Invalid build payload'));
+      }
+      // build.plugins (haxtheweb/issues#3521): the Kit plugins the person kept
+      // checked; a list of ids or nothing (same in haxcms-nodejs createSite)
+      if (isset($this->params['build']) && is_array($this->params['build'])
+        && array_key_exists('plugins', $this->params['build'])
+        && !KitPlugins::validRequest($this->params['build']['plugins'])) {
         return array('__failed' => array('status' => 400, 'message' => 'Invalid build payload'));
       }
       $domain = null;
@@ -621,6 +629,19 @@ trait OperationsRouteCreateSite {
           $buildFileWarnings[] = array('type' => 'lineage', 'id' => 'lineage', 'reason' => $e->errorCode);
         }
       }
+      // the plugins the Kit turns on (haxtheweb/issues#3521), once its pages,
+      // theme and config are in place and before the first commit, so what
+      // the plugins set up is part of it; only a Kit resolved here names them
+      $kitPluginResult = null;
+      if ($useTrustedSkeleton) {
+        $kitPluginResult = KitPlugins::enableKitPlugins(
+          $site,
+          $trustedSkeleton,
+          (isset($this->params['build']) && is_array($this->params['build']) && array_key_exists('plugins', $this->params['build']))
+            ? $this->params['build']['plugins'] : null,
+          array('user' => $pluginOpts['user'])
+        );
+      }
       // main site schema doesn't care about publishing settings
       unset($schema->metadata->site->git);
       $git = new Git();
@@ -660,9 +681,14 @@ trait OperationsRouteCreateSite {
       // schema's public properties plus warnings; the schema item is untouched.
       // With no warnings, data is the schema item exactly as before.
       $data = $schema;
-      if (count($buildFileWarnings) > 0) {
+      if (count($buildFileWarnings) > 0 || $kitPluginResult !== null) {
         $data = (object) get_object_vars($schema);
-        $data->warnings = $buildFileWarnings;
+        if (count($buildFileWarnings) > 0) {
+          $data->warnings = $buildFileWarnings;
+        }
+        if ($kitPluginResult !== null) {
+          $data->plugins = $kitPluginResult;
+        }
       }
       $response = array(
         "status" => 200,

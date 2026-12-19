@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-site-only
+uuid: 7981b874-e819-49f2-bfe4-f82949cc32bf
+title: fx-site-only (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+# can be turned on one site at a time only, as glossary is (spec/03, Where a plugin can be turned on)
+enableScopes: [site]

@@ -8,6 +8,7 @@ uuid: 3e7a9b52-6c1d-4f08-b2a4-8d5e0c7f1a96
 title: Import front matter (YAML, TOML, JSON)
 description: Reads page front matter and site configuration (YAML, TOML or JSON) as data, for the site importers.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:code
 tags: [import, yaml, toml]

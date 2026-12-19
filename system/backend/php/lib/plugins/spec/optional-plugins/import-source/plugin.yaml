@@ -8,6 +8,7 @@ uuid: 6b0c2f4e-3d58-4a7e-9c1b-2e7a5d9f0b13
 title: Import source (repository or zip)
 description: Reads a site's files from a GitHub repository or an uploaded zip of one, for the site importers.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:folder-open
 tags: [import, github, zip]

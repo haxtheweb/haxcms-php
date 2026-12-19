@@ -349,6 +349,22 @@
         }
       }
     },
+    "enableScopes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "site",
+          "system"
+        ]
+      },
+      "default": [
+        "site",
+        "system"
+      ],
+      "description": "Where the plugin can be turned on (spec/03, Where a plugin can be turned on): [system] for what only an administrator turns on for the whole deployment (importers that add to the workbench), [site] for what only makes sense on one site (an analytics id, a glossary), or both (the default). Core refuses an enable in a scope that is not listed, and each screen lists only what can be turned on there. A site-only plugin keeps its settings per site, and with everySite the system screen offers only 'turn on for every site'."
+    },
     "everySite": {
       "type": "boolean",
       "default": false,

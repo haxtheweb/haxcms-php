@@ -8,6 +8,7 @@ uuid: 7560dddc-83e1-5b3c-bab9-0e20a728cd70
 title: Vimeo
 description: Search Vimeo from the editor and insert videos. The access token stays on the server.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: av:play-circle-filled
 tags: [video, appstore]

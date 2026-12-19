@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-system-only
+uuid: 5fec5794-b3c4-4822-a915-c76511d9568e
+title: fx-system-only (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+# can be turned on for the whole system only, as the importers are (spec/03, Where a plugin can be turned on)
+enableScopes: [system]

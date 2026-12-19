@@ -11,6 +11,7 @@ uuid: 5f8d2b71-9e46-4c3a-b1d7-0a6e3c9f4b82
 title: Import from Jekyll
 description: Turns a Jekyll site (a GitHub repository or a zip of one) into a new site, with its posts and collections.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:file-upload
 tags: [import, jekyll, github]
