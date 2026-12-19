@@ -54,8 +54,14 @@ async function runCase(c) {
   const errors = [];
   if (r.expect) errors.push(...check({ statusOf: Object.fromEntries(backend.status().map((x) => [x.id, x.status])), log: backend.log }, r.expect));
   const vars = {};
-  for (const [i, s] of (r.steps || []).entries()) { const res = await step(backend, s, vars); errors.push(...res.errors.map((e) => `step ${i + 1}: ${e}`)); }
-  await saveCaseTraces(traceFile, backend, c.id, `${traceLabel}-${backendRuntime}`);
+  let engine = backend;
+  for (const [i, s] of (r.steps || []).entries()) {
+    // restart: the next request's fresh engine for the same site (spec/13 section 9); only what was stored carries over
+    if (s.restart) { engine = engine.restart ? await engine.restart() : (engine.reload ? (await engine.reload(), engine) : engine); continue; }
+    const res = await step(engine, s, vars);
+    errors.push(...res.errors.map((e) => `step ${i + 1}: ${e}`));
+  }
+  await saveCaseTraces(traceFile, engine, c.id, `${traceLabel}-${backendRuntime}`);
   return errors;
 }
 

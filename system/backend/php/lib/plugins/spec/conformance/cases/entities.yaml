@@ -72,3 +72,28 @@
         expect: { status: 200, body: { n: 20 } }
       - call: { operation: fxTallyBurst }
         expect: { status: 200, body: { n: 40 } }
+- id: entities-013
+  title: "a plugin entity with a store outlives the request that saved it"
+  spec: spec/04-entities-data-upgrades.md
+  given: "fx-notes declares note in its notes store, and specialNote extends note without a store of its own"
+  when: "a note and a specialNote are saved, the next request's engine starts fresh, then a note is deleted and the engine starts fresh again"
+  then: "both records come back from the notes store; the deleted note does not"
+  run:
+    plugins: [fx-notes]
+    steps:
+      - save: { type: note, record: { uuid: n1, title: First } }
+        expect: { subject: { uuid: n1, title: First } }
+      - save: { type: specialNote, record: { uuid: s1, title: Special } }
+        expect: { subject: { uuid: s1, title: Special } }
+      - restart: true
+      - record: { type: note, id: n1 }
+        expect: { subject: { uuid: n1, title: First } }
+      - record: { type: specialNote, id: s1 }
+        expect: { subject: { uuid: s1, title: Special } }
+      - delete: { type: note, id: n1 }
+        expect: { body: { deleted: true } }
+      - restart: true
+      - record: { type: note, id: n1 }
+        expect: { subject: null }
+      - record: { type: specialNote, id: s1 }
+        expect: { subject: { uuid: s1, title: Special } }

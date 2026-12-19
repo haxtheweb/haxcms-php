@@ -124,6 +124,8 @@ class PhpBackend {
   eraseUser(id) { return this.rpc("eraseUser", id); }
   flushLog() { return this.rpc("flushLog"); }
   reload() { return this.rpc("reload"); }
+  // the conformance `restart` step: PHP swaps in a fresh engine over the same site; this adapter stays the handle
+  async restart() { await this.rpc("restart"); return this; }
   async transaction(fn, opts = {}) {
     await this.rpc("txBegin", opts);
     const tx = { marks: (this.currentTx && this.currentTx.marks) || {} };

@@ -105,6 +105,11 @@ while (($line = fgets(STDIN)) !== false) {
                 $engine->endTransaction(array_pop($openTx), $a[0] ?? null);
                 $r = true;
                 break;
+            case 'restart':
+                // the next request's engine (conformance `restart` step): a fresh host that shares only what was stored
+                $engine = $engine->restart();
+                $r = true;
+                break;
             case 'exportTraces':
                 $r = $engine->exportedTraces;
                 break;
