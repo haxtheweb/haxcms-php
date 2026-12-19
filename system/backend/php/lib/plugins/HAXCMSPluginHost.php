@@ -24,6 +24,8 @@ require_once __DIR__ . '/../JosIndexStorage.php';
 
 class HAXCMSPluginHost extends HAXCMSPluginEngine
 {
+    /** @var array the constructor options, without the site's manifest, the user and the clock (restart()) */
+    public $constructedWith = [];
     /** @var JSONOutlineSchema */
     public $manifest;
     public $siteDirectory;
@@ -63,6 +65,8 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             $engine['specDir'] = $o['specDir'];
         }
         parent::__construct($engine);
+        // what this engine was built with, so restart() can build the next request's engine the same way
+        $this->constructedWith = array_diff_key($o, array_flip(['manifest', 'user', 'now', 'hydrate']));
         $this->manifest = $m;
         $this->siteDirectory = $m ? rtrim($o['siteDirectory'], '/') : null;
         $this->root = rtrim($o['root'], '/');
@@ -118,6 +122,24 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
                 }
             }
         }
+        $this->hydratePluginRecords();
+    }
+    /**
+     * Plugin entity records (spec/04, Plugin entity storage) are what their declared store holds, not what an earlier
+     * request left in memory. A store that cannot be read is logged and leaves that plugin's records empty; it never
+     * fails the page view. Mirrors haxcms-nodejs HaxcmsPluginHost.hydratePluginRecords.
+     */
+    public function hydratePluginRecords()
+    {
+        if (!$this->plugins) {
+            return;
+        }
+        try {
+            $this->hydratePluginEntities(true);
+        } catch (\Throwable $e) {
+            // a log entry, not an API message: it is never sent to a client
+            $this->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => 'plugin entity records could not be read: ' . $e->getMessage()];
+        }
     }
     /** @var JosIndexStorage|null|false core's region storage for this site (false: not looked up yet) */
     private $regionStore = false;
@@ -149,6 +171,8 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public function reload()
     {
         if (!$this->manifest) {
+            // the system engine has no site records, but its plugins' entities live in system stores
+            $this->hydratePluginRecords();
             return;
         }
         $m = new JSONOutlineSchema();
@@ -156,6 +180,31 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             $this->manifest = $m;
         }
         $this->hydrate();
+    }
+    /**
+     * The next request's engine for the same site (conformance `restart` step, spec/13 section 9): a new host over the
+     * same site folder and store root, loaded with the same plugins and settings, holding nothing this one kept in
+     * memory except the in-memory stores a real server would also keep. Its records are read from disk, so a plugin
+     * entity comes back only if it was written to its store (spec/04, Plugin entity storage).
+     * Mirrors haxcms-nodejs HaxcmsPluginHost.restart.
+     */
+    public function restart()
+    {
+        if ($this->loadedWith === null) {
+            $this->reload();
+            return $this;
+        }
+        $m = null;
+        if ($this->manifest) {
+            $m = new JSONOutlineSchema();
+            if (!$m->load($this->manifest->file)) {
+                $m = $this->manifest;
+            }
+        }
+        $next = new HAXCMSPluginHost(['manifest' => $m, 'user' => $this->user, 'now' => $this->frozenNow] + $this->constructedWith);
+        $this->carryInto($next);
+        $next->load($this->loadedWith['dirs'], $this->loadedWith['options']);
+        return $next;
     }
     private function readPage($item)
     {

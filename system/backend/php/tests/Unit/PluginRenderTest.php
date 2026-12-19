@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
  *     loader to the head and asks with hax-consent-gate before </body>; glossary explains a term in the content
  *   - splice keeps core's output when nothing was added and finds an opening body tag whose attribute holds a >
  *   - HAXSiteConfig prints the plugins' content into the shell and splices their head and body additions once the
- *     shell is printed
+ *     shell is printed, in a process of its own that reads the glossary term back from the plugin's store
  */
 class PluginRenderTest extends TestCase
 {
@@ -225,10 +225,11 @@ print "<!doctype html><html><head><title>x</title></head><body><haxcms-site-buil
         exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' 2>&1', $out, $code);
         $html = implode("\n", $out);
         $this->assertSame(0, $code, $html);
-        // glossary terms are held by the engine for the request that saved them (plugin entities are not written to
-        // their declared store yet, in the reference engine or either backend), so this process checks the loader
-        $this->assertPluginOutput($html, false);
-        $this->assertStringContainsString('<p>HTML rocks, and HTML again.</p>', $html, 'the page content is in the shell');
+        // the glossary term was saved by another process: it reaches this page view only because it was written to
+        // the glossary's declared store (haxcms-plugins spec/04, Plugin entity storage; haxtheweb/issues#3517)
+        $this->assertPluginOutput($html);
+        $this->assertStringContainsString(' rocks, and HTML again.</p>', $html, 'the page content is in the shell');
+        $this->assertFileExists($s['dir'] . '/_config/data/glossary/terms.json', 'the term is in the glossary\'s store');
         $this->assertSame(1, substr_count($html, '</html>'), 'the page is printed once');
     }
 }

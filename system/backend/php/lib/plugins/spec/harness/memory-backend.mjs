@@ -430,6 +430,8 @@ export class MemoryBackend {
   // is not on it, not required and not locked is `available` (installed, off) and none of its code is loaded. Left out,
   // every plugin found is enabled, which is what test cases over a handful of fixtures want.
   async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records } = {}) {
+    // what this engine was loaded with, so restart() can load a fresh engine the same way
+    this.loadedWith = { dirs, options: { settings, enabled, disabled, blocked, required } };
     if (records) this.seed(records);
     const found = [];
     for (const d of dirs) {
@@ -504,6 +506,8 @@ export class MemoryBackend {
     const depth = (p, seen = new Set()) => (seen.has(p.id) ? 0 : 1 + Math.max(0, ...(p.manifest.dependencies || []).map((d) => this.get(d.split("@")[0])).filter(Boolean).map((d) => depth(d, new Set([...seen, p.id])))));
     this.plugins.sort((a, b) => depth(a) - depth(b) || (a.manifest.required ? 0 : 1) - (b.manifest.required ? 0 : 1) || TIERS[a.tier] - TIERS[b.tier] || a.id.localeCompare(b.id));
     for (const p of this.plugins) if (p.status === "enabled") await this.refreshStatus(p);
+    // records of a plugin's own entities are read back from the store they declare (spec/04, Plugin entity storage)
+    this.hydratePluginEntities();
     return this;
   }
 
@@ -1416,6 +1420,89 @@ export class MemoryBackend {
       if (type === "site") writeFileSync(join(this.site.path, "site.json"), JSON.stringify(record, null, 2));
     } catch { /* the folder is a stand-in; ignore */ }
   }
+  // ---- plugin entity storage (spec/04): a plugin entity with `store:` lives in that data store of its plugin ----
+  // the plugin and store that hold an entity type's records: the type's own `store`, else the nearest parent's
+  // that names one; null for core types and plugin types without a store
+  pluginEntityStore(type) {
+    for (const t of this.lineage(type).reverse()) {
+      for (const p of this.plugins) {
+        const def = p.entities && p.entities[t];
+        if (def && def.store && p.stores[def.store]) return { p, store: def.store };
+      }
+    }
+    return null;
+  }
+  // every entity type kept in one plugin store
+  typesInStore(p, store) {
+    const out = new Set();
+    for (const x of this.plugins) for (const t of Object.keys(x.entities || {})) {
+      const held = this.pluginEntityStore(t);
+      if (held && held.p === p && held.store === store) out.add(t);
+    }
+    return [...out].sort();
+  }
+  // write the records of every type held in the same store as `type`: one document, entity type -> primary key ->
+  // record, written whole like any store (atomic, spec/04 4.2)
+  persistPluginEntities(type) {
+    const held = this.pluginEntityStore(type);
+    if (!held) return;
+    if (SITE_SCOPES.includes(held.p.stores[held.store].scope) && !this.site) return;
+    const doc = {};
+    for (const t of this.typesInStore(held.p, held.store)) {
+      const records = this.records[t] || {};
+      if (Object.keys(records).length) doc[t] = Object.fromEntries(Object.keys(records).sort().map((k) => [k, structuredClone(records[k])]));
+    }
+    this.writeStore(held.p, held.store, doc);
+  }
+  // read plugin entity records back from their stores, for every active plugin. `replace` drops what is held in
+  // memory first (a reload reads what was stored); otherwise records seeded for a case are kept.
+  hydratePluginEntities({ replace = false } = {}) {
+    const done = new Set();
+    for (const p of this.plugins) {
+      if (p.status !== "active") continue;
+      for (const t of Object.keys(p.entities || {})) {
+        const held = this.pluginEntityStore(t);
+        if (!held || held.p !== p) continue;
+        const key = `${p.id}:${held.store}`;
+        if (done.has(key)) continue;
+        done.add(key);
+        if (SITE_SCOPES.includes(p.stores[held.store].scope) && !this.site) continue;
+        const types = this.typesInStore(p, held.store);
+        if (replace) for (const x of types) this.records[x] = {};
+        const doc = this.readStore(p, held.store);
+        if (!doc || typeof doc !== "object" || Array.isArray(doc)) continue;
+        for (const x of types) {
+          const records = doc[x];
+          if (!records || typeof records !== "object" || Array.isArray(records)) continue;
+          this.records[x] = this.records[x] || {};
+          for (const [id, r] of Object.entries(records)) if (!(id in this.records[x])) this.records[x][id] = structuredClone(r);
+        }
+      }
+    }
+  }
+  // what is stored, not what was last held in memory (conformance `reload` step, spec/13 section 9). A real backend
+  // re-reads its core records too.
+  async reload() {
+    this.hydratePluginEntities({ replace: true });
+  }
+  // a fresh engine for the same site, as the next request gets (conformance `restart` step): it shares only what
+  // this one stored, and is loaded with the same plugins and settings but no seeded stores or records. A backend
+  // built on this one (a real host) re-reads its own storage instead, through reload().
+  async restart() {
+    if (this.constructor !== MemoryBackend || !this.loadedWith) {
+      await this.reload();
+      return this;
+    }
+    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target });
+    next.memory = this.memory;
+    next.now = this.now;
+    next.execFakes = this.execFakes;
+    next.fetchFakes = this.fetchFakes;
+    next.urlAliases = this.urlAliases;
+    await next.load(this.loadedWith.dirs, this.loadedWith.options);
+    return next;
+  }
+
   bump(type, id) { const k = `${type}:${id}`; this.revs.set(k, (this.revs.get(k) || 0) + 1); }
   rev(type, id) { return this.revs.get(`${type}:${id}`) || 0; }
   async saveEntity(type, record) {
@@ -1431,6 +1518,8 @@ export class MemoryBackend {
     store[id] = structuredClone(before.subject);
     this.bump(type, id);
     await this.writeToDisk(type, store[id]); // a host may write asynchronously
+    // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
+    this.persistPluginEntities(type);
     // the reference keeps records in memory and names where they would go; a host with real files
     // (tracesFiles) records each file it writes instead
     if (this.currentTx && this.currentTx.__trace && !this.tracesFiles) this.trace("write", { entity: type, id: String(id), ...this.entityPlace(type, store[id]) });
@@ -1447,6 +1536,7 @@ export class MemoryBackend {
     if (before.veto) return { deleted: false, veto: before.veto };
     delete store[id];
     this.bump(type, id);
+    this.persistPluginEntities(type);
     if (this.currentTx && this.currentTx.__trace && !this.tracesFiles) this.trace("delete", { entity: type, id: String(id), ...this.entityPlace(type, previous) });
     await this.fire("entity.after.delete", structuredClone(previous), { entity: type });
     return { deleted: true };

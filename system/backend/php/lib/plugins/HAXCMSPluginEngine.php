@@ -374,9 +374,43 @@ class HAXCMSPluginEngine
         }));
     }
 
-    /** Re-reads records from durable storage; the in-memory engine has none. */
+    /** @var array|null what load() was called with (dirs, options), for restart() */
+    public $loadedWith = null;
+
+    /**
+     * What is stored, not what was last held in memory (conformance `reload` step, spec/13 section 9): plugin entity
+     * records are read back from their stores. A host with real files re-reads its core records too.
+     */
     public function reload()
     {
+        $this->hydratePluginEntities(true);
+    }
+
+    /**
+     * A fresh engine for the same site, as the next request gets (conformance `restart` step): it shares only what
+     * this one stored, and is loaded with the same plugins and settings but no seeded stores or records. A host with
+     * real files builds its own (HAXCMSPluginHost::restart); anything else re-reads in place through reload().
+     */
+    public function restart()
+    {
+        if (get_class($this) !== self::class || $this->loadedWith === null) {
+            $this->reload();
+            return $this;
+        }
+        $next = new self(['haxcmsVersion' => $this->haxcms['version'], 'site' => $this->site, 'user' => $this->user, 'hookTimeout' => $this->hookTimeout, 'target' => $this->target, 'now' => $this->frozenNow, 'specDir' => $this->specDir]);
+        $this->carryInto($next);
+        $next->load($this->loadedWith['dirs'], $this->loadedWith['options']);
+        return $next;
+    }
+
+    /** What the next request's engine keeps from this one: in-memory stores, the clock and the test fakes. */
+    protected function carryInto($next)
+    {
+        $next->memory = $this->memory;
+        $next->frozenNow = $this->frozenNow;
+        $next->execFakes = $this->execFakes;
+        $next->fetchFakes = $this->fetchFakes;
+        $next->urlAliases = $this->urlAliases;
     }
 
     public function seed(array $records = [])
@@ -405,6 +439,8 @@ class HAXCMSPluginEngine
      */
     public function load(array $dirs, array $o = [])
     {
+        // what this engine was loaded with, so restart() can load the next request's engine the same way
+        $this->loadedWith = ['dirs' => $dirs, 'options' => array_intersect_key($o, array_flip(['settings', 'enabled', 'disabled', 'blocked', 'required']))];
         $settings = $o['settings'] ?? [];
         $stores = $o['stores'] ?? [];
         $disabled = $o['disabled'] ?? [];
@@ -606,6 +642,8 @@ class HAXCMSPluginEngine
                 $this->refreshStatus($p);
             }
         }
+        // records of a plugin's own entities are read back from the store they declare (spec/04, Plugin entity storage)
+        $this->hydratePluginEntities();
         return $this;
     }
 
@@ -2330,6 +2368,8 @@ class HAXCMSPluginEngine
         $this->records[$type][$id] = $subject;
         $this->bump($type, $id);
         $this->writeToDisk($type, $this->records[$type][$id]);
+        // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
+        $this->persistPluginEntities($type);
         // the engine names where a record would go; a host with real files (tracesFiles) records each file it writes
         if ($this->tracing() && !$this->tracesFiles) {
             $this->trace('write', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $this->records[$type][$id]));
@@ -2350,6 +2390,7 @@ class HAXCMSPluginEngine
         unset($this->records[$type][$id]);
         $this->bump($type, $id);
         $this->removeFromDisk($type, $id, $previous);
+        $this->persistPluginEntities($type);
         if ($this->tracing() && !$this->tracesFiles) {
             $this->trace('delete', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $previous));
         }
@@ -2358,6 +2399,119 @@ class HAXCMSPluginEngine
     }
     protected function removeFromDisk($type, $id, $previous)
     {
+    }
+
+    // ---- plugin entity storage (spec/04): a plugin entity with `store:` lives in that data store of its plugin ----
+    /**
+     * The plugin and store that hold an entity type's records: the type's own `store`, else the nearest parent's that
+     * names one; null for core types and plugin types without a store.
+     */
+    public function pluginEntityStore($type)
+    {
+        foreach (array_reverse($this->lineage($type)) as $t) {
+            foreach ($this->plugins as $p) {
+                $def = $p->entities[$t] ?? null;
+                if (is_array($def) && !empty($def['store']) && isset($p->stores[$def['store']])) {
+                    return ['p' => $p, 'store' => $def['store']];
+                }
+            }
+        }
+        return null;
+    }
+    /** Every entity type kept in one plugin store, sorted. */
+    public function typesInStore($p, $store)
+    {
+        $out = [];
+        foreach ($this->plugins as $x) {
+            foreach (array_keys($x->entities ?: []) as $t) {
+                $held = $this->pluginEntityStore($t);
+                if ($held && $held['p'] === $p && $held['store'] === $store) {
+                    $out[$t] = true;
+                }
+            }
+        }
+        $out = array_keys($out);
+        sort($out, SORT_STRING);
+        return $out;
+    }
+    /**
+     * Writes the records of every type held in the same store as `type`: one document, entity type -> primary key ->
+     * record, written whole like any store (atomic, spec/04 4.2).
+     */
+    public function persistPluginEntities($type)
+    {
+        $held = $this->pluginEntityStore($type);
+        if (!$held) {
+            return;
+        }
+        if (in_array($held['p']->stores[$held['store']]['scope'], self::SITE_SCOPES, true) && !$this->site) {
+            return;
+        }
+        $doc = [];
+        foreach ($this->typesInStore($held['p'], $held['store']) as $t) {
+            $records = $this->records[$t] ?? [];
+            if ($records) {
+                $ids = array_map('strval', array_keys($records));
+                sort($ids, SORT_STRING);
+                $out = new stdClass();
+                foreach ($ids as $k) {
+                    $out->$k = $records[$k];
+                }
+                $doc[$t] = $out;
+            }
+        }
+        $this->writeStore($held['p'], $held['store'], $doc ? $doc : new stdClass());
+    }
+    /**
+     * Reads plugin entity records back from their stores, for every active plugin. `replace` drops what is held in
+     * memory first (a reload reads what was stored); otherwise records seeded for a case are kept.
+     */
+    public function hydratePluginEntities($replace = false)
+    {
+        $done = [];
+        foreach ($this->plugins as $p) {
+            if ($p->status !== 'active') {
+                continue;
+            }
+            foreach (array_keys($p->entities ?: []) as $t) {
+                $held = $this->pluginEntityStore($t);
+                if (!$held || $held['p'] !== $p) {
+                    continue;
+                }
+                $key = $p->id . ':' . $held['store'];
+                if (isset($done[$key])) {
+                    continue;
+                }
+                $done[$key] = true;
+                if (in_array($p->stores[$held['store']]['scope'], self::SITE_SCOPES, true) && !$this->site) {
+                    continue;
+                }
+                $types = $this->typesInStore($p, $held['store']);
+                if ($replace) {
+                    foreach ($types as $x) {
+                        $this->records[$x] = [];
+                    }
+                }
+                $doc = self::json($this->readStore($p, $held['store']));
+                if (!is_array($doc) || ($doc && array_is_list($doc))) {
+                    continue;
+                }
+                foreach ($types as $x) {
+                    $records = $doc[$x] ?? null;
+                    if (!is_array($records) || ($records && array_is_list($records))) {
+                        continue;
+                    }
+                    if (!isset($this->records[$x])) {
+                        $this->records[$x] = [];
+                    }
+                    foreach ($records as $id => $r) {
+                        if (!array_key_exists($id, $this->records[$x])) {
+                            $this->records[$x][$id] = $r;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // ---- personal data (spec/04) ----
