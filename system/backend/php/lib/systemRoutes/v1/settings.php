@@ -245,6 +245,11 @@ return function ($context) {
         $definitions = $registry->getDefinitions($scope !== '' ? $scope : null);
         $entities = array();
         foreach ($definitions as $definition) {
+            // Security: an internal type (a secret store such as the API keys) is
+            // never reachable through an HTTP route, so it is not listed either
+            if ($definition->getAuth() === 'internal') {
+                continue;
+            }
             $entities[] = $definition->toDescriptorArray();
         }
         $response = array(

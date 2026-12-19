@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . "/SystemConfigStore.php";
 class HAXCMSSkeletonSettingsService
 {
   /**
@@ -193,20 +194,21 @@ class HAXCMSSkeletonSettingsService
 
   public static function readEnabledSkeletonMap($haxcms)
   {
-    $filePath = self::getEnabledSkeletonsFilePath($haxcms);
-    if (!file_exists($filePath) || !is_file($filePath)) {
+    // the enabledSkeletons config entity (haxtheweb/issues#3467); a missing file
+    // reads as null and one that does not parse as an empty array, both an
+    // empty map
+    try {
+      $stored = SystemConfigStore::storage($haxcms)->read('enabledSkeletons');
+    }
+    catch (Exception $e) {
       return array();
     }
-    $raw = @file_get_contents($filePath);
-    if (!is_string($raw) || trim($raw) === '') {
+    if ($stored === null) {
       return array();
     }
-    $decoded = json_decode($raw, true);
-    if (!is_array($decoded) && !is_object($decoded)) {
-      return array();
-    }
-    return self::normalizeEnabledSkeletonMap($haxcms, $decoded);
+    return self::normalizeEnabledSkeletonMap($haxcms, $stored);
   }
+
 
   /**
    * Listing skeletons fills newly detected skeletons into the enabled map and
@@ -230,24 +232,19 @@ class HAXCMSSkeletonSettingsService
 
   public static function writeEnabledSkeletonMap($haxcms, $enabledSkeletons = array())
   {
-    $filePath = self::getEnabledSkeletonsFilePath($haxcms);
-    $directory = dirname($filePath);
-    if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
-      throw new Exception('Unable to create enabledSkeletons settings directory');
-    }
     $normalized = self::normalizeEnabledSkeletonMap($haxcms, $enabledSkeletons);
     ksort($normalized);
-    $payload = array(
-      'enabledSkeletons' => $normalized,
-    );
-    $json = json_encode($payload, JSON_PRETTY_PRINT);
-    if (!is_string($json)) {
-      throw new Exception('Unable to encode enabledSkeletons settings');
+    $sorted = array();
+    foreach ($normalized as $name => $on) {
+      $sorted[$name] = $on !== false;
     }
-    $written = @file_put_contents($filePath, $json . PHP_EOL);
-    if ($written === false) {
-      throw new Exception('Unable to write enabledSkeletons settings');
-    }
-    return $normalized;
+    // the same file and shape as before, now an atomic write inside the
+    // system write lock (haxtheweb/issues#3467); an empty map stays a JSON
+    // object
+    SystemConfigStore::storage($haxcms)->write('enabledSkeletons', array(
+      'enabledSkeletons' => count($sorted) === 0 ? new stdClass() : $sorted,
+    ));
+    return $sorted;
   }
+
 }

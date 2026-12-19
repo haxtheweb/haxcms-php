@@ -305,8 +305,9 @@ class ThemeSettingsServiceCoverageTest extends TestCase
         $blocker = $this->tmpRoot . '/blocker';
         file_put_contents($blocker, 'x');
         $fake = new ThemeSettingsFakeHaxcms($blocker . '/config');
+        // the enabled list is a config entity (haxtheweb/issues#3467): the system
+        // write lock's folder is made first, and that is what fails here
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Unable to create enabledThemes settings directory');
         HAXCMSThemeSettingsService::writeEnabledThemeMap($fake, array('a' => true));
     }
 
@@ -327,7 +328,7 @@ class ThemeSettingsServiceCoverageTest extends TestCase
             restore_error_handler();
         }
         $this->assertNotNull($threw);
-        $this->assertSame('Unable to encode enabledThemes settings', $threw->getMessage());
+        $this->assertSame('Unable to encode the config document', $threw->getMessage());
     }
 
     public function testWriteEnabledThemeMapThrowsWhenFileCannotBeWritten()
@@ -349,7 +350,8 @@ class ThemeSettingsServiceCoverageTest extends TestCase
             chmod($settingsDir, 0777);
         }
         $this->assertNotNull($threw);
-        $this->assertSame('Unable to write enabledThemes settings', $threw->getMessage());
+        // the config adapter's atomic write names the file it could not write
+        $this->assertSame('Unable to write enabledThemes.json', $threw->getMessage());
     }
 
     public function testNormalizeThemeRecordArrayInput()
