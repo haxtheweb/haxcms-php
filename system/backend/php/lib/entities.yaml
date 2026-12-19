@@ -428,3 +428,46 @@ entities:
     formats: [json]
     auth: public
     enabled: true
+  publishing:
+    type: publishing
+    scope: site
+    description: A site's publishing settings, its Waypoint wiring (which Waypoints it is set up with, locked or optional, and what each last reported), kept private in siteData; never holds a credential
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: siteData
+      location: "{key}.json"
+      keys: [publishing]
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [waypoints]
+        properties:
+          waypoints:
+            type: array
+            maxItems: 32
+            items:
+              type: object
+              additionalProperties: false
+              required: [waypoint, mode, setBy, "on"]
+              properties:
+                # <supplier machineName>#<id> (waypoint-schema)
+                waypoint: { type: string, minLength: 3, maxLength: 129 }
+                mode: { enum: [locked, optional] }
+                setBy: { enum: [install, kit, site] }
+                "on": { type: boolean }
+                # waypoint-schema site status, as last reported
+                status:
+                  { enum: [reserved, stored, live, private, taken-down, null] }
+                address: { type: [string, "null"], maxLength: 2048 }
+                job: { type: [string, "null"], maxLength: 128 }
+                updated: { type: [string, "null"], maxLength: 64 }
+          canonical: { type: [string, "null"], maxLength: 129 }
+    supportedOperations: [load, save]
+    endpoints: ["/x/api/v1/publishing"]
+    formats: [json]
+    auth: authenticated-site
+    enabled: true

@@ -1,0 +1,664 @@
+{
+  "title": "Publishing settings (the publishing entity): a site's Waypoint wiring",
+  "spec": "ENTITIES.md#publishing-the-publishing-entity",
+  "definition": {
+    "type": "publishing",
+    "scope": "site",
+    "description": "A site's publishing settings, its Waypoint wiring (which Waypoints it is set up with, locked or optional, and what each last reported), kept private in siteData; never holds a credential",
+    "primaryKey": "key",
+    "uniqueKeys": [
+      "key"
+    ],
+    "requiredFields": [
+      "key"
+    ],
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "siteData",
+      "location": "{key}.json",
+      "keys": [
+        "publishing"
+      ],
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "waypoints"
+        ],
+        "properties": {
+          "waypoints": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "waypoint",
+                "mode",
+                "setBy",
+                "on"
+              ],
+              "properties": {
+                "waypoint": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 129
+                },
+                "mode": {
+                  "enum": [
+                    "locked",
+                    "optional"
+                  ]
+                },
+                "setBy": {
+                  "enum": [
+                    "install",
+                    "kit",
+                    "site"
+                  ]
+                },
+                "on": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "enum": [
+                    "reserved",
+                    "stored",
+                    "live",
+                    "private",
+                    "taken-down",
+                    null
+                  ]
+                },
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 2048
+                },
+                "job": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 128
+                },
+                "updated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 64
+                }
+              }
+            }
+          },
+          "canonical": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 129
+          }
+        }
+      }
+    },
+    "supportedOperations": [
+      "load",
+      "save"
+    ],
+    "endpoints": [
+      "/x/api/v1/publishing"
+    ],
+    "formats": [
+      "json"
+    ],
+    "auth": "authenticated-site",
+    "enabled": true
+  },
+  "notes": "Paths: {site} is the site folder, {system} the HAXcms-level _config, {siteUuid} the site id. save is the site API (the Workbench, Site settings); setLocked is the install side (HAXiam, a supplier). Errors: invalid-document (value schema), invalid-publishing (publishing rules), waypoint-locked.",
+  "cases": [
+    {
+      "id": "PUB-01",
+      "title": "the publishing entity in entities.yaml is this file's definition",
+      "steps": [
+        {
+          "op": "definitionMatches",
+          "expect": {
+            "matches": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-02",
+      "title": "a site with no publishing settings has no Waypoints",
+      "steps": [
+        {
+          "op": "load",
+          "expect": {
+            "value": null
+          }
+        },
+        {
+          "op": "settings",
+          "expect": {
+            "value": {
+              "waypoints": [],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-03",
+      "title": "settings are stored privately in siteData, never in the site folder",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/publishing.json",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/publishing.json",
+          "expect": {
+            "exists": false
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "github#pages",
+                  "mode": "optional",
+                  "setBy": "site",
+                  "on": true,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-04",
+      "title": "an optional Waypoint can be turned off, and removed",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "github#pages",
+                  "mode": "optional",
+                  "setBy": "site",
+                  "on": false,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": []
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-05",
+      "title": "the site API can't lock a Waypoint",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "sites.example.edu#oer",
+                "mode": "locked",
+                "setBy": "install",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "waypoint-locked"
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-06",
+      "title": "the install locks Waypoints; the site API can't remove or change one, but can record its result",
+      "steps": [
+        {
+          "op": "setLocked",
+          "locked": [
+            {
+              "waypoint": "sites.example.edu#oer",
+              "setBy": "install"
+            }
+          ]
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": []
+          },
+          "expect": {
+            "error": "waypoint-locked"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "sites.example.edu#oer",
+                "mode": "optional",
+                "setBy": "install",
+                "on": false
+              }
+            ]
+          },
+          "expect": {
+            "error": "waypoint-locked"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "sites.example.edu#oer",
+                "mode": "locked",
+                "setBy": "install",
+                "on": true,
+                "status": "live",
+                "address": "https://my-course.sites.example.edu/",
+                "job": "job-1",
+                "updated": "2026-12-19T15:00:00Z"
+              }
+            ],
+            "canonical": "sites.example.edu#oer"
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "sites.example.edu#oer",
+                  "mode": "locked",
+                  "setBy": "install",
+                  "on": true,
+                  "status": "live",
+                  "address": "https://my-course.sites.example.edu/",
+                  "job": "job-1",
+                  "updated": "2026-12-19T15:00:00Z"
+                }
+              ],
+              "canonical": "sites.example.edu#oer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-07",
+      "title": "setLocked keeps optional Waypoints and reported fields",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "kit",
+                "on": true,
+                "status": "live",
+                "address": "https://example.github.io/site/"
+              }
+            ]
+          }
+        },
+        {
+          "op": "setLocked",
+          "locked": [
+            {
+              "waypoint": "sites.example.edu#backup",
+              "setBy": "install"
+            }
+          ]
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "sites.example.edu#backup",
+                  "mode": "locked",
+                  "setBy": "install",
+                  "on": true,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                },
+                {
+                  "waypoint": "github#pages",
+                  "mode": "optional",
+                  "setBy": "kit",
+                  "on": true,
+                  "status": "live",
+                  "address": "https://example.github.io/site/",
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-08",
+      "title": "names are <supplier>#<id> and listed once",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "no-hash",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              },
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": false
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-09",
+      "title": "an address is plain http(s): no other scheme, no user name or password",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "address": "javascript:alert(1)"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "address": "https://user:token@example.github.io/"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-10",
+      "title": "the canonical Waypoint is listed and on",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ],
+            "canonical": "github#backup"
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": false
+              }
+            ],
+            "canonical": "github#pages"
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-11",
+      "title": "fields outside the schema are refused (no labels, no credentials)",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "token": "secret"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "name": "GitHub Pages"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-document"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-12",
+      "title": "a locked Waypoint stays on",
+      "steps": [
+        {
+          "op": "setLocked",
+          "locked": [
+            {
+              "waypoint": "sites.example.edu#oer",
+              "setBy": "kit"
+            }
+          ]
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "sites.example.edu#oer",
+                  "mode": "locked",
+                  "setBy": "kit",
+                  "on": true,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "sites.example.edu#oer",
+                "mode": "locked",
+                "setBy": "kit",
+                "on": false
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        }
+      ]
+    }
+  ]
+}
