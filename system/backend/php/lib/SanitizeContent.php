@@ -77,6 +77,7 @@ class SanitizeContent
             $decoded['reservedSet'] = array_fill_keys($decoded['reservedCustomElementNames'], true);
             $decoded['clobberTagSet'] = array_fill_keys($decoded['clobberTags'], true);
             $decoded['clobberNameSet'] = array_fill_keys($decoded['clobberNames'], true);
+            $decoded['clobberGlobalSet'] = array_fill_keys($decoded['clobberGlobals'], true);
             $decoded['forbiddenAttributeSet'] = array_fill_keys($decoded['forbiddenAttributes'], true);
             self::$policy = $decoded;
         }
@@ -1391,6 +1392,16 @@ class SanitizeContent
             ($attributeName === 'id' || $attributeName === 'name') &&
             isset($policy['clobberTagSet'][$tagName]) &&
             isset($policy['clobberNameSet'][(string)$value])
+        ) {
+            return null;
+        }
+        // Security (SEC-SANITIZE): an id or a name is never the name of a
+        // global the front end reads, on any element: a browser would hand
+        // that element to the code reading the global (clobberGlobals in the
+        // shared policy). Same rule as haxcms-nodejs policyAttributeValue.
+        if (
+            ($attributeName === 'id' || $attributeName === 'name') &&
+            isset($policy['clobberGlobalSet'][(string)$value])
         ) {
             return null;
         }
