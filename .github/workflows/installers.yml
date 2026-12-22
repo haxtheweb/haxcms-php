@@ -1,0 +1,59 @@
+name: installers
+
+# Runs each Ubuntu installer in a clean container of the release it is for and
+# checks that PHP-FPM ends up with every extension HAXcms needs. On Ubuntu each
+# extension is its own package, so one left out only shows when a feature that
+# uses it fails.
+on:
+  pull_request:
+    paths:
+      - "scripts/install/**"
+      - "scripts/haxcms-tune.sh"
+      - "scripts/perf-check.sh"
+      - ".github/workflows/installers.yml"
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    name: "Ubuntu ${{ matrix.ubuntu }} (PHP ${{ matrix.php }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ubuntu: "22.04", php: "8.3" }
+          - { ubuntu: "24.04", php: "8.3" }
+          - { ubuntu: "26.04", php: "8.5" }
+    container: "ubuntu:${{ matrix.ubuntu }}"
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      TERM: xterm
+      PHP: ${{ matrix.php }}
+      UBUNTU: ${{ matrix.ubuntu }}
+    steps:
+      - name: Install what a server image already has
+        # sudo would drop DEBIAN_FRONTEND, and package questions then wait for
+        # an answer nobody gives
+        run: |
+          apt-get update && apt-get install -y sudo git ca-certificates
+          echo 'Defaults env_keep += "DEBIAN_FRONTEND"' > /etc/sudoers.d/keep-debian-frontend
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the installer
+        # no systemd or SELinux in a container, so its restart lines may fail;
+        # the next step decides
+        run: bash "scripts/install/ubuntu$UBUNTU.sh" || true
+      - name: PHP-FPM loads every extension HAXcms needs
+        shell: bash
+        run: |
+          set -euo pipefail
+          "php-fpm$PHP" -t
+          out=$(bash scripts/perf-check.sh "$PHP" || true)
+          echo "$out"
+          grep -E '^PHP extensions +all loaded' <<< "$out"

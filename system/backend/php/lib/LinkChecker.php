@@ -53,7 +53,19 @@ class LinkChecker
     // 'refuse' in production. The PHPUnit bootstrap sets 'memory' so route
     // tests can count within one process, the way a single request does.
     public static $noStoreBudgetMode = 'refuse';
+    // Test seam: null asks PHP, true/false answers for it (see isAvailable).
+    public static $curlAvailable = null;
     private static $noStoreWarned = false;
+
+    /**
+     * Whether this server can make the outbound requests a check needs. The
+     * PHP curl extension is a separate package on Debian and Ubuntu, so a
+     * server can run HAXcms without it.
+     */
+    public static function isAvailable()
+    {
+        return self::$curlAvailable === null ? function_exists('curl_init') : self::$curlAvailable;
+    }
 
     /**
      * The URL to fetch for an href as written in page HTML, or '' when it is
@@ -532,6 +544,7 @@ class LinkChecker
     // Test-only: forget the per-process fallbacks.
     public static function resetForTesting()
     {
+        self::$curlAvailable = null;
         self::$memoryResults = array();
         self::$memoryBudgets = array();
     }

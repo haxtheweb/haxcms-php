@@ -42,6 +42,15 @@ if ! "$FPM" -m 2>/dev/null | grep -qi '^apcu$'; then
   DEBIAN_FRONTEND=noninteractive apt-get install -y "php$V-apcu"
 fi
 
+# PHP extensions HAXcms needs. Reported, never installed here: apt may update
+# PHP itself along with them. scripts/perf-check.sh checks the same list.
+missing=""
+mods=$("$FPM" -m 2>/dev/null)
+for e in curl:curl gd:gd mbstring:mbstring dom:xml simplexml:xml xmlreader:xml xmlwriter:xml zip:zip; do
+  grep -qix "${e%%:*}" <<< "$mods" && continue
+  case " $missing " in *" php$V-${e#*:} "*) ;; *) missing="$missing php$V-${e#*:}";; esac
+done
+
 info=$("$FPM" -i 2>/dev/null)
 now() { printf '%s\n' "$info" | awk -v k="$1" -F' => ' '$1 == k { print $2; exit }'; }
 # "4096K", "1M", "16" -> a plain number (sizes in KB) so they can be compared
@@ -113,3 +122,8 @@ if ! "$FPM" -t; then
 fi
 systemctl reload "php$V-fpm" 2>/dev/null || service "php$V-fpm" reload
 echo "Done. Pool backup: $BACKUP"
+if [ -n "$missing" ]; then
+  echo
+  echo "WARNING: PHP-FPM $V is missing extensions HAXcms needs. To add them:"
+  echo "  sudo apt-get install -y$missing && sudo systemctl restart php$V-fpm"
+fi
