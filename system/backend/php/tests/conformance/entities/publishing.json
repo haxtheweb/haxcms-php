@@ -43,7 +43,7 @@
                 "waypoint": {
                   "type": "string",
                   "minLength": 3,
-                  "maxLength": 129
+                  "maxLength": 317
                 },
                 "mode": {
                   "enum": [
@@ -100,7 +100,7 @@
               "string",
               "null"
             ],
-            "maxLength": 129
+            "maxLength": 317
           }
         }
       }
@@ -118,7 +118,7 @@
     "auth": "authenticated-site",
     "enabled": true
   },
-  "notes": "Paths: {site} is the site folder, {system} the HAXcms-level _config, {siteUuid} the site id. save is the site API (the Workbench, Site settings); setLocked is the install side (HAXiam, a supplier). Errors: invalid-document (value schema), invalid-publishing (publishing rules), waypoint-locked.",
+  "notes": "Paths: {site} is the site folder, {system} the HAXcms-level _config, {siteUuid} the site id. save is the site API (the Workbench, Site settings); setLocked is the install side (HAXiam, a supplier). applyInstallLocks is what createSite runs: setting is the content of {system}/settings/lockedWaypoints.json (null for no file). Errors: invalid-document (value schema), invalid-publishing (publishing rules), waypoint-locked.",
   "cases": [
     {
       "id": "PUB-01",
@@ -656,6 +656,419 @@
           },
           "expect": {
             "error": "invalid-publishing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-13",
+      "title": "names follow waypoint-schema's machineName and id",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "GitHub#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#Pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "my_host#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#my.pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "example.edu-#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example.edu#oer",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.example.edu#oer",
+                  "mode": "optional",
+                  "setBy": "site",
+                  "on": true,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-14",
+      "title": "a job id is a waypoint-schema job id",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "job": "job 1"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "job": "../job"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "job": ""
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "job": "Job_1-a"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-15",
+      "title": "updated is a date-time that names a real day",
+      "steps": [
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "yesterday"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-12-19"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-02-29T00:00:00Z"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-12-19T24:00:00Z"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-12-19T15:00:00"
+              }
+            ]
+          },
+          "expect": {
+            "error": "invalid-publishing"
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2028-02-29T00:00:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-12-19T15:00:00.123Z"
+              }
+            ]
+          }
+        },
+        {
+          "op": "save",
+          "value": {
+            "waypoints": [
+              {
+                "waypoint": "github#pages",
+                "mode": "optional",
+                "setBy": "site",
+                "on": true,
+                "updated": "2026-12-19T10:00:00-05:00"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-16",
+      "title": "a new site gets the Waypoints the install locks; a bad name is left out and reported",
+      "steps": [
+        {
+          "op": "applyInstallLocks",
+          "setting": {
+            "lockedWaypoints": [
+              "gitlab.example.edu#backup",
+              "Not A Name",
+              "gitlab.example.edu#backup"
+            ]
+          },
+          "expect": {
+            "warnings": [
+              {
+                "type": "waypoint",
+                "id": "Not A Name",
+                "reason": "invalid-name"
+              }
+            ]
+          }
+        },
+        {
+          "op": "load",
+          "expect": {
+            "value": {
+              "waypoints": [
+                {
+                  "waypoint": "gitlab.example.edu#backup",
+                  "mode": "locked",
+                  "setBy": "install",
+                  "on": true,
+                  "status": null,
+                  "address": null,
+                  "job": null,
+                  "updated": null
+                }
+              ],
+              "canonical": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "PUB-17",
+      "title": "an install with no locked Waypoints writes nothing",
+      "steps": [
+        {
+          "op": "applyInstallLocks",
+          "setting": null,
+          "expect": {
+            "warnings": []
+          }
+        },
+        {
+          "op": "applyInstallLocks",
+          "setting": {
+            "lockedWaypoints": []
+          },
+          "expect": {
+            "warnings": []
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{system}/siteData/{siteUuid}/publishing.json",
+          "expect": {
+            "exists": false
           }
         }
       ]

@@ -129,7 +129,7 @@ entities:
       enabled: true
       scope: system
       location: "settings/{key}.json"
-      keys: [media, enabledBlocks, enabledThemes, enabledSkeletons, sitePlugins]
+      keys: [media, enabledBlocks, enabledThemes, enabledSkeletons, sitePlugins, lockedWaypoints]
       valueSchemas:
         # which themes and skeletons the install offers: an "enabled list"
         # keyed by kind, each name on or off (haxtheweb/issues#3467)
@@ -161,6 +161,17 @@ entities:
               maxItems: 2000
               items: { type: string, minLength: 1, maxLength: 100 }
               additionalProperties: { type: boolean }
+          additionalProperties: false
+        # the Waypoints the install sets up, locked, for every new site
+        # (json-outline-schema ENTITIES.md, Publishing)
+        lockedWaypoints:
+          type: object
+          required: [lockedWaypoints]
+          properties:
+            lockedWaypoints:
+              type: array
+              maxItems: 32
+              items: { type: string, minLength: 3, maxLength: 317 }
           additionalProperties: false
         enabledBlocks:
           type: object
@@ -468,7 +479,7 @@ entities:
               required: [waypoint, mode, setBy, "on"]
               properties:
                 # <supplier machineName>#<id> (waypoint-schema)
-                waypoint: { type: string, minLength: 3, maxLength: 129 }
+                waypoint: { type: string, minLength: 3, maxLength: 317 }
                 mode: { enum: [locked, optional] }
                 setBy: { enum: [install, kit, site] }
                 "on": { type: boolean }
@@ -478,7 +489,7 @@ entities:
                 address: { type: [string, "null"], maxLength: 2048 }
                 job: { type: [string, "null"], maxLength: 128 }
                 updated: { type: [string, "null"], maxLength: 64 }
-          canonical: { type: [string, "null"], maxLength: 129 }
+          canonical: { type: [string, "null"], maxLength: 317 }
     supportedOperations: [load, save]
     endpoints: ["/x/api/v1/publishing"]
     formats: [json]

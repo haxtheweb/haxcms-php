@@ -5128,7 +5128,7 @@ components:
         canonical:
           type: string
           nullable: true
-          maxLength: 129
+          maxLength: 317
           description: The Waypoint whose address is the site's canonical one; listed and on
       additionalProperties: false
     PublishingWaypoint:
@@ -5138,7 +5138,8 @@ components:
         waypoint:
           type: string
           minLength: 3
-          maxLength: 129
+          maxLength: 317
+          pattern: "^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?#[a-z0-9][a-z0-9-]{0,62}$"
           description: waypoint-schema name, <supplier machineName>#<id>
         mode:
           type: string
@@ -5162,10 +5163,14 @@ components:
           type: string
           nullable: true
           maxLength: 128
+          pattern: "^[A-Za-z0-9_-]{1,128}$"
+          description: waypoint-schema job id, the last job
         updated:
           type: string
           nullable: true
           maxLength: 64
+          format: date-time
+          description: When this was last reported
       additionalProperties: false
     EntityCollection:
       type: object

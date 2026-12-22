@@ -10,6 +10,7 @@ include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 include_once dirname(__FILE__) . '/../KitConfig.php';
 include_once dirname(__FILE__) . '/../KitPlugins.php';
+include_once dirname(__FILE__) . '/../HAXCMSPublishing.php';
 include_once dirname(__FILE__) . '/../HAXCMSLineage.php';
 trait OperationsRouteCreateSite {
   private function isSystemV1Request()
@@ -642,6 +643,14 @@ trait OperationsRouteCreateSite {
           array('user' => $pluginOpts['user'])
         );
       }
+      // the Waypoints this install sets up for every site
+      // (haxtheweb/issues#3422), written on the install side; the record is
+      // private, outside the site folder. A name left out is reported and the
+      // site still made
+      $buildFileWarnings = array_merge(
+        $buildFileWarnings,
+        HAXCMSPublishing::applyInstallLocks($site, $GLOBALS['HAXCMS'])
+      );
       // main site schema doesn't care about publishing settings
       unset($schema->metadata->site->git);
       $git = new Git();
@@ -677,19 +686,22 @@ trait OperationsRouteCreateSite {
       // 8.3 flags ad-hoc properties on a typed class as a Deprecated notice
       // ("Creation of dynamic property") which can print before headers are
       // sent, and JSONOutlineSchema::save() would serialize the property into
-      // site.json. So when there are warnings, data is a stdClass copy of the
-      // schema's public properties plus warnings; the schema item is untouched.
-      // With no warnings, data is the schema item exactly as before.
-      $data = $schema;
-      if (count($buildFileWarnings) > 0 || $kitPluginResult !== null) {
-        $data = (object) get_object_vars($schema);
-        if (count($buildFileWarnings) > 0) {
-          $data->warnings = $buildFileWarnings;
-        }
-        if ($kitPluginResult !== null) {
-          $data->plugins = $kitPluginResult;
-        }
+      // site.json. So data is a stdClass copy of the schema's public
+      // properties plus what the answer adds; the schema item is untouched.
+      $data = (object) get_object_vars($schema);
+      if (count($buildFileWarnings) > 0) {
+        $data->warnings = $buildFileWarnings;
       }
+      if ($kitPluginResult !== null) {
+        $data->plugins = $kitPluginResult;
+      }
+      // Security (SEC-SESSION): the new site's token, so the caller can use
+      // its site API without another request. Bound to the person who made
+      // this request, as the X-HAXCMS-Site-Token check binds it; on the
+      // answer only, never in the site or its listing record.
+      $data->siteToken = $GLOBALS['HAXCMS']->getRequestToken(
+        $this->getSiteTokenUserName() . ':' . $site->manifest->metadata->site->name
+      );
       $response = array(
         "status" => 200,
         "data" => $data
