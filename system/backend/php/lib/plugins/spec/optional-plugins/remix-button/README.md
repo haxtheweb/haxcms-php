@@ -7,7 +7,7 @@ The button only shows when the site's license allows derivatives (a Creative Com
 ## Turning it on
 
 - **For one site:** turn it on in the site's plugin list. You choose which footer it goes in (the main footer, or the second footer on themes that have one). It adds one region to that footer.
-- **For every site:** turning it on in the system's plugin list asks whether to turn it on for every site instead. Each site then gets its own button and can turn it off again. Turning it on for the system without that adds nothing to any site.
+- **For every site:** it is turned on site by site only (`enableScopes: [site]`). The system's plugin list offers one action for it, turn it on for every site; each site then gets its own button and can turn it off again. A plain system enable is refused.
 
 ## Turning it off
 

@@ -10,6 +10,7 @@ uuid: 2a7c9e40-6b15-4d8f-93e2-c5b1f8a07d36
 title: Import from Astro
 description: Turns an Astro or Starlight site (a GitHub repository or a zip of one) into a new site.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:file-upload
 tags: [import, astro, starlight]

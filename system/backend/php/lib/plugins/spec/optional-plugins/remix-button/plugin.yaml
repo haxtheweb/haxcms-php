@@ -8,6 +8,7 @@ uuid: 879995c2-d231-475a-bcf2-c17d74e43c66
 title: Remix with HAX button
 description: Adds a "Remix with HAX" button to each page's footer, so visitors can open a copy of the site in HAX when its license allows it.
 version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
 category: content
 icon: hax:remix
 tags: [remix, lineage, footer]

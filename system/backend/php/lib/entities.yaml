@@ -129,7 +129,7 @@ entities:
       enabled: true
       scope: system
       location: "settings/{key}.json"
-      keys: [media, enabledBlocks, enabledThemes, enabledSkeletons]
+      keys: [media, enabledBlocks, enabledThemes, enabledSkeletons, sitePlugins]
       valueSchemas:
         # which themes and skeletons the install offers: an "enabled list"
         # keyed by kind, each name on or off (haxtheweb/issues#3467)
@@ -147,6 +147,19 @@ entities:
           properties:
             enabledSkeletons:
               type: object
+              additionalProperties: { type: boolean }
+          additionalProperties: false
+        # which plugins a shared deployment offers its site owners: a list
+        # is an allow list, a map works like enabledThemes (haxcms-plugins
+        # spec/03, Plugins offered to sites)
+        sitePlugins:
+          type: object
+          required: [sitePlugins]
+          properties:
+            sitePlugins:
+              type: [array, object]
+              maxItems: 2000
+              items: { type: string, minLength: 1, maxLength: 100 }
               additionalProperties: { type: boolean }
           additionalProperties: false
         enabledBlocks:

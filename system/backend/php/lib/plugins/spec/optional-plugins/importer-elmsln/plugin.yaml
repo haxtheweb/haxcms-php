@@ -8,6 +8,7 @@ uuid: bb78cf3e-3379-4679-95d4-cc449d10107e
 title: Import from ELMS:LN
 description: Turns a published ELMS:LN or HAXcms site, by its address, into a new site with the same outline and pages.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:file-download
 tags: [import, elmsln, haxcms]

@@ -7,6 +7,7 @@ uuid: e8430ced-1c23-5718-b034-b1493a3957bf
 title: Dailymotion videos
 description: Search Dailymotion for videos to embed. No API key needed.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 kind: pack
 category: media
 icon: av:play-circle-filled

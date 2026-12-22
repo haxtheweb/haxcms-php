@@ -7,6 +7,7 @@ uuid: 685a6c68-6e75-5fc8-b861-104f98bbb2fd
 title: Sketchfab models
 description: Search Sketchfab for 3D models to embed. No API key needed.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 kind: pack
 category: media
 icon: icons:3d-rotation

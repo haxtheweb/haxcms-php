@@ -8,6 +8,7 @@ uuid: a4ef55b9-24bb-5ed1-9a69-a676faf38354
 title: Flickr
 description: Search Flickr from the editor and insert photos, filtered by license. The API key stays on the server.
 version: 0.1.0
+enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: image:collections
 tags: [images, appstore]

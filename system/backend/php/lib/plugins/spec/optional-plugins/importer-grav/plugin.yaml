@@ -10,6 +10,7 @@ uuid: 9d2f6a1c-7b34-4e58-a0c9-4f1e8b6d2a75
 title: Import from Grav
 description: Turns a Grav site (a GitHub repository or a zip of one) into a new site, one page per page folder.
 version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
 category: integration
 icon: icons:file-upload
 tags: [import, grav, github]
