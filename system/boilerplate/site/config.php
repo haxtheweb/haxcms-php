@@ -194,7 +194,7 @@ if (!isset($GLOBALS['HAXCMS'])) {
     public function __construct($basePath = NULL, $location = "./site.json") {
       $this->basePath = $basePath;
       if ($this->basePath === NULL) {
-        $this->basePath = $this->request_uri();
+        $this->basePath = $this->getSiteBasePath();
       }
       $this->cdn = './';
       $this->developerMode = FALSE;
@@ -329,8 +329,8 @@ if (!isset($GLOBALS['HAXCMS'])) {
      * @return string HTML blob for hte <base> tag
      */
     public function getBaseTag() {
-      // Security (SEC-SANITIZE): escape basePath (derived from REQUEST_URI) so a
-      // crafted URL cannot break out of the href attribute (reflected XSS).
+      // Security (SEC-SANITIZE): basePath is escaped for the href attribute;
+      // it comes from SCRIPT_NAME or HAXSITE_BASE_URL, never the request URL.
       return '<base href="' . htmlspecialchars($this->basePath, ENT_QUOTES, 'UTF-8') . '" />';
     }
     public function cacheBusterHash() {
@@ -650,7 +650,7 @@ HAXCMS_VIEW_TRANSITIONS;
       // canonical flag, if set we use the domain field
       if (isset($this->manifest->metadata->site->settings->canonical) && $this->manifest->metadata->site->settings->canonical) {
         if (isset($this->manifest->metadata->site->domain) && $this->manifest->metadata->site->domain != '') {
-          $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl($this->manifest->metadata->site->domain . '/' . $page->slug)) . '" />' . "\n";
+          $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl(rtrim($this->manifest->metadata->site->domain, '/') . '/' . $page->slug)) . '" />' . "\n";
         }
         else {
           $canonical = '  <link rel="canonical" href="' . $this->esc($this->safeUrl($domain)) . '" />' . "\n";
@@ -1138,6 +1138,25 @@ HAXCMS_VIEW_TRANSITIONS;
       return $uri;
     }
     /**
+     * Where this site is served from, with a trailing slash: the value of the
+     * <base> tag. The page shell links its scripts, site.json and files
+     * relatively, so this must be the site folder at every page depth
+     * (/lesson/intro included), never the requested page. Taken from
+     * HAXSITE_BASE_URL when set (a URL or a path, same variable the multi-site
+     * renderer reads), else from the folder of SCRIPT_NAME: / at the web root,
+     * /site/ in a sub-directory.
+     * @return string such as "/" or "/site/"
+     */
+    public function getSiteBasePath() {
+      $envBase = getenv('HAXSITE_BASE_URL');
+      if (is_string($envBase) && trim($envBase) !== '') {
+        return rtrim(trim($envBase), '/') . '/';
+      }
+      $scriptName = isset($_SERVER['SCRIPT_NAME']) && is_string($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
+      $folder = trim(dirname('/' . trim(str_replace('\\', '/', $scriptName), '/')), '/\\');
+      return $folder === '' ? '/' : '/' . $folder . '/';
+    }
+    /**
      * The requested page path, relative to where this site is served from
      * (no leading/trailing slash, query string or fragment). The site folder
      * is taken from SCRIPT_NAME so this works at the web root, in a
@@ -1462,8 +1481,9 @@ HAXCMS_VIEW_TRANSITIONS;
         return "\n  <!-- Service worker disabled via settings -->\n";
       }
       // support dynamic calculation
+      // the site's own folder: a single site is not under <sites>/<name>/
       if (is_null($basePath)) {
-        $basePath = $this->basePath . $this->manifest->metadata->site->name . '/';
+        $basePath = $this->basePath;
       }
       return "
       <script>
