@@ -1,5 +1,3 @@
-// Same spec as haxcms-nodejs test/e2e/page-drafts.e2e.test.cjs (keep the two in step;
-// the backend differences live in helpers/flows.cjs).
 "use strict";
 
 // E2E test: unsaved page edits survive a reload and a save the API never got
@@ -251,6 +249,34 @@ async function draftsKept() {
   }, SITE);
 }
 
+// Whether the editor is keeping this page's edits yet (it starts once the
+// page has settled after Edit).
+async function draftKeeperReady() {
+  return waitFor(
+    async () =>
+      page.evaluate(async () => {
+        const mod = await import(
+          new URL(
+            "build/es6/node_modules/@haxtheweb/haxcms-elements/lib/core/utils/HAXCMSPageDrafts.js",
+            document.baseURI,
+          ).href
+        );
+        return mod.pageDraftDiffers() !== null;
+      }),
+    20000,
+  );
+}
+
+// Builds from webcomponents PR #1894 on keep edits from the first typed
+// character; before that, typing in the seconds before the page settled was
+// not kept when its save failed.
+async function keepsEarlyTyping() {
+  return page.evaluate(() => {
+    const editor = customElements.get("haxcms-site-editor");
+    return !!(editor && editor.prototype._watchEarlyTyping);
+  });
+}
+
 async function restoreOffered() {
   const accepted = await acceptAdminConfirm(page, "restore unsaved", 20000);
   return accepted && accepted.accepted ? accepted : null;
@@ -335,6 +361,10 @@ test(
     }, 20000);
     await openPage();
     await enterEdit();
+    // with the fix, type at once: that is the case that lost edits
+    if (!(await keepsEarlyTyping())) {
+      assert.ok(await draftKeeperReady(), "the page's edits are being kept");
+    }
     await typeAtEnd(second);
     await page.setRequestInterception(true);
     const drop = (req) => {
