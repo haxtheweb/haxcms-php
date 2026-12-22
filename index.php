@@ -60,6 +60,22 @@ if (getenv('HAXCMS_PLUGINS') !== 'off' && strpos((string) ($_SERVER['REQUEST_URI
         exit;
     }
 }
+// haxtheweb/issues#3548: a renamed site's old address goes to the new one,
+// files included. Never stored by the browser: the old name can be given to
+// another site later
+include_once __DIR__ . '/system/backend/php/lib/SiteAddress.php';
+if (
+    isset($_SERVER['REQUEST_URI']) &&
+    isset($_SERVER['REQUEST_METHOD']) &&
+    ($_SERVER['REQUEST_METHOD'] === 'GET' || $_SERVER['REQUEST_METHOD'] === 'HEAD')
+) {
+    $renamedSiteAddress = SiteAddress::redirectForUri($HAXCMS, $_SERVER['REQUEST_URI']);
+    if ($renamedSiteAddress !== '' && !headers_sent()) {
+        header('Cache-Control: no-store');
+        header('Location: ' . $renamedSiteAddress, true, 301);
+        exit;
+    }
+}
 // haxtheweb/issues#3542 A12: a page under a site that does not exist (its
 // folder is missing, so the .htaccess sent it here) answers a real 404 page,
 // never the dashboard shell; haxcms-nodejs answers the same page

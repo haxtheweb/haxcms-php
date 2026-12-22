@@ -4304,6 +4304,12 @@ class HAXCMS
             // 400. Same as haxcms-nodejs connectionSettings.js.
             $settings->sharedUserScope = true;
         }
+        // haxtheweb/issues#3548: the workbench offers "Change address" only
+        // where this server allows it. Same as haxcms-nodejs.
+        include_once dirname(__FILE__) . '/SiteAddress.php';
+        if (SiteAddress::isRenameEnabled($this)) {
+            $settings->siteRename = true;
+        }
         // allow for overrides in config.php
         if (isset($this->config->appJWTConnectionSettings)) {
             foreach ($this->config->appJWTConnectionSettings as $key => $value) {
