@@ -1,3 +1,5 @@
+// Same spec as haxcms-nodejs test/e2e/page-drafts.e2e.test.cjs (keep the two in step;
+// the backend differences live in helpers/flows.cjs).
 "use strict";
 
 // E2E test: unsaved page edits survive a reload and a save the API never got
