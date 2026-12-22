@@ -38,6 +38,11 @@ return function ($context) {
         $fail(400, 'invalid links value (at most ' . LinkChecker::MAX_LINKS . ' per request)');
         return;
     }
+    if (!LinkChecker::isAvailable()) {
+        error_log('HAXcms: outside links cannot be checked, the PHP curl extension is missing; install php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '-curl and restart PHP-FPM');
+        $fail(500, "Outside links can't be checked because this server is missing the PHP curl extension");
+        return;
+    }
     // every page, published or not: authors fix links in drafts too
     $siteHtml = '';
     $items = SiteRouteUtils::getOrderedItems($site);

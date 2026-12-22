@@ -67,6 +67,16 @@ if [ -n "$mpm" ]; then
   row "Apache MPM" "$mpm" "mpm_event" "$([ "$mpm" = mpm_event ] && echo yes || echo no)"
 fi
 
+# extensions HAXcms needs, the same list as scripts/haxcms-tune.sh
+mods=$("$fpm" -m 2>/dev/null)
+ver=${fpm##*php-fpm}
+missing=""
+for e in curl:curl gd:gd mbstring:mbstring dom:xml simplexml:xml xmlreader:xml xmlwriter:xml zip:zip; do
+  grep -qix "${e%%:*}" <<< "$mods" && continue
+  case " $missing " in *" php$ver-${e#*:} "*) ;; *) missing="$missing php$ver-${e#*:}";; esac
+done
+row "PHP extensions" "$([ -z "$missing" ] && echo "all loaded" || echo missing)" "$(echo ${missing:-all loaded})" "$([ -z "$missing" ] && echo yes || echo no)"
+
 op=$(ini opcache.enable)
 row "opcache.enable" "${op:-not loaded}" "On" "$([ "$op" = On ] && echo yes || echo no)"
 v=$(ini opcache.memory_consumption);      row "opcache.memory_consumption" "$v" "128 or more" "$(atleast "$v" 128)"
@@ -107,4 +117,7 @@ for p in "${problems[@]}"; do echo "  - $p"; done
 echo
 echo "To apply them: sudo bash scripts/haxcms-tune.sh (it only raises settings, sizes the"
 echo "pool for this machine, backs up the pool file and reloads PHP-FPM)."
+if [ -n "$missing" ]; then
+  echo "It does not install extensions. For those: sudo apt-get install -y$missing && sudo systemctl restart php$ver-fpm"
+fi
 exit 1
