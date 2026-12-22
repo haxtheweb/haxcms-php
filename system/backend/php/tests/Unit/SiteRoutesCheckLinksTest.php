@@ -19,12 +19,14 @@ class SiteRoutesCheckLinksTest extends TestCase
     protected function setUp(): void
     {
         LinkChecker::resetForTesting();
+        LinkChecker::$curlAvailable = true;
         $this->savedHaxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
         $GLOBALS['HAXCMS'] = new SiteRoutesCheckLinksHaxcmsStub(1000);
     }
 
     protected function tearDown(): void
     {
+        LinkChecker::resetForTesting();
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         }
@@ -88,6 +90,21 @@ class SiteRoutesCheckLinksTest extends TestCase
             $this->assertSame('skipped', $row['state']);
             $this->assertSame('not-in-site', $row['reason']);
         }
+    }
+
+    public function testServerWithoutCurlSaysSoInsteadOfServerError(): void
+    {
+        LinkChecker::$curlAvailable = false;
+        $log = ini_set('error_log', '/dev/null');
+        try {
+            $result = $this->invoke($this->makeSite(), array('links' => array('http://93.184.215.14/ok')));
+        }
+        finally {
+            ini_set('error_log', (string) $log);
+        }
+        $this->assertSame(500, $result['data']['status']);
+        $this->assertStringContainsString('missing the PHP curl extension', $result['data']['data']['message']);
+        $this->assertNotSame('Server error', $result['data']['data']['message']);
     }
 
     public function testSpentBudgetReturns429(): void

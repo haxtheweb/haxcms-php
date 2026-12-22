@@ -1,8 +1,8 @@
 language: php
 
 php:
-  - 7.4
-dist: bionic
+  - 8.3
+dist: noble
 os:
   - linux
 matrix:
@@ -21,6 +21,6 @@ before_install:
 
   - sudo apt-get update > /dev/null
   # install base requirements
-  - sudo bash scripts/install/ubuntu20.04.sh
+  - sudo bash scripts/install/ubuntu24.04.sh
 script:
   - bash scripts/haxtheweb.sh admin admin
