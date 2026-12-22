@@ -375,17 +375,17 @@
                 },
                 {
                         "name": "guzzlehttp/guzzle",
-                        "version": "7.19.0",
-                        "version_normalized": "7.19.0.0",
+                        "version": "7.19.1",
+                        "version_normalized": "7.19.1.0",
                         "source": {
                                 "type": "git",
                                 "url": "https://github.com/guzzle/guzzle.git",
-                                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324"
+                                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
                         },
                         "dist": {
                                 "type": "zip",
-                                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
-                                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
+                                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                                 "shasum": ""
                         },
                         "require": {
@@ -414,7 +414,7 @@
                                 "ext-intl": "Required for Internationalized Domain Name (IDN) support",
                                 "psr/log": "Required for using the Log middleware"
                         },
-                        "time": "2026-12-15T23:25:19+00:00",
+                        "time": "2026-12-17T00:46:39+00:00",
                         "type": "library",
                         "extra": {
                                 "bamarni-bin": {
@@ -486,7 +486,7 @@
                         ],
                         "support": {
                                 "issues": "https://github.com/guzzle/guzzle/issues",
-                                "source": "https://github.com/guzzle/guzzle/tree/7.19.0"
+                                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
                         },
                         "funding": [
                                 {
@@ -4198,17 +4198,17 @@
                 },
                 {
                         "name": "twig/twig",
-                        "version": "v3.31.1",
-                        "version_normalized": "3.31.1.0",
+                        "version": "v3.32.1",
+                        "version_normalized": "3.32.1.0",
                         "source": {
                                 "type": "git",
                                 "url": "https://github.com/twigphp/Twig.git",
-                                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
                         },
                         "dist": {
                                 "type": "zip",
-                                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                                 "shasum": ""
                         },
                         "require": {
@@ -4223,7 +4223,7 @@
                                 "psr/container": "^1.0|^2.0",
                                 "symfony/phpunit-bridge": "^5.4.9|^6.4|^7.0"
                         },
-                        "time": "2026-11-24T12:48:40+00:00",
+                        "time": "2026-12-21T07:59:46+00:00",
                         "type": "library",
                         "installation-source": "dist",
                         "autoload": {
@@ -4265,7 +4265,7 @@
                         ],
                         "support": {
                                 "issues": "https://github.com/twigphp/Twig/issues",
-                                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
                         },
                         "funding": [
                                 {
