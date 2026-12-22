@@ -36,7 +36,11 @@ jobs:
       UBUNTU: ${{ matrix.ubuntu }}
     steps:
       - name: Install what a server image already has
-        run: apt-get update && apt-get install -y sudo git ca-certificates
+        # sudo would drop DEBIAN_FRONTEND, and package questions then wait for
+        # an answer nobody gives
+        run: |
+          apt-get update && apt-get install -y sudo git ca-certificates
+          echo 'Defaults env_keep += "DEBIAN_FRONTEND"' > /etc/sudoers.d/keep-debian-frontend
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
