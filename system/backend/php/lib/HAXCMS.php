@@ -202,7 +202,9 @@ class HAXCMS
         if (is_dir(HAXCMS_ROOT . '/_config')) {
             $this->configDirectory = HAXCMS_ROOT . '/_config';
             if (!is_dir($this->configDirectory . '/settings')) {
-                @mkdir($this->configDirectory . '/settings', 0777, true);
+                // Security (SEC-INSTALL): the settings folder holds secrets, so only its owner gets in, whatever the
+                // server's umask is (the same mode haxcms-nodejs creates it with)
+                @mkdir($this->configDirectory . '/settings', 0700, true);
             }
             // setup cache bin
             try {

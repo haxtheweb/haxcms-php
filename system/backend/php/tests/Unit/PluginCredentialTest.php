@@ -107,6 +107,26 @@ class PluginCredentialTest extends TestCase
         $this->assertNull($this->send('GET', 'v1/plugins/contributions')['asked'][1]['plugin']);
     }
 
+    public function testAnAddressThatNamesBothApisIsRefusedBeforeAnyPluginIsAsked(): void
+    {
+        foreach ([
+            ['GET', 'site', 'z/system/api/v1/configuration/api-keys'],
+            ['POST', 'site', 'z/system/api/v1/session/refresh'],
+            ['GET', 'site', 'z/System/Api/v1/session'],
+            ['GET', 'system', 'v1/sites/x/api/v1/items'],
+            ['GET', 'site', 'system/api'],
+        ] as $case) {
+            $r = $this->send($case[0], $case[2], null, $case[1]);
+            $this->assertTrue($r['answered'], $case[2]);
+            $this->assertSame(400, http_response_code(), $case[2]);
+            $this->assertSame(400, $r['body']['status'], $case[2]);
+            $this->assertCount(0, array_filter($r['asked'], function ($a) { return ($a['hook'] ?? null) === 'rest.before.request' || isset($a['path']); }), $case[2]);
+        }
+        // a path that only looks alike is one API's
+        $r = $this->send('GET', 'v1/items', null, 'site');
+        $this->assertFalse($r['answered']);
+    }
+
     public function testAPluginsOwnPageShowsOnlyWhatCoreWrote(): void
     {
         $html = HAXCMSPluginRoutes::pluginPage('demo-page', '<b>"x"', '/system/api/v1/plugins/demo/assets/a.js');

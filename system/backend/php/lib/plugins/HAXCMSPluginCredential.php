@@ -60,6 +60,13 @@ class HAXCMSPluginCredential
         $suffix = ltrim((string) $suffix, '/');
         // what is decided on is one spelling of the path (haxcms-nodejs matches routes in any letter case)
         $path = rtrim(strtolower(($scope === 'site' ? '/x/api/' : '/system/api/') . $suffix), '/');
+        // Security (SEC-ROUTE): one address, one API. This router serves what it decides on, but haxcms-nodejs mounts
+        // its routes under the sites folder as well, where an address naming both APIs could be read as one and
+        // served as the other; both backends refuse it the same way, before any plugin is asked
+        if (preg_match_all('#/(?:system|x)/api(?=/|$)#', $path) > 1) {
+            self::refuse(400, 'this address names more than one API');
+            return true;
+        }
         $answer = $h->fire('rest.before.request', array_merge([
             'method' => $method,
             'path' => $path,
