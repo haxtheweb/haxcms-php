@@ -223,4 +223,68 @@ class PluginEnableScopesTest extends TestCase
         $this->assertTrue(HAXCMSPluginEngine::offeredBySitePlugins(null, 'giphy'));
         $this->assertFalse(HAXCMSPluginEngine::offeredBySitePlugins([], 'giphy'));
     }
+
+    public function testASiteThatIsTheWholeHaxcmsSetsASystemApiKey(): void
+    {
+        $s = $this->site();
+        $root = $s['o']['root'];
+        $this->writeSitePlugins($root, null);
+        $had = $GLOBALS['HAXCMS'] ?? null;
+        $as = function ($config) {
+            $GLOBALS['HAXCMS'] = new class ((object) $config) {
+                public $config;
+                public function __construct($config)
+                {
+                    $this->config = $config;
+                }
+                public function getDeploymentProfile()
+                {
+                    return $this->config->deploymentProfile ?? 'single-site';
+                }
+            };
+        };
+        $editable = function () use ($s) {
+            return $this->entry(HAXCMSPluginSystem::registry($s['site'], $s['o']), 'flickr')['settingsEditable'];
+        };
+        $save = function ($key) use ($s) {
+            return HAXCMSPluginSystem::saveSettings($s['site'], 'flickr', ['apiKey' => $key], $s['o']);
+        };
+        try {
+            $as(['deploymentProfile' => 'self-hosted-multi-site']);
+            $this->assertSame(200, HAXCMSPluginSystem::enable($s['site'], 'flickr', $s['o'])['status']);
+            // many sites, HAXiam (a site owner is not the administrator), and an older config that names no profile
+            foreach ([
+                ['deploymentProfile' => 'self-hosted-multi-site'],
+                ['deploymentProfile' => 'haxiam-managed'],
+                ['deploymentProfile' => 'single-site', 'iam' => true],
+                [],
+            ] as $config) {
+                $as($config);
+                $this->assertFalse($editable(), json_encode($config));
+                $this->assertSame(409, $save('no')['status'], json_encode($config));
+            }
+            $as(['deploymentProfile' => 'single-site']);
+            $this->assertTrue($editable());
+            $r = $save('k-123');
+            $this->assertSame(200, $r['status']);
+            $this->assertSame('active', $r['body']['status']);
+            // kept with the system's secrets, nowhere in the site's folder
+            $this->assertStringContainsString('k-123', file_get_contents("$root/_config/plugins/secrets/flickr.json"));
+            $dir = $s['site']->directory . '/' . $s['site']->manifest->metadata->site->name;
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->isFile()) {
+                    $this->assertStringNotContainsString('k-123', file_get_contents($file->getPathname()));
+                }
+            }
+            // a config folder inside the site's own folder would publish the key with it
+            HAXCMSPluginSystem::reset();
+            $inside = $this->entry(HAXCMSPluginSystem::registry($s['site'], ['root' => $dir]), 'flickr');
+            $this->assertTrue($inside['settingsForm']);
+            $this->assertFalse($inside['settingsEditable']);
+        } finally {
+            HAXCMSPluginSystem::reset();
+            HAXCMSPluginSystem::disable($s['site'], 'flickr', $s['o']);
+            $GLOBALS['HAXCMS'] = $had;
+        }
+    }
 }
