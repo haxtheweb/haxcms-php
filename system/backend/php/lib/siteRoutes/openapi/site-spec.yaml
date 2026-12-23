@@ -6645,6 +6645,9 @@ components:
         settingsForm:
           type: boolean
           description: The plugin declares a settings form with at least one field
+        settingsEditable:
+          type: boolean
+          description: Whether the settings form is saved in this scope, from the manifest's settingsScope; saving it anywhere else answers 409, so a screen offers it only when true
         admin:
           type: object
           nullable: true
