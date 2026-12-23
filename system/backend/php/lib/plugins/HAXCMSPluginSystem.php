@@ -1348,7 +1348,15 @@ class HAXCMSPluginSystem
             $clean[$k] = $v;
         }
         $r = $h->saveConfig($id, $clean);
-        return $r['status'] !== 200 ? $r : ['status' => 200, 'body' => $h->settingsView($id)];
+        if ($r['status'] !== 200) {
+            return $r;
+        }
+        // a site plugin that writes managed files (the feeds plugin's rss.xml) writes them again when its settings
+        // change, not at the next page save; rebuild() never throws, so the stored settings stand
+        if ($site && in_array('output:managedFiles', $p->manifest['capabilities'] ?? [], true)) {
+            self::rebuild($site, 'save', $opts);
+        }
+        return ['status' => 200, 'body' => $h->settingsView($id)];
     }
 
     /** A veto as the site API answers it (the shape saveNode, deleteNode and saveManifest return). */

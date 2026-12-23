@@ -94,6 +94,13 @@ class FileContentScannerTest extends TestCase
         $this->assertSame(array('files/clip.mp4', 'files/hero.jpg'), $paths);
     }
 
+    public function testExtractsTheFileACsvRenderDraws(): void
+    {
+        // haxtheweb/issues#3559 S5
+        $html = '<csv-render csv-file="files/scores.csv" caption="Scores"></csv-render>';
+        $this->assertSame(array('files/scores.csv'), FileContentScanner::extractFileReferences($html));
+    }
+
     public function testExtractsFilePathsFromPosterAttribute(): void
     {
         // video-player poster frame

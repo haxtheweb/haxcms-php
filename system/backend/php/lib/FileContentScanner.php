@@ -40,9 +40,10 @@ class FileContentScanner
         // Collect every src="...", href="...", source="...", and poster="..."
         // value. Match single and double-quoted attribute values
         // (case-insensitive tag/attr names). source= covers media-image and
-        // video-player; poster= covers video-player poster frames.
+        // video-player; poster= covers video-player poster frames; csv-file=
+        // is the table csv-render draws.
         $paths = array();
-        if (preg_match_all('/\b(?:src|href|source|poster)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $html, $matches, PREG_SET_ORDER) !== false) {
+        if (preg_match_all('/\b(?:src|href|source|poster|csv-file)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $html, $matches, PREG_SET_ORDER) !== false) {
             foreach ($matches as $match) {
                 $value = isset($match[1]) && $match[1] !== '' ? $match[1] : (isset($match[2]) ? $match[2] : '');
                 $normalized = self::normalizeFileReference($value);

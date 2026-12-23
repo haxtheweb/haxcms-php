@@ -980,6 +980,82 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
     }
 
     #[TestDox('contents: contents that are not HTML are refused with a 400')]
+    // =========================================================================
+    // metadata.updated: when a page last changed (haxtheweb/issues#3559 S3)
+    // =========================================================================
+
+    /** stamp every page with an old date, as if it was last changed long ago */
+    private function agePages(): void
+    {
+        $file = $this->siteDir() . '/site.json';
+        $manifest = json_decode(file_get_contents($file));
+        foreach ($manifest->items as $item) {
+            $item->metadata->updated = 1000000;
+        }
+        file_put_contents($file, json_encode($manifest));
+    }
+
+    private function updatedDates(): array
+    {
+        $out = array();
+        foreach ($this->readItems() as $item) {
+            $out[$item->title] = $item->metadata->updated === 1000000 ? 'kept' : 'new';
+        }
+        return $out;
+    }
+
+    public function testUpdatedASaveThatChangesNothingKeepsEveryPagesDate(): void
+    {
+        $this->buildTwoPageSite(true);
+        $this->agePages();
+        $result = $this->save(array_map(function ($i) { return $this->sent($i); }, $this->readItems()));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array('A' => 'kept', 'B' => 'kept'), $this->updatedDates());
+    }
+
+    public function testUpdatedOnlyThePageASaveRenamesGetsANewDate(): void
+    {
+        $this->buildTwoPageSite(true);
+        $this->agePages();
+        $result = $this->save(array(
+            $this->sent($this->byTitle('A')),
+            $this->sent($this->byTitle('B'), array('title' => 'Renamed')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array('A' => 'kept', 'Renamed' => 'new'), $this->updatedDates());
+    }
+
+    public function testUpdatedAMovedPageAndAPageGivenNewContentGetANewDate(): void
+    {
+        $this->buildTwoPageSite(false);
+        $this->agePages();
+        $a = $this->byTitle('A');
+        $result = $this->save(array(
+            $this->sent($a),
+            $this->sent($this->byTitle('B'), array('parent' => $a->id, 'indent' => 1, 'order' => 0)),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array('A' => 'kept', 'B' => 'new'), $this->updatedDates());
+        $this->agePages();
+        $result = $this->save(array(
+            $this->sent($this->byTitle('A'), array('contents' => '<p>Rewritten</p>')),
+            $this->sent($this->byTitle('B')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array('A' => 'new', 'B' => 'kept'), $this->updatedDates());
+    }
+
+    public function testUpdatedAddingAPageDatesTheNewPageAndLeavesTheOthers(): void
+    {
+        $this->buildTwoPageSite(true);
+        $this->agePages();
+        $items = array_map(function ($i) { return $this->sent($i); }, $this->readItems());
+        $items[] = $this->newPage('c', 'C', array('order' => 2));
+        $result = $this->save($items);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(array('A' => 'kept', 'B' => 'kept', 'C' => 'new'), $this->updatedDates());
+    }
+
     public function testContentsThatAreNotHtmlAreRefused(): void
     {
         $this->buildTwoPageSite();

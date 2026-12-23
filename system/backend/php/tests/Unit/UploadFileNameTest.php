@@ -73,6 +73,16 @@ class UploadFileNameTest extends FaultInjectionTestCase
         $this->assertSame(array('a-b-c-d.png'), $this->filesOnDisk());
     }
 
+    // haxtheweb/issues#3559 S12: ".php" is taken off the name before the type
+    // is checked, and the refusal said "files with no extension"
+    public function testARefusedExecutableIsNamedByTheExtensionItWasSentWith(): void
+    {
+        $res = $this->upload('notes.php', self::png(0, 0, 0));
+        $this->assertSame(400, $res['status'], json_encode($res['body']));
+        $this->assertStringContainsString('.php files are not among', json_encode($res['body']));
+        $this->assertSame(array(), $this->filesOnDisk());
+    }
+
     public function testASecondUploadOfTheSameNameGetsAnUnderscoreSuffix(): void
     {
         $pink = self::png(255, 0, 170);

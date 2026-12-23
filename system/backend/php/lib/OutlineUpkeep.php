@@ -422,4 +422,92 @@ class OutlineUpkeep {
       }
     }
   }
+
+  /**
+   * What a page says about itself, for telling whether a save changed it:
+   * everything site.json holds for the page except the dates and the file list
+   * a save rebuilds on its own. An absent value and an empty one (false, "",
+   * null, an empty list or object) read the same, so a save that only writes a
+   * default out in full is not a change. Same in haxcms-nodejs
+   * outlineUpkeep.pageState.
+   * @return string
+   */
+  public static function pageState($page) {
+    $metadata = isset($page->metadata) ? (array) $page->metadata : array();
+    unset($metadata['updated'], $metadata['created'], $metadata['files']);
+    return (string) json_encode(self::tidyState(array(
+      'title' => $page->title ?? null,
+      'slug' => $page->slug ?? null,
+      'description' => $page->description ?? null,
+      'parent' => $page->parent ?? null,
+      'order' => empty($page->order) ? null : $page->order,
+      'indent' => empty($page->indent) ? null : $page->indent,
+      'location' => $page->location ?? null,
+      'metadata' => $metadata,
+    )), JSON_INVALID_UTF8_SUBSTITUTE);
+  }
+
+  private static function tidyState($value) {
+    if ($value === null || $value === false || $value === '') {
+      return null;
+    }
+    if (is_object($value)) {
+      $value = get_object_vars($value);
+    }
+    if (is_array($value)) {
+      if (count($value) === 0) {
+        return null;
+      }
+      if (array_is_list($value)) {
+        return array_map(array(self::class, 'tidyState'), $value);
+      }
+      ksort($value, SORT_STRING);
+      $out = array();
+      foreach ($value as $key => $entry) {
+        $kept = self::tidyState($entry);
+        if ($kept !== null) {
+          $out[$key] = $kept;
+        }
+      }
+      return count($out) > 0 ? $out : null;
+    }
+    return $value === true ? 'true' : (string) $value;
+  }
+
+  /**
+   * The pages as they are before a bulk save.
+   * @return array id => array('state' => string, 'updated' => mixed)
+   */
+  public static function rememberPages($items) {
+    $known = array();
+    foreach ($items as $item) {
+      $known[(string) $item->id] = array(
+        'state' => self::pageState($item),
+        'updated' => $item->metadata->updated ?? null,
+      );
+    }
+    return $known;
+  }
+
+  /**
+   * A bulk save sends every page, but "updated" says when a page last changed:
+   * a page that comes out of the save as it went in gets its date back
+   * (haxtheweb/issues#3559). Same in haxcms-nodejs
+   * outlineUpkeep.keepUnchangedDates.
+   * @param array $items outline items after the save
+   * @param array $known rememberPages() from before it
+   * @param array $rewritten page id => true for pages whose content this save wrote
+   */
+  public static function keepUnchangedDates($items, $known, $rewritten) {
+    foreach ($items as $item) {
+      $id = (string) $item->id;
+      if (
+        isset($known[$id]['updated'], $item->metadata) &&
+        !isset($rewritten[$id]) &&
+        $known[$id]['state'] === self::pageState($item)
+      ) {
+        $item->metadata->updated = $known[$id]['updated'];
+      }
+    }
+  }
 }

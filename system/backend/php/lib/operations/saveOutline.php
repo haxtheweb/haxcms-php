@@ -407,6 +407,10 @@ trait OperationsRouteSaveOutline {
         $this->rawParams['items'] = $normalizedItems;
         $items = $this->rawParams['items'];
         $itemMap = array();
+        // the pages as they are now, and the ids of the ones whose content this
+        // save writes: a page the save does not change keeps its "updated" date
+        $pagesBefore = OutlineUpkeep::rememberPages($original);
+        $rewritten = array();
         // pages this save deletes, as they were: (object) id, parent, order
         $deleted = array();
         // page id => the trash entry its folder went to
@@ -938,6 +942,7 @@ trait OperationsRouteSaveOutline {
               $shouldWriteAlternate = true;
             }
             if ($shouldWriteAlternate) {
+              $rewritten[(string) $page->id] = true;
               $site->writePageAlternateFormats($page, $alternateContent);
             }
             // #3043: rebuild page.metadata.files from a content path-scan so
@@ -1105,6 +1110,7 @@ trait OperationsRouteSaveOutline {
         // indent, outdent, delete or rescued orphan leaves no gap or repeat
         // behind. Only order values change. Same in haxcms-nodejs saveOutline.
         OutlineUpkeep::compactSiblingOrders($site->manifest->items);
+        OutlineUpkeep::keepUnchangedDates($site->manifest->items, $pagesBefore, $rewritten);
         $site->manifest->metadata->site->updated = time();
         $site->manifest->save();
         // rebuild managed files after manifest changes that may affect generated output

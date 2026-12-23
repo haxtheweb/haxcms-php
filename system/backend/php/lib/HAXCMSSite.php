@@ -4297,12 +4297,13 @@ class HAXCMSSite
             $pageSlug = ltrim((string) $page->slug, '/');
           }
           $pageUrlForStructuredData = SanitizeContent::sanitizeURLValue(rtrim((string) $this->manifest->metadata->site->domain, '/') . '/' . $pageSlug, '');
-          $canonical = '  <link rel="canonical" href="' . SanitizeContent::escapeHTMLAttribute($pageUrlForStructuredData) . '" />' . "\n";
         }
-        else {
-          $pageUrlForStructuredData = SanitizeContent::sanitizeURLValue($domain, '');
-          $canonical = '  <link rel="canonical" href="' . SanitizeContent::escapeHTMLAttribute($pageUrlForStructuredData) . '" />' . "\n";
-        }
+        // only an absolute address: an empty or relative one resolves against
+        // the page's <base>, so every page would name the home page as its
+        // canonical (haxtheweb/issues#3559). Same in haxcms-nodejs
+        $canonical = preg_match('/^https?:\/\//i', $pageUrlForStructuredData)
+          ? '  <link rel="canonical" href="' . SanitizeContent::escapeHTMLAttribute($pageUrlForStructuredData) . '" />' . "\n"
+          : '';
       }
       else {
         $canonical = '';
@@ -4326,7 +4327,10 @@ class HAXCMSSite
           $nextResource = '  <link rel="next" href="' . SanitizeContent::escapeHTMLAttribute($this->manifest->items[$currentId+1]->slug) . '" />' . "\n";
         }
       }
-      $safeDomain = SanitizeContent::escapeHTMLAttribute($pageUrlForStructuredData);
+      // the same rule as the canonical above: an absolute address or no tag
+      $ogUrl = preg_match('/^https?:\/\//i', $pageUrlForStructuredData)
+        ? '  <meta name="og:url" property="og:url" content="' . SanitizeContent::escapeHTMLAttribute($pageUrlForStructuredData) . '" />' . "\n"
+        : '';
       // social cards need an absolute image URL; relative paths resolve
       // against the site domain when one is set
       $socialImageUrl = SanitizeContent::sanitizeURLValue($this->getSocialShareImage($page), '');
@@ -4406,8 +4410,7 @@ class HAXCMSSite
   <meta name="og:site_name" property="og:site_name" content="' . SanitizeContent::escapeHTMLAttribute($this->manifest->title) . '" />
   <meta name="og:title" property="og:title" content="' . $title . '" />
   <meta name="og:type" property="og:type" content="' . $ogType . '" />
-  <meta name="og:url" property="og:url" content="' . $safeDomain . '" />
-  <meta name="og:description" property="og:description" content="' . $description . '" />
+' . $ogUrl . '  <meta name="og:description" property="og:description" content="' . $description . '" />
 ' . ($safeSocialImage != '' ? '  <meta name="og:image" property="og:image" content="' . $safeSocialImage . '" />
 ' : '') . '  <meta name="twitter:card" property="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" property="twitter:title" content="' . $title . '" />
