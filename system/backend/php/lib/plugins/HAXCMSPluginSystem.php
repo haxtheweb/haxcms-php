@@ -1163,7 +1163,7 @@ class HAXCMSPluginSystem
             $e['scope'] = in_array($e['id'], $system['enabled'], true) ? 'system' : (in_array($e['id'], $own, true) ? 'site' : null);
             // whether this scope saves its settings form, so a screen only offers one it can save (spec/03)
             $p = $h->get($e['id']);
-            $e['settingsEditable'] = $e['settingsForm'] === true && self::savesSettingsIn($site, $p ? $p->manifest : []);
+            $e['settingsEditable'] = $e['settingsForm'] === true && self::savesSettingsIn($site, $p ? $p->manifest : [], $opts);
             if (!$site) {
                 $e['sites'] = $using[$e['id']] ?? [];
             }
@@ -1311,10 +1311,42 @@ class HAXCMSPluginSystem
     }
 
     // ---- settings (spec/13 section 7) ----
-    /** A system screen saves system settings; a site saves its own only when settingsScope is site or both. */
-    private static function savesSettingsIn($site, $manifest)
+    /**
+     * Whether this site is the whole HAXcms (spec/03, Single-site settings): one site served on its own, with no
+     * system screen to keep system settings in, so Site Settings saves them. The config has to say single-site: a
+     * config with no profile is an older install, which may serve many sites. Never on HAXiam, where a site owner is
+     * not the administrator.
+     *
+     * Security (haxtheweb/issues#3447): never when the system config folder is inside the site's own folder. That
+     * folder is committed and published, and system settings include API keys.
+     */
+    private static function siteIsSystem($site, array $opts = [])
     {
-        return ($manifest['settingsScope'] ?? 'system') !== ($site ? 'system' : 'site');
+        $config = $GLOBALS['HAXCMS']->config ?? null;
+        if (!$site || !isset($site->directory, $site->manifest->metadata->site->name) || !is_object($config) || !empty($config->iam)) {
+            return false;
+        }
+        if (strtolower((string) ($config->deploymentProfile ?? '')) !== 'single-site') {
+            return false;
+        }
+        $real = function ($p) {
+            $r = realpath($p);
+            return rtrim(str_replace('\\', '/', $r === false ? $p : $r), '/') . '/';
+        };
+        return strpos($real(self::configDirOf($opts)), $real(self::siteDirectory($site))) !== 0;
+    }
+
+    /**
+     * Whether a scope saves a plugin's settings: the system saves system settings, a site its own (settingsScope site
+     * or both), and a site that is the whole HAXcms saves both kinds.
+     */
+    private static function savesSettingsIn($site, $manifest, array $opts = [])
+    {
+        $scope = $manifest['settingsScope'] ?? 'system';
+        if (!$site) {
+            return $scope !== 'site';
+        }
+        return $scope !== 'system' || self::siteIsSystem($site, $opts);
     }
 
     /** A plugin's settings form and values for the system ($site null) or one site; secrets come back as set or not. */
@@ -1327,7 +1359,8 @@ class HAXCMSPluginSystem
 
     /**
      * Save a plugin's settings. The system saves system-scope settings; a site saves its own only for a plugin whose
-     * settingsScope is site or both. A secret left out or sent empty keeps its stored value.
+     * settingsScope is site or both, unless the site is the whole HAXcms (siteIsSystem). System settings go to the
+     * system config folder either way. A secret left out or sent empty keeps its stored value.
      */
     public static function saveSettings($site, $id, $values, array $opts = [])
     {
@@ -1336,7 +1369,7 @@ class HAXCMSPluginSystem
         if (!$p || $p->status === 'available' || $p->status === 'refused') {
             return ['status' => 404, 'body' => ['error' => 'not installed']];
         }
-        if (!self::savesSettingsIn($site, $p->manifest)) {
+        if (!self::savesSettingsIn($site, $p->manifest, $opts)) {
             return ['status' => 409, 'body' => ['error' => 'these settings are not saved in this scope']];
         }
         $secret = $h->secretFields($p);
