@@ -441,6 +441,21 @@ class ConvertHaxcmsZipToSiteTest extends TestCase
         $this->assertNotNull($response['data']['config'], 'the rest still comes back');
     }
 
+    public function testThePluginsTheSiteHadOnComeBackAsIds(): void
+    {
+        $plugins = function ($enabled) {
+            return $this->importZip($this->zipWithConfig(null, function ($dir) use ($enabled) {
+                if ($enabled !== null) {
+                    mkdir($dir . '/_config/plugins', 0755, true);
+                    file_put_contents($dir . '/_config/plugins/enabled.json', json_encode(array('schemaVersion' => 1, 'enabled' => $enabled)));
+                }
+            }))['data']['plugins'];
+        };
+        $this->assertSame(array('comments', 'quick-poll'), $plugins(array('quick-poll', 'comments', 'comments')));
+        $this->assertNull($plugins(array('../../x')), 'a list that is not one of ids is left out');
+        $this->assertNull($plugins(null));
+    }
+
     public function testOnlyTheSiteConfigFilesAreRead(): void
     {
         $response = $this->importZip($this->zipWithConfig(null, function ($dir) {

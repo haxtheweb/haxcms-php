@@ -7,7 +7,7 @@
  * haxcms-nodejs src/lib/kitPlugins.js.
  *
  * Invariants:
- * - only a Kit the backend resolved itself names plugins, never the request:
+ * - for a Kit, only the one the backend resolved names plugins, never the request:
  *   build.plugins can only narrow the Kit's own list, an id the Kit doesn't
  *   name is skipped (not-in-kit);
  * - with no build.plugins every plugin the Kit names is asked for, as the
@@ -18,6 +18,10 @@
  * - dependencies the Kit also names are turned on first; one the Kit
  *   doesn't name is never turned on for it, the plugin is skipped with the
  *   engine's refusal and its missing dependencies;
+ * - an imported site (haxtheweb/issues#3521) carries the ids it had on in its
+ *   own _config; the import answers them and the person is asked. Only the ids
+ *   build.plugins then names are turned on: with none sent, none is, so
+ *   importing alone never turns a plugin on (haxcms-plugins spec/03);
  * - nothing here fails site creation: what can't be turned on is reported
  *   and the site is still made.
  */
@@ -124,6 +128,31 @@ class KitPlugins
             }
         }
         return array_merge($out, $pending);
+    }
+
+    /**
+     * The plugins an imported site had on, from its own
+     * _config/plugins/enabled.json, to offer to the person importing it, or
+     * null when it names none.
+     */
+    public static function importedPlugins($site)
+    {
+        $list = HAXCMSSitePluginList::read($site);
+        return count($list['ids']) > 0 ? array_slice($list['ids'], 0, self::MAX_PLUGINS) : null;
+    }
+
+    /**
+     * Turn on, for a site just made from an import, the plugins the person
+     * kept. The same enable, order and answer as a Kit's; the request names
+     * them, because the site is the person's own and they could turn each on
+     * through its API. Null when none were asked for.
+     */
+    public static function enableImportPlugins($site, $requested, array $opts = array())
+    {
+        if (!is_array($requested) || count($requested) === 0) {
+            return null;
+        }
+        return self::enableKitPlugins($site, array('site' => array('plugins' => $requested)), $requested, $opts);
     }
 
     /**

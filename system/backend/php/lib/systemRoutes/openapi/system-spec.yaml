@@ -3363,10 +3363,11 @@ paths:
         metadata.theme.settings names one under custom/), and what the
         zip's _config kept: config (its region and template records and the
         active theme's settings, shaped like a Kit's build.config, plus
-        themeSettings.<element>.form naming that form) and lineage (its
-        kit-schema lineage, when valid), each null when the zip has none.
+        themeSettings.<element>.form naming that form), lineage (its
+        kit-schema lineage, when valid) and plugins (the ids of the plugins
+        it had on), each null when the zip has none.
         Pass them to createSite as build.siteFiles, build.config and
-        build.lineage.
+        build.lineage, and the plugins the person agrees to as build.plugins.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -5020,7 +5021,7 @@ components:
               maxItems: 50
               items:
                 type: string
-              description: "structure=from-skeleton only: the plugins the Kit names in its skeleton's site.plugins that the person kept checked (haxtheweb/issues#3521). Only narrows the Kit's own list: an id the Kit doesn't name is skipped (not-in-kit). Left out, every plugin the Kit names is asked for. Each is turned on for the new site through the same enable as POST /x/api/v1/plugins/{plugin}/enable, dependencies the Kit also names first, enable choices at their defaults. Nothing here fails creation: the result is in data.plugins. Anything but an array of strings answers 400 before anything is made."
+              description: "For structure=import: the plugins the person agreed to turn on, from the ones haxcmsToSite says the site had on; left out, none is turned on (importing alone never turns a plugin on). For structure=from-skeleton: the plugins the Kit names in its skeleton's site.plugins that the person kept checked (haxtheweb/issues#3521). Only narrows the Kit's own list: an id the Kit doesn't name is skipped (not-in-kit). Left out, every plugin the Kit names is asked for. Each is turned on for the new site through the same enable as POST /x/api/v1/plugins/{plugin}/enable, dependencies the Kit also names first, enable choices at their defaults. Nothing here fails creation: the result is in data.plugins. Anything but an array of strings answers 400 before anything is made."
             siteFiles:
               type: object
               additionalProperties: true
@@ -5436,7 +5437,8 @@ components:
           type: object
           description: >
             Present when the site was made from a Kit whose skeleton names
-            plugins, or when build.plugins was sent (haxtheweb/issues#3521):
+            plugins, or when build.plugins was sent for a Kit or an import
+            (haxtheweb/issues#3521):
             which plugins were turned on for the new site and which were
             skipped. reason is not-in-kit, invalid-id, not-installed, blocked,
             plugins-unavailable or refused (with the engine's message and any
@@ -5993,6 +5995,16 @@ components:
             haxcmsToSite from an uploaded zip: the zip's lineage
             (_config/lineage.json entries, kit-schema format, oldest first),
             or null when it has none or it breaks the lineage rules
+        plugins:
+          type: array
+          nullable: true
+          maxItems: 50
+          items:
+            type: string
+          description: >-
+            haxcmsToSite from an uploaded zip: the ids of the plugins the site
+            had on (_config/plugins/enabled.json), to offer to the person, or
+            null when it names none. Nothing is turned on by the import
         site:
           type: object
           properties:
