@@ -204,6 +204,34 @@ class OperationsSaveNodePageBreakSplitTest extends TestCase
         $this->assertStringNotContainsString('Edited words', $this->fileOf($added[0]));
     }
 
+    #[TestDox('page-break: a split page goes before the pages that followed, and no order is shared')]
+    public function testASplitPageMovesLaterPagesDown(): void
+    {
+        // haxtheweb/issues#3559 S31
+        $this->build();
+        $this->save('<page-break item-id="' . $this->ids['a'] . '" title="Rerun page" published="published"></page-break><p>1</p><page-break title="Split off" published="published"></page-break><p>2</p>');
+        $orders = array();
+        foreach ($this->readSite()->items as $item) {
+            if ($item->parent === $this->ids['p']) {
+                $orders[$item->title] = $item->order;
+            }
+        }
+        asort($orders);
+        $this->assertSame(array('Rerun page' => 0, 'Split off' => 1, 'Sibling' => 2), $orders);
+    }
+
+    #[TestDox('tags: a tag with an ampersand is stored as typed, save after save')]
+    public function testATagWithAnAmpersandDoesNotGrow(): void
+    {
+        // haxtheweb/issues#3559 S55
+        $this->build();
+        for ($i = 0; $i < 3; $i++) {
+            $tags = htmlspecialchars(implode(',', (array) ($i === 0 ? 'Quality & taste' : $this->item('a')->metadata->tags)));
+            $this->save('<page-break item-id="' . $this->ids['a'] . '" title="Rerun page" tags="' . $tags . '" published="published"></page-break><p>1</p>');
+            $this->assertSame(array('Quality & taste'), (array) $this->item('a')->metadata->tags);
+        }
+    }
+
     #[TestDox('page-break: a title-less split page gets the default title, the page keeps its own')]
     public function testTitleLessSplitPages(): void
     {

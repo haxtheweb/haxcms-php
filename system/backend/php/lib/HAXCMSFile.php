@@ -782,7 +782,9 @@ class HAXCMSFile
             $validationError = $refusal['message'];
         }
         else if ($isUploadSourceValid && !$isAllowedExtension) {
-            $refusal = self::typeRefusalData($name, HAXCMSMediaSettingsService::readMediaSettings($HAXCMS));
+            // named by the name it was sent with: the extension the person
+            // chose, before executable parts are taken off
+            $refusal = self::typeRefusalData($upload['name'], HAXCMSMediaSettingsService::readMediaSettings($HAXCMS));
             $validationError = $refusal['message'];
         }
         else if (!$isUploadSourceValid) {

@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../CommitContext.php';
+include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../StructureHistory.php';
 trait OperationsRouteNodeRevisions {
   private function nodeRevisionFailed($status, $message) {
@@ -983,6 +984,8 @@ trait OperationsRouteNodeRevisions {
       if (!isset($context['site']->manifest->metadata->site) || !is_object($context['site']->manifest->metadata->site)) {
         $context['site']->manifest->metadata->site = new stdClass();
       }
+      // the files the restored content uses, not the ones it replaced
+      FileContentScanner::rebuildPageFilesUuids($context['site'], $context['page'], $revisionContent);
       $now = time();
       $context['page']->metadata->updated = $now;
       $context['site']->manifest->metadata->site->updated = $now;

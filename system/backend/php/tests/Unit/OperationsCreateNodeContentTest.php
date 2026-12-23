@@ -751,4 +751,44 @@ class CreateNodeContentTestSite extends HAXCMSSite
     {
         return true;
     }
+
+    // haxtheweb/issues#3559 S62
+    public function testDuplicateKeepsTheTagsUnlessTheRequestSendsItsOwn(): void
+    {
+        $site = json_decode(file_get_contents($this->siteDir() . '/site.json'));
+        foreach ($site->items as $item) {
+            if ($item->id === 'item-a') {
+                if (!isset($item->metadata) || !is_object($item->metadata)) {
+                    $item->metadata = new stdClass();
+                }
+                $item->metadata->tags = array('one', 'two');
+            }
+        }
+        file_put_contents($this->siteDir() . '/site.json', json_encode($site));
+        $result = $this->create(array('title' => 'Copy of A', 'duplicate' => 'item-a'));
+        $this->assertSame(200, $result['status']);
+        $stored = json_decode(file_get_contents($this->siteDir() . '/site.json'));
+        foreach ($stored->items as $item) {
+            if ($item->id === $result['data']->id) {
+                $this->assertSame(array('one', 'two'), (array) $item->metadata->tags);
+                return;
+            }
+        }
+        $this->fail('the copy is in site.json');
+    }
+
+    // haxtheweb/issues#3559 S61
+    public function testBulkPagesAreStoredAtTheirDepthWhateverIndentWasSent(): void
+    {
+        $this->createWith(array('items' => array(
+            array('id' => 'deep-1', 'title' => 'Deep 1', 'parent' => 'item-a', 'indent' => 0, 'contents' => '<p>1</p>'),
+            array('id' => 'deep-2', 'title' => 'Deep 2', 'parent' => 'deep-1', 'indent' => 1, 'contents' => '<p>2</p>'),
+        )));
+        $depth = array();
+        foreach (json_decode(file_get_contents($this->siteDir() . '/site.json'))->items as $item) {
+            $depth[$item->id] = $item->indent;
+        }
+        $this->assertSame($depth['item-a'] + 1, $depth['deep-1']);
+        $this->assertSame($depth['item-a'] + 2, $depth['deep-2']);
+    }
 }

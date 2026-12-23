@@ -210,6 +210,30 @@ class PluginEnableScopesTest extends TestCase
         HAXCMSPluginSystem::disable(null, 'log', $s['o']);
     }
 
+    public function testSavingTheFeedsSettingsRewritesTheFeeds(): void
+    {
+        // haxtheweb/issues#3559 S9
+        $s = $this->site();
+        $manifest = $s['site']->manifest;
+        $second = clone $manifest->items[0];
+        $second->id = 'item-second';
+        $second->slug = 'second';
+        $second->title = 'Second';
+        $second->order = 1;
+        $manifest->items[] = $second;
+        $manifest->save();
+        $this->assertSame(200, HAXCMSPluginSystem::enable($s['site'], 'feeds', $s['o'])['status']);
+        $rss = $s['o']['root'] . '/_sites/' . $manifest->metadata->site->name . '/rss.xml';
+        $this->assertSame(200, HAXCMSPluginSystem::saveSettings($s['site'], 'feeds', ['limit' => 2], $s['o'])['status']);
+        $this->assertSame(2, substr_count(file_get_contents($rss), '<item>'));
+        $this->assertSame(200, HAXCMSPluginSystem::saveSettings($s['site'], 'feeds', ['limit' => 1], $s['o'])['status']);
+        $this->assertSame(1, substr_count(file_get_contents($rss), '<item>'));
+        // a page saved later, in another request
+        HAXCMSPluginSystem::reset();
+        HAXCMSPluginSystem::rebuild($s['site'], 'save', $s['o']);
+        $this->assertSame(1, substr_count(file_get_contents($rss), '<item>'));
+    }
+
     public function testASingleSiteDeploymentIgnoresTheList(): void
     {
         $GLOBALS['HAXCMS'] = new class {

@@ -473,10 +473,10 @@ class OperationsSettingsTest extends TestCase
             'seo' => array('description' => 'Café "crème"'),
         );
         $result = $this->ops->saveSeoSettings();
-        $this->assertSame('José &amp; Tom', $result->metadata->author->name);
+        $this->assertSame('José & Tom', $result->metadata->author->name);
         $this->assertSame('https://example.com/?a=1&b=2', $result->metadata->author->website);
         $this->assertSame('jose@example.com', $result->metadata->author->email);
-        $this->assertSame('Café &quot;crème&quot;', $result->description);
+        $this->assertSame('Café "crème"', $result->description);
         // the editor sends the stored values back: nothing changes
         $this->ops->params = array(
             'site_token' => 'good',
@@ -488,9 +488,9 @@ class OperationsSettingsTest extends TestCase
             'seo' => array('description' => $result->description),
         );
         $result = $this->ops->saveSeoSettings();
-        $this->assertSame('José &amp; Tom', $result->metadata->author->name);
+        $this->assertSame('José & Tom', $result->metadata->author->name);
         $this->assertSame('https://example.com/?a=1&b=2', $result->metadata->author->website);
-        $this->assertSame('Café &quot;crème&quot;', $result->description);
+        $this->assertSame('Café "crème"', $result->description);
     }
 
     // ===== saveApiKeys =====

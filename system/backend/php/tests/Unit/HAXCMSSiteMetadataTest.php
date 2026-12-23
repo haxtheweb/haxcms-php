@@ -170,6 +170,25 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringContainsString('.well-known/agent-skills/index.json', $metadata);
     }
 
+    public function testAPageHasAnAbsoluteCanonicalAndOgUrlOrNone(): void
+    {
+        // haxtheweb/issues#3559 S4: an empty href resolves to the site's home
+        // page, so every page named the home page as its canonical
+        $second = $this->site->loadNode('item-page-2');
+        unset($this->site->manifest->metadata->site->domain);
+        // a server that does not say what address was asked for
+        $GLOBALS['HAXCMS']->uri = null;
+        foreach (array(null, '', '/sites/test/second') as $domain) {
+            $metadata = $this->site->getSiteMetadata($second, $domain);
+            $this->assertStringNotContainsString('rel="canonical"', $metadata);
+            $this->assertStringNotContainsString('og:url', $metadata);
+        }
+        $this->site->manifest->metadata->site->domain = 'https://unit.example';
+        $metadata = $this->site->getSiteMetadata($second);
+        $this->assertStringContainsString('<link rel="canonical" href="https://unit.example/second" />', $metadata);
+        $this->assertStringContainsString('property="og:url" content="https://unit.example/second" />', $metadata);
+    }
+
     public function testGetSiteMetadataCarriesTheViewTransitionMarkup(): void
     {
         // haxtheweb/issues#3468: once, after the boot imports

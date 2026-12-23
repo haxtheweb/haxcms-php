@@ -515,4 +515,12 @@ class ImportUtilsTest extends TestCase
         $this->assertStringContainsString('<h1>Title</h1>', $items[0]['contents']);
         $this->assertStringContainsString('<p>Body</p>', $items[0]['contents']);
     }
+
+    /** haxtheweb/issues#3559 S59: the way HAX's own Word export writes a picture */
+    public function testDocxPicturesWrittenAsImagedataAreKept(): void
+    {
+        $xml = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body><w:p><w:r><w:pict><v:shape><v:imagedata r:id="rId7"/></v:shape></w:pict></w:r></w:p></w:body></w:document>';
+        $html = haxcmsImportConvertDocxXmlToHtml($xml, array('rId7' => 'data:image/png;base64,AAAA'));
+        $this->assertSame('<p><img src="data:image/png;base64,AAAA" alt="" /></p>', $html);
+    }
 }
