@@ -871,7 +871,9 @@ class HAXCMSPluginEngine
                 'status' => $p->status, 'reason' => $p->reason, 'enabled' => $on($p), 'required' => ($m['required'] ?? null) === true,
                 // a helper other plugins depend on (spec/03): a plugin list leaves it out, a confirmation names it
                 'hidden' => ($m['hidden'] ?? null) === true,
-                'unmet' => $p->unmet ?: [], 'limited' => $on($p) ? $p->limited : [],
+                'unmet' => $p->unmet ?: [], 'limited' => $p->status === 'refused' ? [] : $p->limited,
+                // what this backend's target cannot give it (spec/14): not empty means it cannot be turned on here
+                'unfit' => $p->status === 'refused' ? [] : $p->targetUnmet,
                 'needs' => $p->needs, 'targets' => $p->status === 'refused' ? [] : $this->targetSummary($m, $p->needs),
                 'staticCapable' => array_key_exists('staticCapable', $m) ? $m['staticCapable'] === true : !in_array('backend', $p->needs, true),
                 'dependencies' => array_map(function ($d) {
@@ -1706,6 +1708,12 @@ class HAXCMSPluginEngine
         }
         if ($this->site !== null && $p->tier !== 'site' && !self::offeredBySitePlugins($this->sitePlugins, $id)) {
             return ['status' => 409, 'body' => ['error' => 'not offered to sites by this deployment']];
+        }
+        // it could never do its job on this target (spec/14), so it is not turned on; one already on (a site that moved
+        // here) stays on, inactive, and can be turned off
+        if ($p->targetUnmet) {
+            $why = implode('; ', array_column($p->targetUnmet, 'message'));
+            return ['status' => 409, 'body' => ['error' => "this plugin cannot run here: $why", 'unmet' => $p->targetUnmet]];
         }
         $choices = $this->enableChoices($p, is_array($opts) ? ($opts['options'] ?? null) : null);
         if (isset($choices['error'])) {

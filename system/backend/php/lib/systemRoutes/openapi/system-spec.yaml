@@ -4374,7 +4374,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
-          description: "Refused by a deployment block, a plugin that is not turned on for the system (enableScopes; a site-only plugin with everySite is turned on with everySite instead), a dependency that is not on, or an entry file that fails to load"
+          description: "Refused by a deployment block, a plugin that is not turned on for the system (enableScopes; a site-only plugin with everySite is turned on with everySite instead), a plugin this deployment target cannot run (unfit), a dependency that is not on, or an entry file that fails to load"
           content:
             application/json:
               schema:
@@ -6095,7 +6095,13 @@ components:
             additionalProperties: true
         limited:
           type: array
-          description: What does not work on this deployment target while the plugin stays on
+          description: What does not work on this deployment target while the plugin runs, whether or not it is on, so a screen says it before turning it on
+          items:
+            type: object
+            additionalProperties: true
+        unfit:
+          type: array
+          description: What this deployment target cannot give the plugin that it cannot do without ({key, message}), whether or not it is on. Not empty means it cannot be turned on here; an enable answers 409 with the same reasons
           items:
             type: object
             additionalProperties: true
