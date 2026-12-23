@@ -389,6 +389,72 @@ class HAXCMSSystemStatusService
         return $info;
     }
 
+    /**
+     * Free space where sites are saved: array(freeBytes, totalBytes), or null
+     * when the platform can't say (a disabled function, a missing folder).
+     * Free is what this process may use, not what is reserved for root.
+     */
+    public static function readDiskSpace($directory)
+    {
+        if (!function_exists('disk_free_space') || !function_exists('disk_total_space')) {
+            return null;
+        }
+        $free = @disk_free_space((string) $directory);
+        $total = @disk_total_space((string) $directory);
+        if ($free === false || $total === false || $total <= 0) {
+            return null;
+        }
+        return array('freeBytes' => $free, 'totalBytes' => $total);
+    }
+
+    /**
+     * The disk space status row, or null when free space is unknown. An error
+     * below 100 MiB free (saves are about to fail), a warning below 1 GiB or
+     * 5%. Kept the same as buildDiskSpaceRow in haxcms-nodejs.
+     *
+     * @param array|null $space readDiskSpace()'s answer
+     * @return array|null
+     */
+    public static function buildDiskSpaceRow($space)
+    {
+        if (
+            !is_array($space) ||
+            !isset($space['freeBytes'], $space['totalBytes']) ||
+            !is_numeric($space['freeBytes']) ||
+            !is_numeric($space['totalBytes']) ||
+            $space['freeBytes'] < 0 ||
+            $space['totalBytes'] <= 0
+        ) {
+            return null;
+        }
+        $free = $space['freeBytes'];
+        $total = $space['totalBytes'];
+        $mib = 1024 * 1024;
+        $gib = 1024 * $mib;
+        $size = function ($bytes) use ($mib, $gib) {
+            return $bytes >= $gib
+                ? number_format($bytes / $gib, 1, '.', '') . ' GiB'
+                : (int) floor($bytes / $mib) . ' MiB';
+        };
+        $tone = 'ok';
+        $description = 'Free space on the disk that holds your sites.';
+        if ($free < 100 * $mib) {
+            $tone = 'error';
+            $description = 'The disk that holds your sites is full or nearly full, so saving, uploading and making sites will fail. Free up space on the server.';
+        }
+        else if ($free < $gib || $free / $total < 0.05) {
+            $tone = 'warning';
+            $description = 'The disk that holds your sites is running low. Free up space on the server before saves start to fail.';
+        }
+        return array(
+            'key' => 'disk-space',
+            'tone' => $tone,
+            'title' => 'Disk space',
+            'value' => $size($free) . ' free of ' . $size($total) . ' (' . (int) floor($free / $total * 100) . '%)',
+            'description' => $description,
+        );
+    }
+
     public static function buildStatusReport($options = array())
     {
         $summary = array(
@@ -461,6 +527,10 @@ class HAXCMSSystemStatusService
                 ),
             ),
         );
+        $diskSpaceRow = self::buildDiskSpaceRow(isset($options['diskSpace']) ? $options['diskSpace'] : null);
+        if ($diskSpaceRow !== null) {
+            $rows[] = $diskSpaceRow;
+        }
         $uploadMarkupRow = self::buildUploadMarkupGuardRow(
             $summary['serverVersion'],
             array_key_exists('headersModuleLoaded', $options)
@@ -608,6 +678,11 @@ class HAXCMSSystemStatusService
             'phpMemoryLimit' => self::getPHPMemoryLimitLabel(),
             'uploadLimit' => self::getUploadLimitLabel(),
             'uploadLimitHelpUrl' => self::UPLOAD_LIMIT_HELP_URL,
+            // a host-managed install (HAXiam) shares its disk with other
+            // people's sites, so its size is the host's business
+            'diskSpace' => !empty($update['managed'])
+                ? null
+                : self::readDiskSpace(self::joinPath($rootPath, $sitesDirectoryName)),
             'gitVersion' => self::detectGitVersion(),
             'releasePageUrl' => self::RELEASES_PAGE_URL,
             'supportUrl' => self::DISCORD_SUPPORT_URL,

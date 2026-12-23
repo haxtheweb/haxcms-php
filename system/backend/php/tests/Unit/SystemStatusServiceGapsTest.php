@@ -134,4 +134,29 @@ class SystemStatusServiceGapsTest extends TestCase
         $this->assertSame('/seg', $this->call('joinPath', '', '/seg'));
         $this->assertSame('/a/b', $this->call('joinPath', '/a/', 'b'));
     }
+
+    public function testDiskSpaceRow(): void
+    {
+        $mib = 1024 * 1024;
+        $gib = 1024 * $mib;
+        $row = function ($free, $total) {
+            return HAXCMSSystemStatusService::buildDiskSpaceRow(array('freeBytes' => $free, 'totalBytes' => $total));
+        };
+        $ok = $row(100 * $gib, 500 * $gib);
+        $this->assertSame('ok', $ok['tone']);
+        $this->assertSame('100.0 GiB free of 500.0 GiB (20%)', $ok['value']);
+        // under 5% of a big disk, and under 1 GiB of a small one
+        $this->assertSame('warning', $row(20 * $gib, 500 * $gib)['tone']);
+        $this->assertSame('warning', $row(900 * $mib, 10 * $gib)['tone']);
+        $full = $row(0, 10 * $gib);
+        $this->assertSame('error', $full['tone']);
+        $this->assertSame('0 MiB free of 10.0 GiB (0%)', $full['value']);
+        $this->assertNull(HAXCMSSystemStatusService::buildDiskSpaceRow(null));
+        $this->assertNull(HAXCMSSystemStatusService::readDiskSpace('/no/such/folder'));
+        $here = HAXCMSSystemStatusService::readDiskSpace($this->tmp);
+        $this->assertGreaterThan(0, $here['totalBytes']);
+        $keys = array_column(HAXCMSSystemStatusService::buildStatusReport(array('diskSpace' => $here))['rows'], 'key');
+        $this->assertContains('disk-space', $keys);
+        $this->assertNotContains('disk-space', array_column(HAXCMSSystemStatusService::buildStatusReport(array())['rows'], 'key'));
+    }
 }

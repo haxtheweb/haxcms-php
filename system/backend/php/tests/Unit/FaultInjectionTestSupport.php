@@ -223,6 +223,20 @@ abstract class FaultInjectionTestCase extends TestCase
         };
     }
 
+    /**
+     * Rule target for "writing this page file": the file itself, or the temp
+     * file next to it that an atomic write makes first (.index.html.<hex>.tmp)
+     */
+    protected function isPageWrite(string $id): callable
+    {
+        $file = $this->pageFile($id);
+        $prefix = dirname($file) . '/.' . basename($file) . '.';
+        return function ($candidate) use ($file, $prefix) {
+            return $candidate === $file
+                || (strpos($candidate, $prefix) === 0 && preg_match('/\.[0-9a-f]+\.tmp$/', $candidate) === 1);
+        };
+    }
+
     /** temp files left in the site directory */
     protected function leftoverTempFiles(): array
     {

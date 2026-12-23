@@ -2,6 +2,8 @@
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\TestDox;
 
+require_once __DIR__ . '/FaultInjectionFileWrapper.php';
+
 /**
  * JSONOutlineSchemaItem::writeLocation, the page write every saveOutline
  * contents / duplicate request ends in.
@@ -145,5 +147,24 @@ class JSONOutlineSchemaItemWriteLocationTest extends TestCase
         $result = $this->item('pages/a/link.html')->writeLocation('<p>escaped</p>', $this->site . '/');
         $this->assertFalse($result);
         $this->assertFalse(file_exists($outsideTarget));
+    }
+
+    #[TestDox('writeLocation: a write that stops part-way answers false and keeps the page as it was')]
+    public function testAPartWayWriteKeepsThePage(): void
+    {
+        $folder = $this->site . '/pages/a';
+        FaultInjectionFileWrapper::install(array(
+            array('op' => 'write', 'match' => function ($path) use ($folder) {
+                return strpos($path, $folder . '/') === 0;
+            }, 'errno' => 'ENOSPC'),
+        ));
+        try {
+            $result = $this->item('pages/a/index.html')->writeLocation('<p>new</p>', $this->site . '/');
+        } finally {
+            FaultInjectionFileWrapper::uninstall();
+        }
+        $this->assertFalse($result);
+        $this->assertSame('<p>old</p>', file_get_contents($folder . '/index.html'));
+        $this->assertSame(array('.', '..', 'index.html'), scandir($folder));
     }
 }
