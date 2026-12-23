@@ -127,6 +127,51 @@ class PluginCredentialTest extends TestCase
         $this->assertFalse($r['answered']);
     }
 
+    public function testTheShippedMcpPluginKeepsASiteBoundTokenToItsOwnSite(): void
+    {
+        require_once dirname(__DIR__, 2) . '/lib/plugins/spec/optional-plugins/mcp/src/php/Plugin.php';
+        $mcp = new McpPlugin();
+        $ctx = (object) array(
+            'settings' => array('readOnly' => false, 'serverUrl' => 'https://mcp.example'),
+            'site' => null,
+            'plugins' => new class { public function operations($q = array()) { return array(); } },
+        );
+        $grant = array('scopes' => array('mcp:read', 'mcp:write'), 'site' => 'site-a');
+        // what this backend hands a plugin for an address its router resolved, decided by the plugin it ships
+        $ask = function ($method, $scope, $suffix, $siteName = null) use ($mcp, $ctx, $grant) {
+            $site = $siteName === null ? null : (object) array('manifest' => (object) array('metadata' => (object) array('site' => (object) array('name' => $siteName))));
+            $h = new PluginCredentialHost(function ($subject) { return array('subject' => $subject); });
+            ob_start();
+            try {
+                HAXCMSPluginCredential::offer($h, new PluginCredentialHaxcms(), self::TOKEN, $method, $scope, $suffix, $site);
+            } finally {
+                ob_end_clean();
+            }
+            $this->assertSame('rest.before.request', $h->asked[0] ?? null, "$method $scope $suffix");
+            $r = $h->asked[1];
+            $out = $mcp->oauthResourceCheck($ctx, array('grant' => $grant, 'request' => array(
+                'method' => $r['method'], 'path' => $r['path'], 'plugin' => null, 'operationId' => null, 'site' => $r['site'],
+            )));
+            return ($out['allow'] ?? true) !== false;
+        };
+        // its own site, and who it is
+        $this->assertTrue($ask('GET', 'site', 'v1/items', 'site-a'));
+        $this->assertTrue($ask('POST', 'site', 'v1/items', 'site-a'));
+        $this->assertTrue($ask('GET', 'site', 'v1/items', 'Site-A'));
+        $this->assertTrue($ask('GET', 'system', 'v1/session'));
+        $this->assertTrue($ask('GET', 'system', 'v1/sites/site-a'));
+        // every other site, the list of sites, and anything that writes to the system
+        $this->assertFalse($ask('GET', 'site', 'v1/items', 'site-b'));
+        $this->assertFalse($ask('GET', 'system', 'v1/sites'));
+        $this->assertFalse($ask('GET', 'system', 'v1/sites/site-b'));
+        $this->assertFalse($ask('GET', 'system', 'v1/sites/site-ab'));
+        $this->assertFalse($ask('GET', 'system', 'v1/sites/site-b/download'));
+        $this->assertFalse($ask('POST', 'system', 'v1/sites/site-a/archive'));
+        $this->assertFalse($ask('GET', 'system', 'v1/users'));
+        // a request that names no site cannot be the token's site
+        $this->assertFalse($ask('GET', 'site', 'v1/items'));
+    }
+
     public function testAPluginsOwnPageShowsOnlyWhatCoreWrote(): void
     {
         $html = HAXCMSPluginRoutes::pluginPage('demo-page', '<b>"x"', '/system/api/v1/plugins/demo/assets/a.js');
