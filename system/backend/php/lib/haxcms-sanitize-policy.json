@@ -604,6 +604,7 @@
     "HAXCMSToast",
     "HAXCMSTrackingLens",
     "HAXCMSUXStudyRecorder",
+    "HAXFocusKeeper",
     "HAXHtmlBlockAllowScript",
     "HAXVoiceCommands",
     "HAXWiring",
