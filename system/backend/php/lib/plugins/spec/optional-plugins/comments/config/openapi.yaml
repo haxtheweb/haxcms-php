@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info: { title: Comments, version: 0.1.0 }
+paths:
+  /screen:
+    get:
+      operationId: commentsScreen
+      summary: The plugin's screen, comments waiting for review and the ones already approved
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: The screen document } }
+  /review:
+    post:
+      operationId: commentsReview
+      summary: Approve or delete several comments (editors and admins)
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [do, ids], properties: { do: { enum: [approve, delete] }, ids: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: OK }, "403": { description: Not a moderator }, "422": { description: Not a known action } }
+  /pages/{pageId}/comments:
+    get:
+      operationId: commentsList
+      summary: Comments on a page. Anonymous callers get approved comments only, and only when anonymousRead is on.
+      security: [{}, { bearerAuth: [] }]   # optional auth (spec/05): {} lets anonymous calls reach the handler
+      x-hax-rate-limit: { requests: 60, per: minute }
+      parameters: [{ name: pageId, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, "401": { description: Visitors cannot read comments on this site } }
+    post:
+      operationId: commentsCreate
+      summary: Post a comment, as the signed-in user or as a visitor with a name
+      security: [{}, { bearerAuth: [] }]   # optional auth: the handler takes a visitor only when guestComments is on
+      x-hax-rate-limit: { requests: 6, per: minute }
+      parameters: [{ name: pageId, in: path, required: true, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [body], properties: { body: { type: string, maxLength: 2000 }, name: { type: string, maxLength: 60 }, website: { type: string } } } } } }
+      responses: { "200": { description: OK }, "401": { description: Visitors cannot comment on this site }, "403": { description: Sent from another site }, "404": { description: No such page }, "422": { description: Empty or too long }, "429": { description: Too many in the last hour } }
+  /comments/{id}:
+    put:
+      operationId: commentsModerate
+      summary: Approve or reject a comment (editors and admins)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [status], properties: { status: { enum: [approved, rejected] } } } } } }
+      responses: { "200": { description: OK }, "403": { description: Not a moderator }, "404": { description: Not found } }
+    delete:
+      operationId: commentsDelete
+      summary: Delete a comment (its author, or a moderator)
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, "403": { description: Not allowed }, "404": { description: Not found } }
+  /republish:
+    get:
+      operationId: commentsRepublish
+      summary: Pages whose published snapshot still names an erased user
+      security: [{ bearerAuth: [] }]
+      responses: { "200": { description: OK } }

@@ -1,0 +1,32 @@
+# Webhooks: sends a JSON message, signed with HMAC-SHA256 over a shared secret, to the https URLs admins enter whenever
+# a page or the site changes. The hooks are detached, so a slow receiver never holds up a save.
+specVersion: "0.1.0"
+id: webhooks
+uuid: 5f7b9d0e-2a4c-4e6f-9b9d-0e2a4c6f8b9d
+title: Webhooks
+description: Sends a signed JSON message to your own URLs whenever a page or the site changes.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+category: integration
+icon: icons:settings-ethernet
+tags: [webhooks, automation]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+settingsScope: site
+staticCapable: false
+capabilities: ["network:egress", "settings:secret"]
+egress:
+  - setting: endpoints          # hosts come from the URLs admins enter
+hooks:
+  - name: config.before.save
+  - name: page.after.save
+    detached: true
+  - name: page.after.delete
+    detached: true
+  - name: manifest.after.save
+    detached: true

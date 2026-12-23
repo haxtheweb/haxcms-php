@@ -1,0 +1,4 @@
+# Placed once per document by render.after.body; it puts the prompt on each page the site's front end draws.
+tag: page-feedback-mount
+path: frontend/dist/page-feedback-mount.js
+role: injected

@@ -1,0 +1,26 @@
+# Maintenance mode: one system-wide switch. While it is on, everyone but admins gets a 503 from the API and a short
+# noindex page instead of dynamic pages, and scheduled jobs can be paused, so admins can work undisturbed.
+specVersion: "0.1.0"
+id: maintenance-mode
+uuid: 2c4e6a7b-9d1f-4b3c-8e6a-7b9d1f3c5e6a
+title: Maintenance mode
+description: Shows visitors a maintenance page and pauses plugin actions and scheduled jobs while admins work.
+version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only (spec/03)
+category: administration
+icon: icons:build
+tags: [maintenance, downtime]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+settingsScope: system              # one switch for the whole deployment
+staticCapable: false
+capabilities: []
+hooks:
+  - name: rest.before.request
+  - name: render.before
+  - name: schedule.before.run

@@ -1,0 +1,30 @@
+# rsync deploy: copies the site to your own server with rsync, by hand or after every save. It runs one declared
+# command (no shell), and the SSH key is a secret setting that reaches rsync only as a private temp file. HAXcms makes a
+# commit for each save, and git.after.commit is what starts the copy.
+specVersion: "0.1.0"
+id: rsync-deploy
+uuid: 5e6f7081-92a3-44b5-86c7-d8e9fa0b1c2d
+title: rsync deploy
+description: Copies the site to your own web server with rsync, from a Deploy now button or after every save.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+category: publishing
+icon: icons:cloud-upload
+tags: [deploy, rsync, ssh]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+settingsScope: site
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+staticCapable: false
+capabilities: ["exec:run", "settings:secret", "site:read"]
+exec: [rsync]
+hooks:
+  - name: config.before.save
+  - name: git.after.commit
+    detached: true                 # never hold up a save for a network copy

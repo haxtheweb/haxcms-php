@@ -1,0 +1,79 @@
+- id: publish-scheduler-001
+  title: "due pages are published in one run"
+  given: "two draft pages due before now, one due later"
+  when: "the publish job runs"
+  then: "two pages published, their publishAt cleared; the later one untouched"
+  run:
+    now: "2026-05-01T12:00:00Z"
+    records:
+      page:
+        - { id: a, title: A, content: "a", metadata: { published: false, plugins: { publish-scheduler: { publishAt: "2026-05-01T09:00:00.000Z" } } } }
+        - { id: b, title: B, content: "b", metadata: { published: false, plugins: { publish-scheduler: { publishAt: "2026-05-01T11:59:00.000Z" } } } }
+        - { id: c, title: C, content: "c", metadata: { published: false, plugins: { publish-scheduler: { publishAt: "2026-06-01T00:00:00.000Z" } } } }
+    steps:
+      - schedule: { plugin: publish-scheduler, id: publish }
+        expect: { status: 200, body: { result: { published: 2, unpublished: 0 } } }
+      - record: { type: page, id: a }
+        expect: { subject: { metadata: { published: true } }, notContains: [publishAt] }
+      - record: { type: page, id: c }
+        expect: { subject: { metadata: { published: false, plugins: { publish-scheduler: { publishAt: "2026-06-01T00:00:00.000Z" } } } } }
+- id: publish-scheduler-002
+  title: "setting a time stores it in the page under the plugin's namespace"
+  given: "page p1"
+  when: "PUT a publishAt"
+  then: "the page carries metadata.plugins.publish-scheduler.publishAt as an ISO string"
+  run:
+    records: { page: [{ id: p1, title: One, content: "x" }] }
+    steps:
+      - call: { operation: publishSchedulerSet, params: { pageId: p1 }, body: { publishAt: "2026-07-04T10:00:00-04:00" } }
+        expect: { status: 200, body: { publishAt: "2026-07-04T14:00:00.000Z" } }
+      - record: { type: page, id: p1 }
+        expect: { subject: { metadata: { plugins: { publish-scheduler: { publishAt: "2026-07-04T14:00:00.000Z" } } } } }
+- id: publish-scheduler-003
+  title: "core drops undeclared or mistyped fields in another plugin's namespace"
+  given: "an editor (or another plugin) writes metadata.plugins.publish-scheduler with an unknown key and a number"
+  when: "the page is saved"
+  then: "both are dropped with warnings; the declared field stays"
+  run:
+    steps:
+      - save: { type: page, record: { id: p1, title: One, content: "x", metadata: { plugins: { publish-scheduler: { publishAt: "2026-07-04T14:00:00.000Z", sneaky: 1, unpublishAt: 12345 } } } } }
+        expect: { warnings: ["metadata.plugins.publish-scheduler.sneaky is not declared", "metadata.plugins.publish-scheduler.unpublishAt must be string"] }
+      - record: { type: page, id: p1 }
+        expect: { subject: { metadata: { plugins: { publish-scheduler: { publishAt: "2026-07-04T14:00:00.000Z" } } } }, notContains: [sneaky, "12345"] }
+- id: publish-scheduler-004
+  title: "opening any page after a time has passed publishes what is due"
+  hook: render.before
+  given: "a draft whose time was typed in New York time and has passed"
+  when: "someone opens another page"
+  then: "the draft is published, and pages are cacheable again"
+  run:
+    now: "2027-01-15T14:00:00Z"
+    settings: { timeZone: America/New_York }
+    records: { page: [{ id: home, title: Home, content: "h" }, { id: d, title: Draft, content: "d", metadata: { published: false } }] }
+    steps:
+      - call: { operation: publishSchedulerPlan, body: { filters: { page: d, publishAt: "2027-01-15 09:00", unpublishAt: "2027-07-01 09:00" } } }
+        expect: { status: 200, body: { message: "Times set" } }
+      - record: { type: page, id: d }
+        expect: { subject: { metadata: { published: false, plugins: { publish-scheduler: { publishAt: "2027-01-15T14:00:00.000Z", unpublishAt: "2027-07-01T13:00:00.000Z" } } } } }
+      - call: { operation: publishSchedulerScreen }
+        expect: { status: 200, contains: ["2027-01-15 09:00", "2027-07-01 09:00", "America/New_York"] }
+      - render: { page: { id: home, content: h }, mode: dynamic }
+      - record: { type: page, id: d }
+        expect: { subject: { metadata: { published: true } }, notContains: ['"publishAt"'] }
+      - call: { operation: publishSchedulerClear, body: { ids: [d] } }
+        expect: { status: 200, body: { message: "Cleared 1 page" } }
+- id: publish-scheduler-005
+  title: "something that is not a time, and a zone nobody knows, are refused"
+  hook: config.before.save
+  given: "page p1"
+  when: "each is saved"
+  then: "422"
+  run:
+    records: { page: [{ id: p1, title: One, content: "x" }] }
+    steps:
+      - call: { operation: publishSchedulerPlan, body: { filters: { page: p1, publishAt: "next week" } } }
+        expect: { status: 422 }
+      - call: { operation: publishSchedulerPlan, body: { filters: { page: p1, publishAt: "2027-02-31 09:00" } } }
+        expect: { status: 422 }
+      - config: { plugin: publish-scheduler, values: { timeZone: Mars/Olympus } }
+        expect: { status: 422 }

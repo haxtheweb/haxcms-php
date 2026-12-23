@@ -16,8 +16,12 @@ Some standards fix a URL at the root of the origin (RFC 8615), outside `/v1/plug
 
 ## Reserved paths
 
-Core answers these itself under `/v1/plugins/`, so a plugin operation cannot use them (the validator refuses one that does): `assets/`, `openapi.json`, `openapi.yaml`, `enable`, `disable` and `settings` under `/plugins/<id>/`, the plugin id `contributions`, and `elements.json` (the plugin element registry, spec/07 8.3). `.../plugins/openapi.json` and `.yaml` are the merged contract for the scope (spec/13 section 5). The registry and enablement routes are in spec/03.
+Core answers these itself under `/v1/plugins/`, so a plugin operation cannot use them (the validator refuses one that does): `assets/`, `openapi.json`, `openapi.yaml`, `page/`, `enable`, `disable` and `settings` under `/plugins/<id>/`, the plugin id `contributions`, and `elements.json` (the plugin element registry, spec/07 8.3). `.../plugins/openapi.json` and `.yaml` are the merged contract for the scope (spec/13 section 5). The registry and enablement routes are in spec/03.
 
 ## Delegated access and MCP
+
+**Tokens a plugin issued.** A bearer that is not core's own access token is offered to the plugins once, before any route checks who is calling: the system engine fires `rest.before.request` with `{ method, path, operationId, plugin, site, headers, query, body: {}, user: null }` (`path` in lower case; `plugin` and `operationId` only for a plugin's route). A veto is the answer. A returned `user: { id }` makes the request that person's, for this request only: core drops the cookie, never sends out the access token it makes for the rest of the request (`GET session` gives back the token the caller sent), and refuses every session route except reading the session, the user and the connection settings. With no answer the route treats the bearer as it treats any it cannot use. Where IAM signs people in, core offers nothing.
+
+**A page of its own.** `GET /system/api/v1/plugins/<id>/page/<tag>` is a document that holds only one of the plugin's `role: admin` elements, while the plugin is on, for something that has to happen outside the dashboard (oauth's approval page). Core writes the document: it cannot be framed, runs only this server's scripts and talks only to this server. It asks for no credentials; the element signs the person in and every operation keeps its own security.
 
 OAuth 2.1 and MCP are plugins, not part of this contract. What the contract gives them is general: `x-hax-well-known` (above), `x-hax-mcp` on operations, provider contracts (spec/06) and `rest.before.request`. Their design notes moved to spec/12, next to the other candidates, and their open questions stay in GAPS.

@@ -1,0 +1,6 @@
+# Configure (Site Settings, Plugins) opens the settings and this screen, where authors set and clear times.
+panel:
+  title: Publish scheduler
+  group: Content
+screen:
+  operation: publishSchedulerScreen

@@ -1,0 +1,5 @@
+# The approval page: core shows it alone at system/api/v1/plugins/oauth/page/oauth-approve (spec/05), where an app sends
+# the person who is asked to approve it.
+tag: oauth-approve
+path: frontend/dist/oauth-approve.js
+role: admin

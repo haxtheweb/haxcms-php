@@ -147,6 +147,17 @@ const server = createServer((req, res) => {
     res.writeHead(200, { "content-type": MIME[extname(pkgFile)] || "text/javascript" });
     return res.end([".js", ".mjs"].includes(extname(pkgFile)) ? rewriteImports(readFileSync(pkgFile, "utf8"), pkgFile, true) : readFileSync(pkgFile));
   }
+  // A plugin file that loads the site's own modules by address (spec/07, Authoring) asks for them where a page keeps its
+  // elements; here that is /node_modules/. Answered as a re-export of the one copy every other import gets, so nothing
+  // is defined twice.
+  if (url.pathname.startsWith("/node_modules/") && url.pathname.endsWith(".js")) {
+    const spec = decodeURIComponent(url.pathname.slice("/node_modules/".length));
+    const found = spec.split("/").includes("..") ? null : resolveBare(spec, join(root, "package.json"));
+    if (found) {
+      res.writeHead(200, { "content-type": "text/javascript" });
+      return res.end(`export * from ${JSON.stringify(packageUrl(found))};\n`);
+    }
+  }
   const file = resolve(root, "." + decodeURIComponent(url.pathname));
   if ((file !== root && !file.startsWith(root + sep)) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404);

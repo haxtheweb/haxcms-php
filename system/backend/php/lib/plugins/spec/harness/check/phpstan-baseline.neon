@@ -150,14 +150,3 @@ parameters:
 			count: 1
 			path: ../../core-plugins/importer-wordpress/src/php/Plugin.php
 
-		-
-			message: '#^PHPDoc tag @return has invalid value \(array  \[\]\.\)\: Unexpected token "\.", expected TOKEN_HORIZONTAL_WS at offset 325 on line 8$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: ../../core-plugins/oauth/src/php/Plugin.php
-
-		-
-			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(string\)\: bool\)\|null, ''strlen'' given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../core-plugins/oauth/src/php/Plugin.php

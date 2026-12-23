@@ -1,0 +1,4 @@
+stores:
+  - id: next            # when the next page is due ({ at }, milliseconds), so a page view reads one number, not every page
+    scope: siteData
+    file: next.json

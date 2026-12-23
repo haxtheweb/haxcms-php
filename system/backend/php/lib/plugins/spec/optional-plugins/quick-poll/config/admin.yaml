@@ -1,0 +1,6 @@
+# Configure (Site Settings, Plugins) opens the settings and this screen, where editors read results and clear votes.
+panel:
+  title: Quick poll
+  group: Content
+screen:
+  operation: quickPollScreen

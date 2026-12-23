@@ -1,0 +1,41 @@
+# Comments: readers comment at the end of a page. A visitor who is not signed in gives a name, and what they write
+# always waits for an editor. Comments are personal data core exports and erases with no plugin code; deleting a page
+# deletes its comments; published pages carry a read-only snapshot of approved comments. Defines comments.before.create and
+# comments.after.create for other plugins (spam-guard).
+specVersion: "0.1.0"
+id: comments
+uuid: 2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901
+title: Comments
+description: Lets readers comment at the end of a page. Visitors' comments wait until an editor approves them.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+category: content
+icon: icons:question-answer
+tags: [comments, community]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+settingsScope: site
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+hookDefinitions: config/hooks.yaml   # comments.before.create / comments.after.create for other plugins
+capabilities: ["userData:read", "userData:write", "items:read", "output:inject"]
+staticCapable: true
+staticFallback: Static copies show the approved comments as they were at publish time; posting and moderation need the server.
+privacy:
+  tracking: false
+  categories: [functional]
+  requiresConsent: []
+  cookies: []
+  recipients: []
+hooks:
+  - name: page.after.delete      # cascade: the page's thread goes with it
+  - name: render.after.content   # static snapshot of approved comments
+  - name: render.after.body      # the mount that puts the thread and its form on each page the front end draws
+  - name: user.before.erase      # note which pages show the user's approved comments (records are gone afterwards)
+  - name: user.after.erase       # pages whose snapshot named the user need a republish

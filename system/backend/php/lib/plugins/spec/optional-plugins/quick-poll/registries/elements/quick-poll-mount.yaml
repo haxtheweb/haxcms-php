@@ -1,0 +1,4 @@
+# Placed once per document by render.after.body; it connects the polls on each page the site's front end draws.
+tag: quick-poll-mount
+path: frontend/dist/quick-poll-mount.js
+role: injected
