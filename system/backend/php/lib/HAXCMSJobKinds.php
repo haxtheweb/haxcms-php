@@ -69,7 +69,12 @@ class HAXCMSJobKinds
                     'user' => HAXCMSPluginSystem::userRecord($ctx->owner),
                     'extra' => array('format' => 'zip'),
                 ));
-                return array('link' => $export['link'], 'name' => $export['name']);
+                return array(
+                    'link' => $export['link'],
+                    'name' => $export['name'],
+                    // what the bell calls it
+                    'title' => isset($site->manifest->title) ? (string) $site->manifest->title : '',
+                );
             },
             'cleanup' => function ($job) {
                 $link = is_array($job) && isset($job['result']) && is_array($job['result']) && isset($job['result']['link'])

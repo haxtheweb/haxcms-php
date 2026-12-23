@@ -1056,6 +1056,45 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
         $this->assertSame(array('A' => 'kept', 'B' => 'kept', 'C' => 'new'), $this->updatedDates());
     }
 
+    public function testUpdatedAPageAddedAtTheTopLeavesThePagesItMovesDown(): void
+    {
+        $this->buildTwoPageSite(true);
+        $this->agePages();
+        $items = array($this->newPage('c', 'C', array('order' => 0)));
+        foreach (array('A', 'B') as $position => $title) {
+            $items[] = $this->sent($this->byTitle($title), array('order' => $position + 1));
+        }
+        $result = $this->save($items);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(1, $this->byTitle('A')->order);
+        $this->assertSame(2, $this->byTitle('B')->order);
+        $dates = $this->updatedDates();
+        ksort($dates);
+        $this->assertSame(array('A' => 'kept', 'B' => 'kept', 'C' => 'new'), $dates);
+    }
+
+    public function testTagsSentAsAListAreKeptAsPlainText(): void
+    {
+        $this->buildTwoPageSite(true);
+        $tags = array('Quality & taste', "Tom's", 'a < b');
+        $a = $this->byTitle('A');
+        $sent = $this->sent($a);
+        $sent = json_decode(json_encode($sent), true);
+        $sent['metadata']['tags'] = $tags;
+        $result = $this->save(array(json_decode(json_encode($sent)), $this->sent($this->byTitle('B'))));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame($tags, $this->byTitle('A')->metadata->tags);
+        // a rename elsewhere sends them back, and leaves the page alone
+        $this->agePages();
+        $result = $this->save(array(
+            $this->sent($this->byTitle('A')),
+            $this->sent($this->byTitle('B'), array('title' => 'Renamed')),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame($tags, $this->byTitle('A')->metadata->tags);
+        $this->assertSame(array('A' => 'kept', 'Renamed' => 'new'), $this->updatedDates());
+    }
+
     public function testContentsThatAreNotHtmlAreRefused(): void
     {
         $this->buildTwoPageSite();

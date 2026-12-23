@@ -869,6 +869,8 @@ class HAXCMSPluginEngine
             $out[] = [
                 'id' => $p->id, 'title' => $m['title'] ?? $p->id, 'description' => $m['description'] ?? null, 'version' => $m['version'] ?? null, 'tier' => $p->tier, 'kind' => $m['kind'] ?? 'plugin',
                 'status' => $p->status, 'reason' => $p->reason, 'enabled' => $on($p), 'required' => ($m['required'] ?? null) === true,
+                // the manifest's category, for grouping a list
+                'category' => isset($m['category']) && is_string($m['category']) ? $m['category'] : null,
                 // a helper other plugins depend on (spec/03): a plugin list leaves it out, a confirmation names it
                 'hidden' => ($m['hidden'] ?? null) === true,
                 'unmet' => $p->unmet ?: [], 'limited' => $p->status === 'refused' ? [] : $p->limited,

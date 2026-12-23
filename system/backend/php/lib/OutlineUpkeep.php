@@ -428,7 +428,9 @@ class OutlineUpkeep {
    * everything site.json holds for the page except the dates and the file list
    * a save rebuilds on its own. An absent value and an empty one (false, "",
    * null, an empty list or object) read the same, so a save that only writes a
-   * default out in full is not a change. Same in haxcms-nodejs
+   * default out in full is not a change. Its order among its siblings and its
+   * depth (which follows from its parent) are left out: a page added above it
+   * moves it down without changing it. Same in haxcms-nodejs
    * outlineUpkeep.pageState.
    * @return string
    */
@@ -440,8 +442,6 @@ class OutlineUpkeep {
       'slug' => $page->slug ?? null,
       'description' => $page->description ?? null,
       'parent' => $page->parent ?? null,
-      'order' => empty($page->order) ? null : $page->order,
-      'indent' => empty($page->indent) ? null : $page->indent,
       'location' => $page->location ?? null,
       'metadata' => $metadata,
     )), JSON_INVALID_UTF8_SUBSTITUTE);
