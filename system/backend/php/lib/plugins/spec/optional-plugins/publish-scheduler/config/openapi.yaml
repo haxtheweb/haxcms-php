@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info: { title: Publish scheduler, version: 0.1.0 }
+paths:
+  /screen:
+    get:
+      operationId: publishSchedulerScreen
+      summary: The plugin's screen, the pages with a time set and fields to set one
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: The screen document } }
+  /plan:
+    post:
+      operationId: publishSchedulerPlan
+      summary: Set a page's times from the screen's fields
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { filters: { type: object } } } } } }
+      responses: { "200": { description: OK }, "404": { description: No such page }, "422": { description: Not a time } }
+  /clear:
+    post:
+      operationId: publishSchedulerClear
+      summary: Clear the times of the pages checked on the screen
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: OK } }
+  /pages/{pageId}:
+    put:
+      operationId: publishSchedulerSet
+      summary: Set or clear when a page is published or unpublished
+      security: [{ bearerAuth: [] }]
+      parameters: [{ name: pageId, in: path, required: true, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { publishAt: { type: [string, "null"], format: date-time }, unpublishAt: { type: [string, "null"], format: date-time } } } } } }
+      responses: { "200": { description: OK }, "404": { description: No such page }, "422": { description: Not a date } }
+  /due:
+    get:
+      operationId: publishSchedulerDue
+      summary: Pages waiting to be published or unpublished
+      security: [{ bearerAuth: [] }]
+      responses: { "200": { description: OK } }

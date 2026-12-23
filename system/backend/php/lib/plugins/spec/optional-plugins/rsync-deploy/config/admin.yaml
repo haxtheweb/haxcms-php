@@ -1,0 +1,6 @@
+# Configure (Site Settings, Plugins) opens the settings form and this screen, which has the Deploy now button.
+panel:
+  title: rsync deploy
+  group: Publishing
+screen:
+  operation: rsyncDeployScreen

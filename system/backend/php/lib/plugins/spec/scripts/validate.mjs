@@ -46,7 +46,7 @@ const validators = {
 const hookContracts = Object.fromEntries(readJson(join(root, "schema/hook-contracts.json")).map((c) => [c.name, c]));
 const knownHooks = new Set(Object.keys(hookContracts));
 // sub-paths of /plugins/<id>/ that core answers itself (spec/05): a plugin operation cannot take them
-const RESERVED_PATHS = ["assets", "openapi.json", "openapi.yaml", "enable", "disable", "settings"];
+const RESERVED_PATHS = ["assets", "page", "openapi.json", "openapi.yaml", "enable", "disable", "settings"];
 const knownCaps = new Set(readJson(join(root, "schema/capabilities.json")));
 const cliReserved = new Set(readJson(join(root, "schema/cli-reserved.json")));
 const knownCategories = new Set(readJson(join(root, "schema/categories.json")));
@@ -384,15 +384,19 @@ function validatePlugin(manifestPath) {
   const opVerb = {};
   const opSecurity = {};
   if (m.openapi && existsSync(join(dir, m.openapi))) { const api = readAny(join(dir, m.openapi)); for (const ops of Object.values(api.paths || {})) for (const [verb, op] of Object.entries(ops)) if (op && op.operationId) { opIds.add(op.operationId); opScope[op.operationId] = op["x-hax-scope"] || api["x-hax-scope"] || "site"; opVerb[op.operationId] = verb; opSecurity[op.operationId] = op.security || api.security || []; } }
-  // the plugin's own screen in the workbench (spec/07, Plugin screens): a system-scope GET that needs both credentials
+  // the plugin's own screen (spec/07, Plugin screens): a GET that needs both credentials of its scope. The workbench's
+  // Plugins area is system scope; a plugin turned on site by site only (enableScopes: [site]) is configured in Site
+  // Settings, Plugins, which calls that site's own operations.
   const adminDoc = checkFile("admin", validators.admin);
   if (adminDoc && adminDoc.screen) {
     const o = adminDoc.screen.operation;
-    const both = (opSecurity[o] || []).some((req) => req && "bearerAuth" in req && "userTokenHeader" in req);
+    const scope = Array.isArray(m.enableScopes) && !m.enableScopes.includes("system") ? "site" : "system";
+    const token = scope === "site" ? "siteTokenHeader" : "userTokenHeader";
+    const both = (opSecurity[o] || []).some((req) => req && "bearerAuth" in req && token in req);
     if (!opIds.has(o)) err(`${m.admin}/screen/operation`, `operation "${o}" is not in ${m.openapi || "the plugin's openapi"}`);
     else if (opVerb[o] !== "get") err(`${m.admin}/screen/operation`, `screen operation "${o}" must be a GET (it is ${opVerb[o]})`);
-    else if (opScope[o] !== "system") err(`${m.admin}/screen/operation`, `screen operation "${o}" must be system scope; the Plugins area is the system admin's`);
-    else if (!both) err(`${m.admin}/screen/operation`, `screen operation "${o}" must require bearerAuth and userTokenHeader together`);
+    else if (opScope[o] !== scope) err(`${m.admin}/screen/operation`, scope === "site" ? `screen operation "${o}" must be site scope; a site-only plugin is configured in Site Settings` : `screen operation "${o}" must be system scope; the Plugins area is the system admin's`);
+    else if (!both) err(`${m.admin}/screen/operation`, `screen operation "${o}" must require bearerAuth and ${token} together`);
   }
   for (const f of listFiles(join(dir, "registries/dashboard"), [".yaml", ".yml", ".json"])) {
     const d = readAny(f);

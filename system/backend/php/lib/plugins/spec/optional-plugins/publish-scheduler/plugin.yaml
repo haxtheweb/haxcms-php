@@ -1,0 +1,35 @@
+# Publish scheduler: authors set publish and unpublish times per page (metadata.plugins.publish-scheduler, declared in
+# entities.yaml, so they travel with the site). A schedule every 15 minutes applies the ones that are due in one bulk
+# transaction, so git makes one commit for the batch.
+specVersion: "0.1.0"
+id: publish-scheduler
+uuid: 0a2c4e5f-7b9d-4f1a-8c4e-5f7b9d1f3a4c
+title: Publish scheduler
+description: Publishes and unpublishes pages at the times authors set.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+category: authoring
+icon: icons:schedule
+tags: [schedule, publishing]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+settings: config/settings.schema.json
+settingsScope: site
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+staticCapable: false            # needs the server to run on time; static copies change when republished
+capabilities: ["items:read", "items:write"]
+hooks:
+  - name: config.before.save      # refuses a time zone nobody knows
+  - name: render.before           # applies what is due when anyone opens a page: HAXcms has no clock of its own
+  - name: plugin.after.enable     # finds times already on the pages
+schedules:
+  - id: publish
+    cron: "*/15 * * * *"
+    handler: publishDue

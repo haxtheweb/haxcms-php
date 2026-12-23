@@ -1,0 +1,4 @@
+# The comments of a page and the form to add one; comments-mount puts it at the end of the page.
+tag: comments-thread
+path: frontend/dist/comments-thread.js
+role: injected

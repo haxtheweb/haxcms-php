@@ -1,0 +1,9 @@
+{
+  "configure": [
+    { "property": "guestComments", "title": "Visitors can comment", "description": "People who are not signed in can comment with a name. Their comments always wait for review", "inputMethod": "boolean" },
+    { "property": "moderation", "title": "Hold new comments for review", "description": "Comments from signed-in people who are not editors wait too", "inputMethod": "boolean" },
+    { "property": "anonymousRead", "title": "Visitors can read comments", "description": "People who are not signed in see approved comments", "inputMethod": "boolean" },
+    { "property": "snapshot", "title": "Include approved comments in published pages", "description": "Static hosting shows the comments as they were at publish time", "inputMethod": "boolean" },
+    { "property": "maxPerHour", "title": "Visitor comments per hour", "description": "The most the whole site takes in an hour; 0 for no limit", "inputMethod": "number" }
+  ]
+}

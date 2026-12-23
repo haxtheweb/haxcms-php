@@ -1,0 +1,6 @@
+# Configure (Plugins) opens the settings and this screen: the apps a person approved, tokens for scripts, and apps to add.
+panel:
+  title: OAuth
+  group: Administration
+screen:
+  operation: oauthScreen

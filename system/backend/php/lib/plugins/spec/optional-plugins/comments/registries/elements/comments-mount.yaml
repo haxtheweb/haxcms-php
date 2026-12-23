@@ -1,0 +1,4 @@
+# Placed once per document by render.after.body; it puts the thread on each page the site's front end draws.
+tag: comments-mount
+path: frontend/dist/comments-mount.js
+role: injected

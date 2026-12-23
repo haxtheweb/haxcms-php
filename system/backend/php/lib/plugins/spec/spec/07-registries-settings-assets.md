@@ -38,11 +38,11 @@ Plugins get admin UI in one place, the workbench's **Plugins** area, without shi
 3. Save sends `POST .../plugins/<id>/enable` or `.../disable` for each change, dependencies first. Turning on a plugin that needs others lists them and asks before enabling them too.
 4. When every call succeeds, the list reloads from the registry in place, at admin/plugins, with a confirmation naming what changed. Nothing else in the workbench moves.
 5. When a call is refused (409 with `dependencies` or `dependents`, a failed install), the list still reloads so it shows the real state, and the refusal is shown with its reason. Changes that did succeed stay.
-6. An **active** plugin with a settings form or a screen gets a **Configure** button (icon plus label) that opens admin/plugins/`<id>`. So does an **inactive** plugin with a settings form: it is usually waiting on a setting (an API key, listed in its `unmet`), and its page is where that is filled in; its screen is not drawn until it is active. A plugin that is off or failed has none. The registry says which: each entry's `settingsForm` and `admin` (spec/03), so the list needs no call per plugin.
+6. An **active** plugin with a settings form or a screen gets a **Configure** button (icon plus label) that opens admin/plugins/`<id>`. So does an **inactive** plugin with a settings form: it is usually waiting on a setting (an API key, listed in its `unmet`), and its page is where that is filled in; its screen is not drawn until it is active. A plugin that is off or failed has none. A settings form counts only in a scope that saves it (`settingsEditable`), so a site's list offers no Configure for settings kept by the system unless the plugin has a screen. The registry says which: each entry's `settingsForm`, `settingsEditable` and `admin` (spec/03), so the list needs no call per plugin.
 
 **The plugin's page (admin/plugins/`<id>`).** Its `panel.title`, status and health, then its settings form (7.1) when it has one, then its screen when `admin.yaml` names one, then its README, skills and prompts (below).
 
-**The screen.** `admin.yaml` `screen.operation` names one of the plugin's own GET operations: system scope, both credentials (the validator checks all three). The workbench finds it, and every operation an action names, by operation id in the plugin's own document (`GET /system/api/v1/plugins/<id>/openapi.json`, spec/13 section 5), calls it and draws the answer, a screen document (`schema/admin-screen.schema.json`):
+**The screen.** `admin.yaml` `screen.operation` names one of the plugin's own GET operations: system scope, both credentials (the validator checks all three). A plugin turned on site by site only (`enableScopes: [site]`) is configured in Site Settings, Plugins, so its screen is a site-scope GET that requires `bearerAuth` and `siteTokenHeader`, and everything below reads the site's own routes and `openapi.json` instead of the system's. The workbench finds it, and every operation an action names, by operation id in the plugin's own document (`GET /system/api/v1/plugins/<id>/openapi.json`, spec/13 section 5), calls it and draws the answer, a screen document (`schema/admin-screen.schema.json`):
 
 | Block | What the workbench draws | What it sends back |
 |---|---|---|
@@ -100,7 +100,9 @@ A backend delivers what plugins add to the front end through the payloads it alr
 
 ### Authoring
 
-Plugins ship plain ES modules resolved through import maps, the same way custom elements work in sites today. A compile/optimize step (hash, minify, asset manifest) runs as part of `hax plugin build` when preparing to ship; there is no required build step during development.
+Plugins ship plain ES modules. A site page has no import map that covers a plugin's files yet, so a bare import (`from "lit"`) in `frontend/dist` does not load on a site: an element with no dependencies works as it is, and one that needs the site's own Lit or HAX modules imports them by address, from `WCGlobalBasePath` or `${__appCDN}build/es6/node_modules/` (`optional-plugins/quick-poll` is the example).
+
+The site's front end draws each page's content itself, on the first view and on every page change, so markup a plugin adds in `render.before.content` or `render.after.content` reaches search engines, readers without JavaScript and static copies, but not the drawn page. To put something on every page, place one element in `render.after.body` and let it act each time a page is drawn (`optional-plugins/page-feedback/frontend/dist/page-watch.js`). A compile/optimize step (hash, minify, asset manifest) runs as part of `hax plugin build` when preparing to ship; there is no required build step during development.
 
 ### 7.3 Core settings that may move into plugins later
 From `coreConfig/siteFields.json` (the site settings form). Not part of this work; recorded so the extension points are designed against real cases.

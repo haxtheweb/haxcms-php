@@ -1,0 +1,197 @@
+# MCP depends on oauth: every case loads it and sets its issuer first (the `config` step), then gets tokens from it.
+# Variables: `capture` stores a value from a step's result; later steps use it as {{$name}}.
+- id: mcp-001
+  title: "MCP is an OAuth resource: the haxcms-mcp URL, read-only scopes unless writes are allowed"
+  operation: oauthResourceList
+  given: "serverUrl set, readOnly left at its default (true)"
+  when: "list what tokens can be issued for, then allow writes and list again"
+  then: "only mcp:read at first; mcp:read and mcp:write once readOnly is off"
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp" }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: oauthResourceList }
+        expect: { status: 200, body: { items: [{ plugin: mcp, resource: "https://mcp.example.edu/mcp", scopes: [{ scope: "mcp:read" }] }] }, notContains: ["mcp:write"] }
+      - config: { plugin: mcp, values: { readOnly: false } }
+      - call: { operation: oauthResourceList }
+        expect: { status: 200, body: { items: [{ scopes: [{ scope: "mcp:read" }, { scope: "mcp:write", write: true }] }] } }
+- id: mcp-002
+  title: "discovery lists only operations marked x-hax-mcp, for an MCP token"
+  operation: mcpDiscovery
+  given: "the log plugin (logList is x-hax-mcp) and a personal MCP token"
+  when: "discovery with the token"
+  then: "logList is offered, read-only; oauth's own routes are not"
+  parityIgnore: [token, id]
+  run:
+    with: [optional-plugins/oauth, optional-plugins/log]
+    settings: { serverUrl: "https://mcp.example.edu/mcp" }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: oauthPersonalTokenCreate, body: { label: agent, resource: "https://mcp.example.edu/mcp" } }
+        capture: { token: body.token }
+        expect: { status: 200, body: { scope: "mcp:read" } }
+      - call: { operation: mcpDiscovery, credentials: none, headers: { authorization: "Bearer {{$token}}" } }
+        expect: { status: 200, body: { readOnly: true, scopes: ["mcp:read"], operations: [{ operationId: logList }] }, notContains: [oauthPersonalTokenCreate, oauthGrantList] }
+- id: mcp-003
+  title: "discovery without an MCP token is refused"
+  operation: mcpDiscovery
+  given: "no token, then a made-up one, then a forged grant header"
+  when: "discovery"
+  then: "401 every time"
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp" }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: mcpDiscovery, credentials: none }
+        expect: { status: 401 }
+      - call: { operation: mcpDiscovery, credentials: none, headers: { authorization: "Bearer hax_pt_00ff" } }
+        expect: { status: 401 }
+      - call: { operation: mcpDiscovery, credentials: none, headers: { x-hax-oauth-grant: "{\"resource\":\"https://mcp.example.edu/mcp\",\"scopes\":[\"mcp:read\"]}" } }
+        expect: { status: 401 }
+- id: mcp-004
+  title: "an MCP token stays inside MCP: plugin operations not marked x-hax-mcp are refused"
+  given: "a personal MCP token"
+  when: "call logList, then oauthGrantList, with the token"
+  then: "logList works; oauthGrantList is refused (not offered to MCP)"
+  parityIgnore: [token, id]
+  run:
+    with: [optional-plugins/oauth, optional-plugins/log]
+    settings: { serverUrl: "https://mcp.example.edu/mcp" }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: oauthPersonalTokenCreate, body: { resource: "https://mcp.example.edu/mcp" } }
+        capture: { token: body.token }
+        expect: { status: 200 }
+      - call: { operation: logList, headers: { authorization: "Bearer {{$token}}" } }
+        expect: { status: 200 }
+      - call: { operation: oauthGrantList, headers: { authorization: "Bearer {{$token}}" } }
+        expect: { status: 403, message: "oauthGrantList is not offered to MCP" }
+- id: mcp-005
+  title: "writes need mcp:write, which needs readOnly off"
+  operation: oauthPersonalTokenCreate
+  given: "readOnly at its default"
+  when: "ask for mcp:write, then turn readOnly off and ask again; check a write against both kinds of grant"
+  then: "mcp:write is refused while read-only; afterwards a token gets it and discovery says readOnly false; a read-only grant still cannot write"
+  parityIgnore: [token, id]
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp" }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: oauthPersonalTokenCreate, body: { resource: "https://mcp.example.edu/mcp", scope: "mcp:read mcp:write" } }
+        expect: { status: 400, body: { error: invalid_scope } }
+      - config: { plugin: mcp, values: { readOnly: false } }
+      - call: { operation: oauthPersonalTokenCreate, body: { resource: "https://mcp.example.edu/mcp", scope: "mcp:read mcp:write" } }
+        capture: { token: body.token }
+        expect: { status: 200, body: { scope: "mcp:read mcp:write" } }
+      - call: { operation: mcpDiscovery, credentials: none, headers: { authorization: "Bearer {{$token}}" } }
+        expect: { status: 200, body: { readOnly: false } }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read"] }, request: { operationId: sitesCreate, method: POST, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false, message: "this MCP token is read-only" } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: sitesCreate, method: POST, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+- id: mcp-006
+  title: "turning writes back off stops write tokens from writing"
+  given: "a grant with mcp:write, then readOnly switched back on"
+  when: "check a write"
+  then: "refused: the instance-wide switch wins over the token"
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp", readOnly: true }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: sitesCreate, method: POST, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+- id: mcp-007
+  title: "without a server URL MCP is inactive and tokens cannot be issued for it"
+  operation: oauthResourceList
+  given: "no serverUrl"
+  when: "list resources"
+  then: "MCP is not listed"
+  run:
+    with: [optional-plugins/oauth]
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - call: { operation: oauthResourceList }
+        expect: { status: 200, body: { items: [] }, status_of: { mcp: inactive } }
+- id: mcp-008
+  title: "a token reaches content, never keys, plugins, settings or sign-in, whatever the letter case"
+  given: "a grant that may read and write"
+  when: "each route is checked"
+  then: "sites and pages are offered; the rest is not"
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp", readOnly: false }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /x/api/v1/items } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/session } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /system/api/v1/actions/html-to-md } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/configuration/api-keys } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /System/Api/v1/Configuration/Api-Keys/ } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /system/api/v1/session/login } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: PATCH, path: /system/api/v1/configuration/media } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /system/api/v1/plugins/mcp/settings, plugin: mcp } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /x/api/v1/plugins/comments/enable, plugin: comments } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read"] }, request: { operationId: null, method: GET, path: /x/api/v1/plugins/comments/settings } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read"] }, request: { operationId: null, method: GET, path: /system/api/v1/plugins/contributions } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /somewhere/else } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /x/api/v1/items, site: alpha } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /x/api/v1/items, site: beta } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+- id: mcp-site-bound
+  title: "a token for one site reaches that site only, and an address is one API's or the other's"
+  operation: mcpDiscovery
+  given: "a token approved for the site alpha, and one for every site, writes allowed"
+  when: "ask the resource about system reads, other sites, a site route that names no site, and addresses that name both APIs"
+  then: "alpha's token reads its session and alpha, never writes on the system API, and needs the site named; an address naming both APIs is never offered"
+  run:
+    with: [optional-plugins/oauth]
+    settings: { serverUrl: "https://mcp.example.edu/mcp", readOnly: false }
+    steps:
+      - config: { plugin: oauth, values: { issuer: "https://cms.example.edu" } }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/session } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites/alpha } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites/Alpha/details } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites/beta } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites/alphabet } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /system/api/v1/sites/alpha/archive } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /x/api/v1/items } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /x/api/v1/items, site: beta } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { site: alpha, scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /x/api/v1/items, site: alpha } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: true } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /x/api/z/system/api/v1/configuration/api-keys, site: a } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: POST, path: /x/api/z/system/api/v1/session/refresh, site: a } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }
+      - contract: { name: oauth.resource, op: check, plugin: mcp, input: { grant: { scopes: ["mcp:read", "mcp:write"] }, request: { operationId: null, method: GET, path: /system/api/v1/sites/x/api/v1/items } } }
+        expect: { status: 200, body: [{ plugin: mcp, result: { allow: false } }] }

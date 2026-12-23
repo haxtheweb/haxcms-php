@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info: { title: rsync deploy, version: 0.1.0 }
+paths:
+  /screen:
+    get:
+      operationId: rsyncDeployScreen
+      summary: The plugin's screen, where the site goes and a button to send it now
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: The screen document } }
+  /deploy:
+    post:
+      operationId: rsyncDeployNow
+      summary: Copy the site to the destination now
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK }, "502": { description: rsync failed } }
