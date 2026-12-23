@@ -38,7 +38,8 @@ if (!function_exists('haxcmsResolveBearerSessionContext')) {
             return null;
         }
         return array(
-            'jwt' => $bearer,
+            // Security (SEC-SESSION): the token the caller sent, never one made for it on the way in
+            'jwt' => class_exists('HAXCMSPluginCredential', false) && HAXCMSPluginCredential::$presented !== null ? HAXCMSPluginCredential::$presented : $bearer,
             'user' => $GLOBALS['HAXCMS']->generateMachineName($decoded->user),
         );
     }

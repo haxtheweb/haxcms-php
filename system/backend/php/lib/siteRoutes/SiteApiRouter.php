@@ -38,6 +38,12 @@ class SiteApiRouter
             HAXCMSInstallGate::sendNotInstalledResponse();
             return true;
         }
+        // a bearer token a plugin issued (the oauth plugin's) becomes the person who approved it, before any route
+        // checks who is calling
+        include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginCredential.php';
+        if (HAXCMSPluginCredential::accept($context->method, 'site', $context->routeSuffix, $site)) {
+            return true;
+        }
         // DRAFT plugin platform (haxtheweb/issues#3356, mirrors haxcms-nodejs#138): x/api/v1/plugins (the registry as
         // this site sees it) and x/api/v1/plugins/<id>/... The plugin engine enforces each operation's declared
         // security (HAXCMS_PLUGINS=off turns this off).

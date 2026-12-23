@@ -4523,6 +4523,38 @@ paths:
                 format: binary
         "404":
           $ref: "#/components/responses/NotFound"
+  /system/api/v1/plugins/{plugin}/page/{tag}:
+    get:
+      tags:
+        - plugins
+      operationId: getSystemPluginPage
+      summary: Get one of a plugin's admin elements on a page of its own
+      description: >-
+        An HTML page that holds only the named element, for something a plugin
+        has to ask outside the dashboard (the oauth plugin's approval page).
+        `tag` is an element the plugin registers with `role: admin`, while the
+        plugin is on; anything else is 404. The page cannot be framed and only
+        runs this server's own scripts. No credentials: the element signs the
+        person in, and every operation it calls keeps its own security.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/PluginId"
+        - name: tag
+          in: path
+          required: true
+          description: Tag name of the element
+          schema:
+            type: string
+            pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+      responses:
+        "200":
+          description: The page
+          content:
+            text/html:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/NotFound"
 components:
   parameters:
     JobId:

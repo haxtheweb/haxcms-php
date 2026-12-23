@@ -19,6 +19,17 @@ return function ($context) {
         );
     };
     $mcpPolicy = function () {
+        // the mcp plugin's policy when it is on (haxcms-plugins spec/12), else config->mcp
+        try {
+            include_once dirname(__DIR__, 2) . '/plugins/HAXCMSPluginSystem.php';
+            $h = getenv('HAXCMS_PLUGINS') !== 'off' && HAXCMSPluginSystem::enabled() ? HAXCMSPluginSystem::systemHost(['user' => null]) : null;
+            $p = $h ? $h->get('mcp') : null;
+            if ($p && $p->status === 'active') {
+                return array('enabled' => TRUE, 'readOnly' => ($h->effectiveSettings($p)['readOnly'] ?? TRUE) !== FALSE);
+            }
+        } catch (\Throwable $e) {
+            // no plugin engine: the config below is the policy
+        }
         $haxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
         $enabled = ($haxcms && method_exists($haxcms, 'isMCPEnabled'))
             ? ($haxcms->isMCPEnabled() === TRUE)

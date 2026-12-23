@@ -48,6 +48,11 @@ class HAXCMSPluginRoutes
         ['get', '/elements.json', false],
     ];
 
+    /** The routes core answers itself under system/api/v1/plugins only, in the same shape. */
+    public const SYSTEM_PLATFORM_ROUTES = [
+        ['get', '/{plugin}/page/{tag}', false],
+    ];
+
     /**
      * Whether an API route suffix is the plugins registry (v1/plugins) or under it (v1/plugins/<id>/...), at either
      * scope. Both routers ask this before handing a request over, so neither can miss the registry itself.
@@ -101,6 +106,9 @@ class HAXCMSPluginRoutes
             return true;
         }
         if (self::elements($rest, null, $context)) {
+            return true;
+        }
+        if (self::page($rest, $context)) {
             return true;
         }
         if (self::contract('system', $rest, null, $context) || self::toggle('system', $rest, null, $context) || self::settings('system', $rest, null, $context) || self::asset($rest, null)) {
@@ -284,6 +292,65 @@ class HAXCMSPluginRoutes
         }
         readfile($found['file']);
         return true;
+    }
+
+    // Security (SEC-HEADERS): a page where someone approves something is never framed, runs only this server's own
+    // scripts and talks only to this server.
+    const PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+
+    /**
+     * GET system/api/v1/plugins/<id>/page/<tag>: one of a plugin's admin elements on a page of its own, for something
+     * the dashboard has no place for (the oauth plugin's approval page). Core writes all of it; the plugin only names
+     * the element. Mirrors haxcms-nodejs pluginRoutes.js pluginPage. @return bool true when answered
+     */
+    private static function page($rest, $context)
+    {
+        if (!preg_match('#^([^/]+)/page/([^/]+)$#', (string) $rest, $m) || $context->method !== 'GET') {
+            return false;
+        }
+        $h = HAXCMSPluginSystem::systemHost(['user' => null]);
+        $p = $h ? $h->get($m[1]) : null;
+        $file = null;
+        foreach ($p && $p->status === 'active' ? $h->elements($p) : [] as $e) {
+            if (($e['role'] ?? '') === 'admin' && ($e['tag'] ?? '') === $m[2] && preg_match('#^frontend/dist/([A-Za-z0-9._/-]+)$#', (string) ($e['path'] ?? ''), $at)) {
+                $file = $at[1];
+            }
+        }
+        if ($file === null) {
+            self::send(404, ['status' => 404, 'data' => ['message' => 'not found']]);
+            return true;
+        }
+        if (!headers_sent()) {
+            http_response_code(200);
+            header('Content-Type: text/html; charset=utf-8');
+            header('Content-Security-Policy: ' . self::PAGE_CSP);
+            header('X-Frame-Options: DENY');
+            header('Referrer-Policy: no-referrer');
+            header('Cache-Control: no-store');
+        }
+        echo self::pluginPage($m[2], $p->manifest['title'] ?? $p->id, ($GLOBALS['HAXCMS']->basePath ?? '/') . "system/api/v1/plugins/{$p->id}/assets/$file");
+        return true;
+    }
+
+    public static function pluginPage($tag, $title, $src)
+    {
+        $esc = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); };
+        return <<<HTML
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{$esc($title)}</title>
+<script type="module" src="{$esc($src)}"></script>
+</head>
+<body>
+<main><{$tag}></{$tag}></main>
+</body>
+</html>
+
+HTML;
     }
 
     /** POST .../plugins/<id>/enable|disable. @return bool true when the request was one of these and was answered */
@@ -584,6 +651,10 @@ class HAXCMSPluginRoutes
     {
         $out = self::rawRequestHeaders();
         unset($out['cookie']);
+        // a token a plugin issued, as the caller sent it (HAXCMSPluginCredential)
+        if (class_exists('HAXCMSPluginCredential', false) && HAXCMSPluginCredential::$presented !== null) {
+            $out['authorization'] = 'Bearer ' . HAXCMSPluginCredential::$presented;
+        }
         return $out;
     }
 
