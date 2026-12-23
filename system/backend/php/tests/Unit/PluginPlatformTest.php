@@ -875,4 +875,42 @@ PHP
         $this->assertSame(409, $notEvery['status']);
         $this->assertSame('this plugin is not turned on site by site', $notEvery['body']['error']);
     }
+
+    /** Turning on a plugin the target cannot run is refused (spec/14). Mirrors haxcms-nodejs plugin-platform-idle.test.cjs. */
+    public function testAPluginTheTargetCannotRunIsNotTurnedOn(): void
+    {
+        $spec = HAXCMSPluginEngine::defaultSpecDir();
+        $entry = static function ($engine) {
+            return $engine->registry()[0];
+        };
+        $browser = new HAXCMSPluginEngine(['specDir' => $spec, 'target' => 'browser']);
+        $browser->load([$spec . '/conformance/fixtures/fx-exec'], ['enabled' => []]);
+        $before = $entry($browser);
+        $this->assertSame('available', $before['status']);
+        $this->assertSame(['backend.process'], array_column($before['unfit'], 'key'));
+
+        $refused = $browser->enable('fx-exec');
+        $this->assertSame(409, $refused['status']);
+        $this->assertSame('this plugin cannot run here: Needs running commands on the machine, which the browser does not have', $refused['body']['error']);
+        $this->assertSame($before['unfit'], $refused['body']['unmet']);
+        $this->assertSame('available', $entry($browser)['status'], 'a refused enable changes nothing');
+
+        // what is limited is said before it is turned on, and it does not stop it
+        $visitors = new HAXCMSPluginEngine(['specDir' => $spec, 'target' => 'browser']);
+        $visitors->load([$spec . '/conformance/fixtures/fx-routes'], ['enabled' => []]);
+        $this->assertSame(['backend.visitors'], array_column($entry($visitors)['limited'], 'key'));
+        $this->assertSame([], $entry($visitors)['unfit']);
+        $this->assertSame(200, $visitors->enable('fx-routes')['status']);
+
+        // one that was on where its site came from stays inactive and can be turned off
+        $moved = new HAXCMSPluginEngine(['specDir' => $spec, 'target' => 'browser']);
+        $moved->load([$spec . '/conformance/fixtures/fx-exec'], ['enabled' => ['fx-exec']]);
+        $this->assertSame('inactive', $entry($moved)['status']);
+        $this->assertSame(200, $moved->disable('fx-exec')['status']);
+
+        $server = new HAXCMSPluginEngine(['specDir' => $spec]);
+        $server->load([$spec . '/conformance/fixtures/fx-exec'], ['enabled' => []]);
+        $this->assertSame([], $entry($server)['unfit']);
+        $this->assertSame(200, $server->enable('fx-exec')['status']);
+    }
 }
