@@ -588,8 +588,14 @@ class SecurityAuditFixesTest extends TestCase
                 if (!is_array($token) || $token[0] !== T_STRING || !in_array(strtolower($token[1]), $banned, true)) {
                     continue;
                 }
-                $prev = isset($tokens[$i - 1]) ? $tokens[$i - 1] : null;
-                if (is_array($prev) && in_array($prev[0], array(T_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION), true)) {
+                // the token before the name, past any whitespace: a method call ($x->rand(), X::rand()) or a method
+                // of that name being declared (function rand) is not PHP's rand()
+                $before = $i - 1;
+                while ($before >= 0 && is_array($tokens[$before]) && $tokens[$before][0] === T_WHITESPACE) {
+                    $before--;
+                }
+                $prev = $before >= 0 ? $tokens[$before] : null;
+                if (is_array($prev) && in_array($prev[0], array(T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION), true)) {
                     continue;
                 }
                 $next = isset($tokens[$i + 1]) ? $tokens[$i + 1] : null;

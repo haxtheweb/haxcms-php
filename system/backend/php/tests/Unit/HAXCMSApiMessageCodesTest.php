@@ -68,6 +68,13 @@ class HAXCMSApiMessageCodesTest extends TestCase
             array('Unable to determine source image size', 'IMAGE_OP_FAILED', array()),
             array('Too many login attempts. Please retry later.', 'AUTH_RATE_LIMITED', array()),
             array('Admin access required', 'ACCESS_DENIED', array()),
+            // refusals from the optional plugins this backend ships (oauth, page-feedback, quick-poll)
+            array('Only site editors can read feedback', 'ACCESS_DENIED', array()),
+            array('Votes can only be sent from this site', 'ACCESS_DENIED', array()),
+            array('access_denied', 'ACCESS_DENIED', array()),
+            array('this token may not call systemListSites', 'ACCESS_DENIED', array()),
+            array('invalid, expired or revoked token', 'AUTH_TOKEN_INVALID', array()),
+            array('Sign in to vote in this poll', 'AUTH_REQUIRED', array()),
             array('User access granted successfully', 'ACCESS_GRANTED', array()),
             array('The source states all rights reserved, so it was not imported. Ask the owner for permission, or for a license that allows reuse.', 'IMPORT_RIGHTS_RESERVED', array()),
         );
