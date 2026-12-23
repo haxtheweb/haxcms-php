@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [26.12.2](https://github.com/haxtheweb/haxcms-php/compare/v26.12.0...v26.12.2) (2026-12-23)
+
+
+### Features
+
+* **entities:** template metadata (templateType, author) and refuse a shared user scope ([eaa259c](https://github.com/haxtheweb/haxcms-php/commit/eaa259cf863d6cd05d99aa31434457fd6da21b2a)), closes [haxtheweb/issues#2479](https://github.com/haxtheweb/issues/issues/2479)
+* **import:** a site zip import carries its _config site config and lineage (haxtheweb/issues[#2743](https://github.com/haxtheweb/haxcms-php/issues/2743)) ([05f5286](https://github.com/haxtheweb/haxcms-php/commit/05f5286b992382529baf9c33fb9abd576d829e93))
+* **install:** new servers take uploads up to 256 MB ([3b41676](https://github.com/haxtheweb/haxcms-php/commit/3b41676ee89825312cbe383431dd445d97511234))
+* **jobs:** job entity, routes and runner for long-running work (haxtheweb/issues[#3460](https://github.com/haxtheweb/haxcms-php/issues/3460)) ([9c9b7b9](https://github.com/haxtheweb/haxcms-php/commit/9c9b7b96b92400ebd7a461ebd46c446dbe8aeb59))
+* **kits:** Kits carry regions, templates and theme settings (haxtheweb/issues[#3465](https://github.com/haxtheweb/haxcms-php/issues/3465)) ([6b8771b](https://github.com/haxtheweb/haxcms-php/commit/6b8771b7b69498d86704d43e8bf5998ae77b9745))
+* **lineage:** attribution is opt in (haxtheweb/issues[#2743](https://github.com/haxtheweb/haxcms-php/issues/2743)) ([8084845](https://github.com/haxtheweb/haxcms-php/commit/808484510c949f8d4b014adbc47687294e104311))
+* **lineage:** keep a remixed site's lineage (haxtheweb/issues[#2743](https://github.com/haxtheweb/haxcms-php/issues/2743)) ([5a326fe](https://github.com/haxtheweb/haxcms-php/commit/5a326fece78edf078d3fa84f673d115a00d8efe9))
+* **listSites:** report the site a remix came from (haxtheweb/issues[#2743](https://github.com/haxtheweb/haxcms-php/issues/2743)) ([621072a](https://github.com/haxtheweb/haxcms-php/commit/621072a8e818369544d9ceda108dfc4cd48fb43d))
+* **log:** core writes its failures to the plugin log; log trace mode ([0d8d204](https://github.com/haxtheweb/haxcms-php/commit/0d8d2046e6f6fca3312ba93d7be29e35b080a9e5))
+* site publishing settings as a private entity, the site's Waypoint wiring (haxtheweb/issues[#3483](https://github.com/haxtheweb/haxcms-php/issues/3483)) ([267dd88](https://github.com/haxtheweb/haxcms-php/commit/267dd888d2490fbb892c8d429110a7df8b4d2d49))
+* **templates:** a template carries the files it uses (haxtheweb/issues[#3499](https://github.com/haxtheweb/haxcms-php/issues/3499)) ([40e3ac7](https://github.com/haxtheweb/haxcms-php/commit/40e3ac7f94d0872689115850430ab0254c0f9285))
+* **themes:** theme settings as site config (haxtheweb/issues[#3467](https://github.com/haxtheweb/haxcms-php/issues/3467)) ([240cbc5](https://github.com/haxtheweb/haxcms-php/commit/240cbc5787a9619ffea0f6e67b0292d12c36c163))
+
+
+### Bug Fixes
+
+* **appearance:** a site's own theme can save the rest of Appearance ([334f67d](https://github.com/haxtheweb/haxcms-php/commit/334f67da9168fcd0d6b201a101c6ff160710baca))
+* content loss on import, split order, plain text settings (e2e passes 7 and 8) ([bffc648](https://github.com/haxtheweb/haxcms-php/commit/bffc6481025c525a3703dacbcdbec8c4722ec759)), closes [haxtheweb/issues#3559](https://github.com/haxtheweb/issues/issues/3559)
+* CSV tables in document exports; name for the Resume theme ([148004c](https://github.com/haxtheweb/haxcms-php/commit/148004cdf7cf18d50aae6fbe6c61ed0b71a416f0)), closes [haxtheweb/issues#3559](https://github.com/haxtheweb/issues/issues/3559)
+* **log:** HAXCMSCoreLog reads PHP's last error without a redundant isset (PHPStan) ([3802386](https://github.com/haxtheweb/haxcms-php/commit/38023866cce2b806b4e529529da9bdcbd784529f))
+* page dates, canonical, feeds setting and upload refusal (e2e pass 6) ([11864fb](https://github.com/haxtheweb/haxcms-php/commit/11864fb5e521609e93429bad29616fc236be97d2)), closes [haxtheweb/issues#3559](https://github.com/haxtheweb/issues/issues/3559)
+* **plugins:** the rewrite's op never reaches a plugin's query; core's activity at info ([bf8ccb8](https://github.com/haxtheweb/haxcms-php/commit/bf8ccb8a35e5d90f6bd6b6000cb7f1ebde5e4086))
+
 ## [26.12.0](https://github.com/haxtheweb/haxcms-php/compare/v26.11.0...v26.12.0) (2026-12-04)
 
 ## [26.11.0](https://github.com/haxtheweb/haxcms-php/compare/v26.8.1...v26.11.0) (2026-11-24)
