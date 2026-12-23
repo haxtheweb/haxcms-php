@@ -65,6 +65,10 @@ sudo echo php_admin_value[error_log] = /var/log/php-fpm/www-error.log >> /etc/ph
 # scripts/ here (see the cd at the top). Re-run it after resizing the machine.
 sudo bash haxcms-tune.sh 8.3
 
+# Uploads up to 256 MB instead of PHP's 2 MB. New servers only: nothing else runs
+# this, so an update never changes a server's limit.
+sudo bash install/upload-limit.sh 8.3
+
 # restart fpm so we have access to these things
 sudo service php8.3-fpm restart
 
