@@ -17,6 +17,28 @@ class FaultInjectionCriticalWritesTest extends FaultInjectionTestCase
         return array(array('op' => 'open', 'match' => $this->isSiteJsonWrite(), 'errno' => 'ENOSPC'));
     }
 
+    // FI-NODE-05 the disk fills while the page file is written
+    public function testFiNode05SaveContentPartWayWriteKeepsThePage(): void
+    {
+        $pageBefore = file_get_contents($this->pageFile('b'));
+        $this->assertNotSame('', $pageBefore);
+        $siteBefore = $this->siteJsonBytes();
+        $res = $this->request('contentMutation.php', $this->context(
+            array('body' => '<page-break title="Edited" item-id="b" slug="b"></page-break><p>edited</p>'),
+            'PATCH',
+            'content',
+            array('idOrSlug' => 'b')
+        ), array(
+            array('op' => 'write', 'match' => $this->isPageWrite('b'), 'errno' => 'ENOSPC'),
+        ));
+        $this->assertNotEmpty($res['fired'], 'fault fired');
+        $this->assertErrorEnvelope($res, 500, 'failed to write');
+        $this->assertSame($pageBefore, file_get_contents($this->pageFile('b')));
+        $this->assertSame($siteBefore, $this->siteJsonBytes());
+        $this->assertSame(array('.', '..', 'index.html'), scandir(dirname($this->pageFile('b'))), 'no temp file left');
+        $this->assertStillServing();
+    }
+
     // FI-NODE-01 PATCH /x/api/v1/content/{id}, EACCES on the page file
     public function testFiNode01SaveContentEaccesIs500AndChangesNothing(): void
     {
@@ -28,7 +50,7 @@ class FaultInjectionCriticalWritesTest extends FaultInjectionTestCase
             'content',
             array('idOrSlug' => 'b')
         ), array(
-            array('op' => 'open', 'match' => $this->isPath($this->pageFile('b')), 'errno' => 'EACCES'),
+            array('op' => 'open', 'match' => $this->isPageWrite('b'), 'errno' => 'EACCES'),
         ));
         $this->assertNotEmpty($res['fired'], 'fault fired');
         $this->assertErrorEnvelope($res, 500, 'failed to write');

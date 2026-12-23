@@ -135,14 +135,7 @@ class JSONOutlineSchemaItem
             if ($resolved === false || !haxcmsPathWithinBase($resolved, $resolvedBase) || !is_file($resolved)) {
                 return false;
             }
-            $written = @file_put_contents($resolved, $body, LOCK_EX);
-            if ($written === false) {
-                HAXCMSCoreLog::writeFailed('writing', $resolved);
-            }
-            if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
-                HAXCMSPluginTrace::file('write', $resolved);
-            }
-            return $written;
+            return self::writeBody($resolved, $body);
         }
         if (is_link($candidate)) {
             return false;
@@ -151,14 +144,30 @@ class JSONOutlineSchemaItem
         if ($resolvedFolder === false || !is_dir($resolvedFolder) || !haxcmsPathWithinBase($resolvedFolder, $resolvedBase)) {
             return false;
         }
-        $written = @file_put_contents($resolvedFolder . '/' . basename($candidate), $body, LOCK_EX);
-        if ($written === false) {
-            HAXCMSCoreLog::writeFailed('writing', $resolvedFolder . '/' . basename($candidate));
+        return self::writeBody($resolvedFolder . '/' . basename($candidate), $body);
+    }
+    /**
+     * Invariant: a page file write is atomic, like site.json's
+     * (JSONOutlineSchema::writeFileAtomic). A write that fails (a full disk, a
+     * quota) answers false and leaves the page visitors see exactly as it was,
+     * never empty or cut short. A page file made read-only stays refused: the
+     * rename alone would replace it. Mirrors writeLocation in haxcms-nodejs.
+     *
+     * @return int|false bytes written
+     */
+    private static function writeBody($file, $body)
+    {
+        if (file_exists($file) && !is_writable($file)) {
+            HAXCMSCoreLog::writeFailed('writing', $file);
+            return false;
         }
-        if ($written !== false && class_exists('HAXCMSPluginTrace', false)) {
-            HAXCMSPluginTrace::file('write', $resolvedFolder . '/' . basename($candidate));
+        include_once dirname(__FILE__) . '/JSONOutlineSchema.php';
+        try {
+            return JSONOutlineSchema::writeFileAtomic($file, (string) $body);
+        } catch (RuntimeException $e) {
+            // writeFileAtomic logged it
+            return false;
         }
-        return $written;
     }
     /**
      * Generate a UUID (RFC 4122 v4).

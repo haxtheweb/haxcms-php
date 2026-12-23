@@ -105,7 +105,7 @@ class FaultInjectionSaveOutlineTest extends FaultInjectionTestCase
         $items = $this->renameBAddN();
         $items[1]['contents'] = '<p>B new contents</p>';
         $res = $this->outline($items, array(
-            array('op' => 'open', 'match' => $this->isPath($this->pageFile('b')), 'errno' => 'EACCES'),
+            array('op' => 'open', 'match' => $this->isPageWrite('b'), 'errno' => 'EACCES'),
         ));
         $this->assertNotEmpty($res['fired'], 'fault fired');
         $this->assertErrorEnvelope($res, 500, 'failed to write');
