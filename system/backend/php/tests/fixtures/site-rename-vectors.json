@@ -1,0 +1,47 @@
+{
+  "$comment": "Site address rules (haxtheweb/issues#3548). The same file is in haxcms-nodejs test/fixtures and haxcms-php system/backend/php/tests/fixtures; keep both identical. names: what a typed name becomes for the site in folder \"old-course\" when \"other-site\" also exists. redirects: where a request below the sites folder goes once old-course and older-course are recorded as old names of new-course.",
+  "names": [
+    { "typed": "new-course", "name": "new-course", "problem": "" },
+    { "typed": "New Course", "name": "new-course", "problem": "" },
+    { "typed": "ART-101", "name": "art-101", "problem": "" },
+    { "typed": "  spaced  out  ", "name": "spaced-out", "problem": "" },
+    { "typed": "a_b", "name": "a_b", "problem": "" },
+    { "typed": "a__b--c", "name": "a-b-c", "problem": "" },
+    { "typed": "0", "name": "0", "problem": "" },
+    { "typed": "100%25", "name": "100-25", "problem": "" },
+    { "typed": "caf\u00e9", "name": "caf", "problem": "" },
+    { "typed": "constructor", "name": "constructor", "problem": "" },
+    { "typed": "../../etc/passwd", "name": "etcpasswd", "problem": "" },
+    { "typed": "%2e%2e%2fetc", "name": "2e-2e-2fetc", "problem": "" },
+    { "typed": "", "name": "", "problem": "invalid" },
+    { "typed": "..", "name": "", "problem": "invalid" },
+    { "typed": "---", "name": "", "problem": "invalid" },
+    { "typed": "\u65e5\u672c\u8a9e", "name": "", "problem": "invalid" },
+    { "typed": "Files", "name": "files", "problem": "reserved" },
+    { "typed": "build", "name": "build", "problem": "reserved" },
+    { "typed": "x", "name": "x", "problem": "reserved" },
+    { "typed": "old-course", "name": "old-course", "problem": "same" },
+    { "typed": "Old Course", "name": "old-course", "problem": "same" },
+    { "typed": "Other Site", "name": "other-site", "problem": "taken" }
+  ],
+  "redirects": [
+    { "request": "/old-course/", "to": "./../new-course/" },
+    { "request": "/older-course/", "to": "./../new-course/" },
+    {
+      "request": "/old-course/week-1/reading",
+      "to": "./../../new-course/week-1/reading"
+    },
+    {
+      "request": "/old-course/files/a%20b.png",
+      "to": "./../../new-course/files/a%20b.png"
+    },
+    { "request": "/OLD-course/", "to": "./../new-course/" },
+    { "request": "/old-course/x/api/v1/items", "to": "" },
+    { "request": "/old-course", "to": "./new-course/" },
+    { "request": "/new-course/", "to": "" },
+    { "request": "/other-site/", "to": "" },
+    { "request": "/never-was/", "to": "" },
+    { "request": "/constructor/", "to": "" },
+    { "request": "/", "to": "" }
+  ]
+}
