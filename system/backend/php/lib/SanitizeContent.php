@@ -77,6 +77,7 @@ class SanitizeContent
             $decoded['reservedSet'] = array_fill_keys($decoded['reservedCustomElementNames'], true);
             $decoded['clobberTagSet'] = array_fill_keys($decoded['clobberTags'], true);
             $decoded['clobberNameSet'] = array_fill_keys($decoded['clobberNames'], true);
+            $decoded['clobberGlobalSet'] = array_fill_keys($decoded['clobberGlobals'], true);
             $decoded['forbiddenAttributeSet'] = array_fill_keys($decoded['forbiddenAttributes'], true);
             self::$policy = $decoded;
         }
@@ -1099,7 +1100,8 @@ class SanitizeContent
     // ---- HTML5 serialization ----------------------------------------
     // Written here rather than with saveHTML(): libxml percent-encodes URL
     // attributes and follows HTML4 rules, while browsers and haxcms-nodejs
-    // (jsdom) serialize as HTML5. This matches jsdom byte for byte.
+    // (its own serializeNode) serialize as HTML5. This matches
+    // haxcms-nodejs byte for byte.
 
     private const VOID_ELEMENTS = [
         'area', 'base', 'basefont', 'bgsound', 'br', 'col', 'embed', 'frame', 'hr',
@@ -1157,7 +1159,9 @@ class SanitizeContent
 
     private static function escapeAttributeHTML($value)
     {
-        return str_replace(array('&', "\u{00A0}", '"'), array('&amp;', '&nbsp;', '&quot;'), (string)$value);
+        // < and > too, as the HTML standard and current browsers write them;
+        // haxcms-nodejs sanitizeContent.js serializeNode does the same
+        return str_replace(array('&', "\u{00A0}", '<', '>', '"'), array('&amp;', '&nbsp;', '&lt;', '&gt;', '&quot;'), (string)$value);
     }
 
     private static function escapeTextHTML($value)
@@ -1391,6 +1395,16 @@ class SanitizeContent
             ($attributeName === 'id' || $attributeName === 'name') &&
             isset($policy['clobberTagSet'][$tagName]) &&
             isset($policy['clobberNameSet'][(string)$value])
+        ) {
+            return null;
+        }
+        // Security (SEC-SANITIZE): an id or a name is never the name of a
+        // global the front end reads, on any element: a browser would hand
+        // that element to the code reading the global (clobberGlobals in the
+        // shared policy). Same rule as haxcms-nodejs policyAttributeValue.
+        if (
+            ($attributeName === 'id' || $attributeName === 'name') &&
+            isset($policy['clobberGlobalSet'][(string)$value])
         ) {
             return null;
         }

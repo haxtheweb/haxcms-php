@@ -97,6 +97,19 @@ class PublishingConformanceTest extends TestCase
                         case 'setLocked':
                             HAXCMSPublishing::setLocked($site, $step['locked']);
                             break;
+                        case 'applyInstallLocks':
+                            $file = $system . '/settings/lockedWaypoints.json';
+                            if (is_file($file)) {
+                                unlink($file);
+                            }
+                            if ($step['setting'] !== null) {
+                                if (!is_dir(dirname($file))) {
+                                    mkdir(dirname($file), 0700, true);
+                                }
+                                file_put_contents($file, json_encode($step['setting']));
+                            }
+                            $answer = array('warnings' => HAXCMSPublishing::applyInstallLocks($site, $GLOBALS['HAXCMS']));
+                            break;
                         case 'load':
                             $answer = array('value' => HAXCMSPublishing::load($site));
                             break;

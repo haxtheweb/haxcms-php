@@ -98,7 +98,7 @@ class SanitizeContentPolicyTest extends TestCase
     public function testSerializerEscapesLikeHtml5(): void
     {
         $this->assertSame(
-            "<p title=\"a &amp; b &quot;q&quot; <x> &nbsp;\">a &amp; b &lt; c &gt; d &nbsp; \"e\" 'f'</p>",
+            "<p title=\"a &amp; b &quot;q&quot; &lt;x&gt; &nbsp;\">a &amp; b &lt; c &gt; d &nbsp; \"e\" 'f'</p>",
             $this->store("<p title=\"a &amp; b &quot;q&quot; &lt;x&gt; &nbsp;\">a &amp; b &lt; c &gt; d &nbsp; \"e\" 'f'</p>")
         );
     }
