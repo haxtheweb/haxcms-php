@@ -30,6 +30,7 @@ include_once dirname(__FILE__) . '/EntityRegistry.php';
 include_once dirname(__FILE__) . '/ConfigStorage.php';
 include_once dirname(__FILE__) . '/ConfigDocument.php';
 include_once dirname(__FILE__) . '/StorageResolver.php';
+include_once dirname(__FILE__) . '/SystemConfigStore.php';
 
 class HAXCMSPublishingException extends RuntimeException
 {
@@ -47,9 +48,12 @@ class HAXCMSPublishingException extends RuntimeException
 class HAXCMSPublishing
 {
     const KEY = 'publishing';
-    // waypoint-schema: a supplier machineName and a Waypoint id, each
-    // [A-Za-z0-9][A-Za-z0-9._-]{0,63}, joined by #
-    const WAYPOINT = '/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}#[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/D';
+    // waypoint-schema's own rules: a supplier machineName
+    // (waypoint-supplier.schema.json), # and a Waypoint id
+    const WAYPOINT = '/^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?#[a-z0-9][a-z0-9-]{0,62}$/D';
+    // waypoint-schema's job id (job.schema.json)
+    const JOB_ID = '/^[A-Za-z0-9_-]{1,128}$/D';
+    const DATE_TIME = '/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,9})?(?:Z|[+-](\d{2}):(\d{2}))$/D';
 
     private static function isObject($value)
     {
@@ -80,6 +84,24 @@ class HAXCMSPublishing
         return !isset($parts['user']) && !isset($parts['pass']);
     }
 
+    /** An RFC 3339 date-time that names a real day and time. */
+    private static function isDateTime($value)
+    {
+        if (!is_string($value) || preg_match(self::DATE_TIME, $value, $m) !== 1) {
+            return false;
+        }
+        $year = (int) $m[1];
+        $month = (int) $m[2];
+        $day = (int) $m[3];
+        $leap = ($year % 4 === 0 && $year % 100 !== 0) || $year % 400 === 0;
+        $days = array(31, $leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+        return $month >= 1 && $month <= 12
+            && $day >= 1 && $day <= $days[$month - 1]
+            && (int) $m[4] <= 23 && (int) $m[5] <= 59 && (int) $m[6] <= 59
+            && (!isset($m[7]) || (int) $m[7] <= 23)
+            && (!isset($m[8]) || (int) $m[8] <= 59);
+    }
+
     /** The rule a document breaks, or null. */
     public static function publishingProblem($doc)
     {
@@ -101,6 +123,12 @@ class HAXCMSPublishing
             }
             if ($row['address'] !== null && !self::isSafeAddress($row['address'])) {
                 return $where . ' has an address that is not a plain http or https address';
+            }
+            if ($row['job'] !== null && (!is_string($row['job']) || preg_match(self::JOB_ID, $row['job']) !== 1)) {
+                return $where . ' has a job id that is not a waypoint-schema job id';
+            }
+            if ($row['updated'] !== null && !self::isDateTime($row['updated'])) {
+                return $where . ' has an updated that is not a date-time';
             }
         }
         if ($doc['canonical'] !== null) {
@@ -284,6 +312,53 @@ class HAXCMSPublishing
             HAXCMSPublishing::checkAll($definitionSite, $next);
             return $next;
         });
+    }
+
+    /**
+     * Lock the Waypoints this install sets up for every new site: the
+     * lockedWaypoints system setting
+     * (<systemConfig>/settings/lockedWaypoints.json,
+     * { "lockedWaypoints": ["<supplier>#<id>", ...] }). createSite calls it;
+     * no setting means nothing is locked and nothing is written. A name that
+     * breaks the rules is left out and reported, so one typo never drops the
+     * others.
+     *
+     * @param object|array $site a HAXCMSSite
+     * @param object $haxcms the HAXCMS instance (its configDirectory)
+     * @return array what was left out, each array(type, id, reason)
+     */
+    public static function applyInstallLocks($site, $haxcms)
+    {
+        $warnings = array();
+        $doc = SystemConfigStore::storage($haxcms)->read('lockedWaypoints');
+        $list = self::isObject($doc) && isset($doc['lockedWaypoints']) && self::isList($doc['lockedWaypoints'])
+            ? $doc['lockedWaypoints'] : array();
+        $names = array();
+        foreach ($list as $name) {
+            if (!is_string($name) || preg_match(self::WAYPOINT, $name) !== 1) {
+                $warnings[] = array(
+                    'type' => 'waypoint',
+                    'id' => is_string($name) ? mb_substr($name, 0, 317, 'UTF-8') : '',
+                    'reason' => 'invalid-name',
+                );
+            } elseif (!in_array($name, $names, true)) {
+                $names[] = $name;
+            }
+        }
+        if (count($names) > 0) {
+            $locked = array();
+            foreach ($names as $name) {
+                $locked[] = array('waypoint' => $name, 'setBy' => 'install');
+            }
+            try {
+                self::setLocked($site, $locked);
+            } catch (HAXCMSPublishingException $e) {
+                $warnings[] = array('type' => 'waypoint', 'id' => 'lockedWaypoints', 'reason' => $e->errorCode);
+            } catch (ConfigStorageException $e) {
+                $warnings[] = array('type' => 'waypoint', 'id' => 'lockedWaypoints', 'reason' => $e->errorCode);
+            }
+        }
+        return $warnings;
     }
 
     /** @internal the value schema and the publishing rules */

@@ -297,6 +297,44 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertInstanceOf(stdClass::class, $persisted->metadata->node->fields);
     }
 
+    public function testTheAnswerCarriesTheNewSitesTokenWhichIsStoredNowhere(): void
+    {
+        $result = $this->runCreateSite(array('name' => 'New Site', 'theme' => 'my-theme'));
+        $this->assertSame(200, $result['status']);
+        $this->assertSame(
+            'token-for-' . $this->haxcms->getActiveUserName() . ':' . $this->siteName,
+            $result['data']->siteToken
+        );
+        $this->assertStringNotContainsString('token-for-', file_get_contents($this->siteDir() . '/site.json'));
+        // no locked Waypoints setting: no warnings and no record
+        $this->assertFalse(isset($result['data']->warnings));
+        $this->assertFileDoesNotExist($this->haxcms->configDirectory . '/siteData/' . $result['data']->id . '/publishing.json');
+    }
+
+    public function testTheWaypointsTheInstallLocksAreSetOnANewSite(): void
+    {
+        $settings = $this->haxcms->configDirectory . '/settings';
+        if (!is_dir($settings)) {
+            mkdir($settings, 0777, true);
+        }
+        file_put_contents($settings . '/lockedWaypoints.json', json_encode(array(
+            'lockedWaypoints' => array('gitlab.example.edu#backup', 'Not A Name'),
+        )));
+        $result = $this->runCreateSite(array('name' => 'New Site', 'theme' => 'my-theme'));
+        $this->assertSame(200, $result['status']);
+        $this->assertSame(
+            array(array('type' => 'waypoint', 'id' => 'Not A Name', 'reason' => 'invalid-name')),
+            $result['data']->warnings
+        );
+        $stored = json_decode(file_get_contents(
+            $this->haxcms->configDirectory . '/siteData/' . $result['data']->id . '/publishing.json'
+        ), true);
+        $this->assertCount(1, $stored['waypoints']);
+        $this->assertSame('gitlab.example.edu#backup', $stored['waypoints'][0]['waypoint']);
+        $this->assertSame('locked', $stored['waypoints'][0]['mode']);
+        $this->assertSame('install', $stored['waypoints'][0]['setBy']);
+    }
+
     public function testSiteTitleSetsTitleWithMarkupRemoved(): void
     {
         $result = $this->runCreateSite(array(
@@ -1075,6 +1113,12 @@ class CreateSiteTestHaxcms extends OperationsTestHaxcms
     public function getThemes()
     {
         return $this->themes;
+    }
+
+    // a recognizable stand-in: the real token is an HMAC of the same value
+    public function getRequestToken($value = '')
+    {
+        return 'token-for-' . $value;
     }
 
     public $dispatchedEvents = array();

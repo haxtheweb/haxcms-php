@@ -5288,7 +5288,8 @@ components:
         site made from a Kit whose site config had records or theme settings
         the entity layer refused lists each as {type, id, reason}, type being
         region, template or themeSettings (json-outline-schema ENTITIES.md,
-        Kits carry site config).
+        Kits carry site config). A name in the install's lockedWaypoints
+        setting that could not be locked is listed with type waypoint.
       properties:
         id:
           type: string
@@ -5301,6 +5302,12 @@ components:
         metadata:
           type: object
           additionalProperties: true
+        siteToken:
+          type: string
+          description: >
+            The new site's token for the signed-in person, sent as
+            X-HAXCMS-Site-Token to the new site's own API
+            (haxtheweb/issues#3422). On this answer only, never stored.
         plugins:
           type: object
           description: >
