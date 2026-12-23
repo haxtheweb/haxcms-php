@@ -13,6 +13,7 @@ tags: [maintenance, downtime]
 docs: { readme: README.md, agents: AGENTS.md }
 license: Apache-2.0
 runtimes: [nodejs, php]
+targets: [server, desktop, cli]     # not the browser: it is for the people visiting, and nobody else can reach a browser tab (spec/14)
 entry:
   nodejs: src/nodejs/index.js
   php: src/php/Plugin.php

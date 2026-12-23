@@ -379,6 +379,8 @@ export const REGISTRY_REFUSALS = Object.freeze({
   wrongScope: "this plugin is not turned on in this scope",
   // a site enable of a plugin the deployment's sitePlugins list does not offer (spec/03, Plugins offered to sites)
   notOffered: "not offered to sites by this deployment",
+  // an enable where the target lacks what the plugin cannot do without (spec/14)
+  cannotRunHere: "this plugin cannot run here",
 });
 
 // where a plugin can be turned on (spec/03): the manifest's enableScopes, both scopes when it says nothing
@@ -564,7 +566,9 @@ export class MemoryBackend {
         status: p.status, reason: p.reason, enabled: on, required: m.required === true,
         // a helper other plugins depend on (spec/03): a plugin list leaves it out, a confirmation names it
         hidden: m.hidden === true,
-        unmet: p.unmet || [], limited: on ? p.limited || [] : [],
+        unmet: p.unmet || [], limited: p.status === "refused" ? [] : p.limited || [],
+        // what this backend's target cannot give it (spec/14): not empty means it cannot be turned on here
+        unfit: p.status === "refused" ? [] : p.targetUnmet || [],
         needs: p.needs || [], targets: p.status === "refused" ? {} : targetSummary(m, p.needs || []),
         staticCapable: m.staticCapable === undefined ? !(p.needs || []).includes("backend") : m.staticCapable === true,
         dependencies: (m.dependencies || []).map((d) => d.split("@")[0]),
@@ -960,6 +964,9 @@ export class MemoryBackend {
     if (!enableScopesOf(p.manifest).includes(this.scopeName())) return { status: 409, body: { error: REGISTRY_REFUSALS.wrongScope, enableScopes: enableScopesOf(p.manifest) } };
     // a site's own copy (tier site) is the site's, not something the deployment offers
     if (this.site && p.tier !== "site" && !offeredBySitePlugins(this.sitePlugins, id)) return { status: 409, body: { error: REGISTRY_REFUSALS.notOffered } };
+    // it could never do its job on this target (spec/14), so it is not turned on; one already on (a site that moved
+    // here) stays on, inactive, and can be turned off
+    if ((p.targetUnmet || []).length) return { status: 409, body: { error: `${REGISTRY_REFUSALS.cannotRunHere}: ${p.targetUnmet.map((u) => u.message).join("; ")}`, unmet: p.targetUnmet } };
     const choices = this.enableChoices(p, opts.options);
     if (choices.error) return { status: 400, body: { error: choices.error } };
     const subject = this.lifecycleSubject(p, choices.options);

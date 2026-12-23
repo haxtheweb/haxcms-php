@@ -14,6 +14,16 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### An imported site's plugins are offered, not lost (0.1.0 draft)
+- Change: spec/03 (A site's own plugin list). A site made in the browser and imported into a shared HAXcms arrived with its plugins off and nothing saying so. A site zip import now answers the ids in the site's list, for a screen to offer; only the ones the person agrees to are turned on, through the normal enable. A shared deployment still never acts on the list by itself.
+- Upgrade recipe: nothing for a plugin. A backend answers `plugins` from the site zip import and, for a site made from an import, turns on exactly the ids in `build.plugins` (none when it is left out).
+- Fixture: none; each backend tests it in its own suite.
+
+### A plugin that cannot run here cannot be turned on (0.1.0 draft)
+- Change: spec/03, spec/14. Turning on a plugin the backend's target cannot run (`rsync-deploy` in the browser) answered 200 and left it on and inactive. It is now refused (409, "this plugin cannot run here: <reasons>", with `unmet`) before any hook runs. Registry entries gain `unfit` (why it cannot be turned on here) and carry `limited` whether or not the plugin is on, so a screen says both before anyone turns it on. `oauth`, `mcp` and `maintenance-mode` list their `targets`, leaving out the browser, where nobody else can reach them.
+- Upgrade recipe: nothing for a plugin. A backend refuses the enable when the target fit has an `unmet` entry, adds `unfit` to each registry entry and reports `limited` for plugins that are off. A plugin already on where it cannot run stays inactive and can be turned off, as before. A screen disables the switch when `unfit` is not empty; an entry without the field is treated as before.
+- Fixture: conformance/cases/targets.yaml target-006 to target-009.
+
 ### A single site sets system settings (0.1.0 draft)
 - Change: spec/03 (Single-site settings). A HAXcms that serves one site has no workbench, so a plugin waiting on a system setting (a media source's API key) could not be given one. Site Settings now saves system settings there, to the system config folder.
 - Upgrade recipe: nothing for a plugin. A backend's settings save, and the `settingsEditable` it reports, allow system settings from a site that is the whole HAXcms, never on a shared or HAXiam deployment, and never when the system config folder is inside the site's folder. A backend that keeps engines loaded reloads them after a system settings save.

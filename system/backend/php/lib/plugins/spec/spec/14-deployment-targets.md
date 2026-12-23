@@ -25,8 +25,8 @@ Authors do not declare needs. Core derives them from the manifest, the same way 
 
 | Need | Derived from | If the target lacks it |
 |---|---|---|
-| `backend` | backend code (`entry`) or operations (`openapi`); a pack has neither | the plugin is inactive |
-| `process` | the `exec:run` capability | the plugin is inactive |
+| `backend` | backend code (`entry`) or operations (`openapi`); a pack has neither | the plugin cannot run |
+| `process` | the `exec:run` capability | the plugin cannot run |
 | `visitors` | an `x-hax-public` or optional-auth operation | the plugin runs, **limited** |
 | `schedule` | `schedules` | the plugin runs, **limited** |
 | `network` | the `network:egress` capability | the plugin runs, **limited** |
@@ -34,10 +34,10 @@ Authors do not declare needs. Core derives them from the manifest, the same way 
 
 Two outcomes, on purpose:
 
-- **Inactive** (an unmet requirement, spec/03 Status): the plugin cannot do its job at all there. It is enabled but contributes nothing, with the reason shown: `Needs running commands on the machine, which the browser does not have`.
+- **Cannot run**: the plugin cannot do its job at all there. Turning it on is refused before any hook runs (409, `this plugin cannot run here: Needs running commands on the machine, which the browser does not have`, with the reasons in `unmet`), and its registry entry lists the same reasons in `unfit`, so a screen shows the switch disabled and says why. One that is already on when its site arrives (made on a server, opened in the browser) stays on and **inactive** (an unmet requirement, spec/03 Status): it contributes nothing here, it can be turned off, and it works again where the target has what it needs.
 - **Limited**: the plugin runs and the owner is told what will not happen. A poll in the browser lets its author place the block and see it work for themselves; the registry says `Needs a backend that visitors and other services can reach, which the browser does not have`. Nothing is hidden and nothing breaks.
 
-The optional manifest key `targets` (a subset of `server`, `desktop`, `browser`) is for ruling a target out when the manifest cannot show why, for example a Node plugin that uses a built-in module the browser build has no shim for. A backend whose target is not listed keeps the plugin inactive. Leave the key out otherwise.
+The optional manifest key `targets` (a subset of `server`, `desktop`, `cli`, `browser`) is for ruling a target out when the manifest cannot show why, for example a Node plugin that uses a built-in module the browser build has no shim for. A backend whose target is not listed treats the plugin as one that cannot run there. Leave the key out otherwise. It is also for a plugin that would run but has no point there: `oauth`, `mcp` and `maintenance-mode` are all about other people or programs reaching the HAXcms, which a browser tab never offers, so they list `server`, `desktop` and `cli`. Keep `cli` in the list for anything a server runs: the CLI turns plugins on for a HAXcms that is then served.
 
 The validator shows the result as derived tags: `needs-reachable-server` (the `visitors` need), `not-in-browser`, `not-on-desktop`.
 
@@ -52,15 +52,15 @@ A plugin that wants the desktop app and the browser follows what the spec alread
 
 ## How core keeps track
 
-The plugin registry (spec/03) carries, for every installed plugin, its `needs`, how it fits each target (`full`, `limited` or `no`), `staticCapable`, and on the running backend its `unmet` and `limited` lists. That gives one place to answer the questions that matter before something breaks:
+The plugin registry (spec/03) carries, for every installed plugin, its `needs`, how it fits each target (`full`, `limited` or `no`), `staticCapable`, and on the running backend its `unfit`, `unmet` and `limited` lists. That gives one place to answer the questions that matter before something breaks:
 
-- **Before enabling**: the plugin screen shows the fit for this backend, and the caveats, next to the capabilities.
+- **Before enabling**: the plugin screen shows the fit for this backend, and the caveats, next to the capabilities. One that cannot run here has its switch disabled with the reason.
 - **When a site moves**: a site made in the browser and opened on a server, or the other way round, carries its plugin list (spec/03). The backend that opens it compares that list with its own registry and writes one warning per plugin that is missing, inactive or limited there.
 - **When publishing statically**: the publish step lists enabled plugins that are not `staticCapable`, with each one's `staticFallback` sentence.
 
 ## Conformance
 
-`conformance/cases/targets.yaml` (target-001 to target-005) runs every backend as each target. A case chooses one with `target: desktop|cli|browser`; the default is `server`.
+`conformance/cases/targets.yaml` (target-001 to target-009) runs every backend as each target. A case chooses one with `target: desktop|cli|browser`; the default is `server`.
 
 ### Where one plugin runs
 

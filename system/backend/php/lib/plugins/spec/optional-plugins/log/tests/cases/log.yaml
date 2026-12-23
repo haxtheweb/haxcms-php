@@ -174,6 +174,7 @@
   then: "one trace is kept: its origin, where it came from (the backend's version and target, the client the request declared and who it said drove it), its status, the hooks it fired and the page write (a path inside the site), but not the page content"
   parityIgnore: [ms, waitedMs, durationMs, trace, runtime]
   run:
+    target: server   # the trace says which target recorded it
     settings: { traces: true }
     steps:
       - transaction:

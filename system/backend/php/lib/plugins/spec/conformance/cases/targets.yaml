@@ -139,3 +139,72 @@
           body:
             fx-routes: { status: active, targets: { cli: limited }, limited: [{ key: backend.visitors }] }
             fx-exec: { status: active, targets: { cli: full }, limited: [] }
+- id: target-006
+  title: "turning on a plugin that cannot run on this target is refused with the reason, and the registry says so beforehand"
+  spec: spec/14-deployment-targets.md
+  given: "fx-exec (exec:run) and fx-routes (a public operation) installed on the browser target, nothing enabled"
+  when: "the registry is read; enable each"
+  then: "fx-exec lists backend.process in unfit and its enable answers 409 with the reason, leaving it available; fx-routes is not unfit, says what is limited before it is on, and enables"
+  run:
+    target: browser
+    plugins: [fx-routes, fx-exec]
+    load: { enabled: [] }
+    steps:
+      - registry: true
+        expect:
+          body:
+            fx-exec: { status: available, enabled: false, unmet: [], unfit: [{ key: backend.process }] }
+            fx-routes: { status: available, enabled: false, unfit: [], limited: [{ key: backend.visitors }] }
+      - enable: fx-exec
+        expect:
+          status: 409
+          body: { error: "this plugin cannot run here: Needs running commands on the machine, which the browser does not have", unmet: [{ key: backend.process }] }
+          status_of: { fx-exec: available }
+      - enable: fx-routes
+        expect: { status: 200, status_of: { fx-routes: active } }
+- id: target-007
+  title: "a plugin that was on when its site moved to a target it cannot run on stays inactive and can be turned off"
+  spec: spec/14-deployment-targets.md
+  given: "fx-exec enabled, on the browser target"
+  when: "the registry is read; disable it; enable it again"
+  then: "it is on and inactive with the reason; the disable works; turning it back on is refused"
+  run:
+    target: browser
+    plugins: [fx-exec]
+    expect: { status_of: { fx-exec: inactive } }
+    steps:
+      - registry: true
+        expect: { body: { fx-exec: { status: inactive, enabled: true, unmet: [{ key: backend.process }], unfit: [{ key: backend.process }] } } }
+      - disable: fx-exec
+        expect: { status: 200, status_of: { fx-exec: disabled } }
+      - enable: fx-exec
+        expect: { status: 409, status_of: { fx-exec: disabled } }
+- id: target-008
+  title: "a plugin that lists its targets is refused anywhere else"
+  spec: spec/14-deployment-targets.md
+  given: "fx-server-only (targets: [server]) on the desktop target, not enabled"
+  when: "enable it"
+  then: "409 naming the targets it lists; nothing changes"
+  run:
+    target: desktop
+    plugins: [fx-server-only]
+    load: { enabled: [] }
+    steps:
+      - enable: fx-server-only
+        expect: { status: 409, body: { unmet: [{ key: target.desktop }] }, status_of: { fx-server-only: available } }
+- id: target-009
+  title: "on a hosted server nothing is unfit and both plugins turn on"
+  spec: spec/14-deployment-targets.md
+  given: "fx-exec and fx-server-only on the server target, not enabled"
+  when: "the registry is read; enable each"
+  then: "unfit is empty for both and both are active"
+  run:
+    plugins: [fx-exec, fx-server-only]
+    load: { enabled: [] }
+    steps:
+      - registry: true
+        expect: { body: { fx-exec: { unfit: [], limited: [] }, fx-server-only: { unfit: [], limited: [] } } }
+      - enable: fx-exec
+        expect: { status: 200, status_of: { fx-exec: active } }
+      - enable: fx-server-only
+        expect: { status: 200, status_of: { fx-server-only: active } }
