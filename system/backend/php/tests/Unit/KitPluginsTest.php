@@ -132,6 +132,23 @@ class KitPluginsTest extends TestCase
         $this->assertSame(['log'], $this->siteEnabled($s));
     }
 
+    public function testAnImportTurnsOnOnlyWhatThePersonKept(): void
+    {
+        $s = $this->site();
+        $this->assertNull(KitPlugins::enableImportPlugins($s['site'], null, $s['o']));
+        $this->assertNull(KitPlugins::enableImportPlugins($s['site'], [], $s['o']));
+        $this->assertSame([], $this->siteEnabled($s));
+        $r = KitPlugins::enableImportPlugins($s['site'], ['log', 'not-a-real-plugin', 'Bad_Id'], $s['o']);
+        $this->assertSame([
+            'enabled' => ['log'],
+            'skipped' => [
+                ['id' => 'Bad_Id', 'reason' => 'invalid-id'],
+                ['id' => 'not-a-real-plugin', 'reason' => 'not-installed'],
+            ],
+        ], $r);
+        $this->assertSame(['log'], $this->siteEnabled($s));
+    }
+
     public function testWithNoBuildPluginsEveryPluginTheKitNamesIsTurnedOn(): void
     {
         $s = $this->site();

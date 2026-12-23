@@ -580,6 +580,24 @@ class OperationsCreateSiteTest extends TestCase
         $this->assertFileDoesNotExist($this->siteDir() . '/_config/lineage.json');
     }
 
+    public function testAnImportTurnsOnOnlyThePluginsItIsSent(): void
+    {
+        $none = $this->runCreateSite(
+            array('name' => 'Imported Site', 'theme' => 'my-theme'),
+            array('structure' => 'import', 'items' => array())
+        );
+        $this->assertSame(200, $none['status']);
+        $this->assertFalse(isset($none['data']->plugins), 'importing alone asks for no plugin');
+        $asked = $this->runCreateSite(
+            array('name' => 'Imported Site Two', 'theme' => 'my-theme'),
+            array('structure' => 'import', 'items' => array(), 'plugins' => array('not-a-real-plugin'))
+        );
+        $this->assertSame(200, $asked['status']);
+        $plugins = json_decode(json_encode($asked['data']->plugins), true);
+        $this->assertSame(array(), $plugins['enabled']);
+        $this->assertSame('not-a-real-plugin', $plugins['skipped'][0]['id']);
+    }
+
     public function testConfigAndLineageAreIgnoredForAnyStructureButImport(): void
     {
         $result = $this->runCreateSite(

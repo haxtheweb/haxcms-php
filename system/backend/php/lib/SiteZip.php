@@ -368,7 +368,9 @@ class HAXCMSSiteZip
      * The site config a downloaded site keeps in its public _config travels
      * with the zip (json-outline-schema ENTITIES.md, "Importing a site zip
      * carries its site config"): the site-scope region and template records,
-     * the active theme's settings and the lineage. Only these files are read,
+     * the active theme's settings, the lineage and the list of plugins the
+     * site had on (ids only, offered to the person; nothing here turns one
+     * on). Only these files are read,
      * each name checked against its storage's own pattern; they are copied
      * into a fresh folder and read back through the same storage classes a
      * site uses, so the result is exactly what saving that site as a Kit
@@ -376,7 +378,7 @@ class HAXCMSSiteZip
      * createSite saves it through the entity layer, checked like any save.
      * Parity: haxcms-nodejs siteZip.js readSiteConfig.
      */
-    const CONFIG_FILE = '/^_config\/(?:entities\/(?:regions|templates)\.json|(?:regions|templates)\/[A-Za-z0-9][A-Za-z0-9_-]{0,127}\.html|themes\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.json|lineage\.json)$/';
+    const CONFIG_FILE = '/^_config\/(?:entities\/(?:regions|templates)\.json|(?:regions|templates)\/[A-Za-z0-9][A-Za-z0-9_-]{0,127}\.html|themes\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.json|plugins\/enabled\.json|lineage\.json)$/';
 
     private static function removeTree($dir)
     {
@@ -398,7 +400,7 @@ class HAXCMSSiteZip
      * @param \ZipArchive $zip
      * @param string $root
      * @param array $siteJson
-     * @return array{config: array|null, lineage: array|null}
+     * @return array{config: array|null, lineage: array|null, plugins: array|null}
      */
     private static function readSiteConfig($zip, $root, $siteJson)
     {
@@ -414,8 +416,9 @@ class HAXCMSSiteZip
             }
         }
         if (count($names) === 0) {
-            return array('config' => null, 'lineage' => null);
+            return array('config' => null, 'lineage' => null, 'plugins' => null);
         }
+        include_once dirname(__FILE__) . '/KitPlugins.php';
         include_once dirname(__FILE__) . '/KitConfig.php';
         include_once dirname(__FILE__) . '/HAXCMSLineage.php';
         $stagingRoot = haxcms_import_get_staging_root();
@@ -424,7 +427,7 @@ class HAXCMSSiteZip
         }
         $folder = $stagingRoot . '/site-config-' . bin2hex(random_bytes(8));
         if (!@mkdir($folder, 0700)) {
-            return array('config' => null, 'lineage' => null);
+            return array('config' => null, 'lineage' => null, 'plugins' => null);
         }
         try {
             foreach ($names as $name) {
@@ -450,6 +453,7 @@ class HAXCMSSiteZip
             $entries = HAXCMSLineage::entriesOf($site);
             return array(
                 'config' => $config,
+                'plugins' => KitPlugins::importedPlugins($site),
                 'lineage' => count($entries) > 0 && HAXCMSLineage::lineageProblem($entries) === null ? $entries : null,
             );
         } finally {
@@ -459,7 +463,7 @@ class HAXCMSSiteZip
 
     /**
      * @param string $path the uploaded file
-     * @return array{items: array, files: array, siteFiles: array, filename: string, site: array, config: array|null, lineage: array|null}
+     * @return array{items: array, files: array, siteFiles: array, filename: string, site: array, config: array|null, lineage: array|null, plugins: array|null}
      * @throws HAXCMSSiteZipException
      */
     public static function read($path)
@@ -598,6 +602,7 @@ class HAXCMSSiteZip
             'filename' => $filename,
             'config'   => $carried['config'],
             'lineage'  => $carried['lineage'],
+            'plugins'  => $carried['plugins'],
             'site'     => array(
                 'title'       => $title,
                 'description' => isset($siteJson['description']) && is_string($siteJson['description']) ? $siteJson['description'] : '',

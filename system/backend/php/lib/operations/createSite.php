@@ -632,7 +632,8 @@ trait OperationsRouteCreateSite {
       }
       // the plugins the Kit turns on (haxtheweb/issues#3521), once its pages,
       // theme and config are in place and before the first commit, so what
-      // the plugins set up is part of it; only a Kit resolved here names them
+      // the plugins set up is part of it; only a Kit resolved here names them,
+      // except for an import, where only the ones the person kept are turned on
       $kitPluginResult = null;
       if ($useTrustedSkeleton) {
         $kitPluginResult = KitPlugins::enableKitPlugins(
@@ -640,6 +641,12 @@ trait OperationsRouteCreateSite {
           $trustedSkeleton,
           (isset($this->params['build']) && is_array($this->params['build']) && array_key_exists('plugins', $this->params['build']))
             ? $this->params['build']['plugins'] : null,
+          array('user' => $pluginOpts['user'])
+        );
+      } elseif ($build && isset($build->structure) && $build->structure === 'import') {
+        $kitPluginResult = KitPlugins::enableImportPlugins(
+          $site,
+          $this->params['build']['plugins'] ?? null,
           array('user' => $pluginOpts['user'])
         );
       }
