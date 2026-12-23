@@ -1161,6 +1161,9 @@ class HAXCMSPluginSystem
             $e['locked'] = in_array($e['id'], $system['locked'], true);
             $e['blocked'] = in_array($e['id'], $system['blocked'], true);
             $e['scope'] = in_array($e['id'], $system['enabled'], true) ? 'system' : (in_array($e['id'], $own, true) ? 'site' : null);
+            // whether this scope saves its settings form, so a screen only offers one it can save (spec/03)
+            $p = $h->get($e['id']);
+            $e['settingsEditable'] = $e['settingsForm'] === true && self::savesSettingsIn($site, $p ? $p->manifest : []);
             if (!$site) {
                 $e['sites'] = $using[$e['id']] ?? [];
             }
@@ -1308,6 +1311,12 @@ class HAXCMSPluginSystem
     }
 
     // ---- settings (spec/13 section 7) ----
+    /** A system screen saves system settings; a site saves its own only when settingsScope is site or both. */
+    private static function savesSettingsIn($site, $manifest)
+    {
+        return ($manifest['settingsScope'] ?? 'system') !== ($site ? 'system' : 'site');
+    }
+
     /** A plugin's settings form and values for the system ($site null) or one site; secrets come back as set or not. */
     public static function settings($site, $id, array $opts = [])
     {
@@ -1327,8 +1336,7 @@ class HAXCMSPluginSystem
         if (!$p || $p->status === 'available' || $p->status === 'refused') {
             return ['status' => 404, 'body' => ['error' => 'not installed']];
         }
-        $scope = $p->manifest['settingsScope'] ?? 'system';
-        if ($site ? $scope === 'system' : $scope === 'site') {
+        if (!self::savesSettingsIn($site, $p->manifest)) {
             return ['status' => 409, 'body' => ['error' => 'these settings are not saved in this scope']];
         }
         $secret = $h->secretFields($p);

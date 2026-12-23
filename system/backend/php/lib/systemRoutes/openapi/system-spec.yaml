@@ -585,6 +585,86 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/sites/{siteName}/rename:
+    parameters:
+      - $ref: "#/components/parameters/SiteName"
+    get:
+      tags:
+        - lifecycle
+      operationId: checkSiteRename
+      summary: Check a new address for a site before changing it
+      description: >-
+        Changes nothing. Answers the machine name newName becomes, whether it
+        can be used and why not (problem: invalid, too-long, reserved, same,
+        taken or not-owner), and what else points at the current address
+        (notices: a domain, git remotes, publish targets). 403 with problem
+        disabled where this server does not allow renaming.
+      parameters:
+        - name: newName
+          in: query
+          required: false
+          schema:
+            type: string
+          description: The new name as typed. Left out, only notices are answered.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Rename check response (name, newName, valid, problem, message, notices)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags:
+        - lifecycle
+      operationId: renameSite
+      summary: Change a site's address (its folder and machine name)
+      description: >-
+        Renames the site's folder, sets metadata.site.name and rebuilds the
+        generated files (manifest.json, feeds, sitemap, llms.txt, search index,
+        service worker) for the new address, then commits. All or nothing: if
+        any step fails the site is put back at its old address. Page content is
+        never rewritten. The name is cleaned to a machine name first and the
+        answer gives the one used. Off by default on managed hosts; the
+        siteRename key of config.json turns it on or off.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteRenameRequest"
+      responses:
+        "200":
+          description: Site rename response (name, previousName, location, redirect, notices, detail)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          description: The rename failed and the site was put back
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          description: The site is busy with another change; Retry-After says when to try again
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
   /system/api/v1/archived-sites:
     get:
       tags:
@@ -4864,6 +4944,18 @@ components:
             job:
               type: boolean
               description: Answer with a site-download job instead of the archive (haxtheweb/issues#3460).
+    SiteRenameRequest:
+      type: object
+      required:
+        - newName
+      properties:
+        newName:
+          type: string
+          description: The new address. Cleaned to a machine name (lowercase letters, digits, dashes, underscores).
+        redirect:
+          type: boolean
+          default: true
+          description: Keep the old address working by sending visitors to the new one.
     SiteActionRequest:
       type: object
       description: >
@@ -6052,6 +6144,9 @@ components:
         settingsForm:
           type: boolean
           description: The plugin declares a settings form with at least one field
+        settingsEditable:
+          type: boolean
+          description: Whether the settings form is saved in this scope, from the manifest's settingsScope; saving it anywhere else answers 409, so a screen offers it only when true
         admin:
           type: object
           nullable: true

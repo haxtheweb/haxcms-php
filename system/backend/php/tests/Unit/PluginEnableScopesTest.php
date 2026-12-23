@@ -188,6 +188,28 @@ class PluginEnableScopesTest extends TestCase
         $this->writeSitePlugins($s['o']['root'], null);
     }
 
+    public function testAListSaysWhichSettingsItsScopeSaves(): void
+    {
+        $s = $this->site();
+        $this->writeSitePlugins($s['o']['root'], null);
+        HAXCMSPluginSystem::enable(null, 'log', $s['o']);
+        HAXCMSPluginSystem::enable($s['site'], 'feeds', $s['o']);
+        $list = HAXCMSPluginSystem::registry($s['site'], $s['o']);
+        $sys = HAXCMSPluginSystem::registry(null, $s['o']);
+        // log keeps its settings for the system, feeds for each site
+        $this->assertTrue($this->entry($list, 'log')['settingsForm']);
+        $this->assertFalse($this->entry($list, 'log')['settingsEditable']);
+        $this->assertTrue($this->entry($sys, 'log')['settingsEditable']);
+        $this->assertTrue($this->entry($list, 'feeds')['settingsEditable']);
+        $this->assertFalse($this->entry($sys, 'feeds')['settingsEditable']);
+        // no settings form, nothing to save
+        $this->assertFalse($this->entry($list, 'glossary')['settingsEditable']);
+        $this->assertSame(409, HAXCMSPluginSystem::saveSettings($s['site'], 'log', [], $s['o'])['status']);
+        $this->assertSame(200, HAXCMSPluginSystem::saveSettings($s['site'], 'feeds', [], $s['o'])['status']);
+        $this->assertSame(200, HAXCMSPluginSystem::saveSettings(null, 'log', [], $s['o'])['status']);
+        HAXCMSPluginSystem::disable(null, 'log', $s['o']);
+    }
+
     public function testASingleSiteDeploymentIgnoresTheList(): void
     {
         $GLOBALS['HAXCMS'] = new class {
