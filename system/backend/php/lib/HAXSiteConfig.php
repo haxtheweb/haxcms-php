@@ -98,7 +98,7 @@ class HAXSiteConfig {
     $content = function () use ($site, $page) {
       return ConsentFrames::holdBack($site->getPageContent($page));
     };
-    $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic');
+    $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic', HAXCMSPluginRender::pageViewUser());
     if (!$started) {
       return;
     }
