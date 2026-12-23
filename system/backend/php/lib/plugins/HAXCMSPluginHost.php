@@ -19,6 +19,8 @@
 require_once __DIR__ . '/HAXCMSPluginEngine.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/../SanitizeContent.php';
+// ctx->fetch goes through it; no page or plugin route loads it otherwise
+require_once __DIR__ . '/../SsrfGuard.php';
 require_once __DIR__ . '/../EntityRegistry.php';
 require_once __DIR__ . '/../JosIndexStorage.php';
 
