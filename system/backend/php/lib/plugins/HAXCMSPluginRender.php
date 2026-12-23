@@ -79,6 +79,30 @@ class HAXCMSPluginRender
     }
 
     /**
+     * Who is looking at a page: the user record plugins get as ctx->user, or null for a visitor. A page view carries
+     * no bearer token, so this is the session cookie core checks for itself (signature, expiry, the session store).
+     * Security: it only lets a plugin show a signed-in person something else (maintenance-mode lets them through). It
+     * is never handed to a plugin as a credential, and a page view with a session is never answered from or kept in
+     * the page cache (HAXCMSPageCache::carriesCredentials).
+     * Mirrors haxcms-nodejs pluginRender.js pageViewUser.
+     */
+    public static function pageViewUser()
+    {
+        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+        if (!is_object($haxcms) || !method_exists($haxcms, 'getAuthenticatedUserName')) {
+            return null;
+        }
+        try {
+            $name = $haxcms->getAuthenticatedUserName(true);
+        } catch (\Throwable $e) {
+            return null;
+        }
+        return is_string($name) && $name !== ''
+            ? ['id' => $name, 'name' => $name, 'displayName' => $name, 'roles' => ['admin'], 'avatar' => null]
+            : null;
+    }
+
+    /**
      * Whether a plugin could be on for this site, from the file system alone: a deployment config, a system record or
      * this site's records (spec/03, where HAXCMSPluginRecords keeps them), or development folders. False means no
      * plugin is enabled, so nothing is loaded; true is followed by the real check (HAXCMSPluginSystem::anyOn).

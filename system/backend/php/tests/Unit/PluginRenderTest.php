@@ -232,4 +232,43 @@ print "<!doctype html><html><head><title>x</title></head><body><haxcms-site-buil
         $this->assertFileExists($s['dir'] . '/_config/data/glossary/terms.json', 'the term is in the glossary\'s store');
         $this->assertSame(1, substr_count($html, '</html>'), 'the page is printed once');
     }
+
+    /** A page view tells plugins who is looking only when core's own session check does. */
+    public function testPageViewUserIsTheSessionCoreAccepts()
+    {
+        $before = $GLOBALS['HAXCMS'] ?? null;
+        $core = function ($answer) {
+            return new class ($answer) {
+                private $answer;
+                public function __construct($answer) { $this->answer = $answer; }
+                public function getAuthenticatedUserName($raw = false)
+                {
+                    if ($this->answer instanceof \Throwable) { throw $this->answer; }
+                    return $this->answer;
+                }
+            };
+        };
+        try {
+            $GLOBALS['HAXCMS'] = $core(null);
+            $this->assertNull(HAXCMSPluginRender::pageViewUser(), 'a visitor is nobody');
+            $GLOBALS['HAXCMS'] = $core('ada');
+            $this->assertSame(
+                ['id' => 'ada', 'name' => 'ada', 'displayName' => 'ada', 'roles' => ['admin'], 'avatar' => null],
+                HAXCMSPluginRender::pageViewUser()
+            );
+            $GLOBALS['HAXCMS'] = $core(new \RuntimeException('no'));
+            $this->assertNull(HAXCMSPluginRender::pageViewUser(), 'a failed check is a visitor, never an error on the page');
+        } finally {
+            $GLOBALS['HAXCMS'] = $before;
+        }
+    }
+
+    /** ctx->fetch goes through SsrfGuard: loading the plugin host alone has to bring it, no page or route does. */
+    public function testThePluginHostBringsTheGuardItsFetchUses()
+    {
+        $host = (new \ReflectionClass('HAXCMSPluginHost'))->getFileName();
+        $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
+        $code = 'require ' . var_export($autoload, true) . '; require ' . var_export($host, true) . '; echo class_exists("SsrfGuard", false) ? "yes" : "no";';
+        $this->assertSame('yes', trim((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>/dev/null')));
+    }
 }
