@@ -1,7 +1,7 @@
 {
   "files": {
     "THIRD_PARTY_LICENSES.md": ["74b65a685b0ccde1616e13ef2c855d20"],
-    "es6/build.js": ["81059cf6bf11f6ea5e2a08cbfd51dca2", "84bd39361861776878035d2fe04477ac"],
+    "es6/build.js": ["df10812923e5b652159e4e194441e879", "8774e54deaae862ed7332a9f71988bba"],
     "es6/dist/app.js": ["b61a3810b56a6ff9840e2b26615a24b6", "baa22b4f634b4b8e29868da831f2cd6f"],
     "es6/dist/build-cms.js": ["470999bd8e2768f575cb3cc17488cfb0", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-full.js": ["744b4a0cc1a20e72653f8c4fef576b0b", "ff7435e9fe31c7ec4c703b8cda207976"],
@@ -27602,7 +27602,7 @@
         "lib/theme-screenshots/theme-writing-theme.jpg": ["b1837a4038faf9b9cc30335f25bb6d7f", "b1837a4038faf9b9cc30335f25bb6d7f"],
         "lib/theme-screenshots/theme-wysiwyg96-theme-thumb.jpg": ["53e0479ec867587b7a1ad5fc74500bec", "53e0479ec867587b7a1ad5fc74500bec"],
         "lib/theme-screenshots/theme-wysiwyg96-theme.jpg": ["d180116d7750d6c4cb2b659728f71df1", "d180116d7750d6c4cb2b659728f71df1"],
-        "lib/themes.json": ["180868e0a5b28cedbcdcc2069259b788", "1275607c481cfd6089573234ee378e4f"],
+        "lib/themes.json": ["1275607c481cfd6089573234ee378e4f", "1275607c481cfd6089573234ee378e4f"],
         "lib/ui-components/active-item/site-active-fields.js": ["fb660e3027396e5832fb0ee576440ed7", "1ee20b8004778af80a19b4d244c44814"],
         "lib/ui-components/active-item/site-active-media-banner.js": ["636e991bd1d890614e8d48e3f27a563a", "d7c5dbfa14290b4aedfa6e45b6a09f20"],
         "lib/ui-components/active-item/site-active-tags.js": ["6fc4381f0653df30a8972d76bca08ada", "52dbbc1cc467bc4cb6b6974d0a38e55c"],
@@ -62711,8 +62711,8 @@
       "files": {
         "lib/lecture-anchor.js": ["cc9f43d57202d85254a65f197ffb5397", "cf8ac73e0bb85fcbb1a81e4f7ca76d4c"],
         "lib/lecture-player.js": ["45d58877b177c938d237c0d6253bd726", "29c11675591c8afdea335d0216503cb6"],
-        "lib/video-player.docs.json": ["b0308e1b3dd5c7a7f16b7aa75468cfdf", "b0308e1b3dd5c7a7f16b7aa75468cfdf"],
-        "lib/video-player.haxProperties.json": ["a2b4fcf832ef11e5b5474acd68f8b375", "a2b4fcf832ef11e5b5474acd68f8b375"],
+        "lib/video-player.docs.json": ["0d940af83e740ab0fcb252fd5eab7313", "0d940af83e740ab0fcb252fd5eab7313"],
+        "lib/video-player.haxProperties.json": ["40272735a0be40ee341620b1d8620e04", "40272735a0be40ee341620b1d8620e04"],
         "lib/video-player.motion.json": ["eac22991b447144d490f5cae79ca56ba", "eac22991b447144d490f5cae79ca56ba"],
         "locales/audio-player.af.json": ["cc2bae4e9b424162763172dc4fc0889e", "cc2bae4e9b424162763172dc4fc0889e"],
         "locales/audio-player.am.json": ["d15cf121e3b558c675a78c3ae4ca2d62", "d15cf121e3b558c675a78c3ae4ca2d62"],
@@ -63125,7 +63125,7 @@
         "locales/video-player.yo.json": ["52d0e494b71198ae2abcc9333c7b1ff1", "52d0e494b71198ae2abcc9333c7b1ff1"],
         "locales/video-player.zh.json": ["d1df93844a8a517e5714e2242d801641", "d1df93844a8a517e5714e2242d801641"],
         "locales/video-player.zu.json": ["72fa6c9d25632f7cd54774c06b829b8d", "72fa6c9d25632f7cd54774c06b829b8d"],
-        "video-player.js": ["e1e6fe9e81a55bc662698948a1d80f66", "4100d0d0a6348d2a5be36586fc22cfb9"]
+        "video-player.js": ["04669a3b6ec54e5ae8a94af763089952", "9ad0e1b364ca7fd0fa9f320e0c5743c3"]
       },
       "source": "elements/video-player",
       "version": "26.12.1"
@@ -65167,7 +65167,7 @@
     }
   },
   "source": {
-    "commit": "0a1d2152c672eb3e747d8f401e73a278fc548da5",
+    "commit": "496f346c38437826872768f4e7ff6300e4828d90",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.1"
   },
