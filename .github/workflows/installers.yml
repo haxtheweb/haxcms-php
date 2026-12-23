@@ -57,3 +57,20 @@ jobs:
           out=$(bash scripts/perf-check.sh "$PHP" || true)
           echo "$out"
           grep -E '^PHP extensions +all loaded' <<< "$out"
+      - name: Uploads up to 256 MB, and only where nobody chose a limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          limit() { "php-fpm$PHP" -i 2>/dev/null | awk -F' => ' -v k="$1" '$1 == k { print $2; exit }'; }
+          [ "$(limit upload_max_filesize)" = "256M" ]
+          [ "$(limit post_max_size)" = "264M" ]
+          # tuning an existing server leaves uploads alone
+          ini="/etc/php/$PHP/fpm/conf.d/99-haxcms-uploads.ini"
+          rm "$ini"
+          bash scripts/haxcms-tune.sh "$PHP" || true
+          [ "$(limit upload_max_filesize)" = "2M" ]
+          # and a limit someone set is kept
+          echo "upload_max_filesize=5M" > "/etc/php/$PHP/fpm/conf.d/50-local.ini"
+          bash scripts/install/upload-limit.sh "$PHP"
+          [ "$(limit upload_max_filesize)" = "5M" ]
+          [ ! -e "$ini" ]
