@@ -625,7 +625,7 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
                 // Convert HAX media components (media-image, simple-img) into
                 // real <img> elements so Dompdf can see them — same
                 // normalization EPUB and DOCX exports already use.
-                $normalized = self::normalizeHtmlForDocumentExport($sanitized, $normalizedBase, array(), 'pdf');
+                $normalized = self::normalizeHtmlForDocumentExport($sanitized, $normalizedBase, array(), 'pdf', $realSiteDir);
                 // Resolve each img src to an absolute filesystem path under the
                 // site directory so Dompdf can read the file via the file://
                 // protocol. Without this, Dompdf treats the URL-space base path
@@ -810,7 +810,6 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         if ($base != '') {
             $normalizedBase = SiteRouteUtils::normalizeBasePath($base);
         }
-        $normalized = self::normalizeHtmlForDocumentExport($bodyHtml, $normalizedBase, array(), 'docx');
         // Security (SEC-SSRF): PhpWord's Html::parseImage hands every <img src>
         // to a raw @file_get_contents() (remote URLs -> SSRF, local paths ->
         // cross-site / arbitrary file read). Resolve every image to an inline
@@ -821,6 +820,7 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         if ($site !== null) {
             $siteDirectory = SiteRouteUtils::getSiteDirectory($site);
         }
+        $normalized = self::normalizeHtmlForDocumentExport($bodyHtml, $normalizedBase, array(), 'docx', $siteDirectory);
         $normalized = self::resolveDocxImageSources($normalized, $normalizedBase, $siteDirectory, $remoteImageFetcher, $maxTotalImageBytes);
         $tempDir = sys_get_temp_dir();
         if (!is_dir($tempDir) || !is_writable($tempDir)) {
@@ -1230,7 +1230,156 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         return $normalizedBase . $value;
     }
 
-    public static function normalizeHtmlForDocumentExport($html = '', $basePath = '/', $items = array(), $mode = 'epub')
+    /** the largest CSV file, and the most rows of one, an export reads */
+    const CSV_MAX_BYTES = 5242880;
+    const CSV_MAX_ROWS = 5000;
+
+    /**
+     * CSV tables in document exports (haxtheweb/issues#3559 S60): lrn-table
+     * and csv-render keep their rows in a .csv file and draw them in the
+     * browser, so the page's HTML has none for a DOCX, PDF or EPUB to carry.
+     * The rows of the site's file, or null when it is not one we may read.
+     *
+     * Security (SEC-PATH): only a .csv / .tsv / .txt file that resolves inside
+     * the site directory is read (resolveLocalImageFile: no "..", no NUL,
+     * realpath contained). Nothing is fetched.
+     *
+     * Mirrors haxcms-nodejs lib/exportCsvTables.js; keep the two in step.
+     *
+     * @return array<int, array<int, string>>|null
+     */
+    public static function csvExportRows($source, $basePath, $siteDirectory)
+    {
+        $realSiteDir = is_string($siteDirectory) && $siteDirectory !== '' ? realpath($siteDirectory) : false;
+        if ($realSiteDir === false) {
+            return null;
+        }
+        $value = rawurldecode((string) preg_replace('/[?#].*$/', '', trim((string) $source)));
+        $file = self::resolveLocalImageFile($value, SiteRouteUtils::normalizeBasePath($basePath), $realSiteDir);
+        if ($file === '') {
+            return null;
+        }
+        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+        if (!in_array($extension, array('csv', 'tsv', 'txt'), true) || filesize($file) > self::CSV_MAX_BYTES) {
+            return null;
+        }
+        $rows = self::parseCsvRows((string) file_get_contents($file), $extension === 'tsv' ? "\t" : ',');
+        return count($rows) > 0 ? $rows : null;
+    }
+
+    /**
+     * Rows of a delimited file, the way csv-render reads one: quoted cells,
+     * "" for a quote, and no extra row for the line break at the end.
+     *
+     * @return array<int, array<int, string>>
+     */
+    public static function parseCsvRows($text, $delimiter = ',')
+    {
+        $source = (string) preg_replace('/^\xEF\xBB\xBF/', '', (string) $text);
+        $rows = array();
+        $row = array();
+        $cell = '';
+        $quoted = false;
+        $length = strlen($source);
+        for ($i = 0; $i < $length && count($rows) < self::CSV_MAX_ROWS; $i++) {
+            $c = $source[$i];
+            if ($quoted) {
+                if ($c === '"' && $i + 1 < $length && $source[$i + 1] === '"') {
+                    $cell .= '"';
+                    $i++;
+                }
+                else if ($c === '"') {
+                    $quoted = false;
+                }
+                else {
+                    $cell .= $c;
+                }
+            }
+            else if ($c === '"') {
+                $quoted = true;
+            }
+            else if ($c === $delimiter) {
+                $row[] = $cell;
+                $cell = '';
+            }
+            else if ($c === "\n") {
+                $row[] = $cell;
+                $rows[] = $row;
+                $row = array();
+                $cell = '';
+            }
+            else if ($c !== "\r") {
+                $cell .= $c;
+            }
+        }
+        if (count($rows) < self::CSV_MAX_ROWS && ($cell !== '' || count($row) > 0)) {
+            $row[] = $cell;
+            $rows[] = $row;
+        }
+        return $rows;
+    }
+
+    /**
+     * Replace one CSV table element with its rows as a table, or with a link
+     * to the file when it is not in the site, so a table is never dropped
+     * without a trace. Words placed inside the element stay with it.
+     */
+    private static function expandCsvElement($doc, $el, $basePath, $siteDirectory)
+    {
+        $xhtmlNs = 'http://www.w3.org/1999/xhtml';
+        $source = $el->getAttribute('csv-file') !== '' ? $el->getAttribute('csv-file') : $el->getAttribute('data-source');
+        $parent = $el->parentNode;
+        if ($source === '') {
+            $parent->removeChild($el);
+            return;
+        }
+        // control characters are not allowed in XML text
+        $text = function ($value) {
+            $utf8 = mb_convert_encoding((string) $value, 'UTF-8', 'UTF-8');
+            return (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $utf8);
+        };
+        $caption = $el->getAttribute('caption') !== '' ? $el->getAttribute('caption') : $el->getAttribute('title');
+        $rows = self::csvExportRows($source, $basePath, $siteDirectory);
+        if ($rows !== null && $caption !== '') {
+            $heading = $doc->createElementNS($xhtmlNs, 'p');
+            $strong = $doc->createElementNS($xhtmlNs, 'strong');
+            $strong->appendChild($doc->createTextNode($text($caption)));
+            $heading->appendChild($strong);
+            $parent->insertBefore($heading, $el);
+        }
+        while ($el->firstChild) {
+            $parent->insertBefore($el->firstChild, $el);
+        }
+        if ($rows === null) {
+            $segments = explode('/', $source);
+            $link = $doc->createElementNS($xhtmlNs, 'a');
+            $link->setAttribute('href', self::resolveUrlForEpub($source, $basePath));
+            $link->appendChild($doc->createTextNode('[Table] ' . $text($caption !== '' ? $caption : end($segments))));
+            $paragraph = $doc->createElementNS($xhtmlNs, 'p');
+            $paragraph->appendChild($link);
+            $parent->replaceChild($paragraph, $el);
+            return;
+        }
+        $table = $doc->createElementNS($xhtmlNs, 'table');
+        $head = $doc->createElementNS($xhtmlNs, 'thead');
+        $body = $doc->createElementNS($xhtmlNs, 'tbody');
+        foreach ($rows as $index => $row) {
+            $tr = $doc->createElementNS($xhtmlNs, 'tr');
+            foreach ($row as $value) {
+                $cell = $doc->createElementNS($xhtmlNs, $index === 0 ? 'th' : 'td');
+                $cell->appendChild($doc->createTextNode($text($value)));
+                $tr->appendChild($cell);
+            }
+            ($index === 0 ? $head : $body)->appendChild($tr);
+        }
+        $table->appendChild($head);
+        if ($body->firstChild) {
+            $table->appendChild($body);
+        }
+        $parent->replaceChild($table, $el);
+    }
+
+    public static function normalizeHtmlForDocumentExport($html = '', $basePath = '/', $items = array(), $mode = 'epub', $siteDirectory = '')
     {
         if ((string) $html == '') {
             return '';
@@ -1333,6 +1482,11 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
             else {
                 $el->parentNode->removeChild($el);
             }
+        }
+
+        $csvTables = $xpath->query('//x:lrn-table | //x:csv-render');
+        foreach ($csvTables as $el) {
+            self::expandCsvElement($doc, $el, $basePath, $siteDirectory);
         }
 
         $tables = $xpath->query("//x:table | //x:tr | //x:td | //x:th");
@@ -1770,7 +1924,7 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
             }
             $itemTitle = self::buildItemExportDocumentTitle($item);
             $itemContent = SiteRouteUtils::getItemContent($site, $item);
-            $chapterContent = self::normalizeHtmlForDocumentExport($itemContent, $basePath, $itemsToExport, 'epub');
+            $chapterContent = self::normalizeHtmlForDocumentExport($itemContent, $basePath, $itemsToExport, 'epub', SiteRouteUtils::getSiteDirectory($site));
             if ($onPage !== null) {
                 call_user_func($onPage, $pageNumber, $pageTotal);
             }
@@ -1809,7 +1963,7 @@ hr { border: 0; border-top: 1px solid #d0d7de; margin: 1.2em 0; }';
         $basePath = SiteRouteUtils::normalizeBasePath($basePath);
         $itemTitle = self::buildItemExportDocumentTitle($item);
         $itemContent = SiteRouteUtils::getItemContent($site, $item);
-        $chapterContent = self::normalizeHtmlForDocumentExport($itemContent, $basePath, array($item), 'epub');
+        $chapterContent = self::normalizeHtmlForDocumentExport($itemContent, $basePath, array($item), 'epub', SiteRouteUtils::getSiteDirectory($site));
         $filename = (isset($item->slug) && $item->slug != '' ? str_replace('/', '-', (string) $item->slug) : (string) $item->id) . '.xhtml';
         $chapters = array(
             array(
