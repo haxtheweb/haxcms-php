@@ -428,9 +428,10 @@ class OutlineUpkeep {
    * everything site.json holds for the page except the dates and the file list
    * a save rebuilds on its own. An absent value and an empty one (false, "",
    * null, an empty list or object) read the same, so a save that only writes a
-   * default out in full is not a change. Its order among its siblings and its
-   * depth (which follows from its parent) are left out: a page added above it
-   * moves it down without changing it. Same in haxcms-nodejs
+   * default out in full is not a change. Its order and its depth (which follows
+   * from its parent) are left out: a page added above it moves it down without
+   * changing it. A page that itself changed place is found by movedAmongSiblings.
+   * Same in haxcms-nodejs
    * outlineUpkeep.pageState.
    * @return string
    */
@@ -474,15 +475,93 @@ class OutlineUpkeep {
     return $value === true ? 'true' : (string) $value;
   }
 
+  // the pages in the sequence a reader sees them: by order, then by position in
+  // the items array (usort is stable)
+  private static function inReadingOrder($items) {
+    $sorted = array_values((array) $items);
+    usort($sorted, function ($a, $b) {
+      return OutlineUpkeep::orderOf($a) - OutlineUpkeep::orderOf($b);
+    });
+    return $sorted;
+  }
+
+  // for each entry, the length of the longest rising run (gaps allowed) that
+  // ends with it
+  private static function risingLengths($values) {
+    $tails = array();
+    $lengths = array();
+    foreach ($values as $value) {
+      $low = 0;
+      $high = count($tails);
+      while ($low < $high) {
+        $middle = ($low + $high) >> 1;
+        if ($tails[$middle] < $value) {
+          $low = $middle + 1;
+        } else {
+          $high = $middle;
+        }
+      }
+      $tails[$low] = $value;
+      $lengths[] = $low + 1;
+    }
+    return $lengths;
+  }
+
   /**
-   * The pages as they are before a bulk save.
-   * @return array id => array('state' => string, 'updated' => mixed)
+   * The pages that changed place among their siblings, not counting the ones
+   * that only made room: of the pages that were under the same parent before,
+   * those outside the longest run still in its old sequence. When that run can
+   * be chosen in more than one way (two neighbors traded places), nothing says
+   * which one was moved, so each page in doubt counts as moved. Same in
+   * haxcms-nodejs outlineUpkeep.movedAmongSiblings.
+   * @param array $items outline items after the save
+   * @param array $known rememberPages() from before it
+   * @return array page id => true
+   */
+  public static function movedAmongSiblings($items, $known) {
+    $groups = array();
+    foreach (self::inReadingOrder($items) as $item) {
+      $id = (string) $item->id;
+      $parent = self::parentOf($item);
+      if (isset($known[$id]) && $known[$id]['parent'] === $parent) {
+        $groups[(string) $parent][] = array('id' => $id, 'place' => $known[$id]['place']);
+      }
+    }
+    $moved = array();
+    foreach ($groups as $pages) {
+      $places = array_column($pages, 'place');
+      $upTo = self::risingLengths($places);
+      $from = array_reverse(self::risingLengths(array_map(function ($place) {
+        return -$place;
+      }, array_reverse($places))));
+      $longest = max($upTo);
+      $choices = array();
+      foreach ($pages as $i => $page) {
+        if ($upTo[$i] + $from[$i] - 1 === $longest) {
+          $choices[$upTo[$i]] = ($choices[$upTo[$i]] ?? 0) + 1;
+        }
+      }
+      foreach ($pages as $i => $page) {
+        if ($upTo[$i] + $from[$i] - 1 !== $longest || $choices[$upTo[$i]] !== 1) {
+          $moved[$page['id']] = true;
+        }
+      }
+    }
+    return $moved;
+  }
+
+  /**
+   * The pages as they are before a bulk save. "place" is a page's position in
+   * reading order.
+   * @return array id => array('state' => string, 'parent' => mixed, 'place' => int, 'updated' => mixed)
    */
   public static function rememberPages($items) {
     $known = array();
-    foreach ($items as $item) {
+    foreach (self::inReadingOrder($items) as $place => $item) {
       $known[(string) $item->id] = array(
         'state' => self::pageState($item),
+        'parent' => self::parentOf($item),
+        'place' => $place,
         'updated' => $item->metadata->updated ?? null,
       );
     }
@@ -491,19 +570,21 @@ class OutlineUpkeep {
 
   /**
    * A bulk save sends every page, but "updated" says when a page last changed:
-   * a page that comes out of the save as it went in gets its date back
-   * (haxtheweb/issues#3559). Same in haxcms-nodejs
+   * a page that comes out of the save as it went in, in the same place among its
+   * siblings, gets its date back (haxtheweb/issues#3559). Same in haxcms-nodejs
    * outlineUpkeep.keepUnchangedDates.
    * @param array $items outline items after the save
    * @param array $known rememberPages() from before it
    * @param array $rewritten page id => true for pages whose content this save wrote
    */
   public static function keepUnchangedDates($items, $known, $rewritten) {
+    $moved = self::movedAmongSiblings($items, $known);
     foreach ($items as $item) {
       $id = (string) $item->id;
       if (
         isset($known[$id]['updated'], $item->metadata) &&
         !isset($rewritten[$id]) &&
+        !isset($moved[$id]) &&
         $known[$id]['state'] === self::pageState($item)
       ) {
         $item->metadata->updated = $known[$id]['updated'];

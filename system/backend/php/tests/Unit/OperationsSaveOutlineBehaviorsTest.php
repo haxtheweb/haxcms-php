@@ -1073,6 +1073,52 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
         $this->assertSame(array('A' => 'kept', 'B' => 'kept', 'C' => 'new'), $dates);
     }
 
+    public static function reorderings(): array
+    {
+        return array(
+            'a page moved to the top' => array('EABCD', 'E'),
+            'a page moved to the end' => array('BCDEA', 'A'),
+            'a page moved past two others' => array('ACDBE', 'B'),
+            'two pages moved' => array('CABED', 'CDE'),
+            // nothing says which of the two was moved
+            'two neighbors trading places' => array('ACBDE', 'BC'),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('reorderings')]
+    public function testUpdatedAMovedPageGetsANewDateAndThePagesItPassesDoNot(string $sequence, string $dated): void
+    {
+        $this->buildSite(true);
+        $items = array();
+        foreach (str_split('ABCDE') as $order => $title) {
+            $items[] = $this->newPage(strtolower($title), $title, array('order' => $order));
+        }
+        $this->assertArrayHasKey('items', $this->save($items));
+        $this->agePages();
+        $items = array();
+        foreach (str_split($sequence) as $order => $title) {
+            $items[] = $this->sent($this->byTitle($title), array('order' => $order));
+        }
+        $result = $this->save($items);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $new = array_keys($this->updatedDates(), 'new', true);
+        sort($new);
+        $this->assertSame($dated, implode('', $new));
+    }
+
+    public function testUpdatedDeletingAPageLeavesThePagesThatMoveUp(): void
+    {
+        $this->buildTwoPageSite(true);
+        $this->agePages();
+        $result = $this->save(array(
+            $this->sent($this->byTitle('A'), array('delete' => true)),
+            $this->sent($this->byTitle('B'), array('order' => 0)),
+        ));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $this->assertSame(0, $this->byTitle('B')->order);
+        $this->assertSame(array('B' => 'kept'), $this->updatedDates());
+    }
+
     public function testTagsSentAsAListAreKeptAsPlainText(): void
     {
         $this->buildTwoPageSite(true);
