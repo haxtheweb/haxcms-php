@@ -72,13 +72,15 @@ class SitePluginListTest extends TestCase
     }
 
     /** The deployment profile HAXcms reports. */
-    private function asProfile($profile)
+    private function asProfile($profile, $config = null)
     {
-        $GLOBALS['HAXCMS'] = new class ($profile) {
+        $GLOBALS['HAXCMS'] = new class ($profile, $config) {
             private $profile;
-            public function __construct($profile)
+            public $config;
+            public function __construct($profile, $config)
             {
                 $this->profile = $profile;
+                $this->config = $config;
             }
             public function getDeploymentProfile()
             {
@@ -247,6 +249,28 @@ class SitePluginListTest extends TestCase
             $this->assertSame('available', $this->entry($s, 'top-strip')['status'], "$profile: only the site's records decide");
             $this->assertFalse(HAXCMSSitePluginList::hasList($s['site']), "$profile: the list is not read");
         }
+    }
+
+    public function testAServerUnderIamOrWithAnUnknownProfileNeverReadsTheList(): void
+    {
+        $s = $this->site();
+        $this->writeList($s, json_encode(['schemaVersion' => 1, 'enabled' => ['top-strip']]));
+        // getDeploymentProfile() reads a blank or unknown profile as single-site; the list is still not read
+        $cases = [
+            'under IAM' => (object) ['deploymentProfile' => 'single-site', 'iam' => true],
+            'a blank profile' => (object) ['deploymentProfile' => ''],
+            'a mistyped profile' => (object) ['deploymentProfile' => 'multi-site'],
+        ];
+        foreach ($cases as $label => $config) {
+            $this->asProfile('single-site', $config);
+            $this->forgetRecords($s);
+            $this->assertFalse(HAXCMSSitePluginList::readsSiteLists(), $label);
+            $this->assertSame('available', $this->entry($s, 'top-strip')['status'], "$label: only the site's records decide");
+        }
+        $this->asProfile('single-site', (object) ['deploymentProfile' => 'Single-Site']);
+        $this->forgetRecords($s);
+        $this->assertTrue(HAXCMSSitePluginList::readsSiteLists(), 'a single-site deployment');
+        $this->assertSame('active', $this->entry($s, 'top-strip')['status']);
     }
 
     public function testAListedIdThatIsNotInstalledStaticCapableAndAllowedIsSkippedWithAWarning(): void
