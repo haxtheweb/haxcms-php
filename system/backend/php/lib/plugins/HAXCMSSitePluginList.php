@@ -32,13 +32,28 @@ class HAXCMSSitePluginList
         ));
     }
 
-    /** The deployment reads site lists: a single-site deployment only. */
+    /**
+     * The deployment reads site lists: a single-site deployment only.
+     *
+     * Security (SEC-PLUGIN): a site's own list turns plugins on with no record the system keeps, so it is read only
+     * where the site is the whole deployment. A server under IAM never reads it, and neither does one whose
+     * configured profile is blank or not one this HAXcms knows: getDeploymentProfile() reads those as single-site,
+     * and a shared server with a mistyped profile must not start honoring every site's list.
+     */
     public static function readsSiteLists()
     {
-        return isset($GLOBALS['HAXCMS'])
-            && is_object($GLOBALS['HAXCMS'])
-            && method_exists($GLOBALS['HAXCMS'], 'getDeploymentProfile')
-            && $GLOBALS['HAXCMS']->getDeploymentProfile() === 'single-site';
+        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+        if (!is_object($haxcms) || !method_exists($haxcms, 'getDeploymentProfile') || $haxcms->getDeploymentProfile() !== 'single-site') {
+            return false;
+        }
+        $config = isset($haxcms->config) && is_object($haxcms->config) ? $haxcms->config : null;
+        if ($config === null) {
+            return true;
+        }
+        if (!empty($config->iam)) {
+            return false;
+        }
+        return !isset($config->deploymentProfile) || strtolower((string) $config->deploymentProfile) === 'single-site';
     }
 
     /**
