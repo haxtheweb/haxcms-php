@@ -384,4 +384,16 @@ class SaveFileBodyTooLargeOperations extends Operations
     {
         return true;
     }
+
+    /** haxtheweb/issues#3559 S57: a file over upload_max_filesize was "missing" */
+    public function testAFileOverTheServerLimitKeepsItsReason(): void
+    {
+        $normalize = new ReflectionMethod($this->ops, 'normalizeUploadCandidate');
+        $normalize->setAccessible(true);
+        $one = $normalize->invoke($this->ops, array('name' => 'big.png', 'type' => '', 'tmp_name' => '', 'error' => UPLOAD_ERR_INI_SIZE, 'size' => 0));
+        $this->assertSame(UPLOAD_ERR_INI_SIZE, $one['error']);
+        $many = $normalize->invoke($this->ops, array('name' => array('big.png'), 'type' => array(''), 'tmp_name' => array(''), 'error' => array(UPLOAD_ERR_INI_SIZE), 'size' => array(0)));
+        $this->assertSame(UPLOAD_ERR_INI_SIZE, $many['error']);
+        $this->assertNull($normalize->invoke($this->ops, array('name' => '', 'type' => '', 'tmp_name' => '', 'error' => UPLOAD_ERR_NO_FILE, 'size' => 0)));
+    }
 }

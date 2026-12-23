@@ -228,7 +228,7 @@ trait OperationsRouteSaveManifest {
               $site->manifest->metadata->author->image,
               ''
             );
-            $site->manifest->metadata->author->name = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-name']);
+            $site->manifest->metadata->author->name = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-name']);
             $site->manifest->metadata->author->email = SanitizeContent::sanitizeEmailChars($this->params['manifest']['author']['manifest-metadata-author-email']);
             $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-socialLink']);
             $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLValue(
@@ -243,10 +243,10 @@ trait OperationsRouteSaveManifest {
               );
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-phone'])) {
-              $site->manifest->metadata->author->phone = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-phone']);
+              $site->manifest->metadata->author->phone = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-phone']);
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-location'])) {
-              $site->manifest->metadata->author->location = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-metadata-author-location']);
+              $site->manifest->metadata->author->location = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-location']);
             }
             if (isset($this->params['manifest']['author']['manifest-metadata-author-website'])) {
               $site->manifest->metadata->author->website = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-website']);

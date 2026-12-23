@@ -246,7 +246,7 @@ class SanitizeContentSchemeTest extends TestCase
         $this->assertFalse(property_exists($out, 'image'));
         $this->assertSame('https://ok.example/', $out->linkUrl);
         // no double-encoding: existing entities survive, bare & is escaped
-        $this->assertSame('a &amp; b &amp; c', $out->tags);
+        $this->assertSame('a & b & c', $out->tags);
         $this->assertSame('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;', $out->icon);
         $this->assertSame('7', $out->linkTarget);
         $this->assertSame(array('x&lt;y&gt;'), $out->relatedItems);

@@ -294,6 +294,18 @@ trait OperationsRouteCreateNode {
           // verify we can load this id
           if ($nodeToDuplicate = $site->loadNode($nodeParams['node']['duplicate'])) {
             $content = $site->getPageContent($nodeToDuplicate);
+            // the copy keeps what the page says about itself, unless the
+            // request says otherwise. Same list in haxcms-nodejs
+            $copy = $site->loadNode($item->id);
+            foreach (array('tags', 'icon', 'image', 'accentColor', 'pageType') as $detail) {
+              if ($copy && isset($nodeToDuplicate->metadata->{$detail}) && !isset($copy->metadata->{$detail})) {
+                $copy->metadata->{$detail} = $nodeToDuplicate->metadata->{$detail};
+                $copied = true;
+              }
+            }
+            if (!empty($copied)) {
+              $site->manifest->save();
+            }
             // verify we actually have the id of an item that we just created
             if ($page = $site->loadNode($item->id)) {
               // write it to the file system

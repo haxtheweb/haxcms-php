@@ -879,7 +879,10 @@ class SanitizeContent
                     $result['remove'][] = $key;
                 }
                 else if (is_string($value) || is_int($value) || is_float($value)) {
-                    $result['values']->{$key} = self::sanitizeMetadataValue((string)$value, false);
+                    // tags are plain text, escaped where they are printed
+                    $result['values']->{$key} = $key === 'tags'
+                        ? self::plainText((string)$value)
+                        : self::sanitizeMetadataValue((string)$value, false);
                 }
                 else {
                     $clean = self::sanitizeMetadataNested($value, 0, true);

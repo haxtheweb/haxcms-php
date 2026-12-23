@@ -71,6 +71,13 @@ class SystemApiRequestContext
             }
             $this->rawBody = $input;
         }
+        // PHP reads a multipart upload itself and leaves php://input empty: the
+        // fields sent beside the file (an import's method, parentId, itemId)
+        // are in $_POST. haxcms-nodejs has them in req.body the same way
+        $contentType = isset($_SERVER['CONTENT_TYPE']) && is_string($_SERVER['CONTENT_TYPE']) ? $_SERVER['CONTENT_TYPE'] : '';
+        if ($this->body === array() && stripos($contentType, 'multipart/form-data') === 0 && !empty($_POST)) {
+            $this->body = $_POST;
+        }
     }
     public static function isSystemApiPath($relativePath = '')
     {

@@ -1,5 +1,9 @@
 <?php
 trait OperationsRouteSaveFile {
+  private static function isOverSizeUploadError($error)
+  {
+    return in_array($error, array(UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE), true);
+  }
   private function normalizeUploadCandidate($uploadCandidate)
   {
     if (!is_array($uploadCandidate) || !isset($uploadCandidate['tmp_name'])) {
@@ -7,6 +11,11 @@ trait OperationsRouteSaveFile {
     }
     if (is_array($uploadCandidate['tmp_name'])) {
       foreach ($uploadCandidate['tmp_name'] as $index => $tmpName) {
+        // over upload_max_filesize: PHP keeps no file, only the reason
+        $error = is_array($uploadCandidate['error'] ?? null) ? ($uploadCandidate['error'][$index] ?? 0) : 0;
+        if (self::isOverSizeUploadError($error)) {
+          return array('name' => '', 'type' => '', 'tmp_name' => '', 'error' => $error, 'size' => 0);
+        }
         if (!is_string($tmpName) || trim($tmpName) == '') {
           continue;
         }
@@ -35,6 +44,9 @@ trait OperationsRouteSaveFile {
         );
       }
       return null;
+    }
+    if (self::isOverSizeUploadError($uploadCandidate['error'] ?? 0)) {
+      return $uploadCandidate;
     }
     if (!is_string($uploadCandidate['tmp_name']) || trim($uploadCandidate['tmp_name']) == '') {
       return null;

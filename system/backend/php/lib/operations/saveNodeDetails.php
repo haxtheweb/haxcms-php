@@ -323,7 +323,7 @@ trait OperationsRouteSaveNodeDetails {
                   return is_scalar($tag) ? (string) $tag : '';
                 }, $tagsValue));
               }
-              $page->metadata->tags = SanitizeContent::sanitizeMetadataValue(
+              $page->metadata->tags = SanitizeContent::plainText(
                 $tagsValue
               );
             } else {

@@ -256,4 +256,21 @@ final class SystemApiRequestContextTest extends TestCase
         $this->assertFalse(SystemApiRequestContext::isSystemApiPath('api/v1/sites'));
         $this->assertFalse(SystemApiRequestContext::isSystemApiPath(''));
     }
+
+    /** haxtheweb/issues#3559 S28: PHP leaves php://input empty for a multipart upload */
+    public function testFieldsSentBesideAnUploadedFileAreTheBody(): void
+    {
+        $post = $_POST;
+        $_POST = array('method' => 'page', 'parentId' => 'item-1');
+        try {
+            $_SERVER['REQUEST_METHOD'] = 'POST';
+            $_SERVER['CONTENT_TYPE'] = 'multipart/form-data; boundary=x';
+            $this->assertSame($_POST, (new SystemApiRequestContext())->body);
+            // any other form post is not read
+            $_SERVER['CONTENT_TYPE'] = 'application/x-www-form-urlencoded';
+            $this->assertSame(array(), (new SystemApiRequestContext())->body);
+        } finally {
+            $_POST = $post;
+        }
+    }
 }

@@ -1444,6 +1444,8 @@ class HAXCMSSite
      * entry) and the error is thrown. Mirrors NodeJS finishBulkAddPages.
      */
     public function finishBulkAddPages($bulk) {
+        // indent is a page's depth, whatever the import counted it from
+        OutlineUpkeep::syncIndentToDepth($this->manifest->items);
         try {
             $this->manifest->save();
         } catch (Throwable $e) {
@@ -5275,7 +5277,6 @@ class HAXCMSSite
         . "# Defense in depth: the discovery index only ships .md/.json/.txt, but harden\n"
         . "# so a slipped-through script file can never execute server-side here.\n"
         . "<FilesMatch \"\\.(php|phtml|php[3-7]|phps|pht|sh|cgi|pl|py)$\">\n"
-        . "  php_flag engine off\n"
         . "  RemoveHandler .php .phtml .php3 .php4 .php5 .php7\n"
         . "  SetHandler text/plain\n"
         . "  ForceType text/plain\n"

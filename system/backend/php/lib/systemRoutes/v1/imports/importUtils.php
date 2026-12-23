@@ -626,10 +626,17 @@ if (!function_exists('haxcmsImportConvertDocxXmlToHtml')) {
                     if ($blips->length === 0) {
                         $blips = $r->getElementsByTagName('blip');
                     }
-                    foreach ($blips as $blip) {
-                        $embedId = $blip->getAttributeNS($rNs, 'embed');
+                    // an older way to place a picture, which HAX's own Word
+                    // export writes too: v:imagedata r:id
+                    $pictures = array_merge(
+                        iterator_to_array($blips, false),
+                        iterator_to_array($r->getElementsByTagNameNS('urn:schemas-microsoft-com:vml', 'imagedata'), false)
+                    );
+                    foreach ($pictures as $blip) {
+                        $reference = $blip->localName === 'imagedata' ? 'id' : 'embed';
+                        $embedId = $blip->getAttributeNS($rNs, $reference);
                         if ($embedId === '') {
-                            $embedId = $blip->getAttribute('r:embed');
+                            $embedId = $blip->getAttribute('r:' . $reference);
                         }
                         if ($embedId === '' || !isset($mediaMap[$embedId])) {
                             continue;

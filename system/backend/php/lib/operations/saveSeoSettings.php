@@ -110,7 +110,7 @@ trait OperationsRouteSaveSeoSettings {
         $authorNameValue = $manifestAuthor['manifest.metadata.author.name'];
       }
       if (!is_null($authorNameValue)) {
-        $site->manifest->metadata->author->name = SanitizeContent::sanitizeSettingText($authorNameValue);
+        $site->manifest->metadata->author->name = SanitizeContent::plainText($authorNameValue);
       }
 
       $authorEmailValue = null;
@@ -162,7 +162,7 @@ trait OperationsRouteSaveSeoSettings {
         $authorPhoneValue = $manifestAuthor['manifest.metadata.author.phone'];
       }
       if (!is_null($authorPhoneValue)) {
-        $site->manifest->metadata->author->phone = SanitizeContent::sanitizeSettingText($authorPhoneValue);
+        $site->manifest->metadata->author->phone = SanitizeContent::plainText($authorPhoneValue);
       }
 
       $authorLocationValue = null;
@@ -173,7 +173,7 @@ trait OperationsRouteSaveSeoSettings {
         $authorLocationValue = $manifestAuthor['manifest.metadata.author.location'];
       }
       if (!is_null($authorLocationValue)) {
-        $site->manifest->metadata->author->location = SanitizeContent::sanitizeSettingText($authorLocationValue);
+        $site->manifest->metadata->author->location = SanitizeContent::plainText($authorLocationValue);
       }
 
       $authorWebsiteValue = null;
@@ -214,7 +214,7 @@ trait OperationsRouteSaveSeoSettings {
         $descriptionValue = $manifestSeo['manifest.description'];
       }
       if (!is_null($descriptionValue)) {
-        $site->manifest->description = SanitizeContent::sanitizeSettingText($descriptionValue);
+        $site->manifest->description = SanitizeContent::plainText($descriptionValue);
       }
 
       $logoValue = null;

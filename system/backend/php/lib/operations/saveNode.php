@@ -173,8 +173,18 @@ trait OperationsRouteSaveNode {
                       '/' .
                       str_replace('/index.html', '', $item->location)
               );
-              // add the item back into the outline schema
+              // add the item back into the outline schema; pages after a split
+              // move down one place for it
+              if (!isset($data["attributes"]["item-id"])) {
+                OutlineUpkeep::compactSiblingOrders($site->manifest->items);
+                $item->order = OutlineUpkeep::orderOf($postedPage) + $addedAfter;
+              }
               $site->manifest->addItem($item);
+              $placed = $site->loadNode($item->id);
+              if (!isset($data["attributes"]["item-id"]) && $placed) {
+                OutlineUpkeep::makeRoomFor($site->manifest->items, $placed);
+                OutlineUpkeep::compactSiblingOrders($site->manifest->items);
+              }
               $site->manifest->save();
               $site->gitCommit('Page added: ' . $item->title . ' (' . $item->id . ')');
               // possible the item-id had to be made by back end
@@ -363,7 +373,7 @@ trait OperationsRouteSaveNode {
                 }
                 // support for defining and updating page type
                 if (isset($data["attributes"]["tags"]) && $data["attributes"]["tags"] != '') {
-                  $page->metadata->tags = SanitizeContent::sanitizeMetadataValue(
+                  $page->metadata->tags = SanitizeContent::plainText(
                     $data["attributes"]["tags"]
                   );
                 }

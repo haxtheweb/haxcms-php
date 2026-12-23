@@ -562,7 +562,7 @@ class OperationsSaveNodeDetailsTest extends TestCase
         ));
         $this->assertSame(200, $result['status']);
         $this->assertSame(
-            array('one', 'two', '&lt;b&gt;three&lt;/b&gt;'),
+            array('one', 'two', 'three'),
             (array) $result['data']->metadata->tags
         );
     }
