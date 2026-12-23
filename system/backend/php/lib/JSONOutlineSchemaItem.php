@@ -150,12 +150,17 @@ class JSONOutlineSchemaItem
      * Invariant: a page file write is atomic, like site.json's
      * (JSONOutlineSchema::writeFileAtomic). A write that fails (a full disk, a
      * quota) answers false and leaves the page visitors see exactly as it was,
-     * never empty or cut short. Mirrors writeLocation in haxcms-nodejs.
+     * never empty or cut short. A page file made read-only stays refused: the
+     * rename alone would replace it. Mirrors writeLocation in haxcms-nodejs.
      *
      * @return int|false bytes written
      */
     private static function writeBody($file, $body)
     {
+        if (file_exists($file) && !is_writable($file)) {
+            HAXCMSCoreLog::writeFailed('writing', $file);
+            return false;
+        }
         include_once dirname(__FILE__) . '/JSONOutlineSchema.php';
         try {
             return JSONOutlineSchema::writeFileAtomic($file, (string) $body);

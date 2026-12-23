@@ -167,4 +167,17 @@ class JSONOutlineSchemaItemWriteLocationTest extends TestCase
         $this->assertSame('<p>old</p>', file_get_contents($folder . '/index.html'));
         $this->assertSame(array('.', '..', 'index.html'), scandir($folder));
     }
+
+    #[TestDox('writeLocation: a read-only page file is refused and keeps its content')]
+    public function testAReadOnlyPageFileIsRefused(): void
+    {
+        if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+            $this->markTestSkipped('file permissions do not restrict root');
+        }
+        $file = $this->site . '/pages/a/index.html';
+        chmod($file, 0444);
+        $result = $this->item('pages/a/index.html')->writeLocation('<p>new</p>', $this->site . '/');
+        $this->assertFalse($result);
+        $this->assertSame('<p>old</p>', file_get_contents($file));
+    }
 }
