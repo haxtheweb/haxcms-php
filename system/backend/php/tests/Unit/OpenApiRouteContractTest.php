@@ -136,11 +136,16 @@ class OpenApiRouteContractTest extends TestCase
      * The plugin platform's routes are answered by HAXCMSPluginRoutes before
      * the route maps are read; its PLATFORM_ROUTES list is their registry.
      */
-    private static function pluginOperations(): array
+    private static function pluginRoutes(string $which): array
     {
         require_once self::libDir() . '/plugins/HAXCMSPluginRoutes.php';
+        return array_merge(HAXCMSPluginRoutes::PLATFORM_ROUTES, $which === 'site' ? array() : HAXCMSPluginRoutes::SYSTEM_PLATFORM_ROUTES);
+    }
+
+    private static function pluginOperations(string $which): array
+    {
         $out = array();
-        foreach (HAXCMSPluginRoutes::PLATFORM_ROUTES as $r) {
+        foreach (self::pluginRoutes($which) as $r) {
             $out[] = strtoupper($r[0]) . ' v1/plugins' . preg_replace('/\{([A-Za-z0-9_]+)\}/', ':$1', $r[1]);
         }
         return $out;
@@ -152,13 +157,13 @@ class OpenApiRouteContractTest extends TestCase
         $declared = array_values(array_filter(self::specOperations($which), function ($op) {
             return (bool) preg_match('#^[A-Z]+ v1/plugins(/|$)#', $op);
         }));
-        $listed = self::pluginOperations();
+        $listed = self::pluginOperations($which);
         sort($declared);
         sort($listed);
         $this->assertSame($listed, $declared);
         $paths = self::spec($which)['paths'];
         $token = $which === 'site' ? 'siteTokenHeader' : 'userTokenHeader';
-        foreach (HAXCMSPluginRoutes::PLATFORM_ROUTES as $r) {
+        foreach (self::pluginRoutes($which) as $r) {
             $op = $paths[self::prefix($which) . '/v1/plugins' . $r[1]][$r[0]];
             $label = $r[0] . ' ' . $r[1];
             if ($r[2]) {
@@ -174,7 +179,7 @@ class OpenApiRouteContractTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('backends')]
     public function testEverySpecOperationIsRouted(string $which): void
     {
-        $routed = array_merge(self::routedOperations($which), self::pluginOperations());
+        $routed = array_merge(self::routedOperations($which), self::pluginOperations($which));
         $unrouted = array();
         foreach (self::specOperations($which) as $specOp) {
             $served = false;
@@ -261,6 +266,7 @@ class OpenApiRouteContractTest extends TestCase
             'get:v1/plugins/:plugin/assets/:assetPath',
             // the plugin element registry (haxcms-plugins spec/07 8.3): pages
             // merge it after the built-in wc-registry.json for every visitor
+            'get:v1/plugins/:plugin/page/:tag',
             'get:v1/plugins/elements.json',
             'post:v1/session',
             'post:v1/session/connection-settings',
