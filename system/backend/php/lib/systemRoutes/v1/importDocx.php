@@ -489,6 +489,11 @@ return function ($context) {
                     $rootSlug = $makeSlug($rootTitle);
                     $rootSiblings = haxcmsSystemCollectSiblingsUntil($elements, $idx, array($rootTagName));
                     $rootContents = '';
+                    if (count($items) === 0) {
+                        foreach (haxcmsImportContentBefore($elements, $idx) as $el) {
+                            $rootContents .= haxcmsSystemHtmlFromEl($el['text'], $el['html']);
+                        }
+                    }
                     $childHeading = null;
                     $childStartIdx = null;
                     foreach ($rootSiblings as $sibIdx => $sib) {
@@ -506,8 +511,13 @@ return function ($context) {
 
                     if ($childHeading !== null) {
                         $childOrder = 0;
-                        $currentChildIdx = $childStartIdx - 1;
+                        $currentChildIdx = $childStartIdx;
                         while ($currentChildIdx < count($elements)) {
+                            // the next top-level heading starts the next page: its child
+                            // headings belong to it (parity with haxcms-nodejs)
+                            if ($elements[$currentChildIdx]['tagName'] === $rootTagName) {
+                                break;
+                            }
                             if ($elements[$currentChildIdx]['tagName'] !== $childTagName) {
                                 $currentChildIdx++;
                                 continue;
@@ -555,6 +565,11 @@ return function ($context) {
                     $rootSlug = $makeSlug($rootTitle);
                     $rootSiblings = haxcmsSystemCollectSiblingsUntil($elements, $idx, array($rootTagName));
                     $rootContents = '';
+                    if (count($items) === 0) {
+                        foreach (haxcmsImportContentBefore($elements, $idx) as $el) {
+                            $rootContents .= haxcmsSystemHtmlFromEl($el['text'], $el['html']);
+                        }
+                    }
                     foreach ($rootSiblings as $sib) {
                         $rootContents .= haxcmsSystemHtmlFromEl($sib['text'], $sib['html']);
                     }

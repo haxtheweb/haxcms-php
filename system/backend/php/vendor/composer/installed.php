@@ -110,9 +110,9 @@
             'dev_requirement' => false,
         ),
         'league/html-to-markdown' => array(
-            'pretty_version' => '5.2.4',
-            'version' => '5.2.4.0',
-            'reference' => '18ab72b9c26d25ad43107632e8448a63c67e7483',
+            'pretty_version' => '5.2.7',
+            'version' => '5.2.7.0',
+            'reference' => '447070ed7dbd13349f13288a859ac634b4304f4e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../league/html-to-markdown',
             'aliases' => array(),

@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/PlatformUpdateService.php';
 include_once dirname(__FILE__) . '/MediaSettingsService.php';
+include_once dirname(__FILE__) . '/GitHistory.php';
 
 class HAXCMSSystemStatusService
 {
@@ -455,6 +456,22 @@ class HAXCMSSystemStatusService
         );
     }
 
+    // names the sites whose last change did not reach their history; the first
+    // five, so the row stays readable on an install with many sites
+    private static function historyFailureDescription($failures)
+    {
+        $named = array();
+        foreach (array_slice($failures, 0, 5) as $failure) {
+            $day = substr($failure['since'], 0, 10);
+            $named[] = $day !== '' ? $failure['site'] . ' (since ' . $day . ')' : $failure['site'];
+        }
+        $more = count($failures) - count($named);
+        return 'Changes are saved, but these sites are not adding them to their history: ' .
+            implode(', ', $named) .
+            ($more > 0 ? ' and ' . $more . ' more' : '') .
+            '. The server\'s error log has git\'s reason.';
+    }
+
     public static function buildStatusReport($options = array())
     {
         $summary = array(
@@ -551,13 +568,26 @@ class HAXCMSSystemStatusService
             'value' => $curlLoaded ? 'Loaded' : 'Missing',
             'description' => $curlLoaded ? 'Required for HTTP client operations.' : 'Install the PHP curl extension (e.g., php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '-curl).',
         );
-        $rows[] = array(
-            'key' => 'git-installed',
-            'tone' => $gitVersion !== '' ? 'ok' : 'warning',
-            'title' => 'Git availability',
-            'value' => $gitVersion !== '' ? 'Installed' : 'Not detected',
-            'description' => $gitVersion !== '' ? 'Detected: ' . $gitVersion : 'Git is not detected on PATH.',
-        );
+        $historyFailures = isset($options['historyFailures']) && is_array($options['historyFailures'])
+            ? $options['historyFailures']
+            : array();
+        if ($gitVersion !== '' && count($historyFailures) > 0) {
+            $rows[] = array(
+                'key' => 'git-installed',
+                'tone' => 'warning',
+                'title' => 'Git availability',
+                'value' => 'Page history not recording',
+                'description' => self::historyFailureDescription($historyFailures),
+            );
+        } else {
+            $rows[] = array(
+                'key' => 'git-installed',
+                'tone' => $gitVersion !== '' ? 'ok' : 'warning',
+                'title' => 'Git availability',
+                'value' => $gitVersion !== '' ? 'Installed' : 'Not detected',
+                'description' => $gitVersion !== '' ? 'Detected: ' . $gitVersion : 'Git is not detected on PATH.',
+            );
+        }
         $directories = isset($options['directories']) && is_array($options['directories'])
             ? $options['directories']
             : array();
@@ -684,6 +714,7 @@ class HAXCMSSystemStatusService
                 ? null
                 : self::readDiskSpace(self::joinPath($rootPath, $sitesDirectoryName)),
             'gitVersion' => self::detectGitVersion(),
+            'historyFailures' => GitHistory::listFailures($configDirectory, self::joinPath($rootPath, $sitesDirectoryName)),
             'releasePageUrl' => self::RELEASES_PAGE_URL,
             'supportUrl' => self::DISCORD_SUPPORT_URL,
             'directories' => array(

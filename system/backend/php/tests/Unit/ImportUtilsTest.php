@@ -523,4 +523,61 @@ class ImportUtilsTest extends TestCase
         $html = haxcmsImportConvertDocxXmlToHtml($xml, array('rId7' => 'data:image/png;base64,AAAA'));
         $this->assertSame('<p><img src="data:image/png;base64,AAAA" alt="" /></p>', $html);
     }
+
+    // ------------------------------------------------------------------
+    // an import splits at headings; nothing in the source may go missing.
+    // Same documents as haxcms-nodejs import-html-to-items.test.cjs
+    // ------------------------------------------------------------------
+
+    public static function losslessProvider(): array
+    {
+        $documents = [
+            'text before the first heading' => '<p>WORDA</p><ul><li>WORDB</li></ul><h1>One</h1><p>WORDC</p><h1>Two</h1><p>WORDD</p>',
+            'smaller headings before the first top one' => '<h3>WORDA</h3><p>WORDB</p><h1>One</h1><h2>WORDC</h2><p>WORDD</p>',
+            'loose text first' => 'WORDA<br>WORDB<h2>One</h2>WORDC<p>WORDD</p>',
+            'a heading inside a header' => '<p>WORDA</p><header><p>WORDB</p><h1>One</h1></header><p>WORDC</p><div>WORDD</div>',
+            'sections around headings' => '<section><h1>One</h1><p>WORDA</p></section><p>WORDB</p><section><p>WORDC</p><h1>Two</h1><h2>Sub</h2></section><p>WORDD</p>',
+        ];
+        $cases = [];
+        foreach ($documents as $name => $html) {
+            foreach (['site', 'branch', 'page'] as $method) {
+                $cases[$method . ': ' . $name] = [$html, $method];
+            }
+        }
+        return $cases;
+    }
+
+    #[DataProvider('losslessProvider')]
+    public function testImportKeepsEveryWordOnce(string $html, string $method): void
+    {
+        $all = '';
+        foreach (haxcmsImportHtmlToItems($html, ['method' => $method]) as $item) {
+            $all .= $item['title'] . "\n" . $item['contents'] . "\n";
+        }
+        foreach (['WORDA', 'WORDB', 'WORDC', 'WORDD'] as $word) {
+            $this->assertSame(1, substr_count($all, $word), $word . ' in ' . $all);
+        }
+    }
+
+    public function testSectionRightAfterItsChapterHeadingIsKept(): void
+    {
+        $items = haxcmsImportHtmlToItems('<h1>A</h1><h2>A1</h2><p>x</p><h1>B</h1><h2>B1</h2>', ['method' => 'site']);
+        $this->assertSame(['a', 'a/a1', 'b', 'b/b1'], array_column($items, 'slug'));
+        $this->assertSame('<p>x</p>', $items[1]['contents']);
+    }
+
+    public function testTextBeforeTheFirstHeadingOpensTheFirstPage(): void
+    {
+        foreach (['site', 'branch'] as $method) {
+            $items = haxcmsImportHtmlToItems('<p></p><p>Lead</p><h1>One</h1><p>Body</p><h1>Two</h1>', ['method' => $method]);
+            $this->assertSame(['One', 'Two'], array_column($items, 'title'));
+            $this->assertSame(['<p>Lead</p><p>Body</p>', '<p></p>'], array_column($items, 'contents'));
+        }
+    }
+
+    public function testBlankParagraphsBeforeTheFirstHeadingKeepTheStarterContent(): void
+    {
+        $items = haxcmsImportHtmlToItems('<p> </p><h1>One</h1>', ['method' => 'site', 'type' => 'course']);
+        $this->assertStringStartsWith('<p>Welcome to the lesson.</p>', $items[0]['contents']);
+    }
 }

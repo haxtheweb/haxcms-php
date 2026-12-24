@@ -197,6 +197,15 @@ class GitRepo
     protected $bare = false;
     protected $envopts = array();
 
+    /** @var string|null what git said when the last command failed, null when it worked */
+    protected $last_failure = null;
+
+    /** What git said when the last command failed, or null when it worked. */
+    public function last_failure(): ?string
+    {
+        return $this->last_failure;
+    }
+
     /**
      * Create a new git repository
      *
@@ -435,6 +444,7 @@ class GitRepo
         }
 
         $status = trim(proc_close($resource));
+        $this->last_failure = (int) $status === 0 ? null : trim($stderr . "\n" . $stdout);
         if ($status && !$skip_fail) {
             throw new Exception($stderr);
         }
