@@ -298,9 +298,9 @@ class HAXCMSSiteNewSiteTest extends TestCase
             );
         }
         // lifecycle: one updateAlternateFormats for all the pages together
-        // (haxtheweb/issues#3293; it was one per addPage), one 'llms' from the
-        // full managed-file rebuild, one final null from newSite
-        $this->assertSame(array(null, 'llms', null), $this->site->updateAlternateFormatsCalls);
+        // (haxtheweb/issues#3293; it was one per addPage), one final null
+        // from newSite (llms.txt inside the managed files is not one: #3565)
+        $this->assertSame(array(null, null), $this->site->updateAlternateFormatsCalls);
     }
 
     /**

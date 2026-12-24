@@ -329,6 +329,11 @@ test(
             typeof body.data.name === "string" && body.data.name !== "",
             "data.name must be a non-empty string",
           );
+          assert.ok(!("path" in body.data), "no path on the server is sent");
+          assert.ok(
+            !/[^:]\/\//.test(body.data.link),
+            "data.link has single slashes: " + body.data.link,
+          );
           // data.name is the machine-named version of the site name (lowercased).
           assert.equal(
             body.data.name,

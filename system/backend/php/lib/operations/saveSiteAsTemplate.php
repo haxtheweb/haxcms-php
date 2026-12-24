@@ -97,13 +97,13 @@ trait OperationsRouteSaveSiteAsTemplate {
       }
       $baseAPIPath = $GLOBALS['HAXCMS']->basePath . $GLOBALS['HAXCMS']->systemRequestBase . '/';
       $skeletonUrl = $baseAPIPath . 'v1/skeletons/' . rawurlencode($machineName);
+      // Security (SEC-ROUTE): answers never carry a path on the server
       return array(
         'status' => 200,
         'data' => array(
           'saved' => true,
           'name' => $machineName,
           'filename' => $machineName . '.json',
-          'path' => $targetPath,
           'link' => $skeletonUrl,
         ),
       );

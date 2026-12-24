@@ -1079,7 +1079,29 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ApiEnvelope"
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required:
+                          - saved
+                          - name
+                          - filename
+                          - link
+                        properties:
+                          saved:
+                            type: boolean
+                          name:
+                            type: string
+                            description: Machine name of the saved Kit
+                          filename:
+                            type: string
+                            description: File name only, never a path on the server
+                          link:
+                            type: string
+                            description: Address that returns the saved Kit
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":

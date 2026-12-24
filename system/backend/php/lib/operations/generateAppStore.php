@@ -47,6 +47,29 @@ trait OperationsRouteGenerateAppStore {
     return '';
   }
 
+  /**
+   * Sources that are plugins and need no key. Their search still goes through
+   * this server, as it did when they were in core. A plugin whose source needs
+   * a key has its own way to reach the provider. Same in haxcms-nodejs.
+   */
+  private static $appStorePluginProviders = array('nasa', 'sketchfab', 'dailymotion', 'ccmixter');
+
+  /**
+   * The app with its search sent through this server, when it is a known
+   * provider (and one of $only, when given); otherwise the app as it is.
+   */
+  private function brokerAppStoreItem($app, $providerConnectionMap, $siteName, $only = null) {
+    // plugin sources arrive as arrays
+    $item = is_array($app) ? json_decode((string) json_encode($app)) : $app;
+    $provider = $this->resolveProviderForAppStoreItem($item, $providerConnectionMap);
+    if ($provider === '' || (is_array($only) && !in_array($provider, $only, true))) {
+      return $app;
+    }
+    $item = clone $item;
+    $item->connection = $this->rewriteConnectionToAppStoreBroker($item->connection, $provider, $siteName);
+    return $item;
+  }
+
   private function parseAppStoreConnectionQueryParams($urlString = '') {
     $parseTarget = trim((string) $urlString);
     if ($parseTarget === '') {
@@ -223,30 +246,7 @@ trait OperationsRouteGenerateAppStore {
       $providerConnectionMap = $this->generateAppStoreProviderConnectionMap();
       $rewrittenApps = array();
       foreach ($appStore as $app) {
-        if (!is_object($app)) {
-          $rewrittenApps[] = $app;
-          continue;
-        }
-        $provider = $this->resolveProviderForAppStoreItem(
-          $app,
-          $providerConnectionMap
-        );
-        if (
-          $provider !== '' &&
-          isset($app->connection) &&
-          is_object($app->connection)
-        ) {
-          $updatedApp = clone $app;
-          $updatedApp->connection = $this->rewriteConnectionToAppStoreBroker(
-            $app->connection,
-            $provider,
-            $siteName
-          );
-          $rewrittenApps[] = $updatedApp;
-        }
-        else {
-          $rewrittenApps[] = $app;
-        }
+        $rewrittenApps[] = $this->brokerAppStoreItem($app, $providerConnectionMap, $siteName);
       }
       $appStore = $rewrittenApps;
       $tmp = json_decode(
@@ -321,6 +321,14 @@ trait OperationsRouteGenerateAppStore {
         $GLOBALS['HAXCMS']->loadSite($siteName),
         array('siteToken' => (string) $this->params['site_token'])
       );
+      foreach ((array) ($fe['apps'] ?? array()) as $i => $app) {
+        $fe['apps'][$i] = $this->brokerAppStoreItem(
+          $app,
+          $providerConnectionMap,
+          $siteName,
+          self::$appStorePluginProviders
+        );
+      }
       return HAXCMSPluginFrontEnd::mergeAppStore(
         array(
           'status' => 200,
