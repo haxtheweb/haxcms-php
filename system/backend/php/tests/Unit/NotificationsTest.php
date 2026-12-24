@@ -499,6 +499,15 @@ class NotificationsTest extends TestCase
         )));
         $this->assertSame('core.jobs/job-0123456789abcdef0123', $item['id']);
         $this->assertSame('ist256.zip is ready', $item['title']);
+        // a job that knows the site's title is named by it
+        $titled = Notifications::jobItem(array(
+            'id' => 'job-0123456789abcdef0123',
+            'kind' => 'site-download',
+            'state' => 'done',
+            'result' => array('link' => '/_published/ist256-abc.zip', 'name' => 'ist256.zip', 'title' => 'IST 256'),
+        ));
+        $this->assertSame('IST 256 is ready', $titled['title']);
+        $this->assertSame('IST 256', $titled['i18n']['params']['name']);
         $this->assertTrue($item['toast']);
         $this->assertSame('forever', $item['dismiss']);
         $this->assertSame('done', $item['fingerprint']);

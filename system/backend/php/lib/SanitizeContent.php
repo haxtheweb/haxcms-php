@@ -884,6 +884,17 @@ class SanitizeContent
                         ? self::plainText((string)$value)
                         : self::sanitizeMetadataValue((string)$value, false);
                 }
+                else if ($key === 'tags' && is_array($value) && array_is_list($value)) {
+                    // the outline sends a page's tags as a list: the same
+                    // plain text rule as the comma separated string
+                    $tags = array();
+                    foreach ($value as $tag) {
+                        if (is_string($tag) || is_int($tag) || is_float($tag)) {
+                            $tags[] = self::plainText((string)$tag);
+                        }
+                    }
+                    $result['values']->{$key} = $tags;
+                }
                 else {
                     $clean = self::sanitizeMetadataNested($value, 0, true);
                     if ($clean['keep']) {

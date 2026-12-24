@@ -15,6 +15,8 @@
 
 use EndlessCreativity\ElephantPhp\Converter;
 
+include_once __DIR__ . '/SafeXml.php';
+
 class DocxToHtml
 {
     const STYLE_MAP = array('u => em', 'strike => del');
@@ -30,9 +32,122 @@ class DocxToHtml
     {
         self::loadConverter();
         $converter = new Converter(styleMap: self::STYLE_MAP);
-        $html = $converter->convertToHtml($path)->value;
+        $rewritten = self::withDrawingImages($path);
+        try {
+            $html = $converter->convertToHtml($rewritten === null ? $path : $rewritten)->value;
+        } finally {
+            if ($rewritten !== null) {
+                @unlink($rewritten);
+            }
+        }
         $html = self::processDocxHtml($html);
         return self::stripMSWord($html);
+    }
+
+    const NS_WORD = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    const NS_VML = 'urn:schemas-microsoft-com:vml';
+    const NS_OFFICE = 'urn:schemas-microsoft-com:office:office';
+    const NS_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const NS_DRAWING = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+    const NS_PICTURE = 'http://schemas.openxmlformats.org/drawingml/2006/picture';
+    const NS_INLINE = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
+
+    /**
+     * A .docx holds a picture as a drawing (a:blip) or, in older files and in
+     * the ones HAX exports, as VML (v:imagedata). mammoth reads both;
+     * elephant-php only the first. This writes a copy of the file whose VML
+     * pictures are drawings, for the converter to read.
+     *
+     * Only a picture stored inside the file is rewritten: one that points
+     * outside it, or at a part that is missing, stays as it was and is skipped.
+     *
+     * @return string|null path of the copy (the caller deletes it), or null when there is nothing to rewrite
+     */
+    private static function withDrawingImages($path)
+    {
+        $zip = new ZipArchive();
+        if ($zip->open($path) !== true) {
+            return null;
+        }
+        $xml = $zip->getFromName('word/document.xml');
+        $rels = $zip->getFromName('word/_rels/document.xml.rels');
+        if ($xml === false || $rels === false || strpos($xml, 'imagedata') === false) {
+            $zip->close();
+            return null;
+        }
+        $document = SafeXml::parse($xml);
+        $relations = SafeXml::parse($rels);
+        if ($document === null || $relations === null) {
+            $zip->close();
+            return null;
+        }
+        $stored = array();
+        foreach ($relations->getElementsByTagName('Relationship') as $relation) {
+            $target = $relation->getAttribute('Target');
+            $entry = strncmp($target, '/', 1) === 0 ? substr($target, 1) : 'word/' . $target;
+            if ($relation->getAttribute('TargetMode') !== 'External' && $zip->locateName($entry) !== false) {
+                $stored[$relation->getAttribute('Id')] = true;
+            }
+        }
+        $zip->close();
+        $changed = false;
+        foreach (iterator_to_array($document->getElementsByTagNameNS(self::NS_VML, 'imagedata')) as $image) {
+            $id = $image->getAttributeNS(self::NS_REL, 'id');
+            if (!isset($stored[$id])) {
+                continue;
+            }
+            $holder = $image->parentNode;
+            while ($holder instanceof DOMElement && !($holder->namespaceURI === self::NS_WORD && in_array($holder->localName, array('pict', 'object'), true))) {
+                $holder = $holder->parentNode;
+            }
+            if (!($holder instanceof DOMElement)) {
+                continue;
+            }
+            $holder->parentNode->insertBefore(
+                self::drawingFor($document, $id, $image->getAttributeNS(self::NS_OFFICE, 'title')),
+                $holder
+            );
+            $changed = true;
+        }
+        if (!$changed) {
+            return null;
+        }
+        $copy = tempnam(sys_get_temp_dir(), 'haxcms-docx-');
+        if ($copy === false) {
+            return null;
+        }
+        $out = new ZipArchive();
+        if (
+            !@copy($path, $copy) ||
+            $out->open($copy) !== true ||
+            !$out->addFromString('word/document.xml', $document->saveXML()) ||
+            !$out->close()
+        ) {
+            @unlink($copy);
+            return null;
+        }
+        return $copy;
+    }
+
+    /** The drawing markup elephant-php reads a picture and its alternative text from. */
+    private static function drawingFor($document, $id, $title)
+    {
+        $drawing = $document->createElementNS(self::NS_WORD, 'w:drawing');
+        $inline = $drawing->appendChild($document->createElementNS(self::NS_INLINE, 'wp:inline'));
+        $properties = $inline->appendChild($document->createElementNS(self::NS_INLINE, 'wp:docPr'));
+        $properties->setAttribute('descr', $title);
+        $node = $inline;
+        foreach (array(
+            array(self::NS_DRAWING, 'a:graphic'),
+            array(self::NS_DRAWING, 'a:graphicData'),
+            array(self::NS_PICTURE, 'pic:pic'),
+            array(self::NS_PICTURE, 'pic:blipFill'),
+            array(self::NS_DRAWING, 'a:blip'),
+        ) as $step) {
+            $node = $node->appendChild($document->createElementNS($step[0], $step[1]));
+        }
+        $node->setAttributeNS(self::NS_REL, 'r:embed', $id);
+        return $drawing;
     }
 
     private static function loadConverter()

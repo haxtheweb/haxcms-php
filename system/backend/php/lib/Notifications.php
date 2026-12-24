@@ -658,7 +658,9 @@ if (!class_exists('Notifications')) {
             }
             if ($state === 'done') {
                 $result = isset($job['result']) && is_array($job['result']) ? $job['result'] : array();
-                $name = isset($result['name']) ? (string) $result['name'] : '';
+                // the site by its title, as every other message names it (an
+                // older job has only the file's name)
+                $name = !empty($result['title']) ? (string) $result['title'] : (isset($result['name']) ? (string) $result['name'] : '');
                 $href = isset($result['link']) ? (string) $result['link'] : '';
                 return array_merge($base, array(
                     'severity' => 'info',

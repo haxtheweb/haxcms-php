@@ -6128,6 +6128,10 @@ components:
           additionalProperties: true
         staticCapable:
           type: boolean
+        category:
+          type: string
+          nullable: true
+          description: The manifest's category (media, content, security...), for grouping a plugin list
         dependencies:
           type: array
           items:
