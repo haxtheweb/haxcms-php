@@ -966,6 +966,9 @@ class OperationsSiteLifecycleTest extends TestCase
         $this->assertTrue($result['data']['saved']);
         $this->assertSame($this->siteName, $result['data']['name']);
         $this->assertSame($this->siteName . '.json', $result['data']['filename']);
+        // no field carries a path on the server
+        $this->assertArrayNotHasKey('path', $result['data']);
+        $this->assertStringNotContainsString($this->configDir, json_encode($result, JSON_UNESCAPED_SLASHES));
         $this->assertSame(
             '/system/api/v1/skeletons/' . rawurlencode($this->siteName),
             $result['data']['link']

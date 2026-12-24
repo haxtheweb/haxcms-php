@@ -770,6 +770,8 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
             array('Managed files updated', 'SEO settings updated'),
             $site->gitCommits
         );
+        // this save rebuilds only managed files, so it tells plugins itself (haxtheweb/issues#3565)
+        $this->assertSame(array('save'), $site->pluginRebuilds);
         $this->assertSame('Round trip description', $this->persisted()->description);
     }
 }
@@ -795,6 +797,13 @@ class AppearanceSeoTestHaxcms extends OperationsTestHaxcms
  */
 class AppearanceSeoTestSite extends HAXCMSSite
 {
+    public $pluginRebuilds = array();
+
+    public function rebuildPluginFiles($reason = 'save')
+    {
+        $this->pluginRebuilds[] = $reason;
+    }
+
     public $gitCommits = array();
 
     public function gitCommit($msg = 'Committed changes')

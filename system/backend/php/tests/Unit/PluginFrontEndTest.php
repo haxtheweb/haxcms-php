@@ -84,6 +84,45 @@ class PluginFrontEndTest extends TestCase
         }
     }
 
+    /**
+     * haxtheweb/issues#3567: NASA, Sketchfab, Dailymotion and CC Mixter are plugins. Their searches go through this
+     * server, as they did in core; a source a plugin serves itself is left as it is.
+     */
+    public function testPluginMediaSourcesSearchThroughThisServer(): void
+    {
+        $saved = $GLOBALS['HAXCMS'] ?? null;
+        $GLOBALS['HAXCMS'] = (object) ['protocol' => 'https', 'domain' => 'haxcms.example.edu', 'basePath' => '/', 'systemRequestBase' => 'system/api'];
+        try {
+            $ops = new Operations();
+            $ops->params = ['site_token' => 'tok'];
+            $broker = new ReflectionMethod(Operations::class, 'brokerAppStoreItem');
+            $broker->setAccessible(true);
+            $mapOf = new ReflectionMethod(Operations::class, 'generateAppStoreProviderConnectionMap');
+            $mapOf->setAccessible(true);
+            $map = $mapOf->invoke($ops);
+            $only = new ReflectionProperty(Operations::class, 'appStorePluginProviders');
+            $only->setAccessible(true);
+            foreach (['nasa', 'sketchfab', 'dailymotion', 'ccmixter'] as $id) {
+                $files = glob($this->spec . "/optional-plugins/$id/registries/appstore/*.json");
+                $app = json_decode(file_get_contents($files[0]), true)['apps'][0];
+                $out = json_decode(json_encode($broker->invoke($ops, $app, $map, 'demo', $only->getValue())), true);
+                $this->assertSame('https', $out['connection']['protocol'], $id);
+                $this->assertSame('haxcms.example.edu', $out['connection']['url'], $id);
+                $this->assertStringEndsWith("/providers/$id/search", $out['connection']['operations']['browse']['endPoint']);
+                $this->assertSame('tok', $out['connection']['headers']['X-HAXCMS-Site-Token'], $id);
+                $this->assertSame($app['connection']['operations']['browse']['resultMap'], $out['connection']['operations']['browse']['resultMap'], $id);
+            }
+            $own = ['details' => ['title' => 'own'], 'connection' => ['protocol' => 'https', 'url' => 'haxcms.example.edu/x/api/v1/plugins/own/appstore', 'operations' => ['browse' => ['endPoint' => '']]]];
+            $this->assertSame($own, $broker->invoke($ops, $own, $map, 'demo', $only->getValue()));
+        } finally {
+            if ($saved === null) {
+                unset($GLOBALS['HAXCMS']);
+            } else {
+                $GLOBALS['HAXCMS'] = $saved;
+            }
+        }
+    }
+
     public function testTheSystemEngineServesPluginFilesUnderSystemApi(): void
     {
         $e = $this->engine(null);

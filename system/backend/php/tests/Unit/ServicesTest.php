@@ -1094,33 +1094,29 @@ class ServicesTest extends TestCase
     // HAXAppStoreService (lib/HAXAppStoreService.php)
     // ====================================================================
 
-    public function testAppStoreLoadBaseAppStoreWithNoApiKeysReturnsFiveAlwaysOn(): void
+    public function testAppStoreLoadBaseAppStoreWithNoApiKeysReturnsWikipediaOnly(): void
     {
         $service = new HAXAppStoreService();
         $apps = $service->loadBaseAppStore(array());
-        // Always-on providers: nasa, sketchfab, dailymotion, cc-mixter, wikipedia
-        $this->assertCount(5, $apps);
+        // NASA, Sketchfab, Dailymotion and CC Mixter are plugins (haxtheweb/issues#3567)
+        $this->assertCount(1, $apps);
         $titles = array();
         foreach ($apps as $app) {
             if (isset($app->details->title)) {
                 $titles[] = $app->details->title;
             }
         }
-        $this->assertContains('NASA', $titles);
-        $this->assertContains('Sketchfab', $titles);
-        $this->assertContains('Dailymotion', $titles);
-        $this->assertContains('CC Mixter', $titles);
         $this->assertContains('Wikipedia', $titles);
     }
 
-    public function testAppStoreLoadBaseAppStoreWithAllKeysReturnsTen(): void
+    public function testAppStoreLoadBaseAppStoreWithAllKeysReturnsSix(): void
     {
         $service = new HAXAppStoreService();
         $apps = $service->loadBaseAppStore(array(
             'youtube' => 'k1', 'vimeo' => 'k2', 'giphy' => 'k3',
             'unsplash' => 'k4', 'flickr' => 'k5',
         ));
-        $this->assertCount(10, $apps);
+        $this->assertCount(6, $apps);
     }
 
     public function testAppStoreLoadBaseAppStoreEmbedsApiKeyInConnection(): void
@@ -1147,10 +1143,6 @@ class ServicesTest extends TestCase
             'Giphy' => 'api.giphy.com',
             'Unsplash' => 'api.unsplash.com',
             'Flickr' => 'api.flickr.com',
-            'NASA' => 'images-api.nasa.gov',
-            'Sketchfab' => 'api.sketchfab.com',
-            'Dailymotion' => 'api.dailymotion.com',
-            'CC Mixter' => 'ccmixter.org',
             'Wikipedia' => 'en.wikipedia.org',
         );
         foreach ($expected as $title => $url) {

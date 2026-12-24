@@ -298,11 +298,11 @@ class SystemRoutesIntegrationsTest extends TestCase
         );
         $this->assertSame(200, $result['code']);
         $this->assertSame(200, $result['data']['status']);
-        // loadBaseAppStore: the keyed YouTube app plus the five unconditional
-        // keyless apps (NASA, Sketchfab, Dailymotion, CC Mixter, Wikipedia),
+        // loadBaseAppStore: the keyed YouTube app plus Wikipedia, the one
+        // source that needs no key,
         // then the site connection JSON appended last.
         $apps = $result['data']['apps'];
-        $this->assertCount(7, $apps);
+        $this->assertCount(3, $apps);
         // The YouTube app's connection was rewritten to the on-prem broker.
         $connection = $apps[0]['connection'];
         $this->assertSame('Youtube', $apps[0]['details']['title']);
@@ -318,7 +318,7 @@ class SystemRoutesIntegrationsTest extends TestCase
             $connection['operations']['browse']['endPoint']
         );
         // The site connection JSON was decoded and appended.
-        $this->assertSame('conn-jwt', $apps[6]['jwt']);
+        $this->assertSame('conn-jwt', $apps[2]['jwt']);
         // Stax/autoloader came from config when provided.
         $this->assertSame(
             array('title' => 'cfg-stax'),
@@ -346,10 +346,10 @@ class SystemRoutesIntegrationsTest extends TestCase
         );
         $this->assertSame(200, $result['code']);
         $this->assertSame(200, $result['data']['status']);
-        // Only the five unconditional keyless apps plus the appended site
+        // Only Wikipedia plus the appended site
         // connection JSON (no API keys configured).
-        $this->assertCount(6, $result['data']['apps']);
-        $this->assertSame('conn-jwt', $result['data']['apps'][5]['jwt']);
+        $this->assertCount(2, $result['data']['apps']);
+        $this->assertSame('conn-jwt', $result['data']['apps'][1]['jwt']);
         // No stax configured: no templates.
         $this->assertSame(array(), $result['data']['stax']);
         // Autoloader filtered to tags enabled in enabledBlocks.json (an older
