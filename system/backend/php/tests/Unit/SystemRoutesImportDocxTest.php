@@ -226,6 +226,33 @@ class SystemRoutesImportDocxTest extends TestCase
         $this->assertSame('<p>Text under child.</p>', $items[1]['contents']);
     }
 
+    public static function chapterProvider(): array
+    {
+        return array(
+            'site' => array('site', array('one', 'one/part-one', 'two', 'two/part-two')),
+            'branch' => array('branch', array('one', 'two')),
+        );
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    #[\PHPUnit\Framework\Attributes\DataProvider('chapterProvider')]
+    public function testEveryPartLandsOnceUnderItsOwnChapter(string $method, array $slugs): void
+    {
+        $heading = function ($level, $text) {
+            return '<w:p><w:pPr><w:pStyle w:val="Heading' . $level . '"/></w:pPr><w:r><w:t>' . $text . '</w:t></w:r></w:p>';
+        };
+        $tmp = $this->buildDocx($this->tempFile(), $this->docXml(
+            '<w:p></w:p><w:p><w:r><w:t>Before any heading.</w:t></w:r></w:p>'
+            . $heading(1, 'One') . $heading(2, 'Part one') . $heading(1, 'Two') . $heading(2, 'Part two')
+        ));
+        $result = $this->runRoute($this->upload($tmp, 'doc.docx'), array('method' => $method));
+        $this->assertSame(200, $result['code']);
+        $items = $result['data']['data']['items'];
+        $this->assertSame($slugs, array_column($items, 'slug'));
+        $this->assertStringStartsWith('<p>Before any heading.</p>', $items[0]['contents']);
+    }
+
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     public function testSiteMethodNoHeadingsJoinsEverythingIntoOneItem(): void

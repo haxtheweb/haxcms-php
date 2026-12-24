@@ -925,7 +925,10 @@ class HAXCMSSite
         $repo = $git->open(
             $this->directory . '/' . $this->manifest->metadata->site->name, true
         );
+        include_once __DIR__ . '/GitHistory.php';
+        GitHistory::clearStaleIndexLock($this->directory . '/' . $this->manifest->metadata->site->name);
         $repo->add('.');
+        $failure = $repo->last_failure();
         // a machine with no git identity (a fresh container, CI, a server
         // account) gets the placeholder for this commit only; without it every
         // change after site creation failed quietly and never reached the
@@ -936,6 +939,14 @@ class HAXCMSSite
         // server's identity
         $fallbackKeys = array_merge($fallbackKeys, $this->gitHaxUserAuthor($repo));
         $repo->commit(CommitContext::formatCommitMessage($msg, $op));
+        $failure = $failure !== null ? $failure : $repo->last_failure();
+        // git also exits with an error when nothing changed; only changes left
+        // uncommitted mean the site's history was not recorded
+        if ($failure === null) {
+            GitHistory::clearFailure($this);
+        } elseif (trim($repo->run('status --porcelain')) !== '' || $repo->last_failure() !== null) {
+            GitHistory::recordFailure($this, $failure);
+        }
         // Git::run_command putenv()s envopts when $_ENV is empty; clear them so
         // the placeholder identity never outlives this one commit
         if (count($_ENV) === 0) {

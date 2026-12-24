@@ -410,6 +410,25 @@ if (!function_exists('haxcmsImportCollectSiblingsUntil')) {
 }
 
 /**
+ * The elements before $index, without empty paragraphs (the blank lines Word
+ * puts at the top). Splitting a document at its headings starts at the first
+ * one, so what comes before it goes at the top of the first page: an import
+ * never drops content. Same rule as haxcms-nodejs importUtils contentBefore.
+ */
+if (!function_exists('haxcmsImportContentBefore')) {
+    function haxcmsImportContentBefore($elements, $index)
+    {
+        $before = array();
+        foreach (array_slice($elements, 0, $index) as $el) {
+            if (preg_match('/^<p[^>]*>[ \t\r\n]*<\/p>$/i', trim($el['html'])) !== 1) {
+                $before[] = $el;
+            }
+        }
+        return $before;
+    }
+}
+
+/**
  * Find the highest (lowest numeric) heading level present in parsed elements.
  */
 if (!function_exists('haxcmsImportGetHighestHeadingLevel')) {
@@ -724,6 +743,9 @@ if (!function_exists('haxcmsImportHtmlToItems')) {
                         $rootSlug     = haxcmsImportCleanTitle($rootTitle);
                         $rootSiblings = haxcmsImportCollectSiblingsUntil($elements, $idx, array($rootTag));
                         $rootContents = '';
+                        if (count($items) === 0) {
+                            foreach (haxcmsImportContentBefore($elements, $idx) as $el) { $rootContents .= $el['html']; }
+                        }
                         $childHeading = null;
                         $childStartIdx = null;
                         foreach ($rootSiblings as $sibIdx => $sib) {
@@ -741,7 +763,7 @@ if (!function_exists('haxcmsImportHtmlToItems')) {
 
                         if ($childHeading !== null) {
                             $childOrder    = 0;
-                            $currentChildIdx = $childStartIdx - 1;
+                            $currentChildIdx = $childStartIdx;
                             while ($currentChildIdx < count($elements)) {
                                 // the next top-level heading starts the next page: its child
                                 // headings belong to it (parity with haxcms-nodejs)
@@ -789,6 +811,9 @@ if (!function_exists('haxcmsImportHtmlToItems')) {
                         $rootSlug     = haxcmsImportCleanTitle($rootTitle);
                         $rootSiblings = haxcmsImportCollectSiblingsUntil($elements, $idx, array($rootTag));
                         $rootContents = '';
+                        if (count($items) === 0) {
+                            foreach (haxcmsImportContentBefore($elements, $idx) as $el) { $rootContents .= $el['html']; }
+                        }
                         foreach ($rootSiblings as $sib) { $rootContents .= $sib['html']; }
                         $items[] = haxcmsImportBuildItem($rootTitle, $rootSlug, $order, $parentId, 0, $rootContents !== '' ? $rootContents : haxcmsImportGetFallbackContent($type));
                         $order++;
