@@ -243,6 +243,31 @@ class HAXCMSSiteManagedFilesTest extends TestCase
         $this->assertStringNotContainsString('property="twitter:image"', $html);
     }
 
+    /**
+     * The static shells name the site's language, which the front end
+     * translates into: same output as haxcms-nodejs.
+     */
+    public function testStaticShellsNameTheSiteLanguage(): void
+    {
+        $this->site->manifest->metadata->site->settings = new stdClass();
+        $expected = array(
+            'fr' => 'fr',
+            'pt-BR' => 'pt-BR',
+            // no setting: the default every site had
+            '' => 'en-US',
+            // Security (SEC-SANITIZE): a setting never closes the attribute
+            '"><script>' => '&quot;&gt;&lt;script&gt;',
+        );
+        foreach ($expected as $lang => $printed) {
+            $this->site->manifest->metadata->site->settings->lang = $lang;
+            $this->site->rebuildManagedFiles(array('index' => 'index.html', 'ghpages' => 'ghpages.html'));
+            foreach (array('index.html', 'ghpages.html') as $file) {
+                $html = file_get_contents($this->siteDir() . '/' . $file);
+                $this->assertStringContainsString('<html lang="' . $printed . '">', $html, $file);
+            }
+        }
+    }
+
     public function testServiceWorkerVersionFollowsContentNotSize(): void
     {
         // a same-size edit (a typo fix) must still give visitors a new shell
