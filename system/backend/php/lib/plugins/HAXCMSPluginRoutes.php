@@ -54,6 +54,8 @@ class HAXCMSPluginRoutes
     public const SITE_PLATFORM_ROUTES = [
         // a page's content as the plugins leave it for visitors (spec/07 8.3): the page shell names it when one changes content
         ['get', '/content.html', false],
+        // what the plugins' blocks track (spec/07 8.3), for learner progress: the page shell names it when it lists something
+        ['get', '/xapi.json', false],
     ];
 
     /** The routes core answers itself under system/api/v1/plugins only, in the same shape. */
@@ -263,11 +265,14 @@ class HAXCMSPluginRoutes
      * installed plugin that is not refused, so placed blocks render for visitors. Public, like assets; {} when there
      * are none. A plain map, not an API envelope: wc-autoload merges it as a registry.
      * GET .../plugins/webmcp.json (spec/07 7.3): the tier 0 WebMCP tools, { tools }, public too.
+     * GET x/api/v1/plugins/xapi.json (spec/07 8.3): tag => what the block tracks, for the plugins that are on; public,
+     * since learner progress is kept in each visitor's browser. A site's only.
      * @return bool true when answered
      */
     private static function elements($rest, $site, $context)
     {
-        if (!in_array($rest, ['elements.json', 'webmcp.json'], true) || $context->method !== 'GET') {
+        $lists = $site ? ['elements.json', 'webmcp.json', 'xapi.json'] : ['elements.json', 'webmcp.json'];
+        if (!in_array($rest, $lists, true) || $context->method !== 'GET') {
             return false;
         }
         include_once __DIR__ . '/HAXCMSPluginFrontEnd.php';
@@ -278,7 +283,11 @@ class HAXCMSPluginRoutes
             header('X-Content-Type-Options: nosniff');
             header('Cache-Control: no-cache');
         }
-        $answer = $rest === 'webmcp.json' ? ['tools' => HAXCMSPluginFrontEnd::publicTools($fe, $site)] : (object) ($fe['registry'] ?? []);
+        if ($rest === 'webmcp.json') {
+            $answer = ['tools' => HAXCMSPluginFrontEnd::publicTools($fe, $site)];
+        } else {
+            $answer = (object) ($fe[$rest === 'xapi.json' ? 'xapi' : 'registry'] ?? []);
+        }
         echo json_encode($answer, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         return true;
     }

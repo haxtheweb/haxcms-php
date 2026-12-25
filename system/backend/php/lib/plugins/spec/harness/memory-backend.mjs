@@ -6,6 +6,7 @@
 // PHP through harness/php/bridge.php, so the same cases can run against both runtimes.
 // It is a test double for plugins and for the spec, not a server: no HTTP, no disk writes, no network.
 import { webmcpTool } from "./webmcp-tools.mjs";
+import { xapiEntry } from "./xapi-vocabulary.mjs";
 import { readFileSync, existsSync, mkdtempSync, readdirSync, statSync, mkdirSync, writeFileSync, rmSync, realpathSync, openSync, readSync, fstatSync, closeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname, normalize, sep } from "node:path";
@@ -1387,12 +1388,16 @@ export class MemoryBackend {
     };
     const autoloader = {};
     const admin = [];
+    // what the blocks that are on tell learner progress (Element roles), by tag
+    const vocabulary = new Map();
     for (const x of active) {
       for (const e of this.elements(x)) {
         if (e.role === "block") {
           const entry = { import: fileUrl(x, e.path) };
           if (e.haxProperties) entry.haxProperties = readAny(join(x.dir, e.haxProperties));
           autoloader[e.tag] = entry;
+          const tracked = scope === "site" ? xapiEntry(e) : null;
+          if (tracked && !vocabulary.has(e.tag)) vocabulary.set(e.tag, tracked);
         } else if (e.role === "admin") admin.push({ plugin: x.id, tag: e.tag, import: fileUrl(x, e.path) });
       }
     }
@@ -1432,7 +1437,8 @@ export class MemoryBackend {
         }
       }
     }
-    return { autoloader, registry, apps, stax, merlin, admin, webmcp };
+    const xapi = Object.fromEntries([...vocabulary].sort(([a], [b]) => (a < b ? -1 : 1)));
+    return { autoloader, registry, apps, stax, merlin, admin, webmcp, xapi };
   }
 
   // ---- rebuild (spec/07 managed files): plugins mark fragment pages, then write their own files ----

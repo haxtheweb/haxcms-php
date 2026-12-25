@@ -4302,6 +4302,30 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/PluginWebMCPTool"
+  /x/api/v1/plugins/xapi.json:
+    get:
+      tags:
+        - plugins
+      operationId: getSitePluginXapiVocabulary
+      summary: Get what the blocks of this site's plugins track
+      description: >-
+        By tag, what each block of the plugins that are on tells learner
+        progress (haxcms-plugins spec/07 8.3): the xAPI statements it sends and
+        whether a page waits for it to be done, or that it sends nothing. The
+        front end adds these to what it knows of its own blocks. A page names
+        the address in `<meta name="hax-plugin-xapi">` when it lists something.
+        An empty object when there are none. No credentials: progress is kept
+        in each visitor's own browser.
+      security: []
+      responses:
+        "200":
+          description: What each block tracks
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: "#/components/schemas/PluginXapiEntry"
   /x/api/v1/plugins/content.html:
     get:
       tags:
@@ -6864,6 +6888,65 @@ components:
             them in the page; a tier 2 tool is confirmed by the person before each call. Empty for the system.
           items:
             $ref: "#/components/schemas/PluginWebMCPTool"
+    PluginXapiEntry:
+      description: What one block tracks
+      type: object
+      required: [tag]
+      properties:
+        tag:
+          type: string
+        tracks:
+          description: Only present, and false, for a block that sends nothing
+          type: boolean
+          enum: [false]
+        reason:
+          description: Why the block sends nothing
+          type: string
+        readingCheckpoint:
+          description: Whether page reading notes when a block that sends nothing was on screen
+          type: boolean
+        event:
+          type: string
+          enum: [user-engagement]
+        verbs:
+          type: array
+          items:
+            type: string
+            enum:
+              [
+                answered,
+                attempted,
+                completed,
+                experienced,
+                progressed,
+                interacted,
+              ]
+        objectType:
+          description: The xAPI activity type
+          type: string
+          format: uri
+        interactionType:
+          type: string
+        definition:
+          type: array
+          items:
+            type: string
+        response:
+          type: string
+        result:
+          type: array
+          items:
+            type: string
+        context:
+          type: array
+          items:
+            type: string
+        countsTowardCompletion:
+          description: Whether a page is not done until this block is
+          type: boolean
+        done:
+          description: When the block is done, in words
+          type: string
     PluginWebMCPTool:
       type: object
       required:

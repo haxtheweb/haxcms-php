@@ -4,3 +4,6 @@ tag: page-feedback
 path: frontend/dist/page-feedback.js
 role: block
 haxProperties: frontend/dist/page-feedback.haxProperties.json
+xapi:
+  tracks: false
+  reason: feedback to the site team, not a learner record

@@ -3,3 +3,7 @@ tag: pokeapi-card
 path: frontend/dist/pokeapi-card.js
 role: block
 haxProperties: frontend/dist/pokeapi-card.haxProperties.json
+xapi:
+  tracks: false
+  reason: content to read; there is nothing to answer or finish
+  readingCheckpoint: true

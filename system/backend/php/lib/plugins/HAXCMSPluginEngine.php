@@ -2185,6 +2185,9 @@ class HAXCMSPluginEngine
         $active = $this->activePlugins();
         $autoloader = [];
         $admin = [];
+        // what the blocks that are on tell learner progress (spec/07 Element roles), by tag
+        $xapi = [];
+        include_once __DIR__ . '/HAXCMSPluginXapi.php';
         foreach ($active as $x) {
             foreach ($this->elements($x) as $e) {
                 if (($e['role'] ?? '') === 'block') {
@@ -2193,6 +2196,10 @@ class HAXCMSPluginEngine
                         $entry['haxProperties'] = self::readAny("{$x->dir}/{$e['haxProperties']}");
                     }
                     $autoloader[$e['tag']] = $entry;
+                    $tracked = $scope === 'site' ? HAXCMSPluginXapi::entry($e) : null;
+                    if ($tracked !== null && !isset($xapi[$e['tag']])) {
+                        $xapi[$e['tag']] = $tracked;
+                    }
                 } elseif (($e['role'] ?? '') === 'admin') {
                     $admin[] = ['plugin' => $x->id, 'tag' => $e['tag'], 'import' => $fileUrl($x, $e['path'])];
                 }
@@ -2268,7 +2275,8 @@ class HAXCMSPluginEngine
                 }
             }
         }
-        return ['autoloader' => $autoloader, 'registry' => $registry, 'apps' => $apps, 'stax' => $stax, 'merlin' => $merlin, 'admin' => $admin, 'webmcp' => array_values($webmcp)];
+        ksort($xapi, SORT_STRING);
+        return ['autoloader' => $autoloader, 'registry' => $registry, 'apps' => $apps, 'stax' => $stax, 'merlin' => $merlin, 'admin' => $admin, 'webmcp' => array_values($webmcp), 'xapi' => $xapi];
     }
 
     // ---- rebuild (spec/07 managed files) ----

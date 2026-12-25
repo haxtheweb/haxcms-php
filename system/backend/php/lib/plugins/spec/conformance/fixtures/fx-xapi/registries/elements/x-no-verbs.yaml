@@ -1,0 +1,6 @@
+tag: x-no-verbs
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+xapi:
+  objectType: http://adlnet.gov/expapi/activities/media

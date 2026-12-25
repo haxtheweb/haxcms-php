@@ -1,0 +1,7 @@
+tag: x-odd-verb
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+xapi:
+  verbs: [answered, teleported]
+  objectType: http://adlnet.gov/expapi/activities/media

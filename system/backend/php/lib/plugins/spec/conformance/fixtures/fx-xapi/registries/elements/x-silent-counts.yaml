@@ -1,0 +1,8 @@
+tag: x-silent-counts
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+xapi:
+  tracks: false
+  reason: says both
+  countsTowardCompletion: true
