@@ -88,6 +88,36 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->rrmdir($this->tmpRoot);
     }
 
+    /**
+     * A list or an object where a page's text belongs: PHP failed with a 500 (urldecode() given an array) and
+     * haxcms-nodejs made a page named "[object Object]". Both refuse it. Same cases in haxcms-nodejs
+     * test/unit/create-node-fields.test.cjs.
+     *
+     * @dataProvider notTextPages
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('notTextPages')]
+    public function testAPageFieldThatIsNotTextIsRefused(array $params, string $field): void
+    {
+        $manifest = $this->tmpRoot . '/' . $this->siteName . '/site.json';
+        $before = file_get_contents($manifest);
+        $this->ops->params = $params + array('site' => array('name' => $this->siteName), 'site_token' => 'token');
+        $result = $this->ops->createNode();
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('Invalid ' . $field . ' value', $result['__failed']['message']);
+        $this->assertSame($before, file_get_contents($manifest), 'nothing was written');
+    }
+
+    public static function notTextPages(): array
+    {
+        return array(
+            'title' => array(array('node' => array('title' => array('a' => 1))), 'title'),
+            'id' => array(array('node' => array('title' => 'A', 'id' => array('x'))), 'id'),
+            'contents' => array(array('node' => array('title' => 'A', 'contents' => array('x'))), 'contents'),
+            'parent' => array(array('items' => array(array('title' => 'A', 'parent' => array('x')))), 'parent'),
+            'second of a list' => array(array('items' => array(array('title' => 'A'), array('title' => 'B', 'slug' => array('x')))), 'slug'),
+        );
+    }
+
     private function rrmdir(string $dir): void
     {
         if (!is_dir($dir) || is_link($dir)) {

@@ -46,8 +46,9 @@ if (file_exists(__DIR__ . $bootstrapPath . '/system/backend/php/bootstrapHAX.php
   }
   $site = $HAXCMS->loadSite(basename(__DIR__));
   $page = $site->loadNodeByLocation();
-  $color = 'var(' . $site->manifest->metadata->theme->variables->cssVariable . ', #FF2222)';
   $HAXSiteConfig = new HAXSiteConfig($site);
+  // a new site has no color of its own yet; HAXSiteConfig has the fallback
+  $color = $HAXSiteConfig->color;
 }
 // local slim config loader off of site.json
 // Without a global HAXcms instance this implies the above did not autoload one

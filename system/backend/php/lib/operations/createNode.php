@@ -53,6 +53,27 @@ trait OperationsRouteCreateNode {
     }
     return '';
   }
+  /**
+   * The first field of a page to be created that holds a list or an object
+   * where text (or a number) belongs, or '' when all are fine. A single
+   * page's parent and description are not looked at: anything but text there
+   * counts as none (haxtheweb/issues#3394). Mirrors haxcms-nodejs createNode.
+   */
+  private function requestedPageFieldNotText($nodeParams, $hasItems) {
+    $fields = array('id', 'title', 'slug', 'location', 'content', 'contents', 'duplicate');
+    $pages = $hasItems ? $nodeParams['items'] : array($nodeParams['node']);
+    if ($hasItems) {
+      $fields[] = 'parent';
+    }
+    foreach ($pages as $page) {
+      foreach ($fields as $field) {
+        if (isset($page[$field]) && !is_scalar($page[$field])) {
+          return $field;
+        }
+      }
+    }
+    return '';
+  }
   public function createNode() {
     $nodeParams = $this->params;
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $nodeParams['site']['name'])) {
@@ -100,6 +121,17 @@ trait OperationsRouteCreateNode {
             );
           }
         }
+      }
+      // a page's own fields are text (or left out): a list or an object there
+      // is refused before anything is written (same in haxcms-nodejs)
+      $notText = $this->requestedPageFieldNotText($nodeParams, $hasItems);
+      if ($notText !== '') {
+        return array(
+          '__failed' => array(
+            'status' => 400,
+            'message' => 'Invalid ' . $notText . ' value',
+          )
+        );
       }
       // a page id that is already taken is refused before anything is written
       // (the same answer saveOutline gives a new id sent twice)
