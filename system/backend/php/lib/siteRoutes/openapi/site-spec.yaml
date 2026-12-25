@@ -6835,7 +6835,20 @@ components:
             $ref: "#/components/schemas/PluginWebMCPTool"
     PluginWebMCPTool:
       type: object
-      required: [plugin, name, title, description, tier, destructive, method, url, inputs, inputSchema, annotations]
+      required:
+        [
+          plugin,
+          name,
+          title,
+          description,
+          tier,
+          destructive,
+          method,
+          url,
+          inputs,
+          inputSchema,
+          annotations,
+        ]
       properties:
         plugin:
           type: string
