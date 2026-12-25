@@ -313,7 +313,12 @@ class SystemRoutesIntegrationsTest extends TestCase
         // source that needs no key,
         // then the site connection JSON appended last.
         $apps = $result['data']['apps'];
-        $this->assertCount(3, $apps);
+        $this->assertSame(
+            array('Youtube', 'Wikipedia', null),
+            array_map(function ($app) {
+                return $app['details']['title'] ?? null;
+            }, $apps)
+        );
         // The YouTube app's connection was rewritten to the on-prem broker.
         $connection = $apps[0]['connection'];
         $this->assertSame('Youtube', $apps[0]['details']['title']);
