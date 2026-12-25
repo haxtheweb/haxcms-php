@@ -145,6 +145,10 @@ class SystemRoutesSettingsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // plugin engines are cached for the length of a request, not a test run
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::reset();
+        }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {

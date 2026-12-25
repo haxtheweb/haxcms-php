@@ -78,6 +78,10 @@ class OperationsSettingsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // plugin engines are cached for the length of a request, not a test run
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::reset();
+        }
         if (isset($this->savedHaxcms)) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
             $this->savedHaxcms = null;

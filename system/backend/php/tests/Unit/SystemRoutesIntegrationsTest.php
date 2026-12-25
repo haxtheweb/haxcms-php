@@ -39,6 +39,10 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function setUp(): void
     {
+        // plugin engines are cached for the length of a request, not a test run
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::reset();
+        }
         $this->integrationsPath =
           dirname(__DIR__, 2) . '/lib/systemRoutes/v1/integrations.php';
         $this->savedHaxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
@@ -55,6 +59,10 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // plugin engines are cached for the length of a request, not a test run
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::reset();
+        }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
