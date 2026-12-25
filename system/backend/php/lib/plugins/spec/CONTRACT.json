@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "b9b5ac72bdc81728304ecf7a4e7afe90b7c11764",
+  "commit": "f094c1c29190f29580ace5c6f7997330dfd632a8",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -743,9 +743,9 @@
     "spec/02-anatomy-and-manifest.md": "763eb93830aa87319800322fd1d3ae75cf52cba4000004a8c37446b4d6d6e2b1",
     "spec/03-tiers-and-enablement.md": "41fa14bd039450f0ab9d1be9ee62ca37a0a0ec7a6ee139716a1103043a1909c6",
     "spec/04-entities-data-upgrades.md": "588b0ca761d111cc8738d1ed7607c15c29e03b5e6eba23ec1f35ac57b23a4255",
-    "spec/05-routes-and-security.md": "c01499219c5cb8bcdbec61fc2ce2e301ce800d5994c2717fdc03550dcfe1e75c",
+    "spec/05-routes-and-security.md": "b37942e2e25ff8e4788087fb27c3fee28523cb3c04fe2d0132a9001d9b797519",
     "spec/06-hooks-and-contracts.md": "20b065846ded1b66709854702485af046b7a85bfe48f833db745cbcc389dcf0b",
-    "spec/07-registries-settings-assets.md": "3cbfd567827bae2d44e49b1d52893b84572717767c744c44eb0a6b80fd52839f",
+    "spec/07-registries-settings-assets.md": "9367889d98927e05736afacc4161144f3824e0aa0469d4b3e584efbd687a9453",
     "spec/08-capabilities-privacy.md": "5dd72ccebda13e5d2824e76cdcd315b5b284854e817af1c3ed8a60592b4a2b80",
     "spec/09-packaging-tooling.md": "a6dd6e4679c83accfdd91cea3cff1755bee957e50bede95a556991e357a58ac4",
     "spec/10-examples-conformance.md": "654bf1ec22512bd94a3c39ee75bbf946be00e77fd8eec2ceee6c2b573c8daf5c",
@@ -754,7 +754,7 @@
     "spec/13-backend-platform-contract.md": "d2f3aee70aa028ceda028453ec4aaea2a0f1bdfd4c806883d88bd1299931301e",
     "spec/14-deployment-targets.md": "918127fd6b5fbccabd5486f714ca9747b4bdf1fc149fd0490b126677fbf2a7ed",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "d36a77e2f210a32e1a289855a783bd6bce08a634e9ce3d64a406ed3468158fa6",
+    "spec/CHANGELOG.md": "b78f1eda62c400a118479d13f27c552f51a541d4d9a057539db7e7305251a46b",
     "spec/GAPS.md": "e6c71bd52f2b2c5efc0e5ed1f0e68348e87bb43db7b2cf583e71a641eff2cfdb",
     "spec/README.md": "b35fb593f4e6af79eb42c2cb0e63a05c873343c13d12dfd17815e02b3bdc15eb"
   }

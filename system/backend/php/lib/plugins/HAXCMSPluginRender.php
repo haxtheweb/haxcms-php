@@ -34,6 +34,13 @@ class HAXCMSPluginRender
         'render.after.body',
     ];
 
+    // the stages that may change a page's content
+    const CONTENT_STAGES = ['render.before.content', 'render.after.content'];
+
+    // the meta tag that names where a page's drawn content is, {id} standing for the page's id (spec/07 8.3)
+    const PAGE_CONTENT_META = 'hax-plugin-content';
+    const PAGE_CONTENT_ADDRESS = 'x/api/v1/plugins/content.html?page={id}';
+
     // A tag's attributes may hold > inside quotes, so the opening <body> tag is matched by skipping quoted strings
     const BODY_OPEN = '/<body\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/i';
 
@@ -169,6 +176,89 @@ class HAXCMSPluginRender
         return $out;
     }
 
+    /** The render context a page's stages start with (spec/06). */
+    private static function contextFor($site, $item, $content, $mode)
+    {
+        $m = $site->manifest;
+        return [
+            'site' => [
+                'id' => isset($m->id) ? (string) $m->id : null,
+                'name' => isset($m->metadata->site->name) ? (string) $m->metadata->site->name : null,
+            ],
+            'page' => self::pageRecord($item),
+            'theme' => isset($m->metadata->theme->element) ? (string) $m->metadata->theme->element : '',
+            'mode' => $mode,
+            'cacheable' => true,
+            'head' => [],
+            'content' => is_string($content) ? $content : '',
+            'body' => ['start' => [], 'end' => []],
+            'html' => null,
+        ];
+    }
+
+    /** The site's plugins when one that is on may change page content, else null. */
+    private static function contentHost($site)
+    {
+        // a site with no folder of its own is not one plugins can be loaded for (HAXCMSPluginSystem::host)
+        if (!$site || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name) || !self::mayRun($site)) {
+            return null;
+        }
+        try {
+            require_once __DIR__ . '/HAXCMSPluginSystem.php';
+            if (!HAXCMSPluginSystem::enabled() || !HAXCMSPluginSystem::anyOn($site)) {
+                return null;
+            }
+            $h = HAXCMSPluginSystem::host($site, ['user' => null]);
+            if (!$h || !$h->hasActive()) {
+                return null;
+            }
+            foreach (self::CONTENT_STAGES as $stage) {
+                if (count($h->subscribers($stage)) > 0) {
+                    return $h;
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: render: ' . $e->getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Whether a plugin that is on may change page content on this site. Only then does a page name the address of
+     * its drawn content (PAGE_CONTENT_META), so any other site keeps reading its page files directly.
+     */
+    public static function changesContent($site)
+    {
+        return self::contentHost($site) !== null;
+    }
+
+    /**
+     * One page's content as the plugins leave it for a visitor (haxtheweb/issues#3518): the content stages alone,
+     * for the front end, which draws a page's content itself on every page change. The page's own content when no
+     * plugin runs or one fails. Mirrors haxcms-nodejs pluginRender.js renderContent.
+     */
+    public static function renderContent($site, $item, $content, $mode)
+    {
+        $h = $item ? self::contentHost($site) : null;
+        if (!$h) {
+            return $content;
+        }
+        try {
+            $c = self::contextFor($site, $item, $content, $mode);
+            foreach (self::CONTENT_STAGES as $stage) {
+                $r = $h->fire($stage, $c);
+                if (is_array($r) && isset($r['subject']) && self::wellFormed($r['subject'])) {
+                    $c = $r['subject'];
+                }
+            }
+            HAXCMSPluginSystem::settle($h);
+            return $c['content'];
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: render: ' . $e->getMessage());
+            return $content;
+        }
+    }
+
     /**
      * Runs render.before and the head, content and body stages for one page.
      *
@@ -198,21 +288,7 @@ class HAXCMSPluginRender
             if ($content instanceof \Closure) {
                 $content = $content();
             }
-            $m = $site->manifest;
-            $c = [
-                'site' => [
-                    'id' => isset($m->id) ? (string) $m->id : null,
-                    'name' => isset($m->metadata->site->name) ? (string) $m->metadata->site->name : null,
-                ],
-                'page' => self::pageRecord($item),
-                'theme' => isset($m->metadata->theme->element) ? (string) $m->metadata->theme->element : '',
-                'mode' => $mode,
-                'cacheable' => true,
-                'head' => [],
-                'content' => is_string($content) ? $content : '',
-                'body' => ['start' => [], 'end' => []],
-                'html' => null,
-            ];
+            $c = self::contextFor($site, $item, $content, $mode);
             $before = $h->fire('render.before', $c);
             if (is_array($before) && array_key_exists('respond', $before) && is_string($before['respond'])) {
                 // a plugin answered with its own document: the page cache never keeps it

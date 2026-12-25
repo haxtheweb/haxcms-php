@@ -4377,6 +4377,16 @@ class HAXCMSSite
       // JavaScript. Site-relative (never the CDN base) to match the builder.
       $pageDataPreload = '';
       $pageLocation = self::getPreloadablePageLocation($page);
+      // where the page's content is as the plugins leave it, when one that is on changes content (haxcms-plugins
+      // spec/07 8.3)
+      include_once __DIR__ . '/plugins/HAXCMSPluginRender.php';
+      $contentMeta = '';
+      if ($mode === 'dynamic' && HAXCMSPluginRender::changesContent($this)) {
+        $contentMeta = "\n" . '  <meta name="' . HAXCMSPluginRender::PAGE_CONTENT_META . '" content="' . HAXCMSPluginRender::PAGE_CONTENT_ADDRESS . '">';
+        if ($pageLocation !== '') {
+          $pageLocation = str_replace('{id}', rawurlencode((string) $page->id), HAXCMSPluginRender::PAGE_CONTENT_ADDRESS);
+        }
+      }
       if ($pageLocation !== '') {
         $pageDataPreload = "\n" . '  <link rel="preload" href="./' . SanitizeContent::escapeHTMLAttribute($pageLocation) . '" as="fetch" crossorigin="anonymous" fetchpriority="high" />';
       }
@@ -4415,7 +4425,7 @@ class HAXCMSSite
   <meta charset="utf-8">' . $preconnect . '
   <link rel="preload" href="' . $base . 'build.js" as="script" />
   <link rel="preload" href="' . $base . 'build-haxcms.js" as="script" />
-  <link rel="preload" href="' . $base . 'wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />' . $pluginRegistry . '
+  <link rel="preload" href="' . $base . 'wc-registry.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />' . $pluginRegistry . $contentMeta . '
 ' . $shellModulepreload . '
 ' . $themePreload . $contentPreload . $pageDataPreload . '
 ' . $bootImports . '
