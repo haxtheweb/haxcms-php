@@ -145,6 +145,9 @@ class HAXCMSPluginRoutes
             self::send(401, ['status' => 401, 'data' => ['message' => 'access denied']]);
             return;
         }
+        // a media source key still saved in core goes to its plugin first, so the list says what is really on
+        include_once dirname(__DIR__) . '/HAXCMSMediaSourcePlugins.php';
+        HAXCMSMediaSourcePlugins::moveSavedKeys($GLOBALS['HAXCMS'] ?? null);
         self::send(200, ['status' => 200, 'data' => HAXCMSPluginSystem::registry($site, ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])])]);
     }
 

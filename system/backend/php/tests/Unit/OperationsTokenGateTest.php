@@ -171,16 +171,9 @@ class OperationsTokenGateTest extends TestCase
         $this->ops->params = array('user_token' => 'good');
         $result = $this->ops->getApiKeys();
         $this->assertSame(200, $result['status']);
-        // readAPIKeys against an empty config dir returns the normalized
-        // empty-key map: every supported provider mapped to ''.
-        $expected = array(
-            'youtube' => '',
-            'vimeo' => '',
-            'giphy' => '',
-            'unsplash' => '',
-            'flickr' => '',
-            'anthropic' => '',
-        );
+        // an empty config dir returns every provider core keeps a key for
+        // mapped to ''; the media sources are plugins (haxtheweb/issues#3567)
+        $expected = array('anthropic' => '');
         $this->assertSame($expected, $result['data']);
     }
 
@@ -197,10 +190,7 @@ class OperationsTokenGateTest extends TestCase
         $this->ops->params = array('user_token' => 'good');
         $result = $this->ops->getApiKeys();
         $this->assertSame(200, $result['status']);
-        $this->assertSame('yt-key', $result['data']['youtube']);
-        $this->assertSame('sk-xxx', $result['data']['anthropic']);
-        // unsupported/absent providers normalize to ''
-        $this->assertSame('', $result['data']['vimeo']);
-        $this->assertSame('', $result['data']['giphy']);
+        // a plugin's key is never sent back
+        $this->assertSame(array('anthropic' => 'sk-xxx'), $result['data']);
     }
 }

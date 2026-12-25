@@ -5062,7 +5062,11 @@ components:
       additionalProperties: true
     ApiKeysSettings:
       type: object
-      description: API key settings payload
+      description: >
+        API key settings payload, keyed by provider storage name. A key for a
+        media source that is a plugin on this deployment is saved as that
+        plugin's setting and turns the plugin on for every site; an empty
+        value leaves the plugin as it is.
       additionalProperties: true
     MediaSettings:
       type: object
@@ -5775,7 +5779,9 @@ components:
         API key settings returned by getApiKeys and saveApiKeysPatch. Keys are
         keyed by provider storage name (youtube, giphy, vimeo, unsplash, flickr,
         anthropic). The front-end (haxcms-system-settings) reads provider keys
-        from `data`.
+        from `data`. A media source that is a plugin on this deployment
+        (youtube, giphy, vimeo, unsplash, flickr) is left out: its key is the
+        plugin's setting and is never sent back.
       additionalProperties: true
     MediaSettingsData:
       type: object

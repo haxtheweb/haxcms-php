@@ -149,4 +149,29 @@ class HAXCMSAPIKeysService
     return $normalized;
   }
 
+  /**
+   * Empty the given providers' keys, leaving the rest as they are now: the
+   * read and the write are one step inside the system write lock. A file that
+   * does not have any of them is not written.
+   */
+  public static function removeAPIKeys($haxcms, $providers = array())
+  {
+    $saved = self::readAPIKeys($haxcms);
+    $found = array_filter($providers, function ($provider) use ($saved) {
+      return isset($saved[$provider]) && $saved[$provider] !== '';
+    });
+    if (count($found) === 0) {
+      return;
+    }
+    SystemConfigStore::storage($haxcms, 'secret-config')->update(
+      self::API_KEYS_KEY,
+      function ($current) use ($providers) {
+        $next = self::normalizeAPIKeys($current === null ? array() : $current);
+        foreach ($providers as $provider) {
+          $next[$provider] = '';
+        }
+        return $next;
+      }
+    );
+  }
 }

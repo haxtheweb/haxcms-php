@@ -522,14 +522,14 @@ class OperationsSettingsTest extends TestCase
         $this->haxcms->activeUserName = $this->haxcms->superUser->name;
         $this->ops->params = array(
             'user_token' => 'good',
-            'apiKeys' => array('youtube' => 'my-youtube-key'),
+            'apiKeys' => array('anthropic' => 'my-anthropic-key'),
         );
         $result = $this->ops->saveApiKeys();
         $this->assertSame(200, $result['status']);
-        $this->assertSame('my-youtube-key', $result['data']['youtube']);
+        $this->assertSame('my-anthropic-key', $result['data']['anthropic']);
         $this->assertFileExists($this->settingsPath('apiKeys.json'));
         $persisted = json_decode(file_get_contents($this->settingsPath('apiKeys.json')), true);
-        $this->assertSame('my-youtube-key', $persisted['youtube']);
+        $this->assertSame('my-anthropic-key', $persisted['anthropic']);
     }
 
     // ===== saveMediaSettings =====
@@ -1229,6 +1229,50 @@ class OperationsSettingsTest extends TestCase
         $this->assertTrue(isset($result['stax']));
         $this->assertTrue(isset($result['autoloader']));
         $this->assertIsArray($result['autoloader']);
+    }
+
+    private function editorSourceApps(): array
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array('site_token' => 'good', 'site' => array('name' => $this->siteName));
+        $result = json_decode(json_encode($this->ops->generateAppStore()), true);
+        $this->assertSame(200, $result['status']);
+        $this->assertStringNotContainsString('-secret', json_encode($result), 'no key is sent');
+        return $result['apps'];
+    }
+
+    private function editorSources(): array
+    {
+        $titles = array_map(function ($app) {
+            return strtolower($app['details']['title']);
+        }, $this->editorSourceApps());
+        sort($titles);
+        return $titles;
+    }
+
+    // a source that needs a key is its plugin's (haxtheweb/issues#3567): one
+    // whose key was saved in core is listed once, before and after the move,
+    // and goes away when its plugin is turned off
+    public function testAMediaSourceWithASavedKeyIsListedOnceAndFollowsItsPlugin(): void
+    {
+        mkdir($this->haxcms->configDirectory . '/settings', 0777, true);
+        file_put_contents(
+            $this->settingsPath('apiKeys.json'),
+            json_encode(array('youtube' => 'yt-secret', 'flickr' => 'fl-secret'))
+        );
+        $expected = array('flickr', 'local files', 'wikipedia', 'youtube');
+        $this->assertSame($expected, $this->editorSources());
+        $this->assertSame($expected, $this->editorSources());
+        foreach ($this->editorSourceApps() as $app) {
+            $id = strtolower($app['details']['title']);
+            if ($id === 'youtube' || $id === 'flickr') {
+                // its search is its plugin's own route on this site
+                $this->assertMatchesRegularExpression("#^[^/]+/.*x/api/v1/plugins/$id$#", $app['connection']['url']);
+                $this->assertSame('good', $app['connection']['headers']['X-HAXCMS-Site-Token']);
+            }
+        }
+        $this->assertSame(200, HAXCMSPluginSystem::disable(null, 'youtube')['status']);
+        $this->assertSame(array('flickr', 'local files', 'wikipedia'), $this->editorSources());
     }
 
     // ===== appStoreSearch =====

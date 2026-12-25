@@ -291,6 +291,9 @@ class SystemRoutesIntegrationsTest extends TestCase
             'stax' => array((object) array('title' => 'cfg-stax')),
             'autoloader' => array('x-foo'),
         );
+        // core offers a keyed source only where its plugin cannot, such as
+        // HAXiam (haxtheweb/issues#3567)
+        $this->haxcms()->config->iam = true;
         $this->setSiteTokenHeader('site-token-123');
         $result = $this->runHandler(
             'v1/integrations/app-store',
