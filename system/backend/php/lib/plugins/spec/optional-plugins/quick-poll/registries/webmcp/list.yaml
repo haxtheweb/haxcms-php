@@ -1,0 +1,8 @@
+name: quick_poll_list
+title: List poll results
+description: >-
+  List every poll on this site that has votes, for its editors: the page, the question, the total and each option's
+  count and share.
+operation: quickPollList
+tier: 1
+annotations: { readOnlyHint: true, untrustedContentHint: true }

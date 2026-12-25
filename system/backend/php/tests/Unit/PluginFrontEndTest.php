@@ -42,7 +42,8 @@ class PluginFrontEndTest extends TestCase
         $this->assertSame($asset('awesome-explosion.js'), $fe['autoloader']['awesome-explosion']['import']);
         $this->assertIsArray($fe['autoloader']['awesome-explosion']['haxProperties']);
         $this->assertArrayNotHasKey('awesome-counter', $fe['autoloader'], 'an injected element is not an insertable block');
-        $this->assertSame($asset('awesome-counter.js'), $fe['registry']['awesome-counter']);
+        // relative to the registry's own address, so it is right on any host (haxtheweb/issues#3513)
+        $this->assertSame('./example/assets/awesome-counter.js', $fe['registry']['awesome-counter']);
         $app = null;
         foreach ($fe['apps'] as $a) {
             if (($a['details']['title'] ?? '') === 'Awesome explosions') {
@@ -74,7 +75,8 @@ class PluginFrontEndTest extends TestCase
         $this->assertSame([], $off['autoloader']);
         $this->assertSame([], $off['apps']);
         $this->assertSame([], $off['merlin']);
-        $this->assertSame($asset('awesome-explosion.js'), $off['registry']['awesome-explosion']);
+        $this->assertSame('./example/assets/awesome-explosion.js', $off['registry']['awesome-explosion']);
+        $this->assertSame([], $off['webmcp']);
 
         try {
             $e->frontEnd('javascript:alert(1)');
@@ -156,6 +158,42 @@ class PluginFrontEndTest extends TestCase
         $this->assertTrue($answered);
         // a plain registry map (no API envelope), {} when no plugin has elements
         $this->assertSame('{}', $body);
+    }
+
+    /** haxtheweb/issues#3515: the same list haxcms-nodejs gives, one refused tool for every rule. */
+    public function testPluginsOfferTheWebMCPToolsTheirOperationsAllow(): void
+    {
+        $dir = $this->spec . '/conformance/fixtures/fx-webmcp';
+        $site = ['id' => '00000000-0000-4000-8000-000000000001', 'name' => 'demo', 'path' => sys_get_temp_dir()];
+        $e = new HAXCMSPluginEngine(['specDir' => $this->spec, 'site' => $site]);
+        $e->load([$dir], ['enabled' => ['fx-webmcp']]);
+        $fe = $e->frontEnd('https://haxcms.example.edu/sites/demo/');
+        $this->assertJsonStringEqualsJsonString(file_get_contents("$dir/tools.expected.json"), json_encode($fe['webmcp']));
+        // an operation with no inputs still has a JSON object of them
+        $this->assertStringContainsString('"properties":{}', json_encode($fe['webmcp']));
+
+        $open = (object) ['manifest' => json_decode('{"metadata":{"site":{"name":"demo","settings":{"private":false}}}}')];
+        $names = array_column(HAXCMSPluginFrontEnd::publicTools($fe, $open), 'name');
+        $this->assertSame(['fx_webmcp_notes', 'fx_webmcp_note'], $names, 'only tier 0 is for anyone');
+        $open->manifest->metadata->site->settings->private = true;
+        $this->assertSame([], HAXCMSPluginFrontEnd::publicTools($fe, $open), 'and none on a private site');
+        $this->assertSame([], HAXCMSPluginFrontEnd::publicTools($fe, null));
+
+        $system = new HAXCMSPluginEngine(['specDir' => $this->spec, 'site' => null]);
+        $system->load([$dir], ['enabled' => ['fx-webmcp']]);
+        $this->assertSame([], $system->frontEnd('https://haxcms.example.edu/')['webmcp']);
+    }
+
+    public function testWebMCPJsonAnswersWithoutCredentials(): void
+    {
+        $m = new ReflectionMethod(HAXCMSPluginRoutes::class, 'elements');
+        $m->setAccessible(true);
+        ob_start();
+        $answered = $m->invoke(null, 'webmcp.json', null, (object) ['method' => 'GET']);
+        $body = ob_get_clean();
+        $this->assertTrue($answered);
+        $this->assertSame('{"tools":[]}', $body);
+        $this->assertContains(['get', '/webmcp.json', false], HAXCMSPluginRoutes::PLATFORM_ROUTES);
     }
 
     public function testPlatformRoutesListElementsJsonWithoutCredentials(): void

@@ -2204,7 +2204,10 @@ class HAXCMSPluginEngine
                 continue;
             }
             foreach ($this->elements($x) as $e) {
-                $registry[$e['tag']] = $fileUrl($x, $e['path']);
+                // relative to the registry's own address (.../plugins/elements.json), like a static copy's registry
+                $registry[$e['tag']] = strpos((string) $e['path'], 'frontend/dist/') === 0
+                    ? './' . substr($this->assetUrl($x, $e['path']), strlen('x/api/v1/plugins/'))
+                    : $e['path'];
             }
         }
         ksort($registry, SORT_STRING);
@@ -2247,7 +2250,25 @@ class HAXCMSPluginEngine
                 $merlin[] = $out;
             }
         }
-        return ['autoloader' => $autoloader, 'registry' => $registry, 'apps' => $apps, 'stax' => $stax, 'merlin' => $merlin, 'admin' => $admin];
+        // WebMCP tools work on the site in the tab; one that breaks a rule, or whose name is taken, is left out (7.3)
+        $webmcp = [];
+        if ($scope === 'site') {
+            include_once __DIR__ . '/HAXCMSPluginWebMCP.php';
+            foreach ($active as $x) {
+                $files = $registryFiles($x, 'webmcp');
+                if (!count($files) || empty($x->manifest['openapi'])) {
+                    continue;
+                }
+                $doc = self::readAny("{$x->dir}/{$x->manifest['openapi']}");
+                foreach ($files as $d) {
+                    $tool = HAXCMSPluginWebMCP::tool($x->id, $d, $doc);
+                    if ($tool !== null && !isset($webmcp[$tool['name']])) {
+                        $webmcp[$tool['name']] = $tool;
+                    }
+                }
+            }
+        }
+        return ['autoloader' => $autoloader, 'registry' => $registry, 'apps' => $apps, 'stax' => $stax, 'merlin' => $merlin, 'admin' => $admin, 'webmcp' => array_values($webmcp)];
     }
 
     // ---- rebuild (spec/07 managed files) ----

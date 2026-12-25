@@ -1,0 +1,8 @@
+name: quick_poll_clear_votes
+title: Clear poll votes
+description: >-
+  Clear every vote in the polls named. Each id is a poll's pageId, "#" and its poll key, from quick_poll_list. The
+  person is asked first, and the votes can't be brought back.
+operation: quickPollClearChecked
+tier: 2
+destructive: true

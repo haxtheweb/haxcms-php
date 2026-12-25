@@ -24,7 +24,8 @@
 //   anything else (seeding the CDN with what is next, testing ahead) takes
 //   --pre-release or HAX_SPEC_COPY_PRE_RELEASE=1, and says so;
 // - making a copy replaces the target folder whole: no file of an older copy
-//   is left behind;
+//   is left behind. So the target is a new or empty folder or an earlier copy
+//   (it has a CONTRACT.json and is no git checkout); anything else is refused;
 // - --check fails when any file is missing, changed or not in CONTRACT.json.
 //   A backend's CI runs it on every change, so the copy is never edited by
 //   hand: a change to the spec lands here first and arrives in the next copy.
@@ -107,6 +108,12 @@ function copy(target, { preRelease = false } = {}) {
   const dest = resolve(target);
   if (dest === root || root.startsWith(dest + sep)) {
     throw new Error("the target folder cannot be this repository or hold it");
+  }
+  if (existsSync(dest)) {
+    const held = readdirSync(dest);
+    if (held.length && (!held.includes(MANIFEST) || held.includes(".git"))) {
+      throw new Error(`${dest} is not a copy made by this script (no ${MANIFEST}, or a git checkout), and it would be replaced whole. Name the spec folder inside the backend, such as src/lib/plugins/spec`);
+    }
   }
   rmSync(dest, { recursive: true, force: true });
   const files = {};

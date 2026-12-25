@@ -104,7 +104,7 @@ class HAXCMSPluginCredential
     /** Which plugin operation a path is; a null operationId for any other route under plugins/<id>/. */
     private static function pluginOperation($h, $method, $scope, $suffix)
     {
-        // contributions, elements.json and openapi.* are core's own, not plugin ids (spec/05)
+        // contributions, elements.json, webmcp.json and openapi.* are core's own, not plugin ids (spec/05)
         if (!preg_match('#^v1/plugins/([^/]+)(/.*)?$#i', $suffix, $m) || preg_match('#^contributions$|\.#i', $m[1])) {
             return [];
         }

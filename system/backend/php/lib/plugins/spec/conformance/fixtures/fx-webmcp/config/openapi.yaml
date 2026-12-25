@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info: { title: fx-webmcp, version: 0.1.0 }
+paths:
+  /notes:
+    get: { operationId: fxWebmcpPublic, x-hax-public: true, parameters: [{ name: limit, in: query, description: How many, schema: { type: integer } }], responses: { "200": { description: OK } } }
+  /notes/{id}:
+    get: { operationId: fxWebmcpOptional, security: [{}, { bearerAuth: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: OK } } }
+    put: { operationId: fxWebmcpEdit, security: [{ bearerAuth: [], siteTokenHeader: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], requestBody: { content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string }, pinned: { type: boolean } } } } } }, responses: { "200": { description: OK } } }
+    delete: { operationId: fxWebmcpDelete, security: [{ bearerAuth: [], siteTokenHeader: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: OK } } }
+  /mine:
+    get: { operationId: fxWebmcpMine, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+    post: { operationId: fxWebmcpNoSite, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /system:
+    get: { operationId: fxWebmcpSystem, x-hax-scope: system, x-hax-public: true, responses: { "200": { description: OK } } }
+  /refs:
+    get: { operationId: fxWebmcpRefs, x-hax-public: true, parameters: [{ $ref: "#/components/parameters/Id" }], responses: { "200": { description: OK } } }
+  /clash/{id}:
+    put: { operationId: fxWebmcpClash, security: [{ bearerAuth: [], siteTokenHeader: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], requestBody: { content: { application/json: { schema: { type: object, properties: { id: { type: string } } } } } }, responses: { "200": { description: OK } } }
+components: { parameters: { Id: { name: id, in: query, schema: { type: string } } } }

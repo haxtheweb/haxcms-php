@@ -1,0 +1,83 @@
+name: path-leaks
+# No API answer names where HAXcms is installed (haxtheweb/issues#3570).
+#
+# Calls every operation in both OpenAPI specs with a valid session, the writes
+# with bodies made to fail in different places, and searches every answer for
+# the server's folders. The check is haxcms-nodejs's (one check for both
+# backends, taken from its main branch); it runs against this PR's code on the
+# DDEV project (http://haxcms.ddev.site resolves to 127.0.0.1 inside the
+# runner; no live deployment is touched).
+on:
+  pull_request:
+    paths:
+      - "system/backend/php/**"
+      - "index.php"
+      - ".htaccess"
+      - ".ddev/**"
+      - ".github/workflows/path-leaks.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: path-leaks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  path-leaks:
+    name: "no server paths in API answers"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHECK: test/api-conformance/path-leaks.conformance.test.cjs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the check from haxcms-nodejs main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: haxtheweb/haxcms-nodejs
+          ref: main
+          path: .path-leaks
+          persist-credentials: false
+          sparse-checkout: |
+            package.json
+            src/openapi
+            test/api-conformance
+          sparse-checkout-cone-mode: false
+      - name: Is the check in haxcms-nodejs main yet?
+        id: check
+        run: |
+          if [ -f ".path-leaks/$CHECK" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::haxcms-nodejs main has no $CHECK yet, so there is nothing to run"
+          fi
+      - name: Set up Node.js
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+      - name: Install what the check loads
+        # at the versions haxcms-nodejs pins
+        if: steps.check.outputs.ready == 'true'
+        working-directory: .path-leaks
+        run: |
+          deps=$(node -e 'const p=require("./package.json");const all=Object.assign({},p.dependencies,p.devDependencies);console.log(["axios","yaml"].map(n=>n+"@"+all[n]).join(" "))')
+          rm package.json
+          echo "installing $deps"
+          npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund $deps
+      - name: Set up DDEV and start the project
+        # ddev start runs the .ddev post-start hooks, which seed admin / admin.
+        if: steps.check.outputs.ready == 'true'
+        uses: ddev/github-action-setup-ddev@fdf2f5c97943bae638f31df6df86f1defa6210c0 # v1.12.1
+      - name: Check every operation
+        if: steps.check.outputs.ready == 'true'
+        working-directory: .path-leaks
+        env:
+          HAXCMS_PHP_BASE_URL: http://haxcms.ddev.site
+          HAXCMS_PHP_ROOT: /var/www/html
+          HAXCMS_PHP_USERNAME: admin
+          HAXCMS_PHP_PASSWORD: admin
+          HAXCMS_PATH_LEAKS_PHP_ONLY: "1"
+        run: node --test "$CHECK"

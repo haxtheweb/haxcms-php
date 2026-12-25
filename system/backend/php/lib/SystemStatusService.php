@@ -132,6 +132,9 @@ class HAXCMSSystemStatusService
         $title = isset($directory['title']) ? $directory['title'] : 'Directory';
         $required = !isset($directory['required']) || $directory['required'] !== false;
         $directoryPath = isset($directory['path']) ? (string) $directory['path'] : '';
+        // what the answer calls it (shownFolder); the installer, run by whoever
+        // is setting the server up, gives none and shows the full path
+        $shownPath = isset($directory['shown']) ? (string) $directory['shown'] : $directoryPath;
         if ($directoryPath === '') {
             return array(
                 'key' => $key,
@@ -151,7 +154,7 @@ class HAXCMSSystemStatusService
                     'tone' => 'info',
                     'title' => $title,
                     'value' => 'Not created yet',
-                    'description' => 'Created the first time it is needed: ' . $directoryPath,
+                    'description' => 'Created the first time it is needed: ' . $shownPath,
                     'required' => $required,
                 );
             }
@@ -160,9 +163,9 @@ class HAXCMSSystemStatusService
                 'tone' => $required ? 'error' : 'warning',
                 'title' => $title,
                 'value' => 'Missing',
-                'description' => 'Expected path: ' . $directoryPath,
+                'description' => 'Expected path: ' . $shownPath,
                 'required' => $required,
-                'suggestedCommand' => "mkdir -p '" . $directoryPath . "'",
+                'suggestedCommand' => "mkdir -p '" . $shownPath . "'",
             );
         }
         if (!is_dir($directoryPath)) {
@@ -171,7 +174,7 @@ class HAXCMSSystemStatusService
                 'tone' => $required ? 'error' : 'warning',
                 'title' => $title,
                 'value' => 'Invalid',
-                'description' => 'Path exists but is not a directory: ' . $directoryPath,
+                'description' => 'Path exists but is not a directory: ' . $shownPath,
                 'required' => $required,
             );
         }
@@ -189,7 +192,7 @@ class HAXCMSSystemStatusService
         if (!$writable) {
             $tone = $required ? 'error' : 'warning';
             $value = 'Read-only';
-            $suggestedCommand = "chmod 0755 '" . $directoryPath . "'";
+            $suggestedCommand = "chmod 0755 '" . $shownPath . "'";
         }
         else if (!$ownerMatchesProcess) {
             $tone = 'warning';
@@ -198,7 +201,7 @@ class HAXCMSSystemStatusService
             // issue. chown the directory to the web server process owner so
             // HAXcms can write to it. Requires root/sudo when run over SSH.
             if (is_numeric($processOwnership['uid']) && is_numeric($processOwnership['gid'])) {
-                $suggestedCommand = 'chown -R ' . (int) $processOwnership['uid'] . ':' . (int) $processOwnership['gid'] . " '" . $directoryPath . "'";
+                $suggestedCommand = 'chown -R ' . (int) $processOwnership['uid'] . ':' . (int) $processOwnership['gid'] . " '" . $shownPath . "'";
             }
         }
         return array(
@@ -206,7 +209,7 @@ class HAXCMSSystemStatusService
             'tone' => $tone,
             'title' => $title,
             'value' => $value,
-            'description' => 'Path: ' . $directoryPath,
+            'description' => 'Path: ' . $shownPath,
             'required' => $required,
             'suggestedCommand' => $suggestedCommand,
         );
@@ -406,6 +409,22 @@ class HAXCMSSystemStatusService
             return null;
         }
         return array('freeBytes' => $free, 'totalBytes' => $total);
+    }
+
+    /**
+     * Security (SEC-ROUTE): how a status answer names a folder: from the
+     * HAXcms folder when it is inside it, else by its last part. An API
+     * answer never says where HAXcms is installed. Same as haxcms-nodejs
+     * systemStatus.js.
+     */
+    public static function shownFolder($folder, $rootPath)
+    {
+        $folder = rtrim(str_replace('\\', '/', (string) $folder), '/');
+        $root = rtrim(str_replace('\\', '/', (string) $rootPath), '/');
+        if ($root !== '' && strpos($folder, $root . '/') === 0) {
+            return substr($folder, strlen($root) + 1);
+        }
+        return basename($folder);
     }
 
     /**
@@ -704,7 +723,7 @@ class HAXCMSSystemStatusService
             'serverVersion' => self::getServerVersionLabel(),
             'haxcmsVersionCurrent' => $currentVersion === '' ? 'unknown' : $currentVersion,
             'haxcmsVersionLatest' => $latestVersion === '' ? 'unknown' : $latestVersion,
-            'configDirectory' => $configDirectory,
+            'configDirectory' => self::shownFolder($configDirectory, $rootPath),
             'phpMemoryLimit' => self::getPHPMemoryLimitLabel(),
             'uploadLimit' => self::getUploadLimitLabel(),
             'uploadLimitHelpUrl' => self::UPLOAD_LIMIT_HELP_URL,
@@ -722,12 +741,14 @@ class HAXCMSSystemStatusService
                     'key' => 'config-directory',
                     'title' => 'Configuration directory',
                     'path' => $configDirectory,
+                    'shown' => self::shownFolder($configDirectory, $rootPath),
                     'required' => true,
                 ),
                 array(
                     'key' => 'sites-directory',
                     'title' => 'Sites directory',
                     'path' => self::joinPath($rootPath, $sitesDirectoryName),
+                    'shown' => self::shownFolder(self::joinPath($rootPath, $sitesDirectoryName), $rootPath),
                     'required' => true,
                 ),
                 array(
@@ -735,6 +756,7 @@ class HAXCMSSystemStatusService
                     'createdOnUse' => true,
                     'title' => 'Published directory',
                     'path' => self::joinPath($rootPath, $publishedDirectoryName),
+                    'shown' => self::shownFolder(self::joinPath($rootPath, $publishedDirectoryName), $rootPath),
                     'required' => true,
                 ),
                 array(
@@ -742,12 +764,14 @@ class HAXCMSSystemStatusService
                     'createdOnUse' => true,
                     'title' => 'Archived directory',
                     'path' => self::joinPath($rootPath, $archivedDirectoryName),
+                    'shown' => self::shownFolder(self::joinPath($rootPath, $archivedDirectoryName), $rootPath),
                     'required' => true,
                 ),
                 array(
                     'key' => 'user-files-directory',
                     'title' => 'User files directory',
                     'path' => self::joinPath($configDirectory, 'user/files'),
+                    'shown' => self::shownFolder(self::joinPath($configDirectory, 'user/files'), $rootPath),
                     'required' => true,
                 ),
             ),

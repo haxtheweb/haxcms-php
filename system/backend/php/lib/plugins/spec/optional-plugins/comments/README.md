@@ -29,6 +29,7 @@ Readers comment at the end of every page; editors approve or delete comments in 
 | operation | `commentsRepublish` | `GET /x/api/v1/plugins/<id>/republish` (bearerAuth) | Lists the pages that still show an erased user's comments in their published copy, so an editor knows what to republish. |
 | element | `comments-mount` | injected |  |
 | element | `comments-thread` | injected |  |
+| WebMCP tool | `comments_on_page` |  | Read the comments on one page of this site, by the page's id (from search_site or get_site_outline). Visitors get approved comments only, and only when the site lets visitors read them. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

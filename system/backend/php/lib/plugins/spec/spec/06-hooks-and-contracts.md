@@ -182,6 +182,14 @@ Plugins on the same hook run by stage, where the contract defines stages (render
 
 Plugin configuration (CMI) is on its way to being an entity like any other piece of core. `config.before.read`, `config.after.read`, `config.before.save` (validate, normalize or veto) and `config.after.save` (react, such as clearing a cache) fire for settings reads and writes from the dashboard, the CLI (`hax plugin config set`) or an install migration. A subscription's `config` list picks whose config it sees: omitted means the plugin's own; plugin ids for specific others (a plugin adjusting itself when another's setting changes); `["*"]` for every config read and write (a backup or audit plugin; uncommon, and read hooks on `*` are costly). The subject is `{ plugin, scope, values }` with `ctx.previous` holding the old values. `plugin.before.requirements` is re-evaluated after every save, so a plugin waiting on a setting activates as soon as it is set.
 
+## How often `rebuild.*` fires
+
+Core fires `rebuild.before` and `rebuild.after` once for each full rebuild of a site's files. A partial step inside a larger rebuild (core rewriting `llms.txt` as part of the managed files) does not fire them. `reason` is `save`, or the one format a person asked core to rebuild (`rss`, `sitemap`, `search`, `llms`, `service-worker`).
+
+One operation can still hold more than one full rebuild. An outline save rebuilds after the changed pages are written, so the site's files match `site.json` if a later step fails, and again at the end; one that deletes pages can add another. So a `rebuild.after` hook writes the same output each time it runs, and does not count calls.
+
+A save that changes only site settings fires them once too, even when core has no feeds or search index to rebuild for it.
+
 ## Disable cleanup
 
 On disable, core clears render caches and rebuilds managed outputs (registries, page shells, static files) without the plugin. Anything else the plugin set up is its own to tear down in `plugin.before.disable` / `plugin.after.disable`, and to set up again in the enable hooks. Data is kept until uninstall.

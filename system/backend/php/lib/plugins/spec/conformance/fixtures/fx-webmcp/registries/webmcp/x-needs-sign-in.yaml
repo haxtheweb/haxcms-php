@@ -1,0 +1,6 @@
+name: fx_webmcp_needs_sign_in
+title: needs sign in
+description: Conformance fixture.
+operation: fxWebmcpMine
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

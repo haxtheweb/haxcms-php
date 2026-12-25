@@ -1,0 +1,6 @@
+name: fx_webmcp_delete
+title: delete
+description: Conformance fixture.
+operation: fxWebmcpDelete
+tier: 2
+destructive: true

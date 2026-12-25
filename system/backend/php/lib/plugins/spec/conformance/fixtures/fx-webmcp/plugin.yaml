@@ -1,0 +1,11 @@
+specVersion: "0.1.0"
+id: fx-webmcp
+uuid: bbde8817-1776-4c15-9d7f-65f371419d1f
+title: fx-webmcp (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml

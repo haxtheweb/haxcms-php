@@ -3,7 +3,9 @@
 // render (heading, text, link, link-text, variant, ends, site); it never asks the server.
 // Dismissing hides this announcement in this browser until its text, link or end date changes.
 const style = `
-:host { display: block; color-scheme: inherit;
+/* signed in, the editor's bar is fixed over the top of the page and the theme leaves room for it below this one: sit in
+   that room (haxtheweb/issues#3559 S76). Visitors have no such bar and it stays at the top */
+:host { display: block; color-scheme: inherit; position: relative; top: var(--haxcms-editor-bar-height, 0px);
   --sa-accent: light-dark(var(--ddd-theme-default-info, #1e407c), var(--ddd-theme-default-skyBlue, #009cde));
   --sa-bg: light-dark(var(--ddd-theme-default-infoLight, #cfeceb), color-mix(in srgb, var(--ddd-theme-default-info, #1e407c) 30%, var(--ddd-theme-default-coalyGray, #262626))); }
 :host([hidden]) { display: none; }

@@ -1,0 +1,6 @@
+name: fx_webmcp_note
+title: optional
+description: Conformance fixture.
+operation: fxWebmcpOptional
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

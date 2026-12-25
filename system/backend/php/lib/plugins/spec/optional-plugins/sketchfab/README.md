@@ -1,8 +1,8 @@
 # Sketchfab models (community pack)
 
-**Today:** `HAXAppStoreService.loadBaseAppStore()` adds the Sketchfab app to every editor.
+**Before:** core added the Sketchfab app to every editor. Now it is there only while this plugin is on.
 
-**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/sketchfab.json`). The browser calls `api.sketchfab.com` directly, as it does today. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
+**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/sketchfab.json`). haxcms-php and haxcms-nodejs send its searches to `api.sketchfab.com` through their own app store search, as they did when it was in core. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
 
 ## Hooks and entry points
 None. A pack is declarative: it contributes one appstore fragment.

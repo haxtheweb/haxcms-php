@@ -1,0 +1,161 @@
+[
+  {
+    "plugin": "fx-webmcp",
+    "name": "fx_webmcp_notes",
+    "title": "public",
+    "description": "Conformance fixture.",
+    "tier": 0,
+    "destructive": false,
+    "method": "GET",
+    "url": "x/api/v1/plugins/fx-webmcp/notes",
+    "inputs": {
+      "path": [],
+      "query": [
+        "limit"
+      ],
+      "body": []
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "How many"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "untrustedContentHint": true
+    }
+  },
+  {
+    "plugin": "fx-webmcp",
+    "name": "fx_webmcp_note",
+    "title": "optional",
+    "description": "Conformance fixture.",
+    "tier": 0,
+    "destructive": false,
+    "method": "GET",
+    "url": "x/api/v1/plugins/fx-webmcp/notes/{id}",
+    "inputs": {
+      "path": [
+        "id"
+      ],
+      "query": [],
+      "body": []
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "untrustedContentHint": true
+    }
+  },
+  {
+    "plugin": "fx-webmcp",
+    "name": "fx_webmcp_mine",
+    "title": "signed in",
+    "description": "Conformance fixture.",
+    "tier": 1,
+    "destructive": false,
+    "method": "GET",
+    "url": "x/api/v1/plugins/fx-webmcp/mine",
+    "inputs": {
+      "path": [],
+      "query": [],
+      "body": []
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "untrustedContentHint": true
+    }
+  },
+  {
+    "plugin": "fx-webmcp",
+    "name": "fx_webmcp_edit",
+    "title": "edit",
+    "description": "Conformance fixture.",
+    "tier": 2,
+    "destructive": false,
+    "method": "PUT",
+    "url": "x/api/v1/plugins/fx-webmcp/notes/{id}",
+    "inputs": {
+      "path": [
+        "id"
+      ],
+      "query": [],
+      "body": [
+        "text",
+        "pinned"
+      ]
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "untrustedContentHint": false
+    }
+  },
+  {
+    "plugin": "fx-webmcp",
+    "name": "fx_webmcp_delete",
+    "title": "delete",
+    "description": "Conformance fixture.",
+    "tier": 2,
+    "destructive": true,
+    "method": "DELETE",
+    "url": "x/api/v1/plugins/fx-webmcp/notes/{id}",
+    "inputs": {
+      "path": [
+        "id"
+      ],
+      "query": [],
+      "body": []
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "untrustedContentHint": false
+    }
+  }
+]

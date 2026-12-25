@@ -1,0 +1,8 @@
+name: comments_on_page
+title: Read a page's comments
+description: >-
+  Read the comments on one page of this site, by the page's id (from search_site or get_site_outline). Visitors get
+  approved comments only, and only when the site lets visitors read them.
+operation: commentsList
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

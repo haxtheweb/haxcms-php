@@ -1,0 +1,6 @@
+name: search_site
+title: core name
+description: Conformance fixture.
+operation: fxWebmcpPublic
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

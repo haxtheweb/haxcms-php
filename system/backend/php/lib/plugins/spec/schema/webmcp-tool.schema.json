@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/webmcp-tool.schema.json",
+  "title": "WebMCP tool (registries/webmcp/*.yaml)",
+  "description": "A tool an agent in the person's own browser tab can use. It calls one of the plugin's operations, so it can never do more than the person could; the inputs come from that operation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "title", "description", "operation", "tier"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "description": "The plugin id with underscores, then what it does: comments_on_page."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Short name for people. The question asked before a tier 2 tool runs is titled with it."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "What the tool does and returns, for the agent."
+    },
+    "operation": {
+      "type": "string",
+      "description": "operationId of one of this plugin's own site-scope operations."
+    },
+    "tier": {
+      "enum": [0, 1, 2],
+      "description": "0: anyone, read-only. 1: signed in, read-only. 2: changes the site; the person confirms every call."
+    },
+    "destructive": {
+      "type": "boolean",
+      "description": "Tier 2 only: the operation deletes or restructures. Required for a DELETE."
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "readOnlyHint": { "type": "boolean", "description": "true for tiers 0 and 1." },
+        "untrustedContentHint": { "type": "boolean", "description": "Whether the answer holds text an author or visitor wrote. Stated for tiers 0 and 1." }
+      }
+    }
+  }
+}

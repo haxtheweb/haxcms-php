@@ -1,0 +1,5 @@
+name: fx_webmcp_bulk
+title: bulk
+description: Conformance fixture.
+operation: fxWebmcpEdit
+tier: 3

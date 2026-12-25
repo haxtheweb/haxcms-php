@@ -1,0 +1,6 @@
+name: fx_webmcp_unknown
+title: unknown
+description: Conformance fixture.
+operation: someoneElsesOperation
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

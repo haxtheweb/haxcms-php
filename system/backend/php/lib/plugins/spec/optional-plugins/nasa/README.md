@@ -1,8 +1,8 @@
 # NASA images (community pack)
 
-**Today:** `HAXAppStoreService.loadBaseAppStore()` adds the NASA app to every editor.
+**Before:** core added the NASA app to every editor. Now it is there only while this plugin is on.
 
-**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/nasa.json`). The browser calls `images-api.nasa.gov` directly, as it does today. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
+**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/nasa.json`). haxcms-php and haxcms-nodejs send its searches to `images-api.nasa.gov` through their own app store search, as they did when it was in core. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
 
 ## Hooks and entry points
 None. A pack is declarative: it contributes one appstore fragment.

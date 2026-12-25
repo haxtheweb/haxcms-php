@@ -58,6 +58,23 @@
       - disable: remix-button
       - record: { type: region, id: owners-footer }
         expect: { subject: { content: "<p>Contact us</p>" } }
+- id: remix-button-006
+  title: "another plugin turned on or off leaves the button as it is"
+  hook: plugin.after.disable
+  given: "the plugin on, and the site's other plugins turned on and off beside it"
+  when: "another plugin's lifecycle hooks run"
+  then: "its button stays when another plugin is turned off, and is not put back when one is turned on"
+  run:
+    steps:
+      - disable: remix-button
+      - enable: remix-button
+      - fire: { hook: plugin.after.disable, subject: { id: feeds, version: "0.1.0", scope: site } }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: { id: remix-with-hax } }
+      - delete: { type: region, id: remix-with-hax }
+      - fire: { hook: plugin.after.enable, subject: { id: feeds, version: "0.1.0", scope: site } }
+      - record: { type: region, id: remix-with-hax }
+        expect: { subject: null }
 - id: remix-button-005
   title: "it is turned on site by site only: a plain system enable is refused and places nothing"
   hook: plugin.after.enable
