@@ -373,10 +373,10 @@
         if (
           globalThis.HAXCMS &&
           globalThis.HAXCMS.requestAvailability &&
-          globalThis.HAXCMS.requestAvailability().store.getManifest()
+          globalThis.HAXCMS.requestAvailability().store.getManifest(false)
         ) {
           gaid =
-            globalThis.HAXCMS.requestAvailability().store.getManifest()
+            globalThis.HAXCMS.requestAvailability().store.getManifest(false)
               .metadata.site.settings.gaID || null;
         }
         // same format check the server applies before printing an ID
