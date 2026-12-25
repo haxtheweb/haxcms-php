@@ -183,6 +183,66 @@ class PluginRenderTest extends TestCase
         $this->assertPluginOutput($html);
     }
 
+    /** haxtheweb/issues#3518: the front end draws a page's content itself on every page change. */
+    public function testWhatAPluginDoesToContentIsWhereTheFrontEndReadsIt(): void
+    {
+        $s = $this->site();
+        $this->assertFalse(HAXCMSPluginRender::changesContent($s['site']), 'nothing is on');
+        $own = '<p>HTML rocks, and HTML again.</p>';
+        $this->assertSame($own, HAXCMSPluginRender::renderContent($s['site'], $s['item'], $own, 'dynamic'));
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $this->assertSame(200, HAXCMSPluginSystem::enable($s['site'], 'google-analytics', $o)['status']);
+        $this->assertFalse(HAXCMSPluginRender::changesContent($s['site']), 'google-analytics adds to the head, not to the content');
+        $this->enableGaAndGlossary($s);
+        $this->assertTrue(HAXCMSPluginRender::changesContent($s['site']));
+        $drawn = HAXCMSPluginRender::renderContent($s['site'], $s['item'], $own, 'dynamic');
+        $this->assertSame(1, substr_count($drawn, '<vocab-term term="HTML"'));
+        $this->assertStringNotContainsString('hax-consent-gate', $drawn, 'the content alone');
+        $this->assertContains(['get', '/content.html', false], HAXCMSPluginRoutes::SITE_PLATFORM_ROUTES);
+        // the route: visitors get the drawing, and nothing for a page they can't read
+        $site = new class($s) {
+            public $manifest;
+            public $directory;
+            public $dir;
+            public function __construct($s)
+            {
+                $this->manifest = $s['site']->manifest;
+                $this->directory = $s['site']->directory;
+                $this->dir = $s['dir'];
+            }
+            public function loadNode($id)
+            {
+                foreach ($this->manifest->items as $item) {
+                    if ($item->id === $id) {
+                        return $item;
+                    }
+                }
+                return false;
+            }
+            public function getPageContent($item)
+            {
+                return file_get_contents($this->dir . '/' . $item->location);
+            }
+        };
+        $route = new ReflectionMethod(HAXCMSPluginRoutes::class, 'pageContent');
+        $route->setAccessible(true);
+        $ask = function ($id) use ($route, $site) {
+            $_GET['page'] = $id;
+            ob_start();
+            try {
+                $this->assertTrue($route->invoke(null, 'content.html', $site, (object) ['method' => 'GET']));
+            } finally {
+                $text = ob_get_clean();
+                unset($_GET['page']);
+            }
+            return $text;
+        };
+        $this->assertStringContainsString('<vocab-term term="HTML"', $ask('item-terms'));
+        $this->assertStringContainsString('not found', $ask('nope'));
+        $site->manifest->items[0]->metadata = (object) ['published' => false];
+        $this->assertStringContainsString('not found', $ask('item-terms'), 'an unpublished page');
+    }
+
     public function testSpliceKeepsCoreOutputAndFindsTheBodyTag(): void
     {
         $shell = '<!doctype html><html><head><title>x</title></head><body data-x="a > b"><main></main></body></html>';

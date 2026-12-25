@@ -50,6 +50,12 @@ class HAXCMSPluginRoutes
         ['get', '/webmcp.json', false],
     ];
 
+    /** The routes core answers itself under x/api/v1/plugins only, in the same shape. */
+    public const SITE_PLATFORM_ROUTES = [
+        // a page's content as the plugins leave it for visitors (spec/07 8.3): the page shell names it when one changes content
+        ['get', '/content.html', false],
+    ];
+
     /** The routes core answers itself under system/api/v1/plugins only, in the same shape. */
     public const SYSTEM_PLATFORM_ROUTES = [
         ['get', '/{plugin}/page/{tag}', false],
@@ -80,7 +86,7 @@ class HAXCMSPluginRoutes
             self::contributions('site', $site, $context);
             return true;
         }
-        if (self::elements($rest, $site, $context)) {
+        if (self::pageContent($rest, $site, $context) || self::elements($rest, $site, $context)) {
             return true;
         }
         if (self::contract('site', $rest, $site, $context) || self::toggle('site', $rest, $site, $context) || self::settings('site', $rest, $site, $context) || self::asset($rest, $site)) {
@@ -274,6 +280,37 @@ class HAXCMSPluginRoutes
         }
         $answer = $rest === 'webmcp.json' ? ['tools' => HAXCMSPluginFrontEnd::publicTools($fe, $site)] : (object) ($fe['registry'] ?? []);
         echo json_encode($answer, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return true;
+    }
+
+    /**
+     * GET .../plugins/content.html?page=<id> (spec/07 8.3): one page's content after the plugins' content stages, for
+     * the front end to draw on a page change (haxtheweb/issues#3518). Public, and only what a visitor may read: an
+     * unpublished or unknown page is 404. The same markup the page's own file holds, never a document of its own.
+     * @return bool true when answered
+     */
+    private static function pageContent($rest, $site, $context)
+    {
+        if ($rest !== 'content.html' || $context->method !== 'GET' || !$site) {
+            return false;
+        }
+        include_once __DIR__ . '/../siteRoutes/SiteRouteUtils.php';
+        $id = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : '';
+        $item = $id !== '' ? $site->loadNode($id) : false;
+        if (!$item || !SiteRouteUtils::isItemPublished($item)) {
+            self::send(404, ['status' => 404, 'data' => ['message' => 'not found']]);
+            return true;
+        }
+        include_once __DIR__ . '/HAXCMSPluginRender.php';
+        $html = HAXCMSPluginRender::renderContent($site, $item, (string) $site->getPageContent($item), 'dynamic');
+        if (!headers_sent()) {
+            http_response_code(200);
+            header('Content-Type: text/html; charset=utf-8');
+            header('X-Content-Type-Options: nosniff');
+            header('X-Robots-Tag: noindex');
+            header('Cache-Control: no-cache');
+        }
+        echo $html;
         return true;
     }
 

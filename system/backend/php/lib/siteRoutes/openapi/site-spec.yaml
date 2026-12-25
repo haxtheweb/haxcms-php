@@ -4302,6 +4302,37 @@ paths:
                     type: array
                     items:
                       $ref: "#/components/schemas/PluginWebMCPTool"
+  /x/api/v1/plugins/content.html:
+    get:
+      tags:
+        - plugins
+      operationId: getSitePluginPageContent
+      summary: Get one page's content as the site's plugins leave it
+      description: >-
+        The page's stored content after the plugins' `render.before.content` and
+        `render.after.content` hooks (haxcms-plugins spec/07 8.3), as an HTML
+        fragment. The front end draws it for visitors on every page change. A
+        page names the address in `<meta name="hax-plugin-content">` only when a
+        plugin that is on changes page content. No credentials, and only what a
+        visitor may read: an unpublished or unknown page is 404. Editors work
+        with the page's stored content instead.
+      security: []
+      parameters:
+        - name: page
+          in: query
+          required: true
+          description: The page's id
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The page's content
+          content:
+            text/html:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/plugins/{plugin}/assets/{assetPath}:
     get:
       tags:

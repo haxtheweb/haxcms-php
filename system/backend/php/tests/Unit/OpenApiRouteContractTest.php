@@ -139,7 +139,7 @@ class OpenApiRouteContractTest extends TestCase
     private static function pluginRoutes(string $which): array
     {
         require_once self::libDir() . '/plugins/HAXCMSPluginRoutes.php';
-        return array_merge(HAXCMSPluginRoutes::PLATFORM_ROUTES, $which === 'site' ? array() : HAXCMSPluginRoutes::SYSTEM_PLATFORM_ROUTES);
+        return array_merge(HAXCMSPluginRoutes::PLATFORM_ROUTES, $which === 'site' ? HAXCMSPluginRoutes::SITE_PLATFORM_ROUTES : HAXCMSPluginRoutes::SYSTEM_PLATFORM_ROUTES);
     }
 
     private static function pluginOperations(string $which): array

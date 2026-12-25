@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Content plugins apply on every page change (0.1.0 draft)
+- Change: spec/07 8.2 and 8.3. Moving to another page drew that page's own file, so what a plugin did in `render.before.content` or `render.after.content` showed only on the page a visitor landed on, and a static copy lost its live-only notices the same way (https://github.com/haxtheweb/issues/issues/3518). The page shell now names where the drawn content is.
+- Upgrade recipe: nothing for a plugin. A backend serves `GET /x/api/v1/plugins/content.html?page=<id>` and names it in the page shell when a plugin that is on subscribes to either stage; a static build writes the files.
+- Fixture: none in this repository; haxcms-nodejs and haxcms-php each test the route with `glossary`.
+
 ### Plugins offer WebMCP tools (0.1.0 draft)
 - Change: spec/07 7.3 and 8.3, new `schema/webmcp-tool.schema.json`, `harness/webmcp-tools.mjs`. A plugin declares tools for an agent in the person's browser tab in `registries/webmcp/*.yaml`, each calling one of its own operations (https://github.com/haxtheweb/issues/issues/3515). `comments`, `glossary` and `quick-poll` are the first.
 - Upgrade recipe: nothing for a plugin; to offer a tool, add a declaration. A backend adds `webmcp` to the site contributions response, serves the tier 0 tools at `GET /x/api/v1/plugins/webmcp.json` (none for a private site), and names that address in the page shell when it lists something.
