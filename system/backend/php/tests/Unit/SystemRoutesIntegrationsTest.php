@@ -39,9 +39,9 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function setUp(): void
     {
-        // plugin engines are cached for the length of a request, not a test run
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
         if (class_exists('HAXCMSPluginSystem', false)) {
-            HAXCMSPluginSystem::reset();
+            HAXCMSPluginSystem::configure(array());
         }
         $this->integrationsPath =
           dirname(__DIR__, 2) . '/lib/systemRoutes/v1/integrations.php';
@@ -59,9 +59,9 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function tearDown(): void
     {
-        // plugin engines are cached for the length of a request, not a test run
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
         if (class_exists('HAXCMSPluginSystem', false)) {
-            HAXCMSPluginSystem::reset();
+            HAXCMSPluginSystem::configure(array());
         }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;

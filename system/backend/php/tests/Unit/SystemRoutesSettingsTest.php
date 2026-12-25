@@ -121,6 +121,10 @@ class SystemRoutesSettingsTest extends TestCase
 
     protected function setUp(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         $this->settingsPath = dirname(__DIR__, 2) . '/lib/systemRoutes/v1/settings.php';
         $this->savedHaxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
         $this->savedGet = $_GET;
@@ -145,9 +149,9 @@ class SystemRoutesSettingsTest extends TestCase
 
     protected function tearDown(): void
     {
-        // plugin engines are cached for the length of a request, not a test run
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
         if (class_exists('HAXCMSPluginSystem', false)) {
-            HAXCMSPluginSystem::reset();
+            HAXCMSPluginSystem::configure(array());
         }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;

@@ -30,6 +30,10 @@ class OperationsSettingsTest extends TestCase
 
     protected function setUp(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         // HAXCMS_ROOT is process-global; define once at a stable temp base.
         if (!defined('HAXCMS_ROOT')) {
             define('HAXCMS_ROOT', sys_get_temp_dir() . '/haxcms_ops_settings_haxroot');
@@ -78,9 +82,9 @@ class OperationsSettingsTest extends TestCase
 
     protected function tearDown(): void
     {
-        // plugin engines are cached for the length of a request, not a test run
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
         if (class_exists('HAXCMSPluginSystem', false)) {
-            HAXCMSPluginSystem::reset();
+            HAXCMSPluginSystem::configure(array());
         }
         if (isset($this->savedHaxcms)) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
