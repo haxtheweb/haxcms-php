@@ -44,4 +44,16 @@ class ServerPathInAnswersTest extends TestCase
         $row = $rows->invoke(null, ['key' => 'x', 'title' => 'X', 'path' => '/nope-3570/_sites', 'shown' => '_sites'], []);
         $this->assertStringNotContainsString('nope-3570', json_encode($row));
     }
+
+    /**
+     * A host with display_errors on (DDEV, some shared hosting) prints PHP's warnings, file paths included, into the
+     * answer. The path-leaks workflow runs on such a host; this keeps the switch ahead of everything that could warn.
+     */
+    public function testPhpsOwnMessagesNeverReachAnAnswer(): void
+    {
+        $bootstrap = file_get_contents(__DIR__ . '/../../bootstrapHAX.php');
+        $off = strpos($bootstrap, "ini_set('display_errors', '0');");
+        $this->assertNotFalse($off);
+        $this->assertLessThan(strpos($bootstrap, 'include_once'), $off, 'before anything is loaded');
+    }
 }

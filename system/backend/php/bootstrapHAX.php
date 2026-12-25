@@ -1,4 +1,11 @@
 <?php
+// Security (SEC-ROUTE): PHP's own messages (warnings, notices, fatals) go to
+// the server's error log, never into a page or an API answer, whatever the
+// host's display_errors says. They name files on the server and break JSON.
+// The command line still shows them.
+if (PHP_SAPI !== 'cli') {
+    ini_set('display_errors', '0');
+}
 // the page cache (lib/PageCache.php) answers visitors before HAXcms loads
 include_once __DIR__ . '/lib/PageCache.php';
 // basic global debugging
