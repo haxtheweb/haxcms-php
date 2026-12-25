@@ -1,0 +1,5 @@
+name: fx_webmcp_delete_unsaid
+title: delete unsaid
+description: Conformance fixture.
+operation: fxWebmcpDelete
+tier: 2

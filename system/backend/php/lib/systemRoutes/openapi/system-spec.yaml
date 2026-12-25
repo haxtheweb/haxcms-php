@@ -4579,9 +4579,10 @@ paths:
       operationId: getSystemPluginElements
       summary: Get the element registry of the plugins installed for the system
       description: >-
-        Tag to absolute URL for the elements of every installed plugin that is
-        not refused (haxcms-plugins spec/07 8.3), including plugins that are
-        off, so blocks already placed keep rendering. wc-autoload merges it
+        Tag to path for the elements of every installed plugin that is not
+        refused (haxcms-plugins spec/07 8.3), including plugins that are off,
+        so blocks already placed keep rendering. Each path is relative to this
+        address (./<plugin>/assets/<file>). wc-autoload merges it
         after the built-in wc-registry.json when the page names it in
         `<meta name="hax-plugin-registry">`. An empty object when there are
         none. No credentials: pages load it for every visitor.
@@ -4595,7 +4596,32 @@ paths:
                 type: object
                 additionalProperties:
                   type: string
-                  format: uri
+                  format: uri-reference
+  /system/api/v1/plugins/webmcp.json:
+    get:
+      tags:
+        - plugins
+      operationId: getSystemPluginWebMCPTools
+      summary: Get the WebMCP tools plugins offer to anyone on the system
+      description: >-
+        The tier 0 WebMCP tools of the plugins that are on (haxcms-plugins
+        spec/07 7.3), for an agent in a visitor's own tab. Always empty: a tool works on the site in the tab. No
+        credentials: each tool calls an operation open to visitors. Tools for
+        people signed in are in the contributions response.
+      security: []
+      responses:
+        "200":
+          description: The tools
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tools]
+                properties:
+                  tools:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PluginWebMCPTool"
   /system/api/v1/plugins/{plugin}/assets/{assetPath}:
     get:
       tags:
@@ -6339,6 +6365,72 @@ components:
               import:
                 type: string
                 format: uri
+        webmcp:
+          type: array
+          description: >-
+            WebMCP tools of the plugins that are on (haxcms-plugins spec/07 7.3), every tier. Core registers
+            them in the page; a tier 2 tool is confirmed by the person before each call. Empty for the system.
+          items:
+            $ref: "#/components/schemas/PluginWebMCPTool"
+    PluginWebMCPTool:
+      type: object
+      required:
+        [
+          plugin,
+          name,
+          title,
+          description,
+          tier,
+          destructive,
+          method,
+          url,
+          inputs,
+          inputSchema,
+          annotations,
+        ]
+      properties:
+        plugin:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        tier:
+          type: integer
+          enum: [0, 1, 2]
+          description: 0 reads for anyone, 1 reads for someone signed in, 2 changes the site.
+        destructive:
+          type: boolean
+        method:
+          type: string
+        url:
+          type: string
+          description: "Address of the operation, relative to the site; {name} parts are filled from inputs.path."
+        inputs:
+          type: object
+          description: Which inputs go in the address, the query and the JSON body.
+          properties:
+            path:
+              type: array
+              items: { type: string }
+            query:
+              type: array
+              items: { type: string }
+            body:
+              type: array
+              items: { type: string }
+        inputSchema:
+          type: object
+          additionalProperties: true
+        annotations:
+          type: object
+          properties:
+            readOnlyHint:
+              type: boolean
+            untrustedContentHint:
+              type: boolean
     PluginChoice:
       type: object
       required: [id, title]

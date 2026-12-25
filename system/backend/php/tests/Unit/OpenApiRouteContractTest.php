@@ -268,6 +268,8 @@ class OpenApiRouteContractTest extends TestCase
             // merge it after the built-in wc-registry.json for every visitor
             'get:v1/plugins/:plugin/page/:tag',
             'get:v1/plugins/elements.json',
+            // the plugins' WebMCP tools for anyone (spec/07 7.3)
+            'get:v1/plugins/webmcp.json',
             'post:v1/session',
             'post:v1/session/connection-settings',
             'post:v1/session/connection-test',

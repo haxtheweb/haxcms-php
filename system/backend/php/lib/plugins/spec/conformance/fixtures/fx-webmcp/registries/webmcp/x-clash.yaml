@@ -1,0 +1,5 @@
+name: fx_webmcp_clash
+title: clash
+description: Conformance fixture.
+operation: fxWebmcpClash
+tier: 2

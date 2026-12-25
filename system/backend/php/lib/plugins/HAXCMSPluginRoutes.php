@@ -46,6 +46,8 @@ class HAXCMSPluginRoutes
         ['get', '/{plugin}/assets/{assetPath}', false],
         // the plugin element registry (spec/07 8.3): wc-autoload merges it after the built-in wc-registry.json
         ['get', '/elements.json', false],
+        // the WebMCP tools for anyone (spec/07 7.3): the page shell names it when it lists something
+        ['get', '/webmcp.json', false],
     ];
 
     /** The routes core answers itself under system/api/v1/plugins only, in the same shape. */
@@ -251,13 +253,15 @@ class HAXCMSPluginRoutes
     }
 
     /**
-     * GET .../plugins/elements.json (spec/07 8.3): tag => absolute URL for the elements of every installed plugin that
-     * is not refused, so placed blocks render for visitors. Public, like assets; {} when there are none. A plain map,
-     * not an API envelope: wc-autoload merges it as a registry. @return bool true when answered
+     * GET .../plugins/elements.json (spec/07 8.3): tag => path, relative to this address, for the elements of every
+     * installed plugin that is not refused, so placed blocks render for visitors. Public, like assets; {} when there
+     * are none. A plain map, not an API envelope: wc-autoload merges it as a registry.
+     * GET .../plugins/webmcp.json (spec/07 7.3): the tier 0 WebMCP tools, { tools }, public too.
+     * @return bool true when answered
      */
     private static function elements($rest, $site, $context)
     {
-        if ($rest !== 'elements.json' || $context->method !== 'GET') {
+        if (!in_array($rest, ['elements.json', 'webmcp.json'], true) || $context->method !== 'GET') {
             return false;
         }
         include_once __DIR__ . '/HAXCMSPluginFrontEnd.php';
@@ -268,7 +272,8 @@ class HAXCMSPluginRoutes
             header('X-Content-Type-Options: nosniff');
             header('Cache-Control: no-cache');
         }
-        echo json_encode((object) ($fe['registry'] ?? []), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $answer = $rest === 'webmcp.json' ? ['tools' => HAXCMSPluginFrontEnd::publicTools($fe, $site)] : (object) ($fe['registry'] ?? []);
+        echo json_encode($answer, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         return true;
     }
 
@@ -728,7 +733,7 @@ HTML;
         $user = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
         $h = $surface === 'site' ? HAXCMSPluginSystem::host($site, $user) : HAXCMSPluginSystem::systemHost($user);
         if (!$h) {
-            self::send(200, ['status' => 200, 'data' => ['contributions' => [], 'choices' => new stdClass(), 'contracts' => new stdClass(), 'merlin' => [], 'admin' => []]]);
+            self::send(200, ['status' => 200, 'data' => ['contributions' => [], 'choices' => new stdClass(), 'contracts' => new stdClass(), 'merlin' => [], 'admin' => [], 'webmcp' => []]]);
             return;
         }
         $items = [];
@@ -759,7 +764,7 @@ HTML;
         $surfaceParam = isset($_GET['surface']) && is_string($_GET['surface']) ? $_GET['surface'] : '';
         $choiceSurface = in_array($surfaceParam, ['admin', 'cli', 'mcp'], true) ? $surfaceParam : 'admin';
         // Merlin declarations and admin elements of enabled plugins, their files at absolute URLs (spec/07 8.3)
-        $fe = ['merlin' => [], 'admin' => []];
+        $fe = ['merlin' => [], 'admin' => [], 'webmcp' => []];
         try {
             include_once __DIR__ . '/HAXCMSPluginFrontEnd.php';
             $name = $site && isset($site->manifest->metadata->site->name) ? (string) $site->manifest->metadata->site->name : '';
@@ -767,7 +772,7 @@ HTML;
         } catch (\Throwable $e) {
             error_log('plugin front end: ' . $e->getMessage());
         }
-        self::send(200, ['status' => 200, 'data' => ['contributions' => $items, 'choices' => (object) $h->contractChoices($choiceSurface), 'contracts' => (object) $h->advertisedContracts(), 'merlin' => $fe['merlin'], 'admin' => $fe['admin']]]);
+        self::send(200, ['status' => 200, 'data' => ['contributions' => $items, 'choices' => (object) $h->contractChoices($choiceSurface), 'contracts' => (object) $h->advertisedContracts(), 'merlin' => $fe['merlin'], 'admin' => $fe['admin'], 'webmcp' => $fe['webmcp']]]);
     }
 
     private static function send($status, $body, array $headers = [])

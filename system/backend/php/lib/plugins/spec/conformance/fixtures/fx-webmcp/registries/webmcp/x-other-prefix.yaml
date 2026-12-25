@@ -1,0 +1,6 @@
+name: notes
+title: other prefix
+description: Conformance fixture.
+operation: fxWebmcpPublic
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

@@ -108,6 +108,7 @@ A plugin is enabled for a site when its system record or that site's record says
 | `id`, `title`, `description`, `version`, `tier`, `kind` | identity and where the copy in use comes from; `description` is the manifest's, or null |
 | `status`, `reason` | `available`, `active`, `inactive`, `disabled`, `failed` or `refused`, with why |
 | `enabled`, `required` | whether it is on in this scope, and whether it can be turned off |
+| `category` | the manifest's `category`, or null: a plugin list groups by it when the plugin names no `admin.panel.group` |
 | `hidden` | the manifest's `hidden: true`: a helper other plugins depend on (`import-source`, `import-frontmatter`), with nothing for a person to choose. A plugin list leaves it out. It is still enabled and disabled like any plugin: when enabling a plugin answers 409 with a hidden plugin among its `dependencies`, the screen turns it on with that plugin after the same confirmation, naming it by its `title`; a hidden plugin that no plugin depends on any more is "enabled, not in use" like any other |
 | `unmet` | requirements that keep it inactive: settings to fill in, and what this backend's target cannot give it (spec/14) |
 | `unfit` | what this backend's target cannot give it that it cannot do without (spec/14), whether or not it is on. Not empty means it cannot be turned on here: a screen shows it with its switch disabled and the reason |

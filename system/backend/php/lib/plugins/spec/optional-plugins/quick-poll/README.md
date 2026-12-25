@@ -72,6 +72,8 @@ A `closes` time with no time zone is treated as passed once it has passed everyw
 | element | `quick-poll` | block |  |
 | dashboard | `quick-poll-clear` |  | Clear poll votes |
 | dashboard | `quick-poll-insights` |  | Polls |
+| WebMCP tool | `quick_poll_clear_votes` |  | Clear every vote in the polls named. Each id is a poll's pageId, "#" and its poll key, from quick_poll_list. The person is asked first, and the votes can't be brought back. |
+| WebMCP tool | `quick_poll_list` |  | List every poll on this site that has votes, for its editors: the page, the question, the total and each option's count and share. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

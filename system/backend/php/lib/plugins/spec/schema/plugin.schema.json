@@ -575,6 +575,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "webmcp": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },

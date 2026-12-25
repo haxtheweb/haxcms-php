@@ -1,0 +1,5 @@
+name: fx_webmcp_edit
+title: edit
+description: Conformance fixture.
+operation: fxWebmcpEdit
+tier: 2

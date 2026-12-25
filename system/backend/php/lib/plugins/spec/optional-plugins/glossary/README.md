@@ -15,6 +15,7 @@ At render, the first appearance of each term in running text becomes core's `<vo
 | operation | `glossaryList` | `GET /x/api/v1/plugins/<id>/terms` (anonymous or bearerAuth) | Lists the glossary terms in alphabetical order. |
 | operation | `glossaryCreate` | `POST /x/api/v1/plugins/<id>/terms` (bearerAuth) | Adds a term with its definition and aliases; the entity hooks refuse duplicates and terms without a definition. |
 | CLI command | `hax glossary list` |  | List the site's glossary |
+| WebMCP tool | `glossary_terms` |  | List this site's glossary: each term with its definition and other names for it, alphabetical. Use it to explain a word the way this site does. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

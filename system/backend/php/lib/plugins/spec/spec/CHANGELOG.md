@@ -14,6 +14,31 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Plugins offer WebMCP tools (0.1.0 draft)
+- Change: spec/07 7.3 and 8.3, new `schema/webmcp-tool.schema.json`, `harness/webmcp-tools.mjs`. A plugin declares tools for an agent in the person's browser tab in `registries/webmcp/*.yaml`, each calling one of its own operations (https://github.com/haxtheweb/issues/issues/3515). `comments`, `glossary` and `quick-poll` are the first.
+- Upgrade recipe: nothing for a plugin; to offer a tool, add a declaration. A backend adds `webmcp` to the site contributions response, serves the tier 0 tools at `GET /x/api/v1/plugins/webmcp.json` (none for a private site), and names that address in the page shell when it lists something.
+- Fixture: conformance/fixtures/fx-webmcp; `tests/check-front-end.mjs`.
+
+### The element registry's entries are relative to it (0.1.0 draft)
+- Change: spec/07 8.3. `elements.json` answered absolute URLs built from the editing server's address, wrong on any other host. Entries are now relative to the registry (`./<id>/assets/<file>`), like a static copy's, so there is one format (https://github.com/haxtheweb/issues/issues/3513).
+- Upgrade recipe: nothing for a plugin. A backend returns the engine's `registry` as it is. A reader resolves each entry against the registry's own address; `wc-autoload` already does.
+- Fixture: `tests/check-front-end.mjs`.
+
+### An app may name its plugin's own route with no trailing part (0.1.0 draft)
+- Change: spec/07 (Appstore). A backend rewrote an app's `connection.url` only when it started `/v1/plugins/<id>/`, but the shipped sources (`youtube`, `vimeo`, `giphy`, `unsplash`, `flickr`, `pokeapi`) write `/v1/plugins/<id>`, so their searches went to an address with no host. Both forms are now the plugin's own route.
+- Upgrade recipe: nothing for a plugin. A backend rewrites an address equal to `/v1/plugins/<id>` the same way as one below it.
+- Fixture: `tests/check-front-end.mjs` loads every shipped source.
+
+### Rebuild hooks fire for full rebuilds only (0.1.0 draft)
+- Change: spec/06 (How often `rebuild.*` fires). One outline save fired `rebuild.before` and `rebuild.after` three times, because the `llms.txt` step inside core's managed files fired them too. That step no longer does. A save that rebuilds only the managed files fires them once, after it.
+- Upgrade recipe: nothing for a plugin, unless it acted on `reason: llms` during an ordinary save; use `save`. A backend fires the hooks once per full rebuild, and once after any save that rebuilds only managed files.
+- Fixture: none; each backend counts the calls in its own suite.
+
+### A plugin list says each plugin's category (0.1.0 draft)
+- Change: spec/03 (What is served). Most plugins name no `admin.panel.group`, so a list showed them all under "Other plugins". Each registry entry now carries the manifest's `category`, which every plugin already declares.
+- Upgrade recipe: nothing for a plugin. A backend adds `category` (a string or null) to each registry entry; a screen groups by `admin.panel.group`, then by `category`.
+- Fixture: none; the field is the manifest's own value.
+
 ### An imported site's plugins are offered, not lost (0.1.0 draft)
 - Change: spec/03 (A site's own plugin list). A site made in the browser and imported into a shared HAXcms arrived with its plugins off and nothing saying so. A site zip import now answers the ids in the site's list, for a screen to offer; only the ones the person agrees to are turned on, through the normal enable. A shared deployment still never acts on the list by itself.
 - Upgrade recipe: nothing for a plugin. A backend answers `plugins` from the site zip import and, for a site made from an import, turns on exactly the ids in `build.plugins` (none when it is left out).

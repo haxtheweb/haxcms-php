@@ -1,0 +1,8 @@
+name: glossary_terms
+title: Look up the glossary
+description: >-
+  List this site's glossary: each term with its definition and other names for it, alphabetical. Use it to explain a
+  word the way this site does.
+operation: glossaryList
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

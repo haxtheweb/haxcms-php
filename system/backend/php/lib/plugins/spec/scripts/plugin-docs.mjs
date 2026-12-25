@@ -126,6 +126,7 @@ function section(dir, m) {
   reg("dashboard", "dashboard", (e) => e.id);
   reg("cli", "CLI command", (e) => `hax ${m.id} ${e.command}${e.alias ? ` (hax ${e.alias})` : ""}`);
   reg("merlin", "Merlin", (e) => e.id || e.title || "program");
+  reg("webmcp", "WebMCP tool", (e) => e.name);
   if (!rows.length) return null;
   return [START, "## What it implements", "", "| Kind | Name | Runs when | What this plugin does |", "|---|---|---|---|", ...rows, "", ...(Object.keys(m.entry || {}).length ? [`Each code row matches a docblock (\`Implements hook ...\`, \`Implements operation ...\`) directly above the implementation in ${Object.keys(m.entry).map((rt) => `\`src/${rt}\``).join(" and ")}.`] : []), END].join("\n");
 }

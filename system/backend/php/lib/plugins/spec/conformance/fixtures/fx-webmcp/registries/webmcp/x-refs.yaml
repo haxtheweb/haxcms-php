@@ -1,0 +1,6 @@
+name: fx_webmcp_refs
+title: refs
+description: Conformance fixture.
+operation: fxWebmcpRefs
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

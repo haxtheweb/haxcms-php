@@ -3,6 +3,7 @@
 // Usage: hax-plugin-validate [--json] [--strict] <plugin.yaml | plugin folder> [...]
 // JSON output matches the other HAX validators: [{ file, errors: [{path,message}], warnings: [...] }], plus notes
 // (facts that are not defects; --strict fails on warnings, never on notes) and derivedTags
+import { findOperation, webmcpProblems } from "../harness/webmcp-tools.mjs";
 import { ajv, compileOwn, validateManifest } from "./manifest-schema.mjs";
 import { parse, parseDocument, parseAllDocuments, isMap, isPair, isScalar, visit } from "yaml";
 import { createRequire } from "node:module";
@@ -31,6 +32,7 @@ const validators = {
   theme: own("theme-registry-entry.schema.json"),
   element: own("element-registry-entry.schema.json"),
   merlin: own("merlin-declaration.schema.json"),
+  webmcp: own("webmcp-tool.schema.json"),
   datastores: own("datastores.schema.json"),
   entities: own("entities.schema.json"),
   locale: own("locale-overlay.schema.json"),
@@ -420,6 +422,16 @@ function validatePlugin(manifestPath) {
   for (const f of listFiles(join(dir, "registries/merlin"), [".yaml", ".yml", ".json"])) {
     const d = readAny(f);
     if (d && d.program && d.program.kind === "api" && d.program.operation && !opIds.has(d.program.operation)) err(rel(f), `operation "${d.program.operation}" is not in ${m.openapi || "the plugin's openapi"}`);
+  }
+  // WebMCP tools (spec/07 7.3): each calls one of the plugin's own operations, no further than its tier allows
+  const toolNames = new Set();
+  const toolApi = m.openapi && existsSync(join(dir, m.openapi)) ? readAny(join(dir, m.openapi)) : null;
+  for (const f of listFiles(join(dir, "registries/webmcp"), [".yaml", ".yml", ".json"])) {
+    const d = readAny(f);
+    if (!validators.webmcp(d)) { fmt(validators.webmcp.errors).forEach((e) => err(`${rel(f)}${e.path === "/" ? "" : e.path}`, e.message)); continue; }
+    webmcpProblems(m.id, d, findOperation(toolApi, d.operation)).forEach((message) => err(rel(f), message));
+    if (toolNames.has(d.name)) err(rel(f), `duplicate tool "${d.name}"`);
+    toolNames.add(d.name);
   }
   // declarative UI strings are translated by key: <registry>.<file id>.<dot path> (dashboard.first-steps.action.steps.0.title)
   const declared = (reg, key) => {

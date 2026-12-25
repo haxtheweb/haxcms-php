@@ -4400,6 +4400,10 @@ class HAXCMSSite
         if (!empty($fe['registry'])) {
           $pluginRegistry = "\n" . '  <meta name="hax-plugin-registry" content="x/api/v1/plugins/elements.json">';
         }
+        // the plugins' WebMCP tools for anyone (spec/07 7.3), registered next to core's
+        if (count(HAXCMSPluginFrontEnd::publicTools($fe, $this))) {
+          $pluginRegistry .= "\n" . '  <meta name="hax-plugin-webmcp" content="x/api/v1/plugins/webmcp.json">';
+        }
       }
       // the site's keywords (HAXCMSSiteDiscovery): its main subjects, for
       // search engines and agents reading the head

@@ -10,7 +10,7 @@ include_once __DIR__ . '/HAXCMSPluginSystem.php';
 
 class HAXCMSPluginFrontEnd
 {
-    const EMPTY_LISTS = ['autoloader' => [], 'registry' => [], 'apps' => [], 'stax' => [], 'merlin' => [], 'admin' => []];
+    const EMPTY_LISTS = ['autoloader' => [], 'registry' => [], 'apps' => [], 'stax' => [], 'merlin' => [], 'admin' => [], 'webmcp' => []];
 
     /** The absolute base URL of a site (https://host/sites/demo/), or of the HAXcms root when $siteName is empty. */
     public static function baseUrl($haxcms, $siteName = '')
@@ -52,6 +52,20 @@ class HAXCMSPluginFrontEnd
             error_log('plugin front end: ' . $e->getMessage());
             return self::EMPTY_LISTS;
         }
+    }
+
+    /**
+     * The tools an agent in anyone's tab may use (spec/07 7.3): tier 0 of what frontEndFor gives. A private site
+     * offers none, as core registers none there.
+     */
+    public static function publicTools(array $fe, $site)
+    {
+        if (!$site || !empty($site->manifest->metadata->site->settings->private)) {
+            return [];
+        }
+        return array_values(array_filter($fe['webmcp'] ?? [], function ($tool) {
+            return $tool['tier'] === 0;
+        }));
     }
 
     /**

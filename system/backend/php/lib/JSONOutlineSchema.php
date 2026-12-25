@@ -12,7 +12,7 @@ include_once dirname(__FILE__) . '/HAXCMSCoreLog.php';
 include_once 'JSONOutlineSchemaItem.php';
 include_once dirname(__FILE__) . '/Licenses.php';
 
-class JSONOutlineSchema
+class JSONOutlineSchema implements JsonSerializable
 {
     // top-level site.json keys load() reads; items are rebuilt separately.
     // Mirrors JSONOutlineSchema.TOP_LEVEL_KEYS in haxcms-nodejs.
@@ -39,6 +39,20 @@ class JSONOutlineSchema
         $this->license = 'by-sa';
         $this->metadata = new stdClass();
         $this->items = array();
+    }
+
+    /**
+     * Security (SEC-ROUTE): what an answer holds of the outline. Where the
+     * file is on the server (file) is for this process only and is never part
+     * of it, whichever route sends the outline. Mirrors haxcms-nodejs, where
+     * the property is not enumerable.
+     */
+    #[\ReturnTypeWillChange]
+    public function jsonSerialize()
+    {
+        $schema = get_object_vars($this);
+        unset($schema['file']);
+        return $schema;
     }
 
     /**

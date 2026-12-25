@@ -1,0 +1,5 @@
+name: fx_webmcp_no_site
+title: no site
+description: Conformance fixture.
+operation: fxWebmcpNoSite
+tier: 2

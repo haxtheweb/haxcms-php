@@ -1,8 +1,8 @@
 # Dailymotion videos (community pack)
 
-**Today:** `HAXAppStoreService.loadBaseAppStore()` adds the Dailymotion app to every editor.
+**Before:** core added the Dailymotion app to every editor. Now it is there only while this plugin is on.
 
-**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/dailymotion.json`). The browser calls `api.dailymotion.com` directly, as it does today. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
+**As a plugin:** a pack holding that appstore fragment, unchanged (`registries/appstore/dailymotion.json`). haxcms-php and haxcms-nodejs send its searches to `api.dailymotion.com` through their own app store search, as they did when it was in core. Turning it on adds the app to the editor's app list. Turning it off removes the app, and content already inserted keeps working.
 
 ## Hooks and entry points
 None. A pack is declarative: it contributes one appstore fragment.
