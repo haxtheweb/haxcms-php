@@ -31,6 +31,17 @@
     "haxProperties": {
       "type": "string",
       "description": "Path to the element's *.haxProperties.json, in this plugin or as a package specifier (validated with hax-schema when installed). Required for role block."
+    },
+    "xapi": {
+      "description": "What the block tells learner progress (spec/07 Element roles): the statements it sends and whether finishing it counts toward a page being done, or tracks: false for a block that sends nothing on purpose. Role block only. The tag is the entry's own.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/tracked"
+        },
+        {
+          "$ref": "#/$defs/silent"
+        }
+      ]
     }
   },
   "if": {
@@ -44,5 +55,136 @@
     "required": [
       "haxProperties"
     ]
+  },
+  "$defs": {
+    "tracked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verbs",
+        "objectType"
+      ],
+      "properties": {
+        "verbs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "answered",
+              "attempted",
+              "completed",
+              "experienced",
+              "progressed",
+              "interacted"
+            ]
+          },
+          "description": "Every verb the block can send."
+        },
+        "objectType": {
+          "type": "string",
+          "pattern": "^https?://\\S+$",
+          "description": "The xAPI activity type of what the learner acts on."
+        },
+        "interactionType": {
+          "enum": [
+            "true-false",
+            "choice",
+            "fill-in",
+            "long-fill-in",
+            "matching",
+            "performance",
+            "sequencing",
+            "likert",
+            "numeric",
+            "other"
+          ],
+          "description": "For a question (cmi.interaction)."
+        },
+        "definition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "description": "The parts of the activity definition a statement carries."
+        },
+        "response": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "What result.response holds, in words."
+        },
+        "result": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "description": "The parts of the result a statement carries."
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "description": "The parts of the context a statement carries."
+        },
+        "countsTowardCompletion": {
+          "type": "boolean",
+          "description": "true: a page is not done until this block is. Needs done."
+        },
+        "done": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "When the block is done, in words. Editors read it."
+        }
+      },
+      "if": {
+        "properties": {
+          "countsTowardCompletion": {
+            "const": true
+          }
+        },
+        "required": [
+          "countsTowardCompletion"
+        ]
+      },
+      "then": {
+        "required": [
+          "done"
+        ]
+      }
+    },
+    "silent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tracks",
+        "reason"
+      ],
+      "properties": {
+        "tracks": {
+          "const": false
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Why it sends nothing. Editors read it."
+        },
+        "readingCheckpoint": {
+          "type": "boolean",
+          "description": "true: page reading notes when the block was on screen."
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "xapi": false
+    }
   }
 }

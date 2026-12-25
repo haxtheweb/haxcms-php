@@ -1,0 +1,10 @@
+specVersion: "0.1.0"
+id: fx-xapi
+uuid: 5b0c1a52-6f8e-4d0a-9a57-0c3f6b2f7d11
+title: fx-xapi (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php

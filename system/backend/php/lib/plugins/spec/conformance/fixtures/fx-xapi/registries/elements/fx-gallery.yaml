@@ -1,0 +1,8 @@
+tag: fx-gallery
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+# sends a statement, never required
+xapi:
+  verbs: [interacted]
+  objectType: http://adlnet.gov/expapi/activities/interaction

@@ -1,0 +1,48 @@
+{
+  "fx-aside": {
+    "tag": "fx-aside",
+    "tracks": false,
+    "reason": "content to read",
+    "readingCheckpoint": true
+  },
+  "fx-divider": {
+    "tag": "fx-divider",
+    "tracks": false,
+    "reason": "decoration",
+    "readingCheckpoint": false
+  },
+  "fx-gallery": {
+    "tag": "fx-gallery",
+    "event": "user-engagement",
+    "verbs": [
+      "interacted"
+    ],
+    "objectType": "http://adlnet.gov/expapi/activities/interaction",
+    "result": [],
+    "countsTowardCompletion": false
+  },
+  "fx-quiz": {
+    "tag": "fx-quiz",
+    "event": "user-engagement",
+    "verbs": [
+      "attempted",
+      "answered"
+    ],
+    "objectType": "http://adlnet.gov/expapi/activities/cmi.interaction",
+    "interactionType": "choice",
+    "definition": [
+      "name",
+      "choices"
+    ],
+    "response": "the choice made",
+    "result": [
+      "completion",
+      "response"
+    ],
+    "context": [
+      "extensions.round"
+    ],
+    "countsTowardCompletion": true,
+    "done": "answered"
+  }
+}

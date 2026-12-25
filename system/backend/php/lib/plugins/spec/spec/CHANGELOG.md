@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### A plugin's blocks count toward learner progress (0.1.0 draft)
+- Change: spec/07 (Element roles) and 8.3, new `xapi` in `schema/element-registry-entry.schema.json`, `harness/xapi-vocabulary.mjs`. Core knew what its own blocks track from a list built in, so a poll or any other plugin block was never waited for and showed as undeclared (https://github.com/haxtheweb/issues/issues/3507). `quick-poll` counts now; `page-feedback` and `pokeapi` say they send nothing.
+- Upgrade recipe: a plugin with a `role: block` element adds `xapi` to its registry file: what it sends, or `tracks: false` with a reason. If the element has a static `xapiVocabulary`, copy it. A backend serves the engine's `xapi` at `GET /x/api/v1/plugins/xapi.json` and names it in the page shell when it lists something; a static build writes it beside `registry.json`.
+- Fixture: conformance/fixtures/fx-xapi; tests/fixtures/element-entries; `tests/check-front-end.mjs`.
+
 ### Content plugins apply on every page change (0.1.0 draft)
 - Change: spec/07 8.2 and 8.3. Moving to another page drew that page's own file, so what a plugin did in `render.before.content` or `render.after.content` showed only on the page a visitor landed on, and a static copy lost its live-only notices the same way (https://github.com/haxtheweb/issues/issues/3518). The page shell now names where the drawn content is.
 - Upgrade recipe: nothing for a plugin. A backend serves `GET /x/api/v1/plugins/content.html?page=<id>` and names it in the page shell when a plugin that is on subscribes to either stage; a static build writes the files.

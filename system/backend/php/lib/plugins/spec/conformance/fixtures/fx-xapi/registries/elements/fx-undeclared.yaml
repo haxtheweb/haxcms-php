@@ -1,0 +1,5 @@
+tag: fx-undeclared
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+# nobody has said what it tracks

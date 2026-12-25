@@ -1,0 +1,6 @@
+tag: x-injected
+path: frontend/dist/fx.js
+role: injected
+xapi:
+  verbs: [answered]
+  objectType: http://adlnet.gov/expapi/activities/cmi.interaction

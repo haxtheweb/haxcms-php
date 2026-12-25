@@ -10,7 +10,7 @@ include_once __DIR__ . '/HAXCMSPluginSystem.php';
 
 class HAXCMSPluginFrontEnd
 {
-    const EMPTY_LISTS = ['autoloader' => [], 'registry' => [], 'apps' => [], 'stax' => [], 'merlin' => [], 'admin' => [], 'webmcp' => []];
+    const EMPTY_LISTS = ['autoloader' => [], 'registry' => [], 'apps' => [], 'stax' => [], 'merlin' => [], 'admin' => [], 'webmcp' => [], 'xapi' => []];
 
     /** The absolute base URL of a site (https://host/sites/demo/), or of the HAXcms root when $siteName is empty. */
     public static function baseUrl($haxcms, $siteName = '')

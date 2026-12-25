@@ -1,0 +1,8 @@
+tag: x-no-done
+path: frontend/dist/fx.js
+role: block
+haxProperties: frontend/dist/fx.haxProperties.json
+xapi:
+  verbs: [answered]
+  objectType: http://adlnet.gov/expapi/activities/cmi.interaction
+  countsTowardCompletion: true

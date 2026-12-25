@@ -119,6 +119,7 @@ A backend delivers what plugins add to the front end through the payloads it alr
 - **Appstore** (`generateAppStore`): `autoloader` gains `tag: { import, haxProperties }` for every `role: block` element of an active plugin, after core's entries. A plugin's blocks are on while the plugin is on: the core block chooser (`enabledBlocks`) lists core blocks only, so it does not filter them. `apps` and `stax` gain the plugins' `registries/appstore` fragments. An app whose `connection.url` is `/v1/plugins/<id>` or starts `/v1/plugins/<id>/` gets the site's protocol, `<host><site path>x/api/v1/plugins/<id>/...`, and the `X-HAXCMS-Site-Token` header.
 - **Element registry**: core's `wc-registry.json` stays the built-in file, untouched. A second registry, `GET /x/api/v1/plugins/elements.json` (public, like assets), answers `tag: path` for the elements of every installed plugin that is not refused, not only active ones, so blocks already placed keep rendering after their plugin is turned off; `{}` when there are none. Each path is relative to the registry's own address (`./<id>/assets/<file>`), the format a static copy's `registry.json` uses, so a registry is right on whatever host serves it; `wc-autoload` resolves it there and keeps the same-origin rule. When it is not empty, the page shell a backend generates carries `<meta name="hax-plugin-registry" content="x/api/v1/plugins/elements.json">`, and `wc-autoload` loads every such registry after the built-in one and merges them into one list; built-in tags win. A meta tag rather than an inline script keeps a CSP enforceable (8.2 item 8). A static copy names its own registry the same way (8.2 item 4).
 - **Site contributions** (`GET /x/api/v1/plugins/contributions`): `merlin` lists `{ plugin, option, program? }` for each `registries/merlin` declaration of an active plugin, a `kind: module` program's `module` as its asset URL; `admin` lists `{ plugin, tag, import }` for `role: admin` elements. `webmcp` lists the active plugins' tools (7.3), each with the operation's `method`, its `url` relative to the site, `inputs` (which go in the path, the query and the body) and `inputSchema`. This response needs a sign-in, so the tier 0 tools are also at `GET /x/api/v1/plugins/webmcp.json` as `{ tools }`, public like the element registry and empty for a private site; the page shell names it in `<meta name="hax-plugin-webmcp">` when it lists something. The system contributions response carries `merlin` and `admin` for the system engine, its files under `system/api/v1/plugins/<id>/assets/` and the HAXcms root as the base.
+- **What blocks track.** `GET /x/api/v1/plugins/xapi.json` answers the `xapi` entries (Element roles) of the plugins that are on, by tag, in the shape of core's own vocabulary; `{}` when there are none. Public, like the element registry, since progress is kept in each visitor's browser. The page shell names it in `<meta name="hax-plugin-xapi" content="x/api/v1/plugins/xapi.json">` when it lists something, and the front end adds the entries to core's. A static copy writes the entries of the blocks it carries to `files/haxcms-managed/plugins/xapi.json` and names that file.
 - **Page content.** The front end draws each page's content itself on every page change. When a plugin that is on subscribes to `render.before.content` or `render.after.content`, the page shell carries `<meta name="hax-plugin-content" content="x/api/v1/plugins/content.html?page={id}">`, and for visitors the front end reads the page from there, `{id}` replaced with the page's id, instead of from the page's own file. The answer is the page's stored content after those two stages, run in `dynamic` mode with no user; no other stage runs. It is public, and an unpublished or unknown page is 404; the front end then reads the page's file. Someone signed in always works with the page's stored content, so what a plugin adds is never saved into a page. A static copy writes the same content to `files/haxcms-managed/page-content/<id>.html` (in `publish` mode, with the notices of 8.2 item 4 in place) and names it the same way. A site with no such plugin names nothing and reads its page files.
 - The editor imports a same-origin absolute URL as it is, and only same-origin ones: a cross-origin plugin URL is refused like any untrusted autoloader import.
 
@@ -215,6 +216,32 @@ The validator checks a pack's skeleton `choices` against the schema, refuses a d
 ## Element roles
 
 `registries/elements/*.yaml` entries take a `role`: `block` (authors insert it; needs `haxProperties`; feeds the appstore autoloader), `injected` (the plugin places it in pages, for example through `render.after.body`), or `admin` (loaded into the dashboard or editor chrome, never into page content). Prefer a dashboard contribution (below) over an `admin` element when existing dashboard elements can do the job.
+
+**What a block tracks (`xapi`).** Learner progress decides whether a page is done, the Insights activity report counts what learners can do, and the editor's "What's tracked" view labels each block. All three read a vocabulary of the blocks core ships. A plugin's block joins it with an `xapi` entry on its registry file:
+
+```yaml
+xapi:
+  verbs: [answered]                  # answered, attempted, completed, experienced, progressed, interacted
+  objectType: http://adlnet.gov/expapi/activities/cmi.interaction
+  interactionType: choice            # for a question
+  result: [completion, response]     # what a statement carries
+  countsTowardCompletion: true       # a page is not done until this block is
+  done: voted                        # when that is, in words; required when it counts
+```
+
+A block that sends nothing on purpose says so, so "no entry" only ever means nobody has decided:
+
+```yaml
+xapi:
+  tracks: false
+  reason: content to read; there is nothing to answer or finish
+  readingCheckpoint: true            # page reading notes when it was on screen
+```
+
+- The entry describes statements; it does not send them. The element fires `user-engagement` itself, and a block that counts must send a statement whose `result.completion` is `true` when it is done, or the page can never be.
+- Only `role: block` may carry it, and the tag is the entry's own. Core's blocks keep their own entries: a plugin cannot change what a core tag counts for.
+- Entries apply while the plugin is on. Turned off, its blocks still render (8.3) but no page waits for them.
+- An engine leaves out an entry that breaks a rule the schema has (`harness/xapi-vocabulary.mjs`).
 
 ## Admin contributions (dashboard and site)
 

@@ -196,6 +196,41 @@ class PluginFrontEndTest extends TestCase
         $this->assertContains(['get', '/webmcp.json', false], HAXCMSPluginRoutes::PLATFORM_ROUTES);
     }
 
+    /** haxtheweb/issues#3507: the same vocabulary haxcms-nodejs gives, one refused block for every rule. */
+    public function testPluginsSayWhatTheirBlocksTrack(): void
+    {
+        $dir = $this->spec . '/conformance/fixtures/fx-xapi';
+        $site = ['id' => '00000000-0000-4000-8000-000000000001', 'name' => 'demo', 'path' => sys_get_temp_dir()];
+        $e = new HAXCMSPluginEngine(['specDir' => $this->spec, 'site' => $site]);
+        $e->load([$dir], ['enabled' => ['fx-xapi']]);
+        $base = 'https://haxcms.example.edu/sites/demo/';
+        // the same document, key order included
+        $this->assertSame(
+            json_encode(json_decode(file_get_contents("$dir/xapi.expected.json"), true)),
+            json_encode($e->frontEnd($base)['xapi'])
+        );
+        $e->disable('fx-xapi');
+        $this->assertSame([], $e->frontEnd($base)['xapi'], 'a disabled plugin counts toward nothing');
+
+        $system = new HAXCMSPluginEngine(['specDir' => $this->spec, 'site' => null]);
+        $system->load([$dir], ['enabled' => ['fx-xapi']]);
+        $this->assertSame([], $system->frontEnd('https://haxcms.example.edu/')['xapi']);
+    }
+
+    public function testXapiJsonIsASitesOwnPublicMap(): void
+    {
+        $this->assertContains(['get', '/xapi.json', false], HAXCMSPluginRoutes::SITE_PLATFORM_ROUTES);
+        $m = new ReflectionMethod(HAXCMSPluginRoutes::class, 'elements');
+        $m->setAccessible(true);
+        $get = (object) ['method' => 'GET'];
+        $this->assertFalse($m->invoke(null, 'xapi.json', null, $get), 'the system has no pages to count');
+        ob_start();
+        $answered = $m->invoke(null, 'xapi.json', (object) ['manifest' => new stdClass()], $get);
+        $body = ob_get_clean();
+        $this->assertTrue($answered);
+        $this->assertSame('{}', $body);
+    }
+
     public function testPlatformRoutesListElementsJsonWithoutCredentials(): void
     {
         $this->assertContains(['get', '/elements.json', false], HAXCMSPluginRoutes::PLATFORM_ROUTES);

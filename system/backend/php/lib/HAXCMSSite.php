@@ -4414,6 +4414,10 @@ class HAXCMSSite
         if (count(HAXCMSPluginFrontEnd::publicTools($fe, $this))) {
           $pluginRegistry .= "\n" . '  <meta name="hax-plugin-webmcp" content="x/api/v1/plugins/webmcp.json">';
         }
+        // what the plugins' blocks track (spec/07 8.3), so they count toward learner progress
+        if (!empty($fe['xapi'])) {
+          $pluginRegistry .= "\n" . '  <meta name="hax-plugin-xapi" content="x/api/v1/plugins/xapi.json">';
+        }
       }
       // the site's keywords (HAXCMSSiteDiscovery): its main subjects, for
       // search engines and agents reading the head
