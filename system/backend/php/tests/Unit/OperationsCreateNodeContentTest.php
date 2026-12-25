@@ -103,7 +103,7 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->ops->params = $params + array('site' => array('name' => $this->siteName), 'site_token' => 'token');
         $result = $this->ops->createNode();
         $this->assertSame(400, $result['__failed']['status']);
-        $this->assertSame('Invalid page: ' . $field . ' must be text', $result['__failed']['message']);
+        $this->assertSame('Invalid ' . $field . ' value', $result['__failed']['message']);
         $this->assertSame($before, file_get_contents($manifest), 'nothing was written');
     }
 
@@ -113,7 +113,7 @@ class OperationsCreateNodeContentTest extends TestCase
             'title' => array(array('node' => array('title' => array('a' => 1))), 'title'),
             'id' => array(array('node' => array('title' => 'A', 'id' => array('x'))), 'id'),
             'contents' => array(array('node' => array('title' => 'A', 'contents' => array('x'))), 'contents'),
-            'parent' => array(array('node' => array('title' => 'A'), 'parent' => array('x')), 'parent'),
+            'parent' => array(array('items' => array(array('title' => 'A', 'parent' => array('x')))), 'parent'),
             'second of a list' => array(array('items' => array(array('title' => 'A'), array('title' => 'B', 'slug' => array('x')))), 'slug'),
         );
     }

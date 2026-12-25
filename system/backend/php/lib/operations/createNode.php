@@ -55,13 +55,16 @@ trait OperationsRouteCreateNode {
   }
   /**
    * The first field of a page to be created that holds a list or an object
-   * where text (or a number) belongs, or '' when all are fine. The list of
-   * fields is the same in haxcms-nodejs createNode.
+   * where text (or a number) belongs, or '' when all are fine. A single
+   * page's parent and description are not looked at: anything but text there
+   * counts as none (haxtheweb/issues#3394). Mirrors haxcms-nodejs createNode.
    */
   private function requestedPageFieldNotText($nodeParams, $hasItems) {
-    $fields = array('id', 'title', 'slug', 'parent', 'location', 'description', 'content', 'contents', 'duplicate');
-    // a single page keeps its details in node, its parent and description beside it
-    $pages = $hasItems ? $nodeParams['items'] : array($nodeParams['node'], array_intersect_key($nodeParams, array('parent' => 1, 'description' => 1)));
+    $fields = array('id', 'title', 'slug', 'location', 'content', 'contents', 'duplicate');
+    $pages = $hasItems ? $nodeParams['items'] : array($nodeParams['node']);
+    if ($hasItems) {
+      $fields[] = 'parent';
+    }
     foreach ($pages as $page) {
       foreach ($fields as $field) {
         if (isset($page[$field]) && !is_scalar($page[$field])) {
@@ -121,11 +124,12 @@ trait OperationsRouteCreateNode {
       }
       // a page's own fields are text (or left out): a list or an object there
       // is refused before anything is written (same in haxcms-nodejs)
-      if ($this->requestedPageFieldNotText($nodeParams, $hasItems) !== '') {
+      $notText = $this->requestedPageFieldNotText($nodeParams, $hasItems);
+      if ($notText !== '') {
         return array(
           '__failed' => array(
             'status' => 400,
-            'message' => 'Invalid page: ' . $this->requestedPageFieldNotText($nodeParams, $hasItems) . ' must be text',
+            'message' => 'Invalid ' . $notText . ' value',
           )
         );
       }
