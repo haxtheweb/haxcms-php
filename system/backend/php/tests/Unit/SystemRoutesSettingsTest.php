@@ -121,6 +121,10 @@ class SystemRoutesSettingsTest extends TestCase
 
     protected function setUp(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         $this->settingsPath = dirname(__DIR__, 2) . '/lib/systemRoutes/v1/settings.php';
         $this->savedHaxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
         $this->savedGet = $_GET;
@@ -145,6 +149,10 @@ class SystemRoutesSettingsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
@@ -411,10 +419,10 @@ class SystemRoutesSettingsTest extends TestCase
         $this->assertSame(200, $result['data']['status']);
         $data = $result['data']['data'];
         $this->assertSame(
-            array('youtube', 'vimeo', 'giphy', 'unsplash', 'flickr', 'anthropic'),
+            array('anthropic'),
             array_keys($data)
         );
-        $this->assertSame('', $data['youtube']);
+        $this->assertSame('', $data['anthropic']);
         // api-keys GET feeds the client header token.
         $this->assertSame(array(array('client-token', 'admin')), $this->haxcms()->tokenCalls);
     }
@@ -434,18 +442,19 @@ class SystemRoutesSettingsTest extends TestCase
         $this->haxcms()->activeUserName = 'admin';
 
         $result = $this->runHandler('v1/configuration/api-keys', 'PATCH', array(
-            'apiKeys' => array('youtube' => '  yt-key  '),
+            'apiKeys' => array('anthropic' => '  ant-key  '),
         ), array(), array(
             'HTTP_X_HAXCMS_USER_TOKEN' => 'client-token',
         ));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame('yt-key', $result['data']['data']['youtube']);
-        $this->assertSame('', $result['data']['data']['vimeo']);
+        $this->assertSame('ant-key', $result['data']['data']['anthropic']);
+        // a media source is its plugin's (haxtheweb/issues#3567)
+        $this->assertArrayNotHasKey('vimeo', $result['data']['data']);
         $filePath = $this->configDir . '/settings/apiKeys.json';
         $this->assertFileExists($filePath);
         $stored = json_decode(file_get_contents($filePath), true);
-        $this->assertSame('yt-key', $stored['youtube']);
+        $this->assertSame('ant-key', $stored['anthropic']);
     }
 
     public function testApiKeysPatchFailsWithMissingPayload(): void

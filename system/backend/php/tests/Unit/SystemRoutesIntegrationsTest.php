@@ -39,6 +39,10 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function setUp(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         $this->integrationsPath =
           dirname(__DIR__, 2) . '/lib/systemRoutes/v1/integrations.php';
         $this->savedHaxcms = isset($GLOBALS['HAXCMS']) ? $GLOBALS['HAXCMS'] : null;
@@ -55,6 +59,10 @@ class SystemRoutesIntegrationsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         if ($this->savedHaxcms !== null) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
         } else {
@@ -291,6 +299,9 @@ class SystemRoutesIntegrationsTest extends TestCase
             'stax' => array((object) array('title' => 'cfg-stax')),
             'autoloader' => array('x-foo'),
         );
+        // core offers a keyed source only where its plugin cannot, such as
+        // HAXiam (haxtheweb/issues#3567)
+        $this->haxcms()->config->iam = true;
         $this->setSiteTokenHeader('site-token-123');
         $result = $this->runHandler(
             'v1/integrations/app-store',
@@ -302,7 +313,12 @@ class SystemRoutesIntegrationsTest extends TestCase
         // source that needs no key,
         // then the site connection JSON appended last.
         $apps = $result['data']['apps'];
-        $this->assertCount(3, $apps);
+        $this->assertSame(
+            array('Youtube', 'Wikipedia', null),
+            array_map(function ($app) {
+                return $app['details']['title'] ?? null;
+            }, $apps)
+        );
         // The YouTube app's connection was rewritten to the on-prem broker.
         $connection = $apps[0]['connection'];
         $this->assertSame('Youtube', $apps[0]['details']['title']);

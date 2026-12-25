@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../APIKeysService.php';
+include_once dirname(__FILE__) . '/../HAXCMSMediaSourcePlugins.php';
 trait OperationsRouteGetApiKeys {
   public function getApiKeys() {
     if (!isset($this->params['user_token']) || !$GLOBALS['HAXCMS']->validateRequestToken($this->params['user_token'], $GLOBALS['HAXCMS']->getActiveUserName())) {
@@ -25,7 +26,7 @@ trait OperationsRouteGetApiKeys {
       );
     }
     try {
-      $apiKeys = HAXCMSAPIKeysService::readAPIKeys($GLOBALS['HAXCMS']);
+      $apiKeys = HAXCMSMediaSourcePlugins::readSettingsKeys($GLOBALS['HAXCMS']);
       return array(
         'status' => 200,
         'data' => $apiKeys,

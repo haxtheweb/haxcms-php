@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../APIKeysService.php';
+include_once dirname(__FILE__) . '/../HAXCMSMediaSourcePlugins.php';
 trait OperationsRouteSaveApiKeys {
   private function resolveApiKeysPayload() {
     $source = null;
@@ -55,7 +56,7 @@ trait OperationsRouteSaveApiKeys {
       );
     }
     try {
-      $apiKeys = HAXCMSAPIKeysService::writeAPIKeys($GLOBALS['HAXCMS'], $payload);
+      $apiKeys = HAXCMSMediaSourcePlugins::saveSettingsKeys($GLOBALS['HAXCMS'], $payload);
       return array(
         'status' => 200,
         'data' => $apiKeys,

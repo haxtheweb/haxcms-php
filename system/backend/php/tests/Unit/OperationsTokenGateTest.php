@@ -33,6 +33,10 @@ class OperationsTokenGateTest extends TestCase
 
     protected function setUp(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         if (isset($GLOBALS['HAXCMS'])) {
             $this->savedHaxcms = $GLOBALS['HAXCMS'];
         }
@@ -48,6 +52,10 @@ class OperationsTokenGateTest extends TestCase
 
     protected function tearDown(): void
     {
+        // where plugins are read from, and the engines, are kept for a request; not from one test to the next
+        if (class_exists('HAXCMSPluginSystem', false)) {
+            HAXCMSPluginSystem::configure(array());
+        }
         if (isset($this->savedHaxcms)) {
             $GLOBALS['HAXCMS'] = $this->savedHaxcms;
             $this->savedHaxcms = null;
@@ -171,16 +179,9 @@ class OperationsTokenGateTest extends TestCase
         $this->ops->params = array('user_token' => 'good');
         $result = $this->ops->getApiKeys();
         $this->assertSame(200, $result['status']);
-        // readAPIKeys against an empty config dir returns the normalized
-        // empty-key map: every supported provider mapped to ''.
-        $expected = array(
-            'youtube' => '',
-            'vimeo' => '',
-            'giphy' => '',
-            'unsplash' => '',
-            'flickr' => '',
-            'anthropic' => '',
-        );
+        // an empty config dir returns every provider core keeps a key for
+        // mapped to ''; the media sources are plugins (haxtheweb/issues#3567)
+        $expected = array('anthropic' => '');
         $this->assertSame($expected, $result['data']);
     }
 
@@ -197,10 +198,7 @@ class OperationsTokenGateTest extends TestCase
         $this->ops->params = array('user_token' => 'good');
         $result = $this->ops->getApiKeys();
         $this->assertSame(200, $result['status']);
-        $this->assertSame('yt-key', $result['data']['youtube']);
-        $this->assertSame('sk-xxx', $result['data']['anthropic']);
-        // unsupported/absent providers normalize to ''
-        $this->assertSame('', $result['data']['vimeo']);
-        $this->assertSame('', $result['data']['giphy']);
+        // a plugin's key is never sent back
+        $this->assertSame(array('anthropic' => 'sk-xxx'), $result['data']);
     }
 }

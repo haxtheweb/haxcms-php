@@ -2214,9 +2214,9 @@ class HAXCMSPluginEngine
             foreach ($registryFiles($x, 'appstore') as $frag) {
                 foreach ($frag['apps'] ?? [] as $app) {
                     $c = $app['connection'] ?? [];
-                    $own = "/v1/plugins/{$x->id}/";
+                    $own = "/v1/plugins/{$x->id}";
                     // an app pointing at the plugin's own routes is rewritten to this site's API, like core's Local files
-                    if (isset($c['url']) && is_string($c['url']) && strpos($c['url'], $own) === 0) {
+                    if (isset($c['url']) && is_string($c['url']) && ($c['url'] === $own || strpos($c['url'], "$own/") === 0)) {
                         $headers = $c['headers'] ?? [];
                         if ($siteToken !== '') {
                             $headers['X-HAXCMS-Site-Token'] = $siteToken;

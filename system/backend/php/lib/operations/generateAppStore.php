@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../APIKeysService.php';
+include_once dirname(__FILE__) . '/../HAXCMSMediaSourcePlugins.php';
 trait OperationsRouteGenerateAppStore {
   private function generateAppStoreProviderConnectionMap() {
     return array(
@@ -231,10 +232,19 @@ trait OperationsRouteGenerateAppStore {
       )
     ) {
       $haxService = new HAXAppStoreService();
+      // the sources that need a key are plugins (haxtheweb/issues#3567); core
+      // offers one only where its plugin cannot (lib/HAXCMSMediaSourcePlugins.php)
+      $coreSources = HAXCMSMediaSourcePlugins::moveSavedKeys($GLOBALS['HAXCMS']);
       $effectiveAPIKeys = HAXCMSAPIKeysService::readEffectiveAPIKeys($GLOBALS['HAXCMS']);
       $baseApps = $haxService->baseSupportedApps();
       $loadKeys = array();
       foreach ($baseApps as $key => $app) {
+        if (
+          in_array($key, HAXCMSMediaSourcePlugins::SOURCES, true) &&
+          !in_array($key, $coreSources, true)
+        ) {
+          continue;
+        }
         if (
           isset($effectiveAPIKeys[$key]) &&
           trim((string) $effectiveAPIKeys[$key]) !== ''
