@@ -12,7 +12,7 @@ name: haxiam nightly
 # sites. haxcms-nodejs runs the same checks against its haxiam-managed mode
 # (.github/workflows/haxiam-nightly.yml there).
 #
-# Like backend-parity, it does not run on pull requests: it runs the default
+# Like the contract check (haxtheweb/haxcms-contract), it does not run on pull requests: it runs the default
 # branch nightly and on demand (choose a branch to test it before merging).
 # Failures turn the run red; with the optional HAX_ISSUES_TOKEN secret it also
 # opens or comments on a `[nightly] haxiam: haxcms-php <check>` issue in
