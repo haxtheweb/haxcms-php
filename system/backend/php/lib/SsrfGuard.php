@@ -640,7 +640,7 @@ class SsrfGuard
      * redirect (the plugin engine checks a plugin's egress list per hop,
      * spec/13 of the plugin spec).
      */
-    public static function safeFetchOnce($url, $method = 'GET', array $headers = array(), $body = null, $maxBytes = null)
+    public static function safeFetchOnce($url, $method = 'GET', array $headers = array(), $body = null, $maxBytes = null, $timeoutMs = null)
     {
         $limit = self::resolveMaxBytes($maxBytes);
         $resolved = self::resolveAndValidate($url);
@@ -649,7 +649,7 @@ class SsrfGuard
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($ch, CURLOPT_HEADER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, self::$SAFE_TIMEOUT);
+        curl_setopt($ch, CURLOPT_TIMEOUT_MS, $timeoutMs === null ? self::$SAFE_TIMEOUT * 1000 : (int) $timeoutMs);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, strtoupper((string) $method));
         if (defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {

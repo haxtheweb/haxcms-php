@@ -4721,6 +4721,46 @@ paths:
                 type: object
                 additionalProperties:
                   $ref: "#/components/schemas/PluginXapiEntry"
+  /x/api/v1/plugins/insights.check:
+    post:
+      tags:
+        - plugins
+      operationId: checkSiteInsights
+      summary: Get results plugins add to this site's checks, such as outside audit scores
+      description: >-
+        Asks the plugins that are on for results of the `insights.check` contract (haxcms-plugins
+        schema/core-contracts.yaml) by result name, for example `audit.pagespeed`. Without `fresh`
+        each gives back what it saved and nothing is sent to another service. With `fresh` the named
+        results are made again, which can take up to a minute and is limited to 20 per 15 minutes for
+        each user and site. `providers` lists the installed plugins that could answer, so a screen
+        can offer to turn one on or finish its settings.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightsCheckRequest"
+      responses:
+        "200":
+          description: Results by name, and who could provide them
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/InsightsCheckResults"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /x/api/v1/plugins/content.html:
     get:
       tags:
@@ -7434,6 +7474,93 @@ components:
           items:
             type: object
             additionalProperties: true
+    InsightsCheckRequest:
+      type: object
+      properties:
+        provides:
+          type: array
+          description: Result names to ask for; every result when left out. Required with `fresh`.
+          minItems: 1
+          maxItems: 20
+          items:
+            type: string
+            pattern: "^[a-z][a-z0-9-]*(\\.[a-z0-9-]+)+$"
+        pages:
+          type: array
+          description: Page ids to look at; the whole site when left out.
+          maxItems: 500
+          items:
+            type: string
+            maxLength: 200
+        url:
+          type: string
+          description: The public http(s) address to check; the site's own address when left out.
+          maxLength: 2000
+        fresh:
+          type: boolean
+          description: Make new results instead of giving back the saved ones.
+          default: false
+    InsightsCheckResult:
+      type: object
+      required: [plugin, status]
+      properties:
+        plugin:
+          type: string
+        status:
+          type: string
+          enum: [ok, partial, unavailable]
+        reason:
+          type: string
+          description: >-
+            Why a result is unavailable: not-checked, no-address, whole-host, key, rate-limited,
+            unreachable or failed.
+        checkedAt:
+          type: string
+          nullable: true
+          description: When the result was made (ISO 8601).
+        findings:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        summary:
+          type: object
+          additionalProperties: true
+          description: >-
+            For an outside audit: the `url` checked, the service's `report` page and `scores`, each
+            with id, title, value, max and tone (good, fair or poor).
+      additionalProperties: true
+    InsightsCheckResults:
+      type: object
+      required: [results, providers]
+      properties:
+        results:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/InsightsCheckResult"
+        providers:
+          type: array
+          items:
+            type: object
+            required: [plugin, title, provides, state, settingsEditable]
+            properties:
+              plugin:
+                type: string
+              title:
+                type: string
+              provides:
+                type: array
+                items:
+                  type: string
+              state:
+                type: string
+                enum: ["on", needs-settings, inactive, "off"]
+                description: >-
+                  on answers now; needs-settings is on but a required setting has no value; inactive
+                  is on but cannot run; off can be turned on for this site.
+              settingsEditable:
+                type: boolean
+                description: Whether its settings form is saved from this site.
     PluginContributions:
       type: object
       properties:

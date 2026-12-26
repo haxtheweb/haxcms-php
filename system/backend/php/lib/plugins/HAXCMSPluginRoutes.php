@@ -18,6 +18,7 @@
  *   GET  .../plugins/<id>/assets/<path>         one of its front-end files (frontend/dist), no credentials
  *   GET  .../plugins/openapi.json|yaml          what the plugins that are on add to the API, for that scope
  *   GET  .../plugins/<id>/openapi.json|yaml     the same for one plugin
+ *   POST x/api/v1/plugins/insights.check        results plugins add to core's screens (JWT + site token)
  * assets, enable, disable and settings are reserved sub-paths: a plugin operation cannot take them.
  * and GET <basePath>.well-known/<name> for a public system GET a plugin marks with x-hax-well-known (spec/05). A
  * request for a file that does not exist already reaches index.php (the .htaccess catch-all, nginx try_files), which
@@ -56,6 +57,9 @@ class HAXCMSPluginRoutes
         ['get', '/content.html', false],
         // what the plugins' blocks track (spec/07 8.3), for learner progress: the page shell names it when it lists something
         ['get', '/xapi.json', false],
+        // core's side of the insights.check contract (HAXCMSInsightsCheck), at the contract's own name: a dot is never
+        // in a plugin id
+        ['post', '/insights.check', true],
     ];
 
     /** The routes core answers itself under system/api/v1/plugins only, in the same shape. */
@@ -86,6 +90,10 @@ class HAXCMSPluginRoutes
         $rest = substr($suffix, strlen('v1/plugins/'));
         if ($rest === 'contributions' && $context->method === 'GET') {
             self::contributions('site', $site, $context);
+            return true;
+        }
+        if ($rest === 'insights.check' && $context->method === 'POST') {
+            self::insightsCheck($site, $context);
             return true;
         }
         if (self::pageContent($rest, $site, $context) || self::elements($rest, $site, $context)) {
@@ -222,6 +230,42 @@ class HAXCMSPluginRoutes
         }
         $doc['paths'] = (object) $doc['paths'];
         return $doc;
+    }
+
+    /**
+     * POST x/api/v1/plugins/insights.check: results plugins add to core's screens (HAXCMSInsightsCheck). Not a site
+     * write: a check waits for another service, and it must not hold the site's write lock meanwhile (a plugin's own
+     * stores lock themselves).
+     */
+    private static function insightsCheck($site, $context)
+    {
+        $auth = self::resolveAuth($context, $site);
+        if (!self::allowed('site', $auth, $site)) {
+            self::send(401, ['status' => 401, 'data' => ['message' => 'access denied']]);
+            return;
+        }
+        try {
+            include_once __DIR__ . '/HAXCMSInsightsCheck.php';
+            $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
+            $h = HAXCMSPluginSystem::host($site, $opts);
+            $haxcms = $GLOBALS['HAXCMS'] ?? null;
+            $r = HAXCMSInsightsCheck::run($h, $h ? HAXCMSPluginSystem::registry($site, $opts) : [], self::requestBody($context), [
+                'rateKey' => $auth['userName'] . '::' . ($site->manifest->metadata->site->name ?? ''),
+                'cache' => $haxcms && method_exists($haxcms, 'getCacheStore') ? $haxcms->getCacheStore() : null,
+            ]);
+            if ($h) {
+                // what a plugin logged goes to the log sinks
+                HAXCMSPluginSystem::settle($h);
+            }
+            $headers = ['Cache-Control' => 'no-store'];
+            if (isset($r['data']['retryAfterSeconds'])) {
+                $headers['Retry-After'] = (string) $r['data']['retryAfterSeconds'];
+            }
+            self::send($r['status'], ['status' => $r['status'], 'data' => $r['data']], $headers);
+        } catch (\Throwable $e) {
+            error_log('HAXcms plugins: insights.check failed: ' . $e->getMessage());
+            self::send(500, ['status' => 500, 'data' => ['message' => 'server error']]);
+        }
     }
 
     /** GET or POST .../plugins/<id>/settings (spec/13 section 7). @return bool true when answered */
