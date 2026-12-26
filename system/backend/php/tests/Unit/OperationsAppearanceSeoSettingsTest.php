@@ -313,13 +313,13 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
     {
         $result = $this->runAppearance(array(
             'manifest-metadata-theme-variables-image' => 'files/banner.png',
-            'manifest-metadata-theme-variables-imageAlt' => 'A banner',
+            'manifest-metadata-theme-variables-imageAlt' => " Smith & Sons' <b>shop</b> ",
             'manifest-metadata-theme-variables-imageLink' => 'https://example.com/',
         ));
         $this->assertSame(200, $result['status']);
         $vars = $this->persisted()->metadata->theme->variables;
         $this->assertSame('files/banner.png', $vars->image);
-        $this->assertSame('A banner', $vars->imageAlt);
+        $this->assertSame("Smith & Sons' shop", $vars->imageAlt);
         $this->assertSame('https://example.com/', $vars->imageLink);
 
         // non-string values are refused per field
