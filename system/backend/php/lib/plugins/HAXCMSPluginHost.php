@@ -714,7 +714,16 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         if ($body !== null && !is_string($body)) {
             $body = json_encode($body);
         }
-        return SsrfGuard::safeFetchOnce($url, $init['method'] ?? 'GET', (array) ($init['headers'] ?? []), $body);
+        return SsrfGuard::safeFetchOnce($url, $init['method'] ?? 'GET', (array) ($init['headers'] ?? []), $body, null, self::fetchTimeout($init['timeoutMs'] ?? null));
+    }
+
+    /**
+     * How long one hop of ctx->fetch may take, in milliseconds (spec/13): null for core's own limit (15 s) unless the
+     * plugin asks, 2 minutes at most.
+     */
+    public static function fetchTimeout($ms)
+    {
+        return is_int($ms) && $ms > 0 ? min($ms, 120000) : null;
     }
 
     // ---- ctx->exec: the engine has checked the exec list and argument list; this runs the command (spec/13) ----
