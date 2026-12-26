@@ -222,7 +222,8 @@ trait OperationsRouteSaveAppearanceSettings {
             )
           );
         }
-        $site->manifest->metadata->theme->variables->imageAlt = SanitizeContent::sanitizeSettingText($imageAltValue);
+        // plain text, not entity-encoded: themes escape it when they draw it, so an encoded & would be read out as "&amp;"
+        $site->manifest->metadata->theme->variables->imageAlt = trim(strip_tags((string) $imageAltValue));
       }
       if (array_key_exists('manifest-metadata-theme-variables-imageLink', $themeParams)) {
         $imageLinkValue = $themeParams['manifest-metadata-theme-variables-imageLink'];

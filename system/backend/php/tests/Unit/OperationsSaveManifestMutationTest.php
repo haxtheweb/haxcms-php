@@ -228,7 +228,7 @@ class OperationsSaveManifestMutationTest extends TestCase
                     'manifest-metadata-theme-variables-cssVariable' => 'grey',
                     'manifest-metadata-theme-variables-icon' => 'icons:save',
                     'manifest-metadata-theme-variables-image' => 'files/banner.jpg',
-                    'manifest-metadata-theme-variables-imageAlt' => 'A banner',
+                    'manifest-metadata-theme-variables-imageAlt' => ' Smith & <b>Sons</b> ',
                     'manifest-metadata-theme-variables-imageLink' => 'https://example.com',
                     'manifest-metadata-theme-variables-hexCode' => '#aa8833',
                     'manifest-metadata-theme-variables-palette' => 'grey',
@@ -275,7 +275,7 @@ class OperationsSaveManifestMutationTest extends TestCase
         $this->assertSame('--simple-colors-default-theme-grey-7', $result->metadata->theme->variables->cssVariable);
         $this->assertSame('icons:save', $result->metadata->theme->variables->icon);
         $this->assertSame('files/banner.jpg', $result->metadata->theme->variables->image);
-        $this->assertSame('A banner', $result->metadata->theme->variables->imageAlt);
+        $this->assertSame('Smith & Sons', $result->metadata->theme->variables->imageAlt);
         $this->assertSame('#aa8833', $result->metadata->theme->variables->hexCode);
         $this->assertSame('grey', $result->metadata->theme->variables->palette);
         // the design system sits on the theme, lowercased

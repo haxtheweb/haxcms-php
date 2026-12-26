@@ -182,7 +182,8 @@ trait OperationsRouteSaveManifest {
           );
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt'])) {
-          $site->manifest->metadata->theme->variables->imageAlt = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt']);
+          // plain text, not entity-encoded: themes escape it when they draw it, so an encoded & would be read out as "&amp;"
+          $site->manifest->metadata->theme->variables->imageAlt = trim(strip_tags((string) $this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt']));
         }
         if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink'])) {
           $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink']);
