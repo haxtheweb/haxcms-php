@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "name": "band",
+    "description": "A band site: releases with players and lyrics space, show dates, a bio and press photos.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Band or musician",
+    "useCaseDescription": "Releases people can play, show dates, a bio and photos for the press.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-band-thumb.jpg",
+    "category": ["Website", "Portfolio"],
+    "tags": ["music", "band", "shows"],
+    "attributes": []
+  },
+  "site": {
+    "name": "night-bus",
+    "description": "Night Bus, a sample band site.",
+    "theme": "loud-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "dc096516-5455-55be-90ca-6d0d081431ce",
+        "title": "New record out now",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Last Stop is out. Play it here.",
+        "content": "<media-image source=\"files/band/band.webp\" alt=\"Three musicians on stage under purple lights\"></media-image><p><strong>Last Stop</strong> is eight songs written on the last bus home.</p><audio-player source=\"files/band/track-1.mp3\" media-title=\"Last Stop\"></audio-player><simple-cta label=\"See the shows\" link=\"shows\"></simple-cta>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "ee575c20-35ff-5130-a280-155007553d0e",
+        "title": "Music",
+        "slug": "music",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "Everything we have released.",
+        "content": "<p>Newest first. Play anything here for free.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "17d7a05f-7514-5142-ae64-c2e6b79024d3",
+        "title": "Last Stop",
+        "slug": "music/last-stop",
+        "order": 0,
+        "parent": "ee575c20-35ff-5130-a280-155007553d0e",
+        "indent": 1,
+        "description": "Our second record: eight songs, one long ride.",
+        "content": "<grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/band/sleeve-1.webp\" alt=\"Record sleeve with pink and yellow rings on blue\"></media-image><p slot=\"col-2\">Recorded live in a week.</p><audio-player slot=\"col-2\" source=\"files/band/track-1.mp3\" media-title=\"Last Stop\"></audio-player><ol slot=\"col-2\"><li>Last Stop</li><li>Exact Change</li><li>Window Seat</li><li>Transfer</li><li>Night Route</li><li>Standing Room</li><li>Red Light</li><li>Home</li></ol></grid-plate>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["album"],
+          "image": "files/band/sleeve-1.webp"
+        }
+      },
+      {
+        "id": "bd1e21ba-2bd7-59a0-bc35-e99ebb634122",
+        "title": "Exact Change",
+        "slug": "music/exact-change",
+        "order": 1,
+        "parent": "ee575c20-35ff-5130-a280-155007553d0e",
+        "indent": 1,
+        "description": "The single that got us on the road.",
+        "content": "<grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/band/sleeve-2.webp\" alt=\"Record sleeve with red and white rings on yellow\"></media-image><p slot=\"col-2\">Two songs, both under three minutes.</p><audio-player slot=\"col-2\" source=\"files/band/track-2.mp3\" media-title=\"Exact Change\"></audio-player><ol slot=\"col-2\"><li>Exact Change</li><li>Fare Dodger</li></ol></grid-plate>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["single"],
+          "image": "files/band/sleeve-2.webp"
+        }
+      },
+      {
+        "id": "1c7e51a4-4b84-5922-83b6-ed92d999359b",
+        "title": "Shows",
+        "slug": "shows",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Where we are playing.",
+        "content": "<p>Doors are an hour before the time listed. Every show is all ages unless it says so.</p><table><thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Town</th><th scope=\"col\">Venue</th><th scope=\"col\">Tickets</th></tr></thead><tbody><tr><td>March 6</td><td>State College</td><td>The Basement</td><td><a href=\"https://example.com/tickets-1\">State College tickets</a></td></tr><tr><td>March 7</td><td>Pittsburgh</td><td>Mill Room</td><td><a href=\"https://example.com/tickets-2\">Pittsburgh tickets</a></td></tr><tr><td>March 13</td><td>Philadelphia</td><td>Side Door (21+)</td><td><a href=\"https://example.com/tickets-3\">Philadelphia tickets</a></td></tr></tbody></table>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "3201d293-0668-54b8-ab96-078ce342b81e",
+        "title": "About",
+        "slug": "about",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "Who we are.",
+        "content": "<p>Night Bus is Rae on guitar, Tomas on bass and Ines on everything with a button. We met on the 11:40.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "9acf9b4f-a0df-5fca-a965-a2b75fb5cdf4",
+        "title": "Press",
+        "slug": "press",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "Photos and a bio you can use.",
+        "content": "<h2>Short bio</h2><p>Night Bus play fast, bright songs about slow trips home. Their second record, Last Stop, was recorded live in a week.</p><h2>Photos</h2><image-gallery mode=\"rows\"><media-image source=\"files/band/band.webp\" alt=\"Night Bus on stage\"></media-image><media-image source=\"files/band/sleeve-1.webp\" alt=\"Last Stop sleeve\"></media-image><media-image source=\"files/band/sleeve-2.webp\" alt=\"Exact Change sleeve\"></media-image></image-gallery><p>Free to print with a story about the band.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "384f76dc-e3c6-5261-814f-65916b75c230",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the band.",
+        "content": "<p>For booking, say where, when and how many people the room holds.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "1a13f315-2b59-518c-8c1d-170466ce8503",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 6,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/band/band.webp": "https://webcomponents.hax.cloud/elements/loud-theme/demo/files/band.webp",
+      "files/band/sleeve-1.webp": "https://webcomponents.hax.cloud/elements/loud-theme/demo/files/sleeve-1.webp",
+      "files/band/sleeve-2.webp": "https://webcomponents.hax.cloud/elements/loud-theme/demo/files/sleeve-2.webp",
+      "files/band/track-1.mp3": "https://webcomponents.hax.cloud/elements/loud-theme/demo/files/track-1.mp3",
+      "files/band/track-2.mp3": "https://webcomponents.hax.cloud/elements/loud-theme/demo/files/track-2.mp3"
+    }
+  }
+}

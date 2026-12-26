@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "name": "game-press-kit",
+    "description": "A press kit for a game: fact sheet, screenshots, a devlog and contact details for press.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Game press kit",
+    "useCaseDescription": "Everything a writer or streamer needs: facts, screenshots, a devlog and who to ask.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-game-press-kit-thumb.jpg",
+    "category": ["Website", "Portfolio"],
+    "tags": ["game", "press", "devlog"],
+    "attributes": []
+  },
+  "site": {
+    "name": "tiny-lantern",
+    "description": "Tiny Lantern, a sample press kit for a small game.",
+    "theme": "pixel-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "e6564015-8fb8-50c9-89db-8237424bf285",
+        "title": "Tiny Lantern",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "A platform game about carrying the last light home.",
+        "content": "<media-image source=\"files/game-press-kit/title-screen.webp\" alt=\"Title screen with a small hero under a sign\"></media-image><p>A platform game about carrying the last light home. Jump, climb and keep the lantern lit.</p><simple-cta label=\"Read the fact sheet\" link=\"facts\"></simple-cta>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "2998789a-f5bc-54ef-9b6b-dcf992879e82",
+        "title": "Fact sheet",
+        "slug": "facts",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "The short answers.",
+        "content": "<table><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Answer</th></tr></thead><tbody><tr><td>Developer</td><td>Two Lamps, a team of two</td></tr><tr><td>Release</td><td>This fall</td></tr><tr><td>Platforms</td><td>Windows, Mac, Linux and the web</td></tr><tr><td>Price</td><td>$8</td></tr><tr><td>Players</td><td>One</td></tr><tr><td>Length</td><td>About four hours</td></tr></tbody></table><h2>What it is</h2><p>You are the last lamplighter. Every level is one night, and your lantern burns down as you go.</p><h2>What stands out</h2><ul><li>The light is your timer and your health</li><li>No enemies: the dark is enough</li><li>Every jump can be remapped, and the timer can be turned off</li></ul>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "56e69437-6c4e-5329-81eb-96c27ede76c8",
+        "title": "Screenshots",
+        "slug": "screens",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Free to use in stories and videos.",
+        "content": "<p>Use these anywhere you write or talk about the game.</p><image-gallery mode=\"rows\"><media-image source=\"files/game-press-kit/title-screen.webp\" alt=\"Title screen\"></media-image><media-image source=\"files/game-press-kit/level-1.webp\" alt=\"Level one, a bright meadow\"></media-image><media-image source=\"files/game-press-kit/level-2.webp\" alt=\"Level two, a town at night\"></media-image><media-image source=\"files/game-press-kit/level-3.webp\" alt=\"Level three, a red cavern\"></media-image></image-gallery>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "6c12aa66-ebc5-558c-b9d5-59906d6025a1",
+        "title": "Devlog",
+        "slug": "devlog",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "Notes from making it.",
+        "content": "<p>Short notes, newest first.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "392eb218-cf85-57bc-8c82-c713c28e3ba0",
+        "title": "Making the lantern the timer",
+        "slug": "devlog/lantern",
+        "order": 0,
+        "parent": "6c12aa66-ebc5-558c-b9d5-59906d6025a1",
+        "indent": 1,
+        "description": "Why the clock is a flame.",
+        "content": "<p>We started with a clock in the corner. Nobody looked at it until it was too late.</p><p>So we put the clock in your hand. The flame gets smaller, the circle of light shrinks, and you know without reading anything.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "ff6c23da-b0ee-5e10-8010-fa34ab90d9c2",
+        "title": "Taking the enemies out",
+        "slug": "devlog/no-enemies",
+        "order": 1,
+        "parent": "6c12aa66-ebc5-558c-b9d5-59906d6025a1",
+        "indent": 1,
+        "description": "The best thing we deleted.",
+        "content": "<p>There were bats. People spent the game fighting bats and never looked at the town.</p><p>We took them out on a Friday to see what broke. Nothing did.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "593bf92d-9ee8-5443-9020-ee4502e3f198",
+        "title": "Every key can move",
+        "slug": "devlog/remap",
+        "order": 2,
+        "parent": "6c12aa66-ebc5-558c-b9d5-59906d6025a1",
+        "indent": 1,
+        "description": "Controls for more hands.",
+        "content": "<p>A player told us she uses one hand. The game needed three keys at once.</p><p>Now it never needs more than one at a time, and all of them can be moved.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "c5c4f894-064f-5658-bbda-f2e916926bba",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the team.",
+        "content": "<p>Press and streamers: ask for a key and say where you will cover it.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "89b76042-34e2-557a-956d-44ef5b5f0b0f",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/game-press-kit/level-1.webp": "https://webcomponents.hax.cloud/elements/pixel-theme/demo/files/level-1.webp",
+      "files/game-press-kit/level-2.webp": "https://webcomponents.hax.cloud/elements/pixel-theme/demo/files/level-2.webp",
+      "files/game-press-kit/level-3.webp": "https://webcomponents.hax.cloud/elements/pixel-theme/demo/files/level-3.webp",
+      "files/game-press-kit/title-screen.webp": "https://webcomponents.hax.cloud/elements/pixel-theme/demo/files/title-screen.webp"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "name": "travel-map",
+    "description": "A trip told stop by stop: the map stays in view and grows as the story scrolls past it.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Travel map",
+    "useCaseDescription": "A trip told stop by stop. The map stays put while the story scrolls.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-travel-map-thumb.jpg",
+    "category": ["Website", "Blog"],
+    "tags": ["travel", "map", "story"],
+    "attributes": []
+  },
+  "site": {
+    "name": "up-the-coast",
+    "description": "Up the Coast, a sample travel story in five stops.",
+    "theme": "scroll-story-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "752ce0f4-bebb-5370-9c61-f070a7a50785",
+        "title": "Up the Coast",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Five stops, two hundred miles, one bad map.",
+        "content": "<p>Five stops, two hundred miles, one bad map. We walked it in eleven days.</p><media-image source=\"files/travel-map/coast.webp\" alt=\"Blue hills over a calm sea\"></media-image><grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/travel-map/route-1.webp\" alt=\"Map of a coast with the first stop marked\"></media-image><p slot=\"col-2\"><strong>Day 1: Saltmarsh.</strong> We started where the bus stopped, which was not where the map said it would.</p><p slot=\"col-2\">A woman mending nets looked at our boots and said, kindly, that we would learn.</p></grid-plate><grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/travel-map/route-2.webp\" alt=\"The route drawn from the first stop to the second\"></media-image><p slot=\"col-2\"><strong>Day 3: Gull Head.</strong> Sixteen miles of shingle. Every step slides half of itself back.</p><p slot=\"col-2\">We slept in a hut with a stove and a book of names. Somebody had signed it every June since 1981.</p></grid-plate><grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/travel-map/route-3.webp\" alt=\"The route drawn to the third stop\"></media-image><p slot=\"col-2\"><strong>Day 6: The Narrows.</strong> The path runs out at high tide, so you wait. We waited four hours and ate everything.</p><p slot=\"col-2\">It was the best afternoon of the trip.</p></grid-plate><grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/travel-map/route-4.webp\" alt=\"The route drawn inland to the fourth stop\"></media-image><p slot=\"col-2\"><strong>Day 8: Over the pass.</strong> The coast path was closed, so we went up and over.</p><p slot=\"col-2\">From the top you can see the whole walk behind you, and how small it is.</p></grid-plate><grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/travel-map/route-5.webp\" alt=\"The whole route drawn, ending at the fifth stop\"></media-image><p slot=\"col-2\"><strong>Day 11: Northlight.</strong> There is a lighthouse, a bench and a shop that sells one kind of sandwich.</p><p slot=\"col-2\">We bought two.</p></grid-plate><h2>If you go</h2><p>Everything we would tell a friend is in <a href=\"notes\">the notes</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "47afb5ed-b5a5-5628-baad-2642e35f4324",
+        "title": "Stops",
+        "slug": "stops",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "More about each place.",
+        "content": "<p>Longer notes on three of the stops.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "0a875483-4726-5573-927c-6db460a25024",
+        "title": "Gull Head",
+        "slug": "stops/gull-head",
+        "order": 0,
+        "parent": "47afb5ed-b5a5-5628-baad-2642e35f4324",
+        "indent": 1,
+        "description": "The hut, the stove and the book.",
+        "content": "<media-image source=\"files/travel-map/evening.webp\" alt=\"Hills at night under a full moon\"></media-image><p>The hut is free. Leave wood for the next people, and sign the book.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/travel-map/evening.webp"
+        }
+      },
+      {
+        "id": "a20ad765-4040-5129-a800-80d03114a207",
+        "title": "Over the pass",
+        "slug": "stops/pass",
+        "order": 1,
+        "parent": "47afb5ed-b5a5-5628-baad-2642e35f4324",
+        "indent": 1,
+        "description": "The long way round.",
+        "content": "<media-image source=\"files/travel-map/pass.webp\" alt=\"Rows of purple hills at dusk\"></media-image><p>Start early. There is no water between the last farm and the top.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/travel-map/pass.webp"
+        }
+      },
+      {
+        "id": "cdb7dbcb-08ae-5e8f-b714-0b857001db55",
+        "title": "The green valley",
+        "slug": "stops/valley",
+        "order": 2,
+        "parent": "47afb5ed-b5a5-5628-baad-2642e35f4324",
+        "indent": 1,
+        "description": "Down the other side.",
+        "content": "<media-image source=\"files/travel-map/valley.webp\" alt=\"Green hills in morning light\"></media-image><p>Two hours downhill, and the first shop in three days.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/travel-map/valley.webp"
+        }
+      },
+      {
+        "id": "3ad4e509-3040-53a6-ae8f-f1e48db556fb",
+        "title": "Notes",
+        "slug": "notes",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "What we would tell a friend.",
+        "content": "<h2>Bring</h2><ul><li>A tide table, and believe it</li><li>Two pairs of socks more than you think</li><li>Cash for the sandwich shop</li></ul><h2>Leave</h2><ul><li>The big tent</li><li>Any plan for day six</li></ul>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "13019f36-3760-59d1-ab42-b816d1c1a882",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the walkers.",
+        "content": "<p>Going? We will tell you which stream to skip.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "839c8bea-6e03-50c2-b2de-84bc93c4d271",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/travel-map/coast.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/coast.webp",
+      "files/travel-map/evening.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/evening.webp",
+      "files/travel-map/pass.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/pass.webp",
+      "files/travel-map/route-1.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/route-1.webp",
+      "files/travel-map/route-2.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/route-2.webp",
+      "files/travel-map/route-3.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/route-3.webp",
+      "files/travel-map/route-4.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/route-4.webp",
+      "files/travel-map/route-5.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/route-5.webp",
+      "files/travel-map/valley.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/scroll-story-theme/files/valley.webp"
+    }
+  }
+}

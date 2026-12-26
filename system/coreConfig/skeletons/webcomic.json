@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "name": "webcomic",
+    "description": "A webcomic: strips in reading order with a written version of each, a cast page and an archive.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Webcomic",
+    "useCaseDescription": "Strips in order with next and previous, a cast page, and words for readers who cannot see the art.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-webcomic-thumb.jpg",
+    "category": ["Website", "Portfolio"],
+    "tags": ["comic", "art", "story"],
+    "attributes": []
+  },
+  "site": {
+    "name": "heron-and-frog",
+    "description": "Heron and Frog, a sample webcomic about a pond.",
+    "theme": "sketchbook-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "eaf215d0-6dde-5d12-841a-df1587904ff1",
+        "title": "Heron and Frog",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Two neighbors, one pond.",
+        "content": "<grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/webcomic/comic-cover.webp\" alt=\"A heron and a frog in a pond at sunset\"></media-image><p slot=\"col-2\">One of them is lunch. They have agreed not to talk about it.</p><simple-cta slot=\"col-2\" label=\"Start at the first strip\" link=\"comic/hello\"></simple-cta></grid-plate>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "1c675892-dfbb-5865-adcd-41b6a4b27ba8",
+        "title": "Comic",
+        "slug": "comic",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "Every strip, first to last.",
+        "content": "<p>New here? Start at the top.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "c422796d-1d3d-5eed-8ce8-82203685f3f5",
+        "title": "Hello",
+        "slug": "comic/hello",
+        "order": 0,
+        "parent": "1c675892-dfbb-5865-adcd-41b6a4b27ba8",
+        "indent": 1,
+        "description": "They meet.",
+        "content": "<media-image source=\"files/webcomic/comic-1.webp\" alt=\"Three panels: a heron alone, a heron and a frog, the heron leaning toward the frog\"></media-image><h2>What they say</h2><p><strong>Heron:</strong> Quiet morning.</p><p><strong>Frog:</strong> It was.</p><p><strong>Heron:</strong> I only wanted to say hello.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["comic"],
+          "image": "files/webcomic/comic-1.webp"
+        }
+      },
+      {
+        "id": "3cfc1f97-bb46-54ef-9d35-25ce3626b8d3",
+        "title": "The cousin",
+        "slug": "comic/cousin",
+        "order": 1,
+        "parent": "1c675892-dfbb-5865-adcd-41b6a4b27ba8",
+        "indent": 1,
+        "description": "Frog brings family.",
+        "content": "<media-image source=\"files/webcomic/comic-2.webp\" alt=\"Three panels: a frog close up, two frogs under the sun, a heron waiting\"></media-image><h2>What they say</h2><p><strong>Frog:</strong> My cousin wants to meet you.</p><p><strong>Frog:</strong> I told him you were a vegetarian.</p><p><strong>Heron:</strong> You told him what?</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["comic"],
+          "image": "files/webcomic/comic-2.webp"
+        }
+      },
+      {
+        "id": "25f3c141-d373-5e9b-aa15-807289420b44",
+        "title": "Gone fishing",
+        "slug": "comic/gone",
+        "order": 2,
+        "parent": "1c675892-dfbb-5865-adcd-41b6a4b27ba8",
+        "indent": 1,
+        "description": "Where is everyone?",
+        "content": "<media-image source=\"files/webcomic/comic-3.webp\" alt=\"Three panels: a heron looking down, an empty pond, a frog close up\"></media-image><h2>What they say</h2><p><strong>Heron:</strong> Frog?</p><p><em>Nobody.</em></p><p><strong>Frog:</strong> Behind you. As always.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["comic"],
+          "image": "files/webcomic/comic-3.webp"
+        }
+      },
+      {
+        "id": "ef253a98-0c60-57f5-8505-e40d1114fdc3",
+        "title": "Cast",
+        "slug": "cast",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Who lives in the pond.",
+        "content": "<h2>Heron</h2><p>Tall, polite, always a little hungry.</p><h2>Frog</h2><p>Short, brave, has read about herons.</p><h2>The cousin</h2><p>Believes anything.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "1f380795-4d68-56a7-85db-c48850fb7720",
+        "title": "About",
+        "slug": "about",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "Who draws this and how.",
+        "content": "<p>Drawn on Sundays, posted on Mondays. Every strip has its words written out below it, so it can be read aloud, searched and translated.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "7f391341-a5d1-5cd4-90bb-2e61ed724049",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the artist.",
+        "content": "<p>Fan art is welcome. So are corrections from ornithologists.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "ce05ee8a-6371-562d-85ac-f53d609e0398",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/webcomic/comic-1.webp": "https://webcomponents.hax.cloud/elements/sketchbook-theme/demo/files/comic-1.webp",
+      "files/webcomic/comic-2.webp": "https://webcomponents.hax.cloud/elements/sketchbook-theme/demo/files/comic-2.webp",
+      "files/webcomic/comic-3.webp": "https://webcomponents.hax.cloud/elements/sketchbook-theme/demo/files/comic-3.webp",
+      "files/webcomic/comic-cover.webp": "https://webcomponents.hax.cloud/elements/sketchbook-theme/demo/files/comic-cover.webp"
+    }
+  }
+}
