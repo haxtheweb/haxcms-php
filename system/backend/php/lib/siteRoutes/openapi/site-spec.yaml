@@ -344,6 +344,118 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/site/insights:
+    get:
+      tags:
+        - reports
+      operationId: getSiteInsights
+      summary: What Reports keeps for this site
+      description: >-
+        The Reports settings people changed on this site, and the totals of
+        past scans, oldest first (haxtheweb/issues#3574). A setting that is not
+        listed uses its default. Private: kept per site UUID in the private
+        config cascade, outside the site folder, so it is never cloned,
+        committed or published.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The site's Reports settings and past scans
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/SiteInsights"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags:
+        - reports
+      operationId: updateSiteInsights
+      summary: Change this site's Reports settings
+      description: >-
+        Saves the settings sent and leaves the others as they are. Null puts a
+        setting back to its default, which for reminderDays and rescanDays is
+        off.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteInsightsSettingsUpdate"
+      responses:
+        "200":
+          description: The site's Reports settings and past scans
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/SiteInsights"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /x/api/v1/site/insights/scans:
+    post:
+      tags:
+        - reports
+      operationId: addSiteInsightsScan
+      summary: Keep the totals of a scan of this site
+      description: >-
+        Reports scans in the browser and sends the totals of a whole-site scan
+        here. One entry is kept per UTC day, the newest replacing it, for the
+        last 400 days with a scan.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteInsightsScanReport"
+      responses:
+        "200":
+          description: The site's Reports settings and past scans
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/SiteInsights"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/site/appearance:
     patch:
       tags:
@@ -6885,6 +6997,199 @@ components:
         checked:
           type: integer
           description: Unix time of the newest report.
+    SiteInsights:
+      type: object
+      required:
+        - settings
+        - scans
+      properties:
+        settings:
+          type: object
+          description: Only the settings changed from their default.
+          properties:
+            longPageParagraphs:
+              type: integer
+              minimum: 1
+              maximum: 500
+              description: Paragraphs that make a page long.
+            paragraphsPerHeadingWarn:
+              type: integer
+              minimum: 1
+              maximum: 100
+              description: More paragraphs per heading than this is flagged.
+            thinMaxWords:
+              type: integer
+              minimum: 1
+              maximum: 5000
+              description: A page with fewer words than this can be thin.
+            ageWarningYears:
+              type: integer
+              minimum: 1
+              maximum: 50
+              description: Years after which a page is flagged as old.
+            ageDangerYears:
+              type: integer
+              minimum: 1
+              maximum: 50
+              description: Years after which a page is flagged as very old. Not lower than ageWarningYears.
+            reminderDays:
+              type: integer
+              minimum: 30
+              maximum: 3650
+              description: The bell reminds about pages not saved for this many days. Off when not set.
+            rescanDays:
+              type: integer
+              minimum: 1
+              maximum: 365
+              description: Reports scans again when the last scan is this many days old. Off when not set.
+          additionalProperties: false
+        scans:
+          type: array
+          description: Totals of past scans, oldest first, at most one per UTC day.
+          items:
+            type: object
+            required:
+              - at
+            properties:
+              at:
+                type: integer
+                description: Unix time of the scan.
+              pages:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              words:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              paragraphs:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              images:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              videos:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              accessibilityErrors:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              fix:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              check:
+                type: integer
+                minimum: 0
+                maximum: 1000000000
+              score:
+                type: integer
+                minimum: 0
+                maximum: 100
+            additionalProperties: false
+    SiteInsightsSettingsUpdate:
+      type: object
+      required:
+        - settings
+      properties:
+        settings:
+          type: object
+          minProperties: 1
+          properties:
+            longPageParagraphs:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 500
+              description: Paragraphs that make a page long.
+            paragraphsPerHeadingWarn:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 100
+              description: More paragraphs per heading than this is flagged.
+            thinMaxWords:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 5000
+              description: A page with fewer words than this can be thin.
+            ageWarningYears:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 50
+              description: Years after which a page is flagged as old.
+            ageDangerYears:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 50
+              description: Years after which a page is flagged as very old. Not lower than ageWarningYears.
+            reminderDays:
+              type: integer
+              nullable: true
+              minimum: 30
+              maximum: 3650
+              description: The bell reminds about pages not saved for this many days. Off when not set.
+            rescanDays:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 365
+              description: Reports scans again when the last scan is this many days old. Off when not set.
+          additionalProperties: false
+    SiteInsightsScanReport:
+      type: object
+      required:
+        - totals
+      properties:
+        totals:
+          type: object
+          required:
+            - pages
+          properties:
+            pages:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            words:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            paragraphs:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            images:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            videos:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            accessibilityErrors:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            fix:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            check:
+              type: integer
+              minimum: 0
+              maximum: 1000000000
+            score:
+              type: integer
+              minimum: 0
+              maximum: 100
+          additionalProperties: false
     LinkCheckRequest:
       type: object
       required:

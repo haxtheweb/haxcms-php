@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/PageCheckStatus.php';
+include_once dirname(__FILE__) . '/InsightsStore.php';
 include_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172).
@@ -186,6 +187,7 @@ if (!class_exists('Notifications')) {
             return array(
                 'core.jobs' => array('Notifications', 'jobsSource'),
                 'core.page-check' => array('Notifications', 'pageCheckSource'),
+                'core.stale-pages' => array('Notifications', 'stalePagesSource'),
                 'core.release' => array('Notifications', 'releaseSource'),
                 'core.tips' => array('Notifications', 'tipSource'),
             );
@@ -714,7 +716,8 @@ if (!class_exists('Notifications')) {
             return $items;
         }
 
-        public static function pageCheckSource($ctx)
+        /** your sites, by folder name: name => its site.json */
+        private static function readSites()
         {
             $haxcms = $GLOBALS['HAXCMS'];
             $dir = HAXCMS_ROOT . '/' . $haxcms->sitesDirectory;
@@ -723,7 +726,7 @@ if (!class_exists('Notifications')) {
             }
             $names = scandir($dir);
             sort($names);
-            $items = array();
+            $sites = array();
             foreach ($names as $name) {
                 if ($name === '' || $name[0] === '.') {
                     continue;
@@ -733,9 +736,19 @@ if (!class_exists('Notifications')) {
                     continue;
                 }
                 $site = json_decode((string) @file_get_contents($file));
-                if (!is_object($site) || !isset($site->id) || !is_string($site->id) || $site->id === '') {
-                    continue;
+                if (is_object($site) && isset($site->id) && is_string($site->id) && $site->id !== '') {
+                    $sites[$name] = $site;
                 }
+            }
+            return $sites;
+        }
+
+        /** core: page check findings on your sites (the same roll-up as listSites) */
+        public static function pageCheckSource($ctx)
+        {
+            $haxcms = $GLOBALS['HAXCMS'];
+            $items = array();
+            foreach (self::readSites() as $name => $site) {
                 $summary = PageCheckStatus::summarize(
                     PageCheckStatus::readRecord($haxcms->configDirectory, $site->id),
                     isset($site->items) ? $site->items : array()
@@ -750,7 +763,7 @@ if (!class_exists('Notifications')) {
                     'kind' => 'status',
                     'severity' => $fix ? 'error' : 'warning',
                     'icon' => $fix ? 'icons:error' : 'icons:warning',
-                    'title' => (isset($site->title) && is_string($site->title) && $site->title !== '') ? $site->title : $name,
+                    'title' => (isset($site->title) && is_string($site->title) && $site->title !== '') ? $site->title : (string) $name,
                     'description' => $fix ? 'Page check: ' . $count . ' to fix' : 'Page check: ' . $count . ' to review',
                     'i18n' => array(
                         'description' => $fix ? 'pageCheckFix' : 'pageCheckReview',
@@ -762,6 +775,47 @@ if (!class_exists('Notifications')) {
                     'action' => array(
                         'type' => 'link',
                         'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/',
+                    ),
+                );
+            }
+            return $items;
+        }
+
+        /**
+         * core: pages nobody has saved in a while, on sites where someone
+         * asked to be reminded (Reports > Freshness, haxtheweb/issues#3574).
+         * Worked out from the dates in site.json when the bell is read, so it
+         * needs no scheduled job.
+         */
+        public static function stalePagesSource($ctx)
+        {
+            $haxcms = $GLOBALS['HAXCMS'];
+            $now = (is_array($ctx) && isset($ctx['now']) && is_int($ctx['now'])) ? $ctx['now'] : time();
+            $items = array();
+            foreach (self::readSites() as $name => $site) {
+                $record = InsightsStore::readRecord($haxcms->configDirectory, $site->id);
+                $days = isset($record['settings']['reminderDays']) ? $record['settings']['reminderDays'] : 0;
+                $count = $days ? InsightsStore::stalePages(isset($site->items) ? $site->items : array(), $days, $now) : 0;
+                if ($count === 0) {
+                    continue;
+                }
+                $items[] = array(
+                    'id' => 'site.' . $site->id,
+                    'kind' => 'status',
+                    'severity' => 'info',
+                    'icon' => 'icons:update',
+                    'title' => (isset($site->title) && is_string($site->title) && $site->title !== '') ? $site->title : (string) $name,
+                    'description' => $count === 1 ? '1 page not saved in ' . $days . ' days' : $count . ' pages not saved in ' . $days . ' days',
+                    'i18n' => array(
+                        'description' => $count === 1 ? 'stalePagesOne' : 'stalePages',
+                        'params' => array('count' => $count, 'days' => $days),
+                    ),
+                    // a new interval is a new question; another page aging in is not
+                    'fingerprint' => 'days-' . $days,
+                    'dismiss' => 'snooze',
+                    'action' => array(
+                        'type' => 'link',
+                        'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/?admin=reports-freshness',
                     ),
                 );
             }

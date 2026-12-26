@@ -24,6 +24,7 @@ class SiteRoutesMap
                 'v1/lineage' => dirname(__FILE__) . '/v1/lineage.php',
                 'v1/publishing' => dirname(__FILE__) . '/v1/publishing.php',
                 'v1/site/settings' => dirname(__FILE__) . '/v1/siteSettings.php',
+                'v1/site/insights' => dirname(__FILE__) . '/v1/siteInsights.php',
                 'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/schemas' => dirname(__FILE__) . '/v1/schemas.php',
@@ -75,6 +76,7 @@ class SiteRoutesMap
                 'v1/site/updateAlternativeFormats' => dirname(__FILE__) . '/v1/siteAlternativeFormatsMutation.php',
                 'v1/site/check-links' => dirname(__FILE__) . '/v1/siteCheckLinks.php',
                 'v1/site/page-check' => dirname(__FILE__) . '/v1/sitePageCheck.php',
+                'v1/site/insights/scans' => dirname(__FILE__) . '/v1/siteInsights.php',
                 'v1/trash/:trashId/restore' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'PUT' => array(
@@ -83,6 +85,7 @@ class SiteRoutesMap
                 'v1/publishing' => dirname(__FILE__) . '/v1/publishing.php',
             ),
             'PATCH' => array(
+                'v1/site/insights' => dirname(__FILE__) . '/v1/siteInsights.php',
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/content' => dirname(__FILE__) . '/v1/contentMutation.php',
                 'v1/content/:idOrSlug' => dirname(__FILE__) . '/v1/contentMutation.php',

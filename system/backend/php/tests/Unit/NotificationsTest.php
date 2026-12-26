@@ -281,6 +281,47 @@ class NotificationsTest extends TestCase
         }
     }
 
+    public function testOldPagesOnlyOnSitesThatAskedWithALinkToFreshness(): void
+    {
+        $now = $this->ctx()['now'];
+        $page = function ($days) use ($now) {
+            return array('id' => 'p' . $days, 'metadata' => array('updated' => $now - $days * 86400));
+        };
+        foreach (array(
+            array('asked', array($page(400), $page(500), $page(10)), 365),
+            array('one', array($page(100)), 90),
+            array('fresh', array($page(10)), 90),
+            array('silent', array($page(4000)), null),
+        ) as list($name, $pages, $days)) {
+            $this->writeSite($name, 'uuid-' . $name);
+            $file = $this->sites . '/' . $name . '/site.json';
+            $site = json_decode(file_get_contents($file), true);
+            $site['items'] = $pages;
+            file_put_contents($file, json_encode($site));
+            if ($days) {
+                InsightsStore::saveSettings($GLOBALS['HAXCMS']->configDirectory, 'uuid-' . $name, array('reminderDays' => $days));
+            }
+        }
+        $items = array_values(array_filter(Notifications::collect($this->ctx()), function ($i) {
+            return $i['source'] === 'core.stale-pages';
+        }));
+        $this->assertSame(
+            array('core.stale-pages/site.uuid-asked', 'core.stale-pages/site.uuid-one'),
+            array_column($items, 'id')
+        );
+        $this->assertSame('info', $items[0]['severity']);
+        $this->assertSame('2 pages not saved in 365 days', $items[0]['description']);
+        $this->assertSame('1 page not saved in 90 days', $items[1]['description']);
+        $this->assertSame('days-365', $items[0]['fingerprint']);
+        $this->assertSame('stalePages', $items[0]['i18n']['description']);
+        $this->assertSame(2, $items[0]['i18n']['params']->count);
+        $this->assertSame(365, $items[0]['i18n']['params']->days);
+        $this->assertSame(array(
+            'type' => 'link',
+            'href' => '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/asked/?admin=reports-freshness',
+        ), $items[0]['action']);
+    }
+
     public function testPageCheckWelcomeAndTipWorstFirst(): void
     {
         $this->withBuildData();
