@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . '/../HAXCMSSiteSettings.php';
 trait OperationsRouteSaveManifest {
   public function saveManifest() {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $this->params['site']['name'])) {
@@ -60,7 +61,12 @@ trait OperationsRouteSaveManifest {
       $isCLI = method_exists($GLOBALS['HAXCMS'], 'isCLI') && $GLOBALS['HAXCMS']->isCLI();
       if ($isScopedDetailsPayload || (($hasFormToken || $isCLI) && $GLOBALS['HAXCMS']->validateRequestToken($formToken, $formId))) {
         if ($isScopedDetailsPayload) {
-          $this->applyScopedDetailsManifestPayload($site, $this->params);
+          try {
+            $this->applyScopedDetailsManifestPayload($site, $this->params);
+          }
+          catch (HAXCMSSiteSettingsException $e) {
+            return $e->failure();
+          }
         }
         else if (
           !isset($this->params['manifest']) || !is_array($this->params['manifest']) ||
@@ -77,52 +83,147 @@ trait OperationsRouteSaveManifest {
           );
         }
         else {
-        $site->manifest->title = strip_tags(
-            $this->params['manifest']['site']['manifest-title']
-        );
-        $site->manifest->description = strip_tags(
-            $this->params['manifest']['site']['manifest-description']
-        );
         // the running HAXcms version is never written to site.json: the file is
         // public and the version must not be shown to unauthenticated users.
         // Scrub values older saves left behind.
         Operations::stripPublicVersion($site->manifest);
-        $site->manifest->metadata->site->domain = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-metadata-site-domain']);
-        $site->manifest->metadata->site->domain = SanitizeContent::sanitizeURLValue(
-          $site->manifest->metadata->site->domain,
-          ''
-        );
-        // only update the logo when it came across; if it did not come across
-        // don't unset the existing value (matches the form-save contract above)
-        if (isset($this->params['manifest']['site']['manifest-metadata-site-logo'])) {
-          $site->manifest->metadata->site->logo = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-metadata-site-logo']);
-          $site->manifest->metadata->site->logo = SanitizeContent::sanitizeURLValue(
-            $site->manifest->metadata->site->logo,
-            ''
-          );
-          // the logo is read from disk to size the site's icons: refuse a
-          // path that leaves the site (same rule as haxcms-nodejs)
-          if (
-            $site->manifest->metadata->site->logo !== '' &&
-            SanitizeContent::isUnsafeRelativePath($site->manifest->metadata->site->logo)
-          ) {
-            return array(
-              '__failed' => array(
-                'status' => 400,
-                'message' => 'Invalid logo path',
-              )
-            );
-          }
+        $this->ensureSiteMetadataContainers($site);
+        $siteForm = $this->params['manifest']['site'];
+        // a settings form the platform turned off keeps its values here too
+        $forms = array();
+        foreach (array('theme' => 'themeManifest', 'author' => 'authorManifest', 'seo' => 'seoManifest') as $formName => $capability) {
+          $forms[$formName] = isset($this->params['manifest'][$formName]) && is_array($this->params['manifest'][$formName]) &&
+            $this->platformAllows($site, $capability)
+            ? $this->params['manifest'][$formName]
+            : array();
         }
-        $site->manifest->metadata->site->tags = SanitizeContent::sanitizeSettingText($this->params['manifest']['site']['manifest-metadata-site-tags']);
+        $themeForm = $forms['theme'];
+        try {
+          HAXCMSSiteSettings::applyForm($site, HAXCMSSiteSettings::submitted(array(
+            'title' => 'manifest-title',
+            'homePageId' => 'manifest-metadata-site-homePageId',
+            'description' => 'manifest-description',
+            'domain' => 'manifest-metadata-site-domain',
+            'logo' => 'manifest-metadata-site-logo',
+          ), $siteForm) + HAXCMSSiteSettings::submitted(array(
+            'license' => 'manifest-license',
+            'authorImage' => 'manifest-metadata-author-image',
+            'authorName' => 'manifest-metadata-author-name',
+            'authorEmail' => 'manifest-metadata-author-email',
+            'authorPhone' => 'manifest-metadata-author-phone',
+            'authorLocation' => 'manifest-metadata-author-location',
+            'authorWebsite' => 'manifest-metadata-author-website',
+            'authorWebsite2' => 'manifest-metadata-author-website2',
+            'authorSocialLink' => 'manifest-metadata-author-socialLink',
+            'authorSocialLink2' => 'manifest-metadata-author-socialLink2',
+          ), $forms['author']) + HAXCMSSiteSettings::submitted(array(
+            'sw' => 'manifest-metadata-site-settings-sw',
+            'forceUpgrade' => 'manifest-metadata-site-settings-forceUpgrade',
+            'pageCache' => 'manifest-metadata-site-settings-pageCache',
+            'private' => 'manifest-metadata-site-settings-private',
+            'canonical' => 'manifest-metadata-site-settings-canonical',
+            'lang' => 'manifest-metadata-site-settings-lang',
+            'pathauto' => 'manifest-metadata-site-settings-pathauto',
+            'publishPagesOn' => 'manifest-metadata-site-settings-publishPagesOn',
+            'gaID' => 'manifest-metadata-site-settings-gaID',
+          ), $forms['seo']));
+        }
+        catch (HAXCMSSiteSettingsException $e) {
+          return $e->failure();
+        }
+        if (array_key_exists('manifest-metadata-site-tags', $siteForm)) {
+          $site->manifest->metadata->site->tags = SanitizeContent::sanitizeSettingText($siteForm['manifest-metadata-site-tags']);
+        }
         if (!isset($site->manifest->metadata->site->static)) {
           $site->manifest->metadata->site->static = new stdClass();
         }
-        if (!isset($site->manifest->metadata->site->settings)) {
-          $site->manifest->metadata->site->settings = new stdClass();
+        $restorePalette = HAXCMSSiteSettings::keepLockedPalette($site);
+        // the design system is the site's choice, not the theme's: keep it
+        // when the theme changes
+        $keptDesignSystem = (
+          isset($site->manifest->metadata->theme->designSystem) &&
+          is_string($site->manifest->metadata->theme->designSystem)
+        ) ? $site->manifest->metadata->theme->designSystem : '';
+        // look for a match so we can set the correct data
+        foreach ($GLOBALS['HAXCMS']->getThemes() as $key => $theme) {
+          if (
+              isset($themeForm['manifest-metadata-theme-element']) &&
+              SanitizeContent::sanitizeSettingText($themeForm['manifest-metadata-theme-element']) ==
+              $key
+          ) {
+              // a copy, so the edits below never reach the shared themes list
+              $site->manifest->metadata->theme = json_decode(json_encode($theme));
+          }
         }
-        if (isset($this->params['manifest']['site']['manifest-domain'])) {
-            $domain = SanitizeContent::sanitizeURLChars($this->params['manifest']['site']['manifest-domain']);
+        if (!isset($site->manifest->metadata->theme)) {
+          $site->manifest->metadata->theme = new stdClass();
+        }
+        if ($keptDesignSystem !== '') {
+          $site->manifest->metadata->theme->designSystem = $keptDesignSystem;
+        }
+        if (array_key_exists('manifest-metadata-theme-designSystem', $themeForm)) {
+          // same rule as saveAppearanceSettings: '' or 'ddd' is DDD (no
+          // value); anything else must be a lowercase name, or it is ignored
+          $designSystem = $this->normalizeDesignSystem(
+            $themeForm['manifest-metadata-theme-designSystem']
+          );
+          if ($designSystem === '') {
+            unset($site->manifest->metadata->theme->designSystem);
+          }
+          else if ($designSystem !== false) {
+            $site->manifest->metadata->theme->designSystem = $designSystem;
+          }
+        }
+        if (!isset($site->manifest->metadata->theme->variables)) {
+          $site->manifest->metadata->theme->variables = new stdClass();
+        }
+        try {
+          HAXCMSSiteSettings::applyForm($site, HAXCMSSiteSettings::submitted(array(
+            'image' => 'manifest-metadata-theme-variables-image',
+            'imageAlt' => 'manifest-metadata-theme-variables-imageAlt',
+            'imageLink' => 'manifest-metadata-theme-variables-imageLink',
+            'icon' => 'manifest-metadata-theme-variables-icon',
+          ), $themeForm));
+        }
+        catch (HAXCMSSiteSettingsException $e) {
+          return $e->failure();
+        }
+        // Regions are region records (haxtheweb/issues#3408), written
+        // through the entity routes and edited where they show. The old
+        // page-per-region map (metadata.theme.regions) is not written from
+        // here: an older client that still sends
+        // manifest-metadata-theme-regions-* has them ignored, so no new
+        // page-based regions appear (they would be moved to records, and
+        // their pages hidden, on the next write). A map already in
+        // site.json is left as it is until it moves.
+        if (isset($themeForm['manifest-metadata-theme-variables-hexCode'])) {
+          $site->manifest->metadata->theme->variables->hexCode = SanitizeContent::sanitizeSettingText($themeForm['manifest-metadata-theme-variables-hexCode']);
+        }
+        // a color that is not one is left out, as the palette below is
+        $cssVariable = $this->normalizeAppearanceCssVariable(
+          isset($themeForm['manifest-metadata-theme-variables-cssVariable']) ? $themeForm['manifest-metadata-theme-variables-cssVariable'] : null
+        );
+        if ($cssVariable !== false) {
+          $site->manifest->metadata->theme->variables->cssVariable = '--simple-colors-default-theme-' . $cssVariable . '-7';
+        }
+        if (isset($themeForm['manifest-metadata-theme-variables-palette'])) {
+          $palette = SanitizeContent::sanitizeSettingText($themeForm['manifest-metadata-theme-variables-palette']);
+          if (is_string($palette)) {
+            $palette = strtolower(trim($palette));
+            if ($palette === '') {
+              if (isset($site->manifest->metadata->theme->variables->palette)) {
+                unset($site->manifest->metadata->theme->variables->palette);
+              }
+            }
+            else if (preg_match('/^[a-z0-9-]+$/', $palette)) {
+              $site->manifest->metadata->theme->variables->palette = $palette;
+            }
+          }
+        }
+        $restorePalette();
+        // last: it writes a file, so nothing after it may refuse the save
+        if (isset($siteForm['manifest-domain'])) {
+            $domain = SanitizeContent::sanitizeURLChars($siteForm['manifest-domain']);
             $domain = SanitizeContent::sanitizeURLValue($domain, '');
             // support updating the domain CNAME value
             if ($site->manifest->metadata->site->domain != $domain) {
@@ -138,185 +239,6 @@ trait OperationsRouteSaveManifest {
                     $domain
                 );
             }
-        }
-        // the design system is the site's choice, not the theme's: keep it
-        // when the theme changes
-        $keptDesignSystem = (
-          isset($site->manifest->metadata->theme->designSystem) &&
-          is_string($site->manifest->metadata->theme->designSystem)
-        ) ? $site->manifest->metadata->theme->designSystem : '';
-        // look for a match so we can set the correct data
-        foreach ($GLOBALS['HAXCMS']->getThemes() as $key => $theme) {
-          if (
-              SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-element']) ==
-              $key
-          ) {
-              // a copy, so the edits below never reach the shared themes list
-              $site->manifest->metadata->theme = json_decode(json_encode($theme));
-          }
-        }
-        if ($keptDesignSystem !== '') {
-          $site->manifest->metadata->theme->designSystem = $keptDesignSystem;
-        }
-        if (array_key_exists('manifest-metadata-theme-designSystem', $this->params['manifest']['theme'])) {
-          // same rule as saveAppearanceSettings: '' or 'ddd' is DDD (no
-          // value); anything else must be a lowercase name, or it is ignored
-          $designSystem = $this->normalizeDesignSystem(
-            $this->params['manifest']['theme']['manifest-metadata-theme-designSystem']
-          );
-          if ($designSystem === '') {
-            unset($site->manifest->metadata->theme->designSystem);
-          }
-          else if ($designSystem !== false) {
-            $site->manifest->metadata->theme->designSystem = $designSystem;
-          }
-        }
-        if (!isset($site->manifest->metadata->theme->variables)) {
-          $site->manifest->metadata->theme->variables = new stdClass();
-        }
-        if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-image'])) {
-          $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLChars($this->params['manifest']['theme']['manifest-metadata-theme-variables-image']);
-          $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLValue(
-            $site->manifest->metadata->theme->variables->image,
-            ''
-          );
-        }
-        if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt'])) {
-          // plain text, not entity-encoded: themes escape it when they draw it, so an encoded & would be read out as "&amp;"
-          $site->manifest->metadata->theme->variables->imageAlt = trim(strip_tags((string) $this->params['manifest']['theme']['manifest-metadata-theme-variables-imageAlt']));
-        }
-        if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink'])) {
-          $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['theme']['manifest-metadata-theme-variables-imageLink']);
-          $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLValue(
-            $site->manifest->metadata->theme->variables->imageLink,
-            ''
-          );
-        }
-        // Regions are region records (haxtheweb/issues#3408), written
-        // through the entity routes and edited where they show. The old
-        // page-per-region map (metadata.theme.regions) is not written from
-        // here: an older client that still sends
-        // manifest-metadata-theme-regions-* has them ignored, so no new
-        // page-based regions appear (they would be moved to records, and
-        // their pages hidden, on the next write). A map already in
-        // site.json is left as it is until it moves.
-        if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode'])) {
-          $site->manifest->metadata->theme->variables->hexCode = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-hexCode']);
-        }
-        $site->manifest->metadata->theme->variables->cssVariable = "--simple-colors-default-theme-" . SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-cssVariable']). "-7";
-        if (isset($this->params['manifest']['theme']['manifest-metadata-theme-variables-palette'])) {
-          $palette = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-palette']);
-          if (is_string($palette)) {
-            $palette = strtolower(trim($palette));
-            if ($palette === '') {
-              if (isset($site->manifest->metadata->theme->variables->palette)) {
-                unset($site->manifest->metadata->theme->variables->palette);
-              }
-            }
-            else if (preg_match('/^[a-z0-9-]+$/', $palette)) {
-              $site->manifest->metadata->theme->variables->palette = $palette;
-            }
-          }
-        }
-        $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($this->params['manifest']['theme']['manifest-metadata-theme-variables-icon']);
-        if (isset($this->params['manifest']['author']['manifest-license'])) {
-            $site->manifest->license = SanitizeContent::sanitizeSettingText($this->params['manifest']['author']['manifest-license']);
-            if (!isset($site->manifest->metadata->author)) {
-              $site->manifest->metadata->author = new stdClass();
-            }
-            $site->manifest->metadata->author->image = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-image']);
-            $site->manifest->metadata->author->image = SanitizeContent::sanitizeURLValue(
-              $site->manifest->metadata->author->image,
-              ''
-            );
-            $site->manifest->metadata->author->name = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-name']);
-            $site->manifest->metadata->author->email = SanitizeContent::sanitizeEmailChars($this->params['manifest']['author']['manifest-metadata-author-email']);
-            $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-socialLink']);
-            $site->manifest->metadata->author->socialLink = SanitizeContent::sanitizeURLValue(
-              $site->manifest->metadata->author->socialLink,
-              ''
-            );
-            if (isset($this->params['manifest']['author']['manifest-metadata-author-socialLink2'])) {
-              $site->manifest->metadata->author->socialLink2 = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-socialLink2']);
-              $site->manifest->metadata->author->socialLink2 = SanitizeContent::sanitizeURLValue(
-                $site->manifest->metadata->author->socialLink2,
-                ''
-              );
-            }
-            if (isset($this->params['manifest']['author']['manifest-metadata-author-phone'])) {
-              $site->manifest->metadata->author->phone = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-phone']);
-            }
-            if (isset($this->params['manifest']['author']['manifest-metadata-author-location'])) {
-              $site->manifest->metadata->author->location = SanitizeContent::plainText($this->params['manifest']['author']['manifest-metadata-author-location']);
-            }
-            if (isset($this->params['manifest']['author']['manifest-metadata-author-website'])) {
-              $site->manifest->metadata->author->website = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-website']);
-              $site->manifest->metadata->author->website = SanitizeContent::sanitizeURLValue(
-                $site->manifest->metadata->author->website,
-                ''
-              );
-            }
-            if (isset($this->params['manifest']['author']['manifest-metadata-author-website2'])) {
-              $site->manifest->metadata->author->website2 = SanitizeContent::sanitizeURLChars($this->params['manifest']['author']['manifest-metadata-author-website2']);
-              $site->manifest->metadata->author->website2 = SanitizeContent::sanitizeURLValue(
-                $site->manifest->metadata->author->website2,
-                ''
-              );
-            }
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-private'])) {
-          $site->manifest->metadata->site->settings->private = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-private']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-canonical'])) {
-          $site->manifest->metadata->site->settings->canonical = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-canonical']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-lang'])) {
-          $site->manifest->metadata->site->settings->lang = SanitizeContent::sanitizeSettingText($this->params['manifest']['seo']['manifest-metadata-site-settings-lang']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-pathauto'])) {
-          $site->manifest->metadata->site->settings->pathauto = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-pathauto']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-publishPagesOn'])) {
-          $site->manifest->metadata->site->settings->publishPagesOn = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-publishPagesOn']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-sw'])) {
-          $site->manifest->metadata->site->settings->sw = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-sw']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade'])) {
-          $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-forceUpgrade']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-pageCache'])) {
-          $site->manifest->metadata->site->settings->pageCache = SanitizeContent::settingBoolean($this->params['manifest']['seo']['manifest-metadata-site-settings-pageCache']);
-        }
-        if (isset($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID'])) {
-          $site->manifest->metadata->site->settings->gaID = SanitizeContent::sanitizeSettingText($this->params['manifest']['seo']['manifest-metadata-site-settings-gaID']);
-        }
-        // Handle homepage setting - validate it exists in the site outline
-        if (isset($this->params['manifest']['site']['manifest-metadata-site-homePageId'])) {
-          $homePageId = SanitizeContent::sanitizeSettingText($this->params['manifest']['site']['manifest-metadata-site-homePageId']);
-          // Validate that the page exists in the site manifest
-          $validPage = false;
-          if ($homePageId && $homePageId !== '' && $site->manifest->items) {
-            foreach ($site->manifest->items as $item) {
-              if ($item->id === $homePageId) {
-                $validPage = true;
-                break;
-              }
-            }
-          }
-          // Only set if valid, otherwise leave as null/unset
-          if ($validPage) {
-            $site->manifest->metadata->site->homePageId = $homePageId;
-          } else {
-            // Remove the setting if it was previously set but is now invalid
-            if (isset($site->manifest->metadata->site->homePageId)) {
-              unset($site->manifest->metadata->site->homePageId);
-            }
-            // Also remove from settings path in case it was previously saved there
-            if (isset($site->manifest->metadata->site->settings->homePageId)) {
-              unset($site->manifest->metadata->site->settings->homePageId);
-            }
-          }
         }
         }
         // ensure platform exists; do not overwrite existing platform settings

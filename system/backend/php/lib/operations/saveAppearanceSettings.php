@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . '/../HAXCMSSiteSettings.php';
 trait OperationsRouteSaveAppearanceSettings {
   public function saveAppearanceSettings() {
     if (!isset($this->params['site']) || !isset($this->params['site']['name'])) {
@@ -105,17 +106,7 @@ trait OperationsRouteSaveAppearanceSettings {
       if (!isset($site->manifest->metadata->theme) || !is_object($site->manifest->metadata->theme)) {
         $site->manifest->metadata->theme = new stdClass();
       }
-      // a Kit can keep its palette (platform feature "palette" off): the save
-      // keeps the palette as it is, a theme change included
-      $platform = isset($site->manifest->metadata->platform) ? $site->manifest->metadata->platform : null;
-      $paletteLocked = is_object($platform) && isset($platform->features) && is_object($platform->features) &&
-        property_exists($platform->features, 'palette') && $platform->features->palette === false;
-      $lockedPalette = (isset($site->manifest->metadata->theme->variables) &&
-        is_object($site->manifest->metadata->theme->variables) &&
-        isset($site->manifest->metadata->theme->variables->palette) &&
-        is_string($site->manifest->metadata->theme->variables->palette))
-        ? $site->manifest->metadata->theme->variables->palette
-        : null;
+      $restorePalette = HAXCMSSiteSettings::keepLockedPalette($site);
 
       if (array_key_exists('manifest-metadata-theme-element', $themeParams)) {
         if (!is_string($themeParams['manifest-metadata-theme-element'])) {
@@ -197,48 +188,26 @@ trait OperationsRouteSaveAppearanceSettings {
         $site->manifest->metadata->theme->variables = new stdClass();
       }
 
-      if (array_key_exists('manifest-metadata-theme-variables-image', $themeParams)) {
-        $imageValue = $themeParams['manifest-metadata-theme-variables-image'];
-        if (!is_null($imageValue) && !is_string($imageValue)) {
-          return array(
-            '__failed' => array(
-              'status' => 400,
-              'message' => 'invalid image value',
-            )
-          );
+      $values = array();
+      foreach (array('image', 'imageAlt', 'imageLink', 'icon') as $name) {
+        $key = 'manifest-metadata-theme-variables-' . $name;
+        if (array_key_exists($key, $themeParams)) {
+          if (!is_null($themeParams[$key]) && !is_string($themeParams[$key])) {
+            return array(
+              '__failed' => array(
+                'status' => 400,
+                'message' => 'invalid ' . $name . ' value',
+              )
+            );
+          }
+          $values[$name] = (string) $themeParams[$key];
         }
-        $site->manifest->metadata->theme->variables->image = SanitizeContent::sanitizeURLValue(
-          SanitizeContent::sanitizeURLChars($imageValue),
-          ''
-        );
       }
-      if (array_key_exists('manifest-metadata-theme-variables-imageAlt', $themeParams)) {
-        $imageAltValue = $themeParams['manifest-metadata-theme-variables-imageAlt'];
-        if (!is_null($imageAltValue) && !is_string($imageAltValue)) {
-          return array(
-            '__failed' => array(
-              'status' => 400,
-              'message' => 'invalid imageAlt value',
-            )
-          );
-        }
-        // plain text, not entity-encoded: themes escape it when they draw it, so an encoded & would be read out as "&amp;"
-        $site->manifest->metadata->theme->variables->imageAlt = trim(strip_tags((string) $imageAltValue));
+      try {
+        HAXCMSSiteSettings::applyForm($site, $values);
       }
-      if (array_key_exists('manifest-metadata-theme-variables-imageLink', $themeParams)) {
-        $imageLinkValue = $themeParams['manifest-metadata-theme-variables-imageLink'];
-        if (!is_null($imageLinkValue) && !is_string($imageLinkValue)) {
-          return array(
-            '__failed' => array(
-              'status' => 400,
-              'message' => 'invalid imageLink value',
-            )
-          );
-        }
-        $site->manifest->metadata->theme->variables->imageLink = SanitizeContent::sanitizeURLValue(
-          SanitizeContent::sanitizeURLChars($imageLinkValue),
-          ''
-        );
+      catch (HAXCMSSiteSettingsException $e) {
+        return $e->failure();
       }
       if (array_key_exists('manifest-metadata-theme-variables-cssVariable', $themeParams)) {
         $cssVariableValue = $themeParams['manifest-metadata-theme-variables-cssVariable'];
@@ -305,29 +274,7 @@ trait OperationsRouteSaveAppearanceSettings {
           }
         }
       }
-      if (array_key_exists('manifest-metadata-theme-variables-icon', $themeParams)) {
-        $iconValue = $themeParams['manifest-metadata-theme-variables-icon'];
-        if (!is_null($iconValue) && !is_string($iconValue)) {
-          return array(
-            '__failed' => array(
-              'status' => 400,
-              'message' => 'invalid icon value',
-            )
-          );
-        }
-        $site->manifest->metadata->theme->variables->icon = SanitizeContent::sanitizeSettingText($iconValue);
-      }
-
-      if ($paletteLocked) {
-        if (!isset($site->manifest->metadata->theme->variables) || !is_object($site->manifest->metadata->theme->variables)) {
-          $site->manifest->metadata->theme->variables = new stdClass();
-        }
-        if ($lockedPalette === null) {
-          unset($site->manifest->metadata->theme->variables->palette);
-        } else {
-          $site->manifest->metadata->theme->variables->palette = $lockedPalette;
-        }
-      }
+      $restorePalette();
       $site->manifest->metadata->site->updated = time();
       // DRAFT plugin platform: this screen writes site.json, so it is a manifest save (manifest.before.save, and
       // theme.before.change when the theme changed). A veto refuses it before anything is written.

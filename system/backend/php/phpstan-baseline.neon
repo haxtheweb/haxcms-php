@@ -919,12 +919,6 @@ parameters:
 			path: lib/operations/saveFile.php
 
 		-
-			message: '#^Strict comparison using \!\=\= between mixed~\(0\|0\.0\|''''\|''0''\|array\{\}\|false\|null\) and '''' will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: lib/operations/saveManifest.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between mixed~\(0\|0\.0\|''''\|''0''\|array\{\}\|false\|null\) and '''' will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1

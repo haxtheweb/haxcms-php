@@ -259,7 +259,7 @@ class OperationsSaveManifestMutationTest extends TestCase
         // success returns the mutated manifest object
         $this->assertSame('Legacy Form Title', $result->title);
         $this->assertSame('Legacy description', $result->description);
-        $this->assertSame('cc-by', $result->license);
+        $this->assertSame('by', $result->license);
         // the HAXcms version is never written to the public site.json
         $this->assertFalse(property_exists($result->metadata->site, 'version'));
         $this->assertSame('https://new.example.com', $result->metadata->site->domain);
@@ -313,7 +313,7 @@ class OperationsSaveManifestMutationTest extends TestCase
         $persisted = json_decode(file_get_contents($this->siteJsonPath()));
         $this->assertSame('Legacy Form Title', $persisted->title);
         $this->assertSame('Legacy description', $persisted->description);
-        $this->assertSame('cc-by', $persisted->license);
+        $this->assertSame('by', $persisted->license);
         $this->assertFalse(property_exists($persisted->metadata->site, 'version'));
         $this->assertSame('https://new.example.com', $persisted->metadata->site->domain);
         $this->assertSame(array('hax', 'test'), $persisted->metadata->site->tags);
@@ -387,7 +387,6 @@ class OperationsSaveManifestMutationTest extends TestCase
                 'manifest-metadata-author-phone' => '555-0100',
                 'manifest-metadata-author-location' => 'State College, PA',
                 'manifest-metadata-author-website' => 'https://example.org',
-                'manifest-metadata-author-website2' => 'javascript:alert(1)',
             ),
         ));
         $result = $this->ops->saveManifest();
@@ -396,8 +395,14 @@ class OperationsSaveManifestMutationTest extends TestCase
         $this->assertSame('555-0100', $author->phone);
         $this->assertSame('State College, PA', $author->location);
         $this->assertSame('https://example.org', $author->website);
-        // a script URL is never kept
-        $this->assertSame('', $author->website2);
+        // a script URL is refused, and nothing is written
+        $before = file_get_contents($this->siteJsonPath());
+        $this->ops->params = $this->legacyPayload(array(
+            'author' => array('manifest-metadata-author-website2' => 'javascript:alert(1)'),
+        ));
+        $refused = $this->ops->saveManifest();
+        $this->assertSame(400, $refused['__failed']['status']);
+        $this->assertSame($before, file_get_contents($this->siteJsonPath()));
     }
 
     // a home page that is not a page of the site clears the setting, in both
