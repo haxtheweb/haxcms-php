@@ -204,96 +204,20 @@ class Operations {
       $manifestSeo = $params['manifest']['seo'];
     }
 
-    $titleValue = null;
-    $hasTitleValue = false;
-    if (array_key_exists('manifest-title', $manifestSite)) {
-      $titleValue = $manifestSite['manifest-title'];
-      $hasTitleValue = true;
-    }
-    else if (array_key_exists('title', $params)) {
-      $titleValue = $params['title'];
-      $hasTitleValue = true;
-    }
-    if ($hasTitleValue) {
-      $site->manifest->title = strip_tags(strval($titleValue));
-    }
-
-    $homePageIdValue = null;
-    $hasHomePageIdValue = false;
-    if (array_key_exists('manifest-metadata-site-homePageId', $manifestSite)) {
-      $homePageIdValue = $manifestSite['manifest-metadata-site-homePageId'];
-      $hasHomePageIdValue = true;
-    }
-    else if (array_key_exists('homePageId', $params)) {
-      $homePageIdValue = $params['homePageId'];
-      $hasHomePageIdValue = true;
-    }
-    if ($hasHomePageIdValue) {
-      $homePageId = SanitizeContent::sanitizeSettingText($homePageIdValue);
-      $validPage = false;
-      if ($homePageId !== '' && isset($site->manifest->items) && $site->manifest->items) {
-        foreach ($site->manifest->items as $item) {
-          if (isset($item->id) && $item->id === $homePageId) {
-            $validPage = true;
-            break;
-          }
-        }
-      }
-      if ($validPage) {
-        $site->manifest->metadata->site->homePageId = $homePageId;
-      }
-      else {
-        if (isset($site->manifest->metadata->site->homePageId)) {
-          unset($site->manifest->metadata->site->homePageId);
-        }
-        if (isset($site->manifest->metadata->site->settings->homePageId)) {
-          unset($site->manifest->metadata->site->settings->homePageId);
-        }
-      }
-    }
-
-    $swValue = null;
-    $hasSwValue = false;
-    if (array_key_exists('manifest-metadata-site-settings-sw', $manifestSeo)) {
-      $swValue = $manifestSeo['manifest-metadata-site-settings-sw'];
-      $hasSwValue = true;
-    }
-    else if (array_key_exists('sw', $params)) {
-      $swValue = $params['sw'];
-      $hasSwValue = true;
-    }
-    if ($hasSwValue) {
-      $site->manifest->metadata->site->settings->sw = SanitizeContent::settingBoolean($swValue);
-    }
-
-    $forceUpgradeValue = null;
-    $hasForceUpgradeValue = false;
-    if (array_key_exists('manifest-metadata-site-settings-forceUpgrade', $manifestSeo)) {
-      $forceUpgradeValue = $manifestSeo['manifest-metadata-site-settings-forceUpgrade'];
-      $hasForceUpgradeValue = true;
-    }
-    else if (array_key_exists('forceUpgrade', $params)) {
-      $forceUpgradeValue = $params['forceUpgrade'];
-      $hasForceUpgradeValue = true;
-    }
-    if ($hasForceUpgradeValue) {
-      $site->manifest->metadata->site->settings->forceUpgrade = SanitizeContent::settingBoolean($forceUpgradeValue);
-    }
-
-    // whether visitors' page loads may come from the page cache (lib/PageCache.php)
-    $pageCacheValue = null;
-    $hasPageCacheValue = false;
-    if (array_key_exists('manifest-metadata-site-settings-pageCache', $manifestSeo)) {
-      $pageCacheValue = $manifestSeo['manifest-metadata-site-settings-pageCache'];
-      $hasPageCacheValue = true;
-    }
-    else if (array_key_exists('pageCache', $params)) {
-      $pageCacheValue = $params['pageCache'];
-      $hasPageCacheValue = true;
-    }
-    if ($hasPageCacheValue) {
-      $site->manifest->metadata->site->settings->pageCache = SanitizeContent::settingBoolean($pageCacheValue);
-    }
+    HAXCMSSiteSettings::applyForm($site, HAXCMSSiteSettings::submitted(array(
+      'title' => 'manifest-title',
+      'homePageId' => 'manifest-metadata-site-homePageId',
+    ), $manifestSite) + HAXCMSSiteSettings::submitted(array(
+      'sw' => 'manifest-metadata-site-settings-sw',
+      'forceUpgrade' => 'manifest-metadata-site-settings-forceUpgrade',
+      'pageCache' => 'manifest-metadata-site-settings-pageCache',
+    ), $manifestSeo) + HAXCMSSiteSettings::submitted(array(
+      'title' => 'title',
+      'homePageId' => 'homePageId',
+      'sw' => 'sw',
+      'forceUpgrade' => 'forceUpgrade',
+      'pageCache' => 'pageCache',
+    ), $params));
 
     self::stripPublicVersion($site->manifest);
   }

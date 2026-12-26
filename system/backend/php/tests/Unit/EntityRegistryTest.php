@@ -34,7 +34,7 @@ class EntityRegistryTest extends TestCase
         $this->assertContains('skeleton', $types);
         $this->assertContains('site', $types);
         $this->assertContains('system', $types);
-        $this->assertSame(16, count($definitions));
+        $this->assertSame(17, count($definitions));
     }
 
     /**
@@ -171,7 +171,7 @@ class EntityRegistryTest extends TestCase
             $types[] = $definition->getType();
         }
         sort($types);
-        $this->assertSame(array('file', 'item', 'lineage', 'publishing', 'region', 'site-plugins', 'template', 'theme-settings'), $types);
+        $this->assertSame(array('file', 'item', 'lineage', 'publishing', 'region', 'site-plugins', 'site-settings', 'template', 'theme-settings'), $types);
     }
 
     public function testScopeFilterSystemReturnsThemeSkeletonSiteSystem(): void

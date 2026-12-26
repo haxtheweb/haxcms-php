@@ -87,8 +87,8 @@ class EntitiesListingScopeTest extends TestCase
         $this->assertSame(200, $body['status']);
         $types = array_column($body['data']['entities'], 'type');
         sort($types);
-        $this->assertSame(array('file', 'item', 'lineage', 'publishing', 'region', 'site-plugins', 'template', 'theme-settings'), $types);
-        $this->assertSame(8, $body['data']['count']);
+        $this->assertSame(array('file', 'item', 'lineage', 'publishing', 'region', 'site-plugins', 'site-settings', 'template', 'theme-settings'), $types);
+        $this->assertSame(9, $body['data']['count']);
         foreach ($body['data']['entities'] as $entity) {
             $this->assertSame('site', $entity['scope']);
         }
@@ -134,7 +134,7 @@ class EntitiesListingScopeTest extends TestCase
         $_SERVER['HTTP_X_HAXCMS_SITE_TOKEN'] = 'valid-site-token';
         $merged = $this->listEntities(true);
         $this->assertSame(200, $merged['status']);
-        $this->assertSame(15, $merged['data']['count']);
+        $this->assertSame(16, $merged['data']['count']);
         $system = $this->listEntities(true, 'system');
         $types = array_column($system['data']['entities'], 'type');
         sort($types);

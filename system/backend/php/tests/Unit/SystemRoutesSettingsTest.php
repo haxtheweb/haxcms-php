@@ -295,9 +295,9 @@ class SystemRoutesSettingsTest extends TestCase
         ));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(15, $result['data']['data']['count']);
+        $this->assertSame(16, $result['data']['data']['count']);
         $entities = $result['data']['data']['entities'];
-        $this->assertCount(15, $entities);
+        $this->assertCount(16, $entities);
         // entities.yaml order: file, item, theme, skeleton, site, system, config, plugin.
         $this->assertSame('file', $entities[0]['type']);
         $this->assertSame('site', $entities[0]['scope']);
@@ -343,7 +343,7 @@ class SystemRoutesSettingsTest extends TestCase
         ));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(8, $result['data']['data']['count']);
+        $this->assertSame(9, $result['data']['data']['count']);
         $this->assertSame('file', $result['data']['data']['entities'][0]['type']);
     }
 
@@ -356,7 +356,7 @@ class SystemRoutesSettingsTest extends TestCase
         $result = $this->runHandler('v1/entities', 'GET', array('scope' => array('junk')));
 
         $this->assertSame(200, $result['data']['status']);
-        $this->assertSame(8, $result['data']['data']['count']);
+        $this->assertSame(9, $result['data']['data']['count']);
         $this->assertSame('file', $result['data']['data']['entities'][0]['type']);
     }
 

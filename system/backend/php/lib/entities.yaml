@@ -452,6 +452,23 @@ entities:
     formats: [json]
     auth: public
     enabled: true
+  site-settings:
+    type: site-settings
+    scope: site
+    description: What a site says about itself in site.json (title, description, license, author, logo, domain and its on and off settings), kept at the keys it has always had
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: jos
+      enabled: true
+      scope: site
+      location: "{siteDirectory}/site.json"
+    supportedOperations: [load, save]
+    endpoints: ["/x/api/v1/site/settings"]
+    formats: [json]
+    auth: authenticated-site
+    enabled: true
   publishing:
     type: publishing
     scope: site

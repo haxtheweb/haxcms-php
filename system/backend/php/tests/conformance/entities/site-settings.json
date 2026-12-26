@@ -1,0 +1,1623 @@
+{
+  "title": "Site settings (the site-settings entity): what a site says about itself in site.json",
+  "spec": "ENTITIES.md#site-settings-the-site-settings-entity",
+  "about": "Each case starts from `manifest` (its own, or the one here). kind read: the settings answered. kind save: `changes` sent to the settings door. kind form: `changes` as a settings form sends them. expect.manifest is the whole site.json afterwards (metadata.site.updated aside); expect.error is the refusal, after which nothing has changed.",
+  "manifest": {
+    "title": "Demo",
+    "description": "A site",
+    "license": "by-sa",
+    "items": [
+      {
+        "id": "item-1"
+      },
+      {
+        "id": "item-2"
+      }
+    ],
+    "metadata": {
+      "author": {
+        "name": "Ada",
+        "custom": "kept"
+      },
+      "site": {
+        "name": "demo",
+        "logo": "files/logo.png",
+        "odd": {
+          "kept": true
+        },
+        "settings": {
+          "lang": "en",
+          "private": false,
+          "later": "kept"
+        }
+      },
+      "theme": {
+        "element": "clean-two",
+        "variables": {
+          "image": "files/a.jpg"
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "SST-01",
+      "title": "Reading answers every setting as stored, null when there is none",
+      "kind": "read",
+      "expect": {
+        "settings": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "attribution": null,
+          "authorName": "Ada",
+          "authorImage": null,
+          "authorEmail": null,
+          "authorPhone": null,
+          "authorLocation": null,
+          "authorWebsite": null,
+          "authorWebsite2": null,
+          "authorSocialLink": null,
+          "authorSocialLink2": null,
+          "logo": "files/logo.png",
+          "domain": null,
+          "sameAs": null,
+          "keywords": null,
+          "mcp": null,
+          "homePageId": null,
+          "lang": "en",
+          "gaID": null,
+          "private": false,
+          "canonical": null,
+          "pathauto": null,
+          "publishPagesOn": null,
+          "sw": null,
+          "forceUpgrade": null,
+          "pageCache": null
+        }
+      }
+    },
+    {
+      "id": "SST-02",
+      "title": "Reading never refuses an old value",
+      "kind": "read",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "old license",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept",
+            "email": "none"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "expect": {
+        "settings": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "old license",
+          "attribution": null,
+          "authorName": "Ada",
+          "authorImage": null,
+          "authorEmail": "none",
+          "authorPhone": null,
+          "authorLocation": null,
+          "authorWebsite": null,
+          "authorWebsite2": null,
+          "authorSocialLink": null,
+          "authorSocialLink2": null,
+          "logo": "files/logo.png",
+          "domain": null,
+          "sameAs": null,
+          "keywords": null,
+          "mcp": null,
+          "homePageId": null,
+          "lang": "en",
+          "gaID": null,
+          "private": false,
+          "canonical": null,
+          "pathauto": null,
+          "publishPagesOn": null,
+          "sw": null,
+          "forceUpgrade": null,
+          "pageCache": null
+        }
+      }
+    },
+    {
+      "id": "SST-03",
+      "title": "Only the named setting changes; unknown keys are kept",
+      "kind": "save",
+      "changes": {
+        "title": "New"
+      },
+      "expect": {
+        "manifest": {
+          "title": "New",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-04",
+      "title": "Several at once, each at its own key",
+      "kind": "save",
+      "changes": {
+        "authorName": "Bea",
+        "domain": "https://example.edu",
+        "canonical": true,
+        "homePageId": "item-2"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Bea",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept",
+                "canonical": true
+              },
+              "domain": "https://example.edu",
+              "homePageId": "item-2"
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-05",
+      "title": "A site with no author gets one",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "changes": {
+        "authorName": "Bea"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Bea"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-06",
+      "title": "null and an empty value remove a setting",
+      "kind": "save",
+      "changes": {
+        "authorName": "",
+        "logo": null,
+        "lang": "",
+        "private": null
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-07",
+      "title": "One bad value refuses the whole save",
+      "kind": "save",
+      "changes": {
+        "title": "New",
+        "license": "mine"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "license"
+        }
+      }
+    },
+    {
+      "id": "SST-08",
+      "title": "An unknown setting is refused",
+      "kind": "save",
+      "changes": {
+        "name": "other"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": ""
+        }
+      }
+    },
+    {
+      "id": "SST-09",
+      "title": "A theme value is not a site setting",
+      "kind": "save",
+      "changes": {
+        "image": "files/b.jpg"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": ""
+        }
+      }
+    },
+    {
+      "id": "SST-10",
+      "title": "Nothing to change is refused",
+      "kind": "save",
+      "changes": {},
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": ""
+        }
+      }
+    },
+    {
+      "id": "SST-11",
+      "title": "The title is plain text, trimmed",
+      "kind": "save",
+      "changes": {
+        "title": "  My <b>Site</b> "
+      },
+      "expect": {
+        "manifest": {
+          "title": "My Site",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-12",
+      "title": "The title can't be blank",
+      "kind": "save",
+      "changes": {
+        "title": "<b> </b>"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "title"
+        }
+      }
+    },
+    {
+      "id": "SST-13",
+      "title": "The title can't be the text null",
+      "kind": "save",
+      "changes": {
+        "title": "null"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "title"
+        }
+      }
+    },
+    {
+      "id": "SST-14",
+      "title": "Text is decoded, then stripped of tags, and not encoded",
+      "kind": "save",
+      "changes": {
+        "description": "Salt &amp; &lt;i&gt;light&lt;/i&gt;"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "Salt & light",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-15",
+      "title": "A license is stored as its code on the list",
+      "kind": "save",
+      "changes": {
+        "license": "CC-BY-NC"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-nc",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-16",
+      "title": "A license can't be removed",
+      "kind": "save",
+      "changes": {
+        "license": ""
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "license"
+        }
+      }
+    },
+    {
+      "id": "SST-17",
+      "title": "An old license that did not change is accepted",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "old license",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "changes": {
+        "license": "old license",
+        "title": "New"
+      },
+      "expect": {
+        "manifest": {
+          "title": "New",
+          "description": "A site",
+          "license": "old license",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-18",
+      "title": "An address keeps accents and spaces in a file name",
+      "kind": "save",
+      "changes": {
+        "authorImage": " files/café menu.jpg "
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept",
+              "image": "files/café menu.jpg"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-19",
+      "title": "A script address is refused, not stored as empty",
+      "kind": "save",
+      "changes": {
+        "authorWebsite": "java\tscript:alert(1)"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "authorWebsite"
+        }
+      }
+    },
+    {
+      "id": "SST-20",
+      "title": "A logo path can't leave the site",
+      "kind": "save",
+      "changes": {
+        "logo": "files/../../secret.png"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "logo"
+        }
+      }
+    },
+    {
+      "id": "SST-21",
+      "title": "A logo path can't be absolute",
+      "kind": "save",
+      "changes": {
+        "logo": "/etc/logo.png"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "logo"
+        }
+      }
+    },
+    {
+      "id": "SST-22",
+      "title": "Spaces around the @ of an email are taken out",
+      "kind": "save",
+      "changes": {
+        "authorEmail": "ada @example.edu"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept",
+              "email": "ada@example.edu"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-23",
+      "title": "An email must be one",
+      "kind": "save",
+      "changes": {
+        "authorEmail": "ada at example"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "authorEmail"
+        }
+      }
+    },
+    {
+      "id": "SST-24",
+      "title": "Lists are cleaned: repeats and unusable entries go",
+      "kind": "save",
+      "changes": {
+        "keywords": [
+          "HAX",
+          "hax",
+          "OER"
+        ],
+        "mcp": [
+          "http://example.edu/mcp",
+          "https://example.edu/mcp"
+        ]
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              },
+              "keywords": [
+                "HAX",
+                "OER"
+              ],
+              "mcp": [
+                "https://example.edu/mcp"
+              ]
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-25",
+      "title": "An empty list removes the setting",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            },
+            "keywords": [
+              "HAX"
+            ]
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "changes": {
+        "keywords": []
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-26",
+      "title": "A list must be a list",
+      "kind": "save",
+      "changes": {
+        "keywords": "HAX"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "keywords"
+        }
+      }
+    },
+    {
+      "id": "SST-27",
+      "title": "An on or off setting must be true or false",
+      "kind": "save",
+      "changes": {
+        "sw": "yes"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "sw"
+        }
+      }
+    },
+    {
+      "id": "SST-28",
+      "title": "Text must be text",
+      "kind": "save",
+      "changes": {
+        "authorName": [
+          "Bea"
+        ]
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "authorName"
+        }
+      }
+    },
+    {
+      "id": "SST-29",
+      "title": "The home page must be a page in the site",
+      "kind": "save",
+      "changes": {
+        "homePageId": "item-9"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "homePageId"
+        }
+      }
+    },
+    {
+      "id": "SST-30",
+      "title": "Author settings the platform turned off are refused",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          },
+          "platform": {
+            "features": {
+              "authorManifest": false
+            }
+          }
+        }
+      },
+      "changes": {
+        "authorName": "Bea"
+      },
+      "expect": {
+        "error": {
+          "status": 403,
+          "setting": "authorName"
+        }
+      }
+    },
+    {
+      "id": "SST-31",
+      "title": "SEO settings the platform turned off are refused",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          },
+          "platform": {
+            "features": {
+              "seoManifest": false
+            }
+          }
+        }
+      },
+      "changes": {
+        "lang": "fr"
+      },
+      "expect": {
+        "error": {
+          "status": 403,
+          "setting": "lang"
+        }
+      }
+    },
+    {
+      "id": "SST-32",
+      "title": "A space inside an email is refused",
+      "kind": "save",
+      "changes": {
+        "authorEmail": "ada b@example.edu"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "authorEmail"
+        }
+      }
+    },
+    {
+      "id": "SST-33",
+      "title": "A form stores blank text as empty",
+      "kind": "form",
+      "changes": {
+        "authorName": "",
+        "logo": ""
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-34",
+      "title": "A form's null and blank license leave what is stored",
+      "kind": "form",
+      "changes": {
+        "authorName": null,
+        "license": "",
+        "private": null
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-35",
+      "title": "A form's on and off values may be text",
+      "kind": "form",
+      "changes": {
+        "private": "true",
+        "canonical": "off",
+        "sw": "1",
+        "pathauto": "maybe"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": true,
+                "later": "kept",
+                "canonical": false,
+                "sw": true
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-36",
+      "title": "A form's home page that is gone is unset",
+      "kind": "form",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept"
+            },
+            "homePageId": "item-1"
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "changes": {
+        "homePageId": "item-9"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-37",
+      "title": "Saving the home page clears the copy older saves left in the settings",
+      "kind": "save",
+      "manifest": {
+        "title": "Demo",
+        "description": "A site",
+        "license": "by-sa",
+        "items": [
+          {
+            "id": "item-1"
+          },
+          {
+            "id": "item-2"
+          }
+        ],
+        "metadata": {
+          "author": {
+            "name": "Ada",
+            "custom": "kept"
+          },
+          "site": {
+            "name": "demo",
+            "logo": "files/logo.png",
+            "odd": {
+              "kept": true
+            },
+            "settings": {
+              "lang": "en",
+              "private": false,
+              "later": "kept",
+              "homePageId": "item-1"
+            }
+          },
+          "theme": {
+            "element": "clean-two",
+            "variables": {
+              "image": "files/a.jpg"
+            }
+          }
+        }
+      },
+      "changes": {
+        "homePageId": "item-2"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              },
+              "homePageId": "item-2"
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-38",
+      "title": "A form's lists may be lines of text",
+      "kind": "form",
+      "changes": {
+        "mcp": "https://example.edu/mcp\njavascript:alert(1)"
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              },
+              "mcp": [
+                "https://example.edu/mcp"
+              ]
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/a.jpg"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-39",
+      "title": "A form saves the banner by the same rules",
+      "kind": "form",
+      "changes": {
+        "image": "files/b c.jpg",
+        "imageAlt": " Tom &amp; <b>Ann</b> "
+      },
+      "expect": {
+        "manifest": {
+          "title": "Demo",
+          "description": "A site",
+          "license": "by-sa",
+          "items": [
+            {
+              "id": "item-1"
+            },
+            {
+              "id": "item-2"
+            }
+          ],
+          "metadata": {
+            "author": {
+              "name": "Ada",
+              "custom": "kept"
+            },
+            "site": {
+              "name": "demo",
+              "logo": "files/logo.png",
+              "odd": {
+                "kept": true
+              },
+              "settings": {
+                "lang": "en",
+                "private": false,
+                "later": "kept"
+              }
+            },
+            "theme": {
+              "element": "clean-two",
+              "variables": {
+                "image": "files/b c.jpg",
+                "imageAlt": "Tom &amp; Ann"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "SST-40",
+      "title": "A form refuses a bad address and changes nothing",
+      "kind": "form",
+      "changes": {
+        "title": "New",
+        "authorSocialLink": "javascript:alert(1)"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "setting": "authorSocialLink"
+        }
+      }
+    }
+  ]
+}

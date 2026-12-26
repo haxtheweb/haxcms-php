@@ -643,6 +643,87 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiEnvelope"
+  /x/api/v1/site/settings:
+    get:
+      tags:
+        - site
+      operationId: getSiteSettings
+      summary: Read the site's settings
+      description: >-
+        What the site says about itself in site.json, by name: title,
+        description, license, attribution, the author's details, logo, domain,
+        profiles elsewhere, keywords, MCP servers, home page and the on and
+        off settings. A value is answered as it is stored, and null when the
+        site has none. Theme values are not here (see theme settings).
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The site's settings, in `settings`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags:
+        - site
+      operationId: updateSiteSettings
+      summary: Change any of the site's settings
+      description: >-
+        Changes the settings named in `settings` and leaves every other value
+        in site.json as it is. The values follow the same rules as the
+        settings screens and updateSiteDetails. All are checked before any is
+        written, so a refused save changes nothing. null or an empty value
+        removes a setting; the title and license can't be removed. Settings
+        that belong to a form the site's platform turned off are refused
+        (403), and so is turning attribution off while the site holds a
+        lineage (409).
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - settings
+              properties:
+                site:
+                  $ref: "#/components/schemas/SiteReference"
+                settings:
+                  $ref: "#/components/schemas/SiteSettings"
+      responses:
+        "200":
+          description: The site's settings after the change, in `settings`
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: >-
+            Attribution can't be turned off while the site holds a lineage, or
+            a plugin refused the change. Nothing is written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
   /x/api/v1/site/outline:
     patch:
       tags:
@@ -5369,6 +5450,98 @@ components:
               additionalProperties:
                 type: string
               description: Values for the {placeholders} in the translated text.
+    SiteSettings:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+        license:
+          type: string
+        attribution:
+          type: boolean
+        authorName:
+          type: string
+          nullable: true
+        authorImage:
+          type: string
+          nullable: true
+        authorEmail:
+          type: string
+          nullable: true
+        authorPhone:
+          type: string
+          nullable: true
+        authorLocation:
+          type: string
+          nullable: true
+        authorWebsite:
+          type: string
+          nullable: true
+        authorWebsite2:
+          type: string
+          nullable: true
+        authorSocialLink:
+          type: string
+          nullable: true
+        authorSocialLink2:
+          type: string
+          nullable: true
+        logo:
+          type: string
+          nullable: true
+        domain:
+          type: string
+          nullable: true
+        sameAs:
+          type: array
+          nullable: true
+          items:
+            type: string
+        keywords:
+          type: array
+          nullable: true
+          items:
+            type: string
+        mcp:
+          type: array
+          nullable: true
+          items:
+            type: string
+        homePageId:
+          type: string
+          nullable: true
+        lang:
+          type: string
+          nullable: true
+        gaID:
+          type: string
+          nullable: true
+        private:
+          type: boolean
+          nullable: true
+        canonical:
+          type: boolean
+          nullable: true
+        pathauto:
+          type: boolean
+          nullable: true
+        publishPagesOn:
+          type: boolean
+          nullable: true
+        sw:
+          type: boolean
+          nullable: true
+        forceUpgrade:
+          type: boolean
+          nullable: true
+        pageCache:
+          type: boolean
+          nullable: true
     SiteReference:
       type: object
       description: >
