@@ -638,7 +638,7 @@ paths:
         "409":
           description: >-
             setAttribution false on a site that holds a lineage: attribution
-            stays on
+            stays on. Also when a plugin refuses the change; nothing is written
           content:
             application/json:
               schema:

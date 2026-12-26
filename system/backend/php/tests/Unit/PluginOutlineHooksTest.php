@@ -332,6 +332,61 @@ class PluginOutlineHooksTest extends TestCase
         $this->assertSame('novice', json_decode($this->siteJson())->metadata->platform->audience);
     }
 
+    /** The same as haxcms-nodejs: the title, icon, logo or author edited where it shows is a manifest save too. */
+    public function testEditingOneSiteFieldInPlaceIsAManifestSaveAndAVetoWritesNothing(): void
+    {
+        $site = $this->buildSite();
+        $dir = $this->tmpRoot . '/fixtures/fx-site-guard';
+        mkdir($dir . '/src/php', 0777, true);
+        file_put_contents($dir . '/plugin.yaml', implode("\n", array(
+            'specVersion: "0.1.0"', 'id: fx-site-guard', 'uuid: 7c2f4b1e-93a8-4d57-8e21-5f0b6c9d3a14',
+            'title: fx-site-guard (test fixture)', 'description: Refuses a site title that contains forbidden.',
+            'version: 0.1.0', 'runtimes: [php]', 'entry:', '  php: src/php/Plugin.php', 'hooks:',
+            '  - name: manifest.before.save', '  - name: manifest.after.save', '',
+        )));
+        file_put_contents($dir . '/src/php/Plugin.php', '<?php
+class FxSiteGuardPlugin {
+  private function title($r) { return (string) (((array) $r)["title"] ?? ""); }
+  public function manifestBeforeSave($ctx) {
+    $ctx->log->info("asked " . $this->title($ctx->previous) . " > " . $this->title($ctx->subject));
+    if (stripos($this->title($ctx->subject), "forbidden") !== false) { return $ctx->veto("that title is not allowed"); }
+  }
+  public function manifestAfterSave($ctx) { $ctx->log->info("saved " . $this->title($ctx->subject)); }
+}
+');
+        putenv('HAXCMS_PLUGIN_DIRS=' . $dir);
+        HAXCMSPluginSystem::reset();
+        $beforeSave = function ($changed) {
+            return HAXCMSPluginSystem::siteSave($changed, array('stored' => function () {
+                $fresh = new PluginOutlineTestSite();
+                $fresh->load($this->tmpRoot, '/', $this->siteName);
+                return $fresh;
+            }));
+        };
+        $heard = function () use ($site) {
+            return array_values(array_filter(array_column(HAXCMSPluginSystem::host($site)->log, 'message'), function ($m) {
+                return preg_match('/^(asked|saved) /', $m) === 1;
+            }));
+        };
+        $rename = function ($title) use ($site, $beforeSave) {
+            return SiteDetailOperations::apply($site, array('operation' => 'setTitle', 'title' => $title), $beforeSave);
+        };
+        $this->assertSame(200, $rename('Renamed in place')['status'] ?? null);
+        $this->assertSame('Renamed in place', json_decode($this->siteJson())->title);
+        // the before hook compares with what is on disk
+        $this->assertSame(array('asked Test Site > Renamed in place', 'saved Renamed in place'), $heard());
+        $refused = $rename('A forbidden title');
+        $this->assertSame(
+            array('status' => 409, 'message' => 'that title is not allowed', 'data' => array('plugin' => 'fx-site-guard')),
+            $refused['__failed'] ?? null
+        );
+        $this->assertSame('Renamed in place', json_decode($this->siteJson())->title);
+        $this->assertCount(3, $heard(), 'and nothing was saved');
+        // with no plugin on it saves as before
+        $this->plugins(array());
+        $this->assertSame(200, $rename('A forbidden title')['status'] ?? null);
+    }
+
     public function testNoPluginMeansASettingsScreenAsksTheEngineNothing(): void
     {
         $site = $this->buildSite();
