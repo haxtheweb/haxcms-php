@@ -14,7 +14,7 @@
  *
  * The ubiquity release makes the same copy (webcomponents
  * scripts/ubiquity-push.sh STEP 3.2, haxtheweb/issues#3450), and the nightly
- * backend-parity workflow reports any drift between releases. Run this by hand
+ * check in haxtheweb/haxcms-contract reports any drift between releases. Run this by hand
  * after the NodeJS specs change and you want the PHP backend to serve the
  * updated contract before the next release.
  */
