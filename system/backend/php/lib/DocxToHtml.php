@@ -19,6 +19,21 @@ include_once __DIR__ . '/SafeXml.php';
 
 class DocxToHtml
 {
+    /**
+     * A Word document's table of contents is not imported: it repeats the
+     * headings, and the site's menu already lists them. The OpenDocument
+     * import skips it the same way (OdtToHtml.php).
+     *
+     * Only what Word itself marks as one is skipped, never text that looks
+     * like one:
+     * - the block Word inserts from References > Table of Contents, a w:sdt
+     *   whose gallery is TOC_GALLERY (the same words in every language)
+     * - the lines of one inserted without that block, which have Word's own
+     *   styles toc 1 to toc 9 (`!` drops the paragraph)
+     *
+     * Parity: haxcms-nodejs src/lib/docxTableOfContents.js, the same two rules.
+     */
+    const TOC_GALLERY = 'Table of Contents';
     const STYLE_MAP = array('u => em', 'strike => del');
     /** JS `\s` as a PCRE class (needs the /u modifier). */
     const JS_SPACE = '[\t\n\x{0B}\f\r \x{A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]';
@@ -31,8 +46,8 @@ class DocxToHtml
     public static function convertFile($path)
     {
         self::loadConverter();
-        $converter = new Converter(styleMap: self::STYLE_MAP);
-        $rewritten = self::withDrawingImages($path);
+        $converter = new Converter(styleMap: self::styleMap());
+        $rewritten = self::preparedCopy($path);
         try {
             $html = $converter->convertToHtml($rewritten === null ? $path : $rewritten)->value;
         } finally {
@@ -41,7 +56,21 @@ class DocxToHtml
             }
         }
         $html = self::processDocxHtml($html);
-        return self::stripMSWord($html);
+        // a Word bookmark becomes a named, empty link; stripMSWord takes the
+        // name, and what is left leads nowhere and holds nothing
+        return str_replace('<a></a>', '', self::stripMSWord($html));
+    }
+
+    private static function styleMap()
+    {
+        $map = self::STYLE_MAP;
+        foreach (range(1, 9) as $level) {
+            // mammoth compares style names in any case, elephant-php as
+            // written; Word writes "toc 1", other programs "TOC 1"
+            $map[] = "p[style-name='toc $level'] => !";
+            $map[] = "p[style-name='TOC $level'] => !";
+        }
+        return $map;
     }
 
     const NS_WORD = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
@@ -53,33 +82,89 @@ class DocxToHtml
     const NS_INLINE = 'http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
 
     /**
-     * A .docx holds a picture as a drawing (a:blip) or, in older files and in
-     * the ones HAX exports, as VML (v:imagedata). mammoth reads both;
-     * elephant-php only the first. This writes a copy of the file whose VML
-     * pictures are drawings, for the converter to read.
+     * A copy of the file for the converter to read, without the table of
+     * contents block and with every stored picture as a drawing.
      *
-     * Only a picture stored inside the file is rewritten: one that points
-     * outside it, or at a part that is missing, stays as it was and is skipped.
-     *
-     * @return string|null path of the copy (the caller deletes it), or null when there is nothing to rewrite
+     * @return string|null path of the copy (the caller deletes it), or null when there is nothing to change
      */
-    private static function withDrawingImages($path)
+    private static function preparedCopy($path)
     {
         $zip = new ZipArchive();
         if ($zip->open($path) !== true) {
             return null;
         }
         $xml = $zip->getFromName('word/document.xml');
-        $rels = $zip->getFromName('word/_rels/document.xml.rels');
-        if ($xml === false || $rels === false || strpos($xml, 'imagedata') === false) {
+        $hasPictures = $xml !== false && strpos($xml, 'imagedata') !== false;
+        if ($xml === false || (!$hasPictures && strpos($xml, self::TOC_GALLERY) === false)) {
             $zip->close();
             return null;
         }
         $document = SafeXml::parse($xml);
-        $relations = SafeXml::parse($rels);
-        if ($document === null || $relations === null) {
+        if ($document === null) {
             $zip->close();
             return null;
+        }
+        $changed = self::removeTocBlocks($document);
+        if ($hasPictures && self::drawVmlPictures($document, $zip)) {
+            $changed = true;
+        }
+        $zip->close();
+        if (!$changed) {
+            return null;
+        }
+        $copy = tempnam(sys_get_temp_dir(), 'haxcms-docx-');
+        if ($copy === false) {
+            return null;
+        }
+        $out = new ZipArchive();
+        if (
+            !@copy($path, $copy) ||
+            $out->open($copy) !== true ||
+            !$out->addFromString('word/document.xml', $document->saveXML()) ||
+            !$out->close()
+        ) {
+            @unlink($copy);
+            return null;
+        }
+        return $copy;
+    }
+
+    /** Take out each block Word marks as a table of contents. True when there was one. */
+    private static function removeTocBlocks($document)
+    {
+        $removed = false;
+        foreach (iterator_to_array($document->getElementsByTagNameNS('*', 'docPartGallery')) as $gallery) {
+            if ($gallery->getAttributeNS($gallery->namespaceURI, 'val') !== self::TOC_GALLERY) {
+                continue;
+            }
+            $block = $gallery->parentNode;
+            while ($block instanceof DOMElement && $block->localName !== 'sdt') {
+                $block = $block->parentNode;
+            }
+            if ($block instanceof DOMElement && $block->parentNode !== null) {
+                $block->parentNode->removeChild($block);
+                $removed = true;
+            }
+        }
+        return $removed;
+    }
+
+    /**
+     * A .docx holds a picture as a drawing (a:blip) or, in older files and in
+     * the ones HAX exports, as VML (v:imagedata). mammoth reads both;
+     * elephant-php only the first, so VML pictures are made drawings.
+     *
+     * Only a picture stored inside the file is rewritten: one that points
+     * outside it, or at a part that is missing, stays as it was and is skipped.
+     *
+     * @return bool true when a picture was rewritten
+     */
+    private static function drawVmlPictures($document, $zip)
+    {
+        $rels = $zip->getFromName('word/_rels/document.xml.rels');
+        $relations = $rels === false ? null : SafeXml::parse($rels);
+        if ($relations === null) {
+            return false;
         }
         $stored = array();
         foreach ($relations->getElementsByTagName('Relationship') as $relation) {
@@ -89,7 +174,6 @@ class DocxToHtml
                 $stored[$relation->getAttribute('Id')] = true;
             }
         }
-        $zip->close();
         $changed = false;
         foreach (iterator_to_array($document->getElementsByTagNameNS(self::NS_VML, 'imagedata')) as $image) {
             $id = $image->getAttributeNS(self::NS_REL, 'id');
@@ -109,24 +193,7 @@ class DocxToHtml
             );
             $changed = true;
         }
-        if (!$changed) {
-            return null;
-        }
-        $copy = tempnam(sys_get_temp_dir(), 'haxcms-docx-');
-        if ($copy === false) {
-            return null;
-        }
-        $out = new ZipArchive();
-        if (
-            !@copy($path, $copy) ||
-            $out->open($copy) !== true ||
-            !$out->addFromString('word/document.xml', $document->saveXML()) ||
-            !$out->close()
-        ) {
-            @unlink($copy);
-            return null;
-        }
-        return $copy;
+        return $changed;
     }
 
     /** The drawing markup elephant-php reads a picture and its alternative text from. */
