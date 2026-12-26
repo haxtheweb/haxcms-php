@@ -94,7 +94,9 @@ return function ($context) {
         if (isset($body['operation']) && is_string($body['operation'])) {
             $operation = trim($body['operation']);
         }
-        if ($operation === '') {
+        // the page's values in one save, instead of one operation
+        $savesValues = $operation === '' && array_key_exists('item', $body);
+        if ($operation === '' && !$savesValues) {
             SiteRouteUtils::sendFormattedResponse(
                 array(
                     'message' => 'Operation is required',
@@ -150,7 +152,7 @@ return function ($context) {
         }
         $operations->params = $body;
         $operations->rawParams = $body;
-        $result = $operations->saveNodeDetails();
+        $result = $savesValues ? $operations->saveItemValues() : $operations->saveNodeDetails();
         // D50: build projected summary with navigation links (Node canonical).
         // Node's items.js updateItem returns itemToSummary + appendItemNavigationLinks
         // instead of the raw item. Replicate that projected shape here so PHP
@@ -243,6 +245,8 @@ return function ($context) {
                 array('message' => $result['__failed']['message']),
                 // a refusal may say why in a word (a locked page: "locked")
                 isset($result['__failed']['reason']) ? array('reason' => $result['__failed']['reason']) : array(),
+                // or which value of the page it is about
+                isset($result['__failed']['field']) ? array('field' => $result['__failed']['field']) : array(),
                 // and who refused it (a plugin veto names the plugin)
                 isset($result['__failed']['data']) && is_array($result['__failed']['data']) ? $result['__failed']['data'] : array()
             ),

@@ -461,6 +461,27 @@ class SiteRoutesMutationsTest extends TestCase
         $this->assertSiteTokenPropagated();
     }
 
+    public function testItemsMutationPatchItemSavesSeveralValues(): void
+    {
+        $patch = function ($item) {
+            return $this->invoke('itemsMutation.php', $this->makeContext(
+                array('item' => $item),
+                'PATCH',
+                array('idOrSlug' => 'item-a'),
+                'items',
+                $this->siteTokenHeader()
+            ));
+        };
+        $res = $patch(array('title' => 'Renamed A', 'description' => 'About it'));
+        $this->assertSame(200, $res['data']['status']);
+        $this->assertSame('Renamed A', $res['data']['data']['title']);
+        $this->assertSame('About it', $this->readPersistedItem('item-a')->description);
+        // a refusal names the value, and nothing is written
+        $refused = $patch(array('title' => 'Other', 'published' => 'yes'));
+        $this->assertSame('published', $refused['data']['data']['field']);
+        $this->assertSame('Renamed A', $this->readPersistedItem('item-a')->title);
+    }
+
     public function testItemsMutationPatchIgnoresLegacyNodeDetails(): void
     {
         // E10: legacy nested node.details.* must be reset, not honored.

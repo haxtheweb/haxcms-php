@@ -1,0 +1,900 @@
+{
+  "title": "Saving one page by its values (the item entity)",
+  "spec": "ENTITIES.md#saving-one-page",
+  "about": "Each case saves `changes` to the page `page` of a site holding `items`, with automatic addresses (pathauto) on. expect.operations: the page operations that run, in order; none means nothing is written. expect.pages: what the named pages hold afterwards (only the values listed are compared; null means the value is not there; a list compares as its comma separated text). expect.error: the refusal, after which nothing has changed.",
+  "items": [
+    {
+      "id": "a",
+      "title": "Alpha",
+      "slug": "alpha",
+      "order": 0,
+      "parent": null,
+      "indent": 0,
+      "location": "pages/a/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000,
+        "tags": "one,two",
+        "icon": "icons:home",
+        "published": true
+      }
+    },
+    {
+      "id": "b",
+      "title": "Beta",
+      "slug": "beta",
+      "order": 1,
+      "parent": null,
+      "indent": 0,
+      "location": "pages/b/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000
+      }
+    },
+    {
+      "id": "c",
+      "title": "Gamma",
+      "slug": "gamma",
+      "order": 2,
+      "parent": null,
+      "indent": 0,
+      "location": "pages/c/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000,
+        "image": "files/c.jpg",
+        "imageFraming": "x"
+      }
+    },
+    {
+      "id": "d",
+      "title": "Delta",
+      "slug": "delta",
+      "order": 3,
+      "parent": null,
+      "indent": 0,
+      "location": "pages/d/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000,
+        "locked": true
+      }
+    },
+    {
+      "id": "a1",
+      "title": "Child",
+      "slug": "alpha/child",
+      "order": 0,
+      "parent": "a",
+      "indent": 1,
+      "location": "pages/a1/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000
+      }
+    },
+    {
+      "id": "a2",
+      "title": "Second",
+      "slug": "my-own",
+      "order": 1,
+      "parent": "a",
+      "indent": 1,
+      "location": "pages/a2/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000,
+        "overridePathauto": true
+      }
+    },
+    {
+      "id": "a11",
+      "title": "Leaf",
+      "slug": "alpha/child/leaf",
+      "order": 0,
+      "parent": "a1",
+      "indent": 2,
+      "location": "pages/a11/index.html",
+      "description": "",
+      "metadata": {
+        "created": 1000000,
+        "updated": 1000000
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "ITS-01",
+      "title": "One value changes that value",
+      "page": "b",
+      "changes": {
+        "description": "About beta"
+      },
+      "expect": {
+        "operations": [
+          "setDescription"
+        ],
+        "pages": {
+          "b": {
+            "title": "Beta",
+            "slug": "beta",
+            "order": 1,
+            "parent": null,
+            "description": "About beta"
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-02",
+      "title": "Several values are one save",
+      "page": "b",
+      "changes": {
+        "description": "About beta",
+        "tags": "x,y",
+        "icon": "icons:star",
+        "hideInMenu": true,
+        "published": false
+      },
+      "expect": {
+        "operations": [
+          "setDescription",
+          "setTags",
+          "setIcon",
+          "setPublished",
+          "setHideInMenu"
+        ],
+        "pages": {
+          "b": {
+            "slug": "beta",
+            "description": "About beta",
+            "metadata": {
+              "tags": "x,y",
+              "icon": "icons:star",
+              "hideInMenu": true,
+              "published": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-03",
+      "title": "Sending the page back as it is changes nothing",
+      "page": "a",
+      "changes": {
+        "id": "a",
+        "title": "Alpha",
+        "slug": "alpha",
+        "parent": null,
+        "order": 0,
+        "description": "",
+        "tags": "one,two",
+        "icon": "icons:home",
+        "published": true,
+        "hideInMenu": false,
+        "locked": false,
+        "overridePathauto": false
+      },
+      "expect": {
+        "operations": [],
+        "pages": {
+          "a": {
+            "slug": "alpha",
+            "order": 0,
+            "metadata": {
+              "updated": 1000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-04",
+      "title": "A new title gives the page and the pages below it new addresses",
+      "page": "a",
+      "changes": {
+        "title": "Start"
+      },
+      "expect": {
+        "operations": [
+          "setTitle"
+        ],
+        "pages": {
+          "a": {
+            "title": "Start",
+            "slug": "start"
+          },
+          "a1": {
+            "slug": "start/child"
+          },
+          "a11": {
+            "slug": "start/child/leaf"
+          },
+          "a2": {
+            "slug": "my-own"
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-05",
+      "title": "A chosen address wins over the one a new title gives",
+      "page": "b",
+      "changes": {
+        "title": "Start",
+        "slug": "begin-here"
+      },
+      "expect": {
+        "operations": [
+          "setTitle",
+          "setSlug"
+        ],
+        "pages": {
+          "b": {
+            "title": "Start",
+            "slug": "begin-here",
+            "metadata": {
+              "overridePathauto": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-06",
+      "title": "A new title keeps the address when the page keeps its own",
+      "page": "b",
+      "changes": {
+        "overridePathauto": true,
+        "title": "Start"
+      },
+      "expect": {
+        "operations": [
+          "setOverridePathauto",
+          "setTitle"
+        ],
+        "pages": {
+          "b": {
+            "title": "Start",
+            "slug": "beta"
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-07",
+      "title": "An address another page has is refused",
+      "page": "b",
+      "changes": {
+        "slug": "gamma"
+      },
+      "expect": {
+        "error": {
+          "status": 409,
+          "field": "slug",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-08",
+      "title": "A blank address is refused",
+      "page": "b",
+      "changes": {
+        "slug": " "
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "slug",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-09",
+      "title": "A blank title is refused",
+      "page": "b",
+      "changes": {
+        "title": " <b></b> "
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "title",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-10",
+      "title": "The text null is not a title",
+      "page": "b",
+      "changes": {
+        "title": "null"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "title",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-11",
+      "title": "A new parent puts the page last there, with a new address",
+      "page": "b",
+      "changes": {
+        "parent": "a"
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "b": {
+            "parent": "a",
+            "order": 2,
+            "indent": 1,
+            "slug": "alpha/beta"
+          },
+          "a": {
+            "order": 0
+          },
+          "c": {
+            "order": 1
+          },
+          "d": {
+            "order": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-12",
+      "title": "A new parent and a place there",
+      "page": "b",
+      "changes": {
+        "parent": "a",
+        "order": 0
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "b": {
+            "parent": "a",
+            "order": 0
+          },
+          "a1": {
+            "order": 1
+          },
+          "a2": {
+            "order": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-13",
+      "title": "null or an empty parent is the top",
+      "page": "a1",
+      "changes": {
+        "parent": null
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "a1": {
+            "parent": null,
+            "order": 4,
+            "indent": 0,
+            "slug": "child"
+          },
+          "a11": {
+            "indent": 1,
+            "slug": "child/leaf"
+          },
+          "a2": {
+            "order": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-14",
+      "title": "Order moves the page down to that place",
+      "page": "a",
+      "changes": {
+        "order": 2
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "b": {
+            "order": 0
+          },
+          "c": {
+            "order": 1
+          },
+          "a": {
+            "order": 2
+          },
+          "d": {
+            "order": 3
+          },
+          "a1": {
+            "parent": "a",
+            "slug": "alpha/child"
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-15",
+      "title": "Order moves the page up to that place",
+      "page": "c",
+      "changes": {
+        "order": 0
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "c": {
+            "order": 0
+          },
+          "a": {
+            "order": 1
+          },
+          "b": {
+            "order": 2
+          },
+          "d": {
+            "order": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-16",
+      "title": "An order past the end is the end",
+      "page": "a",
+      "changes": {
+        "order": 99
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "b": {
+            "order": 0
+          },
+          "c": {
+            "order": 1
+          },
+          "d": {
+            "order": 2
+          },
+          "a": {
+            "order": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-17",
+      "title": "The last page asked to go past the end stays",
+      "page": "d",
+      "changes": {
+        "order": 9
+      },
+      "expect": {
+        "operations": [],
+        "pages": {
+          "a": {
+            "order": 0
+          },
+          "b": {
+            "order": 1
+          },
+          "c": {
+            "order": 2
+          },
+          "d": {
+            "order": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-18",
+      "title": "Order is a whole number",
+      "page": "a",
+      "changes": {
+        "order": -1
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "order",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-19",
+      "title": "Order is not text",
+      "page": "a",
+      "changes": {
+        "order": "1"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "order",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-20",
+      "title": "The parent must be a page in the site",
+      "page": "b",
+      "changes": {
+        "parent": "nope"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "parent",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-21",
+      "title": "A page can't go under itself",
+      "page": "a",
+      "changes": {
+        "parent": "a"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "parent",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-22",
+      "title": "A page can't go under a page below it",
+      "page": "a",
+      "changes": {
+        "parent": "a11"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "parent",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-23",
+      "title": "One bad value refuses the whole save",
+      "page": "b",
+      "changes": {
+        "title": "Start",
+        "published": "no"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "published",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-24",
+      "title": "An unknown value is refused",
+      "page": "b",
+      "changes": {
+        "title": "Start",
+        "location": "pages/x/index.html"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-25",
+      "title": "A page's id can't be changed",
+      "page": "b",
+      "changes": {
+        "id": "z"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "id",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-26",
+      "title": "Nothing to change is refused",
+      "page": "b",
+      "changes": {},
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-27",
+      "title": "A script address is not an image",
+      "page": "b",
+      "changes": {
+        "image": "javascript:alert(1)"
+      },
+      "expect": {
+        "error": {
+          "status": 400,
+          "field": "image",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-28",
+      "title": "An empty image removes it and how it was framed",
+      "page": "c",
+      "changes": {
+        "image": ""
+      },
+      "expect": {
+        "operations": [
+          "setImage"
+        ],
+        "pages": {
+          "c": {
+            "metadata": {
+              "image": null,
+              "imageFraming": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-29",
+      "title": "Tags may be a list",
+      "page": "b",
+      "changes": {
+        "tags": [
+          "x",
+          "y"
+        ]
+      },
+      "expect": {
+        "operations": [
+          "setTags"
+        ],
+        "pages": {
+          "b": {
+            "metadata": {
+              "tags": "x,y"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-30",
+      "title": "The same tags with other spacing are not a change",
+      "page": "a",
+      "changes": {
+        "tags": " one, two "
+      },
+      "expect": {
+        "operations": [],
+        "pages": {
+          "a": {
+            "metadata": {
+              "updated": 1000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-31",
+      "title": "The same tags as a list are not a change",
+      "page": "a",
+      "changes": {
+        "tags": [
+          "one",
+          "two"
+        ]
+      },
+      "expect": {
+        "operations": [],
+        "pages": {
+          "a": {
+            "metadata": {
+              "tags": "one,two",
+              "updated": 1000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-32",
+      "title": "A locked page keeps its values",
+      "page": "d",
+      "changes": {
+        "title": "New"
+      },
+      "expect": {
+        "error": {
+          "status": 423,
+          "field": "",
+          "reason": "locked"
+        }
+      }
+    },
+    {
+      "id": "ITS-33",
+      "title": "A locked page can still move",
+      "page": "d",
+      "changes": {
+        "order": 0
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "d": {
+            "order": 0,
+            "title": "Delta",
+            "slug": "delta"
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-34",
+      "title": "Unlocking goes first",
+      "page": "d",
+      "changes": {
+        "locked": false,
+        "title": "New"
+      },
+      "expect": {
+        "operations": [
+          "setLocked",
+          "setTitle"
+        ],
+        "pages": {
+          "d": {
+            "title": "New",
+            "slug": "new",
+            "metadata": {
+              "locked": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-35",
+      "title": "Locking goes last",
+      "page": "b",
+      "changes": {
+        "locked": true,
+        "title": "New"
+      },
+      "expect": {
+        "operations": [
+          "setTitle",
+          "setLocked"
+        ],
+        "pages": {
+          "b": {
+            "title": "New",
+            "metadata": {
+              "locked": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-36",
+      "title": "Page details turned off for the site are refused",
+      "page": "b",
+      "platform": {
+        "pageBreak": false
+      },
+      "changes": {
+        "title": "New"
+      },
+      "expect": {
+        "error": {
+          "status": 403,
+          "field": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "id": "ITS-37",
+      "title": "Moving still works when page details are turned off",
+      "page": "b",
+      "platform": {
+        "pageBreak": false
+      },
+      "changes": {
+        "order": 0
+      },
+      "expect": {
+        "operations": [
+          "setParent"
+        ],
+        "pages": {
+          "b": {
+            "order": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ITS-38",
+      "title": "Everything is refused when outline changes are turned off",
+      "page": "b",
+      "platform": {
+        "outlineDesigner": false
+      },
+      "changes": {
+        "order": 0
+      },
+      "expect": {
+        "error": {
+          "status": 403,
+          "field": "",
+          "reason": ""
+        }
+      }
+    }
+  ]
+}

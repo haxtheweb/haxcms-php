@@ -2256,7 +2256,21 @@ paths:
       tags:
         - items
       operationId: updateItem
-      summary: Update an item using outline and page detail operations
+      summary: Update an item, by one operation or by its values
+      description: >-
+        Send `operation` with the value it takes to make one change, or send
+        `item` with any of the page's values to make several in one save.
+        With `item`, every value is checked before anything changes, so a
+        refused save changes nothing; a value the page already has is not a
+        change, so a whole page can be sent back safely; and the page is
+        written once, as one version in its history. The changes are made by
+        the same operations: a new title or parent gives the page and the
+        pages below it new addresses where the site makes them
+        automatically. `order` is the page's place among its siblings,
+        counted from 0. A locked page can move; anything else needs
+        `locked: false` in the same save. The page's content is not saved
+        here (see updateContentByIdOrSlug). When both are sent, `operation`
+        is used.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -2268,9 +2282,14 @@ paths:
           application/json:
             schema:
               type: object
-              required:
-                - operation
+              anyOf:
+                - required:
+                    - operation
+                - required:
+                    - item
               properties:
+                item:
+                  $ref: "#/components/schemas/ItemValues"
                 site:
                   $ref: "#/components/schemas/SiteReference"
                 operation:
@@ -2347,8 +2366,18 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: >-
+            Another page already has the address in `item`, or a plugin
+            refused the change. Nothing is written
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
         "423":
-          description: The page is locked. Only the setLocked item operation changes a locked page; unlock it first.
+          description: >-
+            The page is locked. Only the setLocked item operation, or an
+            `item` that unlocks it, changes a locked page.
           content:
             application/json:
               schema:
@@ -5450,6 +5479,56 @@ components:
               additionalProperties:
                 type: string
               description: Values for the {placeholders} in the translated text.
+    ItemValues:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        id:
+          type: string
+          description: The page's own id; it can't be changed
+        title:
+          type: string
+        slug:
+          type: string
+          description: The page's address; the page then keeps it when it is renamed or moved
+        overridePathauto:
+          type: boolean
+        description:
+          type: string
+          nullable: true
+        tags:
+          nullable: true
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+        icon:
+          type: string
+          nullable: true
+        image:
+          type: string
+          nullable: true
+        relatedItems:
+          nullable: true
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+        published:
+          type: boolean
+        hideInMenu:
+          type: boolean
+        locked:
+          type: boolean
+        parent:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          minimum: 0
     SiteSettings:
       type: object
       additionalProperties: false
