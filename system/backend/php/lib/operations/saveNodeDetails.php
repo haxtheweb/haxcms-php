@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
+include_once dirname(__FILE__) . '/../PageImageInfo.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../NodeOperationPhrases.php';
 include_once dirname(__FILE__) . '/../ItemSave.php';
@@ -446,6 +447,8 @@ trait OperationsRouteSaveNodeDetails {
       $pageContentForScan = (string) $site->getPageContent($page);
     }
     FileContentScanner::rebuildPageFilesUuids($site, $page, $pageContentForScan);
+    // the page image's size and small copy (haxtheweb/issues#3578)
+    PageImageInfo::describePage($site, $page);
     $site->manifest->metadata->site->updated = time();
     $site->manifest->save(false);
     $site->updateAlternateFormats();

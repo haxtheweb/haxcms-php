@@ -14,6 +14,7 @@ include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/ManagedFilesStamp.php';
 include_once dirname(__FILE__) . '/HAXCMSImageResize.php';
 include_once dirname(__FILE__) . '/PageImageCuts.php';
+include_once dirname(__FILE__) . '/PageImageInfo.php';
 include_once dirname(__FILE__) . '/OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/OutlineIndex.php';
 include_once dirname(__FILE__) . '/ContentDerivedCache.php';
@@ -1272,6 +1273,10 @@ class HAXCMSSite
             $GLOBALS['HAXCMS']->getThemes()
           );
         }
+        // an image already in the site gets its size and small copy; a Kit's
+        // or import's arrive later and createSite describes them then. What
+        // the request says about its size is never kept.
+        PageImageInfo::describePage($this, $page);
         // published, locked and hideInMenu are always written for a new page
         SanitizeContent::applyNewPageFlags($page);
         // an imported page keeps its own created / updated times
@@ -5276,14 +5281,24 @@ class HAXCMSSite
      * stored content asks for. Pages written before createNode and addPage
      * cut, and photos copied into files/ by hand, get their files here. Best
      * effort; files already there are kept. Returns array('pages',
-     * 'framings', 'variants'). Mirrors haxcms-nodejs
+     * 'framings', 'variants', 'described'), the last being how many pages
+     * had their image's size or small copy updated (haxtheweb/issues#3578);
+     * site.json is saved when any did. Mirrors haxcms-nodejs
      * HAXCMSSite.rebuildPageImages (haxtheweb/issues#3439).
      */
     public function rebuildPageImages() {
-        return PageImageCuts::rebuild(
+        $result = PageImageCuts::rebuild(
             $this->pageImageCutsDirectory(),
             $this->manifest->items
         );
+        $result['described'] = PageImageInfo::describeAll(
+            $this->pageImageCutsDirectory(),
+            $this->manifest->items
+        );
+        if ($result['described'] > 0) {
+            $this->manifest->save(false);
+        }
+        return $result;
     }
     /**
      * Copy the boilerplate .well-known/agent-skills/ directory into the site.

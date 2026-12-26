@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/StorageResolver.php';
 include_once dirname(__FILE__) . '/FileFolders.php';
 include_once dirname(__FILE__) . '/FilesDataStore.php';
 include_once dirname(__FILE__) . '/FileContentScanner.php';
+include_once dirname(__FILE__) . '/PageImageInfo.php';
 include_once dirname(__FILE__) . '/FileReferenceRewrite.php';
 include_once dirname(__FILE__) . '/CanonicalFormat.php';
 include_once dirname(__FILE__) . '/EntityRegistry.php';
@@ -298,6 +299,8 @@ class FileRelocation
             }
             $page->metadata = $entry['metadata'];
             FileContentScanner::rebuildPageFilesUuids($site, $page, $entry['content']);
+            // a page image that moved gets a small copy under its new name
+            PageImageInfo::describe(FileFolders::siteDirectory($site), $page->metadata);
             $page->metadata->updated = $now;
             $site->updateNode($page, false);
             if (method_exists($site, 'writePageAlternateFormats')) {

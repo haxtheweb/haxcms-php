@@ -235,8 +235,32 @@ class SimpleImgVariants
     }
 
     /**
+     * The small copies site.json's page images use (metadata.imageInfo.small,
+     * PageImageInfo), or null when site.json is there but can't be read
+     */
+    private static function pageImageCopies($siteDirectory)
+    {
+        $file = ImageFraming::containedPath($siteDirectory, 'site.json');
+        if ($file === false || !is_file($file)) {
+            return array();
+        }
+        $manifest = json_decode((string) @file_get_contents($file), true);
+        if (!is_array($manifest)) {
+            return null;
+        }
+        $copies = array();
+        $items = isset($manifest['items']) && is_array($manifest['items']) ? $manifest['items'] : array();
+        foreach ($items as $item) {
+            if (isset($item['metadata']['imageInfo']['small']) && is_string($item['metadata']['imageInfo']['small'])) {
+                $copies[] = $item['metadata']['imageInfo']['small'];
+            }
+        }
+        return $copies;
+    }
+
+    /**
      * Remove the variants of the photos named by $stems that no page in the
-     * site uses any more. Only files in the variant folder whose names are
+     * site uses any more, in its content or as its page image. Only files in the variant folder whose names are
      * variants of those photos are ever removed, and never a location listed
      * in $keep (the save in hand). Returns the locations removed.
      */
@@ -248,11 +272,12 @@ class SimpleImgVariants
             return $removed;
         }
         $pages = ImageFraming::framingPageFiles($siteDirectory);
+        $copies = self::pageImageCopies($siteDirectory);
         // can't tell what is in use: remove nothing
-        if ($pages === null) {
+        if ($pages === null || $copies === null) {
             return $removed;
         }
-        $used = array();
+        $used = array_fill_keys($copies, true);
         foreach ($keep as $location) {
             $used[$location] = true;
         }
