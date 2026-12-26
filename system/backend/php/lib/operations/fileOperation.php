@@ -1,8 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../FilesDataStore.php';
-include_once dirname(__FILE__) . '/../FileContentScanner.php';
-include_once dirname(__FILE__) . '/../FileReferenceRewrite.php';
+include_once dirname(__FILE__) . '/../FileFolderOperations.php';
 include_once dirname(__FILE__) . '/../pptxDeckHelper.php';
 /**
  * #3043: After a file operation (compress, scale, sepia, rotate-90,
@@ -60,102 +59,50 @@ trait OperationsRouteFileOperation {
     }
     return $record;
   }
-  private function isPageLockedForRename($page) {
-    return is_object($page) && isset($page->metadata) && is_object($page->metadata) &&
-      isset($page->metadata->locked) && ($page->metadata->locked === true || $page->metadata->locked === 'true');
+  /**
+   * haxtheweb/issues#3525: run a change to the site's file folders, or a move
+   * of its files, and commit it. The route has checked who is asking. The
+   * same limits as any other file operation. A refusal is a __failed array.
+   */
+  public function changeFileFolders($site, $work) {
+    $siteName = (string) $site->manifest->metadata->site->name;
+    $rateCheck = $this->checkFileOpsRateLimit($GLOBALS['HAXCMS']->getActiveUserName(), $siteName);
+    if ($rateCheck !== null) {
+      return $rateCheck;
+    }
+    if (!$this->platformAllows($site, 'uploadMedia')) {
+      return array(
+        '__failed' => array(
+          'status' => 403,
+          'message' => 'File operations are disabled for this site',
+        )
+      );
+    }
+    try {
+      $result = $work();
+    }
+    catch (FileFolderException $e) {
+      return $e->toFailure();
+    }
+    if ($result['commitMessage'] !== '') {
+      $site->gitCommit($result['commitMessage']);
+    }
+    return array('status' => 200, 'data' => $result['data']);
   }
   /**
-   * haxtheweb/issues#3542 A3: the pages (and site metadata) that name a file
-   * about to be renamed, with what each becomes. Nothing is written here.
-   * Same as haxcms-nodejs files.js planFileReferenceRename.
+   * A move's options from a request: preview and updateReferences are on for
+   * true, "true", 1 and "1".
    */
-  private function planFileReferenceRename($site, $fromPath, $toPath) {
-    $pages = array();
-    $items = isset($site->manifest->items) && is_array($site->manifest->items) ? $site->manifest->items : array();
-    foreach ($items as $item) {
-      if (!is_object($item) || !isset($item->id) || $item->id === '') {
-        continue;
-      }
-      $page = $site->loadNode($item->id);
-      if (!$page) {
-        continue;
-      }
-      $html = '';
-      try {
-        $html = (string) $site->getPageContent($page);
-      }
-      catch (\Throwable $e) {
-        $html = '';
-      }
-      $rewritten = FileReferenceRewrite::rewriteHtml($html, $fromPath, $toPath);
-      // a deep copy, changed without touching the loaded page
-      $metadata = isset($page->metadata) && is_object($page->metadata)
-        ? json_decode(json_encode($page->metadata))
-        : new stdClass();
-      if (!is_object($metadata)) {
-        $metadata = new stdClass();
-      }
-      $metadataCount = FileReferenceRewrite::rewriteMetadata($metadata, $fromPath, $toPath);
-      if ($rewritten['count'] > 0 || $metadataCount > 0) {
-        $pages[] = array(
-          'page' => $page,
-          'previous' => $html,
-          'content' => $rewritten['count'] > 0 ? $rewritten['content'] : $html,
-          'contentChanged' => $rewritten['count'] > 0,
-          'metadata' => $metadata,
-        );
-      }
-    }
-    $siteMetadata = isset($site->manifest->metadata) && is_object($site->manifest->metadata)
-      ? json_decode(json_encode($site->manifest->metadata))
-      : null;
-    $siteCount = is_object($siteMetadata)
-      ? FileReferenceRewrite::rewriteMetadata($siteMetadata, $fromPath, $toPath)
-      : 0;
-    return array('pages' => $pages, 'siteMetadata' => $siteCount > 0 ? $siteMetadata : null);
-  }
-  /**
-   * Write a rename plan through the content write path: each page's file, its
-   * files list ("used in"), its metadata and alternate formats, then
-   * site.json once. The caller commits. True, or a __failed array.
-   */
-  private function applyFileReferenceRename($site, array $plan) {
-    $now = time();
-    foreach ($plan['pages'] as $entry) {
-      $page = $entry['page'];
-      if ($entry['contentChanged']) {
-        $siteDirectory = $site->directory . '/' . $site->manifest->metadata->site->name . '/';
-        if ($page->writeLocation($entry['content'], $siteDirectory) === false) {
-          return array(
-            '__failed' => array(
-              'status' => 500,
-              'message' => 'failed to write',
-            )
-          );
-        }
-      }
-      $page->metadata = $entry['metadata'];
-      FileContentScanner::rebuildPageFilesUuids($site, $page, $entry['content']);
-      $page->metadata->updated = $now;
-      $site->updateNode($page, false);
-      if (method_exists($site, 'writePageAlternateFormats')) {
-        $site->writePageAlternateFormats($page, $entry['content']);
-      }
-    }
-    if ($plan['siteMetadata'] !== null) {
-      foreach (get_object_vars($plan['siteMetadata']) as $key => $value) {
-        if ($key !== '__proto__' && $key !== 'constructor' && $key !== 'prototype') {
-          $site->manifest->metadata->{$key} = $value;
-        }
-      }
-    }
-    if (count($plan['pages']) > 0 || $plan['siteMetadata'] !== null) {
-      if (isset($site->manifest->metadata->site) && is_object($site->manifest->metadata->site)) {
-        $site->manifest->metadata->site->updated = $now;
-      }
-      $site->manifest->save(false);
-    }
-    return true;
+  public function fileMoveOptions(array $body) {
+    $flag = function ($key) use ($body) {
+      return isset($body[$key]) && $body[$key] !== '' ? in_array($body[$key], array(true, 1, 'true', '1'), true) : null;
+    };
+    include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSystem.php';
+    return array(
+      'preview' => $flag('preview') === true,
+      'updateReferences' => $flag('updateReferences') !== false,
+      'actor' => HAXCMSPluginSystem::activeUser(),
+    );
   }
   /**
    * The response's file record carries the uuid files.json keeps for it, so
@@ -630,86 +577,33 @@ trait OperationsRouteFileOperation {
       // content writes (block operations answer 423 for a locked page), the
       // rename is refused before anything moves, naming the locked pages, so
       // no page is left pointing at a file that is gone.
-      $plan = $this->planFileReferenceRename($site, $pathResult['normalizedPath'], $renameResult['relativePath']);
-      $lockedPages = array();
-      foreach ($plan['pages'] as $entry) {
-        if ($this->isPageLockedForRename($entry['page'])) {
-          $lockedPages[] = array(
-            'id' => (string) $entry['page']->id,
-            'title' => isset($entry['page']->title) && $entry['page']->title !== '' ? (string) $entry['page']->title : 'Untitled',
-          );
-        }
-      }
-      if (count($lockedPages) > 0) {
-        $names = array();
-        foreach ($lockedPages as $locked) {
-          $names[] = $locked['title'];
-        }
-        // the wording of the shared PAGE_LOCKED message code; lockedPages
-        // lists every page for a client that names them
-        return array(
-          '__failed' => array(
-            'status' => 423,
-            'message' => 'Page "' . implode('", "', $names) . '" is locked',
-            'reason' => 'locked',
-            'lockedPages' => $lockedPages,
-          )
-        );
-      }
-      // DRAFT plugin platform: each page the rename rewrites is a page save; a
-      // veto refuses the rename before the file moves
-      $pluginSaves = array();
-      if (count($plan['pages']) > 0 && getenv('HAXCMS_PLUGINS') !== 'off') {
-        include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSystem.php';
-        if (HAXCMSPluginSystem::listening($site)) {
-          foreach ($plan['pages'] as $entry) {
-            $pluginPage = json_decode(json_encode($entry['page']), true);
-            if (!is_array($pluginPage)) {
-              continue;
+      $fileRecord = null;
+      include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSystem.php';
+      try {
+        $found = FileRelocation::relocate($site, array($pathResult['normalizedPath'] => $renameResult['relativePath']), array(
+          'actor' => HAXCMSPluginSystem::userRecord($this->getSiteTokenUserName()),
+          'move' => function () use ($site, $pathResult, $renameResult, &$fileRecord) {
+            if (!@rename($pathResult['resolvedPath'], $renameResult['outputPath'])) {
+              throw new FileFolderException('Unable to rename file', 500);
             }
-            $pluginSave = HAXCMSPluginSystem::pageSave(
+            $fileRecord = $this->buildSiteFileRecord(
               $site,
-              array_merge($pluginPage, array('content' => $entry['content'], 'metadata' => json_decode(json_encode($entry['metadata']), true))),
-              array_merge($pluginPage, array('content' => $entry['previous'])),
-              array('user' => HAXCMSPluginSystem::userRecord($this->getSiteTokenUserName()))
+              $renameResult['outputPath'],
+              $renameResult['relativePath']
             );
-            if (!empty($pluginSave['veto'])) {
-              return HAXCMSPluginSystem::vetoFailure($pluginSave['veto']);
-            }
-            $pluginSaves[] = $pluginSave;
-          }
-        }
+            // #3043: carry the uuid to the new path in files.json (uuid
+            // stable, path/name/fullUrl updated; old path record scrubbed if
+            // stale).
+            $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $renameResult['relativePath'], $pathResult['normalizedPath']));
+          },
+        ));
       }
-      if (!@rename($pathResult['resolvedPath'], $renameResult['outputPath'])) {
-        return array(
-          '__failed' => array(
-            'status' => 500,
-            'message' => 'Unable to rename file',
-          )
-        );
+      catch (FileFolderException $e) {
+        return $e->toFailure();
       }
-      $fileRecord = $this->buildSiteFileRecord(
-        $site,
-        $renameResult['outputPath'],
-        $renameResult['relativePath']
-      );
-      // #3043: carry the uuid to the new path in files.json (uuid stable,
-      // path/name/fullUrl updated; old path record scrubbed if stale).
-      $this->syncResponseUuid($fileRecord, $this->upsertFileRecordInDataStore($site, $renameResult['relativePath'], $pathResult['normalizedPath']));
-      $applied = $this->applyFileReferenceRename($site, $plan);
-      if ($applied !== true) {
-        return $applied;
-      }
-      foreach ($pluginSaves as $pluginSave) {
-        HAXCMSPluginSystem::saved($site, $pluginSave['state']);
-      }
-      $pagesUpdated = count($plan['pages']);
       $updatedPages = array();
-      foreach ($plan['pages'] as $entry) {
-        $updatedPages[] = array(
-          'id' => (string) $entry['page']->id,
-          'title' => isset($entry['page']->title) ? (string) $entry['page']->title : '',
-        );
+      foreach ($found['pages'] as $page) {
+        $updatedPages[] = array('id' => $page['id'], 'title' => $page['title']);
       }
       // one commit: the move, the pages and site.json
       $site->gitCommit(
@@ -717,7 +611,7 @@ trait OperationsRouteFileOperation {
         $pathResult['normalizedPath'] .
         ' -> ' .
         $renameResult['relativePath'] .
-        ($pagesUpdated > 0 ? ' (' . $pagesUpdated . ($pagesUpdated === 1 ? ' page' : ' pages') . ' updated)' : '')
+        FileRelocation::pagesNote(count($updatedPages))
       );
       return array(
         'status' => 200,
@@ -726,7 +620,7 @@ trait OperationsRouteFileOperation {
           'source' => $pathResult['normalizedPath'],
           'path' => $renameResult['relativePath'],
           'file' => $fileRecord,
-          'pagesUpdated' => $pagesUpdated,
+          'pagesUpdated' => count($updatedPages),
           'updatedPages' => $updatedPages,
         )
       );

@@ -270,11 +270,26 @@ return function ($context) {
             );
             return;
         }
+        // haxtheweb/issues#3525: put one file in a folder, the same move as
+        // PATCH /x/api/v1/folders makes for several
+        $isMove = $method === 'PATCH' && $patchOperation === 'move';
         $resolvedPath = (string) $entity->getPath();
         $body['path'] = $resolvedPath;
         $operations->params = $body;
         $operations->rawParams = $body;
-        $result = $operations->fileOperation();
+        $result = $isMove
+            ? $operations->changeFileFolders($context->site, function () use ($context, $body, $fileUuid, $operations) {
+                if (!isset($body['folder']) || !is_string($body['folder'])) {
+                    throw new FileFolderException('A folder to move the file to is required');
+                }
+                $moved = FileFolderOperations::moveFiles($context->site, array($fileUuid), $body['folder'], $operations->fileMoveOptions($body));
+                $file = isset($moved['data']['files'][0])
+                    ? $moved['data']['files'][0]
+                    : (new FilesDataStore($context->site))->getByUuid(strtolower(trim((string) $fileUuid)));
+                $moved['data'] = array('operation' => 'move') + $moved['data'] + array('path' => $file['path'], 'file' => $file);
+                return $moved;
+            })
+            : $operations->fileOperation();
         // #3043: on DELETE, scrub the uuid from every page's
         // page.metadata.files (one manifest save) via the FileStorage adapter.
         // fileOperation() deletes the disk file + git-commits; this handles
@@ -307,6 +322,10 @@ return function ($context) {
         if (intval($result['__failed']['status']) === 423 && isset($result['__failed']['lockedPages']) && is_array($result['__failed']['lockedPages'])) {
             $failedData['reason'] = 'locked';
             $failedData['lockedPages'] = $result['__failed']['lockedPages'];
+        }
+        // a move whose name is taken says which
+        if (isset($result['__failed']['conflicts'])) {
+            $failedData['conflicts'] = $result['__failed']['conflicts'];
         }
         SiteRouteUtils::sendFormattedResponse(
             $failedData,
