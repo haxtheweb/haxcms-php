@@ -98,4 +98,100 @@ class DocxToHtmlTest extends TestCase
             $this->assertStringContainsString('After', $html);
         }
     }
+
+    /** a .docx with this body and these paragraph styles (id => name) */
+    private function docx(string $body, array $styles = array()): string
+    {
+        $path = $this->vmlDocx('', '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+        $w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+        $defined = '';
+        foreach ($styles as $id => $name) {
+            $defined .= '<w:style w:type="paragraph" w:styleId="' . $id . '"><w:name w:val="' . $name . '"/></w:style>';
+        }
+        $zip = new ZipArchive();
+        $zip->open($path);
+        $zip->addFromString('word/styles.xml', '<w:styles ' . $w . '>' . $defined . '</w:styles>');
+        $zip->addFromString('word/document.xml', '<w:document ' . $w . '><w:body>' . $body . '</w:body></w:document>');
+        $zip->close();
+        return $path;
+    }
+
+    private function paragraph(string $text, string $style = ''): string
+    {
+        return '<w:p>' . ($style === '' ? '' : '<w:pPr><w:pStyle w:val="' . $style . '"/></w:pPr>')
+            . '<w:r><w:t>' . $text . '</w:t></w:r></w:p>';
+    }
+
+    private function block(string $gallery, string $content): string
+    {
+        return '<w:sdt><w:sdtPr><w:docPartObj><w:docPartGallery w:val="' . $gallery . '"/></w:docPartObj></w:sdtPr>'
+            . '<w:sdtContent>' . $content . '</w:sdtContent></w:sdt>';
+    }
+
+    private function converted(string $path): string
+    {
+        $before = md5_file($path);
+        $html = DocxToHtml::convertFile($path);
+        $this->assertSame($before, md5_file($path), 'the uploaded file is left as it was');
+        unlink($path);
+        return $html;
+    }
+
+    #[PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testATableOfContentsWordMarksIsLeftOutAndNothingElseIs(): void
+    {
+        $field = '<w:p><w:r><w:fldChar w:fldCharType="begin"/><w:instrText>TOC \\o "1-3"</w:instrText>'
+            . '<w:fldChar w:fldCharType="separate"/><w:t>One 1</w:t></w:r></w:p>'
+            . '<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>';
+        $this->assertSame(
+            '<p>Cover note.</p><p>Table of Contents</p><p>Kept block</p>',
+            $this->converted($this->docx(
+                $this->paragraph('Cover note.')
+                . $this->block('Table of Contents', $this->paragraph('Contents') . $field)
+                . $this->paragraph('Table of Contents')
+                . $this->block('Bibliographies', $this->paragraph('Kept block'))
+            ))
+        );
+    }
+
+    #[PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testABookmarkLeavesNoEmptyLinkAndARealLinkStays(): void
+    {
+        $this->assertSame(
+            '<p><a href="#two">to two</a></p><p>Two</p>',
+            $this->converted($this->docx(
+                '<w:bookmarkStart w:id="1" w:name="one"/><w:bookmarkEnd w:id="1"/>'
+                . '<w:p><w:hyperlink w:anchor="two"><w:r><w:t>to two</w:t></w:r></w:hyperlink></w:p>'
+                . '<w:bookmarkStart w:id="2" w:name="two"/><w:bookmarkEnd w:id="2"/>'
+                . $this->paragraph('Two')
+            ))
+        );
+    }
+
+    #[PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testATableOfContentsInsideAnotherBlockGoesAlone(): void
+    {
+        $toc = $this->block('Table of Contents', $this->paragraph('b') . $this->block('Table of Contents', $this->paragraph('c')));
+        $this->assertSame(
+            '<p>a</p><p>d</p>',
+            $this->converted($this->docx($this->block('Other', $this->paragraph('a') . $toc . $this->paragraph('d'))))
+        );
+    }
+
+    #[PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testLinesInWordsOwnTocStylesAreDroppedByName(): void
+    {
+        // a German document: the ids are translated, the names are not
+        $this->assertSame(
+            '<p>Kept</p>',
+            $this->converted($this->docx(
+                $this->paragraph('Eins 1', 'Verzeichnis1') . $this->paragraph('Zwei 2', 'V2') . $this->paragraph('Kept', 'V3'),
+                array('Verzeichnis1' => 'toc 1', 'V2' => 'TOC 2', 'V3' => 'toc notes')
+            ))
+        );
+    }
 }
