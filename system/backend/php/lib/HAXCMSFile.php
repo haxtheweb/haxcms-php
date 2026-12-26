@@ -1014,6 +1014,9 @@ class HAXCMSFile
                     $storeRecord = $dataStore->buildFileRecordFromDisk($fileApiPath);
                     if ($storeRecord !== null) {
                         $dataStore->upsertRecord($storeRecord);
+                        // the one the index keeps: another file can hold the
+                        // first choice
+                        $return['file']['uuid'] = $storeRecord['uuid'];
                     }
                 }
                 $status = 200;

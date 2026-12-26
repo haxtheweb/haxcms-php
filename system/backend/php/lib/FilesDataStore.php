@@ -109,17 +109,20 @@ class FilesDataStore
 
     /**
      * Deterministic UUID: sha256(siteName:canonicalPath:size) formatted as UUID.
+     * A file keeps its UUID when it is renamed or moved, so a new file of the
+     * same size at the old path would get the same one: $attempt counts past
+     * those (uuidFor, haxtheweb/issues#3525).
      *
      * @param mixed $site
      * @param string $relativePath
      * @param int $fileSize
      * @return string
      */
-    public static function deterministicUuid($site, $relativePath = '', $fileSize = 0)
+    public static function deterministicUuid($site, $relativePath = '', $fileSize = 0, $attempt = 0)
     {
         $canonical = self::canonicalPath($relativePath);
         $canonicalSize = (is_numeric($fileSize) && intval($fileSize) > 0) ? intval($fileSize) : 0;
-        $identity = self::siteName($site) . ':' . $canonical . ':' . $canonicalSize;
+        $identity = self::siteName($site) . ':' . $canonical . ':' . $canonicalSize . ($attempt > 0 ? ':' . $attempt : '');
         return self::uuidFromHash(hash('sha256', $identity));
     }
 
@@ -543,6 +546,57 @@ class FilesDataStore
     }
 
     /**
+     * The UUID a file at this path gets when it is first indexed: never one
+     * that another file, since renamed or moved away, still has.
+     */
+    public function uuidFor($canonical, $size)
+    {
+        $this->load();
+        for ($attempt = 0; ; $attempt++) {
+            $uuid = self::deterministicUuid($this->site, $canonical, $size, $attempt);
+            $holder = $this->getByUuid($uuid);
+            if (!is_array($holder) || (string) ($holder['path'] ?? '') === $canonical) {
+                return $uuid;
+            }
+        }
+    }
+
+    /**
+     * Give moved files their new paths, each keeping its uuid
+     * (haxtheweb/issues#3525). A record left behind at a new path (its file
+     * was gone) makes way.
+     * @param array $moves files/... path => its new path
+     * @return array the moved files' records
+     */
+    public function moveRecords(array $moves)
+    {
+        $this->load();
+        $taken = array_flip($moves);
+        $moved = array();
+        $kept = array();
+        foreach ($this->getRecords() as $record) {
+            $from = (string) ($record['path'] ?? '');
+            if (isset($moves[$from])) {
+                $to = $moves[$from];
+                $url = self::buildBaseFileUrl($this->site, $to);
+                $created = (int) ($record['dateCreated'] ?? 0);
+                $record['path'] = $to;
+                $record['name'] = basename($to);
+                $record['url'] = $to;
+                $record['fullUrl'] = $created > 0 ? $url . (strpos($url, '?') === false ? '?t=' : '&t=') . $created : $url;
+                $moved[] = $record;
+            } elseif (isset($taken[$from])) {
+                continue;
+            }
+            $kept[] = $record;
+        }
+        $this->envelope['data']['files'] = $kept;
+        $this->buildIndexes();
+        $this->save();
+        return $moved;
+    }
+
+    /**
      * Build a file record from the on-disk file at the given canonical path.
      * Reuses the same field shape as haxcmsBuildFileRecord (files.php) but
      * adds width/height for images.
@@ -591,7 +645,7 @@ class FilesDataStore
         }
 
         return array(
-            'uuid' => self::deterministicUuid($this->site, $canonical, $size),
+            'uuid' => $this->uuidFor($canonical, $size),
             'path' => $canonical,
             'name' => basename($canonical),
             'mimetype' => $mimetype,

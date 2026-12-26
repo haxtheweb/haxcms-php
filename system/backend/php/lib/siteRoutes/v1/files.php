@@ -4,6 +4,8 @@ include_once dirname(__FILE__) . '/../../EntityRegistry.php';
 include_once dirname(__FILE__) . '/../../FileStorage.php';
 include_once dirname(__FILE__) . '/../../FilesDataStore.php';
 include_once dirname(__FILE__) . '/../../MediaSettingsService.php';
+include_once dirname(__FILE__) . '/../../StorageResolver.php';
+include_once dirname(__FILE__) . '/../../FileFolders.php';
 if (!function_exists('haxcmsSiteFileCanonicalPath')) {
     function haxcmsSiteFileCanonicalPath($relativePath = '')
     {
@@ -203,6 +205,33 @@ return function ($context) {
         }
         $records[] = $record;
     }
+    // haxtheweb/issues#3525: one folder's own files, and the folders in it
+    $folderQuery = SiteRouteUtils::getQueryValue('folder', null);
+    $folderData = array();
+    if ($folderQuery !== null) {
+        try {
+            $folder = FileFolders::existingFolder($site, $folderQuery)['folder'];
+        }
+        catch (FileFolderException $e) {
+            SiteRouteUtils::sendFormattedResponse(
+                array('message' => $e->getMessage()),
+                array('statusCode' => $e->status, 'allowedFormats' => array('json'), 'defaultFormat' => 'json'),
+                $context->routeSuffix,
+                $apiBasePath
+            );
+            return;
+        }
+        $folderPath = $folder === '' ? 'files' : 'files/' . $folder;
+        $folderData = array(
+            'folder' => $folderPath,
+            'folders' => array_values(array_filter(FileFolders::listFolders($site, $records), function ($one) use ($folderPath) {
+                return $one['parent'] === $folderPath;
+            })),
+        );
+        $records = array_values(array_filter($records, function ($record) use ($folderPath) {
+            return dirname((string) ($record['path'] ?? '')) === $folderPath;
+        }));
+    }
     $filterType = strtolower(trim((string) SiteRouteUtils::getQueryValue('filter.type', '')));
     $filterExtension = strtolower(ltrim(trim((string) SiteRouteUtils::getQueryValue('filter.extension', '')), '.'));
     $filterStartsWith = strtolower(trim((string) SiteRouteUtils::getQueryValue('filter.startsWith', '')));
@@ -250,6 +279,7 @@ return function ($context) {
             'count' => count($outputRecords),
             'total' => $paged['page']['total'],
             'page' => $paged['page'],
+        ) + $folderData + array(
             'files' => $outputRecords,
             'orphans' => $outputOrphans,
             'uploadLimits' => HAXCMSMediaSettingsService::uploadLimits(is_array($mediaSettingsForLimits) ? $mediaSettingsForLimits : array()),

@@ -2883,6 +2883,16 @@ paths:
         - $ref: "#/components/parameters/FilterStartsWith"
         - $ref: "#/components/parameters/FilterNameContains"
         - $ref: "#/components/parameters/FileName"
+        - name: folder
+          in: query
+          description: >-
+            Only the files in this folder under files/ (a leading "files/" is
+            dropped; empty means files/ itself), with the folders in it in
+            data.folders. Files deeper down are not listed. A folder that
+            isn't there is 404. Without this parameter every file in the site
+            is listed and data.folders is not present.
+          schema:
+            type: string
         - $ref: "#/components/parameters/PageLimit"
         - $ref: "#/components/parameters/PageOffset"
         - $ref: "#/components/parameters/Sort"
@@ -2916,6 +2926,8 @@ paths:
             application/xml:
               schema:
                 type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -3020,6 +3032,260 @@ paths:
                 $ref: "#/components/schemas/ApiEnvelope"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+  /x/api/v1/folders:
+    get:
+      tags:
+        - files
+      operationId: listSiteFolders
+      summary: List every folder under the site's files/
+      description: >-
+        Each folder with how much is in it, by path. haxcms-managed/ (the
+        files HAXcms makes), hidden folders and links are left out.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The folders
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          count:
+                            type: integer
+                          folders:
+                            type: array
+                            items:
+                              $ref: "#/components/schemas/FileFolder"
+                          links:
+                            type: object
+                            additionalProperties:
+                              type: string
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags:
+        - files
+      operationId: createSiteFolder
+      summary: Make a folder under the site's files/
+      description: >-
+        Makes the folder and any above it that are missing. Names follow the
+        rules of createFile's subfolder; data.message says which rule a
+        refused one breaks. A name already taken is 400.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [folder]
+              properties:
+                site:
+                  $ref: "#/components/schemas/SiteReference"
+                folder:
+                  type: string
+                  description: Where, under files/ (media/course-a)
+      responses:
+        "200":
+          description: The new folder
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          folder:
+                            $ref: "#/components/schemas/FileFolder"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    patch:
+      tags:
+        - files
+      operationId: updateSiteFolder
+      summary: Rename a folder, or move files into one
+      description: >-
+        rename gives folder the name newName where it is; move-files puts
+        files in folder, made if it isn't there. Every file keeps its UUID.
+        What names a file that moves is changed with it, in one commit: page
+        content and metadata, the site's settings, regions, theme settings and
+        slide decks. updateReferences false leaves them, and preview true
+        changes nothing; either way data says what names the files. Nothing is
+        changed when a name is taken (400, data.conflicts lists the paths) or
+        a locked page would have to change (423).
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [operation, folder]
+              properties:
+                site:
+                  $ref: "#/components/schemas/SiteReference"
+                operation:
+                  type: string
+                  enum: [rename, move-files]
+                folder:
+                  type: string
+                  description: >-
+                    rename: the folder to rename. move-files: the folder to
+                    put them in; empty means files/ itself.
+                newName:
+                  type: string
+                  description: "rename only: its new name, one folder name"
+                files:
+                  type: array
+                  description: "move-files only: the files' UUIDs"
+                  minItems: 1
+                  maxItems: 500
+                  items:
+                    type: string
+                    format: uuid
+                updateReferences:
+                  type: boolean
+                  default: true
+                preview:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: What changed, or would
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        allOf:
+                          - $ref: "#/components/schemas/FileReferences"
+                          - type: object
+                            properties:
+                              source:
+                                type: string
+                                description: rename only; the folder's old path
+                              folder:
+                                description: >-
+                                  rename: the folder as it is now. move-files:
+                                  the path of the folder.
+                                oneOf:
+                                  - $ref: "#/components/schemas/FileFolder"
+                                  - type: string
+                              files:
+                                description: >-
+                                  rename: how many files are in it. move-files:
+                                  the moved files' records (none for a
+                                  preview).
+                                oneOf:
+                                  - type: integer
+                                  - type: array
+                                    items:
+                                      $ref: "#/components/schemas/FileRecord"
+                              moves:
+                                type: array
+                                description: move-files only; files already there are left out
+                                items:
+                                  type: object
+                                  properties:
+                                    from:
+                                      type: string
+                                    to:
+                                      type: string
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "423":
+          description: >-
+            A locked page names one of the files. data.reason is "locked" and
+            data.lockedPages lists the pages ({ id, title }).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    delete:
+      tags:
+        - files
+      operationId: deleteSiteFolder
+      summary: Delete an empty folder
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: folder
+          in: query
+          required: true
+          description: The folder, under files/
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          folder:
+                            type: string
+                          deleted:
+                            type: boolean
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: There is something in the folder; nothing was deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /x/api/v1/files/{fileUuid}:
     get:
       tags:
@@ -3074,8 +3340,10 @@ paths:
       summary: Update or transform a file by UUID
       description: >-
         Supported operation values: rename, convert-jpg, scale, sepia,
-        black-and-white, rotate-90, compress, duplicate. Use the DELETE
-        method for the delete operation instead. A rename also rewrites every
+        black-and-white, rotate-90, compress, duplicate, move. Use the DELETE
+        method for the delete operation instead. move puts the file in folder
+        (made if it isn't there) and keeps its UUID; see updateSiteFolder's
+        move-files for what happens to what names it. A rename also rewrites every
         reference to the file in the site's pages (attribute values such as
         src, source, poster and srcset candidates, keeping their prefix, query
         string and fragment), page metadata and site metadata, in the same
@@ -3107,6 +3375,23 @@ paths:
                     light, medium, heavy, maximum (defaults to medium).
                 newName:
                   type: string
+                folder:
+                  type: string
+                  description: >-
+                    move only, required: the folder under files/ to put the
+                    file in, by the rules of createFile's subfolder. Empty
+                    means files/ itself.
+                updateReferences:
+                  type: boolean
+                  default: true
+                  description: >-
+                    move only: false leaves what names the file as it is
+                preview:
+                  type: boolean
+                  default: false
+                  description: >-
+                    move only: true answers what would change and changes
+                    nothing
       responses:
         "200":
           description: File operation result
@@ -3160,10 +3445,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "423":
           description: >-
-            rename only: the file is used on locked pages, so it was not
-            renamed and nothing changed. data.reason is "locked" and
+            rename and move only: the file is used on locked pages that would
+            have to change, so nothing was changed. data.reason is "locked" and
             data.lockedPages lists them ({ id, title }); data.message names
-            them. Unlock them, then rename.
+            them. Unlock them, then try again.
           content:
             application/json:
               schema:
@@ -5702,6 +5987,14 @@ components:
           type: integer
         page:
           $ref: "#/components/schemas/PageInfo"
+        folder:
+          type: string
+          description: The folder listed (files/...), when one was asked for
+        folders:
+          type: array
+          description: The folders in the folder listed, when one was asked for
+          items:
+            $ref: "#/components/schemas/FileFolder"
         files:
           type: array
           items:
@@ -5719,6 +6012,65 @@ components:
           type: object
           additionalProperties:
             type: string
+    FileFolder:
+      type: object
+      description: A folder under the site's files/
+      properties:
+        path:
+          type: string
+          description: From the site's root (files/media/course-a)
+        name:
+          type: string
+        parent:
+          type: string
+          description: The path of the folder it is in (files for the top)
+        files:
+          type: integer
+          description: Files in it, at any depth
+        folders:
+          type: integer
+          description: Folders in it, at any depth
+        size:
+          type: integer
+          description: Bytes in those files
+    FileReferences:
+      type: object
+      description: What names the files a change moves
+      properties:
+        pages:
+          type: array
+          description: Pages whose content or metadata names one
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              locked:
+                type: boolean
+        otherPlaces:
+          type: array
+          description: >-
+            Anything else that names one: the site's settings (site), a region
+            (id and title), a theme's settings (id is the theme) or a slide
+            deck (id is its deck.json)
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum: [site, region, theme-settings, deck]
+              id:
+                type: string
+              title:
+                type: string
+        pagesUpdated:
+          type: integer
+          description: How many pages were changed (0 for a preview, or when references were left alone)
+        referencesUpdated:
+          type: boolean
+          description: Whether all of these were changed to the new place
     UploadLimits:
       type: object
       description: >-
