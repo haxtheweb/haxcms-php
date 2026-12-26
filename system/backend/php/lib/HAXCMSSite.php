@@ -9,6 +9,7 @@ include_once 'HAXCMSSameAs.php';
 include_once 'HAXCMSSiteDiscovery.php';
 include_once dirname(__FILE__) . '/CommitContext.php';
 include_once 'MaterializeInlineImages.php';
+include_once 'PageMedia.php';
 include_once dirname(__FILE__) . '/FilesDataStore.php';
 include_once dirname(__FILE__) . '/ManagedFiles.php';
 include_once dirname(__FILE__) . '/ManagedFilesStamp.php';
@@ -1346,25 +1347,24 @@ class HAXCMSSite
           $uuids = isset($materialized['uuids']) && is_array($materialized['uuids'])
             ? $materialized['uuids']
             : array();
-          if (count($uuids) > 0) {
-            if (!isset($page->metadata) || !is_object($page->metadata)) {
-              $page->metadata = new stdClass();
-            }
-            $page->metadata->files = $uuids;
-            // the outline's save() above rebuilt its items, so $page is no
-            // longer the object in $this->manifest->items: set the list on the
-            // outline's copy too, or it never reaches site.json (haxcms-nodejs
-            // keeps the same object, so it records the list either way)
-            $outlinePage = $this->loadNode($page->id);
-            if ($outlinePage && $outlinePage !== $page) {
-              if (!isset($outlinePage->metadata) || !is_object($outlinePage->metadata)) {
-                $outlinePage->metadata = new stdClass();
+          // the outline's save() above rebuilt its items, so $page is no
+          // longer the object in $this->manifest->items: set the lists on the
+          // outline's copy too, or they never reach site.json (haxcms-nodejs
+          // keeps the same object, so it records them either way)
+          $outlinePage = $this->loadNode($page->id);
+          $copies = ($outlinePage && $outlinePage !== $page) ? array($page, $outlinePage) : array($page);
+          $mediaChanged = false;
+          foreach ($copies as $copy) {
+            if (count($uuids) > 0) {
+              if (!isset($copy->metadata) || !is_object($copy->metadata)) {
+                $copy->metadata = new stdClass();
               }
-              $outlinePage->metadata->files = $uuids;
+              $copy->metadata->files = $uuids;
             }
-            if (!$bulk) {
-              $this->manifest->save();
-            }
+            $mediaChanged = PageMedia::rebuild($copy, $alternateContent) || $mediaChanged;
+          }
+          if (!$bulk && ($mediaChanged || count($uuids) > 0)) {
+            $this->manifest->save();
           }
         }
         $this->writePageAlternateFormats($page, $alternateContent);

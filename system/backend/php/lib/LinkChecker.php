@@ -535,6 +535,7 @@ class LinkChecker
             'retryAfterSeconds' => 0,
             'remaining' => $budget['remaining'] + $deferred,
             'results' => array_values($results),
+            'siteLinks' => $siteLinks,
             'checked' => count($toFetch) - $deferred,
             'cached' => $cachedCount,
             'deferred' => $deferred,

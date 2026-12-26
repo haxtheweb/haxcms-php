@@ -254,6 +254,38 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
   /x/api/v1/site/check-links:
+    get:
+      tags:
+        - reports
+      operationId: getSiteLinkChecks
+      summary: Read the last answer for each outside link
+      description: >-
+        What checkSiteLinks last found for each outside link that is in this
+        site's pages, oldest check first, with when a link that used to work
+        stopped (haxtheweb/issues#3574). Nothing is requested from other
+        sites. The record is kept per site UUID in the private config
+        cascade, outside the site folder.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The stored answers
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/LinkCheckRecord"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
     post:
       tags:
         - reports
@@ -268,7 +300,8 @@ paths:
         never contacted, the body is never read and only the status and final
         URL come back. Answers are cached for a while, and network checks are
         limited per user and site (config.security.linkCheckRateLimit);
-        cached answers do not count against the limit.
+        cached answers do not count against the limit. Each answer is stored
+        for getSiteLinkChecks.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -300,6 +333,39 @@ paths:
           $ref: "#/components/responses/NotFound"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+  /x/api/v1/site/media-index:
+    post:
+      tags:
+        - reports
+      operationId: rebuildSiteMediaIndex
+      summary: Rebuild the image and video lists of every page
+      description: >-
+        Reads every page's stored HTML and sets its metadata.images and
+        metadata.videos in site.json, for pages that were imported or written
+        outside the editor (haxtheweb/issues#3574). Page content, the outline
+        and the pages' updated dates do not change. site.json is written and
+        committed once, only when a list changed.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: What the site's pages hold now
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/MediaIndexResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/site/page-check:
     post:
       tags:
@@ -386,8 +452,8 @@ paths:
       summary: Change this site's Reports settings
       description: >-
         Saves the settings sent and leaves the others as they are. Null puts a
-        setting back to its default, which for reminderDays and rescanDays is
-        off.
+        setting back to its default, which for reminderDays, rescanDays
+        and linkRecheckDays is off.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -7042,6 +7108,11 @@ components:
               minimum: 1
               maximum: 365
               description: Reports scans again when the last scan is this many days old. Off when not set.
+            linkRecheckDays:
+              type: integer
+              minimum: 1
+              maximum: 365
+              description: Outside links are checked again when the last answer is this many days old, and the bell says which stopped working. Off when not set.
           additionalProperties: false
         scans:
           type: array
@@ -7142,6 +7213,12 @@ components:
               minimum: 1
               maximum: 365
               description: Reports scans again when the last scan is this many days old. Off when not set.
+            linkRecheckDays:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 365
+              description: Outside links are checked again when the last answer is this many days old, and the bell says which stopped working. Off when not set.
           additionalProperties: false
     SiteInsightsScanReport:
       type: object
@@ -7261,6 +7338,45 @@ components:
           type: string
           format: date-time
           nullable: true
+        brokeAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            When a link that used to work stopped, or null. A link that never
+            worked is broken with no brokeAt.
+    LinkCheckRecord:
+      type: object
+      required:
+        - count
+        - results
+      properties:
+        count:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkCheckResult"
+    MediaIndexResult:
+      type: object
+      required:
+        - pages
+        - changed
+        - images
+        - videos
+      properties:
+        pages:
+          type: integer
+          description: Pages in the site.
+        changed:
+          type: integer
+          description: Pages whose lists changed.
+        images:
+          type: integer
+          description: Images listed over all pages.
+        videos:
+          type: integer
+          description: Videos listed over all pages.
     LinkCheckCollection:
       type: object
       properties:

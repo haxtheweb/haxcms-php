@@ -67,6 +67,15 @@ class SiteWriteLockTest extends TestCase
         }
     }
 
+    #[TestDox('write lock: checking links does not wait for, or hold up, a save')]
+    public function testCheckingLinksTakesNoWriteLock(): void
+    {
+        $this->assertFalse(SiteWriteLock::takesWriteLock('POST', 'v1/site/check-links'));
+        $this->assertFalse(SiteWriteLock::takesWriteLock('GET', 'v1/items'));
+        $this->assertTrue(SiteWriteLock::takesWriteLock('POST', 'v1/items'));
+        $this->assertTrue(SiteWriteLock::takesWriteLock('POST', 'v1/site/media-index'));
+    }
+
     /** start one writer in its own process (tests/fixtures/site-write-lock-child.php) */
     private function writer($siteId, $label, $waitSeconds = 10, $holdMs = 20)
     {
