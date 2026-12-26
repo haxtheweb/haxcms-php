@@ -81,10 +81,13 @@ class SiteDetailOperations
     );
 
     /**
+     * @param callable|null $beforeSave called with the changed site before
+     *               anything is written; what HAXCMSPluginSystem::siteSave
+     *               returns. A veto refuses the change.
      * @return array array('status' => 200, 'data' => summary) or
      *               array('__failed' => array('status' => int, 'message' => string))
      */
-    public static function apply($site, $details)
+    public static function apply($site, $details, $beforeSave = null)
     {
         if (!$site || !isset($site->manifest) || !isset($site->manifest->metadata)) {
             return self::failed(404, 'Unable to resolve site context');
@@ -285,7 +288,14 @@ class SiteDetailOperations
             $site->manifest->metadata->site = new stdClass();
         }
         $site->manifest->metadata->site->updated = time();
+        $pluginSave = is_callable($beforeSave) ? call_user_func($beforeSave, $site) : null;
+        if (!empty($pluginSave['veto'])) {
+            return HAXCMSPluginSystem::vetoFailure($pluginSave['veto']);
+        }
         $site->manifest->save(false);
+        if (!empty($pluginSave['state'])) {
+            HAXCMSPluginSystem::saved($site, $pluginSave['state']);
+        }
         if (in_array($operation, self::REBUILDS_MANAGED_FILES, true)) {
             $site->rebuildManagedFiles();
         }

@@ -20,10 +20,21 @@ return function ($context) {
         );
         return;
     }
-    $result = SiteDetailOperations::apply($context->site, $body);
+    // this writes site.json, so it is a manifest save like the settings
+    // screens (manifest.before.save): a veto refuses it before it is written
+    include_once dirname(__FILE__) . '/../../plugins/HAXCMSPluginSystem.php';
+    $result = SiteDetailOperations::apply($context->site, $body, function ($site) {
+        $name = $site->manifest->metadata->site->name;
+        return HAXCMSPluginSystem::siteSave($site, array(
+            'stored' => function () use ($name) {
+                return $GLOBALS['HAXCMS']->loadSite($name);
+            },
+            'user' => HAXCMSPluginSystem::activeUser(),
+        ));
+    });
     if (isset($result['__failed'])) {
         SiteRouteUtils::sendFormattedResponse(
-            array('message' => $result['__failed']['message']),
+            array('message' => $result['__failed']['message']) + (isset($result['__failed']['data']) ? $result['__failed']['data'] : array()),
             array(
                 'statusCode' => intval($result['__failed']['status']),
                 'allowedFormats' => array('json'),
