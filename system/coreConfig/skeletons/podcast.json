@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "name": "podcast",
+    "description": "A podcast site: episodes with a player, show notes and a transcript, plus hosts and how to listen.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Podcast",
+    "useCaseDescription": "Episodes people can play on the page, with show notes and room for a transcript.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-podcast-thumb.jpg",
+    "category": ["Website", "Blog"],
+    "tags": ["podcast", "audio", "episodes"],
+    "attributes": []
+  },
+  "site": {
+    "name": "low-signal",
+    "description": "Low Signal, a sample podcast about radio and the people who still use it.",
+    "theme": "front-page-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "1769d6a4-5f22-5a58-ab10-5f1799777d58",
+        "title": "Low Signal",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Stories from the edge of the dial.",
+        "content": "<p>Stories from the edge of the dial. A new one every other Thursday.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "hideTitle": true
+        }
+      },
+      {
+        "id": "53cd638e-f77a-5d80-b669-d04a9b6d21d0",
+        "title": "Episodes",
+        "slug": "episodes",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "Every episode.",
+        "content": "<p>Newest first.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "0c1c590f-7143-54f5-b7d6-289d2aa6d1f5",
+        "title": "4. The lighthouse net",
+        "slug": "episodes/lighthouse",
+        "order": 0,
+        "parent": "53cd638e-f77a-5d80-b669-d04a9b6d21d0",
+        "indent": 1,
+        "description": "Forty keepers, one frequency, every night at nine.",
+        "content": "<audio-player source=\"files/podcast/episode.mp3\" media-title=\"Episode 4: The lighthouse net\"></audio-player><h2>In this episode</h2><ul><li>Why lighthouses talked to each other</li><li>The night the net saved a crew</li><li>What replaced it</li></ul><h2>Transcript</h2><p>Paste the transcript here. It lets people read along, search for a moment, and follow if they cannot hear it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["episode"],
+          "image": "files/podcast/podcast.webp"
+        }
+      },
+      {
+        "id": "bf157d1a-545a-54d4-aa26-518549a8dd12",
+        "title": "3. Somebody reading numbers",
+        "slug": "episodes/numbers",
+        "order": 1,
+        "parent": "53cd638e-f77a-5d80-b669-d04a9b6d21d0",
+        "indent": 1,
+        "description": "A voice, a list of digits, and no explanation.",
+        "content": "<audio-player source=\"files/podcast/episode.mp3\" media-title=\"Episode 3: Somebody reading numbers\"></audio-player><h2>In this episode</h2><ul><li>What a numbers station is</li><li>The people who write them down</li><li>Why it may be nothing at all</li></ul><h2>Transcript</h2><p>Paste the transcript here. It lets people read along, search for a moment, and follow if they cannot hear it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["episode"]
+        }
+      },
+      {
+        "id": "bc0bbe6f-d4df-555d-8376-0604d53c6b29",
+        "title": "2. A station in the kitchen",
+        "slug": "episodes/kitchen",
+        "order": 2,
+        "parent": "53cd638e-f77a-5d80-b669-d04a9b6d21d0",
+        "indent": 1,
+        "description": "She ran a town station from beside the stove.",
+        "content": "<audio-player source=\"files/podcast/episode.mp3\" media-title=\"Episode 2: A station in the kitchen\"></audio-player><h2>In this episode</h2><ul><li>How it started with a borrowed transmitter</li><li>The recipe hour</li><li>Letters from listeners</li></ul><h2>Transcript</h2><p>Paste the transcript here. It lets people read along, search for a moment, and follow if they cannot hear it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["episode"]
+        }
+      },
+      {
+        "id": "ba6ad066-a0e7-5143-962c-b1e50a1aea99",
+        "title": "1. What static is",
+        "slug": "episodes/static",
+        "order": 3,
+        "parent": "53cd638e-f77a-5d80-b669-d04a9b6d21d0",
+        "indent": 1,
+        "description": "Some of it is older than the Earth.",
+        "content": "<audio-player source=\"files/podcast/episode.mp3\" media-title=\"Episode 1: What static is\"></audio-player><h2>In this episode</h2><ul><li>Where the noise comes from</li><li>How to hear a storm coming</li><li>The first sound you make on a new radio</li></ul><h2>Transcript</h2><p>Paste the transcript here. It lets people read along, search for a moment, and follow if they cannot hear it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["episode"]
+        }
+      },
+      {
+        "id": "76ee0edb-065a-52c5-a239-e6e91a824186",
+        "title": "Extras",
+        "slug": "extras",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Things that did not fit.",
+        "content": "<p>Short pieces and corrections.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "26941909-ffd1-5120-8a25-8f52a9752867",
+        "title": "Build a radio in an hour",
+        "slug": "extras/build",
+        "order": 0,
+        "parent": "76ee0edb-065a-52c5-a239-e6e91a824186",
+        "indent": 1,
+        "description": "A crystal set from what is in the drawer.",
+        "content": "<p>You need wire, a cardboard tube, a diode and an earphone. There is no battery.</p><ol><li>Wind the wire around the tube, eighty turns.</li><li>Join the diode to one end and the earphone to it.</li><li>Run a long wire out of the window, away from any power line.</li><li>Slide a contact along the coil until you hear someone.</li></ol>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "dceeade4-f4d5-58fc-a603-a71d495e8cba",
+        "title": "A correction to episode 2",
+        "slug": "extras/correction",
+        "order": 1,
+        "parent": "76ee0edb-065a-52c5-a239-e6e91a824186",
+        "indent": 1,
+        "description": "The recipe hour was forty minutes.",
+        "content": "<p>A listener who was there wrote in. We are glad she did.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "25d0ad41-6295-55b2-8294-a7b18987efac",
+        "title": "Hosts",
+        "slug": "hosts",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "Who you are hearing.",
+        "content": "<h2>Dana</h2><p>Fixed radios on ships for eleven years.</p><h2>Omar</h2><p>Asks the questions Dana thinks are obvious.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "a9dad327-fae2-564e-b9a0-98ef82eaf702",
+        "title": "How to listen",
+        "slug": "listen",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "Here, or in any podcast app.",
+        "content": "<p>Play any episode on its page, or search for Low Signal in the app you already use.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "cbc08458-b9a7-502b-9be6-b6b8163cbb49",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the show.",
+        "content": "<p>Heard something strange on the dial? Tell us when and where.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "293ee8fb-1003-5bc1-a367-3790f8e02fcf",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 6,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/podcast/episode.mp3": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/front-page-theme/files/episode.mp3",
+      "files/podcast/podcast.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/front-page-theme/files/podcast.webp"
+    }
+  }
+}
