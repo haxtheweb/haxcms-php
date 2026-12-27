@@ -53,6 +53,8 @@ class HAXCMSPluginRoutes
 
     /** The routes core answers itself under x/api/v1/plugins only, in the same shape. */
     public const SITE_PLATFORM_ROUTES = [
+        // a file of a package the plugin unpacked in the site (spec/07 8.4), in an origin of its own
+        ['get', '/{plugin}/unpacked/{filePath}', false],
         // a page's content as the plugins leave it for visitors (spec/07 8.3): the page shell names it when one changes content
         ['get', '/content.html', false],
         // what the plugins' blocks track (spec/07 8.3), for learner progress: the page shell names it when it lists something
@@ -96,7 +98,7 @@ class HAXCMSPluginRoutes
             self::insightsCheck($site, $context);
             return true;
         }
-        if (self::pageContent($rest, $site, $context) || self::elements($rest, $site, $context)) {
+        if (self::pageContent($rest, $site, $context) || self::elements($rest, $site, $context) || self::packageFile($rest, $site, $context)) {
             return true;
         }
         if (self::contract('site', $rest, $site, $context) || self::toggle('site', $rest, $site, $context) || self::settings('site', $rest, $site, $context) || self::asset($rest, $site)) {
@@ -389,6 +391,66 @@ class HAXCMSPluginRoutes
             header('Cache-Control: public, max-age=300');
         }
         readfile($found['file']);
+        return true;
+    }
+
+    /**
+     * GET x/api/v1/plugins/<id>/unpacked/<path> (spec/07 8.4): a file of a package the plugin unpacked in the site,
+     * such as a SCORM course. files/ itself never shows a page; here one runs, and only in an origin of its own
+     * (HAXCMSPluginFiles). The address has no files/ in it: every address with one is sent as a download (.htaccess).
+     * @return bool true when answered
+     */
+    private static function packageFile($rest, $site, $context)
+    {
+        if (!preg_match('#^([^/]+)/unpacked/(.+)$#D', (string) $rest, $m) || !in_array($context->method, ['GET', 'HEAD'], true)) {
+            return false;
+        }
+        include_once __DIR__ . '/HAXCMSPluginFiles.php';
+        $h = HAXCMSPluginSystem::host($site, ['user' => null]);
+        $found = $h ? HAXCMSPluginFiles::packageFile(HAXCMSPluginSystem::siteDirectory($site), $h->get($m[1]), $m[2]) : null;
+        if (!$found) {
+            self::send(404, ['status' => 404, 'data' => ['message' => 'not found']]);
+            return true;
+        }
+        $size = (int) filesize($found['file']);
+        $etag = '"' . dechex($size) . '-' . dechex((int) filemtime($found['file'])) . '"';
+        $range = HAXCMSPluginFiles::byteRange($_SERVER['HTTP_RANGE'] ?? null, $size);
+        $unchanged = $range === null && ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag;
+        [$first, $last] = $range ?: [0, $size - 1];
+        if (!headers_sent()) {
+            // PHP adds its own charset to text types; a package's pages name theirs
+            ini_set('default_charset', '');
+            http_response_code($unchanged ? 304 : ($range === false ? 416 : ($range ? 206 : 200)));
+            foreach (HAXCMSPluginFiles::packageHeaders($found['type']) as $k => $v) {
+                header("$k: $v");
+            }
+            header("ETag: $etag");
+            if ($range === false) {
+                header("Content-Range: bytes */$size");
+            } elseif ($range) {
+                header("Content-Range: bytes $first-$last/$size");
+            }
+            if (!$unchanged && $range !== false) {
+                header('Content-Length: ' . ($last - $first + 1));
+            }
+        }
+        if ($unchanged || $range === false || $context->method === 'HEAD') {
+            return true;
+        }
+        $in = fopen($found['file'], 'rb');
+        if ($in) {
+            fseek($in, $first);
+            $left = $last - $first + 1;
+            while ($left > 0 && !feof($in) && !connection_aborted()) {
+                $part = fread($in, min(65536, $left));
+                if ($part === false || $part === '') {
+                    break;
+                }
+                echo $part;
+                $left -= strlen($part);
+            }
+            fclose($in);
+        }
         return true;
     }
 
