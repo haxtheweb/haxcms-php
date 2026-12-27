@@ -84,7 +84,7 @@ raise realpath_cache_ttl 600 "$OPC"
 APC=$CONF/conf.d/99-haxcms-apcu.ini
 echo "; HAXcms APCu, written by scripts/haxcms-tune.sh" > "$APC"
 echo "apc.enabled=1" >> "$APC"
-raise apc.shm_size 32M "$APC"
+raise apc.shm_size 256M "$APC"
 
 # 4. pool: 4 workers per CPU, capped at half the RAM at 64 MB each, never under 5,
 #    and never fewer than the box already allows

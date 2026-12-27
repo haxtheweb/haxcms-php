@@ -94,7 +94,7 @@ if [ -z "$ap" ]; then
   row "APCu" "not installed" "installed, apc.enabled=On" "no"
 else
   row "apc.enabled" "$ap" "On" "$([ "$ap" = On ] && echo yes || echo no)"
-  v=$(ini apc.shm_size); row "apc.shm_size" "$v" "32M or more" "$(atleast "$v" 32)"
+  v=$(ini apc.shm_size); row "apc.shm_size" "$v" "256M or more" "$(atleast "$v" 256)"
 fi
 
 if printf '%s' "$pool" | grep -q "pm.max_children"; then
