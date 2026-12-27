@@ -785,11 +785,13 @@ class OperationsNodeOpsTest extends TestCase
             'site' => array('name' => $this->siteName),
             'node' => array(
                 'id' => 'item-a',
-                'body' => '<page-break title="Item A" item-id="item-a" slug="item-a"></page-break><p>Fresh body</p>',
+                'body' => '<page-break title="Item A" item-id="item-a" slug="item-a"></page-break><p>Fresh body</p>'
+                    . '<grid-plate><img src="https://v.example/pic.png" alt="a"></grid-plate>'
+                    . '<a11y-gif-player src="https://v.example/anim.gif"></a11y-gif-player>'
+                    . '<video-player source="https://v.example/1"></video-player>',
+                // what a client says is in the page is not what is listed
                 'schema' => array(
-                    array('tag' => 'img', 'properties' => array('src' => 'files/pic.png')),
-                    array('tag' => 'a11y-gif-player', 'properties' => array('src' => 'files/anim.gif')),
-                    array('tag' => 'video-player', 'properties' => array('source' => 'files/vid.mp4')),
+                    array('tag' => 'img', 'properties' => array('src' => 'files/not-in-content.png')),
                 ),
             ),
         );
@@ -803,9 +805,9 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame('Fresh body', $page->description);
         // tiny body -> readtime floor of 1
         $this->assertSame(1, $page->metadata->readtime);
-        // images/videos rebuilt from the shipped schema
-        $this->assertSame(array('files/pic.png', 'files/anim.gif'), $page->metadata->images);
-        $this->assertSame(array('files/vid.mp4'), $page->metadata->videos);
+        // images/videos read from the saved content
+        $this->assertSame(array('https://v.example/pic.png', 'https://v.example/anim.gif'), $page->metadata->images);
+        $this->assertSame(array('https://v.example/1'), $page->metadata->videos);
         // #3043: no files/ references in the content -> empty uuid set
         $this->assertSame(array(), $page->metadata->files);
         // attribute-less booleans default to false
@@ -816,7 +818,7 @@ class OperationsNodeOpsTest extends TestCase
 
         // observable mutation: sanitized body replaced the original on disk
         $pageFile = $this->bodyFixtureDir . '/' . $this->siteName . '/pages/item-a/index.html';
-        $this->assertSame('<p>Fresh body</p>', file_get_contents($pageFile));
+        $this->assertSame(substr($this->ops->params['node']['body'], strpos($this->ops->params['node']['body'], '<p>')), file_get_contents($pageFile));
 
         // git collaborator recorded with the canonical message
         $site = $this->haxcms->loadedSite;
@@ -1362,9 +1364,9 @@ class OperationsNodeOpsTest extends TestCase
             . ' hide-in-menu override-pathauto related-items="item-b" image="files/hero.png" tags="one,two"'
             . ' accent-color="blue" icon="icons:star" author="Ada" link-url="https://example.org/x"'
             . ' link-target="_blank" locked="locked" description="Custom &lt;b&gt;desc&lt;/b&gt;">'
-            . '</page-break><p>Body</p>';
+            . '</page-break><p>Body</p>'
+            . '<media-image source="https://v.example/m.jpg"></media-image>';
         $result = $this->saveNodeBody($body, array(
-            'schema' => array(array('tag' => 'media-image', 'properties' => array('source' => 'files/m.jpg'))),
         ));
 
         $this->assertSame(200, $result['status']);
@@ -1385,7 +1387,7 @@ class OperationsNodeOpsTest extends TestCase
         $this->assertSame('_blank', $m->linkTarget);
         $this->assertTrue($m->locked);
         $this->assertSame('Custom desc', $page->description);
-        $this->assertSame(array('files/m.jpg'), $m->images);
+        $this->assertSame(array('https://v.example/m.jpg'), $m->images);
         foreach (array('relatedItems', 'tags', 'accentColor', 'icon') as $key) {
             $this->assertTrue(isset($m->$key), $key);
         }

@@ -54,6 +54,7 @@ class SiteRoutesCheckLinksTest extends TestCase
         $context = new SiteRoutesCheckLinksContext($site);
         $context->apiBasePath = '/x/api';
         $context->routeSuffix = 'v1/site/check-links';
+        $context->method = 'POST';
         $context->auth = array('authenticated' => true, 'userName' => 'test-user');
         $context->body = $body;
         return invokeSiteRouteHandler('siteCheckLinks.php', $context);
@@ -107,6 +108,49 @@ class SiteRoutesCheckLinksTest extends TestCase
         $this->assertNotSame('Server error', $result['data']['data']['message']);
     }
 
+    public function testACheckIsStoredAndReadBack(): void
+    {
+        $config = sys_get_temp_dir() . '/haxcms-check-links-' . bin2hex(random_bytes(6));
+        $id = '8f1c2a3b-0000-4000-8000-123456789abc';
+        mkdir($config);
+        $GLOBALS['HAXCMS']->configDirectory = $config;
+        $site = $this->makeSite();
+        $site->manifest->id = $id;
+        $ok = 'http://93.184.215.14/ok';
+        $draft = 'http://93.184.215.14/draft';
+        // answers from an hour ago, and one a page no longer has
+        LinkRecord::writeLinks($config, $id, array(
+            array('href' => $ok, 'state' => 'ok', 'checked' => time() - 3600),
+            array('href' => 'http://93.184.215.14/removed', 'state' => 'broken', 'checked' => time() - 3600, 'brokeAt' => 1000),
+        ));
+        // a cached answer, so nothing goes to the network
+        $broken = array('at' => intval(microtime(true) * 1000), 'state' => 'broken', 'reason' => 'http', 'status' => 404, 'finalUrl' => '');
+        $memory = new ReflectionProperty('LinkChecker', 'memoryResults');
+        $memory->setValue(null, array('linkcheck-results:' . sha1('testsite') => array($ok => $broken, $draft => $broken)));
+        $result = $this->invoke($site, array('links' => array($ok, $draft)));
+        $this->assertSame(200, $result['data']['status']);
+        $rows = $result['data']['data']['results'];
+        $this->assertMatchesRegularExpression('/^\\d{4}-/', (string) $rows[0]['brokeAt']);
+        $this->assertNull($rows[1]['brokeAt']);
+
+        $context = new SiteRoutesCheckLinksContext($site);
+        $context->apiBasePath = '/x/api';
+        $context->routeSuffix = 'v1/site/check-links';
+        $context->method = 'GET';
+        $read = invokeSiteRouteHandler('siteCheckLinks.php', $context)['data']['data'];
+        $this->assertSame(2, $read['count']);
+        $this->assertEqualsCanonicalizing(array($ok, $draft), array_column($read['results'], 'href'));
+
+        // a scan drops the answer for a link nobody has any more
+        $site->pageContentMap['item-1'] = '<p>No link</p>';
+        LinkRecord::forgetRemoved($site, $config);
+        $this->assertSame(array($draft), array_column(LinkRecord::readLinks($config, $id), 'href'));
+        foreach (array_reverse(iterator_to_array(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($config, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST), false)) as $file) {
+            $file->isDir() ? @rmdir($file) : @unlink($file);
+        }
+        @rmdir($config);
+    }
+
     public function testSpentBudgetReturns429(): void
     {
         $GLOBALS['HAXCMS'] = new SiteRoutesCheckLinksHaxcmsStub(1);
@@ -138,6 +182,7 @@ class SiteRoutesCheckLinksContext extends SiteApiRequestContext
 class SiteRoutesCheckLinksHaxcmsStub
 {
     public $cache = null;
+    public $configDirectory = '';
     private $max;
 
     public function __construct($max)

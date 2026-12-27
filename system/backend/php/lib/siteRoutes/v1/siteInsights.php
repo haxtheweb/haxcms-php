@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../InsightsStore.php';
+include_once dirname(__FILE__) . '/../../LinkRecord.php';
 /**
  * What Reports keeps for a site (haxtheweb/issues#3574):
  *   GET   x/api/v1/site/insights
@@ -46,6 +47,9 @@ return function ($context) {
     } elseif ($method === 'POST') {
         $checked = InsightsStore::validateScan($context->getBody());
         $record = isset($checked['error']) ? $checked : InsightsStore::addScan($configDirectory, $manifest->id, $checked['totals']);
+        if (!isset($record['error'])) {
+            LinkRecord::forgetRemoved($site, $configDirectory);
+        }
     } else {
         $record = InsightsStore::readRecord($configDirectory, $manifest->id);
     }

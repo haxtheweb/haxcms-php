@@ -1,7 +1,13 @@
 <?php
 include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../LinkChecker.php';
+include_once dirname(__FILE__) . '/../../LinkRecord.php';
 /**
+ * GET x/api/v1/site/check-links
+ * The last answer for each outside link, with when it stopped working
+ * (lib/LinkRecord.php, haxtheweb/issues#3574). Private: authenticated-site at
+ * the route gate (site-spec.yaml).
+ *
  * POST x/api/v1/site/check-links
  * Body: { links: [href, ...] } (at most LinkChecker::MAX_LINKS)
  *
@@ -28,6 +34,18 @@ return function ($context) {
         $fail(404, 'Unable to resolve site context for /x/api/v1/site/check-links');
         return;
     }
+    $configDirectory = isset($GLOBALS['HAXCMS']->configDirectory) ? $GLOBALS['HAXCMS']->configDirectory : '';
+    $siteId = isset($site->manifest->id) ? $site->manifest->id : '';
+    if (strtoupper((string) $context->method) === 'GET') {
+        $rows = array_map(array('LinkRecord', 'toRow'), LinkRecord::readLinks($configDirectory, $siteId));
+        SiteRouteUtils::sendFormattedResponse(
+            array('count' => count($rows), 'results' => $rows),
+            array('allowedFormats' => array('json'), 'defaultFormat' => 'json'),
+            $context->routeSuffix,
+            $apiBasePath
+        );
+        return;
+    }
     $body = $context->getBody();
     $links = (is_array($body) && isset($body['links']) && is_array($body['links'])) ? $body['links'] : null;
     if (!is_array($links) || count($links) === 0) {
@@ -43,22 +61,7 @@ return function ($context) {
         $fail(500, "Outside links can't be checked because this server is missing the PHP curl extension");
         return;
     }
-    // every page, published or not: authors fix links in drafts too
-    $siteHtml = '';
-    $items = SiteRouteUtils::getOrderedItems($site);
-    foreach ($items as $item) {
-        if (!isset($item->id) || !method_exists($site, 'loadNode') || !method_exists($site, 'getPageContent')) {
-            continue;
-        }
-        $page = $site->loadNode($item->id);
-        if (!$page) {
-            continue;
-        }
-        $content = $site->getPageContent($page);
-        if (is_string($content) && $content !== '') {
-            $siteHtml .= '<div>' . $content . '</div>';
-        }
-    }
+    $siteHtml = LinkRecord::siteHtml($site);
     $siteName = isset($site->manifest->metadata->site->name)
         ? (string) $site->manifest->metadata->site->name
         : (isset($site->name) ? (string) $site->name : '');
@@ -87,6 +90,14 @@ return function ($context) {
             array('retryAfterSeconds' => $retryAfter)
         );
         return;
+    }
+    $kept = array();
+    foreach (LinkRecord::keep($site, $configDirectory, $outcome['results'], $outcome['siteLinks']) as $entry) {
+        $kept[$entry['href']] = $entry;
+    }
+    foreach ($outcome['results'] as $index => $row) {
+        $entry = isset($kept[$row['href']]) ? LinkRecord::toRow($kept[$row['href']]) : null;
+        $outcome['results'][$index]['brokeAt'] = $entry ? $entry['brokeAt'] : null;
     }
     SiteRouteUtils::sendFormattedResponse(
         array(

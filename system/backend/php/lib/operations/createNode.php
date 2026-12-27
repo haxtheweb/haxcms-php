@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../MaterializeInlineImages.php';
+include_once dirname(__FILE__) . '/../PageMedia.php';
 include_once dirname(__FILE__) . '/../SanitizeContent.php';
 include_once dirname(__FILE__) . '/../PageImageCuts.php';
 trait OperationsRouteCreateNode {
@@ -335,14 +336,14 @@ trait OperationsRouteCreateNode {
                 $copied = true;
               }
             }
-            if (!empty($copied)) {
-              $site->manifest->save();
-            }
             // verify we actually have the id of an item that we just created
             if ($page = $site->loadNode($item->id)) {
               // write it to the file system
               // this all seems round about but it's more secure
               $alternateContent = SanitizeContent::sanitizeHTMLForStorage($content);
+              if (PageMedia::rebuild($page, $alternateContent) || !empty($copied)) {
+                $site->manifest->save();
+              }
               $bytes = $page->writeLocation(
                 $alternateContent,
                 HAXCMS_ROOT .
@@ -386,11 +387,14 @@ trait OperationsRouteCreateNode {
             $uuids = isset($materialized['uuids']) && is_array($materialized['uuids'])
               ? $materialized['uuids']
               : array();
+            $mediaChanged = PageMedia::rebuild($page, $alternateContent);
             if (count($uuids) > 0) {
               if (!isset($page->metadata) || !is_object($page->metadata)) {
                 $page->metadata = new stdClass();
               }
               $page->metadata->files = $uuids;
+            }
+            if ($mediaChanged || count($uuids) > 0) {
               $site->manifest->save();
             }
           }

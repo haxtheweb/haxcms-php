@@ -166,6 +166,21 @@ class SiteWriteLock
         return in_array(strtoupper((string) $method), array('GET', 'HEAD', 'OPTIONS'), true);
     }
 
+    /**
+     * Requests that are not reads but write nothing in the site folder and
+     * can take many seconds, because they wait on other sites. Holding the
+     * lock for them would hold up, and time out, a page save. A route here
+     * must not touch site.json or the pages, and takes transaction() for any
+     * private record it writes.
+     */
+    const LOCK_FREE_ROUTES = array('POST v1/site/check-links');
+
+    /** Whether a site API request waits its turn to write. */
+    public static function takesWriteLock($method, $route) {
+        return !self::isReadMethod($method)
+            && !in_array(strtoupper((string) $method) . ' ' . $route, self::LOCK_FREE_ROUTES, true);
+    }
+
     /** the lock file for $site, or null when there is nowhere to keep it */
     public static function lockPath($site) {
         $config = isset($GLOBALS['HAXCMS']->configDirectory) ? $GLOBALS['HAXCMS']->configDirectory : null;

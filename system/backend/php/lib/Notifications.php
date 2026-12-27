@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/PageCheckStatus.php';
 include_once dirname(__FILE__) . '/InsightsStore.php';
+include_once dirname(__FILE__) . '/LinkRecord.php';
 include_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
 /**
  * Notifications for the workbench bell (haxtheweb/issues#3172).
@@ -188,6 +189,7 @@ if (!class_exists('Notifications')) {
                 'core.jobs' => array('Notifications', 'jobsSource'),
                 'core.page-check' => array('Notifications', 'pageCheckSource'),
                 'core.stale-pages' => array('Notifications', 'stalePagesSource'),
+                'core.broken-links' => array('Notifications', 'brokenLinksSource'),
                 'core.release' => array('Notifications', 'releaseSource'),
                 'core.tips' => array('Notifications', 'tipSource'),
             );
@@ -816,6 +818,49 @@ if (!class_exists('Notifications')) {
                     'action' => array(
                         'type' => 'link',
                         'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/?admin=reports-freshness',
+                    ),
+                );
+            }
+            return $items;
+        }
+
+        /**
+         * core: outside links that worked and stopped, on sites where someone
+         * asked for them to be checked again (Reports > Links,
+         * haxtheweb/issues#3574). Goes by the answers already stored: reading
+         * the bell checks nothing.
+         */
+        public static function brokenLinksSource($ctx)
+        {
+            $haxcms = $GLOBALS['HAXCMS'];
+            $items = array();
+            foreach (self::readSites() as $name => $site) {
+                $record = InsightsStore::readRecord($haxcms->configDirectory, $site->id);
+                if (empty($record['settings']['linkRecheckDays'])) {
+                    continue;
+                }
+                $stopped = LinkRecord::stoppedWorking(LinkRecord::readLinks($haxcms->configDirectory, $site->id));
+                $count = $stopped['count'];
+                if ($count === 0) {
+                    continue;
+                }
+                $items[] = array(
+                    'id' => 'site.' . $site->id,
+                    'kind' => 'status',
+                    'severity' => 'warning',
+                    'icon' => 'icons:warning',
+                    'title' => (isset($site->title) && is_string($site->title) && $site->title !== '') ? $site->title : (string) $name,
+                    'description' => $count === 1 ? '1 outside link stopped working' : $count . ' outside links stopped working',
+                    'i18n' => array(
+                        'description' => $count === 1 ? 'brokenLinksOne' : 'brokenLinks',
+                        'params' => array('count' => $count),
+                    ),
+                    // comes back when another link stops, not when one is fixed
+                    'fingerprint' => 'broke-' . $stopped['newest'],
+                    'dismiss' => 'snooze',
+                    'action' => array(
+                        'type' => 'link',
+                        'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/?admin=reports-links',
                     ),
                 );
             }

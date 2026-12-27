@@ -204,7 +204,7 @@ class SiteApiRouter
         // haxtheweb/issues#3466: one write at a time per site; reads are
         // never held up (see SiteWriteLock)
         $writeLock = null;
-        if (!SiteWriteLock::isReadMethod($context->method)) {
+        if (SiteWriteLock::takesWriteLock($context->method, isset($match['route']) ? $match['route'] : '')) {
             $lockAsked = microtime(true);
             $writeLock = SiteWriteLock::acquire($context->site);
             // spec/06 traces: how long this write waited for the site write lock
