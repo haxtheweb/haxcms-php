@@ -1,0 +1,294 @@
+<?php
+/**
+ * Old page addresses that still work (haxtheweb/issues#3580): the redirects
+ * entity, where a path leads, and what a moved page leaves behind.
+ * Spec and conformance cases (redirects.json):
+ * https://github.com/haxtheweb/json-outline-schema/blob/master/ENTITIES.md#redirects-the-redirects-entity
+ * Mirrors haxcms-nodejs src/lib/siteRedirects.js.
+ *
+ * Invariants:
+ * - redirects are stored only through ConfigStorage at site scope
+ *   (<site>/_config/settings/redirects.json). The file is public, so an entry never
+ *   says who made it or when;
+ * - an automatic redirect names a page of the same site by its id, never an
+ *   address, so it can't leave the site and never makes a chain;
+ * - an address that leaves the site is http(s) with a plain host, and only
+ *   ever comes from what was stored, never from the request;
+ * - a page always wins over a redirect at its address;
+ * - a redirect to a page that is unpublished or gone answers exactly as no
+ *   redirect does, so it never says that the page exists.
+ */
+include_once dirname(__FILE__) . '/EntityRegistry.php';
+include_once dirname(__FILE__) . '/ConfigStorage.php';
+include_once dirname(__FILE__) . '/ConfigDocument.php';
+include_once dirname(__FILE__) . '/StorageResolver.php';
+
+class SiteRedirectsException extends RuntimeException
+{
+    public $errorCode;
+    public $status = 400;
+
+    public function __construct($errorCode, $message = '')
+    {
+        parent::__construct($message !== '' ? $message : $errorCode);
+        $this->errorCode = $errorCode;
+    }
+}
+
+class SiteRedirects
+{
+    const KEY = 'redirects';
+    const SOURCES = array('auto', 'import', 'manual');
+    const MAX_ENTRIES = 1000;
+    const MAX_PATH_LENGTH = 512;
+    // a config document holds 262144 bytes; every entry is counted as its
+    // text plus more than its JSON around it takes
+    const MAX_BYTES = 240000;
+    const ENTRY_BYTES = 100;
+    const NOT_IN_A_PATH = '/[\x00-\x1f\x7f\\\\?#<>"]/';
+    const HTTP_URL = '~^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][^\x00-\x20\x7f"<>\\\\]*)?$~iD';
+
+    private static function isText($value)
+    {
+        return is_string($value) && $value !== '';
+    }
+
+    /**
+     * A page address as redirects keep it: without its outer slashes. Null
+     * when it can't be the address of a page.
+     */
+    public static function normalizePath($value)
+    {
+        if (!is_string($value) || !mb_check_encoding($value, 'UTF-8') || preg_match(self::NOT_IN_A_PATH, $value) === 1) {
+            return null;
+        }
+        $path = preg_replace('~^/~', '', $value);
+        $path = preg_replace('~/$~D', '', $path);
+        if ($path === '' || mb_strlen($path, 'UTF-8') > self::MAX_PATH_LENGTH) {
+            return null;
+        }
+        $segments = explode('/', $path);
+        if ($segments[0] === 'files' || strpos($segments[0], '_') === 0 || strpos($segments[0], '.') === 0) {
+            return null;
+        }
+        foreach ($segments as $segment) {
+            if (in_array($segment, array('', '.', '..', 'x'), true)) {
+                return null;
+            }
+        }
+        return $path;
+    }
+
+    /** The path a request asks for: decoded once, then as normalizePath. */
+    public static function pathFromRequest($value)
+    {
+        $value = (string) $value;
+        // not valid percent-encoding
+        if (preg_match('/%(?![0-9A-Fa-f]{2})/', $value) === 1) {
+            return null;
+        }
+        return self::normalizePath(rawurldecode($value));
+    }
+
+    /** The rule one entry breaks, or null. */
+    private static function entryProblem($entry)
+    {
+        if (!is_array($entry) || !in_array($entry['source'] ?? null, self::SOURCES, true)) {
+            return 'is not a redirect';
+        }
+        $from = $entry['from'] ?? null;
+        if (!self::isText($from) || self::normalizePath($from) !== $from) {
+            return "has a path that is not a page's address";
+        }
+        $toItem = array_key_exists('item', $entry);
+        if ($toItem === array_key_exists('url', $entry)) {
+            return 'leads to a page or to an address, one of them';
+        }
+        if ($toItem) {
+            return self::isText($entry['item']) ? null : 'does not name a page';
+        }
+        if ($entry['source'] === 'auto') {
+            return 'is automatic, so it leads to a page';
+        }
+        return is_string($entry['url']) && preg_match(self::HTTP_URL, $entry['url']) === 1
+            ? null
+            : 'has an address that is not http or https';
+    }
+
+    /** Throws invalid-redirects when the list breaks a rule. */
+    private static function checkRedirects(array $redirects)
+    {
+        $seen = array();
+        foreach (array_values($redirects) as $i => $entry) {
+            // "k" keeps a path that is a whole number from becoming a list position
+            $problem = isset($seen['k' . $entry['from']]) ? 'has a path that is there already' : self::entryProblem($entry);
+            if ($problem !== null) {
+                throw new SiteRedirectsException('invalid-redirects', 'redirect ' . ($i + 1) . ' ' . $problem);
+            }
+            $seen['k' . $entry['from']] = true;
+        }
+    }
+
+    private static function definition($site)
+    {
+        $registry = new EntityRegistry($site);
+        return $registry->getDefinition('redirects');
+    }
+
+    private static function storageFor($site)
+    {
+        return new ConfigStorage(self::definition($site), array(
+            'site' => array(
+                'siteDirectory' => StorageResolver::siteDirectoryOf($site),
+                'id' => StorageResolver::siteUuidOf($site),
+            ),
+        ));
+    }
+
+    /** Save a site's whole list. */
+    public static function save($site, array $redirects)
+    {
+        $document = array('redirects' => $redirects);
+        $storageBlock = self::definition($site)->getStorageBlock();
+        // the value schema first (invalid-document), then the rules
+        $problem = ConfigDocument::shapeProblem($document);
+        if ($problem === null) {
+            $problem = ConfigDocument::schemaProblem($storageBlock['valueSchema'], $document, 'document', array());
+        }
+        if ($problem !== null) {
+            throw new ConfigStorageException('invalid-document', $problem);
+        }
+        self::checkRedirects($redirects);
+        self::storageFor($site)->update(self::KEY, function () use ($document) {
+            return $document;
+        });
+    }
+
+    /**
+     * The site's redirects. A file edited by hand still loads: entries that
+     * break a rule are left out, and the first of two with one path counts.
+     */
+    public static function redirectsOf($site)
+    {
+        try {
+            $doc = json_decode(json_encode(self::storageFor($site)->read(self::KEY)), true);
+        } catch (\Throwable $e) {
+            return array();
+        }
+        $out = array();
+        $seen = array();
+        foreach (is_array($doc) && isset($doc['redirects']) && is_array($doc['redirects']) ? $doc['redirects'] : array() as $entry) {
+            if (self::entryProblem($entry) !== null || isset($seen['k' . $entry['from']])) {
+                continue;
+            }
+            $seen['k' . $entry['from']] = true;
+            $out[] = $entry;
+        }
+        return $out;
+    }
+
+    // a slug as it was saved, compared as a path ("/a" was written by old releases)
+    private static function slugOf($page)
+    {
+        return self::normalizePath($page['slug'] ?? null);
+    }
+
+    private static function isPublished($item)
+    {
+        return !(isset($item->metadata->published) && $item->metadata->published === false);
+    }
+
+    /**
+     * Where a path leads: ['item' => id, 'slug' => address], ['url' => address]
+     * or null.
+     * @param array $items the site's pages (objects)
+     * @param array $redirects from redirectsOf
+     * @param string|null $path from pathFromRequest
+     */
+    public static function resolve($items, array $redirects, $path)
+    {
+        $entry = null;
+        foreach ($path === null ? array() : $redirects as $r) {
+            if ($r['from'] === $path) {
+                $entry = $r;
+                break;
+            }
+        }
+        // most requests end here, before any page is looked at
+        if ($entry === null) {
+            return null;
+        }
+        $target = null;
+        foreach ($items as $item) {
+            $slug = self::normalizePath($item->slug ?? null);
+            if ($slug === $path) {
+                return null;
+            }
+            if ($target === null && isset($entry['item']) && (string) $item->id === $entry['item'] && $slug !== null && self::isPublished($item)) {
+                $target = array('item' => $entry['item'], 'slug' => $slug);
+            }
+        }
+        return isset($entry['url']) ? array('url' => $entry['url']) : $target;
+    }
+
+    private static function bytesOf($r)
+    {
+        return strlen($r['from'] . ($r['url'] ?? $r['item'])) + self::ENTRY_BYTES;
+    }
+
+    // the oldest automatic redirects make room
+    private static function withinLimits(array $redirects)
+    {
+        $count = count($redirects);
+        $size = 0;
+        foreach ($redirects as $r) {
+            $size += self::bytesOf($r);
+        }
+        $out = array();
+        foreach ($redirects as $r) {
+            if (($count > self::MAX_ENTRIES || $size > self::MAX_BYTES) && $r['source'] === 'auto') {
+                $count--;
+                $size -= self::bytesOf($r);
+                continue;
+            }
+            $out[] = $r;
+        }
+        return $out;
+    }
+
+    /**
+     * The list after pages moved: each page that was published and has
+     * another address now leaves a redirect at its old one.
+     * @param array $redirects from redirectsOf
+     * @param array $before [id => ['slug' => .., 'published' => ..]]
+     * @param array $after [id => ['slug' => ..]]
+     * @return array a new list
+     */
+    public static function recordMoves(array $redirects, array $before, array $after)
+    {
+        $list = array();
+        foreach ($redirects as $r) {
+            $list['k' . $r['from']] = $r;
+        }
+        foreach ($after as $id => $page) {
+            $id = (string) $id;
+            $was = $before[$id] ?? null;
+            $from = self::slugOf($was);
+            $now = self::slugOf($page);
+            if ($from === $now) {
+                continue;
+            }
+            $at = $now === null ? null : ($list['k' . $now] ?? null);
+            if ($at !== null && $at['source'] !== 'manual' && ($at['item'] ?? null) === $id) {
+                unset($list['k' . $now]);
+            }
+            $kept = $from === null ? null : ($list['k' . $from] ?? null);
+            if ($from !== null && ($was['published'] ?? null) !== false && !($kept !== null && $kept['source'] === 'manual')) {
+                // out and in again, so it is the newest
+                unset($list['k' . $from]);
+                $list['k' . $from] = array('from' => $from, 'item' => $id, 'source' => 'auto');
+            }
+        }
+        return self::withinLimits(array_values($list));
+    }
+}

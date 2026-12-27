@@ -452,6 +452,40 @@ entities:
     formats: [json]
     auth: public
     enabled: true
+  redirects:
+    type: redirects
+    scope: site
+    description: "Old page addresses that still work: where each one leads now, kept in the site's public _config so links keep working wherever the site goes"
+    primaryKey: key
+    uniqueKeys: [key]
+    requiredFields: [key]
+    storage:
+      type: config
+      enabled: true
+      scope: site
+      location: "settings/{key}.json"
+      keys: [redirects]
+      valueSchema:
+        type: object
+        additionalProperties: false
+        required: [redirects]
+        properties:
+          redirects:
+            type: array
+            maxItems: 1000
+            items:
+              type: object
+              additionalProperties: false
+              required: [from, source]
+              properties:
+                from: { type: string, minLength: 1, maxLength: 512 }
+                item: { type: string, minLength: 1, maxLength: 128 }
+                url: { type: string, minLength: 1, maxLength: 2048 }
+                source: { type: string, enum: [auto, import, manual] }
+    supportedOperations: [load]
+    formats: [json]
+    auth: authenticated-site
+    enabled: true
   site-settings:
     type: site-settings
     scope: site

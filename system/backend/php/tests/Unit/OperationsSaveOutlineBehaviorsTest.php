@@ -208,6 +208,96 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
     }
 
     // =========================================================================
+    // addresses when pages are renamed, moved or deleted: what page redirects
+    // are recorded from (haxtheweb/issues#3580)
+    // =========================================================================
+
+    public static function slugMoves(): array
+    {
+        $out = array();
+        foreach (json_decode(file_get_contents(__DIR__ . '/../fixtures/outline-slug-moves.json'), true)['cases'] as $case) {
+            $out['addresses: ' . $case['title']] = array($case);
+        }
+        return $out;
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('slugMoves')]
+    public function testAddresses(array $case): void
+    {
+        $this->haxcms->realSlugRule = true;
+        $this->buildSite($case['pathauto']);
+        $pages = array();
+        foreach ($case['start'] as $order => $p) {
+            $pages[] = $this->newPage($p['id'], $p['title'], array('parent' => $p['parent'], 'order' => $order, 'contents' => '<p>Words of ' . $p['id'] . '</p>'));
+        }
+        $result = $this->save($pages);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $made = array();
+        foreach ($case['start'] as $p) {
+            $made[$p['id']] = $this->byTitle($p['title']);
+        }
+        $pages = array();
+        foreach ($case['start'] as $p) {
+            $change = $case['change'][$p['id']] ?? array();
+            if (!empty($change['parent'])) {
+                $change['parent'] = $made[$change['parent']]->id;
+            }
+            $pages[] = $this->sent($made[$p['id']], $change);
+        }
+        $result = $this->save($pages);
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $slugs = array();
+        foreach ($made as $id => $was) {
+            $item = $this->byId($was->id);
+            if ($item) {
+                $slugs[$id] = $item->slug;
+                // whatever the address does, the page keeps its file and its words
+                $this->assertSame($was->location, $item->location, $id);
+                $this->assertStringContainsString('Words of ' . $id . '<', file_get_contents($this->siteDir() . '/' . $item->location));
+            }
+        }
+        $this->assertEquals($case['slugs'], $slugs);
+        $this->assertCount(count($case['slugs']), $this->readItems());
+    }
+
+    #[TestDox('addresses: renaming a parent with 300 pages below it moves them all and nothing else')]
+    public function testAddressesRenamingAParentWithManyPagesBelow(): void
+    {
+        $this->haxcms->realSlugRule = true;
+        $this->buildSite(true);
+        $pages = array($this->newPage('top', 'Top'), $this->newPage('apart', 'Apart'));
+        for ($s = 0; $s < 10; $s++) {
+            $pages[] = $this->newPage("s$s", "Section $s", array('parent' => 'top'));
+            for ($p = 0; $p < 29; $p++) {
+                $pages[] = $this->newPage("s{$s}p$p", "Page $s $p", array('parent' => "s$s"));
+            }
+        }
+        foreach ($pages as $order => $page) {
+            $pages[$order]['order'] = $order;
+        }
+        $this->assertArrayHasKey('items', $this->save($pages));
+        $before = $this->readItems();
+        $this->assertCount(302, $before);
+        $result = $this->save(array_map(function ($i) {
+            return $this->sent($i, $i->title === 'Top' ? array('title' => 'Course', 'slug' => '') : array());
+        }, $before));
+        $this->assertArrayHasKey('items', $result, json_encode($result));
+        $after = $this->readItems();
+        $row = function ($i) {
+            return array($i->id, $i->slug, $i->parent, $i->order, $i->location);
+        };
+        $expected = array_map(function ($i) use ($row) {
+            $r = $row($i);
+            $r[1] = preg_replace('~^top(?=/|$)~', 'course', $r[1]);
+            return $r;
+        }, $before);
+        $this->assertSame($expected, array_map($row, $after));
+        $this->assertCount(301, array_filter($after, function ($i) {
+            return strpos($i->slug, 'course') === 0;
+        }));
+    }
+
+    // =========================================================================
     // pathauto off: a nested address is kept on a save that does not change
     // it (haxtheweb/issues#3542, checked while testing D12). Needs HAXCMS's
     // real slug rule: the stand-in the other tests use turns "/" into "-"
