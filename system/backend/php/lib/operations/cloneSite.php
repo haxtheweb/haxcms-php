@@ -66,6 +66,17 @@ trait OperationsRouteCloneSite {
       $nowSeconds = time();
       $site->manifest->metadata->site->created = $nowSeconds;
       $site->manifest->metadata->site->updated = $nowSeconds;
+      // a custom domain belongs to one site: the copy starts without it, so
+      // two sites never claim the same address (haxtheweb/issues#1210);
+      // haxcms-nodejs cloneSite does the same
+      $hadDomain = !empty($site->manifest->metadata->site->domain);
+      if ($hadDomain) {
+        $site->manifest->metadata->site->domain = '';
+      }
+      $cloneCname = $site->directory . '/' . $cloneName . '/CNAME';
+      if (is_file($cloneCname)) {
+        @unlink($cloneCname);
+      }
       // #3043: page.metadata.files is now an array of uuid strings (stable,
       // no rewrite needed). The files.json datastore is copied into the clone
       // and its path/fullUrl prefixes are rewritten inside it, PRESERVING
@@ -125,6 +136,16 @@ trait OperationsRouteCloneSite {
         }
       }
       $site->save();
+      if ($hadDomain) {
+        // the copied feeds, sitemap and managed files still name the domain;
+        // a failed rebuild is logged and the copy still stands
+        try {
+          $site->rebuildManagedFiles();
+          $site->updateAlternateFormats();
+        } catch (Throwable $e) {
+          error_log('[haxcms] generated files rebuild failed (cloneSite): ' . $e->getMessage());
+        }
+      }
       HAXCMSPluginSystem::event($site, 'site.after.duplicate', HAXCMSPluginSystem::siteSummary($site, array('source' => $originalSiteName)), $pluginOpts);
       return array(
         'status' => 200,

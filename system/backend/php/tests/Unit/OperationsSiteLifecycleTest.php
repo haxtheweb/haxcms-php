@@ -373,6 +373,32 @@ class OperationsSiteLifecycleTest extends TestCase
         $this->assertPrivateDataKept($siteData);
     }
 
+    /** The copy never claims the source's address (haxtheweb/issues#1210; Node: site-config-travels). */
+    public function testCloneStartsWithoutTheSourcesCustomDomain(): void
+    {
+        $domain = 'https://canonical.example.com';
+        $sourceDir = $this->buildMinimalSiteFixture($this->siteName);
+        $manifest = json_decode(file_get_contents($this->siteJsonPath($this->siteName)));
+        $manifest->metadata->site->domain = $domain;
+        file_put_contents($this->siteJsonPath($this->siteName), json_encode($manifest));
+        file_put_contents($sourceDir . '/CNAME', $domain);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName));
+
+        $result = $this->ops->cloneSite();
+
+        $this->assertSame(200, $result['status']);
+        $cloned = json_decode(file_get_contents($this->siteJsonPath($this->cloneName())));
+        $this->assertSame('', $cloned->metadata->site->domain);
+        $this->assertFileDoesNotExist(HAXCMS_ROOT . '/_sites/' . $this->cloneName() . '/CNAME');
+        $this->assertTrue($this->haxcms->lastSite->rebuiltManagedFiles, 'managed files are rebuilt without the domain');
+        $this->assertTrue($this->haxcms->lastSite->updatedAlternateFormats, 'feeds and sitemap are rebuilt without the domain');
+        $source = json_decode(file_get_contents($this->siteJsonPath($this->siteName)));
+        $this->assertSame($domain, $source->metadata->site->domain, 'the source keeps its domain');
+        $this->assertSame($domain, file_get_contents($sourceDir . '/CNAME'));
+    }
+
     public function testExportZipHoldsSiteConfigAndNothingPrivate(): void
     {
         if (!class_exists('ZipArchive')) {
@@ -998,6 +1024,7 @@ class OperationsLifecycleTestHaxcms extends OperationsTestHaxcms
     public $systemRequestBase = 'system/api';
     public $outlineSchema;
     public $siteMissing = false;
+    public $lastSite = null;
 
     public function __construct()
     {
@@ -1049,6 +1076,7 @@ class OperationsLifecycleTestHaxcms extends OperationsTestHaxcms
             $this->basePath . $this->sitesDirectory . '/',
             $tmpname
         );
+        $this->lastSite = $site;
         return $site;
     }
 }
