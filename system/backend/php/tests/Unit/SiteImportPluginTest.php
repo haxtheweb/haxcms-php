@@ -436,6 +436,72 @@ class SiteImportPluginTest extends TestCase
         $this->assertSame([['title' => 'Welcome', 'children' => [['title' => 'Lab']]]], $counted['data']['outline']);
     }
 
+    // ---- choosing what an import brings over (include, haxtheweb/issues#3585) ----
+
+    /** An importer that says which kinds can be chosen, and answers with the include it was given; and importer-cartridge. */
+    private function enableChoosers(): void
+    {
+        $dir = __DIR__ . '/../fixtures/importer-chooser';
+        putenv('HAXCMS_PLUGIN_DIRS=' . implode(PATH_SEPARATOR, [$this->spec . '/optional-plugins/importer-cartridge', $dir]));
+        HAXCMSPluginSystem::reset();
+    }
+
+    private function titles(array $response): array
+    {
+        $this->assertSame(200, $response['status'], json_encode($response));
+        return array_column($response['data']['items'], 'title');
+    }
+
+    public function testOnlyTheKindsNamedComeOverFromAListOrFromFormText(): void
+    {
+        $this->enableChoosers();
+        $cartridge = (string) file_get_contents($this->spec . '/optional-plugins/importer-cartridge/tests/fixtures/canvas-no-modules.imscc');
+        $this->upload('course.imscc', $cartridge);
+        $this->assertContains('Introduce yourself', $this->titles($this->import('cartridge')));
+        foreach ([['syllabus', 'assignment'], 'syllabus, assignment', 'syllabus,assignment,syllabus'] as $include) {
+            $this->upload('course.imscc', $cartridge);
+            $this->assertSame(['Syllabus', 'Assignments', 'Lab report', 'Essay'], $this->titles($this->import('cartridge', ['include' => $include])));
+        }
+    }
+
+    public function testNothingNamedIsEverythingAndTheImporterIsNotHandedAnInclude(): void
+    {
+        $this->enableChoosers();
+        foreach ([[], ['include' => ''], ['include' => null]] as $body) {
+            $this->assertSame(['null'], $this->titles($this->import('chooser', ['url' => 'https://example.org'] + $body)));
+        }
+    }
+
+    public function testAnIncludeThatIsNotAListOfKindsIsRefusedForTheImportAndTheCount(): void
+    {
+        $this->enableChoosers();
+        $tooMany = array_map(function ($i) { return 'k' . $i; }, range(0, 50));
+        foreach (['quiz,', '../quiz', ['quiz', 7], ['quiz' => true], 7, $tooMany] as $include) {
+            foreach (['import', 'inspect'] as $run) {
+                $response = $this->$run('chooser', ['url' => 'https://example.org', 'include' => $include]);
+                $this->assertSame(400, $response['status'], json_encode($include));
+                $this->assertStringContainsString('`include` must be a list', $response['data']['error']);
+            }
+        }
+    }
+
+    public function testTheCountSaysWhichKindsCanBeChosenOnlyOnesThatWereCounted(): void
+    {
+        $this->enableChoosers();
+        $data = $this->inspect('chooser', ['url' => 'https://example.org'])['data'];
+        $this->assertSame(['page' => 3, 'quiz' => 2, 'files' => 1], $data['kinds']);
+        $this->assertSame(['page', 'quiz'], $data['selectable']);
+    }
+
+    public function testAnImporterWithNothingToChooseFromHasNoSelectable(): void
+    {
+        $this->enableHugo();
+        $this->upload('field-notes.zip', $this->hugoZip());
+        $data = $this->inspect('hugo')['data'];
+        $this->assertTrue($data['counted']);
+        $this->assertArrayNotHasKey('selectable', $data);
+    }
+
     public function testTheSiteNameAnUploadGives(): void
     {
         $this->assertSame('field-notes', haxcmsImportNameFromUpload('field-notes.zip'));

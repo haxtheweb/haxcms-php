@@ -4057,6 +4057,10 @@ paths:
         given only the inputs it declares: `url`, or one uploaded file of a type
         it lists. A site made from an uploaded file is named after the file
         (`filename`); the source's own title comes back as `site.title`.
+        `include` names the kinds of content to bring over, for an importer
+        that lets a person choose (`selectable` in siteImportInspect); without
+        it everything comes over. Core's own platforms, and importers that do
+        not list `selectable`, take no choice and import everything.
       security:
         - bearerAuth: []
           userTokenHeader: []
@@ -4093,6 +4097,14 @@ paths:
                 parentId:
                   type: string
                   description: Optional parent ID for imported items
+                include:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: string
+                  description: >-
+                    Kinds of content to bring over (quiz, assignment, ...);
+                    leave out for everything
           multipart/form-data:
             schema:
               type: object
@@ -4119,6 +4131,11 @@ paths:
                 parentId:
                   type: string
                   description: Optional parent ID for imported items
+                include:
+                  type: string
+                  description: >-
+                    Kinds of content to bring over, separated by commas; leave
+                    out for everything
       responses:
         "200":
           description: Imported site schema items
@@ -4184,6 +4201,14 @@ paths:
                 url:
                   type: string
                   description: Same as repoUrl
+                include:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: string
+                  description: >-
+                    Kinds of content to bring over (quiz, assignment, ...);
+                    leave out for everything
           multipart/form-data:
             schema:
               type: object
@@ -4201,6 +4226,11 @@ paths:
                 repoUrl:
                   type: string
                   description: URL of the source, as for the import
+                include:
+                  type: string
+                  description: >-
+                    Kinds of content to bring over, separated by commas; leave
+                    out for everything
       responses:
         "200":
           description: What the import would bring over, or counted false
@@ -5964,6 +5994,14 @@ components:
           description: >-
             Counts by kind, as the importer names them (pages, posts, files,
             quiz, assignment, ...); files is the media that would be copied
+        selectable:
+          type: array
+          description: >-
+            The counted kinds a person can choose from; send the ones wanted as
+            `include` with the import. Absent when the importer brings
+            everything over
+          items:
+            type: string
         outline:
           type: array
           description: The page titles that would be created, nested
