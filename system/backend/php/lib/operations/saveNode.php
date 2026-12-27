@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
+include_once dirname(__FILE__) . '/../PageMedia.php';
 include_once dirname(__FILE__) . '/../PageImageInfo.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../PageImageCuts.php';
@@ -9,13 +10,8 @@ trait OperationsRouteSaveNode {
     if (isset($this->params['site_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['site_token'], $this->getSiteTokenUserName() . ':' . $this->params['site']['name'])) {
       $site = $GLOBALS['HAXCMS']->loadSite($this->params['site']['name']);
       
-      $schema = array();
       if (isset($this->params['node']['body'])) {
         $body = $this->params['node']['body'];
-        // we ship the schema with the body
-        if (isset($this->params['node']['schema'])) {
-          $schema = $this->params['node']['schema'];
-        }
       }
       $details = array();
       // if we have details object then merge configure and advanced
@@ -488,35 +484,11 @@ trait OperationsRouteSaveNode {
                   $readtime = 1;
                 }
                 $page->metadata->readtime = $readtime;
-                // reset bc we rebuild this each page save
+                // the page's image and video lists, for metadata / theming
+                // purposes: read from the content as saved, like its files
                 $page->metadata->videos = array();
                 $page->metadata->images = array();
-                // pull schema apart and seee if we have any images
-                // that other things could use for metadata / theming purposes
-                foreach ($schema as $element) {
-                  switch($element['tag']) {
-                    case 'img':
-                      if (isset($element['properties']['src'])) {
-                        array_push($page->metadata->images, $element['properties']['src']);
-                      }
-                    break;
-                    case 'a11y-gif-player':
-                      if (isset($element['properties']['src'])) {
-                        array_push($page->metadata->images, $element['properties']['src']);
-                      }
-                    break;
-                    case 'media-image':
-                      if (isset($element['properties']['source'])) {
-                        array_push($page->metadata->images, $element['properties']['source']);
-                      }
-                    break;
-                    case 'video-player':
-                      if (isset($element['properties']['source'])) {
-                        array_push($page->metadata->videos, $element['properties']['source']);
-                      }
-                    break;
-                  }
-                }
+                PageMedia::rebuild($page, $sanitizedContent);
                 $pathautoEnabled = $site->isPathautoEnabled();
                 $overridePathauto = isset($page->metadata->overridePathauto) && $page->metadata->overridePathauto === true;
                 // Canonical slug rule (praw KNOWLEDGE.md, haxtheweb/issues#3292):

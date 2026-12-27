@@ -322,6 +322,45 @@ class NotificationsTest extends TestCase
         ), $items[0]['action']);
     }
 
+    public function testLinksThatStoppedWorkingOnlyWhereRechecksWereAskedFor(): void
+    {
+        $this->withBuildData();
+        $config = $GLOBALS['HAXCMS']->configDirectory;
+        foreach (array('asked' => array(7, 2), 'fine' => array(7, 0), 'not-asked' => array(null, 3), 'one' => array(30, 1)) as $name => list($days, $stopped)) {
+            $id = 'uuid-' . $name;
+            $this->writeSite($name, $id);
+            $links = array();
+            foreach (array('a', 'b', 'c') as $i => $page) {
+                $link = array('href' => 'https://example.org/' . $page, 'state' => $i < $stopped ? 'broken' : 'ok', 'checked' => 2000);
+                if ($i < $stopped) {
+                    $link['brokeAt'] = 1000 + $i;
+                }
+                $links[] = $link;
+            }
+            LinkRecord::writeLinks($config, $id, $links);
+            if ($days) {
+                InsightsStore::saveSettings($config, $id, array('linkRecheckDays' => $days));
+            }
+        }
+        $items = array_values(array_filter(Notifications::collect($this->ctx()), function ($i) {
+            return $i['source'] === 'core.broken-links';
+        }));
+        $this->assertSame(
+            array('core.broken-links/site.uuid-asked', 'core.broken-links/site.uuid-one'),
+            array_column($items, 'id')
+        );
+        $this->assertSame('warning', $items[0]['severity']);
+        $this->assertSame('2 outside links stopped working', $items[0]['description']);
+        $this->assertSame('1 outside link stopped working', $items[1]['description']);
+        $this->assertSame('broke-1001', $items[0]['fingerprint']);
+        $this->assertSame('brokenLinks', $items[0]['i18n']['description']);
+        $this->assertSame(2, $items[0]['i18n']['params']->count);
+        $this->assertSame(array(
+            'type' => 'link',
+            'href' => '/' . $GLOBALS['HAXCMS']->sitesDirectory . '/asked/?admin=reports-links',
+        ), $items[0]['action']);
+    }
+
     public function testPageCheckWelcomeAndTipWorstFirst(): void
     {
         $this->withBuildData();
