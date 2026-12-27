@@ -630,6 +630,10 @@ paths:
         - site
       operationId: updateSiteEditorSettings
       summary: Update site editor settings
+      description: >-
+        Saves the editor level and which text toolbar buttons this site hides
+        (site.json metadata.platform). hiddenButtons is left as it is when it
+        is not sent, and an empty list shows every button.
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -643,6 +647,23 @@ paths:
               properties:
                 site:
                   $ref: "#/components/schemas/SiteReference"
+                platform:
+                  type: object
+                  required:
+                    - audience
+                  properties:
+                    audience:
+                      type: string
+                      enum:
+                        - novice
+                        - expert
+                    hiddenButtons:
+                      type: array
+                      maxItems: 100
+                      description: Ids of the text toolbar buttons this site hides. The editor skips an id it does not know.
+                      items:
+                        type: string
+                        pattern: "^[a-z][A-Za-z0-9]{0,39}$"
       responses:
         "200":
           description: Site editor settings update result
