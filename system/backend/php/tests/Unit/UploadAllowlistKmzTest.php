@@ -69,6 +69,7 @@ class UploadAllowlistKmzTest extends TestCase
         return [
             'kmz' => ['kmz', ['application/vnd.google-earth.kmz', 'application/zip', 'application/x-zip-compressed']],
             'uppercase KMZ' => ['KMZ', ['application/vnd.google-earth.kmz', 'application/zip', 'application/x-zip-compressed']],
+            'any other zip' => ['zip', ['application/zip', 'application/x-zip-compressed']],
             'kml (the bare XML) was not added' => ['kml', null],
             'php still never allowed' => ['php', null],
         ];
@@ -107,6 +108,8 @@ class UploadAllowlistKmzTest extends TestCase
             'kmz' => ['tour.kmz', true],
             'uppercase kmz' => ['TOUR.KMZ', true],
             'nested kmz' => ['files/maps/tour.kmz', true],
+            'zip' => ['course.zip', true],
+            'a script that is also a zip' => ['course.php.zip.php', false],
             'a type that was already allowed' => ['photo.png', true],
             'kml was not added' => ['tour.kml', false],
             'executable still refused' => ['evil.php', false],
@@ -155,6 +158,12 @@ class UploadAllowlistKmzTest extends TestCase
     public function testRealKmzIsAccepted(): void
     {
         $this->assertTrue($this->validate('tour.kmz', $this->package()));
+    }
+
+    public function testAZipIsAcceptedAndAPageRenamedToOneIsNot(): void
+    {
+        $this->assertTrue($this->validate('course.zip', $this->package()));
+        $this->assertFalse($this->validate('fake.zip', self::MARKUP . "\n"));
     }
 
     public function testPageRenamedToKmzIsRefused(): void

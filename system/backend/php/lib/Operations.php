@@ -103,6 +103,7 @@ class Operations {
     'xml',
     'h5p',
     'kmz',
+    'zip',
   );
   
   /**

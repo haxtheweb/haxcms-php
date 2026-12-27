@@ -139,4 +139,66 @@ class PluginFilesTest extends TestCase
             $this->assertFalse((bool) HAXCMSPluginFiles::pluginMayOwn($file), json_encode($file));
         }
     }
+
+    // ---- a package a plugin unpacked in the site (haxtheweb/issues#1611) ----
+
+    private function packager(array $manifest = [], $status = 'active')
+    {
+        return (object) ['id' => 'scorm', 'status' => $status, 'manifest' => $manifest + ['id' => 'scorm', 'unpacksPackages' => true]];
+    }
+
+    public function testAPackageFileIsFoundOnlyInThePluginsOwnPackageFolder(): void
+    {
+        $at = "{$this->root}/files/haxcms-managed/packages";
+        foreach (['scorm/a1/index.html', 'scorm/a1/media/clip.mp4', 'scorm/a1/data.bin', 'scorm/.hidden/x.js', 'other/index.html', 'scormy/index.html'] as $f) {
+            $this->put("$at/$f", 'x');
+        }
+        $this->put("{$this->root}/files/loose.html", 'x');
+        $this->put("{$this->root}/site.json", '{}');
+        $p = $this->packager();
+        $found = HAXCMSPluginFiles::packageFile($this->root, $p, 'a1/index.html');
+        $this->assertSame(realpath("$at/scorm/a1/index.html"), $found['file']);
+        $this->assertSame('text/html', $found['type']);
+        $this->assertSame('video/mp4', HAXCMSPluginFiles::packageFile($this->root, $p, 'a1/media/clip.mp4')['type']);
+        $this->assertSame('application/octet-stream', HAXCMSPluginFiles::packageFile($this->root, $p, 'a1/data.bin')['type']);
+        foreach (['', 'a1', 'a1/', 'a1/none.html', '../other/index.html', '../scormy/index.html', 'a1/../../other/index.html', '../../../loose.html', '../../../../site.json', 'a1//index.html', '.hidden/x.js', 'a1\\index.html', '/a1/index.html'] as $bad) {
+            $this->assertNull(HAXCMSPluginFiles::packageFile($this->root, $p, $bad), $bad);
+        }
+        foreach (['off' => $this->packager([], 'available'), 'inactive' => $this->packager([], 'inactive'), 'not said' => $this->packager(['unpacksPackages' => null]), 'another plugin' => $this->packager(['id' => 'log']), 'no id of its own' => $this->packager(['id' => '../packages/scorm']), 'none' => null] as $why => $plugin) {
+            $this->assertNull(HAXCMSPluginFiles::packageFile($this->root, $plugin, 'a1/index.html'), $why);
+        }
+    }
+
+    public function testALinkNeverLeadsOutOfThePackageFolder(): void
+    {
+        $at = "{$this->root}/files/haxcms-managed/packages/scorm";
+        $this->put("$at/a/index.html", 'x');
+        $this->put("{$this->root}/secret/key.txt", 'x');
+        symlink("{$this->root}/secret", "$at/out");
+        $this->assertNull(HAXCMSPluginFiles::packageFile($this->root, $this->packager(), 'out/key.txt'));
+    }
+
+    public function testAPackageAlwaysRunsInAnOriginOfItsOwn(): void
+    {
+        $headers = HAXCMSPluginFiles::packageHeaders('text/html');
+        $this->assertStringStartsWith('sandbox allow-scripts ', $headers['Content-Security-Policy']);
+        $this->assertStringNotContainsString('allow-same-origin', $headers['Content-Security-Policy']);
+        $this->assertStringNotContainsString('allow-top-navigation', $headers['Content-Security-Policy']);
+        $this->assertSame('nosniff', $headers['X-Content-Type-Options']);
+        $this->assertSame('cross-origin', $headers['Cross-Origin-Resource-Policy']);
+    }
+
+    public function testAVideoIsSentInThePartsAsked(): void
+    {
+        $r = [HAXCMSPluginFiles::class, 'byteRange'];
+        $this->assertNull($r(null, 100));
+        $this->assertSame([0, 99], $r('bytes=0-', 100));
+        $this->assertSame([10, 19], $r('bytes=10-19', 100));
+        $this->assertSame([90, 99], $r('bytes=90-500', 100));
+        $this->assertSame([95, 99], $r('bytes=-5', 100));
+        $this->assertFalse($r('bytes=100-', 100));
+        $this->assertNull($r('bytes=5-1', 100));
+        $this->assertNull($r('bytes=0-1,5-6', 100));
+        $this->assertNull($r('items=0-1', 100));
+    }
 }

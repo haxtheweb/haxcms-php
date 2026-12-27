@@ -63,6 +63,9 @@ class HAXCMSFile
         // it is stored as-is and only ever served as a download, so the same
         // archive types are accepted, plus the registered KMZ type
         'kmz' => array('application/vnd.google-earth.kmz', 'application/zip', 'application/x-zip-compressed'),
+        // any other archive: stored as-is and only ever served as a download, or unpacked by a plugin under the
+        // engine's own limits (a SCORM package)
+        'zip' => array('application/zip', 'application/x-zip-compressed'),
         'css' => array('text/css'),
         'js' => array('text/javascript', 'application/javascript', 'application/x-javascript', 'text/ecmascript'),
         'svg' => array('image/svg+xml'),

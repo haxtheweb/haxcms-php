@@ -5021,6 +5021,41 @@ paths:
                 format: binary
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/plugins/{plugin}/unpacked/{filePath}:
+    get:
+      tags:
+        - plugins
+      operationId: getSitePluginPackageFile
+      summary: Get a file of a package a plugin unpacked in the site
+      description: >-
+        A file of a package in the plugin's own folder,
+        `files/haxcms-managed/packages/<plugin>/`, such as a page of a SCORM
+        course, while the plugin is on. `filePath` is the path below that
+        folder and may contain slashes. Every answer carries `Content-Security-Policy: sandbox`
+        without `allow-same-origin`, so the package runs in an origin of its
+        own and never in the site's. Anything else is 404. No credentials:
+        visitors play these.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/PluginId"
+        - name: filePath
+          in: path
+          required: true
+          description: Path of the file below the plugin's package folder
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The file, with the content type of its extension
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "206":
+          description: The part of the file a `Range` header asked for
+        "404":
+          $ref: "#/components/responses/NotFound"
   /x/api/v1/trash:
     get:
       tags:
