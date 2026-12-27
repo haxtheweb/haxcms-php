@@ -6,26 +6,18 @@
     "scope": "site",
     "description": "Old page addresses that still work: where each one leads now, kept in the site's public _config so links keep working wherever the site goes",
     "primaryKey": "key",
-    "uniqueKeys": [
-      "key"
-    ],
-    "requiredFields": [
-      "key"
-    ],
+    "uniqueKeys": ["key"],
+    "requiredFields": ["key"],
     "storage": {
       "type": "config",
       "enabled": true,
       "scope": "site",
       "location": "settings/{key}.json",
-      "keys": [
-        "redirects"
-      ],
+      "keys": ["redirects"],
       "valueSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "redirects"
-        ],
+        "required": ["redirects"],
         "properties": {
           "redirects": {
             "type": "array",
@@ -33,10 +25,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "from",
-                "source"
-              ],
+              "required": ["from", "source"],
               "properties": {
                 "from": {
                   "type": "string",
@@ -55,11 +44,7 @@
                 },
                 "source": {
                   "type": "string",
-                  "enum": [
-                    "auto",
-                    "import",
-                    "manual"
-                  ]
+                  "enum": ["auto", "import", "manual"]
                 }
               }
             }
@@ -67,12 +52,8 @@
         }
       }
     },
-    "supportedOperations": [
-      "load"
-    ],
-    "formats": [
-      "json"
-    ],
+    "supportedOperations": ["load"],
+    "formats": ["json"],
     "auth": "authenticated-site",
     "enabled": true
   },
