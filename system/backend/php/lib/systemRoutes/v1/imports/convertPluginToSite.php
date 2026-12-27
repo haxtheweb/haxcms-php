@@ -156,6 +156,46 @@ if (!function_exists('haxcmsImportPluginFiles')) {
     }
 }
 
+if (!function_exists('haxcmsImportKindName')) {
+    /** Is this a kind of content as importers name them (quiz, assignment, pages, ...)? */
+    function haxcmsImportKindName($kind)
+    {
+        return is_string($kind) && preg_match('/^[a-z][a-z0-9_-]{0,39}$/iD', $kind) === 1;
+    }
+}
+
+if (!function_exists('haxcmsImportIncludeFrom')) {
+    /**
+     * The kinds of content a request asks to bring over (`include`,
+     * haxtheweb/issues#3585): a list, or names separated by commas, as a
+     * multipart form sends them. Returns null when none is named (everything
+     * comes over), false when it is not a list of kind names.
+     * Parity: haxcms-nodejs includeFrom.
+     */
+    function haxcmsImportIncludeFrom($body)
+    {
+        $given = is_array($body) && isset($body['include']) ? $body['include'] : null;
+        if ($given === null || $given === '') {
+            return null;
+        }
+        $list = is_string($given) ? explode(',', $given) : $given;
+        if (!is_array($list) || !array_is_list($list) || count($list) > 50) {
+            return false;
+        }
+        $kinds = array();
+        foreach ($list as $entry) {
+            $kind = is_string($entry) ? trim($entry) : '';
+            if (!haxcmsImportKindName($kind)) {
+                return false;
+            }
+            if (!in_array($kind, $kinds, true)) {
+                $kinds[] = $kind;
+            }
+        }
+        return $kinds ? $kinds : null;
+    }
+}
+
 if (!function_exists('haxcmsImportPluginRequest')) {
     /**
      * The importer plugin a request names and the input to give it:
@@ -184,6 +224,11 @@ if (!function_exists('haxcmsImportPluginRequest')) {
                 $url = trim($body[$key]);
                 break;
             }
+        }
+        $include = haxcmsImportIncludeFrom($body);
+        if ($include === false) {
+            haxcmsImportPluginSendError($context, 400, '`include` must be a list of kinds of content', 'INPUT');
+            return null;
         }
         $siteName = null;
         $uploadPath = null;
@@ -225,6 +270,9 @@ if (!function_exists('haxcmsImportPluginRequest')) {
         } else {
             haxcmsImportPluginSendError($context, 400, in_array('upload', $accepts, true) ? 'missing `url` param or uploaded file' : 'missing `url` param', 'INPUT');
             return null;
+        }
+        if ($include) {
+            $input['include'] = $include;
         }
         return array($h, $importer, $title, $input, $siteName, $uploadPath);
     }
@@ -319,8 +367,22 @@ if (!function_exists('haxcmsImportInspectCounts')) {
             return $out;
         }
         foreach ($kinds as $kind => $n) {
-            if (is_string($kind) && preg_match('/^[a-z][a-z0-9_-]{0,39}$/i', $kind) && is_int($n) && $n >= 0) {
+            if (haxcmsImportKindName($kind) && is_int($n) && $n >= 0) {
                 $out[$kind] = $n;
+            }
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('haxcmsImportInspectSelectable')) {
+    /** The kinds a person can leave out: those the plugin says it can, that it also counted. */
+    function haxcmsImportInspectSelectable($list, array $counts)
+    {
+        $out = array();
+        foreach (is_array($list) ? $list : array() as $kind) {
+            if (is_string($kind) && array_key_exists($kind, $counts) && !in_array($kind, $out, true)) {
+                $out[] = $kind;
             }
         }
         return $out;
@@ -398,7 +460,12 @@ if (!function_exists('haxcmsImportInspectPlugin')) {
             return true;
         }
         $data['counted'] = true;
-        $data['kinds'] = (object) haxcmsImportInspectCounts($result['kinds'] ?? null);
+        $counts = haxcmsImportInspectCounts($result['kinds'] ?? null);
+        $data['kinds'] = (object) $counts;
+        $selectable = haxcmsImportInspectSelectable($result['selectable'] ?? null, $counts);
+        if ($selectable) {
+            $data['selectable'] = $selectable;
+        }
         if (isset($result['title']) && is_string($result['title']) && trim($result['title']) !== '') {
             $data['title'] = trim($result['title']);
         }

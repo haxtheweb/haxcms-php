@@ -1,0 +1,16 @@
+# A test importer (SiteImportPluginTest): it says which kinds can be chosen, and answers with the include it was given.
+specVersion: "0.1.0"
+id: importer-chooser
+uuid: 7d0f4f52-6f0c-4b55-9d0a-2f6f3a1f3585
+title: Chooser
+description: Test importer with kinds to choose from.
+version: 0.1.0
+enableScopes: [system]
+category: integration
+icon: icons:file-upload
+license: Apache-2.0
+runtimes: [php]
+entry: { php: src/php/Plugin.php }
+implements:
+  - { name: import.platform, input: [url] }
+staticCapable: false
