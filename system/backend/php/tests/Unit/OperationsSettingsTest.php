@@ -232,6 +232,24 @@ class OperationsSettingsTest extends TestCase
         $this->assertSame('novice', $result->metadata->platform->audience);
     }
 
+    // haxtheweb/issues#3574; same cases in haxcms-nodejs save-settings-routes.test.cjs
+    public function testSaveEditorSettingsKeepsHiddenButtonsUntilTheyAreSent(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array('site_token' => 'good', 'site' => array('name' => $this->siteName));
+        $save = function ($platform) {
+            $this->ops->rawParams = array('platform' => $platform);
+            return $this->ops->saveEditorSettings()->metadata->platform;
+        };
+        $stored = $save(array('audience' => 'expert', 'hiddenButtons' => array('keyboardKey', 'code', 'code')));
+        $this->assertSame(array('code', 'keyboardKey'), $stored->hiddenButtons);
+        // an older editor sends the level alone
+        $stored = $save(array('audience' => 'novice'));
+        $this->assertSame(array('code', 'keyboardKey'), $stored->hiddenButtons);
+        $stored = $save(array('audience' => 'novice', 'hiddenButtons' => array()));
+        $this->assertFalse(isset($stored->hiddenButtons));
+    }
+
     // ===== saveAllowedBlocks =====
 
     public function testSaveAllowedBlocksFailsWithInvalidSiteToken(): void
@@ -267,6 +285,12 @@ class OperationsSettingsTest extends TestCase
             'editor: audience missing' => array('saveEditorSettings', array(), 400),
             'editor: audience not a string' => array('saveEditorSettings', array('audience' => 7), 400),
             'editor: unknown audience' => array('saveEditorSettings', array('audience' => 'wizard'), 400),
+            'editor: hiddenButtons not a list' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => 'bold'), 400),
+            'editor: hiddenButtons null' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => null), 400),
+            'editor: a button id that is not one' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => array('bold', '<b>')), 400),
+            'editor: a button id with a line break' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => array("bold\n")), 400),
+            'editor: a button id not a string' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => array(1)), 400),
+            'editor: too many buttons' => array('saveEditorSettings', array('audience' => 'expert', 'hiddenButtons' => array_fill(0, 101, 'bold')), 400),
             'platform: no platform' => array('savePlatformSettings', null, 400),
             'platform: no features' => array('savePlatformSettings', array('audience' => 'expert'), 400),
             'platform: non-boolean value' => array('savePlatformSettings', array('features' => array('insights' => 'sometimes')), 400),

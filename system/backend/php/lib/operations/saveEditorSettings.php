@@ -1,5 +1,25 @@
 <?php
 trait OperationsRouteSaveEditorSettings {
+  /**
+   * The hidden text toolbar buttons sent, sorted and once each, or null when
+   * not valid. The ids are webcomponents hax-toolbar-tools.js; the editor
+   * owns the list and skips an id it does not know, so a new button needs no
+   * change here; only the shape is checked.
+   */
+  private function hiddenButtonsFrom($value) {
+    if (!is_array($value) || count($value) > 100) {
+      return null;
+    }
+    foreach ($value as $id) {
+      if (!is_string($id) || !preg_match('/^[a-z][A-Za-z0-9]{0,39}$/D', $id)) {
+        return null;
+      }
+    }
+    $ids = array_values(array_unique($value));
+    sort($ids, SORT_STRING);
+    return $ids;
+  }
+
   public function saveEditorSettings() {
     if (!isset($this->params['site']) || !isset($this->params['site']['name'])) {
       return array(
@@ -52,6 +72,18 @@ trait OperationsRouteSaveEditorSettings {
         );
       }
 
+      // not sent: left as it is
+      $sendsButtons = property_exists($platform, 'hiddenButtons');
+      $hiddenButtons = $sendsButtons ? $this->hiddenButtonsFrom($platform->hiddenButtons) : null;
+      if ($sendsButtons && $hiddenButtons === null) {
+        return array(
+          '__failed' => array(
+            'status' => 400,
+            'message' => 'invalid hiddenButtons',
+          )
+        );
+      }
+
       if (!isset($site->manifest->metadata) || !is_object($site->manifest->metadata)) {
         $site->manifest->metadata = new stdClass();
       }
@@ -63,6 +95,13 @@ trait OperationsRouteSaveEditorSettings {
       }
 
       $site->manifest->metadata->platform->audience = $audience;
+      if ($sendsButtons) {
+        if (count($hiddenButtons) > 0) {
+          $site->manifest->metadata->platform->hiddenButtons = $hiddenButtons;
+        } else {
+          unset($site->manifest->metadata->platform->hiddenButtons);
+        }
+      }
       $site->manifest->metadata->site->updated = time();
 
       // DRAFT plugin platform: this screen writes site.json, so it is a manifest save (manifest.before.save, and
