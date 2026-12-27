@@ -105,6 +105,31 @@ class RedirectsRequestsTest extends TestCase
         $this->assertFileDoesNotExist($this->dir . '/_config/settings/redirects.json');
     }
 
+    public static function privateSettings(): array
+    {
+        return array('boolean' => array(true), 'text' => array('true'));
+    }
+
+    #[DataProvider('privateSettings')]
+    public function testAPrivateSiteRecordsNothingUntilItIsPublic($setting): void
+    {
+        $site = $this->siteWith(array(self::page('a', 'one')));
+        $move = function ($slug) use ($site) {
+            $site->manifest->items[0]->slug = $slug;
+            $site->manifest->save(false);
+            return array_column(SiteRedirects::redirectsOf($site), 'from');
+        };
+        $site->manifest->metadata->site = (object) array('settings' => (object) array('private' => $setting));
+        $this->assertSame(array(), $move('two'));
+        $this->assertFileDoesNotExist($this->dir . '/_config/settings/redirects.json');
+        // public: from here on, and nothing from before
+        $site->manifest->metadata->site->settings->private = false;
+        $this->assertSame(array('two'), $move('three'));
+        // private again: what is kept stays, nothing is added
+        $site->manifest->metadata->site->settings->private = $setting;
+        $this->assertSame(array('two'), $move('four'));
+    }
+
     public function testSiteJsonThatCouldNotBeWrittenRecordsNothing(): void
     {
         $site = $this->siteWith(array(self::page('a', 'one')));

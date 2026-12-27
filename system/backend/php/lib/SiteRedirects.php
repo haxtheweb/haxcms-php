@@ -17,6 +17,8 @@
  * - a page always wins over a redirect at its address;
  * - a move is recorded after site.json is written, and a failure to record
  *   it is logged, never the save's failure;
+ * - a private site records no moves: its addresses are not for visitors, and
+ *   this file is public. What it holds already stays;
  * - a redirect to a page that is unpublished or gone answers exactly as no
  *   redirect does, so it never says that the page exists.
  */
@@ -301,6 +303,13 @@ class SiteRedirects
         return self::withinLimits(array_values($list));
     }
 
+    // the site's "private" setting, stored as a boolean or as the text of one
+    private static function isPrivate($site)
+    {
+        $value = $site->manifest->metadata->site->settings->private ?? false;
+        return $value === true || $value === 'true';
+    }
+
     /**
      * Keep the old addresses of pages a save moved. Never throws: the pages
      * are saved already, and a redirect that could not be kept must not fail
@@ -309,6 +318,9 @@ class SiteRedirects
     public static function remember($site, array $before, array $after)
     {
         try {
+            if (self::isPrivate($site)) {
+                return;
+            }
             $was = self::redirectsOf($site);
             // a move of unpublished pages only: no file is made for it
             if (self::recordMoves($was, $before, $after) === $was) {
