@@ -1,0 +1,1790 @@
+{
+  "title": "Redirects (the redirects entity)",
+  "spec": "ENTITIES.md#redirects-the-redirects-entity",
+  "definition": {
+    "type": "redirects",
+    "scope": "site",
+    "description": "Old page addresses that still work: where each one leads now, kept in the site's public _config so links keep working wherever the site goes",
+    "primaryKey": "key",
+    "uniqueKeys": ["key"],
+    "requiredFields": ["key"],
+    "storage": {
+      "type": "config",
+      "enabled": true,
+      "scope": "site",
+      "location": "settings/{key}.json",
+      "keys": ["redirects"],
+      "valueSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["redirects"],
+        "properties": {
+          "redirects": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "source"],
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "source": {
+                  "type": "string",
+                  "enum": ["auto", "import", "manual"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "supportedOperations": ["load"],
+    "formats": ["json"],
+    "auth": "authenticated-site",
+    "enabled": true
+  },
+  "cases": [
+    {
+      "id": "RED-01",
+      "title": "the entity definition matches entities.yaml",
+      "steps": [
+        {
+          "op": "definitionMatches",
+          "expect": {
+            "matches": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-02",
+      "title": "a site with no redirects reads as an empty list and has no file",
+      "steps": [
+        {
+          "op": "read",
+          "expect": {
+            "redirects": []
+          }
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/settings/redirects.json",
+          "expect": {
+            "exists": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-03",
+      "title": "saved at site scope and read back in order; a path that is a whole number is an address like any other",
+      "steps": [
+        {
+          "op": "save",
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "2024",
+              "item": "item-2",
+              "source": "import"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply?x=1#top",
+              "source": "manual"
+            }
+          ]
+        },
+        {
+          "op": "fileExists",
+          "path": "{site}/_config/settings/redirects.json",
+          "expect": {
+            "exists": true
+          }
+        },
+        {
+          "op": "read",
+          "expect": {
+            "redirects": [
+              {
+                "from": "old/lesson-one",
+                "item": "item-1",
+                "source": "auto"
+              },
+              {
+                "from": "2024",
+                "item": "item-2",
+                "source": "import"
+              },
+              {
+                "from": "apply",
+                "url": "https://example.org/apply?x=1#top",
+                "source": "manual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-04",
+      "title": "nothing about who or when is kept",
+      "steps": [
+        {
+          "op": "save",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto",
+              "date": "2026-12-27"
+            }
+          ],
+          "expect": {
+            "error": "invalid-document"
+          }
+        },
+        {
+          "op": "read",
+          "expect": {
+            "redirects": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-05",
+      "title": "documents that break a rule are refused and nothing is written",
+      "steps": [
+        {
+          "op": "save",
+          "note": "no target",
+          "redirects": [
+            {
+              "from": "a",
+              "source": "auto"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "a page and an address",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto",
+              "url": "https://example.org/"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an automatic redirect that leaves the site",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "https://example.org/",
+              "source": "auto"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "the same path twice",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "a",
+              "item": "item-2",
+              "source": "auto"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "a leading slash",
+          "redirects": [
+            {
+              "from": "/a",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "a dot segment",
+          "redirects": [
+            {
+              "from": "a/../b",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an address that is not http or https",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "javascript:alert(1)",
+              "source": "manual"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an address with no scheme",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "//example.org/",
+              "source": "manual"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an address with a sign-in in it",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "https://example.org@evil.example/",
+              "source": "manual"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an address with a space",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "https://example.org/a b",
+              "source": "manual"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "save",
+          "note": "an address with a backslash",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "https://example.org\\@evil.example/",
+              "source": "manual"
+            }
+          ],
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "read",
+          "expect": {
+            "redirects": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-06",
+      "title": "a file edited by hand still loads: entries that break a rule are left out, and the first of two with one path counts",
+      "steps": [
+        {
+          "op": "writeFile",
+          "path": "{site}/_config/settings/redirects.json",
+          "text": "{\"redirects\": [{\"from\": \"a\", \"item\": \"item-1\", \"source\": \"auto\"}, {\"from\": \"a\", \"item\": \"item-2\", \"source\": \"auto\"}, {\"from\": \"b\", \"url\": \"javascript:alert(1)\", \"source\": \"manual\"}, \"x\", {\"from\": \"//c\", \"item\": \"item-3\", \"source\": \"auto\"}, {\"from\": \"d\", \"item\": \"item-4\", \"source\": \"auto\"}]}"
+        },
+        {
+          "op": "read",
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-1",
+                "source": "auto"
+              },
+              {
+                "from": "d",
+                "item": "item-4",
+                "source": "auto"
+              }
+            ]
+          }
+        },
+        {
+          "op": "writeFile",
+          "path": "{site}/_config/settings/redirects.json",
+          "text": "{ not json"
+        },
+        {
+          "op": "read",
+          "expect": {
+            "redirects": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-07",
+      "title": "a path is stored without its outer slashes; anything that is not a page's address is refused",
+      "steps": [
+        {
+          "op": "normalize",
+          "path": "a/b",
+          "expect": {
+            "path": "a/b"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "/a/b",
+          "expect": {
+            "path": "a/b"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/b/",
+          "expect": {
+            "path": "a/b"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "About-Us",
+          "expect": {
+            "path": "About-Us"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "über-cool",
+          "expect": {
+            "path": "über-cool"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "page.html",
+          "expect": {
+            "path": "page.html"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a b",
+          "expect": {
+            "path": "a b"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "50%",
+          "expect": {
+            "path": "50%"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "/",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "//a",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a//b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a//",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": ".",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "..",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "../a",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/./b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/..",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a\\b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a\u0000b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a\nb",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "ab",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a?b=1",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a#b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a<b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a\"b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "files/a.pdf",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "files",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/files",
+          "expect": {
+            "path": "a/files"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "x/api/v1/items",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/x/b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": ".well-known/a",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "_config/a",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "a/_b",
+          "expect": {
+            "path": "a/_b"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+          "expect": {
+            "path": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+          }
+        },
+        {
+          "op": "normalize",
+          "path": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+          "expect": {
+            "path": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-08",
+      "title": "a requested path is decoded once, then held to the same rules",
+      "steps": [
+        {
+          "op": "fromRequest",
+          "path": "/%C3%BCber-cool",
+          "expect": {
+            "path": "über-cool"
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%20b",
+          "expect": {
+            "path": "a b"
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a+b",
+          "expect": {
+            "path": "a+b"
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a/%2e%2e/b",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/%2Fexample.org",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%5Cb",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%00",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%zz",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/%FF",
+          "expect": {
+            "path": null
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%252e",
+          "expect": {
+            "path": "a%2e"
+          }
+        },
+        {
+          "op": "fromRequest",
+          "path": "/a%2Fb",
+          "expect": {
+            "path": "a/b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-09",
+      "title": "where a path leads: to the page's address now, or to the address set by hand",
+      "steps": [
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "old/lesson-one",
+          "expect": {
+            "target": {
+              "item": "item-1",
+              "slug": "new/lesson-one"
+            }
+          }
+        },
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "apply",
+          "expect": {
+            "target": {
+              "url": "https://example.org/apply"
+            }
+          }
+        },
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "nowhere",
+          "expect": {
+            "target": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-10",
+      "title": "a page always wins over a redirect at its address",
+      "steps": [
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "taken",
+          "expect": {
+            "target": null
+          }
+        },
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "new/lesson-one",
+          "expect": {
+            "target": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-11",
+      "title": "a redirect to a page that is unpublished, gone or without an address leads nowhere, and does not say why",
+      "steps": [
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "was-draft",
+          "expect": {
+            "target": null
+          }
+        },
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "gone",
+          "expect": {
+            "target": null
+          }
+        },
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "new/lesson-one"
+            },
+            {
+              "id": "item-2",
+              "slug": "draft",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-3",
+              "slug": "taken"
+            },
+            {
+              "id": "item-4",
+              "slug": ""
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old/lesson-one",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "was-draft",
+              "item": "item-2",
+              "source": "auto"
+            },
+            {
+              "from": "gone",
+              "item": "item-9",
+              "source": "auto"
+            },
+            {
+              "from": "taken",
+              "item": "item-1",
+              "source": "auto"
+            },
+            {
+              "from": "apply",
+              "url": "https://example.org/apply",
+              "source": "manual"
+            },
+            {
+              "from": "no-address",
+              "item": "item-4",
+              "source": "auto"
+            },
+            {
+              "from": "new/lesson-one",
+              "item": "item-3",
+              "source": "auto"
+            }
+          ],
+          "path": "no-address",
+          "expect": {
+            "target": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-12",
+      "title": "an unpublished page still holds its address: the redirect behind it stays quiet",
+      "steps": [
+        {
+          "op": "resolve",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "a",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-2",
+              "slug": "b"
+            }
+          ],
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-2",
+              "source": "auto"
+            }
+          ],
+          "path": "a",
+          "expect": {
+            "target": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-13",
+      "title": "a published page that moves leaves its old address behind",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": "a"
+            },
+            "item-2": {
+              "slug": "b"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "c"
+            },
+            "item-2": {
+              "slug": "b"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-1",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-14",
+      "title": "a parent that moves takes the pages below it, each to its own page",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": "unit"
+            },
+            "item-2": {
+              "slug": "unit/one"
+            },
+            "item-3": {
+              "slug": "unit/one/deep"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "part"
+            },
+            "item-2": {
+              "slug": "part/one"
+            },
+            "item-3": {
+              "slug": "part/one/deep"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "unit",
+                "item": "item-1",
+                "source": "auto"
+              },
+              {
+                "from": "unit/one",
+                "item": "item-2",
+                "source": "auto"
+              },
+              {
+                "from": "unit/one/deep",
+                "item": "item-3",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-15",
+      "title": "nothing moved, nothing recorded; a new page and a deleted page record nothing",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [
+            {
+              "from": "z",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "before": {
+            "item-1": {
+              "slug": "a"
+            },
+            "item-2": {
+              "slug": "b"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "a"
+            },
+            "item-3": {
+              "slug": "c"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "z",
+                "item": "item-1",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-16",
+      "title": "an unpublished page leaves nothing behind; one published by the same save was not public at its old address",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": "a",
+              "published": false
+            },
+            "item-2": {
+              "slug": "b",
+              "published": false
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "c",
+              "published": false
+            },
+            "item-2": {
+              "slug": "d",
+              "published": true
+            }
+          },
+          "expect": {
+            "redirects": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-17",
+      "title": "a page unpublished by the save that moves it was public at its old address",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": "a",
+              "published": true
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "b",
+              "published": false
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-1",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-18",
+      "title": "A to B to C never makes a chain",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "before": {
+            "item-1": {
+              "slug": "b"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "c"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-1",
+                "source": "auto"
+              },
+              {
+                "from": "b",
+                "item": "item-1",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-19",
+      "title": "a page that goes back to an old address drops the redirect it no longer needs",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "before": {
+            "item-1": {
+              "slug": "b"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "a"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "b",
+                "item": "item-1",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-20",
+      "title": "an address that belonged to two pages leads to the one that had it last",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [
+            {
+              "from": "a",
+              "item": "item-1",
+              "source": "auto"
+            }
+          ],
+          "before": {
+            "item-1": {
+              "slug": "b"
+            },
+            "item-2": {
+              "slug": "a"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "b"
+            },
+            "item-2": {
+              "slug": "c"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-2",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-21",
+      "title": "two pages that swap addresses each keep a redirect, quiet while a page holds the address",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": "a"
+            },
+            "item-2": {
+              "slug": "b"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "b"
+            },
+            "item-2": {
+              "slug": "a"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-1",
+                "source": "auto"
+              },
+              {
+                "from": "b",
+                "item": "item-2",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-22",
+      "title": "a redirect set by hand is never replaced or dropped by a move",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [
+            {
+              "from": "a",
+              "url": "https://example.org/",
+              "source": "manual"
+            },
+            {
+              "from": "b",
+              "item": "item-1",
+              "source": "manual"
+            }
+          ],
+          "before": {
+            "item-1": {
+              "slug": "a"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "b"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "url": "https://example.org/",
+                "source": "manual"
+              },
+              {
+                "from": "b",
+                "item": "item-1",
+                "source": "manual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-23",
+      "title": "an old address that breaks the rules is not recorded",
+      "steps": [
+        {
+          "op": "record",
+          "redirects": [],
+          "before": {
+            "item-1": {
+              "slug": ""
+            },
+            "item-2": {
+              "slug": "files/a"
+            },
+            "item-3": {
+              "slug": "/a"
+            }
+          },
+          "after": {
+            "item-1": {
+              "slug": "c"
+            },
+            "item-2": {
+              "slug": "d"
+            },
+            "item-3": {
+              "slug": "e"
+            }
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "a",
+                "item": "item-3",
+                "source": "auto"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-24",
+      "title": "the list is capped at 1000: the oldest automatic redirects go first, never one set by hand or brought in",
+      "steps": [
+        {
+          "op": "recordAtCap",
+          "automatic": 999,
+          "manual": 1,
+          "moved": 3,
+          "expect": {
+            "count": 1000,
+            "manual": 1,
+            "firstAutomatic": "old-4",
+            "last": "moved-3"
+          }
+        },
+        {
+          "op": "recordAtCap",
+          "automatic": 0,
+          "manual": 1000,
+          "moved": 3,
+          "expect": {
+            "count": 1000,
+            "manual": 1000,
+            "firstAutomatic": null,
+            "last": "by-hand-1000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-25",
+      "title": "the list also stays inside the size a config document may have",
+      "steps": [
+        {
+          "op": "recordAtCap",
+          "automatic": 999,
+          "manual": 0,
+          "moved": 3,
+          "length": 400,
+          "save": true,
+          "expect": {
+            "manual": 0,
+            "last": "moved-3",
+            "saved": true
+          }
+        }
+      ]
+    }
+  ]
+}

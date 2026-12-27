@@ -1,0 +1,801 @@
+{
+  "description": "What saveOutline does to page addresses when pages are renamed, moved or deleted. haxcms-nodejs test/fixtures/outline-slug-moves.json and haxcms-php system/backend/php/tests/fixtures/outline-slug-moves.json must stay identical. Each case makes the pages in `start`, sends the whole outline back with `change` applied (by page id), and lists every page's address afterwards.",
+  "cases": [
+    {
+      "title": "a save that changes nothing keeps every address (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {},
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a renamed parent leaves the pages below it where they are (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "unit": {
+          "title": "Module",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "module",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page moved under another parent moves alone (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "one": {
+          "parent": "part",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "part/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page moved to the top drops the parent's part, alone (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "one": {
+          "parent": null,
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a renamed page alone (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "title": "Second",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/second",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a changed order keeps every address (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "order": 0
+        },
+        "one": {
+          "order": 1
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page renamed to a title in use is numbered (pathauto off)",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "title": "One",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/one-1",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a save that changes nothing keeps every address (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {},
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a renamed parent takes every page below it (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "unit": {
+          "title": "Module",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "module",
+        "one": "module/one",
+        "deep": "module/one/deep",
+        "two": "module/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page moved under another parent takes its branch along (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "one": {
+          "parent": "part",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "part/one",
+        "deep": "part/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page moved to the top drops the parent's part (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "one": {
+          "parent": null,
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "one",
+        "deep": "one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a renamed page alone (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "title": "Second",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/second",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a changed order keeps every address (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "order": 0
+        },
+        "one": {
+          "order": 1
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a page renamed to a title in use is numbered (pathauto on)",
+      "pathauto": true,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "two": {
+          "title": "One",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "unit",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/one-1",
+        "part": "part",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "two top pages that trade titles: the first is numbered, the address it wants is still taken",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "unit": {
+          "title": "Part",
+          "slug": ""
+        },
+        "part": {
+          "title": "Unit",
+          "slug": ""
+        }
+      },
+      "slugs": {
+        "unit": "part-1",
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "unit",
+        "three": "part/three"
+      }
+    },
+    {
+      "title": "a deleted parent's pages move to the top",
+      "pathauto": false,
+      "start": [
+        {
+          "id": "unit",
+          "title": "Unit",
+          "parent": null
+        },
+        {
+          "id": "one",
+          "title": "One",
+          "parent": "unit"
+        },
+        {
+          "id": "deep",
+          "title": "Deep",
+          "parent": "one"
+        },
+        {
+          "id": "two",
+          "title": "Two",
+          "parent": "unit"
+        },
+        {
+          "id": "part",
+          "title": "Part",
+          "parent": null
+        },
+        {
+          "id": "three",
+          "title": "Three",
+          "parent": "part"
+        }
+      ],
+      "change": {
+        "unit": {
+          "delete": true
+        }
+      },
+      "slugs": {
+        "one": "unit/one",
+        "deep": "unit/one/deep",
+        "two": "unit/two",
+        "part": "part",
+        "three": "part/three"
+      }
+    }
+  ]
+}
