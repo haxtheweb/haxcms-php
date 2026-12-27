@@ -31,6 +31,7 @@
 require_once __DIR__ . '/HAXCMSPluginHost.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/HAXCMSSitePluginList.php';
+require_once __DIR__ . '/HAXCMSPluginFiles.php';
 
 class HAXCMSPluginSystem
 {
@@ -1266,6 +1267,10 @@ class HAXCMSPluginSystem
             // a static-capable plugin goes on the site's own list, so the site runs it when it is built from its
             // folder alone (spec/03)
             HAXCMSSitePluginList::record($site, $p->manifest, true);
+            // a plugin that writes managed files writes them now, not at the next page save; rebuild() never throws
+            if (!$already && in_array('output:managedFiles', $p->manifest['capabilities'] ?? [], true)) {
+                self::rebuild($site, 'save', $opts);
+            }
         }
         if (!$site) {
             // every site's engine has to see the new system list
@@ -1301,6 +1306,8 @@ class HAXCMSPluginSystem
         HAXCMSPluginRecords::markDisabled(self::configDirOf($opts), $site, $id);
         if ($site) {
             HAXCMSSitePluginList::record($site, $p->manifest, false);
+            // what it generated goes with it; its settings and records stay (spec/03)
+            HAXCMSPluginFiles::remove(self::siteDirectory($site), $p, $h->plugins);
         }
         self::reset();
         $entry = self::entryOf($site, $id, $opts);

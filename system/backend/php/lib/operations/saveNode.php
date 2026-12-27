@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
 include_once dirname(__FILE__) . '/../PageMedia.php';
+include_once dirname(__FILE__) . '/../PageImageInfo.php';
 include_once dirname(__FILE__) . '/../OutlineUpkeep.php';
 include_once dirname(__FILE__) . '/../PageImageCuts.php';
 include_once dirname(__FILE__) . '/../PageSaveSummary.php';
@@ -535,6 +536,8 @@ trait OperationsRouteSaveNode {
                 // site.json and the generated files as they were.
                 // the page image's framing cuts, best effort like the content's
                 PageImageCuts::cutPageImageFraming($site->pageImageCutsDirectory(), $page->metadata);
+                // and its size and small copy, for themes that list pages
+                PageImageInfo::describePage($site, $page);
                 $site->updateNode($page, false);
                 $site->writePageAlternateFormats($page, $sanitizedContent);
                 // stamp the site as updated and save site.json in tree order

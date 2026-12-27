@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/../CommitContext.php';
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
+include_once dirname(__FILE__) . '/../PageImageInfo.php';
 include_once dirname(__FILE__) . '/../StructureHistory.php';
 trait OperationsRouteNodeRevisions {
   private function nodeRevisionFailed($status, $message) {
@@ -975,6 +976,8 @@ trait OperationsRouteNodeRevisions {
         $itemMetadata
       );
       $context['site']->writePageAlternateFormats($context['page'], $revisionContent);
+      // the restored page image's size and small copy (haxtheweb/issues#3578)
+      PageImageInfo::describePage($context['site'], $context['page']);
       if (!isset($context['page']->metadata) || !is_object($context['page']->metadata)) {
         $context['page']->metadata = new stdClass();
       }
