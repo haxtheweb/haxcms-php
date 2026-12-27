@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "name": "collection",
+    "description": "A collection of any kind: items with photos and details, joined by the subjects, places and makers they share.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Collection or archive",
+    "useCaseDescription": "Records, cameras, family photos or fossils: every item links to what it has in common with the rest.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-collection-thumb.jpg",
+    "category": ["Website", "Documentation"],
+    "tags": ["collection", "archive", "objects"],
+    "attributes": []
+  },
+  "site": {
+    "name": "the-working-shelf",
+    "description": "The Working Shelf, a sample collection of machines that still work.",
+    "theme": "garden-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "a5166b93-2988-5653-87f6-520c6c99fbda",
+        "title": "The Working Shelf",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Six machines that still work.",
+        "content": "<p>Six machines, all of them still working. Start with <a href=\"items\">the items</a>, or follow a thread: <a href=\"subjects/sound\">sound</a>, <a href=\"subjects/words\">words</a> or <a href=\"subjects/light\">light</a>.</p><image-gallery mode=\"rows\"><media-image source=\"files/collection/radio.webp\" alt=\"Brown wooden radio\"></media-image><media-image source=\"files/collection/camera.webp\" alt=\"Black camera\"></media-image><media-image source=\"files/collection/typewriter.webp\" alt=\"Green typewriter\"></media-image><media-image source=\"files/collection/clock.webp\" alt=\"Round wall clock\"></media-image></image-gallery>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "title": "Items",
+        "slug": "items",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "Everything on the shelf.",
+        "content": "<p>Each page lists what else is connected to it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "b7cad779-059a-53bb-9851-deefe5dcf170",
+        "title": "Kitchen radio",
+        "slug": "items/radio",
+        "order": 0,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "A tabletop radio that sat by a stove for thirty years.",
+        "content": "<media-image source=\"files/collection/radio.webp\" alt=\"Brown wooden radio with two dials\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>About 1948</td></tr><tr><td>Maker</td><td>Unknown</td></tr><tr><td>Found</td><td>A kitchen on Mill Street</td></tr></tbody></table><p>It still smells faintly of onions. It was sold together with the <a href=\"items/clock\">schoolroom clock</a>, and belongs with the machines for <a href=\"subjects/sound\">sound</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/radio.webp"
+        }
+      },
+      {
+        "id": "2c731a87-af0d-5117-8481-f0c0dc39ec24",
+        "title": "Desk telephone",
+        "slug": "items/telephone",
+        "order": 1,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "Heavy enough to hold a door.",
+        "content": "<media-image source=\"files/collection/telephone.webp\" alt=\"Black telephone with a round dial\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>1951</td></tr><tr><td>Maker</td><td>A factory in Ohio</td></tr><tr><td>Found</td><td>The old post office</td></tr></tbody></table><p>The bell is the loudest thing on the shelf. See also <a href=\"subjects/sound\">sound</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/telephone.webp"
+        }
+      },
+      {
+        "id": "3687e975-d521-549a-abc4-7fc826a89760",
+        "title": "Green typewriter",
+        "slug": "items/typewriter",
+        "order": 2,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "Every key works but the 4.",
+        "content": "<media-image source=\"files/collection/typewriter.webp\" alt=\"Green typewriter with a sheet of paper in it\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>1938</td></tr><tr><td>Maker</td><td>Unknown</td></tr><tr><td>Found</td><td>The old post office</td></tr></tbody></table><p>It came from the same room as the <a href=\"items/telephone\">telephone</a>. It is our first machine for <a href=\"subjects/words\">words</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/typewriter.webp"
+        }
+      },
+      {
+        "id": "56c9919e-33d3-56c4-9e46-1ffe4516abe7",
+        "title": "Travel camera",
+        "slug": "items/camera",
+        "order": 3,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "Went around the world twice.",
+        "content": "<media-image source=\"files/collection/camera.webp\" alt=\"Black camera with a large lens\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>1962</td></tr><tr><td>Maker</td><td>A shop in Leeds</td></tr><tr><td>Found</td><td>A house sale</td></tr></tbody></table><p>There was a film still inside. It is one of two machines for <a href=\"subjects/light\">light</a>, with the <a href=\"items/lamp\">lamp</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/camera.webp"
+        }
+      },
+      {
+        "id": "1493f58c-94d2-56a0-a91c-1157129fbcd8",
+        "title": "Reading lamp",
+        "slug": "items/lamp",
+        "order": 4,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "Rewired once, by a careful person.",
+        "content": "<media-image source=\"files/collection/lamp.webp\" alt=\"Yellow lamp on a wooden stand\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>About 1955</td></tr><tr><td>Maker</td><td>Unknown</td></tr><tr><td>Found</td><td>A house sale</td></tr></tbody></table><p>Bought on the same day as the <a href=\"items/camera\">camera</a>. See <a href=\"subjects/light\">light</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/lamp.webp"
+        }
+      },
+      {
+        "id": "6ac4d4a8-6694-5276-9bf7-292206002187",
+        "title": "Schoolroom clock",
+        "slug": "items/clock",
+        "order": 5,
+        "parent": "81d37750-5476-57d6-85b4-7342eb5d4fbe",
+        "indent": 1,
+        "description": "Runs four minutes fast, as it always did.",
+        "content": "<media-image source=\"files/collection/clock.webp\" alt=\"Round wall clock with dots for hours\"></media-image><table><thead><tr><th scope=\"col\">Detail</th><th scope=\"col\"></th></tr></thead><tbody><tr><td>Made</td><td>1929</td></tr><tr><td>Maker</td><td>Unknown</td></tr><tr><td>Found</td><td>A kitchen on Mill Street</td></tr></tbody></table><p>Bought with the <a href=\"items/radio\">radio</a>. It came from the school before it reached the kitchen.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["item"],
+          "image": "files/collection/clock.webp"
+        }
+      },
+      {
+        "id": "e5eab7db-20fd-5910-b2ca-9b453b8240fc",
+        "title": "Subjects",
+        "slug": "subjects",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Threads through the shelf.",
+        "content": "<p>A subject page is an ordinary page. Link to it from an item and the item shows up beside it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "78f4afaf-9917-5271-bf52-9182540d390d",
+        "title": "Sound",
+        "slug": "subjects/sound",
+        "order": 0,
+        "parent": "e5eab7db-20fd-5910-b2ca-9b453b8240fc",
+        "indent": 1,
+        "description": "Machines that talk.",
+        "content": "<p>A radio talks to everyone and a telephone talks to one. Both changed what a quiet house sounds like.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "3c469f11-1b2d-59a2-ba22-a79e293cb650",
+        "title": "Words",
+        "slug": "subjects/words",
+        "order": 1,
+        "parent": "e5eab7db-20fd-5910-b2ca-9b453b8240fc",
+        "indent": 1,
+        "description": "Machines that write.",
+        "content": "<p>One so far. The second is being repaired.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "98284cd4-eab7-5faf-9b00-564c74f8ae84",
+        "title": "Light",
+        "slug": "subjects/light",
+        "order": 2,
+        "parent": "e5eab7db-20fd-5910-b2ca-9b453b8240fc",
+        "indent": 1,
+        "description": "Machines that show.",
+        "content": "<p>One makes light and one keeps it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "3bdddebe-6d18-51d5-a0e3-2325e6521309",
+        "title": "About",
+        "slug": "about",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "What gets on the shelf.",
+        "content": "<p>One rule: it has to work. If it stops, we fix it before we write about it.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "6fdb4823-3e9a-59a6-9e4b-089c79c61adc",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the keeper.",
+        "content": "<p>Know who made one of the unknowns? Please write.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "a461a890-eb21-5778-8108-f324e7f78fce",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/collection/camera.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/camera.webp",
+      "files/collection/clock.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/clock.webp",
+      "files/collection/lamp.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/lamp.webp",
+      "files/collection/radio.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/radio.webp",
+      "files/collection/telephone.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/telephone.webp",
+      "files/collection/typewriter.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/garden-theme/files/typewriter.webp"
+    }
+  }
+}

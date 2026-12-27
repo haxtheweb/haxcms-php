@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "name": "cause",
+    "description": "A cause: the problem, what you do about it, results, ways to help and news.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Cause or campaign",
+    "useCaseDescription": "Say what is wrong, show what you have done, and give people a way to help.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-cause-thumb.jpg",
+    "category": ["Website", "Organization"],
+    "tags": ["nonprofit", "volunteer", "community"],
+    "attributes": []
+  },
+  "site": {
+    "name": "friends-of-mill-creek",
+    "description": "Friends of Mill Creek, a sample site for a local cleanup group.",
+    "theme": "front-page-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "ba2e2203-a2a2-5e7f-9136-c2f6e9ce54d6",
+        "title": "Friends of Mill Creek",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Two miles of creek, one Saturday a month.",
+        "content": "<p>Two miles of creek, one Saturday a month. <a href=\"help\">Come and help.</a></p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "hideTitle": true
+        }
+      },
+      {
+        "id": "3db7d737-267a-5e42-9fd4-c003d33b7bfe",
+        "title": "The problem",
+        "slug": "problem",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "What is in the creek and how it got there.",
+        "content": "<grid-plate layout=\"1-1\"><media-image slot=\"col-1\" source=\"files/cause/river-before.webp\" alt=\"A brown creek with litter along the bank\"></media-image><p slot=\"col-2\">Mill Creek carries the runoff of four parking lots and everything people leave in them.</p><p slot=\"col-2\">In our first count we picked up 1,140 pieces of trash in one afternoon. Most of it was packaging.</p></grid-plate>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "913a4c97-9858-5038-907e-1a8dd9fa6fb5",
+        "title": "What we do",
+        "slug": "work",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Clean, plant and measure.",
+        "content": "<ol><li><strong>Clean</strong> the banks on the first Saturday of every month.</li><li><strong>Plant</strong> willow and sedge where the bank is washing away.</li><li><strong>Measure</strong> the water every week and post what we find.</li></ol>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "1ea8ffeb-a790-5fff-aa77-daf444235d2a",
+        "title": "News",
+        "slug": "news",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "What happened lately.",
+        "content": "<p>Updates from the creek.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "910e7130-fddc-5568-8f3d-544ad8e6296e",
+        "title": "You can see the bottom again",
+        "slug": "news/clear",
+        "order": 0,
+        "parent": "1ea8ffeb-a790-5fff-aa77-daf444235d2a",
+        "indent": 1,
+        "description": "The lower mile ran clear for the first time in our records.",
+        "content": "<media-image source=\"files/cause/river-after.webp\" alt=\"A clear blue creek between green hills\"></media-image><p>We measure how deep you can see. In March it was four inches. This week it was the bottom.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/cause/river-after.webp"
+        }
+      },
+      {
+        "id": "4f898b4e-1e26-5b83-83bc-bb72bd251c4b",
+        "title": "A hundred volunteers",
+        "slug": "news/hundred",
+        "order": 1,
+        "parent": "1ea8ffeb-a790-5fff-aa77-daf444235d2a",
+        "indent": 1,
+        "description": "The hundredth person signed in on Saturday.",
+        "content": "<media-image source=\"files/cause/volunteers.webp\" alt=\"Six volunteers standing in front of green hills\"></media-image><p>She is nine. She found a boot.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/cause/volunteers.webp"
+        }
+      },
+      {
+        "id": "c66f36a2-339f-5c54-9bc6-f723c63a9c23",
+        "title": "Three hundred willows",
+        "slug": "news/willows",
+        "order": 2,
+        "parent": "1ea8ffeb-a790-5fff-aa77-daf444235d2a",
+        "indent": 1,
+        "description": "The bank behind the school is planted.",
+        "content": "<p>Willow stakes look like sticks because they are sticks. By summer they will be holding the bank.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "020b4e23-f718-5724-b9a5-512742ab28f6",
+        "title": "Results",
+        "slug": "results",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "What has changed since we started.",
+        "content": "<table><thead><tr><th scope=\"col\"></th><th scope=\"col\">First year</th><th scope=\"col\">This year</th></tr></thead><tbody><tr><td>Trash per cleanup</td><td>1,140 pieces</td><td>210 pieces</td></tr><tr><td>How deep you can see</td><td>4 inches</td><td>To the bottom</td></tr><tr><td>Volunteers</td><td>12</td><td>100</td></tr></tbody></table>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "32a106b7-1630-5c79-9a10-3884a5e77801",
+        "title": "Ways to help",
+        "slug": "help",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "Time, tools or money.",
+        "content": "<h2>Come on a Saturday</h2><p>Nine to noon, first Saturday of the month. We bring gloves. Children come with an adult.</p><h2>Lend us something</h2><p>We are always short of waders and a pickup truck.</p><h2>Give</h2><p>Twenty dollars buys fifty willow stakes.</p><simple-cta label=\"Give to the creek\" link=\"https://example.com/donate\"></simple-cta>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "cc41bfbe-377e-565a-8e0e-f7d43b40b2ee",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 6,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the group.",
+        "content": "<p>Tell us if you have seen something in the water that should not be there.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "da2e1b69-d7a2-5744-b909-b0f5ad9de75d",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 7,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/cause/river-after.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/front-page-theme/files/river-after.webp",
+      "files/cause/river-before.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/front-page-theme/files/river-before.webp",
+      "files/cause/volunteers.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/front-page-theme/files/volunteers.webp"
+    }
+  }
+}

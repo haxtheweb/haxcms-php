@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "name": "cookbook",
+    "description": "A cookbook you look at first: ten recipes with photos, in three sections, ready to swap for your own.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Cookbook",
+    "useCaseDescription": "A wall of dishes. Pick a photo, get the recipe. Swap in your family recipes one at a time.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-cookbook-thumb.jpg",
+    "category": ["Website", "Blog"],
+    "tags": ["recipes", "food", "family"],
+    "attributes": []
+  },
+  "site": {
+    "name": "sunday-table",
+    "description": "Sunday Table, a sample cookbook you look at first and read second.",
+    "theme": "photo-wall-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "e8c2c34f-a541-58f1-a4b1-d25f6c950cc8",
+        "title": "All dishes",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "Ten dishes worth cooking for other people.",
+        "content": "<p>Ten dishes worth cooking for other people. Pick the photo that makes you hungry.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "db39658c-544a-5736-9ad1-df7cddf988ac",
+        "title": "Breakfast",
+        "slug": "breakfast",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "Eggs, potatoes and hot pans. Most of these are on the table in half an hour.",
+        "content": "<p>Eggs, potatoes and hot pans. Most of these are on the table in half an hour.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "f5966bd3-3eb3-5f83-b561-775ab6fbadc4",
+        "title": "Shakshouka",
+        "slug": "breakfast/shakshouka",
+        "order": 0,
+        "parent": "db39658c-544a-5736-9ad1-df7cddf988ac",
+        "indent": 1,
+        "description": "Eggs poached in tomato and onion, straight from the pan.",
+        "content": "<p>Eggs poached in tomato and onion, straight from the pan.</p><p><strong>Prep time:</strong> 10 min &nbsp; <strong>Cook time:</strong> 10 min &nbsp; <strong>Servings:</strong> 2</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>5 small tomatoes</li><li>5 eggs</li><li>1 peeled white onion</li><li>some chives</li><li>cumin</li><li>powdered sweet pepper</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Scald the tomatoes so they are easier to peel.</li><li>Peel the tomatoes and cut into cubes</li><li>Chop the onion and glaze it on the frying pan with oil</li><li>Add tomatoes</li><li>Season with salt and pepper</li><li>Stir and wait for it to get denser</li><li>Knock the eggs in</li><li>Season the eggs</li><li>Cover the pan with a lid</li><li>Cook until eggs are laid</li><li>Add chives</li></ol></div></grid-plate><p>Recipe by jakub-korsak.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["breakfast", "quick"],
+          "image": "files/cookbook/shakshouka.webp"
+        }
+      },
+      {
+        "id": "020c9b37-f2ef-55b4-b777-2491897d97e7",
+        "title": "Menemen",
+        "slug": "breakfast/menemen",
+        "order": 1,
+        "parent": "db39658c-544a-5736-9ad1-df7cddf988ac",
+        "indent": 1,
+        "description": "Turkish scrambled eggs with peppers and tomatoes. Bring bread.",
+        "content": "<p>Turkish scrambled eggs with peppers and tomatoes. Bring bread.</p><p><strong>Prep time:</strong> 10 min &nbsp; <strong>Cook time:</strong> 15 min &nbsp; <strong>Servings:</strong> 3</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>4 green peppers</li><li>4 tomatoes</li><li>4 eggs</li><li>2 onions</li><li>butter</li><li>1 tsp of thyme (optional)</li><li>1 tsp of paprika (optional)</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Boil some water and put the tomatoes in it and leave them for a couple of minutes</li><li>Chop the onions and peppers into small pieces</li><li>Take the tomatoes out of the water and peel them off</li><li>Chop the tomatoes into 4 or 6 pieces</li><li>Put the butter on the pan and wait till it's melted</li><li>Put onions and peppers on the pan</li><li>You can add some salt (it will make them a little crispy) and stir till the onions are starting to get brown</li><li>Add tomatoes and start mashing them with a spoon</li><li>When the tomatoes are all mushed-up, add the eggs and seasonings</li><li>Stir some more until everything is mixed up well</li><li>Cover up the pan so eggs don't stay raw on the top</li><li>It should be ready in 2 or 3 minutes.</li></ol></div></grid-plate><p>Recipe by furkan.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["turkish", "breakfast"],
+          "image": "files/cookbook/menemen.webp"
+        }
+      },
+      {
+        "id": "0d3c77a7-30bd-5215-8411-f4942e9dbbfa",
+        "title": "Rösti",
+        "slug": "breakfast/roesti",
+        "order": 2,
+        "parent": "db39658c-544a-5736-9ad1-df7cddf988ac",
+        "indent": 1,
+        "description": "A crisp Swiss potato cake, and a good end for yesterday's potatoes.",
+        "content": "<p>A crisp Swiss potato cake, and a good end for yesterday's potatoes.</p><p><strong>Prep time:</strong> 20 min &nbsp; <strong>Cook time:</strong> 20 min &nbsp; <strong>Servings:</strong> 4</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>~800g (~1.5lb) potatoes (firm/waxy)</li><li>2 carrots</li><li>500g (~1lb) peas or spinach</li><li>4 eggs</li><li>2 onions (medium size)</li><li>butter</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Shred raw or cooked (but cool) potatoes with a grater. The shreds should be quite large so don't use your typical cheese shredder.</li><li>Dice the first onion and mix together with potatoes. You can also add diced bacon if you want to. Add your seasonings here.</li><li>Heat up some butter in a large pan. Add your mix to the pan on high heat. Let the mixture get warm for a few minutes under constant stirring.</li><li>Reduce heat to medium-high. Form the Rösti into a round cake. It should fill out the whole pan. I recommend a thickness of around 1 - 1.5cm (~1/2\") for a softer Rösti.</li><li>Add some more butter flakes around the inside of the pan to get it under the Rösti.</li><li>It can take quite a while for a nice crust to form. Check after roughly 5-10 minutes for browning.</li><li>While the Rösti is cooking dice the other onion and the carrots. Steam everything in a pan with a bit of water. Use a lid to get the temperature up.</li><li>Alternatively you can use fresh or creamed spinach.</li><li>When you're satisfied with the browning, flip the Rösti and set the heat to medium-low. A plate can be useful here, put it on top of the Rösti in the pan and flip. Then gently put the whole cake back in the pan.</li><li>When the Rösti crispness is to your liking, remove from pan and fry two eggs. A runny yolk adds quite a bit to the potatoes.</li><li>Top Rösti with eggs and serve with the peas or spinach.</li></ol></div></grid-plate><p>Recipe by elias-pahls.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["swiss", "potato", "side"],
+          "image": "files/cookbook/roesti.webp"
+        }
+      },
+      {
+        "id": "3dd1a935-47e8-572c-8d0e-12ad2fcfc70f",
+        "title": "Dinner",
+        "slug": "dinner",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "The big pots, the hot woks and the pans that go in the middle of the table.",
+        "content": "<p>The big pots, the hot woks and the pans that go in the middle of the table.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "19228904-47ea-5903-8280-e5bdcfd1c2c1",
+        "title": "Ragù Napoletano",
+        "slug": "dinner/ragu-napoletano",
+        "order": 0,
+        "parent": "3dd1a935-47e8-572c-8d0e-12ad2fcfc70f",
+        "indent": 1,
+        "description": "Sunday gravy, three generations in, with an afternoon on a low flame.",
+        "content": "<p>Sunday gravy, three generations in, with an afternoon on a low flame.</p><p><strong>Prep time:</strong> 30-60 min &nbsp; <strong>Cook time:</strong> 4-5 hrs &nbsp; <strong>Servings:</strong> 10-12</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><h3>Tomato Sauce</h3><ul><li>6-10 lbs San Marzano plum tomatoes (fresh or canned peeled)</li><li>Tomato paste (optional)</li></ul><h3>Aromatics and Herbs</h3><ul><li>8 cloves garlic</li><li>1.5 white onions</li><li>6-8 oz red wine</li><li>8 fresh basil leaves</li><li>Dry oregano</li><li>Red pepper</li></ul><h3>Meat</h3><ul><li>1-2 lb pork tenderloin</li><li>1-2 lb sweet and or spicy Italian sausage</li><li>1 lb cubed stewing beef (chuck, short rib, or oxtail)</li></ul><h3>Meatballs</h3><ul><li>1-2 lb total of ground beef chuck, veal, and pork</li><li>1 1/2 cups grated Pecorino Romano cheese</li><li>1 1/2 cups breadcrumbs (baked stale bread, oregano, salt and pepper pulsed in a food processor)</li><li>2-3 eggs</li><li>Splash of milk</li><li>Handful of fresh parsley chopped</li><li>Sprig of fresh basil chopped</li><li>1/2 onion minced</li><li>4-8 cloves garlic minced</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>If you already have tomato sauce skip to step 5</li><li>For fresh tomatoes, wash and cut out off the green stems of the tomatoes and cut them into a few chunks and lightly salt them over a colander or strainer so they release water and break down quicker.</li><li>For canned tomatoes, use your hands to crush the peeled tomatoes (don't use a food processor).</li><li>In a large stock pot cook down the tomatoes for approximately 30 mins then use a food mill or strainer to remove the skins and seeds to yield tomato sauce (this can be done beforehand and frozen / canned for months).</li><li>Mix all the ingredients in the Meatballs section by hand and form equal sized meatballs.</li><li>Either bake the meatballs at 400°F until brown or fry them with the other meats in step 7.</li><li>Coat the bottom of a dutch oven or large stock pot with olive oil and sear each meat one by one, removing from the pot once browned on the outside (do not cook the meat all the way through).</li><li>Sweat the onion and garlic, then deglaze the pan with the red wine.</li><li>Fill the pot with the seared meat, tomato sauce, add the fresh basil, then season with dried oregano, red pepper, salt, pepper, and a pinch of sugar to taste.</li><li>Cook on very low flame uncovered for 4-5 hours stirring making sure it doesn't burn.</li><li>Serve over cooked dry pasta such as ziti, penne, rigatoni. Alternatively, freeze the sauce and meats in containers for up to 4-6 months.</li></ol></div></grid-plate><p>Recipe by mfed3.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["sauce", "italian"],
+          "image": "files/cookbook/ragu-napoletano.webp"
+        }
+      },
+      {
+        "id": "c61aa570-c7e4-5151-bb97-12558aaa0bd0",
+        "title": "Valencian Paella",
+        "slug": "dinner/paella",
+        "order": 1,
+        "parent": "3dd1a935-47e8-572c-8d0e-12ad2fcfc70f",
+        "indent": 1,
+        "description": "Rice, chicken, rabbit and two kinds of beans in a wide pan.",
+        "content": "<p>Rice, chicken, rabbit and two kinds of beans in a wide pan.</p><p><strong>Prep time:</strong> 20 min &nbsp; <strong>Cook time:</strong> 60 min &nbsp; <strong>Servings:</strong> 4</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>500 g of bomba rice</li><li>1 free-range chicken, cut into pieces</li><li>500 g of rabbit, cut into pieces</li><li>150 g of flat green beans (<em>bajoqueta</em>)</li><li>150 g of large white beans (<em>garrofó</em>)</li><li>2 ripe tomatoes, grated</li><li>1 tablespoon of sweet paprika</li><li>A few saffron threads</li><li>5 tablespoons of extra virgin olive oil</li><li>Salt to taste</li><li>1.5 liters of water</li><li>(Optional) 6 artichokes, chopped</li><li>(Optional) 500 g of cleaned snails</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Heat the olive oil in a paella pan over medium-high heat. Add the chicken and rabbit pieces and fry them until golden brown on all sides.</li><li>Add the green beans and <em>garrofó</em> to the pan. Sauté the vegetables with the meats for a few minutes so they absorb the flavors.</li><li>Stir in the grated tomato and cook until it reduces and the oil separates, indicating it is ready.</li><li>Sprinkle the sweet paprika over the mixture and stir well, being careful not to burn it to avoid bitterness.</li><li>Pour the hot water into the pan and bring it to a boil. Cook over medium heat for about 20 minutes to let the flavors blend and create a rich broth.</li><li>Evenly distribute the rice across the paella pan. Add the saffron threads and adjust the salt if needed.</li><li>Cook over high heat for 10 minutes without stirring the rice. Then, lower to medium-low heat and continue cooking for another 8-10 minutes, until the rice absorbs all the broth and is perfectly cooked.</li><li>If desired, place a few sprigs of fresh rosemary on top of the rice during the last few minutes of cooking for extra aroma.</li><li>Once the rice is cooked, remove the pan from the heat and let the paella rest, covered with a clean cloth, for 5 minutes before serving.</li></ol></div></grid-plate><p>Recipe by daviduhden.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["rice", "Spanish"],
+          "image": "files/cookbook/paella.webp"
+        }
+      },
+      {
+        "id": "53b61f5a-38ed-5ee2-8d51-4f28fce807fd",
+        "title": "Butter Chicken",
+        "slug": "dinner/butter-chicken-masala",
+        "order": 2,
+        "parent": "3dd1a935-47e8-572c-8d0e-12ad2fcfc70f",
+        "indent": 1,
+        "description": "Marinated chicken finished in a mild tomato and cream sauce.",
+        "content": "<p>Marinated chicken finished in a mild tomato and cream sauce.</p><p><strong>Prep time:</strong> 30 min &nbsp; <strong>Cook time:</strong> 30 min &nbsp; <strong>Servings:</strong> 2</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>Boneless Chicken 1/2lb, cubed</li><li>Butter Melted 2 tbsp</li><li>Onions 2 medium-sized, minced</li><li>Tomato 2 medium-sized, pureed</li><li>Oil 2 tbsp</li><li>Lemon juice 1 tbsp</li><li>Garlic cloves 3, minced/crushed</li><li>Ginger 1tbsp, minced/paste</li><li>Garam Masala/Chicken Masala 1 tbsp</li><li>Cream 4tbsp (or cashew paste)</li><li>Chilli Powder 1 tbsp</li><li>Turmeric powder 1/4 tbsp</li><li>Crushed fenugreek leaves 1/4 tbsp</li><li>1 small bunch of coriander leaves / cilantro, for garnish</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>In a bowl, mix chicken with salt, pepper, 1/2 tbsp ginger-garlic paste, 1/2 tbsp chili powder, turmeric powder, and lemon juice for the chicken marinade; let marinate for an hour.</li><li>Roast the marinated chicken in an oven at medium temperature for 5 to 10 minutes. The chicken should be three-fourths done.</li><li>Heat butter in a pan. Fry the onions until it turns translucent.</li><li>Add garlic-ginger and sauté for a minute, then add garam masala. Cook for a few seconds making sure not to burn the paste.</li><li>Add tomato puree, salt, and chili powder. Let simmer for about 5 minutes, occasionally stirring until sauce thickens and becomes a deep brown-red color.</li><li>Add the marinated chicken, butter, fresh cream, the crushed fenugreek leaves, and sliced green chilies. Cook for an additional 5 to 10 min until the chicken is cooked.</li><li>Adjust salt, garnish with the coriander leaves. Serve over rice or naan.</li></ol></div></grid-plate><p>Recipe by nihar-samantaray.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["indian", "curry", "chicken"],
+          "image": "files/cookbook/butter-chicken-masala.webp"
+        }
+      },
+      {
+        "id": "a19d9d5f-3a8b-518a-a040-98ba7a5563a6",
+        "title": "Beef Pho",
+        "slug": "dinner/pho-soup",
+        "order": 3,
+        "parent": "3dd1a935-47e8-572c-8d0e-12ad2fcfc70f",
+        "indent": 1,
+        "description": "Roasted spices, marrow bones and two hours of simmering.",
+        "content": "<p>Roasted spices, marrow bones and two hours of simmering.</p><p><strong>Prep time:</strong> 20 min &nbsp; <strong>Cook time:</strong> 2 hours &nbsp; <strong>Servings:</strong> 4</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>Garlic (4-8 large cloves)</li><li>Spring Onions</li><li>Cardamom Seeds (10 or so)</li><li>Star Anise (4-5)</li><li>Ginger</li><li>Cinnamon Sticks (3-5 sticks)</li><li>Diced Beef (300g)</li><li>Beef Bones with marrow (3x)</li><li>Beef bouillon cubes (1-3)</li><li>Coriander (to taste)</li><li>1 Lime (to taste)</li><li>Fish/Oyster Sauce</li><li>Honey or Brown Sugar</li><li>Rice noodles</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Heat your oven and place the spices (garlic, cardamom seeds, cinnamon sticks, star anise and ginger) on a tray and bake them until browned or decently toasted.</li><li>Boil bones until you remove most of the scum, and transfer the spices from the oven into the pot. Life will be easier if you can place the spices in a tea strainer of sorts, otherwise, it's not the worst thing in the world fishing them out later on.</li><li>Add beef bouillon cubes, diced beef, fish/oyster sauce, and honey/sugar, then simmer for a couple hours with the lid on.</li><li>Cook the rice noodles (should only take a few minutes, just until the texture is al dente enough).</li><li>Once the broth is done cooking, fish out the spices that you added at step 2. It's worth doing this rather than accidentally chewing on a bit of star anise, trust me.</li><li>Cut up coriander and spring onions as garnish.</li><li>Add rice noodles to bowl, followed by the broth and its contents, followed by the garnish. This can be made and eaten within 1 hour if you want it quickly, but typically with broths the longer you simmer the tastier it'll be.</li></ol></div></grid-plate><p>Recipe by jon-burga.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["vietnamese", "beef"],
+          "image": "files/cookbook/pho-soup.webp"
+        }
+      },
+      {
+        "id": "74fa08fc-7ed1-5738-93d0-3fbc798f2556",
+        "title": "Sweets",
+        "slug": "sweets",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "For the end of the meal, or the middle of the afternoon.",
+        "content": "<p>For the end of the meal, or the middle of the afternoon.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "4953ed8b-4500-547d-8203-6ab5575dc9da",
+        "title": "Jam Crostata",
+        "slug": "sweets/crostata",
+        "order": 0,
+        "parent": "74fa08fc-7ed1-5738-93d0-3fbc798f2556",
+        "indent": 1,
+        "description": "A lattice of shortcrust over a whole jar of jam.",
+        "content": "<p>A lattice of shortcrust over a whole jar of jam.</p><p><strong>Prep time:</strong> 10 min &nbsp; <strong>Cook time:</strong> 45 min &nbsp; <strong>Servings:</strong> 8</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>8 servings shortcrust pastry</li><li>300 g jam or marmalade</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Set aside about 1/6 of the shortcrust pastry and roll out the remaining so that it is slightly larger than the tray.</li><li>Place rolled shortcrust pastry in a baking mold and arrange the border along those of the mold, so that the pastry can contain jam.</li><li>Pour the jam in the shortcrust pastry \"container\" you just created and spread it with a spoon.</li><li>Use the pastry you set aside to create rolls and place them in a criss-cross pattern all over the surface. Push them through the jam to the bottom.</li><li>Preheat the oven to 180 °C.</li><li>Cook in the oven for about 45 minutes.</li><li>Let the cake cool down to room temperature before removing from the mold, otherwise it will easily break.</li></ol></div></grid-plate><p>Recipe by pestanzul.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["baking", "cake", "dessert"],
+          "image": "files/cookbook/crostata.webp"
+        }
+      },
+      {
+        "id": "b013ba73-6436-59e0-8dfa-1b35552c07c0",
+        "title": "Pavlova",
+        "slug": "sweets/pavlova",
+        "order": 1,
+        "parent": "74fa08fc-7ed1-5738-93d0-3fbc798f2556",
+        "indent": 1,
+        "description": "Crisp outside, soft inside and covered in fruit.",
+        "content": "<p>Crisp outside, soft inside and covered in fruit.</p><p><strong>Prep time:</strong> 20 minutes &nbsp; <strong>Cook time:</strong> 55 minutes &nbsp; <strong>Servings:</strong> 6-8</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>2 egg whites</li><li>1 1/2 cups caster sugar</li><li>1/2 tsp salt</li><li>1 tsp white vinegar</li><li>1 tsp cornflour</li><li>4 Tbsp boiling water</li><li>(optional) Whipped cream, fresh fruit such as kiwifruit, passionfruit, and strawberries</li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Beat all ingredients until smooth, stiff and shines.</li><li>Continue beating mixture until soft peak forms when lifting beater (approx 12 minutes).</li><li>Place on baking paper on tray.</li><li>Bake in middle of oven at 180˚C (350-360˚F) for 10 minutes.</li><li>Drop temperature down to 150˚C (300˚F) for 45 minutes.</li><li>Turn off oven and leave to cool in oven.</li><li>(Optional) Serve with fruit salad and ice cream.</li></ol></div></grid-plate><p>Recipe by u/Idzuna.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["meringue", "dessert", "australian"],
+          "image": "files/cookbook/pavlova.webp"
+        }
+      },
+      {
+        "id": "9cc096c4-28e6-53f3-bb6f-521be8e5d0a6",
+        "title": "Risengrød",
+        "slug": "sweets/risengroed",
+        "order": 2,
+        "parent": "74fa08fc-7ed1-5738-93d0-3fbc798f2556",
+        "indent": 1,
+        "description": "Danish rice porridge with cinnamon sugar and a knob of butter.",
+        "content": "<p>Danish rice porridge with cinnamon sugar and a knob of butter.</p><p><strong>Prep time:</strong> ~5 minutes + ingredients prep time &nbsp; <strong>Cook time:</strong> 40 minutes &nbsp; <strong>Servings:</strong> 2</p><grid-plate layout=\"1-2\"><div slot=\"col-1\"><h2>Ingredients</h2><ul><li>Water <em>3 dl</em></li><li>Pama porridge rice <em>180 g</em></li><li>Whole milk <em>1 liter</em></li><li>Salt <em>2 pinches</em></li><li>Sugar <em>4 tablespoons</em></li><li>Cinnamon <em>2 teaspoons</em></li><li>Butter <em>50 g</em></li></ul></div><div slot=\"col-2\"><h2>Method</h2><ol><li>Bring water and rice to a boil in a deep pot. Boil the rice at steady heat and with active stirring for approximately 2 minutes.</li><li>Add milk and bring the concoction to a boil. Boil the pot at low heat, still with active stirring for approximately 10 minutes.</li><li>Put on lid and boil for approximately 30 minutes. Stir the pot often. If the porridge seems too thin, boil it for another 5-10 minutes.</li><li>Add salt.</li><li>Mix sugar and cinnamon to form cinnamon sugar in a bowl or container.</li><li>Serve warm with cinnamon sugar on top and a bit of butter in the middle.</li><li>Enjoy!</li></ol></div></grid-plate><p>Recipe by Vilhelm Bergsøe.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": ["danish", "christmas"],
+          "image": "files/cookbook/risengroed.webp"
+        }
+      },
+      {
+        "id": "36ba0000-be75-57f6-8a68-353c3cdeefd6",
+        "title": "Around the kitchen",
+        "slug": "around-the-kitchen",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "Jars, loaves and leftovers.",
+        "content": "<p>Jars, loaves and leftovers. The pictures that never got a recipe. Select one to see it full size.</p><image-gallery mode=\"rows\"><media-image source=\"files/cookbook/mortar-and-pestle.webp\" alt=\"Two stone mortars on a wooden table by a window\"></media-image><media-image source=\"files/cookbook/jam.webp\" alt=\"Two jars of jam, one red and one amber, on a shelf\"></media-image><media-image source=\"files/cookbook/kettlecorn.webp\" alt=\"A blue bowl full of kettle corn\"></media-image><media-image source=\"files/cookbook/bread.webp\" alt=\"A tall golden sandwich loaf wrapped in paper\"></media-image><media-image source=\"files/cookbook/limoncello.webp\" alt=\"A jar of limoncello with two small glasses\"></media-image><media-image source=\"files/cookbook/sourdough-potato-bread.webp\" alt=\"A small rough-crusted loaf on a wooden board\"></media-image></image-gallery>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "44febb5d-4493-5c71-8ebd-584540c91c58",
+        "title": "About",
+        "slug": "about",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "",
+        "content": "<p>Sunday Table is a cookbook you look at first and read second. Every dish starts with a photo of the real thing, cooked in someone's real kitchen.</p><h2>How to use it</h2><p>The front page is every dish at once. The menu sorts them by meal. Open a photo for the ingredients and the method, side by side on a big screen and one after the other on a phone.</p><h2>Where it comes from</h2><p>The recipes and photos were given to the public domain by the home cooks of <a href=\"https://based.cooking\">based.cooking</a>. Each page names the cook who wrote the recipe. Copy them, change them and pass them on.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "083b3001-3812-5d04-8b37-0369d5cd5281",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 6,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach the cook.",
+        "content": "<p>Tried one? Tell us what you changed.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "d1a383a3-19c7-50b2-b347-7f228f2d47ad",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 7,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/cookbook/bread.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/bread.webp",
+      "files/cookbook/butter-chicken-masala.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/butter-chicken-masala.webp",
+      "files/cookbook/crostata.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/crostata.webp",
+      "files/cookbook/jam.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/jam.webp",
+      "files/cookbook/kettlecorn.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/kettlecorn.webp",
+      "files/cookbook/limoncello.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/limoncello.webp",
+      "files/cookbook/menemen.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/menemen.webp",
+      "files/cookbook/mortar-and-pestle.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/mortar-and-pestle.webp",
+      "files/cookbook/paella.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/paella.webp",
+      "files/cookbook/pavlova.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/pavlova.webp",
+      "files/cookbook/pho-soup.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/pho-soup.webp",
+      "files/cookbook/ragu-napoletano.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/ragu-napoletano.webp",
+      "files/cookbook/risengroed.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/risengroed.webp",
+      "files/cookbook/roesti.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/roesti.webp",
+      "files/cookbook/shakshouka.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/shakshouka.webp",
+      "files/cookbook/sourdough-potato-bread.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/sourdough-potato-bread.webp"
+    }
+  }
+}

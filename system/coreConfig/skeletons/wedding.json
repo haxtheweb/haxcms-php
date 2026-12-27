@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "name": "wedding",
+    "description": "A wedding or party: your story, when and where, travel, registry links and photos.",
+    "version": "1.0.0",
+    "created": "2026-12-26T00:00:00.000Z",
+    "type": "skeleton",
+    "useCaseTitle": "Wedding or party",
+    "useCaseDescription": "One link for every guest: the day, the place, how to get there and what to bring.",
+    "useCaseImage": "@haxtheweb/haxcms-elements/lib/kit-screenshots/kit-wedding-thumb.jpg",
+    "category": ["Website"],
+    "tags": ["wedding", "party", "event"],
+    "attributes": []
+  },
+  "site": {
+    "name": "june-and-theo",
+    "description": "June and Theo, a sample wedding site.",
+    "theme": "photo-wall-theme",
+    "settings": {
+      "lang": "en-US",
+      "publishPagesOn": true,
+      "canonical": true
+    },
+    "platform": {}
+  },
+  "build": {
+    "type": "skeleton",
+    "structure": "from-skeleton",
+    "items": [
+      {
+        "id": "99f9c4ba-da56-5747-b45f-40b1714b5aa6",
+        "title": "June and Theo",
+        "slug": "home",
+        "order": 0,
+        "parent": null,
+        "indent": 0,
+        "description": "September 12, by the lake.",
+        "content": "<p><strong>September 12, four in the afternoon.</strong> By the lake, rain or shine. You are all we want there.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "hideTitle": true
+        }
+      },
+      {
+        "id": "adead1e4-35dd-53f1-84f9-889b635bbea6",
+        "title": "The day",
+        "slug": "day",
+        "order": 1,
+        "parent": null,
+        "indent": 0,
+        "description": "What happens and when.",
+        "content": "<table><thead><tr><th scope=\"col\">Time</th><th scope=\"col\">What</th></tr></thead><tbody><tr><td>3:30</td><td>Arrive and find a seat</td></tr><tr><td>4:00</td><td>Ceremony by the lake</td></tr><tr><td>5:00</td><td>Drinks on the lawn</td></tr><tr><td>6:30</td><td>Dinner in the barn</td></tr><tr><td>8:00</td><td>Dancing until the bus leaves</td></tr></tbody></table><h2>What to wear</h2><p>Something you can dance in. The lawn eats narrow heels.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/wedding/flowers-1.webp"
+        }
+      },
+      {
+        "id": "a1189771-1c29-5779-b85a-edb851c6f00c",
+        "title": "Getting there",
+        "slug": "getting-there",
+        "order": 2,
+        "parent": null,
+        "indent": 0,
+        "description": "Roads, trains and beds.",
+        "content": "<h2>Where</h2><p>Lakeside Farm, 100 Example Road. There is parking in the lower field, and a level path from there to the lake and the barn.</p><h2>Staying over</h2><p>We have held rooms at two places in town. Say you are with June and Theo.</p><h2>Bus</h2><p>One leaves the hotel at 3:00 and goes back at 11:00.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/wedding/coast.webp"
+        }
+      },
+      {
+        "id": "7f21d5bd-d075-56ef-bda9-95c1d55e57a9",
+        "title": "Our story",
+        "slug": "story",
+        "order": 3,
+        "parent": null,
+        "indent": 0,
+        "description": "How we got here.",
+        "content": "<p>We met because a bookshop sold us both the same last copy. The shop gave us one receipt. We still have it.</p><p>Six years, two apartments and one stubborn dog later, we would like to make it official.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/wedding/flowers-2.webp"
+        }
+      },
+      {
+        "id": "3863af30-eedd-58b0-b26f-8ed4239a4f60",
+        "title": "Gifts",
+        "slug": "gifts",
+        "order": 4,
+        "parent": null,
+        "indent": 0,
+        "description": "If you want to.",
+        "content": "<p>Your being there is the gift. If you would like to give something, we are saving for a slow train trip.</p><simple-cta label=\"See the registry\" link=\"https://example.com/registry\"></simple-cta>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/wedding/flowers-3.webp"
+        }
+      },
+      {
+        "id": "908241ae-931d-5b10-93b8-c58c72302714",
+        "title": "Photos",
+        "slug": "photos",
+        "order": 5,
+        "parent": null,
+        "indent": 0,
+        "description": "A place for the pictures.",
+        "content": "<p>We will add photos here after the day.</p><image-gallery mode=\"rows\"><media-image source=\"files/wedding/flowers-1.webp\" alt=\"Pink flowers\"></media-image><media-image source=\"files/wedding/flowers-2.webp\" alt=\"White and lilac flowers\"></media-image><media-image source=\"files/wedding/flowers-4.webp\" alt=\"Yellow and white flowers\"></media-image></image-gallery>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": [],
+          "image": "files/wedding/flowers-4.webp"
+        }
+      },
+      {
+        "id": "32d0e4c6-a04c-5bc1-8178-73d6c5e42f43",
+        "title": "Contact",
+        "slug": "contact",
+        "order": 6,
+        "parent": null,
+        "indent": 0,
+        "description": "How to reach us.",
+        "content": "<p>Tell us about allergies, access needs and songs you cannot stand. Please write instead of posting it anywhere public.</p><p>Write to <a href=\"mailto:hello@example.com\">hello@example.com</a>. Swap in your own address before you publish.</p><p>What happens to your message is on the <a href=\"privacy\">privacy page</a>.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": false,
+          "tags": []
+        }
+      },
+      {
+        "id": "9cb0ec64-c88a-5d0c-b8d5-15e41889ebe0",
+        "title": "Privacy",
+        "slug": "privacy",
+        "order": 7,
+        "parent": null,
+        "indent": 0,
+        "description": "What this site does and does not collect.",
+        "content": "<p>This site has no accounts, no ads and no tracking of its own.</p><p>If you write to us, we use your address to answer you and for nothing else. See <a href=\"contact\">Contact</a>.</p><p>If you add a shop, a form or an analytics plugin later, say so here.</p>",
+        "metadata": {
+          "published": true,
+          "hideInMenu": true,
+          "tags": []
+        }
+      }
+    ],
+    "files": {
+      "files/wedding/coast.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/coast.webp",
+      "files/wedding/flowers-1.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/flowers-1.webp",
+      "files/wedding/flowers-2.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/flowers-2.webp",
+      "files/wedding/flowers-3.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/flowers-3.webp",
+      "files/wedding/flowers-4.webp": "https://webcomponents.hax.cloud/elements/papermod-theme/demo/photo-wall-theme/files/flowers-4.webp"
+    }
+  }
+}
