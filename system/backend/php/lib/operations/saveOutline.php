@@ -268,6 +268,8 @@ trait OperationsRouteSaveOutline {
       }
     }
   }
+  // the site the API router loaded for this request, when there is one
+  public $routedSite = null;
   // the site whose outlineIndex saveOutline attached (#3293)
   private $outlineIndexSite = null;
 
@@ -284,6 +286,17 @@ trait OperationsRouteSaveOutline {
           )
         );
       }
+      // The save works on the outline it just loaded, so the pages of the copy
+      // the router loaded are let go (haxtheweb/issues#3261). Invariant: only
+      // ever from another object; the outline being saved is never emptied.
+      if (
+        isset($this->routedSite->manifest->items) &&
+        $this->routedSite !== $site &&
+        $this->routedSite->manifest !== $site->manifest
+      ) {
+        $this->routedSite->manifest->items = array();
+      }
+      $this->routedSite = null;
       $siteDirectory = $site->directory . '/' . $site->manifest->metadata->site->name;
       if (OutlineIndex::enabled() && is_object($site)) {
         $site->outlineIndex = new OutlineIndex($site);
@@ -304,7 +317,13 @@ trait OperationsRouteSaveOutline {
         );
       }
       $normalizedItems = array();
-      foreach ($this->rawParams['items'] as $itemIndex => $rawItem) {
+      // each sent page is let go as it is normalized, so the request never
+      // holds the whole outline in both shapes (haxtheweb/issues#3261)
+      $rawItems = $this->rawParams['items'];
+      $this->rawParams['items'] = array();
+      foreach (array_keys($rawItems) as $itemIndex) {
+        $rawItem = $rawItems[$itemIndex];
+        $rawItems[$itemIndex] = null;
         // JSON objects arrive as associative arrays; a list is not an item
         if (is_array($rawItem) && $rawItem !== array() && array_is_list($rawItem)) {
           $rawItem = null;
@@ -368,6 +387,7 @@ trait OperationsRouteSaveOutline {
         }
         $normalizedItems[] = $rawItem;
       }
+      unset($rawItems, $rawItem);
       // Invariant: an invalid outline is rejected with a 400 before anything
       // is written (no page folder, no site.json change)
       $invalid = $this->validateOutlineItems($site, $normalizedItems);
@@ -950,8 +970,8 @@ trait OperationsRouteSaveOutline {
             // otherwise read the current on-disk content so moved pages keep
             // their uuid refs and legacy object-shape entries self-heal.
             $scanContent = $shouldWriteAlternate ? $alternateContent : '';
-            if ($scanContent === '' && method_exists($site, 'getPageContent')) {
-              $scanContent = (string) $site->getPageContent($page);
+            if ($scanContent === '' && method_exists($site, 'readPageContent')) {
+              $scanContent = (string) $site->readPageContent($page);
             }
             FileContentScanner::rebuildPageFilesUuids($site, $page, $scanContent);
           }
@@ -1010,6 +1030,11 @@ trait OperationsRouteSaveOutline {
           }
           // the generated files the deletes above put off, once
           $flushPending();
+          // everything sent is applied: what is left works from the outline
+          // itself (haxtheweb/issues#3261)
+          $this->rawParams['items'] = array();
+          $normalizedItems = array();
+          unset($items, $item);
         } catch (Throwable $e) {
           try {
             $flushPending();

@@ -14,8 +14,13 @@
  *   includes the file, content made to collide can only reach the text
  *   derived from that same file, which whoever writes it already decides;
  *   no other page or site is affected;
- * - values are kept for the request, and in APCu when it is on (see the
- *   trust boundary noted on OpenApiSpecCache::apcuOn); nothing goes to disk;
+ * - values are kept in APCu when it is on (see the trust boundary noted on
+ *   OpenApiSpecCache::apcuOn), and for the request otherwise; nothing goes to
+ *   disk;
+ * - keeping values never takes the memory the save itself needs: one APCu
+ *   answers is not also copied into the request, and the request keeps no
+ *   more once it uses half of memory_limit (haxtheweb/issues#3261). Text
+ *   that is not kept is derived again, so only the time differs;
  * - only strings are kept; anything else is computed every time.
  * Mirrors src/lib/contentDerivedCache.js in haxcms-nodejs, which keeps the
  * same values for the life of its process.
@@ -67,7 +72,6 @@ class ContentDerivedCache
             $ok = false;
             $hit = apcu_fetch($key, $ok);
             if ($ok && is_string($hit)) {
-                self::remember($key, $hit);
                 return $hit;
             }
         }
@@ -103,12 +107,26 @@ class ContentDerivedCache
 
     private static function remember($key, $value)
     {
+        if (!self::roomToRemember(memory_get_usage(), self::memoryLimit())) {
+            return;
+        }
         if (self::$memoChars + strlen($value) > self::MEMO_BUDGET_CHARS) {
             self::$memo = array();
             self::$memoChars = 0;
         }
         self::$memo[$key] = $value;
         self::$memoChars += strlen($value);
+    }
+
+    /** Whether a request using $used bytes may keep more ($limit <= 0: no limit) */
+    public static function roomToRemember($used, $limit)
+    {
+        return $limit <= 0 || $used < $limit / 2;
+    }
+
+    private static function memoryLimit()
+    {
+        return ini_parse_quantity((string) ini_get('memory_limit'));
     }
 
     private static function codeHash($file)

@@ -36,10 +36,10 @@ class CanonicalFormat
     const PLAIN_SCALAR = '/^[A-Za-z_][A-Za-z0-9_ .\/-]*$/';
     /**
      * In compact JSON text: a key made of digits (a possible array index),
-     * or a number with a fraction or exponent. Strings are skipped whole, so
-     * nothing inside one matches.
+     * or a number with a fraction or exponent, or negative zero (JavaScript
+     * writes 0). Strings are skipped whole, so nothing inside one matches.
      */
-    const NEEDS_ENCODE = '/"(?:0|[1-9][0-9]*)":|"(?:[^"\\\\]++|\\\\.)*+"(*SKIP)(*FAIL)|[0-9][.eE]/';
+    const NEEDS_ENCODE = '/"(?:0|[1-9][0-9]*)":|"(?:[^"\\\\]++|\\\\.)*+"(*SKIP)(*FAIL)|[0-9][.eE]|-0/';
     private static $reservedWords = array('true', 'false', 'null', 'yes', 'no', 'on', 'off', 'y', 'n', 'nan', 'inf');
 
     /** Compact JSON. */
@@ -66,7 +66,7 @@ class CanonicalFormat
         if (!is_string($text)) {
             return false;
         }
-        return self::fromJsonText($text, true);
+        return self::fromJsonText($text, $value, true, self::JSON_FLAGS);
     }
 
     /** Block YAML, ending with a newline. */
@@ -182,35 +182,44 @@ class CanonicalFormat
     /** json() / prettyJson(): the value as JSON text, then written. */
     private static function write($value, $pretty)
     {
-        $text = json_encode($value, self::JSON_FLAGS | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+        $flags = self::JSON_FLAGS | JSON_PARTIAL_OUTPUT_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE;
+        $text = json_encode($value, $flags);
         if (!is_string($text)) {
             return self::encode(null, $pretty, 0);
         }
-        return self::fromJsonText($text, $pretty);
+        return self::fromJsonText($text, $value, $pretty, $flags);
     }
 
     /**
-     * Write the value $text holds (compact JSON from json_encode with
-     * JSON_FLAGS). haxtheweb/issues#3293: json_encode writes it byte for
+     * Write $value; $text is its compact JSON (json_encode with $flags) and
+     * is emptied here. haxtheweb/issues#3293: json_encode writes it byte for
      * byte as encode() does (same string flags, ", " / ": " and 4-space
      * indents, [] and {} for empty collections) unless it holds a float
      * (PHP writes 1.0 and 1.0e-5, JavaScript 1 and 0.00001) or a key that
      * is an array index (JavaScript puts those first, in order). PHP always
-     * writes a float with a "." or "e", so one scan of $text, outside its
-     * strings, finds both; when it finds either, or cannot tell, encode()
+     * writes a float with a "." or "e" (or as -0), so one scan of $text,
+     * outside its strings, finds both; when it finds either, or cannot tell, encode()
      * writes it. Same output, without a PHP call per value: site.json is
      * written this way on every save.
+     *
+     * haxtheweb/issues#3261: $text already is the compact form, and the
+     * indented form is written from $value, so a large outline is never
+     * decoded into a second copy of itself just to be written.
      */
-    private static function fromJsonText($text, $pretty)
+    private static function fromJsonText(&$text, $value, $pretty, $flags)
     {
-        $decoded = json_decode($text);
         if (preg_match(self::NEEDS_ENCODE, $text) === 0) {
-            $out = json_encode($decoded, self::JSON_FLAGS | ($pretty ? JSON_PRETTY_PRINT : 0));
+            if (!$pretty) {
+                return $text;
+            }
+            $text = '';
+            $out = json_encode($value, $flags | JSON_PRETTY_PRINT);
             if (is_string($out)) {
                 return $out;
             }
+            $text = (string) json_encode($value, $flags);
         }
-        return self::encode($decoded, $pretty, 0);
+        return self::encode(json_decode($text), $pretty, 0);
     }
 
     /** JSON-safe copy: lists stay lists, {} stays an object. */

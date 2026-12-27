@@ -3417,18 +3417,30 @@ class HAXCMSSite
       if (isset($page->location) && $page->location != '') {
       $content = &$GLOBALS['HAXCMS']->staticCache(__FUNCTION__ . $page->location);
       if (!isset($content)) {
-        $content = '';
-        // Security (SEC-PATH): read via the containment-checked
-        // resolver instead of re-applying the bypassable str_replace filter.
-        $resolved = $this->resolvePageLocationRealPath($page->location);
-        if ($resolved !== false) {
-          $raw = @file_get_contents($resolved);
-          $content = ($raw === false) ? '' : $raw;
-        }
+        $content = $this->readPageContent($page);
       }
         return $content;
       }
       return '';
+    }
+    /**
+     * A page's content as it is on disk, not kept for the rest of the request
+     * the way getPageContent() keeps it. For code that reads every page once:
+     * keeping them all holds the whole site's content in memory
+     * (haxtheweb/issues#3261).
+     */
+    public function readPageContent($page) {
+      if (!isset($page->location) || $page->location == '') {
+        return '';
+      }
+      // Security (SEC-PATH): read via the containment-checked
+      // resolver instead of re-applying the bypassable str_replace filter.
+      $resolved = $this->resolvePageLocationRealPath($page->location);
+      if ($resolved === false) {
+        return '';
+      }
+      $raw = @file_get_contents($resolved);
+      return ($raw === false) ? '' : $raw;
     }
     /**
      * Generate per-page alternate format files beside index.html.
