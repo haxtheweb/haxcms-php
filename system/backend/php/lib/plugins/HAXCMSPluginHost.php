@@ -178,6 +178,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             return;
         }
         $m = new JSONOutlineSchema();
+        $m->reportMovesLike($this->manifest);
         if ($m->load($this->manifest->file)) {
             $this->manifest = $m;
         }
@@ -199,6 +200,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $m = null;
         if ($this->manifest) {
             $m = new JSONOutlineSchema();
+            $m->reportMovesLike($this->manifest);
             if (!$m->load($this->manifest->file)) {
                 $m = $this->manifest;
             }
@@ -699,6 +701,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         }
         // site.json was put back by the file snapshot: reload the outline from it
         $m = new JSONOutlineSchema();
+        $m->reportMovesLike($this->manifest);
         if ($this->manifest && $m->load($this->manifest->file)) {
             $this->manifest = $m;
         }

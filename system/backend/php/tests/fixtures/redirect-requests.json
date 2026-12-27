@@ -1,0 +1,190 @@
+{
+  "description": "The Location a request gets for a path the site has no page at (haxtheweb/issues#3580), null for a 404. haxcms-nodejs test/fixtures/redirect-requests.json and haxcms-php system/backend/php/tests/fixtures/redirect-requests.json must stay identical.",
+  "items": [
+    {
+      "id": "a",
+      "slug": "new"
+    },
+    {
+      "id": "b",
+      "slug": "part/lesson-one"
+    },
+    {
+      "id": "c",
+      "slug": "café/it's (1)"
+    },
+    {
+      "id": "d",
+      "slug": "hidden",
+      "metadata": {
+        "published": false
+      }
+    },
+    {
+      "id": "e",
+      "slug": "release/v2.json"
+    },
+    {
+      "id": "f",
+      "slug": "here"
+    }
+  ],
+  "redirects": [
+    {
+      "from": "old",
+      "item": "a",
+      "source": "auto"
+    },
+    {
+      "from": "unit/one",
+      "item": "b",
+      "source": "auto"
+    },
+    {
+      "from": "alt café",
+      "item": "c",
+      "source": "manual"
+    },
+    {
+      "from": "gone",
+      "item": "zzz",
+      "source": "auto"
+    },
+    {
+      "from": "was-hidden",
+      "item": "d",
+      "source": "auto"
+    },
+    {
+      "from": "away",
+      "url": "https://example.com/x?y=1",
+      "source": "manual"
+    },
+    {
+      "from": "import/page.html",
+      "item": "a",
+      "source": "import"
+    },
+    {
+      "from": "here",
+      "item": "a",
+      "source": "auto"
+    }
+  ],
+  "requests": [
+    {
+      "title": "a page that moved",
+      "path": "/old",
+      "query": "",
+      "location": "./new"
+    },
+    {
+      "title": "the query goes along",
+      "path": "/old",
+      "query": "a=1&b=%20x",
+      "location": "./new?a=1&b=%20x"
+    },
+    {
+      "title": "a closing slash",
+      "path": "/old/",
+      "query": "",
+      "location": "../new"
+    },
+    {
+      "title": "a deeper address",
+      "path": "/unit/one",
+      "query": "",
+      "location": "../part/lesson-one"
+    },
+    {
+      "title": "a deeper address with a closing slash",
+      "path": "/unit/one/",
+      "query": "",
+      "location": "../../part/lesson-one"
+    },
+    {
+      "title": "the markdown of a page that moved",
+      "path": "/unit/one.md",
+      "query": "",
+      "location": "../part/lesson-one.md"
+    },
+    {
+      "title": "the json of a page that moved, with a query",
+      "path": "/old.json",
+      "query": "v=2",
+      "location": "./new.json?v=2"
+    },
+    {
+      "title": "letters that need encoding, both ways",
+      "path": "/alt%20caf%C3%A9",
+      "query": "",
+      "location": "./caf%C3%A9/it%27s%20%281%29"
+    },
+    {
+      "title": "an old address that ends like a variant",
+      "path": "/import/page.html",
+      "query": "",
+      "location": "../new"
+    },
+    {
+      "title": "another website, as it was written",
+      "path": "/away",
+      "query": "a=1",
+      "location": "https://example.com/x?y=1"
+    },
+    {
+      "title": "another website has no variants",
+      "path": "/away.md",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "an address nobody had",
+      "path": "/nothing",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "a page that is gone",
+      "path": "/gone",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "a page that is not published",
+      "path": "/was-hidden",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "the variant of a page that is there",
+      "path": "/here.md",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "the site API",
+      "path": "/x/api/v1/old",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "a path with a parent folder in it",
+      "path": "/../old",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "a broken escape",
+      "path": "/%ZZ",
+      "query": "",
+      "location": null
+    },
+    {
+      "title": "the home page",
+      "path": "/",
+      "query": "",
+      "location": null
+    }
+  ]
+}

@@ -26,6 +26,10 @@ class JSONOutlineSchema implements JsonSerializable
     public $metadata;
     public $items;
     public $location;
+    // outlines someone asked to hear about moved pages from (onPagesMoved),
+    // with the addresses last read from or written to the file. Kept beside
+    // the outline, never on it, so nothing of it can reach site.json
+    private static $watched = null;
     /**
      * Establish defaults
      */
@@ -204,6 +208,9 @@ class JSONOutlineSchema implements JsonSerializable
                     $this->items[$key] = $newItem;
                 }
             }
+            if (self::$watched !== null && isset(self::$watched[$this])) {
+                self::$watched[$this]->pages = self::addressesOf($this->items);
+            }
             return true;
         }
         return false;
@@ -264,7 +271,56 @@ class JSONOutlineSchema implements JsonSerializable
         if (!is_string($output)) {
             throw new RuntimeException('JSONOutlineSchema: unable to encode ' . basename((string) $file) . ': ' . json_last_error_msg());
         }
-        return self::writeFileAtomic($file, $output);
+        $written = self::writeFileAtomic($file, $output);
+        if (self::$watched !== null && isset(self::$watched[$this]) && self::$watched[$this]->pages !== null) {
+            $watch = self::$watched[$this];
+            $before = $watch->pages;
+            $after = self::addressesOf($this->items);
+            $watch->pages = $after;
+            foreach ($after as $id => $page) {
+                if (isset($before[$id]) && $before[$id]['slug'] !== $page['slug']) {
+                    ($watch->listener)($before, $after);
+                    break;
+                }
+            }
+        }
+        return $written;
+    }
+    /**
+     * Hear about pages whose address a save changed (haxtheweb/issues#3580).
+     * Called after site.json is written, never when the write failed, with
+     * every page's ['slug' => .., 'published' => ..] by id before and after.
+     * Ask before load(). The listener must not throw. Mirrors
+     * JSONOutlineSchema.onPagesMoved in haxcms-nodejs.
+     */
+    public function onPagesMoved(callable $listener)
+    {
+        if (self::$watched === null) {
+            self::$watched = new WeakMap();
+        }
+        self::$watched[$this] = (object) array('listener' => $listener, 'pages' => null);
+    }
+    /**
+     * This outline is read again from the same file as another: whoever hears
+     * about that one's moved pages hears about this one's. Ask before load().
+     */
+    public function reportMovesLike($other)
+    {
+        if (self::$watched !== null && $other instanceof self && isset(self::$watched[$other])) {
+            $this->onPagesMoved(self::$watched[$other]->listener);
+        }
+    }
+    /** Every page's address, and whether visitors could see it, by page id. */
+    private static function addressesOf($items)
+    {
+        $pages = array();
+        foreach ($items as $item) {
+            $pages[(string) $item->id] = array(
+                'slug' => $item->slug,
+                'published' => !(isset($item->metadata->published) && $item->metadata->published === false),
+            );
+        }
+        return $pages;
     }
     /**
      * Invariant: a site.json write is atomic. Readers and the next request
