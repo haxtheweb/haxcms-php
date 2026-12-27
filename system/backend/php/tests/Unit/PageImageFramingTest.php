@@ -294,6 +294,10 @@ class PageImageFramingTest extends TestCase
         $save(array('image' => 'files/hero.jpg', 'image-framing' => json_encode(array('zz' => self::RECT, 'sm' => self::RECT))));
         $this->assertSame(self::FRAMING, $item()->metadata->imageFraming, 'cleaned and kept');
         $this->assertTrue($this->has(ImageFraming::framingCutUrl('files/hero.jpg', 'sm', self::RECT, 600)));
+        // the same save records the image's size (haxtheweb/issues#3578)
+        $this->assertSame('files/hero.jpg', $item()->metadata->imageInfo->image);
+        $this->assertSame(1600, $item()->metadata->imageInfo->width);
+        $this->assertSame(900, $item()->metadata->imageInfo->height);
         // a framing that frames nothing is dropped
         $save(array('image' => 'files/hero.jpg', 'image-framing' => '{nope'));
         $this->assertFalse(property_exists($item()->metadata, 'imageFraming'));
@@ -302,6 +306,7 @@ class PageImageFramingTest extends TestCase
         $this->assertSame(self::FRAMING, $item()->metadata->imageFraming);
         $save(array('image-framing' => self::FRAMING));
         $this->assertFalse(property_exists($item()->metadata, 'image'));
+        $this->assertFalse(property_exists($item()->metadata, 'imageInfo'));
         $this->assertFalse(property_exists($item()->metadata, 'imageFraming'));
     }
 }

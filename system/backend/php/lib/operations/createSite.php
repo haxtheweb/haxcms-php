@@ -6,6 +6,7 @@ include_once dirname(__FILE__) . '/../EntityRegistry.php';
 include_once dirname(__FILE__) . '/../FileStorage.php';
 include_once dirname(__FILE__) . '/../FileEntity.php';
 include_once dirname(__FILE__) . '/../FileContentScanner.php';
+include_once dirname(__FILE__) . '/../PageImageInfo.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 include_once dirname(__FILE__) . '/../SkeletonChoices.php';
 include_once dirname(__FILE__) . '/../KitConfig.php';
@@ -526,6 +527,11 @@ trait OperationsRouteCreateSite {
         }
         if (count($filesToDownload) > 0) {
           $this->linkImportedPageFiles($site);
+          // the files are in: page images get their size and small copy
+          // (haxtheweb/issues#3578)
+          if (PageImageInfo::describeAll($site->pageImageCutsDirectory(), $site->manifest->items) > 0) {
+            $site->manifest->save(false);
+          }
         }
       }
       // download user-customized theme and custom files (imported from another instance)
