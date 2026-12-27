@@ -47,8 +47,10 @@ class RestaurantKitTest extends TestCase
 
     public function testPagesAreUniquePublishedAndLinkToEachOther(): void
     {
-        $items = self::kit()['build']['items'];
+        $kit = self::kit();
+        $items = $kit['build']['items'];
         $slugs = array_column($items, 'slug');
+        $places = array_merge($slugs, array_keys($kit['build']['files']));
         $this->assertCount(count($items), array_unique(array_column($items, 'id')));
         $this->assertCount(count($items), array_unique($slugs));
         foreach ($items as $item) {
@@ -57,7 +59,7 @@ class RestaurantKitTest extends TestCase
             preg_match_all('/(?:href|link)="([^"]*)"/', $item['content'], $links);
             foreach ($links[1] as $link) {
                 if (!preg_match('/^(https?:|mailto:|#)/', $link)) {
-                    $this->assertContains($link, $slugs, $item['slug']);
+                    $this->assertContains($link, $places, $item['slug']);
                 }
             }
         }
@@ -68,7 +70,7 @@ class RestaurantKitTest extends TestCase
         $kit = self::kit();
         $used = array();
         foreach ($kit['build']['items'] as $item) {
-            preg_match_all('/source="([^"]*)"/', $item['content'], $m);
+            preg_match_all('/(?:source="|link="(?=files\/))([^"]*)"/', $item['content'], $m);
             $used = array_merge($used, $m[1]);
         }
         $used = array_values(array_unique($used));
@@ -94,6 +96,14 @@ class RestaurantKitTest extends TestCase
         $this->assertStringNotContainsString('555-0142', $elsewhere);
     }
 
+    public function testLinksToReviewsAndQuotesNobody(): void
+    {
+        $items = self::kit()['build']['items'];
+        $home = $items[array_search('home', array_column($items, 'slug'))];
+        $this->assertMatchesRegularExpression('/<business-reviews heading="[^"]+">\s*<\/bus/', $home['content']);
+        $this->assertStringNotContainsString('person-testimonial', json_encode($items));
+    }
+
     public function testASiteMadeFromItGetsThatBlockNothingRefused(): void
     {
         $kit = self::kit();
@@ -113,6 +123,7 @@ class RestaurantKitTest extends TestCase
         );
         $this->assertStringContainsString('hours="Mon-Thu 11am-9pm; Fri-Sat 11am-11pm; Sun', $saved);
         $this->assertStringContainsString('phone="(814) 555-0142"', $saved);
+        $this->assertStringContainsString('review-link="https://example.com/reviews"', $saved);
         $this->assertStringContainsString('order-link="https://example.com/order"', $saved);
     }
 }
