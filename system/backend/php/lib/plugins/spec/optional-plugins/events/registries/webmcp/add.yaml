@@ -1,0 +1,8 @@
+name: events_add
+title: Add an event
+description: >-
+  Add an event to this site, with its time in the site's own zone unless timeZone says otherwise. It shows on the site's
+  pages and in people's calendars at once. Use repeats for one that happens again instead of adding it many times. Look
+  first with events_list_upcoming, so it is not added twice.
+operation: eventsCreate
+tier: 2

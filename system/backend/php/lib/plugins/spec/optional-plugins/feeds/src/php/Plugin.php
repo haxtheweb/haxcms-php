@@ -9,6 +9,19 @@ class FeedsPlugin {
   private function rfc822($t) { return gmdate('D, d M Y H:i:s', intdiv((int) $t, 1000)) . ' GMT'; }
   private function iso($t) { return gmdate('Y-m-d\TH:i:s', intdiv((int) $t, 1000)) . sprintf('.%03dZ', ((int) $t) % 1000); }
 
+  // a record's tags, one per entry: an array, or the comma-separated text site.json also holds (the site API reads both)
+  private function tagsOf($record) {
+    $tags = $record['metadata']['tags'] ?? null;
+    $list = is_array($tags) ? $tags : (is_string($tags) ? explode(',', $tags) : []);
+    $out = [];
+    foreach ($list as $t) {
+      if (!is_string($t) && !is_int($t) && !is_float($t)) { continue; }
+      $t = trim((string) $t);
+      if ($t !== '') { $out[] = $t; }
+    }
+    return $out;
+  }
+
   private function newest($ctx) {
     $now = $ctx->now();
     $pages = $ctx->entities->list('page', ['listed' => true]);
@@ -25,7 +38,7 @@ class FeedsPlugin {
   /**
    * Implements hook rebuild.after.
    *
-   * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25), so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes.
+   * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25) with their tags as categories, so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes.
    *
    * @param object $ctx  subject: [scope, siteId?, reason, files]; settings: [limit, fullContent].
    * @return void
@@ -45,12 +58,15 @@ class FeedsPlugin {
       '    <description>' . $this->esc($this->strip($site['description'] ?? '')) . '</description>',
       '    <lastBuildDate>' . $this->rfc822($updated) . '</lastBuildDate>',
       '    <generator>HAXcms</generator>',
-      '    <atom:link href="' . $this->esc($base . 'rss.xml') . '" rel="self" type="application/rss+xml"/>',
     ];
+    foreach ($this->tagsOf($site) as $t) { $rss[] = '    <category>' . $this->esc($t) . '</category>'; }
+    $rss[] = '    <atom:link href="' . $this->esc($base . 'rss.xml') . '" rel="self" type="application/rss+xml"/>';
     foreach ($items as $p) {
       $d = $this->strip($p['content'] ?? '');
       if (mb_strlen($d) > 500) { $d = mb_substr($d, 0, 497) . '...'; }
-      $rss[] = "    <item>\n      <title>" . $this->esc($p['title'] ?? '') . "</title>\n      <link>" . $this->esc($link($p)) . "</link>\n      <description>" . $this->esc($d) . "</description>\n      <guid>" . $this->esc($link($p)) . "</guid>\n      <pubDate>" . $this->rfc822($p['created']) . "</pubDate>\n    </item>";
+      $categories = '';
+      foreach ($this->tagsOf($p) as $t) { $categories .= "\n      <category>" . $this->esc($t) . '</category>'; }
+      $rss[] = "    <item>\n      <title>" . $this->esc($p['title'] ?? '') . "</title>\n      <link>" . $this->esc($link($p)) . "</link>\n      <description>" . $this->esc($d) . "</description>" . $categories . "\n      <guid>" . $this->esc($link($p)) . "</guid>\n      <pubDate>" . $this->rfc822($p['created']) . "</pubDate>\n    </item>";
     }
     array_push($rss, '  </channel>', '</rss>', '');
     $author = $site['metadata']['author']['name'] ?? '';
@@ -66,7 +82,9 @@ class FeedsPlugin {
     ];
     foreach ($items as $p) {
       $body = !empty($ctx->settings['fullContent']) ? "\n    <content type=\"html\"><![CDATA[" . str_replace(']]>', ']]]]><![CDATA[>', (string) ($p['content'] ?? '')) . ']]></content>' : '';
-      $atom[] = "  <entry>\n    <title>" . $this->esc($p['title'] ?? '') . "</title>\n    <id>" . $this->esc($p['id']) . "</id>\n    <updated>" . $this->iso($p['updated']) . "</updated>\n    <published>" . $this->iso($p['created']) . "</published>\n    <summary>" . $this->esc($p['description'] ?? '') . "</summary>\n    <link href=\"" . $this->esc($link($p)) . "\"/>" . $body . "\n  </entry>";
+      $categories = '';
+      foreach ($this->tagsOf($p) as $t) { $categories .= "\n    <category term=\"" . $this->esc($t) . '" label="' . $this->esc($t) . '"/>'; }
+      $atom[] = "  <entry>\n    <title>" . $this->esc($p['title'] ?? '') . "</title>\n    <id>" . $this->esc($p['id']) . "</id>\n    <updated>" . $this->iso($p['updated']) . "</updated>\n    <published>" . $this->iso($p['created']) . "</published>\n    <summary>" . $this->esc($p['description'] ?? '') . "</summary>\n    <link href=\"" . $this->esc($link($p)) . "\"/>" . $categories . $body . "\n  </entry>";
     }
     array_push($atom, '</feed>', '');
     $ctx->files->writeManaged('rss.xml', implode("\n", $rss));

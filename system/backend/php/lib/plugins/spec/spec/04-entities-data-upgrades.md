@@ -13,6 +13,18 @@ Part of the HAXcms plugin specification (decision source: https://github.com/hax
 - Plugin entities are listed in `GET /system/api/v1/entities` (with `extends` and the providing plugin) only to callers holding both credentials.
 - Entity hooks subscribed to a parent entity also fire for entities that extend it, with the concrete type in `ctx.entityType`, parent before child. A plugin that both extends an entity and subscribes to its parent checks `ctx.entityType` so it does not react to its own records (media-library).
 
+**Shipped records.** A plugin can bring ready-made records of an entity that another plugin defines: a feed plugin ships a view of its items, a Kit's plugin ships the venues or views its site starts with. They come with the plugin rather than being created in the site.
+
+- **The defining plugin opts in** with `shippable: true` on the entity in `entities.yaml`. Such an entity has a `store` and is keyed by `uuid`.
+- **The shipping plugin** puts one record per file in `registries/records/<entity>/<name>.yaml` (or `.json`) and lists the defining plugin in `dependencies`, or in `suggests` when it is useful without it. No code is needed, so a `kind: pack` plugin can ship records. A plugin may also ship records of its own shippable entity.
+- **Each record has a fixed `uuid`** that never changes between versions, because pages refer to it.
+- **They are listed while the plugin is active.** `ctx.entities.get` and `ctx.entities.list` answer them beside the stored ones, each with `shipped: { plugin, title }`, which core adds and never stores. A new plugin version changes its records everywhere at once.
+- **They are read-only.** Saving or deleting one is refused (409, with a message saying to make a copy).
+- **Make a copy.** The defining plugin offers it: read the record, give it a new `uuid`, save it. `shipped` is dropped on the way, so the copy is the site's own, can be edited, and is not touched by plugin updates or by turning the plugin off. A page that shows the shipped record keeps showing it until someone points it at the copy.
+- **When the shipping plugin is off** its records are gone from `get` and `list`. `ctx.entities.shippedBy(type, uuid)` still answers `{ plugin, title, status }` for any installed plugin, reading only its registry files. **A block that shows a record shows visitors nothing at all when the record is missing**: no error, no empty box, and nothing in a static copy. Someone who can edit the site sees a note naming the plugin to turn back on, or, when `shippedBy` answers `null`, that the record no longer exists. An operation that visitors can call answers 404 without naming the plugin.
+- **No entity hooks fire** for shipped records: nothing was created or deleted. A defining plugin that writes files from its records subscribes to `plugin.after.enable`, `plugin.after.disable` and `plugin.after.upgrade` and writes them again.
+- **Conflicts.** A stored record with the same `uuid` is used instead of the shipped one; between two plugins, the first in load order is used. A record without a valid `uuid`, or missing one of the entity's `requiredFields`, is left out. Each of these is a warning in the log.
+
 ### 4.2 Data stores
 A store is declared in `config/datastores.yaml` and reuses the existing `datastore` storage type with a location template. `<systemConfig>` is HAXcms's system config folder (spec/13, Where things live). The loader accepts only locations inside the plugin's own folder under these roots. Plugins never build paths; they call a storage helper (`storage.site(...)`, `storage.siteData(...)`, `storage.system(...)`).
 

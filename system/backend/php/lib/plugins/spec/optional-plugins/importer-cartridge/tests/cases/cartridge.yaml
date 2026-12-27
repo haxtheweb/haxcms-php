@@ -141,6 +141,7 @@
               assignment: 2
               discussion: 1
               files: 1
+            selectable: [syllabus, assignment, discussion]
             outline:
             - title: Syllabus
             - title: Assignments
@@ -244,3 +245,16 @@
       - contract: { name: import.platform, op: inspect, plugin: importer-cartridge, input: { files: [{ file: tests/fixtures/canvas-no-modules.imscc, asUpload: true }] } }
         expect:
           body: [{ result: { kinds: { syllabus: 1, assignment: 2, discussion: 1, files: 1 } } }]
+- id: importer-cartridge-011
+  title: "an include with none of its kinds is an error, not everything"
+  given: "the Canvas fixture"
+  when: "convert with include: [quizes], then with one kind it knows and one it does not"
+  then: "an error naming the kinds; then only the kind it knows"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { include: [quizes], files: [{ file: tests/fixtures/canvas-no-modules.imscc }] } }
+        expect: { body: [{ result: { error: "include names no kind a cartridge has (syllabus, page, assignment, discussion, quiz, link)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-cartridge, input: { include: [quizes, syllabus], files: [{ file: tests/fixtures/canvas-no-modules.imscc }] } }
+        expect:
+          body: [{ result: { items: [{ title: Syllabus }] } }]
+          notContains: [Lab report, Introduce yourself]

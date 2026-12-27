@@ -1,0 +1,7 @@
+name: events_change
+title: Change an event
+description: >-
+  Change an event by its uuid (from events_get or events_list_upcoming); fields left out stay as they are. A new start or
+  end for one that repeats moves every date: for one date only, add that date to skip and add an event of its own.
+operation: eventsUpdate
+tier: 2

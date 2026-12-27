@@ -1,0 +1,8 @@
+specVersion: "0.1.0"
+id: fx-ships-soft
+uuid: c5b1d9e3-0f2a-4e6b-8c7d-9e8f7a6b5c40
+title: fx-ships-soft (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+kind: pack
+suggests: [fx-records]

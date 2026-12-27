@@ -1,0 +1,4 @@
+stores:
+  - id: last            # the last score ({ url, status, checkedAt, summary }), private to the server
+    scope: siteData
+    file: last.json

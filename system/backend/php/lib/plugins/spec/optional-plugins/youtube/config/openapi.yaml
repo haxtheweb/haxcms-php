@@ -1,4 +1,5 @@
-# Site scope, called by the editor's appstore with the site token (see registries/appstore/youtube.json).
+# Site scope, called with the editor's token: /search by the appstore (registries/appstore/youtube.json), /videos by
+# Site Settings > Reports, which asks for the length and captions of the YouTube videos a site uses.
 openapi: 3.1.0
 info: { title: YouTube, version: 0.1.0 }
 paths:
@@ -15,3 +16,18 @@ paths:
         - { name: q, in: query, required: true, schema: { type: string, maxLength: 200 } }
         - { name: pageToken, in: query, schema: { type: string, maxLength: 100 } }
       responses: { "200": { description: "Google's search response, passed through" }, "502": { description: Google could not be reached } }
+  /videos:
+    get:
+      operationId: youtubeVideos
+      summary: Length and captions of up to 50 YouTube videos; core adds the API key server-side
+      description: >-
+        A video Google does not list back was deleted or is private. `caption` is the text "true" or "false", as
+        Google gives it; Google does not document whether captions it made automatically count.
+      security: [{ bearerAuth: [] }]
+      x-hax-proxy:
+        url: https://www.googleapis.com/youtube/v3/videos
+        query: { part: contentDetails, fields: "items(id,contentDetails(duration,caption))", maxResults: "50", key: "{{settings.apiKey}}" }
+        pass: [id]
+      parameters:
+        - { name: id, in: query, required: true, description: "Up to 50 video ids, separated by commas", schema: { type: string, maxLength: 600 } }
+      responses: { "200": { description: "Google's answer, passed through: items with id and contentDetails.duration (ISO 8601) and caption" }, "502": { description: Google could not be reached } }

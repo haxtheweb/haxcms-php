@@ -1,0 +1,6 @@
+name: events_get
+title: Get one event
+description: Get one event of this site by its uuid (from events_list_upcoming), with its venue.
+operation: eventsGet
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

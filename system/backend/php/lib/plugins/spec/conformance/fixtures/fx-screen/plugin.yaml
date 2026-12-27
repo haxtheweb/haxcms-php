@@ -1,0 +1,10 @@
+specVersion: "0.1.0"
+id: fx-screen
+uuid: e1a9b8c7-5d4e-4f3a-b2c1-0a9b8c7d6e50
+title: fx-screen (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+kind: pack
+enableScopes: [site]
+tagPrefix: fx-screen-
+admin: config/admin.yaml

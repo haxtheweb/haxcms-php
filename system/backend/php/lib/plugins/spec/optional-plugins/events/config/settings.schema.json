@@ -1,0 +1,5 @@
+{
+  "configure": [
+    { "property": "timeZone", "title": "Time zone", "description": "The zone times are typed and shown in, such as America/New_York", "inputMethod": "textfield" }
+  ]
+}

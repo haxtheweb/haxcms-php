@@ -5,3 +5,5 @@ Tiny plugins used by the executable spec conformance cases (`conformance/cases/*
 Every fixture with code ships both runtimes (`src/nodejs/index.js` and `src/php/Plugin.php`, the PHP one mirroring the Node one), so the same cases run against both: `node conformance/run.mjs --runtime php` runs the PHP entries through the reference engine's bridge, and a backend's adapter runs whichever runtime it is (haxcms-php's runs the PHP entries natively). Fixtures that are deliberately broken, or that only prove a Node-specific rule (`fx-spawn`), stay Node only. `fx-only-nodejs` and `fx-only-php` ship one runtime on purpose: the other backend refuses them (load-118, load-119; a case with `runtimes: [...]` runs only on those backends).
 
 Run: `node conformance/run.mjs` (also part of `npm test`).
+
+Shipped records and screens (entities-014 to entities-016, plat-022, and `tests/check-shipped-records.mjs`): `fx-records` defines an entity other plugins may ship records of, and `fx-ships` (depends on it, with three records that must be left out), `fx-ships-soft` (suggests it) and `fx-ships-unrelated` (names no plugin) ship them; `fx-screen` has a screen it draws itself.

@@ -1,0 +1,6 @@
+# Configure opens the time zone and this screen, where events and venues are added, changed, cancelled and deleted.
+panel:
+  title: Events
+  group: Content
+screen:
+  operation: eventsScreen

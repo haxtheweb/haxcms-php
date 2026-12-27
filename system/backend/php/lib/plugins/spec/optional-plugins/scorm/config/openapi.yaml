@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info: { title: SCORM courses, version: 0.1.0 }
+paths:
+  /screen:
+    get:
+      operationId: scormScreen
+      summary: The plugin's screen, every package on this site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: The screen document } }
+  /courses:
+    get:
+      operationId: scormList
+      summary: The SCORM packages on this site, newest first
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: "{ items: [{ id, title, version, launch, files, bytes, added, source }] }" } }
+    post:
+      operationId: scormAdd
+      summary: Unpack a SCORM package that was uploaded to this site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      x-hax-transaction: atomic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [file]
+              properties:
+                file: { type: string, maxLength: 500, description: "The uploaded zip, as files/<path>" }
+      responses:
+        "200": { description: "{ id, title, version, launch, files, bytes, added, source, warnings }" }
+        "422": { description: "Not a SCORM package, one with more than one lesson, or one that cannot be unpacked; error says which" }
+  /courses/remove:
+    post:
+      operationId: scormRemove
+      summary: Remove packages from this site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ids]
+              properties:
+                ids: { type: array, items: { type: string, maxLength: 40 } }
+      responses: { "200": { description: "{ removed, message }" } }

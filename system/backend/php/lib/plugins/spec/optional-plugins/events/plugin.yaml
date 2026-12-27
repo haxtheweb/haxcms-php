@@ -1,0 +1,52 @@
+# Events (https://github.com/haxtheweb/issues/issues/3524). Events and venues as entities in a public site store, one block
+# that draws them (upcoming list, agenda, month, one event), calendar feeds people subscribe to, and schema.org Event data.
+# The block and the feeds read generated files (events.json, events*.ics), so a static copy works the same as a live site.
+specVersion: "0.1.0"
+id: events
+uuid: 5d0f1b7e-6c42-4a39-9b1d-2f7a8e3c4d60
+title: Events
+description: Keeps a site's events and venues in one place, shows them on any page and lets people subscribe in their own calendar.
+version: 0.4.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: icons:event
+tags: [calendar, schedule, ical]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+settings: config/settings.schema.json
+settingsScope: site
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+tagPrefix: event-
+staticCapable: true
+staticFallback: Static copies show the events and carry the calendar files as they were at the last publish; editing events needs the server.
+capabilities: ["site:read", "items:read", "output:managedFiles"]
+managedFiles:
+  - { path: events.ics, title: Events calendar (iCalendar), type: text/calendar }
+  - { path: events.json, title: Events, type: application/json }
+  - events-group-*.ics
+  - events-category-*.ics
+hooks:
+  - name: config.before.save       # refuses a time zone nobody knows
+  - name: entity.before.create     # every writer is held to the same rules
+    entities: [event, venue]
+  - name: entity.before.update
+    entities: [event, venue]
+  - name: entity.before.delete     # a venue in use stays
+    entities: [venue]
+  - name: entity.after.create      # the calendar files follow every change
+    entities: [event, venue]
+  - name: entity.after.update
+    entities: [event, venue]
+  - name: entity.after.delete
+    entities: [event, venue]
+  - name: config.after.save
+  - name: rebuild.after
+  - name: describe.before          # schema.org Event nodes for the events a page shows

@@ -42,6 +42,19 @@ class FeedsPluginTest extends PluginTestCase {
     $this->assertStringContainsString('x ]]]]><![CDATA[> y', $ctx->files->writes['atom.xml']);
   }
 
+  public function testTagsBecomeOneCategoryEach() {
+    $ctx = $this->site([
+      ['id' => 'a', 'title' => 'A', 'slug' => 'a', 'content' => 'x', 'metadata' => ['created' => 1767312000, 'tags' => ['R&D', ' maps ', '', ['nested']]]],
+      ['id' => 'b', 'title' => 'B', 'slug' => 'b', 'content' => 'y', 'metadata' => ['created' => 1767225600, 'tags' => 'art, history,']],
+    ], ['a', 'b']);
+    $this->plugin()->rebuildAfter($ctx);
+    $rss = $ctx->files->writes['rss.xml'];
+    $this->assertSame(4, substr_count($rss, '<category>'));
+    $this->assertStringContainsString("<category>R&amp;D</category>\n      <category>maps</category>\n      <guid>", $rss);
+    $this->assertStringContainsString("<category>art</category>\n      <category>history</category>\n      <guid>", $rss);
+    $this->assertSame(4, substr_count($ctx->files->writes['atom.xml'], '<category term='));
+  }
+
   public function testItNeedsOnlyTheCapabilitiesItDeclares() {
     // feeds declares site:read and items:read; reading pages is allowed, writing them is not
     $ctx = $this->site([], []);

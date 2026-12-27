@@ -48,7 +48,7 @@ const validators = {
 const hookContracts = Object.fromEntries(readJson(join(root, "schema/hook-contracts.json")).map((c) => [c.name, c]));
 const knownHooks = new Set(Object.keys(hookContracts));
 // sub-paths of /plugins/<id>/ that core answers itself (spec/05): a plugin operation cannot take them
-const RESERVED_PATHS = ["assets", "page", "openapi.json", "openapi.yaml", "enable", "disable", "settings"];
+const RESERVED_PATHS = ["assets", "unpacked", "page", "openapi.json", "openapi.yaml", "enable", "disable", "settings"];
 const knownCaps = new Set(readJson(join(root, "schema/capabilities.json")));
 const cliReserved = new Set(readJson(join(root, "schema/cli-reserved.json")));
 const knownCategories = new Set(readJson(join(root, "schema/categories.json")));
@@ -195,6 +195,8 @@ function validatePlugin(manifestPath) {
     if (m.core) err("/runtimes", `core plugins must provide both nodejs and php (missing ${other})`);
     else note("/runtimes", `single runtime: ${other} backends refuse this plugin (no ${other} implementation)`);
   }
+  if (m.unpacksPackages && !(m.capabilities || []).includes("files:write")) err("/unpacksPackages", "a plugin that unpacks packages into the site needs files:write");
+  if (m.unpacksPackages && Array.isArray(m.enableScopes) && !m.enableScopes.includes("site")) err("/unpacksPackages", "packages are unpacked into a site, and enableScopes does not include site");
   if (m.targets && m.kind === "pack") warn("/targets", "a pack has no backend code, so it runs on every target; targets has no effect");
   for (const t of m.targets || []) if ((m.runtimes || []).length && !["nodejs"].some((r) => m.runtimes.includes(r)) && t !== "server") err("/targets", `${t} runs haxcms-nodejs: a plugin without a nodejs runtime cannot list it`);
   if (m.openapi && existsSync(join(dir, m.openapi))) {
@@ -381,6 +383,34 @@ function validatePlugin(manifestPath) {
     const ids = new Set(stores.stores.map((x) => x.id));
     for (const [name, e] of Object.entries(ents.entities)) if (e.store && !ids.has(e.store)) err(`${m.entities}/entities/${name}/store`, `unknown store "${e.store}" (not in ${m.datastores})`);
   }
+  // entities other plugins may ship records of, and the records this one ships (spec/04, Shipped records). Whether
+  // another plugin's entity takes them is known only once both are installed; the engine checks that at load.
+  const ownEntities = (ents && ents.entities) || {};
+  for (const [name, e] of Object.entries(ownEntities)) {
+    if (!e.shippable) continue;
+    if (!e.store) err(`${m.entities}/entities/${name}/shippable`, "a shippable entity needs a store of its own, where a site's copies are kept");
+    if (e.primaryKey && e.primaryKey !== "uuid") err(`${m.entities}/entities/${name}/shippable`, "a shippable entity is keyed by uuid");
+    if (e.fields && e.fields.shipped) err(`${m.entities}/entities/${name}/fields/shipped`, "core sets `shipped` on a shipped record; name the field something else");
+  }
+  const recordsDir = join(dir, "registries/records");
+  if (existsSync(recordsDir)) {
+    const shippedIds = new Set();
+    for (const type of readdirSync(recordsDir).sort()) {
+      if (!statSync(join(recordsDir, type)).isDirectory()) { err(`registries/records/${type}`, "records go in a folder named after their entity"); continue; }
+      const own = ownEntities[type];
+      if (own && !own.shippable) err(`registries/records/${type}`, `entity "${type}" is not shippable (${m.entities})`);
+      if (!own && !(m.dependencies || []).length && !(m.suggests || []).length) err(`registries/records/${type}`, `list the plugin that defines "${type}" in dependencies, or in suggests when this plugin works without it`);
+      for (const f of listFiles(join(recordsDir, type), [".yaml", ".yml", ".json"])) {
+        const r = readAny(f);
+        if (!r || typeof r !== "object" || Array.isArray(r)) { err(rel(f), "a record file holds one record"); continue; }
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(String(r.uuid))) err(`${rel(f)}/uuid`, "a shipped record needs a fixed uuid; pages refer to it");
+        else if (shippedIds.has(`${type}:${r.uuid}`)) err(`${rel(f)}/uuid`, `uuid ${r.uuid} is used twice`);
+        shippedIds.add(`${type}:${r.uuid}`);
+        if (r.shipped !== undefined) err(`${rel(f)}/shipped`, "core sets `shipped`; leave it out");
+        for (const k of (own && own.requiredFields) || []) if (r[k] === undefined || r[k] === null || r[k] === "") err(rel(f), `missing required field "${k}"`);
+      }
+    }
+  }
   const opIds = new Set();
   const opScope = {};
   const opVerb = {};
@@ -390,9 +420,17 @@ function validatePlugin(manifestPath) {
   // Plugins area is system scope; a plugin turned on site by site only (enableScopes: [site]) is configured in Site
   // Settings, Plugins, which calls that site's own operations.
   const adminDoc = checkFile("admin", validators.admin);
-  if (adminDoc && adminDoc.screen) {
+  const screenScope = Array.isArray(m.enableScopes) && !m.enableScopes.includes("system") ? "site" : "system";
+  if (adminDoc && adminDoc.screen && adminDoc.screen.element) {
+    // a screen the plugin draws itself: one of its own admin elements, served from its own assets
+    const tag = adminDoc.screen.element;
+    const entry = listFiles(join(dir, "registries/elements"), [".json", ".yaml", ".yml"]).map((f) => readAny(f)).find((e) => e && e.tag === tag);
+    if (!entry) err(`${m.admin}/screen/element`, `"${tag}" is not in registries/elements`);
+    else if (entry.role !== "admin") err(`${m.admin}/screen/element`, `"${tag}" must have role admin (it is ${entry.role})`);
+    else if (!String(entry.path).startsWith("frontend/dist/")) err(`${m.admin}/screen/element`, `"${tag}" must be a module this plugin ships under frontend/dist`);
+  } else if (adminDoc && adminDoc.screen) {
     const o = adminDoc.screen.operation;
-    const scope = Array.isArray(m.enableScopes) && !m.enableScopes.includes("system") ? "site" : "system";
+    const scope = screenScope;
     const token = scope === "site" ? "siteTokenHeader" : "userTokenHeader";
     const both = (opSecurity[o] || []).some((req) => req && "bearerAuth" in req && token in req);
     if (!opIds.has(o)) err(`${m.admin}/screen/operation`, `operation "${o}" is not in ${m.openapi || "the plugin's openapi"}`);
@@ -405,6 +443,11 @@ function validatePlugin(manifestPath) {
     if (!validators.dashboard(d)) { fmt(validators.dashboard.errors).forEach((e) => err(`${rel(f)}${e.path === "/" ? "" : e.path}`, e.message)); continue; }
     const used = [d.badge && d.badge.operation, d.action.kind === "run" ? d.action.operation : null, ...(d.action.sections || []).map((x) => x.operation)].filter(Boolean);
     for (const o of used) if (!opIds.has(o)) err(rel(f), `operation "${o}" is not in ${m.openapi || "the plugin's openapi"}`);
+    if (d.action.kind === "screen") {
+      const surface = d.surface === "site" ? "site" : "system";
+      if (!adminDoc || !adminDoc.screen) err(`${rel(f)}/action`, "opens this plugin's screen, and config/admin.yaml has none");
+      else if (surface !== screenScope) err(`${rel(f)}/action`, `this plugin's screen is drawn ${screenScope === "site" ? "in Site Settings; use surface: site" : "in the workbench; use surface: dashboard"}`);
+    }
     // a site-surface contribution runs for one site, so it calls that site's operations
     if (d.surface === "site") for (const o of used) if (opIds.has(o) && opScope[o] !== "site") err(rel(f), `operation "${o}" is system scope; a site-surface contribution calls site-scope operations`);
   }

@@ -14,6 +14,26 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Choosing what an import brings over (0.1.0 draft)
+- Change: `schema/core-contracts.yaml` (`import.platform`). `importer-cartridge` took `input.include`, and nothing said so to the screen, the CLI or an agent, so nobody could use it (https://github.com/haxtheweb/issues/issues/3585). `inspect` may answer `selectable`, the counted kinds a person can leave out; core offers the choice only then, and passes what they kept as `input.include`. An `include` that names none of the importer's kinds is an error; it used to bring everything over.
+- Upgrade recipe: nothing for an importer that brings everything over. One that can leave kinds out adds `selectable` to its `inspect` answer and honors `input.include` in `convert`.
+- Fixture: `optional-plugins/importer-cartridge/tests/cases/cartridge.yaml` (importer-cartridge-003, 007 and 011).
+
+### Packages run in an origin of their own (0.1.0 draft)
+- Change: manifest key `unpacksPackages`, the site route `GET /x/api/v1/plugins/<id>/unpacked/<path>` and the reserved sub-path `unpacked` (spec/02, spec/07 8.4). `ctx.archive.extract` could put a SCORM course in a site, and nothing could show it: `files/` sends every page as a download with scripts off, and a plugin's own operation answers JSON. Core now serves a plugin's package folder with a sandbox it alone decides. Merlin module programs get `upload(file)` (spec/07 7.2), and `.zip` joins the types a site accepts. Test cases get an `upload: { file, to }` step that puts a fixture in the site's files.
+- Upgrade recipe: a plugin that unpacks packages extracts to `files/haxcms-managed/packages/<id>/...`, sets `unpacksPackages: true` and points its frame at the route. An operation whose path starts with `/unpacked` needs another name; the validator refuses it.
+- Fixture: `optional-plugins/scorm`; scorm-001 to scorm-005.
+
+### Shipped records, and screens a plugin draws itself (0.1.0 draft)
+- Change: two things the views plugin needs (https://github.com/haxtheweb/issues/issues/2958). (1) spec/04 Shipped records, spec/13 `entities.shippedBy`: an entity marked `shippable` takes read-only records from other plugins in `registries/records/<entity>/`. (2) spec/07 7.1a A screen of its own: `admin.yaml` `screen.element` names an `admin`-role element, which reaches the plugin's operations through `pluginHost`; `action: { kind: screen }` gives a screen a menu entry. spec/10 no longer says views becomes required.
+- Upgrade recipe: nothing for a plugin; both are opt-in. A backend answers shipped records in `entities.get` and `entities.list`, refuses to save or delete one (409), adds `entities.shippedBy`, passes `screen.element` through in the plugin registry and marks that element `screen: true` in the contributions. One that runs the reference engine gets all of it with the next copy. A front end mounts the element on the plugin's page and stops loading `screen` elements at startup.
+- Fixture: conformance/fixtures/fx-records, fx-ships, fx-ships-soft, fx-ships-unrelated and fx-screen; `tests/check-shipped-records.mjs` on the reference engine in both runtimes. Cases entities-014 to entities-016 and plat-022 run on every backend; entities-017 (what a page shows) is prose.
+
+### Outside audits put their scores on core's cards (0.1.0 draft)
+- Change: `schema/core-contracts.yaml` (`insights.check`) and spec/13 (`fetch`). The SEO settings link to outside audits (https://github.com/haxtheweb/issues/issues/3575); a plugin can now fill in a service's score. `insights.check` gains the `url` input, `reason`, the names `audit.<service>` and one summary for scores, and says that such a result goes to its service only when `fresh` is set. `ctx.fetch` takes `timeoutMs`, because PageSpeed and ora work while the request waits. `ora` and `pagespeed` are the first two.
+- Upgrade recipe: nothing for a plugin. A backend serves `POST /x/api/v1/plugins/insights.check` with the site's credentials, which calls the contract and lists the installed plugins that could answer, and honors `timeoutMs` in its live fetch.
+- Fixture: `optional-plugins/ora/tests/cases/ora.yaml`, `optional-plugins/pagespeed/tests/cases/pagespeed.yaml`.
+
 ### A plugin's blocks count toward learner progress (0.1.0 draft)
 - Change: spec/07 (Element roles) and 8.3, new `xapi` in `schema/element-registry-entry.schema.json`, `harness/xapi-vocabulary.mjs`. Core knew what its own blocks track from a list built in, so a poll or any other plugin block was never waited for and showed as undeclared (https://github.com/haxtheweb/issues/issues/3507). `quick-poll` counts now; `page-feedback` and `pokeapi` say they send nothing.
 - Upgrade recipe: a plugin with a `role: block` element adds `xapi` to its registry file: what it sends, or `tracks: false` with a reason. If the element has a static `xapiVocabulary`, copy it. A backend serves the engine's `xapi` at `GET /x/api/v1/plugins/xapi.json` and names it in the page shell when it lists something; a static build writes it beside `registry.json`.
@@ -354,3 +374,13 @@ Entry format:
 - Change: new hooks `describe.before` / `describe.after` (spec/06, Describe). Core's schema.org graph says a public site is free to read with a zero-price Offer; `describe.before` lets a plugin add what the site sells (a `Service` or `Product` with its own `Offer`) or change the free-access flag and Offer (a paywall). Core keeps a returned graph only while it is a list of typed nodes and writes it escaped.
 - Upgrade recipe: none for existing plugins. A plugin that added its own schema.org `<script type="application/ld+json">` tag in `render.before.head` to describe products or services moves those nodes into `describe.before`, so the page carries one graph and agents don't read two different answers about price.
 - Fixture: `conformance/cases/hooks.yaml` (describe-001 to describe-004; describe-002, a site behind a login, is prose: the backends' own tests cover it), `conformance/fixtures/fx-describe`.
+
+### A site serves the files its plugins declare (0.1.0 draft)
+- Change: spec/13 (`files.writeManaged`) and spec/03. A backend serves a site's declared `managedFiles` at their path under the site while the plugin is active there, runs `rebuild` when a plugin that writes them is turned on for a site, and removes them when it is turned off. Until now a multi-site haxcms-nodejs served only the file names core knows, so a calendar feed answered 404 there (https://github.com/haxtheweb/issues/issues/3524), and a plugin that was off left its old files being served elsewhere.
+- Upgrade recipe: nothing for a plugin. Do not declare a file core writes, a page (`.html`), or a path under a private or core folder: it is not served or removed.
+- Fixture: haxcms-nodejs `test/unit/plugin-files.test.cjs`, haxcms-php `tests/Unit/PluginFilesTest.php`.
+
+### A plugin screen can ask for a file (0.1.0 draft)
+- Change: `schema/admin-screen.schema.json` and spec/07 (7.1a, Actions). An action may have `file` `{ accept, maxBytes, tooBig }`: the button asks for one text file, and its name and text are sent to the action's operation. A field's `description` is shown under it, as the schema always said.
+- Upgrade recipe: nothing for a plugin. An operation that takes a file answers 422 with what to do when `file` is missing: a workbench older than this sends the action without one.
+- Fixture: `optional-plugins/events/tests/cases/events.yaml` (events-014 to events-016).

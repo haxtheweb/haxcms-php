@@ -1,0 +1,17 @@
+# "Add SCORM course": upload a package or place one the site already has (frontend/dist/add-course-program.js)
+option:
+  title: Add SCORM course
+  icon: social:school
+  tags: [scorm, course, lesson, lms, package, zip]
+  path: HAX/insert/scorm
+  context: [HAX, "/"]
+  voice: add (a) scorm (course)
+  eventName: super-daemon-run-program
+  value:
+    name: Add SCORM course
+    machineName: scorm-add-course
+    placeholder: Find a course on this site
+program:
+  kind: module
+  module: frontend/dist/add-course-program.js
+  factory: createAddCourseProgram

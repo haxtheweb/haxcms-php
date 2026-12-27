@@ -1,0 +1,490 @@
+- id: events-001
+  title: "an event and a venue are added, changed and cancelled, and the calendar files follow"
+  operation: eventsCreate
+  given: "a site in New York with a venue"
+  when: "an evening event is added there in winter, moved to summer, then cancelled"
+  then: "times are kept in UTC with the right offset each season; the event stays in the calendar as cancelled, its sequence going up"
+  parityIgnore: [uuid]
+  run:
+    now: "2027-01-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records:
+      site: { title: "Icers; Club" }
+      venue: [{ uuid: v1, name: Pegula Ice Arena, room: Main rink, address: "1 Rink Rd, State College" }]
+      event: [{ uuid: e1, title: "Game, home", start: "2027-01-15T23:00:00.000Z", end: "2027-01-16T00:30:00.000Z", timeZone: America/New_York, status: scheduled, venue: v1, group: U10 A, category: Game, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }]
+    steps:
+      - save: { type: event, record: { uuid: e2, title: Practice, start: "2027-01-16 09:00", venue: v1, group: U10 A } }
+      - call: { operation: eventsUpdate, params: { id: e2 }, body: { start: "2027-01-15 18:00", end: "2027-01-15 19:00" } }
+        expect: { status: 200, body: { title: Practice, start: "2027-01-15T23:00:00.000Z", end: "2027-01-16T00:00:00.000Z", timeZone: America/New_York, status: scheduled, sequence: 1, updated: "2027-01-01T12:00:00.000Z" } }
+      - call: { operation: eventsUpdate, params: { id: e1 }, body: { start: "2027-07-15 18:00", end: "2027-07-15T19:30:00-04:00" } }
+        expect: { status: 200, body: { title: "Game, home", start: "2027-07-15T22:00:00.000Z", end: "2027-07-15T23:30:00.000Z", sequence: 1, venue: v1 } }
+      - call: { operation: eventsCancel, params: { id: e1 } }
+        expect: { status: 200, body: { status: cancelled, sequence: 2 } }
+      - managed: events-group-u10-a.ics
+        expect: { contains: ["X-WR-CALNAME:Icers\\; Club: U10 A\r\n", "UID:e1@", "SEQUENCE:2\r\nDTSTART:20270715T220000Z\r\nDTEND:20270715T233000Z\r\nSUMMARY:Game\\, home\r\nSTATUS:CANCELLED\r\nLOCATION:Pegula Ice Arena\\, Main rink\\, 1 Rink Rd\\, State College\r\n", "SUMMARY:Practice\r\nSTATUS:CONFIRMED"] }
+      - call: { operation: eventsGet, credentials: none, params: { id: e1 } }
+        expect: { status: 200, body: { status: cancelled, allDay: false, venue: { name: Pegula Ice Arena } } }
+      - call: { operation: eventsGet, credentials: none, params: { id: nope } }
+        expect: { status: 404 }
+- id: events-002
+  title: "what is not a real event is refused, for every writer"
+  operation: eventsCreate
+  given: "a site with nothing in it"
+  when: "events are written with no title, no time, a date that does not exist, an end before the start, mixed forms, an unknown zone, status, venue or page"
+  then: "422 each time with what to do, through the route or as an entity; nothing is stored"
+  run:
+    steps:
+      - call: { operation: eventsCreate, body: { start: "2027-01-15 18:00" } }
+        expect: { status: 422, message: "Give the event a title" }
+      - call: { operation: eventsCreate, body: { title: x } }
+        expect: { status: 422, message: "Write the start like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "Fri 1/15" } }
+        expect: { status: 422, message: "Write the start like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-30" } }
+        expect: { status: 422, message: "Write the start like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20 24:10" } }
+        expect: { status: 422, message: "Write the start like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20 10:00", end: "2027-02-20 09:00" } }
+        expect: { status: 422, message: "The end is before the start" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20 10:00", end: "2027-02-21" } }
+        expect: { status: 422, message: "the same way" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20 10:00", timeZone: EST } }
+        expect: { status: 422, message: "not a time zone" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20", status: HOLD } }
+        expect: { status: 422, message: "A status is one of" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20", venue: nowhere } }
+        expect: { status: 422, message: "That venue is not one" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-02-20", page: nowhere } }
+        expect: { status: 422, message: "That page is not one" }
+      - save: { type: event, record: { uuid: e1, title: x, start: soon } }
+        expect: { veto: true, message: "Write the start like" }
+      - call: { operation: eventsList, query: { from: "2000-01-01" } }
+        expect: { status: 200, body: { total: 0, events: [] } }
+- id: events-003
+  title: "a venue has one name, and stays while events use it"
+  operation: eventsVenueCreate
+  given: "a venue with an event"
+  when: "the same venue is added in other capitals, given a bad map link, then deleted before and after its event"
+  then: "409, 422, 409 and then deleted; a change to it shows on its events"
+  parityIgnore: [uuid]
+  run:
+    now: "2027-01-01T12:00:00Z"
+    records:
+      venue: [{ uuid: v1, name: Community Rink }]
+      event: [{ uuid: e1, title: Skate, start: "2027-02-20", timeZone: UTC, status: scheduled, venue: v1, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }]
+    steps:
+      - call: { operation: eventsVenueCreate, body: { name: COMMUNITY RINK } }
+        expect: { status: 409, message: "already there" }
+      - call: { operation: eventsVenueCreate, body: { name: COMMUNITY RINK, room: Sheet 2 } }
+        expect: { status: 200, body: { name: COMMUNITY RINK, room: Sheet 2 } }
+      - call: { operation: eventsVenueCreate, body: { name: Elsewhere, mapUrl: "javascript:alert(1)" } }
+        expect: { status: 422, message: "http://" }
+      - call: { operation: eventsVenueUpdate, params: { id: v1 }, body: { address: 5 Ice Ln } }
+        expect: { status: 200, body: { name: Community Rink, address: 5 Ice Ln } }
+      - managed: events.json
+        expect: { contains: ['"venue":{"uuid":"v1","name":"Community Rink","room":"","address":"5 Ice Ln","mapUrl":""}'] }
+      - call: { operation: eventsVenueDelete, params: { id: v1 } }
+        expect: { status: 409, message: "1 event uses this venue" }
+      - call: { operation: eventsDelete, params: { id: e1 } }
+        expect: { status: 200, body: { deleted: true } }
+      - call: { operation: eventsVenueDelete, params: { id: v1 } }
+        expect: { status: 200 }
+      - call: { operation: eventsVenueDelete, params: { id: v1 } }
+        expect: { status: 404 }
+- id: events-004
+  title: "visitors list what is coming, by group, category or dates; changing anything needs an editor"
+  operation: eventsList
+  given: "a past event, one going on, an all-day event today and one next month"
+  when: "a visitor lists events, one group, a range, and tries to add one"
+  then: "only what is not over, in time order; an all-day event lasts until its day ends where it happens; 401 or 403 for the change"
+  run:
+    now: "2027-03-10T03:00:00Z"
+    settings: { timeZone: America/New_York }
+    records:
+      event:
+        - { uuid: old, title: Old, start: "2027-03-01T15:00:00.000Z", timeZone: UTC, status: scheduled, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: next, title: Next, start: "2027-04-01T15:00:00.000Z", timeZone: UTC, status: scheduled, group: A, category: Talk, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: "on", title: On now, start: "2027-03-10T02:30:00.000Z", end: "2027-03-10T04:00:00.000Z", timeZone: UTC, status: scheduled, group: B, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: day, title: All day, start: "2027-03-09", timeZone: America/New_York, status: scheduled, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+    steps:
+      - call: { operation: eventsList, credentials: none }
+        expect: { status: 200, body: { timeZone: America/New_York, total: 3, events: [{ uuid: day, allDay: true }, { uuid: "on" }, { uuid: next }] } }
+      - call: { operation: eventsList, credentials: none, query: { group: A } }
+        expect: { body: { total: 1, events: [{ uuid: next }] } }
+      - call: { operation: eventsList, credentials: none, query: { from: "2027-02-01", to: "2027-03-09", limit: 1 } }
+        expect: { body: { total: 1, events: [{ uuid: old }] } }
+      - call: { operation: eventsList, credentials: none, query: { from: tomorrow } }
+        expect: { status: 422 }
+      - call: { operation: eventsList, credentials: none, query: { category: Talk, limit: 1 } }
+        expect: { body: { total: 1, events: [{ uuid: next }] } }
+      - call: { operation: eventsCreate, credentials: none, body: { title: x, start: "2027-05-01" } }
+        expect: { status: 401 }
+- id: events-005
+  title: "calendar files hold to iCalendar: folded lines, all-day ends, escaped text, names that share nothing"
+  hook: rebuild.after
+  given: "a long accented description, a three-day event, a postponed one, two groups whose names differ only in punctuation"
+  when: "the site rebuilds"
+  then: "no line is over 75 bytes; the last day is included; postponed says so; each group has its own file; an unpublished page is never linked"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    records:
+      page: [{ id: p1, slug: camp, title: Camp, metadata: { published: true } }, { id: p2, slug: secret, title: Secret, metadata: { published: false } }]
+      event:
+        - { uuid: camp, title: Camp, start: "2027-06-01", end: "2027-06-03", timeZone: UTC, status: scheduled, page: p1, group: "U-10", description: "Été à la patinoire: apportez vos patins, un casque, des gants et beaucoup d'énergie\nMerci; à bientôt", sequence: 3, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: late, title: Final, start: "2027-06-05T10:00:00.000Z", timeZone: UTC, status: postponed, page: p2, group: "U 10", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: maybe, title: Maybe, start: "2027-06-06T10:00:00.000Z", timeZone: UTC, status: tentative, group: "日本語", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+    steps:
+      - rebuild: {}
+      - managed: events.ics
+        expect: { contains: ["DTSTART;VALUE=DATE:20270601\r\nDTEND;VALUE=DATE:20270604\r\n", "DESCRIPTION:Été à la patinoire: apportez vos patins\\, un casque\\, des ga\r\n nts et beaucoup d'énergie\\nMerci\\; à bientôt\r\n", "/camp\r\n", "DTSTART:20270605T100000Z\r\nSUMMARY:Postponed: Final\r\nSTATUS:TENTATIVE"], notContains: [secret] }
+      - managed: events.json
+        expect: { contains: ['"link":"camp"', '"file":"events-group-u-10-'], notContains: [secret] }
+      - managed: events-group-u-10.ics
+        expect: { contains: ["UID:late@"], notContains: ["UID:camp@"] }
+- id: events-006
+  title: "the calendar of a group nothing is in any more is emptied, so subscribers do not keep old events"
+  hook: entity.after.update
+  given: "the only event of group A"
+  when: "it moves to group B"
+  then: "A's calendar has no events; B's has it; only B is offered"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    records: { event: [{ uuid: e1, title: Talk, start: "2027-06-01", timeZone: UTC, status: scheduled, group: A, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }] }
+    steps:
+      - call: { operation: eventsUpdate, params: { id: e1 }, body: { group: A } }
+      - call: { operation: eventsUpdate, params: { id: e1 }, body: { group: B } }
+      - managed: events-group-a.ics
+        expect: { contains: ["END:VCALENDAR"], notContains: [VEVENT] }
+      - managed: events-group-b.ics
+        expect: { contains: ["UID:e1@"] }
+      - managed: events.json
+        expect: { contains: ['"name":"B"'], notContains: ['"name":"A"'] }
+- id: events-007
+  title: "a page that shows events says so to search engines and agents"
+  hook: describe.before
+  given: "a page with a block for group A; events in A and B, one tentative, one over, one about the page"
+  when: "the page renders"
+  then: "schema.org Event nodes for A's coming events and the page's own; not B's, not the tentative one, not the past one"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    records:
+      page: [{ id: p1, slug: games, title: Games, content: "<event-schedule group=\"A &amp; B\" layout='month'></event-schedule>" }]
+      venue: [{ uuid: v1, name: Rink, room: Sheet 1, address: 5 Ice Ln }]
+      event:
+        - { uuid: e1, title: "Game </script>", start: "2027-06-01T10:00:00.000Z", end: "2027-06-01T11:00:00.000Z", timeZone: UTC, status: cancelled, group: "A & B", venue: v1, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: e2, title: Other, start: "2027-06-01", timeZone: UTC, status: scheduled, group: B, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: e3, title: Hold, start: "2027-06-02", timeZone: UTC, status: tentative, group: "A & B", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: e4, title: Past, start: "2026-06-02", timeZone: UTC, status: scheduled, group: "A & B", sequence: 0, updated: "2026-01-01T00:00:00.000Z" }
+        - { uuid: e5, title: About, start: "2027-06-03", timeZone: UTC, status: scheduled, page: p1, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+    steps:
+      - render: { page: { id: p1, slug: games, content: "<event-schedule group=\"A &amp; B\"></event-schedule>" } }
+        expect: { contains: ['"@type":"Event"', '"name":"Game \u003c/script>"', '"startDate":"2027-06-01T10:00:00.000Z"', "https://schema.org/EventCancelled", '"location":{"@type":"Place","name":"Rink, Sheet 1","address":"5 Ice Ln"}', '"name":"About"'], notContains: ['"name":"Other"', '"name":"Hold"', '"name":"Past"'] }
+- id: events-008
+  title: "everything can be done from the screen"
+  operation: eventsScreen
+  given: "a venue and an event on the screen"
+  when: "a venue is added, the event opened and moved there, checked and cancelled, then deleted; another one is chosen but not applied before saving"
+  then: "each says what happened; the choice that was not applied is refused, so one event's values never land on another"
+  parityIgnore: [uuid]
+  run:
+    now: "2027-01-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records:
+      page: [{ id: p1, slug: a, title: A page }]
+      venue: [{ uuid: v1, name: Rink }]
+      event: [{ uuid: e1, title: Talk, start: "2027-06-01T14:00:00.000Z", timeZone: America/New_York, status: scheduled, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }]
+    steps:
+      - call: { operation: eventsScreen }
+        expect: { status: 200, body: { title: Events, query: { edit: "", page: 1, pageSize: 25 } } }
+      - call: { operation: eventsScreen, query: { edit: "event:e1" } }
+        expect: { status: 200, body: { query: { edit: "event:e1" } }, contains: ["2027-06-01 10:00", "Save event"] }
+      - call: { operation: eventsScreen, query: { edit: "venue:v1" } }
+        expect: { status: 200, contains: ["Save venue", "Map link"] }
+      - call: { operation: eventsScreen, query: { edit: venue } }
+        expect: { status: 200, contains: ["Add venue"] }
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Talk, start: "2027-06-02 10:00", end: "", venue: v1, page: p1 } } }
+        expect: { status: 200, body: { message: Event saved } }
+      - call: { operation: eventsScreenSave, body: { edit: "", filters: { edit: "event:e1", title: Wrong, start: "2027-06-02 10:00" } } }
+        expect: { status: 409, message: "Apply your choice" }
+      - call: { operation: eventsScreenSave, body: { edit: "", filters: { edit: "", title: "", start: "" } } }
+        expect: { status: 422, message: "Give the event a title" }
+      - call: { operation: eventsScreenDelete, body: { ids: ["venue:v1"] } }
+        expect: { body: { message: "Deleted 0. Kept 1 venue that events use" } }
+      - call: { operation: eventsScreenCancel, body: { ids: ["event:e1", "venue:v1", "junk"] } }
+        expect: { body: { message: "Cancelled 1 event" } }
+      - call: { operation: eventsScreenDelete, body: { ids: ["venue:v1", "event:e1"] } }
+        expect: { body: { message: "Deleted 2" } }
+      - call: { operation: eventsScreen, credentials: none }
+        expect: { status: 401 }
+- id: events-009
+  title: "the site's time zone must be a real one"
+  hook: config.before.save
+  given: "the settings form"
+  when: "a zone nobody knows is saved, then a real one"
+  then: "422 for the first"
+  run:
+    steps:
+      - config: { plugin: events, values: { timeZone: Eastern } }
+        expect: { status: 422, message: "not a time zone" }
+      - config: { plugin: events, values: { timeZone: America/New_York } }
+        expect: { status: 200 }
+      - managed: events.json
+        expect: { contains: ['"timeZone":"America/New_York"'] }
+- id: events-010
+  title: "an event that repeats keeps its hour through a clock change, and is written out date by date"
+  operation: eventsCreate
+  given: "a site in New York"
+  when: "a Friday evening practice repeats weekly over the March clock change, one date is skipped and one cancelled"
+  then: "18:00 each time in its own zone; the skipped date is nowhere; the cancelled one stays, marked; each date has its own id"
+  run:
+    now: "2027-03-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records:
+      page: [{ id: p1, slug: practice, title: Practice }]
+      event: [{ uuid: e1, title: Practice, start: "2027-03-05T23:00:00.000Z", end: "2027-03-06T00:30:00.000Z", timeZone: America/New_York, status: scheduled, group: U10, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }]
+    steps:
+      - call: { operation: eventsUpdate, params: { id: e1 }, body: { repeats: "rrule:freq=weekly;count=5;byday=fr", skip: "2027-03-19", page: p1 } }
+        expect: { status: 200, body: { repeats: "FREQ=WEEKLY;UNTIL=20270402", skip: "2027-03-19", sequence: 1 } }
+      - call: { operation: eventsCancel, params: { id: e1 }, body: { date: "2027-03-26" } }
+        expect: { status: 200, body: { status: scheduled, cancelledOn: "2027-03-26", sequence: 2 } }
+      - call: { operation: eventsCancel, params: { id: e1 }, body: { date: "2027-03-19" } }
+        expect: { status: 422, message: "It does not happen on 2027-03-19" }
+      - call: { operation: eventsCancel, params: { id: e1 }, body: { date: "2027-03-20" } }
+        expect: { status: 422, message: "It does not happen on 2027-03-20" }
+      - call: { operation: eventsList, credentials: none, query: { group: U10 } }
+        expect: { status: 200, body: { total: 4, events: [{ uuid: e1, occurrence: "2027-03-05", start: "2027-03-05T23:00:00.000Z" }, { occurrence: "2027-03-12", start: "2027-03-12T23:00:00.000Z", end: "2027-03-13T00:30:00.000Z" }, { occurrence: "2027-03-26", start: "2027-03-26T22:00:00.000Z", status: cancelled }, { occurrence: "2027-04-02", start: "2027-04-02T22:00:00.000Z", status: scheduled }] } }
+      - call: { operation: eventsList, credentials: none, query: { from: "2027-03-20", to: "2027-04-01" } }
+        expect: { body: { total: 1, events: [{ occurrence: "2027-03-26" }] } }
+      - managed: events-group-u10.ics
+        expect: { contains: ["UID:e1-20270305@", "DTSTART:20270312T230000Z\r\nDTEND:20270313T003000Z\r\n", "UID:e1-20270326@", "DTSTART:20270326T220000Z\r\nDTEND:20270326T233000Z\r\nSUMMARY:Practice\r\nSTATUS:CANCELLED"], notContains: [RRULE, "20270319"] }
+      - managed: events.json
+        expect: { contains: ['"times":[{"occurrence":"2027-03-05"', '"occurrence":"2027-03-26","start":"2027-03-26T22:00:00.000Z","end":"2027-03-26T23:30:00.000Z","status":"cancelled"'] }
+      - render: { page: { id: p1, slug: practice, content: "<p>x</p>" } }
+        expect: { contains: ['"startDate":"2027-03-05T23:00:00.000Z"'], notContains: ['"startDate":"2027-03-12T23:00:00.000Z"'] }
+- id: events-011
+  title: "how an event repeats is held to what can be kept, whoever writes it"
+  operation: eventsCreate
+  given: "a site with nothing in it"
+  when: "rules are written with a wrong day, a last date before the first, both ends, parts that are not supported, and in other words for the same thing"
+  then: "422 with what to do; a rule that says the same thing twice is kept once; an event that stops repeating keeps no dates"
+  parityIgnore: [uuid]
+  run:
+    now: "2027-01-01T12:00:00Z"
+    steps:
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=WEEKLY;BYDAY=MO,WE" } }
+        expect: { status: 422, message: "The first date is a Friday: add Fri" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=MONTHLY;BYDAY=2FR" } }
+        expect: { status: 422, message: "is not one of the days it repeats on" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=DAILY;UNTIL=20270114" } }
+        expect: { status: 422, message: "The last date is before the first" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=DAILY;UNTIL=20270120;COUNT=3" } }
+        expect: { status: 422, message: "not both" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=HOURLY" } }
+        expect: { status: 422, message: "DAILY, WEEKLY, MONTHLY or YEARLY" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=MONTHLY;BYSETPOS=2" } }
+        expect: { status: 422, message: "BYSETPOS" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: weekly } }
+        expect: { status: 422, message: "Write how it repeats like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=DAILY;INTERVAL=0" } }
+        expect: { status: 422, message: "every 1 to 99" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15", repeats: "FREQ=DAILY", skip: "Jan 16" } }
+        expect: { status: 422, message: "Write dates like" }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-15 18:00", repeats: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=15;WKST=SU;UNTIL=20290115T120000Z" } }
+        expect: { status: 200, body: { repeats: "FREQ=YEARLY;UNTIL=20290114" } }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-29", repeats: "FREQ=MONTHLY;INTERVAL=2;BYDAY=-1FR", skip: "2027-05-28 2027-03-26,2027-03-26" } }
+        expect: { status: 200, body: { repeats: "FREQ=MONTHLY;INTERVAL=2;BYDAY=-1FR", skip: "2027-03-26, 2027-05-28" } }
+      - call: { operation: eventsCreate, body: { title: x, start: "2027-01-29", skip: "2027-03-26" } }
+        expect: { status: 200, body: { repeats: "", skip: "" } }
+- id: events-012
+  title: "an event that goes on is written two years ahead, and only while there is something left"
+  hook: rebuild.after
+  given: "a yearly event on 29 February, a monthly one on the 31st that began long ago, and a daily one that ended"
+  when: "the site rebuilds"
+  then: "months and years without that day are passed over; dates stop two years on; the one that ended is gone"
+  run:
+    now: "2027-01-10T12:00:00Z"
+    records:
+      event:
+        - { uuid: leap, title: Leap, start: "2024-02-29", timeZone: UTC, status: scheduled, repeats: "FREQ=YEARLY", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: end, title: Month end, start: "2020-01-31", timeZone: UTC, status: scheduled, repeats: "FREQ=MONTHLY", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: done, title: Done, start: "2025-01-01", timeZone: UTC, status: scheduled, repeats: "FREQ=DAILY;UNTIL=20250601", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+    steps:
+      - rebuild: {}
+      - managed: events.ics
+        expect: { contains: ["UID:leap-20280229@", "UID:end-20270131@", "UID:end-20270331@", "UID:end-20281231@"], notContains: ["UID:done", "leap-2027", "20270228", "UID:end-20290131@", "UID:end-20251231@"] }
+      - call: { operation: eventsList, credentials: none, query: { from: "2050-03-01", to: "2050-04-01" } }
+        expect: { body: { total: 1, events: [{ uuid: end, occurrence: "2050-03-31" }] } }
+- id: events-013
+  title: "repeating is set on the screen in plain words"
+  operation: eventsScreenSave
+  given: "an event on the second Tuesday of a month"
+  when: "it is made monthly on that weekday, then weekly on two days with a last date and a date that is not one of them"
+  then: "the form reads back what was chosen; the table says it in words; the date that does not fit is pointed out"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records: { event: [{ uuid: e1, title: Board, start: "2027-01-12T23:00:00.000Z", timeZone: America/New_York, status: scheduled, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }] }
+    steps:
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Board, start: "2027-01-12 18:00", freq: MONTHLYDAY, every: 1, days: "", until: "" } } }
+        expect: { status: 200, body: { message: Event saved } }
+      - call: { operation: eventsScreen, query: { edit: "event:e1" } }
+        expect: { status: 200, contains: ["Every month on the second Tuesday", '"freq":"MONTHLYDAY"'] }
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Board, start: "2027-01-12 18:00", freq: WEEKLY, every: "2", days: "thursday, Tue", until: "2027-05-01", skip: "2027-01-19", cancelledOn: "2027-01-14" } } }
+        expect: { status: 200, body: { message: "Event saved. It does not happen on 2027-01-19 anyway: check that date" } }
+      - call: { operation: eventsScreen, query: { edit: "event:e1" } }
+        expect: { status: 200, contains: ["Every 2 weeks on Tue, Thu until 2027-05-01", '"days":"Tue, Thu"', '"until":"2027-05-01"'] }
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Board, start: "2027-01-12 18:00", freq: WEEKLY, days: "someday" } } }
+        expect: { status: 422, message: "Write the days like Mon, Wed" }
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Board, start: "2027-01-12 18:00", freq: DAILY, days: "Mon" } } }
+        expect: { status: 422, message: "Days go with every week" }
+      - call: { operation: eventsScreenSave, body: { edit: "event:e1", filters: { edit: "event:e1", title: Board, start: "2027-01-12 18:00", freq: "", every: 1 } } }
+        expect: { status: 200, body: { message: Event saved } }
+      - call: { operation: eventsGet, credentials: none, params: { id: e1 } }
+        expect: { body: { repeats: "", skip: "", cancelledOn: "" } }
+- id: events-014
+  title: "a messy schedule is looked over before anything is added"
+  operation: eventsImport
+  given: "a CSV with near names, a placeholder, a cut title, missing years, a past date, a row twice and one that can't be read"
+  when: "it is imported, accepted too early, decided on, accepted, and imported again with one time changed"
+  then: "the review names each problem and asks about near names; nothing is stored until then; the second time changes one event and adds none"
+  run:
+    now: "2027-01-10T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records:
+      venue: [{ uuid: v1, name: Pegula Ice Arena, room: "", address: "", mapUrl: "" }]
+      event: [{ uuid: e1, title: Old one, start: "2027-02-01T23:00:00.000Z", timeZone: America/New_York, status: scheduled, group: Icers U12, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }]
+    steps:
+      - call: { operation: eventsImport, body: { file: { name: schedule.csv, text: "Winter schedule,,,,\nEvent,Date,Time,Location,Team\nPractice,1/15/2027,6-7:30 PM,Pegula Ice Arena,Icers U12\nPractice,1/22/2027,6:00 PM,Pegula Community Rink,Icrs U12\n\"Game vs. Wild (away\",Sat Jan 23,TBD,\"Main Rink, Bellefonte\",Icers U14\nHOLD,Feb 6,9am-noon,,\nTryouts,1/2/2027,5pm,Pegula Ice Arena,\nPractice,1/15/2027,6-7:30 PM,Pegula Ice Arena,Icers U12\nBanquet,someday,,,\n" } } }
+        expect: { status: 200, body: { message: "Read 7 events. Look them over, then add them" } }
+      - call: { operation: eventsList, credentials: none }
+        expect: { body: { total: 1 } }
+      - call: { operation: eventsScreen }
+        expect:
+          status: 200
+          contains: ["Venue: Pegula Community Rink", "Same as Pegula Ice Arena", "Group: Icrs U12", "Same as Icers U12", "Choose for 2 names", "In the file twice", "Over already", "A placeholder; added as tentative", "Its title may be cut off", "No year; taken as 2027", "Its time is not known yet", "Can't read the date", "2027-01-15 18:00", "2027-01-15 19:30", "Main Rink, Bellefonte (new)"]
+          notContains: ["Group: Icers U14"]
+      - call: { operation: eventsImportAccept, body: { filters: {} } }
+        expect: { status: 422, message: "Choose first: Venue: Pegula Community Rink; Group: Icrs U12" }
+      - call: { operation: eventsScreen, query: { venue1: v1, group1: "is:Icers U12" } }
+        expect: { status: 200, notContains: ["Choose for"], contains: ["Add 4 events to the site"] }
+      - call: { operation: eventsImportAccept, body: { filters: { venue1: v1, group1: "is:Icers U12" } } }
+        expect: { status: 200, body: { message: "Added 4 events, added 1 venue" } }
+      - call: { operation: eventsList, credentials: none }
+        expect: { contains: ["2027-01-15T23:00:00.000Z", "2027-01-16T00:30:00.000Z", '"title":"HOLD"'], notContains: ["Tryouts", "Banquet", "Icrs"], body: { total: 5 } }
+      - managed: events.ics
+        expect: { contains: ["SUMMARY:Practice", "LOCATION:Main Rink\\, Bellefonte"], notContains: [Tryouts] }
+      - call: { operation: eventsImport, body: { file: { name: schedule.csv, text: "Event,Date,Time,Location,Team\nPractice,1/15/2027,8:00 PM,Pegula Ice Arena,Icers U12\nPractice,1/22/2027,6:00 PM,Pegula Ice Arena,Icers U12\n" } } }
+        expect: { status: 200 }
+      - call: { operation: eventsScreen }
+        expect: { status: 200, contains: ["Changes its start, end", "No change", "Add 1 event to the site"] }
+      - call: { operation: eventsImportAccept, body: { filters: {} } }
+        expect: { status: 200, body: { message: "Updated 1" } }
+      - call: { operation: eventsList, credentials: none }
+        expect: { contains: ["2027-01-16T01:00:00.000Z"], notContains: ["2027-01-15T23:00:00.000Z"], body: { total: 5 } }
+      - call: { operation: eventsImportAccept, body: {} }
+        expect: { status: 404 }
+- id: events-015
+  title: "a calendar file brings its zones, repeats and exceptions"
+  operation: eventsImport
+  given: "an .ics with an Outlook zone, a weekly event with a date left out, one moved and one cancelled, an all-day event, a length instead of an end, and a rule that can't be kept"
+  when: "it is imported and added"
+  then: "times are right in their zone; the moved date stands by itself; the last day is the one before the file's end; the rule that can't be kept is said"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    steps:
+      - call:
+          operation: eventsImport
+          body:
+            file:
+              name: club.ics
+              text: "BEGIN:VCALENDAR\r\nX-WR-TIMEZONE:America/Chicago\r\nBEGIN:VTIMEZONE\r\nTZID:Eastern Standard Time\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:a@club\r\nSUMMARY:Weekly skate\\, all\r\n  ages\r\nDTSTART;TZID=\"Eastern Standard Time\":20270107T180000\r\nDTEND;TZID=\"Eastern Standard Time\":20270107T190000\r\nRRULE:FREQ=WEEKLY;COUNT=5\r\nEXDATE;TZID=Eastern Standard Time:20270114T180000\r\nLOCATION:Town Rink\r\nBEGIN:VALARM\r\nSUMMARY:Alarm\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:a@club\r\nRECURRENCE-ID;TZID=Eastern Standard Time:20270121T180000\r\nSUMMARY:Weekly skate moved\r\nDTSTART;TZID=Eastern Standard Time:20270122T200000\r\nDURATION:PT90M\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:a@club\r\nRECURRENCE-ID;TZID=Eastern Standard Time:20270128T180000\r\nSTATUS:CANCELLED\r\nSUMMARY:Weekly skate\r\nDTSTART;TZID=Eastern Standard Time:20270128T180000\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:b@club\r\nSUMMARY:Camp\r\nDTSTART;VALUE=DATE:20270614\r\nDTEND;VALUE=DATE:20270619\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:c@club\r\nSUMMARY:Odd one\r\nDTSTART:20270301T150000Z\r\nRRULE:FREQ=HOURLY\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        expect: { status: 200, body: { message: "Read 4 events. Look them over, then add them" } }
+      - call: { operation: eventsScreen }
+        expect: { status: 200, contains: ["2027-01-07 18:00", "2027-01-22 21:30", "2027-06-18", "It repeats in a way that can't be kept", "Every week until 2027-02-04", "2027-03-01 09:00"], notContains: ["Dates like", "Alarm"] }
+      - call: { operation: eventsImportAccept, body: { filters: {} } }
+        expect: { status: 200, body: { message: "Added 4 events, added 1 venue" } }
+      - managed: events.ics
+        expect: { contains: ["DTSTART:20270107T230000Z", "DTSTART:20270123T010000Z", "SUMMARY:Weekly skate\\, all ages"], notContains: ["DTSTART:20270114T230000Z", "DTSTART:20270121T230000Z"] }
+- id: events-016
+  title: "a file that is not a schedule is refused, and an import can be discarded"
+  operation: eventsImport
+  given: "nothing waiting"
+  when: "an empty file, a spreadsheet, a list without columns and an empty calendar are sent, then a European CSV that is discarded"
+  then: "422 each time with what to do; day-first dates are found out from the file; after discarding, the usual screen is back"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    steps:
+      - call: { operation: eventsImport, body: { file: { name: a.csv, text: " \n" } } }
+        expect: { status: 422, message: "Choose a .csv or .ics file" }
+      - call: { operation: eventsImport, body: {} }
+        expect: { status: 422 }
+      - call: { operation: eventsImport, body: { file: { name: a.xlsx, text: "PK\u0003\u0004zip" } } }
+        expect: { status: 422, message: "save it as CSV" }
+      - call: { operation: eventsImport, body: { file: { name: a.csv, text: "one,two\n1,2\n" } } }
+        expect: { status: 422, message: "at least Title and Date" }
+      - call: { operation: eventsImport, body: { file: { name: a.ics, text: "BEGIN:VCALENDAR\nEND:VCALENDAR\n" } } }
+        expect: { status: 422, message: "no events in that calendar" }
+      - call: { operation: eventsImport, body: { file: { name: eu.csv, text: "Name;When;Start;End;Status;Team;Location\nKonzert;03.04.2027;19:30;22:00;;Team A;Halle Rink 1\nProbe;15.04.2027;19:30;01:00;cancelled;Team B;Halle Rink 2\n" } } }
+        expect: { status: 200 }
+      - call: { operation: eventsScreen }
+        expect: { status: 200, contains: ["2027-04-03 19:30", "2027-04-16 01:00", '"dates":"dmy"', '"status":"cancelled"', "Halle Rink 2 (new)"], notContains: ["Group: ", "Venue: "] }
+      - call: { operation: eventsImportDiscard, body: {} }
+        expect: { status: 200 }
+      - call: { operation: eventsScreen }
+        expect: { status: 200, contains: ["Import a schedule", "No events yet."] }
+- id: events-017
+  title: "the site's own calendar comes back without adding anything twice"
+  operation: eventsImport
+  given: "an event of this site, one of its events that repeats, and its calendar file with one title changed"
+  when: "the file is imported"
+  then: "the event is changed, not added; the dates of the one that repeats are left out; another site's event with the same id is new"
+  run:
+    now: "2027-01-01T12:00:00Z"
+    records:
+      event:
+        - { uuid: event-abc-1, title: Board, start: "2027-02-01T18:00:00.000Z", timeZone: UTC, status: scheduled, sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+        - { uuid: event-abc-2, title: Skate, start: "2027-02-02T18:00:00.000Z", timeZone: UTC, status: scheduled, repeats: "FREQ=WEEKLY", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }
+    steps:
+      - rebuild: {}
+      - managed: events.ics
+        capture: { site: "body ~ UID:event-abc-1@([0-9a-f-]+)" }
+        expect: { contains: ["UID:event-abc-1@"] }
+      - call: { operation: eventsImport, body: { file: { name: events.ics, text: "BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:event-abc-1@{{$site}}\nSUMMARY:Board meeting\nSTATUS:CONFIRMED\nDTSTART:20270201T180000Z\nEND:VEVENT\nBEGIN:VEVENT\nUID:event-abc-2-20270209@{{$site}}\nSUMMARY:Skate\nDTSTART:20270209T180000Z\nEND:VEVENT\nBEGIN:VEVENT\nUID:event-abc-1@another-site\nSUMMARY:Theirs\nDTSTART:20270301T180000Z\nEND:VEVENT\nEND:VCALENDAR\n" } } }
+        expect: { status: 200 }
+      - call: { operation: eventsScreen }
+        expect: { status: 200, contains: ["Changes its title", "One date of an event that is here already", "Add 2 events to the site"] }
+      - call: { operation: eventsImportAccept, body: { filters: {} } }
+        expect: { status: 200, body: { message: "Added 1 event, updated 1" } }
+      - call: { operation: eventsGet, credentials: none, params: { id: event-abc-1 } }
+        expect: { body: { title: Board meeting } }
+- id: events-018
+  title: "an agent over MCP adds and changes events, and can't take one away"
+  operation: eventsAgentAdd
+  given: "an event that repeats"
+  when: "an agent adds one, renames and moves the other, then tries to cancel it, drop a date, end it early and put its cancelling in a new event"
+  then: "added and changed; 422 for the rest, and the event still happens"
+  parityIgnore: [uuid]
+  run:
+    now: "2027-01-01T12:00:00Z"
+    settings: { timeZone: America/New_York }
+    records: { event: [{ uuid: e1, title: Skate, start: "2027-01-05T23:00:00.000Z", timeZone: America/New_York, status: scheduled, repeats: "FREQ=WEEKLY", sequence: 0, updated: "2027-01-01T00:00:00.000Z" }] }
+    steps:
+      - call: { operation: eventsAgentAdd, body: { title: Banquet, start: "2027-03-01 18:00", tentative: true } }
+        expect: { status: 200, body: { title: Banquet, status: tentative, start: "2027-03-01T23:00:00.000Z" } }
+      - call: { operation: eventsAgentChange, params: { id: e1 }, body: { title: Open skate, start: "2027-01-05 19:00" } }
+        expect: { status: 200, body: { title: Open skate, start: "2027-01-06T00:00:00.000Z", repeats: "FREQ=WEEKLY", status: scheduled, sequence: 1 } }
+      - call: { operation: eventsAgentChange, params: { id: e1 }, body: { status: cancelled } }
+        expect: { status: 422, message: "Agents can't set status" }
+      - call: { operation: eventsAgentChange, params: { id: e1 }, body: { skip: "2027-01-12", cancelledOn: "2027-01-19" } }
+        expect: { status: 422, message: "Agents can't set cancelledOn, skip" }
+      - call: { operation: eventsAgentChange, params: { id: e1 }, body: { repeats: "FREQ=WEEKLY;UNTIL=20270106" } }
+        expect: { status: 422, message: "Agents can't set repeats" }
+      - call: { operation: eventsAgentAdd, body: { title: X, start: "2027-03-01", status: cancelled } }
+        expect: { status: 422, message: "Agents can't set status" }
+      - call: { operation: eventsAgentChange, params: { id: nothing }, body: { title: X } }
+        expect: { status: 404 }
+      - call: { operation: eventsAgentAdd, credentials: none, body: { title: X, start: "2027-03-01" } }
+        expect: { status: 401 }
+      - call: { operation: eventsGet, credentials: none, params: { id: e1 } }
+        expect: { body: { status: scheduled, repeats: "FREQ=WEEKLY", skip: "", cancelledOn: "" } }

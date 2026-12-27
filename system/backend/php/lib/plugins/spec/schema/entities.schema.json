@@ -73,6 +73,10 @@
           },
           "personalData": {
             "type": "boolean"
+          },
+          "shippable": {
+            "type": "boolean",
+            "description": "Other plugins may ship read-only records of this entity in registries/records/<entity>/ (spec/04, Shipped records). Needs a store and the uuid primary key."
           }
         },
         "allOf": [

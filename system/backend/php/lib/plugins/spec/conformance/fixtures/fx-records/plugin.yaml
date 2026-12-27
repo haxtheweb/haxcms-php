@@ -1,0 +1,13 @@
+specVersion: "0.1.0"
+id: fx-records
+uuid: 3f0f7f0a-3c1b-4c52-8f64-0c8d1f6b7a10
+title: fx-records (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml

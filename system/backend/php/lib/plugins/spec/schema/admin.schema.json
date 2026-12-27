@@ -19,10 +19,11 @@
     "screen": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["operation"],
-      "description": "The plugin's own dashboard. The workbench calls this GET operation and draws the screen document it answers (schema/admin-screen.schema.json); paging, filters and actions call it again with new query values, so the backend plugin decides what is shown. The validator checks the operation exists, is a GET, is system scope and requires both credentials.",
+      "oneOf": [{ "required": ["operation"] }, { "required": ["element"] }],
+      "description": "The plugin's own dashboard, one of two kinds. operation: the workbench calls this GET operation and draws the screen document it answers (schema/admin-screen.schema.json); paging, filters and actions call it again with new query values, so the backend plugin decides what is shown. The validator checks the operation exists, is a GET, is system scope and requires both credentials. element: the plugin's own front-end element, for a screen the screen blocks cannot draw (spec/07, A screen of its own); an entry in registries/elements with role admin and a module under frontend/dist.",
       "properties": {
-        "operation": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" }
+        "operation": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+        "element": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$" }
       }
     }
   }

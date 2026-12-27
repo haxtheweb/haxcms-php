@@ -272,7 +272,7 @@ function demoMarkup(dir, el) {
 }
 
 function pageHtml(moduleUrl, body) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>plugin check</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>plugin check</title><script>/* as a site's build.js does, for libraries that ask */globalThis.process={env:{NODE_ENV:"production"}};</script>
 <style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;margin:16px;background:Canvas;color:CanvasText}</style></head>
 <body><main><h1>Plugin check</h1>${body}</main><script type="module" src="${moduleUrl}"></script></body></html>`;
 }
@@ -310,8 +310,13 @@ async function checkElement(dir, el) {
   for (const scheme of ["light", "dark"]) {
     const { page, problems } = await openPage(html, { scheme });
     try {
+      // a module that awaits the modules it uses defines its element once they are in, however long that takes
+      const defined = await page.evaluate(async (tag) => {
+        await Promise.race([customElements.whenDefined(tag), new Promise((r) => setTimeout(r, 5000))]);
+        await new Promise((r) => setTimeout(r, 100));
+        return !!customElements.get(tag);
+      }, el.tag);
       errors.push(...problems.map((p) => `[${scheme}] ${p}`));
-      const defined = await page.evaluate((tag) => !!customElements.get(tag), el.tag);
       if (!defined) {
         errors.push(`[${scheme}] customElements has no ${el.tag} after loading ${el.path}`);
         continue;

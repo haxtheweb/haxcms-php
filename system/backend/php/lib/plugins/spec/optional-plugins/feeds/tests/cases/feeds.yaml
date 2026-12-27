@@ -59,3 +59,20 @@
         expect: { status: 200 }
       - managed: rss.xml
         expect: { contains: ["<description>Comparing</description>"], notContains: ["1&quot;", "src="] }
+- id: feeds-005
+  title: "tags become categories, one per tag"
+  hook: rebuild.after
+  given: "a site with two tags; one page with tags as a list (one with an ampersand, one blank), one with comma-separated text, one with none"
+  when: "rebuild"
+  then: "each tag is its own category in RSS and Atom, escaped, and nothing is written for a blank tag or an untagged page"
+  run:
+    records:
+      site: { title: Site, description: "", metadata: { tags: [club, news], site: { domain: "https://example.org/s", updated: 1767225600 } } }
+      page: [{ id: p1, title: One, slug: one, content: x, metadata: { created: 1767398400, tags: ["R&D", " maps ", ""] } }, { id: p2, title: Two, slug: two, content: y, metadata: { created: 1767312000, tags: "art, history," } }, { id: p3, title: Three, slug: three, content: z, metadata: { created: 1767225600 } }]
+    steps:
+      - rebuild: {}
+        expect: { status: 200 }
+      - managed: rss.xml
+        expect: { contains: ["<generator>HAXcms</generator>\n    <category>club</category>\n    <category>news</category>\n    <atom:link", "<description>x</description>\n      <category>R&amp;D</category>\n      <category>maps</category>\n      <guid>", "<description>y</description>\n      <category>art</category>\n      <category>history</category>\n      <guid>", "<description>z</description>\n      <guid>"], notContains: ["<category></category>", "art, history"] }
+      - managed: atom.xml
+        expect: { contains: ['<category term="R&amp;D" label="R&amp;D"/>', '<category term="maps" label="maps"/>', '<category term="art" label="art"/>', '<category term="history" label="history"/>'], notContains: ['term=""', "art, history"] }

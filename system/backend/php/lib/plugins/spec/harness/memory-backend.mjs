@@ -29,13 +29,16 @@ const readAny = (p) => (p.endsWith(".json") ? JSON.parse(readFileSync(p, "utf8")
 const CORE_CONTRACTS = CORE_CONTRACTS_FILE.contracts;
 // core's Markdown renderer for import.file (coreImportFile), made on first use
 let coreMarkdown = null;
+// the primary key of a shipped record (spec/04, Shipped records)
+const RECORD_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 // a plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group, screen
-// operation, nothing else; null when it has none
+// operation or element, nothing else; null when it has none
 const adminOf = (a) => {
   if (!a || typeof a !== "object") return null;
   const out = {};
   if (a.panel && typeof a.panel.title === "string") out.panel = { title: a.panel.title, ...(typeof a.panel.group === "string" ? { group: a.panel.group } : {}) };
   if (a.screen && typeof a.screen.operation === "string") out.screen = { operation: a.screen.operation };
+  else if (a.screen && typeof a.screen.element === "string") out.screen = { element: a.screen.element };
   return Object.keys(out).length ? out : null;
 };
 // core's shared HTML-to-pages step (haxcms-nodejs importHtmlToItems): site splits at the highest heading level and its
@@ -427,6 +430,7 @@ export class MemoryBackend {
     // core records plugins reach through ctx.entities: the site's site.json, pages, files
     this.revs = new Map(); // "type:id" -> revision, bumped on every write (optimistic concurrency for ctx.entities.save)
     this.managed = new Map(); // managed files written by plugins: path -> { plugin, content }
+    this.shippedWarned = new Set(); // shipped records already warned about (spec/04, Shipped records)
     this.storeLocks = new Map(); // store key -> the tail of its queue of updates (ctx.storage.update)
     this.rate = new Map(); // "<operation>|<client>" -> { start, count } for anonymous calls (spec/05)
     this.execCalls = [];
@@ -745,7 +749,71 @@ export class MemoryBackend {
   }
   listRecords(type, query = {}) {
     const { listed, ...rest } = query;
-    return Object.values(this.records[type] || {}).filter((r) => (listed === undefined || (type === "page" && this.isListed(r) === listed)) && Object.entries(rest).every(([k, v]) => r[k] === v));
+    return Object.values(this.recordsOf(type)).filter((r) => (listed === undefined || (type === "page" && this.isListed(r) === listed)) && Object.entries(rest).every(([k, v]) => r[k] === v));
+  }
+  // ---- shipped records (spec/04): registries/records/<entity>/*.yaml, records of another plugin's entity ----
+  // the plugin that defines an entity type and lets others ship records of it, or null
+  shippableBy(type) {
+    return this.plugins.find((p) => p.status !== "refused" && p.entities && p.entities[type] && p.entities[type].shippable === true) || null;
+  }
+  shipWarn(p, message) {
+    const key = `${p.id}|${message}`;
+    if (this.shippedWarned.has(key)) return;
+    this.shippedWarned.add(key);
+    this.log.push({ level: "warn", plugin: p.id, message });
+  }
+  // the records one installed plugin ships for a type: only for an entity it defines, depends on or suggests. Reads
+  // its registry files; loads none of its code.
+  shippedFiles(p, type) {
+    const definer = this.shippableBy(type);
+    if (!definer || p.status === "refused") return [];
+    const related = [...(p.manifest.dependencies || []), ...(p.manifest.suggests || [])].map((d) => d.split("@")[0]);
+    if (p !== definer && !related.includes(definer.id)) return [];
+    const cache = p.shippedCache || (p.shippedCache = new Map());
+    if (cache.has(type)) return cache.get(type);
+    const dir = join(p.dir, "registries/records", type);
+    const out = [];
+    for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => /\.(ya?ml|json)$/.test(x)).sort() : []) {
+      let r = null;
+      try { r = readAny(join(dir, f)); } catch { /* reported below */ }
+      const missing = r && typeof r === "object" ? (definer.entities[type].requiredFields || []).filter((k) => r[k] === undefined || r[k] === null || r[k] === "") : [];
+      if (!r || typeof r !== "object" || Array.isArray(r) || !RECORD_UUID.test(String(r.uuid))) this.shipWarn(p, `registries/records/${type}/${f}: not a record with a uuid; left out`);
+      else if (missing.length) this.shipWarn(p, `registries/records/${type}/${f}: missing ${missing.join(", ")}; left out`);
+      else out.push({ ...r, shipped: { plugin: p.id, title: p.manifest.title || p.id } });
+    }
+    cache.set(type, out);
+    return out;
+  }
+  // what active plugins ship for a type now, by uuid. A stored record with the same uuid is the site's own and wins.
+  shippedRecords(type) {
+    const out = {};
+    const definer = this.shippableBy(type);
+    if (!definer || definer.status !== "active") return out;
+    const stored = this.records[type] || {};
+    for (const p of this.plugins) {
+      if (p.status !== "active") continue;
+      for (const r of this.shippedFiles(p, type)) {
+        if (Object.hasOwn(stored, r.uuid)) this.shipWarn(p, `${type} ${r.uuid}: a stored record has this uuid and is used instead`);
+        else if (Object.hasOwn(out, r.uuid)) this.shipWarn(p, `${type} ${r.uuid}: already shipped by ${out[r.uuid].shipped.plugin}; left out`);
+        else out[r.uuid] = r;
+      }
+    }
+    return out;
+  }
+  // stored and shipped records of a type, by key; core's own types are never shipped and are answered as they are held
+  recordsOf(type) {
+    const stored = this.records[type] || {};
+    return this.shippableBy(type) ? { ...stored, ...this.shippedRecords(type) } : stored;
+  }
+  recordOf(type, id) { return (this.records[type] || {})[id] || this.shippedRecords(type)[id] || null; }
+  // which installed plugin ships a record, on or off, so an editor can be told what to turn back on
+  shippedBy(type, id) {
+    for (const p of this.plugins) if (this.shippedFiles(p, type).some((r) => r.uuid === id)) return { plugin: p.id, title: p.manifest.title || p.id, status: p.status };
+    return null;
+  }
+  shippedVeto(type, id) {
+    const r = this.shippedRecords(type)[id];
+    return r ? { status: 409, message: `${type} ${id} comes with ${r.shipped.title} and is read-only; make a copy to change it` } : null;
   }
   siteInfo() {
     if (!this.site) return null;
@@ -1205,7 +1273,7 @@ export class MemoryBackend {
           backend.requireCap(p, type, "read");
           if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
           const key = type === "site" ? id || backend.site.id : id;
-          const r = (backend.records[type] || {})[key];
+          const r = backend.recordOf(type, key);
           readRevs.set(`${type}:${key}`, backend.rev(type, key));
           return r ? structuredClone(r) : null;
         },
@@ -1213,6 +1281,8 @@ export class MemoryBackend {
         // fragment such as region content); feeds, sitemaps, search and llms.txt all use the same rule (spec/13)
         list: async (type, query = {}) => { backend.requireCap(p, type, "read"); if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.listRecords(type, query).map((r) => structuredClone(r)); },
         delete: async (type, id) => { backend.requireCap(p, type, "write"); if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.deleteEntity(type, id); },
+        // the installed plugin that ships a record, whether or not it is on (spec/04, Shipped records)
+        shippedBy: async (type, id) => backend.shippedBy(type, id),
         save: async (type, record) => {
           backend.requireCap(p, type, "write");
           if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
@@ -1398,7 +1468,7 @@ export class MemoryBackend {
           autoloader[e.tag] = entry;
           const tracked = scope === "site" ? xapiEntry(e) : null;
           if (tracked && !vocabulary.has(e.tag)) vocabulary.set(e.tag, tracked);
-        } else if (e.role === "admin") admin.push({ plugin: x.id, tag: e.tag, import: fileUrl(x, e.path) });
+        } else if (e.role === "admin") admin.push({ plugin: x.id, tag: e.tag, import: fileUrl(x, e.path), ...(x.admin && x.admin.screen && x.admin.screen.element === e.tag ? { screen: true } : {}) });
       }
     }
     // relative to the registry's own address (.../plugins/elements.json), like a static copy's registry
@@ -1569,6 +1639,10 @@ export class MemoryBackend {
     if (["site", "region", "page", "file"].includes(type)) this.requireSite(`${type} records`);
     if (type === "region") { const bad = regionRecordProblem(record); if (bad) throw new Error(`region record: ${bad}`); }
     const id = type === "site" ? record.id || this.site.id : record.id || record.uuid;
+    const shipped = this.shippedVeto(type, id);
+    if (shipped) return { record: null, veto: shipped, warnings: [] };
+    // `shipped` says where a record came from; it is never stored, so a copy of a shipped record is the site's own
+    if (record.shipped !== undefined && this.shippableBy(type)) { record = { ...record }; delete record.shipped; }
     const store = (this.records[type] = this.records[type] || {});
     const previous = store[id] ? structuredClone(store[id]) : undefined;
     const op = previous ? "update" : "create";
@@ -1589,6 +1663,8 @@ export class MemoryBackend {
   }
 
   async deleteEntity(type, id) {
+    const shipped = this.shippedVeto(type, id);
+    if (shipped) return { deleted: false, veto: shipped };
     const store = this.records[type] || {};
     const previous = store[id];
     if (!previous) return { deleted: false };
@@ -1834,7 +1910,7 @@ export class MemoryBackend {
     for (const id of Object.keys(p.stores)) if (p.stores[id].scope !== "package" && (this.site || !SITE_SCOPES.includes(p.stores[id].scope))) storeState[id] = this.readStore(p, id);
     const input = {
       entry: join(p.dir, p.manifest.entry.php), class: studly(p.id), method: kind === "hook" ? camelHook(name) : kind === "contract" ? contractMethod(...name.split("#")) : name, args,
-      capabilities: p.manifest.capabilities || [], records: this.records, listedPages: Object.values(this.records.page || {}).filter((pg) => this.isListed(pg)).map((pg) => pg.id), currentSite: this.site ? this.site.id : null, pluginId: p.id, activePlugins: this.activeList(), operations: this.pluginOperations({}), prompts: this.staticPrompts(), skillsByAudience: { site: this.pluginSkills("site"), system: this.pluginSkills("system") }, managedFiles: Object.fromEntries([...this.managed].map(([k, v]) => [k, v.content])),
+      capabilities: p.manifest.capabilities || [], records: Object.fromEntries([...new Set([...Object.keys(this.records), ...this.plugins.flatMap((x) => Object.keys(x.entities || {}))])].map((t) => [t, this.recordsOf(t)])), listedPages: Object.values(this.records.page || {}).filter((pg) => this.isListed(pg)).map((pg) => pg.id), currentSite: this.site ? this.site.id : null, pluginId: p.id, activePlugins: this.activeList(), operations: this.pluginOperations({}), prompts: this.staticPrompts(), skillsByAudience: { site: this.pluginSkills("site"), system: this.pluginSkills("system") }, managedFiles: Object.fromEntries([...this.managed].map(([k, v]) => [k, v.content])),
       pluginDir: p.dir, packageStores: Object.fromEntries(Object.values(p.stores).filter((s) => s.scope === "package").map((s) => [s.id, s.file])),
       overrides: p.storeOverrides || {},
       // the system engine has no site, so a site-bound store refuses (the same message the reference throws)
@@ -1879,6 +1955,7 @@ export class MemoryBackend {
         switch (msg.rpc) {
           case "entities.save": return ctx.entities.save(a, b);
           case "entities.delete": return ctx.entities.delete(a, b);
+          case "entities.shippedBy": return ctx.entities.shippedBy(a, b);
           case "storage.write": await ctx.storage.write(a, b); return true;
           // a PHP plugin reads its stores from the state it was handed; this only records the read on the trace
           case "storage.read": if (this.currentTx && this.currentTx.__trace && p.stores[a]) this.trace("read", this.storePlace(p, a)); return true;

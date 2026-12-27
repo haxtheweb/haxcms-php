@@ -581,6 +581,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -767,6 +773,10 @@
           "description": "Name of a boolean setting. When present, requiresConsent applies only on sites where that setting is true (a cookieless tracker that asks only when the site's policy wants it). Backends resolve it before handing the plugin list to anyone, so consent plugins see the effective list."
         }
       }
+    },
+    "unpacksPackages": {
+      "const": true,
+      "description": "The plugin unpacks whole packages of HTML and JavaScript (a SCORM course) into the site with ctx.archive.extract, under its own folder files/haxcms-managed/packages/<id>/. Core serves what is there at /x/api/v1/plugins/<id>/unpacked/..., always in an origin of its own (spec/07 8.4). Needs files:write."
     },
     "managedFiles": {
       "type": "array",

@@ -1,0 +1,36 @@
+entities:
+  venue:
+    description: A place events happen, named once
+    primaryKey: uuid
+    scope: site
+    store: events
+    requiredFields: [uuid, name]
+    fields:
+      uuid: { type: string }
+      name: { type: string }
+      room: { type: string, note: "room, field or sheet inside the venue" }
+      address: { type: string }
+      mapUrl: { type: string, note: "http or https" }
+  event:
+    description: Something that happens at a time
+    primaryKey: uuid
+    scope: site
+    store: events
+    requiredFields: [uuid, title, start]
+    fields:
+      uuid: { type: string }
+      title: { type: string }
+      start: { type: string, note: "ISO date-time in UTC, or a date (YYYY-MM-DD) for an all-day event" }
+      end: { type: string, note: "same form as start; the last day for an all-day event; empty when not known" }
+      timeZone: { type: string, note: "the zone its times are said in" }
+      status: { type: string, note: "scheduled, tentative, cancelled or postponed" }
+      venue: { type: string, note: "a venue's uuid, or empty" }
+      category: { type: string }
+      group: { type: string, note: "a team, section or track, so one site can keep several schedules" }
+      page: { type: string, note: "id of the page about it, or empty" }
+      description: { type: string, note: "plain text" }
+      repeats: { type: string, note: "an iCalendar rule (RFC 5545) counted from start, or empty; INTERVAL, BYDAY and UNTIL only" }
+      skip: { type: string, note: "dates it does not happen, as YYYY-MM-DD, YYYY-MM-DD" }
+      cancelledOn: { type: string, note: "dates it is cancelled, written the same way" }
+      sequence: { type: number, note: "goes up on every change, so subscribed calendars take the newer version" }
+      updated: { type: string }
