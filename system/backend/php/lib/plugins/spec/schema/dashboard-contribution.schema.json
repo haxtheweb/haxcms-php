@@ -257,6 +257,19 @@
               "description": "Status text after success; may use {{field}} from the response."
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "description": "Opens the plugin's own page, where its settings form and screen are (spec/07 7.1a). Needs a screen in config/admin.yaml, on the surface it is drawn on.",
+          "properties": {
+            "kind": {
+              "const": "screen"
+            }
+          }
         }
       ]
     },

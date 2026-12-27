@@ -1,0 +1,11 @@
+entities:
+  fxCard:
+    store: cards
+    shippable: true
+    requiredFields: [title]
+    fields:
+      title: { type: string }
+  fxPrivateCard:
+    store: cards
+    fields:
+      title: { type: string }

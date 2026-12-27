@@ -1,0 +1,22 @@
+{
+  "course": "Course",
+  "start": "Start",
+  "resume": "Resume",
+  "startOver": "Start over",
+  "fullScreen": "Full screen",
+  "exitFullScreen": "Exit full screen",
+  "startOverAsk": "Start over? Your place and result in this course will be erased.",
+  "erase": "Erase and start over",
+  "keep": "Keep my place",
+  "notStarted": "Not started",
+  "inProgress": "In progress",
+  "completed": "Completed",
+  "passed": "Passed",
+  "failed": "Not passed",
+  "score": "Score: {score}",
+  "loading": "Loading the course",
+  "unavailable": "This course is not available.",
+  "cannotRun": "This web server does not let courses run. The course can be played where this site is hosted by HAXcms.",
+  "noCourse": "No course chosen yet. Open Merlin and choose Add SCORM course.",
+  "editing": "The course plays when you are done editing."
+}

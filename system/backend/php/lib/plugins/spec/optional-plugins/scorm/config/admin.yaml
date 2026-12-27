@@ -1,0 +1,6 @@
+# Configure (Site Settings, Plugins) lists the packages, to remove the ones no longer used.
+panel:
+  title: SCORM courses
+  group: Content
+screen:
+  operation: scormScreen

@@ -1,0 +1,6 @@
+# A screen the plugin draws itself (spec/07, A screen of its own)
+panel:
+  title: Builder
+  group: Conformance
+screen:
+  element: fx-screen-builder

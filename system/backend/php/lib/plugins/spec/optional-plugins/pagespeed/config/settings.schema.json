@@ -1,0 +1,13 @@
+{
+  "configure": [
+    {
+      "property": "apiKey",
+      "title": "PageSpeed Insights API key",
+      "description": "Free from the Google Cloud console: turn on the PageSpeed Insights API, then make a key. Limit the key to that API. Kept on the server; never sent to browsers.",
+      "inputMethod": "textfield",
+      "required": true,
+      "x-secret": true,
+      "x-secret-egress": ["www.googleapis.com"]
+    }
+  ]
+}

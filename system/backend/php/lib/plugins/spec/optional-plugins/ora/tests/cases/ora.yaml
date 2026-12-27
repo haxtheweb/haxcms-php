@@ -1,0 +1,69 @@
+- id: ora-001
+  title: "a read never goes to ora"
+  given: "nothing saved yet; the harness has no network"
+  when: "core asks insights.check for audit.ora without fresh"
+  then: "not-checked, and no request was made"
+  run:
+    steps:
+      - advertised: true
+        expect: { body: { insights.check: { provides: [audit.ora] } } }
+      - contract: { name: insights.check, op: check, input: { provides: [audit.ora], url: "https://field-notes.example.edu/" } }
+        expect: { body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: not-checked, checkedAt: null, findings: [] } } } }], fetch: { count: 0 } }
+- id: ora-002
+  title: "a check asks ora to score the host, saves the score, and later reads give it back"
+  given: "ora.ai answers a scan with 80, grade B"
+  when: "a fresh check, a read for the same address, then a read for another address"
+  then: "one request; the saved score for the same address; not-checked for the other"
+  run:
+    fetch: { "https://ora.ai/api/scan": { status: 200, body: { score: 80, grade: B, scannedAt: "2026-12-24T18:06:33.102+00:00", analysisStatus: complete } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect:
+          fetch: { count: 1, contains: ["https://ora.ai/api/scan?format=audit"] }
+          body: [{ plugin: ora, result: { results: { audit.ora: { status: ok, checkedAt: "2026-12-24T18:06:33.102+00:00", summary: { url: "https://field-notes.example.edu/", report: "https://ora.ai/score/field-notes.example.edu", scores: [{ id: agent-readiness, title: Agent readiness, value: 80, max: 100, grade: B, tone: fair }] } } } } }]
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/" } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: ora, result: { results: { audit.ora: { status: ok, checkedAt: "2026-12-24T18:06:33.102+00:00", summary: { scores: [{ value: 80, tone: fair }] } } } } }] }
+      - contract: { name: insights.check, op: check, input: { url: "https://moved.example.edu/" } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: not-checked } } } }] }
+- id: ora-003
+  title: "a site in a folder is not given its host's score"
+  given: "a site at /sites/field-notes/ of a host it shares"
+  when: "a fresh check"
+  then: "whole-host, and no request was made"
+  run:
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://sites.example.edu/sites/field-notes/", fresh: true } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: whole-host } } } }] }
+- id: ora-004
+  title: "out of scans for the day, the last score ora has is used"
+  given: "ora.ai refuses the scan with 429 and has a stored score of 95"
+  when: "a fresh check"
+  then: "two requests and the stored score"
+  run:
+    fetch: { "https://ora.ai/api/scan": { status: 429, body: { error: rate } }, "https://ora.ai/api/score/field-notes.example.edu": { status: 200, body: { score: 95, grade: A, scannedAt: "2026-12-01T00:00:00Z", analysisStatus: partial } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { fetch: { count: 2 }, body: [{ plugin: ora, result: { results: { audit.ora: { status: partial, checkedAt: "2026-12-01T00:00:00Z", summary: { scores: [{ value: 95, tone: good }] } } } } }] }
+- id: ora-005
+  title: "out of scans and never scanned: rate-limited, and nothing is saved"
+  given: "ora.ai answers 429, then 404"
+  when: "a fresh check, then a read"
+  then: "rate-limited, then not-checked"
+  run:
+    fetch: { "https://ora.ai/api/scan": { status: 429, body: {} }, "https://ora.ai/api/score/field-notes.example.edu": { status: 404, body: { code: DOMAIN_NOT_SCANNED } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: rate-limited } } } }] }
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/" } }
+        expect: { body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: not-checked } } } }] }
+- id: ora-006
+  title: "an address ora cannot read, and an ora that cannot be reached"
+  given: "the harness has no network"
+  when: "a fresh check of localhost, then one of a public address"
+  then: "no-address without a request; failed, with the reason in the log"
+  run:
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "http://localhost/", fresh: true } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: no-address } } } }] }
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [{ plugin: ora, result: { results: { audit.ora: { status: unavailable, reason: failed } } } }], log: { contains: ["network is disabled in the harness"], notContains: ["not allowed"] } }

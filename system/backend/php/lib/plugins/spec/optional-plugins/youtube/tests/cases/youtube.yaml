@@ -40,3 +40,23 @@
     steps:
       - call: { operation: youtubeSearch, query: { q: cats, pageToken: CAoQAA } }
         expect: { status: 200, body: { nextPageToken: CBQQAA }, fetch: { count: 1, contains: ["q=cats", "pageToken=CAoQAA", "key=AIza-test-key", "part=snippet"] }, notContains: [AIza-test-key] }
+- id: youtube-005
+  title: "video length and captions, asked for by id"
+  given: "a key; www.googleapis.com answers for one of two ids"
+  when: "GET /videos?id=abcdefghijk,lmnopqrstuv&part=snippet"
+  then: "one call with both ids, the key and only the declared part; the body is Google's; the key is not in it"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 200, body: { items: [{ id: abcdefghijk, contentDetails: { duration: PT4M13S, caption: "true" } }] } } }
+    steps:
+      - call: { operation: youtubeVideos, query: { id: "abcdefghijk,lmnopqrstuv", part: snippet } }
+        expect: { status: 200, body: { items: [{ id: abcdefghijk, contentDetails: { duration: PT4M13S, caption: "true" } }] }, fetch: { count: 1, contains: ["/youtube/v3/videos?", "id=abcdefghijk%2Clmnopqrstuv", "key=AIza-test-key", "part=contentDetails"], notContains: ["snippet"] }, notContains: [AIza-test-key] }
+- id: youtube-006
+  title: "no key, no lookup"
+  given: "no API key"
+  when: "GET /videos"
+  then: "404 while inactive"
+  run:
+    steps:
+      - call: { operation: youtubeVideos, query: { id: abcdefghijk } }
+        expect: { status: 404, status_of: { youtube: inactive } }

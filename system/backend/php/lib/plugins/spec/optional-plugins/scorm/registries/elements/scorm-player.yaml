@@ -1,0 +1,11 @@
+# Plays one SCORM package. The course reports to it, and it reports to the page: started, then done with the result.
+tag: scorm-player
+path: frontend/dist/scorm-player.js
+role: block
+haxProperties: frontend/dist/scorm-player.haxProperties.json
+xapi:
+  verbs: [attempted, completed]
+  objectType: http://adlnet.gov/expapi/activities/lesson
+  result: [completion, success, score]
+  countsTowardCompletion: true
+  done: finished the course

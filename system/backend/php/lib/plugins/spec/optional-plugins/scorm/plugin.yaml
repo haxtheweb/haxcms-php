@@ -1,0 +1,37 @@
+# SCORM courses (https://github.com/haxtheweb/issues/issues/1611). An author adds a SCORM 1.2 or 2004 package with one
+# lesson; it is unpacked into the site and the scorm-player block plays it on any page. A package is somebody else's
+# HTML and JavaScript, so it always runs in an origin of its own (unpacksPackages, spec/07 8.4) and talks to the player
+# in messages. What a learner did stays in their own browser, like every other block's progress.
+specVersion: "0.1.0"
+id: scorm
+uuid: 8c1f4d7a-2b96-4e03-a5d8-71c0e9b3f642
+title: SCORM courses
+description: Adds a SCORM package to a site and plays it on a page, keeping each learner's place and result.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: social:school
+tags: [scorm, course, lms]
+siteTypes: [course]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+datastores: config/datastores.yaml
+admin: config/admin.yaml
+tagPrefix: scorm-
+# Not the browser: a sandboxed frame never reaches the service worker that answers for the site there.
+targets: [server, desktop, cli]
+staticCapable: true
+staticFallback: Static copies play the courses and keep each learner's place in their browser; adding a package needs the server.
+capabilities: ["files:read", "files:write"]
+unpacksPackages: true
+privacy:
+  tracking: false
+  categories: [functional]
+  requiresConsent: []
+  cookies: []

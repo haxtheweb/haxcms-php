@@ -5,6 +5,7 @@ RSS 2.0 and Atom feeds of a site's newest public pages.
 
 ## Rules
 - Only listed pages (published, not hidden, not region content).
+- Every page tag is its own category in both feeds, and the site's tags are categories of the RSS channel; a page without tags has none.
 - Never read the runtime clock; use ctx.now().
 - Node and PHP must write identical bytes (XML escaping, date formats).
 

@@ -1,0 +1,25 @@
+# ora: the site's agent readiness score from https://ora.ai, on core's Audits cards (SEO settings). Implements the core
+# contract insights.check under the result name audit.ora, so no screen knows this plugin by name. Nothing is sent
+# until someone asks for a check; otherwise the last saved score is given back.
+specVersion: "0.1.0"
+id: ora
+uuid: a3269a63-6ca4-458b-91c9-7e17ea1214ac
+title: ora agent readiness
+description: Shows how well AI agents can find, read and use the site, scored by ora.ai, in the SEO settings. A check lists the site's domain on ora.ai.
+version: 0.1.0
+enableScopes: [site, system]   # one site, or every site (spec/03)
+category: seo
+icon: hardware:memory
+tags: [seo, audit, agents]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+datastores: config/datastores.yaml
+implements:
+  - { name: insights.check, provides: [audit.ora] }
+staticCapable: false            # only the editing server asks ora
+capabilities: ["network:egress"]
+egress: [ora.ai]

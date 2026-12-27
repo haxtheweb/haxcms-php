@@ -1,0 +1,27 @@
+# PageSpeed: Google's Lighthouse scores for the site's address, on core's Audits cards (SEO settings). Implements the
+# core contract insights.check under the result name audit.pagespeed, so no screen knows this plugin by name. Google
+# answers only with an API key, a secret setting that never leaves the server.
+specVersion: "0.1.0"
+id: pagespeed
+uuid: 5666c391-1056-4c6f-9c9a-878ff20779d5
+title: PageSpeed scores
+description: Shows Google's Lighthouse scores for speed, accessibility, best practices and SEO in the SEO settings. Needs a free Google API key, which stays on the server.
+version: 0.1.0
+enableScopes: [site, system]   # one site, or every site (spec/03)
+category: seo
+icon: icons:timeline
+tags: [seo, audit, performance]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+settingsScope: both             # one key for every site, or a site's own
+datastores: config/datastores.yaml
+implements:
+  - { name: insights.check, provides: [audit.pagespeed] }
+staticCapable: false            # only the editing server asks Google
+capabilities: ["network:egress", "settings:secret"]
+egress: [www.googleapis.com]

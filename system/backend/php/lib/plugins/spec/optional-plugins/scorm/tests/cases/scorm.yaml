@@ -1,0 +1,131 @@
+- id: scorm-001
+  title: "a SCORM 1.2 package is unpacked, and its pages get the API"
+  operation: scormAdd
+  given: "an uploaded package with a passing score, a page in Latin-1, a piece of markup and files a site cannot keep"
+  when: "an editor adds it"
+  then: "its lesson is found in the chosen organization; each page loads the API first with its own bytes kept; a piece of markup is left alone; what was left out is named, except what a Mac adds"
+  run:
+    now: "2027-01-10T09:00:00Z"
+    steps:
+      - upload: { file: tests/fixtures/scorm12.zip, to: files/fume-hoods.zip }
+      - call: { operation: scormAdd, body: { file: files/fume-hoods.zip } }
+        capture: { id: body.id }
+        expect:
+          status: 200
+          body:
+            title: "Fume hoods & you"
+            version: "1.2"
+            launch: lesson/start-here.html
+            files: 8
+            added: "2027-01-10T09:00:00.000Z"
+            source: fume-hoods.zip
+            warnings: ["2 files were left out because of their names: shared/my photo.png, shared/run.php. Use letters, digits, dots, dashes and underscores."]
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/lesson/start-here.html"
+        expect: { body: { exists: true, content: "<!DOCTYPE html>\r\n<html lang=\"fr\"><head data-x=\"1\"><script src=\"../hax-scorm-api.js\"></script><meta charset=\"iso-8859-1\"><title>S\uFFFDcurit\uFFFD</title><script src=\"run.js\"></script></head><body><p>Caf\uFFFD</p></body></html>" } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/lesson/two.html"
+        expect: { body: { content: "<html><script src=\"../hax-scorm-api.js\"></script><body>Two</body></html>" } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/lesson/part.html"
+        expect: { body: { content: "<p>A piece the course loads itself</p>" } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/hax-scorm.json"
+        expect: { body: { content: "{\"id\":\"a26b58a72cbb\",\"title\":\"Fume hoods & you\",\"version\":\"1.2\",\"launch\":\"lesson/start-here.html\",\"query\":\"?lang=en\",\"hash\":\"20c743611977\",\"mastery\":\"80\",\"launchData\":\"mode=short\"}" } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/hax-scorm-api.js"
+        expect: { body: { exists: true } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/shared/run.php"
+        expect: { body: { exists: false } }
+- id: scorm-002
+  title: "a SCORM 2004 package zipped as a folder"
+  operation: scormAdd
+  given: "a package one folder down, with a base for its resources and a page in frames"
+  when: "an editor adds it"
+  then: "it plays from that folder; the scaled passing score and the address are kept; the editor is told about the frames"
+  run:
+    now: "2027-01-10T09:00:00Z"
+    steps:
+      - upload: { file: tests/fixtures/scorm2004.zip, to: files/2027/knots.zip }
+      - call: { operation: scormAdd, body: { file: files/2027/knots.zip } }
+        capture: { id: body.id }
+        expect: { status: 200, body: { title: "Knots <and> hitches", version: "2004", launch: my-course/content/index.html, source: 2027/knots.zip } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/my-course/content/index.html"
+        expect: { body: { content: "<!doctype html><script src=\"../../hax-scorm-api.js\"></script><title>Knots</title><iframe src=\"inner.html\"></iframe>" } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$id}}/hax-scorm.json"
+        expect: { body: { content: "{\"id\":\"b984fd6a4da8\",\"title\":\"Knots <and> hitches\",\"version\":\"2004\",\"launch\":\"my-course/content/index.html\",\"query\":\"?x=1#top\",\"hash\":\"28c577425a16\",\"mastery\":\"0.7\",\"launchData\":\"\"}" } }
+- id: scorm-003
+  title: "what cannot be played is refused with the reason, and nothing of it stays"
+  operation: scormAdd
+  given: "uploads that are not one-lesson SCORM packages"
+  when: "an editor adds each"
+  then: "422 each time, saying what is wrong"
+  run:
+    steps:
+      - upload: { file: tests/fixtures/two-lessons.zip, to: files/two.zip }
+      - call: { operation: scormAdd, body: { file: files/two.zip } }
+        expect: { status: 422, message: "This package has 2 lessons" }
+      - upload: { file: tests/fixtures/not-scorm.zip, to: files/not.zip }
+      - call: { operation: scormAdd, body: { file: files/not.zip } }
+        expect: { status: 422, message: "no imsmanifest.xml" }
+      - upload: { file: tests/fixtures/cartridge.zip, to: files/cc.zip }
+      - call: { operation: scormAdd, body: { file: files/cc.zip } }
+        expect: { status: 422, message: "Common Cartridge" }
+      - upload: { file: tests/fixtures/outside.zip, to: files/out.zip }
+      - call: { operation: scormAdd, body: { file: files/out.zip } }
+        expect: { status: 422, message: "outside the package" }
+      - upload: { file: tests/fixtures/elsewhere.zip, to: files/else.zip }
+      - call: { operation: scormAdd, body: { file: files/else.zip } }
+        expect: { status: 422, message: "another website" }
+      - upload: { file: tests/fixtures/missing-page.zip, to: files/miss.zip }
+      - call: { operation: scormAdd, body: { file: files/miss.zip } }
+        expect: { status: 422, message: "is not in the zip" }
+      - upload: { file: tests/fixtures/broken.zip, to: files/broken.zip }
+      - call: { operation: scormAdd, body: { file: files/broken.zip } }
+        expect: { status: 422, message: "could not be opened as a zip" }
+      - call: { operation: scormAdd, body: { file: files/nowhere.zip } }
+        expect: { status: 422, message: "could not be opened as a zip" }
+      - call: { operation: scormAdd, body: { file: ../secret.zip } }
+        expect: { status: 422, message: "Choose a .zip file" }
+      - call: { operation: scormAdd, body: { file: files/../../secret.zip } }
+        expect: { status: 422, message: "could not be opened as a zip" }
+      - upload: { file: tests/fixtures/bad-name.zip, to: files/bad.zip }
+      - call: { operation: scormAdd, body: { file: files/bad.zip } }
+        expect: { status: 422, message: "has a name this site cannot keep" }
+      - call: { operation: scormList }
+        expect: { status: 200, body: { items: [] } }
+- id: scorm-004
+  title: "removing a course removes its files and leaves the others"
+  operation: scormRemove
+  given: "two courses"
+  when: "one is removed from the screen"
+  then: "its files are gone, the other's stay, and the screen lists what is left"
+  run:
+    now: "2027-01-10T09:00:00Z"
+    steps:
+      - upload: { file: tests/fixtures/scorm12.zip, to: files/a.zip }
+      - call: { operation: scormAdd, body: { file: files/a.zip } }
+        capture: { a: body.id }
+      - upload: { file: tests/fixtures/scorm2004.zip, to: files/b.zip }
+      - clock: "2027-01-11T09:00:00Z"
+      - call: { operation: scormAdd, body: { file: files/b.zip } }
+        capture: { b: body.id }
+      - call: { operation: scormScreen }
+        expect: { status: 200, body: { title: Courses on this site } }
+      - call: { operation: scormRemove, body: { ids: ["{{$a}}", nope] } }
+        expect: { status: 200, body: { removed: 1, message: Removed 1 course } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$a}}/lesson/two.html"
+        expect: { body: { exists: false } }
+      - siteFile: "files/haxcms-managed/packages/scorm/{{$b}}/my-course/content/index.html"
+        expect: { body: { exists: true } }
+      - call: { operation: scormList }
+        expect: { status: 200, body: { items: [{ title: "Knots <and> hitches" }] } }
+- id: scorm-005
+  title: "only a site's editors reach it"
+  operation: scormAdd
+  given: "a visitor"
+  when: "they list, add or remove"
+  then: "401 each time"
+  run:
+    steps:
+      - call: { operation: scormList, credentials: none }
+        expect: { status: 401 }
+      - call: { operation: scormAdd, credentials: none, body: { file: files/a.zip } }
+        expect: { status: 401 }
+      - call: { operation: scormRemove, credentials: jwt, body: { ids: [] } }
+        expect: { status: 401 }

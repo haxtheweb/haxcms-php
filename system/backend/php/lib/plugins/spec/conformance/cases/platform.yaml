@@ -319,3 +319,14 @@
         expect: { status: 200 }
       - siteFile: files/notes.v2.txt
         expect: { body: { exists: true } }
+- id: plat-022
+  title: "a screen the plugin draws itself is named in the registry"
+  spec: spec/07-registries-settings-assets.md
+  given: "fx-screen, a site-only pack whose admin.yaml names its own element as the screen"
+  when: "read the plugin registry"
+  then: "its admin entry carries the panel and screen.element"
+  run:
+    plugins: [fx-screen]
+    steps:
+      - registry: true
+        expect: { status: 200, body: { fx-screen: { admin: { panel: { title: Builder, group: Conformance }, screen: { element: fx-screen-builder } } } } }

@@ -496,7 +496,7 @@ function outlineOf(items) {
 }
 
 /**
- * A converted cartridge counted: { title, kinds: { <kind>: count (those present), files }, outline, warnings? }, or
+ * A converted cartridge counted: { title, kinds: { <kind>: count (those present), files }, selectable, outline, warnings? }, or
  * the error. Warnings name what is left out: skipped kinds, question types that do not convert, links with nowhere
  * to go and files the course links to but does not hold.
  */
@@ -511,7 +511,8 @@ export function inspectOf(out) {
   for (const [k, n] of Object.entries((s.questions && s.questions.unconverted) || {})) warnings.push(`not converted: question type ${k} (${n})`);
   if (s.links && s.links.unresolved) warnings.push(`links with nowhere to go become text (${s.links.unresolved})`);
   if (s.links && s.links.missingFiles) warnings.push(`files the course links to are missing (${s.links.missingFiles})`);
-  const result = { title: out.title, kinds, outline: outlineOf(out.items) };
+  // every kind it counts can be left out (input.include); files follow the pages
+  const result = { title: out.title, kinds, selectable: KINDS.filter((k) => s.kinds[k]), outline: outlineOf(out.items) };
   if (warnings.length) result.warnings = warnings;
   return result;
 }
@@ -527,7 +528,9 @@ async function runImport(ctx, input) {
     texts = await ctx.archive.read(f, { match: "(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$" });
     media = await ctx.archive.list(f, { match: MEDIA });
   } catch (e) { return { error: "the file is not a zip archive" }; }
-  const include = Array.isArray(input.include) ? input.include.filter((k) => KINDS.includes(k)) : [];
+  const asked = Array.isArray(input.include) ? input.include : [];
+  const include = asked.filter((k) => KINDS.includes(k));
+  if (asked.length && !include.length) return { error: `include names no kind a cartridge has (${KINDS.join(", ")})` };
   return convert(texts, media, String(f.name || ""), include);
 }
 
@@ -553,7 +556,7 @@ export default {
        *
        * @param {object} ctx    Platform context (spec/13), as for convert.
        * @param {object} input  The same input as convert.
-       * @returns {Promise<object>}  { title, kinds: { <kind>: count, files }, outline: [{ title, children? }], warnings? } or { error }.
+       * @returns {Promise<object>}  { title, kinds: { <kind>: count, files }, selectable: [kinds], outline: [{ title, children? }], warnings? } or { error }.
        */
       async inspect(ctx, input) {
         return inspectOf(await runImport(ctx, input));

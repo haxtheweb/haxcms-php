@@ -1,0 +1,38 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": { "accent": true, "primary": false },
+  "gizmo": {
+    "title": "Events",
+    "description": "This site's events: what is coming up, an agenda, a month or one event, always current.",
+    "icon": "icons:event",
+    "color": "blue",
+    "tags": ["Content", "events", "calendar", "schedule", "agenda", "dates", "meetings"],
+    "handles": [],
+    "meta": { "author": "HAXTheWeb core team", "lifecycle": "experimental" }
+  },
+  "settings": {
+    "configure": [
+      { "property": "heading", "title": "Heading", "description": "What this schedule is called.", "inputMethod": "textfield" },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "Coming up is a short list; an agenda groups events by day; a month is a calendar.",
+        "inputMethod": "select",
+        "options": { "upcoming": "Coming up", "agenda": "Agenda", "month": "Month", "event": "One event" }
+      },
+      { "property": "group", "title": "Group", "description": "Only this team, section or track, written as on the Events screen. Empty shows every one.", "inputMethod": "textfield" },
+      { "property": "category", "title": "Category", "description": "Only this category. Empty shows every one.", "inputMethod": "textfield" },
+      { "property": "limit", "title": "How many", "description": "The most events to list at once.", "inputMethod": "number" }
+    ],
+    "advanced": [
+      { "property": "event", "title": "Event", "description": "For One event: its id. Empty shows the next one.", "inputMethod": "textfield" },
+      { "property": "hideSubscribe", "title": "Hide the subscribe link", "inputMethod": "boolean" }
+    ],
+    "developer": []
+  },
+  "saveOptions": { "wipeSlot": true, "unsetAttributes": ["t"] },
+  "demoSchema": [{ "tag": "event-schedule", "properties": { "heading": "Coming up", "layout": "upcoming", "limit": 5 }, "content": "" }]
+}

@@ -1,0 +1,10 @@
+stores:
+  # what was added: { id, title, version, launch, files, bytes, added, source }. Travels with the site, as the packages
+  # do; nothing about any learner is here
+  - id: packages
+    scope: site
+    file: packages.json
+  # the files of each package by its id, so removing one removes all of it
+  - id: contents
+    scope: site
+    file: contents.json

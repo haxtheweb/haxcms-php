@@ -26,7 +26,7 @@ export async function step(backend, raw, vars = {}) {
   // reload: a backend with durable storage re-reads its records from it (spec/13 section 9), so a case can check that
   // what is on disk matches; the in-memory reference has nothing to re-read
   else if (s.reload) { if (backend.reload) await backend.reload(); }
-  else if (s.record) Object.assign(out, { subject: structuredClone((backend.records[s.record.type] || {})[s.record.id || backend.site.id] || null) });
+  else if (s.record) Object.assign(out, { subject: structuredClone((backend.recordOf ? backend.recordOf(s.record.type, s.record.id || backend.site.id) : (backend.records[s.record.type] || {})[s.record.id || backend.site.id]) || null) });
   // registry: the plugin registry a backend serves (spec/03): status, needs, how it fits each target
   else if (s.registry) Object.assign(out, { status: 200, body: Object.fromEntries((await backend.registry()).map((e) => [e.id, e])) });
   // openapi: the contract a backend serves for its plugins (spec/13 section 5), for one plugin or all, as what a
@@ -48,6 +48,13 @@ export async function step(backend, raw, vars = {}) {
     const full = join(backend.site.path, s.siteFile);
     const exists = existsSync(full);
     Object.assign(out, { body: { exists, content: exists && statSync(full).isFile() ? readFileSync(full, "utf8") : null } });
+  }
+  // upload: a file next to the case (tests/fixtures/...) put in the site's files/, as an author's upload does
+  else if (s.upload) {
+    const { copyFileSync, mkdirSync } = await import("node:fs"); const { join, dirname } = await import("node:path");
+    const full = join(backend.site.path, s.upload.to);
+    mkdirSync(dirname(full), { recursive: true });
+    copyFileSync(join(backend.caseDir || ".", s.upload.file), full);
   }
   else if (s.rebuild) Object.assign(out, await backend.rebuild(s.rebuild.reason));
   else if (s.contract) {

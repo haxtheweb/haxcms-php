@@ -8,17 +8,17 @@ specVersion: "0.1.0"
 id: youtube
 uuid: 3f5b7d9e-1c2a-4e6b-8d0f-2a4c6e8b0d1f
 title: YouTube
-description: Search YouTube from the editor and insert videos. The API key stays on the server.
-version: 0.1.0
+description: Search YouTube from the editor and insert videos, and see their length and captions in Reports. The API key stays on the server.
+version: 0.2.0
 enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
 icon: mdi-action:youtube-play
 tags: [video, appstore]
 docs: { readme: README.md, agents: AGENTS.md }
 license: Apache-2.0
-openapi: config/openapi.yaml            # no entry: the search route is an x-hax-proxy core answers on either backend
+openapi: config/openapi.yaml            # no entry: the search and videos routes are x-hax-proxy, which core answers on either backend
 settings: config/settings.schema.json   # system scope (default): one key for the deployment
-staticCapable: false                    # searching needs the server; inserted videos work anywhere
+staticCapable: false                    # searching and lookups need the server; inserted videos work anywhere
 capabilities: ["network:egress", "settings:secret"]   # core moves the key out of the core config (legacy.settings)
 egress: [www.googleapis.com]
 legacy:

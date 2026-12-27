@@ -1,0 +1,2 @@
+stores:
+  - { id: cards, scope: site, file: cards.json }

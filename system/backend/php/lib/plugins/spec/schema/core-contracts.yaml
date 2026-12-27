@@ -14,7 +14,7 @@ contracts:
   import.platform:
     description: Turn content from another platform into pages for a new site
     dispatch: chosen
-    # input { html?, xml?, url?, files?: [{ name, data (base64) } | { name, upload, size }] } ->
+    # input { html?, xml?, url?, files?: [{ name, data (base64) } | { name, upload, size }], include?: [<kind>] } ->
     #   { title, items: [{ id, title, slug, parent, order, content, metadata? }],
     #     files?: [{ path, url } | { path, data } | { path, entry }],
     #     site?: { license?, description?, theme? }, truncated?: true, stats?: { ... } }
@@ -26,10 +26,13 @@ contracts:
     # Before the call core gives input.url a scheme (https:// when missing) and applies deployment host aliases, so
     # egress { input: url } opens the host that will really be fetched.
     # inspect (optional; haxtheweb/issues/3364, GAPS 30): the same input as convert ->
-    #   { title?, kinds: { <kind>: count, .. }, outline?: [{ title, kind?, children?: [..] }], warnings?: [..] } or
+    #   { title?, kinds: { <kind>: count, .. }, selectable?: [<kind>], outline?: [{ title, kind?, children?: [..] }], warnings?: [..] } or
     #   { error }: what convert would bring over, counted ("10 lessons, 5 quizzes, 120 files"), with no page content
     #   and no file data, so a screen can show it before anything is imported. An importer that has no inspect is
     #   called for convert alone; core shows its stats after the import instead.
+    # selectable (haxtheweb/issues/3585): the counted kinds a person can leave out. Core offers a choice only where it is
+    #   given, and passes the kinds they kept as input.include to convert; no include means everything. An importer that
+    #   gives selectable honors include, and answers { error } for an include that names none of its kinds, never everything.
     operations: [convert, inspect]
     # operations an implementer may leave out; core calls one only where the implementer has it
     optional: [inspect]
@@ -64,10 +67,19 @@ contracts:
     advertise: true
     # Core's own Insights checks are static and run without any implementer. An implementer adds results that need
     # the network, a secret, history or a clock: outside link status, video captions and length, change history.
-    # input { provides?: [names], pages?: [ids] (omit for the whole site), fresh?: true (ignore saved results) } ->
-    #   { results: { "<name>": { status: ok | partial | unavailable, checkedAt, findings: [{ pageId?, target?,
+    # input { provides?: [names], pages?: [ids] (omit for the whole site), url?: the site's public address (default:
+    #   ctx.site.url), fresh?: true (ignore saved results) } ->
+    #   { results: { "<name>": { status: ok | partial | unavailable, reason?, checkedAt, findings: [{ pageId?, target?,
     #     severity: error | warning | info, message, data? }], summary?: { ... } } } }
     # Result names are dotted and owned by the area they describe (link.status, media.captions, media.duration,
     # history.edits); the Insights screen shows a result it knows by name and lists unknown ones under the provider's
     # title. An implementer keeps its own saved results (siteData store) and returns them unless input.fresh is set.
+    # A result that asks another service (audit.*) goes to it only when fresh is set: a screen that opens reads what is
+    # saved, and a person decides when something is sent. With nothing saved it answers unavailable, reason not-checked.
+    # reason is a word a screen can translate: not-checked, no-address, whole-host (the service scores a host the site
+    # shares), key, rate-limited, unreachable, failed.
+    # Scores an outside service gives a site are named audit.<service> (audit.ora, audit.pagespeed) and use one summary:
+    #   { url: the address checked, report: the service's own page, device?: phone | desktop,
+    #     scores: [{ id, title, value, max, grade?, tone: good | fair | poor }] }
+    # so the Audits cards draw any of them. A saved score for another address than input.url is not returned.
     operations: [check]

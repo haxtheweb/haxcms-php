@@ -1,0 +1,8 @@
+# Draws events from events.json: a list, an agenda, a month or one event. Nothing about it is learner progress.
+tag: event-schedule
+path: frontend/dist/event-schedule.js
+role: block
+haxProperties: frontend/dist/event-schedule.haxProperties.json
+xapi:
+  tracks: false
+  reason: It shows when things happen; reading a schedule is not learner work.

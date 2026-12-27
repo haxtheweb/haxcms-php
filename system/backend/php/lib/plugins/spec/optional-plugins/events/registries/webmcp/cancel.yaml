@@ -1,0 +1,8 @@
+name: events_cancel
+title: Cancel an event
+description: >-
+  Mark an event as cancelled by its uuid. It stays in people's calendars, shown as cancelled. For one date of an event
+  that repeats, give date (the occurrence from events_list_upcoming); without it every date is cancelled.
+operation: eventsCancel
+tier: 2
+destructive: true

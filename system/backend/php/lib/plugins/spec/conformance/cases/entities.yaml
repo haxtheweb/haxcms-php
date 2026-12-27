@@ -97,3 +97,63 @@
         expect: { subject: null }
       - record: { type: specialNote, id: s1 }
         expect: { subject: { uuid: s1, title: Special } }
+- id: entities-014
+  title: "a plugin's shipped records are listed while it is on, and read-only"
+  spec: spec/04-entities-data-upgrades.md
+  given: "fx-records defines fxCard as shippable; fx-ships depends on it and ships one valid record, one without its required title, one without a uuid and one whose uuid is taken"
+  when: "list fxCard, then save and delete the shipped record"
+  then: "the valid one is listed with shipped.plugin fx-ships and the others are warnings in the log; the save and the delete are refused with 409 and nothing changes"
+  run:
+    plugins: [fx-records, fx-ships, fx-ships-soft, fx-ships-unrelated]
+    steps:
+      - call: { operation: fxRecordsList }
+        expect: { status: 200, contains: ["Built in", "From a pack", "When cards are on", '"plugin":"fx-ships"'], notContains: ["Names no plugin it belongs to", "Of an entity that takes none", "No uuid", "Same uuid as a built-in one"] }
+      - call: { operation: fxRecordsSave, body: { uuid: 22222222-2222-4222-8222-222222222222, title: Changed } }
+        expect: { status: 409, contains: ["make a copy"] }
+      - call: { operation: fxRecordsDelete, body: { uuid: 22222222-2222-4222-8222-222222222222 } }
+        expect: { status: 409, contains: ["make a copy"] }
+      - call: { operation: fxRecordsList }
+        expect: { status: 200, contains: ["From a pack"], notContains: ["Changed"], log: { contains: ["b-no-title.yaml: missing title", "c-no-uuid.yaml: not a record with a uuid", "already shipped by fx-records"] } }
+- id: entities-015
+  title: "a copy of a shipped record belongs to the site"
+  spec: spec/04-entities-data-upgrades.md
+  given: "the record of entities-014"
+  when: "it is read and saved under a new uuid, then changed, then fx-ships is turned off"
+  then: "the copy is stored without `shipped`, takes the change and stays; the shipped record is gone from the list and was never stored"
+  run:
+    plugins: [fx-records, fx-ships]
+    steps:
+      - call: { operation: fxRecordsCopy, body: { uuid: 22222222-2222-4222-8222-222222222222, as: 77777777-7777-4777-8777-777777777777 } }
+        expect: { status: 200, contains: ["From a pack (copy)"], notContains: ['"shipped"'] }
+      - call: { operation: fxRecordsSave, body: { uuid: 77777777-7777-4777-8777-777777777777, title: Mine } }
+        expect: { status: 200 }
+      - disable: fx-ships
+      - restart: true
+      - record: { type: fxCard, id: 77777777-7777-4777-8777-777777777777 }
+        expect: { subject: { uuid: 77777777-7777-4777-8777-777777777777, title: Mine } }
+      - disable: fx-ships
+      - call: { operation: fxRecordsList }
+        expect: { status: 200, contains: [Mine], notContains: ["From a pack"] }
+- id: entities-016
+  title: "the plugin that ships a missing record can still be named"
+  spec: spec/04-entities-data-upgrades.md
+  given: "fx-ships turned off"
+  when: "ask which plugin ships its record, then an unknown one, then turn fx-ships on again"
+  then: "entities.shippedBy answers its id, title and status disabled, and null for the unknown one; turned on, the record is back under the same uuid"
+  run:
+    plugins: [fx-records, fx-ships]
+    steps:
+      - disable: fx-ships
+      - call: { operation: fxRecordsWho, body: { uuid: 22222222-2222-4222-8222-222222222222 } }
+        expect: { status: 200, body: { by: { plugin: fx-ships, title: "fx-ships (conformance fixture)", status: disabled } } }
+      - call: { operation: fxRecordsWho, body: { uuid: 99999999-9999-4999-8999-999999999999 } }
+        expect: { status: 200, body: { by: null } }
+      - enable: fx-ships
+      - call: { operation: fxRecordsList }
+        expect: { status: 200, contains: ["From a pack", "22222222-2222-4222-8222-222222222222"] }
+- id: entities-017
+  title: "a block whose record is missing shows visitors nothing"
+  spec: spec/04-entities-data-upgrades.md
+  given: "a page showing a record that fx-ships ships, and fx-ships turned off"
+  when: "a visitor opens the page, an editor opens it, and the site is built static"
+  then: "the visitor and the static copy show nothing in its place; the editor sees a note naming fx-ships"

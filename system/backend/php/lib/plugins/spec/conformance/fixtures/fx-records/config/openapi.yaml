@@ -1,0 +1,13 @@
+openapi: 3.1.0
+info: { title: fx-records, version: 0.1.0 }
+paths:
+  /list:
+    get: { operationId: fxRecordsList, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /save:
+    post: { operationId: fxRecordsSave, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /delete:
+    post: { operationId: fxRecordsDelete, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /copy:
+    post: { operationId: fxRecordsCopy, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /who:
+    post: { operationId: fxRecordsWho, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }

@@ -1,0 +1,8 @@
+name: events_list_upcoming
+title: List upcoming events
+description: >-
+  List this site's events in time order with their venue, status and time zone: what is coming up unless from says
+  otherwise. Use group or category for one team, section, track or kind of event.
+operation: eventsList
+tier: 0
+annotations: { readOnlyHint: true, untrustedContentHint: true }

@@ -1,0 +1,8 @@
+specVersion: "0.1.0"
+id: fx-ships
+uuid: 8a4e0c52-7b6d-4f0e-9a51-2d3c4b5a6f70
+title: fx-ships (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+kind: pack
+dependencies: [fx-records]

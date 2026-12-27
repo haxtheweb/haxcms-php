@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info: { title: Events, version: 0.4.0 }
+paths:
+  /events:
+    get:
+      operationId: eventsList
+      x-hax-mcp: true
+      summary: Events in time order with their venues, from now on unless from says otherwise; each time of a repeating event is listed
+      security: [{}, { bearerAuth: [] }]     # what a visitor sees on the pages and in the calendar files
+      parameters:
+        - { name: from, in: query, description: "Only events that end after this date or date-time", schema: { type: string } }
+        - { name: to, in: query, description: "Only events that start before this date or date-time", schema: { type: string } }
+        - { name: group, in: query, description: "Only this team, section or track", schema: { type: string } }
+        - { name: category, in: query, description: Only this category, schema: { type: string } }
+        - { name: limit, in: query, description: "How many, 1 to 500 (50)", schema: { type: integer } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }
+    post:
+      operationId: eventsCreate
+      summary: Add an event
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [title, start], properties: { title: { type: string, description: What it is called }, start: { type: string, description: "2027-01-15 18:00 in timeZone, an ISO date-time with a zone, or 2027-01-15 for an all-day event" }, end: { type: string, description: Written like start }, timeZone: { type: string, description: "Such as America/New_York; the site's own when left out" }, status: { type: string, enum: [scheduled, tentative, cancelled, postponed] }, venue: { type: string, description: A venue's uuid }, category: { type: string }, group: { type: string }, page: { type: string, description: Id of the page about it }, description: { type: string }, repeats: { type: string, description: "An iCalendar rule such as FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270501, counted from start; empty when it happens once" }, skip: { type: string, description: "Dates a repeating event does not happen, such as 2027-02-12, 2027-02-19" }, cancelledOn: { type: string, description: "Dates of a repeating event that are cancelled, written the same way" } } } } } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }
+  /events/{id}:
+    get:
+      operationId: eventsGet
+      x-hax-mcp: true
+      summary: One event with its venue
+      security: [{}, { bearerAuth: [] }]     # what a visitor sees on the pages and in the calendar files
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+    put:
+      operationId: eventsUpdate
+      summary: Change an event; fields left out stay as they are
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { content: { application/json: { schema: { type: object, properties: { title: { type: string, description: What it is called }, start: { type: string, description: "2027-01-15 18:00 in timeZone, an ISO date-time with a zone, or 2027-01-15 for an all-day event" }, end: { type: string, description: Written like start }, timeZone: { type: string, description: "Such as America/New_York; the site's own when left out" }, status: { type: string, enum: [scheduled, tentative, cancelled, postponed] }, venue: { type: string, description: A venue's uuid }, category: { type: string }, group: { type: string }, page: { type: string, description: Id of the page about it }, description: { type: string }, repeats: { type: string, description: "An iCalendar rule such as FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270501, counted from start; empty when it happens once" }, skip: { type: string, description: "Dates a repeating event does not happen, such as 2027-02-12, 2027-02-19" }, cancelledOn: { type: string, description: "Dates of a repeating event that are cancelled, written the same way" } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "422": { description: Not valid } }
+    delete:
+      operationId: eventsDelete
+      summary: Delete an event; cancel one that people may already have in their calendars
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /events/{id}/cancel:
+    post:
+      operationId: eventsCancel
+      summary: Mark an event cancelled, or one date of one that repeats, so subscribed calendars show it as cancelled
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { required: false, content: { application/json: { schema: { type: object, properties: { date: { type: string, description: "For an event that repeats: the one date that is cancelled, such as 2027-02-12; every date when left out" } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "422": { description: Not valid } }
+  /venues:
+    get:
+      operationId: eventsVenues
+      x-hax-mcp: true
+      summary: Venues by name
+      security: [{}, { bearerAuth: [] }]     # what a visitor sees on the pages and in the calendar files
+      responses: { "200": { description: OK } }
+    post:
+      operationId: eventsVenueCreate
+      x-hax-mcp: true
+      summary: Add a venue; look first with eventsVenues, so a place is there once
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [name], properties: { name: { type: string }, room: { type: string }, address: { type: string }, mapUrl: { type: string } } } } } }
+      responses: { "200": { description: OK }, "409": { description: Already there }, "422": { description: Not valid } }
+  /venues/{id}:
+    put:
+      operationId: eventsVenueUpdate
+      summary: Change a venue; fields left out stay as they are
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { content: { application/json: { schema: { type: object, properties: { name: { type: string }, room: { type: string }, address: { type: string }, mapUrl: { type: string } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: Already there }, "422": { description: Not valid } }
+    delete:
+      operationId: eventsVenueDelete
+      summary: Delete a venue no event uses
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: Events use it } }
+  /screen:
+    get:
+      operationId: eventsScreen
+      summary: The plugin's screen, a form for one event or venue and what the site has
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+    post:
+      operationId: eventsScreenSave
+      summary: Save the screen's form
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { edit: { type: string }, filters: { type: object } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "422": { description: Not valid } }
+  /screen/cancel:
+    post:
+      operationId: eventsScreenCancel
+      summary: Cancel the events checked on the screen
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: OK } }
+  /screen/delete:
+    post:
+      operationId: eventsScreenDelete
+      summary: Delete what is checked on the screen
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: OK } }
+  /screen/import:
+    post:
+      operationId: eventsImport
+      summary: Take a .csv or .ics file to be looked over before anything is added
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [file], properties: { file: { type: object, required: [text], properties: { name: { type: string }, text: { type: string } } } } } } } }
+      responses: { "200": { description: OK }, "422": { description: Not a schedule that can be read } }
+  /screen/import/accept:
+    post:
+      operationId: eventsImportAccept
+      summary: Add what the import's review shows, or only the rows given
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { filters: { type: object }, ids: { type: array, items: { type: integer } } } } } } }
+      responses: { "200": { description: OK }, "404": { description: No import is waiting }, "409": { description: Another import is being added }, "422": { description: Something has to be chosen first } }
+  /screen/import/discard:
+    post:
+      operationId: eventsImportDiscard
+      summary: Forget the file that is waiting to be looked over
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+  /agents/events:
+    post:
+      operationId: eventsAgentAdd
+      x-hax-mcp: true
+      summary: Add an event. It shows on the site and in people's calendars at once; look first with eventsList, so it is not added twice
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, additionalProperties: false, required: [title, start], properties: { title: { type: string, description: What it is called }, start: { type: string, description: "2027-01-15 18:00 in timeZone, an ISO date-time with a zone, or 2027-01-15 for an all-day event" }, end: { type: string, description: Written like start }, timeZone: { type: string, description: "Such as America/New_York; the site's own when left out" }, venue: { type: string, description: "A venue's uuid, from eventsVenues" }, category: { type: string }, group: { type: string, description: "A team, section or track" }, page: { type: string, description: Id of the page about it }, description: { type: string, description: Plain text }, tentative: { type: boolean, description: True when it is not certain yet }, repeats: { type: string, description: "An iCalendar rule such as FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270501, counted from start; empty when it happens once" }, skip: { type: string, description: "Dates a repeating event does not happen, such as 2027-02-12, 2027-02-19" } } } } } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }
+  /agents/events/{id}:
+    put:
+      operationId: eventsAgentChange
+      x-hax-mcp: true
+      summary: Change an event; fields left out stay as they are. A new start or end moves every date of one that repeats. Cancelling, taking dates away and deleting are for a person
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { content: { application/json: { schema: { type: object, additionalProperties: false, properties: { title: { type: string, description: What it is called }, start: { type: string, description: "2027-01-15 18:00 in timeZone, an ISO date-time with a zone, or 2027-01-15 for an all-day event" }, end: { type: string, description: Written like start }, timeZone: { type: string, description: "Such as America/New_York; the site's own when left out" }, venue: { type: string, description: "A venue's uuid, from eventsVenues" }, category: { type: string }, group: { type: string, description: "A team, section or track" }, page: { type: string, description: Id of the page about it }, description: { type: string, description: Plain text } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "422": { description: Not valid } }

@@ -597,7 +597,7 @@ class ImporterCartridgePlugin {
    *
    * @param object $ctx    Platform context (spec/13), as for convert.
    * @param array  $input  The same input as convert.
-   * @return array  [title, kinds => [<kind> => count, files], outline => [[title, children?]], warnings?] or [error].
+   * @return array  [title, kinds => [<kind> => count, files], selectable => [kinds], outline => [[title, children?]], warnings?] or [error].
    */
   public function importPlatformInspect($ctx, $input) {
     return self::inspectOf($this->runImport($ctx, $input));
@@ -612,7 +612,9 @@ class ImporterCartridgePlugin {
       $texts = $ctx->archive->read($f, ['match' => '(^imsmanifest\\.xml|\\.xml|\\.qti|\\.html?)$']);
       $media = $ctx->archive->list($f, ['match' => self::MEDIA]);
     } catch (\Throwable $e) { return ['error' => 'the file is not a zip archive']; }
-    $include = is_array($input['include'] ?? null) ? array_values(array_filter($input['include'], function ($k) { return in_array($k, self::KINDS, true); })) : [];
+    $asked = is_array($input['include'] ?? null) ? $input['include'] : [];
+    $include = array_values(array_filter($asked, function ($k) { return in_array($k, self::KINDS, true); }));
+    if ($asked && !$include) { return ['error' => 'include names no kind a cartridge has (' . implode(', ', self::KINDS) . ')']; }
     return $this->convert($texts, $media, (string) ($f['name'] ?? ''), $include);
   }
 
@@ -634,7 +636,7 @@ class ImporterCartridgePlugin {
     return array_map($build, $roots);
   }
 
-  /** A converted cartridge counted: [title, kinds => [<kind> => count (those present), files], outline, warnings?], or the error. */
+  /** A converted cartridge counted: [title, kinds => [<kind> => count (those present), files], selectable, outline, warnings?], or the error. */
   private static function inspectOf($out) {
     if (!is_array($out) || isset($out['error'])) { return $out; }
     $s = $out['stats'];
@@ -646,7 +648,9 @@ class ImporterCartridgePlugin {
     foreach ((array) ($s['questions']['unconverted'] ?? []) as $k => $n) { $warnings[] = 'not converted: question type ' . $k . ' (' . $n . ')'; }
     if (!empty($s['links']['unresolved'])) { $warnings[] = 'links with nowhere to go become text (' . $s['links']['unresolved'] . ')'; }
     if (!empty($s['links']['missingFiles'])) { $warnings[] = 'files the course links to are missing (' . $s['links']['missingFiles'] . ')'; }
-    $result = ['title' => $out['title'], 'kinds' => $kinds, 'outline' => self::outlineOf($out['items'])];
+    // every kind it counts can be left out (input include); files follow the pages
+    $selectable = array_values(array_filter(self::KINDS, function ($k) use ($s) { return !empty($s['kinds'][$k]); }));
+    $result = ['title' => $out['title'], 'kinds' => $kinds, 'selectable' => $selectable, 'outline' => self::outlineOf($out['items'])];
     if ($warnings) { $result['warnings'] = $warnings; }
     return $result;
   }

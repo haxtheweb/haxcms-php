@@ -1,0 +1,63 @@
+{
+  "api": "1",
+  "canScale": true,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": {
+    "accent": true,
+    "primary": false
+  },
+  "gizmo": {
+    "title": "SCORM course",
+    "description": "A SCORM lesson that plays on the page and keeps each learner's place and result.",
+    "icon": "social:school",
+    "color": "blue",
+    "tags": ["Instructional", "scorm", "course", "lesson", "lms", "package"],
+    "handles": [],
+    "meta": {
+      "author": "SCORM plugin contributors",
+      "lifecycle": "experimental"
+    }
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Title",
+        "description": "Shown above the course. Leave empty for the title the package gives itself.",
+        "inputMethod": "textfield"
+      },
+      {
+        "property": "shape",
+        "title": "Shape",
+        "description": "The shape of the area the course plays in.",
+        "inputMethod": "select",
+        "options": {
+          "wide": "Wide (16:9)",
+          "classic": "Classic (4:3)",
+          "tall": "Tall, for a course that scrolls"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Course ID",
+        "description": "Which of this site's SCORM courses this shows. Add one from Merlin with Add SCORM course.",
+        "inputMethod": "textfield"
+      }
+    ],
+    "developer": []
+  },
+  "saveOptions": {
+    "wipeSlot": false,
+    "unsetAttributes": ["t"]
+  },
+  "demoSchema": [
+    {
+      "tag": "scorm-player",
+      "properties": {},
+      "content": ""
+    }
+  ]
+}

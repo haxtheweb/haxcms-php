@@ -1,0 +1,7 @@
+specVersion: "0.1.0"
+id: fx-ships-unrelated
+uuid: d7e2c4a1-6b3f-4d8e-a5c9-1f0e2d3c4b50
+title: fx-ships-unrelated (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+kind: pack

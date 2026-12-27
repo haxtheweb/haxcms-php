@@ -1,0 +1,74 @@
+- id: pagespeed-001
+  title: "without a key it is inactive and answers nothing"
+  given: "no API key"
+  when: "load, ask for the advertised contracts and for a check"
+  then: "inactive; the contract is not advertised; no result"
+  run:
+    expect: { status_of: { pagespeed: inactive } }
+    steps:
+      - advertised: true
+        expect: { notContains: [audit.pagespeed] }
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [], fetch: { count: 0 } }
+- id: pagespeed-002
+  title: "a check asks Google with the key in a header, saves the scores, and later reads give them back"
+  given: "a key; www.googleapis.com answers"
+  when: "a read, a fresh check, then a read"
+  then: "not-checked; the four scores after one request that has no key in its address; the same scores with no other request"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 200, body: { analysisUTCTimestamp: "2026-12-26T05:23:29.000Z", lighthouseResult: { fetchTime: "2026-12-26T05:23:27.110Z", categories: { performance: { score: 0.93 }, accessibility: { score: 1 }, best-practices: { score: 0.49 }, seo: { score: 0.5 } } } } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://sites.example.edu/sites/field-notes/" } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: unavailable, reason: not-checked } } } }] }
+      - contract: { name: insights.check, op: check, input: { url: "https://sites.example.edu/sites/field-notes/", fresh: true } }
+        expect:
+          fetch: { count: 1, contains: ["url=https%3A%2F%2Fsites.example.edu%2Fsites%2Ffield-notes%2F", "strategy=MOBILE", "category=BEST_PRACTICES", "x-goog-api-key"], notContains: [AIza-test-key] }
+          notContains: [AIza-test-key]
+          body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: ok, checkedAt: "2026-12-26T05:23:27.110Z", summary: { device: phone, report: "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsites.example.edu%2Fsites%2Ffield-notes%2F", scores: [{ id: performance, title: Performance, value: 93, max: 100, tone: good }, { id: accessibility, title: Accessibility, value: 100, max: 100, tone: good }, { id: best-practices, title: Best practices, value: 49, max: 100, tone: poor }, { id: seo, title: SEO, value: 50, max: 100, tone: fair }] } } } } }]
+      - contract: { name: insights.check, op: check, input: { url: "https://sites.example.edu/sites/field-notes/" } }
+        expect: { fetch: { count: 0 }, body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: ok, checkedAt: "2026-12-26T05:23:27.110Z", summary: { scores: [{ id: performance, value: 93 }, { id: accessibility }, { id: best-practices }, { id: seo }] } } } } }] }
+- id: pagespeed-003
+  title: "a key Google refuses is told apart from a page it cannot open"
+  given: "Google answers 400 naming the key"
+  when: "a fresh check"
+  then: "key"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 400, body: { error: { code: 400, message: "API key not valid. Please pass a valid API key." } } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { notContains: [AIza-test-key], body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: unavailable, reason: key } } } }] }
+- id: pagespeed-004
+  title: "a page Lighthouse cannot open"
+  given: "Google answers 500 because the page did not load"
+  when: "a fresh check"
+  then: "unreachable"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 500, body: { error: { code: 500, message: "Lighthouse returned error: ERRORED_DOCUMENT_REQUEST." } } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: unavailable, reason: unreachable } } } }] }
+- id: pagespeed-005
+  title: "out of quota"
+  given: "Google answers 429"
+  when: "a fresh check"
+  then: "rate-limited"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 429, body: { error: { code: 429, message: Quota exceeded } } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: unavailable, reason: rate-limited } } } }] }
+- id: pagespeed-006
+  title: "a category Lighthouse could not score is left out"
+  given: "Google answers with no performance score"
+  when: "a fresh check"
+  then: "partial, with the other scores"
+  run:
+    settings: { apiKey: AIza-test-key }
+    fetch: { www.googleapis.com: { status: 200, body: { analysisUTCTimestamp: "2026-12-26T05:23:29.000Z", lighthouseResult: { categories: { performance: { score: null }, seo: { score: 1 } } } } } }
+    steps:
+      - contract: { name: insights.check, op: check, input: { url: "https://field-notes.example.edu/", fresh: true } }
+        expect: { body: [{ plugin: pagespeed, result: { results: { audit.pagespeed: { status: partial, checkedAt: "2026-12-26T05:23:29.000Z", summary: { scores: [{ id: seo, value: 100, tone: good }] } } } } }] }

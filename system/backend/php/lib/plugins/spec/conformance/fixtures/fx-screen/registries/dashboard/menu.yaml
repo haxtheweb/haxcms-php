@@ -1,0 +1,6 @@
+id: builder
+surface: site
+placement: siteMenu
+icon: icons:build
+label: Builder
+action: { kind: screen }

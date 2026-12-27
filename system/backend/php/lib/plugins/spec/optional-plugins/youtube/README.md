@@ -6,6 +6,8 @@ The YouTube appstore provider, extracted from core.
 
 **As a plugin:** the key is a secret, system-wide setting; the appstore app points at this plugin's `search` route, an `x-hax-proxy`: core adds the key and calls `www.googleapis.com` (the only host it may reach); there is no plugin code; without a key the plugin is inactive, so the app disappears from the editor, as before; core moves the key out of the core configuration on first enable (`legacy.settings` uses `config:` for that path).
 
+**In Reports:** Site Settings > Reports asks the `videos` route for the length and captions of the YouTube videos a site uses, up to 50 ids a call, when someone presses the button. Each call uses 1 unit of the key's daily quota; a search uses more.
+
 Vimeo, Giphy, Unsplash and Flickr have the same shape (`optional-plugins/vimeo` and so on).
 
 Tests: `node harness/run-cases.mjs optional-plugins/youtube`.
@@ -16,6 +18,7 @@ Tests: `node harness/run-cases.mjs optional-plugins/youtube`.
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | operation (proxy) | `youtubeSearch` | `GET /x/api/v1/plugins/<id>/search` (bearerAuth) | No code: core forwards to `www.googleapis.com` with the declared query (q, pageToken passed through). |
+| operation (proxy) | `youtubeVideos` | `GET /x/api/v1/plugins/<id>/videos` (bearerAuth) | No code: core forwards to `www.googleapis.com` with the declared query (id passed through). |
 | appstore app | `Youtube` |  | The most popular online video sharing and remix site. |
 
 <!-- implements:end -->
