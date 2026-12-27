@@ -105,7 +105,7 @@ class CanonicalFormatFastPathTest extends TestCase
 
     public function testFloatsAndIndexKeysTakeTheEncoder(): void
     {
-        foreach (array('{"a":1.5}', '{"a":[1e-7]}', '{"12":"x","a":1}', '{"0":true}') as $text) {
+        foreach (array('{"a":1.5}', '{"a":[1e-7]}', '{"12":"x","a":1}', '{"0":true}', '{"a":-0}') as $text) {
             $this->assertSame(1, preg_match(CanonicalFormat::NEEDS_ENCODE, $text), $text);
         }
         foreach (array('{"a":"1.5"}', '{"a":"12\":"}', '{"x12":1}', '{"a":[1,2,3]}', '{"a":"\\\\"}') as $text) {
@@ -113,5 +113,22 @@ class CanonicalFormatFastPathTest extends TestCase
         }
         $this->assertSame('{"1":"b","a":"x"}', CanonicalFormat::json((object) array('a' => 'x', '1' => 'b')));
         $this->assertSame("{\n    \"n\": 1\n}", CanonicalFormat::prettyJson(array('n' => 1.0)));
+    }
+
+    // haxtheweb/issues#3261: writing a large outline must not build a second
+    // copy of it; decoding this one again takes several times its text
+    public function testWritingALargeOutlineDoesNotCopyIt(): void
+    {
+        $items = array();
+        for ($i = 0; $i < 4000; $i++) {
+            $items[] = (object) array('id' => 'item-' . $i, 'title' => 'Page ' . $i, 'metadata' => (object) array('created' => 1, 'updated' => 2, 'files' => array(), 'published' => true));
+        }
+        $expected = $this->slow($items, true);
+        memory_reset_peak_usage();
+        $before = memory_get_usage();
+        $written = CanonicalFormat::prettyJsonOrFalse($items);
+        $extra = memory_get_peak_usage() - $before;
+        $this->assertSame($expected, $written);
+        $this->assertLessThan(3 * strlen($written), $extra);
     }
 }

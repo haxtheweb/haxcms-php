@@ -1,6 +1,16 @@
 <?php
 include_once dirname(__FILE__) . '/../../Operations.php';
 return function ($context) {
+    // An outline save sends every page. The copies of them this request
+    // already decoded ($_POST, safePost) are let go before the body is decoded
+    // here, or saving a very large outline needs several times the memory of
+    // the outline itself (haxtheweb/issues#3261).
+    if (substr(trim((string) $context->routeSuffix, '/'), -8) === '/outline') {
+        unset($_POST['items']);
+        if (isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) && isset($GLOBALS['HAXCMS']->safePost['items'])) {
+            unset($GLOBALS['HAXCMS']->safePost['items']);
+        }
+    }
     $body = $context->getBody();
     if (!is_array($body)) {
         $body = array();
@@ -58,7 +68,12 @@ return function ($context) {
         // object an object, so it is answered "Each outline item requires an
         // id" like haxcms-nodejs; a list stays "must be an object". Only the
         // error message depends on this: neither one is ever saved.
-        if (isset($body['items']) && is_array($body['items'])) {
+        // The second decode is a full copy of the outline, so it is made only
+        // when the body could hold either case (haxtheweb/issues#3261).
+        if (
+            isset($body['items']) && is_array($body['items']) &&
+            (in_array(array(), $body['items'], true) || SiteRouteUtils::itemsMayBeObject($context->getRawBody()))
+        ) {
             $rawPayload = json_decode($context->getRawBody());
             // items sent as a JSON object ({}) is not a list: refused with
             // "Outline payload requires an items array", as in haxcms-nodejs.
@@ -78,9 +93,13 @@ return function ($context) {
                     }
                 }
             }
+            unset($rawPayload, $rawItem);
         }
-        $operations->params = $body;
+        // saveOutline reads the pages from rawParams['items'] only
         $operations->rawParams = $body;
+        unset($body['items']);
+        $operations->params = $body;
+        $operations->routedSite = isset($context->site) ? $context->site : null;
         $result = $operations->saveOutline();
     } else {
         $operations->params = $body;

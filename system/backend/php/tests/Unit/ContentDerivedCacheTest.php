@@ -352,6 +352,15 @@ class ContentDerivedCacheTest extends TestCase
         $this->assertSame(0, ContentDerivedCache::stats()['entries']);
     }
 
+    // haxtheweb/issues#3261: what is kept never takes the memory a save needs
+    public function testTheRequestKeepsNoMoreOnceItUsesHalfItsMemory(): void
+    {
+        $limit = 128 * 1024 * 1024;
+        $this->assertTrue(ContentDerivedCache::roomToRemember($limit / 2 - 1, $limit));
+        $this->assertFalse(ContentDerivedCache::roomToRemember($limit / 2, $limit));
+        $this->assertTrue(ContentDerivedCache::roomToRemember(PHP_INT_MAX, -1), 'no limit');
+    }
+
     public function testChangedCodeNeverReusesWhatOldCodeDerived(): void
     {
         @mkdir($this->tmpRoot, 0777, true);

@@ -251,11 +251,9 @@ class JSONOutlineSchema implements JsonSerializable
         $schema = get_object_vars($this);
         $file = $schema['file'];
         unset($schema['file']);
-        $schema['items'] = array();
-        foreach ($this->items as $item) {
-            $newItem = get_object_vars($item);
-            array_push($schema['items'], $newItem);
-        }
+        // the item objects themselves: JSON writes an item's public properties,
+        // so no array copy of every page is made (haxtheweb/issues#3261)
+        $schema['items'] = array_values($this->items);
         // Invariant: an outline that cannot be encoded (invalid UTF-8, INF /
         // NAN, nesting too deep) is an error, never a silent no-op: save()
         // throws and site.json is left as it was. Mirrors

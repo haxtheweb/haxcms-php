@@ -553,13 +553,14 @@ class OutlineUpkeep {
   /**
    * The pages as they are before a bulk save. "place" is a page's position in
    * reading order.
-   * @return array id => array('state' => string, 'parent' => mixed, 'place' => int, 'updated' => mixed)
+   * @return array id => array('state' => string (a digest), 'parent' => mixed, 'place' => int, 'updated' => mixed)
    */
   public static function rememberPages($items) {
     $known = array();
     foreach (self::inReadingOrder($items) as $place => $item) {
       $known[(string) $item->id] = array(
-        'state' => self::pageState($item),
+        // a digest: the full text for every page is another copy of the outline
+        'state' => hash('sha256', self::pageState($item), true),
         'parent' => self::parentOf($item),
         'place' => $place,
         'updated' => $item->metadata->updated ?? null,
@@ -585,7 +586,7 @@ class OutlineUpkeep {
         isset($known[$id]['updated'], $item->metadata) &&
         !isset($rewritten[$id]) &&
         !isset($moved[$id]) &&
-        $known[$id]['state'] === self::pageState($item)
+        $known[$id]['state'] === hash('sha256', self::pageState($item), true)
       ) {
         $item->metadata->updated = $known[$id]['updated'];
       }

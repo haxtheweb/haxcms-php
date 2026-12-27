@@ -66,6 +66,21 @@ class SiteRouteUtils
         return !is_string($raw) || strlen($raw) < (int) $declared;
     }
 
+    /**
+     * Whether the JSON text $raw could hold "items" as an object ({...}),
+     * which a decode to arrays cannot tell from a list. Never false when it
+     * does: a true for some other reason only costs the caller a second
+     * decode. A key can be written with \u escapes, so letters escaped that
+     * way count as a yes.
+     */
+    public static function itemsMayBeObject($raw)
+    {
+        $raw = (string) $raw;
+        return stripos($raw, '\\u006') !== false
+            || stripos($raw, '\\u007') !== false
+            || preg_match('/"items"\s*+:\s*+\{/', $raw) !== 0;
+    }
+
     public static function sendLostRequestBodyError($context = null)
     {
         @error_log(

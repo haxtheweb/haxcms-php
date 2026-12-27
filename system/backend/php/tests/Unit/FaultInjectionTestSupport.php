@@ -36,6 +36,8 @@ final class FaultInjectionDeadlineExceeded extends RuntimeException
  */
 class FaultInjectionHaxcms extends SiteMutationRecordingHaxcms
 {
+    /** @var array the decoded request body, as HAXCMS keeps it */
+    public $safePost = array();
     /** @var callable|null */
     public $loadSiteFromDisk = null;
 
