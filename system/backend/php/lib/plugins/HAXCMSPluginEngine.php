@@ -95,6 +95,10 @@ class HAXCMSPluginEngine
     public $installed = [];
     public $entityParents = [];
     public $log = [];
+    /** @var array<string, bool> shipped records already warned about (spec/04, Shipped records) */
+    private $shippedWarned = [];
+    /** @var array<string, array> what each plugin ships, by "<plugin folder>|<entity>" */
+    private $shippedCache = [];
     public $revs = [];
     /** @var array<string, array{plugin: string, content: string}> */
     public $managed = [];
@@ -201,7 +205,7 @@ class HAXCMSPluginEngine
     }
     /**
      * A plugin's config/admin.yaml as the registry serves it (schema/admin.schema.json): panel title and group,
-     * screen operation, nothing else; null when it has none.
+     * screen operation or element, nothing else; null when it has none.
      */
     public static function adminOf($a)
     {
@@ -217,6 +221,8 @@ class HAXCMSPluginEngine
         }
         if (isset($a['screen']) && is_array($a['screen']) && is_string($a['screen']['operation'] ?? null)) {
             $out['screen'] = ['operation' => $a['screen']['operation']];
+        } elseif (isset($a['screen']) && is_array($a['screen']) && is_string($a['screen']['element'] ?? null)) {
+            $out['screen'] = ['element' => $a['screen']['element']];
         }
         return $out ? $out : null;
     }
@@ -1220,7 +1226,7 @@ class HAXCMSPluginEngine
         $listed = array_key_exists('listed', $query) ? $query['listed'] : null;
         unset($query['listed']);
         $out = [];
-        foreach ($this->records[$type] ?? [] as $r) {
+        foreach ($this->recordsOf($type) as $r) {
             if ($listed !== null && !($type === 'page' && $this->isListed($r) === $listed)) {
                 continue;
             }
@@ -1232,6 +1238,116 @@ class HAXCMSPluginEngine
             $out[] = $r;
         }
         return $out;
+    }
+
+    // ---- shipped records (spec/04): registries/records/<entity>/*.yaml, records of another plugin's entity ----
+    /** The primary key of a shipped record. */
+    const RECORD_UUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/D';
+    /** The plugin that defines an entity type and lets others ship records of it, or null. */
+    private function shippableBy($type)
+    {
+        foreach ($this->plugins as $p) {
+            if ($p->status !== 'refused' && ($p->entities[$type]['shippable'] ?? null) === true) {
+                return $p;
+            }
+        }
+        return null;
+    }
+    private function shipWarn($p, $message)
+    {
+        if (isset($this->shippedWarned["{$p->id}|$message"])) {
+            return;
+        }
+        $this->shippedWarned["{$p->id}|$message"] = true;
+        $this->log[] = ['level' => 'warn', 'plugin' => $p->id, 'message' => $message];
+    }
+    /**
+     * The records one installed plugin ships for a type: only for an entity it defines, depends on or suggests.
+     * Reads its registry files; loads none of its code.
+     */
+    private function shippedFiles($p, $type)
+    {
+        $definer = $this->shippableBy($type);
+        if ($definer === null || $p->status === 'refused') {
+            return [];
+        }
+        $related = array_map(function ($d) {
+            return explode('@', $d)[0];
+        }, array_merge($p->manifest['dependencies'] ?? [], $p->manifest['suggests'] ?? []));
+        if ($p !== $definer && !in_array($definer->id, $related, true)) {
+            return [];
+        }
+        $key = "{$p->dir}|$type";
+        if (isset($this->shippedCache[$key])) {
+            return $this->shippedCache[$key];
+        }
+        $dir = "{$p->dir}/registries/records/$type";
+        $out = [];
+        foreach (is_dir($dir) ? self::listDir($dir, '/\.(ya?ml|json)$/') : [] as $f) {
+            try {
+                $r = self::readAny("$dir/$f");
+            } catch (\Throwable $e) {
+                $r = null; // reported below
+            }
+            $missing = is_array($r) ? array_filter($definer->entities[$type]['requiredFields'] ?? [], function ($k) use ($r) {
+                return !isset($r[$k]) || $r[$k] === '';
+            }) : [];
+            if (!is_array($r) || !is_string($r['uuid'] ?? null) || !preg_match(self::RECORD_UUID, $r['uuid'])) {
+                $this->shipWarn($p, "registries/records/$type/$f: not a record with a uuid; left out");
+            } elseif ($missing) {
+                $this->shipWarn($p, "registries/records/$type/$f: missing " . implode(', ', $missing) . '; left out');
+            } else {
+                $out[] = array_merge($r, ['shipped' => ['plugin' => $p->id, 'title' => $p->manifest['title'] ?? $p->id]]);
+            }
+        }
+        return $this->shippedCache[$key] = $out;
+    }
+    /** What active plugins ship for a type now, by uuid. A stored record with the same uuid is the site's own and wins. */
+    private function shippedRecords($type)
+    {
+        $out = [];
+        $definer = $this->shippableBy($type);
+        if ($definer === null || $definer->status !== 'active') {
+            return $out;
+        }
+        foreach ($this->activePlugins() as $p) {
+            foreach ($this->shippedFiles($p, $type) as $r) {
+                if (isset($this->records[$type][$r['uuid']])) {
+                    $this->shipWarn($p, "$type {$r['uuid']}: a stored record has this uuid and is used instead");
+                } elseif (isset($out[$r['uuid']])) {
+                    $this->shipWarn($p, "$type {$r['uuid']}: already shipped by {$out[$r['uuid']]['shipped']['plugin']}; left out");
+                } else {
+                    $out[$r['uuid']] = $r;
+                }
+            }
+        }
+        return $out;
+    }
+    /** Stored and shipped records of a type, by key; core's own types are never shipped and are answered as held. */
+    public function recordsOf($type)
+    {
+        return ($this->records[$type] ?? []) + $this->shippedRecords($type);
+    }
+    public function recordOf($type, $id)
+    {
+        return $this->records[$type][$id] ?? $this->shippedRecords($type)[$id] ?? null;
+    }
+    /** Which installed plugin ships a record, on or off, so an editor can be told what to turn back on; or null. */
+    public function shippedBy($type, $id)
+    {
+        foreach ($this->plugins as $p) {
+            foreach ($this->shippedFiles($p, $type) as $r) {
+                if ($r['uuid'] === $id) {
+                    return ['plugin' => $p->id, 'title' => $p->manifest['title'] ?? $p->id, 'status' => $p->status];
+                }
+            }
+        }
+        return null;
+    }
+    private function shippedVeto($type, $id)
+    {
+        $r = $this->shippedRecords($type)[$id] ?? null;
+        return $r === null ? null : ['status' => 409, 'message' => "$type $id comes with {$r['shipped']['title']} and is read-only; make a copy to change it"];
     }
     public function siteInfo()
     {
@@ -2201,7 +2317,9 @@ class HAXCMSPluginEngine
                         $xapi[$e['tag']] = $tracked;
                     }
                 } elseif (($e['role'] ?? '') === 'admin') {
-                    $admin[] = ['plugin' => $x->id, 'tag' => $e['tag'], 'import' => $fileUrl($x, $e['path'])];
+                    $admin[] = ['plugin' => $x->id, 'tag' => $e['tag'], 'import' => $fileUrl($x, $e['path'])]
+                        // the plugin's own screen is loaded when it is opened, not with the others (spec/07 7.1a)
+                        + (($x->admin['screen']['element'] ?? null) === $e['tag'] ? ['screen' => true] : []);
                 }
             }
         }
@@ -2440,6 +2558,14 @@ class HAXCMSPluginEngine
             }
         }
         $id = $type === 'site' ? ($record['id'] ?? $this->site['id']) : ($record['id'] ?? $record['uuid'] ?? null);
+        $shipped = $this->shippedVeto($type, $id);
+        if ($shipped !== null) {
+            return ['record' => null, 'veto' => $shipped, 'warnings' => []];
+        }
+        // `shipped` says where a record came from; it is never stored, so a copy of a shipped record is the site's own
+        if (isset($record['shipped']) && $this->shippableBy($type) !== null) {
+            unset($record['shipped']);
+        }
         $previous = $this->records[$type][$id] ?? null;
         $op = $previous !== null ? 'update' : 'create';
         $before = $this->fire("entity.before.$op", array_merge($record, ['id' => $id]), ['entity' => $type, 'previous' => $previous]);
@@ -2462,6 +2588,10 @@ class HAXCMSPluginEngine
     }
     public function deleteEntity($type, $id)
     {
+        $shipped = $this->shippedVeto($type, $id);
+        if ($shipped !== null) {
+            return ['deleted' => false, 'veto' => $shipped];
+        }
         $previous = $this->records[$type][$id] ?? null;
         if ($previous === null) {
             return ['deleted' => false];

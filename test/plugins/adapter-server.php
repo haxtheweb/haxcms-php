@@ -50,7 +50,10 @@ function adapter_state($e)
         'fetchCalls' => $e->fetchCalls,
         'status' => $e->status(),
         'managed' => (object) $managed,
-        'records' => $e->records,
+        // shipped records too, as a plugin reads them (spec/04, Shipped records)
+        'records' => array_combine($types = array_unique(array_merge(array_keys($e->records), ...array_map(function ($p) {
+            return array_keys($p->entities ?: []);
+        }, $e->plugins))), array_map([$e, 'recordsOf'], $types)),
         'site' => $e->site,
         'tx' => $e->currentTx ? ['marks' => (object) $e->currentTx['marks']] : null,
         'fireMarks' => $fireTx ? (object) $fireTx['marks'] : null,

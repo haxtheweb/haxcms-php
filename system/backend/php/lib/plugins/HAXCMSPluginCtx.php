@@ -157,12 +157,17 @@ class HAXCMSPluginCtxEntities
         $this->e->requireCap($this->p, $type, 'read');
         $key = $type === 'site' ? ($id ?: $this->e->site['id']) : $id;
         $this->readRevs["$type:$key"] = $this->e->rev($type, $key);
-        return $this->e->records[$type][$key] ?? null;
+        return $this->e->recordOf($type, $key);
     }
     public function list($type, $query = [])
     {
         $this->e->requireCap($this->p, $type, 'read');
         return $this->e->listRecords($type, $query);
+    }
+    /** The installed plugin that ships a record, whether or not it is on (spec/04, Shipped records). */
+    public function shippedBy($type, $id)
+    {
+        return $this->e->shippedBy($type, $id);
     }
     public function delete($type, $id)
     {
