@@ -1,6 +1,7 @@
 <?php
 // working with RSS
 include_once 'RSS.php';
+include_once dirname(__FILE__) . '/SiteRedirects.php';
 include_once dirname(__FILE__) . '/CanonicalFormat.php';
 include_once dirname(__FILE__) . '/UnicodeTables.php';
 include_once dirname(__FILE__) . '/Licenses.php';
@@ -61,6 +62,9 @@ class HAXCMSSite
             throw new \Exception('Site name resolves outside the sites directory');
         }
         $this->manifest = new JSONOutlineSchema();
+        $this->manifest->onPagesMoved(function ($before, $after) {
+            SiteRedirects::remember($this, $before, $after);
+        });
         $this->manifest->load($this->directory . '/' . $tmpname . '/site.json');
     }
     /**
@@ -71,6 +75,9 @@ class HAXCMSSite
         $this->directory = $directory;
         $this->basePath = "/";
         $this->manifest = new JSONOutlineSchema();
+        $this->manifest->onPagesMoved(function ($before, $after) {
+            SiteRedirects::remember($this, $before, $after);
+        });
         // presumably this is /var/www/html
         $this->manifest->load($this->directory . '/site.json');
         // pull name out of site.json
@@ -3542,7 +3549,7 @@ class HAXCMSSite
     /**
      * Request path relative to the site script directory.
      */
-    private function getRequestRelativePath()
+    private function getRequestRelativePath($decoded = true)
     {
       $requestPath = $this->getRequestPathWithoutQuery();
       $scriptDirectory = '';
@@ -3565,7 +3572,7 @@ class HAXCMSSite
       // slugs keep Unicode letters, but the request path arrives
       // percent-encoded: decode it so /caf%C3%A9 finds the page whose slug
       // is "café" (mirrors haxcms-nodejs normalizeSlugFromPath)
-      return rawurldecode($requestPath);
+      return $decoded ? rawurldecode($requestPath) : $requestPath;
     }
     /**
      * Parse explicit extension-based format request.
@@ -3751,6 +3758,41 @@ class HAXCMSSite
       );
       return true;
     }
+    /**
+     * Answer an address a page used to have, or one set by hand, for a path
+     * this site has no page at (haxtheweb/issues#3580). Mirrors haxcms-nodejs
+     * tryServePageVariantRequest.
+     * @param string $relativePath the path inside the site, decoded
+     * @return bool whether the request was answered
+     */
+    private function respondWithRedirect($relativePath)
+    {
+      $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET';
+      // loadNodeByLocation also knows pages by their location, and a site
+      // served with HAXSITE_BASE_URL
+      $this->loadNodeByLocation();
+      if (($method !== 'GET' && $method !== 'HEAD') || !$this->lastPathLookupMiss) {
+        return false;
+      }
+      $sent = $this->getRequestRelativePath(false);
+      $baseUrl = trim((string) getenv('HAXSITE_BASE_URL'), '/');
+      if ($baseUrl !== '' && strpos($sent, '/' . $baseUrl . '/') === 0) {
+        $sent = substr($sent, strlen($baseUrl) + 1);
+      }
+      $location = SiteRedirects::locationFor(
+        $this->manifest->items,
+        SiteRedirects::redirectsOf($this),
+        $sent,
+        isset($_SERVER['QUERY_STRING']) ? (string) $_SERVER['QUERY_STRING'] : ''
+      );
+      if ($location === null) {
+        return false;
+      }
+      // checked again every time, so the address can be used by a new page
+      header('Cache-Control: no-cache');
+      header('Location: ' . $location, true, 301);
+      return true;
+    }
     public function respondWithRequestedPageVariant()
     {
       $relativePath = $this->getRequestRelativePath();
@@ -3767,6 +3809,9 @@ class HAXCMSSite
       }
       $page = $this->getManifestItemBySlug($slug);
       if (!$page) {
+        if ($this->respondWithRedirect($relativePath)) {
+          return true;
+        }
         if ($variantInfo['format']) {
           http_response_code(404);
           header('Content-Type: text/plain; charset=utf-8');

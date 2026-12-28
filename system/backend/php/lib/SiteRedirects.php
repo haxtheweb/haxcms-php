@@ -15,6 +15,10 @@
  * - an address that leaves the site is http(s) with a plain host, and only
  *   ever comes from what was stored, never from the request;
  * - a page always wins over a redirect at its address;
+ * - a move is recorded after site.json is written, and a failure to record
+ *   it is logged, never the save's failure;
+ * - a private site records no moves: its addresses are not for visitors, and
+ *   this file is public. What it holds already stays;
  * - a redirect to a page that is unpublished or gone answers exactly as no
  *   redirect does, so it never says that the page exists.
  */
@@ -22,6 +26,7 @@ include_once dirname(__FILE__) . '/EntityRegistry.php';
 include_once dirname(__FILE__) . '/ConfigStorage.php';
 include_once dirname(__FILE__) . '/ConfigDocument.php';
 include_once dirname(__FILE__) . '/StorageResolver.php';
+include_once dirname(__FILE__) . '/HAXCMSCoreLog.php';
 
 class SiteRedirectsException extends RuntimeException
 {
@@ -171,10 +176,16 @@ class SiteRedirects
     public static function redirectsOf($site)
     {
         try {
-            $doc = json_decode(json_encode(self::storageFor($site)->read(self::KEY)), true);
+            return self::entriesOf(self::storageFor($site)->read(self::KEY));
         } catch (\Throwable $e) {
             return array();
         }
+    }
+
+    // the entries of a stored document that keep the rules
+    private static function entriesOf($doc)
+    {
+        $doc = json_decode(json_encode($doc), true);
         $out = array();
         $seen = array();
         foreach (is_array($doc) && isset($doc['redirects']) && is_array($doc['redirects']) ? $doc['redirects'] : array() as $entry) {
@@ -290,5 +301,93 @@ class SiteRedirects
             }
         }
         return self::withinLimits(array_values($list));
+    }
+
+    // the site's "private" setting, stored as a boolean or as the text of one
+    private static function isPrivate($site)
+    {
+        $value = $site->manifest->metadata->site->settings->private ?? false;
+        return $value === true || $value === 'true';
+    }
+
+    /**
+     * Keep the old addresses of pages a save moved. Never throws: the pages
+     * are saved already, and a redirect that could not be kept must not fail
+     * that.
+     */
+    public static function remember($site, array $before, array $after)
+    {
+        try {
+            if (self::isPrivate($site)) {
+                return;
+            }
+            $was = self::redirectsOf($site);
+            // a move of unpublished pages only: no file is made for it
+            if (self::recordMoves($was, $before, $after) === $was) {
+                return;
+            }
+            // read again inside the site's lock
+            self::storageFor($site)->update(self::KEY, function ($doc) use ($before, $after) {
+                return array('redirects' => self::recordMoves(self::entriesOf($doc), $before, $after));
+            });
+        } catch (\Throwable $e) {
+            HAXCMSCoreLog::writeFailed('keeping old page addresses in', StorageResolver::siteDirectoryOf($site) . '/_config/settings/redirects.json', $e);
+        }
+    }
+
+    // a page variant's address: the page's own plus one of these
+    const VARIANT = '/^(.*)\.(html|md|json|ya?ml|xml)$/isD';
+
+    private static function hasPageAt($items, $path)
+    {
+        foreach ($items as $item) {
+            if (self::normalizePath($item->slug ?? null) === $path) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The address to send a request to, for a path the site has no page at,
+     * or null. The way to a page is relative to the address asked for, so it
+     * holds wherever the site is served from: its own domain, a folder, a
+     * proxy.
+     * @param array $items the site's pages (objects)
+     * @param array $redirects from redirectsOf
+     * @param string $requestPath the path inside the site as it was sent
+     *   ("/old/lesson%20one")
+     * @param string $query what follows "?", as it was sent
+     */
+    public static function locationFor($items, array $redirects, $requestPath, $query = '')
+    {
+        $target = self::resolve($items, $redirects, self::pathFromRequest($requestPath));
+        $ending = '';
+        if (preg_match(self::VARIANT, $requestPath, $variant) === 1) {
+            $pagePath = self::pathFromRequest($variant[1]);
+            // the page is there, so its variant is not for a redirect to answer
+            if ($pagePath === null || self::hasPageAt($items, $pagePath)) {
+                return null;
+            }
+            if ($target === null) {
+                $target = self::resolve($items, $redirects, $pagePath);
+                $ending = '.' . strtolower($variant[2]);
+                // an address set by hand has no variants
+                if (isset($target['url'])) {
+                    return null;
+                }
+            }
+        }
+        if ($target === null) {
+            return null;
+        }
+        if (isset($target['url'])) {
+            return $target['url'];
+        }
+        $up = count(explode('/', preg_replace('~^/~', '', $requestPath))) - 1;
+        return ($up > 0 ? str_repeat('../', $up) : './')
+            . implode('/', array_map('rawurlencode', explode('/', $target['slug'])))
+            . $ending
+            . ($query === '' ? '' : '?' . $query);
     }
 }

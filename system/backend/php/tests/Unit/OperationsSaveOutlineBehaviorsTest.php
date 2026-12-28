@@ -258,6 +258,17 @@ class OperationsSaveOutlineBehaviorsTest extends TestCase
         }
         $this->assertEquals($case['slugs'], $slugs);
         $this->assertCount(count($case['slugs']), $this->readItems());
+        // and every address a page left is kept for it (one another page has
+        // now stays quiet, RED-21)
+        $left = array();
+        foreach ($made as $was) {
+            $item = $this->byId($was->id);
+            if ($item && $item->slug !== $was->slug) {
+                $left[$was->slug] = $was->id;
+            }
+        }
+        $kept = array_column(SiteRedirects::redirectsOf((object) array('siteDirectory' => $this->siteDir())), 'item', 'from');
+        $this->assertEquals($left, $kept);
     }
 
     #[TestDox('addresses: renaming a parent with 300 pages below it moves them all and nothing else')]
