@@ -31,6 +31,62 @@ class HAXCMSSiteDiscovery
     // the end of the description serverCard writes: a card that has it was
     // written by HAXcms; any other card is the site's own
     const WRITTEN_CARD_MARK = '/\. Listed by the site; run by [a-z0-9.-]+\.$/';
+    // the skills every HAX site ships: what someone would ask for that each
+    // one answers
+    const SKILL_QUERIES = array(
+        'hax-site-structure' => array(
+            'How is a HAXcms site laid out on disk?',
+            'Where is a page\'s content kept in a HAX site?',
+        ),
+        'hax-content-authoring' => array(
+            'Write a page for a HAX site',
+            'Which HAX web components can I use in page content?',
+        ),
+        'hax-managed-files' => array(
+            'Which HAXcms files are generated and should not be edited by hand?',
+            'Is it safe to run a build on this HAX site?',
+        ),
+        'hax-design-system' => array(
+            'Style a web component with the DDD design system',
+            'Check CSS for DDD design tokens',
+        ),
+        'hax-a11y-audit' => array(
+            'Check a HAX page for WCAG 2.2 AA problems',
+            'Are the images on this page described for screen readers?',
+        ),
+    );
+
+    /**
+     * Example requests an ard.json entry answers (representativeQueries, what
+     * discovery services build their search index from). An empty array for
+     * anything but the site, a listed MCP server and the skills HAX ships:
+     * nothing is made up, and the entry goes without.
+     *
+     * @param string $kind "site", "mcp" or "skill"
+     * @param string $name the site's title, the server's host or the skill's name
+     * @param string[] $keywords the site's keywords (kind "site")
+     * @return string[]
+     */
+    public static function representativeQueries($kind, $name, $keywords = array())
+    {
+        if ($kind === 'site') {
+            $list = array(
+                'What is on ' . $name . '?',
+                'Search the pages of ' . $name,
+            );
+            foreach (array_slice($keywords, 0, 3) as $word) {
+                $list[] = 'What does ' . $name . ' say about ' . $word . '?';
+            }
+            return $list;
+        }
+        if ($kind === 'mcp') {
+            return array(
+                'Connect to the MCP server at ' . $name,
+                'What tools does ' . $name . ' offer?',
+            );
+        }
+        return isset(self::SKILL_QUERIES[$name]) ? self::SKILL_QUERIES[$name] : array();
+    }
 
     /**
      * @param mixed $input an array, or a comma or line separated string

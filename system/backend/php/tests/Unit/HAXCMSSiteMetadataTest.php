@@ -670,6 +670,10 @@ class HAXCMSSiteMetadataTest extends TestCase
             "type": "application/vnd.oai.openapi+json",
             "url": "https://meta.example.com/sites/meta/x/api/openapi.json?profile=public",
             "description": "Read this site's pages, outline and search without logging in.",
+            "representativeQueries": [
+                "What is on Meta Test Site?",
+                "Search the pages of Meta Test Site"
+            ],
             "tags": [
                 "haxcms",
                 "openapi",
@@ -688,7 +692,11 @@ class HAXCMSSiteMetadataTest extends TestCase
                 "haxcms",
                 "agent-skill"
             ],
-            "description": "Read a HAX site."
+            "description": "Read a HAX site.",
+            "representativeQueries": [
+                "How is a HAXcms site laid out on disk?",
+                "Where is a page's content kept in a HAX site?"
+            ]
         }
     ]
 }
@@ -705,6 +713,19 @@ JSON;
         $this->assertSame('', $this->site->getArdCatalog('ftp://meta.example.com/'));
         $this->site->manifest->metadata->site->settings->private = true;
         $this->assertSame('', $this->site->getArdCatalog('https://meta.example.com/'));
+    }
+
+    public function testRepresentativeQueriesNameTheSiteAndNothingIsMadeUp(): void
+    {
+        $this->assertSame(
+            array('What is on Cats?', 'Search the pages of Cats', 'What does Cats say about fur?', 'What does Cats say about naps?', 'What does Cats say about toys?'),
+            HAXCMSSiteDiscovery::representativeQueries('site', 'Cats', array('fur', 'naps', 'toys', 'fish'))
+        );
+        $this->assertCount(2, HAXCMSSiteDiscovery::representativeQueries('site', 'Cats'));
+        $this->assertCount(2, HAXCMSSiteDiscovery::representativeQueries('mcp', 'mcp.example.com'));
+        $this->assertCount(2, HAXCMSSiteDiscovery::representativeQueries('skill', 'hax-a11y-audit'));
+        // a skill the site added itself goes without
+        $this->assertSame(array(), HAXCMSSiteDiscovery::representativeQueries('skill', 'my-own-skill'));
     }
 
     public function testStaticCopyDescribesItsFilesWithOpenApi(): void
@@ -802,7 +823,7 @@ JSON;
         // the same bytes haxcms-nodejs writes (the numbers are in its
         // static-pages test)
         $this->assertSame('5beb85ec99dbfe54fd0a332ad2361539c624832fb14a23ed89b9543e167e9341', hash('sha256', $cards[0]['text'] . $cards[1]['text']));
-        $this->assertSame('9d194fdf01e96648f661e168c7747095a858c701cc6c2bc1db2db17c932f33d0', hash('sha256', $this->site->getArdCatalog('https://meta.example.com/sites/meta/')));
+        $this->assertSame('b590e48694b4822d0d0bcabc08940084461643048ec03ff3c5800b580c93bfe1', hash('sha256', $this->site->getArdCatalog('https://meta.example.com/sites/meta/')));
         $llms = $this->site->getLLMSTxt('https://meta.example.com/sites/meta/');
         $this->assertStringContainsString("## MCP servers\n- [mcp.hax.cloud](https://mcp.hax.cloud/mcp): ", $llms);
         // written on rebuild and cleared when no longer listed; a site's own
