@@ -1,0 +1,9 @@
+option:
+  title: Do the sample
+  icon: icons:translate
+  path: HAX/sample
+  context: [HAX]
+  value: { name: Do the sample, machineName: do-sample, placeholder: Find one }
+program:
+  kind: static
+  results: []

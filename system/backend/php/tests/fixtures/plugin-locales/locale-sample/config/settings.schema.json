@@ -1,0 +1,25 @@
+{
+  "configure": [
+    {
+      "property": "limit",
+      "title": "How many",
+      "description": "The most to show",
+      "inputMethod": "number"
+    },
+    {
+      "property": "reasons",
+      "title": "Reasons",
+      "inputMethod": "array",
+      "properties": [
+        { "property": "id", "title": "Id", "inputMethod": "textfield" },
+        { "property": "label", "title": "Label", "inputMethod": "textfield" }
+      ]
+    },
+    {
+      "property": "level",
+      "title": "Level",
+      "inputMethod": "select",
+      "options": { "low": "Low", "high": "High" }
+    }
+  ]
+}

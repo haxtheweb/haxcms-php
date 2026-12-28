@@ -4510,6 +4510,8 @@ paths:
         needs from the backend, how it fits each deployment target (server,
         desktop, browser) and whether the deployment locks or blocks it. A plugin
         that is installed and not enabled is `available`; none of its code is loaded.
+      parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
       security:
         - bearerAuth: []
           siteTokenHeader: []
@@ -4539,6 +4541,7 @@ paths:
         Declarative interface contributions from the plugins that are on, and the
         core contracts they advertise by contract and result name, and the importers (choices) a person can pick from.
       parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
         - name: surface
           in: query
           required: false
@@ -4622,6 +4625,7 @@ paths:
         - bearerAuth: []
           siteTokenHeader: []
       parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
         - $ref: "#/components/parameters/PluginId"
       requestBody:
         required: false
@@ -4689,6 +4693,7 @@ paths:
         - bearerAuth: []
           siteTokenHeader: []
       parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
         - $ref: "#/components/parameters/PluginId"
       responses:
         "200":
@@ -4728,6 +4733,7 @@ paths:
         - bearerAuth: []
           siteTokenHeader: []
       parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
         - $ref: "#/components/parameters/PluginId"
       responses:
         "200":
@@ -4758,6 +4764,7 @@ paths:
         - bearerAuth: []
           siteTokenHeader: []
       parameters:
+        - $ref: "#/components/parameters/PluginLanguage"
         - $ref: "#/components/parameters/PluginId"
       requestBody:
         required: true
@@ -5215,6 +5222,19 @@ components:
         type: string
         example: </x/api/v1/items.yaml>; rel="alternate"; type="application/yaml"
   parameters:
+    PluginLanguage:
+      name: lang
+      in: query
+      required: false
+      description: >-
+        The language for what plugins say about themselves: names, descriptions,
+        settings labels, and dashboard and Merlin entries. A regional code reads
+        its language (fr-CA reads fr). Text a plugin has no translation for, and
+        an unknown language, stay in English.
+      schema:
+        type: string
+        maxLength: 35
+      example: fr
     PluginId:
       name: plugin
       in: path

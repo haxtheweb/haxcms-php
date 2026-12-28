@@ -1,0 +1,23 @@
+# Mirrored in haxcms-nodejs and haxcms-php (PluginLocales tests): the same plugin, the same answers.
+specVersion: "0.1.0"
+id: locale-sample
+uuid: 5c1d6f0e-7a3b-4b7e-9f52-1f0a6f6f7a01
+title: Locale sample
+description: Says a few things about itself.
+version: 1.0.0
+category: other
+icon: icons:translate
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+admin: config/admin.yaml
+enableOptions:
+  - property: region
+    title: Where it goes
+    inputMethod: select
+    default: top
+    options: { top: Top, bottom: Bottom }

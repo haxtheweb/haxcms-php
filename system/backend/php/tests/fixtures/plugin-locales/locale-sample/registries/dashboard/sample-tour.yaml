@@ -1,0 +1,10 @@
+id: sample-tour
+surface: dashboard
+placement: topbar
+icon: icons:help
+label: Take a look
+action:
+  kind: tour
+  steps:
+    - { title: First, text: Start here, anchor: topbar }
+    - { title: Second, text: Then here, anchor: site-list }

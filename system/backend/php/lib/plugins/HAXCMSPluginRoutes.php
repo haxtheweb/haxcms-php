@@ -158,6 +158,15 @@ class HAXCMSPluginRoutes
         return $scope === 'site' || !empty($auth['admin']);
     }
 
+    /**
+     * ?lang=fr on the registry, contributions, settings, enable and disable: what plugins say about themselves in that
+     * language, where they have it (HAXCMSPluginLocales); anything else answers English.
+     */
+    private static function lang()
+    {
+        return isset($_GET['lang']) && is_string($_GET['lang']) ? $_GET['lang'] : '';
+    }
+
     private static function registry($site, $context)
     {
         $auth = self::resolveAuth($context, $site);
@@ -168,7 +177,7 @@ class HAXCMSPluginRoutes
         // a media source key still saved in core goes to its plugin first, so the list says what is really on
         include_once dirname(__DIR__) . '/HAXCMSMediaSourcePlugins.php';
         HAXCMSMediaSourcePlugins::moveSavedKeys($GLOBALS['HAXCMS'] ?? null);
-        self::send(200, ['status' => 200, 'data' => HAXCMSPluginSystem::registry($site, ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])])]);
+        self::send(200, ['status' => 200, 'data' => HAXCMSPluginSystem::registry($site, ['user' => HAXCMSPluginSystem::userRecord($auth['userName']), 'lang' => self::lang()])]);
     }
 
     /**
@@ -281,7 +290,7 @@ class HAXCMSPluginRoutes
             self::send(401, ['status' => 401, 'data' => ['message' => 'access denied']]);
             return true;
         }
-        $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
+        $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName']), 'lang' => self::lang()];
         try {
             if ($context->method === 'POST') {
                 if (!self::allowedToChange($scope, $auth, $site)) {
@@ -528,7 +537,7 @@ HTML;
             self::send(403, ['status' => 403, 'data' => ['message' => 'Admin access required']]);
             return true;
         }
-        $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName'])];
+        $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName']), 'lang' => self::lang()];
         if ($m[2] === 'enable') {
             // an enable may carry the plugin's enable choices, and a system enable everySite (spec/03)
             $body = self::requestBody($context);
@@ -924,7 +933,14 @@ HTML;
         } catch (\Throwable $e) {
             error_log('plugin front end: ' . $e->getMessage());
         }
-        self::send(200, ['status' => 200, 'data' => ['contributions' => $items, 'choices' => (object) $h->contractChoices($choiceSurface), 'contracts' => (object) $h->advertisedContracts(), 'merlin' => $fe['merlin'], 'admin' => $fe['admin'], 'webmcp' => $fe['webmcp']]]);
+        $data = HAXCMSPluginLocales::localizeContributions(
+            ['contributions' => $items, 'choices' => $h->contractChoices($choiceSurface), 'contracts' => $h->advertisedContracts(), 'merlin' => $fe['merlin'], 'admin' => $fe['admin'], 'webmcp' => $fe['webmcp']],
+            $h->plugins,
+            self::lang()
+        );
+        $data['choices'] = (object) $data['choices'];
+        $data['contracts'] = (object) $data['contracts'];
+        self::send(200, ['status' => 200, 'data' => $data]);
     }
 
     private static function send($status, $body, array $headers = [])
