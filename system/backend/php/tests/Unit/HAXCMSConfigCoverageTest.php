@@ -262,11 +262,11 @@ class HAXCMSConfigCoverageTest extends TestCase
         );
         $site = $this->fakeSite('covshell-a', $siteDir);
         $result = $this->haxcms->buildShellModulepreloadPaths($site, './', '@haxtheweb/o/o.js');
-        // 8 shell entries in fixed order (site-builder is entry 2), theme appended last,
+        // 7 shell entries in fixed order (site-builder is entry 2), theme appended last,
         // then deduped depth-1 imports of the entries
         $this->assertSame('@haxtheweb/wc-autoload/wc-autoload.js', $result[0]);
         $this->assertSame($paths[0], $result[2]);
-        $this->assertSame('@haxtheweb/o/o.js', $result[8]);
+        $this->assertSame('@haxtheweb/o/o.js', $result[7]);
         $this->assertContains('@haxtheweb/d-d-d/d-d-d.js', $result);
         $this->assertContains('@haxtheweb/mobx/mobx.esm.js', $result);
         $this->assertSame(count($result), count(array_unique($result)));
@@ -277,20 +277,75 @@ class HAXCMSConfigCoverageTest extends TestCase
         $site = $this->fakeSite('covshell-nograph');
         $result = $this->haxcms->buildShellModulepreloadPaths($site);
         $this->assertContains('@haxtheweb/wc-autoload/wc-autoload.js', $result);
-        $this->assertCount(8, $result);
+        $this->assertCount(7, $result);
         // non-@ theme paths and duplicate shell entries are ignored
         $result = $this->haxcms->buildShellModulepreloadPaths(
             $site,
             './',
             './custom/build/custom.es6.js'
         );
-        $this->assertCount(8, $result);
+        $this->assertCount(7, $result);
         $result = $this->haxcms->buildShellModulepreloadPaths(
             $site,
             './',
             '@haxtheweb/wc-autoload/wc-autoload.js'
         );
-        $this->assertCount(8, $result);
+        $this->assertCount(7, $result);
+    }
+
+    public function testBoilerplatePagesPreloadTheSameFixedShellList()
+    {
+        $shell = $this->haxcms->buildShellModulepreloadPaths($this->fakeSite('covshell-nograph'));
+        foreach (array('index.html', 'ghpages.html') as $file) {
+            $html = file_get_contents(__DIR__ . '/../../../../boilerplate/site/' . $file);
+            preg_match_all(
+                '/<link rel="modulepreload" (?:data-haxcms-cdn-)?href="\.\/build\/es6\/node_modules\/([^"]+)"/',
+                $html,
+                $hints
+            );
+            $this->assertSame($shell, $hints[1], $file);
+        }
+    }
+
+    // A preload nothing in the first render imports only delays what it does.
+    // The graph is the one this release ships; every theme it lists is
+    // checked, with build/ served beside the site and from a full address
+    // (a sub-folder, vanity domain, static host or multi-site differ only in
+    // that base; HAXiam reads no remote graph and gets the fixed list).
+    public function testEveryShellPreloadIsPartOfTheFirstRender()
+    {
+        $root = dirname(__DIR__, 5);
+        $graph = json_decode(file_get_contents($root . '/wc-registry-graph.json'), true);
+        $index = array_flip($graph['paths']);
+        $themes = array();
+        foreach (json_decode(file_get_contents($root . '/system/coreConfig/themes.json'), true) as $theme) {
+            if (isset($theme['path'], $index[$theme['path']])) {
+                $themes[] = $theme['path'];
+            }
+        }
+        $this->assertGreaterThan(20, count($themes));
+        // what the page loads whatever its theme, by name (build.js, autoloader)
+        $roots = array(
+            '@haxtheweb/wc-autoload/wc-autoload.js',
+            '@haxtheweb/haxcms-elements/lib/core/haxcms-site-builder.js',
+        );
+        $site = $this->fakeSite('covshell-nograph');
+        $fixed = $this->haxcms->buildShellModulepreloadPaths($site, $this->tmpDir . '/no-graph-here/');
+        foreach ($themes as $theme) {
+            $found = array();
+            $queue = array_map(fn($file) => $index[$file], array_merge($roots, array($theme)));
+            while ($queue) {
+                $at = array_pop($queue);
+                if (!isset($found[$at])) {
+                    $found[$at] = true;
+                    array_push($queue, ...($graph['adj'][$at] ?? array()));
+                }
+            }
+            $paths = $this->haxcms->buildShellModulepreloadPaths($site, $root . '/', $theme);
+            foreach (array_merge($paths, $fixed) as $file) {
+                $this->assertArrayHasKey($index[$file] ?? -1, $found, $theme . ': ' . $file);
+            }
+        }
     }
 
     public function testBuildShellModulepreloadPathsRespectsCap()
