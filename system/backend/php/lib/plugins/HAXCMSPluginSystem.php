@@ -32,6 +32,7 @@ require_once __DIR__ . '/HAXCMSPluginHost.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/HAXCMSSitePluginList.php';
 require_once __DIR__ . '/HAXCMSPluginFiles.php';
+require_once __DIR__ . '/HAXCMSPluginLocales.php';
 
 class HAXCMSPluginSystem
 {
@@ -1168,7 +1169,8 @@ class HAXCMSPluginSystem
             if (!$site) {
                 $e['sites'] = $using[$e['id']] ?? [];
             }
-            $out[] = $e;
+            // what the plugin says about itself, in $opts['lang'] where it has it
+            $out[] = HAXCMSPluginLocales::localizeEntry($e, $p ? $p->dir : '', $opts['lang'] ?? '');
         }
         return $out;
     }
@@ -1361,7 +1363,7 @@ class HAXCMSPluginSystem
     {
         $h = $site ? self::host($site, $opts) : self::systemHost($opts);
         $view = $h && is_string($id) && preg_match(self::ID, $id) ? $h->settingsView($id) : null;
-        return $view ? ['status' => 200, 'body' => $view] : ['status' => 404, 'body' => ['error' => 'not installed']];
+        return $view ? ['status' => 200, 'body' => HAXCMSPluginLocales::localizeSettings($view, $h->get($id)->dir, $opts['lang'] ?? '')] : ['status' => 404, 'body' => ['error' => 'not installed']];
     }
 
     /**
@@ -1396,7 +1398,7 @@ class HAXCMSPluginSystem
         if ($site && in_array('output:managedFiles', $p->manifest['capabilities'] ?? [], true)) {
             self::rebuild($site, 'save', $opts);
         }
-        return ['status' => 200, 'body' => $h->settingsView($id)];
+        return ['status' => 200, 'body' => HAXCMSPluginLocales::localizeSettings($h->settingsView($id), $p->dir, $opts['lang'] ?? '')];
     }
 
     /** A veto as the site API answers it (the shape saveNode, deleteNode and saveManifest return). */

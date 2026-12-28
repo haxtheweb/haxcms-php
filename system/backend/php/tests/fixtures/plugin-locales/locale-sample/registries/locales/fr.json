@@ -1,0 +1,19 @@
+{
+  "plugin.title": "Exemple de langue",
+  "plugin.description": "Dit quelques mots sur lui-même.",
+  "plugin.enableOptions.region.title": "Emplacement",
+  "plugin.enableOptions.region.options.top": "En haut",
+  "plugin.id": "",
+  "plugin.nothing.here": "ignored",
+  "plugin.__proto__.polluted": "ignored",
+  "settings.limit.title": "Combien",
+  "settings.limit.inputMethod.deeper": "ignored",
+  "settings.reasons.properties.label.title": "Libellé",
+  "settings.level.options.high": "Élevé",
+  "settings.9.title": "ignored",
+  "admin.panel.title": "Exemple",
+  "dashboard.sample-tour.label": "Jeter un œil",
+  "dashboard.sample-tour.action.steps.1.title": "Deuxième",
+  "merlin.do-sample.option.title": "Faire l'exemple",
+  "merlin.do-sample.option.value.placeholder": "En trouver un"
+}
