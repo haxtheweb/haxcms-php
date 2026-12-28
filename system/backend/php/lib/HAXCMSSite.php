@@ -2047,6 +2047,11 @@ class HAXCMSSite
         $title = 'HAXcms site';
       }
       $entries = array();
+      $siteQueries = HAXCMSSiteDiscovery::representativeQueries(
+        'site',
+        $title,
+        HAXCMSSiteDiscovery::siteKeywords($this->manifest)
+      );
       if (!$staticHost) {
         $entries[] = array(
           'identifier' => 'urn:air:' . $host . ':api:' . $urnName('site'),
@@ -2054,6 +2059,7 @@ class HAXCMSSite
           'type' => 'application/vnd.oai.openapi+json',
           'url' => $this->getLLMSResourceURL($domain, 'x/api/openapi.json?profile=public'),
           'description' => 'Read this site\'s pages, outline and search without logging in.',
+          'representativeQueries' => $siteQueries,
           'tags' => array('haxcms', 'openapi', 'read-only'),
           'auth' => array('status' => 'none'),
         );
@@ -2067,6 +2073,7 @@ class HAXCMSSite
           'type' => 'application/vnd.oai.openapi+json',
           'url' => $this->getLLMSResourceURL($domain, self::STATIC_OPENAPI_FILE),
           'description' => 'Read this site\'s outline (site.json), each page as markdown and the search index. Static files, read-only, no account or key.',
+          'representativeQueries' => $siteQueries,
           'tags' => array('haxcms', 'openapi', 'read-only', 'static'),
           'auth' => array('status' => 'none'),
         );
@@ -2080,6 +2087,7 @@ class HAXCMSSite
           'type' => 'application/mcp-server-card+json',
           'url' => $this->getLLMSResourceURL($domain, HAXCMSSiteDiscovery::serverCardPath($index)),
           'description' => 'An MCP server (Streamable HTTP) agents can use with this site: ' . $mcpUrl,
+          'representativeQueries' => HAXCMSSiteDiscovery::representativeQueries('mcp', $serverHost),
           'tags' => array('haxcms', 'mcp'),
         );
       }
@@ -2112,6 +2120,10 @@ class HAXCMSSite
         );
         if (isset($skill['description']) && is_string($skill['description']) && $skill['description'] !== '') {
           $entry['description'] = $skill['description'];
+        }
+        $queries = HAXCMSSiteDiscovery::representativeQueries('skill', $skill['name']);
+        if (count($queries) > 0) {
+          $entry['representativeQueries'] = $queries;
         }
         $entries[] = $entry;
       }
