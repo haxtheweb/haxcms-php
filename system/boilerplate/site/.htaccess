@@ -94,6 +94,14 @@ DirectoryIndex index.php index.html
     </FilesMatch>
   </IfModule>
 </IfModule>
+# Security (SEC-UPLOAD): a package a plugin unpacked (a SCORM course) is somebody
+# else's HTML and JavaScript, in any file type. It is served only by the
+# plugin's unpacked route (x/api/v1/plugins/<id>/unpacked/...), in an origin of
+# its own, never as a static file in the site's origin. RedirectMatch, not
+# RewriteRule: a folder's own rewrite rules replace its parent's, this adds up.
+<IfModule mod_alias.c>
+  RedirectMatch 404 "(?i)/files/+haxcms-managed/+packages(/|$)"
+</IfModule>
 # Add headers to all responses.
 <IfModule mod_headers.c>
   # Disable content sniffing, since it's an attack vector.

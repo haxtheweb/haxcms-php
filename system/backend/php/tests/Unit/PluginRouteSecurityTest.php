@@ -385,6 +385,48 @@ class PluginRouteSecurityTest extends TestCase
             (string) file_get_contents($repoRoot . '/scripts/nginx/haxcms-nginx.conf')
         );
     }
+
+    // ---- SEC-UPLOAD: an unpacked package is only served by its own route ----
+
+    public function testUnpackedPackagesAreNotServedAsStaticFiles(): void
+    {
+        $repoRoot = dirname(__DIR__, 5);
+        // the rule goes by the folder, never by the file's type
+        $denied = array(
+            '/_sites/blog/files/haxcms-managed/packages/scorm/a1/index.html',
+            '/_sites/blog/files/haxcms-managed/packages/scorm/a1/page.xht',
+            '/_sites/blog/files/haxcms-managed/packages/scorm/a1/page.shtml',
+            '/_sites/blog/FILES/haxcms-managed/Packages/scorm/a1/schema.xsd',
+            '/files/haxcms-managed/packages/scorm/a1/run.js',
+            '/files/haxcms-managed/packages',
+        );
+        $allowed = array(
+            '/_sites/blog/x/api/v1/plugins/scorm/unpacked/a1/index.html',
+            '/_sites/blog/files/haxcms-managed/packages-list/a.png',
+            '/_sites/blog/files/haxcms-managed/plugins/scorm/scorm-player.js',
+            '/_sites/blog/files/packages/a.png',
+        );
+        $configs = array(
+            '.htaccess' => '/RedirectMatch 404 "(\(\?i\)[^"]*packages[^"]*)"/',
+            'system/boilerplate/site/.htaccess' => '/RedirectMatch 404 "(\(\?i\)[^"]*packages[^"]*)"/',
+            'scripts/nginx/haxcms-nginx.conf' => '/location ~\* (\S*packages\S*) \{\s+deny all;\s+return 404;\s+\}/',
+            '.ddev/nginx-site.conf' => '/location ~\* (\S*packages\S*) \{\s+deny all;\s+return 404;\s+\}/',
+        );
+        foreach ($configs as $file => $find) {
+            $conf = (string) file_get_contents("$repoRoot/$file");
+            $this->assertSame(1, preg_match($find, $conf, $m, PREG_OFFSET_CAPTURE), "$file must refuse the packages folder");
+            foreach ($denied as $path) {
+                $this->assertSame(1, preg_match("#{$m[1][0]}#i", $path), "$file must refuse $path");
+            }
+            foreach ($allowed as $path) {
+                $this->assertSame(0, preg_match("#{$m[1][0]}#i", $path), "$file must leave $path alone");
+            }
+            if (strpos($file, 'nginx') !== false) {
+                // the first regex location that matches wins
+                $this->assertLessThan(strpos($conf, 'location ~* /files/.*'), $m[0][1], "$file: the rule comes first");
+            }
+        }
+    }
 }
 
 /** What the plugin routes read from a system request. */
