@@ -1057,28 +1057,10 @@ parameters:
 			path: lib/siteRoutes/v1/reports.php
 
 		-
-			message: '#^Offset ''kind'' on array\{id\: ''app\-store\-schema''\|''hax\-element\-schema''\|''hax\-properties''\|''hax\-schema''\|''json\-outline\-schema''\|''json\-outline\-schema…''\|''oer\-schema''\|''view\-display\-schema''\|''xapi\-statement…'', title\: ''HAX App Store Schema''\|''HAX Element Schema''\|''HAX Properties''\|''HAX Schema''\|''JSON Outline Schema''\|''JSON Outline Schema…''\|''OER Schema''\|''View/Display Schema''\|''xAPI Statement'', version\: ''0\.3\.4''\|''1\.0\.0''\|''1\.0\.3'', kind\: ''appStoreSchema''\|''haxElementSchema''\|''haxProperties''\|''haxSchema''\|''jsonOutlineSchema''\|''jsonOutlineSchemaIt…''\|''oerSchema''\|''viewSchema''\|''xapi'', mediaType\: ''application/json''\|''application/xapi…'', appliesTo\: array\{''analytics''\}\|array\{''block'', ''customElement''\}\|array\{''customElement'', ''block''\}\|array\{''item'', ''content''\}\|array\{''site'', ''item'', ''content''\}\|array\{''view''\}, links\: array\{spec\: ''https\://github\.com…''\}\|array\{views\: non\-falsy\-string\}, schema\: non\-empty\-array\}\|array\{id\: ''query\-contract…'', title\: ''Site API Query…'', version\: ''1\.0\.0'', kind\: ''queryContract'', mediaType\: ''application/json'', appliesTo\: array\{''items'', ''content'', ''files'', ''search'', ''reports'', ''views''\}, schema\: array\{type\: ''object'', properties\: array\{''filter\.\*''\: array\{type\: ''object''\}, ''page\.limit''\: array\{type\: ''number''\}, ''page\.offset''\: array\{type\: ''number''\}, sort\: array\{type\: ''string''\}, fields\: array\{type\: ''string''\}, include\: array\{type\: ''string''\}, format\: array\{type\: ''string'', enum\: array\{''json'', ''md'', ''yaml'', ''xml'', ''html'', ''xapi''\}\}, mode\: array\{type\: ''string'', enum\: array\{''bundle'', ''concat''\}\}\}\}\} in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
-			count: 1
-			path: lib/siteRoutes/v1/schemas.php
-
-		-
 			message: '#^Anonymous function has an unused use \$apiBasePath\.$#'
 			identifier: closure.unusedUse
 			count: 1
 			path: lib/siteRoutes/v1/themes.php
-
-		-
-			message: '#^Loose comparison using \=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
-			identifier: equal.alwaysFalse
-			count: 1
-			path: lib/siteRoutes/v1/views.php
-
-		-
-			message: '#^Offset ''id'' on array\{id\: non\-empty\-string, title\: non\-empty\-string, description\: string, query\: array, display\: array, links\: array\{self\: non\-falsy\-string, results\: non\-falsy\-string, displayResults\: non\-falsy\-string\}\} in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.offset
-			count: 1
-			path: lib/siteRoutes/v1/views.php
 
 		-
 			message: '#^Offset 1 on array\{non\-falsy\-string, non\-falsy\-string\} in isset\(\) always exists and is not nullable\.$#'

@@ -87,12 +87,6 @@ function runSecurityLayerTests()
     $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/analytics', 'GET');
     $runner->assert($result['allowed'] === true, 'GET v1/analytics should be public');
 
-    $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/views', 'GET');
-    $runner->assert($result['allowed'] === true, 'GET v1/views should be public');
-
-    $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/displays', 'GET');
-    $runner->assert($result['allowed'] === true, 'GET v1/displays should be public');
-
     $result = SiteApiSecurity::validateSiteApiAccess($context, 'v1/entities', 'GET');
     $runner->assert($result['allowed'] === true, 'GET v1/entities should be public');
 

@@ -55,11 +55,6 @@ class SiteRoutesMap
                 'v1/reports' => dirname(__FILE__) . '/v1/reports.php',
                 'v1/reports/:report' => dirname(__FILE__) . '/v1/reports.php',
                 'v1/analytics' => dirname(__FILE__) . '/v1/analytics.php',
-                'v1/views' => dirname(__FILE__) . '/v1/views.php',
-                'v1/views/:viewId' => dirname(__FILE__) . '/v1/views.php',
-                'v1/views/:viewId/results' => dirname(__FILE__) . '/v1/views.php',
-                'v1/displays' => dirname(__FILE__) . '/v1/views.php',
-                'v1/displays/:viewId/results' => dirname(__FILE__) . '/v1/views.php',
                 'v1/trash' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'POST' => array(
