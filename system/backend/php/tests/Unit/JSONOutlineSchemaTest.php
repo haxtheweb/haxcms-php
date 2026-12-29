@@ -292,7 +292,7 @@ class JSONOutlineSchemaTest extends TestCase
     public static function licenseProvider(): array
     {
         return [
-            'by-sa default' => ['by-sa', 'Creative Commons: Attribution Share a like'],
+            'by-sa default' => ['by-sa', 'Creative Commons: Attribution-ShareAlike'],
             'by' => ['by', 'Creative Commons: Attribution'],
             'cc0' => ['cc0', 'Public domain: CC0 1.0 Universal'],
             'mit' => ['mit', 'Software: MIT License'],

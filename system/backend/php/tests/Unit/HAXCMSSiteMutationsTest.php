@@ -162,7 +162,7 @@ class HAXCMSSiteMutationsTest extends TestCase
         // truth (public Creative Commons spec).
         $data = $this->site->getLicenseData('by-sa');
         $this->assertArrayHasKey('by-sa', $data);
-        $this->assertSame('Creative Commons: Attribution Share a like', $data['by-sa']['name']);
+        $this->assertSame('Creative Commons: Attribution-ShareAlike', $data['by-sa']['name']);
         $this->assertSame('https://creativecommons.org/licenses/by-sa/4.0/', $data['by-sa']['link']);
         $this->assertSame('https://i.creativecommons.org/l/by-sa/4.0/88x31.png', $data['by-sa']['image']);
     }
@@ -185,7 +185,7 @@ class HAXCMSSiteMutationsTest extends TestCase
     {
         // Contract: $type == 'select' returns [code => name] (no link/image).
         $select = $this->site->getLicenseData('select');
-        $this->assertSame('Creative Commons: Attribution Share a like', $select['by-sa']);
+        $this->assertSame('Creative Commons: Attribution-ShareAlike', $select['by-sa']);
         $this->assertArrayNotHasKey('link', $select);
     }
 

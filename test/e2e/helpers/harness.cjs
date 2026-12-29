@@ -200,6 +200,10 @@ async function requestConnectionSettings(baseUrl, jwt) {
 // haxcms-nodejs starts every spec on a new empty install; this install is
 // shared by the whole run, so each spec starts by clearing what the suite
 // made before it. Nothing else in the install is touched.
+// The e2e prefix belongs to the suite: any site whose name starts with it is
+// removed at the start of every spec. A site made by hand in this install
+// (a manual runbook pass) needs another name, or the next spec deletes it
+// (haxtheweb/issues#3593 X1; the runbook names its sites "manual...").
 const SUITE_SITE_PATTERN = /^(haxsiteautomatedtesting|e2e[a-z0-9]+|fuzz-smoke|fuzz-selftest)(-[0-9]+)?$/
 
 function cleanupSuiteSites() {
