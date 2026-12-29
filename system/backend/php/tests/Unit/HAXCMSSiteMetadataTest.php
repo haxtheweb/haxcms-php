@@ -189,6 +189,34 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringContainsString('property="og:url" content="https://unit.example/second" />', $metadata);
     }
 
+    // haxtheweb/issues#3593 T4: the Host a request arrives with is whatever
+    // the caller sent (SCRIPT_URI is built from it), so a site with no Domain
+    // set writes no canonical, og:url or structured data URL, and a site with
+    // one uses it whatever host the request named. Same in haxcms-nodejs.
+    public function testAPagesOwnAddressIsNeverReadFromTheRequest(): void
+    {
+        $had = array_key_exists('SCRIPT_URI', $_SERVER) ? $_SERVER['SCRIPT_URI'] : null;
+        $_SERVER['SCRIPT_URI'] = 'https://caller-sent.example/sites/x/about';
+        try {
+            $page = $this->site->loadNode('item-page-2');
+            $this->site->manifest->metadata->site->domain = '';
+            $metadata = $this->site->getSiteMetadata($page);
+            $this->assertStringNotContainsString('caller-sent.example', $metadata);
+            $this->assertStringNotContainsString('rel="canonical"', $metadata);
+            $this->assertStringNotContainsString('og:url', $metadata);
+            $this->site->manifest->metadata->site->domain = 'https://unit.example';
+            $named = $this->site->getSiteMetadata($page);
+            $this->assertStringNotContainsString('caller-sent.example', $named);
+            $this->assertStringContainsString('<link rel="canonical" href="https://unit.example/second" />', $named);
+        } finally {
+            if ($had === null) {
+                unset($_SERVER['SCRIPT_URI']);
+            } else {
+                $_SERVER['SCRIPT_URI'] = $had;
+            }
+        }
+    }
+
     public function testGetSiteMetadataCarriesTheViewTransitionMarkup(): void
     {
         // haxtheweb/issues#3468: once, after the boot imports
@@ -371,7 +399,7 @@ class HAXCMSSiteMetadataTest extends TestCase
     {
         $metadata = $this->site->getSiteMetadata($this->homePage());
         $this->assertStringContainsString(
-            '<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" title="Creative Commons: Attribution Share a like" />',
+            '<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" title="Creative Commons: Attribution-ShareAlike" />',
             $metadata
         );
     }

@@ -242,6 +242,23 @@ class SiteDetailOperationsTest extends TestCase
         }
     }
 
+    // haxtheweb/issues#3593 T6: manifest.json names the site by its title
+    public function testANewTitleOrDescriptionRebuildsTheGeneratedFiles()
+    {
+        foreach (array(
+            array('operation' => 'setTitle', 'title' => 'New title'),
+            array('operation' => 'setDescription', 'description' => 'New description'),
+        ) as $change) {
+            $site = $this->fakeSite();
+            SiteDetailOperations::apply($site, $change);
+            $this->assertSame(1, $site->managed, $change['operation']);
+        }
+        // a value the generated files don't carry leaves them alone
+        $site = $this->fakeSite();
+        SiteDetailOperations::apply($site, array('operation' => 'setIcon', 'icon' => 'av:mic'));
+        $this->assertSame(0, $site->managed);
+    }
+
     public function testSetLogoKeepsASiteFileRefusesPathsOutOfTheSiteRebuildsGeneratedFiles()
     {
         $site = $this->fakeSite();

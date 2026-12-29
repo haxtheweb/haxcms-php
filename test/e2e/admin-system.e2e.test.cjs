@@ -379,11 +379,11 @@ test(
     await t.test('API: PATCH configuration/api-keys persists a key', async () => {
       // Save a dummy key for a known provider, then verify GET sees it,
       // then restore by saving empty string (which clears it).
-      const testProvider = 'youtube'
+      const testProvider = 'anthropic'
       const testKey = 'e2e-test-key-' + Date.now()
       const patchResp = await systemApiPatch(
         'configuration/api-keys',
-        { apiKeys: { youtube: testKey } },
+        { apiKeys: { anthropic: testKey } },
       )
       assert.strictEqual(
         patchResp.status,
@@ -418,14 +418,36 @@ test(
         getData &&
           typeof getData[testProvider] === 'string' &&
           getData[testProvider] === testKey,
-        'saved youtube key is present in subsequent GET',
+        'saved anthropic key is present in subsequent GET',
       )
       // Restore: clear the key.
       await systemApiPatch(
         'configuration/api-keys',
-        { apiKeys: { youtube: '' } },
+        { apiKeys: { anthropic: '' } },
       )
-      t.diagnostic('[e2e] api keys: saved + verified + restored youtube key')
+      t.diagnostic('[e2e] api keys: saved + verified + restored anthropic key')
+    })
+
+    // a media source's key is its plugin's setting (haxtheweb/issues#3567)
+    await t.test('API: PATCH configuration/api-keys hands a media source key to its plugin', async () => {
+      const testKey = 'e2e-test-key-' + Date.now()
+      const patchResp = await systemApiPatch(
+        'configuration/api-keys',
+        { apiKeys: { youtube: testKey } },
+      )
+      assert.strictEqual(patchResp.status, 200)
+      assert.ok(
+        !String(patchResp.data).includes(testKey),
+        'the key is not sent back',
+      )
+      const getResp = await systemApiGet('configuration/api-keys')
+      assert.ok(!('youtube' in JSON.parse(String(getResp.data)).data))
+      const plugins = JSON.parse(
+        String((await systemApiGet('plugins')).data),
+      ).data
+      const youtube = plugins.find((plugin) => plugin.id === 'youtube')
+      assert.strictEqual(youtube.status, 'active')
+      assert.strictEqual(youtube.scope, 'system')
     })
 
     // 5. Media settings: GET + PATCH (save).

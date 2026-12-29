@@ -4271,8 +4271,14 @@ class HAXCMSSite
           }
         }
       }
+      // The address the page is published at, when the caller knows it. With
+      // none given the site's own Domain setting is the only address used:
+      // nothing is read from the request (SCRIPT_URI is built from the Host
+      // the caller sent), so a site with no Domain set writes no canonical,
+      // og:url or structured data URLs (haxtheweb/issues#3593 T4). Same in
+      // haxcms-nodejs.
       if (is_null($domain)) {
-        $domain = $GLOBALS['HAXCMS']->getURI();
+        $domain = '';
       }
       $preconnect = '';
       $base = './';

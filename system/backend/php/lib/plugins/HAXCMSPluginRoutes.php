@@ -311,8 +311,32 @@ class HAXCMSPluginRoutes
             self::send($r['status'], ['status' => $r['status'], 'data' => ['message' => $r['body']['error'] ?? 'refused']]);
             return true;
         }
+        if ($context->method === 'POST') {
+            self::commitSiteConfig($site, 'Plugin settings saved', $m[1]);
+        }
         self::send(200, ['status' => 200, 'data' => $r['body']]);
         return true;
+    }
+
+    /**
+     * A change to a site's plugins writes under its _config folder. It is committed here, with the change that made
+     * it, so the site's history says when a plugin was turned on and the files are not left to ride along in the next
+     * unrelated commit (haxtheweb/issues#3593 T7). A system-wide change has no site; a commit that fails never fails
+     * the change. Same as haxcms-nodejs pluginRoutes.js commitSiteConfig.
+     */
+    private static function commitSiteConfig($site, $what, $plugin)
+    {
+        if (!is_object($site) || !method_exists($site, 'gitCommit')) {
+            return;
+        }
+        // a plugin id is lowercase letters, digits and dashes; anything else is left out of the message
+        $id = preg_match('/^[a-z0-9][a-z0-9-]*$/', (string) $plugin) ? (string) $plugin : '';
+        try {
+            $site->gitCommit($id !== '' ? $what . ': ' . $id : $what);
+        } catch (\Throwable $e) {
+            // the change is saved; its commit is best effort
+            error_log('HAXcms plugins: commit failed: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -562,6 +586,7 @@ HTML;
             self::send($r['status'], ['status' => $r['status'], 'data' => $data]);
             return true;
         }
+        self::commitSiteConfig($site, $m[2] === 'enable' ? 'Plugin turned on' : 'Plugin turned off', $m[1]);
         self::send(200, ['status' => 200, 'data' => $r['body']]);
         return true;
     }

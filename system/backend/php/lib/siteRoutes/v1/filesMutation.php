@@ -296,6 +296,11 @@ return function ($context) {
         // the data-layer cleanup so 'used in' references stay clean.
         if ($method === 'DELETE' && is_array($result) && isset($result['status']) && $result['status'] === 200) {
             $fileStorage->delete($fileUuid);
+            // the file's record leaving files/files.json belongs to this
+            // delete: commit it now, so it is not left as an unsaved change
+            // for the next unrelated commit (haxtheweb/issues#3593 T7).
+            // haxcms-nodejs makes its one commit after this cleanup.
+            $context->site->gitCommit('File deleted: ' . $resolvedPath);
         }
     } else {
         SiteRouteUtils::sendFormattedResponse(

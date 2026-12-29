@@ -89,7 +89,7 @@ class LicensesTest extends TestCase
     {
         $select = HAXCMSLicenses::getLicenseData('select');
         $this->assertSame('Creative Commons: Attribution', $select['by']);
-        $this->assertSame('Creative Commons: Attribution Non-commercial No derivatives', $select['by-nc-nd']);
+        $this->assertSame('Creative Commons: Attribution-NonCommercial-NoDerivatives', $select['by-nc-nd']);
         $this->assertSame('Public domain: CC0 1.0 Universal', $select['cc0']);
         $this->assertSame('Public domain: Public Domain Mark 1.0', $select['pdm']);
         $this->assertSame('Software: MIT License', $select['mit']);

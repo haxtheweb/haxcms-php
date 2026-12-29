@@ -17,8 +17,10 @@ include_once dirname(__FILE__) . '/HAXCMSLineage.php';
  * - only the named field (and metadata.site.updated) changes
  * - removing the banner image removes its alt text; the alt text alone can
  *   be empty (a decorative banner)
- * - the logo and license appear in the generated files, so changing either
- *   rebuilds them, as the SEO settings save does
+ * - the title, description, logo and license appear in the generated files
+ *   (manifest.json names the site by its title), so changing any of them
+ *   rebuilds those files, as the SEO settings save does
+ *   (haxtheweb/issues#3593 T6)
  */
 class SiteDetailOperations
 {
@@ -40,7 +42,7 @@ class SiteDetailOperations
     );
 
     // operations whose value appears in the generated files
-    const REBUILDS_MANAGED_FILES = array('setLogo', 'setLicense');
+    const REBUILDS_MANAGED_FILES = array('setTitle', 'setDescription', 'setLogo', 'setLicense');
 
     /**
      * @param callable|null $beforeSave called with the changed site before

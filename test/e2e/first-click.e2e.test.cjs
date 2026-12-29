@@ -209,25 +209,66 @@ async function lastParagraph() {
 
 // Click into the last paragraph and type at its end with the real keyboard.
 async function typeAtEnd(text) {
+  // what the last try saw, so a failure says why (haxtheweb/issues#3593 X4:
+  // this step fails now and then, and "the caret is not there" alone does
+  // not say whether the paragraph was missing, not yet editable, or covered)
+  let seen = "no paragraph found";
   const inside = await waitFor(async () => {
     try {
       const p = await lastParagraph();
-      if (!p || !(await p.evaluate((el) => el.isContentEditable))) {
+      if (!p) {
+        seen = "no paragraph found";
+        return false;
+      }
+      if (!(await p.evaluate((el) => el.isContentEditable))) {
+        seen = "the last paragraph is not editable yet";
         return false;
       }
       await p.click();
-      return await p.evaluate((el) => {
+      const at = await p.evaluate((el) => {
         const sel = el.getRootNode().getSelection
           ? el.getRootNode().getSelection()
           : globalThis.getSelection();
-        return !!(sel && sel.anchorNode && el.contains(sel.anchorNode));
+        if (sel && sel.anchorNode && el.contains(sel.anchorNode)) {
+          return "";
+        }
+        // what a click on the paragraph's centre reaches instead of it
+        const r = el.getBoundingClientRect();
+        let root = document;
+        let hit = null;
+        for (let i = 0; i < 12; i++) {
+          const next = root.elementFromPoint(
+            r.x + r.width / 2,
+            r.y + r.height / 2,
+          );
+          if (!next || next === hit) {
+            break;
+          }
+          hit = next;
+          if (!next.shadowRoot) {
+            break;
+          }
+          root = next.shadowRoot;
+        }
+        return (
+          "the caret is not in the paragraph; a click on its centre (y=" +
+          Math.round(r.y + r.height / 2) +
+          " of " +
+          globalThis.innerHeight +
+          ") reaches <" +
+          (hit ? hit.localName : "nothing") +
+          ">"
+        );
       });
+      seen = at;
+      return at === "";
     } catch {
       // the paragraph was replaced while we clicked; find it again
+      seen = "the paragraph was replaced during the click";
       return false;
     }
   }, 20000);
-  assert.ok(inside, "the caret is in an editable paragraph");
+  assert.ok(inside, "the caret is in an editable paragraph (" + seen + ")");
   await page.keyboard.press("End");
   await page.keyboard.type(text, { delay: 20 });
   assert.ok(
