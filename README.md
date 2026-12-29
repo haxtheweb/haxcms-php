@@ -62,7 +62,15 @@ New to the HAX ecosystem? **[Start here](https://github.com/haxtheweb/issues/blo
 $ curl -fsSL https://raw.githubusercontent.com/haxtheweb/haxcms-php/master/scripts/haxcmsme.sh -o haxcmsme.sh && bash haxcmsme.sh
 ```
 ## Installation Guides
-- There are full installation instructions available at https://haxtheweb.org/installation which details many different install routines.
+- https://haxtheweb.org/get-started covers the other ways to get HAX running.
+
+### Ubuntu server
+On Ubuntu 24.04 or 26.04, the installer sets up Apache and the PHP that ships with that release (8.3 and 8.5), with PHP-FPM and the extensions HAXcms needs:
+```bash
+sudo git clone https://github.com/haxtheweb/haxcms-php.git /var/www/html
+sudo bash /var/www/html/scripts/install/ubuntu24.04.sh   # or ubuntu26.04.sh
+sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password>   # site folders and the admin user
+```
 
 ### GitHub Codespaces
 - Go to this repo's `Code` button → `Codespaces` tab → `Create codespace on master`.
@@ -73,7 +81,7 @@ $ curl -fsSL https://raw.githubusercontent.com/haxtheweb/haxcms-php/master/scrip
 ### Containers
 - Clone this repo: `git clone https://github.com/haxtheweb/haxcms-php.git`
 - Install a server container (recommended). Here are some options (We support 'em all!):  
-  - [docker](https://store.docker.com/search?type=edition&offering=community)
+  - [docker](https://docs.docker.com/get-started/get-docker/)
   - [ddev](https://ddev.readthedocs.io/en/latest/#installation)
   - [lando](https://docs.devwithlando.io/installation/installing.html)
   - [vagrant](https://www.vagrantup.com/downloads.html)
@@ -114,13 +122,6 @@ Go to `yoursite.com` and login with the username and password you entered in the
 To properly configure git endlines for Windows, run this configuration
 ```bash
 $ git config --global core.autocrlf true
-```
-### Fedora (31/32) Troubleshooting
-Newer versions of Fedora use cgroupsv2 which is currently not supported by Docker. 
-To avoid a cgroup error before running HAX locally (e.g. before using "ddev start" or "fin init") run the following commands.
-```bash
-sudo mkdir /sys/fs/cgroup/systemd
-sudo mount -t cgroup -o none,name=systemd cgroup /sys/fs/cgroup/systemd
 ```
 ## Testing
 
