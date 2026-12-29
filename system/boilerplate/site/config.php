@@ -329,6 +329,80 @@ if (!isset($GLOBALS['HAXCMS'])) {
      * Return the base tag accurately which helps with the PWA / SW side of things
      * @return string HTML blob for hte <base> tag
      */
+    /**
+     * Published pages in the order a reader meets them: top-level pages by
+     * order, each followed by its sub-pages. The order pages are stored in
+     * is not this order. The same rule as JSONOutlineSchema::readingOrder in
+     * the HAXcms backends (haxtheweb/issues#3593).
+     */
+    public function readingPages() {
+      $list = array();
+      if (isset($this->manifest->items) && (is_array($this->manifest->items) || is_object($this->manifest->items))) {
+        foreach ($this->manifest->items as $item) {
+          if (is_object($item)) {
+            $list[] = $item;
+          }
+        }
+      }
+      $idOf = function ($item) {
+        return (isset($item->id) && is_scalar($item->id)) ? (string) $item->id : '';
+      };
+      $orderOf = function ($item) {
+        return (isset($item->order) && is_numeric($item->order)) ? (float) $item->order : 0;
+      };
+      $byOrder = function ($pages) use ($orderOf) {
+        usort($pages, function ($a, $b) use ($orderOf) {
+          return $orderOf($a) <=> $orderOf($b);
+        });
+        return $pages;
+      };
+      $known = array();
+      foreach ($list as $item) {
+        $known[$idOf($item)] = true;
+      }
+      $roots = array();
+      $children = array();
+      foreach ($list as $item) {
+        $parentId = (isset($item->parent) && is_scalar($item->parent)) ? (string) $item->parent : '';
+        if ($parentId === '' || $parentId === $idOf($item) || !isset($known[$parentId])) {
+          $roots[] = $item;
+        }
+        else {
+          $children[$parentId][] = $item;
+        }
+      }
+      $sorted = array();
+      $placed = array();
+      $stack = array_reverse($byOrder($roots));
+      while (count($stack) > 0) {
+        $item = array_pop($stack);
+        $key = spl_object_id($item);
+        if (isset($placed[$key])) {
+          continue;
+        }
+        $placed[$key] = true;
+        $sorted[] = $item;
+        if (isset($children[$idOf($item)])) {
+          foreach (array_reverse($byOrder($children[$idOf($item)])) as $child) {
+            $stack[] = $child;
+          }
+        }
+      }
+      foreach ($list as $item) {
+        if (!isset($placed[spl_object_id($item)])) {
+          $sorted[] = $item;
+        }
+      }
+      $pages = array();
+      foreach ($sorted as $item) {
+        $published = isset($item->metadata->published) ? $item->metadata->published : true;
+        if ($published === false || $published === 0 || $published === '0' || (is_string($published) && strtolower($published) === 'false')) {
+          continue;
+        }
+        $pages[] = $item;
+      }
+      return $pages;
+    }
     public function getBaseTag() {
       // Security (SEC-SANITIZE): basePath is escaped for the href attribute;
       // it comes from SCRIPT_NAME or HAXSITE_BASE_URL, never the request URL.
@@ -666,14 +740,18 @@ HAXCMS_VIEW_TRANSITIONS;
       }
       $prevResource = '';
       $nextResource = '';
-      // if we have a place in the array bc it's a page, then we can get next / prev
-      if ($page->id && $this->getItemKeyById($page->id) !== FALSE) {
-        $currentId = $this->getItemKeyById($page->id);
-        if ($currentId > 0 && isset($this->manifest->items[$currentId-1]->slug)) {
-          $prevResource = '  <link rel="prev" href="' . $this->esc($this->manifest->items[$currentId-1]->slug) . '" />' . "\n";
-        }
-        if ($currentId < count($this->manifest->items)-1 && isset($this->manifest->items[$currentId+1]->slug)) {
-          $nextResource = '  <link rel="next" href="' . $this->esc($this->manifest->items[$currentId+1]->slug) . '" />' . "\n";
+      // the page before and the page after in the outline's reading order,
+      // counting only pages a visitor can open (haxtheweb/issues#3593)
+      $readingPages = $this->readingPages();
+      foreach ($readingPages as $readingIndex => $readingItem) {
+        if (isset($page->id) && $page->id && isset($readingItem->id) && (string) $readingItem->id === (string) $page->id) {
+          if (isset($readingPages[$readingIndex - 1]->slug) && $readingPages[$readingIndex - 1]->slug) {
+            $prevResource = '  <link rel="prev" href="' . $this->esc($readingPages[$readingIndex - 1]->slug) . '" />' . "\n";
+          }
+          if (isset($readingPages[$readingIndex + 1]->slug) && $readingPages[$readingIndex + 1]->slug) {
+            $nextResource = '  <link rel="next" href="' . $this->esc($readingPages[$readingIndex + 1]->slug) . '" />' . "\n";
+          }
+          break;
         }
       }
       $metadata = '

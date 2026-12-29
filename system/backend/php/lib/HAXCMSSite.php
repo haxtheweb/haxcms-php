@@ -4424,16 +4424,35 @@ class HAXCMSSite
         $pageUrlForStructuredData = $siteUrlForStructuredData;
       }
       // the front page describes the site; every other page is an article
-      $ogType = (!isset($page->id) || !$page->id || $this->manifest->getItemKeyById($page->id) === 0) ? 'website' : 'article';
+      // The page before and the page after, the way a reader meets them: the
+      // outline's reading order, counting only pages a visitor can open. The
+      // order pages are stored in is not that order (haxtheweb/issues#3593).
+      // Same in haxcms-nodejs.
+      $readingPages = array();
+      foreach (JSONOutlineSchema::readingOrder($this->manifest->items ?? array()) as $readingItem) {
+        if (SiteRouteUtils::isItemPublished($readingItem)) {
+          $readingPages[] = $readingItem;
+        }
+      }
+      $readingIndex = -1;
+      if (isset($page->id) && $page->id) {
+        foreach ($readingPages as $index => $readingItem) {
+          if (isset($readingItem->id) && (string) $readingItem->id === (string) $page->id) {
+            $readingIndex = $index;
+            break;
+          }
+        }
+      }
+      // the front page is the first page a visitor can open, in reading order
+      $ogType = (!isset($page->id) || !$page->id || $readingIndex === 0) ? 'website' : 'article';
       $prevResource = '';
       $nextResource = '';
-      if ($page->id && $this->manifest->getItemKeyById($page->id) !== FALSE) {
-        $currentId = $this->manifest->getItemKeyById($page->id);
-        if ($currentId > 0 && isset($this->manifest->items[$currentId-1]->slug)) {
-          $prevResource = '  <link rel="prev" href="' . SanitizeContent::escapeHTMLAttribute($this->manifest->items[$currentId-1]->slug) . '" />' . "\n";
+      if ($readingIndex !== -1) {
+        if (isset($readingPages[$readingIndex - 1]->slug) && $readingPages[$readingIndex - 1]->slug) {
+          $prevResource = '  <link rel="prev" href="' . SanitizeContent::escapeHTMLAttribute($readingPages[$readingIndex - 1]->slug) . '" />' . "\n";
         }
-        if ($currentId < count($this->manifest->items)-1 && isset($this->manifest->items[$currentId+1]->slug)) {
-          $nextResource = '  <link rel="next" href="' . SanitizeContent::escapeHTMLAttribute($this->manifest->items[$currentId+1]->slug) . '" />' . "\n";
+        if (isset($readingPages[$readingIndex + 1]->slug) && $readingPages[$readingIndex + 1]->slug) {
+          $nextResource = '  <link rel="next" href="' . SanitizeContent::escapeHTMLAttribute($readingPages[$readingIndex + 1]->slug) . '" />' . "\n";
         }
       }
       // the same rule as the canonical above: an absolute address or no tag

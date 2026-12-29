@@ -1,0 +1,103 @@
+{
+  "description": "JSONOutlineSchema readingOrder: top-level pages by order, each followed by its sub-pages. Shared by haxcms-nodejs (test/unit/reading-order-parity.test.cjs) and haxcms-php (tests/Unit/ReadingOrderParityTest.php); keep both copies identical.",
+  "vectors": [
+    {
+      "name": "flat pages stored out of order",
+      "items": [
+        { "id": "c", "parent": null, "order": 2 },
+        { "id": "a", "parent": null, "order": 0 },
+        { "id": "b", "parent": null, "order": 1 }
+      ],
+      "expected": ["a", "b", "c"]
+    },
+    {
+      "name": "a Kit's stored order, sub-pages mixed in with top-level pages",
+      "items": [
+        { "id": "home", "parent": null, "order": 0 },
+        { "id": "third-space", "parent": "journal", "order": 0 },
+        { "id": "compass", "parent": null, "order": 1 },
+        { "id": "bloom", "parent": "journal", "order": 1 },
+        { "id": "talk", "parent": null, "order": 2 },
+        { "id": "washed", "parent": "journal", "order": 2 },
+        { "id": "journal", "parent": null, "order": 3 },
+        { "id": "about", "parent": null, "order": 4 }
+      ],
+      "expected": [
+        "home",
+        "compass",
+        "talk",
+        "journal",
+        "third-space",
+        "bloom",
+        "washed",
+        "about"
+      ]
+    },
+    {
+      "name": "a sub-page with a lower order than its parent stays under it",
+      "items": [
+        { "id": "contact", "parent": "about", "order": 0 },
+        { "id": "first", "parent": null, "order": 0 },
+        { "id": "about", "parent": null, "order": 9 }
+      ],
+      "expected": ["first", "about", "contact"]
+    },
+    {
+      "name": "three levels deep",
+      "items": [
+        { "id": "leaf-b", "parent": "mid", "order": 1 },
+        { "id": "top", "parent": null, "order": 0 },
+        { "id": "mid", "parent": "top", "order": 0 },
+        { "id": "leaf-a", "parent": "mid", "order": 0 },
+        { "id": "after", "parent": null, "order": 1 }
+      ],
+      "expected": ["top", "mid", "leaf-a", "leaf-b", "after"]
+    },
+    {
+      "name": "equal orders keep their stored place",
+      "items": [
+        { "id": "x", "parent": null, "order": 0 },
+        { "id": "y", "parent": null, "order": 0 },
+        { "id": "z", "parent": null, "order": 0 }
+      ],
+      "expected": ["x", "y", "z"]
+    },
+    {
+      "name": "a missing parent, an empty parent and a page that is its own parent count as top-level",
+      "items": [
+        { "id": "orphan", "parent": "gone", "order": 1 },
+        { "id": "self", "parent": "self", "order": 2 },
+        { "id": "blank", "parent": "", "order": 0 }
+      ],
+      "expected": ["blank", "orphan", "self"]
+    },
+    {
+      "name": "pages in a loop of parents still come out once, after the rest",
+      "items": [
+        { "id": "loop-a", "parent": "loop-b", "order": 0 },
+        { "id": "loop-b", "parent": "loop-a", "order": 0 },
+        { "id": "real", "parent": null, "order": 5 }
+      ],
+      "expected": ["real", "loop-a", "loop-b"]
+    },
+    {
+      "name": "orders as numeric strings, and an order that is not a number counts as 0",
+      "items": [
+        { "id": "ten", "parent": null, "order": "10" },
+        { "id": "two", "parent": null, "order": "2" },
+        { "id": "odd", "parent": null, "order": "x" }
+      ],
+      "expected": ["odd", "two", "ten"]
+    },
+    {
+      "name": "a numeric id matches its string form as a parent",
+      "items": [
+        { "id": 7, "parent": null, "order": 1 },
+        { "id": "kid", "parent": "7", "order": 0 },
+        { "id": "first", "parent": null, "order": 0 }
+      ],
+      "expected": ["first", "7", "kid"]
+    },
+    { "name": "no pages", "items": [], "expected": [] }
+  ]
+}
