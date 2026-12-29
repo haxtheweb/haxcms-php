@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "অন্য অ্যাপকে কারও পাসওয়ার্ডের বদলে তাঁর অনুমোদিত টোকেন দিয়ে তাঁর হয়ে কাজ করতে দেয়; টোকেনের পরিধি সীমিত এবং তা বাতিল করা যায়।",
+  "settings.issuer.title": "ইস্যুয়ার (Issuer) URL",
+  "settings.issuer.description": "এই HAXcms-এর পাবলিক বেস URL (https://cms.example.edu)। আবশ্যক: কোরে এখনও পড়ার মতো কোনো সিস্টেম-স্তরের পাবলিক URL নেই",
+  "settings.accessTokenMinutes.title": "অ্যাক্সেস টোকেনের মেয়াদ (মিনিট)",
+  "settings.accessTokenMinutes.description": "ইচ্ছে করেই কম; ক্লায়েন্ট নিজে থেকেই নবায়ন করে",
+  "settings.refreshTokenDays.title": "রিফ্রেশ টোকেনের মেয়াদ (দিন)",
+  "settings.refreshTokenDays.description": "প্রতিবার ব্যবহারে রিফ্রেশ টোকেন বদলে যায় (রোটেশন)",
+  "settings.dynamicRegistration.title": "অ্যাপকে নিজে নিবন্ধন করতে দিন",
+  "settings.dynamicRegistration.description": "RFC 7591। যেসব কানেক্টর আগে থেকে নিবন্ধন করা যায় না সেগুলোর জন্য প্রয়োজন; আপনি বেছে না নেওয়া পর্যন্ত বন্ধ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "প্রশাসন"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS और Atom फ़ीड",
+  "plugin.description": "सबसे नए पेजों के साथ rss.xml और atom.xml प्रकाशित करता है, ताकि पाठक साइट को फ़ॉलो कर सकें।",
+  "settings.limit.title": "फ़ीड में पेज",
+  "settings.limit.description": "बनाने की तारीख के अनुसार सबसे नए पेज",
+  "settings.fullContent.title": "Atom में पेज की पूरी सामग्री",
+  "settings.fullContent.description": "बंद: Atom में केवल सारांश रहता है"
+}

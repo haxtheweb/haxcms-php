@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon txartela",
+    "description": "Pokémon bat txartel interaktibo gisa, estatistikak erakusteko buelta ematen duena, PokeAPItik"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémona",
+        "description": "Izena edo zenbakia (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Hasi estatistiken aldetik",
+        "description": "Irakurleek txartelari buelta eman diezaiokete hala ere"
+      },
+      {
+        "attribute": "lang",
+        "title": "Txarteleko hitzen hizkuntza",
+        "description": "Izenak, mota eta jokoko testua; hutsik utziz gero, orriaren hizkuntza",
+        "options": {
+          "": "Orriaren hizkuntza"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI helbidea",
+        "description": "Gakorik behar ez duen zeure ostatatutako PokeAPI kopia baterako bakarrik (txartelak irakurleen nabigatzaileetan kargatzen dira)"
+      }
+    ]
+  }
+}

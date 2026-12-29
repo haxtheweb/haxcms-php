@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM ڪورس",
+  "plugin.description": "سائيٽ ۾ SCORM پيڪيج شامل ڪري ٿو ۽ ان کي صفحي تي هلائي ٿو، هر سکندڙ جي جاءِ ۽ نتيجو محفوظ رکندي.",
+  "plugin.staticFallback": "جامد ڪاپيون ڪورس هلائين ٿيون ۽ هر سکندڙ جي جاءِ سندس برائوزر ۾ رکن ٿيون؛ پيڪيج شامل ڪرڻ لاءِ سرور گهرجي.",
+  "admin.panel.title": "SCORM ڪورس",
+  "admin.panel.group": "مواد",
+  "merlin.scorm-add-course.option.title": "SCORM ڪورس شامل ڪريو",
+  "merlin.scorm-add-course.option.value.placeholder": "هن سائيٽ تي ڪورس ڳوليو"
+}

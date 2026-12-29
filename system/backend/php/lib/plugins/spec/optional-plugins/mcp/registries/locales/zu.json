@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ukufinyelela kwe-MCP",
+  "plugin.description": "Ivumela ama-ejenti e-AI owagunyazile asebenzise le HAXcms nge-MCP, ukufunda kuphela ngaphandle uma uvumela izinguquko.",
+  "settings.serverUrl.title": "I-URL yeseva ye-MCP",
+  "settings.serverUrl.description": "I-URL yomphakathi yeseva yakho ye-haxcms-mcp. Amathokheni akhishelwa leli kheli kuphela",
+  "settings.readOnly.title": "Ama-ejenti angafunda kuphela",
+  "settings.readOnly.description": "Kuvuliwe ngokuzenzakalelayo. Vala ukuze uvumele ama-ejenti owagunyazile aguqule, akhe futhi asuse okuqukethwe, ngakunye uma ukugunyaza nalokho"
+}

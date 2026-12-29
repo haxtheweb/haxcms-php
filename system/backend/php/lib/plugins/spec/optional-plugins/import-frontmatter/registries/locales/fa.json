@@ -1,0 +1,4 @@
+{
+  "plugin.title": "واردسازی front matter (YAML, TOML, JSON)",
+  "plugin.description": "front matter صفحه‌ها و پیکربندی سایت (YAML، TOML یا JSON) را به‌صورت داده برای واردکننده‌های سایت می‌خواند."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feedên RSS û Atom",
+  "plugin.description": "rss.xml û atom.xml bi rûpelên herî nû diweşîne, da ku xwîner karibin malperê bişopînin.",
+  "settings.limit.title": "Rûpelên di feedê de",
+  "settings.limit.description": "Rûpelên herî nû li gorî dîroka çêkirinê",
+  "settings.fullContent.title": "Naveroka tevahiya rûpelê di Atom de",
+  "settings.fullContent.description": "Girtî: Atom tenê kurteyê dihewîne"
+}

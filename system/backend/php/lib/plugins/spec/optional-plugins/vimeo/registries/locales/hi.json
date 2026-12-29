@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "संपादक से Vimeo पर खोजें और वीडियो डालें। ऐक्सेस टोकन सर्वर पर ही रहता है।",
+  "settings.apiKey.title": "Vimeo ऐक्सेस टोकन",
+  "settings.apiKey.description": "सर्वर पर संग्रहीत; ब्राउज़र को कभी नहीं भेजी जाती"
+}

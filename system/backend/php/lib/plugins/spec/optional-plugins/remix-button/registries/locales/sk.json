@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tlačidlo „Remixovať s HAX“",
+  "plugin.description": "Pridá do päty každej stránky tlačidlo „Remixovať s HAX“, aby si návštevníci mohli otvoriť kópiu webu v HAX, keď to jeho licencia dovoľuje.",
+  "plugin.enableOptions.region.title": "Kam tlačidlo patrí",
+  "plugin.enableOptions.region.description": "Oblasť päty v téme webu. Väčšina tém má hlavnú pätu; niektoré majú aj druhú.",
+  "plugin.enableOptions.region.options.footerPrimary": "Päta",
+  "plugin.enableOptions.region.options.footerSecondary": "Druhá päta"
+}

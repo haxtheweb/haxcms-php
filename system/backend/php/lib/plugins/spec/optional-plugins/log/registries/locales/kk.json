@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Журнал",
+  "plugin.description": "HAXcms пен оның плагиндерінен келген сервер жағындағы ескертулер мен қателердің тарихын сақтайды; оны беттеп қарау, жою және экспорттау экраны бар.",
+  "settings.maxEntries.title": "Сақталатын жазбалар саны",
+  "settings.maxEntries.description": "Бұдан асса, ең ескі жазбалар жойылады",
+  "settings.level.title": "Сақталатын ең төменгі деңгей",
+  "settings.level.description": "Әдепкіде ескертулер мен қателер; ақпарат деңгейі бәрін сақтайды, жұмыс кезінде жергілікті орнатуды бақылауға арналған",
+  "settings.level.options.info": "Ақпарат",
+  "settings.level.options.warn": "Ескертулер",
+  "settings.level.options.error": "Қателер",
+  "settings.traces.title": "Іздерді жазу",
+  "settings.traces.description": "Әр транзакцияның ізін сақтау: әр ілмек (hook), сақтау аумағы, сайт құлпы және оқылған не жазылған әр файл. Жұмыс кезінде жергілікті орнатуға немесе сынақ орналастыруға арналған; әдепкіде өшірулі",
+  "settings.maxTraces.title": "Сақталатын іздер саны",
+  "settings.maxTraces.description": "Бұдан асса, ең ескі іздер жойылады",
+  "admin.panel.title": "Журнал",
+  "admin.panel.group": "Әкімшілік"
+}

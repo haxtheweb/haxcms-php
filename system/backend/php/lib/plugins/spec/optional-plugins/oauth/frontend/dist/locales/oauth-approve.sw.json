@@ -1,0 +1,19 @@
+{
+  "signIn": "Ingia",
+  "userName": "Jina la mtumiaji",
+  "password": "Nenosiri",
+  "wrongPassword": "Jina hilo la mtumiaji na nenosiri havikufanya kazi.",
+  "notReached": "Imeshindwa kufikia tovuti hii. Jaribu tena.",
+  "signInToContinue": "Ingia ili uendelee",
+  "appWants": "Programu inataka kutumia tovuti hii kwa niaba yako. Ingia uone inaomba nini.",
+  "cannotApprove": "Ombi hili haliwezi kuidhinishwa",
+  "nothingApproved": "Hakuna kilichoidhinishwa. Unaweza kufunga ukurasa huu.",
+  "approve": "Idhinisha",
+  "doNotApprove": "Usiidhinishe",
+  "approved": "Imeidhinishwa",
+  "notApproved": "Haijaidhinishwa",
+  "goingBack": "Tunakurudisha kwenye programu.",
+  "answerNotReached": "Hilo halikufika kwenye tovuti hii. Jaribu tena.",
+  "letApp": "Uruhusu {app} itumie tovuti hii kwa niaba yako?",
+  "ifYouApprove": "Ukiidhinisha, utarudi kwenye {address}. Programu ilijitaja jina yenyewe; tovuti hii haijalithibitisha. Unaweza kuondoa ruhusa hii wakati wowote katika Programu-jalizi, OAuth."
+}

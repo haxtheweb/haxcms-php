@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Irekhodi lezehlo",
+  "plugin.description": "Igcina imbali yezilumkiso neempazamo zecala leseva ezivela kwi-HAXcms nakwiiplagi zayo, ngescreen sokuphendla amaphepha, ukuzicima nokuzikhupha.",
+  "settings.maxEntries.title": "Amangeno aza kugcinwa",
+  "settings.maxEntries.description": "Awona mangeno amadala ayasuswa xa egqitha apha",
+  "settings.level.title": "Elona nqanaba lisezantsi ligcinwayo",
+  "settings.level.description": "Izilumkiso neempazamo ngokungagqibekanga; ulwazi lugcina yonke into, ukuze ubukele ufakelo lwasekhaya ngexesha usebenza",
+  "settings.level.options.info": "Ulwazi",
+  "settings.level.options.warn": "Izilumkiso",
+  "settings.level.options.error": "Iimpazamo",
+  "settings.traces.title": "Rekhoda ii-trace",
+  "settings.traces.description": "Gcina i-trace yentengiselwano nganye: i-hook nganye, ubungakanani bogcino, ukutshixwa kwesayithi nefayile nganye efundiweyo okanye ebhaliweyo. Eyofakelo lwasekhaya okanye lovavanyo ngexesha usebenza; icimile ngokungagqibekanga",
+  "settings.maxTraces.title": "Ii-trace eziza kugcinwa",
+  "settings.maxTraces.description": "Ezona trace zindala ziyasuswa xa zigqitha apha",
+  "admin.panel.title": "Irekhodi lezehlo",
+  "admin.panel.group": "Ulawulo"
+}

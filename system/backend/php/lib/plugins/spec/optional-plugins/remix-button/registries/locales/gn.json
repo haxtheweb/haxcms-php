@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ejapojey HAX ndive votõ",
+  "plugin.description": "Ombojoapy peteĩ \"Ejapojey HAX ndive\" votõ peteĩteĩ kuatiarogue ipyreheguápe, tenda rechahára ikatu hag̃uáicha oipe'a tenda kópia HAX-pe ilicencia oheja ramo.",
+  "plugin.enableOptions.region.title": "Moõpa oho votõ",
+  "plugin.enableOptions.region.description": "Tenda jeguakaha ipyrehegua pehẽngue. Hetave jeguakaha oreko ipyrehegua tenondegua; oĩ avei orekóva mokõiha.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ipyrehegua",
+  "plugin.enableOptions.region.options.footerSecondary": "Ipyrehegua mokõiha"
+}

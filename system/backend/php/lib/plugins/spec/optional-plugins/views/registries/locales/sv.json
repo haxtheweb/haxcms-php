@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Visningar",
+  "plugin.description": "Sparar listor över en webbplats sidor, taggar och andra källor så att vilken sida som helst kan visa dem.",
+  "plugin.staticFallback": "Statiska kopior visar det som fanns vid den senaste publiceringen.",
+  "admin.panel.title": "Visningar",
+  "admin.panel.group": "Innehåll",
+  "dashboard.views-menu.label": "Visningar"
+}

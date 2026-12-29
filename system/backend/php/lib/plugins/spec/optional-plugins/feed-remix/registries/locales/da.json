@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Samler de nyeste indlæg fra andre websteders RSS- og Atom-feeds i én visning.",
+  "plugin.staticFallback": "Statiske kopier viser det, der var der ved seneste udgivelse.",
+  "settings.feeds.title": "Feeds",
+  "settings.feeds.description": "Adressen på ét RSS- eller Atom-feed på hver linje",
+  "settings.minutes.title": "Minutter mellem kontroller",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Indhold"
+}

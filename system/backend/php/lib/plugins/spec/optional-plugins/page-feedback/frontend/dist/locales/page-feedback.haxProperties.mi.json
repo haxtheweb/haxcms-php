@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Urupare whārangi",
+    "description": "Ka pātai ki ngā kaipānui mēnā i āwhina te whārangi, ka tuku i tā rātou whakautu ki te tīma pae"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pātai",
+        "description": "Te pātai a te pae ina takoto kau"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Pātene Āe",
+        "description": "Te tapanga a te pae ina takoto kau"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Pātene Kāo",
+        "description": "Te tapanga a te pae ina takoto kau"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Huna te pouaka tākupu"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Tukua te kaipānui kia whakautu anō i te toronga kotahi"
+      }
+    ]
+  }
+}

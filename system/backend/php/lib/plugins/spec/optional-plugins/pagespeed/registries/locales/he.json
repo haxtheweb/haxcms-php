@@ -1,0 +1,6 @@
+{
+  "plugin.title": "ציוני PageSpeed",
+  "plugin.description": "מציג בהגדרות ה-SEO את ציוני Lighthouse של Google למהירות, נגישות, שיטות מומלצות ו-SEO. דורש מפתח API של Google ללא עלות, שנשאר בשרת.",
+  "settings.apiKey.title": "מפתח API של PageSpeed Insights",
+  "settings.apiKey.description": "ללא עלות ממסוף Google Cloud: הפעילו את PageSpeed Insights API ואז צרו מפתח. הגבילו את המפתח ל-API הזה. נשמר בשרת; לעולם לא נשלח לדפדפנים."
+}

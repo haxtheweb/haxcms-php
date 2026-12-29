@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- és Atom-hírcsatornák",
+  "plugin.description": "Közzéteszi az rss.xml és atom.xml fájlt a legújabb oldalakkal, hogy az olvasók követhessék a webhelyet.",
+  "settings.limit.title": "Oldalak a hírcsatornában",
+  "settings.limit.description": "A legújabb oldalak a létrehozás dátuma szerint",
+  "settings.fullContent.title": "Teljes oldaltartalom az Atom-hírcsatornában",
+  "settings.fullContent.description": "Kikapcsolva: az Atom csak az összefoglalót tartalmazza"
+}

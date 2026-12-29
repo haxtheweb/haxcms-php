@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ລວມໂພສຫຼ້າສຸດຈາກຟີດ RSS ແລະ Atom ຂອງເວັບໄຊອື່ນໄວ້ໃນມຸມມອງດຽວ.",
+  "plugin.staticFallback": "ສຳເນົາຄົງທີ່ສະແດງສິ່ງທີ່ມີຢູ່ຕອນເຜີຍແຜ່ຄັ້ງສຸດທ້າຍ.",
+  "settings.feeds.title": "ຟີດ",
+  "settings.feeds.description": "ທີ່ຢູ່ຂອງຟີດ RSS ຫຼື Atom ໜຶ່ງອັນຕໍ່ແຖວ",
+  "settings.minutes.title": "ນາທີລະຫວ່າງການກວດ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ເນື້ອຫາ"
+}

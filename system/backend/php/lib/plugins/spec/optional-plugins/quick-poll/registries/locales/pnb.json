@@ -1,0 +1,17 @@
+{
+  "plugin.title": "چھیتی رائے شماری",
+  "plugin.description": "رائے شماری دا بلاک جیہدے ووٹ سرور تے گنے جاندے نیں، رائے شماری اجازت دیوے تاں سکھن والیاں نوں نتیجے وکھاؤندا اے تے ایڈیٹراں نوں ری سیٹ دیندا اے۔",
+  "plugin.staticFallback": "سٹیٹک کاپیاں فیر وی رائے شماری وکھاؤندیاں نیں تے پڑھن والے دا ووٹ اوسے براؤزر وچ رکھدیاں نیں؛ ووٹ گنن تے نتیجے وکھاون لئی سرور دی لوڑ اے۔",
+  "settings.anonymousVoting.title": "وزیٹراں نوں سائن ان کیتے بناں ووٹ پاون دیو",
+  "settings.anonymousVoting.description": "چالو: وزیٹر دے براؤزر نوں اک بے ترتیب کنجی ملدی اے تاں جو اک براؤزر اک واری گنیا جاوے (صرف ہیش دے طور تے محفوظ)۔ بند: صرف سائن ان لوک ووٹ پا سکدے نیں",
+  "settings.maxPerHour.title": "ہر گھنٹے ودھ توں ودھ ووٹ",
+  "settings.maxPerHour.description": "پوری سائٹ لئی سنیہیاں دے ہڑ توں بچاء، ایہہ ریکارڈ کیتے بناں گنیا جاندا اے کہ کیہنے ووٹ پایا۔ 0 ایہنوں بند کر دیندا اے",
+  "admin.panel.title": "چھیتی رائے شماری",
+  "admin.panel.group": "مواد",
+  "dashboard.quick-poll-clear.label": "رائے شماری دے ووٹ صاف کرو",
+  "dashboard.quick-poll-clear.action.confirm": "ایس صفحے دیاں رائے شماریاں دے سارے ووٹ صاف کرنے نیں؟ ایہدے مگروں لوک مڑ ووٹ پا سکدے نیں۔",
+  "dashboard.quick-poll-clear.action.done": "صاف کیتے ووٹ: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "رائے شماریاں",
+  "dashboard.quick-poll-insights.action.title": "رائے شماری دے نتیجے",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ووٹاں والیاں رائے شماریاں"
+}

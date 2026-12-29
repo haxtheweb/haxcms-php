@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Cyhoeddiad gwefan",
+  "plugin.description": "Yn dangos un llinell o newyddion ar frig pob tudalen o wefan, ar unrhyw thema, tan ddyddiad gorffen; gall ymwelwyr ei chau.",
+  "settings.title.title": "Teitl",
+  "settings.title.description": "Cyflwyniad mewn print trwm, testun plaen (hyd at 120 nod).",
+  "settings.text.title": "Testun",
+  "settings.text.description": "Y cyhoeddiad, testun plaen (hyd at 500 nod).",
+  "settings.link.title": "Dolen",
+  "settings.link.description": "Dewisol. http(s), mailto, neu lwybr ar y wefan hon.",
+  "settings.linkText.title": "Testun y ddolen",
+  "settings.linkText.description": "Y rhagosodiad yw \"Dysgu mwy\".",
+  "settings.variant.title": "Arddull",
+  "settings.variant.options.brand": "Brand",
+  "settings.variant.options.neutral": "Niwtral",
+  "settings.variant.options.success": "Llwyddiant",
+  "settings.variant.options.warning": "Rhybudd",
+  "settings.variant.options.danger": "Perygl",
+  "settings.ends.title": "Dangos tan",
+  "settings.ends.description": "Y diwrnod olaf i'w ddangos (YYYY-MM-DD). Gwag: nes ei dynnu."
+}

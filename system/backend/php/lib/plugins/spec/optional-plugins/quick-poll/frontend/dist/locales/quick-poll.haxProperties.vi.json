@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Bình chọn",
+    "description": "Một câu hỏi không có đáp án đúng, cốt để xem mọi người trả lời thế nào."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Câu hỏi",
+        "description": "Điều hỏi mọi người. Không có câu trả lời đúng."
+      },
+      {
+        "property": "options",
+        "title": "Các lựa chọn",
+        "description": "Các lựa chọn để bỏ phiếu. Thêm ít nhất hai.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Lựa chọn"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Hiện kết quả",
+        "description": "Khi nào người học thấy mọi người đã bỏ phiếu ra sao.",
+        "options": {
+          "after": "Sau khi bỏ phiếu",
+          "closed": "Sau khi cuộc bình chọn kết thúc",
+          "never": "Chỉ giảng viên"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Kết thúc",
+        "description": "Ngày giờ ngừng nhận phiếu. Để trống nếu cuộc bình chọn luôn mở."
+      },
+      {
+        "property": "allowChange",
+        "title": "Cho phép đổi phiếu",
+        "description": "Cho phép người học đổi phiếu trong cùng lượt truy cập."
+      },
+      {
+        "property": "endpoint",
+        "title": "Địa chỉ kết quả",
+        "description": "Để trống trên trang web HAXcms: plugin Bình chọn nhanh tự điền địa chỉ của nó. Nếu không, hãy nhập địa chỉ http hoặc https có chức năng đếm phiếu và trả về tổng số."
+      }
+    ]
+  }
+}

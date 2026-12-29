@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Mmemme",
+  "plugin.description": "Na-edebe mmemme na ebe mmemme nke saịtị n'otu ebe, na-egosi ha n'ibe ọ bụla, ma na-ekwe ka ndị mmadụ debanye aha na ha na kalịnda nke ha.",
+  "plugin.staticFallback": "Mbipụta na-anaghị agbanwe agbanwe na-egosi mmemme ahụ ma bute faịlụ kalịnda dị ka ha dị na mbipụta ikpeazụ; idezi mmemme chọrọ sava.",
+  "settings.timeZone.title": "Mpaghara oge",
+  "settings.timeZone.description": "Mpaghara eji ede ma gosi oge, dịka America/New_York",
+  "admin.panel.title": "Mmemme",
+  "admin.panel.group": "Ọdịnaya"
+}

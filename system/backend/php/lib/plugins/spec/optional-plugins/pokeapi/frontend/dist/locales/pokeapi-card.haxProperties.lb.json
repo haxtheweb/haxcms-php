@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-Kaart",
+    "description": "E Pokémon als interaktiv Kaart, déi sech ëmdréint fir seng Statistiken ze weisen, vu PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Numm oder Nummer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Mat der Statistik-Säit ufänken",
+        "description": "D'Lieser kënnen d'Kaart nach ëmmer ëmdréinen"
+      },
+      {
+        "attribute": "lang",
+        "title": "Sprooch vun de Wierder op der Kaart",
+        "description": "Nimm, Aart a Spilltext; wann eidel, d'Sprooch vun der Säit",
+        "options": {
+          "": "Sprooch vun der Säit"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-Adress",
+        "description": "Nëmme fir eng selwer gehost Kopie vu PokeAPI, déi kee Schlëssel brauch (d'Kaarte ginn an de Browser vun de Lieser gelueden)"
+      }
+    ]
+  }
+}

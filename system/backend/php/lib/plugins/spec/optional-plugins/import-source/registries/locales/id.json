@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Sumber impor (repositori atau zip)",
+  "plugin.description": "Membaca file situs dari repositori GitHub atau zip repositori yang diunggah, untuk pengimpor situs."
+}

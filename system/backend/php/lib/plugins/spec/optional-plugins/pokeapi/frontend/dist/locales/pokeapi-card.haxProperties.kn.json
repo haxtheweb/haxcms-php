@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon ಕಾರ್ಡ್",
+    "description": "PokeAPI ಇಂದ, ತಿರುಗಿಸಿದರೆ ಅಂಕಿಅಂಶಗಳನ್ನು ತೋರಿಸುವ ಸಂವಾದಾತ್ಮಕ ಕಾರ್ಡ್ ರೂಪದಲ್ಲಿ ಒಂದು Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "ಹೆಸರು ಅಥವಾ ಸಂಖ್ಯೆ (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "ಅಂಕಿಅಂಶಗಳ ಬದಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ",
+        "description": "ಓದುಗರು ಆಗಲೂ ಕಾರ್ಡ್ ತಿರುಗಿಸಬಹುದು"
+      },
+      {
+        "attribute": "lang",
+        "title": "ಕಾರ್ಡ್‌ನಲ್ಲಿರುವ ಪದಗಳ ಭಾಷೆ",
+        "description": "ಹೆಸರುಗಳು, ಬಗೆ ಮತ್ತು ಆಟದ ಪಠ್ಯ; ಖಾಲಿ ಬಿಟ್ಟರೆ ಪುಟದ ಭಾಷೆ",
+        "options": {
+          "": "ಪುಟದ ಭಾಷೆ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ವಿಳಾಸ",
+        "description": "ಕೀ ಬೇಕಿಲ್ಲದ, ಸ್ವತಃ ಹೋಸ್ಟ್ ಮಾಡಿದ PokeAPI ಪ್ರತಿಗೆ ಮಾತ್ರ (ಕಾರ್ಡ್‌ಗಳು ಓದುಗರ ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ ಲೋಡ್ ಆಗುತ್ತವೆ)"
+      }
+    ]
+  }
+}

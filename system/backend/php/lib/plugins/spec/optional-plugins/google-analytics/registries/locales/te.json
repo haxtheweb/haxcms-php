@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ప్రతి సైట్‌కు సెట్ చేసిన మెజర్‌మెంట్ idని ఉపయోగించి, సందర్శకులు సమ్మతించిన తర్వాత ప్రచురించిన పేజీలకు Google Analyticsను జోడిస్తుంది.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "మీ మెజర్‌మెంట్ id (G-XXXXXXXXXX, లేదా పాత UA-XXXXX-Y). సందర్శకులు సమ్మతించిన తర్వాతే అనలిటిక్స్ లోడ్ అవుతుంది."
+}

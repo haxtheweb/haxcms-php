@@ -5,6 +5,26 @@
 //   guests               visitors who are not signed in may comment
 //   can-read             visitors who are not signed in may read
 // Every comment is shown as text, never as markup.
+import { words } from "./words.js";
+
+const ENGLISH = {
+  comments: "Comments",
+  noneYet: "No comments yet.",
+  someone: "Someone",
+  waiting: "Waiting for review",
+  afterApproval: "Your name and comment appear here after an editor approves them.",
+  post: "Post comment",
+  add: "Add a comment",
+  yourName: "Your name",
+  leaveEmpty: "Leave this empty",
+  nameFirst: "Add your name first.",
+  commentFirst: "Write a comment first.",
+  notReached: "That did not reach the site. Check your connection and try again.",
+  notTaken: "The site could not take your comment just now. Please try again in a moment.",
+  thanksWaiting: "Thanks. Your comment is waiting for review.",
+  posted: "Your comment is posted.",
+};
+
 const STYLE = `
 :host {
   display: block;
@@ -57,12 +77,13 @@ class CommentsThread extends HTMLElement {
     this.attachShadow({ mode: "open" });
   }
 
-  connectedCallback() {
+  async connectedCallback() {
     if (this._built) return;
     this._built = true;
-    this._heading = make("h2", { id: "h", text: "Comments" });
+    this.t = await words("comments-thread", ENGLISH);
+    this._heading = make("h2", { id: "h", text: this.t.comments });
     this._list = make("ul", { "aria-labelledby": "h", hidden: "" });
-    this._empty = make("p", { class: "hint", hidden: "", text: "No comments yet." });
+    this._empty = make("p", { class: "hint", hidden: "", text: this.t.noneYet });
     this.shadowRoot.append(make("style", { text: STYLE }), make("section", { "aria-labelledby": "h" }, [this._heading, this._list, this._empty]));
     if (this.getAttribute("route")) this._form();
     this._load();
@@ -116,10 +137,10 @@ class CommentsThread extends HTMLElement {
   _show(items) {
     this._list.textContent = "";
     items.forEach((c) => {
-      const head = make("p", {}, [make("span", { class: "who", text: c.authorName || "Someone" })]);
+      const head = make("p", {}, [make("span", { class: "who", text: c.authorName || this.t.someone })]);
       const at = c.at ? new Date(c.at) : null;
       if (at && !Number.isNaN(at.getTime())) head.appendChild(make("time", { class: "when", datetime: c.at, text: at.toLocaleDateString(undefined, { dateStyle: "medium" }) }));
-      if (c.status === "pending") head.appendChild(make("span", { class: "when", text: "Waiting for review" }));
+      if (c.status === "pending") head.appendChild(make("span", { class: "when", text: this.t.waiting }));
       this._list.appendChild(make("li", {}, [head, make("p", { class: "body", text: c.body })]));
     });
     this._list.hidden = !items.length;
@@ -133,12 +154,12 @@ class CommentsThread extends HTMLElement {
     this._text = make("textarea", { id: "c", name: "comment", maxlength: "2000", required: "", "aria-describedby": "s" });
     // people never see this field; software that fills in every field does
     this._trap = make("input", { id: "w", name: "website", tabindex: "-1", autocomplete: "off" });
-    this._status = make("p", { id: "s", class: "hint", role: "status", text: signedIn ? "" : "Your name and comment appear here after an editor approves them." });
-    this._send = make("button", { type: "submit", text: "Post comment" });
-    const form = make("form", { "aria-label": "Add a comment", novalidate: "" }, [
-      ...(signedIn ? [] : [make("div", {}, [make("label", { for: "n", text: "Your name" }), this._name])]),
-      make("div", {}, [make("label", { for: "c", text: "Add a comment" }), this._text]),
-      make("div", { class: "trap", "aria-hidden": "true" }, [make("label", { for: "w", text: "Leave this empty" }), this._trap]),
+    this._status = make("p", { id: "s", class: "hint", role: "status", text: signedIn ? "" : this.t.afterApproval });
+    this._send = make("button", { type: "submit", text: this.t.post });
+    const form = make("form", { "aria-label": this.t.add, novalidate: "" }, [
+      ...(signedIn ? [] : [make("div", {}, [make("label", { for: "n", text: this.t.yourName }), this._name])]),
+      make("div", {}, [make("label", { for: "c", text: this.t.add }), this._text]),
+      make("div", { class: "trap", "aria-hidden": "true" }, [make("label", { for: "w", text: this.t.leaveEmpty }), this._trap]),
       this._status,
       this._send,
     ]);
@@ -160,8 +181,8 @@ class CommentsThread extends HTMLElement {
   async _post(signedIn) {
     if (this._sending) return;
     [this._name, this._text].forEach((f) => f.removeAttribute("aria-invalid"));
-    if (!signedIn && !this._name.value.trim()) return this._refuse(this._name, "Add your name first.");
-    if (!this._text.value.trim()) return this._refuse(this._text, "Write a comment first.");
+    if (!signedIn && !this._name.value.trim()) return this._refuse(this._name, this.t.nameFirst);
+    if (!this._text.value.trim()) return this._refuse(this._text, this.t.commentFirst);
     this._sending = true;
     this._send.setAttribute("aria-disabled", "true");
     let res = null;
@@ -179,10 +200,10 @@ class CommentsThread extends HTMLElement {
     }
     this._sending = false;
     this._send.removeAttribute("aria-disabled");
-    if (!res) return this._say("That did not reach the site. Check your connection and try again.", true);
-    if (!res.ok) return this._say((answer && typeof answer.error === "string" && answer.error) || "The site could not take your comment just now. Please try again in a moment.", true);
+    if (!res) return this._say(this.t.notReached, true);
+    if (!res.ok) return this._say((answer && typeof answer.error === "string" && answer.error) || this.t.notTaken, true);
     this._text.value = "";
-    this._say(answer && answer.status === "pending" ? "Thanks. Your comment is waiting for review." : "Your comment is posted.");
+    this._say(answer && answer.status === "pending" ? this.t.thanksWaiting : this.t.posted);
     this._load();
   }
 }

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ઝડપી પોલ",
+  "plugin.description": "એક પોલ બ્લૉક, જેના મત સર્વર પર ગણાય છે; પોલ મંજૂરી આપે ત્યારે વિદ્યાર્થીઓને પરિણામો દેખાય છે અને એડિટર્સ મત રીસેટ કરી શકે છે.",
+  "plugin.staticFallback": "સ્ટેટિક નકલો હજી પણ પોલ બતાવે છે અને વાચકનો મત એ જ બ્રાઉઝરમાં રાખે છે; મત ગણવા અને પરિણામ બતાવવા સર્વર જોઈએ.",
+  "settings.anonymousVoting.title": "મુલાકાતીઓને સાઇન ઇન કર્યા વિના મત આપવા દો",
+  "settings.anonymousVoting.description": "ચાલુ: મુલાકાતીના બ્રાઉઝરને એક રૅન્ડમ કી મળે છે, જેથી એક બ્રાઉઝર એક જ વાર ગણાય (ફક્ત હૅશ તરીકે સંગ્રહાય છે). બંધ: ફક્ત સાઇન ઇન કરેલા લોકો જ મત આપી શકે",
+  "settings.maxPerHour.title": "પ્રતિ કલાક વધુમાં વધુ મત",
+  "settings.maxPerHour.description": "આખી સાઇટ માટે મતના પૂર સામે રક્ષણ; કોણે મત આપ્યો તે નોંધ્યા વિના ગણાય છે. 0 તેને બંધ કરે છે",
+  "admin.panel.title": "ઝડપી પોલ",
+  "admin.panel.group": "સામગ્રી",
+  "dashboard.quick-poll-clear.label": "પોલના મત સાફ કરો",
+  "dashboard.quick-poll-clear.action.confirm": "આ પેજ પરના પોલના બધા મત સાફ કરવા છે? પછી લોકો ફરી મત આપી શકશે.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} મત સાફ કર્યા",
+  "dashboard.quick-poll-insights.label": "પોલ",
+  "dashboard.quick-poll-insights.action.title": "પોલનાં પરિણામો",
+  "dashboard.quick-poll-insights.action.sections.0.title": "મત મળેલા પોલ"
+}

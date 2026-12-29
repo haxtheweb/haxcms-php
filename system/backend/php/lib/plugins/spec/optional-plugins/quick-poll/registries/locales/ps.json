@@ -1,0 +1,17 @@
+{
+  "plugin.title": "چټکه رایه‌پوښتنه",
+  "plugin.description": "د رایه‌پوښتنې بلاک چې رایې یې په سرور کې شمېرل کېږي، کله چې رایه‌پوښتنه اجازه ورکړي زده کوونکو ته پایلې ښيي او سمونګرو ته د بیا تنظیمولو امکان ورکوي.",
+  "plugin.staticFallback": "جامدې کاپۍ لا هم رایه‌پوښتنه ښيي او د لوستونکي رایه په همغه براوزر کې ساتي؛ د رایو شمېرلو او پایلو ښودلو ته سرور اړین دی.",
+  "settings.anonymousVoting.title": "لیدونکو ته پرته له ننوتلو د رایې ورکولو اجازه",
+  "settings.anonymousVoting.description": "روښانه: د لیدونکي براوزر یوه تصادفي کیلي ترلاسه کوي ترڅو هر براوزر یو ځل وشمېرل شي (یوازې د هش په توګه ساتل کېږي). بند: یوازې ننوتلي خلک رایه ورکولی شي",
+  "settings.maxPerHour.title": "په هر ساعت کې تر ټولو زیاتې رایې",
+  "settings.maxPerHour.description": "د ټول سایټ لپاره د پیغامونو د سېلاب مخنیوی، چې شمېرنه یې پرته له دې کېږي چې ثبت شي چا رایه ورکړې. 0 یې بندوي",
+  "admin.panel.title": "چټکه رایه‌پوښتنه",
+  "admin.panel.group": "منځپانګه",
+  "dashboard.quick-poll-clear.label": "د رایه‌پوښتنو رایې پاکول",
+  "dashboard.quick-poll-clear.action.confirm": "د دې پاڼې د رایه‌پوښتنو ټولې رایې پاکې شي؟ خلک وروسته بیا رایه ورکولی شي.",
+  "dashboard.quick-poll-clear.action.done": "پاکې شوې رایې: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "رایه‌پوښتنې",
+  "dashboard.quick-poll-insights.action.title": "د رایه‌پوښتنو پایلې",
+  "dashboard.quick-poll-insights.action.sections.0.title": "هغه رایه‌پوښتنې چې رایې لري"
+}

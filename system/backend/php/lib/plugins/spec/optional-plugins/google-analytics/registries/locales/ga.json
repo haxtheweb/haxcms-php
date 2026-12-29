@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Cuireann sé Google Analytics le leathanaigh fhoilsithe tar éis don chuairteoir toiliú, ag úsáid an aitheantais tomhais atá socraithe do gach suíomh.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "D’aitheantas tomhais (G-XXXXXXXXXX, nó seanaitheantas UA-XXXXX-Y). Ní lódáiltear an anailísíocht ach tar éis do chuairteoirí toiliú."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Vir uvoza (repozitorij ali zip)",
+  "plugin.description": "Bere datoteke spletnega mesta iz repozitorija GitHub ali naložene datoteke zip z njim za uvoznike spletnih mest."
+}

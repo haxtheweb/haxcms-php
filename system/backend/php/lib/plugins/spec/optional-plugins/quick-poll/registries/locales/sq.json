@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sondazh i shpejtë",
+  "plugin.description": "Një bllok sondazhi, votat e të cilit numërohen në server, me rezultate për nxënësit kur sondazhi e lejon dhe me rivendosje për redaktorët.",
+  "plugin.staticFallback": "Kopjet statike e shfaqin ende sondazhin dhe e mbajnë votën e lexuesit në atë shfletues; numërimi i votave dhe shfaqja e rezultateve kërkojnë serverin.",
+  "settings.anonymousVoting.title": "Lejo vizitorët të votojnë pa hyrë",
+  "settings.anonymousVoting.description": "Ndezur: shfletuesi i vizitorit merr një çelës të rastësishëm, që një shfletues të numërohet një herë (ruhet vetëm si hash). Fikur: mund të votojnë vetëm personat e hyrë",
+  "settings.maxPerHour.title": "Maksimumi i votave në orë",
+  "settings.maxPerHour.description": "Mbrojtje nga vërshimi për të gjithë sajtin, e numëruar pa regjistruar se kush votoi. 0 e fik",
+  "admin.panel.title": "Sondazh i shpejtë",
+  "admin.panel.group": "Përmbajtja",
+  "dashboard.quick-poll-clear.label": "Pastro votat e sondazheve",
+  "dashboard.quick-poll-clear.action.confirm": "Të pastrohen të gjitha votat në sondazhet e kësaj faqeje? Njerëzit mund të votojnë sërish më pas.",
+  "dashboard.quick-poll-clear.action.done": "U pastruan {{cleared}} vota",
+  "dashboard.quick-poll-insights.label": "Sondazhet",
+  "dashboard.quick-poll-insights.action.title": "Rezultatet e sondazheve",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Sondazhe me vota"
+}

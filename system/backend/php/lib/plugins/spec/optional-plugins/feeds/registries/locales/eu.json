@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS eta Atom jarioak",
+  "plugin.description": "rss.xml eta atom.xml argitaratzen ditu orri berrienekin, irakurleek gunea jarraitu dezaten.",
+  "settings.limit.title": "Jarioko orriak",
+  "settings.limit.description": "Sortze-dataren araberako orri berrienak",
+  "settings.fullContent.title": "Orrien eduki osoa Atom-en",
+  "settings.fullContent.description": "Desaktibatuta: Atom-ek laburpena bakarrik dakar"
+}

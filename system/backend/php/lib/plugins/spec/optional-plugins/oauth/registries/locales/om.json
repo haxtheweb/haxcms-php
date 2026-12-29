@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Appiiwwan biroo jecha icciitii isaa dhiisanii, tookenii namni sun mirkaneesse, daangaa qabuu fi haqamuu danda'uun bakka isaa akka hojjetan taasisa.",
+  "settings.issuer.title": "URL Issuer (teessoo tookenii kennaa)",
+  "settings.issuer.description": "URL bu'uuraa uummataa HAXcms kanaa (https://cms.example.edu). Dirqama: coreen ammaaf URL uummataa sadarkaa sirnaa dubbisu hin qabu",
+  "settings.accessTokenMinutes.title": "Turtii tookenii seensaa (daqiiqaa)",
+  "settings.accessTokenMinutes.description": "Beekamee gabaabaa dha; appiiwwan ofiin haaromsu",
+  "settings.refreshTokenDays.title": "Turtii tookenii haaromsaa (guyyaa)",
+  "settings.refreshTokenDays.description": "Fayyadamni tokkoon tokkoon tookenii haaromsaa bakka buusa (naanna'iinsa)",
+  "settings.dynamicRegistration.title": "Appiiwwan akka of galmeessan hayyami",
+  "settings.dynamicRegistration.description": "RFC 7591. Walqunnamsiistota dursanii galmaa'uu hin dandeenyeef barbaachisa; hanga ati filattutti cufaa dha",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Bulchiinsa"
+}

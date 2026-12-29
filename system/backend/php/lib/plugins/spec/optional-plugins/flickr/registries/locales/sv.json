@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Sök på Flickr från redigeraren och infoga foton, filtrerade efter licens. API-nyckeln stannar på servern.",
+  "settings.apiKey.title": "API-nyckel för Flickr",
+  "settings.apiKey.description": "Lagras på servern; skickas aldrig till webbläsare"
+}

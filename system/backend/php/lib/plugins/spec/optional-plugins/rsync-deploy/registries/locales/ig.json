@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ntinye rsync",
+  "plugin.description": "Na-edegharị saịtị ahụ na sava weebụ nke gị site na rsync, site na bọtịnụ \"Deploy now\" ma ọ bụ mgbe ọ bụla echekwara.",
+  "settings.target.title": "Ebe ọ na-aga",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Igodo nzuzo SSH",
+  "settings.privateKey.description": "Echekwara naanị na sava ma egosighị ya ọzọ",
+  "settings.deployOnCommit.title": "Tinye mgbe ọ bụla echekwara",
+  "settings.deployOnCommit.description": "Na-edegharị saịtị ahụ oge ọ bụla echekwara mgbanwe",
+  "settings.dryRun.title": "Nnwale na-enweghị mgbanwe",
+  "settings.dryRun.description": "Gosi ihe a ga-edegharị n'edegharịghị ya",
+  "admin.panel.title": "Ntinye rsync",
+  "admin.panel.group": "Mbipụta"
+}

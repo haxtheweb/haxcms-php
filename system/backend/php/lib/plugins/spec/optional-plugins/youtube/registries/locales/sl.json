@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Iščite po YouTube kar iz urejevalnika in vstavljajte videoposnetke, v Poročilih pa preverite njihovo dolžino in podnapise. Ključ API ostane na strežniku.",
+  "settings.apiKey.title": "Ključ YouTube Data API",
+  "settings.apiKey.description": "Iz konzole Google Cloud (YouTube Data API v3). Hrani se na strežniku; nikoli se ne pošlje brskalnikom."
+}

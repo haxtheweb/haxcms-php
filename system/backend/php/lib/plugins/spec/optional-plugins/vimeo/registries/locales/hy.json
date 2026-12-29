@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Որոնեք Vimeo-ում խմբագրիչից և տեղադրեք տեսանյութեր։ Մուտքի թոքենը մնում է սերվերում։",
+  "settings.apiKey.title": "Vimeo-ի մուտքի թոքեն",
+  "settings.apiKey.description": "Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին"
+}

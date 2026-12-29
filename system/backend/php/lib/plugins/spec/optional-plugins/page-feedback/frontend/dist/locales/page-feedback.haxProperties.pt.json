@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Opinião sobre a página",
+    "description": "Pergunta aos leitores se a página ajudou e envia a resposta para a equipe do site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pergunta",
+        "description": "A pergunta do site, se ficar vazio"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Botão “Sim”",
+        "description": "O rótulo do site, se ficar vazio"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Botão “Não”",
+        "description": "O rótulo do site, se ficar vazio"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ocultar a caixa de comentário"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permitir que um leitor responda de novo na mesma visita"
+      }
+    ]
+  }
+}

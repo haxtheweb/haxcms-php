@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Inkinobho ethi \"Xuba kabusha nge-HAX\"",
+  "plugin.description": "Yengeza inkinobho ethi \"Xuba kabusha nge-HAX\" engezansi yekhasi ngalinye, ukuze izivakashi zikwazi ukuvula ikhophi yesayithi ku-HAX uma ilayisensi yalo ivuma.",
+  "plugin.enableOptions.region.title": "Lapho inkinobho iya khona",
+  "plugin.enableOptions.region.description": "Indawo yengezansi yekhasi yethimu yesayithi. Amathimu amaningi anengezansi eyinhloko; amanye abuye abe neyesibili.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ingezansi yekhasi",
+  "plugin.enableOptions.region.options.footerSecondary": "Ingezansi yekhasi yesibili"
+}

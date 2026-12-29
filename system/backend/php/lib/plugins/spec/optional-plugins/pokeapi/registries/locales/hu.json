@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Keressen Pokémonokat a szerkesztőből, és szúrja be őket interaktív kártyaként, statisztikákkal, képességekkel és hangjukkal.",
+  "settings.apiBase.title": "PokeAPI címe",
+  "settings.apiBase.description": "Hagyja https://pokeapi.co/api/v2 értéken, hacsak nem a PokeAPI saját példányát futtatja",
+  "settings.apiKey.title": "Tükörkiszolgáló kulcsa",
+  "settings.apiKey.description": "Csak olyan saját üzemeltetésű tükörkiszolgálóhoz, amely kér kulcsot. Magához a PokeAPI-hoz nem kell kulcs. A kiszolgálón tárolva, csak a tükörkiszolgálónak küldjük el",
+  "settings.apiKeyHeader.title": "Tükörkiszolgáló kulcsának fejléce",
+  "settings.apiKeyHeader.description": "A kérésfejléc, amelyből a tükörkiszolgáló kiolvassa a kulcsot",
+  "settings.cacheHours.title": "Pokémon-lista megőrzése (óra)",
+  "settings.cacheHours.description": "A PokeAPI gyorsítótárazást kér a kliensektől. A keresések a tárolt listát használják, amíg el nem éri ezt a kort"
+}

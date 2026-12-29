@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "सम्पादकबाट Giphy मा खोज्नुहोस् र एनिमेटेड तस्बिर घुसाउनुहोस्। API कुञ्जी सर्भरमै रहन्छ।",
+  "settings.apiKey.title": "Giphy API कुञ्जी",
+  "settings.apiKey.description": "सर्भरमा भण्डारण गरिन्छ; ब्राउजरमा कहिल्यै पठाइँदैन"
+}

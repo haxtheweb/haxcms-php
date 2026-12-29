@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Accessu MCP",
+  "plugin.description": "Permette à l'agenti IA chì voi appruvate d'aduprà stu HAXcms via MCP, in sola lettura salvu s'è voi permettite i cambiamenti.",
+  "settings.serverUrl.title": "URL di u servitore MCP",
+  "settings.serverUrl.description": "L'URL publicu di u vostru servitore haxcms-mcp. I gettoni sò emessi solu per st'indirizzu",
+  "settings.readOnly.title": "L'agenti ponu solu leghje",
+  "settings.readOnly.description": "Attivatu per difettu. Disattivate per lascià l'agenti chì voi appruvate mudificà, creà è sguassà cuntenutu, ognunu solu s'è voi appruvate ancu quessa"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Beste aplikazio batzuei pertsona baten izenean jarduteko aukera ematen die, haren pasahitzaren ordez hark onartzen dituen token mugatu eta ezeztagarriekin.",
+  "settings.issuer.title": "Igorlearen URLa",
+  "settings.issuer.description": "HAXcms honen oinarrizko URL publikoa (https://cms.example.edu). Beharrezkoa: nukleoak oraindik ez du irakurtzeko sistema-mailako URL publikorik",
+  "settings.accessTokenMinutes.title": "Sarbide-tokenen iraupena (minutuak)",
+  "settings.accessTokenMinutes.description": "Nahita laburra; bezeroek berritzen dituzte",
+  "settings.refreshTokenDays.title": "Freskatze-tokenen iraupena (egunak)",
+  "settings.refreshTokenDays.description": "Erabilera bakoitzak freskatze-tokena ordezten du (errotazioa)",
+  "settings.dynamicRegistration.title": "Utzi aplikazioei beren burua erregistratzen",
+  "settings.dynamicRegistration.description": "RFC 7591. Aldez aurretik erregistratu ezin diren konektoreek behar dute; desaktibatuta, zuk aukeratu arte",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrazioa"
+}

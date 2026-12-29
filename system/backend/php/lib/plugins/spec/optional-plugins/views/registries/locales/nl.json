@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Weergaven",
+  "plugin.description": "Bewaart lijsten van pagina's, tags en andere bronnen van een site, zodat elke pagina ze kan tonen.",
+  "plugin.staticFallback": "Statische kopieën tonen wat er bij de laatste publicatie was.",
+  "admin.panel.title": "Weergaven",
+  "admin.panel.group": "Inhoud",
+  "dashboard.views-menu.label": "Weergaven"
+}

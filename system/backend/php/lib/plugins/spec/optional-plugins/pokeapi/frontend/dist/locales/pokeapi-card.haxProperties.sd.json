@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon ڪارڊ",
+    "description": "هڪ Pokémon انٽرايڪٽو ڪارڊ طور جيڪو پلٽجي پنهنجا انگ اکر ڏيکاري ٿو، PokeAPI مان"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "نالو يا نمبر (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "انگن اکرن واري پاسي کان شروع ڪريو",
+        "description": "پڙهندڙ پوءِ به ڪارڊ پلٽي سگهن ٿا"
+      },
+      {
+        "attribute": "lang",
+        "title": "ڪارڊ جي لفظن جي ٻولي",
+        "description": "نالا، قسم ۽ راند جو متن؛ خالي ڇڏڻ تي صفحي جي ٻولي",
+        "options": {
+          "": "صفحي جي ٻولي"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI جو پتو",
+        "description": "صرف PokeAPI جي پاڻ هوسٽ ڪيل اهڙي ڪاپيءَ لاءِ جنهن کي ڪي نه گهرجي (ڪارڊ پڙهندڙن جي برائوزرن ۾ لوڊ ٿين ٿا)"
+      }
+    ]
+  }
+}

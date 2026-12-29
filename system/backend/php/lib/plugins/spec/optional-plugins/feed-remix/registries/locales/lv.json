@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Vienā skatā apkopo jaunākos ierakstus no citu vietņu RSS un Atom plūsmām.",
+  "plugin.staticFallback": "Statiskās kopijas rāda to, kas bija pēdējā publicēšanas reizē.",
+  "settings.feeds.title": "Plūsmas",
+  "settings.feeds.description": "Vienas RSS vai Atom plūsmas adrese katrā rindā",
+  "settings.minutes.title": "Minūtes starp pārbaudēm",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Saturs"
+}

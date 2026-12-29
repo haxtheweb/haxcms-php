@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed baholari",
+  "plugin.description": "Google’ning Lighthouse tezlik, qulaylik (accessibility), eng yaxshi amaliyotlar va SEO baholarini SEO sozlamalarida koʻrsatadi. Bepul Google API kaliti kerak, u serverda qoladi.",
+  "settings.apiKey.title": "PageSpeed Insights API kaliti",
+  "settings.apiKey.description": "Google Cloud konsolidan bepul olinadi: PageSpeed Insights API’ni yoqing, soʻng kalit yarating. Kalitni shu API bilan cheklang. Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi."
+}

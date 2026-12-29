@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Որոնեք Unsplash-ում խմբագրիչից և տեղադրեք ազատ օգտագործման լուսանկարներ։ Մուտքի բանալին մնում է սերվերում։",
+  "settings.apiKey.title": "Unsplash-ի մուտքի բանալի",
+  "settings.apiKey.description": "Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին"
+}

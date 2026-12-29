@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-hozzáférés",
+  "plugin.description": "Lehetővé teszi, hogy az Ön által jóváhagyott MI-ügynökök MCP-n keresztül használják ezt a HAXcms-t; csak olvashatnak, hacsak nem engedélyezi a módosításokat.",
+  "settings.serverUrl.title": "MCP-kiszolgáló URL-címe",
+  "settings.serverUrl.description": "Az Ön haxcms-mcp kiszolgálójának nyilvános URL-címe. A tokenek csak erre a címre adhatók ki",
+  "settings.readOnly.title": "Az ügynökök csak olvashatnak",
+  "settings.readOnly.description": "Alapértelmezés szerint bekapcsolva. Kapcsolja ki, hogy a jóváhagyott ügynökök tartalmat módosíthassanak, hozhassanak létre és törölhessenek, de mindegyiket csak akkor, ha azt is jóváhagyja"
+}

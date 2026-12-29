@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ค้นหา Flickr จากตัวแก้ไขและแทรกรูปถ่าย โดยกรองตามสัญญาอนุญาต คีย์ API จะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "คีย์ API ของ Flickr",
+  "settings.apiKey.description": "จัดเก็บบนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

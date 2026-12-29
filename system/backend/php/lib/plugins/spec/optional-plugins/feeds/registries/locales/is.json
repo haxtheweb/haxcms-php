@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- og Atom-streymi",
+  "plugin.description": "Birtir rss.xml og atom.xml með nýjustu síðunum, svo lesendur geti fylgst með vefnum.",
+  "settings.limit.title": "Síður í streyminu",
+  "settings.limit.description": "Nýjustu síðurnar eftir stofndegi",
+  "settings.fullContent.title": "Allt efni síðunnar í Atom",
+  "settings.fullContent.description": "Slökkt: Atom inniheldur aðeins samantektina"
+}

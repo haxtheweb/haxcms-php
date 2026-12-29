@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Werfaankondiging",
+  "plugin.description": "Wys een reël nuus boaan elke bladsy van 'n webwerf, op enige tema, tot 'n einddatum; besoekers kan dit toemaak.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Vetgedrukte inleiding, gewone teks (tot 120 karakters).",
+  "settings.text.title": "Teks",
+  "settings.text.description": "Die aankondiging, gewone teks (tot 500 karakters).",
+  "settings.link.title": "Skakel",
+  "settings.link.description": "Opsioneel. http(s), mailto, of 'n pad op hierdie webwerf.",
+  "settings.linkText.title": "Skakelteks",
+  "settings.linkText.description": "Standaard \"Leer meer\".",
+  "settings.variant.title": "Styl",
+  "settings.variant.options.brand": "Handelsmerk",
+  "settings.variant.options.neutral": "Neutraal",
+  "settings.variant.options.success": "Sukses",
+  "settings.variant.options.warning": "Waarskuwing",
+  "settings.variant.options.danger": "Gevaar",
+  "settings.ends.title": "Wys tot",
+  "settings.ends.description": "Laaste dag om dit te wys (YYYY-MM-DD). Leeg: totdat dit verwyder word."
+}

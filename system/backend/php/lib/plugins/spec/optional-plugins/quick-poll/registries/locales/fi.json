@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Pikakysely",
+  "plugin.description": "Kyselylohko, jonka äänet lasketaan palvelimella; opiskelijat näkevät tulokset, kun kysely sallii sen, ja toimittajat voivat nollata sen.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät edelleen kyselyn ja säilyttävät lukijan äänen kyseisessä selaimessa; äänten laskeminen ja tulosten näyttäminen vaativat palvelimen.",
+  "settings.anonymousVoting.title": "Anna kävijöiden äänestää kirjautumatta",
+  "settings.anonymousVoting.description": "Käytössä: kävijän selain saa satunnaisen avaimen, jotta yksi selain lasketaan kerran (tallennetaan vain tiivisteenä). Pois: vain sisäänkirjautuneet voivat äänestää",
+  "settings.maxPerHour.title": "Ääniä enintään tunnissa",
+  "settings.maxPerHour.description": "Koko sivuston tulvasuoja, joka laskee tallentamatta, kuka äänesti. 0 poistaa sen käytöstä",
+  "admin.panel.title": "Pikakysely",
+  "admin.panel.group": "Sisältö",
+  "dashboard.quick-poll-clear.label": "Tyhjennä kyselyn äänet",
+  "dashboard.quick-poll-clear.action.confirm": "Tyhjennetäänkö tämän sivun kyselyjen kaikki äänet? Sen jälkeen voi äänestää uudelleen.",
+  "dashboard.quick-poll-clear.action.done": "Ääniä tyhjennetty: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Kyselyt",
+  "dashboard.quick-poll-insights.action.title": "Kyselyn tulokset",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Kyselyt, joissa on ääniä"
+}

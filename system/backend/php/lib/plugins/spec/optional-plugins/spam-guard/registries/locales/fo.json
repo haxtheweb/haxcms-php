@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Verja móti ruskposti",
+  "plugin.description": "Vrakar viðmerkingar við ov nógvum leinkjum og heldur tær við bannaðum orðum aftur til eftirlits.",
+  "settings.maxLinks.title": "Loyvd leinki í einari viðmerking",
+  "settings.blockedWords.title": "Halt aftur viðmerkingar, sum hava",
+  "settings.blockedWords.description": "Eitt orð ella orðafelli í hvørjari reglu; viðmerkingar, sum samsvara, bíða eftir eftirliti"
+}

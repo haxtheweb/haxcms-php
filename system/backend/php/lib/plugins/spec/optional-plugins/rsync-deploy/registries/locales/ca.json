@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Desplegament amb rsync",
+  "plugin.description": "Copia el lloc al vostre propi servidor web amb rsync, des d'un botó «Deploy now» o després de cada desament.",
+  "settings.target.title": "Destinació",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Clau privada SSH",
+  "settings.privateKey.description": "Es desa només al servidor i no es torna a mostrar mai",
+  "settings.deployOnCommit.title": "Desplega després de cada desament",
+  "settings.deployOnCommit.description": "Copia el lloc cada vegada que es desa un canvi",
+  "settings.dryRun.title": "Simulació",
+  "settings.dryRun.description": "Mostra què es copiaria sense copiar res",
+  "admin.panel.title": "Desplegament amb rsync",
+  "admin.panel.group": "Publicació"
+}

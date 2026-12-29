@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Visninger",
+  "plugin.description": "Lagrer lister over et nettsteds sider, stikkord og andre kilder slik at alle sider kan vise dem.",
+  "plugin.staticFallback": "Statiske kopier viser det som var der ved siste publisering.",
+  "admin.panel.title": "Visninger",
+  "admin.panel.group": "Innhold",
+  "dashboard.views-menu.label": "Visninger"
+}

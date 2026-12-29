@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-toegang",
+  "plugin.description": "Laat KI-agente wat jy goedkeur hierdie HAXcms deur MCP gebruik, leesalleen tensy jy veranderinge toelaat.",
+  "settings.serverUrl.title": "MCP-bediener-URL",
+  "settings.serverUrl.description": "Die openbare URL van jou haxcms-mcp-bediener. Toegangstekens word slegs vir hierdie adres uitgereik",
+  "settings.readOnly.title": "Agente mag slegs lees",
+  "settings.readOnly.description": "Standaard aan. Skakel af om agente wat jy goedkeur toe te laat om inhoud te verander, te skep en uit te vee, elkeen slegs as jy dit ook goedkeur"
+}

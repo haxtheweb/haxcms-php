@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Allichanamanta Pokémon nisqakunata maskay, hinaspa estadisticayuq, atiyniyuq, qapariyniyuq interactivo tarjeta hina churay.",
+  "settings.apiBase.title": "PokeAPI direccion",
+  "settings.apiBase.description": "https://pokeapi.co/api/v2 nisqata saqiy, mana kikiykipa PokeAPI copiaykita purichiptiykiqa",
+  "settings.apiKey.title": "Espejo llave",
+  "settings.apiKey.description": "Llaveta mañakuq kikiykipa hostasqayki espejollapaq. PokeAPI kikinqa manam llaveta munanchu. Servidorpi waqaychasqa, espejollaman apachisqa",
+  "settings.apiKeyHeader.title": "Espejo llavepa umallin",
+  "settings.apiKeyHeader.description": "Espejo llaveta ñawinchasqan mañakuy umalli",
+  "settings.cacheHours.title": "Pokémon sinrita waqaychay (horakuna)",
+  "settings.cacheHours.description": "PokeAPI clientekunata cache nisqata mañakun. Maskaykunaqa waqaychasqa sinrita llamk'achin kay edadman chayanankama"
+}

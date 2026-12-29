@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vistas",
+  "plugin.description": "Guarda listas de páginas, etiquetas y otras fuentes de un sitio para que cualquier página pueda mostrarlas.",
+  "plugin.staticFallback": "Las copias estáticas muestran lo que había en la última publicación.",
+  "admin.panel.title": "Vistas",
+  "admin.panel.group": "Contenido",
+  "dashboard.views-menu.label": "Vistas"
+}

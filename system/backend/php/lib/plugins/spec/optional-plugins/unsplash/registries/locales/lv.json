@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Meklējiet Unsplash no redaktora un ievietojiet brīvi lietojamus fotoattēlus. Piekļuves atslēga paliek serverī.",
+  "settings.apiKey.title": "Unsplash piekļuves atslēga",
+  "settings.apiKey.description": "Glabājas serverī; nekad netiek sūtīta pārlūkiem"
+}

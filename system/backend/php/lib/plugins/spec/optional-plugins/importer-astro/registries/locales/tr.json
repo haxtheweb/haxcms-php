@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Astro'dan içe aktar",
+  "plugin.description": "Bir Astro veya Starlight sitesini (GitHub deposu veya deponun zip dosyası) yeni bir siteye dönüştürür."
+}

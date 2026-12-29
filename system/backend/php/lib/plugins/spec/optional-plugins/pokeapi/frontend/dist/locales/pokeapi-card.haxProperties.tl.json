@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Card ng Pokémon",
+    "description": "Isang Pokémon bilang interactive na card na bumabaligtad para ipakita ang mga stat nito, mula sa PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Pangalan o numero (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Magsimula sa panig ng mga stat",
+        "description": "Puwede pa ring baligtarin ng mga mambabasa ang card"
+      },
+      {
+        "attribute": "lang",
+        "title": "Wika ng mga salita sa card",
+        "description": "Mga pangalan, uri at teksto ng laro; wika ng pahina kapag iniwang walang laman",
+        "options": {
+          "": "Wika ng pahina"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Address ng PokeAPI",
+        "description": "Para lang sa sariling-host na kopya ng PokeAPI na hindi nangangailangan ng key (naglo-load ang mga card sa browser ng mga mambabasa)"
+      }
+    ]
+  }
+}

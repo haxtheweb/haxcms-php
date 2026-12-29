@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Redaktordan Vimeo-da gözläň we wideolary goýuň. Elýeterlilik tokeni serwerde galýar.",
+  "settings.apiKey.title": "Vimeo elýeterlilik tokeni",
+  "settings.apiKey.description": "Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär"
+}

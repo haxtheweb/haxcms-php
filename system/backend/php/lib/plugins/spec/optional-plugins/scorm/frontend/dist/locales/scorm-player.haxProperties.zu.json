@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Isifundo se-SCORM",
+    "description": "Isifundo se-SCORM esidlala ekhasini futhi sigcine lapho umfundi ngamunye efike khona nomphumela wakhe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Isihloko",
+        "description": "Siboniswa ngenhla kwesifundo. Shiya kungenalutho ukuze kusetshenziswe isihloko iphakheji elizinika sona."
+      },
+      {
+        "property": "shape",
+        "title": "Ukuma",
+        "description": "Ukuma kwendawo isifundo esidlala kuyo.",
+        "options": {
+          "wide": "Okubanzi (16:9)",
+          "classic": "Okwakudala (4:3)",
+          "tall": "Okude, kwesifundo esiskrolwayo"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "I-ID yesifundo",
+        "description": "Yisiphi sezifundo ze-SCORM zaleli sayithi esiboniswa yilokhu. Engeza esisodwa ku-Merlin nge-Engeza isifundo se-SCORM."
+      }
+    ]
+  }
+}

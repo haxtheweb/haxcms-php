@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Komo MCP",
+  "plugin.description": "Hiki i nā ʻākena AI āu e ʻae ai ke hoʻohana i kēia HAXcms ma o MCP, heluhelu wale nō ke ʻole ʻoe e ʻae i nā loli.",
+  "settings.serverUrl.title": "URL mea lawelawe MCP",
+  "settings.serverUrl.description": "Ka URL ākea o kāu mea lawelawe haxcms-mcp. Hāʻawi ʻia nā token no kēia helu wahi wale nō",
+  "settings.readOnly.title": "Hiki i nā ʻākena ke heluhelu wale nō",
+  "settings.readOnly.description": "Ua ā ma ka paʻamau. E hoʻopio i hiki i nā ʻākena āu i ʻae ai ke hoʻololi, hana a holoi i ka ʻike, ke ʻae pū wale nō ʻoe i kēlā me kēia o ia mau mea"
+}

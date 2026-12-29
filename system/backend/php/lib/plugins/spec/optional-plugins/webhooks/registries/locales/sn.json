@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mawebhuku",
+  "plugin.description": "Chinotumira mharidzo yeJSON yakasainwa kumaURL ako pese panoshanduka peji kana saiti.",
+  "settings.endpoints.title": "Tumira ku",
+  "settings.endpoints.description": "URL imwe yehttps pamutsetse",
+  "settings.secret.title": "Chakavanzika chekusaina",
+  "settings.secret.description": "Mharidzo imwe neimwe inotakura X-HAX-Signature: sha256=<HMAC of the body>"
+}

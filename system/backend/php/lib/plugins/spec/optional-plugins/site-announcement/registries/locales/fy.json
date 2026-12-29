@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Oankundiging fan de webstek",
+  "plugin.description": "Toant ien rigel nijs boppeoan elke side fan in webstek, by elk tema, oant in einddatum; besikers kinne dy slute.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Fette ynlieding, platte tekst (op syn meast 120 tekens).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "De oankundiging, platte tekst (op syn meast 500 tekens).",
+  "settings.link.title": "Keppeling",
+  "settings.link.description": "Opsjoneel. http(s), mailto of in paad op dizze webstek.",
+  "settings.linkText.title": "Keppelingstekst",
+  "settings.linkText.description": "Standert \"Mear witte\".",
+  "settings.variant.title": "Styl",
+  "settings.variant.options.brand": "Hússtyl",
+  "settings.variant.options.neutral": "Neutraal",
+  "settings.variant.options.success": "Súkses",
+  "settings.variant.options.warning": "Warskôging",
+  "settings.variant.options.danger": "Gefaar",
+  "settings.ends.title": "Toane oant",
+  "settings.ends.description": "Lêste dei dat it toand wurdt (YYYY-MM-DD). Leech: oant it fuorthelle wurdt."
+}

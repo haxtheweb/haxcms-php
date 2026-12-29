@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Accès MCP",
+  "plugin.description": "Permet aux agents IA que vous approuvez d’utiliser ce HAXcms via MCP, en lecture seule sauf si vous autorisez les modifications.",
+  "settings.serverUrl.title": "URL du serveur MCP",
+  "settings.serverUrl.description": "L’URL publique de votre serveur haxcms-mcp. Les jetons sont émis uniquement pour cette adresse",
+  "settings.readOnly.title": "Les agents peuvent seulement lire",
+  "settings.readOnly.description": "Activé par défaut. Désactivez pour permettre aux agents que vous approuvez de modifier, créer et supprimer du contenu, chaque action seulement si vous l’approuvez aussi"
+}

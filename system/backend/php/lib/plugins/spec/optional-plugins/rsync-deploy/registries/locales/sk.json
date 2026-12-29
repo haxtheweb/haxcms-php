@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Nasadenie cez rsync",
+  "plugin.description": "Kopíruje web na váš vlastný webový server pomocou rsync, a to tlačidlom „Deploy now“ alebo po každom uložení.",
+  "settings.target.title": "Cieľ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Súkromný kľúč SSH",
+  "settings.privateKey.description": "Ukladá sa len na serveri a už sa nikdy nezobrazí",
+  "settings.deployOnCommit.title": "Nasadiť po každom uložení",
+  "settings.deployOnCommit.description": "Skopíruje web vždy, keď sa uloží zmena",
+  "settings.dryRun.title": "Skúšobný beh",
+  "settings.dryRun.description": "Ukázať, čo by sa skopírovalo, bez kopírovania",
+  "admin.panel.title": "Nasadenie cez rsync",
+  "admin.panel.group": "Zverejňovanie"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "サイトを比較",
+  "plugin.description": "似たサイトの違いをページごとに示し、どれが正規のサイトと考えられるかを表示します。サイトを変更することはありません。",
+  "admin.panel.title": "サイトを比較",
+  "admin.panel.group": "管理"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Hozzászólások",
+  "plugin.description": "Lehetővé teszi, hogy az olvasók hozzászóljanak az oldal végén. A látogatók hozzászólásai addig várnak, amíg egy szerkesztő jóvá nem hagyja őket.",
+  "plugin.staticFallback": "A statikus másolatok a közzétételkor jóváhagyott hozzászólásokat mutatják; a hozzászóláshoz és a moderáláshoz kiszolgáló kell.",
+  "settings.guestComments.title": "A látogatók hozzászólhatnak",
+  "settings.guestComments.description": "A be nem jelentkezett emberek névvel hozzászólhatnak. A hozzászólásaik mindig ellenőrzésre várnak",
+  "settings.moderation.title": "Új hozzászólások visszatartása ellenőrzésre",
+  "settings.moderation.description": "A bejelentkezett, de nem szerkesztő felhasználók hozzászólásai is várakoznak",
+  "settings.anonymousRead.title": "A látogatók olvashatják a hozzászólásokat",
+  "settings.anonymousRead.description": "A be nem jelentkezett emberek látják a jóváhagyott hozzászólásokat",
+  "settings.snapshot.title": "Jóváhagyott hozzászólások beillesztése a közzétett oldalakba",
+  "settings.snapshot.description": "A statikus tárhely a közzétételkori állapot szerint mutatja a hozzászólásokat",
+  "settings.maxPerHour.title": "Látogatói hozzászólások óránként",
+  "settings.maxPerHour.description": "Legfeljebb ennyit fogad az egész webhely egy óra alatt; 0: nincs korlát",
+  "admin.panel.title": "Hozzászólások",
+  "admin.panel.group": "Tartalom"
+}

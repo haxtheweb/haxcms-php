@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Bouton « Remixer avec HAX »",
+  "plugin.description": "Ajoute un bouton « Remixer avec HAX » dans le pied de page de chaque page, pour que les visiteurs puissent ouvrir une copie du site dans HAX quand sa licence le permet.",
+  "plugin.enableOptions.region.title": "Emplacement du bouton",
+  "plugin.enableOptions.region.description": "La zone de pied de page du thème du site. La plupart des thèmes ont le pied de page principal ; certains en ont aussi un second.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pied de page",
+  "plugin.enableOptions.region.options.footerSecondary": "Second pied de page"
+}

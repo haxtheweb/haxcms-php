@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Adborth ar y dudalen",
+    "description": "Yn gofyn i ddarllenwyr a oedd y dudalen o gymorth ac yn anfon eu hateb at dîm y wefan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Cwestiwn",
+        "description": "Cwestiwn y wefan pan adewir yn wag"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Botwm Ie",
+        "description": "Label y wefan pan adewir yn wag"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Botwm Na",
+        "description": "Label y wefan pan adewir yn wag"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Cuddio'r blwch sylwadau"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Gadael i ddarllenydd ateb eto yn ystod yr un ymweliad"
+      }
+    ]
+  }
+}

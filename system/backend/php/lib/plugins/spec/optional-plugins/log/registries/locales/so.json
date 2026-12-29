@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Diiwaanka dhacdooyinka",
+  "plugin.description": "Wuxuu hayaa taariikhda digniinaha iyo khaladaadka dhinaca server-ka ee HAXcms iyo kaabayaashiisa, oo leh shaashad lagu bog-bogo, lagu tirtiro laguna dhoofiyo.",
+  "settings.maxEntries.title": "Qoraallada diiwaanka ee la hayo",
+  "settings.maxEntries.description": "Qoraallada ugu da'da weyn ee intaas ka badan waa la tuuraa",
+  "settings.level.title": "Heerka ugu hooseeya ee la hayo",
+  "settings.level.description": "Caadiyan digniino iyo khaladaad; heerka macluumaadku wax walba wuu hayaa, si loola socdo rakibid maxalli ah inta aad shaqaynayso",
+  "settings.level.options.info": "Macluumaad",
+  "settings.level.options.warn": "Digniino",
+  "settings.level.options.error": "Khaladaad",
+  "settings.traces.title": "Duub raadadka",
+  "settings.traces.description": "Hay raadka macaamil kasta: hook kasta, baaxadda kaydinta, qufulka goobta iyo fayl kasta oo la akhriyo ama la qoro. Waxaa loogu talagalay rakibid maxalli ah ama hirgelin tijaabo ah inta aad shaqaynayso; caadiyan way dansan tahay",
+  "settings.maxTraces.title": "Raadadka la hayo",
+  "settings.maxTraces.description": "Raadadka ugu da'da weyn ee intaas ka badan waa la tuuraa",
+  "admin.panel.title": "Diiwaanka dhacdooyinka",
+  "admin.panel.group": "Maamulka"
+}

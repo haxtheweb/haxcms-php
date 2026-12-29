@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- en Atom-voere",
+  "plugin.description": "Publiseer rss.xml en atom.xml met die nuutste bladsye, sodat lesers die webwerf kan volg.",
+  "settings.limit.title": "Bladsye in die voer",
+  "settings.limit.description": "Die nuutste bladsye volgens skeppingsdatum",
+  "settings.fullContent.title": "Volledige bladsyinhoud in Atom",
+  "settings.fullContent.description": "Af: Atom bevat slegs die opsomming"
+}

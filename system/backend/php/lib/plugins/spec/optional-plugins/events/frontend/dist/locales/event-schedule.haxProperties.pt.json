@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Eventos",
+    "description": "Os eventos deste site: o que vem por aí, uma agenda, um mês ou um único evento, sempre atualizados."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Título",
+        "description": "Como esta programação se chama."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "“Próximos” é uma lista curta; a agenda agrupa os eventos por dia; o mês é um calendário.",
+        "options": {
+          "upcoming": "Próximos",
+          "agenda": "Agenda",
+          "month": "Mês",
+          "event": "Um evento"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupo",
+        "description": "Somente esta equipe, seção ou trilha, escrita como na tela Eventos. Se ficar vazio, mostra todos."
+      },
+      {
+        "property": "category",
+        "title": "Categoria",
+        "description": "Somente esta categoria. Se ficar vazio, mostra todas."
+      },
+      {
+        "property": "limit",
+        "title": "Quantos",
+        "description": "O máximo de eventos listados de uma vez."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Evento",
+        "description": "Para “Um evento”: o id dele. Se ficar vazio, mostra o próximo."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ocultar o link de assinatura"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Brza anketa",
+  "plugin.description": "Blok ankete čiji se glasovi broje na serveru, s rezultatima za polaznike kada anketa to dozvoljava i poništavanjem za urednike.",
+  "plugin.staticFallback": "Statičke kopije i dalje prikazuju anketu i čuvaju glas čitaoca u tom pregledniku; za brojanje glasova i prikaz rezultata potreban je server.",
+  "settings.anonymousVoting.title": "Dozvoli posjetiocima da glasaju bez prijave",
+  "settings.anonymousVoting.description": "Uključeno: preglednik posjetioca dobija nasumični ključ, tako da se jedan preglednik broji jednom (čuva se samo kao hash). Isključeno: glasati mogu samo prijavljene osobe",
+  "settings.maxPerHour.title": "Najviše glasova po satu",
+  "settings.maxPerHour.description": "Zaštita od preplavljivanja za cijeli sajt, broji se bez bilježenja ko je glasao. 0 je isključuje",
+  "admin.panel.title": "Brza anketa",
+  "admin.panel.group": "Sadržaj",
+  "dashboard.quick-poll-clear.label": "Poništi glasove u anketama",
+  "dashboard.quick-poll-clear.action.confirm": "Poništiti sve glasove u anketama na ovoj stranici? Ljudi nakon toga mogu ponovo glasati.",
+  "dashboard.quick-poll-clear.action.done": "Poništeno glasova: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ankete",
+  "dashboard.quick-poll-insights.action.title": "Rezultati anketa",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ankete s glasovima"
+}

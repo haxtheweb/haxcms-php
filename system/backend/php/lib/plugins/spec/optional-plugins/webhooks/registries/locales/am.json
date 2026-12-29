@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookዎች",
+  "plugin.description": "ገጽ ወይም ድረ-ገጹ በተቀየረ ቁጥር የተፈረመ JSON መልእክት ወደ ራስዎ URLዎች ይልካል።",
+  "settings.endpoints.title": "የሚላክበት",
+  "settings.endpoints.description": "በአንድ መስመር አንድ https URL",
+  "settings.secret.title": "የመፈረሚያ ምስጢር",
+  "settings.secret.description": "እያንዳንዱ መልእክት X-HAX-Signature: sha256=<HMAC of the body> ይይዛል"
+}

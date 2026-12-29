@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kartı",
+    "description": "PokeAPI'den alınan, çevrilince istatistiklerini gösteren etkileşimli bir Pokémon kartı"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ad veya numara (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "İstatistik yüzüyle başla",
+        "description": "Okurlar kartı yine de çevirebilir"
+      },
+      {
+        "attribute": "lang",
+        "title": "Karttaki sözcüklerin dili",
+        "description": "Adlar, tür ve oyun metni; boş bırakılırsa sayfanın dili",
+        "options": {
+          "": "Sayfa dili"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI adresi",
+        "description": "Yalnızca kendi barındırdığınız, anahtar gerektirmeyen bir PokeAPI kopyası içindir (kartlar okurların tarayıcısında yüklenir)"
+      }
+    ]
+  }
+}

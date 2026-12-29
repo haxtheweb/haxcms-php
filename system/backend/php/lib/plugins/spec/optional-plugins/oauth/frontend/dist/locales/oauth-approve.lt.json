@@ -1,0 +1,19 @@
+{
+  "signIn": "Prisijungti",
+  "userName": "Naudotojo vardas",
+  "password": "Slaptažodis",
+  "wrongPassword": "Šis naudotojo vardas ir slaptažodis netiko.",
+  "notReached": "Nepavyko pasiekti šios svetainės. Bandykite dar kartą.",
+  "signInToContinue": "Norėdami tęsti, prisijunkite",
+  "appWants": "Programa nori naudotis šia svetaine jūsų vardu. Prisijunkite, kad pamatytumėte, ko ji prašo.",
+  "cannotApprove": "Šios užklausos patvirtinti negalima",
+  "nothingApproved": "Niekas nepatvirtinta. Galite užverti šį puslapį.",
+  "approve": "Patvirtinti",
+  "doNotApprove": "Nepatvirtinti",
+  "approved": "Patvirtinta",
+  "notApproved": "Nepatvirtinta",
+  "goingBack": "Grąžiname jus į programą.",
+  "answerNotReached": "Tai nepasiekė šios svetainės. Bandykite dar kartą.",
+  "letApp": "Leisti programai {app} naudotis šia svetaine jūsų vardu?",
+  "ifYouApprove": "Jei patvirtinsite, grįšite adresu {address}. Programa pati nurodė savo pavadinimą; ši svetainė jo nepatikrino. Šį leidimą bet kada galite atšaukti skiltyje Papildiniai, OAuth."
+}

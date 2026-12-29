@@ -1,0 +1,9 @@
+{
+  "plugin.title": "活动",
+  "plugin.description": "拿网站个活动搭场地放辣一个地方管，好辣随便哪只页面上显示，还好让人订阅到自家个日历里。",
+  "plugin.staticFallback": "静态副本显示上趟发布辰光个活动，还带日历文件；编辑活动要用服务器。",
+  "settings.timeZone.title": "时区",
+  "settings.timeZone.description": "输入搭显示时间用个时区，比方讲 America/New_York",
+  "admin.panel.title": "活动",
+  "admin.panel.group": "内容"
+}

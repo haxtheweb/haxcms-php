@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permite altor aplicații să acționeze în numele unei persoane cu tokenuri aprobate de ea, limitate și revocabile, în locul parolei sale.",
+  "settings.issuer.title": "URL-ul emitentului",
+  "settings.issuer.description": "URL-ul de bază public al acestui HAXcms (https://cms.example.edu). Obligatoriu: nucleul nu are încă un URL public la nivel de sistem pe care să îl citească",
+  "settings.accessTokenMinutes.title": "Durata tokenurilor de acces (minute)",
+  "settings.accessTokenMinutes.description": "Intenționat scurtă; clienții le reînnoiesc",
+  "settings.refreshTokenDays.title": "Durata tokenurilor de reîmprospătare (zile)",
+  "settings.refreshTokenDays.description": "Fiecare utilizare înlocuiește tokenul de reîmprospătare (rotație)",
+  "settings.dynamicRegistration.title": "Permite aplicațiilor să se înregistreze singure",
+  "settings.dynamicRegistration.description": "RFC 7591. Necesar pentru conectorii care nu pot fi preînregistrați; dezactivat până când alegi să îl activezi",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrare"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ļauj citām lietotnēm rīkoties personas vārdā ar tās apstiprinātām, apjomā ierobežotām un atsaucamām pilnvarām, nevis ar paroli.",
+  "settings.issuer.title": "Izdevēja URL",
+  "settings.issuer.description": "Šīs HAXcms publiskais pamata URL (https://cms.example.edu). Obligāts: kodolam vēl nav sistēmas līmeņa publiskā URL, ko nolasīt",
+  "settings.accessTokenMinutes.title": "Piekļuves pilnvaru derīgums (minūtēs)",
+  "settings.accessTokenMinutes.description": "Apzināti īss; lietotnes pašas saņem jaunas",
+  "settings.refreshTokenDays.title": "Atsvaidzināšanas pilnvaru derīgums (dienās)",
+  "settings.refreshTokenDays.description": "Katrā lietošanas reizē atsvaidzināšanas pilnvara tiek aizstāta (rotācija)",
+  "settings.dynamicRegistration.title": "Ļaut lietotnēm reģistrēties pašām",
+  "settings.dynamicRegistration.description": "RFC 7591. Vajadzīgs savienotājiem, kurus nevar reģistrēt iepriekš; izslēgts, līdz to izvēlaties",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrēšana"
+}

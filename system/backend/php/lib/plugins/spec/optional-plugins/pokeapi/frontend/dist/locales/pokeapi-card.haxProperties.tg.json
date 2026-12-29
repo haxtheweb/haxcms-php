@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Корти Pokémon",
+    "description": "Pokémon ҳамчун корти интерактивӣ, ки барои нишон додани нишондиҳандаҳояш чаппа мешавад, аз PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ном ё рақам (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Аз тарафи нишондиҳандаҳо оғоз кардан",
+        "description": "Хонандагон ҳамоно метавонанд кортро чаппа кунанд"
+      },
+      {
+        "attribute": "lang",
+        "title": "Забони калимаҳои корт",
+        "description": "Номҳо, намуд ва матни бозӣ; агар холӣ бошад, забони саҳифа",
+        "options": {
+          "": "Забони саҳифа"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Нишонии PokeAPI",
+        "description": "Танҳо барои нусхаи худии PokeAPI, ки калид лозим надорад (кортҳо дар браузерҳои хонандагон бор мешаванд)"
+      }
+    ]
+  }
+}

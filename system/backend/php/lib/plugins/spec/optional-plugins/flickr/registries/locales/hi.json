@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "संपादक से Flickr पर खोजें और लाइसेंस के अनुसार फ़िल्टर करके फ़ोटो डालें। API कुंजी सर्वर पर ही रहती है।",
+  "settings.apiKey.title": "Flickr API कुंजी",
+  "settings.apiKey.description": "सर्वर पर संग्रहीत; ब्राउज़र को कभी नहीं भेजी जाती"
+}

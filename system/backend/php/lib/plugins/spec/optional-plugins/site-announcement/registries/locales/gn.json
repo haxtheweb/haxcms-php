@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Tenda marandu'i",
+  "plugin.description": "Ohechauka peteĩ línea marandu pyahu peteĩteĩ kuatiarogue yvate tendápe, oimeraẽ jeguakahápe, ára paha peve; tenda rechahára ikatu ombogue.",
+  "settings.title.title": "Téra",
+  "settings.title.description": "Ñepyrũrã hũ, moñe'ẽrã año (120 tai peve).",
+  "settings.text.title": "Moñe'ẽrã",
+  "settings.text.description": "Marandu'i, moñe'ẽrã año (500 tai peve).",
+  "settings.link.title": "Joajuha",
+  "settings.link.description": "Natekotevẽi. http(s), mailto, térã peteĩ tape ko tendápe.",
+  "settings.linkText.title": "Joajuha moñe'ẽrã",
+  "settings.linkText.description": "Ypyguáramo \"Eikuaave\".",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutro",
+  "settings.variant.options.success": "Ojehupity",
+  "settings.variant.options.warning": "Kyhyjeha",
+  "settings.variant.options.danger": "Mba'evai",
+  "settings.ends.title": "Ehechauka peve",
+  "settings.ends.description": "Ára paha ojehechauka hag̃ua (YYYY-MM-DD). Nandi: oñembogue peve."
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kad Pokémon",
+    "description": "Pokémon sebagai kad interaktif yang boleh diterbalikkan untuk melihat statistiknya, daripada PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nama atau nombor (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Mula pada bahagian statistik",
+        "description": "Pembaca masih boleh menterbalikkan kad"
+      },
+      {
+        "attribute": "lang",
+        "title": "Bahasa perkataan pada kad",
+        "description": "Nama, jenis dan teks permainan; bahasa halaman digunakan jika dibiarkan kosong",
+        "options": {
+          "": "Bahasa halaman"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Alamat PokeAPI",
+        "description": "Hanya untuk salinan PokeAPI yang dihos sendiri dan tidak memerlukan kunci (kad dimuatkan dalam pelayar pembaca)"
+      }
+    ]
+  }
+}

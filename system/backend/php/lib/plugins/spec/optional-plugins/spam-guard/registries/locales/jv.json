@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Panangkal spam",
+  "plugin.description": "Nolak komentar sing kakehan pranala lan nahan sing isi tembung sing diblokir kanggo ditinjau.",
+  "settings.maxLinks.title": "Pranala sing diidini ing komentar",
+  "settings.blockedWords.title": "Tahan komentar sing ngemot",
+  "settings.blockedWords.description": "Siji tembung utawa frasa saben larik; komentar sing cocog ngenteni ditinjau"
+}

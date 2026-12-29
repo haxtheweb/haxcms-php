@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ìkéde ojú-òpó",
+  "plugin.description": "Ó ń fi ìlà ìròyìn kan hàn ní òkè gbogbo ojú-ìwé ojú-òpó, lórí àkòrí èyíkéyìí, títí di ọjọ́ ìparí; àwọn àlejò lè pa á tì.",
+  "settings.title.title": "Àkọlé",
+  "settings.title.description": "Ọ̀rọ̀ ìṣíwájú tó dúdú kirikiri, ọ̀rọ̀ lásán (títí dé àmì ọ̀rọ̀ 120).",
+  "settings.text.title": "Ọ̀rọ̀",
+  "settings.text.description": "Ìkéde náà, ọ̀rọ̀ lásán (títí dé àmì ọ̀rọ̀ 500).",
+  "settings.link.title": "Ìjápọ̀",
+  "settings.link.description": "Kò pọndandan. http(s), mailto, tàbí ọ̀nà kan lórí ojú-òpó yìí.",
+  "settings.linkText.title": "Ọ̀rọ̀ ìjápọ̀",
+  "settings.linkText.description": "Ìpilẹ̀ṣẹ̀ rẹ̀ ni \"Kọ́ síwájú sí i\".",
+  "settings.variant.title": "Ìrísí ara",
+  "settings.variant.options.brand": "Àwọ̀ àmì ìdánimọ̀",
+  "settings.variant.options.neutral": "Aláìlégbè",
+  "settings.variant.options.success": "Àṣeyọrí",
+  "settings.variant.options.warning": "Ìkìlọ̀",
+  "settings.variant.options.danger": "Ewu",
+  "settings.ends.title": "Fi hàn títí di",
+  "settings.ends.description": "Ọjọ́ tó kẹ́yìn láti fi hàn (YYYY-MM-DD). Òfo: títí a ó fi yọ ọ́ kúrò."
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Jurnal",
+  "plugin.description": "HAXcms va uning plaginlaridan kelgan server tomonidagi ogohlantirish va xatolar tarixini saqlaydi; uni sahifalab koʻrish, oʻchirish va eksport qilish uchun ekran beradi.",
+  "settings.maxEntries.title": "Saqlanadigan yozuvlar soni",
+  "settings.maxEntries.description": "Bundan oshsa, eng eski yozuvlar oʻchiriladi",
+  "settings.level.title": "Saqlanadigan eng past daraja",
+  "settings.level.description": "Sukut boʻyicha ogohlantirishlar va xatolar; maʼlumot darajasi hammasini saqlaydi, ishlayotganingizda lokal oʻrnatmani kuzatish uchun",
+  "settings.level.options.info": "Maʼlumot",
+  "settings.level.options.warn": "Ogohlantirishlar",
+  "settings.level.options.error": "Xatolar",
+  "settings.traces.title": "Izlarni yozib borish",
+  "settings.traces.description": "Har bir tranzaksiya izini saqlash: har bir ilgak (hook), saqlash doirasi, sayt qulfi va oʻqilgan yoki yozilgan har bir fayl. Ishlayotganingizda lokal oʻrnatma yoki sinov joylashtirmasi uchun; sukut boʻyicha oʻchiq",
+  "settings.maxTraces.title": "Saqlanadigan izlar soni",
+  "settings.maxTraces.description": "Bundan oshsa, eng eski izlar oʻchiriladi",
+  "admin.panel.title": "Jurnal",
+  "admin.panel.group": "Boshqaruv"
+}

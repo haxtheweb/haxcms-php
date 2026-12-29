@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Batoonka \"Dib ugu habee HAX\"",
+  "plugin.description": "Wuxuu batoon \"Dib ugu habee HAX\" ah ku daraa hoosta bog kasta, si booqdayaashu u furaan nuqul goobta ah oo HAX ku dhex jira marka shatigeedu oggol yahay.",
+  "plugin.enableOptions.region.title": "Meesha batoonku galayo",
+  "plugin.enableOptions.region.description": "Gobolka hoosta bogga ee naqshadda goobta. Naqshadaha badankood waxay leeyihiin hoosta bogga ee weyn; qaarna mid labaad ayay leeyihiin.",
+  "plugin.enableOptions.region.options.footerPrimary": "Hoosta bogga",
+  "plugin.enableOptions.region.options.footerSecondary": "Hoosta bogga ee labaad"
+}

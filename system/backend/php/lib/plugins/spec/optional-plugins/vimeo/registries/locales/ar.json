@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ابحث في Vimeo من المحرر وأدرج مقاطع فيديو. يبقى رمز الوصول المميز على الخادم.",
+  "settings.apiKey.title": "رمز الوصول المميز لخدمة Vimeo",
+  "settings.apiKey.description": "يُخزَّن على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات"
+}

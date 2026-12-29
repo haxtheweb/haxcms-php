@@ -1,0 +1,8 @@
+{
+  "plugin.title": "웹훅",
+  "plugin.description": "페이지나 사이트가 변경될 때마다 서명된 JSON 메시지를 지정한 URL로 보냅니다.",
+  "settings.endpoints.title": "보낼 곳",
+  "settings.endpoints.description": "한 줄에 https URL 하나",
+  "settings.secret.title": "서명 비밀 키",
+  "settings.secret.description": "각 메시지에는 X-HAX-Signature: sha256=<HMAC of the body> 가 포함됩니다"
+}

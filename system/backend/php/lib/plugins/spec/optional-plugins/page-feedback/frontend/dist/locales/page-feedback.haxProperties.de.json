@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback zur Seite",
+    "description": "Fragt Lesende, ob die Seite geholfen hat, und sendet ihre Antwort an das Website-Team"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Frage",
+        "description": "Wenn leer, die Frage der Website"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-Schaltfläche",
+        "description": "Wenn leer, die Bezeichnung der Website"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nein-Schaltfläche",
+        "description": "Wenn leer, die Bezeichnung der Website"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Kommentarfeld ausblenden"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lesende beim selben Besuch erneut antworten lassen"
+      }
+    ]
+  }
+}

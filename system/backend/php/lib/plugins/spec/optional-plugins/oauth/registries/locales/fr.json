@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permet à d’autres applications d’agir au nom d’une personne avec des jetons qu’elle approuve, limités et révocables, au lieu de son mot de passe.",
+  "settings.issuer.title": "URL de l’émetteur",
+  "settings.issuer.description": "L’URL de base publique de ce HAXcms (https://cms.example.edu). Obligatoire : le cœur n’a pas encore d’URL publique au niveau système à lire",
+  "settings.accessTokenMinutes.title": "Durée des jetons d’accès (minutes)",
+  "settings.accessTokenMinutes.description": "Courte à dessein ; les applications les renouvellent elles-mêmes",
+  "settings.refreshTokenDays.title": "Durée des jetons d’actualisation (jours)",
+  "settings.refreshTokenDays.description": "Chaque utilisation remplace le jeton d’actualisation (rotation)",
+  "settings.dynamicRegistration.title": "Laisser les applications s’enregistrer elles-mêmes",
+  "settings.dynamicRegistration.description": "RFC 7591. Nécessaire pour les connecteurs qui ne peuvent pas être enregistrés à l’avance ; désactivé tant que vous ne l’activez pas",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administration"
+}

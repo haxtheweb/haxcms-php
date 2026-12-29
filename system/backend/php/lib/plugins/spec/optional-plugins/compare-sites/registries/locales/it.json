@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Confronta siti",
+  "plugin.description": "Mostra in cosa differiscono siti simili, pagina per pagina, e quale è probabilmente quello principale. Non modifica mai un sito.",
+  "admin.panel.title": "Confronta siti",
+  "admin.panel.group": "Amministrazione"
+}

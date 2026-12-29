@@ -1,0 +1,20 @@
+{
+  "plugin.title": "سائٹ کا اعلان",
+  "plugin.description": "کسی بھی تھیم پر، سائٹ کے ہر صفحے کے اوپر، آخری تاریخ تک خبر کی ایک سطر دکھاتا ہے؛ وزیٹرز اسے بند کر سکتے ہیں۔",
+  "settings.title.title": "عنوان",
+  "settings.title.description": "بولڈ ابتدائیہ، سادہ متن (زیادہ سے زیادہ 120 حروف)۔",
+  "settings.text.title": "متن",
+  "settings.text.description": "اعلان، سادہ متن (زیادہ سے زیادہ 500 حروف)۔",
+  "settings.link.title": "لنک",
+  "settings.link.description": "اختیاری۔ http(s)، mailto، یا اس سائٹ کا کوئی پاتھ۔",
+  "settings.linkText.title": "لنک کا متن",
+  "settings.linkText.description": "ڈیفالٹ «مزید جانیں» ہے۔",
+  "settings.variant.title": "اسٹائل",
+  "settings.variant.options.brand": "برانڈ",
+  "settings.variant.options.neutral": "غیر جانبدار",
+  "settings.variant.options.success": "کامیابی",
+  "settings.variant.options.warning": "انتباہ",
+  "settings.variant.options.danger": "خطرہ",
+  "settings.ends.title": "اس تاریخ تک دکھائیں",
+  "settings.ends.description": "دکھانے کا آخری دن (YYYY-MM-DD)۔ خالی: ہٹائے جانے تک۔"
+}

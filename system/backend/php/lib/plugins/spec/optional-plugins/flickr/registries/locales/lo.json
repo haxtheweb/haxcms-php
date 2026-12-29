@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ຄົ້ນຫາ Flickr ຈາກຕົວແກ້ໄຂ ແລະ ແຊກຮູບຖ່າຍ, ກອງຕາມໃບອະນຸຍາດ. ຄີ API ຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ຄີ API ຂອງ Flickr",
+  "settings.apiKey.description": "ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ"
+}

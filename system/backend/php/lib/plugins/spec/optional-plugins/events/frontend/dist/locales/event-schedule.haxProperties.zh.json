@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "活动",
+    "description": "本站点的活动：即将举行的活动、日程、某个月或单个活动，始终保持最新。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "标题",
+        "description": "这份日程表的名称。"
+      },
+      {
+        "property": "layout",
+        "title": "布局",
+        "description": "“即将举行”是一个简短列表；“日程”按天分组显示活动；“月份”是一个日历。",
+        "options": {
+          "upcoming": "即将举行",
+          "agenda": "日程",
+          "month": "月份",
+          "event": "单个活动"
+        }
+      },
+      {
+        "property": "group",
+        "title": "分组",
+        "description": "仅显示此团队、板块或专题，写法须与“活动”界面中一致。留空则显示全部。"
+      },
+      {
+        "property": "category",
+        "title": "类别",
+        "description": "仅显示此类别。留空则显示全部。"
+      },
+      {
+        "property": "limit",
+        "title": "显示数量",
+        "description": "一次最多列出的活动数量。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "活动",
+        "description": "用于“单个活动”：该活动的 ID。留空则显示下一个活动。"
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "隐藏订阅链接"
+      }
+    ]
+  }
+}

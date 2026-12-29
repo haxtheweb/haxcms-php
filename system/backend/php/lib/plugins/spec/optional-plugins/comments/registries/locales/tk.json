@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Teswirler",
+  "plugin.description": "Okyjylara sahypanyň ahyrynda teswir ýazmaga mümkinçilik berýär. Myhmanlaryň teswirleri redaktor tassyklaýança garaşýar.",
+  "plugin.staticFallback": "Statiki nusgalar tassyklanan teswirleri çap edilen pursatdaky ýagdaýynda görkezýär; teswir ibermek we olara gözegçilik etmek üçin serwer gerek.",
+  "settings.guestComments.title": "Myhmanlar teswir ýazyp bilýär",
+  "settings.guestComments.description": "Içeri girmedik adamlar adyny görkezip teswir ýazyp bilýär. Olaryň teswirleri elmydama gözden geçirilmegine garaşýar",
+  "settings.moderation.title": "Täze teswirleri gözden geçirmek üçin sakla",
+  "settings.moderation.description": "Redaktor bolmadyk, içeri giren adamlaryň teswirleri hem garaşýar",
+  "settings.anonymousRead.title": "Myhmanlar teswirleri okap bilýär",
+  "settings.anonymousRead.description": "Içeri girmedik adamlar tassyklanan teswirleri görýär",
+  "settings.snapshot.title": "Tassyklanan teswirleri çap edilýän sahypalara goş",
+  "settings.snapshot.description": "Statiki hostingde teswirler çap edilen pursatdaky ýagdaýynda görkezilýär",
+  "settings.maxPerHour.title": "Bir sagatdaky myhman teswirleri",
+  "settings.maxPerHour.description": "Tutuş saýtyň bir sagatda kabul edýän iň köp teswir sany; çäk bolmazlygy üçin 0",
+  "admin.panel.title": "Teswirler",
+  "admin.panel.group": "Mazmun"
+}

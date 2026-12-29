@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Voegt Google Analytics toe aan gepubliceerde pagina's nadat de bezoeker toestemming heeft gegeven, met de meet-ID die voor elke site is ingesteld.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Je meet-ID (G-XXXXXXXXXX, of een oude UA-XXXXX-Y). Analytics wordt pas geladen nadat bezoekers toestemming hebben gegeven."
+}

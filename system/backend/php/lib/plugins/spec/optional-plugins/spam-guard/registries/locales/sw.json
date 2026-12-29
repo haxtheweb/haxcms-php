@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kinga dhidi ya barua taka",
+  "plugin.description": "Hukataa maoni yenye viungo vingi mno na kushikilia yale yenye maneno yaliyozuiwa ili yakaguliwe.",
+  "settings.maxLinks.title": "Viungo vinavyoruhusiwa katika maoni",
+  "settings.blockedWords.title": "Shikilia maoni yenye",
+  "settings.blockedWords.description": "Neno au kifungu kimoja kwa kila mstari; maoni yanayolingana husubiri kukaguliwa"
+}

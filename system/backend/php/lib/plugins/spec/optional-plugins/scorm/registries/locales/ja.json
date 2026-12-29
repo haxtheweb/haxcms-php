@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM コース",
+  "plugin.description": "サイトに SCORM パッケージを追加してページ上で再生し、学習者ごとの進み具合と結果を保存します。",
+  "plugin.staticFallback": "静的コピーでもコースを再生でき、各学習者の進み具合はそれぞれのブラウザーに保存されます。パッケージの追加にはサーバーが必要です。",
+  "admin.panel.title": "SCORM コース",
+  "admin.panel.group": "コンテンツ",
+  "merlin.scorm-add-course.option.title": "SCORM コースを追加",
+  "merlin.scorm-add-course.option.value.placeholder": "このサイトのコースを検索"
+}

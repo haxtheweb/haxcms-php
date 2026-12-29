@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ฟีด RSS และ Atom",
+  "plugin.description": "เผยแพร่ rss.xml และ atom.xml ที่มีหน้าใหม่ล่าสุด เพื่อให้ผู้อ่านติดตามเว็บไซต์ได้",
+  "settings.limit.title": "จำนวนหน้าในฟีด",
+  "settings.limit.description": "หน้าใหม่ล่าสุดตามวันที่สร้าง",
+  "settings.fullContent.title": "เนื้อหาเต็มของหน้าใน Atom",
+  "settings.fullContent.description": "ปิด: Atom มีเฉพาะสรุป"
+}

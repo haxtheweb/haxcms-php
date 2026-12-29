@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ከአርታዒው Unsplash ላይ ይፈልጋል፣ ክፍት ፎቶዎችንም ያስገባል። የመዳረሻ ቁልፉ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የUnsplash መዳረሻ ቁልፍ",
+  "settings.apiKey.description": "በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም"
+}

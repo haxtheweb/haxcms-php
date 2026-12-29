@@ -1,0 +1,19 @@
+{
+  "signIn": "Masuk",
+  "userName": "Nama pengguna",
+  "password": "Kata sandi",
+  "wrongPassword": "Nama pengguna dan kata sandi itu tidak cocok.",
+  "notReached": "Situs ini tidak dapat dijangkau. Coba lagi.",
+  "signInToContinue": "Masuk untuk melanjutkan",
+  "appWants": "Sebuah aplikasi ingin menggunakan situs ini atas nama Anda. Masuk untuk melihat apa yang dimintanya.",
+  "cannotApprove": "Permintaan ini tidak dapat disetujui",
+  "nothingApproved": "Tidak ada yang disetujui. Anda dapat menutup halaman ini.",
+  "approve": "Setujui",
+  "doNotApprove": "Jangan setujui",
+  "approved": "Disetujui",
+  "notApproved": "Tidak disetujui",
+  "goingBack": "Membawa Anda kembali ke aplikasi.",
+  "answerNotReached": "Itu tidak sampai ke situs ini. Coba lagi.",
+  "letApp": "Izinkan {app} menggunakan situs ini atas nama Anda?",
+  "ifYouApprove": "Jika Anda menyetujui, Anda akan kembali ke {address}. Aplikasi itu menyebut namanya sendiri; situs ini belum memeriksanya. Anda dapat mencabut izin ini kapan saja di Plugin, OAuth."
+}

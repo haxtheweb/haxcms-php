@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Cari di YouTube daripada editor dan sisipkan video, serta lihat tempoh dan kapsyennya dalam Laporan. Kunci API kekal di pelayan.",
+  "settings.apiKey.title": "Kunci YouTube Data API",
+  "settings.apiKey.description": "Daripada konsol Google Cloud (YouTube Data API v3). Disimpan di pelayan; tidak sekali-kali dihantar kepada pelayar."
+}

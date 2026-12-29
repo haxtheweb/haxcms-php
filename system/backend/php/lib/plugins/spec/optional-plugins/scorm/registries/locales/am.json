@@ -1,0 +1,9 @@
+{
+  "plugin.title": "የSCORM ኮርሶች",
+  "plugin.description": "የSCORM ጥቅል ወደ ድረ-ገጽ ይጨምራል፣ በገጽ ላይ ያጫውተዋል፣ የእያንዳንዱን ተማሪ ቦታና ውጤትም ያቆያል።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች ኮርሶቹን ያጫውታሉ፣ የእያንዳንዱን ተማሪ ቦታም በአሳሻቸው ውስጥ ያቆያሉ፤ ጥቅል መጨመር አገልጋይ ያስፈልገዋል።",
+  "admin.panel.title": "የSCORM ኮርሶች",
+  "admin.panel.group": "ይዘት",
+  "merlin.scorm-add-course.option.title": "SCORM ኮርስ ጨምር",
+  "merlin.scorm-add-course.option.value.placeholder": "በዚህ ድረ-ገጽ ላይ ኮርስ ፈልግ"
+}

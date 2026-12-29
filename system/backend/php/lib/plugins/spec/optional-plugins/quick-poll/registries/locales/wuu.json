@@ -1,0 +1,17 @@
+{
+  "plugin.title": "快速投票",
+  "plugin.description": "一种投票区块，票数辣服务器上统计；投票允许个辰光拨学习者看结果，编辑好重置。",
+  "plugin.staticFallback": "静态副本照样显示投票，拿读者个投票存辣搿个浏览器里；数票搭显示结果要用服务器。",
+  "settings.anonymousVoting.title": "让访客勿登录就好投票",
+  "settings.anonymousVoting.description": "开：访客个浏览器会拿到一个随机密钥，让每个浏览器只算一趟（只存哈希值）。关：只有登录个人好投票",
+  "settings.maxPerHour.title": "每个钟头最多票数",
+  "settings.maxPerHour.description": "防整个网站被刷屏个保护，计数个辰光勿记啥人投过。0 就是关脱",
+  "admin.panel.title": "快速投票",
+  "admin.panel.group": "内容",
+  "dashboard.quick-poll-clear.label": "清除投票个票数",
+  "dashboard.quick-poll-clear.action.confirm": "要拿搿只页面上所有投票个票侪清脱伐？清脱以后大家好重新投。",
+  "dashboard.quick-poll-clear.action.done": "清脱了 {{cleared}} 票",
+  "dashboard.quick-poll-insights.label": "投票",
+  "dashboard.quick-poll-insights.action.title": "投票结果",
+  "dashboard.quick-poll-insights.action.sections.0.title": "有票个投票"
+}

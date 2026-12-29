@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Publikatiounsplaner",
+  "plugin.description": "Publizéiert Säiten an hëlt se nees offline, zu den Zäiten, déi d'Auteuren astellen.",
+  "settings.timeZone.title": "Zäitzon",
+  "settings.timeZone.description": "D'Zon, an där déi Zäite gëllen, déi Dir antippt, wéi America/New_York",
+  "admin.panel.title": "Publikatiounsplaner",
+  "admin.panel.group": "Inhalt"
+}

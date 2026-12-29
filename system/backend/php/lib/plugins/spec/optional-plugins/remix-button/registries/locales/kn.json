@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX ನೊಂದಿಗೆ ರೀಮಿಕ್ಸ್ ಮಾಡಿ’ ಬಟನ್",
+  "plugin.description": "ಪ್ರತಿ ಪುಟದ ಫುಟರ್‌ಗೆ “HAX ನೊಂದಿಗೆ ರೀಮಿಕ್ಸ್ ಮಾಡಿ” ಬಟನ್ ಸೇರಿಸುತ್ತದೆ, ಇದರಿಂದ ಸೈಟ್‌ನ ಪರವಾನಗಿ ಅನುಮತಿಸಿದಾಗ ಸಂದರ್ಶಕರು ಅದರ ಪ್ರತಿಯನ್ನು HAX ನಲ್ಲಿ ತೆರೆಯಬಹುದು.",
+  "plugin.enableOptions.region.title": "ಬಟನ್ ಎಲ್ಲಿ ಇರಬೇಕು",
+  "plugin.enableOptions.region.description": "ಸೈಟ್ ಥೀಮ್‌ನ ಫುಟರ್ ಪ್ರದೇಶ. ಹೆಚ್ಚಿನ ಥೀಮ್‌ಗಳಲ್ಲಿ ಮುಖ್ಯ ಫುಟರ್ ಇರುತ್ತದೆ; ಕೆಲವಲ್ಲಿ ಎರಡನೆಯದೂ ಇರುತ್ತದೆ.",
+  "plugin.enableOptions.region.options.footerPrimary": "ಫುಟರ್",
+  "plugin.enableOptions.region.options.footerSecondary": "ಎರಡನೇ ಫುಟರ್"
+}

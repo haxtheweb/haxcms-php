@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Zobrazenia",
+  "plugin.description": "Ukladá zoznamy stránok, značiek a ďalších zdrojov webu, aby ich mohla zobraziť ktorákoľvek stránka.",
+  "plugin.staticFallback": "Statické kópie ukazujú to, čo tam bolo pri poslednom zverejnení.",
+  "admin.panel.title": "Zobrazenia",
+  "admin.panel.group": "Obsah",
+  "dashboard.views-menu.label": "Zobrazenia"
+}

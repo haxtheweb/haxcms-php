@@ -1,0 +1,17 @@
+{
+  "plugin.title": "લૉગ",
+  "plugin.description": "HAXcms અને તેનાં પ્લગઇન્સની સર્વર-બાજુની ચેતવણીઓ અને ભૂલોનો ઇતિહાસ રાખે છે, સાથે તેને પાનાં ફેરવીને જોવા, કાઢી નાખવા અને નિકાસ કરવા માટેની સ્ક્રીન આપે છે.",
+  "settings.maxEntries.title": "રાખવાની એન્ટ્રીઓ",
+  "settings.maxEntries.description": "આનાથી વધુ થાય તો સૌથી જૂની એન્ટ્રીઓ કાઢી નખાય છે",
+  "settings.level.title": "રાખવામાં આવતું સૌથી નીચું સ્તર",
+  "settings.level.description": "ડિફૉલ્ટ રૂપે ચેતવણીઓ અને ભૂલો; “માહિતી” બધું રાખે છે, કામ કરતી વખતે લોકલ ઇન્સ્ટોલ પર નજર રાખવા માટે",
+  "settings.level.options.info": "માહિતી",
+  "settings.level.options.warn": "ચેતવણીઓ",
+  "settings.level.options.error": "ભૂલો",
+  "settings.traces.title": "ટ્રેસ રેકોર્ડ કરો",
+  "settings.traces.description": "દરેક ટ્રાન્ઝેક્શનનો ટ્રેસ રાખો: દરેક હૂક, સ્ટોરેજ સ્કોપ, સાઇટ લૉક અને વંચાયેલી કે લખાયેલી દરેક ફાઇલ. કામ કરતી વખતે લોકલ ઇન્સ્ટોલ કે ટેસ્ટ ડિપ્લોયમેન્ટ માટે; ડિફૉલ્ટ રૂપે બંધ",
+  "settings.maxTraces.title": "રાખવાના ટ્રેસ",
+  "settings.maxTraces.description": "આનાથી વધુ થાય તો સૌથી જૂના ટ્રેસ કાઢી નખાય છે",
+  "admin.panel.title": "લૉગ",
+  "admin.panel.group": "વહીવટ"
+}

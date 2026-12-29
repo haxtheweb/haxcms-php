@@ -1,0 +1,20 @@
+{
+  "plugin.title": "საიტის განცხადება",
+  "plugin.description": "საიტის ყოველი გვერდის თავში, ნებისმიერ თემაზე, დასრულების თარიღამდე აჩვენებს ერთსტრიქონიან სიახლეს; სტუმრებს შეუძლიათ მისი დახურვა.",
+  "settings.title.title": "სათაური",
+  "settings.title.description": "მუქი შესავალი, უბრალო ტექსტი (120 სიმბოლომდე).",
+  "settings.text.title": "ტექსტი",
+  "settings.text.description": "განცხადება, უბრალო ტექსტი (500 სიმბოლომდე).",
+  "settings.link.title": "ბმული",
+  "settings.link.description": "არასავალდებულო. http(s), mailto ან ამ საიტის მისამართის გზა.",
+  "settings.linkText.title": "ბმულის ტექსტი",
+  "settings.linkText.description": "ნაგულისხმევად „გაიგეთ მეტი“.",
+  "settings.variant.title": "სტილი",
+  "settings.variant.options.brand": "ბრენდი",
+  "settings.variant.options.neutral": "ნეიტრალური",
+  "settings.variant.options.success": "წარმატება",
+  "settings.variant.options.warning": "გაფრთხილება",
+  "settings.variant.options.danger": "საფრთხე",
+  "settings.ends.title": "ჩვენება თარიღამდე",
+  "settings.ends.description": "ჩვენების ბოლო დღე (YYYY-MM-DD). ცარიელი: სანამ არ წაიშლება."
+}

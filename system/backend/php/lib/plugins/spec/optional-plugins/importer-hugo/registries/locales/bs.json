@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz iz alata Hugo",
+  "plugin.description": "Pretvara Hugo sajt (GitHub repozitorij ili njegov zip) u novi sajt, po jedna stranica za svaku stranicu sadržaja."
+}

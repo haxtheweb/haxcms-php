@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Caută pe Giphy din editor și inserează imagini animate. Cheia API rămâne pe server.",
+  "settings.apiKey.title": "Cheie API Giphy",
+  "settings.apiKey.description": "Stocată pe server; nu este trimisă niciodată către browsere"
+}

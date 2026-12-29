@@ -1,0 +1,17 @@
+{
+  "comments": "Comentarii",
+  "noneYet": "Încă nu există comentarii.",
+  "someone": "Cineva",
+  "waiting": "În așteptarea verificării",
+  "afterApproval": "Numele și comentariul tău apar aici după ce le aprobă un editor.",
+  "post": "Publică comentariul",
+  "add": "Adaugă un comentariu",
+  "yourName": "Numele tău",
+  "leaveEmpty": "Lasă acest câmp gol",
+  "nameFirst": "Adaugă mai întâi numele tău.",
+  "commentFirst": "Scrie mai întâi un comentariu.",
+  "notReached": "Trimiterea nu a ajuns la site. Verifică conexiunea și încearcă din nou.",
+  "notTaken": "Site-ul nu a putut primi comentariul acum. Încearcă din nou peste puțin timp.",
+  "thanksWaiting": "Mulțumim. Comentariul tău așteaptă verificarea.",
+  "posted": "Comentariul tău a fost publicat."
+}

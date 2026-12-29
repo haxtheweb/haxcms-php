@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Google Analytics gehitzen die argitaratutako orriei bisitariak baimena eman ondoren, gune bakoitzerako ezarritako neurketa-IDa erabiliz.",
+  "settings.measurementId.title": "Google Analytics IDa",
+  "settings.measurementId.description": "Zure neurketa-IDa (G-XXXXXXXXXX, edo UA-XXXXX-Y zahar bat). Analytics bisitariek baimena eman ondoren bakarrik kargatzen da."
+}

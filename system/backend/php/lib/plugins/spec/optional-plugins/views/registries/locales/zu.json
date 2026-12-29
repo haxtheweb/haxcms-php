@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ukubuka",
+  "plugin.description": "Igcina uhlu lwamakhasi, omaka neminye imithombo yesayithi ukuze noma yiliphi ikhasi likwazi ukukubonisa.",
+  "plugin.staticFallback": "Amakhophi angaguquki abonisa lokho obekukhona ekushicilelweni kokugcina.",
+  "admin.panel.title": "Ukubuka",
+  "admin.panel.group": "Okuqukethwe",
+  "dashboard.views-menu.label": "Ukubuka"
+}

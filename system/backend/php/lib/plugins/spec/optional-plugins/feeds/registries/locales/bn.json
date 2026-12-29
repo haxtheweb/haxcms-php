@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ও Atom ফিড",
+  "plugin.description": "নতুনতম পৃষ্ঠাগুলো দিয়ে rss.xml ও atom.xml প্রকাশ করে, যাতে পাঠকেরা সাইট অনুসরণ করতে পারেন।",
+  "settings.limit.title": "ফিডে থাকা পৃষ্ঠা",
+  "settings.limit.description": "তৈরির তারিখ অনুযায়ী নতুনতম পৃষ্ঠা",
+  "settings.fullContent.title": "Atom-এ পৃষ্ঠার সম্পূর্ণ কনটেন্ট",
+  "settings.fullContent.description": "বন্ধ: Atom-এ শুধু সারসংক্ষেপ থাকে"
+}

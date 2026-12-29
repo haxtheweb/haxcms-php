@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ogłoszenie w witrynie",
+  "plugin.description": "Pokazuje jeden wiersz wiadomości na górze każdej strony witryny, w dowolnym motywie, do daty końcowej; odwiedzający mogą go zamknąć.",
+  "settings.title.title": "Tytuł",
+  "settings.title.description": "Pogrubiony początek, zwykły tekst (do 120 znaków).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Treść ogłoszenia, zwykły tekst (do 500 znaków).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Opcjonalnie. http(s), mailto lub ścieżka w tej witrynie.",
+  "settings.linkText.title": "Tekst linku",
+  "settings.linkText.description": "Domyślnie „Dowiedz się więcej”.",
+  "settings.variant.title": "Styl",
+  "settings.variant.options.brand": "Kolor marki",
+  "settings.variant.options.neutral": "Neutralny",
+  "settings.variant.options.success": "Sukces",
+  "settings.variant.options.warning": "Ostrzeżenie",
+  "settings.variant.options.danger": "Zagrożenie",
+  "settings.ends.title": "Pokazuj do",
+  "settings.ends.description": "Ostatni dzień wyświetlania (YYYY-MM-DD). Puste: do czasu usunięcia."
+}

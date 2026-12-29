@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sözlükçe",
+  "plugin.description": "Sitenin sözlükçesini tutar ve her terimi sayfada ilk geçtiği yerde açıklar.",
+  "plugin.staticFallback": "Yayımlanan sayfalar her tanımı sayfanın içinde taşır; yalnızca sözlükçeyi düzenlemek için sunucu gerekir.",
+  "cli.list.summary": "Sitenin sözlükçesini listele"
+}

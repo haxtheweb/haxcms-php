@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Tuo front matter -tiedot (YAML, TOML, JSON)",
+  "plugin.description": "Lukee sivujen front matter -tiedot ja sivuston määritykset (YAML, TOML tai JSON) datana sivustojen tuontityökaluille."
+}

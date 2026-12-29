@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Dispiegamentu rsync",
+  "plugin.description": "Copia u situ nant'à u vostru propiu servitore web cù rsync, da un buttone « Deploy now » o dopu ogni salvatura.",
+  "settings.target.title": "Destinazione",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Portu SSH",
+  "settings.privateKey.title": "Chjave privata SSH",
+  "settings.privateKey.description": "Cunservata solu nant'à u servitore è mai più mostrata",
+  "settings.deployOnCommit.title": "Dispiegà dopu ogni salvatura",
+  "settings.deployOnCommit.description": "Copia u situ ogni volta ch'un cambiamentu hè salvatu",
+  "settings.dryRun.title": "Prova à viotu",
+  "settings.dryRun.description": "Mustrà ciò chì saria cupiatu senza cupià nunda",
+  "admin.panel.title": "Dispiegamentu rsync",
+  "admin.panel.group": "Publicazione"
+}

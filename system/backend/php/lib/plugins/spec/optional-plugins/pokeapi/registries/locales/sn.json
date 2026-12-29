@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Tsvaga Pokémon uri mumupepeti woaisa semakadhi anotambidzana nawe ane nhamba, masimba nekuchema kwawo.",
+  "settings.apiBase.title": "Kero yePokeAPI",
+  "settings.apiBase.description": "Siya iri https://pokeapi.co/api/v2 kunze kwekuti uri kushandisa kopi yako yePokeAPI",
+  "settings.apiKey.title": "Key yemirror",
+  "settings.apiKey.description": "Ndeye mirror yaunochengeta wega inokumbira key chete. PokeAPI pachayo haidi key. Inochengetwa paseva, inotumirwa kumirror chete",
+  "settings.apiKeyHeader.title": "Header yekey yemirror",
+  "settings.apiKeyHeader.description": "Header yechikumbiro inoverengerwa key nemirror",
+  "settings.cacheHours.title": "Chengeta runyorwa rwePokémon kwe (maawa)",
+  "settings.cacheHours.description": "PokeAPI inokumbira maclient kuti achengete data. Kutsvaga kunoshandisa runyorwa rwakachengetwa kusvikira rwakura zvakadai"
+}

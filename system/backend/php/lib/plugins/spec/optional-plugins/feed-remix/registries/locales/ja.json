@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ほかのサイトの RSS と Atom フィードの最新記事を 1 つのビューにまとめます。",
+  "plugin.staticFallback": "静的コピーには、最後に公開した時点の内容が表示されます。",
+  "settings.feeds.title": "フィード",
+  "settings.feeds.description": "1 行に 1 つの RSS または Atom フィードのアドレス",
+  "settings.minutes.title": "確認の間隔(分)",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "コンテンツ"
+}

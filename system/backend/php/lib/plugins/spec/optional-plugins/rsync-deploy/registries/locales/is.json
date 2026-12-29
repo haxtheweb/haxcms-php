@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Uppsetning með rsync",
+  "plugin.description": "Afritar vefinn á þinn eigin vefþjón með rsync, með hnappnum Deploy now eða eftir hverja vistun.",
+  "settings.target.title": "Áfangastaður",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-gátt",
+  "settings.privateKey.title": "SSH-einkalykill",
+  "settings.privateKey.description": "Aðeins geymdur á þjóninum og aldrei sýndur aftur",
+  "settings.deployOnCommit.title": "Setja upp eftir hverja vistun",
+  "settings.deployOnCommit.description": "Afritar vefinn í hvert sinn sem breyting er vistuð",
+  "settings.dryRun.title": "Prufukeyrsla",
+  "settings.dryRun.description": "Sýna hvað yrði afritað án þess að afrita",
+  "admin.panel.title": "Uppsetning með rsync",
+  "admin.panel.group": "Útgáfa"
+}

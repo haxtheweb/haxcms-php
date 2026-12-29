@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- og Atom-feeds",
+  "plugin.description": "Udgiver rss.xml og atom.xml med de nyeste sider, så læsere kan følge webstedet.",
+  "settings.limit.title": "Sider i feedet",
+  "settings.limit.description": "De nyeste sider efter oprettelsesdato",
+  "settings.fullContent.title": "Hele sideindholdet i Atom",
+  "settings.fullContent.description": "Fra: Atom indeholder kun resuméet"
+}

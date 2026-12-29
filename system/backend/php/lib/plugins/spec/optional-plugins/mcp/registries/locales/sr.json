@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP приступ",
+  "plugin.description": "Омогућава AI агентима које одобрите да користе овај HAXcms преко MCP-а, само за читање осим ако не дозволите измене.",
+  "settings.serverUrl.title": "URL MCP сервера",
+  "settings.serverUrl.description": "Јавни URL вашег haxcms-mcp сервера. Токени се издају само за ову адресу",
+  "settings.readOnly.title": "Агенти могу само да читају",
+  "settings.readOnly.description": "Подразумевано укључено. Искључите да би агенти које одобрите могли да мењају, праве и бришу садржај, сваку од тих радњи само ако и њу одобрите"
+}

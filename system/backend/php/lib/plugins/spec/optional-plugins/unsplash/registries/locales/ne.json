@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "सम्पादकबाट Unsplash मा खोज्नुहोस् र खुला फोटो घुसाउनुहोस्। पहुँच कुञ्जी सर्भरमै रहन्छ।",
+  "settings.apiKey.title": "Unsplash पहुँच कुञ्जी",
+  "settings.apiKey.description": "सर्भरमा भण्डारण गरिन्छ; ब्राउजरमा कहिल्यै पठाइँदैन"
+}

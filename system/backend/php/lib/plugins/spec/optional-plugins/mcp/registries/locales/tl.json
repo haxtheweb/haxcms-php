@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Access sa MCP",
+  "plugin.description": "Hinahayaan ang mga AI agent na inaprubahan mo na gamitin ang HAXcms na ito sa pamamagitan ng MCP, pagbasa lang maliban kung papayagan mo ang mga pagbabago.",
+  "settings.serverUrl.title": "URL ng MCP server",
+  "settings.serverUrl.description": "Ang pampublikong URL ng iyong haxcms-mcp server. Sa address na ito lang iniisyu ang mga token",
+  "settings.readOnly.title": "Pagbasa lang ang puwede sa mga agent",
+  "settings.readOnly.description": "Naka-on bilang default. I-off para payagan ang mga agent na inaprubahan mo na magbago, gumawa at magbura ng nilalaman, at bawat isa ay kung aaprubahan mo rin iyon"
+}

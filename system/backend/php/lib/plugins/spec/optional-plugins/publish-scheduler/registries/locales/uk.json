@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Планувальник публікації",
+  "plugin.description": "Публікує сторінки та знімає їх з публікації в заданий авторами час.",
+  "settings.timeZone.title": "Часовий пояс",
+  "settings.timeZone.description": "Пояс, у якому вказано введений вами час, наприклад America/New_York",
+  "admin.panel.title": "Планувальник публікації",
+  "admin.panel.group": "Вміст"
+}

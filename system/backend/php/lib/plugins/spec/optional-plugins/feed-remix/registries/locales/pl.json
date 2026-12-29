@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Gromadzi w jednym widoku najnowsze wpisy z kanałów RSS i Atom innych witryn.",
+  "plugin.staticFallback": "Kopie statyczne pokazują to, co było przy ostatniej publikacji.",
+  "settings.feeds.title": "Kanały",
+  "settings.feeds.description": "Adres jednego kanału RSS lub Atom w każdym wierszu",
+  "settings.minutes.title": "Minuty między sprawdzeniami",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Zawartość"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Mabilisang poll",
+  "plugin.description": "Isang block ng poll na binibilang sa server ang mga boto, na may mga resulta para sa mga mag-aaral kapag pinahihintulutan ng poll at pag-reset para sa mga editor.",
+  "plugin.staticFallback": "Ipinapakita pa rin ng mga static na kopya ang poll at itinatabi ang boto ng mambabasa sa browser na iyon; kailangan ng server para magbilang ng boto at magpakita ng resulta.",
+  "settings.anonymousVoting.title": "Hayaang bumoto ang mga bisita nang hindi nagsa-sign in",
+  "settings.anonymousVoting.description": "Naka-on: nakakakuha ang browser ng bisita ng random na key para isang beses lang mabilang ang isang browser (iniimbak lang bilang hash). Naka-off: mga naka-sign in lang ang makakaboto",
+  "settings.maxPerHour.title": "Pinakamaraming boto kada oras",
+  "settings.maxPerHour.description": "Panangga laban sa pagbaha ng mensahe para sa buong site, binibilang nang hindi itinatala kung sino ang bumoto. 0 para i-off",
+  "admin.panel.title": "Mabilisang poll",
+  "admin.panel.group": "Nilalaman",
+  "dashboard.quick-poll-clear.label": "Burahin ang mga boto sa poll",
+  "dashboard.quick-poll-clear.action.confirm": "Burahin ang lahat ng boto sa mga poll sa pahinang ito? Makakaboto muli ang mga tao pagkatapos.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} boto ang binura",
+  "dashboard.quick-poll-insights.label": "Mga poll",
+  "dashboard.quick-poll-insights.action.title": "Mga resulta ng poll",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Mga poll na may boto"
+}

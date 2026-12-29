@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "活动",
+    "description": "搿个网站个活动：马上要开始个、日程、一个号头或者单个活动，一直是最新个。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "标题",
+        "description": "搿张日程表叫啥。"
+      },
+      {
+        "property": "layout",
+        "title": "布局",
+        "description": "“马上开始”是一张短列表；“日程”按日脚拿活动分组；“月”是一张日历。",
+        "options": {
+          "upcoming": "马上开始",
+          "agenda": "日程",
+          "month": "月",
+          "event": "单个活动"
+        }
+      },
+      {
+        "property": "group",
+        "title": "分组",
+        "description": "只显示搿个团队、板块或者专题，写法要搭“活动”界面里一样。空白就全部显示。"
+      },
+      {
+        "property": "category",
+        "title": "类别",
+        "description": "只显示搿个类别。空白就全部显示。"
+      },
+      {
+        "property": "limit",
+        "title": "显示几个",
+        "description": "一趟最多列几个活动。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "活动",
+        "description": "“单个活动”用个：活动个 ID。空白就显示下一个。"
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "拿订阅链接囥脱"
+      }
+    ]
+  }
+}

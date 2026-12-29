@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS او Atom فیډونه",
+  "plugin.description": "rss.xml او atom.xml د نویو پاڼو سره خپروي، څو لوستونکي سایټ تعقیب کړای شي.",
+  "settings.limit.title": "په فیډ کې پاڼې",
+  "settings.limit.description": "د جوړېدو د نېټې له مخې تر ټولو نوې پاڼې",
+  "settings.fullContent.title": "په Atom کې د پاڼې بشپړه منځپانګه",
+  "settings.fullContent.description": "بند: Atom یوازې لنډیز لري"
+}

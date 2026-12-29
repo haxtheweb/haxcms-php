@@ -1,0 +1,15 @@
+{
+  "plugin.title": "النشر عبر rsync",
+  "plugin.description": "تنسخ الموقع إلى خادم الويب الخاص بك باستخدام rsync، من زر «Deploy now» أو بعد كل حفظ.",
+  "settings.target.title": "الوجهة",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "منفذ SSH",
+  "settings.privateKey.title": "مفتاح SSH الخاص",
+  "settings.privateKey.description": "يُخزَّن على الخادم فقط ولا يُعرض مرة أخرى أبدًا",
+  "settings.deployOnCommit.title": "النشر بعد كل حفظ",
+  "settings.deployOnCommit.description": "تنسخ الموقع كلما حُفظ تغيير",
+  "settings.dryRun.title": "تشغيل تجريبي",
+  "settings.dryRun.description": "عرض ما سيُنسخ دون نسخه",
+  "admin.panel.title": "النشر عبر rsync",
+  "admin.panel.group": "النشر"
+}

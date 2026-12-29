@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-udrulning",
+  "plugin.description": "Kopierer webstedet til din egen webserver med rsync, fra knappen \"Deploy now\" eller efter hver lagring.",
+  "settings.target.title": "Destination",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-port",
+  "settings.privateKey.title": "Privat SSH-nøgle",
+  "settings.privateKey.description": "Gemmes kun på serveren og vises aldrig igen",
+  "settings.deployOnCommit.title": "Udrul efter hver lagring",
+  "settings.deployOnCommit.description": "Kopierer webstedet, hver gang en ændring gemmes",
+  "settings.dryRun.title": "Prøvekørsel",
+  "settings.dryRun.description": "Vis, hvad der ville blive kopieret, uden at kopiere",
+  "admin.panel.title": "rsync-udrulning",
+  "admin.panel.group": "Udgivelse"
+}

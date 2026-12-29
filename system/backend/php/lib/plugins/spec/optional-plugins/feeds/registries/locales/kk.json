@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS және Atom арналары",
+  "plugin.description": "Ең жаңа беттер бар rss.xml және atom.xml файлдарын жариялайды, сонда оқырмандар сайтты бақылай алады.",
+  "settings.limit.title": "Арнадағы беттер",
+  "settings.limit.description": "Жасалған күні бойынша ең жаңа беттер",
+  "settings.fullContent.title": "Atom ішінде беттің толық мазмұны",
+  "settings.fullContent.description": "Өшірулі: Atom тек қысқаша мазмұнды қамтиды"
+}

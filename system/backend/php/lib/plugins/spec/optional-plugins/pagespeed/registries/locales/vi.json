@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Điểm PageSpeed",
+  "plugin.description": "Hiện điểm Lighthouse của Google về tốc độ, khả năng tiếp cận, phương pháp hay nhất và SEO trong cài đặt SEO. Cần khóa API Google miễn phí, khóa này luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Khóa API PageSpeed Insights",
+  "settings.apiKey.description": "Lấy miễn phí từ bảng điều khiển Google Cloud: bật PageSpeed Insights API, rồi tạo khóa. Giới hạn khóa chỉ dùng cho API đó. Được giữ trên máy chủ; không bao giờ gửi đến trình duyệt."
+}

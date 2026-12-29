@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Przycisk „Remiksuj w HAX”",
+  "plugin.description": "Dodaje przycisk „Remiksuj w HAX” do stopki każdej strony, aby odwiedzający mogli otworzyć kopię witryny w HAX, gdy pozwala na to jej licencja.",
+  "plugin.enableOptions.region.title": "Miejsce przycisku",
+  "plugin.enableOptions.region.description": "Obszar stopki w motywie witryny. Większość motywów ma stopkę główną; niektóre mają też drugą.",
+  "plugin.enableOptions.region.options.footerPrimary": "Stopka",
+  "plugin.enableOptions.region.options.footerSecondary": "Druga stopka"
+}

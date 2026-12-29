@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-тер",
+  "plugin.description": "Бет немесе сайт өзгерген сайын өз URL мекенжайларыңызға қол қойылған JSON хабарламасын жібереді.",
+  "settings.endpoints.title": "Жіберілетін мекенжайлар",
+  "settings.endpoints.description": "Әр жолда бір https URL мекенжайы",
+  "settings.secret.title": "Қол қою құпия кілті",
+  "settings.secret.description": "Әр хабарламада осы тақырыпша болады: X-HAX-Signature: sha256=<HMAC of the body>"
+}

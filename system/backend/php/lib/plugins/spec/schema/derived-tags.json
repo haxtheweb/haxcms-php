@@ -5,6 +5,7 @@
   "stores-secrets": "settings:secret capability",
   "injects-output": "output:inject capability",
   "writes-files": "output:managedFiles capability",
+  "reads-all-sites": "sites:read capability (every site the person using it can open)",
   "reads-user-data": "users or userData capability",
   "single-runtime": "only one of nodejs/php (non-pack)",
   "tracks-users": "privacy.tracking is true",

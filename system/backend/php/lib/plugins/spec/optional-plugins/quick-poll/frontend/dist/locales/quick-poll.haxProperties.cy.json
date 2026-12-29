@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Pôl",
+    "description": "Cwestiwn heb ateb cywir, lle'r pwynt yw gweld sut atebodd pawb."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Cwestiwn",
+        "description": "Yr hyn a ofynnir i bawb. Does dim ateb cywir."
+      },
+      {
+        "property": "options",
+        "title": "Opsiynau",
+        "description": "Y dewisiadau i bleidleisio arnynt. Ychwanegwch o leiaf ddau.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsiwn"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Canlyniadau i'w gweld",
+        "description": "Pryd mae dysgwr yn gweld sut pleidleisiodd pawb.",
+        "options": {
+          "after": "Ar ôl pleidleisio",
+          "closed": "Ar ôl i'r pôl gau",
+          "never": "Hyfforddwr yn unig"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Yn cau",
+        "description": "Dyddiad ac amser y daw'r pleidleisio i ben. Gadewch yn wag ar gyfer pôl sy'n aros ar agor."
+      },
+      {
+        "property": "allowChange",
+        "title": "Caniatáu newid pleidlais",
+        "description": "Gadael i ddysgwr newid ei bleidlais yn ystod yr un ymweliad."
+      },
+      {
+        "property": "endpoint",
+        "title": "Cyfeiriad y canlyniadau",
+        "description": "Gadewch yn wag ar wefan HAXcms: mae'r ategyn Pôl cyflym yn llenwi ei gyfeiriad ei hun. Fel arall, cyfeiriad http neu https sy'n cyfrif pleidleisiau ac yn ateb gyda'r cyfansymiau."
+      }
+    ]
+  }
+}

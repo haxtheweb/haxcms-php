@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Jurnal",
+  "plugin.description": "Păstrează un istoric al avertismentelor și erorilor de pe server ale HAXcms și ale pluginurilor sale, cu un ecran pentru răsfoire, ștergere și export.",
+  "settings.maxEntries.title": "Intrări de păstrat",
+  "settings.maxEntries.description": "Peste acest număr, cele mai vechi intrări sunt eliminate",
+  "settings.level.title": "Cel mai mic nivel păstrat",
+  "settings.level.description": "Implicit, avertismente și erori; „Informație” păstrează totul, pentru a urmări o instalare locală în timp ce lucrezi",
+  "settings.level.options.info": "Informație",
+  "settings.level.options.warn": "Avertismente",
+  "settings.level.options.error": "Erori",
+  "settings.traces.title": "Înregistrează urme de execuție",
+  "settings.traces.description": "Păstrează urma fiecărei tranzacții: fiecare hook, domeniul de stocare, blocarea site-ului și fiecare fișier citit sau scris. Pentru o instalare locală sau de test în timp ce lucrezi; dezactivat implicit",
+  "settings.maxTraces.title": "Urme de păstrat",
+  "settings.maxTraces.description": "Peste acest număr, cele mai vechi urme sunt eliminate",
+  "admin.panel.title": "Jurnal",
+  "admin.panel.group": "Administrare"
+}

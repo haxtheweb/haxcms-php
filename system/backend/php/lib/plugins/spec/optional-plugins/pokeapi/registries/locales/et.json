@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Otsi redaktorist Pokémone ja lisa need interaktiivsete kaartidena, millel on näitajad, võimed ja häälitsused.",
+  "settings.apiBase.title": "PokeAPI aadress",
+  "settings.apiBase.description": "Jäta väärtuseks https://pokeapi.co/api/v2, kui sa ei käita oma PokeAPI koopiat",
+  "settings.apiKey.title": "Peegli võti",
+  "settings.apiKey.description": "Ainult enda majutatud peeglile, mis seda küsib. PokeAPI ise võtit ei vaja. Salvestatakse serveris, saadetakse ainult peeglile",
+  "settings.apiKeyHeader.title": "Peegli võtme päis",
+  "settings.apiKeyHeader.description": "Päringu päis, millest peegel võtme loeb",
+  "settings.cacheHours.title": "Säilita Pokémonide loendit (tundi)",
+  "settings.cacheHours.description": "PokeAPI palub klientidel kasutada vahemälu. Otsingud kasutavad salvestatud loendit, kuni see on nii vana"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Редактордон Pokémon издеп, аларды көрсөткүчтөрү, жөндөмдөрү жана үндөрү бар интерактивдүү карталар катары кыстарыңыз.",
+  "settings.apiBase.title": "PokeAPI дареги",
+  "settings.apiBase.description": "Өзүңүздүн PokeAPI көчүрмөңүздү иштетпесеңиз, https://pokeapi.co/api/v2 бойдон калтырыңыз",
+  "settings.apiKey.title": "Күзгү ачкычы",
+  "settings.apiKey.description": "Ачкыч сураган, өзүңүз жайгаштырган күзгү үчүн гана. PokeAPI'нин өзүнө ачкычтын кереги жок. Серверде сакталат, күзгүгө гана жөнөтүлөт",
+  "settings.apiKeyHeader.title": "Күзгү ачкычынын баш маалыматы",
+  "settings.apiKeyHeader.description": "Күзгү ачкычты окуган суроо-талаптын баш маалыматы",
+  "settings.cacheHours.title": "Pokémon тизмесин сактоо мөөнөтү (саат)",
+  "settings.cacheHours.description": "PokeAPI кардарлардан кэштөөнү суранат. Сакталган тизме ушунча убакытка эскиргенге чейин издөөлөр аны колдонот"
+}

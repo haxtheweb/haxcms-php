@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "페이지 의견",
+    "description": "페이지가 도움이 되었는지 독자에게 묻고 답변을 사이트 팀에 보냅니다"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "질문",
+        "description": "비워 두면 사이트의 질문 사용"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "‘예’ 버튼",
+        "description": "비워 두면 사이트의 레이블 사용"
+      },
+      {
+        "attribute": "no-label",
+        "title": "‘아니요’ 버튼",
+        "description": "비워 두면 사이트의 레이블 사용"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "댓글 입력란 숨기기"
+      },
+      {
+        "attribute": "repeat",
+        "title": "같은 방문 중에 독자가 다시 답할 수 있게 하기"
+      }
+    ]
+  }
+}

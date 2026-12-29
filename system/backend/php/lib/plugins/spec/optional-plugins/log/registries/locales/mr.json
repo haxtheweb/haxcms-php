@@ -1,0 +1,17 @@
+{
+  "plugin.title": "नोंदवही",
+  "plugin.description": "HAXcms आणि त्याच्या प्लगइन्समधील सर्व्हरवरील इशारे आणि त्रुटी यांचा इतिहास ठेवते, तसेच तो पानोपानी पाहण्यासाठी, हटवण्यासाठी आणि निर्यात करण्यासाठी स्क्रीन देते.",
+  "settings.maxEntries.title": "ठेवायच्या नोंदी",
+  "settings.maxEntries.description": "या संख्येपेक्षा जास्त झाल्यास सर्वात जुन्या नोंदी काढल्या जातात",
+  "settings.level.title": "ठेवला जाणारा सर्वात खालचा स्तर",
+  "settings.level.description": "पूर्वनिर्धारितपणे इशारे आणि त्रुटी; “माहिती” सर्व काही ठेवते, काम करताना स्थानिक इन्स्टॉलवर लक्ष ठेवण्यासाठी",
+  "settings.level.options.info": "माहिती",
+  "settings.level.options.warn": "इशारे",
+  "settings.level.options.error": "त्रुटी",
+  "settings.traces.title": "ट्रेस नोंदवा",
+  "settings.traces.description": "प्रत्येक व्यवहाराचा ट्रेस ठेवा: प्रत्येक हुक, स्टोरेज स्कोप, साइट लॉक आणि वाचलेली किंवा लिहिलेली प्रत्येक फाइल. काम करताना स्थानिक इन्स्टॉल किंवा चाचणी डिप्लॉयमेंटसाठी; पूर्वनिर्धारितपणे बंद",
+  "settings.maxTraces.title": "ठेवायचे ट्रेस",
+  "settings.maxTraces.description": "या संख्येपेक्षा जास्त झाल्यास सर्वात जुने ट्रेस काढले जातात",
+  "admin.panel.title": "नोंदवही",
+  "admin.panel.group": "प्रशासन"
+}

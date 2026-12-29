@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Otsi redaktorist Unsplashist ja lisa vabu fotosid. Juurdepääsuvõti jääb serverisse.",
+  "settings.apiKey.title": "Unsplashi juurdepääsuvõti",
+  "settings.apiKey.description": "Salvestatakse serveris; brauseritele ei saadeta kunagi"
+}

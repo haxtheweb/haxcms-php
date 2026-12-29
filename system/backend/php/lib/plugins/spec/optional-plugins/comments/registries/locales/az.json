@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Şərhlər",
+  "plugin.description": "Oxuculara səhifənin sonunda şərh yazmağa imkan verir. Ziyarətçilərin şərhləri redaktor təsdiq edənə qədər gözləyir.",
+  "plugin.staticFallback": "Statik nüsxələr təsdiqlənmiş şərhləri dərc anında olduğu kimi göstərir; şərh göndərmək və moderasiya üçün server lazımdır.",
+  "settings.guestComments.title": "Ziyarətçilər şərh yaza bilər",
+  "settings.guestComments.description": "Daxil olmayan şəxslər ad göstərməklə şərh yaza bilər. Onların şərhləri həmişə yoxlanış gözləyir",
+  "settings.moderation.title": "Yeni şərhləri yoxlanışa saxla",
+  "settings.moderation.description": "Redaktor olmayan, lakin daxil olmuş şəxslərin şərhləri də gözləyir",
+  "settings.anonymousRead.title": "Ziyarətçilər şərhləri oxuya bilər",
+  "settings.anonymousRead.description": "Daxil olmayan şəxslər təsdiqlənmiş şərhləri görür",
+  "settings.snapshot.title": "Təsdiqlənmiş şərhləri dərc olunan səhifələrə daxil et",
+  "settings.snapshot.description": "Statik hostinqdə şərhlər dərc anında olduğu kimi göstərilir",
+  "settings.maxPerHour.title": "Saatda ziyarətçi şərhləri",
+  "settings.maxPerHour.description": "Bütün saytın bir saatda qəbul etdiyi maksimum şərh sayı; limit olmaması üçün 0",
+  "admin.panel.title": "Şərhlər",
+  "admin.panel.group": "Məzmun"
+}

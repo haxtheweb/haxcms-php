@@ -1,0 +1,20 @@
+entities:
+  view:
+    description: A saved list of records, shown wherever a page embeds it
+    primaryKey: uuid
+    scope: site
+    store: views
+    shippable: true
+    requiredFields: [uuid, title, source]
+    fields:
+      uuid: { type: string }
+      title: { type: string }
+      description: { type: string }
+      source: { type: string, note: "pages, tags, or <plugin id>.<source> for one another plugin offers (views.source)" }
+      sourcePlugin: { type: object, note: "{ id, title } of the plugin that offers the source, so an editor can be told what to turn back on" }
+      filters: { type: array, note: "[{ field, op, value }], all of which must match" }
+      sort: { type: string, note: "a field, with - in front for descending; empty keeps the source's order" }
+      limit: { type: integer, note: "how many it shows, 1 to 200" }
+      fields: { type: array, note: "which fields each record shows; empty shows them all" }
+      display: { type: string, note: "one of site-view's displays" }
+      search: { type: boolean, note: "visitors get a search box" }

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Пас аз розигии меҳмон бо истифода аз ID-и ченкунӣ, ки барои ҳар сомона муқаррар шудааст, ба саҳифаҳои нашршуда Google Analytics илова мекунад.",
+  "settings.measurementId.title": "ID-и Google Analytics",
+  "settings.measurementId.description": "ID-и ченкунии шумо (G-XXXXXXXXXX ё шакли кӯҳнаи UA-XXXXX-Y). Analytics танҳо пас аз розигии меҳмонон бор мешавад."
+}

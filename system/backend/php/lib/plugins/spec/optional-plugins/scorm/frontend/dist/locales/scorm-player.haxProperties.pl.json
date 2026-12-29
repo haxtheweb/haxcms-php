@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kurs SCORM",
+    "description": "Lekcja SCORM, która odtwarza się na stronie i zachowuje miejsce i wynik każdego ucznia."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Tytuł",
+        "description": "Wyświetlany nad kursem. Zostaw puste, aby użyć tytułu podanego przez sam pakiet."
+      },
+      {
+        "property": "shape",
+        "title": "Kształt",
+        "description": "Kształt obszaru, w którym odtwarza się kurs.",
+        "options": {
+          "wide": "Szeroki (16:9)",
+          "classic": "Klasyczny (4:3)",
+          "tall": "Wysoki, dla kursu, który się przewija"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Identyfikator kursu",
+        "description": "Który z kursów SCORM tej witryny jest tu pokazywany. Dodasz go w Merlin za pomocą „Dodaj kurs SCORM”."
+      }
+    ]
+  }
+}

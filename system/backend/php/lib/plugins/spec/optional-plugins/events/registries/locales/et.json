@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Sündmused",
+  "plugin.description": "Hoiab saidi sündmused ja toimumiskohad ühes kohas, näitab neid mis tahes lehel ja laseb inimestel need oma kalendrisse tellida.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad sündmusi ja sisaldavad kalendrifaile sellisena, nagu need olid viimasel avaldamisel; sündmuste muutmiseks on vaja serverit.",
+  "settings.timeZone.title": "Ajavöönd",
+  "settings.timeZone.description": "Vöönd, milles kellaaegu sisestatakse ja näidatakse, näiteks America/New_York",
+  "admin.panel.title": "Sündmused",
+  "admin.panel.group": "Sisu"
+}

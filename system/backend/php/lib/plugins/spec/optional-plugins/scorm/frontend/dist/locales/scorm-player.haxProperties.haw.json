@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Papa SCORM",
+    "description": "He haʻawina SCORM e hoʻokani ʻia ma ka ʻaoʻao a mālama i ke wahi a me ka hopena o kēlā me kēia haumāna."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Poʻo inoa",
+        "description": "Hōʻike ʻia ma luna o ka papa. E waiho hakahaka no ke poʻo inoa a ka pūʻolo iho e hāʻawi ai."
+      },
+      {
+        "property": "shape",
+        "title": "Kinona",
+        "description": "Ke kinona o ke wahi e hoʻokani ʻia ai ka papa.",
+        "options": {
+          "wide": "Ākea (16:9)",
+          "classic": "Kuʻuna (4:3)",
+          "tall": "Kiʻekiʻe, no kahi papa e ʻōwili ana"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID papa",
+        "description": "ʻO ka papa SCORM hea o kēia kahua e hōʻike ana kēia. E hoʻohui i kekahi mai Merlin me Hoʻohui papa SCORM."
+      }
+    ]
+  }
+}

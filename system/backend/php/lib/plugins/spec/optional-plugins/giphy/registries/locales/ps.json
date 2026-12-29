@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "له سمونګر څخه په Giphy کې لټون وکړئ او متحرک انځورونه ځای پر ځای کړئ. API کیلي په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د Giphy API کیلي",
+  "settings.apiKey.description": "په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي"
+}

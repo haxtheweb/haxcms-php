@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ngā takahanga",
+  "plugin.description": "Ka pupuri i ngā takahanga me ngā wāhi takahanga o te pae ki te wāhi kotahi, ka whakaatu ki ngā whārangi katoa, ā, ka taea e te tangata te ohauru i tāna ake maramataka.",
+  "plugin.staticFallback": "Ka whakaatu ngā kape pateko i ngā takahanga, ka kawe hoki i ngā kōnae maramataka pērā i te whakaputanga whakamutunga; me whai tūmau te whakatika takahanga.",
+  "settings.timeZone.title": "Rohe wā",
+  "settings.timeZone.description": "Te rohe e patohia ai, e whakaatuhia ai ngā wā, pērā i a America/New_York",
+  "admin.panel.title": "Ngā takahanga",
+  "admin.panel.group": "Ihirangi"
+}

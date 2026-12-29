@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP sarbidea",
+  "plugin.description": "Onartzen dituzun AA agenteei HAXcms hau MCP bidez erabiltzeko aukera ematen die, irakurtzeko soilik, aldaketak baimendu ezean.",
+  "settings.serverUrl.title": "MCP zerbitzariaren URLa",
+  "settings.serverUrl.description": "Zure haxcms-mcp zerbitzariaren URL publikoa. Tokenak helbide honetarako bakarrik igortzen dira",
+  "settings.readOnly.title": "Agenteek irakurri bakarrik egin dezakete",
+  "settings.readOnly.description": "Lehenespenez aktibatuta. Desaktibatu onartzen dituzun agenteei edukia aldatzen, sortzen eta ezabatzen uzteko, ekintza bakoitza hori ere onartzen baduzu bakarrik"
+}

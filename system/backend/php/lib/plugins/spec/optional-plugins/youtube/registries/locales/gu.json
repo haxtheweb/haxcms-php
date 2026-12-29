@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "એડિટરમાંથી YouTube પર શોધો અને વીડિયો ઉમેરો, અને અહેવાલોમાં તેની અવધિ તથા કૅપ્શન જુઓ. API કી સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "YouTube Data API કી",
+  "settings.apiKey.description": "Google Cloud કન્સોલમાંથી (YouTube Data API v3). સર્વર પર રખાય છે; બ્રાઉઝરને ક્યારેય મોકલાતી નથી."
+}

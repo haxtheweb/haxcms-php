@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "صفحے پر رائے",
+    "description": "قارئین سے پوچھتا ہے کہ آیا صفحہ مددگار تھا اور ان کا جواب سائٹ ٹیم کو بھیجتا ہے"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "سوال",
+        "description": "خالی چھوڑنے پر سائٹ کا سوال"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«ہاں» بٹن",
+        "description": "خالی چھوڑنے پر سائٹ کا لیبل"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«نہیں» بٹن",
+        "description": "خالی چھوڑنے پر سائٹ کا لیبل"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "تبصرہ باکس چھپائیں"
+      },
+      {
+        "attribute": "repeat",
+        "title": "قاری کو اسی وزٹ میں دوبارہ جواب دینے دیں"
+      }
+    ]
+  }
+}

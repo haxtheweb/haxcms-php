@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Websites vergleichen",
+  "plugin.description": "Zeigt Seite für Seite, worin sich ähnliche Websites unterscheiden und welche wahrscheinlich die maßgebliche ist. Eine Website wird dabei nie geändert.",
+  "admin.panel.title": "Websites vergleichen",
+  "admin.panel.group": "Verwaltung"
+}

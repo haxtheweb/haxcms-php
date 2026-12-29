@@ -1,0 +1,20 @@
+{
+  "plugin.title": "સાઇટ ઘોષણા",
+  "plugin.description": "કોઈપણ થીમ પર, સાઇટના દરેક પેજની ટોચે સમાચારની એક લીટી અંતિમ તારીખ સુધી બતાવે છે; મુલાકાતીઓ તેને હટાવી શકે છે.",
+  "settings.title.title": "શીર્ષક",
+  "settings.title.description": "ઘાટા અક્ષરોમાં શરૂઆતનું વાક્યાંશ, સાદું લખાણ (વધુમાં વધુ 120 અક્ષરો).",
+  "settings.text.title": "લખાણ",
+  "settings.text.description": "ઘોષણા, સાદું લખાણ (વધુમાં વધુ 500 અક્ષરો).",
+  "settings.link.title": "લિંક",
+  "settings.link.description": "વૈકલ્પિક. http(s), mailto, અથવા આ સાઇટ પરનો કોઈ પાથ.",
+  "settings.linkText.title": "લિંકનું લખાણ",
+  "settings.linkText.description": "ડિફૉલ્ટ: “વધુ જાણો”.",
+  "settings.variant.title": "શૈલી",
+  "settings.variant.options.brand": "બ્રાન્ડ",
+  "settings.variant.options.neutral": "તટસ્થ",
+  "settings.variant.options.success": "સફળતા",
+  "settings.variant.options.warning": "ચેતવણી",
+  "settings.variant.options.danger": "જોખમ",
+  "settings.ends.title": "ક્યાં સુધી બતાવવું",
+  "settings.ends.description": "તેને બતાવવાનો છેલ્લો દિવસ (YYYY-MM-DD). ખાલી: હટાવાય ત્યાં સુધી."
+}

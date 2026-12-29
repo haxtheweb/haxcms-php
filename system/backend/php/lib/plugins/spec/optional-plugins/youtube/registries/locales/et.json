@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Otsi redaktorist YouTube'ist ja lisa videoid ning vaata jaotises Aruanded nende pikkust ja subtiitreid. API-võti jääb serverisse.",
+  "settings.apiKey.title": "YouTube Data API võti",
+  "settings.apiKey.description": "Google Cloudi konsoolist (YouTube Data API v3). Hoitakse serveris; brauseritele ei saadeta kunagi."
+}

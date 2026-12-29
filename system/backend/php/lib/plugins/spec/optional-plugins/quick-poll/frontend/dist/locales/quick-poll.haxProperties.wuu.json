@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "投票",
+    "description": "一只呒没标准答案个问题，要看个是大家哪能答。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "问题",
+        "description": "问大家个问题。呒没标准答案。"
+      },
+      {
+        "property": "options",
+        "title": "选项",
+        "description": "拿来投票个选项。至少加两个。",
+        "properties": [
+          {
+            "property": "label",
+            "title": "选项"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "结果啥辰光显示",
+        "description": "学习者啥辰光看得到大家哪能投。",
+        "options": {
+          "after": "投票以后",
+          "closed": "投票结束以后",
+          "never": "只有老师"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "截止",
+        "description": "投票停止个日脚搭时间。空白就一直开牢。"
+      },
+      {
+        "property": "allowChange",
+        "title": "允许改票",
+        "description": "让学习者辣同一趟访问里改自家个票。"
+      },
+      {
+        "property": "endpoint",
+        "title": "结果地址",
+        "description": "辣 HAXcms 网站上就空白：“快速投票”插件会自家填伊个地址。否则要填一个会数票、回总数个 http 或者 https 地址。"
+      }
+    ]
+  }
+}

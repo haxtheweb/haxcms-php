@@ -1,0 +1,17 @@
+{
+  "comments": "Athugasemdir",
+  "noneYet": "Engar athugasemdir enn.",
+  "someone": "Einhver",
+  "waiting": "Bíður yfirferðar",
+  "afterApproval": "Nafnið þitt og athugasemdin birtast hér eftir að ritstjóri samþykkir þau.",
+  "post": "Senda athugasemd",
+  "add": "Bæta við athugasemd",
+  "yourName": "Nafnið þitt",
+  "leaveEmpty": "Hafðu þetta autt",
+  "nameFirst": "Bættu fyrst við nafninu þínu.",
+  "commentFirst": "Skrifaðu fyrst athugasemd.",
+  "notReached": "Þetta náði ekki til vefsins. Athugaðu tenginguna og reyndu aftur.",
+  "notTaken": "Vefurinn gat ekki tekið við athugasemdinni þinni núna. Reyndu aftur eftir augnablik.",
+  "thanksWaiting": "Takk. Athugasemdin þín bíður yfirferðar.",
+  "posted": "Athugasemdin þín hefur verið birt."
+}

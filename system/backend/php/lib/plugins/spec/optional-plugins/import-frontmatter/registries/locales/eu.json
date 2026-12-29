@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Front matter inportatzea (YAML, TOML, JSON)",
+  "plugin.description": "Orrien front matter eta gunearen konfigurazioa (YAML, TOML edo JSON) datu gisa irakurtzen ditu, gune-inportatzaileentzat."
+}

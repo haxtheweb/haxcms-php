@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM курслары",
+  "plugin.description": "Сайтка SCORM пакетын өсти һәм аны биттә уйната, һәр укучының туктаган урынын һәм нәтиҗәсен саклый.",
+  "plugin.staticFallback": "Статик күчермәләр курсларны уйната һәм һәр укучының туктаган урынын аның браузерында саклый; пакет өстәү өчен сервер кирәк.",
+  "admin.panel.title": "SCORM курслары",
+  "admin.panel.group": "Эчтәлек",
+  "merlin.scorm-add-course.option.title": "SCORM курсы өстәү",
+  "merlin.scorm-add-course.option.value.placeholder": "Бу сайттан курс табыгыз"
+}

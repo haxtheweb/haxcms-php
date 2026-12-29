@@ -1,0 +1,19 @@
+{
+  "signIn": "Ngena",
+  "userName": "Igama lomsebenzisi",
+  "password": "Iphasiwedi",
+  "wrongPassword": "Elo gama lomsebenzisi nephasiwedi azisebenzanga.",
+  "notReached": "Le sayithi ayikwazanga kufikelelwa. Zama kwakhona.",
+  "signInToContinue": "Ngena ukuze uqhubeke",
+  "appWants": "I-app ifuna ukusebenzisa le sayithi njengawe. Ngena ubone into eyicelayo.",
+  "cannotApprove": "Esi sicelo asinakuvunywa",
+  "nothingApproved": "Akukho nto ivunyiweyo. Ungalivala eli phepha.",
+  "approve": "Vuma",
+  "doNotApprove": "Musa ukuvuma",
+  "approved": "Kuvunyiwe",
+  "notApproved": "Akuvunywanga",
+  "goingBack": "Sikubuyisela kwi-app.",
+  "answerNotReached": "Oko akufikanga kule sayithi. Zama kwakhona.",
+  "letApp": "Uvumela i-{app} isebenzise le sayithi njengawe?",
+  "ifYouApprove": "Ukuba uyavuma, ubuyela ku-{address}. I-app izinike igama layo; le sayithi ayilihlolanga. Ungayirhoxisa le mvume nanini na kwiiPlagi, OAuth."
+}

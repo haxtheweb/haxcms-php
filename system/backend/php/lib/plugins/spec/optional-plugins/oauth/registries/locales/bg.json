@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Позволява на други приложения да действат от името на даден човек с одобрени от него токени – с ограничен обхват и възможност за отнемане – вместо с паролата му.",
+  "settings.issuer.title": "URL адрес на издателя (Issuer URL)",
+  "settings.issuer.description": "Публичният базов URL адрес на този HAXcms (https://cms.example.edu). Задължително: ядрото все още няма общосистемен публичен URL адрес, който да прочете",
+  "settings.accessTokenMinutes.title": "Валидност на токените за достъп (минути)",
+  "settings.accessTokenMinutes.description": "Нарочно кратка; клиентите ги подновяват сами",
+  "settings.refreshTokenDays.title": "Валидност на токените за опресняване (дни)",
+  "settings.refreshTokenDays.description": "Всяка употреба заменя токена за опресняване (ротация)",
+  "settings.dynamicRegistration.title": "Разрешаване на приложенията да се регистрират сами",
+  "settings.dynamicRegistration.description": "RFC 7591. Нужно за конектори, които не могат да бъдат регистрирани предварително; изключено, докато не го изберете",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Администриране"
+}

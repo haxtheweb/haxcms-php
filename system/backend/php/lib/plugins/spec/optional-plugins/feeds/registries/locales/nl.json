@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- en Atom-feeds",
+  "plugin.description": "Publiceert rss.xml en atom.xml met de nieuwste pagina's, zodat lezers de site kunnen volgen.",
+  "settings.limit.title": "Pagina's in de feed",
+  "settings.limit.description": "De nieuwste pagina's op aanmaakdatum",
+  "settings.fullContent.title": "Volledige pagina-inhoud in Atom",
+  "settings.fullContent.description": "Uit: Atom bevat alleen de samenvatting"
+}

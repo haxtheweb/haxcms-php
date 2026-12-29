@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ligeann sé d’aipeanna eile gníomhú thar ceann duine le comharthaí a cheadaíonn an duine sin, a bhfuil scóip leo agus is féidir a chúlghairm, in ionad a bpasfhocail.",
+  "settings.issuer.title": "URL an eisitheora",
+  "settings.issuer.description": "Bun-URL poiblí an HAXcms seo (https://cms.example.edu). Riachtanach: níl URL poiblí ar leibhéal an chórais ag an gcroíchóras le léamh go fóill",
+  "settings.accessTokenMinutes.title": "Saolré na gcomharthaí rochtana (nóiméid)",
+  "settings.accessTokenMinutes.description": "Gearr d’aon turas; athnuann na cliaint iad",
+  "settings.refreshTokenDays.title": "Saolré na gcomharthaí athnuachana (laethanta)",
+  "settings.refreshTokenDays.description": "Cuirtear comhartha athnuachana nua in áit an tseancheann le gach úsáid (rothlú)",
+  "settings.dynamicRegistration.title": "Lig d’aipeanna iad féin a chlárú",
+  "settings.dynamicRegistration.description": "RFC 7591. Teastaíonn sé ó nascóirí nach féidir a réamhchlárú; as go dtí go roghnaíonn tú é",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Riarachán"
+}

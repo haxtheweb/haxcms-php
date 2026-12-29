@@ -1,0 +1,17 @@
+{
+  "plugin.title": "দ্রুত পোল",
+  "plugin.description": "একটি পোল ব্লক, যার ভোট সার্ভারে গোনা হয়; পোল অনুমতি দিলে শিক্ষার্থীরা ফলাফল দেখতে পায় এবং সম্পাদকেরা ভোট রিসেট করতে পারেন।",
+  "plugin.staticFallback": "স্ট্যাটিক কপিতেও পোল দেখায় এবং পাঠকের ভোট সেই ব্রাউজারেই রাখে; ভোট গোনা ও ফলাফল দেখানোর জন্য সার্ভার প্রয়োজন।",
+  "settings.anonymousVoting.title": "দর্শকদের সাইন ইন ছাড়াই ভোট দিতে দিন",
+  "settings.anonymousVoting.description": "চালু: দর্শকের ব্রাউজার একটি এলোমেলো কী পায়, যাতে একটি ব্রাউজার একবারই গোনা হয় (শুধু হ্যাশ হিসেবে সংরক্ষিত)। বন্ধ: শুধু সাইন ইন করা ব্যক্তিরা ভোট দিতে পারেন",
+  "settings.maxPerHour.title": "প্রতি ঘণ্টায় সর্বোচ্চ ভোট",
+  "settings.maxPerHour.description": "পুরো সাইটের জন্য ভোটের বন্যা ঠেকানোর ব্যবস্থা; কে ভোট দিল তা রেকর্ড না করেই গোনা হয়। 0 দিলে এটি বন্ধ হয়",
+  "admin.panel.title": "দ্রুত পোল",
+  "admin.panel.group": "কনটেন্ট",
+  "dashboard.quick-poll-clear.label": "পোলের ভোট মুছুন",
+  "dashboard.quick-poll-clear.action.confirm": "এই পৃষ্ঠার পোলগুলোর সব ভোট মুছবেন? পরে সবাই আবার ভোট দিতে পারবেন।",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}}টি ভোট মোছা হয়েছে",
+  "dashboard.quick-poll-insights.label": "পোল",
+  "dashboard.quick-poll-insights.action.title": "পোলের ফলাফল",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ভোট পড়া পোল"
+}

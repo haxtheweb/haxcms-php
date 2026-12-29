@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Аз муҳаррир дар Giphy ҷустуҷӯ мекунад ва тасвирҳои аниматсионӣ мегузорад. Калиди API дар сервер мемонад.",
+  "settings.apiKey.title": "Калиди API-и Giphy",
+  "settings.apiKey.description": "Дар сервер нигоҳ дошта мешавад; ҳеҷ гоҳ ба браузерҳо фиристода намешавад"
+}

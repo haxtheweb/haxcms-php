@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Àwọn webhook",
+  "plugin.description": "Ó ń fi ọ̀rọ̀ JSON tí a fọwọ́ sí ránṣẹ́ sí àwọn URL tìrẹ nígbàkigbà tí ojú-ìwé kan tàbí ojú-òpó náà bá yí padà.",
+  "settings.endpoints.title": "Fi ránṣẹ́ sí",
+  "settings.endpoints.description": "URL https kan ní ìlà kan",
+  "settings.secret.title": "Àṣírí ìfọwọ́sí",
+  "settings.secret.description": "Ọ̀rọ̀ kọ̀ọ̀kan ń gbé X-HAX-Signature: sha256=<HMAC of the body>"
+}

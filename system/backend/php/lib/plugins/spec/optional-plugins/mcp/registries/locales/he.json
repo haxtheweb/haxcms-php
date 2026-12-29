@@ -1,0 +1,8 @@
+{
+  "plugin.title": "גישת MCP",
+  "plugin.description": "מאפשר לסוכני AI שאתם מאשרים להשתמש ב-HAXcms זה דרך MCP, לקריאה בלבד אלא אם תתירו שינויים.",
+  "settings.serverUrl.title": "כתובת URL של שרת MCP",
+  "settings.serverUrl.description": "כתובת ה-URL הציבורית של שרת haxcms-mcp שלכם. אסימונים מונפקים לכתובת זו בלבד",
+  "settings.readOnly.title": "סוכנים יכולים לקרוא בלבד",
+  "settings.readOnly.description": "מופעל כברירת מחדל. כבו כדי לאפשר לסוכנים שאתם מאשרים לשנות, ליצור ולמחוק תוכן, כל פעולה רק אם תאשרו גם אותה"
+}

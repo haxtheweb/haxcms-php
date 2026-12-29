@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Iqoqela okuthunyelwe kwakamuva okuvela kuziphakeli ze-RSS ne-Atom zamanye amasayithi ekubukeni okukodwa.",
+  "plugin.staticFallback": "Amakhophi angaguquki abonisa lokho obekukhona ekushicilelweni kokugcina.",
+  "settings.feeds.title": "Iziphakeli",
+  "settings.feeds.description": "Ikheli lesiphakeli esisodwa se-RSS noma se-Atom kulayini ngamunye",
+  "settings.minutes.title": "Imizuzu phakathi kokuhlola",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Okuqukethwe"
+}

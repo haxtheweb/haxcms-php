@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ātrā aptauja",
+  "plugin.description": "Aptaujas bloks, kura balsis skaita serverī, ar rezultātiem izglītojamajiem, kad aptauja to atļauj, un atiestatīšanu redaktoriem.",
+  "plugin.staticFallback": "Statiskajās kopijās aptauja joprojām tiek rādīta un lasītāja balss saglabājas tajā pārlūkā; balsu skaitīšanai un rezultātu rādīšanai vajadzīgs serveris.",
+  "settings.anonymousVoting.title": "Ļaut apmeklētājiem balsot bez pierakstīšanās",
+  "settings.anonymousVoting.description": "Ieslēgts: apmeklētāja pārlūks saņem nejaušu atslēgu, lai viens pārlūks tiktu skaitīts vienreiz (glabā tikai jaucējvērtību). Izslēgts: balsot var tikai pierakstījušies cilvēki",
+  "settings.maxPerHour.title": "Lielākais balsu skaits stundā",
+  "settings.maxPerHour.description": "Visas vietnes aizsardzība pret pārpludināšanu: skaita, nefiksējot, kurš balsoja. 0 to izslēdz",
+  "admin.panel.title": "Ātrā aptauja",
+  "admin.panel.group": "Saturs",
+  "dashboard.quick-poll-clear.label": "Notīrīt aptauju balsis",
+  "dashboard.quick-poll-clear.action.confirm": "Vai notīrīt visas šīs lapas aptauju balsis? Pēc tam cilvēki varēs balsot vēlreiz.",
+  "dashboard.quick-poll-clear.action.done": "Notīrītās balsis: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Aptaujas",
+  "dashboard.quick-poll-insights.action.title": "Aptauju rezultāti",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Aptaujas ar balsīm"
+}

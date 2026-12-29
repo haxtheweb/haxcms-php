@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "संपादकातून Vimeo वर शोधा आणि व्हिडिओ घाला. प्रवेश टोकन सर्व्हरवरच राहते.",
+  "settings.apiKey.title": "Vimeo प्रवेश टोकन",
+  "settings.apiKey.description": "सर्व्हरवर साठवली जाते; ब्राउझरकडे कधीही पाठवली जात नाही"
+}

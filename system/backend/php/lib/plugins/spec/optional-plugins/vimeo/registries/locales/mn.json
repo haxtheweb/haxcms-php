@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Засварлагчаас Vimeo-оос хайж, видео оруулна. Хандалтын токен сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "Vimeo хандалтын токен",
+  "settings.apiKey.description": "Сервер дээр хадгалагдана; хөтөч рүү хэзээ ч илгээхгүй"
+}

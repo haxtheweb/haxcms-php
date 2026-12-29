@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Ieškokite YouTube iš redaktoriaus ir įterpkite vaizdo įrašus, o jų trukmę ir subtitrus matykite Ataskaitose. API raktas lieka serveryje.",
+  "settings.apiKey.title": "YouTube Data API raktas",
+  "settings.apiKey.description": "Iš Google Cloud konsolės (YouTube Data API v3). Saugomas serveryje; niekada nesiunčiamas į naršykles."
+}

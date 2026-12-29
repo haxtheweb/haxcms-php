@@ -1,0 +1,20 @@
+{
+  "plugin.title": "தள அறிவிப்பு",
+  "plugin.description": "எந்தத் தீமிலும், இறுதித் தேதி வரை, தளத்தின் ஒவ்வொரு பக்கத்தின் மேலேயும் ஒரு வரிச் செய்தியைக் காட்டுகிறது; பார்வையாளர்கள் அதை மூடலாம்.",
+  "settings.title.title": "தலைப்பு",
+  "settings.title.description": "தடித்த தொடக்கச் சொற்றொடர், எளிய உரை (120 எழுத்துகள் வரை).",
+  "settings.text.title": "உரை",
+  "settings.text.description": "அறிவிப்பு, எளிய உரை (500 எழுத்துகள் வரை).",
+  "settings.link.title": "இணைப்பு",
+  "settings.link.description": "விருப்பத்தேர்வு. http(s), mailto, அல்லது இந்தத் தளத்தில் உள்ள ஒரு பாதை.",
+  "settings.linkText.title": "இணைப்பு உரை",
+  "settings.linkText.description": "இயல்பாக “மேலும் அறிக”.",
+  "settings.variant.title": "பாணி",
+  "settings.variant.options.brand": "பிராண்ட்",
+  "settings.variant.options.neutral": "நடுநிலை",
+  "settings.variant.options.success": "வெற்றி",
+  "settings.variant.options.warning": "எச்சரிக்கை",
+  "settings.variant.options.danger": "ஆபத்து",
+  "settings.ends.title": "எதுவரை காட்ட வேண்டும்",
+  "settings.ends.description": "காட்ட வேண்டிய கடைசி நாள் (YYYY-MM-DD). காலியாக இருந்தால்: நீக்கும் வரை."
+}

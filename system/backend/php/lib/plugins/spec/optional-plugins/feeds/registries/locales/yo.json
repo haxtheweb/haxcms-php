@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Àwọn feed RSS àti Atom",
+  "plugin.description": "Ó ń ṣàtẹ̀jáde rss.xml àti atom.xml pẹ̀lú àwọn ojú-ìwé tuntun jùlọ, kí àwọn òǹkàwé lè máa tẹ̀lé ojú-òpó náà.",
+  "settings.limit.title": "Àwọn ojú-ìwé nínú feed",
+  "settings.limit.description": "Àwọn ojú-ìwé tuntun jùlọ gẹ́gẹ́ bí ọjọ́ ìṣẹ̀dá",
+  "settings.fullContent.title": "Àkóónú ojú-ìwé lẹ́kùn-ún-rẹ́rẹ́ nínú Atom",
+  "settings.fullContent.description": "Pa: Atom yóò gbé àkópọ̀ nìkan"
+}

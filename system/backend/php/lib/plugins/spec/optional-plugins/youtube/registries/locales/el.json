@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Αναζητήστε στο YouTube από τον επεξεργαστή και εισαγάγετε βίντεο, και δείτε τη διάρκεια και τους υποτίτλους τους στις Αναφορές. Το κλειδί API μένει στον διακομιστή.",
+  "settings.apiKey.title": "Κλειδί API του YouTube Data",
+  "settings.apiKey.description": "Από την κονσόλα Google Cloud (YouTube Data API v3). Φυλάσσεται στον διακομιστή· δεν αποστέλλεται ποτέ σε προγράμματα περιήγησης."
+}

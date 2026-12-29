@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ਪ੍ਰਕਾਸ਼ਨ ਸ਼ਡਿਊਲਰ",
+  "plugin.description": "ਲੇਖਕਾਂ ਵੱਲੋਂ ਤੈਅ ਸਮੇਂ 'ਤੇ ਪੰਨੇ ਪ੍ਰਕਾਸ਼ਿਤ ਅਤੇ ਅਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ।",
+  "settings.timeZone.title": "ਸਮਾਂ ਖੇਤਰ",
+  "settings.timeZone.description": "ਉਹ ਖੇਤਰ ਜਿਸ ਦੇ ਸਮੇਂ ਤੁਸੀਂ ਲਿਖਦੇ ਹੋ, ਜਿਵੇਂ America/New_York",
+  "admin.panel.title": "ਪ੍ਰਕਾਸ਼ਨ ਸ਼ਡਿਊਲਰ",
+  "admin.panel.group": "ਸਮੱਗਰੀ"
+}

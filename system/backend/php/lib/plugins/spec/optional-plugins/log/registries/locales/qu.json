@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Qillqasqa registro",
+  "plugin.description": "HAXcms nisqapa pluginninkunapapas servidor ladopi paqtataq willaykunata pantaykunatapas waqaychan, huk pantallawan p'anqan p'anqan qhawanapaq, pichanapaq, lluqsichinapaq.",
+  "settings.maxEntries.title": "Waqaychanapaq qillqasqakuna",
+  "settings.maxEntries.description": "Kay yupaymanta aswan kaptinqa ñawpaq qillqasqakuna wikch'usqa",
+  "settings.level.title": "Aswan uray waqaychasqa nivel",
+  "settings.level.description": "Kikinmanta paqtataq willaykuna pantaykunapas; «Willakuy» llapanta waqaychan, llamk'achkaspa local churayta qhawanapaq",
+  "settings.level.options.info": "Willakuy",
+  "settings.level.options.warn": "Paqtataq willaykuna",
+  "settings.level.options.error": "Pantaykuna",
+  "settings.traces.title": "Yupikunata qillqay",
+  "settings.traces.description": "Sapa transaccionpa yupinta waqaychay: sapa hook, waqaychana suyu, kitipa wichq'aynin, sapa ñawinchasqa utaq qillqasqa willañiqi. Llamk'achkaspa local utaq prueba churaypaq; kikinmanta wañusqa",
+  "settings.maxTraces.title": "Waqaychanapaq yupikuna",
+  "settings.maxTraces.description": "Kay yupaymanta aswan kaptinqa ñawpaq yupikuna wikch'usqa",
+  "admin.panel.title": "Qillqasqa registro",
+  "admin.panel.group": "Kamachiy"
+}

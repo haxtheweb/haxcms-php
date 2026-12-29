@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "અન્ય સાઇટ્સની RSS અને Atom ફીડમાંથી તાજેતરની પોસ્ટ એક વ્યૂમાં ભેગી કરે છે.",
+  "plugin.staticFallback": "સ્થિર નકલો છેલ્લા પ્રકાશન વખતે જે હતું તે બતાવે છે.",
+  "settings.feeds.title": "ફીડ",
+  "settings.feeds.description": "દરેક લીટી પર એક RSS અથવા Atom ફીડનું સરનામું",
+  "settings.minutes.title": "તપાસ વચ્ચેની મિનિટો",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "સામગ્રી"
+}

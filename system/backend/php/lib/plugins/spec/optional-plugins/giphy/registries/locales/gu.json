@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "એડિટરમાંથી Giphy પર શોધો અને એનિમેટેડ છબીઓ ઉમેરો. API કી સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "Giphy API કી",
+  "settings.apiKey.description": "સર્વર પર સંગ્રહિત; બ્રાઉઝરને ક્યારેય મોકલાતી નથી"
+}

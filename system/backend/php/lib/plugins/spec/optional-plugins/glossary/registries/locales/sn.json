@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Duramazwi remazwi",
+  "plugin.description": "Chinochengeta duramazwi resaiti uye chinotsanangura izwi rimwe nerimwe parinotanga kuoneka papeji.",
+  "plugin.staticFallback": "Mapeji akaburitswa anotakura tsananguro imwe neimwe mukati mepeji; kugadzirisa duramazwi chete ndiko kunoda seva.",
+  "cli.list.summary": "Nyora duramazwi resaiti"
+}

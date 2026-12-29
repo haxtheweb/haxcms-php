@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Žurnāls",
+  "plugin.description": "Saglabā HAXcms un tā spraudņu servera puses brīdinājumu un kļūdu vēsturi, ar ekrānu, kurā to pāršķirstīt, dzēst un eksportēt.",
+  "settings.maxEntries.title": "Saglabājamo ierakstu skaits",
+  "settings.maxEntries.description": "Pārsniedzot šo skaitu, vecākie ieraksti tiek dzēsti",
+  "settings.level.title": "Zemākais saglabātais līmenis",
+  "settings.level.description": "Pēc noklusējuma – brīdinājumi un kļūdas; informācijas līmenis saglabā visu, lai darba laikā varētu vērot lokālu instalāciju",
+  "settings.level.options.info": "Informācija",
+  "settings.level.options.warn": "Brīdinājumi",
+  "settings.level.options.error": "Kļūdas",
+  "settings.traces.title": "Ierakstīt trasējumus",
+  "settings.traces.description": "Saglabāt katras transakcijas trasējumu: katru āķi, krātuves tvērumu, vietnes slēdzeni un katru nolasīto vai ierakstīto failu. Lokālai instalācijai vai testa videi, kamēr strādājat; pēc noklusējuma izslēgts",
+  "settings.maxTraces.title": "Saglabājamo trasējumu skaits",
+  "settings.maxTraces.description": "Pārsniedzot šo skaitu, vecākie trasējumi tiek dzēsti",
+  "admin.panel.title": "Žurnāls",
+  "admin.panel.group": "Administrēšana"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "අඩවි නිවේදනය",
+  "plugin.description": "ඕනෑම තේමාවක, අවසන් දිනයක් දක්වා, අඩවියක සෑම පිටුවකම ඉහළින් එක් පේළියක පුවතක් පෙන්වයි; අමුත්තන්ට එය ඉවත දැමිය හැක.",
+  "settings.title.title": "මාතෘකාව",
+  "settings.title.description": "තද අකුරු ආරම්භක වාක්‍ය ඛණ්ඩය, සරල පෙළ (අක්ෂර 120 දක්වා).",
+  "settings.text.title": "පෙළ",
+  "settings.text.description": "නිවේදනය, සරල පෙළ (අක්ෂර 500 දක්වා).",
+  "settings.link.title": "සබැඳිය",
+  "settings.link.description": "විකල්පයි. http(s), mailto, හෝ මෙම අඩවියේ මාර්ගයක්.",
+  "settings.linkText.title": "සබැඳි පෙළ",
+  "settings.linkText.description": "පෙරනිමිය “වැඩි විස්තර”.",
+  "settings.variant.title": "විලාසය",
+  "settings.variant.options.brand": "වෙළඳ නාමය",
+  "settings.variant.options.neutral": "උදාසීන",
+  "settings.variant.options.success": "සාර්ථකත්වය",
+  "settings.variant.options.warning": "අනතුරු ඇඟවීම",
+  "settings.variant.options.danger": "අන්තරාය",
+  "settings.ends.title": "කවදා දක්වා පෙන්විය යුතුද",
+  "settings.ends.description": "එය පෙන්විය යුතු අවසන් දිනය (YYYY-MM-DD). හිස් නම්: ඉවත් කරන තෙක්."
+}

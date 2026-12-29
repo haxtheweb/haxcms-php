@@ -1,0 +1,7 @@
+{
+  "plugin.title": "スパム対策",
+  "plugin.description": "リンクが多すぎるコメントは拒否し、禁止語を含むコメントは確認待ちにします。",
+  "settings.maxLinks.title": "コメントに含められるリンク数",
+  "settings.blockedWords.title": "次を含むコメントを保留する",
+  "settings.blockedWords.description": "1 行に 1 つの単語または語句を入力します。一致するコメントは確認待ちになります"
+}

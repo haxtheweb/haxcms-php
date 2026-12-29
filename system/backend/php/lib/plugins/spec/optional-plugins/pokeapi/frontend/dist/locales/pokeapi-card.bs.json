@@ -1,0 +1,17 @@
+{
+  "loading": "Učitavanje: {name}…",
+  "error": "Nije moguće učitati „{name}“. Provjerite ime ili broj.",
+  "empty": "Odaberite Pokémona po imenu ili broju.",
+  "hp": "HP",
+  "number": "Broj {n}",
+  "artwork": "Ilustracija: {name}",
+  "showBack": "Prikaži statistiku",
+  "showFront": "Prikaži prednju stranu",
+  "cry": "Pusti krik",
+  "stats": "Osnovne statistike",
+  "abilities": "Sposobnosti",
+  "hidden": "skrivena",
+  "height": "Visina",
+  "weight": "Težina",
+  "types": "Tipovi"
+}

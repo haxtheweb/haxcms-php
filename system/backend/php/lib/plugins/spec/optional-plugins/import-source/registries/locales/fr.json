@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Source d’importation (dépôt ou zip)",
+  "plugin.description": "Lit les fichiers d’un site depuis un dépôt GitHub ou une archive zip téléversée de celui-ci, pour les importateurs de sites."
+}

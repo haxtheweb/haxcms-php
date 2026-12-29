@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Eventi",
+    "description": "Gli eventi di questo sito: i prossimi appuntamenti, un'agenda, un mese o un singolo evento, sempre aggiornati."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Intestazione",
+        "description": "Come si chiama questo programma."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "«In programma» è un breve elenco; l'agenda raggruppa gli eventi per giorno; il mese è un calendario.",
+        "options": {
+          "upcoming": "In programma",
+          "agenda": "Agenda",
+          "month": "Mese",
+          "event": "Un evento"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gruppo",
+        "description": "Solo questa squadra, sezione o percorso, scritto come nella schermata Eventi. Se vuoto, li mostra tutti."
+      },
+      {
+        "property": "category",
+        "title": "Categoria",
+        "description": "Solo questa categoria. Se vuoto, le mostra tutte."
+      },
+      {
+        "property": "limit",
+        "title": "Quanti",
+        "description": "Il numero massimo di eventi da elencare insieme."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Evento",
+        "description": "Per «Un evento»: il suo id. Se vuoto, mostra il prossimo."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Nascondi il link di iscrizione"
+      }
+    ]
+  }
+}

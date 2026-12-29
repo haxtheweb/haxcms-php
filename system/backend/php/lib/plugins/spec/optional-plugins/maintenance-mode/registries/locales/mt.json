@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Modalità ta' manutenzjoni",
+  "plugin.description": "Juri lill-viżitaturi paġna ta' manutenzjoni u jwaqqaf temporanjament l-azzjonijiet tal-estensjonijiet u x-xogħlijiet skedati waqt li jaħdmu l-amministraturi.",
+  "settings.on.title": "Modalità ta' manutenzjoni mixgħula",
+  "settings.message.title": "Messaġġ għall-viżitaturi",
+  "settings.pauseJobs.title": "Waqqaf temporanjament ix-xogħlijiet skedati"
+}

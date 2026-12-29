@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Cerqueu a Giphy des de l'editor i inseriu imatges animades. La clau d'API es queda al servidor.",
+  "settings.apiKey.title": "Clau d'API de Giphy",
+  "settings.apiKey.description": "Es desa al servidor; no s'envia mai als navegadors"
+}

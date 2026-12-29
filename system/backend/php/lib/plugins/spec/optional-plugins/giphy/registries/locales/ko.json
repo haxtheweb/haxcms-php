@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "편집기에서 Giphy를 검색하고 움직이는 이미지를 삽입합니다. API 키는 서버에만 남습니다.",
+  "settings.apiKey.title": "Giphy API 키",
+  "settings.apiKey.description": "서버에 저장되며 브라우저로는 절대 전송되지 않습니다"
+}

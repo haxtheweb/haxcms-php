@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Programador de publicacións",
+  "plugin.description": "Publica e retira páxinas nos momentos que fixen os autores.",
+  "settings.timeZone.title": "Fuso horario",
+  "settings.timeZone.description": "O fuso das horas que escribes, como America/New_York",
+  "admin.panel.title": "Programador de publicacións",
+  "admin.panel.group": "Contido"
+}

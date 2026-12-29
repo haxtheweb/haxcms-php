@@ -1,0 +1,4 @@
+{
+  "plugin.title": "导入来源（仓库或者 zip）",
+  "plugin.description": "从 GitHub 仓库或者上传个 zip 包里读网站文件，拨网站导入工具用。"
+}

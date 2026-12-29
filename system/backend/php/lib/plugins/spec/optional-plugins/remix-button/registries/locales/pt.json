@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Botão “Remixar com o HAX”",
+  "plugin.description": "Adiciona um botão “Remixar com o HAX” ao rodapé de cada página, para que os visitantes possam abrir uma cópia do site no HAX quando a licença permitir.",
+  "plugin.enableOptions.region.title": "Onde o botão fica",
+  "plugin.enableOptions.region.description": "A região de rodapé do tema do site. A maioria dos temas tem o rodapé principal; alguns têm também um segundo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Rodapé",
+  "plugin.enableOptions.region.options.footerSecondary": "Segundo rodapé"
+}

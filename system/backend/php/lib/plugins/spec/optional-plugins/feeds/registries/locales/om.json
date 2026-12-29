@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feediiwwan RSS fi Atom",
+  "plugin.description": "Dubbistoonni marsariitii hordofuu akka danda'aniif rss.xml fi atom.xml fuulota haaraa waliin maxxansa.",
+  "settings.limit.title": "Fuulota feedii keessa jiran",
+  "settings.limit.description": "Fuulota guyyaa uumamaatiin haaraa ta'an",
+  "settings.fullContent.title": "Qabiyyee fuulaa guutuu Atom keessatti",
+  "settings.fullContent.description": "Cufaa: Atom cuunfaa qofa qabata"
+}

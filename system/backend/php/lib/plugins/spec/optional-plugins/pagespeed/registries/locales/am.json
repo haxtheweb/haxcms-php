@@ -1,0 +1,6 @@
+{
+  "plugin.title": "የPageSpeed ነጥቦች",
+  "plugin.description": "የGoogle Lighthouse ነጥቦችን ለፍጥነት፣ ለተደራሽነት፣ ለምርጥ አሠራሮችና ለSEO በSEO ቅንብሮች ውስጥ ያሳያል። ነጻ የGoogle API ቁልፍ ያስፈልገዋል፤ ቁልፉ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የPageSpeed Insights API ቁልፍ",
+  "settings.apiKey.description": "ከGoogle Cloud ኮንሶል በነጻ ይገኛል፦ PageSpeed Insights APIን ያብሩ፣ ከዚያ ቁልፍ ይፍጠሩ። ቁልፉን ለዚያ API ብቻ ይገድቡ። በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም።"
+}

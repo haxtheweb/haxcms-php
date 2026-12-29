@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Эълони сомона",
+  "plugin.description": "Дар болои ҳар саҳифаи сомона, дар ҳар мавзӯъ, то санаи анҷом як сатр хабар нишон медиҳад; меҳмонон метавонанд онро пӯшанд.",
+  "settings.title.title": "Сарлавҳа",
+  "settings.title.description": "Ибтидои ғафс, матни оддӣ (то 120 аломат).",
+  "settings.text.title": "Матн",
+  "settings.text.description": "Эълон, матни оддӣ (то 500 аломат).",
+  "settings.link.title": "Пайванд",
+  "settings.link.description": "Ихтиёрӣ. http(s), mailto ё масир дар ин сомона.",
+  "settings.linkText.title": "Матни пайванд",
+  "settings.linkText.description": "Бо нобаёнӣ «Бештар омӯзед».",
+  "settings.variant.title": "Услуб",
+  "settings.variant.options.brand": "Бренд",
+  "settings.variant.options.neutral": "Бетараф",
+  "settings.variant.options.success": "Муваффақият",
+  "settings.variant.options.warning": "Огоҳӣ",
+  "settings.variant.options.danger": "Хатар",
+  "settings.ends.title": "Нишон додан то",
+  "settings.ends.description": "Рӯзи охирини нишондиҳӣ (YYYY-MM-DD). Холӣ: то вақти нест кардан."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Źródło importu (repozytorium lub zip)",
+  "plugin.description": "Odczytuje pliki witryny z repozytorium GitHub lub z przesłanego archiwum zip repozytorium dla importerów witryn."
+}

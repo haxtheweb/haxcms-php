@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kursussen",
+  "plugin.description": "Foeget in SCORM-pakket ta oan in webstek en spilet it ôf op in side, en bewarret fan elke learling it plak en it resultaat.",
+  "plugin.staticFallback": "Statyske kopyen spylje de kursussen ôf en bewarje it plak fan elke learling yn dy syn browser; foar it tafoegjen fan in pakket is de server nedich.",
+  "admin.panel.title": "SCORM-kursussen",
+  "admin.panel.group": "Ynhâld",
+  "merlin.scorm-add-course.option.title": "SCORM-kursus tafoegje",
+  "merlin.scorm-add-course.option.value.placeholder": "Sykje in kursus op dizze webstek"
+}

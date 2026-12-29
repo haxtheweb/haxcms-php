@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Batani la \"Pangani mwatsopano ndi HAX\"",
+  "plugin.description": "Imawonjezera batani la \"Pangani mwatsopano ndi HAX\" pansi pa tsamba lililonse, kuti alendo athe kutsegula kope la webusayiti mu HAX chilolezo chake chikalola.",
+  "plugin.enableOptions.region.title": "Komwe batani limapita",
+  "plugin.enableOptions.region.description": "Dera la pansi pa tsamba la mawonekedwe a webusayiti. Mawonekedwe ambiri ali ndi malo aakulu a pansi pa tsamba; ena ali ndi achiwiri.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pansi pa tsamba",
+  "plugin.enableOptions.region.options.footerSecondary": "Pansi pa tsamba pachiwiri"
+}

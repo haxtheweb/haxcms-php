@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Redaktordan Unsplash-da axtarış edin və açıq lisenziyalı fotolar əlavə edin. Giriş açarı serverdə qalır.",
+  "settings.apiKey.title": "Unsplash giriş açarı",
+  "settings.apiKey.description": "Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir"
+}

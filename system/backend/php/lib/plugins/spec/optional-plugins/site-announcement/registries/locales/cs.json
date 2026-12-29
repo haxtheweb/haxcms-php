@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Oznámení na webu",
+  "plugin.description": "Zobrazuje jeden řádek novinek na začátku každé stránky webu, v libovolném motivu, do koncového data; návštěvníci ho mohou zavřít.",
+  "settings.title.title": "Název",
+  "settings.title.description": "Tučný úvod, prostý text (nejvýše 120 znaků).",
+  "settings.text.title": "Text",
+  "settings.text.description": "Text oznámení, prostý text (nejvýše 500 znaků).",
+  "settings.link.title": "Odkaz",
+  "settings.link.description": "Nepovinné. http(s), mailto nebo cesta na tomto webu.",
+  "settings.linkText.title": "Text odkazu",
+  "settings.linkText.description": "Výchozí je „Zjistit více“.",
+  "settings.variant.title": "Styl",
+  "settings.variant.options.brand": "Barva značky",
+  "settings.variant.options.neutral": "Neutrální",
+  "settings.variant.options.success": "Úspěch",
+  "settings.variant.options.warning": "Varování",
+  "settings.variant.options.danger": "Nebezpečí",
+  "settings.ends.title": "Zobrazovat do",
+  "settings.ends.description": "Poslední den zobrazení (YYYY-MM-DD). Prázdné: dokud nebude odstraněno."
+}

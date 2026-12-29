@@ -1,0 +1,4 @@
+{
+  "plugin.title": "الاستيراد من Hugo",
+  "plugin.description": "تحوّل موقع Hugo (مستودع GitHub أو ملف zip له) إلى موقع جديد، صفحة لكل صفحة محتوى."
+}

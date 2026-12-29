@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-Werte",
+  "plugin.description": "Zeigt in den SEO-Einstellungen die Lighthouse-Werte von Google für Geschwindigkeit, Barrierefreiheit, Best Practices und SEO. Benötigt einen kostenlosen Google-API-Schlüssel, der auf dem Server bleibt.",
+  "settings.apiKey.title": "PageSpeed Insights-API-Schlüssel",
+  "settings.apiKey.description": "Kostenlos in der Google Cloud Console: Aktiviere die PageSpeed Insights API und erstelle dann einen Schlüssel. Beschränke den Schlüssel auf diese API. Bleibt auf dem Server; wird nie an Browser gesendet."
+}

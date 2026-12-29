@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knappen Remiks med HAX",
+  "plugin.description": "Legger til knappen «Remiks med HAX» i bunnteksten på hver side, slik at besøkende kan åpne en kopi av nettstedet i HAX når lisensen tillater det.",
+  "plugin.enableOptions.region.title": "Hvor knappen plasseres",
+  "plugin.enableOptions.region.description": "Bunntekstområdet i temaet til nettstedet. De fleste temaer har hovedbunnteksten; noen har også en andre.",
+  "plugin.enableOptions.region.options.footerPrimary": "Bunntekst",
+  "plugin.enableOptions.region.options.footerSecondary": "Andre bunntekst"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Chọọ na YouTube site na ndezi ma tinye vidiyo, hụkwa ogologo ha na ndepụta okwu ha na Akụkọ. Igodo API na-anọ na sava.",
+  "settings.apiKey.title": "Igodo YouTube Data API",
+  "settings.apiKey.description": "Site na Google Cloud console (YouTube Data API v3). Edebere na sava; a naghị ezigara ya ihe nchọgharị ma ọlị."
+}

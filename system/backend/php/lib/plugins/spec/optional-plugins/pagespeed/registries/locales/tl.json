@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Mga score sa PageSpeed",
+  "plugin.description": "Ipinapakita sa mga setting ng SEO ang mga Lighthouse score ng Google para sa bilis, accessibility, pinakamahuhusay na gawi at SEO. Kailangan ng libreng Google API key, na nananatili sa server.",
+  "settings.apiKey.title": "API key ng PageSpeed Insights",
+  "settings.apiKey.description": "Libre mula sa Google Cloud console: i-on ang PageSpeed Insights API, saka gumawa ng key. Limitahan ang key sa API na iyon. Nananatili sa server; hindi kailanman ipinapadala sa mga browser."
+}

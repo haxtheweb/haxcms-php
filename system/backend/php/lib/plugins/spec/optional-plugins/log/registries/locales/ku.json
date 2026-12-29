@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Qeyd",
+  "plugin.description": "Dîroka hişyarî û çewtiyên aliyê serverê yên ji HAXcms û pêvekên wê digire, bi ekraneke ji bo rûpel bi rûpel nihêrtin, jêbirin û derxistinê.",
+  "settings.maxEntries.title": "Hejmara qeydên ku werin parastin",
+  "settings.maxEntries.description": "Qeydên herî kevn ên ji vê zêdetir têne jêbirin",
+  "settings.level.title": "Asta herî nizm a ku tê parastin",
+  "settings.level.description": "Wek standard hişyarî û çewtî; asta agahiyê her tiştî diparêze, ji bo şopandina sazkirineke herêmî di dema xebata te de",
+  "settings.level.options.info": "Agahî",
+  "settings.level.options.warn": "Hişyarî",
+  "settings.level.options.error": "Çewtî",
+  "settings.traces.title": "Şopan tomar bike",
+  "settings.traces.description": "Şopa her danûstandinê biparêze: her hook, çarçoveya depokirinê, qufla malperê û her pelê ku tê xwendin an nivîsandin. Ji bo sazkirineke herêmî an bicihkirineke ceribandinê di dema xebata te de; wek standard girtî ye",
+  "settings.maxTraces.title": "Hejmara şopên ku werin parastin",
+  "settings.maxTraces.description": "Şopên herî kevn ên ji vê zêdetir têne jêbirin",
+  "admin.panel.title": "Qeyd",
+  "admin.panel.group": "Rêveberî"
+}

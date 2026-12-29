@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Vótaíocht",
+    "description": "Ceist gan freagra ceart, arb é is aidhm léi a fheiceáil conas a d’fhreagair gach duine."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Ceist",
+        "description": "An cheist a chuirtear ar gach duine. Níl aon fhreagra ceart ann."
+      },
+      {
+        "property": "options",
+        "title": "Roghanna",
+        "description": "Na roghanna le vótáil orthu. Cuir dhá cheann ar a laghad leis.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Rogha"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Taispeántar na torthaí",
+        "description": "Cathain a fheiceann foghlaimeoir conas a vótáil gach duine.",
+        "options": {
+          "after": "Tar éis vótáil",
+          "closed": "Tar éis don vótaíocht dúnadh",
+          "never": "Don teagascóir amháin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Dúnann",
+        "description": "An dáta agus an t-am a stopann an vótáil. Fág folamh é do vótaíocht a fhanann oscailte."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ceadaigh vóta a athrú",
+        "description": "Lig d’fhoghlaimeoir a vóta a athrú le linn na cuairte céanna."
+      },
+      {
+        "property": "endpoint",
+        "title": "Seoladh na dtorthaí",
+        "description": "Fág folamh é ar shuíomh HAXcms: líonann an breiseán “Vótaíocht thapa” a sheoladh féin isteach. Murach sin, seoladh http nó https a chomhaireann vótaí agus a thugann na hiomláin mar fhreagra."
+      }
+    ]
+  }
+}

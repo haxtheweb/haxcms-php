@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Reuneix en una sola vista les darreres entrades dels canals RSS i Atom d'altres llocs.",
+  "plugin.staticFallback": "Les còpies estàtiques mostren el que hi havia en l'última publicació.",
+  "settings.feeds.title": "Canals",
+  "settings.feeds.description": "L'adreça d'un canal RSS o Atom a cada línia",
+  "settings.minutes.title": "Minuts entre comprovacions",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Contingut"
+}

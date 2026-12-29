@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "संपादकातून Pokémon शोधा आणि त्यांना आकडेवारी, क्षमता आणि आवाज असलेली परस्परसंवादी कार्डे म्हणून घाला.",
+  "settings.apiBase.title": "PokeAPI पत्ता",
+  "settings.apiBase.description": "तुम्ही PokeAPI ची स्वतःची प्रत चालवत नसाल तर https://pokeapi.co/api/v2 असेच राहू द्या",
+  "settings.apiKey.title": "मिरर की",
+  "settings.apiKey.description": "फक्त की मागणाऱ्या स्वतः होस्ट केलेल्या मिररसाठी. PokeAPI ला स्वतः कोणतीही की लागत नाही. सर्व्हरवर साठवली जाते, फक्त मिररकडे पाठवली जाते",
+  "settings.apiKeyHeader.title": "मिरर की हेडर",
+  "settings.apiKeyHeader.description": "मिरर ज्यातून की वाचतो तो रिक्वेस्ट हेडर",
+  "settings.cacheHours.title": "Pokémon यादी इतके तास ठेवा",
+  "settings.cacheHours.description": "PokeAPI क्लायंटना कॅशे करायला सांगते. साठवलेली यादी इतकी जुनी होईपर्यंत शोध तीच वापरतात"
+}

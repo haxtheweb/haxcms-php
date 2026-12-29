@@ -1,0 +1,19 @@
+{
+  "signIn": "Anmelden",
+  "userName": "Benutzername",
+  "password": "Passwort",
+  "wrongPassword": "Dieser Benutzername und dieses Passwort haben nicht funktioniert.",
+  "notReached": "Diese Website war nicht erreichbar. Versuche es erneut.",
+  "signInToContinue": "Zum Fortfahren anmelden",
+  "appWants": "Eine App möchte diese Website in deinem Namen nutzen. Melde dich an, um zu sehen, was sie anfragt.",
+  "cannotApprove": "Diese Anfrage kann nicht genehmigt werden",
+  "nothingApproved": "Nichts wurde genehmigt. Du kannst diese Seite schließen.",
+  "approve": "Genehmigen",
+  "doNotApprove": "Nicht genehmigen",
+  "approved": "Genehmigt",
+  "notApproved": "Nicht genehmigt",
+  "goingBack": "Du wirst zur App zurückgebracht.",
+  "answerNotReached": "Das ist nicht auf dieser Website angekommen. Versuche es erneut.",
+  "letApp": "Soll {app} diese Website in deinem Namen nutzen dürfen?",
+  "ifYouApprove": "Wenn du genehmigst, gehst du zurück zu {address}. Den Namen hat die App selbst angegeben; diese Website hat ihn nicht überprüft. Du kannst das jederzeit unter Plugins, OAuth zurücknehmen."
+}

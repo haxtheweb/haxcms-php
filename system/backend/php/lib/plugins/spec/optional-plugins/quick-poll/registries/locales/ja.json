@@ -1,0 +1,17 @@
+{
+  "plugin.title": "クイック投票",
+  "plugin.description": "投票がサーバーで集計される投票ブロックです。投票の設定で許可されていれば学習者に結果を表示でき、編集者は票をリセットできます。",
+  "plugin.staticFallback": "静的コピーでも投票は表示され、読者の投票はそのブラウザーに保存されます。票の集計と結果の表示にはサーバーが必要です。",
+  "settings.anonymousVoting.title": "訪問者がサインインせずに投票できるようにする",
+  "settings.anonymousVoting.description": "オン: 1 つのブラウザーが 1 回だけ数えられるように、訪問者のブラウザーにランダムなキーを割り当てます（保存されるのはハッシュのみです）。オフ: サインインしている人だけが投票できます",
+  "settings.maxPerHour.title": "1 時間あたりの最大投票数",
+  "settings.maxPerHour.description": "サイト全体を大量送信から守る制限です。誰が投票したかは記録せずに数えます。0 でオフになります",
+  "admin.panel.title": "クイック投票",
+  "admin.panel.group": "コンテンツ",
+  "dashboard.quick-poll-clear.label": "投票の票を消去",
+  "dashboard.quick-poll-clear.action.confirm": "このページの投票のすべての票を消去しますか？消去後はもう一度投票できるようになります。",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} 票を消去しました",
+  "dashboard.quick-poll-insights.label": "投票",
+  "dashboard.quick-poll-insights.action.title": "投票結果",
+  "dashboard.quick-poll-insights.action.sections.0.title": "票のある投票"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "တည်းဖြတ်ကိရိယာမှ Flickr တွင် ရှာပြီး လိုင်စင်အလိုက် စစ်ထုတ်ထားသော ဓာတ်ပုံများကို ထည့်ပါ။ API ကီးသည် ဆာဗာပေါ်တွင်သာ ရှိနေသည်။",
+  "settings.apiKey.title": "Flickr API ကီး",
+  "settings.apiKey.description": "ဆာဗာပေါ်တွင် သိမ်းထားသည်; ဘရောက်ဇာများသို့ ဘယ်တော့မျှ မပို့ပါ"
+}

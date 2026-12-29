@@ -1,0 +1,17 @@
+{
+  "plugin.title": "लॉग",
+  "plugin.description": "HAXcms और उसके प्लगइन की सर्वर पर हुई चेतावनियों और त्रुटियों का इतिहास रखता है, साथ में उसे पेज-दर-पेज देखने, मिटाने और निर्यात करने की स्क्रीन देता है।",
+  "settings.maxEntries.title": "रखी जाने वाली प्रविष्टियाँ",
+  "settings.maxEntries.description": "इस संख्या से ज़्यादा होने पर सबसे पुरानी प्रविष्टियाँ हटा दी जाती हैं",
+  "settings.level.title": "रखा जाने वाला सबसे निचला स्तर",
+  "settings.level.description": "डिफ़ॉल्ट रूप से चेतावनियाँ और त्रुटियाँ; “जानकारी” सब कुछ रखता है, ताकि काम करते समय आप लोकल इंस्टॉल पर नज़र रख सकें",
+  "settings.level.options.info": "जानकारी",
+  "settings.level.options.warn": "चेतावनियाँ",
+  "settings.level.options.error": "त्रुटियाँ",
+  "settings.traces.title": "ट्रेस रिकॉर्ड करें",
+  "settings.traces.description": "हर ट्रांज़ैक्शन का ट्रेस रखें: हर हुक, स्टोरेज स्कोप, साइट लॉक और पढ़ी या लिखी गई हर फ़ाइल। काम करते समय लोकल इंस्टॉल या टेस्ट डिप्लॉयमेंट के लिए; डिफ़ॉल्ट रूप से बंद",
+  "settings.maxTraces.title": "रखे जाने वाले ट्रेस",
+  "settings.maxTraces.description": "इस संख्या से ज़्यादा होने पर सबसे पुराने ट्रेस हटा दिए जाते हैं",
+  "admin.panel.title": "लॉग",
+  "admin.panel.group": "प्रशासन"
+}

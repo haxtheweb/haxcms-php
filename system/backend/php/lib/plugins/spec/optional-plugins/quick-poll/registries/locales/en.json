@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Quick poll",
+  "plugin.description": "A poll block whose votes are counted on the server, with results for learners when the poll allows and a reset for editors.",
+  "plugin.staticFallback": "Static copies still show the poll and keep the reader's vote in that browser; counting votes and showing results need the server.",
+  "settings.anonymousVoting.title": "Let visitors vote without signing in",
+  "settings.anonymousVoting.description": "On: a visitor's browser gets a random key so one browser counts once (stored only as a hash). Off: only signed-in people can vote",
+  "settings.maxPerHour.title": "Most votes per hour",
+  "settings.maxPerHour.description": "A flood guard for the whole site, counted without recording who voted. 0 turns it off",
+  "admin.panel.title": "Quick poll",
+  "admin.panel.group": "Content",
+  "dashboard.quick-poll-clear.label": "Clear poll votes",
+  "dashboard.quick-poll-clear.action.confirm": "Clear every vote in the polls on this page? People can vote again afterwards.",
+  "dashboard.quick-poll-clear.action.done": "Cleared {{cleared}} votes",
+  "dashboard.quick-poll-insights.label": "Polls",
+  "dashboard.quick-poll-insights.action.title": "Poll results",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Polls with votes"
+}

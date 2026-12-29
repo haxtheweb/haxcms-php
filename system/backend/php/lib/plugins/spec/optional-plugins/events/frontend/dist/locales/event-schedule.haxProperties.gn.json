@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Mba'e ojehúva",
+    "description": "Ko tenda mba'e ojehúva: oútava, peteĩ agenda, peteĩ jasy térã peteĩ mba'e ojehúva, akóinte ipyahu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Ñe'ẽ mbyte",
+        "description": "Mba'éichapa héra ko aravo ryepy."
+      },
+      {
+        "property": "layout",
+        "title": "Ñemohenda",
+        "description": "Oútava ha'e peteĩ tysýi mbyky; agenda ombyaty mba'e ojehúva ára rupive; jasy ha'e peteĩ arange.",
+        "options": {
+          "upcoming": "Oútava",
+          "agenda": "Agenda",
+          "month": "Jasy",
+          "event": "Peteĩ mba'e ojehúva"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Aty",
+        "description": "Ko aty, pehẽngue térã tape añónte, ojehaiháicha Mba'e ojehúva pantállape. Nandi ramo ohechauka opavave."
+      },
+      {
+        "property": "category",
+        "title": "Ñemboja'o",
+        "description": "Ko ñemboja'o añónte. Nandi ramo ohechauka opavave."
+      },
+      {
+        "property": "limit",
+        "title": "Mboýpa",
+        "description": "Mba'e ojehúva hetaveha ojehechaukáva peteĩ jey."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Jehuvy",
+        "description": "Peteĩ mba'e ojehúva g̃uarã: id. Nandi ramo ohechauka oúva."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Emokañy joajuha ñemboheraguapy rehegua"
+      }
+    ]
+  }
+}

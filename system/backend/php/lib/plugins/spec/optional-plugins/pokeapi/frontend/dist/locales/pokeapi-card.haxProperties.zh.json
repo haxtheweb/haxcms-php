@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "宝可梦卡片",
+    "description": "来自 PokeAPI 的宝可梦互动卡片，翻转后显示能力值"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "宝可梦",
+        "description": "名称或编号（pikachu, 25, mr-mime）"
+      },
+      {
+        "attribute": "flipped",
+        "title": "先显示能力值面",
+        "description": "读者仍然可以把卡片翻过来"
+      },
+      {
+        "attribute": "lang",
+        "title": "卡片文字的语言",
+        "description": "名称、分类和游戏文本的语言；留空则使用页面语言",
+        "options": {
+          "": "页面语言"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI 地址",
+        "description": "仅用于无需密钥的自托管 PokeAPI 副本（卡片在读者的浏览器中加载）"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooki",
+  "plugin.description": "Ob vsaki spremembi strani ali spletnega mesta pošlje podpisano sporočilo JSON na vaše URL-je.",
+  "settings.endpoints.title": "Pošlji na",
+  "settings.endpoints.description": "En URL https na vrstico",
+  "settings.secret.title": "Skrivni ključ za podpisovanje",
+  "settings.secret.description": "Vsako sporočilo vsebuje X-HAX-Signature: sha256=<HMAC of the body>"
+}

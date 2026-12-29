@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Fittex fi Flickr mill-editur u daħħal ritratti, iffiltrati skont il-liċenzja. Iċ-ċavetta API tibqa' fuq is-server.",
+  "settings.apiKey.title": "Ċavetta API ta' Flickr",
+  "settings.apiKey.description": "Maħżuna fuq is-server; qatt ma tintbagħat lill-browsers"
+}

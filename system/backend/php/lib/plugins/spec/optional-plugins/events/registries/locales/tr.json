@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Etkinlikler",
+  "plugin.description": "Bir sitenin etkinliklerini ve mekânlarını tek yerde tutar, bunları istenen sayfada gösterir ve insanların kendi takvimlerinden abone olmasını sağlar.",
+  "plugin.staticFallback": "Statik kopyalar, etkinlikleri gösterir ve takvim dosyalarını son yayımlamadaki hâliyle taşır; etkinlikleri düzenlemek için sunucu gerekir.",
+  "settings.timeZone.title": "Saat dilimi",
+  "settings.timeZone.description": "Saatlerin girildiği ve gösterildiği saat dilimi, örneğin America/New_York",
+  "admin.panel.title": "Etkinlikler",
+  "admin.panel.group": "İçerik"
+}

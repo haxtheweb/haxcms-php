@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Återkoppling om sidan",
+    "description": "Frågar läsarna om sidan hjälpte och skickar svaret till webbplatsens team"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Fråga",
+        "description": "Webbplatsens fråga när fältet lämnas tomt"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knapp",
+        "description": "Webbplatsens etikett när fältet lämnas tomt"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nej-knapp",
+        "description": "Webbplatsens etikett när fältet lämnas tomt"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Dölj kommentarsrutan"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Låt en läsare svara igen under samma besök"
+      }
+    ]
+  }
+}

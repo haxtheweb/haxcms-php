@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Laat andere apps namens iemand handelen met tokens die die persoon goedkeurt, afgebakend en intrekbaar, in plaats van met het wachtwoord.",
+  "settings.issuer.title": "Issuer-URL",
+  "settings.issuer.description": "De openbare basis-URL van deze HAXcms (https://cms.example.edu). Verplicht: de core heeft nog geen openbare URL op systeemniveau om te lezen",
+  "settings.accessTokenMinutes.title": "Geldigheid van toegangstokens (minuten)",
+  "settings.accessTokenMinutes.description": "Bewust kort; clients vernieuwen ze",
+  "settings.refreshTokenDays.title": "Geldigheid van vernieuwingstokens (dagen)",
+  "settings.refreshTokenDays.description": "Elk gebruik vervangt het vernieuwingstoken (rotatie)",
+  "settings.dynamicRegistration.title": "Apps zichzelf laten registreren",
+  "settings.dynamicRegistration.description": "RFC 7591. Nodig voor connectors die niet vooraf geregistreerd kunnen worden; uit totdat je ervoor kiest",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Beheer"
+}

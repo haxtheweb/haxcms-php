@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Huk kitikunap RSS, Atom mikhuchikuyninkunamanta musuq qillqakunata huk qhawayllapi huñun.",
+  "plugin.staticFallback": "Mana kuyuq copiakuna qhipa kaq qillqa lluqsichiypi kasqanta rikuchin.",
+  "settings.feeds.title": "Mikhuchikuykuna",
+  "settings.feeds.description": "Sapa siq'ipi huk RSS utaq Atom mikhuchikuypa tiyaynin",
+  "settings.minutes.title": "Qhawaykuna chawpipi minutokuna",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Ukhunpi kaq"
+}

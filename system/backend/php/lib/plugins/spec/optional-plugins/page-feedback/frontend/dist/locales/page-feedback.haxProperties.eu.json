@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Orriari buruzko iritzia",
+    "description": "Irakurleei orria lagungarria izan den galdetzen die eta haien erantzuna gunearen taldeari bidaltzen dio"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Galdera",
+        "description": "Hutsik utziz gero, gunearen galdera"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bai botoia",
+        "description": "Hutsik utziz gero, gunearen etiketa"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Ez botoia",
+        "description": "Hutsik utziz gero, gunearen etiketa"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ezkutatu iruzkin-koadroa"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Utzi irakurleari bisita berean berriro erantzuten"
+      }
+    ]
+  }
+}

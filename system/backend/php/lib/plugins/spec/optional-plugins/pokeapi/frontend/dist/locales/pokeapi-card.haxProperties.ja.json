@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ポケモンカード",
+    "description": "PokeAPI のデータを使った、裏返すと能力値が表示されるインタラクティブなポケモンのカードです"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "ポケモン",
+        "description": "名前または番号（pikachu, 25, mr-mime）"
+      },
+      {
+        "attribute": "flipped",
+        "title": "能力値の面を最初に表示する",
+        "description": "読者はカードを裏返すこともできます"
+      },
+      {
+        "attribute": "lang",
+        "title": "カードの表示言語",
+        "description": "名前、分類、ゲーム内テキストの言語です。空欄の場合はページの言語になります",
+        "options": {
+          "": "ページの言語"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI のアドレス",
+        "description": "キー不要のセルフホスト版 PokeAPI を使う場合にのみ指定します（カードは読者のブラウザーで読み込まれます）"
+      }
+    ]
+  }
+}

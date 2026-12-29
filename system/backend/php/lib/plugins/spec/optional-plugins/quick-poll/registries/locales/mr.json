@@ -1,0 +1,17 @@
+{
+  "plugin.title": "झटपट मतदान",
+  "plugin.description": "एक मतदान ब्लॉक ज्याची मते सर्व्हरवर मोजली जातात; मतदानाने परवानगी दिल्यास विद्यार्थ्यांना निकाल दिसतात आणि संपादक मते रीसेट करू शकतात.",
+  "plugin.staticFallback": "स्थिर प्रती तरीही मतदान दाखवतात आणि वाचकाचे मत त्याच ब्राउझरमध्ये ठेवतात; मते मोजणे आणि निकाल दाखवणे यांसाठी सर्व्हर लागतो.",
+  "settings.anonymousVoting.title": "अभ्यागतांना साइन इन न करता मत देऊ द्या",
+  "settings.anonymousVoting.description": "चालू: अभ्यागताच्या ब्राउझरला एक यादृच्छिक की मिळते, म्हणजे एक ब्राउझर एकदाच मोजला जातो (फक्त हॅश म्हणून साठवली जाते). बंद: फक्त साइन इन केलेले लोक मत देऊ शकतात",
+  "settings.maxPerHour.title": "दर तासाला जास्तीत जास्त मते",
+  "settings.maxPerHour.description": "संपूर्ण साइटसाठी मतांच्या पुरापासून संरक्षण; कोणी मत दिले याची नोंद न करता मोजले जाते. 0 ने ते बंद होते",
+  "admin.panel.title": "झटपट मतदान",
+  "admin.panel.group": "सामग्री",
+  "dashboard.quick-poll-clear.label": "मतदानातील मते साफ करा",
+  "dashboard.quick-poll-clear.action.confirm": "या पृष्ठावरील मतदानांची सर्व मते साफ करायची? त्यानंतर लोक पुन्हा मत देऊ शकतात.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} मते साफ केली",
+  "dashboard.quick-poll-insights.label": "मतदाने",
+  "dashboard.quick-poll-insights.action.title": "मतदानाचे निकाल",
+  "dashboard.quick-poll-insights.action.sections.0.title": "मते मिळालेली मतदाने"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«Ռեմիքս HAX-ով» կոճակ",
+  "plugin.description": "Յուրաքանչյուր էջի էջատակում ավելացնում է «Ռեմիքս HAX-ով» կոճակը, որպեսզի այցելուները կարողանան բացել կայքի պատճենը HAX-ում, երբ դրա լիցենզիան թույլ է տալիս։",
+  "plugin.enableOptions.region.title": "Որտեղ տեղադրել կոճակը",
+  "plugin.enableOptions.region.description": "Կայքի թեմայի էջատակի հատվածը։ Թեմաների մեծ մասն ունի հիմնական էջատակ, որոշները՝ նաև երկրորդը։",
+  "plugin.enableOptions.region.options.footerPrimary": "Էջատակ",
+  "plugin.enableOptions.region.options.footerSecondary": "Երկրորդ էջատակ"
+}

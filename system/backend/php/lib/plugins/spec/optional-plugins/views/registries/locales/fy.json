@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Werjeften",
+  "plugin.description": "Bewarret listen fan siden, labels en oare boarnen fan in website, sadat elke side se sjen litte kin.",
+  "plugin.staticFallback": "Statyske kopyen litte sjen wat der by de lêste publikaasje wie.",
+  "admin.panel.title": "Werjeften",
+  "admin.panel.group": "Ynhâld",
+  "dashboard.views-menu.label": "Werjeften"
+}

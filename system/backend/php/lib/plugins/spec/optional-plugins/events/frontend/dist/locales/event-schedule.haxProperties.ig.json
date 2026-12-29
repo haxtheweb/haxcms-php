@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Mmemme",
+    "description": "Mmemme saịtị a: ihe na-abịa, usoro ihe omume, otu ọnwa ma ọ bụ otu mmemme, dị ọhụrụ mgbe niile."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Isiokwu ederede",
+        "description": "Aha a na-akpọ usoro oge a."
+      },
+      {
+        "property": "layout",
+        "title": "Nhazi",
+        "description": "Ihe na-abịa bụ ndepụta dị mkpụmkpụ; usoro ihe omume na-achịkọta mmemme site n'ụbọchị; ọnwa bụ kalịnda.",
+        "options": {
+          "upcoming": "Ihe na-abịa",
+          "agenda": "Usoro ihe omume",
+          "month": "Ọnwa",
+          "event": "Otu mmemme"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Otu",
+        "description": "Naanị otu, ngalaba ma ọ bụ ụzọ a, dee ya dị ka ọ dị na ihuenyo Mmemme. Ọ bụrụ na ọ tọgbọ chakoo, ọ ga-egosi ha niile."
+      },
+      {
+        "property": "category",
+        "title": "Ụdị",
+        "description": "Naanị ụdị a. Ọ bụrụ na ọ tọgbọ chakoo, ọ ga-egosi ha niile."
+      },
+      {
+        "property": "limit",
+        "title": "Mmadụ ole",
+        "description": "Ọnụọgụ mmemme kacha ukwuu a ga-edepụta n'otu oge."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Mmemme",
+        "description": "Maka Otu mmemme: id ya. Ọ bụrụ na ọ tọgbọ chakoo, ọ ga-egosi nke na-esonụ."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Zoo njikọ ndebanye aha"
+      }
+    ]
+  }
+}

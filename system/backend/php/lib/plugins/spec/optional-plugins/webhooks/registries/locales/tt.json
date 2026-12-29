@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook'лар",
+  "plugin.description": "Бит яки сайт үзгәргән саен, сезнең URL'ларга имзаланган JSON хәбәре җибәрә.",
+  "settings.endpoints.title": "Кая җибәрергә",
+  "settings.endpoints.description": "Һәр юлга бер https URL",
+  "settings.secret.title": "Имза сере",
+  "settings.secret.description": "Һәр хәбәрдә X-HAX-Signature: sha256=<HMAC of the body> башлыгы була"
+}

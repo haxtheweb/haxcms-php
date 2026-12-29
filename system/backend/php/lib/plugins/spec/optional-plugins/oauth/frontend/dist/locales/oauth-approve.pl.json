@@ -1,0 +1,19 @@
+{
+  "signIn": "Zaloguj się",
+  "userName": "Nazwa użytkownika",
+  "password": "Hasło",
+  "wrongPassword": "Ta nazwa użytkownika i hasło nie zadziałały.",
+  "notReached": "Nie można połączyć się z tą witryną. Spróbuj ponownie.",
+  "signInToContinue": "Zaloguj się, aby kontynuować",
+  "appWants": "Aplikacja chce korzystać z tej witryny w Twoim imieniu. Zaloguj się, aby zobaczyć, o co prosi.",
+  "cannotApprove": "Nie można zatwierdzić tej prośby",
+  "nothingApproved": "Nic nie zostało zatwierdzone. Możesz zamknąć tę stronę.",
+  "approve": "Zatwierdź",
+  "doNotApprove": "Nie zatwierdzaj",
+  "approved": "Zatwierdzono",
+  "notApproved": "Nie zatwierdzono",
+  "goingBack": "Powrót do aplikacji.",
+  "answerNotReached": "To nie dotarło do tej witryny. Spróbuj ponownie.",
+  "letApp": "Pozwolić aplikacji {app} korzystać z tej witryny w Twoim imieniu?",
+  "ifYouApprove": "Jeśli zatwierdzisz, wrócisz pod adres {address}. Aplikacja sama podała swoją nazwę; ta witryna jej nie zweryfikowała. Możesz to cofnąć w dowolnej chwili w sekcji Wtyczki, OAuth."
+}

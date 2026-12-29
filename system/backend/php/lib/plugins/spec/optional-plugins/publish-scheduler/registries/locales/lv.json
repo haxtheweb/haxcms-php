@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Publicēšanas plānotājs",
+  "plugin.description": "Publicē un atceļ lapu publicēšanu autoru iestatītajos laikos.",
+  "settings.timeZone.title": "Laika josla",
+  "settings.timeZone.description": "Josla, kurā ir jūsu ievadītie laiki, piemēram, America/New_York",
+  "admin.panel.title": "Publicēšanas plānotājs",
+  "admin.panel.group": "Saturs"
+}

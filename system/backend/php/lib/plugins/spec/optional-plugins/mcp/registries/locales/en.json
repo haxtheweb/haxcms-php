@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP access",
+  "plugin.description": "Lets AI agents you approve use this HAXcms through MCP, read-only unless you allow changes.",
+  "settings.serverUrl.title": "MCP server URL",
+  "settings.serverUrl.description": "The public URL of your haxcms-mcp server. Tokens are issued for this address only",
+  "settings.readOnly.title": "Agents may only read",
+  "settings.readOnly.description": "On by default. Turn off to let agents you approve change, create and delete content, each one only if you approve that too"
+}

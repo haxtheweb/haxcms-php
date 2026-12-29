@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM کورس",
+    "description": "د SCORM درس چې په پاڼه کې چلېږي او د هر زده کوونکي ځای او پایله ساتي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "سرلیک",
+        "description": "د کورس پورته ښودل کېږي. د هغه سرلیک لپاره چې بسته یې ځان ته ورکوي، تش پرېږدئ."
+      },
+      {
+        "property": "shape",
+        "title": "شکل",
+        "description": "د هغې سیمې شکل چې کورس پکې چلېږي.",
+        "options": {
+          "wide": "پلن (16:9)",
+          "classic": "کلاسیک (4:3)",
+          "tall": "لوړ، د هغه کورس لپاره چې سکرول کېږي"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "د کورس ID",
+        "description": "دا د دې سایټ له SCORM کورسونو کوم یو ښيي. له Merlin څخه د «د SCORM کورس زیاتول» په وسیله یو زیات کړئ."
+      }
+    ]
+  }
+}

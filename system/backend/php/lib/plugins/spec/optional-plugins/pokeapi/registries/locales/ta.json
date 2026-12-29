@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "திருத்தியிலிருந்தே Pokémon-ஐத் தேடி, புள்ளிவிவரங்கள், திறன்கள், குரலொலிகளுடன் கூடிய ஊடாடும் அட்டைகளாகச் செருகுங்கள்.",
+  "settings.apiBase.title": "PokeAPI முகவரி",
+  "settings.apiBase.description": "PokeAPI-இன் சொந்த நகலை இயக்கினால் தவிர, https://pokeapi.co/api/v2 என்றே விடவும்",
+  "settings.apiKey.title": "கண்ணாடிச் சேவையக விசை",
+  "settings.apiKey.description": "விசை கேட்கும், சுயமாக ஹோஸ்ட் செய்த கண்ணாடிச் சேவையகத்துக்கு மட்டும். PokeAPI-க்கு விசை தேவையில்லை. சேவையகத்தில் சேமிக்கப்படும்; கண்ணாடிச் சேவையகத்துக்கு மட்டுமே அனுப்பப்படும்",
+  "settings.apiKeyHeader.title": "கண்ணாடிச் சேவையக விசை header",
+  "settings.apiKeyHeader.description": "கண்ணாடிச் சேவையகம் விசையைப் படிக்கும் கோரிக்கை header",
+  "settings.cacheHours.title": "Pokémon பட்டியலை வைத்திருக்கும் காலம் (மணிநேரம்)",
+  "settings.cacheHours.description": "தற்காலிகமாகச் சேமித்துப் பயன்படுத்தும்படி PokeAPI செயலிகளைக் கேட்கிறது. சேமித்த பட்டியல் இத்தனை பழையதாகும் வரை தேடல்கள் அதையே பயன்படுத்தும்"
+}

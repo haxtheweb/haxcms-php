@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Çalt ses berişlik",
+  "plugin.description": "Sesleri serwerde sanalýan, ses berişlik rugsat berende netijeleri okuwçylara görkezýän we redaktorlaryň nola düşürip bilýän ses berişlik blogy.",
+  "plugin.staticFallback": "Statiki nusgalar ses berişligi ýene görkezýär we okyjynyň sesini şol brauzerde saklaýar; sesleri sanamak we netijeleri görkezmek üçin serwer gerek.",
+  "settings.anonymousVoting.title": "Myhmanlar içeri girmezden ses berip bilýär",
+  "settings.anonymousVoting.description": "Açyk: bir brauzer bir gezek sanalar ýaly, myhmanyň brauzerine tötänleýin açar berilýär (diňe heş görnüşinde saklanýar). Öçük: diňe içeri giren adamlar ses berip bilýär",
+  "settings.maxPerHour.title": "Bir sagatdaky iň köp ses sany",
+  "settings.maxPerHour.description": "Tutuş saýt üçin aşa köp iberilmeden goranmak; kimiň ses berendigi ýazylmazdan sanalýar. 0 ony öçürýär",
+  "admin.panel.title": "Çalt ses berişlik",
+  "admin.panel.group": "Mazmun",
+  "dashboard.quick-poll-clear.label": "Ses berişligiň seslerini arassala",
+  "dashboard.quick-poll-clear.action.confirm": "Bu sahypadaky ses berişlikleriň ähli sesleri arassalansynmy? Soňra adamlar gaýtadan ses berip biler.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} ses arassalandy",
+  "dashboard.quick-poll-insights.label": "Ses berişlikler",
+  "dashboard.quick-poll-insights.action.title": "Ses berişligiň netijeleri",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ses berlen ses berişlikler"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Заказивање објављивања",
+  "plugin.description": "Објављује странице и повлачи их из објаве у време које аутори одреде.",
+  "settings.timeZone.title": "Временска зона",
+  "settings.timeZone.description": "Зона у којој су времена која уносите, на пример America/New_York",
+  "admin.panel.title": "Заказивање објављивања",
+  "admin.panel.group": "Садржај"
+}

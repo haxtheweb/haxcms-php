@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ఎడిటర్ నుండే Unsplashలో వెతికి ఓపెన్ లైసెన్స్ ఫోటోలను చొప్పించండి. యాక్సెస్ కీ సర్వర్‌లోనే ఉంటుంది.",
+  "settings.apiKey.title": "Unsplash యాక్సెస్ కీ",
+  "settings.apiKey.description": "సర్వర్‌లో నిల్వ చేయబడుతుంది; బ్రౌజర్‌లకు ఎప్పుడూ పంపబడదు"
+}

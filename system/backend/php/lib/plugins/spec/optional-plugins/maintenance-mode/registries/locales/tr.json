@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Bakım modu",
+  "plugin.description": "Yöneticiler çalışırken ziyaretçilere bir bakım sayfası gösterir, eklenti işlemlerini ve zamanlanmış görevleri duraklatır.",
+  "settings.on.title": "Bakım modu açık",
+  "settings.message.title": "Ziyaretçilere mesaj",
+  "settings.pauseJobs.title": "Zamanlanmış görevleri duraklat"
+}

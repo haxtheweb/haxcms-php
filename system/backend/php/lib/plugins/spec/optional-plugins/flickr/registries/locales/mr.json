@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "संपादकातून Flickr वर शोधा आणि परवान्यानुसार फिल्टर करून फोटो घाला. API की सर्व्हरवरच राहते.",
+  "settings.apiKey.title": "Flickr API की",
+  "settings.apiKey.description": "सर्व्हरवर साठवली जाते; ब्राउझरकडे कधीही पाठवली जात नाही"
+}

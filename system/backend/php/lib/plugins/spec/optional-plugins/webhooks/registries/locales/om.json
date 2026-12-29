@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookoota",
+  "plugin.description": "Yeroo fuulli yookiin marsariitiin jijjiiramu hundatti ergaa JSON mallatteeffame gara URL keetiitti erga.",
+  "settings.endpoints.title": "Gara itti ergamu",
+  "settings.endpoints.description": "Sarara tokkotti URL https tokko",
+  "settings.secret.title": "Icciitii mallattoo",
+  "settings.secret.description": "Ergaan hundi X-HAX-Signature: sha256=<HMAC of the body> qaba"
+}

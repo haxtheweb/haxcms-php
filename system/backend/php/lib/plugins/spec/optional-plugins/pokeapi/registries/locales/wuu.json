@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "辣编辑器里寻宝可梦，插成带能力值、特性搭叫声个互动卡片。",
+  "settings.apiBase.title": "PokeAPI 地址",
+  "settings.apiBase.description": "除非侬自家跑一份 PokeAPI，否则就保留 https://pokeapi.co/api/v2",
+  "settings.apiKey.title": "镜像密钥",
+  "settings.apiKey.description": "只有要密钥个自托管镜像才用得着。PokeAPI 本身勿需要密钥。存辣服务器上，只发拨镜像",
+  "settings.apiKeyHeader.title": "镜像密钥请求头",
+  "settings.apiKeyHeader.description": "镜像从搿个请求头里读密钥",
+  "settings.cacheHours.title": "宝可梦列表保留几个钟头",
+  "settings.cacheHours.description": "PokeAPI 要客户端做缓存。存下来个列表呒没超过搿点辰光，搜索就一直用伊"
+}

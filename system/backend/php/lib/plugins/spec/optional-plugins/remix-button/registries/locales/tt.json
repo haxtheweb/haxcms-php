@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX белән ремикс» төймәсе",
+  "plugin.description": "Килүчеләр лицензия рөхсәт иткәндә сайтның күчермәсен HAX'та ача алсын өчен, һәр битнең аскы өлешенә «HAX белән ремикс» төймәсен өсти.",
+  "plugin.enableOptions.region.title": "Төймә кая куела",
+  "plugin.enableOptions.region.description": "Сайт темасының аскы өлеше. Күпчелек темаларда төп аскы өлеш бар; кайберләрендә икенчесе дә бар.",
+  "plugin.enableOptions.region.options.footerPrimary": "Аскы өлеш",
+  "plugin.enableOptions.region.options.footerSecondary": "Икенче аскы өлеш"
+}

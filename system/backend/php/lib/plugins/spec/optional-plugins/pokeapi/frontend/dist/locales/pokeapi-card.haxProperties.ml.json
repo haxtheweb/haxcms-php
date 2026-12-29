@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon കാർഡ്",
+    "description": "PokeAPI-യിൽ നിന്നുള്ള, മറിച്ചാൽ സ്ഥിതിവിവരങ്ങൾ കാണിക്കുന്ന ഇന്ററാക്ടീവ് കാർഡായി ഒരു Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "പേര് അല്ലെങ്കിൽ നമ്പർ (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "സ്ഥിതിവിവരങ്ങളുടെ വശത്ത് തുടങ്ങുക",
+        "description": "വായനക്കാർക്ക് അപ്പോഴും കാർഡ് മറിക്കാം"
+      },
+      {
+        "attribute": "lang",
+        "title": "കാർഡിലെ വാക്കുകളുടെ ഭാഷ",
+        "description": "പേരുകൾ, തരം, ഗെയിം ടെക്സ്റ്റ്; ശൂന്യമാക്കിയാൽ പേജിന്റെ ഭാഷ",
+        "options": {
+          "": "പേജിന്റെ ഭാഷ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI വിലാസം",
+        "description": "കീ ആവശ്യമില്ലാത്ത, സ്വയം ഹോസ്റ്റ് ചെയ്ത PokeAPI പകർപ്പിന് മാത്രം (കാർഡുകൾ വായനക്കാരുടെ ബ്രൗസറുകളിൽ ലോഡ് ആകും)"
+      }
+    ]
+  }
+}

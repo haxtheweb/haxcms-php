@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Gửi thông điệp JSON có chữ ký đến các URL của riêng bạn mỗi khi một trang hoặc trang web thay đổi.",
+  "settings.endpoints.title": "Gửi đến",
+  "settings.endpoints.description": "Mỗi dòng một URL https",
+  "settings.secret.title": "Mã bí mật để ký",
+  "settings.secret.description": "Mỗi thông điệp mang X-HAX-Signature: sha256=<HMAC of the body>"
+}

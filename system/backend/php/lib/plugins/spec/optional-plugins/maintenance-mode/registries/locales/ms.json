@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mod penyelenggaraan",
+  "plugin.description": "Memaparkan halaman penyelenggaraan kepada pelawat serta menjeda tindakan pemalam dan tugas berjadual semasa pentadbir bekerja.",
+  "settings.on.title": "Mod penyelenggaraan hidup",
+  "settings.message.title": "Mesej untuk pelawat",
+  "settings.pauseJobs.title": "Jeda tugas berjadual"
+}

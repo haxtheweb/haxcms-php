@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protección antispam",
+  "plugin.description": "Rechaza los comentarios con demasiados enlaces y retiene para revisión los que tienen palabras bloqueadas.",
+  "settings.maxLinks.title": "Enlaces permitidos en un comentario",
+  "settings.blockedWords.title": "Retener los comentarios que contengan",
+  "settings.blockedWords.description": "Una palabra o frase por línea; los comentarios que coincidan esperan revisión"
+}

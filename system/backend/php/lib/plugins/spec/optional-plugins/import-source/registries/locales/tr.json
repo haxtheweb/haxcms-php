@@ -1,0 +1,4 @@
+{
+  "plugin.title": "İçe aktarma kaynağı (depo veya zip)",
+  "plugin.description": "Site içe aktarıcıları için bir sitenin dosyalarını GitHub deposundan veya yüklenen depo zip dosyasından okur."
+}

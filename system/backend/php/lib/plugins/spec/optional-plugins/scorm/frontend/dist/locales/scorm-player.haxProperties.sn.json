@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kosi yeSCORM",
+    "description": "Chidzidzo cheSCORM chinoshanda papeji uye chinochengeta paasvika mudzidzi wega wega nezvaakawana."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Musoro",
+        "description": "Unoratidzwa pamusoro pekosi. Siya pasina chinhu kuti ushandise musoro unozvipa pakeji yacho."
+      },
+      {
+        "property": "shape",
+        "title": "Chimiro",
+        "description": "Chimiro chenzvimbo inoshandira kosi.",
+        "options": {
+          "wide": "Yakafara (16:9)",
+          "classic": "Yechinyakare (4:3)",
+          "tall": "Yakareba, yekosi inotenderedzwa kuenda pasi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID yekosi",
+        "description": "Ndeipi yemakosi eSCORM esaiti ino inoratidzwa apa. Wedzera imwe kubva kuMerlin neWedzera kosi yeSCORM."
+      }
+    ]
+  }
+}

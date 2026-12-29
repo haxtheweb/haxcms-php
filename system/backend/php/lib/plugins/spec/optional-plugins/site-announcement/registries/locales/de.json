@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Website-Ankündigung",
+  "plugin.description": "Zeigt oben auf jeder Seite einer Website, bei jedem Theme, bis zu einem Enddatum eine Zeile mit Neuigkeiten; Besucher können sie ausblenden.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Fett gesetzter Einstieg, reiner Text (bis zu 120 Zeichen).",
+  "settings.text.title": "Text",
+  "settings.text.description": "Die Ankündigung, reiner Text (bis zu 500 Zeichen).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Optional. http(s), mailto oder ein Pfad auf dieser Website.",
+  "settings.linkText.title": "Linktext",
+  "settings.linkText.description": "Standard ist „Mehr erfahren“.",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Markenfarbe",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Erfolg",
+  "settings.variant.options.warning": "Warnung",
+  "settings.variant.options.danger": "Gefahr",
+  "settings.ends.title": "Anzeigen bis",
+  "settings.ends.description": "Letzter Anzeigetag (YYYY-MM-DD). Leer: bis zum Entfernen."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "გამოქვეყნების დამგეგმავი",
+  "plugin.description": "აქვეყნებს გვერდებს და ხსნის გამოქვეყნებიდან ავტორების მიერ მითითებულ დროს.",
+  "settings.timeZone.title": "დროის სარტყელი",
+  "settings.timeZone.description": "სარტყელი, რომელშიც თქვენ მიერ აკრეფილი დროა, მაგალითად America/New_York",
+  "admin.panel.title": "გამოქვეყნების დამგეგმავი",
+  "admin.panel.group": "შიგთავსი"
+}

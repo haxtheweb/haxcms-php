@@ -1,0 +1,6 @@
+{
+  "plugin.title": "درجات PageSpeed",
+  "plugin.description": "تعرض في إعدادات SEO درجات Lighthouse من Google للسرعة وإمكانية الوصول وأفضل الممارسات وSEO. تحتاج إلى مفتاح API مجاني من Google، ويبقى على الخادم.",
+  "settings.apiKey.title": "مفتاح API لخدمة PageSpeed Insights",
+  "settings.apiKey.description": "مجاني من وحدة تحكم Google Cloud: فعّل PageSpeed Insights API، ثم أنشئ مفتاحًا. قيّد المفتاح بهذه الواجهة فقط. يُحفظ على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات."
+}

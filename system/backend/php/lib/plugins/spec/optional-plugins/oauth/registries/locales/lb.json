@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Léisst aner Appen am Numm vun enger Persoun handelen, mat Token, déi si guttheescht, mat begrenztem Ëmfang a widderrufbar, amplaz mat hirem Passwuert.",
+  "settings.issuer.title": "Issuer-URL",
+  "settings.issuer.description": "Déi ëffentlech Basis-URL vun dësem HAXcms (https://cms.example.edu). Obligatoresch: de Kär huet nach keng ëffentlech URL um Systemniveau, déi e liese kéint",
+  "settings.accessTokenMinutes.title": "Gëltegkeet vun den Zougangstoken (Minutten)",
+  "settings.accessTokenMinutes.description": "Mat Absicht kuerz; d'Clienten erneieren se",
+  "settings.refreshTokenDays.title": "Gëltegkeet vun de Refresh-Token (Deeg)",
+  "settings.refreshTokenDays.description": "All Benotzung ersetzt de Refresh-Token (Rotatioun)",
+  "settings.dynamicRegistration.title": "Appe sech selwer registréiere loossen",
+  "settings.dynamicRegistration.description": "RFC 7591. Néideg fir Connectoren, déi net am Viraus registréiert kënne ginn; aus, bis Dir et wielt",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administratioun"
+}

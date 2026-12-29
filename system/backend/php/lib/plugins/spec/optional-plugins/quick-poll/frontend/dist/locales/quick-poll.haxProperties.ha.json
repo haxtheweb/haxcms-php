@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ƙuri'ar ra'ayi",
+    "description": "Tambaya ba tare da amsa daidai ba, inda manufar ita ce ganin yadda kowa ya amsa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Tambaya",
+        "description": "Abin da ake tambayar kowa. Babu amsar da ita kaɗai ce daidai."
+      },
+      {
+        "property": "options",
+        "title": "Zaɓuɓɓuka",
+        "description": "Zaɓuɓɓukan da za a kaɗa wa ƙuri'a. Ƙara aƙalla biyu.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Zaɓi"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Ana nuna sakamako",
+        "description": "Lokacin da ɗalibi zai ga yadda kowa ya kaɗa ƙuri'a.",
+        "options": {
+          "after": "Bayan kaɗa ƙuri'a",
+          "closed": "Bayan an rufe ƙuri'ar",
+          "never": "Malami kaɗai"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Lokacin rufewa",
+        "description": "Kwanan wata da lokacin da kaɗa ƙuri'a zai tsaya. Bar shi babu komai don ƙuri'ar da ke zama a buɗe."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ba da izinin canza ƙuri'a",
+        "description": "Bar ɗalibi ya canza ƙuri'arsa a ziyarar nan."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adireshin sakamako",
+        "description": "Bar shi babu komai a gidan yanar gizon HAXcms: ƙarin kayan aikin Ƙuri'ar gaggawa yana cike adireshinsa. In ba haka ba, adireshin http ko https da ke ƙirga ƙuri'u kuma yana amsawa da jimillar."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glosārijs",
+  "plugin.description": "Uztur vietnes glosāriju un izskaidro katru terminu tur, kur tas lapā parādās pirmo reizi.",
+  "plugin.staticFallback": "Publicētajās lapās katra definīcija ir iekļauta pašā lapā; serveris vajadzīgs tikai glosārija rediģēšanai.",
+  "cli.list.summary": "Parādīt vietnes glosāriju"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ಪ್ರತಿ ಸೈಟ್‌ಗೆ ಹೊಂದಿಸಿದ ಮಾಪನ id ಬಳಸಿ, ಸಂದರ್ಶಕರು ಸಮ್ಮತಿಸಿದ ನಂತರ ಪ್ರಕಟಿತ ಪುಟಗಳಿಗೆ Google Analytics ಸೇರಿಸುತ್ತದೆ.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "ನಿಮ್ಮ ಮಾಪನ id (G-XXXXXXXXXX, ಅಥವಾ ಹಳೆಯ UA-XXXXX-Y). ಸಂದರ್ಶಕರು ಸಮ್ಮತಿಸಿದ ನಂತರವೇ ಅನಾಲಿಟಿಕ್ಸ್ ಲೋಡ್ ಆಗುತ್ತದೆ."
+}

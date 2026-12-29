@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "חיפוש Pokémon מתוך העורך והוספתם ככרטיסים אינטראקטיביים עם נתונים, יכולות וקולות.",
+  "settings.apiBase.title": "כתובת PokeAPI",
+  "settings.apiBase.description": "השאירו https://pokeapi.co/api/v2 אלא אם אתם מריצים עותק משלכם של PokeAPI",
+  "settings.apiKey.title": "מפתח לשרת המראה",
+  "settings.apiKey.description": "רק לשרת מראה באירוח עצמי שדורש מפתח. PokeAPI עצמו אינו דורש מפתח. נשמר בשרת ונשלח רק לשרת המראה",
+  "settings.apiKeyHeader.title": "כותרת HTTP למפתח שרת המראה",
+  "settings.apiKeyHeader.description": "כותרת הבקשה שממנה שרת המראה קורא את המפתח",
+  "settings.cacheHours.title": "משך שמירת רשימת ה-Pokémon (בשעות)",
+  "settings.cacheHours.description": "PokeAPI מבקש מהלקוחות לשמור במטמון. החיפושים משתמשים ברשימה השמורה עד שהיא מגיעה לגיל זה"
+}

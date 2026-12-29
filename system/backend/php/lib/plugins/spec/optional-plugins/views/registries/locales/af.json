@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Besoeke",
+  "plugin.description": "Stoor lyste van 'n werf se bladsye, etikette en ander bronne sodat enige bladsy dit kan wys.",
+  "plugin.staticFallback": "Statiese kopieë wys wat by die laaste publikasie daar was.",
+  "admin.panel.title": "Besoeke",
+  "admin.panel.group": "Inhoud",
+  "dashboard.views-menu.label": "Besoeke"
+}

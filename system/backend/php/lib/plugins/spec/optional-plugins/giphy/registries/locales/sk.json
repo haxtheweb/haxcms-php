@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Hľadajte na Giphy priamo z editora a vkladajte animované obrázky. Kľúč API zostáva na serveri.",
+  "settings.apiKey.title": "Kľúč API pre Giphy",
+  "settings.apiKey.description": "Uložený na serveri; do prehliadačov sa nikdy neposiela"
+}

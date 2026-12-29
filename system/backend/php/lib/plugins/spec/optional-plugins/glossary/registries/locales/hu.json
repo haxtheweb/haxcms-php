@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Fogalomtár",
+  "plugin.description": "Fogalomtárat vezet a webhelyhez, és minden kifejezést megmagyaráz ott, ahol először előfordul egy oldalon.",
+  "plugin.staticFallback": "A közzétett oldalak minden meghatározást magában az oldalban hordoznak; csak a fogalomtár szerkesztéséhez kell kiszolgáló.",
+  "cli.list.summary": "A webhely fogalomtárának listázása"
+}

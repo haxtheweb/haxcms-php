@@ -1,0 +1,17 @@
+{
+  "loading": "{name} cargachkan…",
+  "error": "Manam \"{name}\" cargayta atikurqanchu. Sutinta utaq yupayninta qhaway.",
+  "empty": "Huk Pokémonta sutinwan utaq yupayninwan akllay.",
+  "hp": "HP",
+  "number": "Yupay {n}",
+  "artwork": "{name} siq'isqa rikch'aynin",
+  "showBack": "Datokunata rikuchiy",
+  "showFront": "Ñawpaq uyanta rikuchiy",
+  "cry": "Qapariyninta uyarichiy",
+  "stats": "Saphi datokuna",
+  "abilities": "Atiyninkuna",
+  "hidden": "pakasqa",
+  "height": "Sayay",
+  "weight": "Llasaynin",
+  "types": "Layakuna"
+}

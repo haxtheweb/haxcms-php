@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sondage rapide",
+  "plugin.description": "Un bloc de sondage dont les votes sont comptés sur le serveur, avec des résultats pour les apprenants quand le sondage le permet et une réinitialisation pour les éditeurs.",
+  "plugin.staticFallback": "Les copies statiques affichent toujours le sondage et gardent le vote du lecteur dans son navigateur ; le décompte des votes et l’affichage des résultats nécessitent le serveur.",
+  "settings.anonymousVoting.title": "Laisser les visiteurs voter sans se connecter",
+  "settings.anonymousVoting.description": "Activé : le navigateur d’un visiteur reçoit une clé aléatoire pour qu’un navigateur ne compte qu’une fois (enregistrée uniquement sous forme de hachage). Désactivé : seules les personnes connectées peuvent voter",
+  "settings.maxPerHour.title": "Nombre maximal de votes par heure",
+  "settings.maxPerHour.description": "Une protection contre l’afflux massif pour tout le site, comptée sans enregistrer qui a voté. 0 la désactive",
+  "admin.panel.title": "Sondage rapide",
+  "admin.panel.group": "Contenu",
+  "dashboard.quick-poll-clear.label": "Effacer les votes des sondages",
+  "dashboard.quick-poll-clear.action.confirm": "Effacer tous les votes des sondages de cette page ? Les gens pourront ensuite voter à nouveau.",
+  "dashboard.quick-poll-clear.action.done": "Votes effacés : {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Sondages",
+  "dashboard.quick-poll-insights.action.title": "Résultats des sondages",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Sondages avec des votes"
+}

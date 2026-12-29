@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importar desde Jekyll",
+  "plugin.description": "Converte un sitio de Jekyll (un repositorio de GitHub ou un zip del) nun sitio novo, coas súas entradas e coleccións."
+}

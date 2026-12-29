@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importkilde (kodelager eller zip)",
+  "plugin.description": "Leser filene til et nettsted fra et GitHub-kodelager eller en opplastet zip av et, for nettstedimportørene."
+}

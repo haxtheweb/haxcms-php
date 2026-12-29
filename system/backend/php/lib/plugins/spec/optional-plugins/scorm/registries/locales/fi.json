@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kurssit",
+  "plugin.description": "Lisää sivustolle SCORM-paketin ja toistaa sen sivulla säilyttäen kunkin opiskelijan kohdan ja tuloksen.",
+  "plugin.staticFallback": "Staattiset kopiot toistavat kurssit ja säilyttävät kunkin opiskelijan kohdan tämän selaimessa; paketin lisääminen vaatii palvelimen.",
+  "admin.panel.title": "SCORM-kurssit",
+  "admin.panel.group": "Sisältö",
+  "merlin.scorm-add-course.option.title": "Lisää SCORM-kurssi",
+  "merlin.scorm-add-course.option.value.placeholder": "Etsi kurssi tältä sivustolta"
+}

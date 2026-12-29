@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- och Atom-flöden",
+  "plugin.description": "Publicerar rss.xml och atom.xml med de nyaste sidorna, så att läsare kan följa webbplatsen.",
+  "settings.limit.title": "Sidor i flödet",
+  "settings.limit.description": "De nyaste sidorna efter skapandedatum",
+  "settings.fullContent.title": "Hela sidinnehållet i Atom",
+  "settings.fullContent.description": "Av: Atom innehåller bara sammanfattningen"
+}

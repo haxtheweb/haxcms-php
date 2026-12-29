@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "وزیٹر کی رضامندی کے بعد شائع شدہ صفحات میں Google Analytics شامل کرتا ہے، ہر سائٹ کے لیے مقرر کردہ پیمائشی ID استعمال کرتے ہوئے۔",
+  "settings.measurementId.title": "Google Analytics کی ID",
+  "settings.measurementId.description": "آپ کی پیمائشی ID (G-XXXXXXXXXX، یا پرانی UA-XXXXX-Y)۔ اینالیٹکس وزیٹرز کی رضامندی کے بعد ہی لوڈ ہوتا ہے۔"
+}

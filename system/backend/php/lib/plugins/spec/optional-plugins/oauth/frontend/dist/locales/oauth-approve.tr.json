@@ -1,0 +1,19 @@
+{
+  "signIn": "Oturum aç",
+  "userName": "Kullanıcı adı",
+  "password": "Parola",
+  "wrongPassword": "Bu kullanıcı adı ve parola işe yaramadı.",
+  "notReached": "Bu siteye ulaşılamadı. Tekrar deneyin.",
+  "signInToContinue": "Devam etmek için oturum açın",
+  "appWants": "Bir uygulama bu siteyi sizin adınıza kullanmak istiyor. Ne istediğini görmek için oturum açın.",
+  "cannotApprove": "Bu istek onaylanamıyor",
+  "nothingApproved": "Hiçbir şey onaylanmadı. Bu sayfayı kapatabilirsiniz.",
+  "approve": "Onayla",
+  "doNotApprove": "Onaylama",
+  "approved": "Onaylandı",
+  "notApproved": "Onaylanmadı",
+  "goingBack": "Uygulamaya geri dönülüyor.",
+  "answerNotReached": "Bu, siteye ulaşmadı. Tekrar deneyin.",
+  "letApp": "{app} uygulamasının bu siteyi sizin adınıza kullanmasına izin verilsin mi?",
+  "ifYouApprove": "Onaylarsanız {address} adresine geri dönersiniz. Uygulama adını kendisi bildirdi; bu site adı doğrulamadı. Bu izni istediğiniz zaman Eklentiler, OAuth bölümünden geri alabilirsiniz."
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Redaktordan Pokémon gözläň we olary görkezijileri, ukyplary we sesleri bolan interaktiw kartlar görnüşinde goýuň.",
+  "settings.apiBase.title": "PokeAPI salgysy",
+  "settings.apiBase.description": "Öz PokeAPI nusgaňyzy işletmeýän bolsaňyz, https://pokeapi.co/api/v2 görnüşinde galdyryň",
+  "settings.apiKey.title": "Aýna açary",
+  "settings.apiKey.description": "Diňe açar talap edýän, özüňiziň ýerleşdiren aýnaňyz üçin. PokeAPI-niň özüne açar gerek däl. Serwerde saklanýar, diňe aýna iberilýär",
+  "settings.apiKeyHeader.title": "Aýna açarynyň sözbaşysy",
+  "settings.apiKeyHeader.description": "Aýnanyň açary okaýan talap sözbaşysy",
+  "settings.cacheHours.title": "Pokémon sanawyny saklamak möhleti (sagat)",
+  "settings.cacheHours.description": "PokeAPI müşderilerden keş ulanmagy haýyş edýär. Saklanan sanaw şunça wagtlyk bolýança, gözlegler ony ulanýar"
+}

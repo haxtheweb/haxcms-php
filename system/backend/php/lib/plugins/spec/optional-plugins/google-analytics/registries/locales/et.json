@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Lisab avaldatud lehtedele Google Analyticsi pärast külastaja nõusolekut, kasutades iga saidi jaoks määratud mõõtmistunnust.",
+  "settings.measurementId.title": "Google Analyticsi ID",
+  "settings.measurementId.description": "Sinu mõõtmistunnus (G-XXXXXXXXXX või vanem UA-XXXXX-Y). Analüütika laaditakse alles pärast külastajate nõusolekut."
+}

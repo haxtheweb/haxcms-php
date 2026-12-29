@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentarji",
+  "plugin.description": "Bralcem omogoča komentiranje na koncu strani. Komentarji obiskovalcev čakajo, da jih urednik odobri.",
+  "plugin.staticFallback": "Statične kopije prikazujejo odobrene komentarje, kakršni so bili ob objavi; za oddajanje in moderiranje je potreben strežnik.",
+  "settings.guestComments.title": "Obiskovalci lahko komentirajo",
+  "settings.guestComments.description": "Osebe, ki niso prijavljene, lahko komentirajo z navedbo imena. Njihovi komentarji vedno čakajo na pregled",
+  "settings.moderation.title": "Zadrži nove komentarje za pregled",
+  "settings.moderation.description": "Čakajo tudi komentarji prijavljenih oseb, ki niso uredniki",
+  "settings.anonymousRead.title": "Obiskovalci lahko berejo komentarje",
+  "settings.anonymousRead.description": "Osebe, ki niso prijavljene, vidijo odobrene komentarje",
+  "settings.snapshot.title": "Vključi odobrene komentarje v objavljene strani",
+  "settings.snapshot.description": "Statično gostovanje prikazuje komentarje, kakršni so bili ob objavi",
+  "settings.maxPerHour.title": "Komentarji obiskovalcev na uro",
+  "settings.maxPerHour.description": "Največje število, ki ga celotno spletno mesto sprejme v eni uri; 0 pomeni brez omejitve",
+  "admin.panel.title": "Komentarji",
+  "admin.panel.group": "Vsebina"
+}

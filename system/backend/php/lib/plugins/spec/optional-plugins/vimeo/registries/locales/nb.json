@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Søk på Vimeo fra redigeringen og sett inn videoer. Tilgangstokenet blir værende på serveren.",
+  "settings.apiKey.title": "Tilgangstoken for Vimeo",
+  "settings.apiKey.description": "Lagres på serveren; sendes aldri til nettlesere"
+}

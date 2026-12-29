@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Orðasafn",
+  "plugin.description": "Heldur utan um orðasafn vefsins og útskýrir hvert hugtak þar sem það kemur fyrst fyrir á síðu.",
+  "plugin.staticFallback": "Birtar síður innihalda hverja skilgreiningu inni í síðunni; aðeins til að breyta orðasafninu þarf þjóninn.",
+  "cli.list.summary": "Lista orðasafn vefsins"
+}

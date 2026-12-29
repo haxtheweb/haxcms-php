@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM පාඨමාලා",
+  "plugin.description": "අඩවියකට SCORM පැකේජයක් එක් කර පිටුවක වාදනය කරයි, සෑම සිසුවෙකුගේම ස්ථානය සහ ප්‍රතිඵලය තබා ගනී.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් පාඨමාලා වාදනය කර සෑම සිසුවෙකුගේම ස්ථානය ඔවුන්ගේ බ්‍රවුසරයේ තබා ගනී; පැකේජයක් එක් කිරීමට සේවාදායකය අවශ්‍යයි.",
+  "admin.panel.title": "SCORM පාඨමාලා",
+  "admin.panel.group": "අන්තර්ගතය",
+  "merlin.scorm-add-course.option.title": "SCORM පාඨමාලාවක් එක් කරන්න",
+  "merlin.scorm-add-course.option.value.placeholder": "මෙම අඩවියේ පාඨමාලාවක් සොයන්න"
+}

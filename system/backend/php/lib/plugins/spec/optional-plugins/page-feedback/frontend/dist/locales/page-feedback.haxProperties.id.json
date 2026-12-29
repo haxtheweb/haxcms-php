@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Masukan halaman",
+    "description": "Menanyakan kepada pembaca apakah halaman ini membantu dan mengirim jawabannya ke tim situs"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pertanyaan",
+        "description": "Pertanyaan situs jika dikosongkan"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Tombol “Ya”",
+        "description": "Label situs jika dikosongkan"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Tombol “Tidak”",
+        "description": "Label situs jika dikosongkan"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Sembunyikan kotak komentar"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Izinkan pembaca menjawab lagi dalam kunjungan yang sama"
+      }
+    ]
+  }
+}

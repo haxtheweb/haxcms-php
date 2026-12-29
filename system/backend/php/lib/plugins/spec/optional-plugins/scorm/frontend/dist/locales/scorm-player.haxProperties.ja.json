@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM コース",
+    "description": "ページ上で再生し、学習者ごとの進み具合と結果を保存する SCORM レッスンです。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "タイトル",
+        "description": "コースの上に表示されます。空欄の場合はパッケージに設定されたタイトルを使います。"
+      },
+      {
+        "property": "shape",
+        "title": "形状",
+        "description": "コースを再生する領域の形状です。",
+        "options": {
+          "wide": "ワイド（16:9）",
+          "classic": "クラシック（4:3）",
+          "tall": "縦長（スクロールするコース向け）"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "コース ID",
+        "description": "このサイトのどの SCORM コースを表示するかを指定します。コースは Merlin の「SCORM コースを追加」から追加します。"
+      }
+    ]
+  }
+}

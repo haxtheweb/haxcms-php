@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Beste gune batzuetako RSS eta Atom jarioetako azken argitalpenak ikuspegi bakarrean biltzen ditu.",
+  "plugin.staticFallback": "Kopia estatikoek azken argitalpenean zegoena erakusten dute.",
+  "settings.feeds.title": "Jarioak",
+  "settings.feeds.description": "RSS edo Atom jario baten helbidea lerro bakoitzean",
+  "settings.minutes.title": "Egiaztapenen arteko minutuak",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Edukia"
+}

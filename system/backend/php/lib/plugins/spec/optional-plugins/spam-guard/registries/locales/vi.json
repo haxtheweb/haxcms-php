@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Chặn thư rác",
+  "plugin.description": "Từ chối bình luận có quá nhiều liên kết và giữ lại chờ duyệt những bình luận có từ bị chặn.",
+  "settings.maxLinks.title": "Số liên kết được phép trong một bình luận",
+  "settings.blockedWords.title": "Giữ lại bình luận có chứa",
+  "settings.blockedWords.description": "Mỗi dòng một từ hoặc cụm từ; bình luận trùng khớp sẽ chờ duyệt"
+}

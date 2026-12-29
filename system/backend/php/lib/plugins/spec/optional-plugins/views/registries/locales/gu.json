@@ -1,0 +1,8 @@
+{
+  "plugin.title": "વ્યૂઝ",
+  "plugin.description": "સાઇટનાં પૃષ્ઠો, ટૅગ અને અન્ય સ્રોતોની યાદીઓ સાચવે છે જેથી કોઈપણ પૃષ્ઠ તે બતાવી શકે.",
+  "plugin.staticFallback": "સ્થિર નકલો છેલ્લા પ્રકાશન વખતે જે હતું તે બતાવે છે.",
+  "admin.panel.title": "વ્યૂઝ",
+  "admin.panel.group": "સામગ્રી",
+  "dashboard.views-menu.label": "વ્યૂઝ"
+}

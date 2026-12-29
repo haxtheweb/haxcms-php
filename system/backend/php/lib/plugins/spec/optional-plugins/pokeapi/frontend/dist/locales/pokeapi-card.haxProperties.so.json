@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kaarka Pokémon",
+    "description": "Pokémon oo ah kaar is-dhexgal leh oo rogma si uu u muujiyo tirokoobkiisa, oo laga keenay PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Magac ama lambar (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Ka bilow dhinaca tirokoobka",
+        "description": "Akhristayaashu weli way rogi karaan kaarka"
+      },
+      {
+        "attribute": "lang",
+        "title": "Luqadda erayada kaarka",
+        "description": "Magacyada, nooca iyo qoraalka ciyaarta; luqadda bogga haddii la madhiyo",
+        "options": {
+          "": "Luqadda bogga"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Cinwaanka PokeAPI",
+        "description": "Kaliya nuqul PokeAPI ah oo aad adigu martigeliso oo aan fure u baahnayn (kaararku waxay ka soo shubmaan browser-yada akhristayaasha)"
+      }
+    ]
+  }
+}

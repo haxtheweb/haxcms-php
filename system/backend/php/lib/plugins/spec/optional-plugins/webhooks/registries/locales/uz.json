@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook’lar",
+  "plugin.description": "Sahifa yoki sayt har safar oʻzgarganda URL manzillaringizga imzolangan JSON xabarini yuboradi.",
+  "settings.endpoints.title": "Yuboriladigan manzillar",
+  "settings.endpoints.description": "Har qatorda bitta https URL manzili",
+  "settings.secret.title": "Imzolash maxfiy kaliti",
+  "settings.secret.description": "Har bir xabarda shu sarlavha boʻladi: X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookkuna",
+  "plugin.description": "P'anqa utaq kiti tikrakuptin, firmasqa JSON willakuyta kikiykipa URL nisqaykikunaman apachin.",
+  "settings.endpoints.title": "Kayman apachiy",
+  "settings.endpoints.description": "Sapa siq'ipi huk https URL",
+  "settings.secret.title": "Firmana pakasqa simi",
+  "settings.secret.description": "Sapa willakuy apan X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Sakani pa Giphy kuchokera mu mkonzi ndipo ikani zithunzi zoyenda. API key imakhala pa seva.",
+  "settings.apiKey.title": "API key ya Giphy",
+  "settings.apiKey.description": "Imasungidwa pa seva; situmizidwa konse kwa asakatuli"
+}

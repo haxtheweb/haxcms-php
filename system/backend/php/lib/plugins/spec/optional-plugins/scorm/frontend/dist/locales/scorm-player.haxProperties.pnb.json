@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM کورس",
+    "description": "اک SCORM سبق جیہڑا صفحے تے چلدا اے تے ہر سکھن والے دی تھاں تے نتیجہ رکھدا اے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "عنوان",
+        "description": "کورس دے اتے وکھایا جاندا اے۔ پیکج دا اپنا عنوان ورتن لئی خالی چھڈو۔"
+      },
+      {
+        "property": "shape",
+        "title": "شکل",
+        "description": "اوس حصے دی شکل جیہدے وچ کورس چلدا اے۔",
+        "options": {
+          "wide": "چوڑا (16:9)",
+          "classic": "کلاسک (4:3)",
+          "tall": "لمبا، سکرول ہون والے کورس لئی"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "کورس ID",
+        "description": "ایس سائٹ دے SCORM کورساں وچوں ایہہ کیہڑا وکھاؤندا اے۔ Merlin توں «SCORM کورس پاؤ» نال کورس پاؤ۔"
+      }
+    ]
+  }
+}

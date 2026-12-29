@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Irekhodi lezehlakalo",
+  "plugin.description": "Igcina umlando wezexwayiso namaphutha ohlangothi lweseva avela ku-HAXcms nama-plugin ayo, nesikrini sokudlula emakhasini, ukuwasusa nokuwakhipha.",
+  "settings.maxEntries.title": "Okufakiwe okuzogcinwa",
+  "settings.maxEntries.description": "Okufakiwe okudala kakhulu kuyasuswa uma kudlula lapha",
+  "settings.level.title": "Izinga eliphansi kakhulu eligcinwayo",
+  "settings.level.description": "Izexwayiso namaphutha ngokuzenzakalelayo; ulwazi lugcina konke, ukuze ubuke ukufakwa kwasendaweni ngenkathi usebenza",
+  "settings.level.options.info": "Ulwazi",
+  "settings.level.options.warn": "Izexwayiso",
+  "settings.level.options.error": "Amaphutha",
+  "settings.traces.title": "Qopha ama-trace",
+  "settings.traces.description": "Gcina i-trace yomsebenzi ngamunye: i-hook ngayinye, ububanzi bokugcina, ukukhiywa kwesayithi nefayela ngalinye elifundiwe noma elibhaliwe. Eyokufakwa kwasendaweni noma kokuhlola ngenkathi usebenza; ivaliwe ngokuzenzakalelayo",
+  "settings.maxTraces.title": "Ama-trace azogcinwa",
+  "settings.maxTraces.description": "Ama-trace amadala kakhulu ayasuswa uma edlula lapha",
+  "admin.panel.title": "Irekhodi lezehlakalo",
+  "admin.panel.group": "Ukuphatha"
+}

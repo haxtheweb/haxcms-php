@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Innflyt front matter (YAML, TOML, JSON)",
+  "plugin.description": "Lesur front matter hjá síðum og samansetingina hjá heimasíðuni (YAML, TOML ella JSON) sum dáta, til heimasíðuinnflytararnar."
+}

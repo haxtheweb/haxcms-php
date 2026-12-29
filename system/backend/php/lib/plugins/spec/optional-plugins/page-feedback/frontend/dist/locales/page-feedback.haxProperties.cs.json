@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Zpětná vazba ke stránce",
+    "description": "Ptá se čtenářů, zda jim stránka pomohla, a posílá jejich odpověď týmu webu"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Otázka",
+        "description": "Pokud je prázdné, použije se otázka nastavená pro web"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Tlačítko Ano",
+        "description": "Pokud je prázdné, použije se popisek nastavený pro web"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Tlačítko Ne",
+        "description": "Pokud je prázdné, použije se popisek nastavený pro web"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Skrýt pole pro komentář"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Dovolit čtenáři odpovědět znovu během stejné návštěvy"
+      }
+    ]
+  }
+}

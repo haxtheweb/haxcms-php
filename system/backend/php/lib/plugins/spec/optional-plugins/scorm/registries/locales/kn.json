@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM ಕೋರ್ಸ್‌ಗಳು",
+  "plugin.description": "ಸೈಟ್‌ಗೆ SCORM ಪ್ಯಾಕೇಜ್ ಸೇರಿಸಿ ಪುಟದಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯ ಸ್ಥಾನ ಮತ್ತು ಫಲಿತಾಂಶವನ್ನು ಇರಿಸುತ್ತದೆ.",
+  "plugin.staticFallback": "ಸ್ಥಿರ ಪ್ರತಿಗಳು ಕೋರ್ಸ್‌ಗಳನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತವೆ ಮತ್ತು ಪ್ರತಿ ವಿದ್ಯಾರ್ಥಿಯ ಸ್ಥಾನವನ್ನು ಅವರ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರಿಸುತ್ತವೆ; ಪ್ಯಾಕೇಜ್ ಸೇರಿಸಲು ಸರ್ವರ್ ಅಗತ್ಯ.",
+  "admin.panel.title": "SCORM ಕೋರ್ಸ್‌ಗಳು",
+  "admin.panel.group": "ವಿಷಯ",
+  "merlin.scorm-add-course.option.title": "SCORM ಕೋರ್ಸ್ ಸೇರಿಸಿ",
+  "merlin.scorm-add-course.option.value.placeholder": "ಈ ಸೈಟ್‌ನಲ್ಲಿ ಕೋರ್ಸ್ ಹುಡುಕಿ"
+}

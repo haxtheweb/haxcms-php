@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Leita á Vimeo úr ritlinum og set sjónbond inn. Atgongutoken verður verandi á ambætaranum.",
+  "settings.apiKey.title": "Atgongutoken til Vimeo",
+  "settings.apiKey.description": "Goymdur á ambætaranum; verður ongantíð sendur til kagar"
+}

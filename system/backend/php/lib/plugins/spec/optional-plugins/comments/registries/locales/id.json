@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentar",
+  "plugin.description": "Memungkinkan pembaca berkomentar di akhir halaman. Komentar pengunjung menunggu sampai disetujui editor.",
+  "plugin.staticFallback": "Salinan statis menampilkan komentar yang disetujui sebagaimana adanya saat diterbitkan; pengiriman dan moderasi memerlukan server.",
+  "settings.guestComments.title": "Pengunjung dapat berkomentar",
+  "settings.guestComments.description": "Orang yang belum masuk dapat berkomentar dengan mencantumkan nama. Komentar mereka selalu menunggu peninjauan",
+  "settings.moderation.title": "Tahan komentar baru untuk ditinjau",
+  "settings.moderation.description": "Komentar dari orang yang sudah masuk tetapi bukan editor juga menunggu",
+  "settings.anonymousRead.title": "Pengunjung dapat membaca komentar",
+  "settings.anonymousRead.description": "Orang yang belum masuk dapat melihat komentar yang disetujui",
+  "settings.snapshot.title": "Sertakan komentar yang disetujui di halaman terbitan",
+  "settings.snapshot.description": "Hosting statis menampilkan komentar sebagaimana adanya saat diterbitkan",
+  "settings.maxPerHour.title": "Komentar pengunjung per jam",
+  "settings.maxPerHour.description": "Jumlah terbanyak yang diterima seluruh situs dalam satu jam; 0 berarti tanpa batas",
+  "admin.panel.title": "Komentar",
+  "admin.panel.group": "Konten"
+}

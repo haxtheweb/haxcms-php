@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "بطاقة Pokémon",
+    "description": "بطاقة تفاعلية لأحد Pokémon تنقلب لتعرض إحصاءاته، من PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "الاسم أو الرقم (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "البدء بوجه الإحصاءات",
+        "description": "يظل بإمكان القرّاء قلب البطاقة"
+      },
+      {
+        "attribute": "lang",
+        "title": "لغة كلمات البطاقة",
+        "description": "الأسماء والنوع ونص اللعبة؛ تُستخدم لغة الصفحة إذا تُرك فارغًا",
+        "options": {
+          "": "لغة الصفحة"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "عنوان PokeAPI",
+        "description": "فقط لنسخة مستضافة ذاتيًا من PokeAPI لا تحتاج إلى مفتاح (تُحمَّل البطاقات في متصفحات القرّاء)"
+      }
+    ]
+  }
+}

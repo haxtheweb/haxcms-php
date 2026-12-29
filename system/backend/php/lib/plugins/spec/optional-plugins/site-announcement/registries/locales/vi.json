@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Thông báo toàn trang",
+  "plugin.description": "Hiện một dòng tin ở đầu mọi trang của trang web, với mọi giao diện, cho đến ngày kết thúc; khách truy cập có thể đóng.",
+  "settings.title.title": "Tiêu đề",
+  "settings.title.description": "Lời dẫn in đậm, văn bản thuần (tối đa 120 ký tự).",
+  "settings.text.title": "Văn bản",
+  "settings.text.description": "Nội dung thông báo, văn bản thuần (tối đa 500 ký tự).",
+  "settings.link.title": "Liên kết",
+  "settings.link.description": "Không bắt buộc. http(s), mailto hoặc đường dẫn trên trang web này.",
+  "settings.linkText.title": "Chữ của liên kết",
+  "settings.linkText.description": "Mặc định là “Tìm hiểu thêm”.",
+  "settings.variant.title": "Kiểu",
+  "settings.variant.options.brand": "Màu thương hiệu",
+  "settings.variant.options.neutral": "Trung tính",
+  "settings.variant.options.success": "Thành công",
+  "settings.variant.options.warning": "Cảnh báo",
+  "settings.variant.options.danger": "Nguy hiểm",
+  "settings.ends.title": "Hiện đến hết ngày",
+  "settings.ends.description": "Ngày cuối cùng hiển thị (YYYY-MM-DD). Để trống: hiện đến khi bị gỡ."
+}

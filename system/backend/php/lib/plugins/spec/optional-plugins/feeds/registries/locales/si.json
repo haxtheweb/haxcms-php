@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS සහ Atom සංග්‍රහණ",
+  "plugin.description": "පාඨකයන්ට අඩවිය අනුගමනය කළ හැකි වන පරිදි, නවතම පිටු සහිත rss.xml සහ atom.xml ප්‍රකාශයට පත් කරයි.",
+  "settings.limit.title": "සංග්‍රහණයේ ඇති පිටු",
+  "settings.limit.description": "නිර්මාණ දිනය අනුව නවතම පිටු",
+  "settings.fullContent.title": "Atom හි සම්පූර්ණ පිටු අන්තර්ගතය",
+  "settings.fullContent.description": "අක්‍රිය නම්: Atom හි සාරාංශය පමණි"
+}

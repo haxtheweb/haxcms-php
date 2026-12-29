@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Sayfa geri bildirimi",
+    "description": "Okurlara sayfanın yardımcı olup olmadığını sorar ve yanıtlarını site ekibine gönderir"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Soru",
+        "description": "Boş bırakılırsa sitenin sorusu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Evet düğmesi",
+        "description": "Boş bırakılırsa sitenin etiketi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Hayır düğmesi",
+        "description": "Boş bırakılırsa sitenin etiketi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Yorum kutusunu gizle"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Okur aynı ziyarette yeniden yanıt verebilsin"
+      }
+    ]
+  }
+}

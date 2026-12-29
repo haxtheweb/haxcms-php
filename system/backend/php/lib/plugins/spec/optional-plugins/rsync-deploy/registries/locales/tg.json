@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ҷойгиркунӣ бо rsync",
+  "plugin.description": "Сомонаро бо rsync ба веб-сервери худи шумо нусхабардорӣ мекунад, аз тугмаи «Deploy now» ё пас аз ҳар нигоҳдорӣ.",
+  "settings.target.title": "Ҷойи таъинот",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Порти SSH",
+  "settings.privateKey.title": "Калиди хусусии SSH",
+  "settings.privateKey.description": "Танҳо дар сервер нигоҳ дошта мешавад ва дигар ҳеҷ гоҳ нишон дода намешавад",
+  "settings.deployOnCommit.title": "Ҷойгиркунӣ пас аз ҳар нигоҳдорӣ",
+  "settings.deployOnCommit.description": "Ҳар боре ки тағйирот нигоҳ дошта мешавад, сомонаро нусхабардорӣ мекунад",
+  "settings.dryRun.title": "Иҷрои санҷишӣ",
+  "settings.dryRun.description": "Бе нусхабардорӣ нишон додани он чи нусхабардорӣ мешуд",
+  "admin.panel.title": "Ҷойгиркунӣ бо rsync",
+  "admin.panel.group": "Нашр"
+}

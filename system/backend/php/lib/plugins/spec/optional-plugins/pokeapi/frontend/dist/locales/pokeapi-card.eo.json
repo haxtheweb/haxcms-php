@@ -1,0 +1,17 @@
+{
+  "loading": "Ŝargante {name}…",
+  "error": "Ne eblis ŝargi “{name}”. Kontrolu la nomon aŭ numeron.",
+  "empty": "Elektu pokemonon laŭ nomo aŭ numero.",
+  "hp": "Vivpoentoj",
+  "number": "Numero {n}",
+  "artwork": "Ilustraĵo de {name}",
+  "showBack": "Montri statistikojn",
+  "showFront": "Montri la antaŭan flankon",
+  "cry": "Ludi krion",
+  "stats": "Bazaj statistikoj",
+  "abilities": "Kapabloj",
+  "hidden": "kaŝita",
+  "height": "Alto",
+  "weight": "Pezo",
+  "types": "Tipoj"
+}

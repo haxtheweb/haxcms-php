@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Cyrsiau SCORM",
+  "plugin.description": "Yn ychwanegu pecyn SCORM at wefan ac yn ei chwarae ar dudalen, gan gadw lle a chanlyniad pob dysgwr.",
+  "plugin.staticFallback": "Mae copïau statig yn chwarae'r cyrsiau ac yn cadw lle pob dysgwr yn eu porwr; mae ychwanegu pecyn angen y gweinydd.",
+  "admin.panel.title": "Cyrsiau SCORM",
+  "admin.panel.group": "Cynnwys",
+  "merlin.scorm-add-course.option.title": "Ychwanegu cwrs SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Dod o hyd i gwrs ar y wefan hon"
+}

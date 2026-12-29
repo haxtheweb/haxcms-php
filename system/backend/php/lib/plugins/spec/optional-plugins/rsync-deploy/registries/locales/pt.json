@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Implantação com rsync",
+  "plugin.description": "Copia o site para o seu próprio servidor web com rsync, por um botão “Deploy now” ou após cada salvamento.",
+  "settings.target.title": "Destino",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porta SSH",
+  "settings.privateKey.title": "Chave privada SSH",
+  "settings.privateKey.description": "Armazenada somente no servidor e nunca mais exibida",
+  "settings.deployOnCommit.title": "Implantar após cada salvamento",
+  "settings.deployOnCommit.description": "Copia o site sempre que uma alteração é salva",
+  "settings.dryRun.title": "Simulação",
+  "settings.dryRun.description": "Mostrar o que seria copiado sem copiar nada",
+  "admin.panel.title": "Implantação com rsync",
+  "admin.panel.group": "Publicação"
+}

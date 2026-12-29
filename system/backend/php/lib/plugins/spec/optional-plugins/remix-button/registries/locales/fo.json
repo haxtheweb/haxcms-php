@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knøtturin Endurblanda við HAX",
+  "plugin.description": "Leggur knøttin “Endurblanda við HAX” í síðufótin á hvørji síðu, so vitjandi kunnu lata eitt avrit av heimasíðuni upp í HAX, tá ið loyvið loyvir tí.",
+  "plugin.enableOptions.region.title": "Hvar knøtturin fer",
+  "plugin.enableOptions.region.description": "Síðufótsøkið í temanum hjá heimasíðuni. Flestu temu hava høvuðsfótin; summi hava eisini ein annan.",
+  "plugin.enableOptions.region.options.footerPrimary": "Síðufótur",
+  "plugin.enableOptions.region.options.footerSecondary": "Annar síðufótur"
+}

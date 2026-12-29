@@ -1,0 +1,15 @@
+{
+  "plugin.title": "ການຕິດຕັ້ງໃຊ້ງານດ້ວຍ rsync",
+  "plugin.description": "ສຳເນົາເວັບໄຊໄປຫາເວັບເຊີບເວີຂອງທ່ານເອງດ້ວຍ rsync, ຈາກປຸ່ມ “Deploy now” ຫຼື ຫຼັງການບັນທຶກທຸກຄັ້ງ.",
+  "settings.target.title": "ປາຍທາງ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "ພອດ SSH",
+  "settings.privateKey.title": "ຄີສ່ວນຕົວ SSH",
+  "settings.privateKey.description": "ເກັບໄວ້ໃນເຊີບເວີເທົ່ານັ້ນ ແລະ ຈະບໍ່ສະແດງອີກເລີຍ",
+  "settings.deployOnCommit.title": "ຕິດຕັ້ງໃຊ້ງານຫຼັງການບັນທຶກທຸກຄັ້ງ",
+  "settings.deployOnCommit.description": "ສຳເນົາເວັບໄຊທຸກຄັ້ງທີ່ບັນທຶກການປ່ຽນແປງ",
+  "settings.dryRun.title": "ທົດລອງແລ່ນ",
+  "settings.dryRun.description": "ສະແດງສິ່ງທີ່ຈະຖືກສຳເນົາ ໂດຍບໍ່ສຳເນົາແທ້",
+  "admin.panel.title": "ການຕິດຕັ້ງໃຊ້ງານດ້ວຍ rsync",
+  "admin.panel.group": "ການເຜີຍແຜ່"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kurslary",
+  "plugin.description": "Saýta SCORM paketini goşýar we ony sahypada işledýär, her okuwçynyň galan ýerini we netijesini saklaýar.",
+  "plugin.staticFallback": "Statiki nusgalar kurslary işledýär we her okuwçynyň galan ýerini öz brauzerinde saklaýar; paket goşmak üçin serwer gerek.",
+  "admin.panel.title": "SCORM kurslary",
+  "admin.panel.group": "Mazmun",
+  "merlin.scorm-add-course.option.title": "SCORM kursuny goş",
+  "merlin.scorm-add-course.option.value.placeholder": "Bu saýtdan kurs tapyň"
+}

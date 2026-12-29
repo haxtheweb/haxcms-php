@@ -1,0 +1,8 @@
+{
+  "plugin.title": "מתזמן פרסום",
+  "plugin.description": "מפרסם דפים ומבטל את פרסומם בזמנים שהמחברים קובעים.",
+  "settings.timeZone.title": "אזור זמן",
+  "settings.timeZone.description": "אזור הזמן של הזמנים שאתם מקלידים, למשל America/New_York",
+  "admin.panel.title": "מתזמן פרסום",
+  "admin.panel.group": "תוכן"
+}

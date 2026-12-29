@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Pretražujte Giphy iz uređivača i umećite animirane slike. API ključ ostaje na poslužitelju.",
+  "settings.apiKey.title": "Giphy API ključ",
+  "settings.apiKey.description": "Pohranjuje se na poslužitelju; nikad se ne šalje preglednicima"
+}

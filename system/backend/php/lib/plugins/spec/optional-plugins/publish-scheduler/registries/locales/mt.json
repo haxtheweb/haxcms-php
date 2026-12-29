@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Skedar tal-pubblikazzjoni",
+  "plugin.description": "Jippubblika u jneħħi mill-pubblikazzjoni l-paġni fil-ħinijiet li jissettjaw l-awturi.",
+  "settings.timeZone.title": "Żona tal-ħin",
+  "settings.timeZone.description": "Iż-żona tal-ħinijiet li tittajpja, bħal America/New_York",
+  "admin.panel.title": "Skedar tal-pubblikazzjoni",
+  "admin.panel.group": "Kontenut"
+}

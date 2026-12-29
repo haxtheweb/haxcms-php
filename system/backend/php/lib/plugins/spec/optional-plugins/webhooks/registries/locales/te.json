@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "పేజీ లేదా సైట్ మారినప్పుడల్లా, సంతకం చేసిన JSON సందేశాన్ని మీ సొంత URLలకు పంపుతుంది.",
+  "settings.endpoints.title": "వీటికి పంపు",
+  "settings.endpoints.description": "ఒక్కో లైన్‌కు ఒక https URL",
+  "settings.secret.title": "సంతకం రహస్యం",
+  "settings.secret.description": "ప్రతి సందేశంలో X-HAX-Signature: sha256=<HMAC of the body> ఉంటుంది"
+}

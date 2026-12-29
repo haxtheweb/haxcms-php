@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ Unsplash 'ਤੇ ਖੋਜੋ ਅਤੇ ਖੁੱਲ੍ਹੀਆਂ ਫ਼ੋਟੋਆਂ ਪਾਓ। ਐਕਸੈਸ ਕੁੰਜੀ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "settings.apiKey.title": "Unsplash ਐਕਸੈਸ ਕੁੰਜੀ",
+  "settings.apiKey.description": "ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ"
+}

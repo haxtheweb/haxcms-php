@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Aizsardzība pret surogātpastu",
+  "plugin.description": "Noraida komentārus ar pārāk daudzām saitēm un aiztur pārskatīšanai tos, kuros ir bloķēti vārdi.",
+  "settings.maxLinks.title": "Komentārā atļauto saišu skaits",
+  "settings.blockedWords.title": "Aizturēt komentārus, kuros ir",
+  "settings.blockedWords.description": "Viens vārds vai frāze rindā; atbilstošie komentāri gaida pārskatīšanu"
+}

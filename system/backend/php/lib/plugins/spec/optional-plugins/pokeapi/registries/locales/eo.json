@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Serĉi Pokémon-ojn el la redaktilo kaj enmeti ilin kiel interagajn kartojn kun statistikoj, kapabloj kaj krioj.",
+  "settings.apiBase.title": "Adreso de PokeAPI",
+  "settings.apiBase.description": "Lasu https://pokeapi.co/api/v2, krom se vi funkciigas propran kopion de PokeAPI",
+  "settings.apiKey.title": "Ŝlosilo de spegulservilo",
+  "settings.apiKey.description": "Nur por memgastigata spegulservilo, kiu postulas ŝlosilon. PokeAPI mem bezonas neniun ŝlosilon. Konservata en la servilo, sendata nur al la spegulservilo",
+  "settings.apiKeyHeader.title": "Kapo por la ŝlosilo de spegulservilo",
+  "settings.apiKeyHeader.description": "La peta kapo, el kiu la spegulservilo legas la ŝlosilon",
+  "settings.cacheHours.title": "Konservi la liston de Pokémon-oj dum (horoj)",
+  "settings.cacheHours.description": "PokeAPI petas, ke klientoj uzu kaŝmemoron. Serĉoj uzas la konservitan liston, ĝis ĝi atingas ĉi tiun aĝon"
+}

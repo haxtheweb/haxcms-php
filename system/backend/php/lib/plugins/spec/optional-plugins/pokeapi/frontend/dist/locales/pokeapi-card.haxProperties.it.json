@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Scheda Pokémon",
+    "description": "Un Pokémon come scheda interattiva che si gira per mostrarne le statistiche, da PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nome o numero (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Inizia dal lato delle statistiche",
+        "description": "I lettori possono comunque girare la scheda"
+      },
+      {
+        "attribute": "lang",
+        "title": "Lingua dei testi della scheda",
+        "description": "Nomi, specie e testi del gioco; se vuoto, la lingua della pagina",
+        "options": {
+          "": "Lingua della pagina"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Indirizzo di PokeAPI",
+        "description": "Solo per una copia di PokeAPI ospitata in proprio che non richiede chiavi (le schede si caricano nei browser dei lettori)"
+      }
+    ]
+  }
+}

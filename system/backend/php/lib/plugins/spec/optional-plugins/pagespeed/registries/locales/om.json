@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Qabxiiwwan PageSpeed",
+  "plugin.description": "Qabxiiwwan Google Lighthouse saffisa, dhaqqabummaa, gocha filatamaa fi SEO qindaa'ina SEO keessatti agarsiisa. Furtuu API Google bilisaa barbaada, inni sarvara irratti hafa.",
+  "settings.apiKey.title": "Furtuu API PageSpeed Insights",
+  "settings.apiKey.description": "Koonsoolii Google Cloud irraa bilisaan: API PageSpeed Insights bani, achiis furtuu uumi. Furtuu sana API sanatti daangessi. Sarvara irratti kuufama; gara biraawzaroota gonkumaa hin ergamu."
+}

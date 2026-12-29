@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Збірае апошнія допісы са стужак RSS і Atom іншых сайтаў у адным праглядзе.",
+  "plugin.staticFallback": "Статычныя копіі паказваюць тое, што было пры апошняй публікацыі.",
+  "settings.feeds.title": "Стужкі",
+  "settings.feeds.description": "Адрас адной стужкі RSS або Atom у кожным радку",
+  "settings.minutes.title": "Хвілін паміж праверкамі",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Змесціва"
+}

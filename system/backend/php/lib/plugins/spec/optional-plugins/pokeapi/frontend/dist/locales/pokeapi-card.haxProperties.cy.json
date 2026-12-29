@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Cerdyn Pokémon",
+    "description": "Pokémon fel cerdyn rhyngweithiol sy'n troi drosodd i ddangos ei ystadegau, o PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Enw neu rif (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Dechrau ar ochr yr ystadegau",
+        "description": "Gall darllenwyr ddal i droi'r cerdyn drosodd"
+      },
+      {
+        "attribute": "lang",
+        "title": "Iaith geiriau'r cerdyn",
+        "description": "Enwau, math a thestun y gêm; iaith y dudalen pan adewir yn wag",
+        "options": {
+          "": "Iaith y dudalen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Cyfeiriad PokeAPI",
+        "description": "Dim ond ar gyfer copi hunanletyol o PokeAPI nad oes angen allwedd arno (mae cardiau'n llwytho ym mhorwyr y darllenwyr)"
+      }
+    ]
+  }
+}

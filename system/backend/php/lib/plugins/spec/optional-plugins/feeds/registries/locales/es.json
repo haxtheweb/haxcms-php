@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Canales RSS y Atom",
+  "plugin.description": "Publica rss.xml y atom.xml con las páginas más recientes, para que los lectores puedan seguir el sitio.",
+  "settings.limit.title": "Páginas en el canal",
+  "settings.limit.description": "Las páginas más recientes por fecha de creación",
+  "settings.fullContent.title": "Contenido completo de las páginas en Atom",
+  "settings.fullContent.description": "Desactivado: Atom solo lleva el resumen"
+}

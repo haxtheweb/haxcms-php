@@ -1,0 +1,17 @@
+{
+  "comments": "Hozzászólások",
+  "noneYet": "Még nincs hozzászólás.",
+  "someone": "Valaki",
+  "waiting": "Ellenőrzésre vár",
+  "afterApproval": "A neve és a hozzászólása itt jelenik meg, miután egy szerkesztő jóváhagyta.",
+  "post": "Hozzászólás elküldése",
+  "add": "Hozzászólás írása",
+  "yourName": "Az Ön neve",
+  "leaveEmpty": "Hagyja üresen",
+  "nameFirst": "Először adja meg a nevét.",
+  "commentFirst": "Először írjon hozzászólást.",
+  "notReached": "Ez nem jutott el a webhelyre. Ellenőrizze a kapcsolatát, és próbálja újra.",
+  "notTaken": "A webhely most nem tudta fogadni a hozzászólását. Próbálja újra egy kicsit később.",
+  "thanksWaiting": "Köszönjük. A hozzászólása ellenőrzésre vár.",
+  "posted": "A hozzászólása megjelent."
+}

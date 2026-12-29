@@ -1,0 +1,7 @@
+{
+  "plugin.title": "维护模式",
+  "plugin.description": "管理员做事体个辰光，拨访客看维护页面，暂停插件操作搭定时任务。",
+  "settings.on.title": "开维护模式",
+  "settings.message.title": "拨访客个消息",
+  "settings.pauseJobs.title": "暂停定时任务"
+}

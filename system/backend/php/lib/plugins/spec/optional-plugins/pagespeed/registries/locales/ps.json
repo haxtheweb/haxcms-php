@@ -1,0 +1,6 @@
+{
+  "plugin.title": "د PageSpeed نمرې",
+  "plugin.description": "د SEO په تنظیماتو کې د سرعت، لاسرسي، غوره کړنو او SEO لپاره د Google د Lighthouse نمرې ښيي. د Google وړیا API کیلي ته اړتیا لري، چې په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د PageSpeed Insights API کیلي",
+  "settings.apiKey.description": "د Google Cloud له کنسول څخه وړیا: PageSpeed Insights API روښانه کړئ، بیا یوه کیلي جوړه کړئ. کیلي یوازې همدې API ته محدوده کړئ. په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي."
+}

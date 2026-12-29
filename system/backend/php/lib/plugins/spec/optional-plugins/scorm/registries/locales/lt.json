@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kursai",
+  "plugin.description": "Įkelia SCORM paketą į svetainę ir paleidžia jį puslapyje, išsaugodamas kiekvieno besimokančiojo vietą ir rezultatą.",
+  "plugin.staticFallback": "Statinėse kopijose kursai paleidžiami, o kiekvieno besimokančiojo vieta saugoma jo naršyklėje; paketui pridėti reikia serverio.",
+  "admin.panel.title": "SCORM kursai",
+  "admin.panel.group": "Turinys",
+  "merlin.scorm-add-course.option.title": "Pridėti SCORM kursą",
+  "merlin.scorm-add-course.option.value.placeholder": "Raskite kursą šioje svetainėje"
+}

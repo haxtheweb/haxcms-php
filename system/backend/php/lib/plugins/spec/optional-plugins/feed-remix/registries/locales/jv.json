@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Nglumpukake kiriman paling anyar saka umpan RSS lan Atom situs liya ing siji tampilan.",
+  "plugin.staticFallback": "Salinan statis nuduhake apa sing ana nalika terbitan pungkasan.",
+  "settings.feeds.title": "Umpan",
+  "settings.feeds.description": "Alamat siji umpan RSS utawa Atom ing saben baris",
+  "settings.minutes.title": "Menit antarane pamriksan",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Isi"
+}

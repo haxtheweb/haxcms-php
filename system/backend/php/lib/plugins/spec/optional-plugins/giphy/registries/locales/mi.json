@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Rapua a Giphy mai i te ētita, ka kōkuhu whakaahua neke. Ka noho te kī API ki te tūmau.",
+  "settings.apiKey.title": "Kī API Giphy",
+  "settings.apiKey.description": "E rongoā ana i te tūmau; kāore rawa e tukuna ki ngā pūtirotiro"
+}

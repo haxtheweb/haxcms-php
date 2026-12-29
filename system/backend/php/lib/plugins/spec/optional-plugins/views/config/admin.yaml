@@ -1,0 +1,6 @@
+# The query builder and the list of saved views: a screen the plugin draws itself (spec/07 7.1a).
+panel:
+  title: Views
+  group: Content
+screen:
+  element: views-builder

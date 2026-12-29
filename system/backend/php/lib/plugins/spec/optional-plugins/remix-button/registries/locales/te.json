@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAXతో రీమిక్స్ చేయండి’ బటన్",
+  "plugin.description": "ప్రతి పేజీ ఫుటర్‌కు “HAXతో రీమిక్స్ చేయండి” బటన్‌ను జోడిస్తుంది, తద్వారా సైట్ లైసెన్స్ అనుమతించినప్పుడు సందర్శకులు దాని కాపీని HAXలో తెరవవచ్చు.",
+  "plugin.enableOptions.region.title": "బటన్ ఎక్కడ ఉండాలి",
+  "plugin.enableOptions.region.description": "సైట్ థీమ్‌లోని ఫుటర్ ప్రాంతం. చాలా థీమ్‌లలో ప్రధాన ఫుటర్ ఉంటుంది; కొన్నింటిలో రెండవది కూడా ఉంటుంది.",
+  "plugin.enableOptions.region.options.footerPrimary": "ఫుటర్",
+  "plugin.enableOptions.region.options.footerSecondary": "రెండవ ఫుటర్"
+}

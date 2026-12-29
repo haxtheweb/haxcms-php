@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentāri",
+  "plugin.description": "Ļauj lasītājiem komentēt lapas beigās. Apmeklētāju komentāri gaida, līdz redaktors tos apstiprina.",
+  "plugin.staticFallback": "Statiskajās kopijās redzami apstiprinātie komentāri tādi, kādi tie bija publicēšanas brīdī; rakstīšanai un moderēšanai vajadzīgs serveris.",
+  "settings.guestComments.title": "Apmeklētāji var komentēt",
+  "settings.guestComments.description": "Cilvēki, kas nav pierakstījušies, var komentēt, norādot vārdu. Viņu komentāri vienmēr gaida pārskatīšanu",
+  "settings.moderation.title": "Aizturēt jaunus komentārus pārskatīšanai",
+  "settings.moderation.description": "Gaida arī to pierakstīto cilvēku komentāri, kuri nav redaktori",
+  "settings.anonymousRead.title": "Apmeklētāji var lasīt komentārus",
+  "settings.anonymousRead.description": "Cilvēki, kas nav pierakstījušies, redz apstiprinātos komentārus",
+  "settings.snapshot.title": "Iekļaut apstiprinātos komentārus publicētajās lapās",
+  "settings.snapshot.description": "Statiskajā mitināšanā komentāri redzami tādi, kādi tie bija publicēšanas brīdī",
+  "settings.maxPerHour.title": "Apmeklētāju komentāri stundā",
+  "settings.maxPerHour.description": "Lielākais skaits, ko visa vietne pieņem stundā; 0 – bez ierobežojuma",
+  "admin.panel.title": "Komentāri",
+  "admin.panel.group": "Saturs"
+}

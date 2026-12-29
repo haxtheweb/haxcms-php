@@ -276,6 +276,47 @@
               "browser"
             ],
             "description": "The deployment target the backend runs as for this case (spec/14); default server."
+          },
+          "sites": {
+            "type": "array",
+            "description": "What ctx.sites reads (spec/13 section 4a), on the system engine: the sites of this HAXcms. `site` is a site.json; `content` the pages' stored HTML by page id; `access` the ids of the users who can open it (left out: everyone).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "site"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "access": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "site": {
+                  "type": "object"
+                },
+                "content": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "remixedFrom": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "required": [],

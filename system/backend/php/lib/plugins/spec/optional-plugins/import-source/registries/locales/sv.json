@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importkälla (kodförråd eller zip)",
+  "plugin.description": "Läser en webbplats filer från ett GitHub-kodförråd eller en uppladdad zip av ett, åt webbplatsimportörerna."
+}

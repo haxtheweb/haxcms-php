@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ログ",
+  "plugin.description": "HAXcms とそのプラグインから出るサーバー側の警告とエラーの履歴を保存します。ページ送りでの閲覧、削除、書き出しができる画面があります。",
+  "settings.maxEntries.title": "保持するエントリ数",
+  "settings.maxEntries.description": "この数を超えると古いエントリから削除されます",
+  "settings.level.title": "記録する最低レベル",
+  "settings.level.description": "初期設定では警告とエラーを記録します。「情報」はすべてを記録するもので、作業中にローカル環境を確認するためのものです",
+  "settings.level.options.info": "情報",
+  "settings.level.options.warn": "警告",
+  "settings.level.options.error": "エラー",
+  "settings.traces.title": "トレースを記録する",
+  "settings.traces.description": "すべてのトランザクションのトレース（各フック、ストレージの範囲、サイトのロック、読み書きした各ファイル）を保持します。作業中のローカル環境やテスト環境向けで、初期設定はオフです",
+  "settings.maxTraces.title": "保持するトレース数",
+  "settings.maxTraces.description": "この数を超えると古いトレースから削除されます",
+  "admin.panel.title": "ログ",
+  "admin.panel.group": "管理"
+}

@@ -1,0 +1,17 @@
+{
+  "comments": "Komentarze",
+  "noneYet": "Nie ma jeszcze komentarzy.",
+  "someone": "Ktoś",
+  "waiting": "Czeka na zatwierdzenie",
+  "afterApproval": "Twoje imię i komentarz pojawią się tutaj po zatwierdzeniu przez redaktora.",
+  "post": "Opublikuj komentarz",
+  "add": "Dodaj komentarz",
+  "yourName": "Twoje imię",
+  "leaveEmpty": "Zostaw to pole puste",
+  "nameFirst": "Najpierw dodaj swoje imię.",
+  "commentFirst": "Najpierw napisz komentarz.",
+  "notReached": "To nie dotarło do witryny. Sprawdź połączenie i spróbuj ponownie.",
+  "notTaken": "Witryna nie mogła teraz przyjąć Twojego komentarza. Spróbuj ponownie za chwilę.",
+  "thanksWaiting": "Dziękujemy. Twój komentarz czeka na zatwierdzenie.",
+  "posted": "Twój komentarz został opublikowany."
+}

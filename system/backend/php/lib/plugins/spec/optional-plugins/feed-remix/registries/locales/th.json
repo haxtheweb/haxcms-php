@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "รวมโพสต์ล่าสุดจากฟีด RSS และ Atom ของไซต์อื่นไว้ในมุมมองเดียว",
+  "plugin.staticFallback": "สำเนาแบบคงที่แสดงสิ่งที่มีอยู่ ณ การเผยแพร่ครั้งล่าสุด",
+  "settings.feeds.title": "ฟีด",
+  "settings.feeds.description": "ที่อยู่ของฟีด RSS หรือ Atom หนึ่งรายการต่อบรรทัด",
+  "settings.minutes.title": "นาทีระหว่างการตรวจสอบ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "เนื้อหา"
+}

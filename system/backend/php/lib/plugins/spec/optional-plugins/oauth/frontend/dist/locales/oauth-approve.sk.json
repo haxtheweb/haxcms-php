@@ -1,0 +1,19 @@
+{
+  "signIn": "Prihlásiť sa",
+  "userName": "Používateľské meno",
+  "password": "Heslo",
+  "wrongPassword": "Toto používateľské meno a heslo nefungovali.",
+  "notReached": "Tento web je nedostupný. Skúste to znova.",
+  "signInToContinue": "Ak chcete pokračovať, prihláste sa",
+  "appWants": "Aplikácia chce používať tento web vo vašom mene. Prihláste sa a pozrite si, čo žiada.",
+  "cannotApprove": "Túto žiadosť nemožno schváliť",
+  "nothingApproved": "Nič nebolo schválené. Túto stránku môžete zavrieť.",
+  "approve": "Schváliť",
+  "doNotApprove": "Neschváliť",
+  "approved": "Schválené",
+  "notApproved": "Neschválené",
+  "goingBack": "Vraciame vás do aplikácie.",
+  "answerNotReached": "Na tento web sa to nedostalo. Skúste to znova.",
+  "letApp": "Povoliť aplikácii {app} používať tento web vo vašom mene?",
+  "ifYouApprove": "Ak to schválite, vrátite sa na adresu {address}. Aplikácia uviedla svoj názov sama; tento web ho neoveril. Povolenie môžete kedykoľvek odvolať v časti Doplnky, OAuth."
+}

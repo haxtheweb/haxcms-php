@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon کارڈ",
+    "description": "اک Pokémon انٹرایکٹو کارڈ دے طور تے جیہڑا پلٹ کے اوہدے اعداد و شمار وکھاؤندا اے، PokeAPI توں"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "ناں یا نمبر (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "اعداد و شمار والے پاسے توں شروع کرو",
+        "description": "پڑھن والے فیر وی کارڈ پلٹ سکدے نیں"
+      },
+      {
+        "attribute": "lang",
+        "title": "کارڈ دے لفظاں دی بولی",
+        "description": "ناں، قسم تے گیم دی لکھت؛ خالی چھڈن تے صفحے دی بولی",
+        "options": {
+          "": "صفحے دی بولی"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI دا پتہ",
+        "description": "صرف PokeAPI دی آپ ہوسٹ کیتی اوس کاپی لئی جیہنوں کنجی دی لوڑ نہیں (کارڈ پڑھن والیاں دے براؤزراں وچ لوڈ ہوندے نیں)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Leitaðu að Pokémon úr ritlinum og settu þá inn sem gagnvirk spjöld með tölum, hæfileikum og hljóðum.",
+  "settings.apiBase.title": "Vistfang PokeAPI",
+  "settings.apiBase.description": "Hafðu https://pokeapi.co/api/v2 nema þú keyrir eigið afrit af PokeAPI",
+  "settings.apiKey.title": "Lykill spegils",
+  "settings.apiKey.description": "Aðeins fyrir eigin spegil sem biður um lykil. PokeAPI sjálft þarf engan. Geymdur á þjóninum, aðeins sendur til spegilsins",
+  "settings.apiKeyHeader.title": "Haus fyrir lykil spegils",
+  "settings.apiKeyHeader.description": "Beiðnihausinn sem spegillinn les lykilinn úr",
+  "settings.cacheHours.title": "Geyma Pokémon-listann í (klukkustundir)",
+  "settings.cacheHours.description": "PokeAPI biður biðlara um að nota skyndiminni. Leit notar geymda listann þar til hann er orðinn svona gamall"
+}

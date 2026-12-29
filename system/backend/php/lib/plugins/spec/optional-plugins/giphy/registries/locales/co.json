@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Circate nant'à Giphy da l'editore è inserite imagine animate. A chjave API ferma nant'à u servitore.",
+  "settings.apiKey.title": "Chjave API Giphy",
+  "settings.apiKey.description": "Cunservata nant'à u servitore; mai mandata à i navigatori"
+}

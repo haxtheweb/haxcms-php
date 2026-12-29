@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Bişkoka “Bi HAX remîks bike”",
+  "plugin.description": "Bişkokeke “Bi HAX remîks bike” li binîya her rûpelî zêde dike, da ku mêvan karibin kopiyeke malperê di HAX de vekin dema ku lîsansa wê destûrê dide.",
+  "plugin.enableOptions.region.title": "Cihê bişkokê",
+  "plugin.enableOptions.region.description": "Herêma binî ya temaya malperê. Di piraniya temayan de binîya sereke heye; di hinekan de ya duyem jî heye.",
+  "plugin.enableOptions.region.options.footerPrimary": "Binî",
+  "plugin.enableOptions.region.options.footerSecondary": "Binîya duyem"
+}

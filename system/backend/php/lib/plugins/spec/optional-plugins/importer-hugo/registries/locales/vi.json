@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Nhập từ Hugo",
+  "plugin.description": "Chuyển một trang web Hugo (kho mã GitHub hoặc tệp zip của kho) thành trang web mới, mỗi trang nội dung thành một trang."
+}

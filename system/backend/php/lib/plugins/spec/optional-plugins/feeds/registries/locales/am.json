@@ -1,0 +1,8 @@
+{
+  "plugin.title": "የRSS እና Atom ምግቦች",
+  "plugin.description": "አንባቢዎች ድረ-ገጹን መከታተል እንዲችሉ አዳዲሶቹን ገጾች የያዙ rss.xml እና atom.xml ፋይሎችን ያትማል።",
+  "settings.limit.title": "በምግቡ ውስጥ ያሉ ገጾች",
+  "settings.limit.description": "በተፈጠሩበት ቀን መሠረት አዳዲሶቹ ገጾች",
+  "settings.fullContent.title": "ሙሉ የገጽ ይዘት በAtom",
+  "settings.fullContent.description": "ጠፍቷል፦ Atom ማጠቃለያውን ብቻ ይይዛል"
+}

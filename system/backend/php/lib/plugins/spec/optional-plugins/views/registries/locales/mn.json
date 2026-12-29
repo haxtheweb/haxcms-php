@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Үзсэн",
+  "plugin.description": "Аль ч хуудас харуулж чадахаар сайтын хуудас, шошго болон бусад эх сурвалжийн жагсаалтыг хадгална.",
+  "plugin.staticFallback": "Статик хуулбар нь сүүлд нийтлэх үед байсныг харуулна.",
+  "admin.panel.title": "Үзсэн",
+  "admin.panel.group": "Агуулга",
+  "dashboard.views-menu.label": "Үзсэн"
+}

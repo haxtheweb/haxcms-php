@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Bình luận",
+  "plugin.description": "Cho phép người đọc bình luận ở cuối trang. Bình luận của khách truy cập sẽ chờ đến khi biên tập viên duyệt.",
+  "plugin.staticFallback": "Bản sao tĩnh hiển thị các bình luận đã duyệt đúng như lúc xuất bản; việc đăng và kiểm duyệt cần có máy chủ.",
+  "settings.guestComments.title": "Khách truy cập được bình luận",
+  "settings.guestComments.description": "Người chưa đăng nhập có thể bình luận kèm tên. Bình luận của họ luôn phải chờ duyệt",
+  "settings.moderation.title": "Giữ bình luận mới chờ duyệt",
+  "settings.moderation.description": "Bình luận của người đã đăng nhập nhưng không phải biên tập viên cũng phải chờ",
+  "settings.anonymousRead.title": "Khách truy cập được đọc bình luận",
+  "settings.anonymousRead.description": "Người chưa đăng nhập xem được các bình luận đã duyệt",
+  "settings.snapshot.title": "Đưa bình luận đã duyệt vào trang đã xuất bản",
+  "settings.snapshot.description": "Lưu trữ tĩnh hiển thị bình luận đúng như lúc xuất bản",
+  "settings.maxPerHour.title": "Số bình luận của khách mỗi giờ",
+  "settings.maxPerHour.description": "Số tối đa toàn trang web nhận trong một giờ; 0 là không giới hạn",
+  "admin.panel.title": "Bình luận",
+  "admin.panel.group": "Nội dung"
+}

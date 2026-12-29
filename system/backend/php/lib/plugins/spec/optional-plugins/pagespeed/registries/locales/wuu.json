@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed 分数",
+  "plugin.description": "辣 SEO 设置里显示 Google 个 Lighthouse 对速度、无障碍、最佳实践搭 SEO 打个分数。要一个免费个 Google API 密钥，密钥只留辣服务器上。",
+  "settings.apiKey.title": "PageSpeed Insights API 密钥",
+  "settings.apiKey.description": "辣 Google Cloud 控制台免费拿：先开启 PageSpeed Insights API，再建一个密钥。请拿密钥限定只好用辣搿个 API。密钥存辣服务器上，从来勿发拨浏览器。"
+}

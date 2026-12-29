@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "تازه‌ترین نوشته‌های خوراک‌های RSS و Atom سایت‌های دیگر را در یک نما گرد هم می‌آورد.",
+  "plugin.staticFallback": "نسخه‌های ایستا آنچه را در آخرین انتشار بوده نشان می‌دهند.",
+  "settings.feeds.title": "خوراک‌ها",
+  "settings.feeds.description": "نشانی یک خوراک RSS یا Atom در هر خط",
+  "settings.minutes.title": "دقیقه بین بررسی‌ها",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "محتوا"
+}

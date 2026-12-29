@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Veranstaltungen",
+    "description": "Die Veranstaltungen dieser Website: was demnächst kommt, eine Agenda, ein Monat oder eine einzelne Veranstaltung, immer aktuell."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Überschrift",
+        "description": "Wie dieser Terminplan heißt."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "„Demnächst“ ist eine kurze Liste; eine Agenda gruppiert Veranstaltungen nach Tagen; ein Monat ist ein Kalender.",
+        "options": {
+          "upcoming": "Demnächst",
+          "agenda": "Agenda",
+          "month": "Monat",
+          "event": "Einzelne Veranstaltung"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gruppe",
+        "description": "Nur dieses Team, diese Sektion oder dieser Track, so geschrieben wie in der Veranstaltungen-Ansicht. Leer zeigt alle."
+      },
+      {
+        "property": "category",
+        "title": "Kategorie",
+        "description": "Nur diese Kategorie. Leer zeigt alle."
+      },
+      {
+        "property": "limit",
+        "title": "Anzahl",
+        "description": "So viele Veranstaltungen werden höchstens auf einmal aufgelistet."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Veranstaltung",
+        "description": "Für „Einzelne Veranstaltung“: deren ID. Leer zeigt die nächste."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Abonnement-Link ausblenden"
+      }
+    ]
+  }
+}

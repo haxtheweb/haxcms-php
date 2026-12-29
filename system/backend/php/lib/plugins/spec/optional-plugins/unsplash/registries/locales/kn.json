@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ಸಂಪಾದಕದಿಂದಲೇ Unsplash ನಲ್ಲಿ ಹುಡುಕಿ ಮುಕ್ತ ಪರವಾನಗಿಯ ಫೋಟೊಗಳನ್ನು ಸೇರಿಸಿ. ಪ್ರವೇಶ ಕೀ ಸರ್ವರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "settings.apiKey.title": "Unsplash ಪ್ರವೇಶ ಕೀ",
+  "settings.apiKey.description": "ಸರ್ವರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ"
+}

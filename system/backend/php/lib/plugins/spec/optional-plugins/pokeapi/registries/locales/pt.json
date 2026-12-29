@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Pesquise Pokémon pelo editor e insira-os como cartas interativas com atributos, habilidades e gritos.",
+  "settings.apiBase.title": "Endereço da PokeAPI",
+  "settings.apiBase.description": "Deixe como https://pokeapi.co/api/v2, a menos que você rode sua própria cópia da PokeAPI",
+  "settings.apiKey.title": "Chave do espelho",
+  "settings.apiKey.description": "Somente para um espelho auto-hospedado que exija uma. A PokeAPI em si não precisa de chave. Armazenada no servidor, enviada somente ao espelho",
+  "settings.apiKeyHeader.title": "Cabeçalho da chave do espelho",
+  "settings.apiKeyHeader.description": "O cabeçalho da requisição do qual o espelho lê a chave",
+  "settings.cacheHours.title": "Guardar a lista de Pokémon por (horas)",
+  "settings.cacheHours.description": "A PokeAPI pede que os clientes usem cache. As pesquisas usam a lista armazenada até ela atingir essa idade"
+}

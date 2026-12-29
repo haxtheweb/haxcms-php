@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nashr rejalashtirgichi",
+  "plugin.description": "Sahifalarni mualliflar belgilagan vaqtlarda nashr etadi va nashrdan oladi.",
+  "settings.timeZone.title": "Vaqt mintaqasi",
+  "settings.timeZone.description": "Siz kiritadigan vaqtlar tegishli boʻlgan vaqt mintaqasi, masalan America/New_York",
+  "admin.panel.title": "Nashr rejalashtirgichi",
+  "admin.panel.group": "Kontent"
+}

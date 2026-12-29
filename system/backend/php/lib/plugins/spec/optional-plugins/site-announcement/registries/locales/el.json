@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ανακοίνωση ιστότοπου",
+  "plugin.description": "Εμφανίζει μία γραμμή νέων στο επάνω μέρος κάθε σελίδας του ιστότοπου, σε οποιοδήποτε θέμα, μέχρι μια ημερομηνία λήξης· οι επισκέπτες μπορούν να την κλείσουν.",
+  "settings.title.title": "Τίτλος",
+  "settings.title.description": "Έντονη εισαγωγική φράση, απλό κείμενο (έως 120 χαρακτήρες).",
+  "settings.text.title": "Κείμενο",
+  "settings.text.description": "Η ανακοίνωση, απλό κείμενο (έως 500 χαρακτήρες).",
+  "settings.link.title": "Σύνδεσμος",
+  "settings.link.description": "Προαιρετικό. http(s), mailto ή μια διαδρομή σε αυτόν τον ιστότοπο.",
+  "settings.linkText.title": "Κείμενο συνδέσμου",
+  "settings.linkText.description": "Η προεπιλογή είναι «Μάθετε περισσότερα».",
+  "settings.variant.title": "Στυλ",
+  "settings.variant.options.brand": "Εμπορική ταυτότητα",
+  "settings.variant.options.neutral": "Ουδέτερο",
+  "settings.variant.options.success": "Επιτυχία",
+  "settings.variant.options.warning": "Προειδοποίηση",
+  "settings.variant.options.danger": "Κίνδυνος",
+  "settings.ends.title": "Εμφάνιση έως",
+  "settings.ends.description": "Τελευταία ημέρα εμφάνισης (YYYY-MM-DD). Κενό: μέχρι να αφαιρεθεί."
+}

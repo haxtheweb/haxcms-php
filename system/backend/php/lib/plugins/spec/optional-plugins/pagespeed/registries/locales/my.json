@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed အမှတ်များ",
+  "plugin.description": "အမြန်နှုန်း၊ အသုံးပြုရလွယ်ကူမှု၊ အကောင်းဆုံးအလေ့အကျင့်များနှင့် SEO အတွက် Google ၏ Lighthouse အမှတ်များကို SEO ဆက်တင်များတွင် ပြသည်။ အခမဲ့ Google API ကီး လိုအပ်ပြီး ၎င်းသည် ဆာဗာပေါ်တွင်သာ ရှိနေသည်။",
+  "settings.apiKey.title": "PageSpeed Insights API ကီး",
+  "settings.apiKey.description": "Google Cloud console မှ အခမဲ့ ရနိုင်သည်- PageSpeed Insights API ကို ဖွင့်ပြီး ကီးတစ်ခု ပြုလုပ်ပါ။ ကီးကို ထို API အတွက်သာ ကန့်သတ်ပါ။ ဆာဗာပေါ်တွင် သိမ်းသည်; ဘရောက်ဇာများသို့ ဘယ်တော့မျှ မပို့ပါ။"
+}

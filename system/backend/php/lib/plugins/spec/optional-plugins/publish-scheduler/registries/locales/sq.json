@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Planifikuesi i publikimit",
+  "plugin.description": "Publikon dhe heq nga publikimi faqet në oraret e caktuara nga autorët.",
+  "settings.timeZone.title": "Zona orare",
+  "settings.timeZone.description": "Zona së cilës i përkasin oraret që shkruani, p.sh. America/New_York",
+  "admin.panel.title": "Planifikuesi i publikimit",
+  "admin.panel.group": "Përmbajtja"
+}

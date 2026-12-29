@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Események",
+    "description": "A webhely eseményei: a közelgők, egy napirend, egy hónap vagy egyetlen esemény, mindig naprakészen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Címsor",
+        "description": "Ennek az ütemtervnek a neve."
+      },
+      {
+        "property": "layout",
+        "title": "Elrendezés",
+        "description": "A „Közelgő” rövid lista; a napirend napok szerint csoportosítja az eseményeket; a hónap naptár.",
+        "options": {
+          "upcoming": "Közelgő",
+          "agenda": "Napirend",
+          "month": "Hónap",
+          "event": "Egy esemény"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Csoport",
+        "description": "Csak ez a csapat, szekció vagy tematikus sáv, úgy írva, ahogy az Események képernyőn szerepel. Ha üres, mindet mutatja."
+      },
+      {
+        "property": "category",
+        "title": "Kategória",
+        "description": "Csak ez a kategória. Ha üres, mindet mutatja."
+      },
+      {
+        "property": "limit",
+        "title": "Mennyi",
+        "description": "Legfeljebb ennyi eseményt sorol fel egyszerre."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Esemény",
+        "description": "Az „Egy esemény” elrendezéshez: az esemény azonosítója. Ha üres, a következőt mutatja."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Feliratkozási hivatkozás elrejtése"
+      }
+    ]
+  }
+}

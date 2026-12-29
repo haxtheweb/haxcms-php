@@ -1,0 +1,17 @@
+{
+  "comments": "Comentarios",
+  "noneYet": "Aún no hay comentarios.",
+  "someone": "Alguien",
+  "waiting": "Pendiente de revisión",
+  "afterApproval": "Tu nombre y tu comentario aparecerán aquí cuando un editor los apruebe.",
+  "post": "Publicar comentario",
+  "add": "Añadir un comentario",
+  "yourName": "Tu nombre",
+  "leaveEmpty": "Deja esto vacío",
+  "nameFirst": "Primero escribe tu nombre.",
+  "commentFirst": "Primero escribe un comentario.",
+  "notReached": "Eso no llegó al sitio. Comprueba tu conexión e inténtalo de nuevo.",
+  "notTaken": "El sitio no pudo recibir tu comentario en este momento. Vuelve a intentarlo en un momento.",
+  "thanksWaiting": "Gracias. Tu comentario está pendiente de revisión.",
+  "posted": "Tu comentario se ha publicado."
+}

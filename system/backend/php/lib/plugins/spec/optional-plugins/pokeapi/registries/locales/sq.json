@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Kërkoni Pokémon nga redaktori dhe futini si karta ndërvepruese me statistika, aftësi dhe britma.",
+  "settings.apiBase.title": "Adresa e PokeAPI",
+  "settings.apiBase.description": "Lëreni https://pokeapi.co/api/v2, përveç nëse përdorni kopjen tuaj të PokeAPI",
+  "settings.apiKey.title": "Çelësi i pasqyrës",
+  "settings.apiKey.description": "Vetëm për një pasqyrë të vetëstrehuar që e kërkon. Vetë PokeAPI nuk ka nevojë për çelës. Ruhet në server, i dërgohet vetëm pasqyrës",
+  "settings.apiKeyHeader.title": "Kreu i çelësit të pasqyrës",
+  "settings.apiKeyHeader.description": "Kreu i kërkesës nga i cili pasqyra e lexon çelësin",
+  "settings.cacheHours.title": "Mbaj listën e Pokémon-ëve për (orë)",
+  "settings.cacheHours.description": "PokeAPI u kërkon klientëve të përdorin memorien e përkohshme. Kërkimet përdorin listën e ruajtur derisa ajo të arrijë këtë moshë"
+}

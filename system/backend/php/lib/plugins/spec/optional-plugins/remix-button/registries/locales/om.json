@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Qabduu «HAX'n irra deebi'ii qopheessi»",
+  "plugin.description": "Yeroo hayyamni isaa eeyyamu daawwattoonni garagalcha marsariitii HAX keessatti akka bananiif jala fuula hundaa irratti qabduu «HAX'n irra deebi'ii qopheessi» dabala.",
+  "plugin.enableOptions.region.title": "Bakka qabduun itti argamu",
+  "plugin.enableOptions.region.description": "Naannoo jala fuulaa teemii marsariitii. Teemiin irra caalaan jala fuulaa ijoo qabu; tokko tokko lammaffaas qabu.",
+  "plugin.enableOptions.region.options.footerPrimary": "Jala fuulaa",
+  "plugin.enableOptions.region.options.footerSecondary": "Jala fuulaa lammaffaa"
+}

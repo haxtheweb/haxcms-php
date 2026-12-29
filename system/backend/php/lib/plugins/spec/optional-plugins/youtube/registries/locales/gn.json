@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Eheka YouTube-pe mbosako'iha guive ha emoinge video, ha ehecha ipukukue ha subtítulo Marandu-pe. Clave API opyta servidor-pe.",
+  "settings.apiKey.title": "YouTube Data API clave",
+  "settings.apiKey.description": "Google Cloud console-gui (YouTube Data API v3). Opyta servidor-pe; araka'eve noñemondói navegador-pe."
+}

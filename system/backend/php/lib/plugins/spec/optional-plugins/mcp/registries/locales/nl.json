@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-toegang",
+  "plugin.description": "Laat AI-agents die jij goedkeurt deze HAXcms via MCP gebruiken, alleen-lezen tenzij je wijzigingen toestaat.",
+  "settings.serverUrl.title": "URL van de MCP-server",
+  "settings.serverUrl.description": "De openbare URL van je haxcms-mcp-server. Tokens worden alleen voor dit adres uitgegeven",
+  "settings.readOnly.title": "Agents mogen alleen lezen",
+  "settings.readOnly.description": "Standaard aan. Zet uit om agents die je goedkeurt inhoud te laten wijzigen, maken en verwijderen, elk alleen als je ook dat goedkeurt"
+}

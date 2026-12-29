@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP erişimi",
+  "plugin.description": "Onayladığınız yapay zekâ aracılarının bu HAXcms'i MCP üzerinden kullanmasını sağlar; değişikliklere izin vermediğiniz sürece salt okunurdur.",
+  "settings.serverUrl.title": "MCP sunucu URL'si",
+  "settings.serverUrl.description": "haxcms-mcp sunucunuzun herkese açık URL'si. Belirteçler yalnızca bu adres için verilir",
+  "settings.readOnly.title": "Aracılar yalnızca okuyabilsin",
+  "settings.readOnly.description": "Varsayılan olarak açıktır. Onayladığınız aracıların içerik değiştirmesine, oluşturmasına ve silmesine izin vermek için kapatın; her biri yalnızca siz bunu da onaylarsanız yapabilir"
+}

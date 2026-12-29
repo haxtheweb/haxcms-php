@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed puanları",
+  "plugin.description": "Google'ın Lighthouse hız, erişilebilirlik, en iyi uygulamalar ve SEO puanlarını SEO ayarlarında gösterir. Ücretsiz bir Google API anahtarı gerektirir; anahtar sunucuda kalır.",
+  "settings.apiKey.title": "PageSpeed Insights API anahtarı",
+  "settings.apiKey.description": "Google Cloud konsolundan ücretsizdir: PageSpeed Insights API'yi açın, ardından bir anahtar oluşturun. Anahtarı bu API ile sınırlayın. Sunucuda tutulur; tarayıcılara asla gönderilmez."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Chwiliwch Giphy o'r golygydd a mewnosodwch ddelweddau wedi'u hanimeiddio. Mae'r allwedd API yn aros ar y gweinydd.",
+  "settings.apiKey.title": "Allwedd API Giphy",
+  "settings.apiKey.description": "Wedi'i storio ar y gweinydd; byth yn cael ei anfon i borwyr"
+}

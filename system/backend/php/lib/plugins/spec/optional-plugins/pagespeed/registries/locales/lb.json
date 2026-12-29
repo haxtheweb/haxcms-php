@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-Wäerter",
+  "plugin.description": "Weist an den SEO-Astellungen d'Lighthouse-Wäerter vu Google fir Geschwindegkeet, Accessibilitéit, Best Practices a SEO. Brauch e gratis Google-API-Schlëssel, deen um Server bleift.",
+  "settings.apiKey.title": "PageSpeed Insights-API-Schlëssel",
+  "settings.apiKey.description": "Gratis an der Google Cloud Console: schalt d'PageSpeed Insights API un a maacht dann e Schlëssel. Limitéiert de Schlëssel op déi API. Bleift um Server; gëtt ni un d'Browser geschéckt."
+}

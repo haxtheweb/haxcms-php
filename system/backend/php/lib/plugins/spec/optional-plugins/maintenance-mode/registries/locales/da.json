@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Vedligeholdelsestilstand",
+  "plugin.description": "Viser besøgende en vedligeholdelsesside og sætter pluginhandlinger og planlagte opgaver på pause, mens administratorerne arbejder.",
+  "settings.on.title": "Vedligeholdelsestilstand slået til",
+  "settings.message.title": "Besked til besøgende",
+  "settings.pauseJobs.title": "Sæt planlagte opgaver på pause"
+}

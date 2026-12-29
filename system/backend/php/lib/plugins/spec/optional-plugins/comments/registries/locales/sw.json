@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Maoni",
+  "plugin.description": "Huwaruhusu wasomaji kutoa maoni mwishoni mwa ukurasa. Maoni ya wageni husubiri hadi mhariri ayaidhinishe.",
+  "plugin.staticFallback": "Nakala tuli huonyesha maoni yaliyoidhinishwa kama yalivyokuwa wakati wa kuchapisha; kutuma na kudhibiti maoni kunahitaji seva.",
+  "settings.guestComments.title": "Wageni wanaweza kutoa maoni",
+  "settings.guestComments.description": "Watu ambao hawajaingia wanaweza kutoa maoni kwa jina. Maoni yao kila mara husubiri kukaguliwa",
+  "settings.moderation.title": "Shikilia maoni mapya ili yakaguliwe",
+  "settings.moderation.description": "Maoni ya watu walioingia ambao si wahariri pia husubiri",
+  "settings.anonymousRead.title": "Wageni wanaweza kusoma maoni",
+  "settings.anonymousRead.description": "Watu ambao hawajaingia huona maoni yaliyoidhinishwa",
+  "settings.snapshot.title": "Jumuisha maoni yaliyoidhinishwa kwenye kurasa zilizochapishwa",
+  "settings.snapshot.description": "Upangishaji tuli huonyesha maoni kama yalivyokuwa wakati wa kuchapisha",
+  "settings.maxPerHour.title": "Maoni ya wageni kwa saa",
+  "settings.maxPerHour.description": "Idadi ya juu ambayo tovuti nzima hupokea kwa saa; 0 kwa kutokuwa na kikomo",
+  "admin.panel.title": "Maoni",
+  "admin.panel.group": "Maudhui"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Circate Pokémon da l'editore è inseriteli cum'è carte interattive cù statistiche, capacità è gridi.",
+  "settings.apiBase.title": "Indirizzu di PokeAPI",
+  "settings.apiBase.description": "Lasciate https://pokeapi.co/api/v2, salvu s'è voi fate girà a vostra propia copia di PokeAPI",
+  "settings.apiKey.title": "Chjave di u specchiu",
+  "settings.apiKey.description": "Solu per un specchiu ospitatu da voi chì ne dumanda una. PokeAPI ùn hà bisognu di nisuna chjave. Cunservata nant'à u servitore, mandata solu à u specchiu",
+  "settings.apiKeyHeader.title": "Intestatura di a chjave di u specchiu",
+  "settings.apiKeyHeader.description": "L'intestatura di a richiesta da a quale u specchiu leghje a chjave",
+  "settings.cacheHours.title": "Cunservà a lista di i Pokémon per (ore)",
+  "settings.cacheHours.description": "PokeAPI dumanda à i clienti di mette i dati in cache. E ricerche adopranu a lista cunservata finu à ch'ella abbia st'età"
+}

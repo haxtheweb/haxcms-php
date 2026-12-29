@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Redaktordan Vimeo-da axtarış edin və videolar əlavə edin. Giriş tokeni serverdə qalır.",
+  "settings.apiKey.title": "Vimeo giriş tokeni",
+  "settings.apiKey.description": "Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir"
+}

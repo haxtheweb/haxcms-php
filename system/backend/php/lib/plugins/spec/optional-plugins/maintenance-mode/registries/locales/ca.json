@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mode de manteniment",
+  "plugin.description": "Mostra als visitants una pàgina de manteniment i posa en pausa les accions dels connectors i les tasques programades mentre els administradors treballen.",
+  "settings.on.title": "Mode de manteniment activat",
+  "settings.message.title": "Missatge per als visitants",
+  "settings.pauseJobs.title": "Posa en pausa les tasques programades"
+}

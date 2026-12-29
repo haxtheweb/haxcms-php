@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Soek op Giphy vanuit die redigeerder en voeg geanimeerde beelde in. Die API-sleutel bly op die bediener.",
+  "settings.apiKey.title": "Giphy-API-sleutel",
+  "settings.apiKey.description": "Op die bediener gestoor; word nooit na blaaiers gestuur nie"
+}

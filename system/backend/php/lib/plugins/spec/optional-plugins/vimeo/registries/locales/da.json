@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Søg på Vimeo fra editoren, og indsæt videoer. Adgangstokenet bliver på serveren.",
+  "settings.apiKey.title": "Vimeo-adgangstoken",
+  "settings.apiKey.description": "Gemmes på serveren; sendes aldrig til browsere"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-cursus",
+    "description": "Een SCORM-les die op de pagina wordt afgespeeld en van elke leerling de voortgang en het resultaat bewaart."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titel",
+        "description": "Wordt boven de cursus getoond. Laat leeg voor de titel die het pakket zichzelf geeft."
+      },
+      {
+        "property": "shape",
+        "title": "Vorm",
+        "description": "De vorm van het gebied waarin de cursus wordt afgespeeld.",
+        "options": {
+          "wide": "Breed (16:9)",
+          "classic": "Klassiek (4:3)",
+          "tall": "Hoog, voor een cursus die scrolt"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Cursus-ID",
+        "description": "Welke van de SCORM-cursussen van deze site hier wordt getoond. Voeg er een toe vanuit Merlin met SCORM-cursus toevoegen."
+      }
+    ]
+  }
+}

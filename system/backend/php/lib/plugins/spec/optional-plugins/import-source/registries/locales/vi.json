@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Nguồn nhập (kho mã hoặc zip)",
+  "plugin.description": "Đọc các tệp của một trang web từ kho mã GitHub hoặc tệp zip của kho đã tải lên, cho các trình nhập trang web."
+}

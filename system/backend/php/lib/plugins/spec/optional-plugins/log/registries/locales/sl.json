@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Dnevnik",
+  "plugin.description": "Vodi zgodovino strežniških opozoril in napak iz HAXcms in njegovih vtičnikov, z zaslonom za listanje, brisanje in izvoz.",
+  "settings.maxEntries.title": "Število hranjenih vnosov",
+  "settings.maxEntries.description": "Najstarejši vnosi nad tem številom se izbrišejo",
+  "settings.level.title": "Najnižja hranjena raven",
+  "settings.level.description": "Privzeto opozorila in napake; raven informacij hrani vse, za spremljanje lokalne namestitve med delom",
+  "settings.level.options.info": "Informacija",
+  "settings.level.options.warn": "Opozorila",
+  "settings.level.options.error": "Napake",
+  "settings.traces.title": "Beleži sledi",
+  "settings.traces.description": "Hrani sled vsake transakcije: vsak kavelj (hook), obseg shrambe, zaklepanje spletnega mesta in vsako prebrano ali zapisano datoteko. Za lokalno namestitev ali preizkusno postavitev med delom; privzeto izklopljeno",
+  "settings.maxTraces.title": "Število hranjenih sledi",
+  "settings.maxTraces.description": "Najstarejše sledi nad tem številom se izbrišejo",
+  "admin.panel.title": "Dnevnik",
+  "admin.panel.group": "Skrbništvo"
+}

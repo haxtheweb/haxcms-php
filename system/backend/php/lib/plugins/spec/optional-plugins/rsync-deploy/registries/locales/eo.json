@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Deplojo per rsync",
+  "plugin.description": "Kopias la retejon al via propra retservilo per rsync, per butono «Deploy now» aŭ post ĉiu konservo.",
+  "settings.target.title": "Celloko",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-pordo",
+  "settings.privateKey.title": "Privata SSH-ŝlosilo",
+  "settings.privateKey.description": "Konservata nur en la servilo kaj neniam denove montrata",
+  "settings.deployOnCommit.title": "Deploji post ĉiu konservo",
+  "settings.deployOnCommit.description": "Kopias la retejon ĉiufoje, kiam ŝanĝo estas konservita",
+  "settings.dryRun.title": "Prova rulo",
+  "settings.dryRun.description": "Montri, kio estus kopiata, sen kopii",
+  "admin.panel.title": "Deplojo per rsync",
+  "admin.panel.group": "Publikigado"
+}

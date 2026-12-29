@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kursus SCORM",
+    "description": "Piwulang SCORM sing diputer ing kaca lan nyimpen posisi sarta asil saben siswa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Irah-irahan",
+        "description": "Dituduhake ing sadhuwure kursus. Kosongna kanggo nganggo irah-irahan saka paket kuwi dhewe."
+      },
+      {
+        "property": "shape",
+        "title": "Wangun",
+        "description": "Wangun panggonan kursus diputer.",
+        "options": {
+          "wide": "Amba (16:9)",
+          "classic": "Klasik (4:3)",
+          "tall": "Dhuwur, kanggo kursus sing digulung"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID kursus",
+        "description": "Kursus SCORM endi ing situs iki sing dituduhake. Tambahna saka Merlin nganggo Tambah kursus SCORM."
+      }
+    ]
+  }
+}

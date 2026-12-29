@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS र Atom फिड",
+  "plugin.description": "सबैभन्दा नयाँ पृष्ठहरूसहित rss.xml र atom.xml प्रकाशित गर्छ, ताकि पाठकले साइट पछ्याउन सकून्।",
+  "settings.limit.title": "फिडमा रहने पृष्ठहरू",
+  "settings.limit.description": "सिर्जना मितिअनुसार सबैभन्दा नयाँ पृष्ठहरू",
+  "settings.fullContent.title": "Atom मा पृष्ठको पूरै सामग्री",
+  "settings.fullContent.description": "अफ: Atom मा सारांश मात्र रहन्छ"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Cúrsa SCORM",
+    "description": "Ceacht SCORM a sheinneann ar an leathanach agus a choinníonn áit agus toradh gach foghlaimeora."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Teideal",
+        "description": "Taispeántar os cionn an chúrsa é. Fág folamh é chun an teideal a thugann an pacáiste air féin a úsáid."
+      },
+      {
+        "property": "shape",
+        "title": "Cruth",
+        "description": "Cruth an limistéir ina seinntear an cúrsa.",
+        "options": {
+          "wide": "Leathan (16:9)",
+          "classic": "Clasaiceach (4:3)",
+          "tall": "Ard, do chúrsa a scrollaítear"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Aitheantas an chúrsa",
+        "description": "Cé acu de chúrsaí SCORM an tsuímh seo a thaispeánann sé seo. Cuir ceann leis ó Merlin le “Cuir cúrsa SCORM leis”."
+      }
+    ]
+  }
+}

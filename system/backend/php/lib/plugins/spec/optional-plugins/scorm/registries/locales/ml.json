@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM കോഴ്സുകൾ",
+  "plugin.description": "സൈറ്റിൽ ഒരു SCORM പാക്കേജ് ചേർത്ത് പേജിൽ പ്രവർത്തിപ്പിക്കുന്നു, ഓരോ വിദ്യാർത്ഥിയുടെയും സ്ഥാനവും ഫലവും സൂക്ഷിക്കുന്നു.",
+  "plugin.staticFallback": "സ്റ്റാറ്റിക് പകർപ്പുകൾ കോഴ്സുകൾ പ്രവർത്തിപ്പിക്കുകയും ഓരോ വിദ്യാർത്ഥിയുടെയും സ്ഥാനം അവരുടെ ബ്രൗസറിൽ സൂക്ഷിക്കുകയും ചെയ്യും; പാക്കേജ് ചേർക്കാൻ സെർവർ ആവശ്യമാണ്.",
+  "admin.panel.title": "SCORM കോഴ്സുകൾ",
+  "admin.panel.group": "ഉള്ളടക്കം",
+  "merlin.scorm-add-course.option.title": "SCORM കോഴ്സ് ചേർക്കുക",
+  "merlin.scorm-add-course.option.value.placeholder": "ഈ സൈറ്റിലെ ഒരു കോഴ്സ് കണ്ടെത്തുക"
+}

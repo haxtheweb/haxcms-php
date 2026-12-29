@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Način održavanja",
+  "plugin.description": "Posjetiocima prikazuje stranicu o održavanju i pauzira radnje dodataka i zakazane poslove dok administratori rade.",
+  "settings.on.title": "Način održavanja uključen",
+  "settings.message.title": "Poruka za posjetioce",
+  "settings.pauseJobs.title": "Pauziraj zakazane poslove"
+}

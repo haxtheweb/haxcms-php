@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Ka raadi Vimeo tifaftiraha oo geli muuqaallo. Token-ka gelitaanka wuxuu ku sii jiraa server-ka.",
+  "settings.apiKey.title": "Token-ka gelitaanka ee Vimeo",
+  "settings.apiKey.description": "Waxaa lagu kaydiyaa server-ka; waligiis looma diro browser-yada"
+}

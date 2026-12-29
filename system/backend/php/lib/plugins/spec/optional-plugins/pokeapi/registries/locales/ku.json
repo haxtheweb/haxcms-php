@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Ji edîtorê li Pokémonan bigere û wan wek kartên înteraktîf bi statîstîk, şiyan û dengên wan têxe.",
+  "settings.apiBase.title": "Navnîşana PokeAPI",
+  "settings.apiBase.description": "Wek https://pokeapi.co/api/v2 bihêle, heta ku tu kopiya xwe ya PokeAPI nexebitînî",
+  "settings.apiKey.title": "Mifteya mirrorê",
+  "settings.apiKey.description": "Tenê ji bo mirroreke xwe-mêvandarkirî ya ku mifteyekê dixwaze. PokeAPI bi xwe mifte naxwaze. Li ser serverê tê tomarkirin, tenê ji mirrorê re tê şandin",
+  "settings.apiKeyHeader.title": "Sernavoka mifteya mirrorê",
+  "settings.apiKeyHeader.description": "Sernavoka daxwazê ya ku mirror mifteyê jê dixwîne",
+  "settings.cacheHours.title": "Lîsteya Pokémonan biparêze (saet)",
+  "settings.cacheHours.description": "PokeAPI ji xerîdaran dixwaze ku cache bikin. Lêgerîn lîsteya tomarkirî bi kar tînin heta ku ew ewqas kevn bibe"
+}

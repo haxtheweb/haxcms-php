@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kurse SCORM",
+  "plugin.description": "Shton një paketë SCORM në një sajt dhe e luan atë në një faqe, duke ruajtur vendin dhe rezultatin e çdo nxënësi.",
+  "plugin.staticFallback": "Kopjet statike i luajnë kurset dhe e mbajnë vendin e çdo nxënësi në shfletuesin e tij; shtimi i një pakete kërkon serverin.",
+  "admin.panel.title": "Kurse SCORM",
+  "admin.panel.group": "Përmbajtja",
+  "merlin.scorm-add-course.option.title": "Shto kurs SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Gjeni një kurs në këtë sajt"
+}

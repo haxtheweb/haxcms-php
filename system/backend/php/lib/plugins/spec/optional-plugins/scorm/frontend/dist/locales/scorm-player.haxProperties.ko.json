@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM 과정",
+    "description": "페이지에서 재생되며 각 학습자의 진행 위치와 결과를 저장하는 SCORM 레슨입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "제목",
+        "description": "과정 위에 표시됩니다. 비워 두면 패키지에 지정된 제목을 사용합니다."
+      },
+      {
+        "property": "shape",
+        "title": "모양",
+        "description": "과정이 재생되는 영역의 모양입니다.",
+        "options": {
+          "wide": "와이드(16:9)",
+          "classic": "클래식(4:3)",
+          "tall": "세로형(스크롤하는 과정용)"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "과정 ID",
+        "description": "이 사이트의 SCORM 과정 중 여기에 표시할 과정입니다. Merlin에서 ‘SCORM 과정 추가’로 추가하세요."
+      }
+    ]
+  }
+}

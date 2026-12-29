@@ -1,0 +1,20 @@
+{
+  "plugin.title": "የድረ-ገጽ ማስታወቂያ",
+  "plugin.description": "በማንኛውም ገጽታ ላይ፣ በድረ-ገጹ እያንዳንዱ ገጽ አናት ላይ እስከ ማብቂያ ቀን ድረስ አንድ መስመር ዜና ያሳያል፤ ጎብኚዎች ሊዘጉት ይችላሉ።",
+  "settings.title.title": "ርዕስ",
+  "settings.title.description": "ደማቅ መግቢያ፣ ተራ ጽሑፍ (እስከ 120 ቁምፊዎች)።",
+  "settings.text.title": "ጽሑፍ",
+  "settings.text.description": "ማስታወቂያው፣ ተራ ጽሑፍ (እስከ 500 ቁምፊዎች)።",
+  "settings.link.title": "አገናኝ",
+  "settings.link.description": "አማራጭ። http(s)፣ mailto ወይም በዚህ ድረ-ገጽ ላይ ያለ ዱካ።",
+  "settings.linkText.title": "የአገናኙ ጽሑፍ",
+  "settings.linkText.description": "በነባሪ «ተጨማሪ ይወቁ»።",
+  "settings.variant.title": "ዘይቤ",
+  "settings.variant.options.brand": "የምርት ስም ቀለም",
+  "settings.variant.options.neutral": "ገለልተኛ",
+  "settings.variant.options.success": "ስኬት",
+  "settings.variant.options.warning": "ማስጠንቀቂያ",
+  "settings.variant.options.danger": "አደጋ",
+  "settings.ends.title": "እስከዚህ ቀን አሳይ",
+  "settings.ends.description": "የሚታይበት የመጨረሻ ቀን (YYYY-MM-DD)። ባዶ፦ እስኪወገድ ድረስ።"
+}

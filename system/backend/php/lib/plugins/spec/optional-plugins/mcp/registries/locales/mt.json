@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Aċċess MCP",
+  "plugin.description": "Iħalli l-aġenti tal-IA li tapprova jużaw dan il-HAXcms permezz ta' MCP, għall-qari biss sakemm ma tippermettix bidliet.",
+  "settings.serverUrl.title": "URL tas-server MCP",
+  "settings.serverUrl.description": "Il-URL pubbliku tas-server haxcms-mcp tiegħek. It-tokens jinħarġu għal dan l-indirizz biss",
+  "settings.readOnly.title": "L-aġenti jistgħu jaqraw biss",
+  "settings.readOnly.description": "Mixgħul b'mod awtomatiku. Itfih biex tħalli l-aġenti li tapprova jibdlu, joħolqu u jħassru kontenut, kull azzjoni biss jekk tapprova lilha wkoll"
+}

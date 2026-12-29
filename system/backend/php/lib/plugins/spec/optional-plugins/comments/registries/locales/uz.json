@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Izohlar",
+  "plugin.description": "Oʻquvchilarga sahifa oxirida izoh qoldirish imkonini beradi. Tashrif buyuruvchilarning izohlari muharrir tasdiqlaguncha kutadi.",
+  "plugin.staticFallback": "Statik nusxalar tasdiqlangan izohlarni nashr paytidagi holatida koʻrsatadi; izoh yuborish va moderatsiya uchun server kerak.",
+  "settings.guestComments.title": "Tashrif buyuruvchilar izoh qoldira oladi",
+  "settings.guestComments.description": "Tizimga kirmagan odamlar ism bilan izoh qoldira oladi. Ularning izohlari doim tekshiruv kutadi",
+  "settings.moderation.title": "Yangi izohlarni tekshiruv uchun ushlab turish",
+  "settings.moderation.description": "Muharrir boʻlmagan, tizimga kirgan odamlarning izohlari ham kutadi",
+  "settings.anonymousRead.title": "Tashrif buyuruvchilar izohlarni oʻqiy oladi",
+  "settings.anonymousRead.description": "Tizimga kirmagan odamlar tasdiqlangan izohlarni koʻradi",
+  "settings.snapshot.title": "Tasdiqlangan izohlarni nashr etilgan sahifalarga qoʻshish",
+  "settings.snapshot.description": "Statik xostingda izohlar nashr paytidagi holatida koʻrsatiladi",
+  "settings.maxPerHour.title": "Soatiga tashrif buyuruvchilar izohlari",
+  "settings.maxPerHour.description": "Butun sayt bir soatda qabul qiladigan eng koʻp izohlar soni; cheklovsiz boʻlishi uchun 0",
+  "admin.panel.title": "Izohlar",
+  "admin.panel.group": "Kontent"
+}

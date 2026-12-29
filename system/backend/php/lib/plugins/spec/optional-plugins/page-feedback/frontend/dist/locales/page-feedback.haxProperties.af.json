@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Bladsyterugvoer",
+    "description": "Vra lesers of die bladsy gehelp het en stuur hulle antwoord aan die werfspan"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Vraag",
+        "description": "Die webwerf se vraag wanneer dit leeg gelaat word"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knoppie",
+        "description": "Die webwerf se etiket wanneer dit leeg gelaat word"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nee-knoppie",
+        "description": "Die webwerf se etiket wanneer dit leeg gelaat word"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Versteek die kommentaarblokkie"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Laat 'n leser weer antwoord tydens dieselfde besoek"
+      }
+    ]
+  }
+}

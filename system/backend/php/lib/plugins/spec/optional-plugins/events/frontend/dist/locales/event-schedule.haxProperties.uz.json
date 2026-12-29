@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tadbirlar",
+    "description": "Ushbu saytning tadbirlari: yaqinlashayotganlar, kun tartibi, bir oylik taqvim yoki bitta tadbir; doim dolzarb."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Sarlavha",
+        "description": "Ushbu jadvalning nomi."
+      },
+      {
+        "property": "layout",
+        "title": "Joylashuv",
+        "description": "Yaqinlashayotganlar qisqa roʻyxatdir; kun tartibi tadbirlarni kunlar boʻyicha guruhlaydi; oy esa taqvimdir.",
+        "options": {
+          "upcoming": "Yaqinlashayotganlar",
+          "agenda": "Kun tartibi",
+          "month": "Oy",
+          "event": "Bitta tadbir"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Guruh",
+        "description": "Faqat shu jamoa, boʻlim yoki yoʻnalish, Tadbirlar ekranida yozilganidek. Boʻsh qolsa, hammasi koʻrsatiladi."
+      },
+      {
+        "property": "category",
+        "title": "Turkum",
+        "description": "Faqat shu turkum. Boʻsh qolsa, hammasi koʻrsatiladi."
+      },
+      {
+        "property": "limit",
+        "title": "Nechta",
+        "description": "Bir vaqtda roʻyxatda koʻrsatiladigan eng koʻp tadbirlar soni."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Tadbir",
+        "description": "Bitta tadbir uchun: uning identifikatori. Boʻsh qolsa, navbatdagisi koʻrsatiladi."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Obuna havolasini yashirish"
+      }
+    ]
+  }
+}

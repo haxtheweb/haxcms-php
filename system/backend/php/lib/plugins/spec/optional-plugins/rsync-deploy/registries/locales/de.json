@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-Deployment",
+  "plugin.description": "Kopiert die Website mit rsync auf deinen eigenen Webserver, über eine Schaltfläche „Deploy now“ oder nach jedem Speichern.",
+  "settings.target.title": "Ziel",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-Port",
+  "settings.privateKey.title": "Privater SSH-Schlüssel",
+  "settings.privateKey.description": "Wird nur auf dem Server gespeichert und nie wieder angezeigt",
+  "settings.deployOnCommit.title": "Nach jedem Speichern deployen",
+  "settings.deployOnCommit.description": "Kopiert die Website jedes Mal, wenn eine Änderung gespeichert wird",
+  "settings.dryRun.title": "Probelauf",
+  "settings.dryRun.description": "Anzeigen, was kopiert würde, ohne zu kopieren",
+  "admin.panel.title": "rsync-Deployment",
+  "admin.panel.group": "Veröffentlichung"
+}

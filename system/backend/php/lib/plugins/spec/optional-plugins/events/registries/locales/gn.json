@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Mba'e ojehúva",
+  "plugin.description": "Oñongatu peteĩ tendápe tenda mba'e ojehúva ha umi hendakuéra, ohechauka oimeraẽ kuatiaroguépe ha oheja tapichakuéra oñemboheraguapy iñarange teépe.",
+  "plugin.staticFallback": "Kópia estática ohechauka mba'e ojehúva ha ogueraha arange marandurenda oĩháicha oñemosarambi paha jave; mba'e ojehúva ñembosako'i oikotevẽ servidor.",
+  "settings.timeZone.title": "Aravo pehẽngue",
+  "settings.timeZone.description": "Aravo pehẽngue ojehai ha ojehechaukahápe aravo, techapyrã America/New_York",
+  "admin.panel.title": "Mba'e ojehúva",
+  "admin.panel.group": "Tetepy"
+}

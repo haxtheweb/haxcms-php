@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Sondage",
+    "description": "Une question sans bonne réponse, dont l’intérêt est de voir comment chacun a répondu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Question",
+        "description": "La question posée à tout le monde. Il n’y a pas de bonne réponse."
+      },
+      {
+        "property": "options",
+        "title": "Options",
+        "description": "Les choix soumis au vote. Ajoutez-en au moins deux.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Option"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Affichage des résultats",
+        "description": "Quand un apprenant voit comment tout le monde a voté.",
+        "options": {
+          "after": "Après le vote",
+          "closed": "Après la clôture du sondage",
+          "never": "Enseignant uniquement"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Clôture",
+        "description": "Date et heure de fin du vote. Laissez vide pour un sondage qui reste ouvert."
+      },
+      {
+        "property": "allowChange",
+        "title": "Autoriser à changer son vote",
+        "description": "Permettre à un apprenant de changer son vote pendant la même visite."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresse des résultats",
+        "description": "Laissez vide sur un site HAXcms : le plugin « Sondage rapide » indique sa propre adresse. Sinon, une adresse http ou https qui compte les votes et répond avec les totaux."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "חיפוש ב-Unsplash מתוך העורך והוספת תמונות פתוחות. מפתח הגישה נשאר בשרת.",
+  "settings.apiKey.title": "מפתח גישה של Unsplash",
+  "settings.apiKey.description": "נשמר בשרת; לעולם לא נשלח לדפדפנים"
+}

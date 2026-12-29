@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Hukusanya machapisho mapya kutoka milisho ya RSS na Atom ya tovuti nyingine katika mwonekano mmoja.",
+  "plugin.staticFallback": "Nakala tuli huonyesha kilichokuwepo wakati wa uchapishaji wa mwisho.",
+  "settings.feeds.title": "Milisho",
+  "settings.feeds.description": "Anwani ya mlisho mmoja wa RSS au Atom kwa kila mstari",
+  "settings.minutes.title": "Dakika kati ya ukaguzi",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Maudhui"
+}

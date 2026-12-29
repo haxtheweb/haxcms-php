@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Bhatani re\"Gadzirazve neHAX\"",
+  "plugin.description": "Chinowedzera bhatani re\"Gadzirazve neHAX\" pazasi pepeji rega rega, kuitira kuti vashanyi vagone kuvhura kopi yesaiti muHAX kana rezinesi rayo richibvumira.",
+  "plugin.enableOptions.region.title": "Panoenda bhatani",
+  "plugin.enableOptions.region.description": "Nzvimbo yepazasi yedingindira resaiti. Madingindira mazhinji ane nzvimbo huru yepazasi; mamwe anewo yechipiri.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pazasi pepeji",
+  "plugin.enableOptions.region.options.footerSecondary": "Pazasi pepeji pechipiri"
+}

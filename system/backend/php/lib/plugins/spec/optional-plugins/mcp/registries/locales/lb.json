@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-Zougang",
+  "plugin.description": "Léisst KI-Agenten, déi Dir guttheescht, dësen HAXcms iwwer MCP benotzen, nëmme fir ze liesen, ausser Dir erlaabt Ännerungen.",
+  "settings.serverUrl.title": "URL vum MCP-Server",
+  "settings.serverUrl.description": "Déi ëffentlech URL vun Ärem haxcms-mcp-Server. Token ginn nëmme fir dës Adress ausgestallt",
+  "settings.readOnly.title": "Agenten däerfen nëmme liesen",
+  "settings.readOnly.description": "Standardméisseg un. Schalt et aus, fir datt Agenten, déi Dir guttheescht, Inhalt änneren, uleeën a läsche kënnen, all Kéier nëmmen, wann Dir och dat guttheescht"
+}

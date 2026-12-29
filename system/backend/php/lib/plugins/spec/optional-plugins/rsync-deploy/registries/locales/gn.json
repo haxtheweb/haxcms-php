@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ñemohenda",
+  "plugin.description": "Ombohasa kópia tenda nde servidor web teépe rsync rupive, peteĩ \"Deploy now\" votõ guive térã peteĩteĩ ñeñongatu rire.",
+  "settings.target.title": "Ohohápe",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH puerto",
+  "settings.privateKey.title": "SSH clave ñemiguã",
+  "settings.privateKey.description": "Oñeñongatu servidor-pe añoite ha araka'eve nojehechaukavéima",
+  "settings.deployOnCommit.title": "Emoĩ peteĩteĩ ñeñongatu rire",
+  "settings.deployOnCommit.description": "Ombohasa kópia tenda oñeñongatu vove peteĩ ñemoambue",
+  "settings.dryRun.title": "Ñeha'ã rei",
+  "settings.dryRun.description": "Ehechauka mba'épa oñembohasáta kópia ojejapo'ỹre",
+  "admin.panel.title": "rsync ñemohenda",
+  "admin.panel.group": "Ñemosarambi"
+}

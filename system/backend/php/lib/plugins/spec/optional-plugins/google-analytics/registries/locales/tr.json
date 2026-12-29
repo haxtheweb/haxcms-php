@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Her site için ayarlanan ölçüm kimliğini kullanarak, ziyaretçi onay verdikten sonra yayımlanan sayfalara Google Analytics ekler.",
+  "settings.measurementId.title": "Google Analytics Kimliği",
+  "settings.measurementId.description": "Ölçüm kimliğiniz (G-XXXXXXXXXX veya eski tür bir UA-XXXXX-Y). Analytics yalnızca ziyaretçiler onay verdikten sonra yüklenir."
+}

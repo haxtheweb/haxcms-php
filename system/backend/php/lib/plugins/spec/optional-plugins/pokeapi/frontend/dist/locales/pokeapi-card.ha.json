@@ -1,0 +1,17 @@
+{
+  "loading": "Ana loda {name}…",
+  "error": "Ba a iya loda “{name}” ba. Duba sunan ko lambar.",
+  "empty": "Zaɓi Pokémon ta suna ko lamba.",
+  "hp": "HP",
+  "number": "Lamba ta {n}",
+  "artwork": "Zanen {name}",
+  "showBack": "Nuna ƙididdiga",
+  "showFront": "Nuna gaba",
+  "cry": "Kunna kukan",
+  "stats": "Ƙididdigar asali",
+  "abilities": "Iyawa",
+  "hidden": "a ɓoye",
+  "height": "Tsayi",
+  "weight": "Nauyi",
+  "types": "Nau'o'i"
+}

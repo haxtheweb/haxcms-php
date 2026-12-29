@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-deployment",
+  "plugin.description": "Kopiearret de webstek mei rsync nei jo eigen webserver, fia in knop \"Deploy now\" of nei elke kear bewarjen.",
+  "settings.target.title": "Bestimming",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-poarte",
+  "settings.privateKey.title": "SSH-priveekaai",
+  "settings.privateKey.description": "Allinnich op de server bewarre en nea wer toand",
+  "settings.deployOnCommit.title": "Deploye nei elke kear bewarjen",
+  "settings.deployOnCommit.description": "Kopiearret de webstek elke kear as in wiziging bewarre wurdt",
+  "settings.dryRun.title": "Proefdraaie",
+  "settings.dryRun.description": "Toane wat kopiearre wurde soe, sûnder te kopiearjen",
+  "admin.panel.title": "rsync-deployment",
+  "admin.panel.group": "Publisearjen"
+}

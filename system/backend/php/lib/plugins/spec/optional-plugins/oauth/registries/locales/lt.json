@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Leidžia kitoms programėlėms veikti asmens vardu naudojant jo patvirtintus, apimtimi ribotus ir atšaukiamus prieigos raktus vietoj slaptažodžio.",
+  "settings.issuer.title": "Išdavėjo URL",
+  "settings.issuer.description": "Viešasis pagrindinis šio HAXcms URL (https://cms.example.edu). Privaloma: branduolys dar neturi sisteminio viešojo URL, kurį galėtų perskaityti",
+  "settings.accessTokenMinutes.title": "Prieigos raktų galiojimas (minutėmis)",
+  "settings.accessTokenMinutes.description": "Tyčia trumpas; programėlės gauna naują pačios",
+  "settings.refreshTokenDays.title": "Atnaujinimo raktų galiojimas (dienomis)",
+  "settings.refreshTokenDays.description": "Kiekvieną kartą panaudojus atnaujinimo raktas pakeičiamas nauju (rotacija)",
+  "settings.dynamicRegistration.title": "Leisti programėlėms užsiregistruoti pačioms",
+  "settings.dynamicRegistration.description": "RFC 7591. Reikalinga jungtims, kurių negalima užregistruoti iš anksto; išjungta, kol neįjungsite",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administravimas"
+}

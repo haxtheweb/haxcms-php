@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Ieškokite Pokémon iš redaktoriaus ir įterpkite juos kaip interaktyvias korteles su statistika, gebėjimais ir skleidžiamais garsais.",
+  "settings.apiBase.title": "PokeAPI adresas",
+  "settings.apiBase.description": "Palikite https://pokeapi.co/api/v2, nebent naudojate savo PokeAPI kopiją",
+  "settings.apiKey.title": "Veidrodžio raktas",
+  "settings.apiKey.description": "Tik savo serveryje laikomam veidrodžiui, kuris jo prašo. Pačiam PokeAPI rakto nereikia. Saugomas serveryje, siunčiamas tik veidrodžiui",
+  "settings.apiKeyHeader.title": "Veidrodžio rakto antraštė",
+  "settings.apiKeyHeader.description": "Užklausos antraštė, iš kurios veidrodis nuskaito raktą",
+  "settings.cacheHours.title": "Saugoti Pokémon sąrašą (valandomis)",
+  "settings.cacheHours.description": "PokeAPI prašo klientų naudoti podėlį. Paieškoms naudojamas išsaugotas sąrašas, kol jis pasiekia šį amžių"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "편집기에서 Flickr를 검색하고 라이선스로 걸러 사진을 삽입합니다. API 키는 서버에만 남습니다.",
+  "settings.apiKey.title": "Flickr API 키",
+  "settings.apiKey.description": "서버에 저장되며 브라우저로는 절대 전송되지 않습니다"
+}

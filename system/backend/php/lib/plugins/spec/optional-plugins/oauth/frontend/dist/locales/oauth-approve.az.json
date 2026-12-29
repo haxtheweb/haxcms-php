@@ -1,0 +1,19 @@
+{
+  "signIn": "Daxil ol",
+  "userName": "İstifadəçi adı",
+  "password": "Şifrə",
+  "wrongPassword": "Bu istifadəçi adı və şifrə uyğun gəlmədi.",
+  "notReached": "Bu sayta qoşulmaq mümkün olmadı. Yenidən cəhd edin.",
+  "signInToContinue": "Davam etmək üçün daxil olun",
+  "appWants": "Bir tətbiq bu saytdan sizin adınızdan istifadə etmək istəyir. Nə istədiyini görmək üçün daxil olun.",
+  "cannotApprove": "Bu sorğu təsdiq edilə bilməz",
+  "nothingApproved": "Heç nə təsdiq edilmədi. Bu səhifəni bağlaya bilərsiniz.",
+  "approve": "Təsdiq et",
+  "doNotApprove": "Təsdiq etmə",
+  "approved": "Təsdiq edildi",
+  "notApproved": "Təsdiq edilmədi",
+  "goingBack": "Tətbiqə qaytarılırsınız.",
+  "answerNotReached": "Bu, sayta çatmadı. Yenidən cəhd edin.",
+  "letApp": "{app} bu saytdan sizin adınızdan istifadə etsin?",
+  "ifYouApprove": "Təsdiq etsəniz, {address} ünvanına qayıdacaqsınız. Tətbiq adını özü bildirib; bu sayt onu yoxlamayıb. Bunu istənilən vaxt Plaginlər, OAuth bölməsində geri ala bilərsiniz."
+}

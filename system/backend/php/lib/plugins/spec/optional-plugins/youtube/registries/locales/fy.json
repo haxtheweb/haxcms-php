@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Sykje op YouTube fanút de bewurker en foegje fideo's yn, en besjoch harren lingte en ûndertiteling yn Rapporten. De API-kaai bliuwt op de server.",
+  "settings.apiKey.title": "YouTube Data API-kaai",
+  "settings.apiKey.description": "Ut de Google Cloud-konsole (YouTube Data API v3). Wurdt op de server bewarre; nea nei browsers stjoerd."
+}

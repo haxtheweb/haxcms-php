@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ਹੋਰ ਸਾਈਟਾਂ ਦੀਆਂ RSS ਅਤੇ Atom ਫੀਡਾਂ ਦੀਆਂ ਤਾਜ਼ਾ ਪੋਸਟਾਂ ਇੱਕ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਇਕੱਠੀਆਂ ਕਰਦਾ ਹੈ।",
+  "plugin.staticFallback": "ਸਥਿਰ ਕਾਪੀਆਂ ਉਹ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਜੋ ਆਖਰੀ ਪ੍ਰਕਾਸ਼ਨ ਵੇਲੇ ਸੀ।",
+  "settings.feeds.title": "ਫੀਡਾਂ",
+  "settings.feeds.description": "ਹਰ ਲਾਈਨ 'ਤੇ ਇੱਕ RSS ਜਾਂ Atom ਫੀਡ ਦਾ ਪਤਾ",
+  "settings.minutes.title": "ਜਾਂਚਾਂ ਵਿਚਕਾਰ ਮਿੰਟ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ਸਮੱਗਰੀ"
+}

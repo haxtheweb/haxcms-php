@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- og Atom-streymar",
+  "plugin.description": "Gevur rss.xml og atom.xml út við nýggjastu síðunum, so lesarar kunnu fylgja heimasíðuni.",
+  "settings.limit.title": "Síður í streyminum",
+  "settings.limit.description": "Nýggjastu síðurnar eftir stovningardegi",
+  "settings.fullContent.title": "Alt síðuinnihaldið í Atom",
+  "settings.fullContent.description": "Sløkt: Atom hevur bert samandráttin"
+}

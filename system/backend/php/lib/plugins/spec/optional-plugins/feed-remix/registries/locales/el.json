@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Συγκεντρώνει τις πιο πρόσφατες αναρτήσεις από ροές RSS και Atom άλλων ιστότοπων σε μία προβολή.",
+  "plugin.staticFallback": "Τα στατικά αντίγραφα δείχνουν ό,τι υπήρχε στην τελευταία δημοσίευση.",
+  "settings.feeds.title": "Ροές",
+  "settings.feeds.description": "Η διεύθυνση μίας ροής RSS ή Atom σε κάθε γραμμή",
+  "settings.minutes.title": "Λεπτά μεταξύ ελέγχων",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Περιεχόμενο"
+}

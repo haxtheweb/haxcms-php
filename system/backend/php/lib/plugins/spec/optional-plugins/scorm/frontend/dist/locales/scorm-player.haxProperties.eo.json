@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kurso",
+    "description": "SCORM-leciono, kiu ludiĝas sur la paĝo kaj konservas la lokon kaj rezulton de ĉiu lernanto."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titolo",
+        "description": "Montrata super la kurso. Lasu malplena por la titolo, kiun la pakaĵo mem donas."
+      },
+      {
+        "property": "shape",
+        "title": "Formo",
+        "description": "La formo de la areo, en kiu la kurso ludiĝas.",
+        "options": {
+          "wide": "Larĝa (16:9)",
+          "classic": "Klasika (4:3)",
+          "tall": "Alta, por rulumebla kurso"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kursa identigilo",
+        "description": "Kiun el la SCORM-kursoj de ĉi tiu retejo ĉi tio montras. Aldonu unu el Merlin per «Aldoni SCORM-kurson»."
+      }
+    ]
+  }
+}

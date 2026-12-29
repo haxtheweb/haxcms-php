@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Lägger till Google Analytics på publicerade sidor efter att besökaren samtyckt, med det mätnings-id som angetts för varje webbplats.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Ditt mätnings-id (G-XXXXXXXXXX, eller ett äldre UA-XXXXX-Y). Analysen laddas först när besökarna har samtyckt."
+}

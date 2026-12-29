@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Ka kohikohi i ngā pōhi hou mai i ngā whāngai RSS me Atom o ētahi atu pae ki te tirohanga kotahi.",
+  "plugin.staticFallback": "Ka whakaatu ngā tārua pateko i ngā mea i reira i te whakaputanga whakamutunga.",
+  "settings.feeds.title": "Ngā whāngai",
+  "settings.feeds.description": "Te wāhitau o tētahi whāngai RSS, Atom rānei i ia rārangi",
+  "settings.minutes.title": "Meneti i waenga i ngā taki",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Ihirangi"
+}

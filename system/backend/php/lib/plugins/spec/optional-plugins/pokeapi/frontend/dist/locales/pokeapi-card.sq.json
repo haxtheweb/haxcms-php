@@ -1,0 +1,17 @@
+{
+  "loading": "Po ngarkohet {name}…",
+  "error": "Nuk u ngarkua „{name}“. Kontrolloni emrin ose numrin.",
+  "empty": "Zgjidhni një Pokémon me emër ose numër.",
+  "hp": "HP",
+  "number": "Numri {n}",
+  "artwork": "Ilustrim i {name}",
+  "showBack": "Shfaq statistikat",
+  "showFront": "Shfaq pjesën e përparme",
+  "cry": "Luaj thirrjen",
+  "stats": "Statistikat bazë",
+  "abilities": "Aftësitë",
+  "hidden": "e fshehur",
+  "height": "Lartësia",
+  "weight": "Pesha",
+  "types": "Llojet"
+}

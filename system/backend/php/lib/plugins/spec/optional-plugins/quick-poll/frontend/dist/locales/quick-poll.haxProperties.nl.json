@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Poll",
+    "description": "Een vraag zonder goed antwoord, waarbij het erom gaat te zien hoe iedereen heeft geantwoord."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Vraag",
+        "description": "Wat aan iedereen wordt gevraagd. Er is geen goed antwoord."
+      },
+      {
+        "property": "options",
+        "title": "Opties",
+        "description": "De keuzes waarop gestemd kan worden. Voeg er minstens twee toe.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Optie"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Resultaten zichtbaar",
+        "description": "Wanneer een leerling ziet hoe iedereen heeft gestemd.",
+        "options": {
+          "after": "Na het stemmen",
+          "closed": "Nadat de poll is gesloten",
+          "never": "Alleen de docent"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Sluit",
+        "description": "Datum en tijd waarop het stemmen stopt. Laat leeg voor een poll die open blijft."
+      },
+      {
+        "property": "allowChange",
+        "title": "Stem wijzigen toestaan",
+        "description": "Laat een leerling de eigen stem wijzigen tijdens hetzelfde bezoek."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adres voor resultaten",
+        "description": "Laat leeg op een HAXcms-site: de plug-in Snelle poll vult zijn eigen adres in. Anders een http- of https-adres dat stemmen telt en met de totalen antwoordt."
+      }
+    ]
+  }
+}

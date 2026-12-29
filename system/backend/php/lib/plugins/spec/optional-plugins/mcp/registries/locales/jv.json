@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Akses MCP",
+  "plugin.description": "Ngidini agen AI sing sampeyan sarujuki nggunakake HAXcms iki liwat MCP, mung bisa maca kajaba sampeyan ngidini owah-owahan.",
+  "settings.serverUrl.title": "URL server MCP",
+  "settings.serverUrl.description": "URL umum server haxcms-mcp sampeyan. Token mung diwenehake kanggo alamat iki",
+  "settings.readOnly.title": "Agen mung bisa maca",
+  "settings.readOnly.description": "Gawane urip. Pateni supaya agen sing sampeyan sarujuki bisa ngowahi, nggawe lan mbusak isi, siji-siji mung yen sampeyan uga nyarujuki"
+}

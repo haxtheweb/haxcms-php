@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Аз муҳаррир Pokémon-ро ҷустуҷӯ мекунад ва онҳоро ҳамчун кортҳои интерактивӣ бо нишондиҳандаҳо, қобилиятҳо ва садоҳояшон мегузорад.",
+  "settings.apiBase.title": "Нишонии PokeAPI",
+  "settings.apiBase.description": "Агар нусхаи худии PokeAPI-ро истифода набаред, https://pokeapi.co/api/v2 гузоред",
+  "settings.apiKey.title": "Калиди сервери оинавӣ",
+  "settings.apiKey.description": "Танҳо барои сервери оинавии худӣ, ки калид талаб мекунад. Худи PokeAPI калид лозим надорад. Дар сервер нигоҳ дошта, танҳо ба сервери оинавӣ фиристода мешавад",
+  "settings.apiKeyHeader.title": "Сарлавҳаи калиди сервери оинавӣ",
+  "settings.apiKeyHeader.description": "Сарлавҳаи дархост, ки сервери оинавӣ калидро аз он мехонад",
+  "settings.cacheHours.title": "Муҳлати нигоҳдории рӯйхати Pokémon (соат)",
+  "settings.cacheHours.description": "PokeAPI аз барномаҳо хоҳиш мекунад, ки кэш кунанд. Ҷустуҷӯҳо рӯйхати нигоҳдошташударо то расидан ба ҳамин муҳлат истифода мебаранд"
+}

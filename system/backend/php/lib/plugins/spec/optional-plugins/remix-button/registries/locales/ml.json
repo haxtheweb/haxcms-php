@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX ഉപയോഗിച്ച് റീമിക്സ് ചെയ്യുക’ ബട്ടൺ",
+  "plugin.description": "ഓരോ പേജിന്റെയും ഫൂട്ടറിൽ ഒരു “HAX ഉപയോഗിച്ച് റീമിക്സ് ചെയ്യുക” ബട്ടൺ ചേർക്കുന്നു, അങ്ങനെ സൈറ്റിന്റെ ലൈസൻസ് അനുവദിക്കുമ്പോൾ സന്ദർശകർക്ക് അതിന്റെ ഒരു പകർപ്പ് HAX-ൽ തുറക്കാം.",
+  "plugin.enableOptions.region.title": "ബട്ടൺ എവിടെ വരണം",
+  "plugin.enableOptions.region.description": "സൈറ്റ് തീമിലെ ഫൂട്ടർ ഭാഗം. മിക്ക തീമുകളിലും പ്രധാന ഫൂട്ടർ ഉണ്ട്; ചിലതിൽ രണ്ടാമതൊന്നും ഉണ്ട്.",
+  "plugin.enableOptions.region.options.footerPrimary": "ഫൂട്ടർ",
+  "plugin.enableOptions.region.options.footerSecondary": "രണ്ടാം ഫൂട്ടർ"
+}

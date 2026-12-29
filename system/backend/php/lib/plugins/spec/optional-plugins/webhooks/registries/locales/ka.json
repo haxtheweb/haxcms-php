@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-ები",
+  "plugin.description": "გვერდის ან საიტის ყოველი ცვლილებისას თქვენს URL-ებზე გზავნის ხელმოწერილ JSON შეტყობინებას.",
+  "settings.endpoints.title": "გაგზავნის მისამართები",
+  "settings.endpoints.description": "თითო https URL თითო ხაზზე",
+  "settings.secret.title": "ხელმოწერის საიდუმლო",
+  "settings.secret.description": "თითოეულ შეტყობინებას ახლავს X-HAX-Signature: sha256=<HMAC of the body>"
+}

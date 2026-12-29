@@ -1,0 +1,17 @@
+{
+  "loading": "Loading {name}…",
+  "error": "Could not load “{name}”. Check the name or number.",
+  "empty": "Choose a Pokémon by name or number.",
+  "hp": "HP",
+  "number": "Number {n}",
+  "artwork": "Artwork of {name}",
+  "showBack": "Show stats",
+  "showFront": "Show front",
+  "cry": "Play cry",
+  "stats": "Base stats",
+  "abilities": "Abilities",
+  "hidden": "hidden",
+  "height": "Height",
+  "weight": "Weight",
+  "types": "Types"
+}

@@ -148,4 +148,12 @@ class PluginInsightsCheckTest extends TestCase
             $this->assertSame($given, HAXCMSPluginHost::fetchTimeout($asked));
         }
     }
+
+    public function testAFetchSaysItIsHAXcmsUnlessThePluginNamesItself(): void
+    {
+        $ours = 'HAXcms/1.0 (+https://haxtheweb.org)';
+        $this->assertSame(['user-agent' => $ours], HAXCMSPluginHost::fetchHeaders([]));
+        $this->assertSame(['accept' => 'text/xml', 'user-agent' => $ours], HAXCMSPluginHost::fetchHeaders(['accept' => 'text/xml']));
+        $this->assertSame(['User-Agent' => 'mine'], HAXCMSPluginHost::fetchHeaders(['User-Agent' => 'mine']));
+    }
 }

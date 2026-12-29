@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protecció contra el correu brossa",
+  "plugin.description": "Rebutja els comentaris amb massa enllaços i reté per revisar els que contenen paraules blocades.",
+  "settings.maxLinks.title": "Enllaços permesos en un comentari",
+  "settings.blockedWords.title": "Reté els comentaris que continguin",
+  "settings.blockedWords.description": "Una paraula o frase per línia; els comentaris que hi coincideixin esperen revisió"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "חיפוש ב-YouTube מתוך העורך והוספת סרטונים, וצפייה באורך ובכתוביות שלהם בדוחות. מפתח ה-API נשאר בשרת.",
+  "settings.apiKey.title": "מפתח API של YouTube Data",
+  "settings.apiKey.description": "ממסוף Google Cloud ‏(YouTube Data API v3). נשמר בשרת; לעולם לא נשלח לדפדפנים."
+}

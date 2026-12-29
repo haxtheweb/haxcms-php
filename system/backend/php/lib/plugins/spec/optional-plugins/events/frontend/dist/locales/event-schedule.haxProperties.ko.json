@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "이벤트",
+    "description": "이 사이트의 이벤트입니다. 예정 목록, 일정표, 월간 보기 또는 이벤트 하나를 항상 최신 상태로 보여 줍니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "제목",
+        "description": "이 일정의 이름입니다."
+      },
+      {
+        "property": "layout",
+        "title": "레이아웃",
+        "description": "‘다가오는 이벤트’는 짧은 목록, ‘일정표’는 이벤트를 날짜별로 묶은 보기, ‘월’은 달력입니다.",
+        "options": {
+          "upcoming": "다가오는 이벤트",
+          "agenda": "일정표",
+          "month": "월",
+          "event": "이벤트 하나"
+        }
+      },
+      {
+        "property": "group",
+        "title": "그룹",
+        "description": "이 팀, 섹션 또는 트랙만 표시합니다. 이벤트 화면에 적힌 대로 입력하세요. 비워 두면 모두 표시합니다."
+      },
+      {
+        "property": "category",
+        "title": "카테고리",
+        "description": "이 카테고리만 표시합니다. 비워 두면 모두 표시합니다."
+      },
+      {
+        "property": "limit",
+        "title": "표시 개수",
+        "description": "한 번에 나열할 최대 이벤트 수입니다."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "이벤트",
+        "description": "‘이벤트 하나’용 이벤트 ID입니다. 비워 두면 다음 이벤트를 표시합니다."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "구독 링크 숨기기"
+      }
+    ]
+  }
+}

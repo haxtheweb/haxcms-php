@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Reacties",
+  "plugin.description": "Laat lezers reageren onder aan een pagina. Reacties van bezoekers wachten tot een redacteur ze goedkeurt.",
+  "plugin.staticFallback": "Statische kopieën tonen de goedgekeurde reacties zoals ze bij het publiceren waren; voor plaatsen en modereren is de server nodig.",
+  "settings.guestComments.title": "Bezoekers kunnen reageren",
+  "settings.guestComments.description": "Mensen die niet zijn ingelogd, kunnen met een naam reageren. Hun reacties wachten altijd op beoordeling",
+  "settings.moderation.title": "Nieuwe reacties vasthouden voor beoordeling",
+  "settings.moderation.description": "Reacties van ingelogde mensen die geen redacteur zijn, wachten ook",
+  "settings.anonymousRead.title": "Bezoekers kunnen reacties lezen",
+  "settings.anonymousRead.description": "Mensen die niet zijn ingelogd, zien de goedgekeurde reacties",
+  "settings.snapshot.title": "Goedgekeurde reacties opnemen in gepubliceerde pagina's",
+  "settings.snapshot.description": "Bij statische hosting zie je de reacties zoals ze bij het publiceren waren",
+  "settings.maxPerHour.title": "Bezoekersreacties per uur",
+  "settings.maxPerHour.description": "Het maximum dat de hele site in een uur aanneemt; 0 voor geen limiet",
+  "admin.panel.title": "Reacties",
+  "admin.panel.group": "Inhoud"
+}

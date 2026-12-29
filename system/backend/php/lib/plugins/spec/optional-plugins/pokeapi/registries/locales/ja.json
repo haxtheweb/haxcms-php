@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "エディターからポケモンを検索し、能力値、特性、鳴き声を備えたインタラクティブなカードとして挿入します。",
+  "settings.apiBase.title": "PokeAPI のアドレス",
+  "settings.apiBase.description": "独自の PokeAPI を運用していない限り、https://pokeapi.co/api/v2 のままにしてください",
+  "settings.apiKey.title": "ミラーのキー",
+  "settings.apiKey.description": "キーを要求するセルフホストのミラーにのみ必要です。PokeAPI 本体にキーは不要です。サーバーに保存され、ミラーにのみ送信されます",
+  "settings.apiKeyHeader.title": "ミラーキーのヘッダー",
+  "settings.apiKeyHeader.description": "ミラーがキーを読み取るリクエストヘッダーです",
+  "settings.cacheHours.title": "ポケモン一覧の保持期間（時間）",
+  "settings.cacheHours.description": "PokeAPI はクライアントにキャッシュを求めています。この時間が経過するまで、検索には保存した一覧を使います"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Galmee taateewwanii",
+  "plugin.description": "Seenaa akeekkachiisotaa fi dogoggorawwan gama sarvaraa HAXcms fi pilagiinota isaa irraa dhufanii ni qabata; fuula fuulaan ilaaluuf, haquu fi alergiif fuula qaba.",
+  "settings.maxEntries.title": "Galmeewwan turfaman",
+  "settings.maxEntries.description": "Galmeewwan moofaa kana ol ta'an ni haqamu",
+  "settings.level.title": "Sadarkaa gadi aanaa turfamu",
+  "settings.level.description": "Durtiin akeekkachiisotaa fi dogoggorawwan; «Odeeffannoo» hunda tursa — yeroo hojjettu dhaabbii naannoo hordofuuf",
+  "settings.level.options.info": "Odeeffannoo",
+  "settings.level.options.warn": "Akeekkachiisota",
+  "settings.level.options.error": "Dogoggorawwan",
+  "settings.traces.title": "Faana galmeessi",
+  "settings.traces.description": "Faana daldala hundaa tursi: hook hunda, daangaa kuusaa, furtuu marsariitii fi faayilii dubbifame yookiin barreeffame hunda. Dhaabbii naannoo yookiin diriirsa yaalii irratti yeroo hojjettuuf; durtiin cufaa dha",
+  "settings.maxTraces.title": "Faanawwan turfaman",
+  "settings.maxTraces.description": "Faanawwan moofaa kana ol ta'an ni haqamu",
+  "admin.panel.title": "Galmee taateewwanii",
+  "admin.panel.group": "Bulchiinsa"
+}

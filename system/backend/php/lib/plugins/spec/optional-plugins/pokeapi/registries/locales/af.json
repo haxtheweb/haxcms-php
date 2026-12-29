@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Soek Pokémon vanuit die redigeerder en voeg hulle in as interaktiewe kaarte met statistieke, vermoëns en krete.",
+  "settings.apiBase.title": "PokeAPI-adres",
+  "settings.apiBase.description": "Laat as https://pokeapi.co/api/v2 tensy jy jou eie kopie van PokeAPI bedryf",
+  "settings.apiKey.title": "Spieëlsleutel",
+  "settings.apiKey.description": "Slegs vir 'n selfgehuisveste spieël wat een vra. PokeAPI self benodig geen sleutel nie. Op die bediener gestoor en slegs na die spieël gestuur",
+  "settings.apiKeyHeader.title": "Kopveld vir spieëlsleutel",
+  "settings.apiKeyHeader.description": "Die versoekkopveld waaruit die spieël die sleutel lees",
+  "settings.cacheHours.title": "Hou die Pokémon-lys vir (ure)",
+  "settings.cacheHours.description": "PokeAPI vra kliënte om data in die kas te hou. Soektogte gebruik die gestoorde lys totdat dit so oud is"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamværn",
+  "plugin.description": "Afviser kommentarer med for mange links og tilbageholder dem med blokerede ord til gennemgang.",
+  "settings.maxLinks.title": "Tilladte links i en kommentar",
+  "settings.blockedWords.title": "Tilbagehold kommentarer, der indeholder",
+  "settings.blockedWords.description": "Ét ord eller udtryk pr. linje; kommentarer, der matcher, venter på gennemgang"
+}

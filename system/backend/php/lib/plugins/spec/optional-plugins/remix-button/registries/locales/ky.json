@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX менен ремикс жасоо» баскычы",
+  "plugin.description": "Ар бир барактын төмөнкү колонтитулуна «HAX менен ремикс жасоо» баскычын кошот, ошондо лицензия уруксат берсе, коноктор сайттын көчүрмөсүн HAX'та ача алат.",
+  "plugin.enableOptions.region.title": "Баскыч жайгашуучу жер",
+  "plugin.enableOptions.region.description": "Сайт темасынын төмөнкү колонтитул аймагы. Көпчүлүк темаларда негизги төмөнкү колонтитул бар; кээ биринде экинчиси да болот.",
+  "plugin.enableOptions.region.options.footerPrimary": "Төмөнкү колонтитул",
+  "plugin.enableOptions.region.options.footerSecondary": "Экинчи төмөнкү колонтитул"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ეძებს YouTube-ზე რედაქტორიდან და სვამს ვიდეოებს, ხოლო მათი ხანგრძლივობა და სუბტიტრები „ანგარიშებში“ ჩანს. API გასაღები სერვერზე რჩება.",
+  "settings.apiKey.title": "YouTube Data API გასაღები",
+  "settings.apiKey.description": "Google Cloud კონსოლიდან (YouTube Data API v3). ინახება სერვერზე; ბრაუზერებს არასოდეს ეგზავნება."
+}

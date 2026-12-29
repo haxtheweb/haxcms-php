@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Dərc planlaşdırıcısı",
+  "plugin.description": "Səhifələri müəlliflərin təyin etdiyi vaxtlarda dərc edir və dərcdən çıxarır.",
+  "settings.timeZone.title": "Saat qurşağı",
+  "settings.timeZone.description": "Daxil etdiyiniz vaxtların aid olduğu saat qurşağı, məsələn America/New_York",
+  "admin.panel.title": "Dərc planlaşdırıcısı",
+  "admin.panel.group": "Məzmun"
+}

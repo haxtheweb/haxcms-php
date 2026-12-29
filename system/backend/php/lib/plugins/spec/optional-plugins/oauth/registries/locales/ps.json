@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "نورو اپونو ته اجازه ورکوي چې د پټنوم پر ځای د داسې ټوکنونو په وسیله د یو کس په استازیتوب کار وکړي چې هغه یې تاییدوي، چې ساحه یې محدوده او د لغوه کولو وړ وي.",
+  "settings.issuer.title": "د صادروونکي URL",
+  "settings.issuer.description": "د دې HAXcms عامه بنسټیز URL (https://cms.example.edu). اړین دی: core تر اوسه د سیسټم په کچه د لوستلو لپاره عامه URL نه لري",
+  "settings.accessTokenMinutes.title": "د لاسرسي ټوکنونو موده (دقیقې)",
+  "settings.accessTokenMinutes.description": "په قصدي توګه لنډه ده؛ اپونه په خپله نوی ټوکن اخلي",
+  "settings.refreshTokenDays.title": "د تازه کولو ټوکنونو موده (ورځې)",
+  "settings.refreshTokenDays.description": "هره کارونه د تازه کولو ټوکن بدلوي (څرخېدنه)",
+  "settings.dynamicRegistration.title": "اپونو ته د ځان ثبتولو اجازه ورکول",
+  "settings.dynamicRegistration.description": "RFC 7591. هغو نښلوونکو ته اړین دی چې له مخکې نشي ثبتېدای؛ تر هغه بند دی چې تاسو یې وټاکئ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "اداره"
+}

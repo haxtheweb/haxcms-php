@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Lüğətçə",
+  "plugin.description": "Saytın lüğətçəsini saxlayır və hər termini səhifədə ilk dəfə rast gəlindiyi yerdə izah edir.",
+  "plugin.staticFallback": "Dərc olunmuş səhifələr hər tərifi səhifənin içində daşıyır; yalnız lüğətçəni redaktə etmək üçün server lazımdır.",
+  "cli.list.summary": "Saytın lüğətçəsini siyahıla"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ஒவ்வொரு தளத்துக்கும் அமைத்த அளவீட்டு id-ஐப் பயன்படுத்தி, பார்வையாளர் சம்மதித்த பிறகு வெளியிடப்பட்ட பக்கங்களில் Google Analytics-ஐச் சேர்க்கிறது.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "உங்கள் அளவீட்டு id (G-XXXXXXXXXX, அல்லது பழைய UA-XXXXX-Y). பார்வையாளர்கள் சம்மதித்த பிறகே பகுப்பாய்வு ஏற்றப்படும்."
+}

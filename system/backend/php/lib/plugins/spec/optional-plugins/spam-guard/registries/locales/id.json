@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Penangkal spam",
+  "plugin.description": "Menolak komentar dengan terlalu banyak tautan dan menahan komentar yang berisi kata yang diblokir untuk ditinjau.",
+  "settings.maxLinks.title": "Jumlah tautan yang diizinkan dalam komentar",
+  "settings.blockedWords.title": "Tahan komentar yang berisi",
+  "settings.blockedWords.description": "Satu kata atau frasa per baris; komentar yang cocok menunggu peninjauan"
+}

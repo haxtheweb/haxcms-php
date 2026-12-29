@@ -1,0 +1,211 @@
+- id: views-001
+  title: "the shipped views work the moment the plugin is on, and show only what a visitor can open"
+  operation: viewsResults
+  given: "pages in a menu, one unpublished and one hidden from the menu"
+  when: "a visitor's page asks for Recent pages, Tags and Search"
+  then: "listed pages only, sorted and cut as each view says; an unpublished page's tags are not counted"
+  run:
+    records: &site
+      site: { title: Course }
+      page:
+        - { id: p2, title: Beta, slug: beta, order: 1, description: "<b>Second</b> page", content: "<p>Volcano</p>", metadata: { created: 1767225600, updated: 1767312000000, tags: "Science, Lab" } }
+        - { id: p1, title: alpha, slug: alpha, order: 0, description: First, content: "<p>River</p>", metadata: { created: 1767225600, tags: [Science] } }
+        - { id: p3, title: Child, slug: alpha/child, parent: p1, order: 0, content: "<p>Lake</p>", metadata: { created: 1767398400, tags: [Lab, 7] } }
+        - { id: p4, title: Draft, slug: draft, order: 2, content: "<p>Volcano secret</p>", metadata: { created: 1767484800, published: false, tags: [Secret] } }
+        - { id: p5, title: Hidden, slug: hidden, order: 3, content: "", metadata: { created: 1767484800, hideInMenu: true, tags: [Secret] } }
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 } }
+        expect:
+          status: 200
+          body:
+            view: { title: Recent pages, display: list, search: false, limit: 10 }
+            total: 3
+            records:
+              - { id: p3, title: Child, slug: alpha/child, updated: "2026-01-03T00:00:00.000Z", tags: [Lab, "7"] }
+              - { id: p2, title: Beta, description: Second page, updated: "2026-01-02T00:00:00.000Z", tags: [Science, Lab] }
+              - { id: p1, title: alpha, updated: "2026-01-01T00:00:00.000Z" }
+          notContains: [Draft, Hidden, Volcano, parent, within]
+      - call: { operation: viewsResults, credentials: none, params: { id: c94e17d8-2b5f-4a63-8d0e-6a7b3f91c2e5 } }
+        expect: { status: 200, body: { total: 3, records: [{ title: Science, count: 2 }, { title: Lab, count: 2 }, { title: "7", count: 1 }] }, notContains: [Secret] }
+      - call: { operation: viewsResults, credentials: none, params: { id: 58D2B7EA-f016-4c39-a48b-e3d5096c1f7a }, query: { q: " volcano " } }
+        expect: { status: 200, body: { total: 1, records: [{ title: Beta }] }, notContains: [secret, Volcano] }
+      - call: { operation: viewsResults, credentials: none, params: { id: 58d2b7ea-f016-4c39-a48b-e3d5096c1f7a } }
+        expect: { status: 200, body: { total: 3, records: [{ title: alpha }, { title: Child }, { title: Beta }] } }
+- id: views-002
+  title: "a view is saved, changed, copied and deleted, and says where it is used"
+  operation: viewsCreate
+  given: "a page that embeds a saved view"
+  when: "someone signed in works with it, and a visitor tries to"
+  then: "each step answers with the view as it is kept; a visitor may only read results"
+  parityIgnore: [uuid, id]
+  run:
+    records:
+      site: { title: Course }
+      view: [{ uuid: aaaaaaaa-0000-4000-8000-000000000001, title: Labs, source: pages, filters: [{ field: tags, op: is, value: lab }], sort: "-title", limit: 5, fields: [title], display: table, search: false }]
+      page:
+        - { id: p1, title: Home, slug: home, order: 0, content: '<p>x</p><site-view view="AAAAAAAA-0000-4000-8000-000000000001"></site-view>', metadata: { created: 1767225600, tags: [Lab] } }
+        - { id: p2, title: Other, slug: other, order: 1, content: "", metadata: { created: 1767225600, tags: [LAB, x] } }
+    steps:
+      - call: { operation: viewsGet, params: { id: aaaaaaaa-0000-4000-8000-000000000001 } }
+        expect: { status: 200, body: { view: { title: Labs, limit: 5 }, pages: [{ id: p1, title: Home }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000001 } }
+        expect: { status: 200, body: { fields: [{ name: title }, { name: slug }], records: [{ title: Other, slug: other }, { title: Home }] } }
+      - call: { operation: viewsUpdate, params: { id: aaaaaaaa-0000-4000-8000-000000000001 }, body: { title: " Lab pages ", sort: title, uuid: nope, shipped: { plugin: x } } }
+        expect: { status: 200, body: { view: { uuid: aaaaaaaa-0000-4000-8000-000000000001, title: Lab pages, sort: title, display: table } }, notContains: [shipped] }
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000001.json
+        expect: { contains: ['"title":"Lab pages"', '"total":2'] }
+      - call: { operation: viewsCopy, params: { id: aaaaaaaa-0000-4000-8000-000000000001 } }
+        expect: { status: 200, body: { view: { title: "Lab pages (copy)", filters: [{ field: tags, op: is, value: lab }] } } }
+      - call: { operation: viewsCreate, body: { title: Mine, source: tags, sort: "-count" } }
+        expect: { status: 200, body: { view: { title: Mine, source: tags, limit: 25, display: collection, fields: [] } } }
+      - call: { operation: viewsCreate, credentials: none, body: { title: Mine, source: tags } }
+        expect: { status: 401 }
+      - call: { operation: viewsList, credentials: jwt }
+        expect: { status: 401 }
+      - call: { operation: viewsList }
+        expect: { status: 200, contains: ['"title":"Mine"', '"title":"Recent pages"', '"plugin":"views"', '"available":true', "Anywhere under"] }
+      - call: { operation: viewsDelete, params: { id: aaaaaaaa-0000-4000-8000-000000000001 } }
+        expect: { status: 200, body: { deleted: aaaaaaaa-0000-4000-8000-000000000001 } }
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000001.json
+        expect: { contains: ["{}"], notContains: [title] }
+      - call: { operation: viewsMissing, params: { id: aaaaaaaa-0000-4000-8000-000000000001 } }
+        expect: { status: 200, body: { reason: deleted } }
+- id: views-003
+  title: "what is not a whole view is refused, for every writer, and says what to do"
+  operation: viewsCreate
+  given: "the site's own sources"
+  when: "views are sent with no title, an unknown source, field or display, an empty filter, a filter that does not fit, or too many records"
+  then: "422 each time; nothing is stored"
+  run:
+    records: *site
+    steps:
+      - call: { operation: viewsCreate, body: { source: pages } }
+        expect: { status: 422, message: "A view needs a title" }
+      - call: { operation: viewsCreate, body: { title: x, source: "../etc" } }
+        expect: { status: 422, message: "Choose where the view reads from" }
+      - call: { operation: viewsCreate, body: { title: x, source: nobody.things } }
+        expect: { status: 422, message: "That source is not available" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, filters: [{ field: tags, op: is, value: " " }] } }
+        expect: { status: 422, message: "Give each filter a value" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, filters: [{ field: tags, op: after, value: "2027-01-01" }] } }
+        expect: { status: 422, message: "can't be compared that way" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, filters: [{ field: created, op: after, value: "January" }] } }
+        expect: { status: 422, message: "Write a date like" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, fields: [title, password] } }
+        expect: { status: 422, message: "Pages has no field \"password\"" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, sort: image } }
+        expect: { status: 422, message: "can't be sorted by" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, limit: 1000 } }
+        expect: { status: 422, message: "A view shows 1 to 200 records" }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, display: marquee } }
+        expect: { status: 422, message: "is not a way to show a view" }
+      - call: { operation: viewsPreview, body: { source: pages, filters: "all" } }
+        expect: { status: 422, message: "at most 20 filters" }
+      - save: { type: view, record: { uuid: aaaaaaaa-0000-4000-8000-000000000009, title: "", source: pages } }
+        expect: { veto: true, message: "A view needs a title" }
+- id: views-004
+  title: "each way to compare"
+  operation: viewsPreview
+  given: "pages with dates, tags and a parent"
+  when: "previews are asked for before anything is saved"
+  then: "each filter picks the right pages; all of a view's filters have to match"
+  run:
+    now: "2026-01-04T00:00:00Z"
+    records: *site
+    steps:
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: within, op: is, value: p1 }] } }
+        expect: { status: 200, body: { total: 1, records: [{ id: p3 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: tags, op: is, value: "nothing, LAB" }, { field: tags, op: isNot, value: science }] } }
+        expect: { status: 200, body: { total: 1, records: [{ id: p3 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: title, op: contains, value: "ET" }] } }
+        expect: { status: 200, body: { total: 1, records: [{ id: p2 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: created, op: after, value: "2026-01-02" }] } }
+        expect: { status: 200, body: { total: 1, records: [{ id: p3 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: created, op: before, value: "2026-01-03" }] } }
+        expect: { status: 200, body: { total: 2, records: [{ id: p1 }, { id: p2 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: updated, op: lastDays, value: "2" }], sort: "-title" } }
+        expect: { status: 200, body: { total: 2, records: [{ id: p3 }, { id: p2 }] } }
+      - call: { operation: viewsPreview, body: { source: tags, filters: [{ field: count, op: more, value: "1" }], limit: 1 } }
+        expect: { status: 200, body: { total: 2, records: [{ title: Science }] } }
+      - call: { operation: viewsPreview, body: { source: pages, display: tree, fields: [title] } }
+        expect: { status: 200, body: { records: [{ id: p1, parent: "", order: 1 }, { id: p3, parent: p1 }, { id: p2 }] } }
+- id: views-005
+  title: "a shipped view is read-only and copied to change it"
+  operation: viewsCopy
+  given: "Recent pages, which comes with views"
+  when: "it is changed, deleted and copied"
+  then: "409 for the first two; the copy belongs to the site"
+  parityIgnore: [uuid]
+  run:
+    records: *site
+    steps:
+      - call: { operation: viewsUpdate, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 }, body: { title: x } }
+        expect: { status: 409, message: "make a copy to change it" }
+      - call: { operation: viewsDelete, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 } }
+        expect: { status: 409, message: "read-only" }
+      - call: { operation: viewsCopy, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 }, body: { title: Newest } }
+        expect: { status: 200, body: { view: { title: Newest, source: pages, sort: "-updated", limit: 10 } }, notContains: [shipped] }
+- id: views-006
+  title: "static copies get the results of the views their pages show, and nothing else"
+  hook: rebuild.after
+  given: "one page that embeds Search and one that does not embed anything"
+  when: "the site's files are written, then the view is taken off the page"
+  then: "one file, with more records than the page shows at first so it can be searched; then it is emptied"
+  run:
+    records:
+      site: { title: Course }
+      page: [{ id: p1, title: One, slug: one, order: 0, content: '<site-view view="58d2b7ea-f016-4c39-a48b-e3d5096c1f7a"></site-view>', metadata: { created: 1767225600 } }]
+    steps:
+      - rebuild: {}
+      - managed: views-58d2b7ea-f016-4c39-a48b-e3d5096c1f7a.json
+        expect: { contains: ['"search":true', '"title":"One"', '"total":1'], notContains: ["site-view"] }
+      - managed: views-3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83.json
+        expect: { notContains: ["title"] }
+      - save: { type: page, record: { id: p1, title: One, slug: one, order: 0, content: "<p>Nothing</p>", metadata: { created: 1767225600 } } }
+      - rebuild: {}
+      - managed: views-58d2b7ea-f016-4c39-a48b-e3d5096c1f7a.json
+        expect: { contains: ["{}"], notContains: ["title"] }
+- id: views-007
+  title: "a private site's views are for the people signed in"
+  operation: viewsResults
+  given: "a private site with a view on a page"
+  when: "a visitor asks, someone signed in asks, and the files are written"
+  then: "404, the results, and no list of its pages in a file"
+  run:
+    records:
+      site: { title: Course, metadata: { site: { settings: { private: true } } } }
+      page: [{ id: p1, title: One, slug: one, order: 0, content: '<site-view view="3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83"></site-view>', metadata: { created: 1767225600 } }]
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 } }
+        expect: { status: 404, notContains: [One] }
+      - call: { operation: viewsResults, params: { id: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83 } }
+        expect: { status: 200, body: { total: 1 } }
+      - rebuild: {}
+      - managed: views-3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83.json
+        expect: { notContains: [One] }
+- id: views-008
+  title: "a source another plugin offers is held to what it declared"
+  operation: viewsPreview
+  given: "the feed-remix plugin with one kept post"
+  when: "its source is listed and previewed, then the plugin is turned off under a view the site saved"
+  then: "it reads like the site's own; with the plugin off the saved view shows visitors nothing and names the plugin to someone signed in"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/feed-remix]
+    records:
+      site: { title: Course }
+      view: [{ uuid: aaaaaaaa-0000-4000-8000-000000000002, title: Posts, source: feed-remix.posts, sourcePlugin: { id: feed-remix, title: Feed remix } }]
+    steps:
+      - call: { operation: viewsList }
+        expect: { status: 200, contains: ['"id":"feed-remix.posts"', "Posts from feeds", '"title":"Feed remix"'] }
+      - call: { operation: viewsPreview, body: { source: feed-remix.posts, sort: "-created" } }
+        expect: { status: 200, body: { total: 0, records: [] } }
+      - call: { operation: viewsPreview, body: { source: feed-remix.posts, sort: checkedAt } }
+        expect: { status: 422, message: "can't be sorted by" }
+      - call: { operation: viewsCreate, body: { title: From feeds, source: feed-remix.posts } }
+        expect: { status: 200, body: { view: { sourcePlugin: { id: feed-remix, title: Feed remix } } } }
+      - disable: feed-remix
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000002 } }
+        expect: { status: 404, notContains: [feed-remix] }
+      - call: { operation: viewsMissing, params: { id: aaaaaaaa-0000-4000-8000-000000000002 } }
+        expect: { status: 200, body: { reason: plugin, plugin: { id: feed-remix, title: Feed remix } } }

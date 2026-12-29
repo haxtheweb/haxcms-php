@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "在编辑器中搜索 Vimeo 并插入视频。访问令牌只保留在服务器上。",
+  "settings.apiKey.title": "Vimeo 访问令牌",
+  "settings.apiKey.description": "存储在服务器上；绝不发送给浏览器"
+}

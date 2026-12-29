@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Sakani pa Vimeo kuchokera mu mkonzi ndipo ikani makanema. Access token imakhala pa seva.",
+  "settings.apiKey.title": "Access token ya Vimeo",
+  "settings.apiKey.description": "Imasungidwa pa seva; situmizidwa konse kwa asakatuli"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Okuphakelayo kwe-RSS ne-Atom",
+  "plugin.description": "Ishicilela i-rss.xml ne-atom.xml enamakhasi amasha kakhulu, ukuze abafundi bakwazi ukulandela isayithi.",
+  "settings.limit.title": "Amakhasi kokuphakelayo",
+  "settings.limit.description": "Amakhasi amasha kakhulu ngosuku enziwe ngalo",
+  "settings.fullContent.title": "Okuqukethwe kwekhasi okuphelele ku-Atom",
+  "settings.fullContent.description": "Kuvaliwe: i-Atom iphatha isifinyezo kuphela"
+}

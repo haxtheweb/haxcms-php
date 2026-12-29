@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ora agent readiness",
+  "plugin.description": "Shows how well AI agents can find, read and use the site, scored by ora.ai, in the SEO settings. A check lists the site's domain on ora.ai."
+}

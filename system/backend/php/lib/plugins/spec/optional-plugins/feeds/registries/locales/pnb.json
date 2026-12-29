@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS تے Atom فیڈز",
+  "plugin.description": "سبھ توں نویں صفحیاں نال rss.xml تے atom.xml شائع کردا اے، تاں جو پڑھن والے سائٹ نوں فالو کر سکن۔",
+  "settings.limit.title": "فیڈ وچ صفحے",
+  "settings.limit.description": "بنن دی تاریخ دے حساب نال سبھ توں نویں صفحے",
+  "settings.fullContent.title": "Atom وچ صفحے دا پورا مواد",
+  "settings.fullContent.description": "بند: Atom وچ صرف خلاصہ ہوندا اے"
+}

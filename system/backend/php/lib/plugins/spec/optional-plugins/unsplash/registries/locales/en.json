@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Search Unsplash from the editor and insert open photos. The access key stays on the server.",
+  "settings.apiKey.title": "Unsplash access key",
+  "settings.apiKey.description": "Stored on the server; never sent to browsers"
+}

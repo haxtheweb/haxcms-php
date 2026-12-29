@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Søg på Unsplash fra editoren, og indsæt frie fotos. Adgangsnøglen bliver på serveren.",
+  "settings.apiKey.title": "Unsplash-adgangsnøgle",
+  "settings.apiKey.description": "Gemmes på serveren; sendes aldrig til browsere"
+}

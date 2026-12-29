@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Aptauja",
+    "description": "Jautājums bez pareizās atbildes, kura jēga ir redzēt, kā atbildēja visi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Jautājums",
+        "description": "Ko jautā visiem. Pareizas atbildes nav."
+      },
+      {
+        "property": "options",
+        "title": "Varianti",
+        "description": "Varianti, par kuriem balsot. Pievienojiet vismaz divus.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Variants"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Rezultātus rāda",
+        "description": "Kad izglītojamais redz, kā visi balsoja.",
+        "options": {
+          "after": "Pēc balsošanas",
+          "closed": "Pēc aptaujas slēgšanas",
+          "never": "Tikai pasniedzējam"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Slēdzas",
+        "description": "Datums un laiks, kad balsošana beidzas. Atstājiet tukšu, lai aptauja paliktu atvērta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Atļaut mainīt balsi",
+        "description": "Ļaut izglītojamajam mainīt savu balsi tajā pašā apmeklējumā."
+      },
+      {
+        "property": "endpoint",
+        "title": "Rezultātu adrese",
+        "description": "HAXcms vietnē atstājiet tukšu: spraudnis „Ātrā aptauja” ieraksta savu adresi. Citādi – http vai https adrese, kas skaita balsis un atbild ar kopsummām."
+      }
+    ]
+  }
+}

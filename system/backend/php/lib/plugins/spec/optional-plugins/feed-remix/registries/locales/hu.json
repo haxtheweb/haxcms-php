@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Más webhelyek RSS- és Atom-hírcsatornáinak legújabb bejegyzéseit egy nézetben gyűjti össze.",
+  "plugin.staticFallback": "A statikus másolatok azt mutatják, ami a legutóbbi közzétételkor ott volt.",
+  "settings.feeds.title": "Hírcsatornák",
+  "settings.feeds.description": "Soronként egy RSS- vagy Atom-hírcsatorna címe",
+  "settings.minutes.title": "Percek az ellenőrzések között",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Tartalom"
+}

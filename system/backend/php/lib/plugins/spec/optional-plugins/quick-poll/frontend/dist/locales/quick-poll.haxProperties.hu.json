@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Szavazás",
+    "description": "Kérdés helyes válasz nélkül, ahol az a lényeg, hogy lássuk, ki hogyan válaszolt."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Kérdés",
+        "description": "Amit mindenkitől megkérdeznek. Nincs helyes válasz."
+      },
+      {
+        "property": "options",
+        "title": "Lehetőségek",
+        "description": "A lehetőségek, amelyekre szavazni lehet. Adjon meg legalább kettőt.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Lehetőség"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Eredmények megjelenése",
+        "description": "Mikor látja a tanuló, hogyan szavaztak a többiek.",
+        "options": {
+          "after": "Szavazás után",
+          "closed": "A szavazás lezárása után",
+          "never": "Csak az oktatónak"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Lezárás",
+        "description": "A szavazás végének dátuma és időpontja. Hagyja üresen, ha a szavazás nyitva marad."
+      },
+      {
+        "property": "allowChange",
+        "title": "Szavazat módosításának engedélyezése",
+        "description": "A tanuló ugyanazon látogatás során módosíthatja a szavazatát."
+      },
+      {
+        "property": "endpoint",
+        "title": "Eredmények címe",
+        "description": "HAXcms-webhelyen hagyja üresen: a Gyorsszavazás bővítmény kitölti a saját címét. Egyébként olyan http- vagy https-cím, amely számolja a szavazatokat, és az összesítéssel válaszol."
+      }
+    ]
+  }
+}

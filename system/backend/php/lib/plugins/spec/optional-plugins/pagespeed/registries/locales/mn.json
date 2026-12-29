@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed оноо",
+  "plugin.description": "Google Lighthouse-ийн хурд, хүртээмж, шилдэг туршлага, SEO-ийн оноог SEO тохиргоонд харуулна. Үнэгүй Google API түлхүүр хэрэгтэй бөгөөд сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "PageSpeed Insights API түлхүүр",
+  "settings.apiKey.description": "Google Cloud консолоос үнэгүй авна: PageSpeed Insights API-г асаагаад түлхүүр үүсгэнэ үү. Түлхүүрийг зөвхөн тэр API-д хязгаарлана уу. Сервер дээр хадгална; хөтөч рүү хэзээ ч илгээхгүй."
+}

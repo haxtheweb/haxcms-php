@@ -1,0 +1,9 @@
+{
+  "plugin.title": "イベント",
+  "plugin.description": "サイトのイベントと会場を一か所で管理し、どのページにも表示でき、閲覧者は自分のカレンダーで購読できます。",
+  "plugin.staticFallback": "静的コピーには、最後に公開した時点のイベントが表示され、カレンダーファイルも含まれます。イベントの編集にはサーバーが必要です。",
+  "settings.timeZone.title": "タイムゾーン",
+  "settings.timeZone.description": "時刻の入力と表示に使うタイムゾーンです（例: America/New_York）",
+  "admin.panel.title": "イベント",
+  "admin.panel.group": "コンテンツ"
+}

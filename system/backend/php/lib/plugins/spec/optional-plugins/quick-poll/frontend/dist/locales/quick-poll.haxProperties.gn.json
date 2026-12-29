@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ñeporandu",
+    "description": "Peteĩ porandu ndorekóiva mbohovái añetéva, ojehechaséva mba'éichapa opavave ombohovái."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Porandu",
+        "description": "Mba'épa oñeporandu opavavépe. Ndaipóri mbohovái añetéva."
+      },
+      {
+        "property": "options",
+        "title": "Jeporavorã",
+        "description": "Jeporavorã ovota hag̃ua. Emoĩ mokõi jepe.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Jeporavorã"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Osẽva ojehechauka",
+        "description": "Araka'épa temimbo'e ohecha mba'éichapa opavave ovota.",
+        "options": {
+          "after": "Ovota rire",
+          "closed": "Ñeporandu oñemboty rire",
+          "never": "Mbo'ehára añoite"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Oñemboty",
+        "description": "Ára ha aravo opytahápe votación. Eheja nandi ñeporandu opyta hag̃ua ijurujáva."
+      },
+      {
+        "property": "allowChange",
+        "title": "Eheja oñemoambue voto",
+        "description": "Eheja temimbo'e omoambue ivóto peteĩ jeikévape."
+      },
+      {
+        "property": "endpoint",
+        "title": "Osẽva kundaharape",
+        "description": "Eheja nandi peteĩ HAXcms tendápe: tembipuru'i Ñeporandu pya'e omoĩ ikundaharape tee. Ndaupéichairamo, peteĩ http térã https kundaharape oipapáva voto ha ombohováiva papapaha reheve."
+      }
+    ]
+  }
+}

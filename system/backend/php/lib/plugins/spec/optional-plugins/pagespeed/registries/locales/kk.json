@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed бағалары",
+  "plugin.description": "Google Lighthouse-тың жылдамдық, қолжетімділік, озық тәжірибелер және SEO бағаларын SEO параметрлерінде көрсетеді. Тегін Google API кілті қажет, ол серверде қалады.",
+  "settings.apiKey.title": "PageSpeed Insights API кілті",
+  "settings.apiKey.description": "Google Cloud консолінен тегін алынады: PageSpeed Insights API қызметін қосып, кілт жасаңыз. Кілтті сол API-мен шектеңіз. Серверде сақталады; браузерлерге ешқашан жіберілмейді."
+}

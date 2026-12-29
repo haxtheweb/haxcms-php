@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Manaʻo no ka ʻaoʻao",
+    "description": "Nīnau i nā mea heluhelu inā ua kōkua ka ʻaoʻao a hoʻouna i kā lākou pane i ka hui o ke kahua"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Nīnau",
+        "description": "Ka nīnau a ke kahua ke waiho hakahaka ʻia"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Pihi ʻAe",
+        "description": "Ka lepili a ke kahua ke waiho hakahaka ʻia"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Pihi ʻAʻole",
+        "description": "Ka lepili a ke kahua ke waiho hakahaka ʻia"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Hūnā i ka pahu manaʻo"
+      },
+      {
+        "attribute": "repeat",
+        "title": "E ʻae i ka mea heluhelu e pane hou i ka kipa hoʻokahi"
+      }
+    ]
+  }
+}

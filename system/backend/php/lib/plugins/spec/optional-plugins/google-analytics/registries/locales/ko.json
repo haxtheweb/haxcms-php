@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "사이트별로 설정한 측정 ID를 사용해, 방문자가 동의한 후 게시된 페이지에 Google Analytics를 추가합니다.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "측정 ID(G-XXXXXXXXXX 또는 이전 방식의 UA-XXXXX-Y)입니다. 분석 기능은 방문자가 동의한 후에만 로드됩니다."
+}

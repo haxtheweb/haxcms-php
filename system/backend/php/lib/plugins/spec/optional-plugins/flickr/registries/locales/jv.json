@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Golek ing Flickr saka editor lan lebokake foto, disaring miturut lisènsi. Kunci API tetep ana ing server.",
+  "settings.apiKey.title": "Kunci API Flickr",
+  "settings.apiKey.description": "Disimpen ing server; ora tau dikirim menyang browser"
+}

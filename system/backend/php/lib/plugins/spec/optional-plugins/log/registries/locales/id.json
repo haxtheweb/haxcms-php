@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Log",
+  "plugin.description": "Menyimpan riwayat peringatan dan kesalahan sisi server dari HAXcms dan pluginnya, dengan layar untuk menelusuri per halaman, menghapus, dan mengekspornya.",
+  "settings.maxEntries.title": "Entri yang disimpan",
+  "settings.maxEntries.description": "Entri terlama di luar jumlah ini dibuang",
+  "settings.level.title": "Tingkat terendah yang disimpan",
+  "settings.level.description": "Secara bawaan peringatan dan kesalahan; info menyimpan semuanya, untuk memantau pemasangan lokal selagi Anda bekerja",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Peringatan",
+  "settings.level.options.error": "Kesalahan",
+  "settings.traces.title": "Rekam jejak eksekusi",
+  "settings.traces.description": "Simpan jejak setiap transaksi: tiap hook, cakupan penyimpanan, kunci situs, dan tiap file yang dibaca atau ditulis. Untuk pemasangan lokal atau penerapan uji selagi Anda bekerja; nonaktif secara bawaan",
+  "settings.maxTraces.title": "Jejak yang disimpan",
+  "settings.maxTraces.description": "Jejak terlama di luar jumlah ini dibuang",
+  "admin.panel.title": "Log",
+  "admin.panel.group": "Administrasi"
+}

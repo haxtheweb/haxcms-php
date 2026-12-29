@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "שולח הודעת JSON חתומה לכתובות ה-URL שלכם בכל שינוי בדף או באתר.",
+  "settings.endpoints.title": "שליחה אל",
+  "settings.endpoints.description": "כתובת URL אחת מסוג https בכל שורה",
+  "settings.secret.title": "סוד לחתימה",
+  "settings.secret.description": "כל הודעה נושאת את X-HAX-Signature: sha256=<HMAC of the body>"
+}

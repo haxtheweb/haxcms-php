@@ -1,0 +1,17 @@
+{
+  "comments": "Teswirler",
+  "noneYet": "Entek teswir ýok.",
+  "someone": "Kimdir biri",
+  "waiting": "Gözden geçirilmegine garaşýar",
+  "afterApproval": "Redaktor tassyklandan soň, adyňyz we teswiriňiz şu ýerde görüner.",
+  "post": "Teswiri iber",
+  "add": "Teswir goş",
+  "yourName": "Adyňyz",
+  "leaveEmpty": "Muny boş galdyryň",
+  "nameFirst": "Ilki adyňyzy giriziň.",
+  "commentFirst": "Ilki teswir ýazyň.",
+  "notReached": "Ol saýta baryp ýetmedi. Birikmäňizi barlaň we gaýtadan synanyşyň.",
+  "notTaken": "Saýt häzir teswiriňizi kabul edip bilmedi. Biraz wagtdan gaýtadan synanyşyň.",
+  "thanksWaiting": "Sag boluň. Teswiriňiz gözden geçirilmegine garaşýar.",
+  "posted": "Teswiriňiz çap edildi."
+}

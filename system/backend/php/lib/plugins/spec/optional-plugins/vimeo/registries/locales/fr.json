@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Recherchez sur Vimeo depuis l’éditeur et insérez des vidéos. Le jeton d’accès reste sur le serveur.",
+  "settings.apiKey.title": "Jeton d’accès Vimeo",
+  "settings.apiKey.description": "Conservée sur le serveur ; jamais envoyée aux navigateurs"
+}

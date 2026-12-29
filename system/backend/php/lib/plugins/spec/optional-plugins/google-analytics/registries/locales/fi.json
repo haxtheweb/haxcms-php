@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Lisää Google Analyticsin julkaistuille sivuille, kun kävijä on antanut suostumuksensa, käyttäen kullekin sivustolle asetettua mittaustunnusta.",
+  "settings.measurementId.title": "Google Analytics -tunnus",
+  "settings.measurementId.description": "Mittaustunnuksesi (G-XXXXXXXXXX tai vanhempi UA-XXXXX-Y). Analytiikka latautuu vasta, kun kävijät ovat antaneet suostumuksensa."
+}

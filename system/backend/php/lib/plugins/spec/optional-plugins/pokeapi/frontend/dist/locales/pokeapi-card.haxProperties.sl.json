@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kartica Pokémona",
+    "description": "Pokémon kot interaktivna kartica, ki se obrne in pokaže njegovo statistiko, iz PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ime ali številka (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Začni na strani s statistiko",
+        "description": "Bralci lahko kartico še vedno obrnejo"
+      },
+      {
+        "attribute": "lang",
+        "title": "Jezik besedila na kartici",
+        "description": "Imena, vrsta in besedilo iz igre; če je prazno, jezik strani",
+        "options": {
+          "": "Jezik strani"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Naslov PokeAPI",
+        "description": "Samo za lastno gostovano kopijo PokeAPI, ki ne potrebuje ključa (kartice se nalagajo v brskalnikih bralcev)"
+      }
+    ]
+  }
+}

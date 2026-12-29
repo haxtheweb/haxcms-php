@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "صفحي بابت راءِ",
+    "description": "پڙهندڙن کان پڇي ٿو ته صفحي مدد ڪئي يا نه، ۽ سندن جواب سائيٽ ٽيم ڏانهن موڪلي ٿو"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "سوال",
+        "description": "خالي ڇڏڻ تي سائيٽ جو سوال"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«ها» بٽڻ",
+        "description": "خالي ڇڏڻ تي سائيٽ جو ليبل"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«نه» بٽڻ",
+        "description": "خالي ڇڏڻ تي سائيٽ جو ليبل"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "تبصري جو باڪس لڪايو"
+      },
+      {
+        "attribute": "repeat",
+        "title": "پڙهندڙ کي ساڳئي دوري ۾ ٻيهر جواب ڏيڻ ڏيو"
+      }
+    ]
+  }
+}

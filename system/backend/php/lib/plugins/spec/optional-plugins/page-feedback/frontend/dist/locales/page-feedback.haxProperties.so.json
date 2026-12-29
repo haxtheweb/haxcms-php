@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Jawaab-celinta bogga",
+    "description": "Wuxuu akhristayaasha weydiiyaa in bogga caawiyay, wuxuuna jawaabtooda u diraa kooxda goobta"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Su'aal",
+        "description": "Su'aasha goobta haddii la madhiyo"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Batoonka \"Haa\"",
+        "description": "Calaamadda goobta haddii la madhiyo"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Batoonka \"Maya\"",
+        "description": "Calaamadda goobta haddii la madhiyo"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Qari sanduuqa faallada"
+      },
+      {
+        "attribute": "repeat",
+        "title": "U oggolow akhristuhu inuu mar kale ka jawaabo isla booqashada"
+      }
+    ]
+  }
+}

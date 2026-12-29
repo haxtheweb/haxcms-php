@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "جڏهن به ڪو صفحو يا سائيٽ بدلجي، توهان جي پنهنجي URLs ڏانهن صحيح ٿيل JSON پيغام موڪلي ٿو.",
+  "settings.endpoints.title": "هتي موڪليو",
+  "settings.endpoints.description": "هر سٽ ۾ هڪ https URL",
+  "settings.secret.title": "صحيح ڪرڻ جو ڳجهو ڪوڊ",
+  "settings.secret.description": "هر پيغام ۾ X-HAX-Signature: sha256=<HMAC of the body> هوندو آهي"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ღილაკი „რემიქსი HAX-ით“",
+  "plugin.description": "ყოველი გვერდის ქვედა კოლონტიტულში ამატებს ღილაკს „რემიქსი HAX-ით“, რათა სტუმრებმა საიტის ასლი HAX-ში გახსნან, როცა ლიცენზია ამას უშვებს.",
+  "plugin.enableOptions.region.title": "ღილაკის ადგილი",
+  "plugin.enableOptions.region.description": "საიტის თემის ქვედა კოლონტიტულის არე. თემების უმეტესობას აქვს მთავარი ქვედა კოლონტიტული; ზოგს მეორეც აქვს.",
+  "plugin.enableOptions.region.options.footerPrimary": "ქვედა კოლონტიტული",
+  "plugin.enableOptions.region.options.footerSecondary": "მეორე ქვედა კოლონტიტული"
+}

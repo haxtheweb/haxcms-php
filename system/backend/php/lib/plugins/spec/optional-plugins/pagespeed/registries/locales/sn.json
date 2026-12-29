@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Mamakisi ePageSpeed",
+  "plugin.description": "Chinoratidza mamakisi eLighthouse eGoogle ekukurumidza, kusvikika nemunhu wese, maitiro akanakisa neSEO muzvirongwa zveSEO. Chinoda API key yeGoogle yemahara, inogara paseva.",
+  "settings.apiKey.title": "API key yePageSpeed Insights",
+  "settings.apiKey.description": "Ndeyemahara kubva kuGoogle Cloud console: batidza PageSpeed Insights API, wozogadzira key. Isa muganhu we key paAPI iyoyo. Inochengetwa paseva; haimbotumirwi kumabhurawuza."
+}

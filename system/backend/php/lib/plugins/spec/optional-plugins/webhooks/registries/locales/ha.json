@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Yana aika saƙon JSON mai sa hannu zuwa URL ɗinka duk lokacin da shafi ko gidan yanar gizon ya canza.",
+  "settings.endpoints.title": "Aika zuwa",
+  "settings.endpoints.description": "URL na https ɗaya a kowane layi",
+  "settings.secret.title": "Sirrin sa hannu",
+  "settings.secret.description": "Kowane saƙo yana ɗauke da X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Primerjaj spletna mesta",
+  "plugin.description": "Stran za stranjo pokaže, v čem se podobna spletna mesta razlikujejo in katero je verjetno glavno. Spletnega mesta nikoli ne spremeni.",
+  "admin.panel.title": "Primerjaj spletna mesta",
+  "admin.panel.group": "Skrbništvo"
+}

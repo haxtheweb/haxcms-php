@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Etkinlikler",
+    "description": "Bu sitenin etkinlikleri: yaklaşanlar, ajanda, bir aylık takvim veya tek bir etkinlik; her zaman güncel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Başlık",
+        "description": "Bu programın adı."
+      },
+      {
+        "property": "layout",
+        "title": "Düzen",
+        "description": "Yaklaşanlar kısa bir listedir; ajanda etkinlikleri güne göre gruplar; ay ise bir takvimdir.",
+        "options": {
+          "upcoming": "Yaklaşanlar",
+          "agenda": "Ajanda",
+          "month": "Ay",
+          "event": "Tek etkinlik"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grup",
+        "description": "Yalnızca bu takım, şube veya alan; Etkinlikler ekranında yazıldığı gibi. Boş bırakılırsa hepsi gösterilir."
+      },
+      {
+        "property": "category",
+        "title": "Kategori",
+        "description": "Yalnızca bu kategori. Boş bırakılırsa hepsi gösterilir."
+      },
+      {
+        "property": "limit",
+        "title": "Kaç tane",
+        "description": "Bir seferde listelenecek en fazla etkinlik sayısı."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Etkinlik",
+        "description": "Tek etkinlik için: etkinliğin kimliği. Boş bırakılırsa sıradaki gösterilir."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Abone olma bağlantısını gizle"
+      }
+    ]
+  }
+}

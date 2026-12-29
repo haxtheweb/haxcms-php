@@ -1,0 +1,20 @@
+{
+  "plugin.title": "הודעה באתר",
+  "plugin.description": "מציג שורת חדשות אחת בראש כל דף באתר, בכל ערכת נושא, עד לתאריך סיום; המבקרים יכולים לסגור אותה.",
+  "settings.title.title": "כותרת",
+  "settings.title.description": "פתיח מודגש, טקסט רגיל (עד 120 תווים).",
+  "settings.text.title": "טקסט",
+  "settings.text.description": "ההודעה, טקסט רגיל (עד 500 תווים).",
+  "settings.link.title": "קישור",
+  "settings.link.description": "לא חובה. ‎http(s)‎, ‎mailto, או נתיב באתר זה.",
+  "settings.linkText.title": "טקסט הקישור",
+  "settings.linkText.description": "ברירת המחדל היא ״מידע נוסף״.",
+  "settings.variant.title": "סגנון",
+  "settings.variant.options.brand": "מותג",
+  "settings.variant.options.neutral": "ניטרלי",
+  "settings.variant.options.success": "הצלחה",
+  "settings.variant.options.warning": "אזהרה",
+  "settings.variant.options.danger": "סכנה",
+  "settings.ends.title": "להציג עד",
+  "settings.ends.description": "היום האחרון להצגה (YYYY-MM-DD). ריק: עד להסרה."
+}

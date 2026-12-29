@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kumbukumbu",
+  "plugin.description": "Huweka historia ya maonyo na hitilafu za upande wa seva kutoka HAXcms na programu-jalizi zake, pamoja na skrini ya kuzipitia kurasa, kuzifuta na kuzihamisha.",
+  "settings.maxEntries.title": "Idadi ya rekodi za kuhifadhi",
+  "settings.maxEntries.description": "Rekodi za zamani zaidi zinazopita idadi hii huondolewa",
+  "settings.level.title": "Kiwango cha chini kinachohifadhiwa",
+  "settings.level.description": "Maonyo na hitilafu kwa chaguomsingi; kiwango cha taarifa huhifadhi kila kitu, kwa ajili ya kufuatilia usakinishaji wa ndani unapofanya kazi",
+  "settings.level.options.info": "Taarifa",
+  "settings.level.options.warn": "Maonyo",
+  "settings.level.options.error": "Hitilafu",
+  "settings.traces.title": "Rekodi nyayo",
+  "settings.traces.description": "Hifadhi nyayo za kila muamala: kila hook, mawanda ya hifadhi, kufuli ya tovuti na kila faili inayosomwa au kuandikwa. Kwa usakinishaji wa ndani au usambazaji wa majaribio unapofanya kazi; imezimwa kwa chaguomsingi",
+  "settings.maxTraces.title": "Idadi ya nyayo za kuhifadhi",
+  "settings.maxTraces.description": "Nyayo za zamani zaidi zinazopita idadi hii huondolewa",
+  "admin.panel.title": "Kumbukumbu",
+  "admin.panel.group": "Usimamizi"
+}

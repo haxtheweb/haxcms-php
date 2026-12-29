@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "पृष्ठ अभिप्राय",
+    "description": "पृष्ठाने मदत झाली का हे वाचकांना विचारते आणि त्यांचे उत्तर साइट टीमकडे पाठवते"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "प्रश्न",
+        "description": "रिकामे ठेवल्यास साइटचा प्रश्न"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“होय” बटण",
+        "description": "रिकामे ठेवल्यास साइटचे लेबल"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“नाही” बटण",
+        "description": "रिकामे ठेवल्यास साइटचे लेबल"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "टिप्पणी चौकट लपवा"
+      },
+      {
+        "attribute": "repeat",
+        "title": "वाचकाला त्याच भेटीत पुन्हा उत्तर देऊ द्या"
+      }
+    ]
+  }
+}

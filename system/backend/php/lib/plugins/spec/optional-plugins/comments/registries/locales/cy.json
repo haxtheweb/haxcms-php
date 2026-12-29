@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sylwadau",
+  "plugin.description": "Yn gadael i ddarllenwyr roi sylw ar ddiwedd tudalen. Mae sylwadau ymwelwyr yn aros nes i olygydd eu cymeradwyo.",
+  "plugin.staticFallback": "Mae copïau statig yn dangos y sylwadau cymeradwy fel yr oeddent adeg cyhoeddi; mae postio a chymedroli angen y gweinydd.",
+  "settings.guestComments.title": "Gall ymwelwyr roi sylwadau",
+  "settings.guestComments.description": "Gall pobl sydd heb fewngofnodi roi sylw gydag enw. Mae eu sylwadau bob amser yn aros am adolygiad",
+  "settings.moderation.title": "Dal sylwadau newydd i'w hadolygu",
+  "settings.moderation.description": "Mae sylwadau gan bobl sydd wedi mewngofnodi ond nad ydynt yn olygyddion yn aros hefyd",
+  "settings.anonymousRead.title": "Gall ymwelwyr ddarllen sylwadau",
+  "settings.anonymousRead.description": "Mae pobl sydd heb fewngofnodi yn gweld sylwadau cymeradwy",
+  "settings.snapshot.title": "Cynnwys sylwadau cymeradwy yn y tudalennau a gyhoeddir",
+  "settings.snapshot.description": "Mae lletya statig yn dangos y sylwadau fel yr oeddent adeg cyhoeddi",
+  "settings.maxPerHour.title": "Sylwadau gan ymwelwyr yr awr",
+  "settings.maxPerHour.description": "Y mwyaf y mae'r wefan gyfan yn ei dderbyn mewn awr; 0 ar gyfer dim terfyn",
+  "admin.panel.title": "Sylwadau",
+  "admin.panel.group": "Cynnwys"
+}

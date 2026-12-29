@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Chitetezo ku spam",
+  "plugin.description": "Imakana ndemanga zokhala ndi maulalo ambiri ndipo imasunga zomwe zili ndi mawu oletsedwa kuti ziunikidwe.",
+  "settings.maxLinks.title": "Maulalo ololedwa mu ndemanga",
+  "settings.blockedWords.title": "Sungani ndemanga zokhala ndi",
+  "settings.blockedWords.description": "Liwu kapena chiganizo chimodzi pa mzere; ndemanga zofanana nazo zimadikira kuunikidwa"
+}

@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ប្រមូលប្រកាសថ្មីៗពីព័ត៌មាន RSS និង Atom របស់គេហទំព័រផ្សេងទៀតក្នុងទិដ្ឋភាពតែមួយ។",
+  "plugin.staticFallback": "ច្បាប់ចម្លងឋិតិវន្តបង្ហាញអ្វីដែលមាននៅពេលបោះពុម្ពផ្សាយចុងក្រោយ។",
+  "settings.feeds.title": "ព័ត៌មាន",
+  "settings.feeds.description": "អាសយដ្ឋានព័ត៌មាន RSS ឬ Atom មួយក្នុងមួយបន្ទាត់",
+  "settings.minutes.title": "នាទីរវាងការពិនិត្យ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ខ្លឹមសារ"
+}

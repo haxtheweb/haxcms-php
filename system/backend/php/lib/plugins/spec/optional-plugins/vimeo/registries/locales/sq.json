@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Kërkoni në Vimeo nga redaktori dhe futni video. Tokeni i qasjes qëndron në server.",
+  "settings.apiKey.title": "Tokeni i qasjes i Vimeo",
+  "settings.apiKey.description": "Ruhet në server; nuk u dërgohet kurrë shfletuesve"
+}

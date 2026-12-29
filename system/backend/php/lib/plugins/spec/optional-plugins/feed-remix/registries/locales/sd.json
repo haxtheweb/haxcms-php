@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ٻين سائيٽن جي RSS ۽ Atom فيڊن مان تازيون پوسٽون هڪ ڏيک ۾ گڏ ڪري ٿو.",
+  "plugin.staticFallback": "جامد ڪاپيون اهو ڏيکارين ٿيون جيڪو آخري اشاعت وقت هو.",
+  "settings.feeds.title": "فيڊون",
+  "settings.feeds.description": "هر سٽ تي هڪ RSS يا Atom فيڊ جو پتو",
+  "settings.minutes.title": "چڪاسن جي وچ ۾ منٽ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "مواد"
+}

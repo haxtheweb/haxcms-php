@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback sa pahina",
+    "description": "Tinatanong ang mga mambabasa kung nakatulong ang pahina at ipinapadala ang sagot nila sa team ng site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Tanong",
+        "description": "Ang tanong ng site kapag iniwang walang laman"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Button na Oo",
+        "description": "Ang label ng site kapag iniwang walang laman"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Button na Hindi",
+        "description": "Ang label ng site kapag iniwang walang laman"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Itago ang kahon ng komento"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Hayaang sumagot muli ang mambabasa sa parehong pagbisita"
+      }
+    ]
+  }
+}

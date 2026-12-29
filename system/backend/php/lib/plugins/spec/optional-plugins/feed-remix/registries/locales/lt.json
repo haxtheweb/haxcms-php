@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Viename rodinyje surenka naujausius įrašus iš kitų svetainių RSS ir Atom kanalų.",
+  "plugin.staticFallback": "Statinės kopijos rodo tai, kas buvo paskutinio paskelbimo metu.",
+  "settings.feeds.title": "Kanalai",
+  "settings.feeds.description": "Po vieną RSS arba Atom kanalo adresą kiekvienoje eilutėje",
+  "settings.minutes.title": "Minutės tarp tikrinimų",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Turinys"
+}

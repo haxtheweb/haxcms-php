@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX арқылы ремикс жасау» түймесі",
+  "plugin.description": "Әр беттің төменгі деректемесіне «HAX арқылы ремикс жасау» түймесін қосады, сонда лицензия рұқсат етсе, келушілер сайттың көшірмесін HAX ішінде аша алады.",
+  "plugin.enableOptions.region.title": "Түйме орналасатын жер",
+  "plugin.enableOptions.region.description": "Сайт тақырыбының төменгі деректеме аймағы. Көптеген тақырыптарда негізгі төменгі деректеме бар; кейбірінде екіншісі де болады.",
+  "plugin.enableOptions.region.options.footerPrimary": "Төменгі деректеме",
+  "plugin.enableOptions.region.options.footerSecondary": "Екінші төменгі деректеме"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Стужкі RSS і Atom",
+  "plugin.description": "Публікуе rss.xml і atom.xml з найноўшымі старонкамі, каб чытачы маглі сачыць за сайтам.",
+  "settings.limit.title": "Старонак у стужцы",
+  "settings.limit.description": "Найноўшыя старонкі паводле даты стварэння",
+  "settings.fullContent.title": "Поўнае змесціва старонак у Atom",
+  "settings.fullContent.description": "Выключана: Atom змяшчае толькі кароткае апісанне"
+}

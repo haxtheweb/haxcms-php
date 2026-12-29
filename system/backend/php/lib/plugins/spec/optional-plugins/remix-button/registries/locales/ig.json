@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Bọtịnụ \"Megharịa na HAX\"",
+  "plugin.description": "Na-agbakwunye bọtịnụ \"Megharịa na HAX\" n'ala ibe ọ bụla, ka ndị ọbịa nwee ike imepe mbipụta saịtị ahụ na HAX mgbe ikike ya kwere.",
+  "plugin.enableOptions.region.title": "Ebe bọtịnụ ahụ ga-aga",
+  "plugin.enableOptions.region.description": "Mpaghara ala ibe nke isiokwu saịtị. Ọtụtụ isiokwu nwere ala bụ isi; ụfọdụ nwekwara nke abụọ.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ala peeji",
+  "plugin.enableOptions.region.options.footerSecondary": "Ala peeji nke abụọ"
+}

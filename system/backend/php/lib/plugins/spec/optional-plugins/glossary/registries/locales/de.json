@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glossar",
+  "plugin.description": "Führt ein Glossar für die Website und erklärt jeden Begriff dort, wo er auf einer Seite zum ersten Mal vorkommt.",
+  "plugin.staticFallback": "Veröffentlichte Seiten enthalten jede Definition direkt in der Seite; nur zum Bearbeiten des Glossars ist der Server nötig.",
+  "cli.list.summary": "Das Glossar der Website auflisten"
+}

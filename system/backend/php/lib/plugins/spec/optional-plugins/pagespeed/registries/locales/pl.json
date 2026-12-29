@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Wyniki PageSpeed",
+  "plugin.description": "Pokazuje w ustawieniach SEO wyniki Google Lighthouse dotyczące szybkości, dostępności, dobrych praktyk i SEO. Wymaga bezpłatnego klucza API Google, który pozostaje na serwerze.",
+  "settings.apiKey.title": "Klucz API PageSpeed Insights",
+  "settings.apiKey.description": "Bezpłatnie z konsoli Google Cloud: włącz PageSpeed Insights API, a następnie utwórz klucz. Ogranicz klucz do tego API. Przechowywany na serwerze; nigdy nie jest wysyłany do przeglądarek."
+}

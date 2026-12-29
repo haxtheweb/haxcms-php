@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ленты RSS и Atom",
+  "plugin.description": "Публикует rss.xml и atom.xml с новейшими страницами, чтобы читатели могли следить за сайтом.",
+  "settings.limit.title": "Страниц в ленте",
+  "settings.limit.description": "Самые новые страницы по дате создания",
+  "settings.fullContent.title": "Полный текст страниц в Atom",
+  "settings.fullContent.description": "Выключено: Atom содержит только краткое описание"
+}

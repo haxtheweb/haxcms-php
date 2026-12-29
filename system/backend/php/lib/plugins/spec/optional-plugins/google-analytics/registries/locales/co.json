@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Aghjunghje Google Analytics à e pagine publicate dopu chì u visitatore hà datu u so accunsentu, cù l'ID di misura definitu per ogni situ.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "U vostru ID di misura (G-XXXXXXXXXX, o un anzianu UA-XXXXX-Y). Analytics si carica solu dopu chì i visitatori anu accunsentitu."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Ombojoapy Google Analytics kuatiarogue oñemosarambívape tenda rechahára omoneĩ rire, oiporúvo ñeha'ã id oñembohekóva peteĩteĩ tendápe g̃uarã.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Nde ñeha'ã id (G-XXXXXXXXXX, térã UA-XXXXX-Y yma guare). Analytics oñemyanyhẽ tenda rechaharakuéra omoneĩ rire añoite."
+}

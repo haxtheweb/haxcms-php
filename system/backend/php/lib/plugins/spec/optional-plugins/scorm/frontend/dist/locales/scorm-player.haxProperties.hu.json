@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kurzus",
+    "description": "SCORM-lecke, amely az oldalon játszódik le, és megőrzi minden tanuló helyét és eredményét."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Cím",
+        "description": "A kurzus fölött jelenik meg. Hagyja üresen, ha a csomag saját címét szeretné használni."
+      },
+      {
+        "property": "shape",
+        "title": "Alak",
+        "description": "Annak a területnek az alakja, ahol a kurzus lejátszódik.",
+        "options": {
+          "wide": "Széles (16:9)",
+          "classic": "Klasszikus (4:3)",
+          "tall": "Magas, görgethető kurzushoz"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurzusazonosító",
+        "description": "A webhely SCORM-kurzusai közül melyiket mutassa. Hozzáadni a Merlinből lehet a „SCORM-kurzus hozzáadása” paranccsal."
+      }
+    ]
+  }
+}

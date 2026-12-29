@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "E huli ma YouTube mai ka mea hoʻoponopono a hoʻokomo i nā wikiō, a e ʻike i ko lākou lōʻihi a me nā huaʻōlelo lalo ma Nā hōʻike. Noho ke kī API ma ka mea lawelawe.",
+  "settings.apiKey.title": "Kī YouTube Data API",
+  "settings.apiKey.description": "Mai ka papa kuhikuhi Google Cloud (YouTube Data API v3). Mālama ʻia ma ka mea lawelawe; ʻaʻole loa e hoʻouna ʻia i nā polokalamu kele pūnaewele."
+}

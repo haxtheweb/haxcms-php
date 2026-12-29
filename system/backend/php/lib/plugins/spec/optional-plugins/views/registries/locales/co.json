@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Viste",
+  "plugin.description": "Salva liste di pagine, etichette è altre fonti di u situ da ch'ogni pagina e possi mustrà.",
+  "plugin.staticFallback": "E copie statiche mostranu ciò chì ci era à l'ultima publicazione.",
+  "admin.panel.title": "Viste",
+  "admin.panel.group": "Cuntenutu",
+  "dashboard.views-menu.label": "Viste"
+}

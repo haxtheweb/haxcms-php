@@ -1,0 +1,17 @@
+{
+  "plugin.title": "บันทึกระบบ",
+  "plugin.description": "เก็บประวัติคำเตือนและข้อผิดพลาดฝั่งเซิร์ฟเวอร์จาก HAXcms และปลั๊กอิน พร้อมหน้าจอสำหรับเปิดดูทีละหน้า ลบ และส่งออก",
+  "settings.maxEntries.title": "จำนวนรายการที่เก็บไว้",
+  "settings.maxEntries.description": "รายการเก่าที่สุดที่เกินจำนวนนี้จะถูกลบทิ้ง",
+  "settings.level.title": "ระดับต่ำสุดที่เก็บ",
+  "settings.level.description": "ค่าเริ่มต้นคือคำเตือนและข้อผิดพลาด ส่วนระดับข้อมูลจะเก็บทุกอย่าง สำหรับเฝ้าดูการติดตั้งในเครื่องขณะทำงาน",
+  "settings.level.options.info": "ข้อมูล",
+  "settings.level.options.warn": "คำเตือน",
+  "settings.level.options.error": "ข้อผิดพลาด",
+  "settings.traces.title": "บันทึกการติดตาม",
+  "settings.traces.description": "เก็บการติดตามของทุกธุรกรรม ได้แก่ ฮุกแต่ละตัว ขอบเขตที่จัดเก็บ การล็อกเว็บไซต์ และไฟล์แต่ละไฟล์ที่อ่านหรือเขียน สำหรับการติดตั้งในเครื่องหรือการติดตั้งทดสอบขณะทำงาน ปิดไว้เป็นค่าเริ่มต้น",
+  "settings.maxTraces.title": "จำนวนการติดตามที่เก็บไว้",
+  "settings.maxTraces.description": "การติดตามเก่าที่สุดที่เกินจำนวนนี้จะถูกลบทิ้ง",
+  "admin.panel.title": "บันทึกระบบ",
+  "admin.panel.group": "การดูแลระบบ"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ma webhook",
+  "plugin.description": "Imatumiza uthenga wa JSON wosainidwa ku ma URL anu nthawi iliyonse tsamba kapena webusayiti ikasintha.",
+  "settings.endpoints.title": "Tumizani ku",
+  "settings.endpoints.description": "URL imodzi ya https pa mzere",
+  "settings.secret.title": "Chinsinsi chosainira",
+  "settings.secret.description": "Uthenga uliwonse umanyamula X-HAX-Signature: sha256=<HMAC of the body>"
+}

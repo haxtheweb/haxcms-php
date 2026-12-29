@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Leita á Giphy úr ritlinum og set livandi myndir inn. API-lykilin verður verandi á ambætaranum.",
+  "settings.apiKey.title": "API-lykil til Giphy",
+  "settings.apiKey.description": "Goymdur á ambætaranum; verður ongantíð sendur til kagar"
+}

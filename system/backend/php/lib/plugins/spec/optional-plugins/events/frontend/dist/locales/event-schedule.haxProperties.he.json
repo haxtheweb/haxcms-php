@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "אירועים",
+    "description": "האירועים של אתר זה: מה בקרוב, סדר יום, חודש או אירוע אחד, תמיד עדכני."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "כותרת",
+        "description": "השם של לוח הזמנים הזה."
+      },
+      {
+        "property": "layout",
+        "title": "פריסה",
+        "description": "״בקרוב״ הוא רשימה קצרה; סדר יום מקבץ אירועים לפי יום; חודש הוא לוח שנה.",
+        "options": {
+          "upcoming": "בקרוב",
+          "agenda": "סדר יום",
+          "month": "חודש",
+          "event": "אירוע אחד"
+        }
+      },
+      {
+        "property": "group",
+        "title": "קבוצה",
+        "description": "רק הצוות, המדור או המסלול הזה, כפי שהוא כתוב במסך האירועים. אם השדה ריק, מוצגים כולם."
+      },
+      {
+        "property": "category",
+        "title": "קטגוריה",
+        "description": "רק הקטגוריה הזו. אם השדה ריק, מוצגות כולן."
+      },
+      {
+        "property": "limit",
+        "title": "כמה",
+        "description": "המספר המרבי של אירועים להצגה בבת אחת."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "אירוע",
+        "description": "עבור ״אירוע אחד״: המזהה שלו. אם השדה ריק, מוצג האירוע הבא."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "הסתרת קישור ההרשמה"
+      }
+    ]
+  }
+}

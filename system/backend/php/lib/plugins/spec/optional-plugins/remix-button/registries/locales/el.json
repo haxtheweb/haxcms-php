@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Κουμπί «Remix με HAX»",
+  "plugin.description": "Προσθέτει ένα κουμπί «Remix με HAX» στο υποσέλιδο κάθε σελίδας, ώστε οι επισκέπτες να μπορούν να ανοίξουν ένα αντίγραφο του ιστότοπου στο HAX όταν το επιτρέπει η άδεια χρήσης του.",
+  "plugin.enableOptions.region.title": "Πού τοποθετείται το κουμπί",
+  "plugin.enableOptions.region.description": "Η περιοχή υποσέλιδου του θέματος του ιστότοπου. Τα περισσότερα θέματα έχουν το κύριο υποσέλιδο· ορισμένα έχουν και δεύτερο.",
+  "plugin.enableOptions.region.options.footerPrimary": "Υποσέλιδο",
+  "plugin.enableOptions.region.options.footerSecondary": "Δεύτερο υποσέλιδο"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed ocjene",
+  "plugin.description": "U SEO postavkama prikazuje Google Lighthouse ocjene za brzinu, pristupačnost, najbolje prakse i SEO. Potreban je besplatan Google API ključ, koji ostaje na poslužitelju.",
+  "settings.apiKey.title": "PageSpeed Insights API ključ",
+  "settings.apiKey.description": "Besplatno iz Google Cloud konzole: uključite PageSpeed Insights API, zatim izradite ključ. Ograničite ključ na taj API. Čuva se na poslužitelju; nikad se ne šalje preglednicima."
+}

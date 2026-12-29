@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Бусад сайтын RSS болон Atom мэдээний сүүлийн нийтлэлүүдийг нэг харагдацад нэгтгэнэ.",
+  "plugin.staticFallback": "Статик хуулбар нь сүүлд нийтлэх үед байсныг харуулна.",
+  "settings.feeds.title": "Мэдээний урсгал",
+  "settings.feeds.description": "Мөр бүрд нэг RSS эсвэл Atom урсгалын хаяг",
+  "settings.minutes.title": "Шалгалт хоорондын минут",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Агуулга"
+}

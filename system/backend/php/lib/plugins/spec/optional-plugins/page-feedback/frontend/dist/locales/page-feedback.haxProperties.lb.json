@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback zur Säit",
+    "description": "Freet d'Lieser, ob d'Säit gehollef huet, a schéckt hir Äntwert un d'Equipe vum Site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Fro",
+        "description": "Wann eidel, d'Fro vum Site"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Jo-Knapp",
+        "description": "Wann eidel, d'Bezeechnung vum Site"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nee-Knapp",
+        "description": "Wann eidel, d'Bezeechnung vum Site"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "D'Kommentarfeld verstoppen"
+      },
+      {
+        "attribute": "repeat",
+        "title": "E Lieser beim selwechte Besuch nach eng Kéier äntwere loossen"
+      }
+    ]
+  }
+}

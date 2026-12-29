@@ -1,0 +1,8 @@
+{
+  "plugin.title": "الوصول عبر MCP",
+  "plugin.description": "تتيح لوكلاء الذكاء الاصطناعي الذين توافق عليهم استخدام HAXcms هذا عبر MCP، للقراءة فقط ما لم تسمح بالتغييرات.",
+  "settings.serverUrl.title": "عنوان URL لخادم MCP",
+  "settings.serverUrl.description": "عنوان URL العام لخادم haxcms-mcp الخاص بك. تُصدَر الرموز المميزة لهذا العنوان فقط",
+  "settings.readOnly.title": "لا يمكن للوكلاء إلا القراءة",
+  "settings.readOnly.description": "مفعّل افتراضيًا. أوقفه للسماح للوكلاء الذين توافق عليهم بتغيير المحتوى وإنشائه وحذفه، كلٌّ منها فقط إذا وافقت عليه هو أيضًا"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "浏览量",
+  "plugin.description": "保存网站页面、标签搭其他来源个列表,让随便哪个页面侪好显示。",
+  "plugin.staticFallback": "静态副本显示上趟发布辰光个内容。",
+  "admin.panel.title": "浏览量",
+  "admin.panel.group": "内容",
+  "dashboard.views-menu.label": "浏览量"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ Unsplash-ൽ തിരഞ്ഞ് തുറന്ന ലൈസൻസുള്ള ഫോട്ടോകൾ ചേർക്കുക. ആക്സസ് കീ സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "Unsplash ആക്സസ് കീ",
+  "settings.apiKey.description": "സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല"
+}

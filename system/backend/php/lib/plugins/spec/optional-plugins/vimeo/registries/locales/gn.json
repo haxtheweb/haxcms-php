@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Eheka Vimeo-pe mbosako'iha guive ha emoinge video. Jeike token opyta servidor-pe.",
+  "settings.apiKey.title": "Vimeo jeike token",
+  "settings.apiKey.description": "Oñeñongatu servidor-pe; araka'eve noñemondói navegador-pe"
+}

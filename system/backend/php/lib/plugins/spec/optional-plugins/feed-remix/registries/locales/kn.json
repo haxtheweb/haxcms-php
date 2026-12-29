@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ಇತರ ತಾಣಗಳ RSS ಮತ್ತು Atom ಫೀಡ್‌ಗಳ ಇತ್ತೀಚಿನ ಪೋಸ್ಟ್‌ಗಳನ್ನು ಒಂದೇ ನೋಟದಲ್ಲಿ ಸೇರಿಸುತ್ತದೆ.",
+  "plugin.staticFallback": "ಸ್ಥಿರ ಪ್ರತಿಗಳು ಕೊನೆಯ ಪ್ರಕಟಣೆಯಲ್ಲಿ ಇದ್ದುದನ್ನು ತೋರಿಸುತ್ತವೆ.",
+  "settings.feeds.title": "ಫೀಡ್‌ಗಳು",
+  "settings.feeds.description": "ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಒಂದು RSS ಅಥವಾ Atom ಫೀಡ್‌ನ ವಿಳಾಸ",
+  "settings.minutes.title": "ಪರಿಶೀಲನೆಗಳ ನಡುವಿನ ನಿಮಿಷಗಳು",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ವಿಷಯ"
+}

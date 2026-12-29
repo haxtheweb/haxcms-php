@@ -1,0 +1,4 @@
+{
+  "plugin.title": "LMS बाट आयात (Common Cartridge)",
+  "plugin.description": "Canvas वा अर्को LMS बाट निर्यात गरिएको Common Cartridge कोर्स (.imscc) लाई नयाँ साइटमा बदल्छ।"
+}

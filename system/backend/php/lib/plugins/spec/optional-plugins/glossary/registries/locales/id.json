@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glosarium",
+  "plugin.description": "Menyimpan glosarium situs dan menjelaskan setiap istilah di tempat pertama kali muncul pada halaman.",
+  "plugin.staticFallback": "Halaman terbitan memuat setiap definisi di dalam halaman; hanya penyuntingan glosarium yang memerlukan server.",
+  "cli.list.summary": "Cantumkan glosarium situs"
+}

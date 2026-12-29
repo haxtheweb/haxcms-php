@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Башка колдонмолорго адамдын сырсөзү менен эмес, ал жактырган, чөйрөсү чектелген жана кайра чакыртып алууга боло турган токендер менен анын атынан аракет кылууга мүмкүндүк берет.",
+  "settings.issuer.title": "Берүүчүнүн URL дареги",
+  "settings.issuer.description": "Ушул HAXcms'тин жалпыга ачык негизги URL дареги (https://cms.example.edu). Милдеттүү: ядродо азырынча окууга боло турган система деңгээлиндеги ачык URL жок",
+  "settings.accessTokenMinutes.title": "Кирүү токендеринин жарактуулук мөөнөтү (мүнөт)",
+  "settings.accessTokenMinutes.description": "Атайын кыска; кардар колдонмолор аны жаңылап турат",
+  "settings.refreshTokenDays.title": "Жаңылоо токендеринин жарактуулук мөөнөтү (күн)",
+  "settings.refreshTokenDays.description": "Ар бир колдонууда жаңылоо токени жаңысына алмаштырылат (ротация)",
+  "settings.dynamicRegistration.title": "Колдонмолордун өз алдынча катталуусуна уруксат берүү",
+  "settings.dynamicRegistration.description": "RFC 7591. Алдын ала каттоо мүмкүн болбогон коннекторлорго керек; сиз тандаганга чейин өчүк",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Башкаруу"
+}

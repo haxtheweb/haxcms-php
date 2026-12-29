@@ -1,0 +1,20 @@
+{
+  "plugin.title": "د سایټ اعلان",
+  "plugin.description": "د سایټ د هرې پاڼې په سر کې، په هره بڼه کې، د خبر یوه کرښه تر پای نېټې پورې ښيي؛ لیدونکي یې تړلی شي.",
+  "settings.title.title": "سرلیک",
+  "settings.title.description": "ډبل لیکل شوې پیلیزه، ساده متن (تر 120 تورو پورې).",
+  "settings.text.title": "متن",
+  "settings.text.description": "اعلان، ساده متن (تر 500 تورو پورې).",
+  "settings.link.title": "لینک",
+  "settings.link.description": "اختیاري. http(s)، mailto، یا په دې سایټ کې یوه لاره.",
+  "settings.linkText.title": "د لینک متن",
+  "settings.linkText.description": "ډیفالټ یې «نور زده کړئ» دی.",
+  "settings.variant.title": "سټایل",
+  "settings.variant.options.brand": "د برانډ رنګ",
+  "settings.variant.options.neutral": "بې‌طرفه",
+  "settings.variant.options.success": "بریالیتوب",
+  "settings.variant.options.warning": "خبرداری",
+  "settings.variant.options.danger": "خطر",
+  "settings.ends.title": "ښودل تر",
+  "settings.ends.description": "د ښودلو وروستۍ ورځ (YYYY-MM-DD). تش: تر لرې کولو پورې."
+}

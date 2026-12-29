@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Schnellumfrage",
+  "plugin.description": "Ein Umfrageblock, dessen Stimmen auf dem Server gezählt werden, mit Ergebnissen für Lernende, wenn die Umfrage es zulässt, und einer Zurücksetzfunktion für die Redaktion.",
+  "plugin.staticFallback": "Statische Kopien zeigen die Umfrage weiterhin und behalten die Stimme der Lesenden in deren Browser; zum Zählen der Stimmen und Anzeigen der Ergebnisse ist der Server nötig.",
+  "settings.anonymousVoting.title": "Besucher ohne Anmeldung abstimmen lassen",
+  "settings.anonymousVoting.description": "An: Der Browser eines Besuchers erhält einen zufälligen Schlüssel, sodass ein Browser nur einmal zählt (nur als Hash gespeichert). Aus: Nur Angemeldete können abstimmen",
+  "settings.maxPerHour.title": "Höchstzahl an Stimmen pro Stunde",
+  "settings.maxPerHour.description": "Ein Flutschutz für die gesamte Website, gezählt, ohne zu erfassen, wer abgestimmt hat. 0 schaltet ihn aus",
+  "admin.panel.title": "Schnellumfrage",
+  "admin.panel.group": "Inhalt",
+  "dashboard.quick-poll-clear.label": "Stimmen der Umfragen löschen",
+  "dashboard.quick-poll-clear.action.confirm": "Alle Stimmen der Umfragen auf dieser Seite löschen? Danach kann erneut abgestimmt werden.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} Stimmen gelöscht",
+  "dashboard.quick-poll-insights.label": "Umfragen",
+  "dashboard.quick-poll-insights.action.title": "Umfrageergebnisse",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Umfragen mit Stimmen"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kursy",
+    "description": "Sahypada işleýän we her okuwçynyň galan ýerini we netijesini saklaýan SCORM sapagy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Ady",
+        "description": "Kursuň ýokarsynda görkezilýär. Paketiň öz berýän ady üçin boş goýuň."
+      },
+      {
+        "property": "shape",
+        "title": "Şekil",
+        "description": "Kursuň işleýän meýdanynyň şekili.",
+        "options": {
+          "wide": "Giň (16:9)",
+          "classic": "Nusgawy (4:3)",
+          "tall": "Beýik, aýlanýan kurs üçin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurs ID-si",
+        "description": "Bu blokda saýtyň SCORM kurslarynyň haýsysynyň görkezilýändigi. Merlin-den «SCORM kursuny goş» arkaly kurs goşuň."
+      }
+    ]
+  }
+}

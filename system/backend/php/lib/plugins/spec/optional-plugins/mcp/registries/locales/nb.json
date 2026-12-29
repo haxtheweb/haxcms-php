@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-tilgang",
+  "plugin.description": "Lar KI-agenter du godkjenner, bruke dette HAXcms gjennom MCP, skrivebeskyttet med mindre du tillater endringer.",
+  "settings.serverUrl.title": "URL til MCP-serveren",
+  "settings.serverUrl.description": "Den offentlige URL-en til haxcms-mcp-serveren din. Token utstedes bare for denne adressen",
+  "settings.readOnly.title": "Agenter kan bare lese",
+  "settings.readOnly.description": "På som standard. Slå av for å la agenter du godkjenner, endre, opprette og slette innhold, hver enkelt bare hvis du godkjenner det også"
+}

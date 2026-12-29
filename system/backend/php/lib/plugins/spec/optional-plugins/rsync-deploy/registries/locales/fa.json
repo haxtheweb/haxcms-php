@@ -1,0 +1,15 @@
+{
+  "plugin.title": "استقرار با rsync",
+  "plugin.description": "سایت را با rsync در وب‌سرور خودتان رونوشت می‌کند، با دکمهٔ «Deploy now» یا پس از هر ذخیره.",
+  "settings.target.title": "مقصد",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "درگاه SSH",
+  "settings.privateKey.title": "کلید خصوصی SSH",
+  "settings.privateKey.description": "فقط روی سرور ذخیره می‌شود و دیگر هرگز نشان داده نمی‌شود",
+  "settings.deployOnCommit.title": "استقرار پس از هر ذخیره",
+  "settings.deployOnCommit.description": "هر بار که تغییری ذخیره شود، سایت را رونوشت می‌کند",
+  "settings.dryRun.title": "اجرای آزمایشی",
+  "settings.dryRun.description": "بدون رونوشت کردن، نشان دهید چه چیزی رونوشت می‌شد",
+  "admin.panel.title": "استقرار با rsync",
+  "admin.panel.group": "انتشار"
+}

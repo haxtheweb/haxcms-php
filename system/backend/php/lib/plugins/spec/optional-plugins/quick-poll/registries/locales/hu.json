@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Gyorsszavazás",
+  "plugin.description": "Szavazásblokk, amelynek szavazatait a kiszolgáló számolja, a tanulóknak szóló eredményekkel, ha a szavazás engedi, és a szerkesztőknek szóló nullázással.",
+  "plugin.staticFallback": "A statikus másolatok továbbra is megjelenítik a szavazást, és az olvasó szavazatát abban a böngészőben tartják meg; a szavazatszámláláshoz és az eredmények megjelenítéséhez kiszolgáló kell.",
+  "settings.anonymousVoting.title": "A látogatók bejelentkezés nélkül szavazhatnak",
+  "settings.anonymousVoting.description": "Bekapcsolva: a látogató böngészője véletlenszerű kulcsot kap, így egy böngésző egyszer számít (csak kivonatként tárolva). Kikapcsolva: csak bejelentkezett emberek szavazhatnak",
+  "settings.maxPerHour.title": "Legfeljebb ennyi szavazat óránként",
+  "settings.maxPerHour.description": "Elárasztás elleni védelem az egész webhelyre; a számlálás nem rögzíti, ki szavazott. 0 kikapcsolja",
+  "admin.panel.title": "Gyorsszavazás",
+  "admin.panel.group": "Tartalom",
+  "dashboard.quick-poll-clear.label": "Szavazatok törlése",
+  "dashboard.quick-poll-clear.action.confirm": "Törli az oldalon lévő szavazások összes szavazatát? Utána újra lehet szavazni.",
+  "dashboard.quick-poll-clear.action.done": "Törölt szavazatok: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Szavazások",
+  "dashboard.quick-poll-insights.action.title": "Szavazási eredmények",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Szavazatokat kapott szavazások"
+}

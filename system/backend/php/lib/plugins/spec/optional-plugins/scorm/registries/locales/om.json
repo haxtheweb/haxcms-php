@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Koorsiiwwan SCORM",
+  "plugin.description": "Paakeejii SCORM marsariitiitti dabala, fuula irratti taphachiisa, bakkaa fi bu'aa barataa hundaa ni eega.",
+  "plugin.staticFallback": "Garagalchawwan dhaabbataan koorsiiwwan taphachiisu, bakka barataa hundaas biraawzara isaanii keessatti eegu; paakeejii dabaluuf sarvariin barbaachisa.",
+  "admin.panel.title": "Koorsiiwwan SCORM",
+  "admin.panel.group": "Qabiyyee",
+  "merlin.scorm-add-course.option.title": "Koorsii SCORM dabali",
+  "merlin.scorm-add-course.option.value.placeholder": "Marsariitii kana irratti koorsii barbaadi"
+}

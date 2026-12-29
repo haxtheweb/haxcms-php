@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kurs SCORM",
+    "description": "Një mësim SCORM që luhet në faqe dhe ruan vendin dhe rezultatin e çdo nxënësi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titulli",
+        "description": "Shfaqet mbi kurs. Lëreni bosh për titullin që paketa i jep vetes."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Forma e zonës në të cilën luhet kursi.",
+        "options": {
+          "wide": "E gjerë (16:9)",
+          "classic": "Klasike (4:3)",
+          "tall": "E lartë, për një kurs që lëvizet me rrëshqitje"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID-ja e kursit",
+        "description": "Cilin nga kurset SCORM të këtij sajti shfaq ky bllok. Shtoni një nga Merlin me “Shto kurs SCORM”."
+      }
+    ]
+  }
+}

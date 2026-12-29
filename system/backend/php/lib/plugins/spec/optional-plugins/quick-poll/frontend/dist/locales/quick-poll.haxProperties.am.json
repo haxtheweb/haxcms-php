@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "የሕዝብ አስተያየት",
+    "description": "ትክክለኛ መልስ የሌለው ጥያቄ፤ ዓላማው ሁሉም እንዴት እንደመለሱ ማየት ነው።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "ጥያቄ",
+        "description": "ሁሉም የሚጠየቁት ነገር። ትክክለኛ መልስ የለም።"
+      },
+      {
+        "property": "options",
+        "title": "አማራጮች",
+        "description": "ድምፅ የሚሰጥባቸው ምርጫዎች። ቢያንስ ሁለት ያክሉ።",
+        "properties": [
+          {
+            "property": "label",
+            "title": "አማራጭ"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "ውጤቶች የሚታዩበት ጊዜ",
+        "description": "ተማሪ ሁሉም እንዴት ድምፅ እንደሰጡ መቼ እንደሚያይ።",
+        "options": {
+          "after": "ድምፅ ከሰጡ በኋላ",
+          "closed": "የድምፅ አሰጣጡ ከተዘጋ በኋላ",
+          "never": "ለአስተማሪ ብቻ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "የሚዘጋበት ጊዜ",
+        "description": "ድምፅ መስጠት የሚቆምበት ቀንና ሰዓት። የሕዝብ አስተያየቱ ክፍት ሆኖ እንዲቆይ ባዶ ይተዉት።"
+      },
+      {
+        "property": "allowChange",
+        "title": "ድምፅ መቀየርን ፍቀድ",
+        "description": "ተማሪ በዚያው ጉብኝት ድምፁን እንዲቀይር ፍቀድ።"
+      },
+      {
+        "property": "endpoint",
+        "title": "የውጤቶች አድራሻ",
+        "description": "በHAXcms ድረ-ገጽ ላይ ባዶ ይተዉት፦ የ«ፈጣን የሕዝብ አስተያየት» ተሰኪ የራሱን አድራሻ ይሞላል። አለበለዚያ ድምፆችን ቆጥሮ በድምር የሚመልስ http ወይም https አድራሻ።"
+      }
+    ]
+  }
+}

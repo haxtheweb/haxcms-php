@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Dhacdooyin",
+  "plugin.description": "Wuxuu dhacdooyinka iyo goobaha goobta ku hayaa hal meel, ku muujiyaa bog kasta, dadkana u oggolaadaa inay kaga biiraan kaalandarkooda.",
+  "plugin.staticFallback": "Nuqullada aan isbeddelin waxay muujiyaan dhacdooyinka, waxayna sitaan faylasha kaalandarka sidii ay ahaayeen daabacaaddii ugu dambaysay; tafatirka dhacdooyinku wuxuu u baahan yahay server-ka.",
+  "settings.timeZone.title": "Aagga waqtiga",
+  "settings.timeZone.description": "Aagga waqtiyada lagu qoro laguna muujiyo, tusaale America/New_York",
+  "admin.panel.title": "Dhacdooyin",
+  "admin.panel.group": "Nuxur"
+}

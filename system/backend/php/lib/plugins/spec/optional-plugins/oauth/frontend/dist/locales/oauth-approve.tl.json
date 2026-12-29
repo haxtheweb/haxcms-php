@@ -1,0 +1,19 @@
+{
+  "signIn": "Mag-sign in",
+  "userName": "User name",
+  "password": "Password",
+  "wrongPassword": "Hindi gumana ang user name at password na iyon.",
+  "notReached": "Hindi maabot ang site na ito. Subukang muli.",
+  "signInToContinue": "Mag-sign in para magpatuloy",
+  "appWants": "May app na gustong gumamit sa site na ito bilang ikaw. Mag-sign in para makita kung ano ang hinihingi nito.",
+  "cannotApprove": "Hindi maaaprubahan ang kahilingang ito",
+  "nothingApproved": "Walang inaprubahan. Maaari mo nang isara ang pahinang ito.",
+  "approve": "Aprubahan",
+  "doNotApprove": "Huwag aprubahan",
+  "approved": "Naaprubahan",
+  "notApproved": "Hindi naaprubahan",
+  "goingBack": "Ibinabalik ka sa app.",
+  "answerNotReached": "Hindi iyon nakarating sa site na ito. Subukang muli.",
+  "letApp": "Payagan ang {app} na gamitin ang site na ito bilang ikaw?",
+  "ifYouApprove": "Kapag inaprubahan mo, babalik ka sa {address}. Ang app mismo ang nagbigay ng pangalan nito; hindi ito sinuri ng site na ito. Mababawi mo ito anumang oras sa Mga plugin, OAuth."
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Moʻolelo ʻōnaehana",
+  "plugin.description": "Mālama i ka mōʻaukala o nā ʻōlelo aʻo a me nā hewa ma ka ʻaoʻao mea lawelawe mai HAXcms a me kāna mau mea hoʻopili, me kahi pale e huli ʻaoʻao, holoi a hoʻopuka aku ai.",
+  "settings.maxEntries.title": "Nā helu e mālama ai",
+  "settings.maxEntries.description": "Hoʻolei ʻia nā helu kahiko loa ke ʻoi aku ma mua o kēia",
+  "settings.level.title": "Pae haʻahaʻa loa i mālama ʻia",
+  "settings.level.description": "ʻO nā ʻōlelo aʻo a me nā hewa ka paʻamau; mālama ʻo ʻIke i nā mea a pau, no ka nānā ʻana i kahi kau kūloko i kou hana ʻana",
+  "settings.level.options.info": "ʻIke",
+  "settings.level.options.warn": "Nā ʻōlelo aʻo",
+  "settings.level.options.error": "Nā hewa",
+  "settings.traces.title": "Hoʻopaʻa i nā meheu",
+  "settings.traces.description": "E mālama i ka meheu o kēlā me kēia hana: kēlā me kēia hook, ka laulā waihona, ka laka kahua a me kēlā me kēia faila i heluhelu a kākau ʻia paha. No kahi kau kūloko a i ʻole kahi hoʻāʻo i kou hana ʻana; pio ma ka paʻamau",
+  "settings.maxTraces.title": "Nā meheu e mālama ai",
+  "settings.maxTraces.description": "Hoʻolei ʻia nā meheu kahiko loa ke ʻoi aku ma mua o kēia",
+  "admin.panel.title": "Moʻolelo ʻōnaehana",
+  "admin.panel.group": "Hoʻoponopono luna"
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "{name} yükleniyor…",
+  "error": "“{name}” yüklenemedi. Adı veya numarayı kontrol edin.",
+  "empty": "Ada veya numaraya göre bir Pokémon seçin.",
+  "hp": "HP",
+  "number": "Numara {n}",
+  "artwork": "{name} görseli",
+  "showBack": "İstatistikleri göster",
+  "showFront": "Ön yüzü göster",
+  "cry": "Sesini çal",
+  "stats": "Temel istatistikler",
+  "abilities": "Yetenekler",
+  "hidden": "gizli",
+  "height": "Yükseklik",
+  "weight": "Ağırlık",
+  "types": "Türler"
+}

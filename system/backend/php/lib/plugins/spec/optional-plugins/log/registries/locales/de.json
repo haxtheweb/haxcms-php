@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Protokoll",
+  "plugin.description": "Führt einen Verlauf der serverseitigen Warnungen und Fehler von HAXcms und seinen Plugins, mit einer Ansicht zum Durchblättern, Löschen und Exportieren.",
+  "settings.maxEntries.title": "Aufzubewahrende Einträge",
+  "settings.maxEntries.description": "Darüber hinaus werden die ältesten Einträge verworfen",
+  "settings.level.title": "Niedrigste aufbewahrte Stufe",
+  "settings.level.description": "Standardmäßig Warnungen und Fehler; „Info“ behält alles, um eine lokale Installation beim Arbeiten zu beobachten",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Warnungen",
+  "settings.level.options.error": "Fehler",
+  "settings.traces.title": "Traces aufzeichnen",
+  "settings.traces.description": "Behält den Trace jeder Transaktion: jeden Hook, den Speicherbereich, die Website-Sperre und jede gelesene oder geschriebene Datei. Für eine lokale Installation oder eine Testinstallation während der Arbeit; standardmäßig aus",
+  "settings.maxTraces.title": "Aufzubewahrende Traces",
+  "settings.maxTraces.description": "Darüber hinaus werden die ältesten Traces verworfen",
+  "admin.panel.title": "Protokoll",
+  "admin.panel.group": "Verwaltung"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "সাইট ঘোষণা",
+  "plugin.description": "যেকোনো থিমে, সাইটের প্রতিটি পৃষ্ঠার ওপরে শেষ তারিখ পর্যন্ত এক লাইনের খবর দেখায়; দর্শকেরা সেটি সরিয়ে দিতে পারেন।",
+  "settings.title.title": "শিরোনাম",
+  "settings.title.description": "মোটা হরফের সূচনা অংশ, সাধারণ টেক্সট (সর্বোচ্চ 120 অক্ষর)।",
+  "settings.text.title": "টেক্সট",
+  "settings.text.description": "ঘোষণাটি, সাধারণ টেক্সট (সর্বোচ্চ 500 অক্ষর)।",
+  "settings.link.title": "লিংক",
+  "settings.link.description": "ঐচ্ছিক। http(s), mailto, বা এই সাইটের কোনো পাথ।",
+  "settings.linkText.title": "লিংকের লেখা",
+  "settings.linkText.description": "ডিফল্ট: “আরও জানুন”।",
+  "settings.variant.title": "স্টাইল",
+  "settings.variant.options.brand": "ব্র্যান্ড",
+  "settings.variant.options.neutral": "নিরপেক্ষ",
+  "settings.variant.options.success": "সফল",
+  "settings.variant.options.warning": "সতর্কতা",
+  "settings.variant.options.danger": "বিপদ",
+  "settings.ends.title": "যতদিন দেখানো হবে",
+  "settings.ends.description": "এটি দেখানোর শেষ দিন (YYYY-MM-DD)। খালি: সরানো না পর্যন্ত।"
+}

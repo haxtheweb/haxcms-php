@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Megtekintések",
+  "plugin.description": "Listákat ment a webhely oldalairól, címkéiről és más forrásairól, hogy bármelyik oldal megjeleníthesse őket.",
+  "plugin.staticFallback": "A statikus másolatok azt mutatják, ami a legutóbbi közzétételkor ott volt.",
+  "admin.panel.title": "Megtekintések",
+  "admin.panel.group": "Tartalom",
+  "dashboard.views-menu.label": "Megtekintések"
+}

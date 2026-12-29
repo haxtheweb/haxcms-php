@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "संपादकातून Giphy वर शोधा आणि ॲनिमेटेड प्रतिमा घाला. API की सर्व्हरवरच राहते.",
+  "settings.apiKey.title": "Giphy API की",
+  "settings.apiKey.description": "सर्व्हरवर साठवली जाते; ब्राउझरकडे कधीही पाठवली जात नाही"
+}

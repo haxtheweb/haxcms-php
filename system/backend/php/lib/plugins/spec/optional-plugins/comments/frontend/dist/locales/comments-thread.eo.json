@@ -1,0 +1,17 @@
+{
+  "comments": "Komentoj",
+  "noneYet": "Ankoraŭ neniuj komentoj.",
+  "someone": "Iu",
+  "waiting": "Atendas kontrolon",
+  "afterApproval": "Via nomo kaj komento aperos ĉi tie post kiam redaktanto aprobos ilin.",
+  "post": "Sendi komenton",
+  "add": "Aldoni komenton",
+  "yourName": "Via nomo",
+  "leaveEmpty": "Lasu ĉi tion malplena",
+  "nameFirst": "Unue aldonu vian nomon.",
+  "commentFirst": "Unue skribu komenton.",
+  "notReached": "Tio ne atingis la retejon. Kontrolu vian konekton kaj provu denove.",
+  "notTaken": "La retejo ĵus ne povis akcepti vian komenton. Bonvolu provi denove post momento.",
+  "thanksWaiting": "Dankon. Via komento atendas kontrolon.",
+  "posted": "Via komento estas publikigita."
+}

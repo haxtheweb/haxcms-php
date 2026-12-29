@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Копче „Ремиксирај со HAX“",
+  "plugin.description": "Додава копче „Ремиксирај со HAX“ во подножјето на секоја страница, за посетителите да можат да отворат копија од сајтот во HAX кога лиценцата го дозволува тоа.",
+  "plugin.enableOptions.region.title": "Каде оди копчето",
+  "plugin.enableOptions.region.description": "Делот за подножје на темата на сајтот. Повеќето теми имаат главно подножје; некои имаат и второ.",
+  "plugin.enableOptions.region.options.footerPrimary": "Подножје",
+  "plugin.enableOptions.region.options.footerSecondary": "Второ подножје"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Soek op Flickr vanuit die redigeerder en voeg foto's in, gefiltreer volgens lisensie. Die API-sleutel bly op die bediener.",
+  "settings.apiKey.title": "Flickr-API-sleutel",
+  "settings.apiKey.description": "Op die bediener gestoor; word nooit na blaaiers gestuur nie"
+}

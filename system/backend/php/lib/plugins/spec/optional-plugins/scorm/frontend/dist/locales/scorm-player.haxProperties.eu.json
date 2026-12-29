@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM ikastaroa",
+    "description": "Orrian erreproduzitzen den eta ikasle bakoitzaren kokapena eta emaitza gordetzen dituen SCORM ikasgai bat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Izenburua",
+        "description": "Ikastaroaren gainean erakusten da. Utzi hutsik paketeak berak ematen duen izenburua erabiltzeko."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Ikastaroa erreproduzitzen den eremuaren forma.",
+        "options": {
+          "wide": "Zabala (16:9)",
+          "classic": "Klasikoa (4:3)",
+          "tall": "Garaia, korritzen den ikastaro baterako"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Ikastaroaren IDa",
+        "description": "Gune honetako SCORM ikastaroetatik zein erakusten den. Gehitu bat Merlin-etik «Gehitu SCORM ikastaroa» aukerarekin."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Search Pokémon from the editor and insert them as interactive cards with stats, abilities and cries.",
+  "settings.apiBase.title": "PokeAPI address",
+  "settings.apiBase.description": "Leave as https://pokeapi.co/api/v2 unless you run your own copy of PokeAPI",
+  "settings.apiKey.title": "Mirror key",
+  "settings.apiKey.description": "Only for a self-hosted mirror that asks for one. PokeAPI itself needs no key. Stored on the server, sent only to the mirror",
+  "settings.apiKeyHeader.title": "Mirror key header",
+  "settings.apiKeyHeader.description": "The request header the mirror reads the key from",
+  "settings.cacheHours.title": "Keep the Pokémon list for (hours)",
+  "settings.cacheHours.description": "PokeAPI asks clients to cache. Searches use the stored list until it is this old"
+}

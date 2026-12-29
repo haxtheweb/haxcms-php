@@ -1,0 +1,17 @@
+{
+  "comments": "Komentarai",
+  "noneYet": "Komentarų dar nėra.",
+  "someone": "Kažkas",
+  "waiting": "Laukia peržiūros",
+  "afterApproval": "Jūsų vardas ir komentaras čia pasirodys, kai juos patvirtins redaktorius.",
+  "post": "Skelbti komentarą",
+  "add": "Pridėti komentarą",
+  "yourName": "Jūsų vardas",
+  "leaveEmpty": "Palikite šį lauką tuščią",
+  "nameFirst": "Pirmiausia įveskite savo vardą.",
+  "commentFirst": "Pirmiausia parašykite komentarą.",
+  "notReached": "Tai nepasiekė svetainės. Patikrinkite ryšį ir bandykite dar kartą.",
+  "notTaken": "Svetainei šiuo metu nepavyko priimti jūsų komentaro. Bandykite dar kartą po akimirkos.",
+  "thanksWaiting": "Ačiū. Jūsų komentaras laukia peržiūros.",
+  "posted": "Jūsų komentaras paskelbtas."
+}

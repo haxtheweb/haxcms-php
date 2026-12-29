@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed اسکورز",
+  "plugin.description": "SEO ترتیبات میں رفتار، رسائی پذیری، بہترین طریقوں اور SEO کے لیے Google کے Lighthouse اسکور دکھاتا ہے۔ ایک مفت Google API کلید درکار ہے، جو سرور پر ہی رہتی ہے۔",
+  "settings.apiKey.title": "PageSpeed Insights API کلید",
+  "settings.apiKey.description": "Google Cloud کنسول سے مفت: PageSpeed Insights API آن کریں، پھر ایک کلید بنائیں۔ کلید کو اسی API تک محدود کریں۔ سرور پر رکھی جاتی ہے؛ براؤزرز کو کبھی نہیں بھیجی جاتی۔"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ከአርታዒው YouTube ላይ ይፈልጋል፣ ቪዲዮዎችን ያስገባል፣ ርዝመታቸውንና የመግለጫ ጽሑፎቻቸውንም በሪፖርቶች ውስጥ ያሳያል። የAPI ቁልፉ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የYouTube Data API ቁልፍ",
+  "settings.apiKey.description": "ከGoogle Cloud ኮንሶል (YouTube Data API v3)። በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም።"
+}

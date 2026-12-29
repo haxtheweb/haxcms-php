@@ -1,0 +1,17 @@
+{
+  "plugin.title": "አስተያየቶች",
+  "plugin.description": "አንባቢዎች በገጽ መጨረሻ ላይ አስተያየት እንዲሰጡ ያስችላል። የጎብኚዎች አስተያየቶች አርታዒ እስኪያጸድቃቸው ይጠብቃሉ።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች የጸደቁ አስተያየቶችን በኅትመት ጊዜ እንደነበሩ ያሳያሉ፤ መለጠፍና መቆጣጠር አገልጋይ ያስፈልጋቸዋል።",
+  "settings.guestComments.title": "ጎብኚዎች አስተያየት መስጠት ይችላሉ",
+  "settings.guestComments.description": "ያልገቡ ሰዎች በስም አስተያየት መስጠት ይችላሉ። አስተያየቶቻቸው ሁልጊዜ ግምገማ ይጠብቃሉ",
+  "settings.moderation.title": "አዳዲስ አስተያየቶችን ለግምገማ ያዝ",
+  "settings.moderation.description": "የገቡ ግን አርታዒ ያልሆኑ ሰዎች አስተያየቶችም ይጠብቃሉ",
+  "settings.anonymousRead.title": "ጎብኚዎች አስተያየቶችን ማንበብ ይችላሉ",
+  "settings.anonymousRead.description": "ያልገቡ ሰዎች የጸደቁ አስተያየቶችን ያያሉ",
+  "settings.snapshot.title": "የጸደቁ አስተያየቶችን በታተሙ ገጾች ውስጥ አካትት",
+  "settings.snapshot.description": "ቋሚ ማስተናገጃ አስተያየቶችን በኅትመት ጊዜ እንደነበሩ ያሳያል",
+  "settings.maxPerHour.title": "የጎብኚ አስተያየቶች በሰዓት",
+  "settings.maxPerHour.description": "መላው ድረ-ገጽ በአንድ ሰዓት የሚቀበለው ከፍተኛ ብዛት፤ ያለ ገደብ ለማድረግ 0",
+  "admin.panel.title": "አስተያየቶች",
+  "admin.panel.group": "ይዘት"
+}

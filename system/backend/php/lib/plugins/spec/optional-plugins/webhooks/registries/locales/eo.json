@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Rethokoj",
+  "plugin.description": "Sendas subskribitan JSON-mesaĝon al viaj propraj URL-oj, ĉiufoje kiam paĝo aŭ la retejo ŝanĝiĝas.",
+  "settings.endpoints.title": "Sendi al",
+  "settings.endpoints.description": "Po unu https-URL en linio",
+  "settings.secret.title": "Subskriba sekreto",
+  "settings.secret.description": "Ĉiu mesaĝo portas X-HAX-Signature: sha256=<HMAC of the body>"
+}

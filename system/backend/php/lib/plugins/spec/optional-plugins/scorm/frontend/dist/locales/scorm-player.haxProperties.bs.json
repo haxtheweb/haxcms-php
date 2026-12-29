@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kurs",
+    "description": "SCORM lekcija koja se reprodukuje na stranici i čuva mjesto i rezultat svakog polaznika."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Naslov",
+        "description": "Prikazuje se iznad kursa. Ostavite prazno za naslov koji paket sam daje."
+      },
+      {
+        "property": "shape",
+        "title": "Oblik",
+        "description": "Oblik područja u kojem se kurs reprodukuje.",
+        "options": {
+          "wide": "Široki (16:9)",
+          "classic": "Klasični (4:3)",
+          "tall": "Visoki, za kurs koji se pomiče"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID kursa",
+        "description": "Koji od SCORM kurseva ovog sajta se ovdje prikazuje. Dodajte ga iz aplikacije Merlin pomoću opcije Dodaj SCORM kurs."
+      }
+    ]
+  }
+}

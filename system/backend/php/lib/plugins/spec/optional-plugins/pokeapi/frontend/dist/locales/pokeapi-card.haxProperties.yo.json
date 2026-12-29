@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Káàdì Pokémon",
+    "description": "Pokémon gẹ́gẹ́ bí káàdì alámùúṣiṣẹ́pọ̀ tí ń yí padà láti fi ìṣirò rẹ̀ hàn, láti PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Orúkọ tàbí nọ́ńbà (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Bẹ̀rẹ̀ ní ẹ̀gbẹ́ ìṣirò",
+        "description": "Àwọn òǹkàwé ṣì lè yí káàdì náà padà"
+      },
+      {
+        "attribute": "lang",
+        "title": "Èdè àwọn ọ̀rọ̀ káàdì náà",
+        "description": "Àwọn orúkọ, irú àti ọ̀rọ̀ eré; èdè ojú-ìwé náà tí a bá fi sílẹ̀ ní òfo",
+        "options": {
+          "": "Èdè ojú-ìwé"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Àdírẹ́ẹ̀sì PokeAPI",
+        "description": "Fún ẹ̀dà PokeAPI tí o gbàlejò fúnra rẹ tí kò nílò kọ́kọ́rọ́ nìkan (àwọn káàdì ń ṣí nínú aṣàwákiri àwọn òǹkàwé)"
+      }
+    ]
+  }
+}

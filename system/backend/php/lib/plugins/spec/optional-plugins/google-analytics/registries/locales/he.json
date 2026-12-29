@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "מוסיף את Google Analytics לדפים שפורסמו לאחר שהמבקר מסכים, באמצעות מזהה המדידה שהוגדר לכל אתר.",
+  "settings.measurementId.title": "מזהה Google Analytics",
+  "settings.measurementId.description": "מזהה המדידה שלכם (G-XXXXXXXXXX, או UA-XXXXX-Y מהגרסה הישנה). Analytics נטען רק לאחר שהמבקרים מסכימים."
+}

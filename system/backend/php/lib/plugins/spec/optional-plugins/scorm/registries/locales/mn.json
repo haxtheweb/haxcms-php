@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM хичээлүүд",
+  "plugin.description": "Сайтад SCORM багц нэмж, хуудсан дээр тоглуулж, суралцагч бүрийн байрлал, дүнг хадгална.",
+  "plugin.staticFallback": "Статик хуулбарууд хичээлийг тоглуулж, суралцагч бүрийн байрлалыг хөтөч дээр нь хадгална; багц нэмэхэд сервер хэрэгтэй.",
+  "admin.panel.title": "SCORM хичээлүүд",
+  "admin.panel.group": "Агуулга",
+  "merlin.scorm-add-course.option.title": "SCORM хичээл нэмэх",
+  "merlin.scorm-add-course.option.value.placeholder": "Энэ сайтаас хичээл хайх"
+}

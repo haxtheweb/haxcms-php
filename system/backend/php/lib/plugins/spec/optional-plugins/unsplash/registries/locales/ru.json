@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Позволяет искать на Unsplash прямо из редактора и вставлять свободные фотографии. Ключ доступа остаётся на сервере.",
+  "settings.apiKey.title": "Ключ доступа Unsplash",
+  "settings.apiKey.description": "Хранится на сервере; никогда не передаётся в браузеры"
+}

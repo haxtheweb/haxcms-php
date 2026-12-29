@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ìdìbò èrò",
+    "description": "Ìbéèrè tí kò ní ìdáhùn tó tọ̀nà, níbi tí èrèdí rẹ̀ ti jẹ́ rírí bí gbogbo ènìyàn ṣe dáhùn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Ìbéèrè",
+        "description": "Ohun tí a ń béèrè lọ́wọ́ gbogbo ènìyàn. Kò sí ìdáhùn tó tọ̀nà."
+      },
+      {
+        "property": "options",
+        "title": "Àwọn àṣàyàn",
+        "description": "Àwọn àṣàyàn tí a ó dìbò lé lórí. Fi méjì ó kéré tán kún un.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Àṣàyàn"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Àbájáde ń hàn",
+        "description": "Ìgbà tí akẹ́kọ̀ọ́ ń rí bí gbogbo ènìyàn ṣe dìbò.",
+        "options": {
+          "after": "Lẹ́yìn ìdìbò",
+          "closed": "Lẹ́yìn tí ìdìbò bá parí",
+          "never": "Olùkọ́ nìkan"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ìgbà tí yóò parí",
+        "description": "Ọjọ́ àti àkókò tí ìdìbò yóò dúró. Fi sílẹ̀ ní òfo fún ìdìbò tí yóò wà ní ṣíṣí."
+      },
+      {
+        "property": "allowChange",
+        "title": "Gba yíyí ìbò padà láàyè",
+        "description": "Jẹ́ kí akẹ́kọ̀ọ́ yí ìbò rẹ̀ padà nínú ìbẹ̀wò kan náà."
+      },
+      {
+        "property": "endpoint",
+        "title": "Àdírẹ́ẹ̀sì àbájáde",
+        "description": "Fi sílẹ̀ ní òfo lórí ojú-òpó HAXcms: plugin Ìdìbò kíákíá yóò fi àdírẹ́ẹ̀sì tirẹ̀ sí i. Bí bẹ́ẹ̀ kọ́, àdírẹ́ẹ̀sì http tàbí https tí ń ka ìbò tí sì ń dáhùn pẹ̀lú àpapọ̀."
+      }
+    ]
+  }
+}

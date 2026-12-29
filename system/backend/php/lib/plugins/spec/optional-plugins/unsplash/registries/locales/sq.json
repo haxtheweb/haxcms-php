@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Kërkoni në Unsplash nga redaktori dhe futni foto me përdorim të hapur. Çelësi i qasjes qëndron në server.",
+  "settings.apiKey.title": "Çelësi i qasjes i Unsplash",
+  "settings.apiKey.description": "Ruhet në server; nuk u dërgohet kurrë shfletuesve"
+}

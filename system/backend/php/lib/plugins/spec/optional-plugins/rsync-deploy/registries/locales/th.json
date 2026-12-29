@@ -1,0 +1,15 @@
+{
+  "plugin.title": "การติดตั้งใช้งานด้วย rsync",
+  "plugin.description": "คัดลอกเว็บไซต์ไปยังเว็บเซิร์ฟเวอร์ของคุณเองด้วย rsync จากปุ่ม “Deploy now” หรือหลังการบันทึกทุกครั้ง",
+  "settings.target.title": "ปลายทาง",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "พอร์ต SSH",
+  "settings.privateKey.title": "คีย์ส่วนตัว SSH",
+  "settings.privateKey.description": "จัดเก็บบนเซิร์ฟเวอร์เท่านั้นและจะไม่แสดงอีกเลย",
+  "settings.deployOnCommit.title": "ติดตั้งใช้งานหลังการบันทึกทุกครั้ง",
+  "settings.deployOnCommit.description": "คัดลอกเว็บไซต์ทุกครั้งที่บันทึกการเปลี่ยนแปลง",
+  "settings.dryRun.title": "ทดลองรัน",
+  "settings.dryRun.description": "แสดงสิ่งที่จะถูกคัดลอกโดยไม่คัดลอกจริง",
+  "admin.panel.title": "การติดตั้งใช้งานด้วย rsync",
+  "admin.panel.group": "การเผยแพร่"
+}

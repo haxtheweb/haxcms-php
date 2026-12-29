@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nā hānai RSS a me Atom",
+  "plugin.description": "Paʻi i ka rss.xml a me ka atom.xml me nā ʻaoʻao hou loa, i hiki i nā mea heluhelu ke hahai i ke kahua.",
+  "settings.limit.title": "Nā ʻaoʻao ma ka hānai",
+  "settings.limit.description": "Nā ʻaoʻao hou loa ma ka lā i hana ʻia ai",
+  "settings.fullContent.title": "ʻIke ʻaoʻao piha ma Atom",
+  "settings.fullContent.description": "Pio: lawe ʻo Atom i ka hōʻuluʻulu wale nō"
+}

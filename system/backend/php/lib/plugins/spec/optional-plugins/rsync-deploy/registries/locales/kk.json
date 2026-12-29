@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync арқылы орналастыру",
+  "plugin.description": "Сайтты «Deploy now» түймесімен немесе әр сақтаудан кейін rsync арқылы өз веб-серверіңізге көшіреді.",
+  "settings.target.title": "Тағайындалған орын",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH порты",
+  "settings.privateKey.title": "SSH жеке кілті",
+  "settings.privateKey.description": "Тек серверде сақталады және қайта көрсетілмейді",
+  "settings.deployOnCommit.title": "Әр сақтаудан кейін орналастыру",
+  "settings.deployOnCommit.description": "Өзгеріс сақталған сайын сайтты көшіреді",
+  "settings.dryRun.title": "Сынақ іске қосу",
+  "settings.dryRun.description": "Көшірмей, не көшірілетінін көрсету",
+  "admin.panel.title": "rsync арқылы орналастыру",
+  "admin.panel.group": "Жариялау"
+}

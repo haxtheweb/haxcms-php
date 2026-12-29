@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "وزیٹر دی رضامندی مگروں شائع ہوئے صفحیاں وچ Google Analytics پاؤندا اے، ہر سائٹ لئی رکھی ہوئی پیمائشی ID ورت کے۔",
+  "settings.measurementId.title": "Google Analytics دی ID",
+  "settings.measurementId.description": "تہاڈی پیمائشی ID (G-XXXXXXXXXX، یا پرانی UA-XXXXX-Y)۔ اینالیٹکس وزیٹراں دی رضامندی مگروں ای لوڈ ہوندا اے۔"
+}

@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Ó ń kó àwọn ìfìwéránṣẹ́ tuntun láti inú ìfúnni RSS àti Atom ti àwọn ojúlé mìíràn jọ sínú ìwò kan.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà àìyípadà ń fi ohun tó wà níbẹ̀ nígbà ìtẹ̀jáde tó kẹ́yìn hàn.",
+  "settings.feeds.title": "Àwọn ìfúnni",
+  "settings.feeds.description": "Àdírẹ́sì ìfúnni RSS tàbí Atom kan lórí ìlà kọ̀ọ̀kan",
+  "settings.minutes.title": "Ìṣẹ́jú láàárín àyẹ̀wò",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Àkóónú"
+}

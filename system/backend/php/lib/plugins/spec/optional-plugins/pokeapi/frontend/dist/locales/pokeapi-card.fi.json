@@ -1,0 +1,17 @@
+{
+  "loading": "Ladataan: {name}…",
+  "error": "Kohdetta ”{name}” ei voitu ladata. Tarkista nimi tai numero.",
+  "empty": "Valitse Pokémon nimen tai numeron perusteella.",
+  "hp": "HP",
+  "number": "Numero {n}",
+  "artwork": "Kuvitus: {name}",
+  "showBack": "Näytä tilastot",
+  "showFront": "Näytä etupuoli",
+  "cry": "Toista huuto",
+  "stats": "Perusarvot",
+  "abilities": "Kyvyt",
+  "hidden": "piilotettu",
+  "height": "Pituus",
+  "weight": "Paino",
+  "types": "Tyypit"
+}

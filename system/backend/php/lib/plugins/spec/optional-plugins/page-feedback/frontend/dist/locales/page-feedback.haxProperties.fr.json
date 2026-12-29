@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Avis sur la page",
+    "description": "Demande aux lecteurs si la page les a aidés et envoie leur réponse à l’équipe du site"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Question",
+        "description": "La question du site si le champ est vide"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bouton « Oui »",
+        "description": "Le libellé du site si le champ est vide"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Bouton « Non »",
+        "description": "Le libellé du site si le champ est vide"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Masquer le champ de commentaire"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permettre à un lecteur de répondre à nouveau pendant la même visite"
+      }
+    ]
+  }
+}

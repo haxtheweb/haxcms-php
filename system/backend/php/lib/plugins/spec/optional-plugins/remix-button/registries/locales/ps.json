@@ -1,0 +1,8 @@
+{
+  "plugin.title": "د «د HAX سره ریمیکس کړئ» تڼۍ",
+  "plugin.description": "د هرې پاڼې لاندینۍ برخې ته د «د HAX سره ریمیکس کړئ» تڼۍ زیاتوي، څو لیدونکي کله چې د سایټ جواز اجازه ورکړي، د سایټ یوه کاپي په HAX کې پرانیزي.",
+  "plugin.enableOptions.region.title": "د تڼۍ ځای",
+  "plugin.enableOptions.region.description": "د سایټ د بڼې د لاندینۍ برخې سیمه. ډېرې بڼې اصلي لاندینۍ برخه لري؛ ځینې دویمه هم لري.",
+  "plugin.enableOptions.region.options.footerPrimary": "لاندینۍ برخه",
+  "plugin.enableOptions.region.options.footerSecondary": "دویمه لاندینۍ برخه"
+}

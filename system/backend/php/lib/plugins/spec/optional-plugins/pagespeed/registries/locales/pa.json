@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed ਸਕੋਰ",
+  "plugin.description": "ਰਫ਼ਤਾਰ, ਪਹੁੰਚਯੋਗਤਾ, ਵਧੀਆ ਅਭਿਆਸਾਂ ਅਤੇ SEO ਲਈ Google ਦੇ Lighthouse ਸਕੋਰ SEO ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ। ਇੱਕ ਮੁਫ਼ਤ Google API ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ, ਜੋ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "settings.apiKey.title": "PageSpeed Insights API ਕੁੰਜੀ",
+  "settings.apiKey.description": "Google Cloud ਕੰਸੋਲ ਤੋਂ ਮੁਫ਼ਤ: PageSpeed Insights API ਚਾਲੂ ਕਰੋ, ਫਿਰ ਕੁੰਜੀ ਬਣਾਓ। ਕੁੰਜੀ ਨੂੰ ਸਿਰਫ਼ ਉਸ API ਤੱਕ ਸੀਮਤ ਕਰੋ। ਸਰਵਰ 'ਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ।"
+}

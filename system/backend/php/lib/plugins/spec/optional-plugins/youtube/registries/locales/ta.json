@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "திருத்தியிலிருந்தே YouTube-இல் தேடி வீடியோக்களைச் செருகி, அவற்றின் நீளத்தையும் வசனவரிகளையும் அறிக்கைகளில் பாருங்கள். API விசை சேவையகத்திலேயே இருக்கும்.",
+  "settings.apiKey.title": "YouTube Data API விசை",
+  "settings.apiKey.description": "Google Cloud console-இலிருந்து (YouTube Data API v3). சேவையகத்தில் வைக்கப்படும்; உலாவிகளுக்கு ஒருபோதும் அனுப்பப்படாது."
+}

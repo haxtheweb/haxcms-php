@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Ra'ayi kan shafi",
+    "description": "Yana tambayar masu karatu ko shafin ya taimaka kuma yana aika amsarsu zuwa ga tawagar gidan yanar gizon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Tambaya",
+        "description": "Tambayar gidan yanar gizon idan an bar shi babu komai"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Maɓallin \"Eh\"",
+        "description": "Lakabin gidan yanar gizon idan an bar shi babu komai"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Maɓallin \"A'a\"",
+        "description": "Lakabin gidan yanar gizon idan an bar shi babu komai"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ɓoye akwatin sharhi"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Bar mai karatu ya sake amsawa a ziyarar nan"
+      }
+    ]
+  }
+}

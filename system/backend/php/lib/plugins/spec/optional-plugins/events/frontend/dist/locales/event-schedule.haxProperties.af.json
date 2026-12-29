@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Geleenthede",
+    "description": "Hierdie webwerf se geleenthede: wat voorlê, 'n agenda, 'n maand of een geleentheid, altyd op datum."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Opskrif",
+        "description": "Wat hierdie program genoem word."
+      },
+      {
+        "property": "layout",
+        "title": "Uitleg",
+        "description": "Binnekort is 'n kort lys; 'n agenda groepeer geleenthede volgens dag; 'n maand is 'n kalender.",
+        "options": {
+          "upcoming": "Binnekort",
+          "agenda": "Agenda",
+          "month": "Maand",
+          "event": "Een geleentheid"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Groep",
+        "description": "Slegs hierdie span, afdeling of stroom, geskryf soos op die Geleenthede-skerm. Leeg wys almal."
+      },
+      {
+        "property": "category",
+        "title": "Kategorie",
+        "description": "Slegs hierdie kategorie. Leeg wys almal."
+      },
+      {
+        "property": "limit",
+        "title": "Hoeveel",
+        "description": "Die meeste geleenthede om op een slag te lys."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Geleentheid",
+        "description": "Vir Een geleentheid: die ID daarvan. Leeg wys die volgende een."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Versteek die intekenskakel"
+      }
+    ]
+  }
+}

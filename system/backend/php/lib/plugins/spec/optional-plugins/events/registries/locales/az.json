@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Tədbirlər",
+  "plugin.description": "Saytın tədbirlərini və məkanlarını bir yerdə saxlayır, onları istənilən səhifədə göstərir və insanların öz təqvimlərindən abunə olmasına imkan verir.",
+  "plugin.staticFallback": "Statik nüsxələr tədbirləri göstərir və təqvim fayllarını son dərcdə olduğu kimi daşıyır; tədbirləri redaktə etmək üçün server lazımdır.",
+  "settings.timeZone.title": "Saat qurşağı",
+  "settings.timeZone.description": "Vaxtların daxil edildiyi və göstərildiyi saat qurşağı, məsələn America/New_York",
+  "admin.panel.title": "Tədbirlər",
+  "admin.panel.group": "Məzmun"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Adaugă Google Analytics în paginile publicate după consimțământul vizitatorului, folosind ID-ul de măsurare stabilit pentru fiecare site.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "ID-ul tău de măsurare (G-XXXXXXXXXX sau un UA-XXXXX-Y mai vechi). Analytics se încarcă doar după consimțământul vizitatorilor."
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Idħol",
+  "userName": "Isem tal-utent",
+  "password": "Password",
+  "wrongPassword": "Dak l-isem tal-utent u l-password ma ħadmux.",
+  "notReached": "Dan is-sit ma setax jintlaħaq. Erġa' pprova.",
+  "signInToContinue": "Idħol biex tkompli",
+  "appWants": "App tixtieq tuża dan is-sit f'ismek. Idħol biex tara x'qed titlob.",
+  "cannotApprove": "Din it-talba ma tistax tiġi approvata",
+  "nothingApproved": "Xejn ma ġie approvat. Tista' tagħlaq din il-paġna.",
+  "approve": "Approva",
+  "doNotApprove": "Tapprovax",
+  "approved": "Approvat",
+  "notApproved": "Mhux approvat",
+  "goingBack": "Qed nerġgħu nieħduk fl-app.",
+  "answerNotReached": "Dak ma waslx f'dan is-sit. Erġa' pprova.",
+  "letApp": "Tħalli lil {app} tuża dan is-sit f'ismek?",
+  "ifYouApprove": "Jekk tapprova, terġa' lura f'{address}. L-app tat isimha hi stess; dan is-sit ma ċċekkjahx. Tista' tirtira dan fi kwalunkwe ħin fi Estensjonijiet, OAuth."
+}

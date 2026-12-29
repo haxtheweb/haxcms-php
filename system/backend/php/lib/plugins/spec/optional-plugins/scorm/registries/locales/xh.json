@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Iikhosi ze-SCORM",
+  "plugin.description": "Yongeza iphakheji ye-SCORM kwisayithi ize iyidlale ephepheni, igcina indawo afike kuyo umfundi ngamnye nesiphumo sakhe.",
+  "plugin.staticFallback": "Iikopi ezingaguqukiyo ziyazidlala iikhosi kwaye zigcina indawo yomfundi ngamnye kwibhrawuza yakhe; ukongeza iphakheji kufuna iseva.",
+  "admin.panel.title": "Iikhosi ze-SCORM",
+  "admin.panel.group": "Umxholo",
+  "merlin.scorm-add-course.option.title": "Yongeza ikhosi ye-SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Fumana ikhosi kule sayithi"
+}

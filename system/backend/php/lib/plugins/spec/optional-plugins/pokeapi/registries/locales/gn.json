@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Eheka Pokémon mbosako'iha guive ha emoinge kuatia'atã interactivo-ramo estadística, katupyry ha sapukái reheve.",
+  "settings.apiBase.title": "PokeAPI kundaharape",
+  "settings.apiBase.description": "Eheja https://pokeapi.co/api/v2 ndaha'éiramo remongu'e nde kópia tee PokeAPI rehegua",
+  "settings.apiKey.title": "Espejo clave",
+  "settings.apiKey.description": "Peteĩ espejo nde remongu'éva ha ojeruréva peteĩ g̃uarã añoite. PokeAPI voi noikotevẽi clave. Oñeñongatu servidor-pe, oñemondo espejo-pe añoite",
+  "settings.apiKeyHeader.title": "Espejo clave header",
+  "settings.apiKeyHeader.description": "Mba'ejerure header espejo omoñe'ẽhápe clave",
+  "settings.cacheHours.title": "Eñongatu Pokémon tysýi (aravo aja)",
+  "settings.cacheHours.description": "PokeAPI ojerure cliente-kuéra oñongatu hag̃ua caché-pe. Jeheka oiporu tysýi oñeñongatúva ko tuja oguahẽ peve"
+}

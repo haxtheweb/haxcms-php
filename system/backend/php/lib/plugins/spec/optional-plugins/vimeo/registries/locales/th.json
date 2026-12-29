@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ค้นหา Vimeo จากตัวแก้ไขและแทรกวิดีโอ โทเค็นการเข้าถึงจะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "โทเค็นการเข้าถึงของ Vimeo",
+  "settings.apiKey.description": "จัดเก็บบนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

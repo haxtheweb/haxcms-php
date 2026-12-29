@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Kunngerð á heimasíðuni",
+  "plugin.description": "Vísir eina reglu við tíðindum ovast á hvørji síðu á einari heimasíðu, við hvørjum tema sum helst, til ein endadag; vitjandi kunnu lata hana aftur.",
+  "settings.title.title": "Heiti",
+  "settings.title.description": "Innleiðing við feitum stavum, reinur tekstur (upp til 120 tekn).",
+  "settings.text.title": "Tekstur",
+  "settings.text.description": "Kunngerðin, reinur tekstur (upp til 500 tekn).",
+  "settings.link.title": "Leinki",
+  "settings.link.description": "Valfrítt. http(s), mailto ella ein slóð á hesi heimasíðuni.",
+  "settings.linkText.title": "Leinkitekstur",
+  "settings.linkText.description": "Fyrisett er “Les meira”.",
+  "settings.variant.title": "Stílur",
+  "settings.variant.options.brand": "Vørumerki",
+  "settings.variant.options.neutral": "Neutralur",
+  "settings.variant.options.success": "Eydnaðist",
+  "settings.variant.options.warning": "Ávaring",
+  "settings.variant.options.danger": "Vandi",
+  "settings.ends.title": "Vís til",
+  "settings.ends.description": "Seinasti dagur, hon verður víst (YYYY-MM-DD). Tómt: til hon verður strikað."
+}

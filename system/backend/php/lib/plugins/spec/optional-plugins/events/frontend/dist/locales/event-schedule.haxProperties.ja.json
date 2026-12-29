@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "イベント",
+    "description": "このサイトのイベントを表示します。今後の予定、アジェンダ、月間、または 1 件のイベントを、常に最新の状態で示します。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "見出し",
+        "description": "この予定表の名前です。"
+      },
+      {
+        "property": "layout",
+        "title": "レイアウト",
+        "description": "「今後の予定」は簡潔な一覧、「アジェンダ」は日ごとにまとめた表示、「月」はカレンダー表示です。",
+        "options": {
+          "upcoming": "今後の予定",
+          "agenda": "アジェンダ",
+          "month": "月",
+          "event": "1 件のイベント"
+        }
+      },
+      {
+        "property": "group",
+        "title": "グループ",
+        "description": "このチーム、セクション、トラックのみを表示します。「イベント」画面の表記と同じように入力してください。空欄の場合はすべて表示します。"
+      },
+      {
+        "property": "category",
+        "title": "カテゴリー",
+        "description": "このカテゴリーのみを表示します。空欄の場合はすべて表示します。"
+      },
+      {
+        "property": "limit",
+        "title": "表示件数",
+        "description": "一度に一覧表示するイベントの最大数です。"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "イベント",
+        "description": "「1 件のイベント」用のイベント ID です。空欄の場合は次のイベントを表示します。"
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "購読リンクを非表示にする"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Słowniczek",
+  "plugin.description": "Prowadzi słowniczek witryny i objaśnia każde pojęcie tam, gdzie po raz pierwszy pojawia się na stronie.",
+  "plugin.staticFallback": "Opublikowane strony zawierają każdą definicję w sobie; serwera wymaga tylko edytowanie słowniczka.",
+  "cli.list.summary": "Wypisz słowniczek witryny"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ایڈیٹر توں Pokémon لبھو تے اوہناں نوں اعداد و شمار، صلاحیتاں تے آوازاں والے انٹرایکٹو کارڈاں دے طور تے پاؤ۔",
+  "settings.apiBase.title": "PokeAPI دا پتہ",
+  "settings.apiBase.description": "https://pokeapi.co/api/v2 ای رہن دیو، جے تسیں PokeAPI دی اپنی کاپی نہیں چلاؤندے",
+  "settings.apiKey.title": "مرر کنجی",
+  "settings.apiKey.description": "صرف آپ ہوسٹ کیتے اوس مرر لئی جیہڑا کنجی منگدا اے۔ PokeAPI نوں آپ کسے کنجی دی لوڑ نہیں۔ سرور تے محفوظ ہوندی اے، صرف مرر نوں گھلی جاندی اے",
+  "settings.apiKeyHeader.title": "مرر کنجی دا ہیڈر",
+  "settings.apiKeyHeader.description": "درخواست دا اوہ ہیڈر جیہدے توں مرر کنجی پڑھدا اے",
+  "settings.cacheHours.title": "Pokémon دی فہرست رکھو (گھنٹے)",
+  "settings.cacheHours.description": "PokeAPI کلائنٹاں نوں کیش کرن لئی آکھدا اے۔ کھوج محفوظ کیتی فہرست ورتدی اے جدوں تیکر اوہ اینی پرانی نہ ہو جاوے"
+}

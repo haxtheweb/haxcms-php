@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Stħarriġ ta' malajr",
+  "plugin.description": "Blokk ta' stħarriġ li l-voti tiegħu jingħaddu fuq is-server, b'riżultati għall-istudenti meta l-istħarriġ jippermetti u reset għall-edituri.",
+  "plugin.staticFallback": "Il-kopji statiċi xorta juru l-istħarriġ u jżommu l-vot tal-qarrej f'dak il-browser; biex jingħaddu l-voti u jintwerew ir-riżultati hemm bżonn is-server.",
+  "settings.anonymousVoting.title": "Ħalli l-viżitaturi jivvutaw mingħajr ma jidħlu fil-kont",
+  "settings.anonymousVoting.description": "Mixgħul: il-browser ta' viżitatur jingħata ċavetta każwali biex browser wieħed jingħadd darba (maħżuna biss bħala hash). Mitfi: jistgħu jivvutaw biss nies li daħlu fil-kont",
+  "settings.maxPerHour.title": "L-aktar voti fis-siegħa",
+  "settings.maxPerHour.description": "Protezzjoni kontra għargħar ta' messaġġi għas-sit kollu, li tgħodd mingħajr ma tirreġistra min ivvota. 0 jitfiha",
+  "admin.panel.title": "Stħarriġ ta' malajr",
+  "admin.panel.group": "Kontenut",
+  "dashboard.quick-poll-clear.label": "Ħassar il-voti tal-istħarriġ",
+  "dashboard.quick-poll-clear.action.confirm": "Tħassar kull vot fl-istħarriġiet ta' din il-paġna? Wara n-nies jistgħu jerġgħu jivvutaw.",
+  "dashboard.quick-poll-clear.action.done": "Voti mħassra: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Stħarriġiet",
+  "dashboard.quick-poll-insights.action.title": "Riżultati tal-istħarriġ",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Stħarriġiet bil-voti"
+}

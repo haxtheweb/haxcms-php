@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamvédelem",
+  "plugin.description": "Elutasítja a túl sok hivatkozást tartalmazó hozzászólásokat, a tiltott szavakat tartalmazókat pedig ellenőrzésre visszatartja.",
+  "settings.maxLinks.title": "Egy hozzászólásban engedélyezett hivatkozások száma",
+  "settings.blockedWords.title": "Visszatartandó hozzászólások, ha ezt tartalmazzák",
+  "settings.blockedWords.description": "Soronként egy szó vagy kifejezés; az egyező hozzászólások ellenőrzésre várnak"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "பிற செயலிகள் ஒருவரின் கடவுச்சொல்லுக்குப் பதிலாக, அவர் ஒப்புதல் அளிக்கும், வரம்புள்ள, திரும்பப் பெறக்கூடிய டோக்கன்கள் மூலம் அவர் சார்பாகச் செயல்பட அனுமதிக்கிறது.",
+  "settings.issuer.title": "வழங்குநர் URL",
+  "settings.issuer.description": "இந்த HAXcms-இன் பொது அடிப்படை URL (https://cms.example.edu). கட்டாயம்: படிப்பதற்கு core-இல் இன்னும் கணினி அளவிலான பொது URL இல்லை",
+  "settings.accessTokenMinutes.title": "அணுகல் டோக்கன்கள் செல்லுபடியாகும் காலம் (நிமிடங்கள்)",
+  "settings.accessTokenMinutes.description": "வேண்டுமென்றே குறுகியது; செயலிகள் தாமாகவே புதியதைப் பெறும்",
+  "settings.refreshTokenDays.title": "புதுப்பிப்பு டோக்கன்கள் செல்லுபடியாகும் காலம் (நாட்கள்)",
+  "settings.refreshTokenDays.description": "ஒவ்வொரு பயன்பாடும் புதுப்பிப்பு டோக்கனை மாற்றும் (சுழற்சி)",
+  "settings.dynamicRegistration.title": "செயலிகள் தாமாகப் பதிவுசெய்ய அனுமதி",
+  "settings.dynamicRegistration.description": "RFC 7591. முன்கூட்டியே பதிவுசெய்ய முடியாத இணைப்பிகளுக்குத் தேவை; நீங்கள் தேர்ந்தெடுக்கும் வரை முடக்கத்தில் இருக்கும்",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "நிர்வாகம்"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ከአርታዒው Pokémonን ይፈልጋል፣ ከስታቲስቲክስ፣ ችሎታዎችና ጩኸቶቻቸው ጋር እንደ መስተጋብራዊ ካርዶችም ያስገባቸዋል።",
+  "settings.apiBase.title": "የPokeAPI አድራሻ",
+  "settings.apiBase.description": "የራስዎን የPokeAPI ቅጂ ካላስኬዱ በስተቀር https://pokeapi.co/api/v2 ሆኖ ይተዉት",
+  "settings.apiKey.title": "የመስታወት አገልጋይ ቁልፍ",
+  "settings.apiKey.description": "ቁልፍ ለሚጠይቅ በራስ ለሚስተናገድ የመስታወት አገልጋይ ብቻ። PokeAPI ራሱ ቁልፍ አያስፈልገውም። በአገልጋዩ ላይ ይቀመጣል፣ ወደ መስታወት አገልጋዩ ብቻ ይላካል",
+  "settings.apiKeyHeader.title": "የመስታወት አገልጋይ ቁልፍ ራስጌ",
+  "settings.apiKeyHeader.description": "የመስታወት አገልጋዩ ቁልፉን የሚያነብበት የጥያቄ ራስጌ",
+  "settings.cacheHours.title": "የPokémon ዝርዝሩ የሚቆይበት ጊዜ (ሰዓታት)",
+  "settings.cacheHours.description": "PokeAPI ደንበኛ መተግበሪያዎች መሸጎጫ እንዲጠቀሙ ይጠይቃል። ፍለጋዎች የተቀመጠውን ዝርዝር ይህን ያህል እስኪያረጅ ድረስ ይጠቀማሉ"
+}

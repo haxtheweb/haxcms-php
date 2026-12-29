@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Импортиране от Astro",
+  "plugin.description": "Превръща сайт на Astro или Starlight (хранилище в GitHub или негов zip архив) в нов сайт."
+}

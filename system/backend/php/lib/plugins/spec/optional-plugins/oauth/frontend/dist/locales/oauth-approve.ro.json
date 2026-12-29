@@ -1,0 +1,19 @@
+{
+  "signIn": "Autentificare",
+  "userName": "Nume de utilizator",
+  "password": "Parolă",
+  "wrongPassword": "Numele de utilizator și parola nu au funcționat.",
+  "notReached": "Acest site nu a putut fi contactat. Încearcă din nou.",
+  "signInToContinue": "Autentifică-te pentru a continua",
+  "appWants": "O aplicație vrea să folosească acest site în numele tău. Autentifică-te ca să vezi ce cere.",
+  "cannotApprove": "Această cerere nu poate fi aprobată",
+  "nothingApproved": "Nu s-a aprobat nimic. Poți închide această pagină.",
+  "approve": "Aprobă",
+  "doNotApprove": "Nu aproba",
+  "approved": "Aprobat",
+  "notApproved": "Neaprobat",
+  "goingBack": "Te ducem înapoi la aplicație.",
+  "answerNotReached": "Răspunsul nu a ajuns la acest site. Încearcă din nou.",
+  "letApp": "Permiți aplicației {app} să folosească acest site în numele tău?",
+  "ifYouApprove": "Dacă aprobi, revii la {address}. Aplicația și-a declarat singură numele; acest site nu l-a verificat. Poți retrage permisiunea oricând din Pluginuri, OAuth."
+}

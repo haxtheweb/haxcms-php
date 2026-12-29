@@ -1,0 +1,17 @@
+{
+  "comments": "Comentários",
+  "noneYet": "Ainda não há comentários.",
+  "someone": "Alguém",
+  "waiting": "Aguardando revisão",
+  "afterApproval": "Seu nome e comentário aparecem aqui depois que um editor os aprovar.",
+  "post": "Publicar comentário",
+  "add": "Adicionar um comentário",
+  "yourName": "Seu nome",
+  "leaveEmpty": "Deixe em branco",
+  "nameFirst": "Primeiro, informe seu nome.",
+  "commentFirst": "Primeiro, escreva um comentário.",
+  "notReached": "Isso não chegou ao site. Verifique sua conexão e tente novamente.",
+  "notTaken": "O site não conseguiu receber seu comentário agora. Tente novamente daqui a pouco.",
+  "thanksWaiting": "Obrigado. Seu comentário está aguardando revisão.",
+  "posted": "Seu comentário foi publicado."
+}

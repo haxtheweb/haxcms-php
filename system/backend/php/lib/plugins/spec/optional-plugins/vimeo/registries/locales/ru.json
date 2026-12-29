@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Позволяет искать на Vimeo прямо из редактора и вставлять видео. Токен доступа остаётся на сервере.",
+  "settings.apiKey.title": "Токен доступа Vimeo",
+  "settings.apiKey.description": "Хранится на сервере; никогда не передаётся в браузеры"
+}

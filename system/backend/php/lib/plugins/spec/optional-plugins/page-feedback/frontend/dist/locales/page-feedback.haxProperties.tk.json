@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Sahypa barada pikir",
+    "description": "Okyjylardan sahypanyň kömek edip-etmändigini soraýar we jogabyny saýtyň toparyna iberýär"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Sorag",
+        "description": "Boş bolsa, saýtyň soragy"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«Hawa» düwmesi",
+        "description": "Boş bolsa, saýtyň belligi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«Ýok» düwmesi",
+        "description": "Boş bolsa, saýtyň belligi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Teswir meýdançasyny gizle"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Okyjy şol bir girişde gaýtadan jogap berip bilýär"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "دوره‌های SCORM",
+  "plugin.description": "یک بستهٔ SCORM به سایت می‌افزاید و آن را در صفحه اجرا می‌کند و جایگاه و نتیجهٔ هر فراگیر را نگه می‌دارد.",
+  "plugin.staticFallback": "نسخه‌های ایستا دوره‌ها را اجرا می‌کنند و جایگاه هر فراگیر را در مرورگر او نگه می‌دارند؛ افزودن بسته به سرور نیاز دارد.",
+  "admin.panel.title": "دوره‌های SCORM",
+  "admin.panel.group": "محتوا",
+  "merlin.scorm-add-course.option.title": "افزودن دورهٔ SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "دوره‌ای در این سایت پیدا کنید"
+}

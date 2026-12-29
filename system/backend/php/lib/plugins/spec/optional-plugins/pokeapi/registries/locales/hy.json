@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Որոնեք Pokémon-ներ խմբագրիչից և տեղադրեք դրանք որպես ինտերակտիվ քարտեր՝ ցուցանիշներով, ունակություններով և ձայներով։",
+  "settings.apiBase.title": "PokeAPI-ի հասցե",
+  "settings.apiBase.description": "Թողեք https://pokeapi.co/api/v2, եթե չեք գործարկում PokeAPI-ի ձեր սեփական պատճենը",
+  "settings.apiKey.title": "Հայելային սերվերի բանալի",
+  "settings.apiKey.description": "Միայն սեփական սերվերում տեղակայված հայելու համար, որը բանալի է պահանջում։ PokeAPI-ին բանալի պետք չէ։ Պահվում է սերվերում և ուղարկվում միայն հայելուն",
+  "settings.apiKeyHeader.title": "Հայելու բանալու վերնագիր",
+  "settings.apiKeyHeader.description": "Հարցման վերնագիրը, որից հայելին կարդում է բանալին",
+  "settings.cacheHours.title": "Pokémon-ների ցանկը պահել (ժամ)",
+  "settings.cacheHours.description": "PokeAPI-ն խնդրում է հաճախորդներին օգտագործել քեշավորում։ Որոնումները օգտագործում են պահված ցանկը, մինչև այն հասնի այս վաղեմությանը"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Dziviriro yespam",
+  "plugin.description": "Chinoramba makomendi ane zvinongedzo zvakawandisa uye chinobata ane mazwi akarambidzwa kuti aongororwe.",
+  "settings.maxLinks.title": "Zvinongedzo zvinobvumirwa mukomendi",
+  "settings.blockedWords.title": "Bata makomendi ane",
+  "settings.blockedWords.description": "Izwi rimwe kana chirevo pamutsetse; makomendi anoenderana anomirira kuongororwa"
+}

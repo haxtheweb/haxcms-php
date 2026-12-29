@@ -1,0 +1,17 @@
+{
+  "plugin.title": "لاگ",
+  "plugin.description": "HAXcms تے اوہدے پلگ ان دیاں سرور والے پاسے دیاں خبرداریاں تے غلطیاں دی تاریخ رکھدا اے، اک سکرین نال جتھے ایہنوں صفحہ صفحہ ویکھ، مٹا تے ایکسپورٹ کر سکدے او۔",
+  "settings.maxEntries.title": "رکھے جان والے اندراج",
+  "settings.maxEntries.description": "ایس توں ودھ ہون تے سبھ توں پرانے اندراج ہٹا دتے جاندے نیں",
+  "settings.level.title": "رکھی جان والی سبھ توں گھٹ سطح",
+  "settings.level.description": "ڈیفالٹ وچ خبرداریاں تے غلطیاں؛ «معلومات» سبھ کجھ رکھدا اے، تاں جو کم کردیاں مقامی انسٹال تے نظر رکھ سکو",
+  "settings.level.options.info": "معلومات",
+  "settings.level.options.warn": "خبرداریاں",
+  "settings.level.options.error": "غلطیاں",
+  "settings.traces.title": "ٹریس ریکارڈ کرو",
+  "settings.traces.description": "ہر ٹرانزیکشن دا ٹریس رکھو: ہر hook، سٹوریج دا دائرہ، سائٹ لاک تے پڑھی یا لکھی گئی ہر فائل۔ کم کردیاں مقامی انسٹال یا ٹیسٹ ڈیپلائمنٹ لئی؛ ڈیفالٹ وچ بند",
+  "settings.maxTraces.title": "رکھے جان والے ٹریس",
+  "settings.maxTraces.description": "ایس توں ودھ ہون تے سبھ توں پرانے ٹریس ہٹا دتے جاندے نیں",
+  "admin.panel.title": "لاگ",
+  "admin.panel.group": "انتظام"
+}

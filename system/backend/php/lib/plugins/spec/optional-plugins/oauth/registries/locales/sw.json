@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Huruhusu programu nyingine kutenda kwa niaba ya mtu kwa tokeni anazoidhinisha, zenye mipaka na zinazoweza kubatilishwa, badala ya nenosiri lake.",
+  "settings.issuer.title": "URL ya mtoaji",
+  "settings.issuer.description": "URL ya msingi ya umma ya HAXcms hii (https://cms.example.edu). Inahitajika: mfumo mkuu bado hauna URL ya umma ya kiwango cha mfumo ya kusoma",
+  "settings.accessTokenMinutes.title": "Muda wa tokeni za ufikiaji (dakika)",
+  "settings.accessTokenMinutes.description": "Ni mfupi kwa makusudi; programu hujipatia mpya zenyewe",
+  "settings.refreshTokenDays.title": "Muda wa tokeni za kuonyesha upya (siku)",
+  "settings.refreshTokenDays.description": "Kila matumizi hubadilisha tokeni ya kuonyesha upya (mzunguko)",
+  "settings.dynamicRegistration.title": "Ruhusu programu zijisajili zenyewe",
+  "settings.dynamicRegistration.description": "RFC 7591. Inahitajika na viunganishi ambavyo haviwezi kusajiliwa mapema; imezimwa hadi uichague",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Usimamizi"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Maphunziro a SCORM",
+    "description": "Phunziro la SCORM lomwe limasewera pa tsamba ndi kusunga pomwe wophunzira aliyense wafika ndi zotsatira zake."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Mutu",
+        "description": "Ukuonetsedwa pamwamba pa maphunziro. Siyani yopanda kanthu kuti mugwiritse ntchito mutu womwe phukusi lidzipatsa lokha."
+      },
+      {
+        "property": "shape",
+        "title": "Maonekedwe",
+        "description": "Maonekedwe a dera lomwe maphunziro amaseweredwa.",
+        "options": {
+          "wide": "Lalikulu m'mbali (16:9)",
+          "classic": "Lakale (4:3)",
+          "tall": "Lalitali, la maphunziro oti muzitsikira pansi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID ya maphunziro",
+        "description": "Maphunziro ati a SCORM a webusayiti iyi omwe awa akuonetsa. Onjezani amodzi kuchokera ku Merlin ndi Onjezani maphunziro a SCORM."
+      }
+    ]
+  }
+}

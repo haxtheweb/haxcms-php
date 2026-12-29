@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Karbantartási mód",
+  "plugin.description": "Karbantartási oldalt mutat a látogatóknak, és szünetelteti a bővítmények műveleteit és az ütemezett feladatokat, amíg az adminisztrátorok dolgoznak.",
+  "settings.on.title": "Karbantartási mód bekapcsolva",
+  "settings.message.title": "Üzenet a látogatóknak",
+  "settings.pauseJobs.title": "Ütemezett feladatok szüneteltetése"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Nchebe megide spam",
+  "plugin.description": "Na-ajụ okwu nwere njikọ karịrị akarị ma na-ejide ndị nwere okwu egbochiri ruo nyocha.",
+  "settings.maxLinks.title": "Njikọ ekwere n'otu okwu",
+  "settings.blockedWords.title": "Jide okwu nwere",
+  "settings.blockedWords.description": "Otu okwu ma ọ bụ nkebiokwu kwa ahịrị; okwu ndị dabara na-echere nyocha"
+}

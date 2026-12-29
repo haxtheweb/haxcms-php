@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "മറ്റ് ആപ്പുകളെ ഒരാളുടെ പാസ്‌വേഡിന് പകരം, അവർ അംഗീകരിക്കുന്ന, പരിമിത പരിധിയുള്ള, റദ്ദാക്കാവുന്ന ടോക്കണുകൾ ഉപയോഗിച്ച് അവർക്കുവേണ്ടി പ്രവർത്തിക്കാൻ അനുവദിക്കുന്നു.",
+  "settings.issuer.title": "ഇഷ്യൂവർ URL",
+  "settings.issuer.description": "ഈ HAXcms-ന്റെ പൊതു അടിസ്ഥാന URL (https://cms.example.edu). നിർബന്ധം: വായിക്കാൻ core-ൽ ഇതുവരെ സിസ്റ്റം തലത്തിലുള്ള പൊതു URL ഇല്ല",
+  "settings.accessTokenMinutes.title": "ആക്സസ് ടോക്കണുകളുടെ കാലാവധി (മിനിറ്റ്)",
+  "settings.accessTokenMinutes.description": "മനഃപൂർവം ചെറുതാക്കിയത്; ആപ്പുകൾ പുതിയത് സ്വയം എടുക്കും",
+  "settings.refreshTokenDays.title": "റിഫ്രഷ് ടോക്കണുകളുടെ കാലാവധി (ദിവസം)",
+  "settings.refreshTokenDays.description": "ഓരോ ഉപയോഗവും റിഫ്രഷ് ടോക്കൺ മാറ്റുന്നു (റൊട്ടേഷൻ)",
+  "settings.dynamicRegistration.title": "ആപ്പുകളെ സ്വയം രജിസ്റ്റർ ചെയ്യാൻ അനുവദിക്കുക",
+  "settings.dynamicRegistration.description": "RFC 7591. മുൻകൂട്ടി രജിസ്റ്റർ ചെയ്യാനാവാത്ത കണക്ടറുകൾക്ക് ആവശ്യം; നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുവരെ ഓഫ്",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ഭരണനിർവഹണം"
+}

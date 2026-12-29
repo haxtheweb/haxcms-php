@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync デプロイ",
+  "plugin.description": "rsync を使ってサイトを自分のウェブサーバーにコピーします。「Deploy now」ボタンから、または保存のたびに実行できます。",
+  "settings.target.title": "コピー先",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH ポート",
+  "settings.privateKey.title": "SSH 秘密鍵",
+  "settings.privateKey.description": "サーバーにのみ保存され、再び表示されることはありません",
+  "settings.deployOnCommit.title": "保存のたびにデプロイする",
+  "settings.deployOnCommit.description": "変更を保存するたびにサイトをコピーします",
+  "settings.dryRun.title": "ドライラン",
+  "settings.dryRun.description": "実際にはコピーせず、コピーされる内容を表示します",
+  "admin.panel.title": "rsync デプロイ",
+  "admin.panel.group": "公開"
+}

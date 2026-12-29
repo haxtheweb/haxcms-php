@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Svetainės skelbimas",
+  "plugin.description": "Rodo vieną naujienų eilutę kiekvieno svetainės puslapio viršuje, su bet kuria tema, iki pabaigos datos; lankytojai gali ją užverti.",
+  "settings.title.title": "Pavadinimas",
+  "settings.title.description": "Paryškinta įžanga, paprastasis tekstas (iki 120 simbolių).",
+  "settings.text.title": "Tekstas",
+  "settings.text.description": "Skelbimas, paprastasis tekstas (iki 500 simbolių).",
+  "settings.link.title": "Nuoroda",
+  "settings.link.description": "Neprivaloma. http(s), mailto arba kelias šioje svetainėje.",
+  "settings.linkText.title": "Nuorodos tekstas",
+  "settings.linkText.description": "Numatytasis – „Sužinoti daugiau“.",
+  "settings.variant.title": "Stilius",
+  "settings.variant.options.brand": "Prekės ženklo",
+  "settings.variant.options.neutral": "Neutralus",
+  "settings.variant.options.success": "Sėkmė",
+  "settings.variant.options.warning": "Įspėjimas",
+  "settings.variant.options.danger": "Pavojus",
+  "settings.ends.title": "Rodyti iki",
+  "settings.ends.description": "Paskutinė rodymo diena (YYYY-MM-DD). Jei tuščia – kol bus pašalinta."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Argitalpen-programatzailea",
+  "plugin.description": "Orriak egileek ezarritako orduetan argitaratzen eta argitalpenetik kentzen ditu.",
+  "settings.timeZone.title": "Ordu-zona",
+  "settings.timeZone.description": "Idazten dituzun orduen zona, adibidez America/New_York",
+  "admin.panel.title": "Argitalpen-programatzailea",
+  "admin.panel.group": "Edukia"
+}

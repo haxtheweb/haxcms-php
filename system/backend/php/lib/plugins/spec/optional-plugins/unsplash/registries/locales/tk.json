@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Redaktordan Unsplash-da gözläň we açyk ygtyýarnamaly suratlary goýuň. Elýeterlilik açary serwerde galýar.",
+  "settings.apiKey.title": "Unsplash elýeterlilik açary",
+  "settings.apiKey.description": "Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär"
+}

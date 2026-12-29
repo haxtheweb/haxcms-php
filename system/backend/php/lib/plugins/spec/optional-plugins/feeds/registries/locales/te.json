@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS మరియు Atom ఫీడ్‌లు",
+  "plugin.description": "పాఠకులు సైట్‌ను అనుసరించగలిగేలా, కొత్త పేజీలతో rss.xml, atom.xml ఫైళ్లను ప్రచురిస్తుంది.",
+  "settings.limit.title": "ఫీడ్‌లోని పేజీలు",
+  "settings.limit.description": "సృష్టించిన తేదీ ప్రకారం కొత్త పేజీలు",
+  "settings.fullContent.title": "Atomలో పేజీ పూర్తి కంటెంట్",
+  "settings.fullContent.description": "ఆఫ్‌లో ఉంటే: Atomలో సారాంశం మాత్రమే ఉంటుంది"
+}

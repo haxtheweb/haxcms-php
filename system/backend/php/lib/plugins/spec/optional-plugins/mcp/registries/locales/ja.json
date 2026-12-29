@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP アクセス",
+  "plugin.description": "承認した AI エージェントが MCP を通じてこの HAXcms を利用できるようにします。変更を許可しない限り読み取り専用です。",
+  "settings.serverUrl.title": "MCP サーバーの URL",
+  "settings.serverUrl.description": "お使いの haxcms-mcp サーバーの公開 URL です。トークンはこのアドレスに対してのみ発行されます",
+  "settings.readOnly.title": "エージェントは読み取りのみ",
+  "settings.readOnly.description": "初期設定はオンです。オフにすると、承認したエージェントがコンテンツを変更、作成、削除できるようになります。それぞれの操作は、その操作も承認した場合に限られます"
+}

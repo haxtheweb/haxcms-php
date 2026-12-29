@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Tangazo la tovuti",
+  "plugin.description": "Huonyesha mstari mmoja wa habari juu ya kila ukurasa wa tovuti, kwenye mandhari yoyote, hadi tarehe ya mwisho; wageni wanaweza kuufunga.",
+  "settings.title.title": "Kichwa",
+  "settings.title.description": "Utangulizi wenye herufi nzito, maandishi matupu (hadi herufi 120).",
+  "settings.text.title": "Maandishi",
+  "settings.text.description": "Tangazo, maandishi matupu (hadi herufi 500).",
+  "settings.link.title": "Kiungo",
+  "settings.link.description": "Hiari. http(s), mailto, au njia kwenye tovuti hii.",
+  "settings.linkText.title": "Maandishi ya kiungo",
+  "settings.linkText.description": "Kwa chaguomsingi ni \"Jifunze zaidi\".",
+  "settings.variant.title": "Mtindo",
+  "settings.variant.options.brand": "Chapa",
+  "settings.variant.options.neutral": "Usioegemea",
+  "settings.variant.options.success": "Mafanikio",
+  "settings.variant.options.warning": "Onyo",
+  "settings.variant.options.danger": "Hatari",
+  "settings.ends.title": "Onyesha hadi",
+  "settings.ends.description": "Siku ya mwisho ya kulionyesha (YYYY-MM-DD). Tupu: hadi litakapoondolewa."
+}

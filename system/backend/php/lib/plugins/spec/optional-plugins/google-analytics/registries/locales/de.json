@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Fügt veröffentlichten Seiten nach Einwilligung der Besucher Google Analytics hinzu, mit der für die jeweilige Website festgelegten Mess-ID.",
+  "settings.measurementId.title": "Google-Analytics-ID",
+  "settings.measurementId.description": "Deine Mess-ID (G-XXXXXXXXXX oder eine alte UA-XXXXX-Y). Analytics wird erst geladen, nachdem Besucher eingewilligt haben."
+}

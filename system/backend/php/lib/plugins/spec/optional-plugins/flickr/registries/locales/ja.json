@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "エディターから Flickr を検索し、ライセンスで絞り込んで写真を挿入します。API キーはサーバーから外に出ません。",
+  "settings.apiKey.title": "Flickr の API キー",
+  "settings.apiKey.description": "サーバーに保存され、ブラウザーに送信されることはありません"
+}

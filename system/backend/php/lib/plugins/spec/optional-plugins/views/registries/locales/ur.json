@@ -1,0 +1,8 @@
+{
+  "plugin.title": "مشاہدات",
+  "plugin.description": "سائٹ کے صفحات، ٹیگز اور دیگر ذرائع کی فہرستیں محفوظ کرتا ہے تاکہ کوئی بھی صفحہ انہیں دکھا سکے۔",
+  "plugin.staticFallback": "جامد نقول وہ دکھاتی ہیں جو آخری اشاعت کے وقت موجود تھا۔",
+  "admin.panel.title": "مشاہدات",
+  "admin.panel.group": "مواد",
+  "dashboard.views-menu.label": "مشاہدات"
+}

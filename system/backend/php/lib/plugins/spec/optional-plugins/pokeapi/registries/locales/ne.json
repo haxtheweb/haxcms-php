@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "सम्पादकबाट Pokémon खोज्नुहोस् र तिनलाई तथ्याङ्क, क्षमता र आवाज भएका अन्तरक्रियात्मक कार्डका रूपमा घुसाउनुहोस्।",
+  "settings.apiBase.title": "PokeAPI ठेगाना",
+  "settings.apiBase.description": "तपाईं PokeAPI को आफ्नै प्रति चलाउनुहुन्न भने https://pokeapi.co/api/v2 नै रहन दिनुहोस्",
+  "settings.apiKey.title": "मिरर कुञ्जी",
+  "settings.apiKey.description": "कुञ्जी माग्ने आफैँ होस्ट गरिएको मिररका लागि मात्र। PokeAPI लाई आफूलाई कुनै कुञ्जी चाहिँदैन। सर्भरमा भण्डारण गरिन्छ, मिररमा मात्र पठाइन्छ",
+  "settings.apiKeyHeader.title": "मिरर कुञ्जी हेडर",
+  "settings.apiKeyHeader.description": "मिररले कुञ्जी पढ्ने रिक्वेस्ट हेडर",
+  "settings.cacheHours.title": "Pokémon सूची यति घण्टा राख्नुहोस्",
+  "settings.cacheHours.description": "PokeAPI ले क्लाइन्टहरूलाई क्यास गर्न भन्छ। भण्डारण गरिएको सूची यति पुरानो नभएसम्म खोजले त्यही प्रयोग गर्छ"
+}

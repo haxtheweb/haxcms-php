@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Wyszukuj w Giphy z poziomu edytora i wstawiaj animowane obrazy. Klucz API pozostaje na serwerze.",
+  "settings.apiKey.title": "Klucz API Giphy",
+  "settings.apiKey.description": "Przechowywany na serwerze; nigdy nie jest wysyłany do przeglądarek"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ntuli aka",
+    "description": "Ajụjụ na-enweghị azịza ziri ezi, ebe ebumnuche ya bụ ịhụ otú onye ọ bụla si zaa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Ajụjụ",
+        "description": "Ihe a na-ajụ onye ọ bụla. Ọ dịghị azịza ziri ezi."
+      },
+      {
+        "property": "options",
+        "title": "Nhọrọ",
+        "description": "Nhọrọ ndị a ga-atụ votu. Tinye ma ọ dịkarịa ala abụọ.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Nhọrọ"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Nsonaazụ na-egosi",
+        "description": "Mgbe nwa akwụkwọ na-ahụ otú onye ọ bụla si tụọ votu.",
+        "options": {
+          "after": "Mgbe ịtụsịrị votu",
+          "closed": "Mgbe emechiri ntuli aka",
+          "never": "Naanị onye nkụzi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Oge mmechi",
+        "description": "Ụbọchị na oge ịtụ votu ga-akwụsị. Hapụ ya oghere maka ntuli aka ga-anọgide na-emeghe."
+      },
+      {
+        "property": "allowChange",
+        "title": "Kwe ka a gbanwee votu",
+        "description": "Kwe ka nwa akwụkwọ gbanwee votu ya n'otu nleta ahụ."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adreesị nsonaazụ",
+        "description": "Hapụ ya oghere na saịtị HAXcms: ngwa mgbakwunye Ntuli aka ngwa ngwa ga-etinye adreesị nke ya. Ma ọ bụghị ya, adreesị http ma ọ bụ https nke na-agụ votu ma zaghachi na ngụkọta."
+      }
+    ]
+  }
+}

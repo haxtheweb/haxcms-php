@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "ترسل رسالة JSON موقّعة إلى عناوين URL الخاصة بك كلما تغيّرت صفحة أو تغيّر الموقع.",
+  "settings.endpoints.title": "الإرسال إلى",
+  "settings.endpoints.description": "عنوان https URL واحد في كل سطر",
+  "settings.secret.title": "سر التوقيع",
+  "settings.secret.description": "تحمل كل رسالة X-HAX-Signature: sha256=<HMAC of the body>"
+}

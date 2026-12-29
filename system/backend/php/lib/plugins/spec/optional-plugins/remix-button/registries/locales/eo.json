@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Butono Remiksi per HAX",
+  "plugin.description": "Aldonas butonon «Remiksi per HAX» al la piedlinio de ĉiu paĝo, por ke vizitantoj povu malfermi kopion de la retejo en HAX, kiam ĝia permesilo tion permesas.",
+  "plugin.enableOptions.region.title": "Kien iras la butono",
+  "plugin.enableOptions.region.description": "La piedlinia regiono de la etoso de la retejo. Plej multaj etosoj havas la ĉefan piedlinion; kelkaj havas ankaŭ duan.",
+  "plugin.enableOptions.region.options.footerPrimary": "Piedlinio",
+  "plugin.enableOptions.region.options.footerSecondary": "Dua piedlinio"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Sondazh",
+    "description": "Një pyetje pa përgjigje të saktë, ku qëllimi është të shihet si u përgjigjën të gjithë."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pyetja",
+        "description": "Çfarë pyeten të gjithë. Nuk ka përgjigje të saktë."
+      },
+      {
+        "property": "options",
+        "title": "Opsionet",
+        "description": "Zgjedhjet për të cilat votohet. Shtoni të paktën dy.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsioni"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Rezultatet shfaqen",
+        "description": "Kur e sheh një nxënës si votuan të gjithë.",
+        "options": {
+          "after": "Pas votimit",
+          "closed": "Pasi të mbyllet sondazhi",
+          "never": "Vetëm për instruktorin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Mbyllet",
+        "description": "Data dhe ora kur ndalet votimi. Lëreni bosh për një sondazh që qëndron i hapur."
+      },
+      {
+        "property": "allowChange",
+        "title": "Lejo ndryshimin e votës",
+        "description": "Lejo një nxënës ta ndryshojë votën gjatë së njëjtës vizitë."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresa e rezultateve",
+        "description": "Lëreni bosh në një sajt HAXcms: shtojca “Sondazh i shpejtë” plotëson vetë adresën e saj. Përndryshe, një adresë http ose https që numëron votat dhe përgjigjet me totalet."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "Wczytywanie: {name}…",
+  "error": "Nie udało się wczytać „{name}”. Sprawdź nazwę lub numer.",
+  "empty": "Wybierz Pokémona po nazwie lub numerze.",
+  "hp": "PS",
+  "number": "Numer {n}",
+  "artwork": "Grafika: {name}",
+  "showBack": "Pokaż statystyki",
+  "showFront": "Pokaż przód",
+  "cry": "Odtwórz okrzyk",
+  "stats": "Statystyki bazowe",
+  "abilities": "Zdolności",
+  "hidden": "ukryta",
+  "height": "Wysokość",
+  "weight": "Waga",
+  "types": "Typy"
+}

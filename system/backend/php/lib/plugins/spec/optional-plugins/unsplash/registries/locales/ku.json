@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Ji edîtorê li Unsplash bigere û wêneyên vekirî têxe. Mifteya gihîştinê li ser serverê dimîne.",
+  "settings.apiKey.title": "Mifteya gihîştinê ya Unsplash",
+  "settings.apiKey.description": "Li ser serverê tê tomarkirin; qet ji gerokan re nayê şandin"
+}

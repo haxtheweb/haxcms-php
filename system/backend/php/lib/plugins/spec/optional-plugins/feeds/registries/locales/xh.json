@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Iifidi ze-RSS ne-Atom",
+  "plugin.description": "Ipapasha i-rss.xml ne-atom.xml ezinamaphepha amatsha kakhulu, ukuze abafundi bakwazi ukulandela isayithi.",
+  "settings.limit.title": "Amaphepha kwifidi",
+  "settings.limit.description": "Amaphepha amatsha kakhulu ngokomhla wokwenziwa",
+  "settings.fullContent.title": "Umxholo wephepha opheleleyo kwi-Atom",
+  "settings.fullContent.description": "Icimile: i-Atom iphatha isishwankathelo kuphela"
+}

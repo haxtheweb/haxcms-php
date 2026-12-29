@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kartë Pokémon",
+    "description": "Një Pokémon si kartë ndërvepruese që rrotullohet për të treguar statistikat e tij, nga PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Emri ose numri (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Fillo nga ana e statistikave",
+        "description": "Lexuesit mund ta rrotullojnë sërish kartën"
+      },
+      {
+        "attribute": "lang",
+        "title": "Gjuha e fjalëve të kartës",
+        "description": "Emrat, lloji dhe teksti i lojës; gjuha e faqes kur lihet bosh",
+        "options": {
+          "": "Gjuha e faqes"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adresa e PokeAPI",
+        "description": "Vetëm për një kopje të vetëstrehuar të PokeAPI që nuk ka nevojë për çelës (kartat ngarkohen në shfletuesit e lexuesve)"
+      }
+    ]
+  }
+}

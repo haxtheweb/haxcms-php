@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Leitaðu á Flickr úr ritlinum og settu inn ljósmyndir, síaðar eftir leyfi. API-lykillinn helst á þjóninum.",
+  "settings.apiKey.title": "API-lykill fyrir Flickr",
+  "settings.apiKey.description": "Geymdur á þjóninum; aldrei sendur til vafra"
+}

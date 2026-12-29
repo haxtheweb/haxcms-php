@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálás Jekyllből",
+  "plugin.description": "Egy Jekyll-webhelyet (GitHub-adattárat vagy annak zip-fájlját) új webhellyé alakít, a bejegyzéseivel és gyűjteményeivel együtt."
+}

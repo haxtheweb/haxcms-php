@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tədbirlər",
+    "description": "Bu saytın tədbirləri: yaxınlaşanlar, gündəlik, bir aylıq təqvim və ya tək bir tədbir; həmişə aktual."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Başlıq",
+        "description": "Bu cədvəlin adı."
+      },
+      {
+        "property": "layout",
+        "title": "Düzən",
+        "description": "Yaxınlaşanlar qısa siyahıdır; gündəlik tədbirləri günlər üzrə qruplaşdırır; ay isə təqvimdir.",
+        "options": {
+          "upcoming": "Yaxınlaşanlar",
+          "agenda": "Gündəlik",
+          "month": "Ay",
+          "event": "Tək tədbir"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Qrup",
+        "description": "Yalnız bu komanda, bölmə və ya istiqamət, Tədbirlər ekranında yazıldığı kimi. Boş olduqda hamısı göstərilir."
+      },
+      {
+        "property": "category",
+        "title": "Kateqoriya",
+        "description": "Yalnız bu kateqoriya. Boş olduqda hamısı göstərilir."
+      },
+      {
+        "property": "limit",
+        "title": "Neçə ədəd",
+        "description": "Bir dəfəyə siyahıda göstəriləcək maksimum tədbir sayı."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Tədbir",
+        "description": "Tək tədbir üçün: onun identifikatoru. Boş olduqda növbəti tədbir göstərilir."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Abunə keçidini gizlət"
+      }
+    ]
+  }
+}

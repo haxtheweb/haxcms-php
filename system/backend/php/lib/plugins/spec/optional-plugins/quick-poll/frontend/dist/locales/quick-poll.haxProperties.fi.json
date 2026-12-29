@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Kysely",
+    "description": "Kysymys, johon ei ole oikeaa vastausta ja jonka tarkoitus on nähdä, miten kaikki vastasivat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Kysymys",
+        "description": "Kysymys, joka esitetään kaikille. Oikeaa vastausta ei ole."
+      },
+      {
+        "property": "options",
+        "title": "Vaihtoehdot",
+        "description": "Äänestettävät vaihtoehdot. Lisää vähintään kaksi.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Vaihtoehto"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Tulokset näytetään",
+        "description": "Milloin opiskelija näkee, miten kaikki äänestivät.",
+        "options": {
+          "after": "Äänestämisen jälkeen",
+          "closed": "Kyselyn sulkeuduttua",
+          "never": "Vain opettajalle"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Sulkeutuu",
+        "description": "Päivä ja kellonaika, jolloin äänestys päättyy. Jätä tyhjäksi, jos kysely pysyy avoinna."
+      },
+      {
+        "property": "allowChange",
+        "title": "Salli äänen muuttaminen",
+        "description": "Anna opiskelijan muuttaa ääntään saman käynnin aikana."
+      },
+      {
+        "property": "endpoint",
+        "title": "Tulosten osoite",
+        "description": "Jätä tyhjäksi HAXcms-sivustolla: Pikakysely-laajennus täyttää oman osoitteensa. Muussa tapauksessa http- tai https-osoite, joka laskee äänet ja vastaa yhteismäärillä."
+      }
+    ]
+  }
+}

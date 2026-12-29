@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Tafuta kwenye YouTube kutoka kwenye kihariri na uingize video, na uone urefu na manukuu yake katika Ripoti. Ufunguo wa API hubaki kwenye seva.",
+  "settings.apiKey.title": "Ufunguo wa YouTube Data API",
+  "settings.apiKey.description": "Kutoka kwenye dashibodi ya Google Cloud (YouTube Data API v3). Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari."
+}

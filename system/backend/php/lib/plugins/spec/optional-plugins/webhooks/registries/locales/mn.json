@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-ууд",
+  "plugin.description": "Хуудас эсвэл сайт өөрчлөгдөх бүрд таны URL-ууд руу гарын үсэгтэй JSON мессеж илгээнэ.",
+  "settings.endpoints.title": "Илгээх хаяг",
+  "settings.endpoints.description": "Мөр бүрд нэг https URL",
+  "settings.secret.title": "Гарын үсгийн нууц",
+  "settings.secret.description": "Мессеж бүр X-HAX-Signature: sha256=<HMAC of the body> толгойтой"
+}

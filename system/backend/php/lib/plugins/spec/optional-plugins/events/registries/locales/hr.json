@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Događaji",
+  "plugin.description": "Čuva događaje i mjesta održavanja web-mjesta na jednom mjestu, prikazuje ih na bilo kojoj stranici i omogućuje ljudima pretplatu u vlastitom kalendaru.",
+  "plugin.staticFallback": "Statičke kopije prikazuju događaje i sadrže kalendarske datoteke kakve su bile pri posljednjoj objavi; za uređivanje događaja potreban je poslužitelj.",
+  "settings.timeZone.title": "Vremenska zona",
+  "settings.timeZone.description": "Zona u kojoj se vremena unose i prikazuju, npr. America/New_York",
+  "admin.panel.title": "Događaji",
+  "admin.panel.group": "Sadržaj"
+}

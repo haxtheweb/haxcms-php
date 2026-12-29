@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "له سمونګر څخه په YouTube کې لټون وکړئ او ویډیوګانې ځای پر ځای کړئ، او په «راپورونو» کې یې اوږدوالی او ژېرنویسونه وګورئ. API کیلي په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د YouTube Data API کیلي",
+  "settings.apiKey.description": "د Google Cloud له کنسول څخه (YouTube Data API v3). په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي."
+}

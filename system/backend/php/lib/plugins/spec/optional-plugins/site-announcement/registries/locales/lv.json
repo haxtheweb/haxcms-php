@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Vietnes paziņojums",
+  "plugin.description": "Rāda vienu jaunumu rindu katras vietnes lapas augšā ar jebkuru motīvu līdz beigu datumam; apmeklētāji to var aizvērt.",
+  "settings.title.title": "Nosaukums",
+  "settings.title.description": "Ievadfrāze treknrakstā, vienkāršs teksts (līdz 120 rakstzīmēm).",
+  "settings.text.title": "Teksts",
+  "settings.text.description": "Paziņojums, vienkāršs teksts (līdz 500 rakstzīmēm).",
+  "settings.link.title": "Saite",
+  "settings.link.description": "Neobligāti. http(s), mailto vai ceļš šajā vietnē.",
+  "settings.linkText.title": "Saites teksts",
+  "settings.linkText.description": "Noklusējums ir „Uzzināt vairāk”.",
+  "settings.variant.title": "Stils",
+  "settings.variant.options.brand": "Zīmola",
+  "settings.variant.options.neutral": "Neitrāls",
+  "settings.variant.options.success": "Veiksmīgi",
+  "settings.variant.options.warning": "Brīdinājums",
+  "settings.variant.options.danger": "Bīstamība",
+  "settings.ends.title": "Rādīt līdz",
+  "settings.ends.description": "Pēdējā rādīšanas diena (YYYY-MM-DD). Ja tukšs – līdz noņemšanai."
+}

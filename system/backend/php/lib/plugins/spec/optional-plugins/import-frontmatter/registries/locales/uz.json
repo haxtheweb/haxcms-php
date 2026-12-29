@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Bosh maʼlumotlarni import qilish (YAML, TOML, JSON)",
+  "plugin.description": "Sayt importchilari uchun sahifaning bosh maʼlumotlari va sayt konfiguratsiyasini (YAML, TOML yoki JSON) maʼlumot sifatida oʻqiydi."
+}

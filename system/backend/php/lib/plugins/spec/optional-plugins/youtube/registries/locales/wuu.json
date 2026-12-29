@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "辣编辑器里寻 YouTube、插视频，还好辣报告里看视频时长搭字幕。API 密钥只留辣服务器上。",
+  "settings.apiKey.title": "YouTube Data API 密钥",
+  "settings.apiKey.description": "从 Google Cloud 控制台拿（YouTube Data API v3）。存辣服务器上，从来勿发拨浏览器。"
+}

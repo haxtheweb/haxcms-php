@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "පිටුවක් හෝ අඩවිය වෙනස් වන සෑම විටම, අත්සන් කළ JSON පණිවිඩයක් ඔබේම URL වෙත යවයි.",
+  "settings.endpoints.title": "යැවිය යුතු තැන්",
+  "settings.endpoints.description": "පේළියකට එක් https URL එකක්",
+  "settings.secret.title": "අත්සන් කිරීමේ රහස",
+  "settings.secret.description": "සෑම පණිවිඩයකම X-HAX-Signature: sha256=<HMAC of the body> ඇත"
+}

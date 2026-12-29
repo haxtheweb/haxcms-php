@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Webhelyközlemény",
+  "plugin.description": "Egysoros hírt mutat a webhely minden oldalának tetején, bármely témával, a záródátumig; a látogatók bezárhatják.",
+  "settings.title.title": "Cím",
+  "settings.title.description": "Félkövér felvezetés, egyszerű szöveg (legfeljebb 120 karakter).",
+  "settings.text.title": "Szöveg",
+  "settings.text.description": "A közlemény, egyszerű szöveg (legfeljebb 500 karakter).",
+  "settings.link.title": "Hivatkozás",
+  "settings.link.description": "Nem kötelező. http(s), mailto vagy útvonal ezen a webhelyen.",
+  "settings.linkText.title": "Hivatkozás szövege",
+  "settings.linkText.description": "Alapértelmezés: „Tudjon meg többet”.",
+  "settings.variant.title": "Stílus",
+  "settings.variant.options.brand": "Márkaszín",
+  "settings.variant.options.neutral": "Semleges",
+  "settings.variant.options.success": "Siker",
+  "settings.variant.options.warning": "Figyelmeztetés",
+  "settings.variant.options.danger": "Veszély",
+  "settings.ends.title": "Megjelenítés eddig",
+  "settings.ends.description": "A megjelenítés utolsó napja (YYYY-MM-DD). Ha üres: az eltávolításig."
+}

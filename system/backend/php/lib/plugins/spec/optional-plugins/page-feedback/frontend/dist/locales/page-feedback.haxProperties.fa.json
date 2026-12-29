@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "بازخورد صفحه",
+    "description": "از خوانندگان می‌پرسد آیا صفحه مفید بوده است و پاسخشان را برای تیم سایت می‌فرستد"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "پرسش",
+        "description": "اگر خالی بماند، پرسشِ تنظیم‌شدهٔ سایت"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "دکمهٔ «بله»",
+        "description": "اگر خالی بماند، برچسبِ تنظیم‌شدهٔ سایت"
+      },
+      {
+        "attribute": "no-label",
+        "title": "دکمهٔ «خیر»",
+        "description": "اگر خالی بماند، برچسبِ تنظیم‌شدهٔ سایت"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "پنهان کردن کادر نظر"
+      },
+      {
+        "attribute": "repeat",
+        "title": "اجازه به خواننده برای پاسخ دوباره در همان بازدید"
+      }
+    ]
+  }
+}

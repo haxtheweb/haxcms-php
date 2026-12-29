@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Yana ƙara Google Analytics a shafukan da aka wallafa bayan maziyarci ya yarda, ta amfani da ID na aunawa da aka saita wa kowane gidan yanar gizo.",
+  "settings.measurementId.title": "ID na Google Analytics",
+  "settings.measurementId.description": "ID ɗinka na aunawa (G-XXXXXXXXXX, ko tsohon UA-XXXXX-Y). Analytics yana lodawa ne kawai bayan maziyarta sun yarda."
+}

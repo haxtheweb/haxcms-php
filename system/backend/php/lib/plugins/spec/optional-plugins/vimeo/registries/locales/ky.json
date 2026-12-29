@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Редактордон Vimeo'дон издеп, видеолорду кыстарыңыз. Кирүү токени серверде калат.",
+  "settings.apiKey.title": "Vimeo кирүү токени",
+  "settings.apiKey.description": "Серверде сакталат; браузерлерге эч качан жөнөтүлбөйт"
+}

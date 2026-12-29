@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Дає змогу шукати на YouTube просто з редактора й вставляти відео, а також бачити їхню тривалість і субтитри в розділі «Звіти». Ключ API залишається на сервері.",
+  "settings.apiKey.title": "Ключ API YouTube Data",
+  "settings.apiKey.description": "З консолі Google Cloud (YouTube Data API v3). Зберігається на сервері; ніколи не надсилається в браузери."
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Cerqueu Pokémon des de l'editor i inseriu-los com a targetes interactives amb estadístiques, habilitats i crits.",
+  "settings.apiBase.title": "Adreça de PokeAPI",
+  "settings.apiBase.description": "Deixeu-hi https://pokeapi.co/api/v2, llevat que executeu la vostra pròpia còpia de PokeAPI",
+  "settings.apiKey.title": "Clau del mirall",
+  "settings.apiKey.description": "Només per a un mirall autoallotjat que en demani una. PokeAPI no necessita cap clau. Es desa al servidor i només s'envia al mirall",
+  "settings.apiKeyHeader.title": "Capçalera de la clau del mirall",
+  "settings.apiKeyHeader.description": "La capçalera de la petició d'on el mirall llegeix la clau",
+  "settings.cacheHours.title": "Conserva la llista de Pokémon durant (hores)",
+  "settings.cacheHours.description": "PokeAPI demana als clients que facin servir memòria cau. Les cerques fan servir la llista desada fins que arriba a aquesta antiguitat"
+}

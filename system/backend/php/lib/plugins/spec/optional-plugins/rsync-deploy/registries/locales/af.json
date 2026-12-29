@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-ontplooiing",
+  "plugin.description": "Kopieer die webwerf met rsync na jou eie webbediener, vanaf 'n knoppie \"Deploy now\" of na elke stoor.",
+  "settings.target.title": "Bestemming",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-poort",
+  "settings.privateKey.title": "Private SSH-sleutel",
+  "settings.privateKey.description": "Slegs op die bediener gestoor en nooit weer gewys nie",
+  "settings.deployOnCommit.title": "Ontplooi na elke stoor",
+  "settings.deployOnCommit.description": "Kopieer die webwerf elke keer wanneer 'n verandering gestoor word",
+  "settings.dryRun.title": "Proeflopie",
+  "settings.dryRun.description": "Wys wat gekopieer sou word sonder om te kopieer",
+  "admin.panel.title": "rsync-ontplooiing",
+  "admin.panel.group": "Publisering"
+}

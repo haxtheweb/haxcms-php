@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM course",
+    "description": "A SCORM lesson that plays on the page and keeps each learner's place and result."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Title",
+        "description": "Shown above the course. Leave empty for the title the package gives itself."
+      },
+      {
+        "property": "shape",
+        "title": "Shape",
+        "description": "The shape of the area the course plays in.",
+        "options": {
+          "wide": "Wide (16:9)",
+          "classic": "Classic (4:3)",
+          "tall": "Tall, for a course that scrolls"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Course ID",
+        "description": "Which of this site's SCORM courses this shows. Add one from Merlin with Add SCORM course."
+      }
+    ]
+  }
+}

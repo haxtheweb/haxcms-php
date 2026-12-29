@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Оголошення сайту",
+  "plugin.description": "Показує один рядок новин угорі кожної сторінки сайту з будь-якою темою до кінцевої дати; відвідувачі можуть його закрити.",
+  "settings.title.title": "Заголовок",
+  "settings.title.description": "Вступ жирним шрифтом, звичайний текст (до 120 символів).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Саме оголошення, звичайний текст (до 500 символів).",
+  "settings.link.title": "Посилання",
+  "settings.link.description": "Необов’язково. http(s), mailto або шлях на цьому сайті.",
+  "settings.linkText.title": "Текст посилання",
+  "settings.linkText.description": "Типово «Докладніше».",
+  "settings.variant.title": "Стиль",
+  "settings.variant.options.brand": "Фірмовий",
+  "settings.variant.options.neutral": "Нейтральний",
+  "settings.variant.options.success": "Успіх",
+  "settings.variant.options.warning": "Попередження",
+  "settings.variant.options.danger": "Небезпека",
+  "settings.ends.title": "Показувати до",
+  "settings.ends.description": "Останній день показу (YYYY-MM-DD). Якщо порожньо — доки не приберуть."
+}

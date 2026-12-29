@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon karty",
+    "description": "PokeAPI-den alnan, görkezijilerini görkezmek üçin öwrülýän interaktiw kart görnüşindäki Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ady ýa-da belgisi (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Görkezijiler tarapyndan başla",
+        "description": "Okyjylar kartyň beýleki ýüzüni hem öwrüp bilýär"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kartdaky sözleriň dili",
+        "description": "Atlar, görnüş we oýun teksti; boş bolsa, sahypanyň dili",
+        "options": {
+          "": "Sahypanyň dili"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI salgysy",
+        "description": "Diňe açar gerek däl, özüňiziň ýerleşdiren PokeAPI nusgaňyz üçin (kartlar okyjylaryň brauzerinde ýüklenýär)"
+      }
+    ]
+  }
+}

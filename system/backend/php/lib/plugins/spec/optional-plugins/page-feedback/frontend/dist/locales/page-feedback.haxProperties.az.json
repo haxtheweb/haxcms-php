@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Səhifə haqqında rəy",
+    "description": "Oxuculardan səhifənin kömək edib-etmədiyini soruşur və cavablarını sayt komandasına göndərir"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Sual",
+        "description": "Boş olduqda saytın sualı"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bəli düyməsi",
+        "description": "Boş olduqda saytın etiketi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Xeyr düyməsi",
+        "description": "Boş olduqda saytın etiketi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Şərh xanasını gizlət"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Oxucu eyni ziyarətdə yenidən cavab verə bilsin"
+      }
+    ]
+  }
+}

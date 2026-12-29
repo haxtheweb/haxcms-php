@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Cari di Unsplash daripada editor dan sisipkan foto terbuka. Kunci akses kekal di pelayan.",
+  "settings.apiKey.title": "Kunci akses Unsplash",
+  "settings.apiKey.description": "Disimpan di pelayan; tidak sekali-kali dihantar kepada pelayar"
+}

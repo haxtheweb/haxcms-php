@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon కార్డ్",
+    "description": "PokeAPI నుండి, తిప్పితే గణాంకాలు చూపే ఇంటరాక్టివ్ కార్డ్ రూపంలో ఒక Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "పేరు లేదా సంఖ్య (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "గణాంకాల వైపుతో ప్రారంభించు",
+        "description": "పాఠకులు ఇప్పటికీ కార్డ్‌ను తిప్పవచ్చు"
+      },
+      {
+        "attribute": "lang",
+        "title": "కార్డ్‌లోని పదాల భాష",
+        "description": "పేర్లు, రకం, గేమ్ వచనం; ఖాళీగా వదిలితే పేజీ భాష",
+        "options": {
+          "": "పేజీ భాష"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI చిరునామా",
+        "description": "కీ అవసరం లేని, స్వయంగా హోస్ట్ చేసిన PokeAPI కాపీ కోసం మాత్రమే (కార్డులు పాఠకుల బ్రౌజర్‌లలో లోడ్ అవుతాయి)"
+      }
+    ]
+  }
+}

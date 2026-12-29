@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "חיפוש ב-Giphy מתוך העורך והוספת תמונות מונפשות. מפתח ה-API נשאר בשרת.",
+  "settings.apiKey.title": "מפתח API של Giphy",
+  "settings.apiKey.description": "נשמר בשרת; לעולם לא נשלח לדפדפנים"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM 과정",
+  "plugin.description": "사이트에 SCORM 패키지를 추가해 페이지에서 재생하며, 각 학습자의 진행 위치와 결과를 저장합니다.",
+  "plugin.staticFallback": "정적 사본에서도 과정이 재생되고 각 학습자의 진행 위치가 해당 브라우저에 보관됩니다. 패키지를 추가하려면 서버가 필요합니다.",
+  "admin.panel.title": "SCORM 과정",
+  "admin.panel.group": "콘텐츠",
+  "merlin.scorm-add-course.option.title": "SCORM 과정 추가",
+  "merlin.scorm-add-course.option.value.placeholder": "이 사이트에서 과정 찾기"
+}

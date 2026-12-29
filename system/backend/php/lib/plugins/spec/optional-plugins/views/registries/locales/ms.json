@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Paparan",
+  "plugin.description": "Menyimpan senarai halaman, tag dan sumber lain bagi sesebuah laman supaya mana-mana halaman boleh memaparkannya.",
+  "plugin.staticFallback": "Salinan statik memaparkan apa yang ada semasa terbitan terakhir.",
+  "admin.panel.title": "Paparan",
+  "admin.panel.group": "Kandungan",
+  "dashboard.views-menu.label": "Paparan"
+}

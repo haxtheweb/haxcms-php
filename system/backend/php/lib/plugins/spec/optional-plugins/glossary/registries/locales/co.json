@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glussariu",
+  "plugin.description": "Mantene un glussariu di u situ è spiega ogni termine a prima volta ch'ellu cumparisce in una pagina.",
+  "plugin.staticFallback": "E pagine publicate portanu ogni definizione in a pagina stessa; solu per mudificà u glussariu ci vole u servitore.",
+  "cli.list.summary": "Elencà u glussariu di u situ"
+}

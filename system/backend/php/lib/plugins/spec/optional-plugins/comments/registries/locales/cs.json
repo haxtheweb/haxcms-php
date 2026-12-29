@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentáře",
+  "plugin.description": "Umožňuje čtenářům komentovat na konci stránky. Komentáře návštěvníků čekají, až je schválí editor.",
+  "plugin.staticFallback": "Statické kopie zobrazují schválené komentáře ve stavu při publikování; odesílání a moderování vyžaduje server.",
+  "settings.guestComments.title": "Návštěvníci mohou komentovat",
+  "settings.guestComments.description": "Nepřihlášení lidé mohou komentovat s uvedením jména. Jejich komentáře vždy čekají na kontrolu",
+  "settings.moderation.title": "Pozdržet nové komentáře ke kontrole",
+  "settings.moderation.description": "Čekají i komentáře přihlášených lidí, kteří nejsou editory",
+  "settings.anonymousRead.title": "Návštěvníci mohou číst komentáře",
+  "settings.anonymousRead.description": "Nepřihlášení lidé vidí schválené komentáře",
+  "settings.snapshot.title": "Zahrnout schválené komentáře do publikovaných stránek",
+  "settings.snapshot.description": "Statický hosting zobrazuje komentáře ve stavu při publikování",
+  "settings.maxPerHour.title": "Komentářů od návštěvníků za hodinu",
+  "settings.maxPerHour.description": "Nejvyšší počet, který celý web přijme za hodinu; 0 znamená bez omezení",
+  "admin.panel.title": "Komentáře",
+  "admin.panel.group": "Obsah"
+}

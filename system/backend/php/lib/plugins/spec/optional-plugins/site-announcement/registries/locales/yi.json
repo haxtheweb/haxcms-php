@@ -1,0 +1,20 @@
+{
+  "plugin.title": "מעלדונג פֿון וועבזײַטל",
+  "plugin.description": "ווײַזט איין שורה נײַעס בראָש פֿון יעדן בלאַט פֿון אַ וועבזײַטל, אויף יעדער טעמע, ביז אַ סוף־דאַטע; באַזוכער קענען זי פֿאַרמאַכן.",
+  "settings.title.title": "טיטל",
+  "settings.title.description": "פֿעטער אַרײַנפֿיר, פּשוטער טעקסט (ביז 120 צייכנס).",
+  "settings.text.title": "טעקסט",
+  "settings.text.description": "די מעלדונג, פּשוטער טעקסט (ביז 500 צייכנס).",
+  "settings.link.title": "לינק",
+  "settings.link.description": "נישט מוז. http(s), mailto, אָדער אַ וועג אויף דעם וועבזײַטל.",
+  "settings.linkText.title": "טעקסט פֿון לינק",
+  "settings.linkText.description": "לויט דער גרונט־באַשטימונג „לערנט מער“.",
+  "settings.variant.title": "סטיל",
+  "settings.variant.options.brand": "בראַנד",
+  "settings.variant.options.neutral": "נייטראַל",
+  "settings.variant.options.success": "דערפֿאָלג",
+  "settings.variant.options.warning": "וואָרענונג",
+  "settings.variant.options.danger": "סכּנה",
+  "settings.ends.title": "ווײַזן ביז",
+  "settings.ends.description": "דער לעצטער טאָג צו ווײַזן (YYYY-MM-DD). ליידיק: ביז מע נעמט עס אַוועק."
+}

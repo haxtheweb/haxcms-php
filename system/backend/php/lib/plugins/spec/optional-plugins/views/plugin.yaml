@@ -1,0 +1,44 @@
+# Views (https://github.com/haxtheweb/issues/issues/2958). A view is a saved query: where records come from, which ones, in
+# what order and how they are shown. A page embeds one by its uuid (core's site-view element), so one edit changes every page
+# that shows it. Other plugins ship views (registries/records/view/) and add places to read from (contract views.source).
+specVersion: "0.1.0"
+id: views
+uuid: 7b1e2c94-5a3d-4f86-9c20-8d4f6e1a3b57
+title: Views
+description: Saves lists of a site's pages, tags and other sources so any page can show them.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: hax:admin-views
+tags: [views, lists, query]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+contracts: config/contracts.yaml
+implements: [views.snapshots]
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+tagPrefix: views-
+staticCapable: true
+staticFallback: Static copies show what was there at the last publish.
+capabilities: ["site:read", "items:read", "output:managedFiles"]
+managedFiles: ["views-*.json"]
+hooks:
+  - name: entity.before.create     # every writer is held to the same rules
+    entities: [view]
+  - name: entity.before.update
+    entities: [view]
+  - name: entity.after.update      # the files a static copy reads follow every change
+    entities: [view]
+  - name: entity.after.delete
+    entities: [view]
+  - name: rebuild.after
+  - name: plugin.after.enable      # a plugin that ships views or a source comes and goes
+  - name: plugin.after.disable
+  - name: plugin.after.upgrade

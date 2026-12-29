@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Evenimente",
+    "description": "Evenimentele acestui site: ce urmează, o agendă, o lună sau un singur eveniment, mereu actualizate."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titlu",
+        "description": "Cum se numește acest program."
+      },
+      {
+        "property": "layout",
+        "title": "Aspect",
+        "description": "„Urmează” este o listă scurtă; agenda grupează evenimentele pe zile; luna este un calendar.",
+        "options": {
+          "upcoming": "Urmează",
+          "agenda": "Agendă",
+          "month": "Lună",
+          "event": "Un eveniment"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grup",
+        "description": "Doar această echipă, secțiune sau direcție, scrisă ca pe ecranul Evenimente. Dacă e gol, le afișează pe toate."
+      },
+      {
+        "property": "category",
+        "title": "Categorie",
+        "description": "Doar această categorie. Dacă e gol, le afișează pe toate."
+      },
+      {
+        "property": "limit",
+        "title": "Câte",
+        "description": "Numărul maxim de evenimente afișate deodată."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Eveniment",
+        "description": "Pentru „Un eveniment”: id-ul lui. Dacă e gol, îl afișează pe următorul."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ascunde linkul de abonare"
+      }
+    ]
+  }
+}

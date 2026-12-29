@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Sicht vum Editor aus op Flickr a setzt Fotoen an, no Lizenz gefiltert. Den API-Schlëssel bleift um Server.",
+  "settings.apiKey.title": "Flickr-API-Schlëssel",
+  "settings.apiKey.description": "Gëtt um Server gespäichert; gëtt ni un d'Browser geschéckt"
+}

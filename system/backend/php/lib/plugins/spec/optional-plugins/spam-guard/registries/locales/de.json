@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamschutz",
+  "plugin.description": "Lehnt Kommentare mit zu vielen Links ab und hält solche mit gesperrten Wörtern zur Prüfung zurück.",
+  "settings.maxLinks.title": "Erlaubte Links pro Kommentar",
+  "settings.blockedWords.title": "Kommentare zurückhalten, die Folgendes enthalten",
+  "settings.blockedWords.description": "Ein Wort oder eine Wendung pro Zeile; passende Kommentare warten auf Prüfung"
+}

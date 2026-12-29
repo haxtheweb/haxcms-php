@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Pojmovnik",
+  "plugin.description": "Vodi pojmovnik sajta i objašnjava svaki pojam na mjestu gdje se prvi put pojavi na stranici.",
+  "plugin.staticFallback": "Objavljene stranice sadrže svaku definiciju u samoj stranici; server je potreban samo za uređivanje pojmovnika.",
+  "cli.list.summary": "Ispiši pojmovnik sajta"
+}

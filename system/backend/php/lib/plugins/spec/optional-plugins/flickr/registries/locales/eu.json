@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Bilatu Flickr-en editoretik eta txertatu argazkiak, lizentziaren arabera iragazita. API gakoa zerbitzarian geratzen da.",
+  "settings.apiKey.title": "Flickr-en API gakoa",
+  "settings.apiKey.description": "Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen"
+}

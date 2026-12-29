@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importer fra Hugo",
+  "plugin.description": "Gjør et Hugo-nettsted (et GitHub-kodelager eller en zip av et) om til et nytt nettsted, med én side per innholdsside."
+}

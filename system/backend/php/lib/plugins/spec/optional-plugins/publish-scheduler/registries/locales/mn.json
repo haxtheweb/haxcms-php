@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Нийтлэлийн товлогч",
+  "plugin.description": "Зохиогчдын тогтоосон цагт хуудсыг нийтэлж, нийтлэлээс буулгана.",
+  "settings.timeZone.title": "Цагийн бүс",
+  "settings.timeZone.description": "Таны бичих цагийн бүс, жишээ нь America/New_York",
+  "admin.panel.title": "Нийтлэлийн товлогч",
+  "admin.panel.group": "Агуулга"
+}

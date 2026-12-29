@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Khangela ku-YouTube ukwisihleli uze ufake iividiyo, kwaye ubone ubude bazo nemibhalo engezantsi kwiiNgxelo. Isitshixo se-API sihlala kwiseva.",
+  "settings.apiKey.title": "Isitshixo se-YouTube Data API",
+  "settings.apiKey.description": "Sivela kwi-Google Cloud console (YouTube Data API v3). Sigcinwa kwiseva; asithunyelwa nanini na kwiibhrawuza."
+}

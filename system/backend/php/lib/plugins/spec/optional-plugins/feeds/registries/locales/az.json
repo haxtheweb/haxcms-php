@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS və Atom lentləri",
+  "plugin.description": "Ən yeni səhifələrlə rss.xml və atom.xml fayllarını dərc edir ki, oxucular saytı izləyə bilsin.",
+  "settings.limit.title": "Lentdəki səhifələr",
+  "settings.limit.description": "Yaradılma tarixinə görə ən yeni səhifələr",
+  "settings.fullContent.title": "Atom-da səhifənin tam məzmunu",
+  "settings.fullContent.description": "Bağlı: Atom yalnız xülasəni daşıyır"
+}

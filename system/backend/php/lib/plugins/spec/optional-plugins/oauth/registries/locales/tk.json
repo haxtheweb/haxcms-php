@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Beýleki programmalara adamyň paroly bilen däl-de, onuň tassyklan, çäklendirilen we yzyna alyp bolýan tokenleri bilen onuň adyndan hereket etmäge mümkinçilik berýär.",
+  "settings.issuer.title": "Berýän tarapyň URL salgysy",
+  "settings.issuer.description": "Bu HAXcms-iň açyk esasy URL salgysy (https://cms.example.edu). Hökmany: ýadroda entek okap bolýan ulgam derejesindäki açyk URL ýok",
+  "settings.accessTokenMinutes.title": "Elýeterlilik tokenleriniň möhleti (minut)",
+  "settings.accessTokenMinutes.description": "Bilkastlaýyn gysga; müşderi programmalar ony täzeleýär",
+  "settings.refreshTokenDays.title": "Täzeleme tokenleriniň möhleti (gün)",
+  "settings.refreshTokenDays.description": "Her ulanylanda täzeleme tokeni täzesi bilen çalşylýar (rotasiýa)",
+  "settings.dynamicRegistration.title": "Programmalar özüni hasaba alyp bilýär",
+  "settings.dynamicRegistration.description": "RFC 7591. Öňünden hasaba alyp bolmaýan birikdirijiler üçin gerek; siz saýlaýançaňyz öçük",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrirleme"
+}

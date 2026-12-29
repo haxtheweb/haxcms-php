@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ຄຳຕິຊົມຕໍ່ໜ້ານີ້",
+    "description": "ຖາມຜູ້ອ່ານວ່າໜ້ານີ້ຊ່ວຍໄດ້ບໍ່ ແລ້ວສົ່ງຄຳຕອບຂອງເຂົາເຈົ້າໄປຫາທີມເວັບໄຊ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ຄຳຖາມ",
+        "description": "ຖ້າປ່ອຍວ່າງຈະໃຊ້ຄຳຖາມຂອງເວັບໄຊ"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "ປຸ່ມ “ແມ່ນ”",
+        "description": "ຖ້າປ່ອຍວ່າງຈະໃຊ້ປ້າຍຊື່ຂອງເວັບໄຊ"
+      },
+      {
+        "attribute": "no-label",
+        "title": "ປຸ່ມ “ບໍ່”",
+        "description": "ຖ້າປ່ອຍວ່າງຈະໃຊ້ປ້າຍຊື່ຂອງເວັບໄຊ"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "ເຊື່ອງຊ່ອງຄຳເຫັນ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "ໃຫ້ຜູ້ອ່ານຕອບອີກໄດ້ໃນການເຂົ້າຊົມຄັ້ງດຽວກັນ"
+      }
+    ]
+  }
+}

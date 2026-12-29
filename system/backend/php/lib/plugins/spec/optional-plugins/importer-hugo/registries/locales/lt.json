@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importavimas iš Hugo",
+  "plugin.description": "Paverčia Hugo svetainę (GitHub saugyklą arba jos zip archyvą) nauja svetaine, po vieną puslapį kiekvienam turinio puslapiui."
+}

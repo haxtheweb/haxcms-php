@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mygtukas „Perdirbti su HAX“",
+  "plugin.description": "Prideda mygtuką „Perdirbti su HAX“ į kiekvieno puslapio poraštę, kad lankytojai galėtų atverti svetainės kopiją HAX, kai tai leidžia jos licencija.",
+  "plugin.enableOptions.region.title": "Kur dedamas mygtukas",
+  "plugin.enableOptions.region.description": "Svetainės temos poraštės sritis. Dauguma temų turi pagrindinę poraštę; kai kurios turi ir antrą.",
+  "plugin.enableOptions.region.options.footerPrimary": "Poraštė",
+  "plugin.enableOptions.region.options.footerSecondary": "Antra poraštė"
+}

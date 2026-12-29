@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémoni kaart",
+    "description": "Pokémon interaktiivse kaardina, mis pöördub ja näitab näitajaid, PokeAPI-st"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nimi või number (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Alusta näitajate poolelt",
+        "description": "Lugejad saavad kaarti ikka ümber pöörata"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kaardi sõnade keel",
+        "description": "Nimed, liik ja mängutekst; kui väli on tühi, siis lehe keel",
+        "options": {
+          "": "Lehe keel"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI aadress",
+        "description": "Ainult oma PokeAPI koopiale, mis võtit ei vaja (kaardid laaditakse lugejate brauserites)"
+      }
+    ]
+  }
+}

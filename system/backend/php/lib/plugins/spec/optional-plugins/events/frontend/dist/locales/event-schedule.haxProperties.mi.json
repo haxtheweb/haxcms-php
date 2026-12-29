@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ngā takahanga",
+    "description": "Ngā takahanga o tēnei pae: ngā mea e haere mai ana, he rārangi mahi, he marama, he takahanga kotahi rānei, he mea hou tonu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Upoko",
+        "description": "Te ingoa o tēnei hōtaka."
+      },
+      {
+        "property": "layout",
+        "title": "Tahora",
+        "description": "He rārangi poto a Meāke nei; ka whakarōpū te rārangi mahi i ngā takahanga mā te rā; he maramataka te marama.",
+        "options": {
+          "upcoming": "Meāke nei",
+          "agenda": "Rārangi mahi",
+          "month": "Marama",
+          "event": "Takahanga kotahi"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Rōpū",
+        "description": "Ko tēnei tīma, wāhanga, ara rānei anake, me tuhi pērā i te mata Takahanga. Ki te takoto kau, ka whakaatuhia katoatia."
+      },
+      {
+        "property": "category",
+        "title": "Kāwai",
+        "description": "Ko tēnei kāwai anake. Ki te takoto kau, ka whakaatuhia katoatia."
+      },
+      {
+        "property": "limit",
+        "title": "E hia",
+        "description": "Te maha rawa o ngā takahanga hei rārangi i te wā kotahi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Takahanga",
+        "description": "Mō Takahanga kotahi: tōna id. Ki te takoto kau, ka whakaatuhia te takahanga e whai ake ana."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Huna te hono ohauru"
+      }
+    ]
+  }
+}

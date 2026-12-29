@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Scoruri PageSpeed",
+  "plugin.description": "Afișează în setările SEO scorurile Lighthouse de la Google pentru viteză, accesibilitate, bune practici și SEO. Necesită o cheie API Google gratuită, care rămâne pe server.",
+  "settings.apiKey.title": "Cheie API PageSpeed Insights",
+  "settings.apiKey.description": "Gratuită din consola Google Cloud: activează API-ul PageSpeed Insights, apoi creează o cheie. Limitează cheia la acel API. Păstrată pe server; nu este trimisă niciodată către browsere."
+}

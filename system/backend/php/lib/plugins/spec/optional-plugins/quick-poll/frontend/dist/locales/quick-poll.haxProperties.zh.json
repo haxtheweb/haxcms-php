@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "投票",
+    "description": "没有标准答案的问题，重点在于看看大家是怎么回答的。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "问题",
+        "description": "向所有人提出的问题。没有标准答案。"
+      },
+      {
+        "property": "options",
+        "title": "选项",
+        "description": "供投票的选项。请至少添加两个。",
+        "properties": [
+          {
+            "property": "label",
+            "title": "选项"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "结果显示时间",
+        "description": "学习者何时可以看到大家的投票情况。",
+        "options": {
+          "after": "投票后",
+          "closed": "投票结束后",
+          "never": "仅限教师"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "截止时间",
+        "description": "投票停止的日期和时间。留空则投票一直开放。"
+      },
+      {
+        "property": "allowChange",
+        "title": "允许更改投票",
+        "description": "允许学习者在同一次访问中更改自己的投票。"
+      },
+      {
+        "property": "endpoint",
+        "title": "结果地址",
+        "description": "在 HAXcms 站点上请留空：“快速投票”插件会自动填入自己的地址。否则请填写一个能统计票数并返回总数的 http 或 https 地址。"
+      }
+    ]
+  }
+}

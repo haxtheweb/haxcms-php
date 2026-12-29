@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ఎడిటర్ నుండే Pokémon కోసం వెతికి, గణాంకాలు, సామర్థ్యాలు, అరుపులతో కూడిన ఇంటరాక్టివ్ కార్డులుగా చొప్పించండి.",
+  "settings.apiBase.title": "PokeAPI చిరునామా",
+  "settings.apiBase.description": "మీ సొంత PokeAPI కాపీని నడపకపోతే https://pokeapi.co/api/v2 గానే ఉంచండి",
+  "settings.apiKey.title": "మిర్రర్ కీ",
+  "settings.apiKey.description": "కీ అడిగే, స్వయంగా హోస్ట్ చేసిన మిర్రర్ కోసం మాత్రమే. PokeAPIకి కీ అవసరం లేదు. సర్వర్‌లో నిల్వ చేయబడుతుంది, మిర్రర్‌కు మాత్రమే పంపబడుతుంది",
+  "settings.apiKeyHeader.title": "మిర్రర్ కీ header",
+  "settings.apiKeyHeader.description": "మిర్రర్ కీని చదివే అభ్యర్థన header",
+  "settings.cacheHours.title": "Pokémon జాబితాను ఉంచే కాలం (గంటలు)",
+  "settings.cacheHours.description": "కాష్ చేయమని PokeAPI యాప్‌లను కోరుతుంది. నిల్వ చేసిన జాబితా ఇంత పాతదయ్యే వరకు శోధనలు దాన్నే ఉపయోగిస్తాయి"
+}

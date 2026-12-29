@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Corsi SCORM",
+  "plugin.description": "Aghjunghje un pacchettu SCORM à un situ è u face girà in una pagina, cunservendu a piazza è u risultatu d'ogni sculare.",
+  "plugin.staticFallback": "E copie statiche facenu girà i corsi è cunservanu a piazza d'ogni sculare in u so navigatore; per aghjunghje un pacchettu ci vole u servitore.",
+  "admin.panel.title": "Corsi SCORM",
+  "admin.panel.group": "Cuntenutu",
+  "merlin.scorm-add-course.option.title": "Aghjunghje un corsu SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Truvà un corsu in stu situ"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Peiling",
+    "description": "In fraach sûnder goed antwurd, dêr't it derom giet te sjen hoe't elkenien antwurde hat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Fraach",
+        "description": "Wat oan elkenien frege wurdt. Der is gjin goed antwurd."
+      },
+      {
+        "property": "options",
+        "title": "Opsjes",
+        "description": "De karren dêr't op stimd wurde kin. Foegje der op syn minst twa ta.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsje"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Útslach te sjen",
+        "description": "Wannear't in learling sjocht hoe't elkenien stimd hat.",
+        "options": {
+          "after": "Nei it stimmen",
+          "closed": "Neidat de peiling sletten is",
+          "never": "Allinnich de dosint"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Slút",
+        "description": "Datum en tiid dat it stimmen stopet. Lit leech foar in peiling dy't iepen bliuwt."
+      },
+      {
+        "property": "allowChange",
+        "title": "It feroarjen fan in stim tastean",
+        "description": "Lit in learling de eigen stim feroarje by itselde besite."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adres foar de útslach",
+        "description": "Lit leech op in HAXcms-webstek: de plugin Flugge peiling follet syn eigen adres yn. Oars in http- of https-adres dat stimmen telt en mei de totalen antwurdet."
+      }
+    ]
+  }
+}

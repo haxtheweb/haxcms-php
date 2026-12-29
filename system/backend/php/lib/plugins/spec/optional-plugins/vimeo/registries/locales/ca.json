@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Cerqueu a Vimeo des de l'editor i inseriu vídeos. El testimoni d'accés es queda al servidor.",
+  "settings.apiKey.title": "Testimoni d'accés de Vimeo",
+  "settings.apiKey.description": "Es desa al servidor; no s'envia mai als navegadors"
+}

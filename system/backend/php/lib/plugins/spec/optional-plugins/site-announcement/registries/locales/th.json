@@ -1,0 +1,20 @@
+{
+  "plugin.title": "ประกาศของเว็บไซต์",
+  "plugin.description": "แสดงข่าวหนึ่งบรรทัดที่ด้านบนของทุกหน้าในเว็บไซต์ ใช้ได้กับทุกธีม จนถึงวันสิ้นสุด ผู้เยี่ยมชมปิดได้",
+  "settings.title.title": "ชื่อเรื่อง",
+  "settings.title.description": "ข้อความนำตัวหนา เป็นข้อความธรรมดา (ไม่เกิน 120 อักขระ)",
+  "settings.text.title": "ข้อความ",
+  "settings.text.description": "เนื้อความประกาศ เป็นข้อความธรรมดา (ไม่เกิน 500 อักขระ)",
+  "settings.link.title": "ลิงก์",
+  "settings.link.description": "ไม่บังคับ ใช้ http(s), mailto หรือพาธในเว็บไซต์นี้",
+  "settings.linkText.title": "ข้อความของลิงก์",
+  "settings.linkText.description": "ค่าเริ่มต้นคือ “เรียนรู้เพิ่มเติม”",
+  "settings.variant.title": "รูปแบบ",
+  "settings.variant.options.brand": "สีของแบรนด์",
+  "settings.variant.options.neutral": "สีกลาง",
+  "settings.variant.options.success": "สำเร็จ",
+  "settings.variant.options.warning": "คำเตือน",
+  "settings.variant.options.danger": "อันตราย",
+  "settings.ends.title": "แสดงจนถึง",
+  "settings.ends.description": "วันสุดท้ายที่จะแสดง (YYYY-MM-DD) หากเว้นว่างจะแสดงจนกว่าจะนำออก"
+}

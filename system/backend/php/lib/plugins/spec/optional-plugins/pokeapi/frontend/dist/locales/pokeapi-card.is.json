@@ -1,0 +1,17 @@
+{
+  "loading": "Hleð {name}…",
+  "error": "Ekki tókst að hlaða „{name}“. Athugaðu nafnið eða númerið.",
+  "empty": "Veldu Pokémon eftir nafni eða númeri.",
+  "hp": "HP",
+  "number": "Númer {n}",
+  "artwork": "Mynd af {name}",
+  "showBack": "Sýna tölur",
+  "showFront": "Sýna framhlið",
+  "cry": "Spila kall",
+  "stats": "Grunntölur",
+  "abilities": "Hæfileikar",
+  "hidden": "falinn",
+  "height": "Hæð",
+  "weight": "Þyngd",
+  "types": "Gerðir"
+}

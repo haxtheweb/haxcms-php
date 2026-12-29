@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Maintenance mode",
+  "plugin.description": "Shows visitors a maintenance page and pauses plugin actions and scheduled jobs while admins work.",
+  "settings.on.title": "Maintenance mode on",
+  "settings.message.title": "Message for visitors",
+  "settings.pauseJobs.title": "Pause scheduled jobs"
+}

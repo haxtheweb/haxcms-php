@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Imeachtaí",
+  "plugin.description": "Coinníonn sé imeachtaí agus ionaid suímh in aon áit amháin, taispeánann sé iad ar leathanach ar bith agus ligeann sé do dhaoine liostáil leo ina bhféilire féin.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha na himeachtaí agus iompraíonn siad na comhaid féilire mar a bhí siad ag an bhfoilsiú deireanach; teastaíonn an freastalaí chun imeachtaí a chur in eagar.",
+  "settings.timeZone.title": "Crios ama",
+  "settings.timeZone.description": "An crios ina gclóscríobhtar agus ina dtaispeántar amanna, amhail America/New_York",
+  "admin.panel.title": "Imeachtaí",
+  "admin.panel.group": "Ábhar"
+}

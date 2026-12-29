@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ერთ ხედში აგროვებს სხვა საიტების RSS და Atom არხების უახლეს ჩანაწერებს.",
+  "plugin.staticFallback": "სტატიკური ასლები აჩვენებს იმას, რაც ბოლო გამოქვეყნებისას იყო.",
+  "settings.feeds.title": "არხები",
+  "settings.feeds.description": "თითო RSS ან Atom არხის მისამართი თითო ხაზზე",
+  "settings.minutes.title": "წუთები შემოწმებებს შორის",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "შიგთავსი"
+}

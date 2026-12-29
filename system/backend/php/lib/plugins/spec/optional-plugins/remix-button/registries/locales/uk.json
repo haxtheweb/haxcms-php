@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Кнопка «Ремікс у HAX»",
+  "plugin.description": "Додає кнопку «Ремікс у HAX» у нижній колонтитул кожної сторінки, щоб відвідувачі могли відкрити копію сайту в HAX, якщо це дозволяє ліцензія.",
+  "plugin.enableOptions.region.title": "Де розмістити кнопку",
+  "plugin.enableOptions.region.description": "Область нижнього колонтитула в темі сайту. У більшості тем є основний нижній колонтитул; у деяких є ще й другий.",
+  "plugin.enableOptions.region.options.footerPrimary": "Нижній колонтитул",
+  "plugin.enableOptions.region.options.footerSecondary": "Другий нижній колонтитул"
+}

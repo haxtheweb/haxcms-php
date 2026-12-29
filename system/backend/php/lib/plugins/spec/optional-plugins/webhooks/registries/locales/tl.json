@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mga webhook",
+  "plugin.description": "Nagpapadala ng nilagdaang JSON na mensahe sa sarili mong mga URL tuwing may pagbabago sa pahina o sa site.",
+  "settings.endpoints.title": "Ipadala sa",
+  "settings.endpoints.description": "Isang https na URL bawat linya",
+  "settings.secret.title": "Lihim sa paglagda",
+  "settings.secret.description": "May dalang X-HAX-Signature: sha256=<HMAC of the body> ang bawat mensahe"
+}

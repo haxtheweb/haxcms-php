@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Tadbirlar",
+  "plugin.description": "Saytning tadbirlari va oʻtkaziladigan joylarini bir joyda saqlaydi, ularni istalgan sahifada koʻrsatadi va odamlarga oʻz taqvimlarida obuna boʻlish imkonini beradi.",
+  "plugin.staticFallback": "Statik nusxalar tadbirlarni koʻrsatadi va taqvim fayllarini oxirgi nashrdagi holatida saqlaydi; tadbirlarni tahrirlash uchun server kerak.",
+  "settings.timeZone.title": "Vaqt mintaqasi",
+  "settings.timeZone.description": "Vaqtlar kiritiladigan va koʻrsatiladigan vaqt mintaqasi, masalan America/New_York",
+  "admin.panel.title": "Tadbirlar",
+  "admin.panel.group": "Kontent"
+}

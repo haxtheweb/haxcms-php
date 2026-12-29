@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Zoek Pokémon vanuit de editor en voeg ze in als interactieve kaarten met statistieken, vaardigheden en kreten.",
+  "settings.apiBase.title": "PokeAPI-adres",
+  "settings.apiBase.description": "Laat op https://pokeapi.co/api/v2 staan, tenzij je een eigen kopie van PokeAPI draait",
+  "settings.apiKey.title": "Sleutel van de mirror",
+  "settings.apiKey.description": "Alleen voor een zelfgehoste mirror die erom vraagt. PokeAPI zelf heeft geen sleutel nodig. Op de server bewaard en alleen naar de mirror gestuurd",
+  "settings.apiKeyHeader.title": "Header voor de mirrorsleutel",
+  "settings.apiKeyHeader.description": "De verzoekheader waaruit de mirror de sleutel leest",
+  "settings.cacheHours.title": "De Pokémonlijst bewaren gedurende (uren)",
+  "settings.cacheHours.description": "PokeAPI vraagt clients om te cachen. Zoekopdrachten gebruiken de opgeslagen lijst tot die zo oud is"
+}

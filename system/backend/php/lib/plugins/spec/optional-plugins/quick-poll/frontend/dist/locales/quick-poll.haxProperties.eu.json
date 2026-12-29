@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Inkesta",
+    "description": "Erantzun zuzenik ez duen galdera bat, non helburua guztiek nola erantzun duten ikustea den."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Galdera",
+        "description": "Guztiei galdetzen zaiena. Ez dago erantzun zuzenik."
+      },
+      {
+        "property": "options",
+        "title": "Aukerak",
+        "description": "Bozkatzeko aukerak. Gehitu gutxienez bi.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Aukera"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Emaitzak erakusteko unea",
+        "description": "Ikasleak noiz ikusten duen guztiek nola bozkatu duten.",
+        "options": {
+          "after": "Bozkatu ondoren",
+          "closed": "Inkesta itxi ondoren",
+          "never": "Irakaslearentzat bakarrik"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ixte-unea",
+        "description": "Bozketa amaitzen den data eta ordua. Utzi hutsik inkesta irekita egon dadin."
+      },
+      {
+        "property": "allowChange",
+        "title": "Baimendu botoa aldatzea",
+        "description": "Utzi ikasleari bisita berean botoa aldatzen."
+      },
+      {
+        "property": "endpoint",
+        "title": "Emaitzen helbidea",
+        "description": "Utzi hutsik HAXcms gune batean: Inkesta azkarra pluginak bere helbidea betetzen du. Bestela, botoak zenbatu eta guztizkoekin erantzuten duen http edo https helbide bat."
+      }
+    ]
+  }
+}

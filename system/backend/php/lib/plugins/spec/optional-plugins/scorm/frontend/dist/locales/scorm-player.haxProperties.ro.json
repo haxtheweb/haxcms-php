@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Curs SCORM",
+    "description": "O lecție SCORM care rulează pe pagină și păstrează locul și rezultatul fiecărui cursant."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titlu",
+        "description": "Afișat deasupra cursului. Lasă gol pentru titlul dat de pachet."
+      },
+      {
+        "property": "shape",
+        "title": "Formă",
+        "description": "Forma zonei în care rulează cursul.",
+        "options": {
+          "wide": "Lată (16:9)",
+          "classic": "Clasică (4:3)",
+          "tall": "Înaltă, pentru un curs care se derulează"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID-ul cursului",
+        "description": "Care dintre cursurile SCORM ale acestui site este afișat aici. Adaugă unul din Merlin cu Adaugă curs SCORM."
+      }
+    ]
+  }
+}

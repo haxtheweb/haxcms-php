@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Pikët e PageSpeed",
+  "plugin.description": "Shfaq te cilësimet SEO pikët e Google Lighthouse për shpejtësinë, aksesueshmërinë, praktikat më të mira dhe SEO. Kërkon një çelës API falas nga Google, i cili qëndron në server.",
+  "settings.apiKey.title": "Çelësi API i PageSpeed Insights",
+  "settings.apiKey.description": "Falas nga konsola e Google Cloud: ndizni PageSpeed Insights API, pastaj krijoni një çelës. Kufizojeni çelësin vetëm për atë API. Mbahet në server; nuk u dërgohet kurrë shfletuesve."
+}

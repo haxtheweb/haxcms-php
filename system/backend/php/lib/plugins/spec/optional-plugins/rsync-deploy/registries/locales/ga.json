@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Imlonnú rsync",
+  "plugin.description": "Cóipeálann sé an suíomh chuig do fhreastalaí gréasáin féin le rsync, ó chnaipe “Deploy now” nó tar éis gach sábhála.",
+  "settings.target.title": "Ceann scríbe",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Eochair phríobháideach SSH",
+  "settings.privateKey.description": "Stóráilte ar an bhfreastalaí amháin agus ní thaispeántar arís go deo í",
+  "settings.deployOnCommit.title": "Imlonnaigh tar éis gach sábhála",
+  "settings.deployOnCommit.description": "Cóipeálann sé an suíomh gach uair a shábháiltear athrú",
+  "settings.dryRun.title": "Rith trialach",
+  "settings.dryRun.description": "Taispeáin cad a chóipeálfaí gan é a chóipeáil",
+  "admin.panel.title": "Imlonnú rsync",
+  "admin.panel.group": "Foilsitheoireacht"
+}

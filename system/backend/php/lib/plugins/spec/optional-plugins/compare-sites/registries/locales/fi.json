@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vertaa sivustoja",
+  "plugin.description": "Näyttää sivu sivulta, miten samankaltaiset sivustot eroavat ja mikä niistä on todennäköisesti ensisijainen. Se ei koskaan muuta sivustoa.",
+  "admin.panel.title": "Vertaa sivustoja",
+  "admin.panel.group": "Ylläpito"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knop Remikse mei HAX",
+  "plugin.description": "Foeget in knop \"Remikse mei HAX\" ta oan de fuottekst fan elke side, sadat besikers in kopy fan de webstek yn HAX iepenje kinne as de lisinsje dat talit.",
+  "plugin.enableOptions.region.title": "Wêr't de knop komt",
+  "plugin.enableOptions.region.description": "It fuottekstgebiet fan it tema fan de webstek. De measte tema's hawwe de haadfuottekst; guon hawwe ek in twadde.",
+  "plugin.enableOptions.region.options.footerPrimary": "Fuottekst",
+  "plugin.enableOptions.region.options.footerSecondary": "Twadde fuottekst"
+}

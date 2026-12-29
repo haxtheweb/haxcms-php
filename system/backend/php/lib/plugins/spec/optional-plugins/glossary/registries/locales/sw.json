@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Faharasa",
+  "plugin.description": "Huweka faharasa ya tovuti na kueleza kila istilahi pale inapoonekana kwanza kwenye ukurasa.",
+  "plugin.staticFallback": "Kurasa zilizochapishwa hubeba kila ufafanuzi ndani ya ukurasa; ni kuhariri faharasa pekee kunakohitaji seva.",
+  "cli.list.summary": "Orodhesha faharasa ya tovuti"
+}

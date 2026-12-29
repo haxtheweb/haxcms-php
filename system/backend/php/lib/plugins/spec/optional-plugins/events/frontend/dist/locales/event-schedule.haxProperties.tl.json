@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Mga event",
+    "description": "Mga event ng site na ito: ang mga paparating, isang agenda, isang buwan o isang event, laging napapanahon."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pamuhatan",
+        "description": "Ang tawag sa iskedyul na ito."
+      },
+      {
+        "property": "layout",
+        "title": "Ayos",
+        "description": "Maikling listahan ang Paparating; pinapangkat ng agenda ang mga event ayon sa araw; kalendaryo ang buwan.",
+        "options": {
+          "upcoming": "Paparating",
+          "agenda": "Agenda",
+          "month": "Buwan",
+          "event": "Isang event"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupo",
+        "description": "Tanging ang team, seksyon o track na ito, na nakasulat gaya ng sa screen ng Mga event. Kapag walang laman, ipinapakita lahat."
+      },
+      {
+        "property": "category",
+        "title": "Kategorya",
+        "description": "Tanging ang kategoryang ito. Kapag walang laman, ipinapakita lahat."
+      },
+      {
+        "property": "limit",
+        "title": "Ilan",
+        "description": "Pinakamaraming event na ililista nang sabay."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Event",
+        "description": "Para sa Isang event: ang id nito. Kapag walang laman, ipinapakita ang susunod."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Itago ang link sa pag-subscribe"
+      }
+    ]
+  }
+}

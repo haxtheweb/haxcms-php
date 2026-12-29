@@ -1,0 +1,19 @@
+{
+  "signIn": "Oanmelde",
+  "userName": "Brûkersnamme",
+  "password": "Wachtwurd",
+  "wrongPassword": "Dy brûkersnamme en dat wachtwurd wurken net.",
+  "notReached": "Dizze webstek koe net berikt wurde. Probearje it nochris.",
+  "signInToContinue": "Meld jo oan om troch te gean",
+  "appWants": "In app wol dizze webstek út jo namme brûke. Meld jo oan om te sjen wêr't er om freget.",
+  "cannotApprove": "Dit fersyk kin net goedkard wurde",
+  "nothingApproved": "Der is neat goedkard. Jo kinne dizze side slute.",
+  "approve": "Goedkarre",
+  "doNotApprove": "Net goedkarre",
+  "approved": "Goedkard",
+  "notApproved": "Net goedkard",
+  "goingBack": "Jo wurde werom nei de app brocht.",
+  "answerNotReached": "Dat hat dizze webstek net berikt. Probearje it nochris.",
+  "letApp": "{app} tastean om dizze webstek út jo namme te brûken?",
+  "ifYouApprove": "As jo goedkarre, geane jo werom nei {address}. De app hat sels syn namme opjûn; dizze webstek hat dy net kontrolearre. Jo kinne dit altyd wer ynlûke by Plugins, OAuth."
+}

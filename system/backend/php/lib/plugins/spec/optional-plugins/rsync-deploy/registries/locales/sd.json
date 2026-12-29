@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ڊيپلاءِ",
+  "plugin.description": "«Deploy now» بٽڻ مان يا هر ڀيري محفوظ ڪرڻ کان پوءِ، rsync سان سائيٽ کي توهان جي پنهنجي ويب سرور تي ڪاپي ڪري ٿو.",
+  "settings.target.title": "منزل",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH پورٽ",
+  "settings.privateKey.title": "SSH خانگي ڪي",
+  "settings.privateKey.description": "صرف سرور تي محفوظ ٿئي ٿي ۽ ٻيهر ڪڏهن به نه ڏيکاربي",
+  "settings.deployOnCommit.title": "هر ڀيري محفوظ ڪرڻ کان پوءِ ڊيپلاءِ ڪريو",
+  "settings.deployOnCommit.description": "هر ڀيري تبديلي محفوظ ٿيڻ تي سائيٽ ڪاپي ڪري ٿو",
+  "settings.dryRun.title": "آزمائشي هلائڻ",
+  "settings.dryRun.description": "ڪاپي ڪرڻ کان سواءِ ڏيکاريو ته ڇا ڪاپي ٿيندو",
+  "admin.panel.title": "rsync ڊيپلاءِ",
+  "admin.panel.group": "اشاعت"
+}

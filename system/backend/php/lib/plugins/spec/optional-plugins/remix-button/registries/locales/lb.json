@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knapp „Mat HAX remixen“",
+  "plugin.description": "Setzt e Knapp „Mat HAX remixen“ an d'Fousszeil vun all Säit, fir datt Visiteuren eng Kopie vum Site an HAX opmaache kënnen, wann d'Lizenz dat erlaabt.",
+  "plugin.enableOptions.region.title": "Wou de Knapp higeet",
+  "plugin.enableOptions.region.description": "De Beräich vun der Fousszeil am Theme vum Site. Déi meescht Themes hunn d'Haaptfousszeil; anerer hunn och eng zweet.",
+  "plugin.enableOptions.region.options.footerPrimary": "Fousszeil",
+  "plugin.enableOptions.region.options.footerSecondary": "Zweet Fousszeil"
+}

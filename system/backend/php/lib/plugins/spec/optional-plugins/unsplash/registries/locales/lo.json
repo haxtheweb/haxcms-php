@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ຄົ້ນຫາ Unsplash ຈາກຕົວແກ້ໄຂ ແລະ ແຊກຮູບຖ່າຍແບບເປີດ. ຄີເຂົ້າເຖິງຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ຄີເຂົ້າເຖິງ Unsplash",
+  "settings.apiKey.description": "ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ"
+}

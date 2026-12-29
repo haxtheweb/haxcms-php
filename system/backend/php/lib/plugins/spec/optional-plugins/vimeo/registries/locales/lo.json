@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ຄົ້ນຫາ Vimeo ຈາກຕົວແກ້ໄຂ ແລະ ແຊກວິດີໂອ. ໂທເຄັນການເຂົ້າເຖິງຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ໂທເຄັນການເຂົ້າເຖິງ Vimeo",
+  "settings.apiKey.description": "ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ"
+}

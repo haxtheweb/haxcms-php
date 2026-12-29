@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-kort",
+    "description": "En Pokémon som et interaktivt kort, der vender for at vise dens statistik, fra PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Navn eller nummer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Start på statistiksiden",
+        "description": "Læsere kan stadig vende kortet"
+      },
+      {
+        "attribute": "lang",
+        "title": "Sproget i kortets tekst",
+        "description": "Navne, art og spiltekst; sidens sprog, når feltet er tomt",
+        "options": {
+          "": "Sidens sprog"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-adresse",
+        "description": "Kun til en selvhostet kopi af PokeAPI, der ikke kræver nøgle (kort indlæses i læsernes browsere)"
+      }
+    ]
+  }
+}

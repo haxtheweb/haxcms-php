@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémonkaart",
+    "description": "Een Pokémon als interactieve kaart die omdraait om de statistieken te tonen, van PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Naam of nummer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Beginnen aan de kant met statistieken",
+        "description": "Lezers kunnen de kaart nog steeds omdraaien"
+      },
+      {
+        "attribute": "lang",
+        "title": "Taal van de woorden op de kaart",
+        "description": "Namen, soort en speltekst; de taal van de pagina als je dit leeg laat",
+        "options": {
+          "": "Taal van de pagina"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-adres",
+        "description": "Alleen voor een zelfgehoste kopie van PokeAPI die geen sleutel nodig heeft (kaarten worden in de browsers van lezers geladen)"
+      }
+    ]
+  }
+}

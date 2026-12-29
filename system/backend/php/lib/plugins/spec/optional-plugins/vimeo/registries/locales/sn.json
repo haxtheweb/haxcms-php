@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Tsvaga paVimeo uri mumupepeti woisa mavhidhiyo. Access token inogara paseva.",
+  "settings.apiKey.title": "Access token yeVimeo",
+  "settings.apiKey.description": "Inochengetwa paseva; haimbotumirwi kumabhurawuza"
+}

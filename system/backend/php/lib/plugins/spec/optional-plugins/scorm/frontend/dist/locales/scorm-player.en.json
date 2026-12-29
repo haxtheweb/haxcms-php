@@ -1,4 +1,8 @@
 {
+  "addingFile": "Adding {file}…",
+  "onPage": "{course} is on the page.",
+  "courseNotAdded": "The course could not be added",
+  "uploadPackage": "Upload a SCORM package (.zip)",
   "course": "Course",
   "start": "Start",
   "resume": "Resume",

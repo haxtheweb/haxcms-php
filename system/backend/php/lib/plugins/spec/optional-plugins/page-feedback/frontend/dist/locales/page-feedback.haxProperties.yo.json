@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Èsì nípa ojú-ìwé",
+    "description": "Ó ń béèrè lọ́wọ́ àwọn òǹkàwé bóyá ojú-ìwé náà ràn wọ́n lọ́wọ́, ó sì ń fi ìdáhùn wọn ránṣẹ́ sí ẹgbẹ́ ojú-òpó"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Ìbéèrè",
+        "description": "Ìbéèrè ti ojú-òpó tí a bá fi sílẹ̀ ní òfo"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bọ́tìnì Bẹ́ẹ̀ni",
+        "description": "Àmì-orúkọ ti ojú-òpó tí a bá fi sílẹ̀ ní òfo"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Bọ́tìnì Bẹ́ẹ̀kọ́",
+        "description": "Àmì-orúkọ ti ojú-òpó tí a bá fi sílẹ̀ ní òfo"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fi àpótí àsọyé pamọ́"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Jẹ́ kí òǹkàwé tún dáhùn nínú ìbẹ̀wò kan náà"
+      }
+    ]
+  }
+}

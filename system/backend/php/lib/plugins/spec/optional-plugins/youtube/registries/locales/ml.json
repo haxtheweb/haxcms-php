@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ YouTube-ൽ തിരഞ്ഞ് വീഡിയോകൾ ചേർക്കുക, അവയുടെ ദൈർഘ്യവും ക്യാപ്ഷനുകളും റിപ്പോർട്ടുകളിൽ കാണുക. API കീ സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "YouTube Data API കീ",
+  "settings.apiKey.description": "Google Cloud console-ൽ നിന്ന് (YouTube Data API v3). സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fontes RSS e Atom",
+  "plugin.description": "Publica rss.xml e atom.xml coas páxinas máis novas, para que os lectores poidan seguir o sitio.",
+  "settings.limit.title": "Páxinas na fonte",
+  "settings.limit.description": "As páxinas máis novas por data de creación",
+  "settings.fullContent.title": "Contido completo das páxinas en Atom",
+  "settings.fullContent.description": "Desactivado: Atom só leva o resumo"
+}

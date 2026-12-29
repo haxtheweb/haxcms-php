@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Poll",
+    "description": "A question with no right answer, where the point is seeing how everyone answered."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Question",
+        "description": "What everyone is asked. There is no right answer."
+      },
+      {
+        "property": "options",
+        "title": "Options",
+        "description": "The choices to vote on. Add at least two.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Option"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Results show",
+        "description": "When a learner sees how everyone voted.",
+        "options": {
+          "after": "After voting",
+          "closed": "After the poll closes",
+          "never": "Instructor only"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Closes",
+        "description": "Date and time voting stops. Leave empty for a poll that stays open."
+      },
+      {
+        "property": "allowChange",
+        "title": "Allow changing a vote",
+        "description": "Let a learner change their vote during the same visit."
+      },
+      {
+        "property": "endpoint",
+        "title": "Results address",
+        "description": "Leave empty on a HAXcms site: the Quick poll plugin fills in its own address. Otherwise an http or https address that counts votes and answers with the totals."
+      }
+    ]
+  }
+}

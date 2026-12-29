@@ -1,0 +1,17 @@
+{
+  "plugin.title": "لاګ",
+  "plugin.description": "د HAXcms او د هغه د پلگ انونو د سرور اړخ خبرداریو او تېروتنو تاریخچه ساتي، د یوې صفحې سره چې پاڼه په پاڼه یې وګورئ، ړنګ یې کړئ او صادر یې کړئ.",
+  "settings.maxEntries.title": "د ساتلو وړ ثبتونو شمېر",
+  "settings.maxEntries.description": "که شمېر له دې زیات شي، تر ټولو زاړه ثبتونه لرې کېږي",
+  "settings.level.title": "تر ټولو ټیټه ساتل کېدونکې کچه",
+  "settings.level.description": "په ډیفالټ توګه خبرداري او تېروتنې؛ «معلومات» هر څه ساتي، ترڅو د کار پر مهال یو محلي نصب وڅارئ",
+  "settings.level.options.info": "معلومات",
+  "settings.level.options.warn": "خبرداري",
+  "settings.level.options.error": "تېروتنې",
+  "settings.traces.title": "د تعقیب ریکارډونه ثبتول",
+  "settings.traces.description": "د هرې معاملې تعقیب ریکارډ وساتئ: هر hook، د ذخیرې ساحه، د سایټ قلف او هر لوستل یا لیکل شوی فایل. د کار پر مهال د محلي نصب یا ازمایښتي ځای پرځای کولو لپاره؛ په ډیفالټ توګه بند دی",
+  "settings.maxTraces.title": "د ساتلو وړ تعقیب ریکارډونو شمېر",
+  "settings.maxTraces.description": "که شمېر له دې زیات شي، تر ټولو زاړه تعقیب ریکارډونه لرې کېږي",
+  "admin.panel.title": "لاګ",
+  "admin.panel.group": "اداره"
+}

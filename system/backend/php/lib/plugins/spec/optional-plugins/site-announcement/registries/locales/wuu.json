@@ -1,0 +1,20 @@
+{
+  "plugin.title": "网站公告",
+  "plugin.description": "勿管啥主题，辣网站每只页面顶头显示一行消息，到结束日脚为止；访客好拿伊关脱。",
+  "settings.title.title": "标题",
+  "settings.title.description": "开头个粗体引语，纯文本（最多 120 个字符）。",
+  "settings.text.title": "文字",
+  "settings.text.description": "公告内容，纯文本（最多 500 个字符）。",
+  "settings.link.title": "链接",
+  "settings.link.description": "可以勿填。http(s)、mailto 或者搿个网站上个路径。",
+  "settings.linkText.title": "链接文字",
+  "settings.linkText.description": "默认是“了解更多”。",
+  "settings.variant.title": "样式",
+  "settings.variant.options.brand": "品牌",
+  "settings.variant.options.neutral": "中性",
+  "settings.variant.options.success": "成功",
+  "settings.variant.options.warning": "警告",
+  "settings.variant.options.danger": "危险",
+  "settings.ends.title": "显示到",
+  "settings.ends.description": "最后显示个日脚（YYYY-MM-DD）。空白：一直显示到删脱。"
+}

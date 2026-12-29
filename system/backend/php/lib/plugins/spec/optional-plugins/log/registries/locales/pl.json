@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Dziennik",
+  "plugin.description": "Przechowuje historię ostrzeżeń i błędów serwera z HAXcms i jego wtyczek, z ekranem do przeglądania, usuwania i eksportowania.",
+  "settings.maxEntries.title": "Liczba przechowywanych wpisów",
+  "settings.maxEntries.description": "Najstarsze wpisy ponad tę liczbę są usuwane",
+  "settings.level.title": "Najniższy zapisywany poziom",
+  "settings.level.description": "Domyślnie ostrzeżenia i błędy; poziom informacji zachowuje wszystko, do obserwowania lokalnej instalacji podczas pracy",
+  "settings.level.options.info": "Informacja",
+  "settings.level.options.warn": "Ostrzeżenia",
+  "settings.level.options.error": "Błędy",
+  "settings.traces.title": "Rejestruj ślady",
+  "settings.traces.description": "Przechowuj ślad każdej transakcji: każdy hook, zakres magazynu, blokadę witryny oraz każdy odczytany lub zapisany plik. Dla lokalnej instalacji lub wdrożenia testowego podczas pracy; domyślnie wyłączone",
+  "settings.maxTraces.title": "Liczba przechowywanych śladów",
+  "settings.maxTraces.description": "Najstarsze ślady ponad tę liczbę są usuwane",
+  "admin.panel.title": "Dziennik",
+  "admin.panel.group": "Administracja"
+}

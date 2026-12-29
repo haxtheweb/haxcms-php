@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Ji edîtorê li Flickr bigere û wêneyên li gorî lîsansê hatine parzûnkirin têxe. Mifteya API li ser serverê dimîne.",
+  "settings.apiKey.title": "Mifteya API ya Flickr",
+  "settings.apiKey.description": "Li ser serverê tê tomarkirin; qet ji gerokan re nayê şandin"
+}

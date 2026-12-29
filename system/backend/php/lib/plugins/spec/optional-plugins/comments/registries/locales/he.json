@@ -1,0 +1,17 @@
+{
+  "plugin.title": "תגובות",
+  "plugin.description": "מאפשר לקוראים להגיב בסוף דף. תגובות של מבקרים ממתינות עד שעורך מאשר אותן.",
+  "plugin.staticFallback": "עותקים סטטיים מציגים את התגובות המאושרות כפי שהיו בזמן הפרסום; כתיבת תגובות וניהולן דורשים את השרת.",
+  "settings.guestComments.title": "מבקרים יכולים להגיב",
+  "settings.guestComments.description": "אנשים שאינם מחוברים יכולים להגיב בציון שם. התגובות שלהם תמיד ממתינות לבדיקה",
+  "settings.moderation.title": "השארת תגובות חדשות בהמתנה לבדיקה",
+  "settings.moderation.description": "גם תגובות של אנשים מחוברים שאינם עורכים ממתינות",
+  "settings.anonymousRead.title": "מבקרים יכולים לקרוא תגובות",
+  "settings.anonymousRead.description": "אנשים שאינם מחוברים רואים תגובות מאושרות",
+  "settings.snapshot.title": "הכללת תגובות מאושרות בדפים שפורסמו",
+  "settings.snapshot.description": "באחסון סטטי התגובות מוצגות כפי שהיו בזמן הפרסום",
+  "settings.maxPerHour.title": "תגובות מבקרים לשעה",
+  "settings.maxPerHour.description": "המספר המרבי שהאתר כולו מקבל בשעה; 0 ללא הגבלה",
+  "admin.panel.title": "תגובות",
+  "admin.panel.group": "תוכן"
+}

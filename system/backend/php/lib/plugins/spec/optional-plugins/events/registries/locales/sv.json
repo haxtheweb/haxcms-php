@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Evenemang",
+  "plugin.description": "Håller en webbplats evenemang och platser samlade, visar dem på valfri sida och låter folk prenumerera i sin egen kalender.",
+  "plugin.staticFallback": "Statiska kopior visar evenemangen och har med kalenderfilerna som de var vid senaste publiceringen; att redigera evenemang kräver servern.",
+  "settings.timeZone.title": "Tidszon",
+  "settings.timeZone.description": "Tidszonen som tider skrivs in och visas i, till exempel America/New_York",
+  "admin.panel.title": "Evenemang",
+  "admin.panel.group": "Innehåll"
+}

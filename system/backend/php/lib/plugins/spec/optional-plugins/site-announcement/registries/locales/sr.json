@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Обавештење на сајту",
+  "plugin.description": "Приказује један ред вести на врху сваке странице сајта, на свакој теми, до крајњег датума; посетиоци могу да га затворе.",
+  "settings.title.title": "Наслов",
+  "settings.title.description": "Подебљани увод, обичан текст (до 120 знакова).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Само обавештење, обичан текст (до 500 знакова).",
+  "settings.link.title": "Веза",
+  "settings.link.description": "Необавезно. http(s), mailto или путања на овом сајту.",
+  "settings.linkText.title": "Текст везе",
+  "settings.linkText.description": "Подразумевано „Сазнај више“.",
+  "settings.variant.title": "Стил",
+  "settings.variant.options.brand": "Бренд",
+  "settings.variant.options.neutral": "Неутрално",
+  "settings.variant.options.success": "Успех",
+  "settings.variant.options.warning": "Упозорење",
+  "settings.variant.options.danger": "Опасност",
+  "settings.ends.title": "Приказуј до",
+  "settings.ends.description": "Последњи дан приказивања (YYYY-MM-DD). Празно: док се не уклони."
+}

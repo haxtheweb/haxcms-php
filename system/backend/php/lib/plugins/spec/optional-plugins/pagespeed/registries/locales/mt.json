@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Punteġġi ta' PageSpeed",
+  "plugin.description": "Juri fis-settings tas-SEO l-punteġġi Lighthouse ta' Google għall-veloċità, l-aċċessibbiltà, l-aħjar prattiki u s-SEO. Jeħtieġ ċavetta API ta' Google b'xejn, li tibqa' fuq is-server.",
+  "settings.apiKey.title": "Ċavetta API ta' PageSpeed Insights",
+  "settings.apiKey.description": "B'xejn mill-console ta' Google Cloud: ixgħel il-PageSpeed Insights API, imbagħad oħloq ċavetta. Illimita ċ-ċavetta għal dik l-API. Tinżamm fuq is-server; qatt ma tintbagħat lill-browsers."
+}

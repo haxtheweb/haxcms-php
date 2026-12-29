@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ಇತರ ಆ್ಯಪ್‌ಗಳು ವ್ಯಕ್ತಿಯ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಗೆ, ಅವರು ಅನುಮೋದಿಸುವ, ಸೀಮಿತ ವ್ಯಾಪ್ತಿಯ ಮತ್ತು ಹಿಂಪಡೆಯಬಹುದಾದ ಟೋಕನ್‌ಗಳಿಂದ ಅವರ ಪರವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು ಅವಕಾಶ ನೀಡುತ್ತದೆ.",
+  "settings.issuer.title": "ನೀಡುವವರ URL",
+  "settings.issuer.description": "ಈ HAXcms ನ ಸಾರ್ವಜನಿಕ ಮೂಲ URL (https://cms.example.edu). ಕಡ್ಡಾಯ: ಓದಲು core ನಲ್ಲಿ ಇನ್ನೂ ಸಿಸ್ಟಮ್ ಮಟ್ಟದ ಸಾರ್ವಜನಿಕ URL ಇಲ್ಲ",
+  "settings.accessTokenMinutes.title": "ಪ್ರವೇಶ ಟೋಕನ್‌ಗಳ ಅವಧಿ (ನಿಮಿಷಗಳು)",
+  "settings.accessTokenMinutes.description": "ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಕಡಿಮೆ; ಆ್ಯಪ್‌ಗಳು ಹೊಸದನ್ನು ತಾವಾಗಿಯೇ ಪಡೆಯುತ್ತವೆ",
+  "settings.refreshTokenDays.title": "ರಿಫ್ರೆಶ್ ಟೋಕನ್‌ಗಳ ಅವಧಿ (ದಿನಗಳು)",
+  "settings.refreshTokenDays.description": "ಪ್ರತಿ ಬಳಕೆಯೂ ರಿಫ್ರೆಶ್ ಟೋಕನ್ ಅನ್ನು ಬದಲಿಸುತ್ತದೆ (ಆವರ್ತನೆ)",
+  "settings.dynamicRegistration.title": "ಆ್ಯಪ್‌ಗಳು ತಾವಾಗಿಯೇ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಲು ಬಿಡಿ",
+  "settings.dynamicRegistration.description": "RFC 7591. ಮೊದಲೇ ನೋಂದಾಯಿಸಲಾಗದ ಕನೆಕ್ಟರ್‌ಗಳಿಗೆ ಅಗತ್ಯ; ನೀವು ಆರಿಸುವವರೆಗೆ ಆಫ್",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ಆಡಳಿತ"
+}

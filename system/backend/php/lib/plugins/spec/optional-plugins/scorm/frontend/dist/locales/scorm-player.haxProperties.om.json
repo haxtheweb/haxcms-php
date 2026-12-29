@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Koorsii SCORM",
+    "description": "Barumsa SCORM fuula irratti taphatuu fi bakkaa fi bu'aa barataa hundaa eegu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Mata duree",
+        "description": "Koorsii gubbaatti mul'ata. Mata duree paakeejiin ofii kennu fayyadamuuf duwwaa dhiisi."
+      },
+      {
+        "property": "shape",
+        "title": "Boca",
+        "description": "Boca naannoo koorsiin itti taphatu.",
+        "options": {
+          "wide": "Bal'aa (16:9)",
+          "classic": "Kilaasikii (4:3)",
+          "tall": "Dheeraa, koorsii gadi siqfamuuf"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID koorsii",
+        "description": "Koorsiiwwan SCORM marsariitii kanaa keessaa isa kam akka agarsiisu. Merlin irraa «Koorsii SCORM dabali» fayyadamuun dabali."
+      }
+    ]
+  }
+}

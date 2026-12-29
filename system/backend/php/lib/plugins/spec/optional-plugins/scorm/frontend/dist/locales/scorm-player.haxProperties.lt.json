@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kursas",
+    "description": "SCORM pamoka, kuri paleidžiama puslapyje ir išsaugo kiekvieno besimokančiojo vietą bei rezultatą."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pavadinimas",
+        "description": "Rodomas virš kurso. Palikite tuščią, jei norite pavadinimo, kurį nurodo pats paketas."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Srities, kurioje paleidžiamas kursas, forma.",
+        "options": {
+          "wide": "Plati (16:9)",
+          "classic": "Klasikinė (4:3)",
+          "tall": "Aukšta – slenkamam kursui"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurso ID",
+        "description": "Kurį iš šios svetainės SCORM kursų rodyti. Pridėkite kursą per Merlin komanda „Pridėti SCORM kursą“."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Események",
+  "plugin.description": "Egy helyen tartja a webhely eseményeit és helyszíneit, bármelyik oldalon megjeleníti őket, és lehetővé teszi, hogy az emberek saját naptárukban feliratkozzanak rájuk.",
+  "plugin.staticFallback": "A statikus másolatok az utolsó közzétételkori állapot szerint mutatják az eseményeket és tartalmazzák a naptárfájlokat; az események szerkesztéséhez kiszolgáló kell.",
+  "settings.timeZone.title": "Időzóna",
+  "settings.timeZone.description": "Az a zóna, amelyben az időpontokat beírják és megjelenítik, például America/New_York",
+  "admin.panel.title": "Események",
+  "admin.panel.group": "Tartalom"
+}

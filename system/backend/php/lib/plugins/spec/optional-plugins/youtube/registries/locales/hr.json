@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Pretražujte YouTube iz uređivača i umećite videozapise, a u Izvješćima pogledajte njihovo trajanje i titlove. API ključ ostaje na poslužitelju.",
+  "settings.apiKey.title": "YouTube Data API ključ",
+  "settings.apiKey.description": "Iz Google Cloud konzole (YouTube Data API v3). Čuva se na poslužitelju; nikad se ne šalje preglednicima."
+}

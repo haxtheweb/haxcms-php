@@ -1,0 +1,17 @@
+{
+  "loading": "Đang tải {name}…",
+  "error": "Không tải được “{name}”. Hãy kiểm tra tên hoặc số.",
+  "empty": "Chọn một Pokémon theo tên hoặc số.",
+  "hp": "HP",
+  "number": "Số {n}",
+  "artwork": "Tranh vẽ {name}",
+  "showBack": "Hiện chỉ số",
+  "showFront": "Hiện mặt trước",
+  "cry": "Phát tiếng kêu",
+  "stats": "Chỉ số cơ bản",
+  "abilities": "Khả năng",
+  "hidden": "ẩn",
+  "height": "Chiều cao",
+  "weight": "Cân nặng",
+  "types": "Hệ"
+}

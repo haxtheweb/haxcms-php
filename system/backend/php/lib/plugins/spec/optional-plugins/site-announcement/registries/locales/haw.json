@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Hoʻolaha kahua",
+  "plugin.description": "Hōʻike i hoʻokahi lālani nūhou ma luna o kēlā me kēia ʻaoʻao o ke kahua, ma nā kumuhana a pau, a hiki i ka lā hope; hiki i nā malihini ke pani.",
+  "settings.title.title": "Poʻo inoa",
+  "settings.title.description": "Hoʻomaka mānoanoa, kikokikona maʻemaʻe (a hiki i 120 hua).",
+  "settings.text.title": "Kikokikona",
+  "settings.text.description": "Ka hoʻolaha, kikokikona maʻemaʻe (a hiki i 500 hua).",
+  "settings.link.title": "Loulou",
+  "settings.link.description": "Koho. http(s), mailto, a i ʻole he ala ma kēia kahua.",
+  "settings.linkText.title": "Kikokikona loulou",
+  "settings.linkText.description": "ʻO \"E aʻo hou aku\" ka paʻamau.",
+  "settings.variant.title": "Kaila",
+  "settings.variant.options.brand": "Māka",
+  "settings.variant.options.neutral": "Waena",
+  "settings.variant.options.success": "Kūleʻa",
+  "settings.variant.options.warning": "ʻŌlelo aʻo",
+  "settings.variant.options.danger": "Pōʻino",
+  "settings.ends.title": "Hōʻike a hiki i",
+  "settings.ends.description": "Ka lā hope e hōʻike ai (YYYY-MM-DD). Hakahaka: a hiki i ka wehe ʻia ʻana."
+}

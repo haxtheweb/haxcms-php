@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed אָפּשאַצונגען",
+  "plugin.description": "ווײַזט אין די SEO־באַשטימונגען Google־ס Lighthouse־אָפּשאַצונגען פֿאַר גיכקייט, צוטריטלעכקייט, בעסטע פּראַקטיקן און SEO. מע דאַרף אַן אומזיסטן Google API־שליסל, וואָס בלײַבט אויפֿן סערווער.",
+  "settings.apiKey.title": "PageSpeed Insights API־שליסל",
+  "settings.apiKey.description": "אומזיסט פֿון דער Google Cloud קאָנסאָל: צינדט אָן די PageSpeed Insights API, דערנאָך מאַכט אַ שליסל. באַגרענעצט דעם שליסל צו דער API. אָפּגעהיט אויפֿן סערווער; קיינמאָל נישט געשיקט צו בראַוזערס."
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Anunsyo ng site",
+  "plugin.description": "Nagpapakita ng isang linya ng balita sa itaas ng bawat pahina ng site, sa anumang tema, hanggang sa petsa ng pagtatapos; puwede itong isara ng mga bisita.",
+  "settings.title.title": "Pamagat",
+  "settings.title.description": "Naka-bold na pambungad, plain text (hanggang 120 karakter).",
+  "settings.text.title": "Teksto",
+  "settings.text.description": "Ang anunsyo, plain text (hanggang 500 karakter).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Opsyonal. http(s), mailto, o path sa site na ito.",
+  "settings.linkText.title": "Teksto ng link",
+  "settings.linkText.description": "\"Alamin pa\" ang default.",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Brand",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Tagumpay",
+  "settings.variant.options.warning": "Babala",
+  "settings.variant.options.danger": "Panganib",
+  "settings.ends.title": "Ipakita hanggang",
+  "settings.ends.description": "Huling araw na ipapakita ito (YYYY-MM-DD). Walang laman: hanggang alisin."
+}

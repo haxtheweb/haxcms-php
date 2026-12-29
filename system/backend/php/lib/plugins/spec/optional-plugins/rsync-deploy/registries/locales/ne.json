@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync डिप्लोय",
+  "plugin.description": "rsync प्रयोग गरेर साइटलाई तपाईंको आफ्नै वेब सर्भरमा प्रतिलिपि गर्छ, “Deploy now” बटनबाट वा हरेकपटक सुरक्षित गरेपछि।",
+  "settings.target.title": "गन्तव्य",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH पोर्ट",
+  "settings.privateKey.title": "SSH निजी कुञ्जी",
+  "settings.privateKey.description": "सर्भरमा मात्र भण्डारण गरिन्छ र फेरि कहिल्यै देखाइँदैन",
+  "settings.deployOnCommit.title": "हरेकपटक सुरक्षित गरेपछि डिप्लोय गर्नुहोस्",
+  "settings.deployOnCommit.description": "हरेकपटक परिवर्तन सुरक्षित हुँदा साइट प्रतिलिपि गर्छ",
+  "settings.dryRun.title": "ड्राई रन",
+  "settings.dryRun.description": "प्रतिलिपि नगरी के-के प्रतिलिपि हुने थियो भनी देखाउनुहोस्",
+  "admin.panel.title": "rsync डिप्लोय",
+  "admin.panel.group": "प्रकाशन"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Добавя Google Analytics към публикуваните страници след съгласието на посетителя, като използва идентификатора за измерване, зададен за всеки сайт.",
+  "settings.measurementId.title": "Идентификатор за Google Analytics",
+  "settings.measurementId.description": "Вашият идентификатор за измерване (G-XXXXXXXXXX или стар UA-XXXXX-Y). Анализът се зарежда само след съгласието на посетителите."
+}

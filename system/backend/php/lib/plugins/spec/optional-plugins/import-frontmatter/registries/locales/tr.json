@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Ön bilgi içe aktarma (YAML, TOML, JSON)",
+  "plugin.description": "Site içe aktarıcıları için sayfa ön bilgisini ve site yapılandırmasını (YAML, TOML veya JSON) veri olarak okur."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Jibgħat messaġġ JSON iffirmat lill-URLs tiegħek kull meta tinbidel paġna jew is-sit.",
+  "settings.endpoints.title": "Ibgħat lil",
+  "settings.endpoints.description": "URL https wieħed f'kull linja",
+  "settings.secret.title": "Sigriet tal-firma",
+  "settings.secret.description": "Kull messaġġ iġorr X-HAX-Signature: sha256=<HMAC of the body>"
+}

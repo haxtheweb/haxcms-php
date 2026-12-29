@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Kunigas la plej novajn afiŝojn el RSS- kaj Atom-fluoj de aliaj retejoj en unu vido.",
+  "plugin.staticFallback": "Statikaj kopioj montras tion, kio estis tie je la lasta publikigo.",
+  "settings.feeds.title": "Fluoj",
+  "settings.feeds.description": "La adreso de unu RSS- aŭ Atom-fluo sur ĉiu linio",
+  "settings.minutes.title": "Minutoj inter kontroloj",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Enhavo"
+}

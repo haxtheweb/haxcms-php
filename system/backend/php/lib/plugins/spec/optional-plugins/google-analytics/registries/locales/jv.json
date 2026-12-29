@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Nambahake Google Analytics ing kaca sing diterbitake sawise pengunjung setuju, nganggo id pangukuran sing disetel kanggo saben situs.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Id pangukuran sampeyan (G-XXXXXXXXXX, utawa UA-XXXXX-Y versi lawas). Analytics mung dimuat sawise pengunjung setuju."
+}

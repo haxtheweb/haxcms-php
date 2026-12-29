@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "他のアプリが、パスワードではなく本人が承認したトークンを使って代理で操作できるようにします。トークンは権限の範囲が限定され、取り消すこともできます。",
+  "settings.issuer.title": "発行者の URL",
+  "settings.issuer.description": "この HAXcms の公開ベース URL です（https://cms.example.edu）。必須です。コアにはまだ、読み取れるシステム全体の公開 URL がありません",
+  "settings.accessTokenMinutes.title": "アクセストークンの有効期間（分）",
+  "settings.accessTokenMinutes.description": "意図的に短くしています。クライアント側で自動的に更新されます",
+  "settings.refreshTokenDays.title": "リフレッシュトークンの有効期間（日）",
+  "settings.refreshTokenDays.description": "使用するたびにリフレッシュトークンが置き換わります（ローテーション）",
+  "settings.dynamicRegistration.title": "アプリの自己登録を許可する",
+  "settings.dynamicRegistration.description": "RFC 7591。事前登録できないコネクターに必要です。選択するまではオフです",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "管理"
+}

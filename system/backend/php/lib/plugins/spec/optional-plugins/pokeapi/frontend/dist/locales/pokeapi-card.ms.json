@@ -1,0 +1,17 @@
+{
+  "loading": "Memuatkan {name}…",
+  "error": "Tidak dapat memuatkan “{name}”. Semak nama atau nombornya.",
+  "empty": "Pilih Pokémon mengikut nama atau nombor.",
+  "hp": "HP",
+  "number": "Nombor {n}",
+  "artwork": "Lukisan {name}",
+  "showBack": "Tunjukkan statistik",
+  "showFront": "Tunjukkan bahagian depan",
+  "cry": "Mainkan bunyi",
+  "stats": "Statistik asas",
+  "abilities": "Kebolehan",
+  "hidden": "tersembunyi",
+  "height": "Tinggi",
+  "weight": "Berat",
+  "types": "Jenis"
+}

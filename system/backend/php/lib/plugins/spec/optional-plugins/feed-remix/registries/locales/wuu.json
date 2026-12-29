@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "拿其他网站 RSS 搭 Atom 订阅源个最新文章集中到一个视图里。",
+  "plugin.staticFallback": "静态副本显示上趟发布辰光个内容。",
+  "settings.feeds.title": "订阅源",
+  "settings.feeds.description": "每行一个 RSS 或者 Atom 订阅源个地址",
+  "settings.minutes.title": "检查间隔(分钟)",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "内容"
+}

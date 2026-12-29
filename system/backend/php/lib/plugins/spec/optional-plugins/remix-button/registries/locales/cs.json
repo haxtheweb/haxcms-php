@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tlačítko „Remixovat s HAX“",
+  "plugin.description": "Přidá do zápatí každé stránky tlačítko „Remixovat s HAX“, aby si návštěvníci mohli otevřít kopii webu v HAX, pokud to jeho licence dovoluje.",
+  "plugin.enableOptions.region.title": "Kam tlačítko patří",
+  "plugin.enableOptions.region.description": "Oblast zápatí v motivu webu. Většina motivů má hlavní zápatí; některé mají i druhé.",
+  "plugin.enableOptions.region.options.footerPrimary": "Zápatí",
+  "plugin.enableOptions.region.options.footerSecondary": "Druhé zápatí"
+}

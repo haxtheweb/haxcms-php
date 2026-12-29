@@ -1,0 +1,19 @@
+{
+  "signIn": "Içeri gir",
+  "userName": "Ulanyjy ady",
+  "password": "Parol",
+  "wrongPassword": "Bu ulanyjy ady we parol gabat gelmedi.",
+  "notReached": "Bu saýta baryp bolmady. Gaýtadan synanyşyň.",
+  "signInToContinue": "Dowam etmek üçin içeri giriň",
+  "appWants": "Bir programma bu saýty siziň adyňyzdan ulanmak isleýär. Nämeleri soraýandygyny görmek üçin içeri giriň.",
+  "cannotApprove": "Bu haýyşy tassyklap bolmaýar",
+  "nothingApproved": "Hiç zat tassyklanmady. Bu sahypany ýapyp bilersiňiz.",
+  "approve": "Tassykla",
+  "doNotApprove": "Tassyklama",
+  "approved": "Tassyklandy",
+  "notApproved": "Tassyklanmady",
+  "goingBack": "Sizi programma gaýtaryp eltýäris.",
+  "answerNotReached": "Ol bu saýta baryp ýetmedi. Gaýtadan synanyşyň.",
+  "letApp": "{app} programmasyna bu saýty siziň adyňyzdan ulanmaga rugsat bereliňmi?",
+  "ifYouApprove": "Tassyklasaňyz, {address} salgysyna gaýdyp bararsyňyz. Programma adyny özi aýtdy; bu saýt ony barlamady. Muny islendik wagt Pluginler, OAuth bölüminde yzyna alyp bilersiňiz."
+}

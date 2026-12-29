@@ -1,0 +1,17 @@
+{
+  "comments": "Yorumlar",
+  "noneYet": "Henüz yorum yok.",
+  "someone": "Biri",
+  "waiting": "İnceleme bekliyor",
+  "afterApproval": "Adınız ve yorumunuz, bir editör onayladıktan sonra burada görünür.",
+  "post": "Yorumu gönder",
+  "add": "Yorum ekle",
+  "yourName": "Adınız",
+  "leaveEmpty": "Burayı boş bırakın",
+  "nameFirst": "Önce adınızı yazın.",
+  "commentFirst": "Önce bir yorum yazın.",
+  "notReached": "Bu, siteye ulaşmadı. Bağlantınızı kontrol edip tekrar deneyin.",
+  "notTaken": "Site şu anda yorumunuzu alamadı. Lütfen birazdan tekrar deneyin.",
+  "thanksWaiting": "Teşekkürler. Yorumunuz inceleme bekliyor.",
+  "posted": "Yorumunuz yayımlandı."
+}

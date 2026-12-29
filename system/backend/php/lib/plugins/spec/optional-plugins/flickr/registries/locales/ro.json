@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Caută pe Flickr din editor și inserează fotografii, filtrate după licență. Cheia API rămâne pe server.",
+  "settings.apiKey.title": "Cheie API Flickr",
+  "settings.apiKey.description": "Stocată pe server; nu este trimisă niciodată către browsere"
+}

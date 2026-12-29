@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kurzusok",
+  "plugin.description": "SCORM-csomagot ad a webhelyhez, lejátssza egy oldalon, és megőrzi minden tanuló helyét és eredményét.",
+  "plugin.staticFallback": "A statikus másolatok lejátsszák a kurzusokat, és a tanuló helyét a saját böngészőjében őrzik meg; csomag hozzáadásához kiszolgáló kell.",
+  "admin.panel.title": "SCORM-kurzusok",
+  "admin.panel.group": "Tartalom",
+  "merlin.scorm-add-course.option.title": "SCORM-kurzus hozzáadása",
+  "merlin.scorm-add-course.option.value.placeholder": "Keressen kurzust ezen a webhelyen"
+}

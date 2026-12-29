@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Poga „Remiksēt ar HAX”",
+  "plugin.description": "Pievieno katras lapas kājenei pogu „Remiksēt ar HAX”, lai apmeklētāji varētu atvērt vietnes kopiju HAX, ja to atļauj tās licence.",
+  "plugin.enableOptions.region.title": "Kur novietot pogu",
+  "plugin.enableOptions.region.description": "Vietnes motīva kājenes apgabals. Lielākajai daļai motīvu ir galvenā kājene; dažiem ir arī otra.",
+  "plugin.enableOptions.region.options.footerPrimary": "Kājene",
+  "plugin.enableOptions.region.options.footerSecondary": "Otrā kājene"
+}

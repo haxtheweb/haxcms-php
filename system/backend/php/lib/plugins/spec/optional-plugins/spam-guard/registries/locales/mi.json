@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ārai karere pokanoa",
+  "plugin.description": "Ka whakakāhore i ngā tākupu he nui rawa ngā hono, ka pupuri hoki i ngā mea whai kupu aukati mō te arotake.",
+  "settings.maxLinks.title": "Ngā hono e whakaaetia ana i te tākupu",
+  "settings.blockedWords.title": "Puritia ngā tākupu kei roto",
+  "settings.blockedWords.description": "Kotahi kupu, kīanga rānei ia rārangi; ka tatari ngā tākupu e ōrite ana kia arotakehia"
+}

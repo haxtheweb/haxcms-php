@@ -1,0 +1,17 @@
+{
+  "loading": "{name} betöltése…",
+  "error": "Nem sikerült betölteni: „{name}”. Ellenőrizze a nevet vagy a számot.",
+  "empty": "Válasszon Pokémont név vagy szám alapján.",
+  "hp": "HP",
+  "number": "{n}. szám",
+  "artwork": "Illusztráció: {name}",
+  "showBack": "Statisztikák megjelenítése",
+  "showFront": "Előlap megjelenítése",
+  "cry": "Kiáltás lejátszása",
+  "stats": "Alapstatisztikák",
+  "abilities": "Képességek",
+  "hidden": "rejtett",
+  "height": "Magasság",
+  "weight": "Súly",
+  "types": "Típusok"
+}

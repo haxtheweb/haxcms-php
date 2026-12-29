@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Zaščita pred neželeno pošto",
+  "plugin.description": "Zavrne komentarje s preveč povezavami, tiste z blokiranimi besedami pa zadrži za pregled.",
+  "settings.maxLinks.title": "Dovoljeno število povezav v komentarju",
+  "settings.blockedWords.title": "Zadrži komentarje, ki vsebujejo",
+  "settings.blockedWords.description": "Ena beseda ali besedna zveza na vrstico; komentarji, ki jih vsebujejo, čakajo na pregled"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Tinjauan",
+    "description": "Soalan tanpa jawapan betul, yang tujuannya untuk melihat bagaimana semua orang menjawab."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Soalan",
+        "description": "Perkara yang ditanya kepada semua orang. Tiada jawapan yang betul."
+      },
+      {
+        "property": "options",
+        "title": "Pilihan",
+        "description": "Pilihan untuk diundi. Tambah sekurang-kurangnya dua.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Pilihan"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Keputusan dipaparkan",
+        "description": "Bila pelajar melihat bagaimana semua orang mengundi.",
+        "options": {
+          "after": "Selepas mengundi",
+          "closed": "Selepas tinjauan ditutup",
+          "never": "Pengajar sahaja"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ditutup",
+        "description": "Tarikh dan masa pengundian berhenti. Biarkan kosong untuk tinjauan yang sentiasa dibuka."
+      },
+      {
+        "property": "allowChange",
+        "title": "Benarkan menukar undi",
+        "description": "Benarkan pelajar menukar undi mereka dalam lawatan yang sama."
+      },
+      {
+        "property": "endpoint",
+        "title": "Alamat keputusan",
+        "description": "Biarkan kosong pada laman HAXcms: pemalam Tinjauan pantas mengisi alamatnya sendiri. Jika tidak, masukkan alamat http atau https yang mengira undi dan menjawab dengan jumlahnya."
+      }
+    ]
+  }
+}

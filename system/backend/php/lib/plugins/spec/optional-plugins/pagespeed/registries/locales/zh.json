@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed 评分",
+  "plugin.description": "在 SEO 设置中显示 Google Lighthouse 对速度、无障碍、最佳实践和 SEO 的评分。需要免费的 Google API 密钥，该密钥只保留在服务器上。",
+  "settings.apiKey.title": "PageSpeed Insights API 密钥",
+  "settings.apiKey.description": "可在 Google Cloud 控制台免费获取：先启用 PageSpeed Insights API，再创建密钥。请将密钥限制为只能用于该 API。密钥保存在服务器上，绝不发送给浏览器。"
+}

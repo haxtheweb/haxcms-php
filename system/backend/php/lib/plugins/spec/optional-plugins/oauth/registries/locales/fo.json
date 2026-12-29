@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Letur aðrar appir virka vegna ein persón við token, sum viðkomandi góðkennir, avmarkaðum og afturkalliligum, í staðin fyri loyniorðið.",
+  "settings.issuer.title": "URL hjá útgevara",
+  "settings.issuer.description": "Almenna grund-URL-adressan hjá hesum HAXcms (https://cms.example.edu). Kravt: kjarnin hevur enn onga almenna URL á skipanarstigi at lesa",
+  "settings.accessTokenMinutes.title": "Gildistíð hjá atgongutoken (minuttir)",
+  "settings.accessTokenMinutes.description": "Stutt við vilja; klientar endurnýggja",
+  "settings.refreshTokenDays.title": "Gildistíð hjá endurnýggjanartoken (dagar)",
+  "settings.refreshTokenDays.description": "Hvør nýtsla skiftir endurnýggjanartoken út (rotatión)",
+  "settings.dynamicRegistration.title": "Lat appir skráseta seg sjálvar",
+  "settings.dynamicRegistration.description": "RFC 7591. Krevst av sambindingum, sum ikki kunnu forskrásetast; sløkt, til tú velur tað",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Umsiting"
+}

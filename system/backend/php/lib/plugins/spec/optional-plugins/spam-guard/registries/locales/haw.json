@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kiaʻi spam",
+  "plugin.description": "Hōʻole i nā manaʻo me nā loulou he nui loa a paʻa i nā mea me nā huaʻōlelo i pāpā ʻia no ka loiloi.",
+  "settings.maxLinks.title": "Nā loulou i ʻae ʻia ma kahi manaʻo",
+  "settings.blockedWords.title": "E paʻa i nā manaʻo me",
+  "settings.blockedWords.description": "Hoʻokahi huaʻōlelo a māmala ʻōlelo paha no kēlā me kēia lālani; kali nā manaʻo kūlike i ka loiloi"
+}

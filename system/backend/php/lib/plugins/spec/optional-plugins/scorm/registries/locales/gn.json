@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM mbo'esyry",
+  "plugin.description": "Ombojoapy peteĩ SCORM paquete tendápe ha ombohuga kuatiaroguépe, oñongatúvo peteĩteĩ temimbo'e renda ha resultado.",
+  "plugin.staticFallback": "Kópia estática ombohuga mbo'esyry ha oñongatu peteĩteĩ temimbo'e renda inavegador-pe; paquete ñembojoapy oikotevẽ servidor.",
+  "admin.panel.title": "SCORM mbo'esyry",
+  "admin.panel.group": "Tetepy",
+  "merlin.scorm-add-course.option.title": "Embojoapy SCORM mbo'esyry",
+  "merlin.scorm-add-course.option.value.placeholder": "Eheka peteĩ mbo'esyry ko tendápe"
+}

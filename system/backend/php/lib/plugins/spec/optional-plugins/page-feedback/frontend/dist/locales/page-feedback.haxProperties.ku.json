@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Nêrîna li ser rûpelê",
+    "description": "Ji xwîneran dipirse gelo rûpelê alîkarî kir û bersiva wan ji tîma malperê re dişîne"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pirs",
+        "description": "Eger vala be, pirsa malperê"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bişkoka “Erê”",
+        "description": "Eger vala be, etîketa malperê"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Bişkoka “Na”",
+        "description": "Eger vala be, etîketa malperê"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Qutiya şîroveyê veşêre"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Bihêle ku xwîner di heman serdanê de dîsa bersiv bide"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kāri Pokémon",
+    "description": "He Pokémon hei kāri pāhekoheko ka huri hei whakaatu i ōna tatauranga, mai i PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ingoa, tau rānei (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Tīmata i te taha tatauranga",
+        "description": "Ka taea tonu e ngā kaipānui te huri i te kāri"
+      },
+      {
+        "attribute": "lang",
+        "title": "Te reo o ngā kupu o te kāri",
+        "description": "Ngā ingoa, te momo me te kupu kēmu; te reo o te whārangi ina takoto kau",
+        "options": {
+          "": "Reo o te whārangi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Wāhitau PokeAPI",
+        "description": "Mō tētahi kape manaaki-whaiaro o PokeAPI anake kāore e hiahia kī (ka utaina ngā kāri ki ngā pūtirotiro a ngā kaipānui)"
+      }
+    ]
+  }
+}

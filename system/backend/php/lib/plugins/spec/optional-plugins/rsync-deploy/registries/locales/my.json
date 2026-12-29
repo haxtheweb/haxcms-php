@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ဖြန့်ချိခြင်း",
+  "plugin.description": "“Deploy now” ခလုတ်မှဖြစ်စေ၊ သိမ်းတိုင်းပြီးနောက်ဖြစ်စေ rsync ဖြင့် ဆိုက်ကို သင့်ကိုယ်ပိုင် ဝဘ်ဆာဗာသို့ ကူးယူသည်။",
+  "settings.target.title": "ကူးပို့မည့်နေရာ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH port",
+  "settings.privateKey.title": "SSH ကိုယ်ပိုင်ကီး",
+  "settings.privateKey.description": "ဆာဗာပေါ်တွင်သာ သိမ်းပြီး နောက်ထပ် ဘယ်တော့မျှ မပြပါ",
+  "settings.deployOnCommit.title": "သိမ်းတိုင်းပြီးနောက် ဖြန့်ချိရန်",
+  "settings.deployOnCommit.description": "ပြောင်းလဲမှု သိမ်းတိုင်း ဆိုက်ကို ကူးယူသည်",
+  "settings.dryRun.title": "စမ်းသပ်လည်ပတ်ခြင်း",
+  "settings.dryRun.description": "မကူးဘဲ ကူးမည့်အရာများကို ပြရန်",
+  "admin.panel.title": "rsync ဖြန့်ချိခြင်း",
+  "admin.panel.group": "ထုတ်ဝေခြင်း"
+}

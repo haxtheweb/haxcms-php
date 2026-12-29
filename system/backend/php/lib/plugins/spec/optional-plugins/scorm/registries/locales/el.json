@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Μαθήματα SCORM",
+  "plugin.description": "Προσθέτει ένα πακέτο SCORM σε έναν ιστότοπο και το αναπαράγει σε μια σελίδα, κρατώντας τη θέση και το αποτέλεσμα κάθε μαθητή.",
+  "plugin.staticFallback": "Τα στατικά αντίγραφα αναπαράγουν τα μαθήματα και κρατούν τη θέση κάθε μαθητή στο πρόγραμμα περιήγησής του· η προσθήκη πακέτου χρειάζεται διακομιστή.",
+  "admin.panel.title": "Μαθήματα SCORM",
+  "admin.panel.group": "Περιεχόμενο",
+  "merlin.scorm-add-course.option.title": "Προσθήκη μαθήματος SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Βρείτε ένα μάθημα σε αυτόν τον ιστότοπο"
+}

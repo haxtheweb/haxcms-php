@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Gemorsposbeskerming",
+  "plugin.description": "Weier kommentaar met te veel skakels en hou kommentaar met geblokkeerde woorde terug vir nasien.",
+  "settings.maxLinks.title": "Skakels wat in 'n kommentaar toegelaat word",
+  "settings.blockedWords.title": "Hou kommentaar terug wat die volgende bevat",
+  "settings.blockedWords.description": "Een woord of frase per reël; kommentaar wat daarmee ooreenstem, wag vir nasien"
+}

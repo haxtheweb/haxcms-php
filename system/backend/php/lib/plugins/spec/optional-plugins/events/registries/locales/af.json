@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Geleenthede",
+  "plugin.description": "Hou 'n webwerf se geleenthede en plekke op een plek, wys dit op enige bladsy en laat mense in hulle eie kalender daarop inteken.",
+  "plugin.staticFallback": "Statiese kopieë wys die geleenthede en bevat die kalenderlêers soos dit tydens die laaste publikasie was; om geleenthede te redigeer is die bediener nodig.",
+  "settings.timeZone.title": "Tydsone",
+  "settings.timeZone.description": "Die sone waarin tye ingetik en gewys word, soos America/New_York",
+  "admin.panel.title": "Geleenthede",
+  "admin.panel.group": "Inhoud"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Shiga",
+  "userName": "Sunan mai amfani",
+  "password": "Kalmar sirri",
+  "wrongPassword": "Wannan sunan mai amfani da kalmar sirri ba su yi aiki ba.",
+  "notReached": "Ba a iya isa ga wannan gidan yanar gizo ba. Sake gwadawa.",
+  "signInToContinue": "Shiga don ci gaba",
+  "appWants": "Wata manhaja tana son yin amfani da wannan gidan yanar gizo a matsayinka. Shiga don ganin abin da take nema.",
+  "cannotApprove": "Ba za a iya amincewa da wannan buƙata ba",
+  "nothingApproved": "Ba a amince da komai ba. Za ka iya rufe wannan shafi.",
+  "approve": "Amince",
+  "doNotApprove": "Kar ka amince",
+  "approved": "An amince",
+  "notApproved": "Ba a amince ba",
+  "goingBack": "Ana mayar da kai manhajar.",
+  "answerNotReached": "Wannan bai isa wannan gidan yanar gizo ba. Sake gwadawa.",
+  "letApp": "A bar {app} ta yi amfani da wannan gidan yanar gizo a matsayinka?",
+  "ifYouApprove": "Idan ka amince, za ka koma {address}. Manhajar ce ta faɗi sunanta; wannan gidan yanar gizo bai tabbatar da shi ba. Za ka iya janye wannan a kowane lokaci a Ƙarin kayan aiki, OAuth."
+}

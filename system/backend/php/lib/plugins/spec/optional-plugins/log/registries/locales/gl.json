@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rexistro",
+  "plugin.description": "Garda un historial de avisos e erros do servidor de HAXcms e dos seus complementos, cunha pantalla para percorrelo, eliminalo e exportalo.",
+  "settings.maxEntries.title": "Entradas que se conservan",
+  "settings.maxEntries.description": "Ao superar este número elimínanse as entradas máis antigas",
+  "settings.level.title": "Nivel mínimo que se conserva",
+  "settings.level.description": "Avisos e erros de forma predeterminada; «Información» gárdao todo, para vixiar unha instalación local mentres traballas",
+  "settings.level.options.info": "Información",
+  "settings.level.options.warn": "Avisos",
+  "settings.level.options.error": "Erros",
+  "settings.traces.title": "Gravar trazas",
+  "settings.traces.description": "Gardar a traza de cada transacción: cada hook, o ámbito de almacenamento, o bloqueo do sitio e cada ficheiro lido ou escrito. Para unha instalación local ou un despregamento de proba mentres traballas; desactivado de forma predeterminada",
+  "settings.maxTraces.title": "Trazas que se conservan",
+  "settings.maxTraces.description": "Ao superar este número elimínanse as trazas máis antigas",
+  "admin.panel.title": "Rexistro",
+  "admin.panel.group": "Administración"
+}

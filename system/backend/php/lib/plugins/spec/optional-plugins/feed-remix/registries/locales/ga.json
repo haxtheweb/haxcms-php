@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Tugann sé na postálacha is déanaí ó fhothaí RSS agus Atom suíomhanna eile le chéile in aon amharc amháin.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha an méid a bhí ann ag an bhfoilsiú deireanach.",
+  "settings.feeds.title": "Fothaí",
+  "settings.feeds.description": "Seoladh fotha RSS nó Atom amháin ar gach líne",
+  "settings.minutes.title": "Nóiméid idir seiceálacha",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Ábhar"
+}

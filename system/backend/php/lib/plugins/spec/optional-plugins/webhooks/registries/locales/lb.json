@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Schéckt e signéierte JSON-Message un Är eegen URLen, ëmmer wann eng Säit oder de Site geännert gëtt.",
+  "settings.endpoints.title": "Schécken un",
+  "settings.endpoints.description": "Eng https-URL pro Zeil",
+  "settings.secret.title": "Geheimnis fir d'Signatur",
+  "settings.secret.description": "All Message huet X-HAX-Signature: sha256=<HMAC of the body>"
+}

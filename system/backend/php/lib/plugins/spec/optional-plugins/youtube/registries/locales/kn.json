@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ಸಂಪಾದಕದಿಂದಲೇ YouTube ನಲ್ಲಿ ಹುಡುಕಿ ವೀಡಿಯೊಗಳನ್ನು ಸೇರಿಸಿ, ಅವುಗಳ ಅವಧಿ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ವರದಿಗಳಲ್ಲಿ ನೋಡಿ. API ಕೀ ಸರ್ವರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "settings.apiKey.title": "YouTube Data API ಕೀ",
+  "settings.apiKey.description": "Google Cloud console ನಿಂದ (YouTube Data API v3). ಸರ್ವರ್‌ನಲ್ಲಿ ಇರಿಸಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ."
+}

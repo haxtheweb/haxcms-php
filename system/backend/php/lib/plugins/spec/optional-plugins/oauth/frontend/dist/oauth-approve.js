@@ -1,5 +1,27 @@
 // <oauth-approve>: the page an app sends a person to. They sign in if they are not, see which app asks for what, and
 // approve or refuse. A plain custom element with no dependencies; every value from the request is shown as text.
+import { words, fill } from "./words.js";
+
+const ENGLISH = {
+  signIn: "Sign in",
+  userName: "User name",
+  password: "Password",
+  wrongPassword: "That user name and password did not work.",
+  notReached: "This site could not be reached. Try again.",
+  signInToContinue: "Sign in to continue",
+  appWants: "An app wants to use this site as you. Sign in to see what it asks for.",
+  cannotApprove: "This request cannot be approved",
+  nothingApproved: "Nothing was approved. You can close this page.",
+  approve: "Approve",
+  doNotApprove: "Do not approve",
+  approved: "Approved",
+  notApproved: "Not approved",
+  goingBack: "Taking you back to the app.",
+  answerNotReached: "That did not reach this site. Try again.",
+  letApp: "Let {app} use this site as you?",
+  ifYouApprove: "If you approve, you go back to {address}. The app gave its own name; this site has not checked it. You can take this back at any time in Plugins, OAuth.",
+};
+
 const API = new URL("../../../", import.meta.url); // system/api/v1/
 const PLUGIN = new URL("../", import.meta.url); // system/api/v1/plugins/oauth/
 
@@ -53,7 +75,10 @@ class OauthApprove extends HTMLElement {
     this.attachShadow({ mode: "open" });
   }
 
-  connectedCallback() {
+  async connectedCallback() {
+    // the server writes this page in English whoever asks, so the browser is what says the language
+    this.t = await words("oauth-approve", ENGLISH, globalThis.navigator.language);
+    this.lang = this.t === ENGLISH ? "en" : globalThis.navigator.language;
     this._card = make("div", { class: "card", "aria-live": "polite" });
     this.shadowRoot.append(make("style", { text: STYLE }), this._card);
     this._start();
@@ -84,10 +109,10 @@ class OauthApprove extends HTMLElement {
     const pass = make("input", { id: "p", type: "password", autocomplete: "current-password", required: "" });
     const err = make("p", { class: "err", role: "alert", text: message });
     err.hidden = !message;
-    const go = make("button", { type: "submit", text: "Sign in" });
+    const go = make("button", { type: "submit", text: this.t.signIn });
     const form = make("form", {}, [
-      make("div", { class: "field" }, [make("label", { for: "u", text: "User name" }), user]),
-      make("div", { class: "field" }, [make("label", { for: "p", text: "Password" }), pass]),
+      make("div", { class: "field" }, [make("label", { for: "u", text: this.t.userName }), user]),
+      make("div", { class: "field" }, [make("label", { for: "p", text: this.t.password }), pass]),
       err,
       go,
     ]);
@@ -96,9 +121,9 @@ class OauthApprove extends HTMLElement {
       go.disabled = true;
       const r = await this._call(new URL("session/login", API), { method: "POST", body: JSON.stringify({ username: user.value, password: pass.value }) }).catch(() => null);
       if (r && r.ok && r.body.jwt) return this._signedIn(r.body);
-      this._signIn(r ? "That user name and password did not work." : "This site could not be reached. Try again.");
+      this._signIn(r ? this.t.wrongPassword : this.t.notReached);
     });
-    this._show("Sign in to continue", [make("p", { text: "An app wants to use this site as you. Sign in to see what it asks for." }), form]);
+    this._show(this.t.signInToContinue, [make("p", { text: this.t.appWants }), form]);
   }
 
   _headers() {
@@ -113,7 +138,7 @@ class OauthApprove extends HTMLElement {
     const r = await this._call(url, { headers: this._headers() }).catch(() => null);
     if (!r || !r.ok) {
       // never sent back to an address the request itself failed to prove
-      this._show("This request cannot be approved", [make("p", { text: (r && (r.body.error_description || r.body.error)) || "This site could not be reached. Try again." }), make("p", { class: "muted", text: "Nothing was approved. You can close this page." })]);
+      this._show(this.t.cannotApprove, [make("p", { text: (r && (r.body.error_description || r.body.error)) || this.t.notReached }), make("p", { class: "muted", text: this.t.nothingApproved })]);
       return;
     }
     const { client, resource, scopes } = r.body;
@@ -124,29 +149,29 @@ class OauthApprove extends HTMLElement {
       return { s, box };
     });
     const err = make("p", { class: "err", role: "alert", hidden: "" });
-    const yes = make("button", { type: "button", text: "Approve" });
-    const no = make("button", { type: "button", class: "plain", text: "Do not approve" });
+    const yes = make("button", { type: "button", text: this.t.approve });
+    const no = make("button", { type: "button", class: "plain", text: this.t.doNotApprove });
     const decide = async (approve) => {
       yes.disabled = true;
       no.disabled = true;
       const scope = picks.filter((x) => x.box.checked).map((x) => x.s.scope).join(" ");
       const d = await this._call(new URL("authorize", PLUGIN), { method: "POST", headers: this._headers(), body: JSON.stringify({ ...asked, scope, approve }) }).catch(() => null);
       if (d && d.ok && d.body.redirect) {
-        this._show(approve ? "Approved" : "Not approved", [make("p", { text: "Taking you back to the app." })]);
+        this._show(approve ? this.t.approved : this.t.notApproved, [make("p", { text: this.t.goingBack })]);
         globalThis.location.assign(d.body.redirect);
         return;
       }
       yes.disabled = false;
       no.disabled = false;
-      err.textContent = (d && (d.body.error_description || d.body.error)) || "That did not reach this site. Try again.";
+      err.textContent = (d && (d.body.error_description || d.body.error)) || this.t.answerNotReached;
       err.hidden = false;
     };
     yes.addEventListener("click", () => decide(true));
     no.addEventListener("click", () => decide(false));
-    this._show(`Let ${client.client_name} use this site as you?`, [
+    this._show(fill(this.t.letApp, { app: client.client_name }), [
       make("p", { text: resource.title }),
       make("ul", {}, picks.map(({ s, box }) => make("li", s.write ? { class: "write" } : {}, [make("label", {}, [box, make("span", { text: s.title })]), make("p", { class: "muted", text: s.description })]))),
-      make("p", { class: "muted", text: `If you approve, you go back to ${new URL(client.redirect_uri).host}. The app gave its own name; this site has not checked it. You can take this back at any time in Plugins, OAuth.` }),
+      make("p", { class: "muted", text: fill(this.t.ifYouApprove, { address: new URL(client.redirect_uri).host }) }),
       err,
       make("div", { class: "row" }, [yes, no]),
     ]);

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Encuesta rápida",
+  "plugin.description": "Un bloque de encuesta cuyos votos se cuentan en el servidor, con resultados para los estudiantes cuando la encuesta lo permite y un reinicio para los editores.",
+  "plugin.staticFallback": "Las copias estáticas siguen mostrando la encuesta y guardan el voto del lector en ese navegador; para contar votos y mostrar resultados se necesita el servidor.",
+  "settings.anonymousVoting.title": "Permitir que los visitantes voten sin iniciar sesión",
+  "settings.anonymousVoting.description": "Activado: el navegador de cada visitante recibe una clave aleatoria para que un navegador cuente una sola vez (se guarda solo como hash). Desactivado: solo pueden votar las personas que han iniciado sesión",
+  "settings.maxPerHour.title": "Máximo de votos por hora",
+  "settings.maxPerHour.description": "Una protección contra avalanchas para todo el sitio, que cuenta sin registrar quién votó. 0 la desactiva",
+  "admin.panel.title": "Encuesta rápida",
+  "admin.panel.group": "Contenido",
+  "dashboard.quick-poll-clear.label": "Borrar los votos de las encuestas",
+  "dashboard.quick-poll-clear.action.confirm": "¿Borrar todos los votos de las encuestas de esta página? Se podrá volver a votar después.",
+  "dashboard.quick-poll-clear.action.done": "Votos borrados: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Encuestas",
+  "dashboard.quick-poll-insights.action.title": "Resultados de las encuestas",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Encuestas con votos"
+}

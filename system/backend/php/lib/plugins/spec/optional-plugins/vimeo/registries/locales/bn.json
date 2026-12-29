@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "এডিটর থেকে Vimeo-তে খুঁজুন এবং ভিডিও বসান। অ্যাক্সেস টোকেন সার্ভারেই থাকে।",
+  "settings.apiKey.title": "Vimeo অ্যাক্সেস টোকেন",
+  "settings.apiKey.description": "সার্ভারে সংরক্ষিত; ব্রাউজারে কখনো পাঠানো হয় না"
+}

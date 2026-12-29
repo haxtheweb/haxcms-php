@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Редактордан Flickr сайтында іздеп, лицензия бойынша сүзілген фотоларды кірістіріңіз. API кілті серверде қалады.",
+  "settings.apiKey.title": "Flickr API кілті",
+  "settings.apiKey.description": "Серверде сақталады; браузерлерге ешқашан жіберілмейді"
+}

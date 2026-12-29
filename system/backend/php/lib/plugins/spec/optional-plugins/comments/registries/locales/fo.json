@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Viðmerkingar",
+  "plugin.description": "Letur lesarar viðmerkja niðast á einari síðu. Viðmerkingar frá vitjandi bíða, til ein ritstjóri góðkennir tær.",
+  "plugin.staticFallback": "Statisk avrit vísa góðkendu viðmerkingarnar, sum tær vóru, tá ið útgivið varð; at skriva og umsita viðmerkingar krevur ambætaran.",
+  "settings.guestComments.title": "Vitjandi kunnu viðmerkja",
+  "settings.guestComments.description": "Fólk, sum ikki eru ritað inn, kunnu viðmerkja við einum navni. Viðmerkingar teirra bíða altíð eftir eftirliti",
+  "settings.moderation.title": "Halt nýggjar viðmerkingar aftur til eftirlits",
+  "settings.moderation.description": "Viðmerkingar frá innritaðum fólki, sum ikki eru ritstjórar, bíða eisini",
+  "settings.anonymousRead.title": "Vitjandi kunnu lesa viðmerkingar",
+  "settings.anonymousRead.description": "Fólk, sum ikki eru ritað inn, síggja góðkendar viðmerkingar",
+  "settings.snapshot.title": "Tak góðkendar viðmerkingar við á útgivnum síðum",
+  "settings.snapshot.description": "Statisk hýsing vísir viðmerkingarnar, sum tær vóru, tá ið útgivið varð",
+  "settings.maxPerHour.title": "Viðmerkingar frá vitjandi um tíman",
+  "settings.maxPerHour.description": "Tað mesta, sum øll heimasíðan tekur ímóti um ein tíma; 0 merkir einki mark",
+  "admin.panel.title": "Viðmerkingar",
+  "admin.panel.group": "Innihald"
+}

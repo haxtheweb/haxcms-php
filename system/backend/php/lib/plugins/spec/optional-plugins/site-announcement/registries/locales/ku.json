@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Daxuyaniya malperê",
+  "plugin.description": "Li serê her rûpela malperekê, li ser her temayê, heta dîrokeke dawiyê rêzeke nûçeyan nîşan dide; mêvan dikarin wê bigirin.",
+  "settings.title.title": "Sernav",
+  "settings.title.description": "Destpêka stûr, nivîsa sade (heta 120 tîp).",
+  "settings.text.title": "Nivîs",
+  "settings.text.description": "Daxuyanî, nivîsa sade (heta 500 tîp).",
+  "settings.link.title": "Girêdan",
+  "settings.link.description": "Ne mecbûrî. http(s), mailto, an rêyek li ser vê malperê.",
+  "settings.linkText.title": "Nivîsa girêdanê",
+  "settings.linkText.description": "Wek standard “Zêdetir fêr bibe” ye.",
+  "settings.variant.title": "Stîl",
+  "settings.variant.options.brand": "Marke",
+  "settings.variant.options.neutral": "Bêalî",
+  "settings.variant.options.success": "Serkeftin",
+  "settings.variant.options.warning": "Hişyarî",
+  "settings.variant.options.danger": "Xeter",
+  "settings.ends.title": "Nîşan bide heta",
+  "settings.ends.description": "Roja dawî ya nîşandanê (YYYY-MM-DD). Vala: heta ku were rakirin."
+}

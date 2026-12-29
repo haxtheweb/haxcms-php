@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Sök på Unsplash från redigeraren och infoga fria foton. Åtkomstnyckeln stannar på servern.",
+  "settings.apiKey.title": "Åtkomstnyckel för Unsplash",
+  "settings.apiKey.description": "Lagras på servern; skickas aldrig till webbläsare"
+}

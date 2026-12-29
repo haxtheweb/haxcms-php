@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Allichanamanta YouTube nisqapi maskay, videokunata churay, dureyninta subtitulontapas Willakuykuna nisqapi qhaway. API llaveqa servidorpim qhipan.",
+  "settings.apiKey.title": "YouTube Data API llave",
+  "settings.apiKey.description": "Google Cloud consolamanta (YouTube Data API v3). Servidorpi waqaychasqa; manam hayk'appas navegadorkunaman apachisqachu."
+}

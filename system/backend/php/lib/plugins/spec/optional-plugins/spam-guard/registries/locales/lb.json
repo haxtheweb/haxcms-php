@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamschutz",
+  "plugin.description": "Weist Kommentare mat ze ville Linken zeréck an hält där mat gespaarte Wierder fir d'Iwwerpréiwung zeréck.",
+  "settings.maxLinks.title": "Linken, déi an engem Kommentar erlaabt sinn",
+  "settings.blockedWords.title": "Kommentaren zeréckhalen, an deenen dat hei steet",
+  "settings.blockedWords.description": "Ee Wuert oder Ausdrock pro Zeil; passend Kommentare waarden op d'Iwwerpréiwung"
+}

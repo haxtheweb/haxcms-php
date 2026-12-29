@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Stħarriġ",
+    "description": "Mistoqsija mingħajr tweġiba t-tajba, fejn l-iskop hu li tara kif wieġeb kulħadd."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Mistoqsija",
+        "description": "X'jiġi mistoqsi kulħadd. M'hemmx tweġiba t-tajba."
+      },
+      {
+        "property": "options",
+        "title": "Għażliet",
+        "description": "L-għażliet li jiġu vvutati. Żid mill-inqas tnejn.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Għażla"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Ir-riżultati jidhru",
+        "description": "Meta student jara kif ivvota kulħadd.",
+        "options": {
+          "after": "Wara l-vot",
+          "closed": "Wara li jagħlaq l-istħarriġ",
+          "never": "Lill-għalliem biss"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Jagħlaq",
+        "description": "Id-data u l-ħin meta jieqaf il-vot. Ħalli vojt għal stħarriġ li jibqa' miftuħ."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ħalli li jinbidel vot",
+        "description": "Ħalli student jibdel il-vot tiegħu matul l-istess żjara."
+      },
+      {
+        "property": "endpoint",
+        "title": "Indirizz tar-riżultati",
+        "description": "Ħalli vojt fuq sit HAXcms: l-estensjoni Stħarriġ ta' malajr timla l-indirizz tagħha stess. Inkella, indirizz http jew https li jgħodd il-voti u jwieġeb bit-totali."
+      }
+    ]
+  }
+}

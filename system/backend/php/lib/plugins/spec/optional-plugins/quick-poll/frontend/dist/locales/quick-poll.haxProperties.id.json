@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Jajak pendapat",
+    "description": "Pertanyaan tanpa jawaban benar, yang intinya melihat bagaimana semua orang menjawab."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pertanyaan",
+        "description": "Yang ditanyakan kepada semua orang. Tidak ada jawaban yang benar."
+      },
+      {
+        "property": "options",
+        "title": "Opsi",
+        "description": "Pilihan yang dapat dipilih. Tambahkan minimal dua.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsi"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Hasil ditampilkan",
+        "description": "Kapan pelajar melihat bagaimana semua orang memberi suara.",
+        "options": {
+          "after": "Setelah memberi suara",
+          "closed": "Setelah jajak pendapat ditutup",
+          "never": "Hanya pengajar"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ditutup",
+        "description": "Tanggal dan waktu pemungutan suara berhenti. Kosongkan agar jajak pendapat tetap terbuka."
+      },
+      {
+        "property": "allowChange",
+        "title": "Izinkan mengubah suara",
+        "description": "Izinkan pelajar mengubah suaranya dalam kunjungan yang sama."
+      },
+      {
+        "property": "endpoint",
+        "title": "Alamat hasil",
+        "description": "Kosongkan di situs HAXcms: plugin Jajak pendapat cepat mengisi alamatnya sendiri. Jika tidak, isi alamat http atau https yang menghitung suara dan menjawab dengan totalnya."
+      }
+    ]
+  }
+}

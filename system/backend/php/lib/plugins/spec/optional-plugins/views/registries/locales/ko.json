@@ -1,0 +1,8 @@
+{
+  "plugin.title": "조회수",
+  "plugin.description": "사이트의 페이지, 태그 및 기타 소스 목록을 저장하여 어느 페이지에서나 표시할 수 있게 합니다.",
+  "plugin.staticFallback": "정적 사본에는 마지막 게시 시점의 내용이 표시됩니다.",
+  "admin.panel.title": "조회수",
+  "admin.panel.group": "콘텐츠",
+  "dashboard.views-menu.label": "조회수"
+}

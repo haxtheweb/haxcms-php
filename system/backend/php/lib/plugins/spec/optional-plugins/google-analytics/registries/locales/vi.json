@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Thêm Google Analytics vào trang đã xuất bản sau khi khách truy cập đồng ý, dùng mã đo lường được đặt cho từng trang web.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Mã đo lường của bạn (G-XXXXXXXXXX, hoặc loại cũ UA-XXXXX-Y). Công cụ phân tích chỉ tải sau khi khách truy cập đồng ý."
+}

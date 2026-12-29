@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ruslpóstsvörn",
+  "plugin.description": "Hafnar athugasemdum með of mörgum tenglum og heldur þeim sem innihalda bönnuð orð til yfirferðar.",
+  "settings.maxLinks.title": "Leyfðir tenglar í athugasemd",
+  "settings.blockedWords.title": "Halda athugasemdum sem innihalda",
+  "settings.blockedWords.description": "Eitt orð eða orðasamband í hverri línu; athugasemdir sem passa við bíða yfirferðar"
+}

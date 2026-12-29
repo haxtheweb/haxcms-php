@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ama-webhook",
+  "plugin.description": "Ithumela umlayezo we-JSON osayiniwe kuma-URL akho njalo lapho ikhasi noma isayithi lishintsha.",
+  "settings.endpoints.title": "Thumela ku",
+  "settings.endpoints.description": "I-URL eyodwa ye-https emugqeni ngamunye",
+  "settings.secret.title": "Imfihlo yokusayina",
+  "settings.secret.description": "Umlayezo ngamunye uphatha i-X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Дневник",
+  "plugin.description": "Чува историја на серверските предупредувања и грешки од HAXcms и неговите приклучоци, со екран за прелистување по страници, бришење и извоз.",
+  "settings.maxEntries.title": "Записи за чување",
+  "settings.maxEntries.description": "Најстарите записи над овој број се отстрануваат",
+  "settings.level.title": "Најниско ниво што се чува",
+  "settings.level.description": "Стандардно предупредувања и грешки; „Информација“ чува сè, за следење локална инсталација додека работите",
+  "settings.level.options.info": "Информација",
+  "settings.level.options.warn": "Предупредувања",
+  "settings.level.options.error": "Грешки",
+  "settings.traces.title": "Снимај траги",
+  "settings.traces.description": "Чувај ја трагата на секоја трансакција: секоја кука, опсегот на складиштето, заклучувањето на сајтот и секоја прочитана или запишана датотека. За локална инсталација или тестно распоредување додека работите; стандардно исклучено",
+  "settings.maxTraces.title": "Траги за чување",
+  "settings.maxTraces.description": "Најстарите траги над овој број се отстрануваат",
+  "admin.panel.title": "Дневник",
+  "admin.panel.group": "Администрација"
+}

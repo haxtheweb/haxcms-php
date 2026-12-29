@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Front matter-ის იმპორტი (YAML, TOML, JSON)",
+  "plugin.description": "საიტის იმპორტერებისთვის კითხულობს გვერდების front matter-ს და საიტის კონფიგურაციას (YAML, TOML ან JSON) როგორც მონაცემებს."
+}

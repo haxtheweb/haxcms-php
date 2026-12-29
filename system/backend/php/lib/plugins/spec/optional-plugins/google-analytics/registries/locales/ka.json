@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ამატებს Google Analytics-ს გამოქვეყნებულ გვერდებზე ვიზიტორის თანხმობის შემდეგ, თითოეული საიტისთვის მითითებული საზომი ID-ის გამოყენებით.",
+  "settings.measurementId.title": "Google Analytics-ის იდენტიფიკატორი",
+  "settings.measurementId.description": "თქვენი საზომი ID (G-XXXXXXXXXX ან ძველი ფორმატის UA-XXXXX-Y). Analytics მხოლოდ ვიზიტორების თანხმობის შემდეგ იტვირთება."
+}

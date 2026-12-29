@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "සංස්කාරකයෙන්ම YouTube හි සොයා වීඩියෝ ඇතුළු කරන්න, ඒවායේ දිග සහ උපසිරැසි වාර්තාවල බලන්න. API යතුර සේවාදායකයේම රැඳේ.",
+  "settings.apiKey.title": "YouTube Data API යතුර",
+  "settings.apiKey.description": "Google Cloud console වෙතින් (YouTube Data API v3). සේවාදායකයේ තබා ගනී; බ්‍රවුසර් වෙත කිසිවිටෙක නොයවයි."
+}

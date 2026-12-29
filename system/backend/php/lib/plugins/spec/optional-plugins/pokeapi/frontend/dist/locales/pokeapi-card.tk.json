@@ -1,0 +1,17 @@
+{
+  "loading": "{name} ýüklenýär…",
+  "error": "“{name}” ýüklenmedi. Adyny ýa-da belgisini barlaň.",
+  "empty": "Ady ýa-da belgisi boýunça Pokémon saýlaň.",
+  "hp": "HP",
+  "number": "Belgi {n}",
+  "artwork": "{name} suraty",
+  "showBack": "Görkezijileri görkez",
+  "showFront": "Öň tarapyny görkez",
+  "cry": "Sesini çal",
+  "stats": "Esasy görkezijiler",
+  "abilities": "Ukyplar",
+  "hidden": "gizlin",
+  "height": "Beýiklik",
+  "weight": "Agramy",
+  "types": "Görnüşler"
+}

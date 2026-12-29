@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "שיקט אַן אונטערגעשריבענע JSON־מעלדונג צו אײַערע אייגענע URL־אַדרעסן ווען נאָר אַ בלאַט אָדער דאָס וועבזײַטל ענדערט זיך.",
+  "settings.endpoints.title": "שיקן צו",
+  "settings.endpoints.description": "איין https URL אויף אַ שורה",
+  "settings.secret.title": "סוד צום אונטערשרײַבן",
+  "settings.secret.description": "יעדע מעלדונג טראָגט X-HAX-Signature: sha256=<HMAC of the body>"
+}

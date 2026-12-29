@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Schaltfläche „Mit HAX remixen“",
+  "plugin.description": "Fügt der Fußzeile jeder Seite eine Schaltfläche „Mit HAX remixen“ hinzu, damit Besucher eine Kopie der Website in HAX öffnen können, wenn die Lizenz es erlaubt.",
+  "plugin.enableOptions.region.title": "Wo die Schaltfläche erscheint",
+  "plugin.enableOptions.region.description": "Der Fußzeilenbereich des Themes der Website. Die meisten Themes haben die Hauptfußzeile; manche haben auch eine zweite.",
+  "plugin.enableOptions.region.options.footerPrimary": "Fußzeile",
+  "plugin.enableOptions.region.options.footerSecondary": "Zweite Fußzeile"
+}

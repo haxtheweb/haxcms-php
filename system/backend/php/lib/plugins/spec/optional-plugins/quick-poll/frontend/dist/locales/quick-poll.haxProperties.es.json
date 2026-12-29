@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Encuesta",
+    "description": "Una pregunta sin respuesta correcta, en la que lo interesante es ver cómo respondió cada cual."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pregunta",
+        "description": "Lo que se pregunta a todo el mundo. No hay respuesta correcta."
+      },
+      {
+        "property": "options",
+        "title": "Opciones",
+        "description": "Las opciones que se pueden votar. Añade al menos dos.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opción"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Los resultados se muestran",
+        "description": "Cuándo ve un estudiante lo que votaron los demás.",
+        "options": {
+          "after": "Después de votar",
+          "closed": "Cuando se cierre la encuesta",
+          "never": "Solo al docente"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Cierre",
+        "description": "Fecha y hora en que termina la votación. Déjalo vacío para una encuesta que siga abierta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permitir cambiar el voto",
+        "description": "Permitir que un estudiante cambie su voto durante la misma visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Dirección de resultados",
+        "description": "Déjalo vacío en un sitio HAXcms: el complemento «Encuesta rápida» pone su propia dirección. Si no, una dirección http o https que cuente los votos y responda con los totales."
+      }
+    ]
+  }
+}

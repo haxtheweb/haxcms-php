@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ეძებს Giphy-ზე რედაქტორიდან და სვამს ანიმაციურ სურათებს. API გასაღები სერვერზე რჩება.",
+  "settings.apiKey.title": "Giphy-ის API გასაღები",
+  "settings.apiKey.description": "ინახება სერვერზე; ბრაუზერებს არასოდეს ეგზავნება"
+}

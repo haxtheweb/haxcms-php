@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Greitoji apklausa",
+  "plugin.description": "Apklausos blokas, kurio balsai skaičiuojami serveryje, su rezultatais besimokantiesiems, kai apklausa tai leidžia, ir atstatymu redaktoriams.",
+  "plugin.staticFallback": "Statinėse kopijose apklausa vis tiek rodoma, o skaitytojo balsas išsaugomas toje naršyklėje; balsams skaičiuoti ir rezultatams rodyti reikia serverio.",
+  "settings.anonymousVoting.title": "Leisti lankytojams balsuoti neprisijungus",
+  "settings.anonymousVoting.description": "Įjungta: lankytojo naršyklė gauna atsitiktinį raktą, kad viena naršyklė būtų skaičiuojama vieną kartą (saugoma tik maiša). Išjungta: balsuoti gali tik prisijungę žmonės",
+  "settings.maxPerHour.title": "Daugiausia balsų per valandą",
+  "settings.maxPerHour.description": "Visos svetainės apsauga nuo užtvindymo: skaičiuojama nefiksuojant, kas balsavo. 0 ją išjungia",
+  "admin.panel.title": "Greitoji apklausa",
+  "admin.panel.group": "Turinys",
+  "dashboard.quick-poll-clear.label": "Išvalyti apklausų balsus",
+  "dashboard.quick-poll-clear.action.confirm": "Išvalyti visus šio puslapio apklausų balsus? Po to žmonės galės balsuoti iš naujo.",
+  "dashboard.quick-poll-clear.action.done": "Išvalyta balsų: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Apklausos",
+  "dashboard.quick-poll-insights.action.title": "Apklausų rezultatai",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Apklausos su balsais"
+}

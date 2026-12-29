@@ -1,0 +1,17 @@
+{
+  "plugin.title": "السجل",
+  "plugin.description": "تحتفظ بتاريخ تحذيرات وأخطاء الخادم الصادرة عن HAXcms وإضافاته، مع شاشة لتصفّحه وحذفه وتصديره.",
+  "settings.maxEntries.title": "عدد المدخلات المحتفظ بها",
+  "settings.maxEntries.description": "تُحذف أقدم المدخلات عند تجاوز هذا العدد",
+  "settings.level.title": "أدنى مستوى يُحتفظ به",
+  "settings.level.description": "التحذيرات والأخطاء افتراضيًا؛ ومستوى «معلومات» يحتفظ بكل شيء، لمراقبة تثبيت محلي أثناء عملك",
+  "settings.level.options.info": "معلومات",
+  "settings.level.options.warn": "تحذيرات",
+  "settings.level.options.error": "الأخطاء",
+  "settings.traces.title": "تسجيل التتبّعات",
+  "settings.traces.description": "الاحتفاظ بتتبّع كل معاملة: كل خطّاف، ونطاق التخزين، وقفل الموقع، وكل ملف يُقرأ أو يُكتب. لتثبيت محلي أو نشر تجريبي أثناء عملك؛ متوقف افتراضيًا",
+  "settings.maxTraces.title": "عدد التتبّعات المحتفظ بها",
+  "settings.maxTraces.description": "تُحذف أقدم التتبّعات عند تجاوز هذا العدد",
+  "admin.panel.title": "السجل",
+  "admin.panel.group": "الإدارة"
+}

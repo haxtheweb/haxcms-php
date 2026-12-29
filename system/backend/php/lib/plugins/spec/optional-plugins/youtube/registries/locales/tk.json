@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Redaktordan YouTube-da gözläň we wideolary goýuň, olaryň dowamlylygyny we subtitrlerini Hasabatlar bölüminde görüň. API açary serwerde galýar.",
+  "settings.apiKey.title": "YouTube Data API açary",
+  "settings.apiKey.description": "Google Cloud konsolyndan (YouTube Data API v3). Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär."
+}

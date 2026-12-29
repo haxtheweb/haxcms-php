@@ -1,0 +1,8 @@
+{
+  "plugin.title": "„רעמיקסן מיט HAX“ קנעפּל",
+  "plugin.description": "גיט צו אַ קנעפּל „רעמיקסן מיט HAX“ צו דער פֿוס־שורה פֿון יעדן בלאַט, כּדי באַזוכער זאָלן קענען עפֿענען אַ קאָפּיע פֿון וועבזײַטל אין HAX ווען זײַן ליצענץ דערלויבט דאָס.",
+  "plugin.enableOptions.region.title": "וווּ דאָס קנעפּל שטייט",
+  "plugin.enableOptions.region.description": "דער פֿוס־שורה־געגנט פֿון דער טעמע פֿון וועבזײַטל. רובֿ טעמעס האָבן די הויפּט־פֿוס־שורה; אַ טייל האָבן אויך אַ צווייטע.",
+  "plugin.enableOptions.region.options.footerPrimary": "פֿוס־שורה",
+  "plugin.enableOptions.region.options.footerSecondary": "צווייטע פֿוס־שורה"
+}

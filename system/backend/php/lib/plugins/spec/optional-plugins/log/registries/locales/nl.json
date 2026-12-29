@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Logboek",
+  "plugin.description": "Houdt een geschiedenis bij van waarschuwingen en fouten aan de serverkant van HAXcms en de plug-ins, met een scherm om erdoorheen te bladeren, ze te verwijderen en te exporteren.",
+  "settings.maxEntries.title": "Aantal te bewaren vermeldingen",
+  "settings.maxEntries.description": "Boven dit aantal worden de oudste vermeldingen verwijderd",
+  "settings.level.title": "Laagste niveau dat wordt bewaard",
+  "settings.level.description": "Standaard waarschuwingen en fouten; info bewaart alles, om een lokale installatie in de gaten te houden terwijl je werkt",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Waarschuwingen",
+  "settings.level.options.error": "Fouten",
+  "settings.traces.title": "Traces vastleggen",
+  "settings.traces.description": "Bewaar de trace van elke transactie: elke hook, het opslagbereik, de sitevergrendeling en elk gelezen of geschreven bestand. Voor een lokale installatie of een testinstallatie terwijl je werkt; standaard uit",
+  "settings.maxTraces.title": "Aantal te bewaren traces",
+  "settings.maxTraces.description": "Boven dit aantal worden de oudste traces verwijderd",
+  "admin.panel.title": "Logboek",
+  "admin.panel.group": "Beheer"
+}

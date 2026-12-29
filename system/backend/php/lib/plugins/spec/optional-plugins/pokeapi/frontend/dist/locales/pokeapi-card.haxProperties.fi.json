@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-kortti",
+    "description": "Pokémon vuorovaikutteisena korttina, joka kääntyy näyttämään tilastot, PokeAPIsta"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nimi tai numero (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Aloita tilastopuolelta",
+        "description": "Lukijat voivat silti kääntää kortin"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kortin tekstien kieli",
+        "description": "Nimet, tyyppi ja pelin teksti; sivun kieli, kun kenttä jätetään tyhjäksi",
+        "options": {
+          "": "Sivun kieli"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-osoite",
+        "description": "Vain omalle PokeAPI-kopiolle, joka ei tarvitse avainta (kortit latautuvat lukijoiden selaimissa)"
+      }
+    ]
+  }
+}

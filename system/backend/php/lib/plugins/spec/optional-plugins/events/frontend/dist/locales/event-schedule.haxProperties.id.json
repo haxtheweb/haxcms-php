@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Acara",
+    "description": "Acara situs ini: yang akan datang, agenda, satu bulan, atau satu acara, selalu terkini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Judul",
+        "description": "Sebutan untuk jadwal ini."
+      },
+      {
+        "property": "layout",
+        "title": "Tata letak",
+        "description": "“Akan datang” berupa daftar pendek; “Agenda” mengelompokkan acara menurut hari; “Bulan” berupa kalender.",
+        "options": {
+          "upcoming": "Akan datang",
+          "agenda": "Agenda",
+          "month": "Bulan",
+          "event": "Satu acara"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Kelompok",
+        "description": "Hanya tim, seksi, atau jalur ini, ditulis seperti di layar Acara. Jika kosong, semuanya ditampilkan."
+      },
+      {
+        "property": "category",
+        "title": "Kategori",
+        "description": "Hanya kategori ini. Jika kosong, semuanya ditampilkan."
+      },
+      {
+        "property": "limit",
+        "title": "Berapa banyak",
+        "description": "Jumlah acara terbanyak yang dicantumkan sekaligus."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Acara",
+        "description": "Untuk Satu acara: id acaranya. Jika kosong, acara berikutnya ditampilkan."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Sembunyikan tautan langganan"
+      }
+    ]
+  }
+}

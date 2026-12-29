@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Flugge peiling",
+  "plugin.description": "In peilingblok dêr't de stimmen fan op de server teld wurde, mei de útslach foar learlingen as de peiling dat talit en in weromsetknop foar bewurkers.",
+  "plugin.staticFallback": "Statyske kopyen toane de peiling noch altyd en bewarje de stim fan de lêzer yn dy browser; foar it tellen fan stimmen en it toanen fan de útslach is de server nedich.",
+  "settings.anonymousVoting.title": "Besikers stimme litte sûnder oan te melden",
+  "settings.anonymousVoting.description": "Oan: de browser fan in besiker kriget in willekeurige kaai, sadat ien browser ien kear telt (allinnich as hash opslein). Út: allinnich oanmelde minsken kinne stimme",
+  "settings.maxPerHour.title": "Meast stimmen per oere",
+  "settings.maxPerHour.description": "In beskerming tsjin oerstreaming foar de hiele webstek, teld sûnder fêst te lizzen wa't stimd hat. 0 set it út",
+  "admin.panel.title": "Flugge peiling",
+  "admin.panel.group": "Ynhâld",
+  "dashboard.quick-poll-clear.label": "Stimmen fan peilingen wiskje",
+  "dashboard.quick-poll-clear.action.confirm": "Alle stimmen yn de peilingen op dizze side wiskje? Minsken kinne dêrnei wer stimme.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} stimmen wiske",
+  "dashboard.quick-poll-insights.label": "Peilingen",
+  "dashboard.quick-poll-insights.action.title": "Útslach fan de peiling",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Peilingen mei stimmen"
+}

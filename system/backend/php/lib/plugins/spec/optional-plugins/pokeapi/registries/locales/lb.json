@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Sicht vum Editor aus no Pokémon a setzt se als interaktiv Kaarten an, mat Statistiken, Fäegkeeten a Ruffer.",
+  "settings.apiBase.title": "PokeAPI-Adress",
+  "settings.apiBase.description": "Loosst https://pokeapi.co/api/v2 stoen, ausser Dir bedreift Är eege Kopie vu PokeAPI",
+  "settings.apiKey.title": "Mirror-Schlëssel",
+  "settings.apiKey.description": "Nëmme fir e selwer gehoste Mirror, deen een verlaangt. PokeAPI selwer brauch kee Schlëssel. Um Server gespäichert an nëmmen un de Mirror geschéckt",
+  "settings.apiKeyHeader.title": "Header fir de Mirror-Schlëssel",
+  "settings.apiKeyHeader.description": "Den Header vun der Ufro, aus deem de Mirror de Schlëssel liest",
+  "settings.cacheHours.title": "D'Pokémon-Lëscht behale fir (Stonnen)",
+  "settings.cacheHours.description": "PokeAPI freet d'Clienten, Daten am Cache ze halen. D'Sich benotzt déi gespäichert Lëscht, bis se sou al ass"
+}

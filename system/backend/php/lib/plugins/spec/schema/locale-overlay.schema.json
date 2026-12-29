@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/haxtheweb/haxcms-plugins/schema/locale-overlay.schema.json",
-  "title": "Plugin locale overlay (registries/locales/<lang>.yaml) - DRAFT",
-  "description": "Flat key to message map containing only changed keys; merged per key with fallback.",
+  "title": "Plugin locale overlay (registries/locales/<lang>.json or .yaml) - DRAFT",
+  "description": "What a plugin says about itself in one language: a flat map of key to text (spec/07, Plugin text in other languages). A key left out stays in English.",
   "type": "object",
   "propertyNames": {
     "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"

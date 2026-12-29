@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz iz sistema Grav",
+  "plugin.description": "Spletno mesto Grav (repozitorij GitHub ali njegovo datoteko zip) pretvori v novo spletno mesto, po eno stran za vsako mapo strani."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Na-ezigara URL nke gị ozi JSON e debanyere aka mgbe ọ bụla ibe ma ọ bụ saịtị gbanwere.",
+  "settings.endpoints.title": "Zigara",
+  "settings.endpoints.description": "Otu URL https kwa ahịrị",
+  "settings.secret.title": "Ihe nzuzo mbinye aka",
+  "settings.secret.description": "Ozi ọ bụla na-ebu X-HAX-Signature: sha256=<HMAC of the body>"
+}

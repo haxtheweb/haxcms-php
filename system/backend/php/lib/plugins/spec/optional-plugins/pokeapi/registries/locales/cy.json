@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Chwiliwch Pokémon o'r golygydd a'u mewnosod fel cardiau rhyngweithiol gydag ystadegau, galluoedd a'u synau.",
+  "settings.apiBase.title": "Cyfeiriad PokeAPI",
+  "settings.apiBase.description": "Gadewch fel https://pokeapi.co/api/v2 oni bai eich bod yn rhedeg eich copi eich hun o PokeAPI",
+  "settings.apiKey.title": "Allwedd y drych",
+  "settings.apiKey.description": "Dim ond ar gyfer drych hunanletyol sy'n gofyn am un. Does dim angen allwedd ar PokeAPI ei hun. Wedi'i storio ar y gweinydd, a'i anfon i'r drych yn unig",
+  "settings.apiKeyHeader.title": "Pennyn allwedd y drych",
+  "settings.apiKeyHeader.description": "Pennyn y cais y mae'r drych yn darllen yr allwedd ohono",
+  "settings.cacheHours.title": "Cadw rhestr Pokémon am (oriau)",
+  "settings.cacheHours.description": "Mae PokeAPI yn gofyn i gleientiaid gadw storfa dros dro. Mae chwiliadau'n defnyddio'r rhestr sydd wedi'i storio nes ei bod mor hen â hyn"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Stjoert in ûndertekene JSON-berjocht nei jo eigen URL's eltse kear as in side of de webstek feroaret.",
+  "settings.endpoints.title": "Stjoere nei",
+  "settings.endpoints.description": "Ien https-URL per rigel",
+  "settings.secret.title": "Undertekeningsgeheim",
+  "settings.secret.description": "Elk berjocht befettet X-HAX-Signature: sha256=<HMAC of the body>"
+}

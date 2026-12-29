@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Commentaires",
+  "plugin.description": "Permet aux lecteurs de commenter en fin de page. Les commentaires des visiteurs sont en attente jusqu’à leur approbation par un éditeur.",
+  "plugin.staticFallback": "Les copies statiques affichent les commentaires approuvés tels qu’ils étaient au moment de la publication ; la publication et la modération nécessitent le serveur.",
+  "settings.guestComments.title": "Les visiteurs peuvent commenter",
+  "settings.guestComments.description": "Les personnes non connectées peuvent commenter en indiquant un nom. Leurs commentaires sont toujours en attente de relecture",
+  "settings.moderation.title": "Retenir les nouveaux commentaires pour relecture",
+  "settings.moderation.description": "Les commentaires des personnes connectées qui ne sont pas éditeurs sont aussi mis en attente",
+  "settings.anonymousRead.title": "Les visiteurs peuvent lire les commentaires",
+  "settings.anonymousRead.description": "Les personnes non connectées voient les commentaires approuvés",
+  "settings.snapshot.title": "Inclure les commentaires approuvés dans les pages publiées",
+  "settings.snapshot.description": "L’hébergement statique affiche les commentaires tels qu’ils étaient au moment de la publication",
+  "settings.maxPerHour.title": "Commentaires de visiteurs par heure",
+  "settings.maxPerHour.description": "Le maximum que le site entier accepte en une heure ; 0 pour aucune limite",
+  "admin.panel.title": "Commentaires",
+  "admin.panel.group": "Contenu"
+}

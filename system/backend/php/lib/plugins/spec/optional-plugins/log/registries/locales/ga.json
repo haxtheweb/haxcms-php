@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Loga",
+  "plugin.description": "Coinníonn sé stair na rabhadh agus na n-earráidí ar thaobh an fhreastalaí ó HAXcms agus a chuid breiseán, le scáileán chun í a bhrabhsáil leathanach ar leathanach, a scriosadh agus a easpórtáil.",
+  "settings.maxEntries.title": "Líon na n-iontrálacha le coinneáil",
+  "settings.maxEntries.description": "Scriostar na hiontrálacha is sine nuair a sháraítear an líon seo",
+  "settings.level.title": "An leibhéal is ísle a choinnítear",
+  "settings.level.description": "Rabhaidh agus earráidí de réir réamhshocraithe; coinníonn “Eolas” gach rud, chun súil a choinneáil ar shuiteáil áitiúil agus tú ag obair",
+  "settings.level.options.info": "Eolas",
+  "settings.level.options.warn": "Rabhaidh",
+  "settings.level.options.error": "Earráidí",
+  "settings.traces.title": "Taifead rianta",
+  "settings.traces.description": "Coinnigh rian gach idirbhirt: gach crúca, an scóip stórála, glas an tsuímh agus gach comhad a léitear nó a scríobhtar. Do shuiteáil áitiúil nó d’imlonnú tástála agus tú ag obair; as de réir réamhshocraithe",
+  "settings.maxTraces.title": "Líon na rianta le coinneáil",
+  "settings.maxTraces.description": "Scriostar na rianta is sine nuair a sháraítear an líon seo",
+  "admin.panel.title": "Loga",
+  "admin.panel.group": "Riarachán"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Sicht vum Editor aus op Giphy a setzt animéiert Biller an. Den API-Schlëssel bleift um Server.",
+  "settings.apiKey.title": "Giphy-API-Schlëssel",
+  "settings.apiKey.description": "Gëtt um Server gespäichert; gëtt ni un d'Browser geschéckt"
+}

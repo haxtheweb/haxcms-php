@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Wá lórí Giphy láti inú olóòtú kí o sì fi àwọn àwòrán tó ń rìn sí i. Kọ́kọ́rọ́ API náà kì í kúrò lórí olùpèsè.",
+  "settings.apiKey.title": "Kọ́kọ́rọ́ API Giphy",
+  "settings.apiKey.description": "A fi pamọ́ sórí olùpèsè; a kì í fi ránṣẹ́ sí àwọn aṣàwákiri láéláé"
+}

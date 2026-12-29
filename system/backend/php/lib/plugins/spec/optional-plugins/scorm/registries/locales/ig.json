@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ọmụmụ SCORM",
+  "plugin.description": "Na-agbakwunye ngwugwu SCORM na saịtị ma na-akpọ ya n'ibe, na-edebe ebe nwa akwụkwọ ọ bụla ruru na nsonaazụ ya.",
+  "plugin.staticFallback": "Mbipụta na-anaghị agbanwe agbanwe na-akpọ ọmụmụ ma na-edebe ebe nwa akwụkwọ ọ bụla ruru n'ihe nchọgharị ya; ịgbakwunye ngwugwu chọrọ sava.",
+  "admin.panel.title": "Ọmụmụ SCORM",
+  "admin.panel.group": "Ọdịnaya",
+  "merlin.scorm-add-course.option.title": "Tinye ọmụmụ SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Chọta ọmụmụ na saịtị a"
+}

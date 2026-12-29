@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "صفحے بارے رائے",
+    "description": "پڑھن والیاں توں پچھدا اے کہ صفحے نال مدد ہوئی یا نہیں، تے اوہناں دا جواب سائٹ ٹیم نوں گھلدا اے"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "سوال",
+        "description": "خالی چھڈن تے سائٹ دا سوال"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«ہاں» بٹن",
+        "description": "خالی چھڈن تے سائٹ دا لیبل"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«نہیں» بٹن",
+        "description": "خالی چھڈن تے سائٹ دا لیبل"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "تبصرہ ڈبہ لکاؤ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "پڑھن والے نوں اوسے پھیرے وچ مڑ جواب دین دیو"
+      }
+    ]
+  }
+}

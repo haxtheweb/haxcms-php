@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Mbledh në një pamje postimet më të reja nga prurjet RSS dhe Atom të sajteve të tjera.",
+  "plugin.staticFallback": "Kopjet statike tregojnë atë që ishte në publikimin e fundit.",
+  "settings.feeds.title": "Prurje",
+  "settings.feeds.description": "Adresa e një prurjeje RSS ose Atom në çdo rresht",
+  "settings.minutes.title": "Minuta mes kontrolleve",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Përmbajtja"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Gal",
+  "userName": "Magaca isticmaalaha",
+  "password": "Furaha sirta ah",
+  "wrongPassword": "Magaca isticmaalaha iyo furaha sirta ah ma shaqayn.",
+  "notReached": "Goobtan lama gaari karin. Isku day mar kale.",
+  "signInToContinue": "Gal si aad u sii waddo",
+  "appWants": "Ab ayaa raba inuu goobtan adigoo ah u isticmaalo. Gal si aad u aragto waxa uu codsanayo.",
+  "cannotApprove": "Codsigan lama ansixin karo",
+  "nothingApproved": "Waxba lama ansixin. Boggan waad xiri kartaa.",
+  "approve": "Ansixi",
+  "doNotApprove": "Ha ansixin",
+  "approved": "Waa la ansixiyay",
+  "notApproved": "Lama ansixin",
+  "goingBack": "Waxaa laguugu celinayaa abka.",
+  "answerNotReached": "Taasi ma gaarin goobtan. Isku day mar kale.",
+  "letApp": "Ma u oggolaanaysaa {app} inuu goobtan adigoo ah u isticmaalo?",
+  "ifYouApprove": "Haddaad ansixiso, waxaad dib ugu noqonaysaa {address}. Abku isagaa magaciisa sheegtay; goobtani ma hubin. Tan wakhti kasta waad kala noqon kartaa Kaabayaal, OAuth."
+}

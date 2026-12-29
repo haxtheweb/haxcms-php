@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Site announcement",
+  "plugin.description": "Shows one line of news at the top of every page of a site, on any theme, until an end date; visitors can dismiss it.",
+  "settings.title.title": "Title",
+  "settings.title.description": "Bold lead-in, plain text (up to 120 characters).",
+  "settings.text.title": "Text",
+  "settings.text.description": "The announcement, plain text (up to 500 characters).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Optional. http(s), mailto, or a path on this site.",
+  "settings.linkText.title": "Link text",
+  "settings.linkText.description": "Defaults to \"Learn more\".",
+  "settings.variant.title": "Style",
+  "settings.variant.options.brand": "Brand",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Success",
+  "settings.variant.options.warning": "Warning",
+  "settings.variant.options.danger": "Danger",
+  "settings.ends.title": "Show until",
+  "settings.ends.description": "Last day to show it (YYYY-MM-DD). Empty: until removed."
+}

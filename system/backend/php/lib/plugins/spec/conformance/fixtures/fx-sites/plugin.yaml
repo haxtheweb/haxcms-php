@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-sites
+uuid: 901d988c-fb33-44d2-a162-39da37e1ad03
+title: fx-sites (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+capabilities: ["sites:read"]

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kaadị Pokémon",
+    "description": "Pokémon dị ka kaadị mmekọrịta nke na-atụgharị iji gosi ọnụọgụ ya, site na PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Aha ma ọ bụ nọmba (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Malite n'akụkụ ọnụọgụ",
+        "description": "Ndị na-agụ ka nwere ike ịtụgharị kaadị ahụ"
+      },
+      {
+        "attribute": "lang",
+        "title": "Asụsụ okwu kaadị ahụ",
+        "description": "Aha, ụdị na ederede egwuregwu; asụsụ ibe ahụ ma ọ bụrụ na ahapụrụ ya oghere",
+        "options": {
+          "": "Asụsụ ibe"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adreesị PokeAPI",
+        "description": "Naanị maka mbipụta PokeAPI ị na-akwado n'onwe gị nke na-achọghị igodo (kaadị na-ebudata n'ihe nchọgharị ndị na-agụ)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX로 리믹스’ 버튼",
+  "plugin.description": "각 페이지의 바닥글에 ‘HAX로 리믹스’ 버튼을 추가하여, 라이선스가 허용하면 방문자가 사이트 사본을 HAX에서 열 수 있게 합니다.",
+  "plugin.enableOptions.region.title": "버튼 위치",
+  "plugin.enableOptions.region.description": "사이트 테마의 바닥글 영역입니다. 대부분의 테마에는 기본 바닥글이 있고, 두 번째 바닥글이 있는 테마도 있습니다.",
+  "plugin.enableOptions.region.options.footerPrimary": "바닥글",
+  "plugin.enableOptions.region.options.footerSecondary": "두 번째 바닥글"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "የጥገና ሁነታ",
+  "plugin.description": "አስተዳዳሪዎች በሚሠሩበት ጊዜ ለጎብኚዎች የጥገና ገጽ ያሳያል፣ የተሰኪ ተግባራትንና የታቀዱ ሥራዎችንም ለጊዜው ያቆማል።",
+  "settings.on.title": "የጥገና ሁነታ በርቷል",
+  "settings.message.title": "ለጎብኚዎች መልእክት",
+  "settings.pauseJobs.title": "የታቀዱ ሥራዎችን ለጊዜው አቁም"
+}

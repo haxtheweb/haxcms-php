@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálás Astróból",
+  "plugin.description": "Egy Astro- vagy Starlight-webhelyet (GitHub-adattárat vagy annak zip-fájlját) új webhellyé alakít."
+}

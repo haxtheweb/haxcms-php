@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Journal",
+  "plugin.description": "Conserve un historique des avertissements et des erreurs côté serveur de HAXcms et de ses plugins, avec un écran pour le parcourir, le supprimer et l’exporter.",
+  "settings.maxEntries.title": "Entrées à conserver",
+  "settings.maxEntries.description": "Au-delà de ce nombre, les entrées les plus anciennes sont supprimées",
+  "settings.level.title": "Niveau minimal conservé",
+  "settings.level.description": "Avertissements et erreurs par défaut ; le niveau Infos conserve tout, pour surveiller une installation locale pendant que vous travaillez",
+  "settings.level.options.info": "Infos",
+  "settings.level.options.warn": "Avertissements",
+  "settings.level.options.error": "Erreurs",
+  "settings.traces.title": "Enregistrer les traces",
+  "settings.traces.description": "Conserver la trace de chaque transaction : chaque hook, la portée de stockage, le verrou du site et chaque fichier lu ou écrit. Pour une installation locale ou un déploiement de test pendant que vous travaillez ; désactivé par défaut",
+  "settings.maxTraces.title": "Traces à conserver",
+  "settings.maxTraces.description": "Au-delà de ce nombre, les traces les plus anciennes sont supprimées",
+  "admin.panel.title": "Journal",
+  "admin.panel.group": "Administration"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ekitaldiak",
+  "plugin.description": "Gune baten ekitaldiak eta egoitzak leku bakarrean gordetzen ditu, edozein orritan erakusten ditu eta jendeari bere egutegian harpidetzeko aukera ematen dio.",
+  "plugin.staticFallback": "Kopia estatikoek ekitaldiak erakusten dituzte eta egutegi-fitxategiak azken argitalpenean zeuden bezala dakartzate; ekitaldiak editatzeko zerbitzaria behar da.",
+  "settings.timeZone.title": "Ordu-zona",
+  "settings.timeZone.description": "Orduak idazteko eta erakusteko zona, adibidez America/New_York",
+  "admin.panel.title": "Ekitaldiak",
+  "admin.panel.group": "Edukia"
+}

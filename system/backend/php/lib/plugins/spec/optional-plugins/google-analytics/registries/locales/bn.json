@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "দর্শক সম্মতি দেওয়ার পর প্রকাশিত পৃষ্ঠায় Google Analytics যোগ করে, প্রতিটি সাইটের জন্য ঠিক করা পরিমাপ আইডি ব্যবহার করে।",
+  "settings.measurementId.title": "Google Analytics আইডি",
+  "settings.measurementId.description": "আপনার পরিমাপ আইডি (G-XXXXXXXXXX, বা পুরোনো UA-XXXXX-Y)। দর্শক সম্মতি দিলে তবেই Analytics লোড হয়।"
+}

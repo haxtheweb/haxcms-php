@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Eveneminten",
+  "plugin.description": "Bewarret de eveneminten en lokaasjes fan in webstek op ien plak, toant se op elke side en lit minsken der yn har eigen kalinder op abonnearje.",
+  "plugin.staticFallback": "Statyske kopyen toane de eveneminten en hawwe de kalinderbestannen by har sa't se by de lêste publikaasje wiene; foar it bewurkjen fan eveneminten is de server nedich.",
+  "settings.timeZone.title": "Tiidsône",
+  "settings.timeZone.description": "De sône dêr't tiden yn ynfierd en toand wurde, lykas America/New_York",
+  "admin.panel.title": "Eveneminten",
+  "admin.panel.group": "Ynhâld"
+}

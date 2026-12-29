@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ค้นหาโปเกมอนจากตัวแก้ไขและแทรกเป็นการ์ดแบบโต้ตอบได้ พร้อมค่าสถานะ ความสามารถ และเสียงร้อง",
+  "settings.apiBase.title": "ที่อยู่ PokeAPI",
+  "settings.apiBase.description": "ใช้ https://pokeapi.co/api/v2 ตามเดิม เว้นแต่คุณจะรันสำเนา PokeAPI ของคุณเอง",
+  "settings.apiKey.title": "คีย์ของมิเรอร์",
+  "settings.apiKey.description": "ใช้เฉพาะกับมิเรอร์ที่โฮสต์เองซึ่งขอคีย์ ตัว PokeAPI เองไม่ต้องใช้คีย์ จัดเก็บบนเซิร์ฟเวอร์และส่งไปยังมิเรอร์เท่านั้น",
+  "settings.apiKeyHeader.title": "เฮดเดอร์สำหรับคีย์ของมิเรอร์",
+  "settings.apiKeyHeader.description": "เฮดเดอร์ของคำขอที่มิเรอร์ใช้อ่านคีย์",
+  "settings.cacheHours.title": "เก็บรายชื่อโปเกมอนไว้ (ชั่วโมง)",
+  "settings.cacheHours.description": "PokeAPI ขอให้ไคลเอนต์แคชข้อมูล การค้นหาจะใช้รายชื่อที่เก็บไว้จนกว่าจะมีอายุถึงเท่านี้"
+}

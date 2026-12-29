@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Ka raadi Unsplash tifaftiraha oo geli sawirro furan. Furaha gelitaanka wuxuu ku sii jiraa server-ka.",
+  "settings.apiKey.title": "Furaha gelitaanka ee Unsplash",
+  "settings.apiKey.description": "Waxaa lagu kaydiyaa server-ka; waligiis looma diro browser-yada"
+}

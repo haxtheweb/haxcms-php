@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ຟີດ RSS ແລະ Atom",
+  "plugin.description": "ເຜີຍແຜ່ rss.xml ແລະ atom.xml ທີ່ມີໜ້າໃໝ່ຫຼ້າສຸດ, ເພື່ອໃຫ້ຜູ້ອ່ານຕິດຕາມເວັບໄຊໄດ້.",
+  "settings.limit.title": "ຈຳນວນໜ້າໃນຟີດ",
+  "settings.limit.description": "ໜ້າໃໝ່ຫຼ້າສຸດຕາມວັນທີສ້າງ",
+  "settings.fullContent.title": "ເນື້ອຫາເຕັມຂອງໜ້າໃນ Atom",
+  "settings.fullContent.description": "ປິດ: Atom ມີແຕ່ບົດສະຫຼຸບເທົ່ານັ້ນ"
+}

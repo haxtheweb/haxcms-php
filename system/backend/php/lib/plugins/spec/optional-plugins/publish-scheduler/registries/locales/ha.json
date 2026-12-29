@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mai tsara lokacin wallafawa",
+  "plugin.description": "Yana wallafa shafuka da janye wallafar su a lokutan da marubuta suka saita.",
+  "settings.timeZone.title": "Yankin lokaci",
+  "settings.timeZone.description": "Yankin lokutan da kake rubutawa, misali America/New_York",
+  "admin.panel.title": "Mai tsara lokacin wallafawa",
+  "admin.panel.group": "Abun ciki"
+}

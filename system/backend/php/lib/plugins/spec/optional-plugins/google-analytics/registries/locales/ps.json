@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "د لیدونکي له رضایت وروسته خپرو شویو پاڼو ته Google Analytics زیاتوي، د هر سایټ لپاره د ټاکل شوې اندازه‌ګیرۍ ID په کارولو.",
+  "settings.measurementId.title": "د Google Analytics ID",
+  "settings.measurementId.description": "ستاسو د اندازه‌ګیرۍ ID (G-XXXXXXXXXX، یا زوړ UA-XXXXX-Y). تحلیلات یوازې د لیدونکو له رضایت وروسته بارېږي."
+}

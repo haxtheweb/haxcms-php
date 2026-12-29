@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Aufrufe",
+  "plugin.description": "Speichert Listen mit Seiten, Tags und anderen Quellen einer Website, damit jede Seite sie zeigen kann.",
+  "plugin.staticFallback": "Statische Kopien zeigen, was bei der letzten Veröffentlichung da war.",
+  "admin.panel.title": "Aufrufe",
+  "admin.panel.group": "Inhalt",
+  "dashboard.views-menu.label": "Aufrufe"
+}

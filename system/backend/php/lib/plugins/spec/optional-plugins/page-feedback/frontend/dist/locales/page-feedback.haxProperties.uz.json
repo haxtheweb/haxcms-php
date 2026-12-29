@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Sahifa boʻyicha fikr",
+    "description": "Oʻquvchilardan sahifa yordam bergan-bermaganini soʻraydi va javobini sayt jamoasiga yuboradi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Savol",
+        "description": "Boʻsh qolsa, saytning savoli"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«Ha» tugmasi",
+        "description": "Boʻsh qolsa, saytning yorligʻi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«Yoʻq» tugmasi",
+        "description": "Boʻsh qolsa, saytning yorligʻi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Izoh maydonini yashirish"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Oʻquvchiga shu tashrif davomida qayta javob berishga ruxsat berish"
+      }
+    ]
+  }
+}

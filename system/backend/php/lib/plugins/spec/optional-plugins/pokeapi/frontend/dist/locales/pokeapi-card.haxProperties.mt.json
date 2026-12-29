@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kard ta' Pokémon",
+    "description": "Pokémon bħala kard interattiva li tinqaleb biex turi l-istatistika tiegħu, minn PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Isem jew numru (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Ibda fuq in-naħa tal-istatistika",
+        "description": "Il-qarrejja xorta jistgħu jaqilbu l-kard"
+      },
+      {
+        "attribute": "lang",
+        "title": "Il-lingwa tal-kliem tal-kard",
+        "description": "Ismijiet, tip u test tal-logħba; il-lingwa tal-paġna jekk jitħalla vojt",
+        "options": {
+          "": "Il-lingwa tal-paġna"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Indirizz ta' PokeAPI",
+        "description": "Biss għal kopja ta' PokeAPI ospitata minnek stess li ma teħtieġ l-ebda ċavetta (il-kards jillowdjaw fil-browsers tal-qarrejja)"
+      }
+    ]
+  }
+}

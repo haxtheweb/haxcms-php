@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Meklējiet YouTube no redaktora un ievietojiet video, un skatiet to garumu un subtitrus Pārskatos. API atslēga paliek serverī.",
+  "settings.apiKey.title": "YouTube Data API atslēga",
+  "settings.apiKey.description": "No Google Cloud konsoles (YouTube Data API v3). Glabājas serverī; nekad netiek sūtīta pārlūkiem."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ค้นหา Giphy จากตัวแก้ไขและแทรกภาพเคลื่อนไหว คีย์ API จะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "คีย์ API ของ Giphy",
+  "settings.apiKey.description": "จัดเก็บบนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

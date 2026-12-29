@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Underhållsläge",
+  "plugin.description": "Visar en underhållssida för besökare och pausar tilläggsåtgärder och schemalagda jobb medan administratörer arbetar.",
+  "settings.on.title": "Underhållsläge på",
+  "settings.message.title": "Meddelande till besökare",
+  "settings.pauseJobs.title": "Pausa schemalagda jobb"
+}

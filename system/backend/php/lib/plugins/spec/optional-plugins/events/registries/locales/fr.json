@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Événements",
+  "plugin.description": "Rassemble les événements et les lieux d’un site au même endroit, les affiche sur n’importe quelle page et permet de s’y abonner dans son propre agenda.",
+  "plugin.staticFallback": "Les copies statiques affichent les événements et fournissent les fichiers de calendrier tels qu’ils étaient à la dernière publication ; la modification des événements nécessite le serveur.",
+  "settings.timeZone.title": "Fuseau horaire",
+  "settings.timeZone.description": "Le fuseau dans lequel les heures sont saisies et affichées, par exemple America/New_York",
+  "admin.panel.title": "Événements",
+  "admin.panel.group": "Contenu"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Hər sayt üçün təyin edilmiş ölçmə identifikatorundan istifadə edərək, ziyarətçi razılıq verdikdən sonra dərc olunmuş səhifələrə Google Analytics əlavə edir.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Ölçmə identifikatorunuz (G-XXXXXXXXXX və ya köhnə UA-XXXXX-Y). Analytics yalnız ziyarətçilər razılıq verdikdən sonra yüklənir."
+}

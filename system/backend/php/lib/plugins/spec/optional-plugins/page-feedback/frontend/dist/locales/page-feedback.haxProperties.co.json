@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Parè nant'à a pagina",
+    "description": "Dumanda à i lettori s'è a pagina l'hà aiutati è manda a so risposta à a squadra di u situ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Dumanda",
+        "description": "A dumanda di u situ quandu u campu hè viotu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Buttone « Iè »",
+        "description": "L'etichetta di u situ quandu u campu hè viotu"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Buttone « Nò »",
+        "description": "L'etichetta di u situ quandu u campu hè viotu"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Piattà a casella di cummentu"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lascià un lettore risponde torna in a listessa visita"
+      }
+    ]
+  }
+}

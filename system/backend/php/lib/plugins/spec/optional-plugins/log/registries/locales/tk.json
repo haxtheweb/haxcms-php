@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Žurnal",
+  "plugin.description": "HAXcms we onuň pluginlerinden gelýän serwer tarapyndaky duýduryşlaryň we ýalňyşlyklaryň taryhyny saklaýar; ony sahypama-sahypa görmek, pozmak we eksport etmek üçin ekran berýär.",
+  "settings.maxEntries.title": "Saklanjak ýazgylaryň sany",
+  "settings.maxEntries.description": "Mundan köp bolsa, iň köne ýazgylar pozulýar",
+  "settings.level.title": "Saklanýan iň pes dereje",
+  "settings.level.description": "Deslapky ýagdaýda duýduryşlar we ýalňyşlyklar; maglumat derejesi ähli zady saklaýar, işleýän wagtyňyz ýerli gurnamany synlamak üçin",
+  "settings.level.options.info": "Maglumat",
+  "settings.level.options.warn": "Duýduryşlar",
+  "settings.level.options.error": "Ýalňyşlyklar",
+  "settings.traces.title": "Yzlary ýazyp al",
+  "settings.traces.description": "Her amalyň yzyny sakla: her çeňňek (hook), saklaýyş çägi, saýtyň gulpy we okalan ýa-da ýazylan her faýl. Işleýän wagtyňyz ýerli gurnama ýa-da synag ýerleşdirmesi üçin; deslapky ýagdaýda öçük",
+  "settings.maxTraces.title": "Saklanjak yzlaryň sany",
+  "settings.maxTraces.description": "Mundan köp bolsa, iň köne yzlar pozulýar",
+  "admin.panel.title": "Žurnal",
+  "admin.panel.group": "Administrirleme"
+}

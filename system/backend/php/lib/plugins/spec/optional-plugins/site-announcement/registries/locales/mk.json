@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Објава на сајтот",
+  "plugin.description": "Прикажува еден ред новости на врвот од секоја страница на сајтот, на која било тема, до краен датум; посетителите можат да ја затворат.",
+  "settings.title.title": "Наслов",
+  "settings.title.description": "Задебелен вовед, обичен текст (до 120 знаци).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Самата објава, обичен текст (до 500 знаци).",
+  "settings.link.title": "Врска",
+  "settings.link.description": "Незадолжително. http(s), mailto или патека на овој сајт.",
+  "settings.linkText.title": "Текст на врската",
+  "settings.linkText.description": "Стандардно „Дознајте повеќе“.",
+  "settings.variant.title": "Стил",
+  "settings.variant.options.brand": "Брендиран",
+  "settings.variant.options.neutral": "Неутрален",
+  "settings.variant.options.success": "Успех",
+  "settings.variant.options.warning": "Предупредување",
+  "settings.variant.options.danger": "Опасност",
+  "settings.ends.title": "Прикажувај до",
+  "settings.ends.description": "Последен ден за прикажување (YYYY-MM-DD). Празно: додека не се отстрани."
+}

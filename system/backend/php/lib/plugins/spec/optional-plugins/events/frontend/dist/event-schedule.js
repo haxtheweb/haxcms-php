@@ -2,6 +2,8 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
+import { LOCALES } from "./words.js";
+
 // The site's own copies of these modules, so the block shares one Lit and one design system with the page. A site has no
 // import map for a plugin's file, so they are loaded from where the site loads its elements: its CDN setting
 // (__appCDN, "./" for a site that carries its own build), or WCGlobalBasePath where a page sets that.
@@ -95,7 +97,7 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
       more: "{count} more later",
       then: "Then {dates}",
     };
-    this.registerLocalization({ context: this, localesPath: new URL("./locales/", import.meta.url).href });
+    this.registerLocalization({ context: this, localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES });
   }
 
   static get properties() {
@@ -599,6 +601,11 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
       ${renderDDDBlockHeader({ id: "hdr", icon: "icons:event", label: [this.t.events, this.group, this.category].filter(Boolean).join(" · "), title: this.heading, titleTag: "h3" })}
       <div class="ddd-block-body">${this._renderBody()}${this._data ? this._renderSubscribe() : nothing}</div>
     </div>`;
+  }
+
+  /** Where the editor finds this block's settings labels in other languages. */
+  static get haxPropertiesLocales() {
+    return { localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES };
   }
 
   static get haxProperties() {

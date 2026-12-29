@@ -1,0 +1,8 @@
+{
+  "plugin.title": "પ્રકાશન શિડ્યુલર",
+  "plugin.description": "લેખકોએ નક્કી કરેલા સમયે પાનાં પ્રકાશિત અને અપ્રકાશિત કરે છે.",
+  "settings.timeZone.title": "સમય ઝોન",
+  "settings.timeZone.description": "તમે લખો તે સમય જે ઝોનનો છે, જેમ કે America/New_York",
+  "admin.panel.title": "પ્રકાશન શિડ્યુલર",
+  "admin.panel.group": "સામગ્રી"
+}

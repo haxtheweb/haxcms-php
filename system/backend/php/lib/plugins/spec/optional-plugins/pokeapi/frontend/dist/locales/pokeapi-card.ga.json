@@ -1,0 +1,17 @@
+{
+  "loading": "{name} á lódáil…",
+  "error": "Níorbh fhéidir “{name}” a lódáil. Seiceáil an t-ainm nó an uimhir.",
+  "empty": "Roghnaigh Pokémon de réir ainm nó uimhreach.",
+  "hp": "HP",
+  "number": "Uimhir {n}",
+  "artwork": "Saothar ealaíne: {name}",
+  "showBack": "Taispeáin staitisticí",
+  "showFront": "Taispeáin an t-aghaidh",
+  "cry": "Seinn an glao",
+  "stats": "Staitisticí bunúsacha",
+  "abilities": "Cumais",
+  "hidden": "i bhfolach",
+  "height": "Airde",
+  "weight": "Meáchan",
+  "types": "Cineálacha"
+}

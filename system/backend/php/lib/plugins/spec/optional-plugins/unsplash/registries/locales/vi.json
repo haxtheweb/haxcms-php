@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Tìm trên Unsplash từ trình soạn thảo và chèn ảnh mở. Khóa truy cập luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Khóa truy cập Unsplash",
+  "settings.apiKey.description": "Lưu trên máy chủ; không bao giờ gửi đến trình duyệt"
+}

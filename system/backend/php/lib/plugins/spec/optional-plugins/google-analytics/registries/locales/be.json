@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Дадае Google Analytics на апублікаваныя старонкі пасля згоды наведвальніка, выкарыстоўваючы ідэнтыфікатар вымярэння, зададзены для кожнага сайта.",
+  "settings.measurementId.title": "Ідэнтыфікатар Google Analytics",
+  "settings.measurementId.description": "Ваш ідэнтыфікатар вымярэння (G-XXXXXXXXXX або стары фармат UA-XXXXX-Y). Аналітыка загружаецца толькі пасля згоды наведвальнікаў."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mwayi wa MCP",
+  "plugin.description": "Imalola othandizira a AI omwe mwawavomereza kugwiritsa ntchito HAXcms iyi kudzera mu MCP, kuwerenga kokha pokhapokha mutalola kusintha.",
+  "settings.serverUrl.title": "URL ya seva ya MCP",
+  "settings.serverUrl.description": "URL ya anthu onse ya seva yanu ya haxcms-mcp. Ma token amaperekedwa pa adiresi iyi yokha",
+  "settings.readOnly.title": "Othandizira atha kuwerenga kokha",
+  "settings.readOnly.description": "Yayatsidwa mwachizolowezi. Zimitsani kuti othandizira omwe mwawavomereza athe kusintha, kupanga ndi kufufuta zomwe zili mkati, chilichonse pokhapokha mutavomerezanso zimenezo"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glossary",
+  "plugin.description": "Keeps a site glossary and explains each term where it first appears on a page.",
+  "plugin.staticFallback": "Published pages carry each definition inside the page; only editing the glossary needs the server.",
+  "cli.list.summary": "List the site's glossary"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Hitra anketa",
+  "plugin.description": "Blok z anketo, katere glasovi se štejejo na strežniku, z rezultati za učence, kadar anketa to dovoli, in ponastavitvijo za urednike.",
+  "plugin.staticFallback": "Statične kopije še vedno prikažejo anketo in hranijo bralčev glas v tem brskalniku; za štetje glasov in prikaz rezultatov je potreben strežnik.",
+  "settings.anonymousVoting.title": "Dovoli obiskovalcem glasovanje brez prijave",
+  "settings.anonymousVoting.description": "Vklopljeno: obiskovalčev brskalnik dobi naključni ključ, da se en brskalnik šteje enkrat (shranjen samo kot zgoščena vrednost). Izklopljeno: glasujejo lahko samo prijavljene osebe",
+  "settings.maxPerHour.title": "Največ glasov na uro",
+  "settings.maxPerHour.description": "Zaščita pred poplavo za celotno spletno mesto; šteje, ne da bi beležila, kdo je glasoval. 0 jo izklopi",
+  "admin.panel.title": "Hitra anketa",
+  "admin.panel.group": "Vsebina",
+  "dashboard.quick-poll-clear.label": "Izbriši glasove v anketah",
+  "dashboard.quick-poll-clear.action.confirm": "Želite izbrisati vse glasove v anketah na tej strani? Ljudje lahko nato znova glasujejo.",
+  "dashboard.quick-poll-clear.action.done": "Izbrisanih glasov: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ankete",
+  "dashboard.quick-poll-insights.action.title": "Rezultati anket",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ankete z glasovi"
+}

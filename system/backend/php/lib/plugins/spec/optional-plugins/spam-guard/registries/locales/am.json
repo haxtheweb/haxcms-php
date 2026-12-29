@@ -1,0 +1,7 @@
+{
+  "plugin.title": "የአይፈለጌ መልእክት መከላከያ",
+  "plugin.description": "ከመጠን በላይ አገናኞች ያሏቸውን አስተያየቶች አይቀበልም፣ የታገዱ ቃላት ያሏቸውንም ለግምገማ ይይዛል።",
+  "settings.maxLinks.title": "በአንድ አስተያየት የሚፈቀዱ አገናኞች",
+  "settings.blockedWords.title": "እነዚህን የያዙ አስተያየቶችን ያዝ",
+  "settings.blockedWords.description": "በአንድ መስመር አንድ ቃል ወይም ሐረግ፤ የሚዛመዱ አስተያየቶች ግምገማ ይጠብቃሉ"
+}

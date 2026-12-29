@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Meklējiet Vimeo no redaktora un ievietojiet video. Piekļuves pilnvara paliek serverī.",
+  "settings.apiKey.title": "Vimeo piekļuves pilnvara",
+  "settings.apiKey.description": "Glabājas serverī; nekad netiek sūtīta pārlūkiem"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Leitaðu á Vimeo úr ritlinum og settu inn myndbönd. Aðgangstókinn helst á þjóninum.",
+  "settings.apiKey.title": "Aðgangstóki fyrir Vimeo",
+  "settings.apiKey.description": "Geymdur á þjóninum; aldrei sendur til vafra"
+}

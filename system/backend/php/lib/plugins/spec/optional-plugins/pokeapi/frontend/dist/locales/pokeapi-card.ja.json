@@ -1,0 +1,17 @@
+{
+  "loading": "{name} を読み込んでいます…",
+  "error": "「{name}」を読み込めませんでした。名前か番号を確認してください。",
+  "empty": "名前か番号でポケモンを選んでください。",
+  "hp": "HP",
+  "number": "番号 {n}",
+  "artwork": "{name} のイラスト",
+  "showBack": "能力値を表示",
+  "showFront": "表面を表示",
+  "cry": "鳴き声を再生",
+  "stats": "種族値",
+  "abilities": "特性",
+  "hidden": "隠れ",
+  "height": "高さ",
+  "weight": "重さ",
+  "types": "タイプ"
+}

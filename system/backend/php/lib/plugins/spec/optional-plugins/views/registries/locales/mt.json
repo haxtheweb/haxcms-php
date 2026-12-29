@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Viżjonijiet",
+  "plugin.description": "Isalva listi ta' paġni, tikketti u sorsi oħra ta' sit biex kwalunkwe paġna tkun tista' turihom.",
+  "plugin.staticFallback": "Il-kopji statiċi juru dak li kien hemm fl-aħħar pubblikazzjoni.",
+  "admin.panel.title": "Viżjonijiet",
+  "admin.panel.group": "Kontenut",
+  "dashboard.views-menu.label": "Viżjonijiet"
+}

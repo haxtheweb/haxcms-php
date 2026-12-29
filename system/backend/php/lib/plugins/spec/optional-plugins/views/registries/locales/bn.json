@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ভিউ",
+  "plugin.description": "সাইটের পৃষ্ঠা, ট্যাগ ও অন্যান্য উৎসের তালিকা সংরক্ষণ করে, যাতে যেকোনো পৃষ্ঠা সেগুলো দেখাতে পারে।",
+  "plugin.staticFallback": "স্থির অনুলিপি শেষ প্রকাশের সময় যা ছিল তা দেখায়।",
+  "admin.panel.title": "ভিউ",
+  "admin.panel.group": "বিষয়বস্তু",
+  "dashboard.views-menu.label": "ভিউ"
+}

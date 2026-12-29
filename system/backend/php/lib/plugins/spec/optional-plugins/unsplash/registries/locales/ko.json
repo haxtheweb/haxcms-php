@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "편집기에서 Unsplash를 검색하고 자유 이용 사진을 삽입합니다. 액세스 키는 서버에만 남습니다.",
+  "settings.apiKey.title": "Unsplash 액세스 키",
+  "settings.apiKey.description": "서버에 저장되며 브라우저로는 절대 전송되지 않습니다"
+}

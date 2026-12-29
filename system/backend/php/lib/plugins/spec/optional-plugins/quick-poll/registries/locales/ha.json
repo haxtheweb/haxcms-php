@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ƙuri'ar gaggawa",
+  "plugin.description": "Tubalin ƙuri'ar ra'ayi wanda ake ƙirga ƙuri'unsa a sabar, tare da sakamako ga ɗalibai idan ƙuri'ar ta yarda da kuma sake saitawa ga editoci.",
+  "plugin.staticFallback": "Kwafin da ba sa canzawa har yanzu suna nuna ƙuri'ar kuma suna adana zaɓin mai karatu a burauzar; ƙirga ƙuri'u da nuna sakamako suna buƙatar sabar.",
+  "settings.anonymousVoting.title": "Bar maziyarta su kaɗa ƙuri'a ba tare da shiga ba",
+  "settings.anonymousVoting.description": "A kunne: burauzar maziyarci tana samun maɓalli na bazuwar don a ƙirga burauza ɗaya sau ɗaya (ana ajiye shi a matsayin hash kaɗai). A kashe: mutanen da suka shiga ne kaɗai za su iya kaɗa ƙuri'a",
+  "settings.maxPerHour.title": "Mafi yawan ƙuri'u a kowace awa",
+  "settings.maxPerHour.description": "Kariya daga ambaliyar saƙonni ga dukkan gidan yanar gizon, ana ƙirga ta ba tare da rubuta wanda ya kaɗa ƙuri'a ba. 0 yana kashe ta",
+  "admin.panel.title": "Ƙuri'ar gaggawa",
+  "admin.panel.group": "Abun ciki",
+  "dashboard.quick-poll-clear.label": "Share ƙuri'un da aka kaɗa",
+  "dashboard.quick-poll-clear.action.confirm": "A share kowace ƙuri'a a ƙuri'un ra'ayi na wannan shafi? Mutane za su iya sake kaɗawa bayan haka.",
+  "dashboard.quick-poll-clear.action.done": "Ƙuri'un da aka share: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ƙuri'un ra'ayi",
+  "dashboard.quick-poll-insights.action.title": "Sakamakon ƙuri'ar ra'ayi",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ƙuri'un ra'ayi masu ƙuri'u"
+}

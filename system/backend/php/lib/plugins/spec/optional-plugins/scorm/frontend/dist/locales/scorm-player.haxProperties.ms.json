@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kursus SCORM",
+    "description": "Pelajaran SCORM yang dimainkan pada halaman serta menyimpan kedudukan dan keputusan setiap pelajar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Tajuk",
+        "description": "Dipaparkan di atas kursus. Biarkan kosong untuk menggunakan tajuk yang diberikan oleh pakej itu sendiri."
+      },
+      {
+        "property": "shape",
+        "title": "Bentuk",
+        "description": "Bentuk kawasan tempat kursus dimainkan.",
+        "options": {
+          "wide": "Lebar (16:9)",
+          "classic": "Klasik (4:3)",
+          "tall": "Tinggi, untuk kursus yang perlu ditatal"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID kursus",
+        "description": "Kursus SCORM yang mana daripada laman ini dipaparkan. Tambah daripada Merlin dengan Tambah kursus SCORM."
+      }
+    ]
+  }
+}

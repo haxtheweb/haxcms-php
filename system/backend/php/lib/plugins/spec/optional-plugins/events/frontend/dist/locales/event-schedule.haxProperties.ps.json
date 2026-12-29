@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "پیښې",
+    "description": "د دې سایټ پیښې: راتلونکې، د کارونو مهالویش، یوه میاشت یا یوه پېښه، تل تازه."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "سرلیک",
+        "description": "دا مهالویش څه نومېږي."
+      },
+      {
+        "property": "layout",
+        "title": "ترتیب",
+        "description": "«راتلونکې» یو لنډ لړلیک دی؛ «مهالویش» پیښې د ورځې له مخې ډلبندي کوي؛ «میاشت» یوه جنتري ده.",
+        "options": {
+          "upcoming": "راتلونکې",
+          "agenda": "مهالویش",
+          "month": "میاشت",
+          "event": "یوه پېښه"
+        }
+      },
+      {
+        "property": "group",
+        "title": "ګروپ",
+        "description": "یوازې دا ټیم، برخه یا لاره، هغسې لیکل شوې لکه د پیښو په صفحه کې. که تش وي ټول ښيي."
+      },
+      {
+        "property": "category",
+        "title": "کټګوري",
+        "description": "یوازې دا کټګوري. که تش وي ټول ښيي."
+      },
+      {
+        "property": "limit",
+        "title": "څومره",
+        "description": "هغه تر ټولو زیاتې پیښې چې په یو وخت کې په لړ کې راځي."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "پېښه",
+        "description": "د «یوې پېښې» لپاره: د هغې ID. که تش وي راتلونکې پېښه ښيي."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "د ګډون لینک پټول"
+      }
+    ]
+  }
+}

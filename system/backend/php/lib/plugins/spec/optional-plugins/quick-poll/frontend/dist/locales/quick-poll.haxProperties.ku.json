@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Rapirsî",
+    "description": "Pirseke bêyî bersiva rast, ku armanc dîtina bersivên herkesî ye."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pirs",
+        "description": "Ya ku ji herkesî tê pirsîn. Bersiva rast tune."
+      },
+      {
+        "property": "options",
+        "title": "Vebijark",
+        "description": "Vebijarkên ku deng li ser wan tê dayîn. Herî kêm du lê zêde bike.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Vebijark"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Encam xuya dibin",
+        "description": "Kengî xwendekar dibîne ka herkesî çawa deng daye.",
+        "options": {
+          "after": "Piştî dengdanê",
+          "closed": "Piştî girtina rapirsiyê",
+          "never": "Tenê mamoste"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Tê girtin",
+        "description": "Dîrok û saeta ku dengdan diqede. Ji bo rapirsiyeke ku vekirî dimîne vala bihêle."
+      },
+      {
+        "property": "allowChange",
+        "title": "Destûrê bide guhertina dengê",
+        "description": "Bihêle ku xwendekar di heman serdanê de dengê xwe biguherîne."
+      },
+      {
+        "property": "endpoint",
+        "title": "Navnîşana encaman",
+        "description": "Li ser malpereke HAXcms vala bihêle: pêveka “Rapirsiya bilez” navnîşana xwe bi xwe dinivîse. Wekî din, navnîşaneke http an https ku dengan dihejmêre û bi hejmarên giştî bersiv dide."
+      }
+    ]
+  }
+}

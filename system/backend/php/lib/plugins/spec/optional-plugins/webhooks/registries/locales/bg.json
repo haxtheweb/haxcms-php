@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Уеб куки",
+  "plugin.description": "Изпраща подписано JSON съобщение до вашите URL адреси всеки път, когато се промени страница или сайтът.",
+  "settings.endpoints.title": "Изпращане до",
+  "settings.endpoints.description": "По един https URL адрес на ред",
+  "settings.secret.title": "Тайна за подписване",
+  "settings.secret.description": "Всяко съобщение съдържа X-HAX-Signature: sha256=<HMAC of the body>"
+}

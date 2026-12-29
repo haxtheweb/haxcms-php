@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Журнал",
+  "plugin.description": "HAXcms һәм аның плагиннарыннан килгән сервер ягындагы кисәтүләр һәм хаталар тарихын саклый; аны битләп карау, бетерү һәм экспортлау экраны бар.",
+  "settings.maxEntries.title": "Саклана торган язмалар саны",
+  "settings.maxEntries.description": "Бу саннан арткан иң иске язмалар бетерелә",
+  "settings.level.title": "Саклана торган иң түбән дәрәҗә",
+  "settings.level.description": "Килешү буенча кисәтүләр һәм хаталар; «Мәгълүмат» барысын да саклый — эшләгәндә локаль урнаштыруны күзәтү өчен",
+  "settings.level.options.info": "Мәгълүмат",
+  "settings.level.options.warn": "Кисәтүләр",
+  "settings.level.options.error": "Хаталар",
+  "settings.traces.title": "Трассировкаларны язу",
+  "settings.traces.description": "Һәр транзакциянең трассировкасын саклау: һәр hook, саклау өлкәсе, сайт блокировкасы һәм укылган яки язылган һәр файл. Эшләгәндә локаль урнаштыру яки сынау урнаштыруы өчен; килешү буенча сүндерелгән",
+  "settings.maxTraces.title": "Саклана торган трассировкалар саны",
+  "settings.maxTraces.description": "Бу саннан арткан иң иске трассировкалар бетерелә",
+  "admin.panel.title": "Журнал",
+  "admin.panel.group": "Идарә"
+}

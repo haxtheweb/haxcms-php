@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feed RSS e Atom",
+  "plugin.description": "Pubblica rss.xml e atom.xml con le pagine più recenti, così i lettori possono seguire il sito.",
+  "settings.limit.title": "Pagine nel feed",
+  "settings.limit.description": "Le pagine più recenti per data di creazione",
+  "settings.fullContent.title": "Contenuto completo delle pagine in Atom",
+  "settings.fullContent.description": "Se disattivato, Atom contiene solo il riassunto"
+}

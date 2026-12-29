@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Tìm Pokémon từ trình soạn thảo và chèn chúng dưới dạng thẻ tương tác kèm chỉ số, khả năng và tiếng kêu.",
+  "settings.apiBase.title": "Địa chỉ PokeAPI",
+  "settings.apiBase.description": "Giữ nguyên https://pokeapi.co/api/v2 trừ khi bạn chạy bản PokeAPI của riêng mình",
+  "settings.apiKey.title": "Khóa máy chủ bản sao",
+  "settings.apiKey.description": "Chỉ dành cho máy chủ bản sao tự lưu trữ có yêu cầu khóa. Bản thân PokeAPI không cần khóa. Lưu trên máy chủ, chỉ gửi đến máy chủ bản sao",
+  "settings.apiKeyHeader.title": "Header chứa khóa máy chủ bản sao",
+  "settings.apiKeyHeader.description": "Header của yêu cầu mà máy chủ bản sao đọc khóa từ đó",
+  "settings.cacheHours.title": "Giữ danh sách Pokémon trong (giờ)",
+  "settings.cacheHours.description": "PokeAPI yêu cầu các ứng dụng khách lưu đệm. Việc tìm kiếm dùng danh sách đã lưu cho đến khi nó cũ đến mức này"
+}

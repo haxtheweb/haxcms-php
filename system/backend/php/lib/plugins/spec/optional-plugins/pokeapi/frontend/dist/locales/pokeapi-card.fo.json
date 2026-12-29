@@ -1,0 +1,17 @@
+{
+  "loading": "Innlesur {name}…",
+  "error": "Ikki bar til at innlesa “{name}”. Kanna navnið ella talið.",
+  "empty": "Vel eitt Pokémon eftir navni ella tali.",
+  "hp": "HP",
+  "number": "Nummar {n}",
+  "artwork": "Mynd av {name}",
+  "showBack": "Vís hagtøl",
+  "showFront": "Vís framsíðuna",
+  "cry": "Spæl róp",
+  "stats": "Grundvirði",
+  "abilities": "Evni",
+  "hidden": "fjalt",
+  "height": "Hædd",
+  "weight": "Vekt",
+  "types": "Sløg"
+}

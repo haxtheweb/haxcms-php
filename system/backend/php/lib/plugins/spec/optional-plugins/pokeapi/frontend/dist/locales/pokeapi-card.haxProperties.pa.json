@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon ਕਾਰਡ",
+    "description": "PokeAPI ਤੋਂ ਲਿਆ ਇੱਕ Pokémon, ਇੰਟਰਐਕਟਿਵ ਕਾਰਡ ਵਜੋਂ ਜੋ ਪਲਟ ਕੇ ਉਸ ਦੇ ਅੰਕੜੇ ਦਿਖਾਉਂਦਾ ਹੈ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "ਨਾਮ ਜਾਂ ਨੰਬਰ (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "ਅੰਕੜਿਆਂ ਵਾਲੇ ਪਾਸੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+        "description": "ਪਾਠਕ ਫਿਰ ਵੀ ਕਾਰਡ ਪਲਟ ਸਕਦੇ ਹਨ"
+      },
+      {
+        "attribute": "lang",
+        "title": "ਕਾਰਡ ਦੇ ਸ਼ਬਦਾਂ ਦੀ ਭਾਸ਼ਾ",
+        "description": "ਨਾਮ, ਕਿਸਮ ਅਤੇ ਗੇਮ ਦਾ ਟੈਕਸਟ; ਖਾਲੀ ਛੱਡਣ 'ਤੇ ਪੰਨੇ ਦੀ ਭਾਸ਼ਾ",
+        "options": {
+          "": "ਪੰਨੇ ਦੀ ਭਾਸ਼ਾ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ਪਤਾ",
+        "description": "ਸਿਰਫ਼ PokeAPI ਦੀ ਖੁਦ ਹੋਸਟ ਕੀਤੀ ਅਜਿਹੀ ਕਾਪੀ ਲਈ ਜਿਸ ਨੂੰ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ (ਕਾਰਡ ਪਾਠਕਾਂ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਲੋਡ ਹੁੰਦੇ ਹਨ)"
+      }
+    ]
+  }
+}

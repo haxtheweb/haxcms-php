@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Imalola mapulogalamu ena kuchita zinthu m'malo mwa munthu ndi ma token omwe iye wavomereza, okhala ndi malire ndipo atha kuthetsedwa, m'malo mwa mawu ake achinsinsi.",
+  "settings.issuer.title": "URL ya wopereka",
+  "settings.issuer.description": "URL yaikulu ya anthu onse ya HAXcms iyi (https://cms.example.edu). Ikufunika: core ilibe URL ya anthu onse ya dongosolo yoti iwerenge pakadali pano",
+  "settings.accessTokenMinutes.title": "Ma access token amatha (mphindi)",
+  "settings.accessTokenMinutes.description": "Afupi mwadala; ma client amatenga atsopano",
+  "settings.refreshTokenDays.title": "Ma refresh token amatha (masiku)",
+  "settings.refreshTokenDays.description": "Kugwiritsa ntchito kulikonse kumasintha refresh token (kuzungulira)",
+  "settings.dynamicRegistration.title": "Lolani mapulogalamu adzilembetse okha",
+  "settings.dynamicRegistration.description": "RFC 7591. Ikufunika ndi ma connector omwe sangalembetsedwe pasadakhale; yazimitsidwa mpaka mutaisankha",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Kayendetsedwe"
+}

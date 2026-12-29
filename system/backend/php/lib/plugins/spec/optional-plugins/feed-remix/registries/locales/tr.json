@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Diğer sitelerin RSS ve Atom beslemelerindeki en yeni gönderileri tek bir görünümde toplar.",
+  "plugin.staticFallback": "Statik kopyalar son yayındaki içeriği gösterir.",
+  "settings.feeds.title": "Beslemeler",
+  "settings.feeds.description": "Her satırda bir RSS veya Atom beslemesinin adresi",
+  "settings.minutes.title": "Denetimler arasındaki dakika",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "İçerik"
+}

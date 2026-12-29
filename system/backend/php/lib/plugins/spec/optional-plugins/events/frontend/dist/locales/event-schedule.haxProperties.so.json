@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Dhacdooyin",
+    "description": "Dhacdooyinka goobtan: waxa soo socda, jadwal, bil ama hal dhacdo, mar walba cusub."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Cinwaan",
+        "description": "Magaca jadwalkan."
+      },
+      {
+        "property": "layout",
+        "title": "Qaabka",
+        "description": "Soo socda waa liis gaaban; jadwalku dhacdooyinka wuxuu u kooxeeyaa maalin ahaan; bishu waa kaalandar.",
+        "options": {
+          "upcoming": "Soo socda",
+          "agenda": "Jadwal",
+          "month": "Bil",
+          "event": "Hal dhacdo"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Koox",
+        "description": "Kaliya kooxdan, qaybtan ama wadiiqadan, sida ugu qoran shaashadda Dhacdooyinka. Haddii uu madhan yahay dhammaan ayaa la muujinayaa."
+      },
+      {
+        "property": "category",
+        "title": "Qayb",
+        "description": "Kaliya qaybtan. Haddii uu madhan yahay dhammaan ayaa la muujinayaa."
+      },
+      {
+        "property": "limit",
+        "title": "Immisa",
+        "description": "Inta ugu badan ee dhacdooyinka hal mar la taxayo."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Dhacdo",
+        "description": "Hal dhacdo: id-geeda. Haddii uu madhan yahay waxaa la muujinayaa tan xigta."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Qari xiriiriyaha is-diiwaangelinta"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Бет туралы пікір",
+    "description": "Оқырмандардан беттің көмектескен-көмектеспегенін сұрайды және жауабын сайт командасына жібереді"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Сұрақ",
+        "description": "Бос болса, сайттың сұрағы"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«Иә» түймесі",
+        "description": "Бос болса, сайттың белгісі"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«Жоқ» түймесі",
+        "description": "Бос болса, сайттың белгісі"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Пікір өрісін жасыру"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Оқырманға сол кіру барысында қайта жауап беруге рұқсат ету"
+      }
+    ]
+  }
+}

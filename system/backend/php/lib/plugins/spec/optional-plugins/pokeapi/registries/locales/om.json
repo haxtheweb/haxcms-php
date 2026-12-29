@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Gulaalaa keessaa Pokémon barbaada, akka kaardiiwwan walqunnamtii istaatiksii, dandeettii fi sagalee isaanii qabaniitti galcha.",
+  "settings.apiBase.title": "Teessoo PokeAPI",
+  "settings.apiBase.description": "Garagalcha PokeAPI kan mataa keetii yoo hin hojjechiifne, https://pokeapi.co/api/v2 irratti dhiisi",
+  "settings.apiKey.title": "Furtuu sarvara calaqqee",
+  "settings.apiKey.description": "Sarvara calaqqee ofiin keessummeessitu kan furtuu gaafatu qofaaf. PokeAPI mataan isaa furtuu hin barbaadu. Sarvara irratti kuufama, sarvara calaqqee qofatti ergama",
+  "settings.apiKeyHeader.title": "Mataduree furtuu sarvara calaqqee",
+  "settings.apiKeyHeader.description": "Mataduree gaaffii sarvarri calaqqee furtuu irraa dubbisu",
+  "settings.cacheHours.title": "Tarree Pokémon turfamu (sa'aatii)",
+  "settings.cacheHours.description": "PokeAPI appiiwwan akka kaashii godhan gaafata. Barbaacha hanga tarreen kuufame umrii kana ga'utti itti fayyadama"
+}

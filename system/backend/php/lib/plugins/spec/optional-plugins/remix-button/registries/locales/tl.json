@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Button na I-remix gamit ang HAX",
+  "plugin.description": "Nagdaragdag ng button na \"I-remix gamit ang HAX\" sa footer ng bawat pahina, para makapagbukas ang mga bisita ng kopya ng site sa HAX kapag pinapayagan ng lisensya nito.",
+  "plugin.enableOptions.region.title": "Kung saan ilalagay ang button",
+  "plugin.enableOptions.region.description": "Ang bahagi ng footer sa tema ng site. Karamihan ng tema ay may pangunahing footer; ang ilan ay may ikalawa rin.",
+  "plugin.enableOptions.region.options.footerPrimary": "Footer",
+  "plugin.enableOptions.region.options.footerSecondary": "Ikalawang footer"
+}

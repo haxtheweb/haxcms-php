@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Muharrirdan Giphy’da qidiring va animatsiyali rasmlarni qoʻying. API kaliti serverda qoladi.",
+  "settings.apiKey.title": "Giphy API kaliti",
+  "settings.apiKey.description": "Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi"
+}

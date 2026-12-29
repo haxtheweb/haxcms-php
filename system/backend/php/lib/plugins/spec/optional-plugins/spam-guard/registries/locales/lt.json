@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Apsauga nuo šlamšto",
+  "plugin.description": "Atmeta komentarus su per daug nuorodų, o komentarus su blokuojamais žodžiais sulaiko peržiūrai.",
+  "settings.maxLinks.title": "Leidžiamų nuorodų skaičius komentare",
+  "settings.blockedWords.title": "Sulaikyti komentarus, kuriuose yra",
+  "settings.blockedWords.description": "Po vieną žodį ar frazę eilutėje; atitinkantys komentarai laukia peržiūros"
+}

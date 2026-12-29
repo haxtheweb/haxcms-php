@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Çap etmegi meýilleşdiriji",
+  "plugin.description": "Sahypalary awtorlaryň bellän wagtlarynda çap edýär we çapdan aýyrýar.",
+  "settings.timeZone.title": "Sagat guşaklygy",
+  "settings.timeZone.description": "Girizýän wagtlaryňyzyň degişli bolan sagat guşaklygy, meselem America/New_York",
+  "admin.panel.title": "Çap etmegi meýilleşdiriji",
+  "admin.panel.group": "Mazmun"
+}

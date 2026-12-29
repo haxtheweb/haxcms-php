@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon tarjeta",
+    "description": "PokeAPI nisqamanta Pokémon interactivo tarjeta hina, estadisticanta qhawachinapaq tikrakuq"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Suti utaq yupay (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Estadistica ladomanta qallariy",
+        "description": "Ñawinchaqkunaqa tarjetata tikrayta atinkuraqmi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Tarjetapa siminkunapa runasimin",
+        "description": "Sutikuna, rikch'ay, pukllaypa qillqan; ch'usaq kaptinqa p'anqapa siminpi",
+        "options": {
+          "": "P'anqapa simin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI direccion",
+        "description": "Mana llave munaq kikiykipa hostasqayki PokeAPI copiallapaq (tarjetakunaqa ñawinchaqkunapa navegadorninpi cargakun)"
+      }
+    ]
+  }
+}

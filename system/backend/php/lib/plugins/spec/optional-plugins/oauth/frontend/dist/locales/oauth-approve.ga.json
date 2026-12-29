@@ -1,0 +1,19 @@
+{
+  "signIn": "Sínigh isteach",
+  "userName": "Ainm úsáideora",
+  "password": "Pasfhocal",
+  "wrongPassword": "Níor oibrigh an t-ainm úsáideora agus an pasfhocal sin.",
+  "notReached": "Níorbh fhéidir an suíomh seo a bhaint amach. Bain triail eile as.",
+  "signInToContinue": "Sínigh isteach chun leanúint ar aghaidh",
+  "appWants": "Tá aip ag iarraidh an suíomh seo a úsáid i d’ainm. Sínigh isteach chun a fheiceáil cad atá á iarraidh aici.",
+  "cannotApprove": "Ní féidir an iarraidh seo a cheadú",
+  "nothingApproved": "Níor ceadaíodh aon rud. Is féidir leat an leathanach seo a dhúnadh.",
+  "approve": "Ceadaigh",
+  "doNotApprove": "Ná ceadaigh",
+  "approved": "Ceadaithe",
+  "notApproved": "Gan cheadú",
+  "goingBack": "Do thabhairt ar ais chuig an aip.",
+  "answerNotReached": "Níor shroich sé sin an suíomh seo. Bain triail eile as.",
+  "letApp": "An ligfidh tú do {app} an suíomh seo a úsáid i d’ainm?",
+  "ifYouApprove": "Má cheadaíonn tú é, rachaidh tú ar ais chuig {address}. Thug an aip a hainm féin; níor sheiceáil an suíomh seo é. Is féidir leat é seo a tharraingt siar am ar bith faoi Breiseáin, OAuth."
+}

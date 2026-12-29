@@ -1,0 +1,4 @@
+{
+  "plugin.title": "가져오기 원본(저장소 또는 zip)",
+  "plugin.description": "사이트 가져오기 도구를 위해 GitHub 저장소나 업로드한 zip 파일에서 사이트 파일을 읽습니다."
+}

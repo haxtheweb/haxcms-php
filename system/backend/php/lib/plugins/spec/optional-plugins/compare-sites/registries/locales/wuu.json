@@ -1,0 +1,6 @@
+{
+  "plugin.title": "对比网站",
+  "plugin.description": "逐页显示相似网站个区别，还有哪一只大概是主要网站。从来勿会改动网站。",
+  "admin.panel.title": "对比网站",
+  "admin.panel.group": "管理"
+}
