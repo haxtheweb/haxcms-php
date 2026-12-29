@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importa des d'ELMS:LN",
+  "plugin.description": "Converteix un lloc publicat d'ELMS:LN o HAXcms, a partir de la seva adreça, en un lloc nou amb el mateix esquema i les mateixes pàgines."
+}

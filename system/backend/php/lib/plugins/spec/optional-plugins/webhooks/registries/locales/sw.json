@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Hutuma ujumbe wa JSON uliotiwa sahihi kwa URL zako kila ukurasa au tovuti inapobadilika.",
+  "settings.endpoints.title": "Tuma kwa",
+  "settings.endpoints.description": "URL moja ya https kwa kila mstari",
+  "settings.secret.title": "Siri ya kutia sahihi",
+  "settings.secret.description": "Kila ujumbe hubeba X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Որոնեք Flickr-ում անմիջապես խմբագրիչից և տեղադրեք լուսանկարներ՝ զտված ըստ լիցենզիայի։ API բանալին մնում է սերվերում։",
+  "settings.apiKey.title": "Flickr-ի API բանալի",
+  "settings.apiKey.description": "Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին"
+}

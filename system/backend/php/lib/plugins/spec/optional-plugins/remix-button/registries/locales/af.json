@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knoppie Hermeng met HAX",
+  "plugin.description": "Voeg 'n knoppie \"Hermeng met HAX\" by elke bladsy se voetskrif, sodat besoekers 'n kopie van die webwerf in HAX kan oopmaak wanneer sy lisensie dit toelaat.",
+  "plugin.enableOptions.region.title": "Waar die knoppie kom",
+  "plugin.enableOptions.region.description": "Die voetskrifstreek van die webwerf se tema. Die meeste temas het die hoofvoetskrif; sommige het ook 'n tweede een.",
+  "plugin.enableOptions.region.options.footerPrimary": "Voetskrif",
+  "plugin.enableOptions.region.options.footerSecondary": "Tweede voetskrif"
+}

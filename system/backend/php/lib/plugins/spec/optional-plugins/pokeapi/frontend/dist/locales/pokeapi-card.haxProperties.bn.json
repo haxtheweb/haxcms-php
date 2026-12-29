@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon কার্ড",
+    "description": "PokeAPI থেকে নেওয়া একটি Pokémon, ইন্টারঅ্যাকটিভ কার্ড হিসেবে, যা উল্টে তার পরিসংখ্যান দেখায়"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "নাম বা নম্বর (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "পরিসংখ্যানের দিক থেকে শুরু করুন",
+        "description": "পাঠকেরা তবুও কার্ডটি উল্টাতে পারবেন"
+      },
+      {
+        "attribute": "lang",
+        "title": "কার্ডের লেখার ভাষা",
+        "description": "নাম, ধরন ও গেমের লেখা; খালি রাখলে পৃষ্ঠার ভাষা",
+        "options": {
+          "": "পৃষ্ঠার ভাষা"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ঠিকানা",
+        "description": "শুধু নিজে হোস্ট করা এমন PokeAPI কপির জন্য যার কোনো কী লাগে না (কার্ড পাঠকের ব্রাউজারে লোড হয়)"
+      }
+    ]
+  }
+}

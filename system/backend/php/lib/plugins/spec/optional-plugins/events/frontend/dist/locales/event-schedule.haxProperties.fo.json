@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tiltøk",
+    "description": "Tiltøkini á hesi heimasíðuni: tað, sum kemur, ein skrá, ein mánaður ella eitt einstakt tiltak, altíð dagført."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Yvirskrift",
+        "description": "Hvat henda tíðarætlanin eitur."
+      },
+      {
+        "property": "layout",
+        "title": "Uppseting",
+        "description": "Komandi er ein stuttur listi; ein skrá bólkar tiltøk eftir døgum; ein mánaður er ein álmanakki.",
+        "options": {
+          "upcoming": "Komandi",
+          "agenda": "Skrá",
+          "month": "Mánaður",
+          "event": "Eitt tiltak"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Bólkur",
+        "description": "Bert hetta liðið, henda deildin ella hetta sporið, skrivað eins og á skíggjanum Tiltøk. Tómt vísir øll."
+      },
+      {
+        "property": "category",
+        "title": "Flokkur",
+        "description": "Bert hesin flokkurin. Tómt vísir allar."
+      },
+      {
+        "property": "limit",
+        "title": "Hvussu nógvar",
+        "description": "Tað mesta talið av tiltøkum á listanum í senn."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Tiltak",
+        "description": "Fyri Eitt tiltak: eyðkenni tess. Tómt vísir tað næsta."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Fjal haldaraleinkið"
+      }
+    ]
+  }
+}

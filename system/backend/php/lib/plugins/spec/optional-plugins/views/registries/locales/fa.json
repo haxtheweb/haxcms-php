@@ -1,0 +1,8 @@
+{
+  "plugin.title": "بازدیدها",
+  "plugin.description": "فهرست‌هایی از صفحه‌ها، برچسب‌ها و منابع دیگر سایت را ذخیره می‌کند تا هر صفحه بتواند آن‌ها را نشان دهد.",
+  "plugin.staticFallback": "نسخه‌های ایستا آنچه را در آخرین انتشار بوده نشان می‌دهند.",
+  "admin.panel.title": "بازدیدها",
+  "admin.panel.group": "محتوا",
+  "dashboard.views-menu.label": "بازدیدها"
+}

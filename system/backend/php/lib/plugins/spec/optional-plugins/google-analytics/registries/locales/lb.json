@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Setzt Google Analytics op publizéiert Säiten derbäi, nodeems de Visiteur zougestëmmt huet, mat der Miess-ID, déi fir all Site agestallt ass.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Är Miess-ID (G-XXXXXXXXXX oder eng al UA-XXXXX-Y). Analytics gëtt eréischt gelueden, nodeems d'Visiteuren zougestëmmt hunn."
+}

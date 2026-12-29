@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Nagdaragdag ng Google Analytics sa mga na-publish na pahina pagkatapos pumayag ng bisita, gamit ang measurement id na itinakda para sa bawat site.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Ang iyong measurement id (G-XXXXXXXXXX, o lumang UA-XXXXX-Y). Naglo-load lang ang Analytics pagkatapos pumayag ang mga bisita."
+}

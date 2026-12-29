@@ -1,0 +1,17 @@
+{
+  "comments": "Bình luận",
+  "noneYet": "Chưa có bình luận nào.",
+  "someone": "Ai đó",
+  "waiting": "Đang chờ duyệt",
+  "afterApproval": "Tên và bình luận của bạn sẽ hiện ở đây sau khi biên tập viên duyệt.",
+  "post": "Đăng bình luận",
+  "add": "Thêm bình luận",
+  "yourName": "Tên của bạn",
+  "leaveEmpty": "Để trống ô này",
+  "nameFirst": "Hãy nhập tên của bạn trước.",
+  "commentFirst": "Hãy viết bình luận trước.",
+  "notReached": "Nội dung chưa đến được trang web. Hãy kiểm tra kết nối rồi thử lại.",
+  "notTaken": "Trang web chưa thể nhận bình luận của bạn lúc này. Vui lòng thử lại sau giây lát.",
+  "thanksWaiting": "Cảm ơn bạn. Bình luận của bạn đang chờ duyệt.",
+  "posted": "Bình luận của bạn đã được đăng."
+}

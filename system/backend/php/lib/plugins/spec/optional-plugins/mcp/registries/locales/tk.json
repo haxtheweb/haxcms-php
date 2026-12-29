@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP elýeterliligi",
+  "plugin.description": "Siziň tassyklan emeli aň agentleriňize bu HAXcms-i MCP arkaly ulanmaga mümkinçilik berýär; üýtgetmelere rugsat bermeseňiz, diňe okap bolýar.",
+  "settings.serverUrl.title": "MCP serweriniň URL salgysy",
+  "settings.serverUrl.description": "haxcms-mcp serweriňiziň açyk URL salgysy. Tokenler diňe şu salgy üçin berilýär",
+  "settings.readOnly.title": "Agentler diňe okap bilýär",
+  "settings.readOnly.description": "Deslapky ýagdaýda açyk. Tassyklan agentleriňize mazmuny üýtgetmäge, döretmäge we pozmaga rugsat bermek üçin öçüriň; her biri muny diňe siz ony hem tassyklasaňyz edip bilýär"
+}

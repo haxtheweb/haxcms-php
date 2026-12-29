@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 LMS 导入（Common Cartridge）",
+  "plugin.description": "将从 Canvas 或其他 LMS 导出的 Common Cartridge 课程包 (.imscc) 转换为新站点。"
+}

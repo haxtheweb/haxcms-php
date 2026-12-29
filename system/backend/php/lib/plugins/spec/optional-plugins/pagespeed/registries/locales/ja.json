@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed スコア",
+  "plugin.description": "表示速度、アクセシビリティ、ベストプラクティス、SEO に関する Google の Lighthouse スコアを SEO 設定に表示します。無料の Google API キーが必要で、キーはサーバーから外に出ません。",
+  "settings.apiKey.title": "PageSpeed Insights の API キー",
+  "settings.apiKey.description": "Google Cloud コンソールから無料で取得できます。PageSpeed Insights API を有効にしてから、キーを作成してください。キーの使用はその API に限定してください。サーバーに保管され、ブラウザーに送信されることはありません。"
+}

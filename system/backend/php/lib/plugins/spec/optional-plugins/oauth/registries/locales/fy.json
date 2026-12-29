@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lit oare apps út namme fan immen hannelje mei tokens dy't dy persoan goedkart, ôfbeakene en yn te lûken, ynstee fan mei it wachtwurd.",
+  "settings.issuer.title": "Issuer-URL",
+  "settings.issuer.description": "De iepenbiere basis-URL fan dizze HAXcms (https://cms.example.edu). Ferplicht: de kearn hat noch gjin iepenbiere URL op systeemnivo om te lêzen",
+  "settings.accessTokenMinutes.title": "Jildichheid fan tagongstokens (minuten)",
+  "settings.accessTokenMinutes.description": "Mei opsetsin koart; clients fernije se",
+  "settings.refreshTokenDays.title": "Jildichheid fan fernijingstokens (dagen)",
+  "settings.refreshTokenDays.description": "Elk gebrûk ferfangt it fernijingstoken (rotaasje)",
+  "settings.dynamicRegistration.title": "Apps harsels registrearje litte",
+  "settings.dynamicRegistration.description": "RFC 7591. Nedich foar connectors dy't net fan tefoaren registrearre wurde kinne; út oant jo derfoar kieze",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Behear"
+}

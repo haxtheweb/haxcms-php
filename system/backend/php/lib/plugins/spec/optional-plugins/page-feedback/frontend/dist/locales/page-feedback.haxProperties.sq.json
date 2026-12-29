@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Përshtypje për faqen",
+    "description": "I pyet lexuesit nëse faqja u ndihmoi dhe ia dërgon përgjigjen e tyre ekipit të sajtit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pyetja",
+        "description": "Pyetja e sajtit, kur lihet bosh"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Butoni Po",
+        "description": "Etiketa e sajtit, kur lihet bosh"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Butoni Jo",
+        "description": "Etiketa e sajtit, kur lihet bosh"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fshih kutinë e komentit"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lejo lexuesin të përgjigjet sërish gjatë së njëjtës vizitë"
+      }
+    ]
+  }
+}

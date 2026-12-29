@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Skor PageSpeed",
+  "plugin.description": "Nuduhake skor Lighthouse saka Google kanggo kacepetan, aksesibilitas, praktik paling apik lan SEO ing setelan SEO. Butuh kunci API Google gratis, sing tetep ana ing server.",
+  "settings.apiKey.title": "Kunci API PageSpeed Insights",
+  "settings.apiKey.description": "Gratis saka konsol Google Cloud: uripake API PageSpeed Insights, banjur gawe kunci. Watesi kunci mung kanggo API kuwi. Disimpen ing server; ora tau dikirim menyang browser."
+}

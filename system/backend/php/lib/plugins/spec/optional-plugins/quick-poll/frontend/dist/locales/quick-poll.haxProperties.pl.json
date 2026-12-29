@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ankieta",
+    "description": "Pytanie bez właściwej odpowiedzi, w którym chodzi o to, by zobaczyć, jak odpowiedzieli wszyscy."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pytanie",
+        "description": "To, o co pytani są wszyscy. Nie ma właściwej odpowiedzi."
+      },
+      {
+        "property": "options",
+        "title": "Opcje",
+        "description": "Opcje do głosowania. Dodaj co najmniej dwie.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opcja"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Pokazywanie wyników",
+        "description": "Kiedy uczeń widzi, jak głosowali wszyscy.",
+        "options": {
+          "after": "Po oddaniu głosu",
+          "closed": "Po zamknięciu ankiety",
+          "never": "Tylko prowadzący"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Zamknięcie",
+        "description": "Data i godzina zakończenia głosowania. Zostaw puste, aby ankieta pozostała otwarta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Zezwalaj na zmianę głosu",
+        "description": "Pozwól uczniowi zmienić głos podczas tej samej wizyty."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adres wyników",
+        "description": "W witrynie HAXcms zostaw puste: wtyczka „Szybka ankieta” sama wpisze swój adres. W przeciwnym razie podaj adres http lub https, który liczy głosy i odpowiada sumami."
+      }
+    ]
+  }
+}

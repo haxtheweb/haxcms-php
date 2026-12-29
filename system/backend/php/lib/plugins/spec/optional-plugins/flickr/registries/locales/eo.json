@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Serĉi en Flickr el la redaktilo kaj enmeti fotojn, filtritajn laŭ permesilo. La API-ŝlosilo restas en la servilo.",
+  "settings.apiKey.title": "API-ŝlosilo de Flickr",
+  "settings.apiKey.description": "Konservata en la servilo; neniam sendata al retumiloj"
+}

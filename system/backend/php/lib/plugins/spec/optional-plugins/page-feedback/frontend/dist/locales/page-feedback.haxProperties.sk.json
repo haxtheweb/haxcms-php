@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Spätná väzba k stránke",
+    "description": "Pýta sa čitateľov, či im stránka pomohla, a posiela ich odpoveď tímu webu"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Otázka",
+        "description": "Ak je prázdne, použije sa otázka nastavená pre web"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Tlačidlo Áno",
+        "description": "Ak je prázdne, použije sa označenie nastavené pre web"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Tlačidlo Nie",
+        "description": "Ak je prázdne, použije sa označenie nastavené pre web"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Skryť pole na komentár"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Dovoliť čitateľovi odpovedať znova počas tej istej návštevy"
+      }
+    ]
+  }
+}

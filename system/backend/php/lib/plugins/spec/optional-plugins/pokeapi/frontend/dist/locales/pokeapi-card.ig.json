@@ -1,0 +1,17 @@
+{
+  "loading": "Na-ebute {name}…",
+  "error": "Enweghị ike ibute “{name}”. Lelee aha ma ọ bụ nọmba ahụ.",
+  "empty": "Họrọ Pokémon site na aha ma ọ bụ nọmba.",
+  "hp": "HP",
+  "number": "Nọmba {n}",
+  "artwork": "Eserese {name}",
+  "showBack": "Gosi ọnụọgụ ike",
+  "showFront": "Gosi ihu",
+  "cry": "Kpọọ mkpu ya",
+  "stats": "Ọnụọgụ ike isi",
+  "abilities": "Ikike ndị ọ nwere",
+  "hidden": "ezoro ezo",
+  "height": "Ogo",
+  "weight": "Ịdị arọ",
+  "types": "Ụdị"
+}

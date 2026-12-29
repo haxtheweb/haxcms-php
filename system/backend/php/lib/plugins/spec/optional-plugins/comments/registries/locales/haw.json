@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Nā manaʻo",
+  "plugin.description": "Hiki i nā mea heluhelu ke waiho manaʻo ma ka hope o ka ʻaoʻao. Kali nā manaʻo o nā malihini a ʻae kahi mea hoʻoponopono.",
+  "plugin.staticFallback": "Hōʻike nā kope paʻa i nā manaʻo i ʻae ʻia e like me ko lākou ʻano i ka manawa paʻi; pono ka mea lawelawe no ka hoʻouna a me ka nānā manaʻo.",
+  "settings.guestComments.title": "Hiki i nā malihini ke waiho manaʻo",
+  "settings.guestComments.description": "Hiki i ka poʻe i ʻeʻe ʻole ke waiho manaʻo me kahi inoa. Kali mau kā lākou manaʻo i ka loiloi",
+  "settings.moderation.title": "E paʻa i nā manaʻo hou no ka loiloi",
+  "settings.moderation.description": "Kali pū nā manaʻo o ka poʻe i ʻeʻe akā ʻaʻole he mea hoʻoponopono",
+  "settings.anonymousRead.title": "Hiki i nā malihini ke heluhelu i nā manaʻo",
+  "settings.anonymousRead.description": "ʻIke ka poʻe i ʻeʻe ʻole i nā manaʻo i ʻae ʻia",
+  "settings.snapshot.title": "Hoʻokomo i nā manaʻo i ʻae ʻia i nā ʻaoʻao i paʻi ʻia",
+  "settings.snapshot.description": "Hōʻike ka hoʻokipa paʻa i nā manaʻo e like me ko lākou ʻano i ka manawa paʻi",
+  "settings.maxPerHour.title": "Nā manaʻo malihini no kēlā me kēia hola",
+  "settings.maxPerHour.description": "Ka nui loa a ke kahua holoʻokoʻa e lawe ai i ka hola hoʻokahi; 0 no ka palena ʻole",
+  "admin.panel.title": "Nā manaʻo",
+  "admin.panel.group": "ʻIke"
+}

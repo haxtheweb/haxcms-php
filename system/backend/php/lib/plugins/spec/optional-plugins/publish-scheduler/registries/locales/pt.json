@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Agendador de publicação",
+  "plugin.description": "Publica e tira do ar páginas nos horários definidos pelos autores.",
+  "settings.timeZone.title": "Fuso horário",
+  "settings.timeZone.description": "O fuso dos horários que você digita, como America/New_York",
+  "admin.panel.title": "Agendador de publicação",
+  "admin.panel.group": "Conteúdo"
+}

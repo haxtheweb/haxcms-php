@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Nemi hotuna a Flickr daga editan shafi ka saka su, an tace bisa lasisi. Maɓallin API yana zama a sabar.",
+  "settings.apiKey.title": "Maɓallin API na Flickr",
+  "settings.apiKey.description": "Ana ajiye shi a sabar; ba a taɓa aika shi zuwa burauza"
+}

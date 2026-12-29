@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Akoranga SCORM",
+    "description": "He akoranga SCORM ka rere i te whārangi, ā, ka pupuri i te wāhi me te hua o ia ākonga."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Taitara",
+        "description": "Ka whakaatuhia ki runga ake i te akoranga. Waiho kia takoto kau mō te taitara a te mōkihi ake."
+      },
+      {
+        "property": "shape",
+        "title": "Āhua",
+        "description": "Te āhua o te wāhi e rere ai te akoranga.",
+        "options": {
+          "wide": "Whānui (16:9)",
+          "classic": "Tawhito (4:3)",
+          "tall": "Tāroaroa, mō tētahi akoranga ka panuku"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID akoranga",
+        "description": "Ko tēhea o ngā akoranga SCORM o tēnei pae e whakaatuhia ana. Tāpiritia tētahi mai i Merlin mā Tāpiri akoranga SCORM."
+      }
+    ]
+  }
+}

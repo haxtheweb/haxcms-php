@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Usambazaji kwa rsync",
+  "plugin.description": "Hunakili tovuti kwenye seva yako ya wavuti kwa rsync, kutoka kitufe cha \"Deploy now\" au baada ya kila kuhifadhi.",
+  "settings.target.title": "Mahali inapopelekwa",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Mlango wa SSH",
+  "settings.privateKey.title": "Ufunguo binafsi wa SSH",
+  "settings.privateKey.description": "Huhifadhiwa kwenye seva pekee na hauonyeshwi tena kamwe",
+  "settings.deployOnCommit.title": "Sambaza baada ya kila kuhifadhi",
+  "settings.deployOnCommit.description": "Hunakili tovuti kila mara badiliko linapohifadhiwa",
+  "settings.dryRun.title": "Jaribio lisilobadilisha kitu",
+  "settings.dryRun.description": "Onyesha kile ambacho kingenakiliwa bila kunakili",
+  "admin.panel.title": "Usambazaji kwa rsync",
+  "admin.panel.group": "Uchapishaji"
+}

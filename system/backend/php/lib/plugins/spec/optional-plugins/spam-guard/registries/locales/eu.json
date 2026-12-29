@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spam-babesa",
+  "plugin.description": "Esteka gehiegi dituzten iruzkinak baztertzen ditu eta blokeatutako hitzak dituztenak berrikusteko atxikitzen ditu.",
+  "settings.maxLinks.title": "Iruzkin batean onartutako estekak",
+  "settings.blockedWords.title": "Atxiki hauek dituzten iruzkinak",
+  "settings.blockedWords.description": "Hitz edo esaldi bat lerroko; bat datozen iruzkinak berrikuspenaren zain geratzen dira"
+}

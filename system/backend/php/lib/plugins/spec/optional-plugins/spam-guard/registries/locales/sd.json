@@ -1,0 +1,7 @@
+{
+  "plugin.title": "اسپام کان بچاءُ",
+  "plugin.description": "گهڻن لنڪن وارا تبصرا رد ڪري ٿو ۽ بند ٿيل لفظن وارا تبصرا نظرثانيءَ لاءِ روڪي ٿو.",
+  "settings.maxLinks.title": "هڪ تبصري ۾ اجازت ڏنل لنڪ",
+  "settings.blockedWords.title": "هنن لفظن وارا تبصرا روڪيو",
+  "settings.blockedWords.description": "هر سٽ ۾ هڪ لفظ يا فقرو؛ ملندڙ تبصرا نظرثانيءَ جو انتظار ڪن ٿا"
+}

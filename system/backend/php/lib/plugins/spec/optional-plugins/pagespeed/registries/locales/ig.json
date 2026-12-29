@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Akara PageSpeed",
+  "plugin.description": "Na-egosi akara Lighthouse nke Google maka ọsọ, nnweta, omume kacha mma na SEO na ntọala SEO. Ọ chọrọ igodo API Google n'efu, nke na-anọ na sava.",
+  "settings.apiKey.title": "Igodo API PageSpeed Insights",
+  "settings.apiKey.description": "N'efu site na Google Cloud console: gbanye PageSpeed Insights API, wee mepụta igodo. Machie igodo ahụ na API ahụ. Edebere na sava; a naghị ezigara ya ihe nchọgharị ma ọlị."
+}

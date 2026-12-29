@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kurz SCORM",
+    "description": "Lekcia SCORM, ktorá sa prehráva na stránke a uchováva pozíciu a výsledok každého študenta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Názov",
+        "description": "Zobrazuje sa nad kurzom. Ponechajte prázdne, ak chcete použiť názov, ktorý uvádza samotný balík."
+      },
+      {
+        "property": "shape",
+        "title": "Tvar",
+        "description": "Tvar oblasti, v ktorej sa kurz prehráva.",
+        "options": {
+          "wide": "Široký (16:9)",
+          "classic": "Klasický (4:3)",
+          "tall": "Vysoký, pre kurz, ktorý sa posúva"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID kurzu",
+        "description": "Ktorý z kurzov SCORM na tomto webe sa tu zobrazí. Pridáte ho v Merlin voľbou Pridať kurz SCORM."
+      }
+    ]
+  }
+}

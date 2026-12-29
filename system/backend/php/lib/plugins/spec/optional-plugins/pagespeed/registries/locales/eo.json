@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Poentaroj de PageSpeed",
+  "plugin.description": "Montras en la SEO-agordoj la Lighthouse-poentarojn de Google pri rapideco, alirebleco, bonaj praktikoj kaj SEO. Bezonas senpagan API-ŝlosilon de Google, kiu restas en la servilo.",
+  "settings.apiKey.title": "API-ŝlosilo de PageSpeed Insights",
+  "settings.apiKey.description": "Senpaga el la konzolo de Google Cloud: ŝaltu la API PageSpeed Insights, poste kreu ŝlosilon. Limigu la ŝlosilon al tiu API. Konservata en la servilo; neniam sendata al retumiloj."
+}

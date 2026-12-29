@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vistas",
+  "plugin.description": "Garda listas de páxinas, etiquetas e outras fontes dun sitio para que calquera páxina as poida amosar.",
+  "plugin.staticFallback": "As copias estáticas amosan o que había na última publicación.",
+  "admin.panel.title": "Vistas",
+  "admin.panel.group": "Contido",
+  "dashboard.views-menu.label": "Vistas"
+}

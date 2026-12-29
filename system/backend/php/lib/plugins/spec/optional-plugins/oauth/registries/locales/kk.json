@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Басқа қолданбаларға адамның құпиясөзімен емес, ол мақұлдаған, аясы шектелген және кері қайтарып алуға болатын токендермен оның атынан әрекет етуге мүмкіндік береді.",
+  "settings.issuer.title": "Беруші URL мекенжайы",
+  "settings.issuer.description": "Осы HAXcms жүйесінің жалпыға ашық негізгі URL мекенжайы (https://cms.example.edu). Міндетті: ядрода әзірге оқуға болатын жүйе деңгейіндегі ашық URL жоқ",
+  "settings.accessTokenMinutes.title": "Қатынас токендерінің жарамдылық мерзімі (минут)",
+  "settings.accessTokenMinutes.description": "Әдейі қысқа; клиенттер оны жаңартып отырады",
+  "settings.refreshTokenDays.title": "Жаңарту токендерінің жарамдылық мерзімі (күн)",
+  "settings.refreshTokenDays.description": "Әр қолданғанда жаңарту токені жаңасымен ауыстырылады (ротация)",
+  "settings.dynamicRegistration.title": "Қолданбалар өздігінен тіркеле алады",
+  "settings.dynamicRegistration.description": "RFC 7591. Алдын ала тіркеу мүмкін емес коннекторларға қажет; сіз таңдағанша өшірулі",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Әкімшілік"
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "Ikutsegula {name}…",
+  "error": "“{name}” sinathe kutsegulidwa. Onani dzina kapena nambala.",
+  "empty": "Sankhani Pokémon pogwiritsa ntchito dzina kapena nambala.",
+  "hp": "HP",
+  "number": "Nambala {n}",
+  "artwork": "Chojambula cha {name}",
+  "showBack": "Onetsani ziwerengero",
+  "showFront": "Onetsani kutsogolo",
+  "cry": "Lizani kulira",
+  "stats": "Ziwerengero zoyambira",
+  "abilities": "Luso",
+  "hidden": "zobisika",
+  "height": "Kutalika",
+  "weight": "Kulemera",
+  "types": "Mitundu"
+}

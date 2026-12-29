@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Mga event",
+  "plugin.description": "Pinagsasama sa iisang lugar ang mga event at lugar ng pagdarausan ng site, ipinapakita ang mga ito sa anumang pahina at hinahayaan ang mga tao na mag-subscribe sa sarili nilang kalendaryo.",
+  "plugin.staticFallback": "Ipinapakita ng mga static na kopya ang mga event at dala ang mga calendar file ayon sa lagay nila noong huling pag-publish; kailangan ng server para mag-edit ng mga event.",
+  "settings.timeZone.title": "Time zone",
+  "settings.timeZone.description": "Ang zone kung saan tina-type at ipinapakita ang mga oras, gaya ng America/New_York",
+  "admin.panel.title": "Mga event",
+  "admin.panel.group": "Nilalaman"
+}

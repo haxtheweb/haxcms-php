@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rapirsiya bilez",
+  "plugin.description": "Blokeke rapirsiyê ku dengên wê li ser serverê têne hejmartin, bi encam ji bo xwendekaran dema ku rapirsî destûrê dide û sifirkirinek ji bo edîtoran.",
+  "plugin.staticFallback": "Kopiyên statîk hîn jî rapirsiyê nîşan didin û dengê xwîner di wê gerokê de diparêzin; ji bo hejmartina dengan û nîşandana encaman server pêwîst e.",
+  "settings.anonymousVoting.title": "Bihêle ku mêvan bêyî têketinê deng bidin",
+  "settings.anonymousVoting.description": "Vekirî: geroka mêvan mifteyeke tesadufî distîne da ku gerokek carekê were hejmartin (tenê wek hash tê tomarkirin). Girtî: tenê kesên têketî dikarin deng bidin",
+  "settings.maxPerHour.title": "Herî zêde deng di saetekê de",
+  "settings.maxPerHour.description": "Parastineke li dijî lehiya peyaman ji bo tevahiya malperê, bêyî ku were tomarkirin kê deng daye tê hejmartin. 0 wê digire",
+  "admin.panel.title": "Rapirsiya bilez",
+  "admin.panel.group": "Naverok",
+  "dashboard.quick-poll-clear.label": "Dengên rapirsiyê paqij bike",
+  "dashboard.quick-poll-clear.action.confirm": "Hemû dengên di rapirsiyên vê rûpelê de werin paqijkirin? Piştre mirov dikarin dîsa deng bidin.",
+  "dashboard.quick-poll-clear.action.done": "Dengên paqijkirî: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Rapirsî",
+  "dashboard.quick-poll-insights.action.title": "Encamên rapirsiyê",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Rapirsiyên bi deng"
+}

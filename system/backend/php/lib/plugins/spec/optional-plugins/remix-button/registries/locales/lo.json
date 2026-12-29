@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ປຸ່ມຣີມິກດ້ວຍ HAX",
+  "plugin.description": "ເພີ່ມປຸ່ມ “ຣີມິກດ້ວຍ HAX” ໃສ່ສ່ວນທ້າຍຂອງແຕ່ລະໜ້າ, ເພື່ອໃຫ້ຜູ້ເຂົ້າຊົມເປີດສຳເນົາຂອງເວັບໄຊໃນ HAX ໄດ້ ເມື່ອໃບອະນຸຍາດຂອງເວັບໄຊອະນຸຍາດ.",
+  "plugin.enableOptions.region.title": "ບ່ອນວາງປຸ່ມ",
+  "plugin.enableOptions.region.description": "ພື້ນທີ່ສ່ວນທ້າຍຂອງຊຸດຮູບແບບຂອງເວັບໄຊ. ຊຸດຮູບແບບສ່ວນຫຼາຍມີສ່ວນທ້າຍຫຼັກ; ບາງອັນມີສ່ວນທ້າຍທີສອງນຳ.",
+  "plugin.enableOptions.region.options.footerPrimary": "ສ່ວນທ້າຍ",
+  "plugin.enableOptions.region.options.footerSecondary": "ສ່ວນທ້າຍທີສອງ"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "ಸೈಟ್ ಪ್ರಕಟಣೆ",
+  "plugin.description": "ಯಾವುದೇ ಥೀಮ್‌ನಲ್ಲಿ, ಅಂತಿಮ ದಿನಾಂಕದವರೆಗೆ, ಸೈಟ್‌ನ ಪ್ರತಿ ಪುಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಒಂದು ಸಾಲಿನ ಸುದ್ದಿ ತೋರಿಸುತ್ತದೆ; ಸಂದರ್ಶಕರು ಅದನ್ನು ಮುಚ್ಚಬಹುದು.",
+  "settings.title.title": "ಶೀರ್ಷಿಕೆ",
+  "settings.title.description": "ದಪ್ಪಕ್ಷರದ ಆರಂಭಿಕ ನುಡಿಗಟ್ಟು, ಸರಳ ಪಠ್ಯ (120 ಅಕ್ಷರಗಳವರೆಗೆ).",
+  "settings.text.title": "ಪಠ್ಯ",
+  "settings.text.description": "ಪ್ರಕಟಣೆ, ಸರಳ ಪಠ್ಯ (500 ಅಕ್ಷರಗಳವರೆಗೆ).",
+  "settings.link.title": "ಲಿಂಕ್",
+  "settings.link.description": "ಐಚ್ಛಿಕ. http(s), mailto, ಅಥವಾ ಈ ಸೈಟ್‌ನಲ್ಲಿನ ಪಾತ್.",
+  "settings.linkText.title": "ಲಿಂಕ್ ಪಠ್ಯ",
+  "settings.linkText.description": "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ “ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ”.",
+  "settings.variant.title": "ಶೈಲಿ",
+  "settings.variant.options.brand": "ಬ್ರ್ಯಾಂಡ್",
+  "settings.variant.options.neutral": "ತಟಸ್ಥ",
+  "settings.variant.options.success": "ಯಶಸ್ಸು",
+  "settings.variant.options.warning": "ಎಚ್ಚರಿಕೆ",
+  "settings.variant.options.danger": "ಅಪಾಯ",
+  "settings.ends.title": "ಎಲ್ಲಿಯವರೆಗೆ ತೋರಿಸಬೇಕು",
+  "settings.ends.description": "ತೋರಿಸುವ ಕೊನೆಯ ದಿನ (YYYY-MM-DD). ಖಾಲಿ ಇದ್ದರೆ: ತೆಗೆಯುವವರೆಗೆ."
+}

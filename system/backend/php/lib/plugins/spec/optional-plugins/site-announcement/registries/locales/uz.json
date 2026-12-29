@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Sayt eʼloni",
+  "plugin.description": "Tugash sanasigacha istalgan mavzuda saytning har bir sahifasi tepasida bir qatorli yangilik koʻrsatadi; tashrif buyuruvchilar uni yopishi mumkin.",
+  "settings.title.title": "Sarlavha",
+  "settings.title.description": "Qalin kirish iborasi, oddiy matn (koʻpi bilan 120 belgi).",
+  "settings.text.title": "Matn",
+  "settings.text.description": "Eʼlon, oddiy matn (koʻpi bilan 500 belgi).",
+  "settings.link.title": "Havola",
+  "settings.link.description": "Ixtiyoriy. http(s), mailto yoki shu saytdagi yoʻl.",
+  "settings.linkText.title": "Havola matni",
+  "settings.linkText.description": "Sukut boʻyicha «Batafsil».",
+  "settings.variant.title": "Uslub",
+  "settings.variant.options.brand": "Brend",
+  "settings.variant.options.neutral": "Neytral",
+  "settings.variant.options.success": "Muvaffaqiyat",
+  "settings.variant.options.warning": "Ogohlantirish",
+  "settings.variant.options.danger": "Xavf",
+  "settings.ends.title": "Qachongacha koʻrsatiladi",
+  "settings.ends.description": "Koʻrsatiladigan oxirgi kun (YYYY-MM-DD). Boʻsh: olib tashlanguncha."
+}

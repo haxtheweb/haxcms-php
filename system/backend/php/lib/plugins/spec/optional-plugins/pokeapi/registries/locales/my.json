@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "တည်းဖြတ်ကိရိယာမှ Pokémon ကို ရှာပြီး စွမ်းရည်ကိန်းဂဏန်းများ၊ စွမ်းရည်များနှင့် အော်သံများပါသော အပြန်အလှန်တုံ့ပြန်သည့် ကတ်များအဖြစ် ထည့်ပါ။",
+  "settings.apiBase.title": "PokeAPI လိပ်စာ",
+  "settings.apiBase.description": "PokeAPI ၏ ကိုယ်ပိုင်မိတ္တူ မသုံးလျှင် https://pokeapi.co/api/v2 အတိုင်း ထားပါ",
+  "settings.apiKey.title": "mirror ကီး",
+  "settings.apiKey.description": "ကီးတောင်းသော ကိုယ်တိုင် host လုပ်ထားသည့် mirror အတွက်သာ။ PokeAPI ကိုယ်တိုင်က ကီး မလိုပါ။ ဆာဗာပေါ်တွင် သိမ်းပြီး mirror သို့သာ ပို့သည်",
+  "settings.apiKeyHeader.title": "mirror ကီး header",
+  "settings.apiKeyHeader.description": "mirror က ကီးကို ဖတ်ယူသည့် request header",
+  "settings.cacheHours.title": "Pokémon စာရင်းကို သိမ်းထားမည့်ကာလ (နာရီ)",
+  "settings.cacheHours.description": "PokeAPI က အက်ပ်များကို cache လုပ်ရန် တောင်းဆိုသည်။ သိမ်းထားသောစာရင်း ဤမျှ ဟောင်းသည်အထိ ရှာဖွေမှုများက ၎င်းကို သုံးသည်"
+}

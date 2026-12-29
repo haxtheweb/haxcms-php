@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Muharrirdan Pokémon qidiring va ularni koʻrsatkichlari, qobiliyatlari va ovozlari bor interaktiv kartochkalar sifatida qoʻying.",
+  "settings.apiBase.title": "PokeAPI manzili",
+  "settings.apiBase.description": "Oʻzingizning PokeAPI nusxangizni ishlatmasangiz, https://pokeapi.co/api/v2 holicha qoldiring",
+  "settings.apiKey.title": "Koʻzgu kaliti",
+  "settings.apiKey.description": "Faqat kalit soʻraydigan, oʻzingiz joylashtirgan koʻzgu uchun. PokeAPI’ning oʻziga kalit kerak emas. Serverda saqlanadi, faqat koʻzguga yuboriladi",
+  "settings.apiKeyHeader.title": "Koʻzgu kaliti sarlavhasi",
+  "settings.apiKeyHeader.description": "Koʻzgu kalitni oʻqiydigan soʻrov sarlavhasi",
+  "settings.cacheHours.title": "Pokémon roʻyxatini saqlash muddati (soat)",
+  "settings.cacheHours.description": "PokeAPI mijozlardan keshlashni soʻraydi. Saqlangan roʻyxat shu muddatga yetguncha qidiruvlar undan foydalanadi"
+}

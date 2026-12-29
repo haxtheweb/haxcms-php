@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Afegeix Google Analytics a les pàgines publicades després que el visitant hi doni el consentiment, amb l'ID de mesurament definit per a cada lloc.",
+  "settings.measurementId.title": "ID de Google Analytics",
+  "settings.measurementId.description": "El vostre ID de mesurament (G-XXXXXXXXXX, o un d'antic UA-XXXXX-Y). Analytics només es carrega després que els visitants hi consentin."
+}

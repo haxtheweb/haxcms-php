@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Opinia o stronie",
+    "description": "Pyta czytelników, czy strona pomogła, i wysyła ich odpowiedź do zespołu witryny"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pytanie",
+        "description": "Gdy puste, używane jest pytanie ustawione dla witryny"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Przycisk Tak",
+        "description": "Gdy puste, używana jest etykieta ustawiona dla witryny"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Przycisk Nie",
+        "description": "Gdy puste, używana jest etykieta ustawiona dla witryny"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ukryj pole komentarza"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Pozwól czytelnikowi odpowiedzieć ponownie podczas tej samej wizyty"
+      }
+    ]
+  }
+}

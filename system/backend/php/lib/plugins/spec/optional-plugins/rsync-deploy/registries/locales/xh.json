@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ukusasaza nge-rsync",
+  "plugin.description": "Ikopa isayithi kwiseva yakho yewebhu nge-rsync, kwiqhosha elithi \"Deploy now\" okanye emva kokugcina ngakunye.",
+  "settings.target.title": "Indawo ekuyiwa kuyo",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "I-port ye-SSH",
+  "settings.privateKey.title": "Isitshixo sabucala se-SSH",
+  "settings.privateKey.description": "Sigcinwa kwiseva kuphela kwaye asiphindi siboniswe",
+  "settings.deployOnCommit.title": "Sasaza emva kokugcina ngakunye",
+  "settings.deployOnCommit.description": "Ikopa isayithi ngalo lonke ixesha kugcinwa utshintsho",
+  "settings.dryRun.title": "Uvavanyo olungatshintshi nto",
+  "settings.dryRun.description": "Bonisa obekuya kukotshwa ngaphandle kokukopa",
+  "admin.panel.title": "Ukusasaza nge-rsync",
+  "admin.panel.group": "Ukupapasha"
+}

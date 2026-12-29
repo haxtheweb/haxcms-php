@@ -1,0 +1,17 @@
+{
+  "loading": "Indlæser {name}…",
+  "error": "Kunne ikke indlæse “{name}”. Tjek navnet eller nummeret.",
+  "empty": "Vælg en Pokémon efter navn eller nummer.",
+  "hp": "HP",
+  "number": "Nummer {n}",
+  "artwork": "Illustration af {name}",
+  "showBack": "Vis statistik",
+  "showFront": "Vis forsiden",
+  "cry": "Afspil skrig",
+  "stats": "Grundstatistik",
+  "abilities": "Evner",
+  "hidden": "skjult",
+  "height": "Højde",
+  "weight": "Vægt",
+  "types": "Typer"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Vzdrževalni način",
+  "plugin.description": "Obiskovalcem prikaže stran o vzdrževanju ter začasno ustavi dejanja vtičnikov in načrtovana opravila, medtem ko skrbniki delajo.",
+  "settings.on.title": "Vzdrževalni način vklopljen",
+  "settings.message.title": "Sporočilo za obiskovalce",
+  "settings.pauseJobs.title": "Začasno ustavi načrtovana opravila"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-spjald",
+    "description": "Pokémon sem gagnvirkt spjald sem snýst við og sýnir tölurnar, frá PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nafn eða númer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Byrja á talnahliðinni",
+        "description": "Lesendur geta samt snúið spjaldinu við"
+      },
+      {
+        "attribute": "lang",
+        "title": "Tungumál orðanna á spjaldinu",
+        "description": "Nöfn, tegund og texti úr leiknum; tungumál síðunnar þegar reiturinn er auður",
+        "options": {
+          "": "Tungumál síðunnar"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Vistfang PokeAPI",
+        "description": "Aðeins fyrir eigið afrit af PokeAPI sem þarf engan lykil (spjöldin hlaðast í vöfrum lesenda)"
+      }
+    ]
+  }
+}

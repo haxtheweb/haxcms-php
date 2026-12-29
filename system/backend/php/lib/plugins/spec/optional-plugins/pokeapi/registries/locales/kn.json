@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ಸಂಪಾದಕದಿಂದಲೇ Pokémon ಹುಡುಕಿ, ಅಂಕಿಅಂಶಗಳು, ಸಾಮರ್ಥ್ಯಗಳು ಮತ್ತು ಕೂಗುಗಳಿರುವ ಸಂವಾದಾತ್ಮಕ ಕಾರ್ಡ್‌ಗಳಾಗಿ ಸೇರಿಸಿ.",
+  "settings.apiBase.title": "PokeAPI ವಿಳಾಸ",
+  "settings.apiBase.description": "ನಿಮ್ಮದೇ PokeAPI ಪ್ರತಿಯನ್ನು ನಡೆಸದಿದ್ದರೆ https://pokeapi.co/api/v2 ಎಂದೇ ಬಿಡಿ",
+  "settings.apiKey.title": "ಮಿರರ್ ಕೀ",
+  "settings.apiKey.description": "ಕೀ ಕೇಳುವ, ಸ್ವತಃ ಹೋಸ್ಟ್ ಮಾಡಿದ ಮಿರರ್‌ಗೆ ಮಾತ್ರ. PokeAPI ಗೆ ಕೀ ಬೇಕಿಲ್ಲ. ಸರ್ವರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ, ಮಿರರ್‌ಗೆ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ",
+  "settings.apiKeyHeader.title": "ಮಿರರ್ ಕೀ header",
+  "settings.apiKeyHeader.description": "ಮಿರರ್ ಕೀಯನ್ನು ಓದುವ ವಿನಂತಿ header",
+  "settings.cacheHours.title": "Pokémon ಪಟ್ಟಿಯನ್ನು ಇರಿಸುವ ಅವಧಿ (ಗಂಟೆಗಳು)",
+  "settings.cacheHours.description": "ಕ್ಯಾಶ್ ಮಾಡಲು PokeAPI ಆ್ಯಪ್‌ಗಳನ್ನು ಕೇಳುತ್ತದೆ. ಸಂಗ್ರಹಿಸಿದ ಪಟ್ಟಿ ಇಷ್ಟು ಹಳೆಯದಾಗುವವರೆಗೆ ಹುಡುಕಾಟಗಳು ಅದನ್ನೇ ಬಳಸುತ್ತವೆ"
+}

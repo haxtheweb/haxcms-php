@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Makosi eSCORM",
+  "plugin.description": "Chinowedzera pakeji yeSCORM kusaiti uye chinoiridza papeji, chichichengeta paasvika mudzidzi wega wega nezvaakawana.",
+  "plugin.staticFallback": "Makopi asingachinji anoridza makosi uye anochengeta paasvika mudzidzi wega wega mubhurawuza rake; kuwedzera pakeji kunoda seva.",
+  "admin.panel.title": "Makosi eSCORM",
+  "admin.panel.group": "Zvirimo",
+  "merlin.scorm-add-course.option.title": "Wedzera kosi yeSCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Tsvaga kosi pasaiti ino"
+}

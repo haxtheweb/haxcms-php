@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "এডিটর থেকে Unsplash-এ খুঁজুন এবং উন্মুক্ত ছবি বসান। অ্যাক্সেস কী সার্ভারেই থাকে।",
+  "settings.apiKey.title": "Unsplash অ্যাক্সেস কী",
+  "settings.apiKey.description": "সার্ভারে সংরক্ষিত; ব্রাউজারে কখনো পাঠানো হয় না"
+}

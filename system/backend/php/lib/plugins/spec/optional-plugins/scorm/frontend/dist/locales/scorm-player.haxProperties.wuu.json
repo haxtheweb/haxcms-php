@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM 课程",
+    "description": "辣页面上播放个 SCORM 课，会记牢每个学习者个进度搭成绩。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "标题",
+        "description": "显示辣课程上头。空白就用课程包自带个标题。"
+      },
+      {
+        "property": "shape",
+        "title": "形状",
+        "description": "课程播放区域个形状。",
+        "options": {
+          "wide": "宽屏（16:9）",
+          "classic": "经典（4:3）",
+          "tall": "竖长个，拨要上下滚动个课程"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "课程 ID",
+        "description": "搿搭显示网站里哪一门 SCORM 课程。辣 Merlin 里用“加 SCORM 课程”来加。"
+      }
+    ]
+  }
+}

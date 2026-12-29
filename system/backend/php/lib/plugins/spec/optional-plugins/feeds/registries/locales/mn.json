@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ба Atom мэдээллийн урсгал",
+  "plugin.description": "Уншигчид сайтыг дагах боломжтой байхын тулд хамгийн шинэ хуудаснуудтай rss.xml, atom.xml файлыг нийтэлнэ.",
+  "settings.limit.title": "Урсгал дахь хуудасны тоо",
+  "settings.limit.description": "Үүсгэсэн огноогоор хамгийн шинэ хуудаснууд",
+  "settings.fullContent.title": "Atom-д хуудасны бүтэн агуулга",
+  "settings.fullContent.description": "Унтраалттай: Atom зөвхөн хураангуйг агуулна"
+}

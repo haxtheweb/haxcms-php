@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Pengumuman situs",
+  "plugin.description": "Menampilkan satu baris berita di bagian atas setiap halaman situs, pada tema apa pun, sampai tanggal berakhir; pengunjung dapat menutupnya.",
+  "settings.title.title": "Judul",
+  "settings.title.description": "Pembuka bercetak tebal, teks biasa (maksimal 120 karakter).",
+  "settings.text.title": "Teks",
+  "settings.text.description": "Isi pengumuman, teks biasa (maksimal 500 karakter).",
+  "settings.link.title": "Tautan",
+  "settings.link.description": "Opsional. http(s), mailto, atau path di situs ini.",
+  "settings.linkText.title": "Teks tautan",
+  "settings.linkText.description": "Bawaannya “Pelajari lebih lanjut”.",
+  "settings.variant.title": "Gaya",
+  "settings.variant.options.brand": "Warna merek",
+  "settings.variant.options.neutral": "Netral",
+  "settings.variant.options.success": "Berhasil",
+  "settings.variant.options.warning": "Peringatan",
+  "settings.variant.options.danger": "Bahaya",
+  "settings.ends.title": "Tampilkan sampai",
+  "settings.ends.description": "Hari terakhir ditampilkan (YYYY-MM-DD). Kosong: sampai dihapus."
+}

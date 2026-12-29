@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kummenti",
+  "plugin.description": "Jippermetti lill-qarrejja jikkummentaw fit-tmiem ta' paġna. Il-kummenti tal-viżitaturi jistennew sakemm editur japprovahom.",
+  "plugin.staticFallback": "Il-kopji statiċi juru l-kummenti approvati kif kienu fil-ħin tal-pubblikazzjoni; biex tibgħat u timmodera l-kummenti hemm bżonn is-server.",
+  "settings.guestComments.title": "Il-viżitaturi jistgħu jikkummentaw",
+  "settings.guestComments.description": "Nies li ma daħlux fil-kont jistgħu jikkummentaw b'isem. Il-kummenti tagħhom dejjem jistennew reviżjoni",
+  "settings.moderation.title": "Żomm il-kummenti l-ġodda għal reviżjoni",
+  "settings.moderation.description": "Jistennew ukoll il-kummenti minn nies li daħlu fil-kont iżda mhumiex edituri",
+  "settings.anonymousRead.title": "Il-viżitaturi jistgħu jaqraw il-kummenti",
+  "settings.anonymousRead.description": "Nies li ma daħlux fil-kont jaraw il-kummenti approvati",
+  "settings.snapshot.title": "Inkludi l-kummenti approvati fil-paġni ppubblikati",
+  "settings.snapshot.description": "Il-hosting statiku juri l-kummenti kif kienu fil-ħin tal-pubblikazzjoni",
+  "settings.maxPerHour.title": "Kummenti tal-viżitaturi fis-siegħa",
+  "settings.maxPerHour.description": "L-aktar li s-sit kollu jirċievi f'siegħa; 0 għal ebda limitu",
+  "admin.panel.title": "Kummenti",
+  "admin.panel.group": "Kontenut"
+}

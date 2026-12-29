@@ -1,0 +1,19 @@
+{
+  "signIn": "Hyr",
+  "userName": "Emri i përdoruesit",
+  "password": "Fjalëkalimi",
+  "wrongPassword": "Ky emër përdoruesi dhe fjalëkalim nuk funksionuan.",
+  "notReached": "Ky sajt nuk mund të arrihej. Provoni përsëri.",
+  "signInToContinue": "Hyni për të vazhduar",
+  "appWants": "Një aplikacion dëshiron ta përdorë këtë sajt si ju. Hyni për të parë çfarë kërkon.",
+  "cannotApprove": "Kjo kërkesë nuk mund të miratohet",
+  "nothingApproved": "Asgjë nuk u miratua. Mund ta mbyllni këtë faqe.",
+  "approve": "Mirato",
+  "doNotApprove": "Mos mirato",
+  "approved": "U miratua",
+  "notApproved": "Nuk u miratua",
+  "goingBack": "Po ju kthejmë te aplikacioni.",
+  "answerNotReached": "Kjo nuk arriti te ky sajt. Provoni përsëri.",
+  "letApp": "Ta lejoni {app} ta përdorë këtë sajt si ju?",
+  "ifYouApprove": "Nëse miratoni, ktheheni te {address}. Aplikacioni e dha vetë emrin e vet; ky sajt nuk e ka verifikuar. Mund ta tërhiqni këtë në çdo kohë te Shtojcat, OAuth."
+}

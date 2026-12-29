@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Comentarii",
+  "plugin.description": "Permite cititorilor să comenteze la sfârșitul unei pagini. Comentariile vizitatorilor așteaptă până când le aprobă un editor.",
+  "plugin.staticFallback": "Copiile statice afișează comentariile aprobate așa cum erau la momentul publicării; pentru postare și moderare este nevoie de server.",
+  "settings.guestComments.title": "Vizitatorii pot comenta",
+  "settings.guestComments.description": "Persoanele neautentificate pot comenta indicând un nume. Comentariile lor așteaptă întotdeauna verificarea",
+  "settings.moderation.title": "Reține comentariile noi pentru verificare",
+  "settings.moderation.description": "Așteaptă și comentariile persoanelor autentificate care nu sunt editori",
+  "settings.anonymousRead.title": "Vizitatorii pot citi comentariile",
+  "settings.anonymousRead.description": "Persoanele neautentificate văd comentariile aprobate",
+  "settings.snapshot.title": "Include comentariile aprobate în paginile publicate",
+  "settings.snapshot.description": "Găzduirea statică afișează comentariile așa cum erau la momentul publicării",
+  "settings.maxPerHour.title": "Comentarii ale vizitatorilor pe oră",
+  "settings.maxPerHour.description": "Numărul maxim pe care îl primește întregul site într-o oră; 0 pentru nicio limită",
+  "admin.panel.title": "Comentarii",
+  "admin.panel.group": "Conținut"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Tafuta kwenye Unsplash kutoka kwenye kihariri na uingize picha huria. Ufunguo wa ufikiaji hubaki kwenye seva.",
+  "settings.apiKey.title": "Ufunguo wa ufikiaji wa Unsplash",
+  "settings.apiKey.description": "Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari"
+}

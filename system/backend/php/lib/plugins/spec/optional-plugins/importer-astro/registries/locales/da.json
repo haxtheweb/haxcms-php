@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importér fra Astro",
+  "plugin.description": "Gør et Astro- eller Starlight-websted (et GitHub-repository eller en zip af et) til et nyt websted."
+}

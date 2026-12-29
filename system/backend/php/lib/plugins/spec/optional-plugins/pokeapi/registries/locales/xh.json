@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Khangela iPokémon ukwisihleli uze uzifake njengamakhadi asebenzisanayo anezibalo, izakhono nezikhalo zazo.",
+  "settings.apiBase.title": "Idilesi ye-PokeAPI",
+  "settings.apiBase.description": "Yishiye njenge-https://pokeapi.co/api/v2 ngaphandle kokuba uqhuba eyakho ikopi ye-PokeAPI",
+  "settings.apiKey.title": "Isitshixo se-mirror",
+  "settings.apiKey.description": "Sese-mirror oyibambe ngokwakho esicelayo kuphela. I-PokeAPI ngokwayo ayifuni sitshixo. Sigcinwa kwiseva, sithunyelwa kuphela kwi-mirror",
+  "settings.apiKeyHeader.title": "I-header yesitshixo se-mirror",
+  "settings.apiKeyHeader.description": "I-header yesicelo i-mirror efunda kuyo isitshixo",
+  "settings.cacheHours.title": "Gcina uluhlu lwePokémon kangange (iiyure)",
+  "settings.cacheHours.description": "I-PokeAPI icela ii-client zigcine idatha. Ukukhangela kusebenzisa uluhlu olugciniweyo de lube ludala kangaka"
+}

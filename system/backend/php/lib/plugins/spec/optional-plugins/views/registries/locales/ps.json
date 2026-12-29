@@ -1,0 +1,8 @@
+{
+  "plugin.title": "لیدنې",
+  "plugin.description": "د سایټ د پاڼو، ټاګونو او نورو سرچینو لړلیکونه ساتي ترڅو هره پاڼه یې وښودلی شي.",
+  "plugin.staticFallback": "ثابتې کاپۍ هغه څه ښيي چې د وروستي خپرېدو پر مهال وو.",
+  "admin.panel.title": "لیدنې",
+  "admin.panel.group": "منځپانګه",
+  "dashboard.views-menu.label": "لیدنې"
+}

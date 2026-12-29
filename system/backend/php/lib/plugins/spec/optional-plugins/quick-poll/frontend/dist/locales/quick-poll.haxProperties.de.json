@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Umfrage",
+    "description": "Eine Frage ohne richtige Antwort, bei der es darum geht zu sehen, wie alle geantwortet haben."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Frage",
+        "description": "Was alle gefragt werden. Es gibt keine richtige Antwort."
+      },
+      {
+        "property": "options",
+        "title": "Optionen",
+        "description": "Die Auswahlmöglichkeiten für die Abstimmung. Füge mindestens zwei hinzu.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Option"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Ergebnisse sichtbar",
+        "description": "Wann Lernende sehen, wie alle abgestimmt haben.",
+        "options": {
+          "after": "Nach der Stimmabgabe",
+          "closed": "Nach Ende der Umfrage",
+          "never": "Nur für die Lehrperson"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Endet",
+        "description": "Datum und Uhrzeit, zu der die Abstimmung endet. Leer lassen, wenn die Umfrage offen bleiben soll."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ändern der Stimme erlauben",
+        "description": "Lernende dürfen ihre Stimme beim selben Besuch ändern."
+      },
+      {
+        "property": "endpoint",
+        "title": "Ergebnisadresse",
+        "description": "Auf einer HAXcms-Website leer lassen: Das Plugin „Schnellumfrage“ trägt seine eigene Adresse ein. Sonst eine http- oder https-Adresse, die Stimmen zählt und mit den Summen antwortet."
+      }
+    ]
+  }
+}

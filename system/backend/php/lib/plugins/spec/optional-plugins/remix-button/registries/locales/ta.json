@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX உடன் ரீமிக்ஸ் செய்’ பொத்தான்",
+  "plugin.description": "ஒவ்வொரு பக்கத்தின் அடிப்பகுதியிலும் “HAX உடன் ரீமிக்ஸ் செய்” பொத்தானைச் சேர்க்கிறது; தளத்தின் உரிமம் அனுமதிக்கும்போது பார்வையாளர்கள் அதன் நகலை HAX-இல் திறக்கலாம்.",
+  "plugin.enableOptions.region.title": "பொத்தான் எங்கே வரும்",
+  "plugin.enableOptions.region.description": "தளத்தின் தீமில் உள்ள அடிப்பகுதி. பெரும்பாலான தீம்களில் முதன்மை அடிப்பகுதி உண்டு; சிலவற்றில் இரண்டாவதும் உண்டு.",
+  "plugin.enableOptions.region.options.footerPrimary": "அடிப்பகுதி",
+  "plugin.enableOptions.region.options.footerSecondary": "இரண்டாம் அடிப்பகுதி"
+}

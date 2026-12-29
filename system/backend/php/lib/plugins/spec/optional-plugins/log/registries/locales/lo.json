@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ບັນທຶກລະບົບ",
+  "plugin.description": "ເກັບປະຫວັດຄຳເຕືອນ ແລະ ຂໍ້ຜິດພາດຝັ່ງເຊີບເວີຈາກ HAXcms ແລະ ປລັກອິນຂອງມັນ, ພ້ອມໜ້າຈໍສຳລັບເປີດເບິ່ງທີລະໜ້າ, ລຶບ ແລະ ສົ່ງອອກ.",
+  "settings.maxEntries.title": "ຈຳນວນລາຍການທີ່ເກັບໄວ້",
+  "settings.maxEntries.description": "ລາຍການເກົ່າສຸດທີ່ເກີນຈຳນວນນີ້ຈະຖືກລຶບ",
+  "settings.level.title": "ລະດັບຕ່ຳສຸດທີ່ເກັບ",
+  "settings.level.description": "ຄ່າເລີ່ມຕົ້ນແມ່ນຄຳເຕືອນ ແລະ ຂໍ້ຜິດພາດ; ລະດັບຂໍ້ມູນເກັບທຸກຢ່າງ, ສຳລັບເບິ່ງການຕິດຕັ້ງໃນເຄື່ອງຂະນະທີ່ທ່ານເຮັດວຽກ",
+  "settings.level.options.info": "ຂໍ້ມູນ",
+  "settings.level.options.warn": "ຄຳເຕືອນ",
+  "settings.level.options.error": "ຂໍ້ຜິດພາດ",
+  "settings.traces.title": "ບັນທຶກການຕິດຕາມ",
+  "settings.traces.description": "ເກັບການຕິດຕາມຂອງທຸກທຸລະກຳ: ແຕ່ລະ hook, ຂອບເຂດການເກັບຂໍ້ມູນ, ການລັອກເວັບໄຊ ແລະ ແຕ່ລະໄຟລ໌ທີ່ອ່ານ ຫຼື ຂຽນ. ສຳລັບການຕິດຕັ້ງໃນເຄື່ອງ ຫຼື ການຕິດຕັ້ງທົດສອບຂະນະທີ່ທ່ານເຮັດວຽກ; ປິດໄວ້ຕາມຄ່າເລີ່ມຕົ້ນ",
+  "settings.maxTraces.title": "ຈຳນວນການຕິດຕາມທີ່ເກັບໄວ້",
+  "settings.maxTraces.description": "ການຕິດຕາມເກົ່າສຸດທີ່ເກີນຈຳນວນນີ້ຈະຖືກລຶບ",
+  "admin.panel.title": "ບັນທຶກລະບົບ",
+  "admin.panel.group": "ການບໍລິຫານ"
+}

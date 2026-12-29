@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Fișă Pokémon",
+    "description": "Un Pokémon ca fișă interactivă care se întoarce pentru a-i arăta statisticile, din PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nume sau număr (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Începe cu fața cu statistici",
+        "description": "Cititorii pot totuși să întoarcă fișa"
+      },
+      {
+        "attribute": "lang",
+        "title": "Limba textelor de pe fișă",
+        "description": "Nume, specie și texte din joc; limba paginii dacă e gol",
+        "options": {
+          "": "Limba paginii"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adresa PokeAPI",
+        "description": "Doar pentru o copie PokeAPI găzduită de tine care nu cere cheie (fișele se încarcă în browserele cititorilor)"
+      }
+    ]
+  }
+}

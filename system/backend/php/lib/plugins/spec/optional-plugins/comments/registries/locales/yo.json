@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Àwọn àsọyé",
+  "plugin.description": "Ó ń jẹ́ kí àwọn òǹkàwé sọ̀rọ̀ ní ìparí ojú-ìwé. Àsọyé àwọn àlejò yóò dúró títí olóòtú yóò fi fọwọ́ sí wọn.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà aláìyípadà ń fi àwọn àsọyé tí a fọwọ́ sí hàn bí wọ́n ṣe wà nígbà àtẹ̀jáde; fífi àsọyé ránṣẹ́ àti àbójútó wọn nílò olùpèsè.",
+  "settings.guestComments.title": "Àwọn àlejò lè sọ àsọyé",
+  "settings.guestComments.description": "Àwọn ènìyàn tí kò wọlé lè sọ àsọyé pẹ̀lú orúkọ. Àsọyé wọn máa ń dúró de àyẹ̀wò nígbà gbogbo",
+  "settings.moderation.title": "Dá àwọn àsọyé tuntun dúró fún àyẹ̀wò",
+  "settings.moderation.description": "Àsọyé àwọn tó wọlé tí wọn kì í ṣe olóòtú náà yóò dúró",
+  "settings.anonymousRead.title": "Àwọn àlejò lè ka àwọn àsọyé",
+  "settings.anonymousRead.description": "Àwọn ènìyàn tí kò wọlé ń rí àwọn àsọyé tí a fọwọ́ sí",
+  "settings.snapshot.title": "Fi àwọn àsọyé tí a fọwọ́ sí kún àwọn ojú-ìwé tí a tẹ̀ jáde",
+  "settings.snapshot.description": "Ìgbàlejò aláìyípadà ń fi àwọn àsọyé hàn bí wọ́n ṣe wà nígbà àtẹ̀jáde",
+  "settings.maxPerHour.title": "Iye àsọyé àlejò ní wákàtí kan",
+  "settings.maxPerHour.description": "Iye tó pọ̀ jùlọ tí gbogbo ojú-òpó ń gbà ní wákàtí kan; 0 fún àìní ààlà",
+  "admin.panel.title": "Àwọn àsọyé",
+  "admin.panel.group": "Àkóónú"
+}

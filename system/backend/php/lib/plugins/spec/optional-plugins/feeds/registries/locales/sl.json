@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Viri RSS in Atom",
+  "plugin.description": "Objavlja datoteki rss.xml in atom.xml z najnovejšimi stranmi, da lahko bralci spremljajo spletno mesto.",
+  "settings.limit.title": "Strani v viru",
+  "settings.limit.description": "Najnovejše strani glede na datum nastanka",
+  "settings.fullContent.title": "Celotna vsebina strani v viru Atom",
+  "settings.fullContent.description": "Izklopljeno: vir Atom vsebuje le povzetek"
+}

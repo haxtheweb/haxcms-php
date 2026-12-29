@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Tarjeta Pokémon",
+    "description": "Un Pokémon como tarjeta interactiva que se voltea para mostrar sus estadísticas, desde PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nombre o número (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Empezar por la cara de las estadísticas",
+        "description": "Los lectores pueden darle la vuelta a la tarjeta igualmente"
+      },
+      {
+        "attribute": "lang",
+        "title": "Idioma del texto de la tarjeta",
+        "description": "Nombres, especie y texto del juego; el idioma de la página si se deja vacío",
+        "options": {
+          "": "Idioma de la página"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Dirección de PokeAPI",
+        "description": "Solo para una copia autoalojada de PokeAPI que no necesite clave (las tarjetas se cargan en los navegadores de los lectores)"
+      }
+    ]
+  }
+}

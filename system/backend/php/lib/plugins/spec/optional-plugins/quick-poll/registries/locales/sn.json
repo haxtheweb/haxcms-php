@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kuvhota nekukurumidza",
+  "plugin.description": "Bhuroko rekuvhota rine mavhoti anoverengwa paseva, riine zvabuda kuvadzidzi kana kuvhota kuchibvumira uye kutanga patsva kwevapepeti.",
+  "plugin.staticFallback": "Makopi asingachinji anoramba achiratidza kuvhota uye anochengeta vhoti yemuverengi mubhurawuza iroro; kuverenga mavhoti nekuratidza zvabuda kunoda seva.",
+  "settings.anonymousVoting.title": "Rega vashanyi vavhote vasina kupinda",
+  "settings.anonymousVoting.description": "Kubatidzwa: bhurawuza remushanyi rinowana key isina kurongeka kuitira kuti bhurawuza rimwe riverengwe kamwe (inochengetwa sehash chete). Kudzimwa: vanhu vakapinda chete ndivo vanogona kuvhota",
+  "settings.maxPerHour.title": "Mavhoti akawandisa paawa",
+  "settings.maxPerHour.description": "Dziviriro yemafashamo emharidzo pasaiti yese, inoverengwa pasina kunyora kuti ndiani avhota. 0 inoidzima",
+  "admin.panel.title": "Kuvhota nekukurumidza",
+  "admin.panel.group": "Zvirimo",
+  "dashboard.quick-poll-clear.label": "Dzima mavhoti",
+  "dashboard.quick-poll-clear.action.confirm": "Dzima vhoti yega yega mukuvhota kuri papeji ino? Vanhu vanogona kuvhota zvakare pashure.",
+  "dashboard.quick-poll-clear.action.done": "Mavhoti {{cleared}} adzimwa",
+  "dashboard.quick-poll-insights.label": "Zvekuvhota",
+  "dashboard.quick-poll-insights.action.title": "Zvabuda pakuvhota",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Zvekuvhota zvine mavhoti"
+}

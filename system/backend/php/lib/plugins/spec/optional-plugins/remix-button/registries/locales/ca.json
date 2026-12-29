@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Botó «Remescla amb HAX»",
+  "plugin.description": "Afegeix un botó «Remescla amb HAX» al peu de cada pàgina, perquè els visitants puguin obrir una còpia del lloc a HAX quan la seva llicència ho permeti.",
+  "plugin.enableOptions.region.title": "On va el botó",
+  "plugin.enableOptions.region.description": "La regió del peu de pàgina del tema del lloc. La majoria de temes tenen el peu principal; alguns també en tenen un segon.",
+  "plugin.enableOptions.region.options.footerPrimary": "Peu de pàgina",
+  "plugin.enableOptions.region.options.footerSecondary": "Segon peu de pàgina"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Remiksaa HAXilla -painike",
+  "plugin.description": "Lisää jokaisen sivun alatunnisteeseen ”Remiksaa HAXilla” -painikkeen, jotta kävijät voivat avata sivuston kopion HAXissa, kun lisenssi sallii sen.",
+  "plugin.enableOptions.region.title": "Painikkeen paikka",
+  "plugin.enableOptions.region.description": "Sivuston teeman alatunnistealue. Useimmissa teemoissa on pääalatunniste; joissakin on myös toinen.",
+  "plugin.enableOptions.region.options.footerPrimary": "Alatunniste",
+  "plugin.enableOptions.region.options.footerSecondary": "Toinen alatunniste"
+}

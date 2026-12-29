@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protezzjoni kontra l-ispam",
+  "plugin.description": "Jirrifjuta kummenti b'wisq links u jżomm għal reviżjoni dawk b'kliem imblukkat.",
+  "settings.maxLinks.title": "Links permessi f'kumment",
+  "settings.blockedWords.title": "Żomm il-kummenti li fihom",
+  "settings.blockedWords.description": "Kelma jew frażi waħda f'kull linja; il-kummenti li jaqblu jistennew reviżjoni"
+}

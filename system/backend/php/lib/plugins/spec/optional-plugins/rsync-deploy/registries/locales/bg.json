@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Внедряване с rsync",
+  "plugin.description": "Копира сайта на ваш собствен уеб сървър с rsync – от бутон „Deploy now“ или след всяко запазване.",
+  "settings.target.title": "Местоназначение",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH порт",
+  "settings.privateKey.title": "Частен SSH ключ",
+  "settings.privateKey.description": "Съхранява се само на сървъра и не се показва повече",
+  "settings.deployOnCommit.title": "Внедряване след всяко запазване",
+  "settings.deployOnCommit.description": "Копира сайта всеки път, когато бъде запазена промяна",
+  "settings.dryRun.title": "Пробно изпълнение",
+  "settings.dryRun.description": "Показване какво би било копирано, без да се копира",
+  "admin.panel.title": "Внедряване с rsync",
+  "admin.panel.group": "Публикуване"
+}

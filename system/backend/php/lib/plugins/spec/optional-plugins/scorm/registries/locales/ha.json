@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kwasoshin SCORM",
+  "plugin.description": "Yana ƙara kunshin SCORM a gidan yanar gizo kuma yana gudanar da shi a shafi, yana adana wurin da kowane ɗalibi ya kai da sakamakonsa.",
+  "plugin.staticFallback": "Kwafin da ba sa canzawa suna gudanar da kwasoshin kuma suna adana wurin da kowane ɗalibi ya kai a burauzarsa; ƙara kunshi yana buƙatar sabar.",
+  "admin.panel.title": "Kwasoshin SCORM",
+  "admin.panel.group": "Abun ciki",
+  "merlin.scorm-add-course.option.title": "Ƙara kwas ɗin SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Nemo kwas a wannan gidan yanar gizo"
+}

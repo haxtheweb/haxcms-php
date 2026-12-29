@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Menyatukan pos terbaru dari umpan RSS dan Atom situs lain dalam satu tampilan.",
+  "plugin.staticFallback": "Salinan statis menampilkan apa yang ada saat publikasi terakhir.",
+  "settings.feeds.title": "Umpan",
+  "settings.feeds.description": "Alamat satu umpan RSS atau Atom di setiap baris",
+  "settings.minutes.title": "Menit antar pemeriksaan",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Konten"
+}

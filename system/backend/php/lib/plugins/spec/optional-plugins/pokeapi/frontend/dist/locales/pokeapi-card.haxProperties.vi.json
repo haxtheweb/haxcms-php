@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Thẻ Pokémon",
+    "description": "Một Pokémon dưới dạng thẻ tương tác, lật lại để xem chỉ số, lấy từ PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Tên hoặc số (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Bắt đầu ở mặt chỉ số",
+        "description": "Người đọc vẫn lật thẻ được"
+      },
+      {
+        "attribute": "lang",
+        "title": "Ngôn ngữ của chữ trên thẻ",
+        "description": "Tên, loại và văn bản trong trò chơi; để trống thì dùng ngôn ngữ của trang",
+        "options": {
+          "": "Ngôn ngữ của trang"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Địa chỉ PokeAPI",
+        "description": "Chỉ dành cho bản PokeAPI tự lưu trữ không cần khóa (thẻ tải trong trình duyệt của người đọc)"
+      }
+    ]
+  }
+}

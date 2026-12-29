@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Wá Pokémon láti inú olóòtú kí o sì fi wọ́n sí i gẹ́gẹ́ bí káàdì alámùúṣiṣẹ́pọ̀ pẹ̀lú ìṣirò, agbára àti igbe wọn.",
+  "settings.apiBase.title": "Àdírẹ́ẹ̀sì PokeAPI",
+  "settings.apiBase.description": "Fi í sílẹ̀ bíi https://pokeapi.co/api/v2 àyàfi tí o bá ń ṣiṣẹ́ ẹ̀dà PokeAPI tìrẹ",
+  "settings.apiKey.title": "Kọ́kọ́rọ́ ẹ̀dà ìṣàfihàn (mirror)",
+  "settings.apiKey.description": "Fún mirror tí o gbàlejò fúnra rẹ tó bá béèrè rẹ̀ nìkan. PokeAPI fúnra rẹ̀ kò nílò kọ́kọ́rọ́. A fi pamọ́ sórí olùpèsè, a ń fi ránṣẹ́ sí mirror nìkan",
+  "settings.apiKeyHeader.title": "Header kọ́kọ́rọ́ mirror",
+  "settings.apiKeyHeader.description": "Header ìbéèrè tí mirror ti ń ka kọ́kọ́rọ́ náà",
+  "settings.cacheHours.title": "Tọ́jú àtòjọ Pokémon fún (wákàtí)",
+  "settings.cacheHours.description": "PokeAPI ń ní kí àwọn client tọ́jú dátà. Àwọn ìwádìí ń lo àtòjọ tí a tọ́jú títí yóò fi pẹ́ tó báyìí"
+}

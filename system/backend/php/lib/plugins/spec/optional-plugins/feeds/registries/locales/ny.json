@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ma feed a RSS ndi Atom",
+  "plugin.description": "Imasindikiza rss.xml ndi atom.xml zokhala ndi masamba atsopano kwambiri, kuti owerenga azitsatira webusayiti.",
+  "settings.limit.title": "Masamba mu feed",
+  "settings.limit.description": "Masamba atsopano kwambiri potengera tsiku lopangidwa",
+  "settings.fullContent.title": "Zomwe zili pa tsamba zonse mu Atom",
+  "settings.fullContent.description": "Yazimitsidwa: Atom imanyamula chidule chokha"
+}

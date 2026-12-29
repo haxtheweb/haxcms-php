@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Muharrirdan Vimeo’da qidiring va videolarni qoʻying. Kirish tokeni serverda qoladi.",
+  "settings.apiKey.title": "Vimeo kirish tokeni",
+  "settings.apiKey.description": "Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi"
+}

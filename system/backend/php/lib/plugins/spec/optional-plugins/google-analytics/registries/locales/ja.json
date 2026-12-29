@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "訪問者の同意を得たうえで、サイトごとに設定した測定 ID を使って、公開ページに Google Analytics を追加します。",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "測定 ID（G-XXXXXXXXXX、または従来の UA-XXXXX-Y）です。アナリティクスは訪問者の同意後にのみ読み込まれます。"
+}

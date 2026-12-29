@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Hugo からインポート",
+  "plugin.description": "Hugo のサイト（GitHub リポジトリまたはその zip）を新しいサイトに変換します。コンテンツページごとに 1 ページになります。"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Comments",
+  "plugin.description": "Lets readers comment at the end of a page. Visitors' comments wait until an editor approves them.",
+  "plugin.staticFallback": "Static copies show the approved comments as they were at publish time; posting and moderation need the server.",
+  "settings.guestComments.title": "Visitors can comment",
+  "settings.guestComments.description": "People who are not signed in can comment with a name. Their comments always wait for review",
+  "settings.moderation.title": "Hold new comments for review",
+  "settings.moderation.description": "Comments from signed-in people who are not editors wait too",
+  "settings.anonymousRead.title": "Visitors can read comments",
+  "settings.anonymousRead.description": "People who are not signed in see approved comments",
+  "settings.snapshot.title": "Include approved comments in published pages",
+  "settings.snapshot.description": "Static hosting shows the comments as they were at publish time",
+  "settings.maxPerHour.title": "Visitor comments per hour",
+  "settings.maxPerHour.description": "The most the whole site takes in an hour; 0 for no limit",
+  "admin.panel.title": "Comments",
+  "admin.panel.group": "Content"
+}

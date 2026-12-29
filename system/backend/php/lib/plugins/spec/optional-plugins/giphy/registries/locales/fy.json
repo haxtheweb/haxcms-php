@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Sykje op Giphy fanút de bewurker en foegje bewegende ôfbyldingen yn. De API-kaai bliuwt op de server.",
+  "settings.apiKey.title": "Giphy-API-kaai",
+  "settings.apiKey.description": "Wurdt op de server bewarre; nea nei browsers stjoerd"
+}

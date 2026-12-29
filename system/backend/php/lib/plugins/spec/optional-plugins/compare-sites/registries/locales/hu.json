@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Webhelyek összehasonlítása",
+  "plugin.description": "Oldalról oldalra megmutatja, miben térnek el a hasonló webhelyek, és melyik lehet az elsődleges. Soha nem módosít webhelyet.",
+  "admin.panel.title": "Webhelyek összehasonlítása",
+  "admin.panel.group": "Adminisztráció"
+}

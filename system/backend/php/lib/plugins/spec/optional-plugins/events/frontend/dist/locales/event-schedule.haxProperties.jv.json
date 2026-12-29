@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Acara",
+    "description": "Acara situs iki: sing bakal teka, agenda, sasi utawa siji acara, mesthi paling anyar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Irah-irahan",
+        "description": "Jeneng jadwal iki."
+      },
+      {
+        "property": "layout",
+        "title": "Tata letak",
+        "description": "Bakal teka yaiku dhaptar cekak; agenda nglompokake acara miturut dina; sasi yaiku kalender.",
+        "options": {
+          "upcoming": "Bakal teka",
+          "agenda": "Agenda",
+          "month": "Sasi",
+          "event": "Siji acara"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Klompok",
+        "description": "Mung tim, bagean utawa jalur iki, ditulis padha kaya ing layar Acara. Yen kosong, kabeh dituduhake."
+      },
+      {
+        "property": "category",
+        "title": "Kategori",
+        "description": "Mung kategori iki. Yen kosong, kabeh dituduhake."
+      },
+      {
+        "property": "limit",
+        "title": "Pirang akehe",
+        "description": "Cacah acara paling akeh sing didhaptar bebarengan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Acara",
+        "description": "Kanggo Siji acara: id-ne. Yen kosong, acara sabanjure sing dituduhake."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Dhelikake pranala langganan"
+      }
+    ]
+  }
+}

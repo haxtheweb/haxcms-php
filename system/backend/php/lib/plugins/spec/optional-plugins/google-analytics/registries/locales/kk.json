@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Келуші келісім бергеннен кейін, әр сайт үшін орнатылған өлшеу идентификаторын пайдаланып, жарияланған беттерге Google Analytics қосады.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Сіздің өлшеу идентификаторыңыз (G-XXXXXXXXXX немесе ескі UA-XXXXX-Y). Analytics тек келушілер келісім бергеннен кейін жүктеледі."
+}

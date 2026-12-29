@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed स्कोर",
+  "plugin.description": "SEO सेटिंग्स में गति, सुलभता, सर्वोत्तम तरीकों और SEO के लिए Google के Lighthouse स्कोर दिखाता है। इसके लिए मुफ़्त Google API कुंजी चाहिए, जो सर्वर पर ही रहती है।",
+  "settings.apiKey.title": "PageSpeed Insights API कुंजी",
+  "settings.apiKey.description": "Google Cloud कंसोल से मुफ़्त: PageSpeed Insights API चालू करें, फिर कुंजी बनाएँ। कुंजी को केवल उसी API तक सीमित करें। सर्वर पर रखी जाती है; ब्राउज़र को कभी नहीं भेजी जाती।"
+}

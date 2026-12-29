@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Дазваляе шукаць на Giphy проста з рэдактара і ўстаўляць аніміраваныя выявы. Ключ API застаецца на серверы.",
+  "settings.apiKey.title": "Ключ API Giphy",
+  "settings.apiKey.description": "Захоўваецца на серверы; ніколі не адпраўляецца ў браўзеры"
+}

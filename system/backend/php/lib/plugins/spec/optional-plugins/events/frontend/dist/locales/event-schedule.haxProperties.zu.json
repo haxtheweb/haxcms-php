@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Imicimbi",
+    "description": "Imicimbi yaleli sayithi: okuzayo, i-ajenda, inyanga noma umcimbi owodwa, ihlala isesikhathini."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Isihloko",
+        "description": "Igama alinikwa leli shejuli."
+      },
+      {
+        "property": "layout",
+        "title": "Isakhiwo",
+        "description": "Okuzayo kuwuhlu olufushane; i-ajenda iqoqa imicimbi ngosuku; inyanga iyikhalenda.",
+        "options": {
+          "upcoming": "Okuzayo",
+          "agenda": "I-ajenda",
+          "month": "Inyanga",
+          "event": "Umcimbi owodwa"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Iqembu",
+        "description": "Leli qembu, umkhakha noma umzila kuphela, kubhalwe njengoba kunjalo esikrinini seMicimbi. Uma kungenalutho kubonisa konke."
+      },
+      {
+        "property": "category",
+        "title": "Isigaba",
+        "description": "Lesi sigaba kuphela. Uma kungenalutho kubonisa konke."
+      },
+      {
+        "property": "limit",
+        "title": "Zingaki",
+        "description": "Inani eliphezulu lemicimbi okufanele ibhalwe ohlwini ngesikhathi esisodwa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Umcimbi",
+        "description": "Kokuthi Umcimbi owodwa: i-id yawo. Uma kungenalutho kubonisa olandelayo."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Fihla isixhumanisi sokubhalisa"
+      }
+    ]
+  }
+}

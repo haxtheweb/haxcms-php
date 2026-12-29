@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Жылдам сауалнама",
+  "plugin.description": "Дауыстары серверде саналатын, сауалнама рұқсат еткенде нәтижелерді білім алушыларға көрсететін және редакторлар нөлдей алатын сауалнама блогы.",
+  "plugin.staticFallback": "Статикалық көшірмелер сауалнаманы бәрібір көрсетеді және оқырманның дауысын сол браузерде сақтайды; дауыстарды санау мен нәтижелерді көрсету үшін сервер қажет.",
+  "settings.anonymousVoting.title": "Келушілер жүйеге кірмей дауыс бере алады",
+  "settings.anonymousVoting.description": "Қосулы: бір браузер бір рет саналуы үшін келушінің браузеріне кездейсоқ кілт беріледі (тек хэш түрінде сақталады). Өшірулі: тек жүйеге кірген адамдар дауыс бере алады",
+  "settings.maxPerHour.title": "Бір сағаттағы ең көп дауыс саны",
+  "settings.maxPerHour.description": "Бүкіл сайтты тым көп жіберуден қорғау; кім дауыс бергені жазылмай саналады. 0 оны өшіреді",
+  "admin.panel.title": "Жылдам сауалнама",
+  "admin.panel.group": "Мазмұн",
+  "dashboard.quick-poll-clear.label": "Сауалнама дауыстарын тазалау",
+  "dashboard.quick-poll-clear.action.confirm": "Осы беттегі сауалнамалардың барлық дауысы тазалансын ба? Содан кейін адамдар қайта дауыс бере алады.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} дауыс тазаланды",
+  "dashboard.quick-poll-insights.label": "Сауалнамалар",
+  "dashboard.quick-poll-insights.action.title": "Сауалнама нәтижелері",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Дауыс берілген сауалнамалар"
+}

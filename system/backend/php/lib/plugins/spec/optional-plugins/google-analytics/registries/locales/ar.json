@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "تضيف Google Analytics إلى الصفحات المنشورة بعد موافقة الزائر، باستخدام معرّف القياس المحدد لكل موقع.",
+  "settings.measurementId.title": "معرّف Google Analytics",
+  "settings.measurementId.description": "معرّف القياس الخاص بك (G-XXXXXXXXXX، أو معرّف قديم UA-XXXXX-Y). لا تُحمَّل التحليلات إلا بعد موافقة الزوار."
+}

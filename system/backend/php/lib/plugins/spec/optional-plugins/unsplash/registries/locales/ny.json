@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Sakani pa Unsplash kuchokera mu mkonzi ndipo ikani zithunzi zaulere. Access key imakhala pa seva.",
+  "settings.apiKey.title": "Access key ya Unsplash",
+  "settings.apiKey.description": "Imasungidwa pa seva; situmizidwa konse kwa asakatuli"
+}

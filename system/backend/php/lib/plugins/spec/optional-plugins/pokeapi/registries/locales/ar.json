@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ابحث عن Pokémon من المحرر وأدرجها في صورة بطاقات تفاعلية تعرض الإحصاءات والقدرات والأصوات.",
+  "settings.apiBase.title": "عنوان PokeAPI",
+  "settings.apiBase.description": "اتركه https://pokeapi.co/api/v2 ما لم تكن تشغّل نسختك الخاصة من PokeAPI",
+  "settings.apiKey.title": "مفتاح النسخة المطابقة",
+  "settings.apiKey.description": "فقط لنسخة مطابقة مستضافة ذاتيًا تطلب مفتاحًا. لا يحتاج PokeAPI نفسه إلى مفتاح. يُخزَّن على الخادم، ولا يُرسَل إلا إلى النسخة المطابقة",
+  "settings.apiKeyHeader.title": "ترويسة مفتاح النسخة المطابقة",
+  "settings.apiKeyHeader.description": "ترويسة الطلب التي تقرأ منها النسخة المطابقة المفتاح",
+  "settings.cacheHours.title": "مدة الاحتفاظ بقائمة Pokémon (بالساعات)",
+  "settings.cacheHours.description": "يطلب PokeAPI من العملاء التخزين المؤقت. تستخدم عمليات البحث القائمة المخزَّنة حتى تبلغ هذا العمر"
+}

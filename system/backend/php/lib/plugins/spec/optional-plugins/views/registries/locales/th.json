@@ -1,0 +1,8 @@
+{
+  "plugin.title": "มุมมอง",
+  "plugin.description": "บันทึกรายการหน้า แท็ก และแหล่งอื่นของไซต์ เพื่อให้หน้าใดก็แสดงได้",
+  "plugin.staticFallback": "สำเนาแบบคงที่แสดงสิ่งที่มีอยู่ ณ การเผยแพร่ครั้งล่าสุด",
+  "admin.panel.title": "มุมมอง",
+  "admin.panel.group": "เนื้อหา",
+  "dashboard.views-menu.label": "มุมมอง"
+}

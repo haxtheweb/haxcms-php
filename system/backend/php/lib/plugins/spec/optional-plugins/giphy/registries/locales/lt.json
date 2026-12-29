@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Ieškokite Giphy iš redaktoriaus ir įterpkite animuotus paveikslėlius. API raktas lieka serveryje.",
+  "settings.apiKey.title": "Giphy API raktas",
+  "settings.apiKey.description": "Saugomas serveryje; niekada nesiunčiamas į naršykles"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Jekyll থেকে ইমপোর্ট",
+  "plugin.description": "Jekyll সাইটকে (GitHub রিপোজিটরি বা তার zip) তার পোস্ট ও কালেকশনসহ নতুন সাইটে রূপান্তর করে।"
+}

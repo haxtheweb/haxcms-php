@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Scandagliu",
+    "description": "Una dumanda senza risposta bona, induve ciò chì conta hè di vede cumu ognunu hà rispostu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Dumanda",
+        "description": "Ciò ch'ellu si dumanda à tutti. Ùn ci hè risposta bona."
+      },
+      {
+        "property": "options",
+        "title": "Opzioni",
+        "description": "E scelte da vutà. Aghjunghjitene almenu duie.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opzione"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Risultati visibili",
+        "description": "Quandu un sculare vede cumu tutti anu vutatu.",
+        "options": {
+          "after": "Dopu avè vutatu",
+          "closed": "Dopu a chjusura di u scandagliu",
+          "never": "Solu l'insegnante"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Chjusura",
+        "description": "Data è ora di a fine di u votu. Lasciate viotu per un scandagliu chì ferma apertu."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permette di cambià u votu",
+        "description": "Lascià un sculare cambià u so votu durante a listessa visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Indirizzu di i risultati",
+        "description": "Lasciate viotu nant'à un situ HAXcms: l'estensione « Scandagliu lestru » mette u so propiu indirizzu. Altrimente, un indirizzu http o https chì conta i voti è risponde cù i totali."
+      }
+    ]
+  }
+}

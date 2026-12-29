@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Στέλνει ένα υπογεγραμμένο μήνυμα JSON στις δικές σας διευθύνσεις URL κάθε φορά που αλλάζει μια σελίδα ή ο ιστότοπος.",
+  "settings.endpoints.title": "Αποστολή σε",
+  "settings.endpoints.description": "Μία διεύθυνση URL https ανά γραμμή",
+  "settings.secret.title": "Μυστικό υπογραφής",
+  "settings.secret.description": "Κάθε μήνυμα φέρει το X-HAX-Signature: sha256=<HMAC of the body>"
+}

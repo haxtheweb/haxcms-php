@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed papapy",
+  "plugin.description": "Ohechauka SEO ñembohekópe Google Lighthouse papapy pya'ekue, jeike'atã, tembiapo porãvéva ha SEO rehegua. Oikotevẽ Google clave API reigua, opytáva servidor-pe.",
+  "settings.apiKey.title": "PageSpeed Insights clave API",
+  "settings.apiKey.description": "Reigua Google Cloud console-gui: emyandy PageSpeed Insights API, upéi ejapo peteĩ clave. Embyapy clave upe API-pe añoite. Opyta servidor-pe; araka'eve noñemondói navegador-pe."
+}

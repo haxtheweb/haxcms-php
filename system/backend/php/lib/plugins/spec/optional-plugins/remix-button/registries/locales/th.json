@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ปุ่มรีมิกซ์ด้วย HAX",
+  "plugin.description": "เพิ่มปุ่ม “รีมิกซ์ด้วย HAX” ที่ส่วนท้ายของแต่ละหน้า เพื่อให้ผู้เยี่ยมชมเปิดสำเนาของเว็บไซต์ใน HAX ได้เมื่อสัญญาอนุญาตของเว็บไซต์อนุญาต",
+  "plugin.enableOptions.region.title": "ตำแหน่งของปุ่ม",
+  "plugin.enableOptions.region.description": "บริเวณส่วนท้ายในธีมของเว็บไซต์ ธีมส่วนใหญ่มีส่วนท้ายหลัก บางธีมมีส่วนท้ายที่สองด้วย",
+  "plugin.enableOptions.region.options.footerPrimary": "ส่วนท้าย",
+  "plugin.enableOptions.region.options.footerSecondary": "ส่วนท้ายที่สอง"
+}

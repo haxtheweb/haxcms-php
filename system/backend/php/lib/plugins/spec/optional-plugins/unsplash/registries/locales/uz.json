@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Muharrirdan Unsplash’da qidiring va ochiq litsenziyali suratlarni qoʻying. Kirish kaliti serverda qoladi.",
+  "settings.apiKey.title": "Unsplash kirish kaliti",
+  "settings.apiKey.description": "Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi"
+}

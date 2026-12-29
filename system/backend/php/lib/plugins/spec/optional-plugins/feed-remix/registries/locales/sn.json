@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Inounganidza zvinyorwa zvitsva kubva kumafidhi eRSS neAtom emamwe masaiti mukuona kumwe chete.",
+  "plugin.staticFallback": "Makopi asingachinji anoratidza zvaivepo pakuburitswa kwekupedzisira.",
+  "settings.feeds.title": "Mafidhi",
+  "settings.feeds.description": "Kero yefidhi imwe yeRSS kana Atom pamutsara wega wega",
+  "settings.minutes.title": "Maminitsi pakati pekutarisa",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Zvirimo"
+}

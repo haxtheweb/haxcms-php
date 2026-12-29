@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-námskeið",
+    "description": "SCORM-kennslustund sem spilast á síðunni og geymir stað og árangur hvers nemanda."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titill",
+        "description": "Birtist fyrir ofan námskeiðið. Hafðu autt til að nota titilinn sem pakkinn gefur sér sjálfur."
+      },
+      {
+        "property": "shape",
+        "title": "Lögun",
+        "description": "Lögun svæðisins sem námskeiðið spilast í.",
+        "options": {
+          "wide": "Breitt (16:9)",
+          "classic": "Klassískt (4:3)",
+          "tall": "Hátt, fyrir námskeið sem þarf að skruna"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Auðkenni námskeiðs",
+        "description": "Hvert SCORM-námskeiða þessa vefs birtist hér. Bættu við námskeiði úr Merlin með Bæta við SCORM-námskeiði."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Fógra suímh",
+  "plugin.description": "Taispeánann sé líne amháin nuachta ag barr gach leathanaigh de shuíomh, ar théama ar bith, go dtí dáta deiridh; is féidir le cuairteoirí é a dhúnadh.",
+  "settings.title.title": "Teideal",
+  "settings.title.description": "Réamhrá i gcló trom, gnáth-théacs (suas le 120 carachtar).",
+  "settings.text.title": "Téacs",
+  "settings.text.description": "An fógra, gnáth-théacs (suas le 500 carachtar).",
+  "settings.link.title": "Nasc",
+  "settings.link.description": "Roghnach. http(s), mailto, nó conair ar an suíomh seo.",
+  "settings.linkText.title": "Téacs an naisc",
+  "settings.linkText.description": "“Foghlaim tuilleadh” an réamhshocrú.",
+  "settings.variant.title": "Stíl",
+  "settings.variant.options.brand": "Branda",
+  "settings.variant.options.neutral": "Neodrach",
+  "settings.variant.options.success": "Rath",
+  "settings.variant.options.warning": "Rabhadh",
+  "settings.variant.options.danger": "Contúirt",
+  "settings.ends.title": "Taispeáin go dtí",
+  "settings.ends.description": "An lá deireanach lena thaispeáint (YYYY-MM-DD). Folamh: go dtí go mbaintear é."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import front matter (YAML, TOML, JSON)",
+  "plugin.description": "Membaca front matter halaman dan konfigurasi laman (YAML, TOML atau JSON) sebagai data, untuk pengimport laman."
+}

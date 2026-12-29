@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Botwm Ailgymysgu gyda HAX",
+  "plugin.description": "Yn ychwanegu botwm \"Ailgymysgu gyda HAX\" at droedyn pob tudalen, fel y gall ymwelwyr agor copi o'r wefan yn HAX pan fydd ei thrwydded yn caniatáu.",
+  "plugin.enableOptions.region.title": "Lle mae'r botwm yn mynd",
+  "plugin.enableOptions.region.description": "Rhanbarth troedyn thema'r wefan. Mae gan y rhan fwyaf o themâu brif droedyn; mae gan rai ail un hefyd.",
+  "plugin.enableOptions.region.options.footerPrimary": "Troedyn",
+  "plugin.enableOptions.region.options.footerSecondary": "Ail droedyn"
+}

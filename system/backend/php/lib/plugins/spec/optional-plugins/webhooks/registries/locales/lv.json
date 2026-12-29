@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Nosūta parakstītu JSON ziņojumu uz jūsu URL, kad mainās lapa vai vietne.",
+  "settings.endpoints.title": "Sūtīt uz",
+  "settings.endpoints.description": "Viens https URL rindā",
+  "settings.secret.title": "Parakstīšanas noslēpums",
+  "settings.secret.description": "Katrā ziņojumā ir X-HAX-Signature: sha256=<HMAC of the body>"
+}

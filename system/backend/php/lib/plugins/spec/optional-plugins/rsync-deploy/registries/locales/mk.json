@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Распоредување со rsync",
+  "plugin.description": "Го копира сајтот на ваш веб-сервер со rsync, од копчето „Deploy now“ или по секое зачувување.",
+  "settings.target.title": "Одредиште",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-порта",
+  "settings.privateKey.title": "Приватен SSH-клуч",
+  "settings.privateKey.description": "Се чува само на серверот и не се прикажува повторно",
+  "settings.deployOnCommit.title": "Распореди по секое зачувување",
+  "settings.deployOnCommit.description": "Го копира сајтот секогаш кога ќе се зачува промена",
+  "settings.dryRun.title": "Пробно извршување",
+  "settings.dryRun.description": "Прикажи што би се копирало, без да се копира",
+  "admin.panel.title": "Распоредување со rsync",
+  "admin.panel.group": "Објавување"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Slovarček",
+  "plugin.description": "Vzdržuje slovarček spletnega mesta in vsak izraz razloži tam, kjer se na strani prvič pojavi.",
+  "plugin.staticFallback": "Objavljene strani vsebujejo vsako definicijo v sami strani; strežnik je potreben le za urejanje slovarčka.",
+  "cli.list.summary": "Izpiši slovarček spletnega mesta"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ọmụmụ SCORM",
+    "description": "Ihe ọmụmụ SCORM na-akpọ n'ibe ma na-edebe ebe nwa akwụkwọ ọ bụla ruru na nsonaazụ ya."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Aha",
+        "description": "Egosiri n'elu ọmụmụ ahụ. Hapụ ya oghere maka aha ngwugwu ahụ nyere onwe ya."
+      },
+      {
+        "property": "shape",
+        "title": "Ọdịdị",
+        "description": "Ọdịdị nke mpaghara ọmụmụ ahụ na-akpọ na ya.",
+        "options": {
+          "wide": "Obosara (16:9)",
+          "classic": "Ọdịnala (4:3)",
+          "tall": "Ogologo, maka ọmụmụ a na-apịgharị"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID ọmụmụ",
+        "description": "Nke n'ime ọmụmụ SCORM saịtị a nke a na-egosi. Site na Merlin, jiri Tinye ọmụmụ SCORM gbakwunye otu."
+      }
+    ]
+  }
+}

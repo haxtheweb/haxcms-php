@@ -1,0 +1,19 @@
+{
+  "signIn": "Sign in",
+  "userName": "User name",
+  "password": "Password",
+  "wrongPassword": "That user name and password did not work.",
+  "notReached": "This site could not be reached. Try again.",
+  "signInToContinue": "Sign in to continue",
+  "appWants": "An app wants to use this site as you. Sign in to see what it asks for.",
+  "cannotApprove": "This request cannot be approved",
+  "nothingApproved": "Nothing was approved. You can close this page.",
+  "approve": "Approve",
+  "doNotApprove": "Do not approve",
+  "approved": "Approved",
+  "notApproved": "Not approved",
+  "goingBack": "Taking you back to the app.",
+  "answerNotReached": "That did not reach this site. Try again.",
+  "letApp": "Let {app} use this site as you?",
+  "ifYouApprove": "If you approve, you go back to {address}. The app gave its own name; this site has not checked it. You can take this back at any time in Plugins, OAuth."
+}

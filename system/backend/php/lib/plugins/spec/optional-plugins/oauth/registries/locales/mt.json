@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Iħalli apps oħra jaġixxu għal persuna b'tokens li tapprova hi, limitati u revokabbli, minflok il-password tagħha.",
+  "settings.issuer.title": "URL tal-emittent",
+  "settings.issuer.description": "Il-URL bażi pubbliku ta' dan il-HAXcms (https://cms.example.edu). Meħtieġ: il-qalba għad m'għandhiex URL pubbliku fil-livell tas-sistema x'taqra",
+  "settings.accessTokenMinutes.title": "Kemm idumu t-tokens tal-aċċess (minuti)",
+  "settings.accessTokenMinutes.description": "Qasir apposta; il-clients iġedduhom",
+  "settings.refreshTokenDays.title": "Kemm idumu t-tokens tat-tiġdid (jiem)",
+  "settings.refreshTokenDays.description": "Kull użu jissostitwixxi t-token tat-tiġdid (rotazzjoni)",
+  "settings.dynamicRegistration.title": "Ħalli l-apps jirreġistraw lilhom infushom",
+  "settings.dynamicRegistration.description": "RFC 7591. Meħtieġ mill-konnetturi li ma jistgħux jiġu rreġistrati minn qabel; mitfi sakemm tagħżel li tixgħelu",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Amministrazzjoni"
+}

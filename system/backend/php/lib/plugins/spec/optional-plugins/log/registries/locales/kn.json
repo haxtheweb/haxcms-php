@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ಲಾಗ್",
+  "plugin.description": "HAXcms ಮತ್ತು ಅದರ ಪ್ಲಗಿನ್‌ಗಳ ಸರ್ವರ್ ಬದಿಯ ಎಚ್ಚರಿಕೆಗಳು ಹಾಗೂ ದೋಷಗಳ ಇತಿಹಾಸವನ್ನು ಇರಿಸುತ್ತದೆ; ಅದನ್ನು ಪುಟಪುಟವಾಗಿ ನೋಡಲು, ಅಳಿಸಲು ಮತ್ತು ರಫ್ತು ಮಾಡಲು ಒಂದು ಪರದೆಯಿದೆ.",
+  "settings.maxEntries.title": "ಇರಿಸಬೇಕಾದ ನಮೂದುಗಳು",
+  "settings.maxEntries.description": "ಇದನ್ನು ಮೀರಿದರೆ ಅತ್ಯಂತ ಹಳೆಯ ನಮೂದುಗಳನ್ನು ತೆಗೆಯಲಾಗುತ್ತದೆ",
+  "settings.level.title": "ಇರಿಸುವ ಕನಿಷ್ಠ ಮಟ್ಟ",
+  "settings.level.description": "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ದೋಷಗಳು; ‘ಮಾಹಿತಿ’ ಎಲ್ಲವನ್ನೂ ಇರಿಸುತ್ತದೆ, ನೀವು ಕೆಲಸ ಮಾಡುವಾಗ ಸ್ಥಳೀಯ ಸ್ಥಾಪನೆಯನ್ನು ಗಮನಿಸಲು",
+  "settings.level.options.info": "ಮಾಹಿತಿ",
+  "settings.level.options.warn": "ಎಚ್ಚರಿಕೆಗಳು",
+  "settings.level.options.error": "ದೋಷಗಳು",
+  "settings.traces.title": "ಟ್ರೇಸ್‌ಗಳನ್ನು ದಾಖಲಿಸಿ",
+  "settings.traces.description": "ಪ್ರತಿ ವಹಿವಾಟಿನ ಟ್ರೇಸ್ ಇರಿಸಿ: ಪ್ರತಿ hook, ಸಂಗ್ರಹಣಾ ವ್ಯಾಪ್ತಿ, ಸೈಟ್ ಲಾಕ್ ಮತ್ತು ಓದಿದ ಅಥವಾ ಬರೆದ ಪ್ರತಿ ಫೈಲ್. ನೀವು ಕೆಲಸ ಮಾಡುವಾಗ ಸ್ಥಳೀಯ ಸ್ಥಾಪನೆ ಅಥವಾ ಪರೀಕ್ಷಾ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್‌ಗಾಗಿ; ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಆಫ್",
+  "settings.maxTraces.title": "ಇರಿಸಬೇಕಾದ ಟ್ರೇಸ್‌ಗಳು",
+  "settings.maxTraces.description": "ಇದನ್ನು ಮೀರಿದರೆ ಅತ್ಯಂತ ಹಳೆಯ ಟ್ರೇಸ್‌ಗಳನ್ನು ತೆಗೆಯಲಾಗುತ್ತದೆ",
+  "admin.panel.title": "ಲಾಗ್",
+  "admin.panel.group": "ಆಡಳಿತ"
+}

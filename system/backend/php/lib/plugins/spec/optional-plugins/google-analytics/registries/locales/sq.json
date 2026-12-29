@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Shton Google Analytics në faqet e publikuara pasi vizitori të japë pëlqimin, duke përdorur ID-në e matjes të caktuar për çdo sajt.",
+  "settings.measurementId.title": "ID-ja e Google Analytics",
+  "settings.measurementId.description": "ID-ja juaj e matjes (G-XXXXXXXXXX, ose një e vjetër UA-XXXXX-Y). Analitika ngarkohet vetëm pasi vizitorët të japin pëlqimin."
+}

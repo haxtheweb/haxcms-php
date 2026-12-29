@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Enketo",
+    "description": "Demando sen ĝusta respondo, kies celo estas vidi, kiel ĉiuj respondis."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Demando",
+        "description": "Kio estas demandata al ĉiuj. Ne estas ĝusta respondo."
+      },
+      {
+        "property": "options",
+        "title": "Opcioj",
+        "description": "La elekteblaj respondoj. Aldonu almenaŭ du.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opcio"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Rezultoj montriĝas",
+        "description": "Kiam lernanto vidas, kiel ĉiuj voĉdonis.",
+        "options": {
+          "after": "Post voĉdonado",
+          "closed": "Post la fermo de la enketo",
+          "never": "Nur al la instruisto"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Fermiĝas",
+        "description": "Dato kaj horo, kiam la voĉdonado ĉesas. Lasu malplena por enketo, kiu restas malfermita."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permesi ŝanĝi voĉon",
+        "description": "Permesi al lernanto ŝanĝi sian voĉon dum la sama vizito."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adreso de la rezultoj",
+        "description": "Lasu malplena en HAXcms-retejo: la kromprogramo Rapida enketo mem enmetas sian adreson. Alie, adreso http aŭ https, kiu kalkulas voĉojn kaj respondas per la sumoj."
+      }
+    ]
+  }
+}

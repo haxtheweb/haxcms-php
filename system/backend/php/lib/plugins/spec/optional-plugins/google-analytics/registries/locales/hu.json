@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "A látogató hozzájárulása után hozzáadja a Google Analyticset a közzétett oldalakhoz, a webhelyenként beállított mérési azonosítóval.",
+  "settings.measurementId.title": "Google Analytics-azonosító",
+  "settings.measurementId.description": "Az Ön mérési azonosítója (G-XXXXXXXXXX, vagy régi típusú UA-XXXXX-Y). Az analitika csak a látogatók hozzájárulása után töltődik be."
+}

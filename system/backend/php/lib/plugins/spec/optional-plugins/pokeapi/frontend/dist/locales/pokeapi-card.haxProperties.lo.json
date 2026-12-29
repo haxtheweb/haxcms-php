@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ບັດໂປເກມອນ",
+    "description": "ໂປເກມອນເປັນບັດແບບໂຕ້ຕອບທີ່ພິກເບິ່ງຄ່າສະຖານະໄດ້, ຂໍ້ມູນຈາກ PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "ໂປເກມອນ",
+        "description": "ຊື່ ຫຼື ໝາຍເລກ (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "ເລີ່ມທີ່ດ້ານຄ່າສະຖານະ",
+        "description": "ຜູ້ອ່ານຍັງພິກບັດໄດ້"
+      },
+      {
+        "attribute": "lang",
+        "title": "ພາສາຂອງຂໍ້ຄວາມໃນບັດ",
+        "description": "ຊື່, ຊະນິດ ແລະ ຂໍ້ຄວາມຈາກເກມ; ຖ້າປ່ອຍວ່າງຈະໃຊ້ພາສາຂອງໜ້າ",
+        "options": {
+          "": "ພາສາຂອງໜ້າ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "ທີ່ຢູ່ PokeAPI",
+        "description": "ໃຊ້ສະເພາະກັບສຳເນົາ PokeAPI ທີ່ໂຮສເອງເຊິ່ງບໍ່ຕ້ອງໃຊ້ຄີ (ບັດໂຫຼດໃນບຣາວເຊີຂອງຜູ້ອ່ານ)"
+      }
+    ]
+  }
+}

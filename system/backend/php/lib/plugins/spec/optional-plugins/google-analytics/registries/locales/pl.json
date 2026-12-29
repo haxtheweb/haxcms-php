@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Dodaje Google Analytics do opublikowanych stron po wyrażeniu zgody przez odwiedzającego, z identyfikatorem pomiaru ustawionym dla każdej witryny.",
+  "settings.measurementId.title": "Identyfikator Google Analytics",
+  "settings.measurementId.description": "Twój identyfikator pomiaru (G-XXXXXXXXXX lub starszy UA-XXXXX-Y). Analityka wczytuje się dopiero po wyrażeniu zgody przez odwiedzających."
+}

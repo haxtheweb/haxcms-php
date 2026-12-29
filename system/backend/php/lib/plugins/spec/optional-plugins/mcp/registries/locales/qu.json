@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP yaykuy",
+  "plugin.description": "Qampa hayñisqayki IA agentekunata kay HAXcms nisqata MCP nisqawan llamk'achiyta saqin, ñawinchallapaq, mana tikrayta saqiptiykiqa.",
+  "settings.serverUrl.title": "MCP servidorpa URL nisqan",
+  "settings.serverUrl.description": "haxcms-mcp servidorniykipa llapanpaq URL nisqan. Tokenkunaqa kay direccionllapaqmi qusqa",
+  "settings.readOnly.title": "Agentekunaqa ñawinchayllata atin",
+  "settings.readOnly.description": "Kikinmanta hap'isqa. Wañuchiy hayñisqayki agentekuna ukhunpi kaqta tikrananpaq, kamananpaq, pichananpaq, sapa ruwayta chaytapas hayñiptiykillam"
+}

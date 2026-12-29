@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync байршуулалт",
+  "plugin.description": "«Deploy now» товчоор эсвэл хадгалах бүрийн дараа сайтыг rsync ашиглан таны вэб сервер рүү хуулна.",
+  "settings.target.title": "Очих газар",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH порт",
+  "settings.privateKey.title": "SSH хувийн түлхүүр",
+  "settings.privateKey.description": "Зөвхөн сервер дээр хадгалагдаж, дахин хэзээ ч харуулахгүй",
+  "settings.deployOnCommit.title": "Хадгалах бүрийн дараа байршуулах",
+  "settings.deployOnCommit.description": "Өөрчлөлт хадгалагдах бүрд сайтыг хуулна",
+  "settings.dryRun.title": "Туршилтын ажиллуулалт",
+  "settings.dryRun.description": "Юу хуулагдахыг хуулахгүйгээр харуулах",
+  "admin.panel.title": "rsync байршуулалт",
+  "admin.panel.group": "Нийтлэх"
+}

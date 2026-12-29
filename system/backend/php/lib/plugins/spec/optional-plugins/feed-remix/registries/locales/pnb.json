@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ہور سائٹاں دیاں RSS تے Atom فیڈاں دیاں نویاں پوسٹاں اک ویو وچ کٹھیاں کردا اے۔",
+  "plugin.staticFallback": "ساکت کاپیاں اوہ وکھاندیاں نیں جو آخری اشاعت ویلے سی۔",
+  "settings.feeds.title": "فیڈاں",
+  "settings.feeds.description": "ہر لائن تے اک RSS یا Atom فیڈ دا پتہ",
+  "settings.minutes.title": "جانچ دے وچکار منٹ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "مواد"
+}

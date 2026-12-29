@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Mengirim pesan JSON bertanda tangan ke URL Anda sendiri setiap kali halaman atau situs berubah.",
+  "settings.endpoints.title": "Kirim ke",
+  "settings.endpoints.description": "Satu URL https per baris",
+  "settings.secret.title": "Rahasia penandatanganan",
+  "settings.secret.description": "Setiap pesan membawa X-HAX-Signature: sha256=<HMAC of the body>"
+}

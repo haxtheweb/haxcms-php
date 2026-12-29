@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Meddelelse på webstedet",
+  "plugin.description": "Viser én linje med nyheder øverst på alle sider på et websted, uanset tema, indtil en slutdato; besøgende kan lukke den.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Indledning med fed skrift, ren tekst (op til 120 tegn).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Meddelelsen, ren tekst (op til 500 tegn).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Valgfrit. http(s), mailto eller en sti på dette websted.",
+  "settings.linkText.title": "Linktekst",
+  "settings.linkText.description": "Standard er \"Læs mere\".",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Brandfarve",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Succes",
+  "settings.variant.options.warning": "Advarsel",
+  "settings.variant.options.danger": "Fare",
+  "settings.ends.title": "Vis indtil",
+  "settings.ends.description": "Sidste dag, den vises (YYYY-MM-DD). Tomt: indtil den fjernes."
+}

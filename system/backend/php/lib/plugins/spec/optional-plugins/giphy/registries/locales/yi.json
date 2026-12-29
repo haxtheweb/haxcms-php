@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "זוכט אויף Giphy פֿון רעדאַקטאָר און שטעלט אַרײַן אַנימירטע בילדער. דער API־שליסל בלײַבט אויפֿן סערווער.",
+  "settings.apiKey.title": "Giphy API־שליסל",
+  "settings.apiKey.description": "אָפּגעהיט אויפֿן סערווער; קיינמאָל נישט געשיקט צו בראַוזערס"
+}

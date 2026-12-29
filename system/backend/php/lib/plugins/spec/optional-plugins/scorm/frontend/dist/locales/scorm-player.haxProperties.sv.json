@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kurs",
+    "description": "En SCORM-lektion som spelas upp på sidan och sparar varje students plats och resultat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titel",
+        "description": "Visas ovanför kursen. Lämna tomt för den titel som paketet självt har."
+      },
+      {
+        "property": "shape",
+        "title": "Form",
+        "description": "Formen på ytan där kursen spelas upp.",
+        "options": {
+          "wide": "Bred (16:9)",
+          "classic": "Klassisk (4:3)",
+          "tall": "Hög, för en kurs som rullar"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurs-ID",
+        "description": "Vilken av webbplatsens SCORM-kurser som visas här. Lägg till en från Merlin med Lägg till SCORM-kurs."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Rapua a Vimeo mai i te ētita, ka kōkuhu ataata. Ka noho te tohu uru ki te tūmau.",
+  "settings.apiKey.title": "Tohu uru Vimeo",
+  "settings.apiKey.description": "E rongoā ana i te tūmau; kāore rawa e tukuna ki ngā pūtirotiro"
+}

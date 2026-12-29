@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Serĉi en Vimeo el la redaktilo kaj enmeti videojn. La alirĵetono restas en la servilo.",
+  "settings.apiKey.title": "Alirĵetono de Vimeo",
+  "settings.apiKey.description": "Konservata en la servilo; neniam sendata al retumiloj"
+}

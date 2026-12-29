@@ -1,0 +1,17 @@
+{
+  "plugin.title": "نظرسنجی سریع",
+  "plugin.description": "بلوک نظرسنجی که رأی‌هایش روی سرور شمرده می‌شود، با نمایش نتایج به فراگیران وقتی نظرسنجی اجازه دهد و امکان بازنشانی برای ویراستاران.",
+  "plugin.staticFallback": "نسخه‌های ایستا همچنان نظرسنجی را نشان می‌دهند و رأی خواننده را در همان مرورگر نگه می‌دارند؛ شمارش رأی‌ها و نمایش نتایج به سرور نیاز دارد.",
+  "settings.anonymousVoting.title": "اجازه به بازدیدکنندگان برای رأی دادن بدون ورود",
+  "settings.anonymousVoting.description": "روشن: مرورگر بازدیدکننده کلیدی تصادفی می‌گیرد تا هر مرورگر یک بار شمرده شود (فقط به‌صورت هش ذخیره می‌شود). خاموش: فقط افراد واردشده می‌توانند رأی بدهند",
+  "settings.maxPerHour.title": "بیشترین تعداد رأی در هر ساعت",
+  "settings.maxPerHour.description": "محافظ در برابر سیل پیام برای کل سایت، که بدون ثبت اینکه چه کسی رأی داده شمارش می‌شود. 0 آن را خاموش می‌کند",
+  "admin.panel.title": "نظرسنجی سریع",
+  "admin.panel.group": "محتوا",
+  "dashboard.quick-poll-clear.label": "پاک کردن رأی‌های نظرسنجی",
+  "dashboard.quick-poll-clear.action.confirm": "همهٔ رأی‌های نظرسنجی‌های این صفحه پاک شود؟ افراد پس از آن می‌توانند دوباره رأی بدهند.",
+  "dashboard.quick-poll-clear.action.done": "رأی‌های پاک‌شده: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "نظرسنجی‌ها",
+  "dashboard.quick-poll-insights.action.title": "نتایج نظرسنجی‌ها",
+  "dashboard.quick-poll-insights.action.sections.0.title": "نظرسنجی‌های دارای رأی"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Sicht vum Editor aus op Vimeo a setzt Videoen an. Den Zougangstoken bleift um Server.",
+  "settings.apiKey.title": "Vimeo-Zougangstoken",
+  "settings.apiKey.description": "Gëtt um Server gespäichert; gëtt ni un d'Browser geschéckt"
+}

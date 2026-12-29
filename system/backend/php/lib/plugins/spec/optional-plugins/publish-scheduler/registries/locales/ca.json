@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Programador de publicacions",
+  "plugin.description": "Publica i despublica pàgines en els moments que fixin els autors.",
+  "settings.timeZone.title": "Fus horari",
+  "settings.timeZone.description": "El fus de les hores que escriviu, com ara America/New_York",
+  "admin.panel.title": "Programador de publicacions",
+  "admin.panel.group": "Contingut"
+}

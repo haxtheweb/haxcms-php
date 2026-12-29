@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Pengumuman laman",
+  "plugin.description": "Memaparkan sebaris berita di bahagian atas setiap halaman laman, pada mana-mana tema, sehingga tarikh tamat; pelawat boleh menutupnya.",
+  "settings.title.title": "Tajuk",
+  "settings.title.description": "Ayat pembuka tebal, teks biasa (sehingga 120 aksara).",
+  "settings.text.title": "Teks",
+  "settings.text.description": "Isi pengumuman, teks biasa (sehingga 500 aksara).",
+  "settings.link.title": "Pautan",
+  "settings.link.description": "Pilihan. http(s), mailto, atau laluan di laman ini.",
+  "settings.linkText.title": "Teks pautan",
+  "settings.linkText.description": "Lalainya “Ketahui lebih lanjut”.",
+  "settings.variant.title": "Gaya",
+  "settings.variant.options.brand": "Warna jenama",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Berjaya",
+  "settings.variant.options.warning": "Amaran",
+  "settings.variant.options.danger": "Bahaya",
+  "settings.ends.title": "Paparkan sehingga",
+  "settings.ends.description": "Hari terakhir untuk dipaparkan (YYYY-MM-DD). Kosong: sehingga dialih keluar."
+}

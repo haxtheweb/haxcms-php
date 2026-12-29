@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Hōʻuluʻulu i nā pou hou loa mai nā hanai RSS a me Atom o nā kahua ʻē aʻe i hoʻokahi nānā.",
+  "plugin.staticFallback": "Hōʻike nā kope paʻa i ka mea i laila i ka hoʻolaha hope loa.",
+  "settings.feeds.title": "Nā hānai",
+  "settings.feeds.description": "Ka helu wahi o hoʻokahi hānai RSS a i ʻole Atom ma kēlā me kēia laina",
+  "settings.minutes.title": "Nā minuke ma waena o nā nānā",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Ka ʻIkepili"
+}

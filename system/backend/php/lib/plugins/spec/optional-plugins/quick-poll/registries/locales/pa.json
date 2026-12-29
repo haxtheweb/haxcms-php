@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ਤੇਜ਼ ਪੋਲ",
+  "plugin.description": "ਇੱਕ ਪੋਲ ਬਲਾਕ ਜਿਸ ਦੀਆਂ ਵੋਟਾਂ ਸਰਵਰ 'ਤੇ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ; ਪੋਲ ਦੀ ਆਗਿਆ ਹੋਣ 'ਤੇ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਨਤੀਜੇ ਦਿਖਦੇ ਹਨ ਅਤੇ ਸੰਪਾਦਕ ਵੋਟਾਂ ਰੀਸੈੱਟ ਕਰ ਸਕਦੇ ਹਨ।",
+  "plugin.staticFallback": "ਸਥਿਰ ਕਾਪੀਆਂ ਹਾਲੇ ਵੀ ਪੋਲ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਅਤੇ ਪਾਠਕ ਦੀ ਵੋਟ ਉਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰੱਖਦੀਆਂ ਹਨ; ਵੋਟਾਂ ਗਿਣਨ ਅਤੇ ਨਤੀਜੇ ਦਿਖਾਉਣ ਲਈ ਸਰਵਰ ਚਾਹੀਦਾ ਹੈ।",
+  "settings.anonymousVoting.title": "ਦਰਸ਼ਕਾਂ ਨੂੰ ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਵੋਟ ਪਾਉਣ ਦਿਓ",
+  "settings.anonymousVoting.description": "ਚਾਲੂ: ਦਰਸ਼ਕ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਇੱਕ ਬੇਤਰਤੀਬ ਕੁੰਜੀ ਮਿਲਦੀ ਹੈ, ਤਾਂ ਜੋ ਇੱਕ ਬ੍ਰਾਊਜ਼ਰ ਇੱਕ ਵਾਰ ਹੀ ਗਿਣਿਆ ਜਾਵੇ (ਸਿਰਫ਼ ਹੈਸ਼ ਵਜੋਂ ਸਟੋਰ)। ਬੰਦ: ਸਿਰਫ਼ ਸਾਈਨ ਇਨ ਕੀਤੇ ਲੋਕ ਵੋਟ ਪਾ ਸਕਦੇ ਹਨ",
+  "settings.maxPerHour.title": "ਪ੍ਰਤੀ ਘੰਟਾ ਵੱਧ ਤੋਂ ਵੱਧ ਵੋਟਾਂ",
+  "settings.maxPerHour.description": "ਪੂਰੀ ਸਾਈਟ ਲਈ ਵੋਟਾਂ ਦੇ ਹੜ੍ਹ ਤੋਂ ਬਚਾਅ; ਕਿਸ ਨੇ ਵੋਟ ਪਾਈ, ਇਹ ਰਿਕਾਰਡ ਕੀਤੇ ਬਿਨਾਂ ਗਿਣਤੀ ਹੁੰਦੀ ਹੈ। 0 ਇਸ ਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ",
+  "admin.panel.title": "ਤੇਜ਼ ਪੋਲ",
+  "admin.panel.group": "ਸਮੱਗਰੀ",
+  "dashboard.quick-poll-clear.label": "ਪੋਲ ਦੀਆਂ ਵੋਟਾਂ ਸਾਫ਼ ਕਰੋ",
+  "dashboard.quick-poll-clear.action.confirm": "ਕੀ ਇਸ ਪੰਨੇ ਦੇ ਪੋਲਾਂ ਦੀ ਹਰ ਵੋਟ ਸਾਫ਼ ਕਰਨੀ ਹੈ? ਲੋਕ ਬਾਅਦ ਵਿੱਚ ਮੁੜ ਵੋਟ ਪਾ ਸਕਦੇ ਹਨ।",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} ਵੋਟਾਂ ਸਾਫ਼ ਕੀਤੀਆਂ",
+  "dashboard.quick-poll-insights.label": "ਪੋਲ",
+  "dashboard.quick-poll-insights.action.title": "ਪੋਲ ਦੇ ਨਤੀਜੇ",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ਵੋਟਾਂ ਵਾਲੇ ਪੋਲ"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Cerca i Pokémon dall'editor e inseriscili come schede interattive con statistiche, abilità e versi.",
+  "settings.apiBase.title": "Indirizzo di PokeAPI",
+  "settings.apiBase.description": "Lascia https://pokeapi.co/api/v2, a meno che tu non gestisca una tua copia di PokeAPI",
+  "settings.apiKey.title": "Chiave del mirror",
+  "settings.apiKey.description": "Solo per un mirror ospitato in proprio che ne richiede una. PokeAPI in sé non richiede chiavi. Conservata sul server, inviata solo al mirror",
+  "settings.apiKeyHeader.title": "Intestazione della chiave del mirror",
+  "settings.apiKeyHeader.description": "L'intestazione della richiesta da cui il mirror legge la chiave",
+  "settings.cacheHours.title": "Conserva l'elenco dei Pokémon per (ore)",
+  "settings.cacheHours.description": "PokeAPI chiede ai client di usare la cache. Le ricerche usano l'elenco salvato finché non raggiunge questa età"
+}

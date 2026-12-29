@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Wyszukuj w Unsplash z poziomu edytora i wstawiaj otwarte zdjęcia. Klucz dostępu pozostaje na serwerze.",
+  "settings.apiKey.title": "Klucz dostępu Unsplash",
+  "settings.apiKey.description": "Przechowywany na serwerze; nigdy nie jest wysyłany do przeglądarek"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Khangela ku-Giphy ukwisihleli uze ufake imifanekiso eshukumayo. Isitshixo se-API sihlala kwiseva.",
+  "settings.apiKey.title": "Isitshixo se-API ye-Giphy",
+  "settings.apiKey.description": "Sigcinwa kwiseva; asithunyelwa nanini na kwiibhrawuza"
+}

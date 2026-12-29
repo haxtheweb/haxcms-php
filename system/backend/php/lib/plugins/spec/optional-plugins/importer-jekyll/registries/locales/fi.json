@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Tuo Jekyllistä",
+  "plugin.description": "Muuttaa Jekyll-sivuston (GitHub-tietovaraston tai sellaisen zip-paketin) uudeksi sivustoksi julkaisuineen ja kokoelmineen."
+}

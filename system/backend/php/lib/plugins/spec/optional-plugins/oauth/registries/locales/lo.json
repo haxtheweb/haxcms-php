@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ໃຫ້ແອັບອື່ນດຳເນີນການແທນບຸກຄົນດ້ວຍໂທເຄັນທີ່ບຸກຄົນນັ້ນອະນຸມັດ, ເຊິ່ງຈຳກັດຂອບເຂດ ແລະ ຖອນຄືນໄດ້, ແທນການໃຊ້ລະຫັດຜ່ານ.",
+  "settings.issuer.title": "URL ຂອງຜູ້ອອກໂທເຄັນ",
+  "settings.issuer.description": "URL ຖານສາທາລະນະຂອງ HAXcms ນີ້ (https://cms.example.edu). ຈຳເປັນຕ້ອງໃສ່: ລະບົບຫຼັກຍັງບໍ່ມີ URL ສາທາລະນະລະດັບລະບົບໃຫ້ອ່ານ",
+  "settings.accessTokenMinutes.title": "ອາຍຸໂທເຄັນການເຂົ້າເຖິງ (ນາທີ)",
+  "settings.accessTokenMinutes.description": "ຕັ້ງໃຈໃຫ້ສັ້ນ; ແອັບຈະຂໍອັນໃໝ່ເອງ",
+  "settings.refreshTokenDays.title": "ອາຍຸໂທເຄັນຕໍ່ອາຍຸ (ມື້)",
+  "settings.refreshTokenDays.description": "ການໃຊ້ແຕ່ລະຄັ້ງຈະປ່ຽນໂທເຄັນຕໍ່ອາຍຸໃໝ່ (ການໝູນວຽນ)",
+  "settings.dynamicRegistration.title": "ໃຫ້ແອັບລົງທະບຽນຕົນເອງໄດ້",
+  "settings.dynamicRegistration.description": "RFC 7591. ຈຳເປັນສຳລັບຕົວເຊື່ອມຕໍ່ທີ່ລົງທະບຽນລ່ວງໜ້າບໍ່ໄດ້; ປິດໄວ້ຈົນກວ່າທ່ານຈະເລືອກເປີດ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ການບໍລິຫານ"
+}

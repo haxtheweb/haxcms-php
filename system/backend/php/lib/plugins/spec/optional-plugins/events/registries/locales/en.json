@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Events",
+  "plugin.description": "Keeps a site's events and venues in one place, shows them on any page and lets people subscribe in their own calendar.",
+  "plugin.staticFallback": "Static copies show the events and carry the calendar files as they were at the last publish; editing events needs the server.",
+  "settings.timeZone.title": "Time zone",
+  "settings.timeZone.description": "The zone times are typed and shown in, such as America/New_York",
+  "admin.panel.title": "Events",
+  "admin.panel.group": "Content"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Cunnettassi",
+  "userName": "Nome d'utilizatore",
+  "password": "Parolla d'intesa",
+  "wrongPassword": "Stu nome d'utilizatore è sta parolla d'intesa ùn anu micca marchjatu.",
+  "notReached": "Ùn s'hè pussutu ghjunghje à stu situ. Pruvate torna.",
+  "signInToContinue": "Cunnettatevi per cuntinuà",
+  "appWants": "Una appiecazione vole aduprà stu situ à nome vostru. Cunnettatevi per vede ciò ch'ella dumanda.",
+  "cannotApprove": "Sta richiesta ùn pò esse appruvata",
+  "nothingApproved": "Nunda hè statu appruvatu. Pudete chjode sta pagina.",
+  "approve": "Appruvà",
+  "doNotApprove": "Ùn appruvà micca",
+  "approved": "Appruvatu",
+  "notApproved": "Micca appruvatu",
+  "goingBack": "Ritornu à l'appiecazione.",
+  "answerNotReached": "Què ùn hè micca ghjuntu à stu situ. Pruvate torna.",
+  "letApp": "Lascià {app} aduprà stu situ à nome vostru?",
+  "ifYouApprove": "S'è vo appruvate, riturnate à {address}. L'appiecazione hà datu ella stessa u so nome; stu situ ùn l'hà micca verificatu. Pudete ritirà st'accordu à ogni mumentu in Estensioni, OAuth."
+}

@@ -1,0 +1,17 @@
+{
+  "comments": "Komentet",
+  "noneYet": "Ende nuk ka komente.",
+  "someone": "Dikush",
+  "waiting": "Në pritje të shqyrtimit",
+  "afterApproval": "Emri dhe komenti juaj shfaqen këtu pasi t'i miratojë një redaktor.",
+  "post": "Posto komentin",
+  "add": "Shto një koment",
+  "yourName": "Emri juaj",
+  "leaveEmpty": "Lëre bosh",
+  "nameFirst": "Shtoni fillimisht emrin tuaj.",
+  "commentFirst": "Shkruani fillimisht një koment.",
+  "notReached": "Kjo nuk arriti te sajti. Kontrolloni lidhjen dhe provoni përsëri.",
+  "notTaken": "Sajti nuk mundi ta pranonte komentin tuaj tani. Ju lutemi provoni përsëri pas pak.",
+  "thanksWaiting": "Faleminderit. Komenti juaj është në pritje të shqyrtimit.",
+  "posted": "Komenti juaj u postua."
+}

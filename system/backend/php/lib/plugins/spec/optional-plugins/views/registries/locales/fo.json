@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Sýningar",
+  "plugin.description": "Goymir listar yvir síður, frámerki og aðrar keldur á eini heimasíðu, so at ein og hvør síða kann vísa teir.",
+  "plugin.staticFallback": "Statisk avrit vísa tað, sum var har við seinastu útgávu.",
+  "admin.panel.title": "Sýningar",
+  "admin.panel.group": "Innihald",
+  "dashboard.views-menu.label": "Sýningar"
+}

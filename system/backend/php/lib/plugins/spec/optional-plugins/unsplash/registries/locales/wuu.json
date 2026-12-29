@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "辣编辑器里寻 Unsplash、插开放授权个照片。访问密钥只留辣服务器上。",
+  "settings.apiKey.title": "Unsplash 访问密钥",
+  "settings.apiKey.description": "存辣服务器上；从来勿发拨浏览器"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Düzenleyiciden Giphy'de arama yapın ve hareketli görseller ekleyin. API anahtarı sunucuda kalır.",
+  "settings.apiKey.title": "Giphy API anahtarı",
+  "settings.apiKey.description": "Sunucuda saklanır; tarayıcılara asla gönderilmez"
+}

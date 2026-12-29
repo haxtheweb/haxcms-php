@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Tilkynning á vefnum",
+  "plugin.description": "Sýnir eina fréttalínu efst á öllum síðum vefs, í hvaða þema sem er, fram að lokadagsetningu; gestir geta lokað henni.",
+  "settings.title.title": "Titill",
+  "settings.title.description": "Feitletraður inngangur, hreinn texti (allt að 120 stafir).",
+  "settings.text.title": "Texti",
+  "settings.text.description": "Tilkynningin, hreinn texti (allt að 500 stafir).",
+  "settings.link.title": "Tengill",
+  "settings.link.description": "Valfrjálst. http(s), mailto eða slóð á þessum vef.",
+  "settings.linkText.title": "Texti tengils",
+  "settings.linkText.description": "Sjálfgefið er „Lesa meira“.",
+  "settings.variant.title": "Stíll",
+  "settings.variant.options.brand": "Vörumerki",
+  "settings.variant.options.neutral": "Hlutlaus",
+  "settings.variant.options.success": "Tókst",
+  "settings.variant.options.warning": "Viðvörun",
+  "settings.variant.options.danger": "Hætta",
+  "settings.ends.title": "Sýna til",
+  "settings.ends.description": "Síðasti dagurinn sem hún birtist (YYYY-MM-DD). Autt: þar til hún er fjarlægð."
+}

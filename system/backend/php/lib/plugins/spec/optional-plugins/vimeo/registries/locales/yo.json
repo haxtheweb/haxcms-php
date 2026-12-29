@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Wá lórí Vimeo láti inú olóòtú kí o sì fi àwọn fídíò sí i. Token àǹfààní náà kì í kúrò lórí olùpèsè.",
+  "settings.apiKey.title": "Token àǹfààní Vimeo",
+  "settings.apiKey.description": "A fi pamọ́ sórí olùpèsè; a kì í fi ránṣẹ́ sí àwọn aṣàwákiri láéláé"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Watukuq arí niptinmi Google Analytics nisqata rikuchisqa p'anqakunaman yapan, sapa kitipaq churasqa tupuy ID nisqawan.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Tupuy ID nisqayki (G-XXXXXXXXXX, utaq ñawpaq UA-XXXXX-Y). Analytics nisqaqa watukuqkuna arí nisqanku qhipallam cargakun."
+}

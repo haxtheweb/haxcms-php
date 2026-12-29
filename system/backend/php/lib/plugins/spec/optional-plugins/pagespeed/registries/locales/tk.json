@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed bahalary",
+  "plugin.description": "Google-yň Lighthouse tizlik, elýeterlilik, iň gowy tejribeler we SEO bahalaryny SEO sazlamalarynda görkezýär. Mugt Google API açary gerek, ol serwerde galýar.",
+  "settings.apiKey.title": "PageSpeed Insights API açary",
+  "settings.apiKey.description": "Google Cloud konsolyndan mugt alynýar: PageSpeed Insights API-ni açyň, soňra açar dörediň. Açary şol API bilen çäklendiriň. Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär."
+}

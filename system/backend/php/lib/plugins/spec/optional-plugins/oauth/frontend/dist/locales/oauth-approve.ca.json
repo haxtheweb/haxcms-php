@@ -1,0 +1,19 @@
+{
+  "signIn": "Inicia la sessió",
+  "userName": "Nom d'usuari",
+  "password": "Contrasenya",
+  "wrongPassword": "Aquest nom d'usuari i aquesta contrasenya no han funcionat.",
+  "notReached": "No s'ha pogut accedir a aquest lloc. Torneu-ho a provar.",
+  "signInToContinue": "Inicieu la sessió per continuar",
+  "appWants": "Una aplicació vol fer servir aquest lloc en nom vostre. Inicieu la sessió per veure què demana.",
+  "cannotApprove": "Aquesta sol·licitud no es pot aprovar",
+  "nothingApproved": "No s'ha aprovat res. Podeu tancar aquesta pàgina.",
+  "approve": "Aprova",
+  "doNotApprove": "No aprovis",
+  "approved": "Aprovat",
+  "notApproved": "No aprovat",
+  "goingBack": "S'està tornant a l'aplicació.",
+  "answerNotReached": "Això no ha arribat a aquest lloc. Torneu-ho a provar.",
+  "letApp": "Voleu deixar que {app} faci servir aquest lloc en nom vostre?",
+  "ifYouApprove": "Si ho aproveu, tornareu a {address}. L'aplicació ha indicat el seu propi nom; aquest lloc no l'ha comprovat. Podeu retirar el permís en qualsevol moment a Connectors, OAuth."
+}

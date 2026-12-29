@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Pōti tere",
+  "plugin.description": "He paraka pōti e tatauhia ana ōna pōti i te tūmau, me ngā hua mā ngā ākonga ina whakaaetia e te pōti, me te tautuhi anō mā ngā ētita.",
+  "plugin.staticFallback": "Ka whakaatu tonu ngā kape pateko i te pōti, ka pupuri hoki i te pōti a te kaipānui i taua pūtirotiro; me whai tūmau te tatau pōti me te whakaatu hua.",
+  "settings.anonymousVoting.title": "Tukua ngā manuhiri kia pōti me te kore takiuru",
+  "settings.anonymousVoting.description": "Kā: ka whiwhi te pūtirotiro a te manuhiri i tētahi kī matapōkere kia kotahi noa iho te tatau mō te pūtirotiro kotahi (ka rongoātia hei hash anake). Weto: ko te hunga kua takiuru anake ka āhei ki te pōti",
+  "settings.maxPerHour.title": "Ngā pōti rawa ia haora",
+  "settings.maxPerHour.description": "He ārai waipuke mō te pae katoa, ka tatauhia me te kore e hopu ko wai i pōti. Mā te 0 ka whakaweto",
+  "admin.panel.title": "Pōti tere",
+  "admin.panel.group": "Ihirangi",
+  "dashboard.quick-poll-clear.label": "Ūkuia ngā pōti",
+  "dashboard.quick-poll-clear.action.confirm": "Ūkuia ngā pōti katoa i ngā pōti o tēnei whārangi? Ka āhei te tangata ki te pōti anō i muri.",
+  "dashboard.quick-poll-clear.action.done": "Kua ūkuia ngā pōti {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ngā pōti",
+  "dashboard.quick-poll-insights.action.title": "Ngā hua pōti",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ngā pōti whai pōtitanga"
+}

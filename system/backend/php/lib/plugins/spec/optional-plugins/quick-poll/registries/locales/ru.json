@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Быстрый опрос",
+  "plugin.description": "Блок опроса: голоса подсчитываются на сервере, учащиеся видят результаты, когда это разрешено настройками опроса, а редакторы могут сбросить голоса.",
+  "plugin.staticFallback": "Статические копии по-прежнему показывают опрос и сохраняют голос читателя в его браузере; для подсчёта голосов и показа результатов нужен сервер.",
+  "settings.anonymousVoting.title": "Разрешить посетителям голосовать без входа",
+  "settings.anonymousVoting.description": "Включено: браузер посетителя получает случайный ключ, чтобы один браузер учитывался один раз (хранится только в виде хеша). Выключено: голосовать могут только вошедшие в систему",
+  "settings.maxPerHour.title": "Максимум голосов в час",
+  "settings.maxPerHour.description": "Защита всего сайта от наплыва сообщений: подсчёт ведётся без записи, кто голосовал. 0 отключает защиту",
+  "admin.panel.title": "Быстрый опрос",
+  "admin.panel.group": "Контент",
+  "dashboard.quick-poll-clear.label": "Очистить голоса опросов",
+  "dashboard.quick-poll-clear.action.confirm": "Удалить все голоса в опросах на этой странице? После этого люди смогут голосовать снова.",
+  "dashboard.quick-poll-clear.action.done": "Удалено голосов: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Опросы",
+  "dashboard.quick-poll-insights.action.title": "Результаты опросов",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Опросы с голосами"
+}

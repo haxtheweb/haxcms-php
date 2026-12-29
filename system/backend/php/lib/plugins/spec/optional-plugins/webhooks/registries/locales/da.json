@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Sender en signeret JSON-besked til dine egne URL'er, hver gang en side eller webstedet ændres.",
+  "settings.endpoints.title": "Send til",
+  "settings.endpoints.description": "Én https-URL pr. linje",
+  "settings.secret.title": "Signeringshemmelighed",
+  "settings.secret.description": "Hver besked har X-HAX-Signature: sha256=<HMAC of the body>"
+}

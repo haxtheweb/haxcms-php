@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Pojmovnik",
+  "plugin.description": "Vodi pojmovnik web-mjesta i objašnjava svaki pojam ondje gdje se prvi put pojavi na stranici.",
+  "plugin.staticFallback": "Objavljene stranice sadrže svaku definiciju unutar same stranice; poslužitelj je potreban samo za uređivanje pojmovnika.",
+  "cli.list.summary": "Ispiši pojmovnik web-mjesta"
+}

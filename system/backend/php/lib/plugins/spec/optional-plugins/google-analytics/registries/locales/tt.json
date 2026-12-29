@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Килүче ризалык биргәннән соң, һәр сайт өчен куелган үлчәү идентификаторын кулланып, бастырылган битләргә Google Analytics өсти.",
+  "settings.measurementId.title": "Google Analytics идентификаторы",
+  "settings.measurementId.description": "Сезнең үлчәү идентификаторыгыз (G-XXXXXXXXXX яки иске UA-XXXXX-Y). Google Analytics килүчеләр ризалык биргәннән соң гына йөкләнә."
+}

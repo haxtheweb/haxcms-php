@@ -1,0 +1,17 @@
+{
+  "plugin.title": "סקר מהיר",
+  "plugin.description": "בלוק סקר שההצבעות בו נספרות בשרת, עם תוצאות ללומדים כשהסקר מאפשר זאת ואיפוס לעורכים.",
+  "plugin.staticFallback": "עותקים סטטיים עדיין מציגים את הסקר ושומרים את ההצבעה של הקורא באותו דפדפן; ספירת ההצבעות והצגת התוצאות דורשות את השרת.",
+  "settings.anonymousVoting.title": "אפשרות למבקרים להצביע בלי להיכנס",
+  "settings.anonymousVoting.description": "מופעל: הדפדפן של מבקר מקבל מפתח אקראי, כדי שכל דפדפן ייספר פעם אחת (נשמר רק כגיבוב). כבוי: רק אנשים מחוברים יכולים להצביע",
+  "settings.maxPerHour.title": "מספר הצבעות מרבי לשעה",
+  "settings.maxPerHour.description": "הגנה מפני הצפה לכל האתר, שנספרת בלי לתעד מי הצביע. 0 מכבה אותה",
+  "admin.panel.title": "סקר מהיר",
+  "admin.panel.group": "תוכן",
+  "dashboard.quick-poll-clear.label": "ניקוי הצבעות בסקרים",
+  "dashboard.quick-poll-clear.action.confirm": "לנקות את כל ההצבעות בסקרים בדף זה? אפשר יהיה להצביע שוב לאחר מכן.",
+  "dashboard.quick-poll-clear.action.done": "מספר ההצבעות שנוקו: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "סקרים",
+  "dashboard.quick-poll-insights.action.title": "תוצאות הסקרים",
+  "dashboard.quick-poll-insights.action.sections.0.title": "סקרים עם הצבעות"
+}

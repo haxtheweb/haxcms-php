@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Soek op YouTube vanuit die redigeerder en voeg video's in, en sien hulle lengte en byskrifte in Verslae. Die API-sleutel bly op die bediener.",
+  "settings.apiKey.title": "YouTube Data API-sleutel",
+  "settings.apiKey.description": "Van die Google Cloud-konsole (YouTube Data API v3). Word op die bediener gehou; word nooit na blaaiers gestuur nie."
+}

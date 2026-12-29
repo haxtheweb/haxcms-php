@@ -23,7 +23,8 @@
           { "$ref": "#/$defs/filters" },
           { "$ref": "#/$defs/table" },
           { "$ref": "#/$defs/actions" },
-          { "$ref": "#/$defs/trace" }
+          { "$ref": "#/$defs/trace" },
+          { "$ref": "#/$defs/compare" }
         ]
       }
     }
@@ -71,8 +72,11 @@
         "title": { "type": "string" },
         "description": { "type": "string" },
         "inputMethod": { "enum": ["textfield", "select", "number", "boolean"] },
-        "options": { "type": "object", "additionalProperties": { "type": "string" } }
-      }
+        "options": { "type": "object", "additionalProperties": { "type": "string" } },
+        "multiple": { "type": "boolean", "default": false, "description": "select only: several options can be chosen. The value, in values and in the query, is the chosen option keys joined with commas, so an option key never holds a comma." }
+      },
+      "if": { "properties": { "multiple": { "const": true } }, "required": ["multiple"] },
+      "then": { "required": ["options"], "properties": { "inputMethod": { "const": "select" }, "options": { "propertyNames": { "pattern": "^[^,]+$" } } } }
     },
     "filters": {
       "type": "object",
@@ -208,6 +212,28 @@
         "caption": { "type": "string", "description": "Accessible name of the player." },
         "trace": { "$ref": "#/$defs/traceLine" },
         "compare": { "$ref": "#/$defs/traceLine", "description": "A second transaction to compare with trace, event by event." }
+      }
+    },
+    "compare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "caption", "left", "right"],
+      "description": "Two versions of a page side by side with their differences marked, as words or as source, and a button on each side that copies its source. The source is drawn as text and never rendered as HTML.",
+      "properties": {
+        "type": { "const": "compare" },
+        "caption": { "type": "string", "description": "Accessible name of the comparison." },
+        "left": { "$ref": "#/$defs/compareSide" },
+        "right": { "$ref": "#/$defs/compareSide" }
+      }
+    },
+    "compareSide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "source"],
+      "properties": {
+        "label": { "type": "string", "description": "Which version this is, such as the site it comes from." },
+        "detail": { "type": "string", "description": "One line under the label, such as when it was last edited." },
+        "source": { "type": ["string", "null"], "description": "The page's stored HTML, or null when this side has no such page." }
       }
     },
     "traceLine": {

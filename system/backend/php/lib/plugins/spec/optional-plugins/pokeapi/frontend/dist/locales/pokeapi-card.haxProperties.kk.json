@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon картасы",
+    "description": "PokeAPI-ден алынған, көрсеткіштерін көрсету үшін аударылатын интерактивті карта түріндегі Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Аты немесе нөмірі (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Көрсеткіштер жағынан бастау",
+        "description": "Оқырмандар картаны бәрібір аудара алады"
+      },
+      {
+        "attribute": "lang",
+        "title": "Картадағы сөздердің тілі",
+        "description": "Атаулар, түрі және ойын мәтіні; бос болса, беттің тілі",
+        "options": {
+          "": "Бет тілі"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI мекенжайы",
+        "description": "Тек кілт қажет етпейтін, өзіңіз орналастырған PokeAPI көшірмесіне арналған (карталар оқырмандардың браузерінде жүктеледі)"
+      }
+    ]
+  }
+}

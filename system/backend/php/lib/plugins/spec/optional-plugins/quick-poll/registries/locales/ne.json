@@ -1,0 +1,17 @@
+{
+  "plugin.title": "द्रुत मतसर्वेक्षण",
+  "plugin.description": "सर्भरमा मत गनिने मतसर्वेक्षण ब्लक; मतसर्वेक्षणले अनुमति दिँदा विद्यार्थीलाई नतिजा देखिन्छ र सम्पादकले मत रिसेट गर्न सक्छन्।",
+  "plugin.staticFallback": "स्ट्याटिक प्रतिहरूले अझै मतसर्वेक्षण देखाउँछन् र पाठकको मत त्यही ब्राउजरमा राख्छन्; मत गन्न र नतिजा देखाउन सर्भर चाहिन्छ।",
+  "settings.anonymousVoting.title": "आगन्तुकलाई साइन इन नगरी मत दिन दिनुहोस्",
+  "settings.anonymousVoting.description": "अन: आगन्तुकको ब्राउजरले एउटा अनियमित कुञ्जी पाउँछ, जसले गर्दा एउटा ब्राउजर एकपटक मात्र गनिन्छ (ह्यासका रूपमा मात्र भण्डारण गरिन्छ)। अफ: साइन इन गरेका मानिसले मात्र मत दिन सक्छन्",
+  "settings.maxPerHour.title": "प्रतिघण्टा अधिकतम मत",
+  "settings.maxPerHour.description": "पूरै साइटका लागि मतको बाढीबाट सुरक्षा; कसले मत दियो भन्ने रेकर्ड नगरी गनिन्छ। 0 ले यसलाई अफ गर्छ",
+  "admin.panel.title": "द्रुत मतसर्वेक्षण",
+  "admin.panel.group": "सामग्री",
+  "dashboard.quick-poll-clear.label": "मतसर्वेक्षणका मत हटाउनुहोस्",
+  "dashboard.quick-poll-clear.action.confirm": "यस पृष्ठका मतसर्वेक्षणका सबै मत हटाउने? त्यसपछि मानिसले फेरि मत दिन सक्छन्।",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} मत हटाइयो",
+  "dashboard.quick-poll-insights.label": "मतसर्वेक्षणहरू",
+  "dashboard.quick-poll-insights.action.title": "मतसर्वेक्षणको नतिजा",
+  "dashboard.quick-poll-insights.action.sections.0.title": "मत परेका मतसर्वेक्षणहरू"
+}

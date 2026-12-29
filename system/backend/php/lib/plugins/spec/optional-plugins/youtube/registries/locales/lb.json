@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Sicht vum Editor aus op YouTube a setzt Videoen an, a kuckt hir Längt an Ënnertitelen an de Berichter. Den API-Schlëssel bleift um Server.",
+  "settings.apiKey.title": "YouTube Data API-Schlëssel",
+  "settings.apiKey.description": "Aus der Google Cloud Console (YouTube Data API v3). Bleift um Server; gëtt ni un d'Browser geschéckt."
+}

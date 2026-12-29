@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Басқа сайттардың RSS және Atom арналарындағы соңғы жазбаларды бір көріністе жинайды.",
+  "plugin.staticFallback": "Статикалық көшірмелер соңғы жариялау кезінде болғанды көрсетеді.",
+  "settings.feeds.title": "Арналар",
+  "settings.feeds.description": "Әр жолда бір RSS немесе Atom арнасының мекенжайы",
+  "settings.minutes.title": "Тексерулер арасындағы минуттар",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Мазмұн"
+}

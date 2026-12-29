@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Àtòjọ ìtumọ̀ ọ̀rọ̀",
+  "plugin.description": "Ó ń ṣàkóso àtòjọ ìtumọ̀ ọ̀rọ̀ ojú-òpó, ó sì ń ṣàlàyé ọ̀rọ̀ kọ̀ọ̀kan níbi tó ti kọ́kọ́ hàn lórí ojú-ìwé.",
+  "plugin.staticFallback": "Àwọn ojú-ìwé tí a tẹ̀ jáde ní ìtumọ̀ kọ̀ọ̀kan nínú ojú-ìwé náà; àtúnṣe àtòjọ ìtumọ̀ ọ̀rọ̀ nìkan ló nílò olùpèsè.",
+  "cli.list.summary": "Ṣe àtòjọ ìtumọ̀ ọ̀rọ̀ ojú-òpó náà"
+}

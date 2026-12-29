@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ikhosi ye-SCORM",
+    "description": "Isifundo se-SCORM esidlala ephepheni kwaye sigcina indawo afike kuyo umfundi ngamnye nesiphumo sakhe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Isihloko",
+        "description": "Siboniswa ngaphezu kwekhosi. Shiya kungenanto ukuze kusetyenziswe isihloko esinikwa yiphakheji ngokwayo."
+      },
+      {
+        "property": "shape",
+        "title": "Imilo",
+        "description": "Imilo yommandla ikhosi edlala kuwo.",
+        "options": {
+          "wide": "Ebanzi (16:9)",
+          "classic": "Yakudala (4:3)",
+          "tall": "Ende, yekhosi eskrolwayo"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "I-ID yekhosi",
+        "description": "Yeyiphi ikhosi ye-SCORM yale sayithi eboniswa yile. Yongeza enye kwi-Merlin ngo-Yongeza ikhosi ye-SCORM."
+      }
+    ]
+  }
+}

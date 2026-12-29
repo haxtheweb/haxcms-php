@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Maghanap sa YouTube mula sa editor at maglagay ng mga video, at tingnan ang haba at mga caption ng mga ito sa Mga Ulat. Nananatili sa server ang API key.",
+  "settings.apiKey.title": "API key ng YouTube Data",
+  "settings.apiKey.description": "Mula sa Google Cloud console (YouTube Data API v3). Nananatili sa server; hindi kailanman ipinapadala sa mga browser."
+}

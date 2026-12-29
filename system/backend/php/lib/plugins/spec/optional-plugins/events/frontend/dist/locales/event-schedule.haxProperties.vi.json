@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Sự kiện",
+    "description": "Sự kiện của trang web này: sắp diễn ra, chương trình, theo tháng hoặc một sự kiện, luôn cập nhật."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Tiêu đề",
+        "description": "Tên gọi của lịch này."
+      },
+      {
+        "property": "layout",
+        "title": "Bố cục",
+        "description": "“Sắp diễn ra” là danh sách ngắn; “Chương trình” gom sự kiện theo ngày; “Tháng” là tờ lịch.",
+        "options": {
+          "upcoming": "Sắp diễn ra",
+          "agenda": "Chương trình",
+          "month": "Tháng",
+          "event": "Một sự kiện"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Nhóm",
+        "description": "Chỉ đội, lớp hoặc phân ban này, viết đúng như trên màn hình Sự kiện. Để trống thì hiện tất cả."
+      },
+      {
+        "property": "category",
+        "title": "Danh mục",
+        "description": "Chỉ danh mục này. Để trống thì hiện tất cả."
+      },
+      {
+        "property": "limit",
+        "title": "Số lượng",
+        "description": "Số sự kiện tối đa liệt kê cùng lúc."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Sự kiện",
+        "description": "Dành cho kiểu Một sự kiện: id của sự kiện đó. Để trống thì hiện sự kiện tiếp theo."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ẩn liên kết đăng ký lịch"
+      }
+    ]
+  }
+}

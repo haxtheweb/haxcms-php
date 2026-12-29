@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Кнопка «Ремикс в HAX»",
+  "plugin.description": "Добавляет кнопку «Ремикс в HAX» в подвал каждой страницы, чтобы посетители могли открыть копию сайта в HAX, если это позволяет лицензия.",
+  "plugin.enableOptions.region.title": "Где разместить кнопку",
+  "plugin.enableOptions.region.description": "Область подвала в теме сайта. В большинстве тем есть основной подвал; в некоторых есть ещё и второй.",
+  "plugin.enableOptions.region.options.footerPrimary": "Подвал",
+  "plugin.enableOptions.region.options.footerSecondary": "Второй подвал"
+}

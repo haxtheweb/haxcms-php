@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Sykje op Unsplash fanút de bewurker en foegje frije foto's yn. De tagongskaai bliuwt op de server.",
+  "settings.apiKey.title": "Unsplash-tagongskaai",
+  "settings.apiKey.description": "Wurdt op de server bewarre; nea nei browsers stjoerd"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pihi \"Hoʻohui hou me HAX\"",
+  "plugin.description": "Hoʻohui i kahi pihi \"Hoʻohui hou me HAX\" ma lalo o kēlā me kēia ʻaoʻao, i hiki i nā malihini ke wehe i kahi kope o ke kahua ma HAX ke ʻae kona laikini.",
+  "plugin.enableOptions.region.title": "Kahi e hele ai ke pihi",
+  "plugin.enableOptions.region.description": "Ka ʻāpana lalo o ke kumuhana o ke kahua. He lalo nui ko ka hapa nui o nā kumuhana; he lalo ʻelua kekahi ko kekahi.",
+  "plugin.enableOptions.region.options.footerPrimary": "Lalo o ka ʻaoʻao",
+  "plugin.enableOptions.region.options.footerSecondary": "Lalo ʻelua o ka ʻaoʻao"
+}

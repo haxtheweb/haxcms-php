@@ -2,6 +2,8 @@
  * Copyright 2026 The Pennsylvania State University
  * @license Apache-2.0, see LICENSE for full text.
  */
+import { LOCALES } from "./words.js";
+
 // The site's own copies of these modules, so the player shares one Lit and one design system with the page. A site has
 // no import map for a plugin's file, so they are loaded from where the site loads its elements: its CDN setting
 // (__appCDN, "./" for a site that carries its own build), or WCGlobalBasePath where a page sets that.
@@ -114,7 +116,8 @@ export class ScormPlayer extends DDDSuper(I18NMixin(LitElement)) {
     };
     this.registerLocalization({
       context: this,
-      localesPath: new URL("./locales/", import.meta.url).href,
+      localesPath: new URL("./locales", import.meta.url).href,
+      locales: LOCALES,
     });
   }
 
@@ -545,6 +548,11 @@ export class ScormPlayer extends DDDSuper(I18NMixin(LitElement)) {
       </div>
       ${ready ? html`<div class="ddd-block-footer"><p class="status" role="status">${this._status}</p></div>` : nothing}
     </div>`;
+  }
+
+  /** Where the editor finds this block's settings labels in other languages. */
+  static get haxPropertiesLocales() {
+    return { localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES };
   }
 
   static get haxProperties() {

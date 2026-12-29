@@ -1,0 +1,17 @@
+{
+  "loading": "Yn llwytho {name}…",
+  "error": "Doedd dim modd llwytho “{name}”. Gwiriwch yr enw neu'r rhif.",
+  "empty": "Dewiswch Pokémon yn ôl enw neu rif.",
+  "hp": "HP",
+  "number": "Rhif {n}",
+  "artwork": "Gwaith celf {name}",
+  "showBack": "Dangos yr ystadegau",
+  "showFront": "Dangos y blaen",
+  "cry": "Chwarae'r gri",
+  "stats": "Ystadegau sylfaenol",
+  "abilities": "Galluoedd",
+  "hidden": "cudd",
+  "height": "Uchder",
+  "weight": "Pwysau",
+  "types": "Mathau"
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "{name} gëtt gelueden…",
+  "error": "„{name}“ konnt net geluede ginn. Kontrolléiert den Numm oder d'Nummer.",
+  "empty": "Wielt e Pokémon mam Numm oder mat der Nummer.",
+  "hp": "HP",
+  "number": "Nummer {n}",
+  "artwork": "Illustratioun vu(n) {name}",
+  "showBack": "Statistike weisen",
+  "showFront": "Virdersäit weisen",
+  "cry": "Ruff ofspillen",
+  "stats": "Basiswäerter",
+  "abilities": "Fäegkeeten",
+  "hidden": "verstoppt",
+  "height": "Héicht",
+  "weight": "Gewiicht",
+  "types": "Typen"
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Bicihkirina bi rsync",
+  "plugin.description": "Malperê bi rsync kopî dike ser servera te ya webê, ji bişkokeke “Deploy now” an piştî her tomarkirinê.",
+  "settings.target.title": "Armanc",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porta SSH",
+  "settings.privateKey.title": "Mifteya taybet a SSH",
+  "settings.privateKey.description": "Tenê li ser serverê tê tomarkirin û careke din qet nayê nîşandan",
+  "settings.deployOnCommit.title": "Piştî her tomarkirinê bi cih bike",
+  "settings.deployOnCommit.description": "Her cara ku guhertinek tê tomarkirin malperê kopî dike",
+  "settings.dryRun.title": "Xebitandina ceribandinê",
+  "settings.dryRun.description": "Bêyî kopîkirinê nîşan bide ka dê çi were kopîkirin",
+  "admin.panel.title": "Bicihkirina bi rsync",
+  "admin.panel.group": "Weşandin"
+}

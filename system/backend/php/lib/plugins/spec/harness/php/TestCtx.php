@@ -227,6 +227,16 @@ class PluginTestHooks {
 }
 
 // ctx->contracts->call(): answers from $handlers["<contract>.<op>"] (a callable taking the input)
+// ctx->sites (spec/13 section 4a): set 'sites' to [name => ['name' => ..., 'title' => ..., 'pages' => [...]]] and
+// 'siteContent' to [name => [pageId => html]]; the engine's own checks (who may open what) run in the cases
+class PluginTestSites {
+  private $sites; private $content;
+  public function __construct($sites, $content) { $this->sites = $sites; $this->content = $content; }
+  public function list() { return array_values(array_map(function ($s) { unset($s['pages']); return $s; }, $this->sites)); }
+  public function get($name) { return $this->sites[$name] ?? null; }
+  public function content($name, $pageId) { return $this->content[$name][$pageId] ?? null; }
+}
+
 class PluginTestContracts {
   public $handlers = []; public $calls = [];
   public function __construct($handlers) { $this->handlers = $handlers; }
@@ -239,7 +249,7 @@ class PluginTestContracts {
 
 class PluginTestCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user;
-  public $archive; public $contracts; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
+  public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
   public $fetchCalls = []; public $execCalls = [];
   private $enabled; private $nowMs; private $egress; private $fetchFakes; private $execAllowed; private $execFakes;
 
@@ -273,6 +283,7 @@ class PluginTestCtx {
     $this->log = new PluginTestLog();
     $this->hooks = new PluginTestHooks($o['hooks'] ?? []);
     $this->contracts = new PluginTestContracts($o['contracts'] ?? []);
+    $this->sites = new PluginTestSites($o['sites'] ?? [], $o['siteContent'] ?? []);
     $this->archive = new PluginTestArchive();
     $this->config = new PluginTestConfig($this);
     $this->plugins = new PluginTestPlugins($o['activePlugins'] ?? [], $o['skillsByAudience'] ?? [], $o['operations'] ?? [], $o['prompts'] ?? []);

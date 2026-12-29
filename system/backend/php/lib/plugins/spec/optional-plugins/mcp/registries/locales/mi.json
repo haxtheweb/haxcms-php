@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Urunga MCP",
+  "plugin.description": "Ka tuku i ngā māngai AI kua whakaaetia e koe ki te whakamahi i tēnei HAXcms mā MCP, he pānui-anake ki te kore koe e whakaae ki ngā panoni.",
+  "settings.serverUrl.title": "URL tūmau MCP",
+  "settings.serverUrl.description": "Te URL tūmatanui o tō tūmau haxcms-mcp. Ka tukuna ngā tohu uru mō tēnei wāhitau anake",
+  "settings.readOnly.title": "Ka pānui anake ngā māngai",
+  "settings.readOnly.description": "E kā ana hei taunoa. Whakawetohia kia āhei ai ngā māngai kua whakaaetia e koe ki te panoni, te hanga me te muku ihirangi, ki te whakaae anake koe ki ēnā anō"
+}

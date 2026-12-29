@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Gihîştina MCP",
+  "plugin.description": "Dihêle ku ajanên AI yên ku tu dipejirînî vê HAXcms bi riya MCP bi kar bînin, tenê ji bo xwendinê heta ku tu destûrê nedî guhertinan.",
+  "settings.serverUrl.title": "URL ya servera MCP",
+  "settings.serverUrl.description": "URL ya giştî ya servera te ya haxcms-mcp. Token tenê ji bo vê navnîşanê têne dayîn",
+  "settings.readOnly.title": "Ajan tenê dikarin bixwînin",
+  "settings.readOnly.description": "Wek standard vekirî ye. Bigire da ku ajanên ku tu dipejirînî karibin naverokê biguherin, çêbikin û jê bibin, her yek tenê eger tu wê jî bipejirînî"
+}

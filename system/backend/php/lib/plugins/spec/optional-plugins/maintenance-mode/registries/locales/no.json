@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Vedlikeholdsmodus",
+  "plugin.description": "Viser besøkende en vedlikeholdsside og setter tilleggshandlinger og planlagte jobber på pause mens administratorer jobber.",
+  "settings.on.title": "Vedlikeholdsmodus på",
+  "settings.message.title": "Melding til besøkende",
+  "settings.pauseJobs.title": "Sett planlagte jobber på pause"
+}

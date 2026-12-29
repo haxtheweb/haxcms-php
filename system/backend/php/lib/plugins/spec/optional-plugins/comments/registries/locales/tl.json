@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Mga komento",
+  "plugin.description": "Hinahayaan ang mga mambabasa na magkomento sa dulo ng pahina. Naghihintay ang mga komento ng bisita hanggang aprubahan ng editor.",
+  "plugin.staticFallback": "Ipinapakita ng mga static na kopya ang mga aprubadong komento ayon sa lagay nila noong i-publish; kailangan ng server para mag-post at mag-moderate.",
+  "settings.guestComments.title": "Puwedeng magkomento ang mga bisita",
+  "settings.guestComments.description": "Puwedeng magkomento nang may pangalan ang mga hindi naka-sign in. Laging naghihintay ng pagsusuri ang mga komento nila",
+  "settings.moderation.title": "I-hold ang mga bagong komento para suriin",
+  "settings.moderation.description": "Naghihintay rin ang mga komento ng mga naka-sign in na hindi editor",
+  "settings.anonymousRead.title": "Puwedeng magbasa ng mga komento ang mga bisita",
+  "settings.anonymousRead.description": "Nakikita ng mga hindi naka-sign in ang mga aprubadong komento",
+  "settings.snapshot.title": "Isama ang mga aprubadong komento sa mga na-publish na pahina",
+  "settings.snapshot.description": "Ipinapakita ng static hosting ang mga komento ayon sa lagay nila noong i-publish",
+  "settings.maxPerHour.title": "Mga komento ng bisita kada oras",
+  "settings.maxPerHour.description": "Pinakamaraming tatanggapin ng buong site sa isang oras; 0 para walang limitasyon",
+  "admin.panel.title": "Mga komento",
+  "admin.panel.group": "Nilalaman"
+}

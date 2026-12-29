@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Note PageSpeed",
+  "plugin.description": "Mostra in i parametri SEO e note Lighthouse di Google per a vitezza, l'accessibilità, e pratiche bone è u SEO. Ci vole una chjave API Google gratisi, chì ferma nant'à u servitore.",
+  "settings.apiKey.title": "Chjave API PageSpeed Insights",
+  "settings.apiKey.description": "Gratisi da a cunsola Google Cloud: attivate l'API PageSpeed Insights, poi create una chjave. Limitate a chjave à st'API. Cunservata nant'à u servitore; mai mandata à i navigatori."
+}

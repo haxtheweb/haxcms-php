@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Cárta Pokémon",
+    "description": "Pokémon mar chárta idirghníomhach a iompaíonn chun a staitisticí a thaispeáint, ó PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ainm nó uimhir (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Tosaigh ar thaobh na staitisticí",
+        "description": "Is féidir le léitheoirí an cárta a iompú fós"
+      },
+      {
+        "attribute": "lang",
+        "title": "Teanga na bhfocal ar an gcárta",
+        "description": "Ainmneacha, cineál agus téacs an chluiche; teanga an leathanaigh nuair a fhágtar folamh é",
+        "options": {
+          "": "Teanga an leathanaigh"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Seoladh PokeAPI",
+        "description": "Do chóip fhéinóstáilte de PokeAPI nach dteastaíonn eochair uaithi, agus di sin amháin (lódáiltear cártaí i mbrabhsálaithe na léitheoirí)"
+      }
+    ]
+  }
+}

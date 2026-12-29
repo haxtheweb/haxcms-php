@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Låter andra appar agera åt en person med token som personen godkänner, begränsade och återkallbara, i stället för med lösenordet.",
+  "settings.issuer.title": "Utfärdarens URL",
+  "settings.issuer.description": "Den offentliga bas-URL:en för detta HAXcms (https://cms.example.edu). Obligatorisk: kärnan har ännu ingen offentlig URL på systemnivå att läsa",
+  "settings.accessTokenMinutes.title": "Åtkomsttokens giltighetstid (minuter)",
+  "settings.accessTokenMinutes.description": "Kort med avsikt; klienterna förnyar",
+  "settings.refreshTokenDays.title": "Förnyelsetokens giltighetstid (dagar)",
+  "settings.refreshTokenDays.description": "Varje användning ersätter förnyelsetokenet (rotation)",
+  "settings.dynamicRegistration.title": "Låt appar registrera sig själva",
+  "settings.dynamicRegistration.description": "RFC 7591. Behövs för anslutningar som inte kan förregistreras; av tills du väljer det",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administration"
+}

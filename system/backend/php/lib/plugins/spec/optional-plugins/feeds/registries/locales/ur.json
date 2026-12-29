@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS اور Atom فیڈز",
+  "plugin.description": "نئے ترین صفحات کے ساتھ rss.xml اور atom.xml شائع کرتا ہے، تاکہ قارئین سائٹ کو فالو کر سکیں۔",
+  "settings.limit.title": "فیڈ میں صفحات",
+  "settings.limit.description": "تاریخِ تخلیق کے حساب سے نئے ترین صفحات",
+  "settings.fullContent.title": "Atom میں صفحے کا مکمل مواد",
+  "settings.fullContent.description": "آف: Atom میں صرف خلاصہ ہوتا ہے"
+}

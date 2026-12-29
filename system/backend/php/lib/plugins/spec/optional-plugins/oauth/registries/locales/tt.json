@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Башка кушымталарга, серсүз урынына, кеше үзе раслаган, чикләнгән һәм кире алып була торган токеннар белән аның исеменнән эш итәргә мөмкинлек бирә.",
+  "settings.issuer.title": "Issuer URL (токен бирүче адресы)",
+  "settings.issuer.description": "Бу HAXcms'ның ачык төп URL'ы (https://cms.example.edu). Мәҗбүри: ядрода укырлык система дәрәҗәсендәге ачык URL әлегә юк",
+  "settings.accessTokenMinutes.title": "Керү токеннарының гамәлдә булу вакыты (минут)",
+  "settings.accessTokenMinutes.description": "Махсус кыска; клиентлар үзләре яңарта",
+  "settings.refreshTokenDays.title": "Яңарту токеннарының гамәлдә булу вакыты (көн)",
+  "settings.refreshTokenDays.description": "Һәр куллану яңарту токенын алыштыра (ротация)",
+  "settings.dynamicRegistration.title": "Кушымталарга үзләре теркәлергә рөхсәт итү",
+  "settings.dynamicRegistration.description": "RFC 7591. Алдан теркәп булмый торган тоташтыргычларга кирәк; сез сайламыйча сүндерелгән",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Идарә"
+}

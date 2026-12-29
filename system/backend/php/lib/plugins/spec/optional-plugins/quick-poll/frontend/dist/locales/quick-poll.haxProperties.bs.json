@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Anketa",
+    "description": "Pitanje bez tačnog odgovora, čija je svrha vidjeti kako su svi odgovorili."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pitanje",
+        "description": "Pitanje koje dobijaju svi. Nema tačnog odgovora."
+      },
+      {
+        "property": "options",
+        "title": "Opcije",
+        "description": "Izbori za koje se glasa. Dodajte najmanje dva.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opcija"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Prikaz rezultata",
+        "description": "Kada polaznik vidi kako su svi glasali.",
+        "options": {
+          "after": "Nakon glasanja",
+          "closed": "Nakon zatvaranja ankete",
+          "never": "Samo predavač"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Zatvara se",
+        "description": "Datum i vrijeme kada glasanje prestaje. Ostavite prazno za anketu koja ostaje otvorena."
+      },
+      {
+        "property": "allowChange",
+        "title": "Dozvoli promjenu glasa",
+        "description": "Dozvoli polazniku da promijeni svoj glas tokom iste posjete."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresa za rezultate",
+        "description": "Na HAXcms sajtu ostavite prazno: dodatak Brza anketa sam upisuje svoju adresu. U suprotnom unesite http ili https adresu koja broji glasove i vraća ukupne rezultate."
+      }
+    ]
+  }
+}

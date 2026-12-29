@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Anuncio do sitio",
+  "plugin.description": "Mostra unha liña de novas na parte superior de cada páxina dun sitio, con calquera tema, ata unha data final; os visitantes poden pechala.",
+  "settings.title.title": "Título",
+  "settings.title.description": "Entradiña en negra, texto sen formato (ata 120 caracteres).",
+  "settings.text.title": "Texto",
+  "settings.text.description": "O anuncio, texto sen formato (ata 500 caracteres).",
+  "settings.link.title": "Ligazón",
+  "settings.link.description": "Opcional. http(s), mailto ou unha ruta deste sitio.",
+  "settings.linkText.title": "Texto da ligazón",
+  "settings.linkText.description": "De forma predeterminada, «Saber máis».",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutro",
+  "settings.variant.options.success": "Éxito",
+  "settings.variant.options.warning": "Aviso",
+  "settings.variant.options.danger": "Perigo",
+  "settings.ends.title": "Mostrar ata",
+  "settings.ends.description": "Último día no que se mostra (YYYY-MM-DD). Baleiro: ata que se retire."
+}

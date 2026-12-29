@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Hnappurinn Endurblanda með HAX",
+  "plugin.description": "Bætir hnappnum „Endurblanda með HAX“ við síðufót hverrar síðu, svo gestir geti opnað afrit af vefnum í HAX þegar leyfi hans heimilar það.",
+  "plugin.enableOptions.region.title": "Hvar hnappurinn fer",
+  "plugin.enableOptions.region.description": "Síðufótarsvæðið í þema vefsins. Flest þemu hafa aðalfótinn; sum hafa líka seinni síðufót.",
+  "plugin.enableOptions.region.options.footerPrimary": "Síðufótur",
+  "plugin.enableOptions.region.options.footerSecondary": "Seinni síðufótur"
+}

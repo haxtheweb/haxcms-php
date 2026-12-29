@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Uporedi stranice",
+  "plugin.description": "Prikazuje po čemu se slične web stranice razlikuju, stranicu po stranicu, i koja je vjerovatno glavna. Nikada ne mijenja web stranicu.",
+  "admin.panel.title": "Uporedi stranice",
+  "admin.panel.group": "Administracija"
+}

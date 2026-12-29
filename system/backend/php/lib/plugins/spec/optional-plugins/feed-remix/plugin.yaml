@@ -1,0 +1,35 @@
+# Feed remix (https://github.com/haxtheweb/issues/issues/2208). Reads the RSS and Atom feeds a site owner chose and offers their
+# items to the views plugin (views.source), which filters, searches, shows and embeds them. It ships one ready-made view and has
+# no element and no public route of its own.
+specVersion: "0.1.0"
+id: feed-remix
+uuid: e4a7c1d8-6f29-4b05-8e3a-71c9d2b6f084
+title: Feed remix
+description: Brings the latest posts from other sites' RSS and Atom feeds together in one view.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: communication:rss-feed
+tags: [rss, atom, syndication]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+dependencies: [views]
+implements: [views.source]
+datastores: config/datastores.yaml
+settings: config/settings.schema.json
+settingsScope: site
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+staticCapable: true
+staticFallback: Static copies show what was there at the last publish.
+capabilities: ["network:egress"]
+egress: [{ setting: feeds }]     # only the feeds the site owner saved, never an address a visitor sends
+hooks:
+  - name: config.before.save     # an address that is no web address is refused
+  - name: config.after.save      # new feeds are read right away, after the answer is sent
+    detached: true

@@ -1,0 +1,19 @@
+{
+  "signIn": "Mlebu",
+  "userName": "Jeneng panganggo",
+  "password": "Sandhi",
+  "wrongPassword": "Jeneng panganggo lan sandhi kuwi ora cocog.",
+  "notReached": "Situs iki ora bisa digayuh. Jajal maneh.",
+  "signInToContinue": "Mlebu kanggo nerusake",
+  "appWants": "Ana aplikasi sing arep nganggo situs iki minangka sampeyan. Mlebu kanggo ndeleng apa sing dijaluk.",
+  "cannotApprove": "Panjaluk iki ora bisa disarujuki",
+  "nothingApproved": "Ora ana sing disarujuki. Sampeyan bisa nutup kaca iki.",
+  "approve": "Sarujuki",
+  "doNotApprove": "Aja disarujuki",
+  "approved": "Disarujuki",
+  "notApproved": "Ora disarujuki",
+  "goingBack": "Ngaterake sampeyan bali menyang aplikasi.",
+  "answerNotReached": "Wangsulan kuwi ora tekan situs iki. Jajal maneh.",
+  "letApp": "Idinake {app} nganggo situs iki minangka sampeyan?",
+  "ifYouApprove": "Yen sampeyan nyarujuki, sampeyan bali menyang {address}. Aplikasi iki menehi jenenge dhewe; situs iki durung mriksa. Sampeyan bisa njabut idin iki kapan wae ing Plugin, OAuth."
+}

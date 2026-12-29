@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Wá lórí Flickr láti inú olóòtú kí o sì fi àwọn fọ́tò sí i, tí a ṣẹ́ nípa ìwé-àṣẹ. Kọ́kọ́rọ́ API náà kì í kúrò lórí olùpèsè.",
+  "settings.apiKey.title": "Kọ́kọ́rọ́ API Flickr",
+  "settings.apiKey.description": "A fi pamọ́ sórí olùpèsè; a kì í fi ránṣẹ́ sí àwọn aṣàwákiri láéláé"
+}

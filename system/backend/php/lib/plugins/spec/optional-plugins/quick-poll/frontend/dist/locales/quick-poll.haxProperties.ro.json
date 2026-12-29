@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Sondaj",
+    "description": "O întrebare fără răspuns corect, în care contează să vezi cum a răspuns fiecare."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Întrebare",
+        "description": "Ce sunt întrebați toți. Nu există un răspuns corect."
+      },
+      {
+        "property": "options",
+        "title": "Opțiuni",
+        "description": "Variantele de vot. Adaugă cel puțin două.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opțiune"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Rezultatele se afișează",
+        "description": "Când vede un cursant cum au votat toți.",
+        "options": {
+          "after": "După vot",
+          "closed": "După închiderea sondajului",
+          "never": "Doar instructorului"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Se închide",
+        "description": "Data și ora la care se oprește votarea. Lasă gol pentru un sondaj care rămâne deschis."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permite schimbarea votului",
+        "description": "Permite unui cursant să își schimbe votul în timpul aceleiași vizite."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresa rezultatelor",
+        "description": "Lasă gol pe un site HAXcms: pluginul Sondaj rapid își completează propria adresă. Altfel, o adresă http sau https care numără voturile și răspunde cu totalurile."
+      }
+    ]
+  }
+}

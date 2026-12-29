@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Maghanap sa Vimeo mula sa editor at maglagay ng mga video. Nananatili sa server ang access token.",
+  "settings.apiKey.title": "Access token ng Vimeo",
+  "settings.apiKey.description": "Nakaimbak sa server; hindi kailanman ipinapadala sa mga browser"
+}

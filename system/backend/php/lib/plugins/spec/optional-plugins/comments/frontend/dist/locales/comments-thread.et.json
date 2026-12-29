@@ -1,0 +1,17 @@
+{
+  "comments": "Kommentaarid",
+  "noneYet": "Kommentaare veel pole.",
+  "someone": "Keegi",
+  "waiting": "Ootab ülevaatust",
+  "afterApproval": "Sinu nimi ja kommentaar ilmuvad siia pärast seda, kui toimetaja on need kinnitanud.",
+  "post": "Postita kommentaar",
+  "add": "Lisa kommentaar",
+  "yourName": "Sinu nimi",
+  "leaveEmpty": "Jäta see tühjaks",
+  "nameFirst": "Lisa enne oma nimi.",
+  "commentFirst": "Kirjuta enne kommentaar.",
+  "notReached": "See ei jõudnud saidile. Kontrolli ühendust ja proovi uuesti.",
+  "notTaken": "Sait ei saanud praegu sinu kommentaari vastu võtta. Proovi hetke pärast uuesti.",
+  "thanksWaiting": "Aitäh. Sinu kommentaar ootab ülevaatust.",
+  "posted": "Sinu kommentaar on postitatud."
+}

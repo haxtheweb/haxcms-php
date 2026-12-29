@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Esdeveniments",
+    "description": "Els esdeveniments d'aquest lloc: el que vindrà, una agenda, un mes o un sol esdeveniment, sempre al dia."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Encapçalament",
+        "description": "Com es diu aquesta programació."
+      },
+      {
+        "property": "layout",
+        "title": "Disposició",
+        "description": "«Properament» és una llista curta; l'agenda agrupa els esdeveniments per dia; el mes és un calendari.",
+        "options": {
+          "upcoming": "Properament",
+          "agenda": "Agenda",
+          "month": "Mes",
+          "event": "Un esdeveniment"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grup",
+        "description": "Només aquest equip, secció o itinerari, escrit tal com surt a la pantalla Esdeveniments. Si es deixa buit, es mostren tots."
+      },
+      {
+        "property": "category",
+        "title": "Categoria",
+        "description": "Només aquesta categoria. Si es deixa buit, es mostren totes."
+      },
+      {
+        "property": "limit",
+        "title": "Quants",
+        "description": "El màxim d'esdeveniments que es llisten alhora."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Esdeveniment",
+        "description": "Per a «Un esdeveniment»: el seu id. Si es deixa buit, mostra el següent."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Amaga l'enllaç de subscripció"
+      }
+    ]
+  }
+}

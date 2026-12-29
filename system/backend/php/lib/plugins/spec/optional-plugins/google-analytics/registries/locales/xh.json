@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Yongeza i-Google Analytics kumaphepha apapashiweyo emva kokuba umtyeleli evumile, isebenzisa i-ID yomlinganiselo emiselwe isayithi nganye.",
+  "settings.measurementId.title": "I-ID ye-Google Analytics",
+  "settings.measurementId.description": "I-ID yakho yomlinganiselo (G-XXXXXXXXXX, okanye i-UA-XXXXX-Y endala). I-Analytics ilayisha kuphela emva kokuba abatyeleli bevumile."
+}

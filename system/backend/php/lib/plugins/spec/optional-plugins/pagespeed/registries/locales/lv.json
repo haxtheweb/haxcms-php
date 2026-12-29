@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed vērtējumi",
+  "plugin.description": "SEO iestatījumos rāda Google Lighthouse vērtējumus par ātrumu, pieejamību, labo praksi un SEO. Vajadzīga bezmaksas Google API atslēga, kas paliek serverī.",
+  "settings.apiKey.title": "PageSpeed Insights API atslēga",
+  "settings.apiKey.description": "Bez maksas iegūstama Google Cloud konsolē: ieslēdziet PageSpeed Insights API un pēc tam izveidojiet atslēgu. Ierobežojiet atslēgu tikai ar šo API. Glabājas serverī; nekad netiek sūtīta pārlūkiem."
+}

@@ -14,6 +14,26 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Views, and the first view shipped by another plugin (0.1.0 draft)
+- Change: `optional-plugins/views` and `optional-plugins/feed-remix` (https://github.com/haxtheweb/issues/issues/2958, https://github.com/haxtheweb/issues/issues/2208). Views is the first plugin whose entity others ship records of, and defines `views.source` (offer records a view can list) and `views.snapshots` (write the files static copies read). There is no `views.display`: core's `site-view` has the displays. In the PHP test bridge, a store a case seeds is no longer read again after the plugin wrote to it in the same call.
+- Upgrade recipe: nothing for a plugin. One that has records worth listing implements `views.source`; one with a list worth having ready ships it in `registries/records/view/` and depends on or suggests `views`.
+- Fixture: `optional-plugins/views/tests/cases/views.yaml` (views-001 to views-008), `optional-plugins/feed-remix/tests/cases/feed-remix.yaml` (feed-remix-001 to feed-remix-006).
+
+### A system plugin can read across sites, and screens can compare two pages (0.1.0 draft)
+- Change: spec/13 section 4a (new `ctx.sites`), spec/08 (`sites:read`, derived tag `reads-all-sites`), spec/07 7.1a and `schema/admin-screen.schema.json` (a `select` filter with `multiple`, a `compare` block), `run.sites` in `schema/test-case.schema.json`. The system engine could not read any site, so nothing could compare several (https://github.com/haxtheweb/issues/issues/1210). `compare-sites` is the first to use all three.
+- Upgrade recipe: nothing for a plugin. A backend replaces the engine's `openableSites(name)` and `siteContent(site, item)` with its own access check and page read. The workbench draws `multiple` with a multiple select and `compare` with the page history's comparison; its adapter sets `otherSites` from `run.sites`.
+- Fixture: conformance/fixtures/fx-sites and fx-sites-undeclared (plat-023 to plat-025); `optional-plugins/compare-sites/tests/cases/compare-sites.yaml`.
+
+### What a plugin says about itself in the reader's language (0.1.0 draft)
+- Change: spec/07 (Plugin text in other languages) says how `registries/locales/` works, and backends now read it. The keys also cover the manifest (`plugin.`), the settings form (`settings.`) and the admin panel (`admin.`); Merlin entries go by `machineName`. The registry, contributions, settings, enable and disable routes take `?lang=`. A block's settings labels are `<tag>.haxProperties.<language>.json` files, named by the element's `haxPropertiesLocales`. Every optional plugin ships every language HAX does.
+- Upgrade recipe: `node scripts/plugin-text.mjs <folder> --write`, translate the `en.json` lists into `<language>.json` beside them, and give each block a static `haxPropertiesLocales`. A plugin without them stays in English. A backend localizes those five answers and leaves `*.haxProperties.*.json` out of static copies.
+- Fixture: `tests/check-locales.mjs`; `plugin-locales` in haxcms-nodejs and haxcms-php (`PLC-01` to `PLC-06`).
+
+### A plugin's front end in the page's language (0.1.0 draft)
+- Change: spec/07 (section 8) says how a plugin's element is translated: files in `frontend/dist/locales/`, and `locales` passed when an `I18NMixin` element registers. Without that list the site never asked a plugin for its files, so quick-poll, events and scorm showed English everywhere. The eight optional plugins with front-end text now ship every language HAX does.
+- Upgrade recipe: move the element's text into one object of keys, copy `words.js` from `optional-plugins/comments/frontend/dist/`, pass `locales: LOCALES` (an `I18NMixin` element) or `await words("<element>", ENGLISH)` (a plain one), and add the files.
+- Fixture: `tests/check-locales.mjs`.
+
 ### Choosing what an import brings over (0.1.0 draft)
 - Change: `schema/core-contracts.yaml` (`import.platform`). `importer-cartridge` took `input.include`, and nothing said so to the screen, the CLI or an agent, so nobody could use it (https://github.com/haxtheweb/issues/issues/3585). `inspect` may answer `selectable`, the counted kinds a person can leave out; core offers the choice only then, and passes what they kept as `input.include`. An `include` that names none of the importer's kinds is an error; it used to bring everything over.
 - Upgrade recipe: nothing for an importer that brings everything over. One that can leave kinds out adds `selectable` to its `inspect` answer and honors `input.include` in `convert`.

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Targeta Pokémon",
+    "description": "Un Pokémon com a targeta interactiva que es gira per mostrar les estadístiques, des de PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nom o número (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Comença per la cara de les estadístiques",
+        "description": "Els lectors igualment poden girar la targeta"
+      },
+      {
+        "attribute": "lang",
+        "title": "Llengua del text de la targeta",
+        "description": "Noms, espècie i text del joc; la llengua de la pàgina si es deixa buit",
+        "options": {
+          "": "Llengua de la pàgina"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adreça de PokeAPI",
+        "description": "Només per a una còpia autoallotjada de PokeAPI que no necessiti clau (les targetes es carreguen als navegadors dels lectors)"
+      }
+    ]
+  }
+}

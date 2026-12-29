@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Skräppostskydd",
+  "plugin.description": "Avvisar kommentarer med för många länkar och håller kvar dem med blockerade ord för granskning.",
+  "settings.maxLinks.title": "Tillåtna länkar i en kommentar",
+  "settings.blockedWords.title": "Håll kvar kommentarer som innehåller",
+  "settings.blockedWords.description": "Ett ord eller en fras per rad; kommentarer som matchar väntar på granskning"
+}

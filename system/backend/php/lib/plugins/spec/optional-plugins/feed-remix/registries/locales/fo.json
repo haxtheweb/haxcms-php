@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Savnar nýggjastu postarnar úr RSS- og Atom-streymum hjá øðrum heimasíðum í einari vísing.",
+  "plugin.staticFallback": "Statisk avrit vísa tað, sum var har við seinastu útgávu.",
+  "settings.feeds.title": "Streymar",
+  "settings.feeds.description": "Adressan á einum RSS- ella Atom-streymi á hvørjari reglu",
+  "settings.minutes.title": "Minuttir millum kanningar",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Innihald"
+}

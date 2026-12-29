@@ -1,0 +1,19 @@
+{
+  "signIn": "Ensaluti",
+  "userName": "Uzantnomo",
+  "password": "Pasvorto",
+  "wrongPassword": "Tiu uzantnomo kaj pasvorto ne funkciis.",
+  "notReached": "Ne eblis atingi ĉi tiun retejon. Provu denove.",
+  "signInToContinue": "Ensalutu por daŭrigi",
+  "appWants": "Aplikaĵo volas uzi ĉi tiun retejon en via nomo. Ensalutu por vidi, kion ĝi petas.",
+  "cannotApprove": "Ĉi tiu peto ne povas esti aprobita",
+  "nothingApproved": "Nenio estis aprobita. Vi povas fermi ĉi tiun paĝon.",
+  "approve": "Aprobi",
+  "doNotApprove": "Ne aprobi",
+  "approved": "Aprobita",
+  "notApproved": "Ne aprobita",
+  "goingBack": "Ni revenigas vin al la aplikaĵo.",
+  "answerNotReached": "Tio ne atingis ĉi tiun retejon. Provu denove.",
+  "letApp": "Ĉu permesi, ke {app} uzu ĉi tiun retejon en via nomo?",
+  "ifYouApprove": "Se vi aprobas, vi revenos al {address}. La aplikaĵo mem donis sian nomon; ĉi tiu retejo ne kontrolis ĝin. Vi povas ĉiam repreni ĉi tiun permeson en Kromprogramoj, OAuth."
+}

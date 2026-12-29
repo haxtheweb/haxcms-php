@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Веб куке",
+  "plugin.description": "Шаље потписану JSON поруку на ваше URL адресе кад год се промени страница или сајт.",
+  "settings.endpoints.title": "Шаљи на",
+  "settings.endpoints.description": "Једна https URL адреса по реду",
+  "settings.secret.title": "Тајна за потписивање",
+  "settings.secret.description": "Свака порука носи X-HAX-Signature: sha256=<HMAC of the body>"
+}

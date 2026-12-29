@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-poäng",
+  "plugin.description": "Visar Googles Lighthouse-poäng för hastighet, tillgänglighet, bästa praxis och SEO i SEO-inställningarna. Kräver en kostnadsfri API-nyckel från Google, som stannar på servern.",
+  "settings.apiKey.title": "API-nyckel för PageSpeed Insights",
+  "settings.apiKey.description": "Kostnadsfri från Google Cloud-konsolen: slå på PageSpeed Insights API och skapa sedan en nyckel. Begränsa nyckeln till det API:et. Förvaras på servern; skickas aldrig till webbläsare."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Тугмаи «Ремикс бо HAX»",
+  "plugin.description": "Ба поёнсаҳифаи ҳар саҳифа тугмаи «Ремикс бо HAX» илова мекунад, то меҳмонон, вақте ки иҷозатнома имкон медиҳад, нусхаи сомонаро дар HAX кушоянд.",
+  "plugin.enableOptions.region.title": "Ҷойи тугма",
+  "plugin.enableOptions.region.description": "Минтақаи поёнсаҳифаи мавзӯи сомона. Аксари мавзӯъҳо поёнсаҳифаи асосӣ доранд; баъзеашон дуюмӣ ҳам доранд.",
+  "plugin.enableOptions.region.options.footerPrimary": "Поёнсаҳифа",
+  "plugin.enableOptions.region.options.footerSecondary": "Поёнсаҳифаи дуюм"
+}

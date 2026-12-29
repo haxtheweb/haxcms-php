@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protección antispam",
+  "plugin.description": "Rexeita os comentarios con demasiadas ligazóns e retén para revisión os que teñen palabras bloqueadas.",
+  "settings.maxLinks.title": "Ligazóns permitidas nun comentario",
+  "settings.blockedWords.title": "Reter os comentarios que conteñan",
+  "settings.blockedWords.description": "Unha palabra ou frase por liña; os comentarios que coincidan agardan revisión"
+}

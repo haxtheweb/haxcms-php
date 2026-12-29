@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Uvoto olukhawulezayo",
+  "plugin.description": "Ibhloko yovoto ekubalwa iivoti zayo kwiseva, eneziphumo zabafundi xa uvoto luvuma nokucwangcisa kwakhona kwabahleli.",
+  "plugin.staticFallback": "Iikopi ezingaguqukiyo zisalubonisa uvoto kwaye zigcina ivoti yomfundi kwelo bhrawuza; ukubala iivoti nokubonisa iziphumo kufuna iseva.",
+  "settings.anonymousVoting.title": "Vumela abatyeleli bavote bengangenanga",
+  "settings.anonymousVoting.description": "Ivuliwe: ibhrawuza yomtyeleli ifumana isitshixo esingacwangciswanga ukuze ibhrawuza enye ibalwe kube kanye (sigcinwa njenge-hash kuphela). Icimile: ngabantu abangeneyo kuphela abanokuvota",
+  "settings.maxPerHour.title": "Iivoti ezininzi ngeyure",
+  "settings.maxPerHour.description": "Ukhuseleko kwisikhukula semiyalezo kwisayithi iphela, ubalwa ngaphandle kokurekhoda ukuba ngubani ovotileyo. 0 iyalucima",
+  "admin.panel.title": "Uvoto olukhawulezayo",
+  "admin.panel.group": "Umxholo",
+  "dashboard.quick-poll-clear.label": "Sula iivoti zovoto",
+  "dashboard.quick-poll-clear.action.confirm": "Sula zonke iivoti kuvoto olukweli phepha? Abantu banokuvota kwakhona emva koko.",
+  "dashboard.quick-poll-clear.action.done": "Kusulwe iivoti eziyi-{{cleared}}",
+  "dashboard.quick-poll-insights.label": "Uvoto",
+  "dashboard.quick-poll-insights.action.title": "Iziphumo zovoto",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Uvoto olunazo iivoti"
+}

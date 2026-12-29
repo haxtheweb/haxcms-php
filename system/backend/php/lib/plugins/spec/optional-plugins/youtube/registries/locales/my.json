@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "တည်းဖြတ်ကိရိယာမှ YouTube တွင် ရှာပြီး ဗီဒီယိုများ ထည့်ကာ ၎င်းတို့၏ ကြာချိန်နှင့် စာတန်းထိုးများကို အစီရင်ခံစာများတွင် ကြည့်ပါ။ API ကီးသည် ဆာဗာပေါ်တွင်သာ ရှိနေသည်။",
+  "settings.apiKey.title": "YouTube Data API ကီး",
+  "settings.apiKey.description": "Google Cloud console မှ (YouTube Data API v3)။ ဆာဗာပေါ်တွင် သိမ်းသည်; ဘရောက်ဇာများသို့ ဘယ်တော့မျှ မပို့ပါ။"
+}

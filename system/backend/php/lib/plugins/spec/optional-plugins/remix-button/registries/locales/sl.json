@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Gumb »Remiksaj s HAX«",
+  "plugin.description": "V nogo vsake strani doda gumb »Remiksaj s HAX«, da lahko obiskovalci odprejo kopijo spletnega mesta v HAX, kadar to dovoljuje licenca.",
+  "plugin.enableOptions.region.title": "Kam gre gumb",
+  "plugin.enableOptions.region.description": "Območje noge v temi spletnega mesta. Večina tem ima glavno nogo; nekatere imajo še drugo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Noga",
+  "plugin.enableOptions.region.options.footerSecondary": "Druga noga"
+}

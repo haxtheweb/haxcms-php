@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "כרטיס Pokémon",
+    "description": "Pokémon ככרטיס אינטראקטיבי שמתהפך כדי להציג את הנתונים שלו, מתוך PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "שם או מספר (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "התחלה בצד הנתונים",
+        "description": "הקוראים עדיין יכולים להפוך את הכרטיס"
+      },
+      {
+        "attribute": "lang",
+        "title": "שפת המילים בכרטיס",
+        "description": "שמות, סוג וטקסט מהמשחק; כשהשדה ריק, בשפת הדף",
+        "options": {
+          "": "שפת הדף"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "כתובת PokeAPI",
+        "description": "רק לעותק באירוח עצמי של PokeAPI שאינו דורש מפתח (הכרטיסים נטענים בדפדפנים של הקוראים)"
+      }
+    ]
+  }
+}

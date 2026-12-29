@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "పేజీ ఫీడ్‌బ్యాక్",
+    "description": "పేజీ ఉపయోగపడిందా అని పాఠకులను అడిగి, వారి సమాధానాన్ని సైట్ బృందానికి పంపుతుంది"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ప్రశ్న",
+        "description": "ఖాళీగా వదిలితే సైట్ ప్రశ్న"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "‘అవును’ బటన్",
+        "description": "ఖాళీగా వదిలితే సైట్ లేబుల్"
+      },
+      {
+        "attribute": "no-label",
+        "title": "‘కాదు’ బటన్",
+        "description": "ఖాళీగా వదిలితే సైట్ లేబుల్"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "వ్యాఖ్య పెట్టెను దాచు"
+      },
+      {
+        "attribute": "repeat",
+        "title": "అదే సందర్శనలో పాఠకుడు మళ్లీ సమాధానం ఇవ్వనివ్వు"
+      }
+    ]
+  }
+}

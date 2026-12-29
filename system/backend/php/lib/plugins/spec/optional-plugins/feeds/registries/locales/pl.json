@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Kanały RSS i Atom",
+  "plugin.description": "Publikuje rss.xml i atom.xml z najnowszymi stronami, aby czytelnicy mogli śledzić witrynę.",
+  "settings.limit.title": "Strony w kanale",
+  "settings.limit.description": "Najnowsze strony według daty utworzenia",
+  "settings.fullContent.title": "Pełna treść stron w Atom",
+  "settings.fullContent.description": "Wyłączone: Atom zawiera tylko streszczenie"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback dwar il-paġna",
+    "description": "Jistaqsi lill-qarrejja jekk il-paġna għenitx u jibgħat it-tweġiba tagħhom lit-tim tas-sit"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Mistoqsija",
+        "description": "Il-mistoqsija tas-sit jekk jitħalla vojt"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Buttuna Iva",
+        "description": "It-tikketta tas-sit jekk jitħalla vojt"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Buttuna Le",
+        "description": "It-tikketta tas-sit jekk jitħalla vojt"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Aħbi l-kaxxa tal-kummenti"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Ħalli qarrej jerġa' jwieġeb fl-istess żjara"
+      }
+    ]
+  }
+}

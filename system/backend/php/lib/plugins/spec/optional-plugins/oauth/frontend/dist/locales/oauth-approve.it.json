@@ -1,0 +1,19 @@
+{
+  "signIn": "Accedi",
+  "userName": "Nome utente",
+  "password": "Password",
+  "wrongPassword": "Il nome utente e la password non sono validi.",
+  "notReached": "Impossibile raggiungere questo sito. Riprova.",
+  "signInToContinue": "Accedi per continuare",
+  "appWants": "Un'app vuole usare questo sito a tuo nome. Accedi per vedere che cosa chiede.",
+  "cannotApprove": "Questa richiesta non può essere approvata",
+  "nothingApproved": "Non è stato approvato nulla. Puoi chiudere questa pagina.",
+  "approve": "Approva",
+  "doNotApprove": "Non approvare",
+  "approved": "Approvato",
+  "notApproved": "Non approvato",
+  "goingBack": "Ritorno all'app in corso.",
+  "answerNotReached": "La risposta non ha raggiunto questo sito. Riprova.",
+  "letApp": "Permettere a {app} di usare questo sito a tuo nome?",
+  "ifYouApprove": "Se approvi, tornerai a {address}. Il nome è stato indicato dall'app stessa; questo sito non lo ha verificato. Puoi revocare l'autorizzazione in qualsiasi momento in Plugin, OAuth."
+}

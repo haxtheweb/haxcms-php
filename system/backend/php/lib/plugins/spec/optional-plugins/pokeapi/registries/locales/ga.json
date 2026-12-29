@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Cuardaigh Pokémon ón eagarthóir agus cuir isteach iad mar chártaí idirghníomhacha le staitisticí, cumais agus glaonna.",
+  "settings.apiBase.title": "Seoladh PokeAPI",
+  "settings.apiBase.description": "Fág mar https://pokeapi.co/api/v2 é mura ritheann tú do chóip féin de PokeAPI",
+  "settings.apiKey.title": "Eochair an scátháin",
+  "settings.apiKey.description": "Do scáthán féinóstáilte a iarrann ceann, agus dó sin amháin. Níl eochair ag teastáil ó PokeAPI féin. Stóráilte ar an bhfreastalaí, seolta chuig an scáthán amháin",
+  "settings.apiKeyHeader.title": "Ceanntásc eochair an scátháin",
+  "settings.apiKeyHeader.description": "An ceanntásc iarratais a léann an scáthán an eochair as",
+  "settings.cacheHours.title": "Coinnigh liosta Pokémon ar feadh (uaireanta an chloig)",
+  "settings.cacheHours.description": "Iarrann PokeAPI ar chliaint taisceadh a dhéanamh. Úsáideann cuardaigh an liosta stóráilte go dtí go mbíonn sé chomh sean seo"
+}

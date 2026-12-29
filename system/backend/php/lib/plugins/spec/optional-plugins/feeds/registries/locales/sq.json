@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Prurje RSS dhe Atom",
+  "plugin.description": "Publikon rss.xml dhe atom.xml me faqet më të reja, që lexuesit të mund ta ndjekin sajtin.",
+  "settings.limit.title": "Faqe në prurje",
+  "settings.limit.description": "Faqet më të reja sipas datës së krijimit",
+  "settings.fullContent.title": "Përmbajtja e plotë e faqes në Atom",
+  "settings.fullContent.description": "Fikur: Atom përmban vetëm përmbledhjen"
+}

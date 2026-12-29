@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glosaryo",
+  "plugin.description": "Nag-iingat ng glosaryo ng site at ipinapaliwanag ang bawat termino kung saan ito unang lumalabas sa pahina.",
+  "plugin.staticFallback": "Dala ng mga na-publish na pahina ang bawat kahulugan sa loob ng pahina; pag-edit lang ng glosaryo ang nangangailangan ng server.",
+  "cli.list.summary": "Ilista ang glosaryo ng site"
+}

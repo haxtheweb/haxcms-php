@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Редактордон Unsplash'тан издеп, ачык сүрөттөрдү кыстарыңыз. Кирүү ачкычы серверде калат.",
+  "settings.apiKey.title": "Unsplash кирүү ачкычы",
+  "settings.apiKey.description": "Серверде сакталат; браузерлерге эч качан жөнөтүлбөйт"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX सँग रिमिक्स गर्नुहोस्” बटन",
+  "plugin.description": "हरेक पृष्ठको फुटरमा “HAX सँग रिमिक्स गर्नुहोस्” बटन थप्छ, ताकि साइटको इजाजतपत्रले अनुमति दिँदा आगन्तुकले साइटको प्रति HAX मा खोल्न सकून्।",
+  "plugin.enableOptions.region.title": "बटन कहाँ राख्ने",
+  "plugin.enableOptions.region.description": "साइटको थिमको फुटर क्षेत्र। धेरैजसो थिममा मुख्य फुटर हुन्छ; कतिपयमा दोस्रो पनि हुन्छ।",
+  "plugin.enableOptions.region.options.footerPrimary": "फुटर",
+  "plugin.enableOptions.region.options.footerSecondary": "दोस्रो फुटर"
+}

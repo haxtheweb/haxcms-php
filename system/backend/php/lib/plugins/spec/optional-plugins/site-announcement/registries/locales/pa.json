@@ -1,0 +1,20 @@
+{
+  "plugin.title": "ਸਾਈਟ ਘੋਸ਼ਣਾ",
+  "plugin.description": "ਕਿਸੇ ਵੀ ਥੀਮ 'ਤੇ, ਸਾਈਟ ਦੇ ਹਰ ਪੰਨੇ ਦੇ ਸਿਖਰ 'ਤੇ ਅੰਤ ਤਾਰੀਖ ਤੱਕ ਖ਼ਬਰ ਦੀ ਇੱਕ ਲਾਈਨ ਦਿਖਾਉਂਦਾ ਹੈ; ਦਰਸ਼ਕ ਇਸ ਨੂੰ ਹਟਾ ਸਕਦੇ ਹਨ।",
+  "settings.title.title": "ਸਿਰਲੇਖ",
+  "settings.title.description": "ਮੋਟੇ ਅੱਖਰਾਂ ਵਾਲਾ ਸ਼ੁਰੂਆਤੀ ਵਾਕੰਸ਼, ਸਾਦਾ ਟੈਕਸਟ (ਵੱਧ ਤੋਂ ਵੱਧ 120 ਅੱਖਰ)।",
+  "settings.text.title": "ਟੈਕਸਟ",
+  "settings.text.description": "ਘੋਸ਼ਣਾ, ਸਾਦਾ ਟੈਕਸਟ (ਵੱਧ ਤੋਂ ਵੱਧ 500 ਅੱਖਰ)।",
+  "settings.link.title": "ਲਿੰਕ",
+  "settings.link.description": "ਵਿਕਲਪਿਕ। http(s), mailto, ਜਾਂ ਇਸ ਸਾਈਟ 'ਤੇ ਕੋਈ ਪਾਥ।",
+  "settings.linkText.title": "ਲਿੰਕ ਦਾ ਟੈਕਸਟ",
+  "settings.linkText.description": "ਮੂਲ: “ਹੋਰ ਜਾਣੋ”।",
+  "settings.variant.title": "ਸ਼ੈਲੀ",
+  "settings.variant.options.brand": "ਬ੍ਰਾਂਡ",
+  "settings.variant.options.neutral": "ਨਿਰਪੱਖ",
+  "settings.variant.options.success": "ਸਫਲਤਾ",
+  "settings.variant.options.warning": "ਚੇਤਾਵਨੀ",
+  "settings.variant.options.danger": "ਖ਼ਤਰਾ",
+  "settings.ends.title": "ਕਦੋਂ ਤੱਕ ਦਿਖਾਉਣਾ ਹੈ",
+  "settings.ends.description": "ਇਸ ਨੂੰ ਦਿਖਾਉਣ ਦਾ ਆਖਰੀ ਦਿਨ (YYYY-MM-DD)। ਖਾਲੀ: ਹਟਾਏ ਜਾਣ ਤੱਕ।"
+}

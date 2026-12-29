@@ -1,0 +1,8 @@
+{
+  "plugin.title": "เว็บฮุก",
+  "plugin.description": "ส่งข้อความ JSON ที่ลงลายเซ็นไปยัง URL ของคุณเองทุกครั้งที่หน้าหรือเว็บไซต์เปลี่ยนแปลง",
+  "settings.endpoints.title": "ส่งไปที่",
+  "settings.endpoints.description": "หนึ่ง URL แบบ https ต่อบรรทัด",
+  "settings.secret.title": "รหัสลับสำหรับลงลายเซ็น",
+  "settings.secret.description": "ทุกข้อความมี X-HAX-Signature: sha256=<HMAC of the body>"
+}

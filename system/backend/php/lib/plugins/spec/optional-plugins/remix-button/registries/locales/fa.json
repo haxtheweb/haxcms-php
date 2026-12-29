@@ -1,0 +1,8 @@
+{
+  "plugin.title": "دکمهٔ «بازترکیب با HAX»",
+  "plugin.description": "دکمهٔ «بازترکیب با HAX» را به پاصفحهٔ هر صفحه می‌افزاید تا بازدیدکنندگان، اگر مجوز سایت اجازه دهد، بتوانند نسخه‌ای از آن را در HAX باز کنند.",
+  "plugin.enableOptions.region.title": "جای دکمه",
+  "plugin.enableOptions.region.description": "ناحیهٔ پاصفحه در پوستهٔ سایت. بیشتر پوسته‌ها پاصفحهٔ اصلی را دارند؛ برخی پاصفحهٔ دوم هم دارند.",
+  "plugin.enableOptions.region.options.footerPrimary": "پاصفحه",
+  "plugin.enableOptions.region.options.footerSecondary": "پاصفحهٔ دوم"
+}

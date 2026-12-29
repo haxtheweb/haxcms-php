@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Skatījumi",
+  "plugin.description": "Saglabā vietnes lapu, birku un citu avotu sarakstus, lai tos varētu rādīt jebkura lapa.",
+  "plugin.staticFallback": "Statiskās kopijas rāda to, kas bija pēdējā publicēšanas reizē.",
+  "admin.panel.title": "Skatījumi",
+  "admin.panel.group": "Saturs",
+  "dashboard.views-menu.label": "Skatījumi"
+}

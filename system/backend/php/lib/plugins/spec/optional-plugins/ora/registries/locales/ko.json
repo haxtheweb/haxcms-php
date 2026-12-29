@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ora 에이전트 대응도",
+  "plugin.description": "AI 에이전트가 사이트를 얼마나 잘 찾고 읽고 사용할 수 있는지를 ora.ai의 점수로 SEO 설정에 표시합니다. 검사를 실행하면 사이트 도메인이 ora.ai에 등재됩니다."
+}

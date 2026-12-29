@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Iščite po Vimeo kar iz urejevalnika in vstavljajte videoposnetke. Žeton za dostop ostane na strežniku.",
+  "settings.apiKey.title": "Žeton za dostop do Vimeo",
+  "settings.apiKey.description": "Shranjen na strežniku; nikoli se ne pošlje brskalnikom"
+}

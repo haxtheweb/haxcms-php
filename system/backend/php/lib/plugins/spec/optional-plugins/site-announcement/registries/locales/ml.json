@@ -1,0 +1,20 @@
+{
+  "plugin.title": "സൈറ്റ് അറിയിപ്പ്",
+  "plugin.description": "ഏതു തീമിലും, ഒരു അവസാന തീയതി വരെ, സൈറ്റിലെ എല്ലാ പേജിന്റെയും മുകളിൽ ഒരു വരി വാർത്ത കാണിക്കുന്നു; സന്ദർശകർക്ക് അത് അടയ്ക്കാം.",
+  "settings.title.title": "ശീർഷകം",
+  "settings.title.description": "കടുപ്പിച്ച തുടക്കവാചകം, സാധാരണ ടെക്സ്റ്റ് (120 അക്ഷരങ്ങൾ വരെ).",
+  "settings.text.title": "ടെക്സ്റ്റ്",
+  "settings.text.description": "അറിയിപ്പ്, സാധാരണ ടെക്സ്റ്റ് (500 അക്ഷരങ്ങൾ വരെ).",
+  "settings.link.title": "ലിങ്ക്",
+  "settings.link.description": "നിർബന്ധമില്ല. http(s), mailto, അല്ലെങ്കിൽ ഈ സൈറ്റിലെ ഒരു പാത്ത്.",
+  "settings.linkText.title": "ലിങ്ക് ടെക്സ്റ്റ്",
+  "settings.linkText.description": "സ്ഥിരസ്ഥിതിയായി “കൂടുതൽ അറിയുക”.",
+  "settings.variant.title": "ശൈലി",
+  "settings.variant.options.brand": "ബ്രാൻഡ്",
+  "settings.variant.options.neutral": "ന്യൂട്രൽ",
+  "settings.variant.options.success": "വിജയം",
+  "settings.variant.options.warning": "മുന്നറിയിപ്പ്",
+  "settings.variant.options.danger": "അപകടം",
+  "settings.ends.title": "എന്നുവരെ കാണിക്കണം",
+  "settings.ends.description": "കാണിക്കേണ്ട അവസാന ദിവസം (YYYY-MM-DD). ശൂന്യമാണെങ്കിൽ: നീക്കം ചെയ്യുന്നതുവരെ."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Որոնեք Giphy-ում խմբագրիչից և տեղադրեք շարժապատկերներ։ API բանալին մնում է սերվերում։",
+  "settings.apiKey.title": "Giphy-ի API բանալի",
+  "settings.apiKey.description": "Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին"
+}

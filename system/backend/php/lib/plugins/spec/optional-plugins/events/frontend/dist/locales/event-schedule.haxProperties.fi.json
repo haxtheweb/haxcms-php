@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Tapahtumat",
+    "description": "Tämän sivuston tapahtumat: tulevat tapahtumat, ohjelma, kuukausi tai yksittäinen tapahtuma, aina ajan tasalla."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Otsikko",
+        "description": "Mikä tämän aikataulun nimi on."
+      },
+      {
+        "property": "layout",
+        "title": "Asettelu",
+        "description": "Tulossa on lyhyt luettelo; ohjelma ryhmittelee tapahtumat päivittäin; kuukausi on kalenteri.",
+        "options": {
+          "upcoming": "Tulossa",
+          "agenda": "Ohjelma",
+          "month": "Kuukausi",
+          "event": "Yksi tapahtuma"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Ryhmä",
+        "description": "Vain tämä joukkue, jaosto tai linja, kirjoitettuna kuten Tapahtumat-näkymässä. Tyhjä näyttää kaikki."
+      },
+      {
+        "property": "category",
+        "title": "Luokka",
+        "description": "Vain tämä luokka. Tyhjä näyttää kaikki."
+      },
+      {
+        "property": "limit",
+        "title": "Kuinka monta",
+        "description": "Kerralla lueteltavien tapahtumien enimmäismäärä."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Tapahtuma",
+        "description": "Yksi tapahtuma -asettelussa: tapahtuman tunniste. Tyhjä näyttää seuraavan."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Piilota tilauslinkki"
+      }
+    ]
+  }
+}

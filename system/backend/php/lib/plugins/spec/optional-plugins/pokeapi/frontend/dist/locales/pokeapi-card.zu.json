@@ -1,0 +1,17 @@
+{
+  "loading": "Ilayisha i-{name}…",
+  "error": "Ayikwazanga ukulayisha “{name}”. Hlola igama noma inombolo.",
+  "empty": "Khetha i-Pokémon ngegama noma ngenombolo.",
+  "hp": "HP",
+  "number": "Inombolo {n}",
+  "artwork": "Umdwebo we-{name}",
+  "showBack": "Bonisa izibalo",
+  "showFront": "Bonisa ingaphambili",
+  "cry": "Dlala ukukhala",
+  "stats": "Izibalo eziyisisekelo",
+  "abilities": "Amakhono",
+  "hidden": "kufihliwe",
+  "height": "Ukuphakama",
+  "weight": "Isisindo",
+  "types": "Izinhlobo"
+}

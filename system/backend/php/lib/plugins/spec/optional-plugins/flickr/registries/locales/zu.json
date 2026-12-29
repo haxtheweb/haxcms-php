@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Sesha ku-Flickr usesihlelini bese ufaka izithombe, ezihlungwe ngelayisensi. Ukhiye we-API uhlala kuseva.",
+  "settings.apiKey.title": "Ukhiye we-API we-Flickr",
+  "settings.apiKey.description": "Ugcinwa kuseva; awuthunyelwa nanini kuziphequluli"
+}

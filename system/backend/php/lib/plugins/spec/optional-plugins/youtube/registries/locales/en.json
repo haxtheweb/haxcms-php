@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Search YouTube from the editor and insert videos, and see their length and captions in Reports. The API key stays on the server.",
+  "settings.apiKey.title": "YouTube Data API key",
+  "settings.apiKey.description": "From the Google Cloud console (YouTube Data API v3). Kept on the server; never sent to browsers."
+}

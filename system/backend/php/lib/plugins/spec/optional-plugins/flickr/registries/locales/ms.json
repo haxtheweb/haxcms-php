@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Cari di Flickr daripada editor dan sisipkan foto, ditapis mengikut lesen. Kunci API kekal di pelayan.",
+  "settings.apiKey.title": "Kunci API Flickr",
+  "settings.apiKey.description": "Disimpan di pelayan; tidak sekali-kali dihantar kepada pelayar"
+}

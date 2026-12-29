@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Reġistru",
+  "plugin.description": "Iżomm storja tat-twissijiet u l-iżbalji min-naħa tas-server ta' HAXcms u l-estensjonijiet tiegħu, bi skrin biex tqalleb, tħassar u tesporta.",
+  "settings.maxEntries.title": "Entrati li jinżammu",
+  "settings.maxEntries.description": "L-eqdem entrati jitneħħew meta jinqabeż dan l-għadd",
+  "settings.level.title": "L-inqas livell li jinżamm",
+  "settings.level.description": "B'mod awtomatiku twissijiet u żbalji; «Informazzjoni» żżomm kollox, biex issegwi installazzjoni lokali waqt li taħdem",
+  "settings.level.options.info": "Informazzjoni",
+  "settings.level.options.warn": "Twissijiet",
+  "settings.level.options.error": "Żbalji",
+  "settings.traces.title": "Irreġistra t-traċċi",
+  "settings.traces.description": "Żomm it-traċċa ta' kull tranżazzjoni: kull hook, l-ambitu tal-ħażna, il-lock tas-sit u kull fajl moqri jew miktub. Għal installazzjoni lokali jew tat-testijiet waqt li taħdem; mitfi b'mod awtomatiku",
+  "settings.maxTraces.title": "Traċċi li jinżammu",
+  "settings.maxTraces.description": "L-eqdem traċċi jitneħħew meta jinqabeż dan l-għadd",
+  "admin.panel.title": "Reġistru",
+  "admin.panel.group": "Amministrazzjoni"
+}

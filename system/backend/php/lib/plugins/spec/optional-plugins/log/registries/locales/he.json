@@ -1,0 +1,17 @@
+{
+  "plugin.title": "יומן רישום",
+  "plugin.description": "שומר היסטוריה של אזהרות ושגיאות בצד השרת מ-HAXcms ומתוספיו, עם מסך לדפדוף, למחיקה ולייצוא שלה.",
+  "settings.maxEntries.title": "מספר הרשומות לשמירה",
+  "settings.maxEntries.description": "הרשומות הישנות ביותר מעבר לכך נמחקות",
+  "settings.level.title": "הרמה הנמוכה ביותר שנשמרת",
+  "settings.level.description": "כברירת מחדל אזהרות ושגיאות; ברמת מידע נשמר הכול, למעקב אחר התקנה מקומית בזמן העבודה",
+  "settings.level.options.info": "מידע",
+  "settings.level.options.warn": "אזהרות",
+  "settings.level.options.error": "שגיאות",
+  "settings.traces.title": "תיעוד עקבות",
+  "settings.traces.description": "שמירת העקבות של כל טרנזקציה: כל hook, היקף האחסון, נעילת האתר וכל קובץ שנקרא או נכתב. להתקנה מקומית או לפריסת בדיקה בזמן העבודה; כבוי כברירת מחדל",
+  "settings.maxTraces.title": "מספר העקבות לשמירה",
+  "settings.maxTraces.description": "העקבות הישנים ביותר מעבר לכך נמחקים",
+  "admin.panel.title": "יומן רישום",
+  "admin.panel.group": "ניהול"
+}

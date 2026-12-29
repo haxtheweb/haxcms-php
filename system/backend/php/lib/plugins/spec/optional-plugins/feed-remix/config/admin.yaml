@@ -1,0 +1,6 @@
+# Configure opens the list of feeds and this screen: how each one is doing, and Refresh.
+panel:
+  title: Feed remix
+  group: Content
+screen:
+  operation: feedRemixScreen

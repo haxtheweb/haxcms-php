@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Chwiliwch Unsplash o'r golygydd a mewnosodwch luniau agored. Mae'r allwedd mynediad yn aros ar y gweinydd.",
+  "settings.apiKey.title": "Allwedd mynediad Unsplash",
+  "settings.apiKey.description": "Wedi'i storio ar y gweinydd; byth yn cael ei anfon i borwyr"
+}

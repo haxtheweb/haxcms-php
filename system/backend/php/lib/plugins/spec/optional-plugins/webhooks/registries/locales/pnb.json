@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "جدوں وی کوئی صفحہ یا سائٹ بدلے، تہاڈے اپنے URL تے دستخط والا JSON سنیہا گھلدا اے۔",
+  "settings.endpoints.title": "ایتھے گھلو",
+  "settings.endpoints.description": "ہر سطر وچ اک https URL",
+  "settings.secret.title": "دستخط دا خفیہ کوڈ",
+  "settings.secret.description": "ہر سنیہے وچ X-HAX-Signature: sha256=<HMAC of the body> ہوندا اے"
+}

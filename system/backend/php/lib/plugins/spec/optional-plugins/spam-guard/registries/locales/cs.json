@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ochrana proti spamu",
+  "plugin.description": "Odmítá komentáře s příliš mnoha odkazy a ty s blokovanými slovy pozdrží ke kontrole.",
+  "settings.maxLinks.title": "Povolený počet odkazů v komentáři",
+  "settings.blockedWords.title": "Pozdržet komentáře obsahující",
+  "settings.blockedWords.description": "Jedno slovo nebo fráze na řádek; odpovídající komentáře čekají na kontrolu"
+}

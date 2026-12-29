@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Kau rsync",
+  "plugin.description": "Kope i ke kahua i kāu mea lawelawe pūnaewele ponoʻī me rsync, mai ke pihi \"Deploy now\" a i ʻole ma hope o kēlā me kēia mālama ʻana.",
+  "settings.target.title": "Wahi e hele ai",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Puka SSH",
+  "settings.privateKey.title": "Kī pilikino SSH",
+  "settings.privateKey.description": "Mālama ʻia ma ka mea lawelawe wale nō a ʻaʻole e hōʻike hou ʻia",
+  "settings.deployOnCommit.title": "Kau ma hope o kēlā me kēia mālama ʻana",
+  "settings.deployOnCommit.description": "Kope i ke kahua i kēlā me kēia manawa e mālama ʻia ai kahi loli",
+  "settings.dryRun.title": "Holo hoʻāʻo",
+  "settings.dryRun.description": "Hōʻike i ka mea e kope ʻia ana me ke kope ʻole",
+  "admin.panel.title": "Kau rsync",
+  "admin.panel.group": "Paʻi ʻana"
+}

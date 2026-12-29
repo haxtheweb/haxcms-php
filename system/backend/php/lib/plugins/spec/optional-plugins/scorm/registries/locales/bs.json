@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kursevi",
+  "plugin.description": "Dodaje SCORM paket na sajt i reprodukuje ga na stranici, čuvajući mjesto i rezultat svakog polaznika.",
+  "plugin.staticFallback": "Statičke kopije reprodukuju kurseve i čuvaju mjesto svakog polaznika u njegovom pregledniku; za dodavanje paketa potreban je server.",
+  "admin.panel.title": "SCORM kursevi",
+  "admin.panel.group": "Sadržaj",
+  "merlin.scorm-add-course.option.title": "Dodaj SCORM kurs",
+  "merlin.scorm-add-course.option.value.placeholder": "Pronađite kurs na ovom sajtu"
+}

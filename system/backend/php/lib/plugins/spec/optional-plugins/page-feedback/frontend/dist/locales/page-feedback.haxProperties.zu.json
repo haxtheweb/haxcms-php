@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Impendulo ngekhasi",
+    "description": "Ibuza abafundi ukuthi ikhasi libasizile yini bese ithumela impendulo yabo ethimbeni lesayithi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Umbuzo",
+        "description": "Umbuzo wesayithi uma ushiywe ungenalutho"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Inkinobho ethi Yebo",
+        "description": "Ilebula yesayithi uma ishiywe ingenalutho"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Inkinobho ethi Cha",
+        "description": "Ilebula yesayithi uma ishiywe ingenalutho"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fihla ibhokisi lamazwana"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Vumela umfundi aphendule futhi ekuvakasheni okufanayo"
+      }
+    ]
+  }
+}

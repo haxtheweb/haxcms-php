@@ -1,0 +1,19 @@
+{
+  "signIn": "Têkeve",
+  "userName": "Navê bikarhêner",
+  "password": "Şîfre",
+  "wrongPassword": "Ev navê bikarhêner û şîfre nexebitîn.",
+  "notReached": "Negihîşt vê malperê. Dîsa biceribîne.",
+  "signInToContinue": "Ji bo berdewamkirinê têkeve",
+  "appWants": "Sepanek dixwaze vê malperê bi navê te bi kar bîne. Têkeve da ku bibînî çi dixwaze.",
+  "cannotApprove": "Ev daxwaz nayê pejirandin",
+  "nothingApproved": "Tiştek nehat pejirandin. Tu dikarî vê rûpelê bigirî.",
+  "approve": "Bipejirîne",
+  "doNotApprove": "Nepejirîne",
+  "approved": "Hat pejirandin",
+  "notApproved": "Nehat pejirandin",
+  "goingBack": "Tu vedigerî sepanê.",
+  "answerNotReached": "Ew negihîşt vê malperê. Dîsa biceribîne.",
+  "letApp": "Destûrê didî {app} ku vê malperê bi navê te bi kar bîne?",
+  "ifYouApprove": "Ger bipejirînî, tu vedigerî {address}. Sepanê navê xwe bi xwe da; vê malperê ew kontrol nekiriye. Tu dikarî her dem vê destûrê di Pêvek, OAuth de paşve bigirî."
+}

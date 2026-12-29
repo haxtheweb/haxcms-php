@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Redaktordan Flickr-də axtarış edin və lisenziyaya görə süzülmüş fotoları əlavə edin. API açarı serverdə qalır.",
+  "settings.apiKey.title": "Flickr API açarı",
+  "settings.apiKey.description": "Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir"
+}

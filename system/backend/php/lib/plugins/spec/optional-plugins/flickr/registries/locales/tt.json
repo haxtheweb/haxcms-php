@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Мөхәррирдән Flickr'да эзләү һәм лицензия буенча сөзелгән фотолар өстәү. API ачкычы серверда кала.",
+  "settings.apiKey.title": "Flickr API ачкычы",
+  "settings.apiKey.description": "Серверда саклана; браузерларга беркайчан да җибәрелми"
+}

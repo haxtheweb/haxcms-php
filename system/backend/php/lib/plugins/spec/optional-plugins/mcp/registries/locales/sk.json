@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Prístup cez MCP",
+  "plugin.description": "Umožňuje agentom AI, ktorých schválite, používať tento HAXcms cez MCP, a to len na čítanie, ak nepovolíte zmeny.",
+  "settings.serverUrl.title": "URL servera MCP",
+  "settings.serverUrl.description": "Verejná URL vášho servera haxcms-mcp. Tokeny sa vydávajú len pre túto adresu",
+  "settings.readOnly.title": "Agenti smú len čítať",
+  "settings.readOnly.description": "Predvolene zapnuté. Vypnutím umožníte agentom, ktorých schválite, meniť, vytvárať a mazať obsah, každú z týchto akcií len vtedy, keď ju tiež schválite"
+}

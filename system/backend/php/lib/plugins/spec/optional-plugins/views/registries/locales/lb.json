@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vuë",
+  "plugin.description": "Späichert Lëschte vu Säiten, Tags an anere Quelle vun engem Site, fir datt all Säit se weise kann.",
+  "plugin.staticFallback": "Statesch Kopië weisen dat, wat bei der leschter Verëffentlechung do war.",
+  "admin.panel.title": "Vuë",
+  "admin.panel.group": "Inhalt",
+  "dashboard.views-menu.label": "Vuë"
+}

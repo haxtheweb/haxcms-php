@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Impordi front matter (YAML, TOML, JSON)",
+  "plugin.description": "Loeb lehtede front matter'i ja saidi konfiguratsiooni (YAML, TOML või JSON) andmetena saidiimportijate jaoks."
+}

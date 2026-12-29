@@ -1,0 +1,4 @@
+stores:
+  - id: feeds          # the last good copy of each feed; other people's writing, so it is private and never travels with the site
+    scope: siteData
+    file: feeds.json

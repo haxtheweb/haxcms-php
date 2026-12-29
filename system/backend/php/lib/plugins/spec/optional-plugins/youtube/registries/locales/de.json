@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Durchsuche YouTube direkt im Editor, füge Videos ein und sieh ihre Länge und Untertitel in den Berichten. Der API-Schlüssel bleibt auf dem Server.",
+  "settings.apiKey.title": "YouTube Data API-Schlüssel",
+  "settings.apiKey.description": "Aus der Google Cloud Console (YouTube Data API v3). Bleibt auf dem Server; wird nie an Browser gesendet."
+}

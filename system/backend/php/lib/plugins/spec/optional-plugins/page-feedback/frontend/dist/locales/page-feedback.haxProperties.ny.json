@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Maganizo pa tsambali",
+    "description": "Imafunsa owerenga ngati tsamba lawathandiza ndipo imatumiza yankho lawo kwa gulu la webusayiti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Funso",
+        "description": "Funso la webusayiti likasiyidwa lopanda kanthu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Batani la Inde",
+        "description": "Chizindikiro cha webusayiti chikasiyidwa chopanda kanthu"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Batani la Ayi",
+        "description": "Chizindikiro cha webusayiti chikasiyidwa chopanda kanthu"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Bisani bokosi la ndemanga"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lolani wowerenga ayankhenso paulendo womwewo"
+      }
+    ]
+  }
+}

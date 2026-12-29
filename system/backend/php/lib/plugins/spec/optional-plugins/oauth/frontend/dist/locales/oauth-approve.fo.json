@@ -1,0 +1,19 @@
+{
+  "signIn": "Rita inn",
+  "userName": "Brúkaranavn",
+  "password": "Loyniorð",
+  "wrongPassword": "Hetta brúkaranavnið og loyniorðið riggaðu ikki.",
+  "notReached": "Ikki bar til at fáa samband við hesa heimasíðuna. Royn aftur.",
+  "signInToContinue": "Rita inn fyri at halda fram",
+  "appWants": "Ein app vil brúka hesa heimasíðuna sum tú. Rita inn fyri at síggja, hvat hon biður um.",
+  "cannotApprove": "Henda umbønin kann ikki góðkennast",
+  "nothingApproved": "Einki varð góðkent. Tú kanst lata hesa síðuna aftur.",
+  "approve": "Góðkenn",
+  "doNotApprove": "Góðkenn ikki",
+  "approved": "Góðkent",
+  "notApproved": "Ikki góðkent",
+  "goingBack": "Sendir teg aftur til appina.",
+  "answerNotReached": "Tað kom ikki fram til hesa heimasíðuna. Royn aftur.",
+  "letApp": "Loyva {app} at brúka hesa heimasíðuna sum tú?",
+  "ifYouApprove": "Um tú góðkennir, fert tú aftur til {address}. Appin gav sjálv sítt navn; henda heimasíðan hevur ikki kannað tað. Tú kanst taka loyvið aftur, nær tú vilt, undir Íbøtur, OAuth."
+}

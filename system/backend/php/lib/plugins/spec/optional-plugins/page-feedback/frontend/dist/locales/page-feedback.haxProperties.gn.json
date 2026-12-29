@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kuatiarogue rehegua remiandu",
+    "description": "Oporandu moñe'ẽhárape kuatiarogue oipytyvõpa ha omondo imbohovái tenda atýpe"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Porandu",
+        "description": "Tenda porandu ojeheja ramo nandi"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Héẽ votõ",
+        "description": "Tenda teramoĩ ojeheja ramo nandi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nahániri votõ",
+        "description": "Tenda teramoĩ ojeheja ramo nandi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Emokañy je'epy ryru"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Eheja moñe'ẽhára ombohovái jey peteĩ jeikévape"
+      }
+    ]
+  }
+}

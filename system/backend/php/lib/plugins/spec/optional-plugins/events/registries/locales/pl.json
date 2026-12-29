@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Wydarzenia",
+  "plugin.description": "Przechowuje wydarzenia i miejsca ich organizacji w jednym miejscu, pokazuje je na dowolnej stronie i pozwala subskrybować je we własnym kalendarzu.",
+  "plugin.staticFallback": "Kopie statyczne pokazują wydarzenia i zawierają pliki kalendarza w stanie z ostatniej publikacji; edytowanie wydarzeń wymaga serwera.",
+  "settings.timeZone.title": "Strefa czasowa",
+  "settings.timeZone.description": "Strefa, w której godziny są wpisywane i wyświetlane, np. America/New_York",
+  "admin.panel.title": "Wydarzenia",
+  "admin.panel.group": "Treść"
+}

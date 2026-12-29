@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "การ์ดโปเกมอน",
+    "description": "โปเกมอนในรูปแบบการ์ดโต้ตอบที่พลิกดูค่าสถานะได้ ข้อมูลจาก PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "โปเกมอน",
+        "description": "ชื่อหรือหมายเลข (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "เริ่มที่ด้านค่าสถานะ",
+        "description": "ผู้อ่านยังพลิกการ์ดได้"
+      },
+      {
+        "attribute": "lang",
+        "title": "ภาษาของข้อความบนการ์ด",
+        "description": "ชื่อ ชนิด และข้อความจากเกม หากเว้นว่างจะใช้ภาษาของหน้า",
+        "options": {
+          "": "ภาษาของหน้า"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "ที่อยู่ PokeAPI",
+        "description": "ใช้เฉพาะกับสำเนา PokeAPI ที่โฮสต์เองซึ่งไม่ต้องใช้คีย์ (การ์ดโหลดในเบราว์เซอร์ของผู้อ่าน)"
+      }
+    ]
+  }
+}

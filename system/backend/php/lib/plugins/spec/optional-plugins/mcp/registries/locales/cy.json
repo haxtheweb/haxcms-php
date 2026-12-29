@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mynediad MCP",
+  "plugin.description": "Yn gadael i asiantau AI a gymeradwywch ddefnyddio'r HAXcms hwn drwy MCP, darllen yn unig oni bai eich bod yn caniatáu newidiadau.",
+  "settings.serverUrl.title": "URL y gweinydd MCP",
+  "settings.serverUrl.description": "URL cyhoeddus eich gweinydd haxcms-mcp. Ar gyfer y cyfeiriad hwn yn unig y rhoddir tocynnau",
+  "settings.readOnly.title": "Darllen yn unig i asiantau",
+  "settings.readOnly.description": "Ymlaen yn ddiofyn. Diffoddwch i adael i asiantau a gymeradwywch newid, creu a dileu cynnwys, pob un dim ond os cymeradwywch hynny hefyd"
+}

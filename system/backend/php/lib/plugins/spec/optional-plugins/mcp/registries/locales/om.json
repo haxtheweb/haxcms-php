@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Seensa MCP",
+  "plugin.description": "Eejentoonni AI ati mirkaneessite HAXcms kana karaa MCP akka fayyadaman taasisa; jijjiirama yoo hin hayyamne, dubbisuu qofa.",
+  "settings.serverUrl.title": "URL sarvara MCP",
+  "settings.serverUrl.description": "URL uummataa sarvara haxcms-mcp keetii. Tookeniin teessoo kana qofaaf kennama",
+  "settings.readOnly.title": "Eejentoonni dubbisuu qofa danda'u",
+  "settings.readOnly.description": "Durtiin banaa dha. Eejentoonni ati mirkaneessite qabiyyee akka jijjiiran, uumanii fi haqan hayyamuuf cufi; tokkoon tokkoon isaa yoo sanas mirkaneessite qofa"
+}

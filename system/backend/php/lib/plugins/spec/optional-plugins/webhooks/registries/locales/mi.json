@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ngā webhook",
+  "plugin.description": "Ka tuku i tētahi karere JSON kua hainatia ki ō ake URL ina huri tētahi whārangi, te pae rānei.",
+  "settings.endpoints.title": "Tuku ki",
+  "settings.endpoints.description": "Kotahi URL https ia rārangi",
+  "settings.secret.title": "Kupu muna haina",
+  "settings.secret.description": "Kei ia karere te X-HAX-Signature: sha256=<HMAC of the body>"
+}

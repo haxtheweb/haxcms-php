@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed įvertinimai",
+  "plugin.description": "SEO nustatymuose rodo Google Lighthouse greičio, prieinamumo, gerosios praktikos ir SEO įvertinimus. Reikia nemokamo Google API rakto, kuris lieka serveryje.",
+  "settings.apiKey.title": "PageSpeed Insights API raktas",
+  "settings.apiKey.description": "Nemokamai gaunamas Google Cloud konsolėje: įjunkite PageSpeed Insights API, tada sukurkite raktą. Apribokite raktą tik šiam API. Saugomas serveryje; niekada nesiunčiamas į naršykles."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM பாடநெறிகள்",
+  "plugin.description": "தளத்தில் ஒரு SCORM தொகுப்பைச் சேர்த்துப் பக்கத்தில் இயக்குகிறது; ஒவ்வொரு மாணவரின் இடத்தையும் முடிவையும் வைத்திருக்கும்.",
+  "plugin.staticFallback": "நிலையான நகல்கள் பாடநெறிகளை இயக்கி, ஒவ்வொரு மாணவரின் இடத்தையும் அவரது உலாவியில் வைத்திருக்கும்; தொகுப்பைச் சேர்க்கச் சேவையகம் தேவை.",
+  "admin.panel.title": "SCORM பாடநெறிகள்",
+  "admin.panel.group": "உள்ளடக்கம்",
+  "merlin.scorm-add-course.option.title": "SCORM பாடநெறியைச் சேர்",
+  "merlin.scorm-add-course.option.value.placeholder": "இந்தத் தளத்தில் ஒரு பாடநெறியைக் கண்டறியவும்"
+}

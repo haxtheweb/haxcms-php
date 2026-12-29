@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "له سمونګر څخه په Vimeo کې لټون وکړئ او ویډیوګانې ځای پر ځای کړئ. د لاسرسي ټوکن په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د Vimeo د لاسرسي ټوکن",
+  "settings.apiKey.description": "په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Sketchfab 모델",
+  "plugin.description": "Sketchfab에서 삽입할 3D 모델을 검색합니다. API 키는 필요하지 않습니다."
+}

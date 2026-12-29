@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Otsi redaktorist Flickrist ja lisa litsentsi järgi filtreeritud fotosid. API-võti jääb serverisse.",
+  "settings.apiKey.title": "Flickri API-võti",
+  "settings.apiKey.description": "Salvestatakse serveris; brauseritele ei saadeta kunagi"
+}

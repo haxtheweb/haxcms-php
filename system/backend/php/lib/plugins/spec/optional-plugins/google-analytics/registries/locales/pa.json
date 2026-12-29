@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ਦਰਸ਼ਕ ਦੀ ਸਹਿਮਤੀ ਤੋਂ ਬਾਅਦ ਪ੍ਰਕਾਸ਼ਿਤ ਪੰਨਿਆਂ ਵਿੱਚ Google Analytics ਜੋੜਦਾ ਹੈ, ਹਰ ਸਾਈਟ ਲਈ ਸੈੱਟ ਕੀਤੀ ਮਾਪ ਆਈਡੀ ਵਰਤ ਕੇ।",
+  "settings.measurementId.title": "Google Analytics ਆਈਡੀ",
+  "settings.measurementId.description": "ਤੁਹਾਡੀ ਮਾਪ ਆਈਡੀ (G-XXXXXXXXXX, ਜਾਂ ਪੁਰਾਣੀ UA-XXXXX-Y)। Analytics ਸਿਰਫ਼ ਦਰਸ਼ਕਾਂ ਦੀ ਸਹਿਮਤੀ ਤੋਂ ਬਾਅਦ ਲੋਡ ਹੁੰਦਾ ਹੈ।"
+}

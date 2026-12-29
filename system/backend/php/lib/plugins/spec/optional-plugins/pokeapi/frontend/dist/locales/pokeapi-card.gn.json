@@ -1,0 +1,17 @@
+{
+  "loading": "{name} ojehupytyhína…",
+  "error": "Ndaikatúi ojehupyty “{name}”. Ehecha jey téra térã papapy.",
+  "empty": "Eporavo peteĩ Pokémon héra térã ipapapy rupive.",
+  "hp": "HP",
+  "number": "Papapy {n}",
+  "artwork": "{name} ta'ãnga",
+  "showBack": "Ehechauka papapy reheguáva",
+  "showFront": "Ehechauka henondépe",
+  "cry": "Embopu isapukái",
+  "stats": "Papapy ypykue",
+  "abilities": "Ikatupyry",
+  "hidden": "kañymby",
+  "height": "Yvatekue",
+  "weight": "Pohyikue",
+  "types": "Peteĩchagua"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kariya daga spam",
+  "plugin.description": "Yana ƙin sharhi mai mahaɗai da yawa kuma yana riƙe mai kalmomin da aka toshe domin bita.",
+  "settings.maxLinks.title": "Mahaɗan da aka yarda a sharhi ɗaya",
+  "settings.blockedWords.title": "Riƙe sharhi mai ɗauke da",
+  "settings.blockedWords.description": "Kalma ko jimla ɗaya a kowane layi; sharhin da ya dace yana jiran bita"
+}

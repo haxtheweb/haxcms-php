@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Позволяет искать на Flickr прямо из редактора и вставлять фотографии с отбором по лицензии. Ключ API остаётся на сервере.",
+  "settings.apiKey.title": "Ключ API Flickr",
+  "settings.apiKey.description": "Хранится на сервере; никогда не передаётся в браузеры"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS un Atom plūsmas",
+  "plugin.description": "Publicē rss.xml un atom.xml ar jaunākajām lapām, lai lasītāji varētu sekot vietnei.",
+  "settings.limit.title": "Lapas plūsmā",
+  "settings.limit.description": "Jaunākās lapas pēc izveides datuma",
+  "settings.fullContent.title": "Pilns lapas saturs Atom plūsmā",
+  "settings.fullContent.description": "Izslēgts: Atom satur tikai kopsavilkumu"
+}

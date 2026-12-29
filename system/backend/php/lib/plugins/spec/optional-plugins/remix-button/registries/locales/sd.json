@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX سان ريمڪس ڪريو» بٽڻ",
+  "plugin.description": "هر صفحي جي فوٽر ۾ «HAX سان ريمڪس ڪريو» بٽڻ شامل ڪري ٿو، ته جيئن سائيٽ جو لائسنس اجازت ڏئي ته گهمندڙ HAX ۾ سائيٽ جي ڪاپي کولي سگهن.",
+  "plugin.enableOptions.region.title": "بٽڻ ڪٿي وڃي",
+  "plugin.enableOptions.region.description": "سائيٽ جي ٿيم جو فوٽر حصو. گهڻين ٿيمن ۾ مکيه فوٽر هوندو آهي؛ ڪن ۾ ٻيو به هوندو آهي.",
+  "plugin.enableOptions.region.options.footerPrimary": "فوٽر",
+  "plugin.enableOptions.region.options.footerSecondary": "ٻيو فوٽر"
+}

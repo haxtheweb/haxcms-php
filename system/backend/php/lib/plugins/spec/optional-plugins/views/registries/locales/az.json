@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Baxışlar",
+  "plugin.description": "Saytın səhifələrinin, etiketlərinin və digər mənbələrin siyahılarını saxlayır ki, istənilən səhifə onları göstərə bilsin.",
+  "plugin.staticFallback": "Statik nüsxələr son dərcdə olanları göstərir.",
+  "admin.panel.title": "Baxışlar",
+  "admin.panel.group": "Məzmun",
+  "dashboard.views-menu.label": "Baxışlar"
+}

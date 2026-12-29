@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-scores",
+  "plugin.description": "Toont in de SEO-instellingen de Lighthouse-scores van Google voor snelheid, toegankelijkheid, best practices en SEO. Vereist een gratis Google-API-sleutel, die op de server blijft.",
+  "settings.apiKey.title": "PageSpeed Insights-API-sleutel",
+  "settings.apiKey.description": "Gratis via de Google Cloud-console: schakel de PageSpeed Insights API in en maak dan een sleutel. Beperk de sleutel tot die API. Wordt op de server bewaard; nooit naar browsers gestuurd."
+}

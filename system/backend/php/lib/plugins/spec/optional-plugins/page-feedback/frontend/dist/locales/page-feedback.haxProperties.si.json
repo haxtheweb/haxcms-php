@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "පිටු ප්‍රතිපෝෂණය",
+    "description": "පිටුව උපකාරී වූවාදැයි පාඨකයන්ගෙන් අසා ඔවුන්ගේ පිළිතුර අඩවි කණ්ඩායමට යවයි"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ප්‍රශ්නය",
+        "description": "හිස්ව තැබුවහොත් අඩවියේ ප්‍රශ්නය"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "‘ඔව්’ බොත්තම",
+        "description": "හිස්ව තැබුවහොත් අඩවියේ ලේබලය"
+      },
+      {
+        "attribute": "no-label",
+        "title": "‘නැත’ බොත්තම",
+        "description": "හිස්ව තැබුවහොත් අඩවියේ ලේබලය"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "අදහස් කොටුව සඟවන්න"
+      },
+      {
+        "attribute": "repeat",
+        "title": "එම පැමිණීමේදීම නැවත පිළිතුරු දීමට පාඨකයාට ඉඩ දෙන්න"
+      }
+    ]
+  }
+}

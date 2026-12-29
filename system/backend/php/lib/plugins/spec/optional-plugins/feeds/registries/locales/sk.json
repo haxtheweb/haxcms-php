@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Kanály RSS a Atom",
+  "plugin.description": "Zverejňuje rss.xml a atom.xml s najnovšími stránkami, aby čitatelia mohli web sledovať.",
+  "settings.limit.title": "Stránok v kanáli",
+  "settings.limit.description": "Najnovšie stránky podľa dátumu vytvorenia",
+  "settings.fullContent.title": "Celý obsah stránok v Atom",
+  "settings.fullContent.description": "Vypnuté: Atom obsahuje len zhrnutie"
+}

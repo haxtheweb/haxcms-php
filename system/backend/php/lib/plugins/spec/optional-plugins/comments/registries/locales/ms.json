@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komen",
+  "plugin.description": "Membolehkan pembaca mengulas di hujung halaman. Komen pelawat menunggu sehingga diluluskan oleh penyunting.",
+  "plugin.staticFallback": "Salinan statik memaparkan komen yang diluluskan sebagaimana adanya semasa diterbitkan; penghantaran dan penyederhanaan memerlukan pelayan.",
+  "settings.guestComments.title": "Pelawat boleh mengulas",
+  "settings.guestComments.description": "Orang yang belum log masuk boleh mengulas dengan nama. Komen mereka sentiasa menunggu semakan",
+  "settings.moderation.title": "Tahan komen baharu untuk semakan",
+  "settings.moderation.description": "Komen daripada orang yang telah log masuk tetapi bukan penyunting juga perlu menunggu",
+  "settings.anonymousRead.title": "Pelawat boleh membaca komen",
+  "settings.anonymousRead.description": "Orang yang belum log masuk dapat melihat komen yang diluluskan",
+  "settings.snapshot.title": "Sertakan komen yang diluluskan dalam halaman terbitan",
+  "settings.snapshot.description": "Pengehosan statik memaparkan komen sebagaimana adanya semasa diterbitkan",
+  "settings.maxPerHour.title": "Komen pelawat sejam",
+  "settings.maxPerHour.description": "Jumlah paling banyak yang diterima oleh seluruh laman dalam sejam; 0 untuk tiada had",
+  "admin.panel.title": "Komen",
+  "admin.panel.group": "Kandungan"
+}

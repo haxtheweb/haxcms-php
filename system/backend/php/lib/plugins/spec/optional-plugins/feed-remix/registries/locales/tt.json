@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Башка сайтларның RSS һәм Atom тасмаларындагы соңгы язмаларны бер күренештә җыя.",
+  "plugin.staticFallback": "Статик күчермәләр соңгы бастыруда булганны күрсәтә.",
+  "settings.feeds.title": "Тасмалар",
+  "settings.feeds.description": "Һәр юлда бер RSS яки Atom тасмасы адресы",
+  "settings.minutes.title": "Тикшерүләр арасындагы минутлар",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Эчтәлек"
+}

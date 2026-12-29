@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Matukio",
+  "plugin.description": "Huweka matukio na kumbi za tovuti mahali pamoja, huyaonyesha kwenye ukurasa wowote na kuwaruhusu watu kujisajili katika kalenda yao wenyewe.",
+  "plugin.staticFallback": "Nakala tuli huonyesha matukio na kubeba faili za kalenda kama zilivyokuwa wakati wa uchapishaji wa mwisho; kuhariri matukio kunahitaji seva.",
+  "settings.timeZone.title": "Saa za eneo",
+  "settings.timeZone.description": "Eneo la saa ambamo nyakati huandikwa na kuonyeshwa, kama vile America/New_York",
+  "admin.panel.title": "Matukio",
+  "admin.panel.group": "Maudhui"
+}

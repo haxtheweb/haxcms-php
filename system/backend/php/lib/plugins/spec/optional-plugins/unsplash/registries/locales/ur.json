@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ایڈیٹر سے Unsplash پر تلاش کریں اور آزاد تصاویر شامل کریں۔ رسائی کلید سرور پر ہی رہتی ہے۔",
+  "settings.apiKey.title": "Unsplash رسائی کلید",
+  "settings.apiKey.description": "سرور پر محفوظ ہوتی ہے؛ براؤزرز کو کبھی نہیں بھیجی جاتی"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ມຸມມອງ",
+  "plugin.description": "ບັນທຶກລາຍການໜ້າ, ແທັກ ແລະ ແຫຼ່ງອື່ນຂອງເວັບໄຊ ເພື່ອໃຫ້ໜ້າໃດກໍສະແດງໄດ້.",
+  "plugin.staticFallback": "ສຳເນົາຄົງທີ່ສະແດງສິ່ງທີ່ມີຢູ່ຕອນເຜີຍແຜ່ຄັ້ງສຸດທ້າຍ.",
+  "admin.panel.title": "ມຸມມອງ",
+  "admin.panel.group": "ເນື້ອຫາ",
+  "dashboard.views-menu.label": "ມຸມມອງ"
+}

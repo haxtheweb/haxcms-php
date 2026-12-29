@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "इतर ॲप्सना एखाद्या व्यक्तीच्या पासवर्डऐवजी तिने मंजूर केलेल्या टोकनद्वारे तिच्या वतीने काम करू देते; टोकनची व्याप्ती मर्यादित असते आणि ती रद्द करता येतात.",
+  "settings.issuer.title": "जारीकर्ता (Issuer) URL",
+  "settings.issuer.description": "या HAXcms चा सार्वजनिक मूळ URL (https://cms.example.edu). आवश्यक: कोअरमध्ये अद्याप वाचण्यासारखा सिस्टम-स्तरीय सार्वजनिक URL नाही",
+  "settings.accessTokenMinutes.title": "प्रवेश टोकनची मुदत (मिनिटे)",
+  "settings.accessTokenMinutes.description": "मुद्दाम कमी; क्लायंट ती आपोआप नवी करतात",
+  "settings.refreshTokenDays.title": "रिफ्रेश टोकनची मुदत (दिवस)",
+  "settings.refreshTokenDays.description": "प्रत्येक वापरानंतर रिफ्रेश टोकन बदलले जाते (रोटेशन)",
+  "settings.dynamicRegistration.title": "ॲप्सना स्वतः नोंदणी करू द्या",
+  "settings.dynamicRegistration.description": "RFC 7591. आधीच नोंदणी करता न येणाऱ्या कनेक्टरसाठी आवश्यक; तुम्ही निवडेपर्यंत बंद",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "प्रशासन"
+}

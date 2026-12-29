@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed गुण",
+  "plugin.description": "वेग, सुलभता, सर्वोत्तम पद्धती आणि SEO यांसाठी Google चे Lighthouse गुण SEO सेटिंग्जमध्ये दाखवते. यासाठी मोफत Google API की लागते, जी सर्व्हरवरच राहते.",
+  "settings.apiKey.title": "PageSpeed Insights API की",
+  "settings.apiKey.description": "Google Cloud कन्सोलमधून मोफत: PageSpeed Insights API चालू करा, मग की तयार करा. की फक्त त्या API पुरती मर्यादित करा. सर्व्हरवर ठेवली जाते; ब्राउझरकडे कधीही पाठवली जात नाही."
+}

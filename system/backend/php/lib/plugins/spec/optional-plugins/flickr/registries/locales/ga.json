@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Cuardaigh Flickr ón eagarthóir agus cuir isteach grianghraif, scagtha de réir ceadúnais. Fanann an eochair API ar an bhfreastalaí.",
+  "settings.apiKey.title": "Eochair API Flickr",
+  "settings.apiKey.description": "Stóráilte ar an bhfreastalaí; ní sheoltar chuig brabhsálaithe riamh í"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Visualizações",
+  "plugin.description": "Guarda listas de páginas, etiquetas e outras fontes de um site para que qualquer página as possa mostrar.",
+  "plugin.staticFallback": "As cópias estáticas mostram o que havia na última publicação.",
+  "admin.panel.title": "Visualizações",
+  "admin.panel.group": "Conteúdo",
+  "dashboard.views-menu.label": "Visualizações"
+}

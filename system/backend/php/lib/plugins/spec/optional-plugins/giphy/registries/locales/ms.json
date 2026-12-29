@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Cari di Giphy daripada editor dan sisipkan imej animasi. Kunci API kekal di pelayan.",
+  "settings.apiKey.title": "Kunci API Giphy",
+  "settings.apiKey.description": "Disimpan di pelayan; tidak sekali-kali dihantar kepada pelayar"
+}

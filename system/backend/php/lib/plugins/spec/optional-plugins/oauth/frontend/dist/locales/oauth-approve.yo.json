@@ -1,0 +1,19 @@
+{
+  "signIn": "Wọlé",
+  "userName": "Orúkọ aṣàmúlò",
+  "password": "Ọ̀rọ̀ aṣínà",
+  "wrongPassword": "Orúkọ aṣàmúlò àti ọ̀rọ̀ aṣínà yẹn kò ṣiṣẹ́.",
+  "notReached": "A kò lè dé ojú-òpó yìí. Tún gbìyànjú.",
+  "signInToContinue": "Wọlé láti tẹ̀síwájú",
+  "appWants": "Áàpù kan fẹ́ lo ojú-òpó yìí bí ìwọ fúnra rẹ. Wọlé láti rí ohun tí ó ń béèrè.",
+  "cannotApprove": "A kò lè fọwọ́ sí ìbéèrè yìí",
+  "nothingApproved": "A kò fọwọ́ sí ohunkóhun. O lè pa ojú-ìwé yìí dé.",
+  "approve": "Fọwọ́ sí i",
+  "doNotApprove": "Má fọwọ́ sí i",
+  "approved": "A ti fọwọ́ sí i",
+  "notApproved": "A kò fọwọ́ sí i",
+  "goingBack": "A ń mú ọ padà sí áàpù náà.",
+  "answerNotReached": "Ìyẹn kò dé ojú-òpó yìí. Tún gbìyànjú.",
+  "letApp": "Ṣé kí {app} lo ojú-òpó yìí bí ìwọ fúnra rẹ?",
+  "ifYouApprove": "Tí o bá fọwọ́ sí i, wàá padà sí {address}. Áàpù náà ló sọ orúkọ ara rẹ̀; ojú-òpó yìí kò tíì ṣàyẹ̀wò rẹ̀. O lè gba èyí padà nígbàkigbà nínú Àwọn àfikún, OAuth."
+}

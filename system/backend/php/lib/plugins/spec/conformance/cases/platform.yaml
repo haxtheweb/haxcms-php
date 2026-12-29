@@ -330,3 +330,57 @@
     steps:
       - registry: true
         expect: { status: 200, body: { fx-screen: { admin: { panel: { title: Builder, group: Conformance }, screen: { element: fx-screen-builder } } } } }
+- id: plat-023
+  title: "ctx.sites tells a system plugin about the sites the person asking can open, and nothing else"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-sites has sites:read; two sites anyone can open share an id (one was copied by hand), a third opens only for u2; site.json holds settings and an author"
+  when: "u1 lists the sites, then asks for one of theirs, for the third, for a page the site does not list, and u2 lists them"
+  then: "u1 sees two sites by name with ISO dates, neither settings nor authors; the third answers null as if it were not there; an unlisted page has no content; u2 sees three"
+  run:
+    system: true
+    plugins: [fx-sites]
+    sites:
+      - name: biology
+        path: /sites/biology/
+        url: https://hax.example.org/sites/biology/
+        site: { id: s1, title: Biology, author: hidden-author, metadata: { site: { created: 1700000000, updated: "1710000000", domain: "https://bio.example.org", settings: { lang: hidden-setting } } }, items: [{ id: p1, title: Cells, slug: cells, order: 0, parent: null, metadata: { created: 1700000000, updated: 1705000000 } }, { id: p2, title: Draft, slug: draft, order: 1, parent: p1, metadata: { published: false } }] }
+        content: { p1: "<p>Cells</p>", other: "<p>not a page of this site</p>" }
+      - { name: biology-old, site: { id: s1, title: "", items: [] } }
+      - { name: private, access: [u2], site: { id: s3, title: Private, items: [{ id: p9, title: Secret, slug: secret }] }, content: { p9: "<p>hidden-page</p>" } }
+    steps:
+      - call: { operation: fxSitesList }
+        expect: { status: 200, body: { sites: [{ name: biology, id: s1, title: Biology, path: /sites/biology/, domain: "https://bio.example.org", created: "2023-11-14T22:13:20.000Z", updated: "2024-03-09T16:00:00.000Z", pageCount: 2, remixedFrom: null }, { name: biology-old, id: s1, title: biology-old, created: null, pageCount: 0 }] }, notContains: [private, hidden-author, hidden-setting], absent: [pages] }
+      - call: { operation: fxSitesOne, query: { name: biology, page: p1 } }
+        expect: { body: { site: { name: biology, pages: [{ id: p1, title: Cells, slug: cells, parent: null, order: 0, updated: "2024-01-11T19:06:40.000Z", published: true }, { id: p2, parent: p1, created: null, updated: null, published: false }] }, content: "<p>Cells</p>" } }
+      - call: { operation: fxSitesOne, query: { name: biology, page: other } }
+        expect: { body: { content: null } }
+      - call: { operation: fxSitesOne, query: { name: private, page: p9 } }
+        expect: { status: 200, body: { site: null, content: null }, notContains: [hidden-page] }
+      - asUser: { id: u2, name: second, roles: [author] }
+      - call: { operation: fxSitesList }
+        expect: { body: { sites: [{ name: biology }, { name: biology-old }, { name: private }] } }
+- id: plat-024
+  title: "ctx.sites is refused in a site's engine"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-sites loaded in the engine of one site"
+  when: "it lists the sites"
+  then: "the call fails, so a site's plugin never reads another site"
+  run:
+    plugins: [fx-sites]
+    sites: [{ name: biology, site: { id: s1, title: Biology, items: [] } }]
+    steps:
+      - call: { operation: fxSitesList }
+        expect: { status: 500, log: { contains: ["only the system engine reads across sites"] } }
+- id: plat-025
+  title: "ctx.sites needs the sites:read capability"
+  spec: spec/08-capabilities-privacy.md
+  given: "fx-sites-undeclared calls ctx.sites and does not declare sites:read"
+  when: "it lists the sites"
+  then: "the call fails and names the capability"
+  run:
+    system: true
+    plugins: [fx-sites-undeclared]
+    sites: [{ name: biology, site: { id: s1, title: Biology, items: [] } }]
+    steps:
+      - call: { operation: fxSitesList }
+        expect: { status: 500, log: { contains: ["needs the sites:read capability"] } }

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "ຫຼັກສູດ SCORM",
+  "plugin.description": "ເພີ່ມແພັກເກດ SCORM ໃສ່ເວັບໄຊ ແລະ ຫຼິ້ນມັນໃນໜ້າ, ໂດຍເກັບຕຳແໜ່ງ ແລະ ຜົນຂອງຜູ້ຮຽນແຕ່ລະຄົນ.",
+  "plugin.staticFallback": "ສຳເນົາແບບຄົງທີ່ຫຼິ້ນຫຼັກສູດໄດ້ ແລະ ເກັບຕຳແໜ່ງຂອງຜູ້ຮຽນແຕ່ລະຄົນໄວ້ໃນບຣາວເຊີຂອງເຂົາເຈົ້າ; ການເພີ່ມແພັກເກດຕ້ອງໃຊ້ເຊີບເວີ.",
+  "admin.panel.title": "ຫຼັກສູດ SCORM",
+  "admin.panel.group": "ເນື້ອຫາ",
+  "merlin.scorm-add-course.option.title": "ເພີ່ມຫຼັກສູດ SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "ຊອກຫາຫຼັກສູດໃນເວັບໄຊນີ້"
+}

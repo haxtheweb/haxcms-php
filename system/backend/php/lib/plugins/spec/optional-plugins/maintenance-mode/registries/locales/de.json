@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Wartungsmodus",
+  "plugin.description": "Zeigt Besuchern eine Wartungsseite und pausiert Plugin-Aktionen und geplante Aufgaben, während die Administration arbeitet.",
+  "settings.on.title": "Wartungsmodus an",
+  "settings.message.title": "Nachricht an Besucher",
+  "settings.pauseJobs.title": "Geplante Aufgaben pausieren"
+}

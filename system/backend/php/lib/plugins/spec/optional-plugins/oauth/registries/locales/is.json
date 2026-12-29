@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Leyfir öðrum forritum að vinna fyrir hönd notanda með tókum sem hann samþykkir, afmörkuðum og afturkallanlegum, í stað lykilorðsins.",
+  "settings.issuer.title": "Vefslóð útgefanda",
+  "settings.issuer.description": "Opinber grunnslóð þessa HAXcms (https://cms.example.edu). Nauðsynlegt: kjarninn hefur enn enga opinbera vefslóð á kerfisstigi til að lesa",
+  "settings.accessTokenMinutes.title": "Gildistími aðgangstóka (mínútur)",
+  "settings.accessTokenMinutes.description": "Stuttur af ásettu ráði; biðlarar endurnýja",
+  "settings.refreshTokenDays.title": "Gildistími endurnýjunartóka (dagar)",
+  "settings.refreshTokenDays.description": "Hver notkun skiptir endurnýjunartókanum út (víxlun)",
+  "settings.dynamicRegistration.title": "Leyfa forritum að skrá sig sjálf",
+  "settings.dynamicRegistration.description": "RFC 7591. Tengi sem ekki er hægt að forskrá þurfa þetta; slökkt þar til þú velur það",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Stjórnsýsla"
+}

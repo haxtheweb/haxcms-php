@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Reteja anonco",
+  "plugin.description": "Montras unu linion da novaĵoj supre de ĉiu paĝo de retejo, kun ajna etoso, ĝis fina dato; vizitantoj povas fermi ĝin.",
+  "settings.title.title": "Titolo",
+  "settings.title.description": "Grasa enkonduko, simpla teksto (ĝis 120 signoj).",
+  "settings.text.title": "Teksto",
+  "settings.text.description": "La anonco, simpla teksto (ĝis 500 signoj).",
+  "settings.link.title": "Ligilo",
+  "settings.link.description": "Nedeviga. http(s), mailto aŭ vojo en ĉi tiu retejo.",
+  "settings.linkText.title": "Teksto de la ligilo",
+  "settings.linkText.description": "Defaŭlte «Lerni pli».",
+  "settings.variant.title": "Stilo",
+  "settings.variant.options.brand": "Marka koloro",
+  "settings.variant.options.neutral": "Neŭtrala",
+  "settings.variant.options.success": "Sukceso",
+  "settings.variant.options.warning": "Averto",
+  "settings.variant.options.danger": "Danĝero",
+  "settings.ends.title": "Montri ĝis",
+  "settings.ends.description": "La lasta tago por montri ĝin (YYYY-MM-DD). Malplena: ĝis forigo."
+}

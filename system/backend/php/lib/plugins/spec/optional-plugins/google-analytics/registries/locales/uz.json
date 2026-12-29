@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Har bir sayt uchun belgilangan oʻlchov identifikatoridan foydalanib, tashrif buyuruvchi rozilik bergandan keyin nashr etilgan sahifalarga Google Analytics qoʻshadi.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Oʻlchov identifikatoringiz (G-XXXXXXXXXX yoki eski UA-XXXXX-Y). Analytics faqat tashrif buyuruvchilar rozilik bergandan keyin yuklanadi."
+}

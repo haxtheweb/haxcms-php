@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentarer",
+  "plugin.description": "Låter läsare kommentera längst ned på en sida. Besökarnas kommentarer väntar tills en redaktör godkänner dem.",
+  "plugin.staticFallback": "Statiska kopior visar de godkända kommentarerna som de såg ut vid publiceringen; att skriva och moderera kräver servern.",
+  "settings.guestComments.title": "Besökare kan kommentera",
+  "settings.guestComments.description": "Personer som inte är inloggade kan kommentera med ett namn. Deras kommentarer väntar alltid på granskning",
+  "settings.moderation.title": "Håll kvar nya kommentarer för granskning",
+  "settings.moderation.description": "Även kommentarer från inloggade personer som inte är redaktörer får vänta",
+  "settings.anonymousRead.title": "Besökare kan läsa kommentarer",
+  "settings.anonymousRead.description": "Personer som inte är inloggade ser godkända kommentarer",
+  "settings.snapshot.title": "Ta med godkända kommentarer på publicerade sidor",
+  "settings.snapshot.description": "Statiskt webbhotell visar kommentarerna som de såg ut vid publiceringen",
+  "settings.maxPerHour.title": "Besökarkommentarer per timme",
+  "settings.maxPerHour.description": "Det mesta som hela webbplatsen tar emot på en timme; 0 för ingen gräns",
+  "admin.panel.title": "Kommentarer",
+  "admin.panel.group": "Innehåll"
+}

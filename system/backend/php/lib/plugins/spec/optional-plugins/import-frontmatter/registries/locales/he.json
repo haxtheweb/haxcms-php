@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ייבוא front matter ‏(YAML, TOML, JSON)",
+  "plugin.description": "קורא את ה-front matter של דפים ואת תצורת האתר (YAML, TOML או JSON) כנתונים, עבור כלי ייבוא האתרים."
+}

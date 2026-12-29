@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ivumela ezinye izinhlelo zokusebenza zenze egameni lomuntu ngamathokheni awagunyazayo, anemikhawulo nangahoxiswa, esikhundleni sephasiwedi yakhe.",
+  "settings.issuer.title": "I-URL yomkhiphi",
+  "settings.issuer.description": "I-URL eyisisekelo yomphakathi yale HAXcms (https://cms.example.edu). Iyadingeka: i-core ayikabi nayo i-URL yomphakathi yezinga lesistimu engayifunda",
+  "settings.accessTokenMinutes.title": "Ama-access token ahlala (amaminithi)",
+  "settings.accessTokenMinutes.description": "Amafushane ngamabomu; ama-client athola amasha",
+  "settings.refreshTokenDays.title": "Ama-refresh token ahlala (izinsuku)",
+  "settings.refreshTokenDays.description": "Ukusetshenziswa ngakunye kushintsha i-refresh token (ukuzungezisa)",
+  "settings.dynamicRegistration.title": "Vumela izinhlelo zokusebenza zizibhalise zona",
+  "settings.dynamicRegistration.description": "RFC 7591. Idingwa ama-connector angenakubhaliswa kusengaphambili; ivaliwe kuze kube uyayikhetha",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Ukuphatha"
+}

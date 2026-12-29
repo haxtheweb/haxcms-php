@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ogeysiiska goobta",
+  "plugin.description": "Wuxuu hal sadar oo war ah ku muujiyaa dusha bog kasta oo goob, naqshad kasta, ilaa taariikh dhammaad ah; booqdayaashu way xiri karaan.",
+  "settings.title.title": "Cinwaan",
+  "settings.title.description": "Hordhac qaro weyn, qoraal caadi ah (ilaa 120 xaraf).",
+  "settings.text.title": "Qoraal",
+  "settings.text.description": "Ogeysiiska, qoraal caadi ah (ilaa 500 xaraf).",
+  "settings.link.title": "Xiriiriye",
+  "settings.link.description": "Ikhtiyaari. http(s), mailto, ama waddo goobtan ah.",
+  "settings.linkText.title": "Qoraalka xiriiriyaha",
+  "settings.linkText.description": "Caadiyan waa \"Wax dheeraad ah baro\".",
+  "settings.variant.title": "Qaab-muuqaal",
+  "settings.variant.options.brand": "Sumadda",
+  "settings.variant.options.neutral": "Dhexdhexaad",
+  "settings.variant.options.success": "Guul",
+  "settings.variant.options.warning": "Digniin",
+  "settings.variant.options.danger": "Khatar",
+  "settings.ends.title": "Muuji ilaa",
+  "settings.ends.description": "Maalinta ugu dambaysa ee la muujinayo (YYYY-MM-DD). Madhan: ilaa laga saaro."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Usporedi web-mjesta",
+  "plugin.description": "Prikazuje po čemu se slična web-mjesta razlikuju, stranicu po stranicu, i koje je vjerojatno glavno. Nikada ne mijenja web-mjesto.",
+  "admin.panel.title": "Usporedi web-mjesta",
+  "admin.panel.group": "Administracija"
+}

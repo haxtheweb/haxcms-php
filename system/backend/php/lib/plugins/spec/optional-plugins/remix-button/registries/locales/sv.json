@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knappen Remixa med HAX",
+  "plugin.description": "Lägger till knappen ”Remixa med HAX” i varje sidas sidfot, så att besökare kan öppna en kopia av webbplatsen i HAX när licensen tillåter det.",
+  "plugin.enableOptions.region.title": "Var knappen hamnar",
+  "plugin.enableOptions.region.description": "Sidfotsområdet i webbplatsens tema. De flesta teman har huvudsidfoten; vissa har även en andra.",
+  "plugin.enableOptions.region.options.footerPrimary": "Sidfot",
+  "plugin.enableOptions.region.options.footerSecondary": "Andra sidfoten"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kursus SCORM",
+  "plugin.description": "Menambah pakej SCORM pada laman dan memainkannya pada halaman, dengan menyimpan kedudukan dan keputusan setiap pelajar.",
+  "plugin.staticFallback": "Salinan statik memainkan kursus dan menyimpan kedudukan setiap pelajar dalam pelayar mereka; menambah pakej memerlukan pelayan.",
+  "admin.panel.title": "Kursus SCORM",
+  "admin.panel.group": "Kandungan",
+  "merlin.scorm-add-course.option.title": "Tambah kursus SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Cari kursus di laman ini"
+}

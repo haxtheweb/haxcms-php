@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-pontszámok",
+  "plugin.description": "A SEO-beállításokban megjeleníti a Google Lighthouse sebességre, akadálymentességre, bevált gyakorlatokra és SEO-ra adott pontszámait. Ingyenes Google API-kulcs kell hozzá, amely a kiszolgálón marad.",
+  "settings.apiKey.title": "PageSpeed Insights API-kulcs",
+  "settings.apiKey.description": "Ingyenes a Google Cloud konzolon: kapcsolja be a PageSpeed Insights API-t, majd hozzon létre egy kulcsot. Korlátozza a kulcsot erre az API-ra. A kiszolgálón marad; soha nem küldjük el a böngészőknek."
+}

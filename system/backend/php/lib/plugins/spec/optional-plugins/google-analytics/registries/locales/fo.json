@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Leggur Google Analytics afturat útgivnum síðum, eftir at vitjandi hevur givið samtykki, við mátingareyðkenninum, sum er sett fyri hvørja heimasíðu.",
+  "settings.measurementId.title": "Eyðkenni til Google Analytics",
+  "settings.measurementId.description": "Mátingareyðkenni títt (G-XXXXXXXXXX, ella eitt eldri UA-XXXXX-Y). Greiningin verður bert løðd, eftir at vitjandi hava givið samtykki."
+}

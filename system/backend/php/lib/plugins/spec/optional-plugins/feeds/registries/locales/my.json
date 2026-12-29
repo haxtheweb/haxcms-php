@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS နှင့် Atom feed များ",
+  "plugin.description": "စာဖတ်သူများ ဆိုက်ကို စောင့်ကြည့်နိုင်ရန် အသစ်ဆုံးစာမျက်နှာများပါသော rss.xml နှင့် atom.xml ကို ထုတ်ဝေသည်။",
+  "settings.limit.title": "feed ရှိ စာမျက်နှာများ",
+  "settings.limit.description": "ဖန်တီးသည့်ရက်စွဲအလိုက် အသစ်ဆုံး စာမျက်နှာများ",
+  "settings.fullContent.title": "Atom တွင် စာမျက်နှာ အကြောင်းအရာအပြည့်အစုံ",
+  "settings.fullContent.description": "ပိတ်ထားလျှင်- Atom တွင် အနှစ်ချုပ်သာ ပါသည်"
+}

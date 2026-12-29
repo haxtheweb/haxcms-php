@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "다른 앱이 비밀번호 대신, 사용자가 승인한 토큰으로 그 사용자를 대신해 작업할 수 있게 합니다. 토큰은 권한 범위가 제한되며 취소할 수 있습니다.",
+  "settings.issuer.title": "발급자 URL",
+  "settings.issuer.description": "이 HAXcms의 공개 기본 URL(https://cms.example.edu)입니다. 필수: 코어에는 아직 읽어 올 수 있는 시스템 수준의 공개 URL이 없습니다",
+  "settings.accessTokenMinutes.title": "액세스 토큰 유효 시간(분)",
+  "settings.accessTokenMinutes.description": "일부러 짧게 설정합니다. 클라이언트가 자동으로 갱신합니다",
+  "settings.refreshTokenDays.title": "갱신 토큰 유효 기간(일)",
+  "settings.refreshTokenDays.description": "사용할 때마다 갱신 토큰이 교체됩니다(순환)",
+  "settings.dynamicRegistration.title": "앱의 자체 등록 허용",
+  "settings.dynamicRegistration.description": "RFC 7591. 사전 등록할 수 없는 커넥터에 필요합니다. 선택하기 전까지는 꺼져 있습니다",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "관리"
+}

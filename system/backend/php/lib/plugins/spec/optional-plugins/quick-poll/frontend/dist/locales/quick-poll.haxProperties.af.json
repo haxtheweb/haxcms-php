@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Peiling",
+    "description": "'n Vraag sonder 'n regte antwoord, waar die doel is om te sien hoe almal geantwoord het."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Vraag",
+        "description": "Wat vir almal gevra word. Daar is geen regte antwoord nie."
+      },
+      {
+        "property": "options",
+        "title": "Opsies",
+        "description": "Die keuses waaroor gestem word. Voeg minstens twee by.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsie"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Uitslae word gewys",
+        "description": "Wanneer 'n leerder sien hoe almal gestem het.",
+        "options": {
+          "after": "Nadat gestem is",
+          "closed": "Nadat die peiling gesluit het",
+          "never": "Slegs instrukteur"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Sluit",
+        "description": "Datum en tyd waarop stemming stop. Laat leeg vir 'n peiling wat oop bly."
+      },
+      {
+        "property": "allowChange",
+        "title": "Laat toe dat 'n stem verander word",
+        "description": "Laat 'n leerder toe om hulle stem tydens dieselfde besoek te verander."
+      },
+      {
+        "property": "endpoint",
+        "title": "Uitslae-adres",
+        "description": "Laat leeg op 'n HAXcms-webwerf: die inprop Vinnige peiling vul sy eie adres in. Andersins 'n http- of https-adres wat stemme tel en met die totale antwoord."
+      }
+    ]
+  }
+}

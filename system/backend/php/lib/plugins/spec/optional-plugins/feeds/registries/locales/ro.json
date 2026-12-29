@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fluxuri RSS și Atom",
+  "plugin.description": "Publică rss.xml și atom.xml cu cele mai noi pagini, pentru ca cititorii să poată urmări site-ul.",
+  "settings.limit.title": "Pagini în flux",
+  "settings.limit.description": "Cele mai noi pagini după data creării",
+  "settings.fullContent.title": "Conținutul complet al paginilor în Atom",
+  "settings.fullContent.description": "Dezactivat: Atom conține doar rezumatul"
+}

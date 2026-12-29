@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Hledejte na Vimeo přímo z editoru a vkládejte videa. Přístupový token zůstává na serveru.",
+  "settings.apiKey.title": "Přístupový token Vimeo",
+  "settings.apiKey.description": "Uložen na serveru; do prohlížečů se nikdy neposílá"
+}

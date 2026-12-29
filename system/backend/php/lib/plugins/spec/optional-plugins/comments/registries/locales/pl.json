@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentarze",
+  "plugin.description": "Pozwala czytelnikom komentować na końcu strony. Komentarze odwiedzających czekają na zatwierdzenie przez redaktora.",
+  "plugin.staticFallback": "Kopie statyczne pokazują zatwierdzone komentarze w stanie z chwili publikacji; dodawanie i moderowanie komentarzy wymaga serwera.",
+  "settings.guestComments.title": "Odwiedzający mogą komentować",
+  "settings.guestComments.description": "Osoby niezalogowane mogą komentować po podaniu imienia. Ich komentarze zawsze czekają na zatwierdzenie",
+  "settings.moderation.title": "Wstrzymuj nowe komentarze do zatwierdzenia",
+  "settings.moderation.description": "Czekają również komentarze zalogowanych osób, które nie są redaktorami",
+  "settings.anonymousRead.title": "Odwiedzający mogą czytać komentarze",
+  "settings.anonymousRead.description": "Osoby niezalogowane widzą zatwierdzone komentarze",
+  "settings.snapshot.title": "Dołączaj zatwierdzone komentarze do opublikowanych stron",
+  "settings.snapshot.description": "Hosting statyczny pokazuje komentarze w stanie z chwili publikacji",
+  "settings.maxPerHour.title": "Komentarze odwiedzających na godzinę",
+  "settings.maxPerHour.description": "Największa liczba przyjmowana przez całą witrynę w ciągu godziny; 0 oznacza brak limitu",
+  "admin.panel.title": "Komentarze",
+  "admin.panel.group": "Treść"
+}

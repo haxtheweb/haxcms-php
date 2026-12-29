@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Редактордан Pokémon іздеп, оларды көрсеткіштері, қабілеттері мен дауыстары бар интерактивті карталар ретінде кірістіріңіз.",
+  "settings.apiBase.title": "PokeAPI мекенжайы",
+  "settings.apiBase.description": "Өзіңіздің PokeAPI көшірмеңізді іске қоспаған болсаңыз, https://pokeapi.co/api/v2 күйінде қалдырыңыз",
+  "settings.apiKey.title": "Айна кілті",
+  "settings.apiKey.description": "Тек кілт сұрайтын, өзіңіз орналастырған айнаға арналған. PokeAPI-дің өзіне кілт қажет емес. Серверде сақталады, тек айнаға жіберіледі",
+  "settings.apiKeyHeader.title": "Айна кілтінің тақырыпшасы",
+  "settings.apiKeyHeader.description": "Айна кілтті оқитын сұрау тақырыпшасы",
+  "settings.cacheHours.title": "Pokémon тізімін сақтау мерзімі (сағат)",
+  "settings.cacheHours.description": "PokeAPI клиенттерден кэштеуді сұрайды. Сақталған тізім осы мерзімге жеткенше іздеулер соны пайдаланады"
+}

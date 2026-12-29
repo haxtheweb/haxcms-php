@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Triển khai bằng rsync",
+  "plugin.description": "Sao chép trang web lên máy chủ web của riêng bạn bằng rsync, từ nút Deploy now hoặc sau mỗi lần lưu.",
+  "settings.target.title": "Đích đến",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Cổng SSH",
+  "settings.privateKey.title": "Khóa riêng tư SSH",
+  "settings.privateKey.description": "Chỉ lưu trên máy chủ và không bao giờ hiện lại",
+  "settings.deployOnCommit.title": "Triển khai sau mỗi lần lưu",
+  "settings.deployOnCommit.description": "Sao chép trang web mỗi khi có thay đổi được lưu",
+  "settings.dryRun.title": "Chạy thử",
+  "settings.dryRun.description": "Cho xem những gì sẽ được sao chép mà không sao chép",
+  "admin.panel.title": "Triển khai bằng rsync",
+  "admin.panel.group": "Xuất bản"
+}

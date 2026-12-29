@@ -1,0 +1,17 @@
+{
+  "comments": "评论",
+  "noneYet": "还没有评论。",
+  "someone": "某位访客",
+  "waiting": "等待审核",
+  "afterApproval": "编辑批准后，你的姓名和评论会显示在这里。",
+  "post": "发表评论",
+  "add": "添加评论",
+  "yourName": "你的姓名",
+  "leaveEmpty": "此处请留空",
+  "nameFirst": "请先填写姓名。",
+  "commentFirst": "请先写下评论。",
+  "notReached": "内容未能送达站点。请检查网络连接后重试。",
+  "notTaken": "站点暂时无法接收你的评论。请稍后再试。",
+  "thanksWaiting": "谢谢。你的评论正在等待审核。",
+  "posted": "你的评论已发布。"
+}

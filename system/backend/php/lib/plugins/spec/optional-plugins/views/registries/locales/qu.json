@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Qhawakuna",
+  "plugin.description": "Huk kitipa p'anqankunamanta, unanchankunamanta, huk pukyukunamantapas listakunata waqaychan, mayqin p'anqapas rikuchinanpaq.",
+  "plugin.staticFallback": "Mana kuyuq copiakuna qhipa kaq qillqa lluqsichiypi kasqanta rikuchin.",
+  "admin.panel.title": "Qhawakuna",
+  "admin.panel.group": "Ukhunpi kaq",
+  "dashboard.views-menu.label": "Qhawakuna"
+}

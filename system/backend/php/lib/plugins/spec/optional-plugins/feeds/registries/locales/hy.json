@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS և Atom հոսքեր",
+  "plugin.description": "Հրապարակում է rss.xml և atom.xml ֆայլերը ամենանոր էջերով, որպեսզի ընթերցողները կարողանան հետևել կայքին։",
+  "settings.limit.title": "Էջերի քանակը հոսքում",
+  "settings.limit.description": "Ամենանոր էջերն ըստ ստեղծման ամսաթվի",
+  "settings.fullContent.title": "Էջի ամբողջ բովանդակությունը Atom-ում",
+  "settings.fullContent.description": "Անջատված է՝ Atom-ը պարունակում է միայն ամփոփումը"
+}

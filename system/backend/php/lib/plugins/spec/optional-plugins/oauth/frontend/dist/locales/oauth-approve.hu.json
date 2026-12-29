@@ -1,0 +1,19 @@
+{
+  "signIn": "Bejelentkezés",
+  "userName": "Felhasználónév",
+  "password": "Jelszó",
+  "wrongPassword": "Ez a felhasználónév és jelszó nem működött.",
+  "notReached": "Ezt a webhelyet nem sikerült elérni. Próbálja újra.",
+  "signInToContinue": "Jelentkezzen be a folytatáshoz",
+  "appWants": "Egy alkalmazás az Ön nevében szeretné használni ezt a webhelyet. Jelentkezzen be, hogy lássa, mit kér.",
+  "cannotApprove": "Ez a kérés nem hagyható jóvá",
+  "nothingApproved": "Semmi sem lett jóváhagyva. Bezárhatja ezt az oldalt.",
+  "approve": "Jóváhagyás",
+  "doNotApprove": "Elutasítás",
+  "approved": "Jóváhagyva",
+  "notApproved": "Nincs jóváhagyva",
+  "goingBack": "Visszairányítjuk az alkalmazáshoz.",
+  "answerNotReached": "Ez nem jutott el erre a webhelyre. Próbálja újra.",
+  "letApp": "Engedélyezi, hogy a(z) {app} az Ön nevében használja ezt a webhelyet?",
+  "ifYouApprove": "Ha jóváhagyja, visszakerül ide: {address}. Az alkalmazás a saját maga által megadott nevet használja; ez a webhely nem ellenőrizte. Ezt bármikor visszavonhatja itt: Bővítmények, OAuth."
+}

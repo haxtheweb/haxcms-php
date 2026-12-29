@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ Pokémon ਖੋਜੋ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਅੰਕੜਿਆਂ, ਯੋਗਤਾਵਾਂ ਅਤੇ ਆਵਾਜ਼ਾਂ ਵਾਲੇ ਇੰਟਰਐਕਟਿਵ ਕਾਰਡਾਂ ਵਜੋਂ ਪਾਓ।",
+  "settings.apiBase.title": "PokeAPI ਪਤਾ",
+  "settings.apiBase.description": "ਜੇ ਤੁਸੀਂ PokeAPI ਦੀ ਆਪਣੀ ਕਾਪੀ ਨਹੀਂ ਚਲਾਉਂਦੇ ਤਾਂ https://pokeapi.co/api/v2 ਹੀ ਰਹਿਣ ਦਿਓ",
+  "settings.apiKey.title": "ਮਿਰਰ ਕੁੰਜੀ",
+  "settings.apiKey.description": "ਸਿਰਫ਼ ਖੁਦ ਹੋਸਟ ਕੀਤੇ ਉਸ ਮਿਰਰ ਲਈ ਜੋ ਕੁੰਜੀ ਮੰਗਦਾ ਹੈ। PokeAPI ਨੂੰ ਖੁਦ ਕਿਸੇ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ। ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ, ਸਿਰਫ਼ ਮਿਰਰ ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ",
+  "settings.apiKeyHeader.title": "ਮਿਰਰ ਕੁੰਜੀ ਹੈੱਡਰ",
+  "settings.apiKeyHeader.description": "ਉਹ ਰਿਕੁਐਸਟ ਹੈੱਡਰ ਜਿਸ ਤੋਂ ਮਿਰਰ ਕੁੰਜੀ ਪੜ੍ਹਦਾ ਹੈ",
+  "settings.cacheHours.title": "Pokémon ਸੂਚੀ ਇੰਨੇ ਘੰਟੇ ਰੱਖੋ",
+  "settings.cacheHours.description": "PokeAPI ਕਲਾਇੰਟਾਂ ਨੂੰ ਕੈਸ਼ ਕਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ। ਸਟੋਰ ਕੀਤੀ ਸੂਚੀ ਇੰਨੀ ਪੁਰਾਣੀ ਹੋਣ ਤੱਕ ਖੋਜਾਂ ਉਸੇ ਨੂੰ ਵਰਤਦੀਆਂ ਹਨ"
+}

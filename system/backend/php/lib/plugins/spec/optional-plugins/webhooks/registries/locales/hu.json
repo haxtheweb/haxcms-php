@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookok",
+  "plugin.description": "Aláírt JSON-üzenetet küld az Ön URL-címeire, amikor egy oldal vagy a webhely megváltozik.",
+  "settings.endpoints.title": "Címzettek",
+  "settings.endpoints.description": "Soronként egy https URL-cím",
+  "settings.secret.title": "Aláírási titkos kulcs",
+  "settings.secret.description": "Minden üzenet tartalmazza ezt: X-HAX-Signature: sha256=<HMAC of the body>"
+}

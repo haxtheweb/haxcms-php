@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Režim údržby",
+  "plugin.description": "Zobrazuje návštěvníkům stránku o údržbě a pozastavuje akce pluginů a naplánované úlohy, zatímco správci pracují.",
+  "settings.on.title": "Režim údržby zapnut",
+  "settings.message.title": "Zpráva pro návštěvníky",
+  "settings.pauseJobs.title": "Pozastavit naplánované úlohy"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Jajak pendapat cepat",
+  "plugin.description": "Blok jajak pendapat yang suaranya dihitung di server, dengan hasil untuk pelajar jika jajak pendapat mengizinkan dan pengaturan ulang untuk editor.",
+  "plugin.staticFallback": "Salinan statis tetap menampilkan jajak pendapat dan menyimpan suara pembaca di peramban tersebut; menghitung suara dan menampilkan hasil memerlukan server.",
+  "settings.anonymousVoting.title": "Izinkan pengunjung memberi suara tanpa masuk",
+  "settings.anonymousVoting.description": "Aktif: peramban pengunjung mendapat kunci acak agar satu peramban dihitung sekali (disimpan hanya sebagai hash). Nonaktif: hanya orang yang sudah masuk yang dapat memberi suara",
+  "settings.maxPerHour.title": "Suara terbanyak per jam",
+  "settings.maxPerHour.description": "Penangkal banjir kiriman untuk seluruh situs, dihitung tanpa mencatat siapa yang memberi suara. 0 menonaktifkannya",
+  "admin.panel.title": "Jajak pendapat cepat",
+  "admin.panel.group": "Konten",
+  "dashboard.quick-poll-clear.label": "Hapus suara jajak pendapat",
+  "dashboard.quick-poll-clear.action.confirm": "Hapus semua suara dalam jajak pendapat di halaman ini? Orang dapat memberi suara lagi sesudahnya.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} suara dihapus",
+  "dashboard.quick-poll-insights.label": "Jajak pendapat",
+  "dashboard.quick-poll-insights.action.title": "Hasil jajak pendapat",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Jajak pendapat yang sudah ada suaranya"
+}

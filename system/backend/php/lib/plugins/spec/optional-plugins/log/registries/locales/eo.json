@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Protokolo",
+  "plugin.description": "Konservas historion de servilflankaj avertoj kaj eraroj de HAXcms kaj ĝiaj kromprogramoj, kun ekrano por foliumi, forigi kaj eksporti ĝin.",
+  "settings.maxEntries.title": "Konservotaj eroj",
+  "settings.maxEntries.description": "La plej malnovaj eroj estas forigataj preter ĉi tiu nombro",
+  "settings.level.title": "Plej malalta konservata nivelo",
+  "settings.level.description": "Defaŭlte avertoj kaj eraroj; «Informo» konservas ĉion, por observi lokan instalaĵon dum vi laboras",
+  "settings.level.options.info": "Informo",
+  "settings.level.options.warn": "Avertoj",
+  "settings.level.options.error": "Eraroj",
+  "settings.traces.title": "Registri spurojn",
+  "settings.traces.description": "Konservi la spuron de ĉiu transakcio: ĉiun hokon, la konservan amplekson, la ŝlosadon de la retejo kaj ĉiun dosieron legitan aŭ skribitan. Por loka instalaĵo aŭ testa instalaĵo dum vi laboras; defaŭlte malŝaltita",
+  "settings.maxTraces.title": "Konservotaj spuroj",
+  "settings.maxTraces.description": "La plej malnovaj spuroj estas forigataj preter ĉi tiu nombro",
+  "admin.panel.title": "Protokolo",
+  "admin.panel.group": "Administrado"
+}

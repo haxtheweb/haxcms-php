@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Sākuma metadatu importēšana (YAML, TOML, JSON)",
+  "plugin.description": "Nolasa lapu sākuma metadatus un vietnes konfigurāciju (YAML, TOML vai JSON) kā datus vietņu importētājiem."
+}

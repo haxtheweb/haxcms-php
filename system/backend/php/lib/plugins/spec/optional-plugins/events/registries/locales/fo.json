@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Tiltøk",
+  "plugin.description": "Savnar tiltøk og støð hjá einari heimasíðu á einum staði, vísir tey á hvørji síðu sum helst og letur fólk tekna hald í teirra egna álmanakka.",
+  "plugin.staticFallback": "Statisk avrit vísa tiltøkini og hava álmanakkafílurnar við, sum tær vóru, tá ið seinast varð útgivið; at rætta tiltøk krevur ambætaran.",
+  "settings.timeZone.title": "Tíðarøki",
+  "settings.timeZone.description": "Tíðarøkið, sum klokkutíðir verða skrivaðar og vístar í, t.d. America/New_York",
+  "admin.panel.title": "Tiltøk",
+  "admin.panel.group": "Innihald"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "បន្ថែម Google Analytics ទៅទំព័រដែលបានបោះពុម្ពផ្សាយ បន្ទាប់ពីភ្ញៀវចូលមើលយល់ព្រម ដោយប្រើលេខសម្គាល់ការវាស់វែងដែលកំណត់សម្រាប់គេហទំព័រនីមួយៗ។",
+  "settings.measurementId.title": "ID របស់ Google Analytics",
+  "settings.measurementId.description": "លេខសម្គាល់ការវាស់វែងរបស់អ្នក (G-XXXXXXXXXX ឬទម្រង់ចាស់ UA-XXXXX-Y)។ ការវិភាគផ្ទុកឡើងតែបន្ទាប់ពីភ្ញៀវចូលមើលយល់ព្រមប៉ុណ្ណោះ។"
+}

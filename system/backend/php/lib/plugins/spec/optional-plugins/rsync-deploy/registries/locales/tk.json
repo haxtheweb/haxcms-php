@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync bilen ýerleşdirme",
+  "plugin.description": "Saýty «Deploy now» düwmesi bilen ýa-da her ýatda saklanandan soň rsync arkaly öz web serweriňize göçürýär.",
+  "settings.target.title": "Barmaly ýeri",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH porty",
+  "settings.privateKey.title": "SSH şahsy açary",
+  "settings.privateKey.description": "Diňe serwerde saklanýar we gaýdyp görkezilmeýär",
+  "settings.deployOnCommit.title": "Her ýatda saklanandan soň ýerleşdir",
+  "settings.deployOnCommit.description": "Her gezek üýtgetme ýatda saklananda saýty göçürýär",
+  "settings.dryRun.title": "Synag işledişi",
+  "settings.dryRun.description": "Göçürmezden, nämäniň göçüriljekdigini görkez",
+  "admin.panel.title": "rsync bilen ýerleşdirme",
+  "admin.panel.group": "Çap etmek"
+}

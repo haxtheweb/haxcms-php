@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ค้นหา YouTube จากตัวแก้ไขและแทรกวิดีโอ พร้อมดูความยาวและคำบรรยายของวิดีโอในรายงาน คีย์ API จะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "คีย์ YouTube Data API",
+  "settings.apiKey.description": "ขอจากคอนโซล Google Cloud (YouTube Data API v3) เก็บไว้บนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

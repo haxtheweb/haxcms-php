@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Yorumlar",
+  "plugin.description": "Okurların sayfa sonunda yorum yapmasını sağlar. Ziyaretçi yorumları, bir editör onaylayana kadar bekler.",
+  "plugin.staticFallback": "Statik kopyalar, onaylanan yorumları yayımlama anındaki hâliyle gösterir; yorum göndermek ve denetlemek için sunucu gerekir.",
+  "settings.guestComments.title": "Ziyaretçiler yorum yapabilsin",
+  "settings.guestComments.description": "Oturum açmamış kişiler adlarını yazarak yorum yapabilir. Yorumları her zaman inceleme bekler",
+  "settings.moderation.title": "Yeni yorumları incelemeye al",
+  "settings.moderation.description": "Oturum açmış ama editör olmayan kişilerin yorumları da bekler",
+  "settings.anonymousRead.title": "Ziyaretçiler yorumları okuyabilsin",
+  "settings.anonymousRead.description": "Oturum açmamış kişiler onaylanmış yorumları görür",
+  "settings.snapshot.title": "Onaylanmış yorumları yayımlanan sayfalara ekle",
+  "settings.snapshot.description": "Statik barındırmada yorumlar yayımlama anındaki hâliyle görünür",
+  "settings.maxPerHour.title": "Saatlik ziyaretçi yorumu",
+  "settings.maxPerHour.description": "Tüm sitenin bir saatte kabul ettiği en fazla yorum sayısı; sınır olmaması için 0",
+  "admin.panel.title": "Yorumlar",
+  "admin.panel.group": "İçerik"
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Lleoli gydag rsync",
+  "plugin.description": "Yn copïo'r wefan i'ch gweinydd gwe eich hun gydag rsync, o fotwm \"Deploy now\" neu ar ôl pob cadw.",
+  "settings.target.title": "Cyrchfan",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porth SSH",
+  "settings.privateKey.title": "Allwedd breifat SSH",
+  "settings.privateKey.description": "Wedi'i storio ar y gweinydd yn unig a byth yn cael ei dangos eto",
+  "settings.deployOnCommit.title": "Lleoli ar ôl pob cadw",
+  "settings.deployOnCommit.description": "Yn copïo'r wefan bob tro y caiff newid ei gadw",
+  "settings.dryRun.title": "Rhediad prawf",
+  "settings.dryRun.description": "Dangos beth fyddai'n cael ei gopïo heb gopïo",
+  "admin.panel.title": "Lleoli gydag rsync",
+  "admin.panel.group": "Cyhoeddi"
+}

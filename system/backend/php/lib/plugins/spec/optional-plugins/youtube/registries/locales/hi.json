@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "संपादक से YouTube पर खोजें और वीडियो डालें, और रिपोर्ट में उनकी अवधि और कैप्शन देखें। API कुंजी सर्वर पर ही रहती है।",
+  "settings.apiKey.title": "YouTube Data API कुंजी",
+  "settings.apiKey.description": "Google Cloud कंसोल से (YouTube Data API v3)। सर्वर पर रखी जाती है; ब्राउज़र को कभी नहीं भेजी जाती।"
+}

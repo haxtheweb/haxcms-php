@@ -1,0 +1,17 @@
+{
+  "loading": "Ngemot {name}…",
+  "error": "Ora bisa ngemot “{name}”. Priksa jeneng utawa nomere.",
+  "empty": "Pilih Pokémon miturut jeneng utawa nomer.",
+  "hp": "HP",
+  "number": "Nomer {n}",
+  "artwork": "Gambar {name}",
+  "showBack": "Tampilake statistik",
+  "showFront": "Tampilake ngarep",
+  "cry": "Puter swarane",
+  "stats": "Statistik dhasar",
+  "abilities": "Kabisan",
+  "hidden": "didhelikake",
+  "height": "Dhuwur",
+  "weight": "Bobot",
+  "types": "Tipe"
+}

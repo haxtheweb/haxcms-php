@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Iimbono",
+  "plugin.description": "Igcina uluhlu lwamaphepha, iithegi neminye imithombo yesayithi ukuze naliphi na iphepha liyibonise.",
+  "plugin.staticFallback": "Iikopi ezimileyo zibonisa oko bekukho kupapasho lokugqibela.",
+  "admin.panel.title": "Iimbono",
+  "admin.panel.group": "Umxholo",
+  "dashboard.views-menu.label": "Iimbono"
+}

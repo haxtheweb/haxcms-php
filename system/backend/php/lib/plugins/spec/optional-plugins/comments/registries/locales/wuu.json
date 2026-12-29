@@ -1,0 +1,17 @@
+{
+  "plugin.title": "评论",
+  "plugin.description": "让读者辣页面末尾发评论。访客个评论要等编辑批准。",
+  "plugin.staticFallback": "静态副本显示发布辰光已经批准个评论；发评论搭审核要用服务器。",
+  "settings.guestComments.title": "访客好评论",
+  "settings.guestComments.description": "呒没登录个人好写个名字评论。伊拉个评论总归要等审核",
+  "settings.moderation.title": "新评论先扣牢等审核",
+  "settings.moderation.description": "登录仔但勿是编辑个人发个评论也要等",
+  "settings.anonymousRead.title": "访客好看评论",
+  "settings.anonymousRead.description": "呒没登录个人好看到批准过个评论",
+  "settings.snapshot.title": "发布个页面里包括批准过个评论",
+  "settings.snapshot.description": "静态托管显示发布辰光个评论",
+  "settings.maxPerHour.title": "每个钟头个访客评论数",
+  "settings.maxPerHour.description": "整个网站一个钟头最多收几条；0 表示勿限",
+  "admin.panel.title": "评论",
+  "admin.panel.group": "内容"
+}

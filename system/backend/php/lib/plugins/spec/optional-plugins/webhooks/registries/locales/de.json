@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Sendet eine signierte JSON-Nachricht an deine eigenen URLs, sobald sich eine Seite oder die Website ändert.",
+  "settings.endpoints.title": "Senden an",
+  "settings.endpoints.description": "Eine https-URL pro Zeile",
+  "settings.secret.title": "Signaturgeheimnis",
+  "settings.secret.description": "Jede Nachricht enthält X-HAX-Signature: sha256=<HMAC of the body>"
+}

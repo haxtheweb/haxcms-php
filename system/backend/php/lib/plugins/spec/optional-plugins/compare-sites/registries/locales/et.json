@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Võrdle saite",
+  "plugin.description": "Näitab lehekülg lehekülje haaval, mille poolest sarnased saidid erinevad ja milline on tõenäoliselt põhisait. See ei muuda kunagi ühtegi saiti.",
+  "admin.panel.title": "Võrdle saite",
+  "admin.panel.group": "Haldus"
+}

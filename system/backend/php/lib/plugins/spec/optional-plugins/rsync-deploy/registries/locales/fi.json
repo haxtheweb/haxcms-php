@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-vienti",
+  "plugin.description": "Kopioi sivuston omalle verkkopalvelimellesi rsyncillä Deploy now -painikkeesta tai jokaisen tallennuksen jälkeen.",
+  "settings.target.title": "Kohde",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-portti",
+  "settings.privateKey.title": "Yksityinen SSH-avain",
+  "settings.privateKey.description": "Tallennetaan vain palvelimelle eikä näytetä enää koskaan",
+  "settings.deployOnCommit.title": "Vie palvelimelle jokaisen tallennuksen jälkeen",
+  "settings.deployOnCommit.description": "Kopioi sivuston aina, kun muutos tallennetaan",
+  "settings.dryRun.title": "Koeajo",
+  "settings.dryRun.description": "Näytä, mitä kopioitaisiin, kopioimatta mitään",
+  "admin.panel.title": "rsync-vienti",
+  "admin.panel.group": "Julkaiseminen"
+}

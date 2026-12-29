@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Sondaggio",
+    "description": "Una domanda senza risposta giusta, in cui conta vedere come hanno risposto tutti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Domanda",
+        "description": "Che cosa viene chiesto a tutti. Non c'è una risposta giusta."
+      },
+      {
+        "property": "options",
+        "title": "Opzioni",
+        "description": "Le scelte su cui votare. Aggiungine almeno due.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opzione"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Mostra i risultati",
+        "description": "Quando uno studente vede come hanno votato tutti.",
+        "options": {
+          "after": "Dopo il voto",
+          "closed": "Dopo la chiusura del sondaggio",
+          "never": "Solo al docente"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Chiusura",
+        "description": "Data e ora in cui le votazioni terminano. Lascia vuoto per un sondaggio che resta aperto."
+      },
+      {
+        "property": "allowChange",
+        "title": "Consenti di cambiare il voto",
+        "description": "Permetti a uno studente di cambiare il proprio voto durante la stessa visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Indirizzo dei risultati",
+        "description": "Lascia vuoto su un sito HAXcms: il plugin Sondaggio rapido inserisce il proprio indirizzo. Altrimenti, un indirizzo http o https che conta i voti e risponde con i totali."
+      }
+    ]
+  }
+}

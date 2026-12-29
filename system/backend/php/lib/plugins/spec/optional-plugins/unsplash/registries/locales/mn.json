@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Засварлагчаас Unsplash-аас хайж, нээлттэй зураг оруулна. Хандалтын түлхүүр сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "Unsplash хандалтын түлхүүр",
+  "settings.apiKey.description": "Сервер дээр хадгалагдана; хөтөч рүү хэзээ ч илгээхгүй"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ses berişlik",
+    "description": "Dogry jogaby ýok, maksady her kimiň nähili jogap berendigini görmek bolan sorag."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Sorag",
+        "description": "Hemmeden soralýan sorag. Dogry jogap ýok."
+      },
+      {
+        "property": "options",
+        "title": "Wariantlar",
+        "description": "Ses berilýän wariantlar. Azyndan iki sanysyny goşuň.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Wariant"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Netijeleriň görkezilýän wagty",
+        "description": "Okuwçynyň her kimiň nähili ses berendigini haçan görýändigi.",
+        "options": {
+          "after": "Ses berenden soň",
+          "closed": "Ses berişlik ýapylandan soň",
+          "never": "Diňe mugallym"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ýapylýan wagty",
+        "description": "Ses bermegiň tamamlanýan senesi we wagty. Ses berişlik açyk galar ýaly boş goýuň."
+      },
+      {
+        "property": "allowChange",
+        "title": "Sesi üýtgetmäge rugsat ber",
+        "description": "Okuwçy şol bir girişde sesini üýtgedip bilýär."
+      },
+      {
+        "property": "endpoint",
+        "title": "Netijeleriň salgysy",
+        "description": "HAXcms saýtynda boş goýuň: «Çalt ses berişlik» plugini öz salgysyny doldurýar. Bolmasa, sesleri sanap, jemini jogap hökmünde gaýtarýan http ýa-da https salgysyny ýazyň."
+      }
+    ]
+  }
+}

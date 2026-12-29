@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Žodynėlis",
+  "plugin.description": "Tvarko svetainės žodynėlį ir paaiškina kiekvieną terminą ten, kur jis pirmą kartą pasirodo puslapyje.",
+  "plugin.staticFallback": "Paskelbtuose puslapiuose kiekvienas apibrėžimas yra pačiame puslapyje; serverio reikia tik žodynėliui redaguoti.",
+  "cli.list.summary": "Išvardyti svetainės žodynėlį"
+}

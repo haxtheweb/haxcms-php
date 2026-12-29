@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM कोर्स",
+  "plugin.description": "साइट में SCORM पैकेज जोड़ता है और उसे पेज पर चलाता है, हर शिक्षार्थी का स्थान और परिणाम सुरक्षित रखते हुए।",
+  "plugin.staticFallback": "स्टैटिक प्रतियाँ कोर्स चलाती हैं और हर शिक्षार्थी का स्थान उसके ब्राउज़र में रखती हैं; पैकेज जोड़ने के लिए सर्वर चाहिए।",
+  "admin.panel.title": "SCORM कोर्स",
+  "admin.panel.group": "सामग्री",
+  "merlin.scorm-add-course.option.title": "SCORM कोर्स जोड़ें",
+  "merlin.scorm-add-course.option.value.placeholder": "इस साइट पर कोई कोर्स खोजें"
+}

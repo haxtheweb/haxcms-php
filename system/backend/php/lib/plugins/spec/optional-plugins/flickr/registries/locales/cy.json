@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Chwiliwch Flickr o'r golygydd a mewnosodwch luniau, wedi'u hidlo yn ôl trwydded. Mae'r allwedd API yn aros ar y gweinydd.",
+  "settings.apiKey.title": "Allwedd API Flickr",
+  "settings.apiKey.description": "Wedi'i storio ar y gweinydd; byth yn cael ei anfon i borwyr"
+}

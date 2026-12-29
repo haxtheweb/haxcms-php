@@ -1,0 +1,8 @@
+{
+  "plugin.title": "HAX ile remiksle düğmesi",
+  "plugin.description": "Her sayfanın alt bilgisine \"HAX ile remiksle\" düğmesi ekler; böylece ziyaretçiler, lisansı izin veriyorsa sitenin bir kopyasını HAX'te açabilir.",
+  "plugin.enableOptions.region.title": "Düğmenin yeri",
+  "plugin.enableOptions.region.description": "Site temasının alt bilgi bölgesi. Çoğu temada ana alt bilgi bulunur; bazılarında ikinci bir alt bilgi de vardır.",
+  "plugin.enableOptions.region.options.footerPrimary": "Alt bilgi",
+  "plugin.enableOptions.region.options.footerSecondary": "İkinci alt bilgi"
+}

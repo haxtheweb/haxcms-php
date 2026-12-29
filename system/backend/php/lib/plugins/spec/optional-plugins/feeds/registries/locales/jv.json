@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feed RSS lan Atom",
+  "plugin.description": "Nerbitake rss.xml lan atom.xml isi kaca paling anyar, supaya pamaca bisa ngetutake situs.",
+  "settings.limit.title": "Kaca ing feed",
+  "settings.limit.description": "Kaca paling anyar miturut tanggal digawe",
+  "settings.fullContent.title": "Isi kaca lengkap ing Atom",
+  "settings.fullContent.description": "Mati: Atom mung nggawa ringkesan"
+}

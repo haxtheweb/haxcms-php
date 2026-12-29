@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "પેજ પ્રતિસાદ",
+    "description": "વાચકોને પૂછે છે કે પેજ મદદરૂપ થયું કે નહીં અને તેમનો જવાબ સાઇટ ટીમને મોકલે છે"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "પ્રશ્ન",
+        "description": "ખાલી રાખવાથી સાઇટનો પ્રશ્ન"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“હા” બટન",
+        "description": "ખાલી રાખવાથી સાઇટનું લેબલ"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“ના” બટન",
+        "description": "ખાલી રાખવાથી સાઇટનું લેબલ"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "ટિપ્પણી બૉક્સ છુપાવો"
+      },
+      {
+        "attribute": "repeat",
+        "title": "વાચકને એ જ મુલાકાતમાં ફરી જવાબ આપવા દો"
+      }
+    ]
+  }
+}

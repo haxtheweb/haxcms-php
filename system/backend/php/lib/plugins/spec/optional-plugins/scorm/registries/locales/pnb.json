@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM کورس",
+  "plugin.description": "سائٹ وچ SCORM پیکج پاؤندا اے تے ایہنوں صفحے تے چلاؤندا اے، ہر سکھن والے دی تھاں تے نتیجہ رکھدے ہوئے۔",
+  "plugin.staticFallback": "سٹیٹک کاپیاں کورس چلاؤندیاں نیں تے ہر سکھن والے دی تھاں اوہدے براؤزر وچ رکھدیاں نیں؛ پیکج پاون لئی سرور دی لوڑ اے۔",
+  "admin.panel.title": "SCORM کورس",
+  "admin.panel.group": "مواد",
+  "merlin.scorm-add-course.option.title": "SCORM کورس پاؤ",
+  "merlin.scorm-add-course.option.value.placeholder": "ایس سائٹ تے کورس لبھو"
+}

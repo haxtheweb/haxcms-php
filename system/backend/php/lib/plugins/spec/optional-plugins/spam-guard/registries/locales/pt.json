@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Proteção contra spam",
+  "plugin.description": "Recusa comentários com links demais e retém para revisão os que têm palavras bloqueadas.",
+  "settings.maxLinks.title": "Links permitidos em um comentário",
+  "settings.blockedWords.title": "Reter comentários que contenham",
+  "settings.blockedWords.description": "Uma palavra ou frase por linha; comentários correspondentes aguardam revisão"
+}

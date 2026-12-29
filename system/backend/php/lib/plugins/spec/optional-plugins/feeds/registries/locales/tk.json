@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS we Atom lentalary",
+  "plugin.description": "Iň täze sahypalar bilen rss.xml we atom.xml faýllaryny çap edýär, şonda okyjylar saýty yzarlap bilýär.",
+  "settings.limit.title": "Lentadaky sahypalar",
+  "settings.limit.description": "Döredilen senesi boýunça iň täze sahypalar",
+  "settings.fullContent.title": "Atom-da sahypanyň doly mazmuny",
+  "settings.fullContent.description": "Öçük: Atom diňe gysgaça mazmuny saklaýar"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Tapukuy",
+    "description": "Mana chiqap kutichiyniyuq tapukuy, llapanpa imayna kutichisqanta qhawanapaq."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Tapukuy",
+        "description": "Llapanman tapusqa. Manam chiqap kutichiy kanchu."
+      },
+      {
+        "property": "options",
+        "title": "Akllanakuna",
+        "description": "Votanapaq akllanakuna. Aswan pisi iskayta yapay.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Akllana"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Lluqsiyninkuna rikurin",
+        "description": "Hayk'aq yachakuq llapanpa imayna votasqanta rikun.",
+        "options": {
+          "after": "Votasqa qhipa",
+          "closed": "Tapukuy wichq'asqa qhipa",
+          "never": "Yachachiqllapaq"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Wichq'akun",
+        "description": "Votay sayanan p'unchaw horapas. Kichasqa qhipaq tapukuypaq ch'usaqta saqiy."
+      },
+      {
+        "property": "allowChange",
+        "title": "Voto tikrayta saqiy",
+        "description": "Yachakuqta kikin watukuypi votonta tikrayta saqiy."
+      },
+      {
+        "property": "endpoint",
+        "title": "Lluqsiyninkunapa direccion",
+        "description": "HAXcms kitipi ch'usaqta saqiy: Utqay tapukuy pluginmi kikinpa direccionninta hunt'achin. Mana chayqa, votokunata yupaq, llapan yupaywan kutichiq http utaq https direccion."
+      }
+    ]
+  }
+}

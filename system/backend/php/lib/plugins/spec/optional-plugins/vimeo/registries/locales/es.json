@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Busca en Vimeo desde el editor e inserta vídeos. El token de acceso se queda en el servidor.",
+  "settings.apiKey.title": "Token de acceso de Vimeo",
+  "settings.apiKey.description": "Se guarda en el servidor; nunca se envía a los navegadores"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Sicht vum Editor aus op Unsplash a setzt fräi Fotoen an. Den Zougangsschlëssel bleift um Server.",
+  "settings.apiKey.title": "Unsplash-Zougangsschlëssel",
+  "settings.apiKey.description": "Gëtt um Server gespäichert; gëtt ni un d'Browser geschéckt"
+}

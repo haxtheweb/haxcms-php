@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Prutezzione contr'à u spam",
+  "plugin.description": "Ricusa i cummenti cù troppi ligami è tene in attesa di rilettura quelli cù parolle bluccate.",
+  "settings.maxLinks.title": "Ligami permessi in un cummentu",
+  "settings.blockedWords.title": "Tene in attesa i cummenti chì cuntenenu",
+  "settings.blockedWords.description": "Una parolla o una sprissione per linea; i cummenti chì currispondenu aspettanu d'esse riletti"
+}

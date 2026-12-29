@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "页面或者网站一有变化，就向侬指定个 URL 发一条签过名个 JSON 消息。",
+  "settings.endpoints.title": "发到",
+  "settings.endpoints.description": "一行一个 https URL",
+  "settings.secret.title": "签名密钥",
+  "settings.secret.description": "每条消息侪带 X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Caută pe YouTube din editor, inserează videoclipuri și vezi în Rapoarte durata și subtitrările lor. Cheia API rămâne pe server.",
+  "settings.apiKey.title": "Cheie YouTube Data API",
+  "settings.apiKey.description": "Din consola Google Cloud (YouTube Data API v3). Păstrată pe server; nu este trimisă niciodată către browsere."
+}

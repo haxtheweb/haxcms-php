@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamdan himoya",
+  "plugin.description": "Havolalari juda koʻp izohlarni rad etadi, taqiqlangan soʻzli izohlarni esa tekshiruv uchun ushlab turadi.",
+  "settings.maxLinks.title": "Izohda ruxsat etilgan havolalar soni",
+  "settings.blockedWords.title": "Quyidagilar bor izohlarni ushlab turish",
+  "settings.blockedWords.description": "Har qatorda bitta soʻz yoki ibora; mos kelgan izohlar tekshiruv kutadi"
+}

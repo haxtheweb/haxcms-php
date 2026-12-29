@@ -1,0 +1,8 @@
+{
+  "plugin.title": "వీక్షణలు",
+  "plugin.description": "ఏ పేజీ అయినా చూపగలిగేలా సైట్ పేజీలు, ట్యాగ్‌లు, ఇతర మూలాల జాబితాలను భద్రపరుస్తుంది.",
+  "plugin.staticFallback": "స్థిర ప్రతులు చివరి ప్రచురణ సమయంలో ఉన్నదాన్ని చూపుతాయి.",
+  "admin.panel.title": "వీక్షణలు",
+  "admin.panel.group": "కంటెంట్",
+  "dashboard.views-menu.label": "వీక్షణలు"
+}

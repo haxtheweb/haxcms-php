@@ -1,0 +1,9 @@
+{
+  "plugin.title": "活动",
+  "plugin.description": "集中管理站点的活动和场地，可在任意页面展示，访问者还能订阅到自己的日历中。",
+  "plugin.staticFallback": "静态副本显示上次发布时的活动并附带日历文件；编辑活动需要服务器。",
+  "settings.timeZone.title": "时区",
+  "settings.timeZone.description": "输入和显示时间所用的时区，例如 America/New_York",
+  "admin.panel.title": "活动",
+  "admin.panel.group": "内容"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed 점수",
+  "plugin.description": "속도, 접근성, 권장사항, SEO에 대한 Google의 Lighthouse 점수를 SEO 설정에 표시합니다. 무료 Google API 키가 필요하며, 키는 서버에만 남습니다.",
+  "settings.apiKey.title": "PageSpeed Insights API 키",
+  "settings.apiKey.description": "Google Cloud 콘솔에서 무료로 받을 수 있습니다. PageSpeed Insights API를 사용 설정한 다음 키를 만드세요. 키는 해당 API로만 제한하세요. 서버에 보관되며 브라우저로는 절대 전송되지 않습니다."
+}

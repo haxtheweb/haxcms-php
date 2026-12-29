@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Vendosje me rsync",
+  "plugin.description": "E kopjon sajtin në serverin tuaj të uebit me rsync, nga butoni “Deploy now” ose pas çdo ruajtjeje.",
+  "settings.target.title": "Destinacioni",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porta SSH",
+  "settings.privateKey.title": "Çelësi privat SSH",
+  "settings.privateKey.description": "Ruhet vetëm në server dhe nuk shfaqet më kurrë",
+  "settings.deployOnCommit.title": "Vendos pas çdo ruajtjeje",
+  "settings.deployOnCommit.description": "E kopjon sajtin sa herë që ruhet një ndryshim",
+  "settings.dryRun.title": "Ekzekutim prove",
+  "settings.dryRun.description": "Trego çfarë do të kopjohej, pa kopjuar",
+  "admin.panel.title": "Vendosje me rsync",
+  "admin.panel.group": "Publikimi"
+}

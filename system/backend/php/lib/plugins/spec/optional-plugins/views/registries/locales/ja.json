@@ -1,0 +1,8 @@
+{
+  "plugin.title": "表示回数",
+  "plugin.description": "サイトのページ、タグ、その他のソースの一覧を保存し、どのページにも表示できるようにします。",
+  "plugin.staticFallback": "静的コピーには、最後に公開した時点の内容が表示されます。",
+  "admin.panel.title": "表示回数",
+  "admin.panel.group": "コンテンツ",
+  "dashboard.views-menu.label": "表示回数"
+}

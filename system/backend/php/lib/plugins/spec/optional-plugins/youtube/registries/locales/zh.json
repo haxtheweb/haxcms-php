@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "在编辑器中搜索 YouTube 并插入视频，还可在报告中查看视频时长和字幕。API 密钥只保留在服务器上。",
+  "settings.apiKey.title": "YouTube Data API 密钥",
+  "settings.apiKey.description": "从 Google Cloud 控制台获取（YouTube Data API v3）。保存在服务器上，绝不发送给浏览器。"
+}

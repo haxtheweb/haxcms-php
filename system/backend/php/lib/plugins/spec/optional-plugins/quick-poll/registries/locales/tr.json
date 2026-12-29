@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Hızlı anket",
+  "plugin.description": "Oyları sunucuda sayılan, anket izin verdiğinde sonuçları öğrencilere gösteren ve editörlerin sıfırlayabildiği bir anket bloğu.",
+  "plugin.staticFallback": "Statik kopyalar anketi yine gösterir ve okurun oyunu o tarayıcıda saklar; oyları saymak ve sonuçları göstermek için sunucu gerekir.",
+  "settings.anonymousVoting.title": "Ziyaretçiler oturum açmadan oy verebilsin",
+  "settings.anonymousVoting.description": "Açık: tek tarayıcı bir kez sayılsın diye ziyaretçinin tarayıcısına rastgele bir anahtar verilir (yalnızca özet değeri olarak saklanır). Kapalı: yalnızca oturum açmış kişiler oy verebilir",
+  "settings.maxPerHour.title": "Saatlik en fazla oy",
+  "settings.maxPerHour.description": "Tüm site için aşırı gönderim koruması; kimin oy verdiği kaydedilmeden sayılır. 0 korumayı kapatır",
+  "admin.panel.title": "Hızlı anket",
+  "admin.panel.group": "İçerik",
+  "dashboard.quick-poll-clear.label": "Anket oylarını temizle",
+  "dashboard.quick-poll-clear.action.confirm": "Bu sayfadaki anketlerin tüm oyları temizlensin mi? Ardından insanlar yeniden oy verebilir.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} oy temizlendi",
+  "dashboard.quick-poll-insights.label": "Anketler",
+  "dashboard.quick-poll-insights.action.title": "Anket sonuçları",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Oy alan anketler"
+}

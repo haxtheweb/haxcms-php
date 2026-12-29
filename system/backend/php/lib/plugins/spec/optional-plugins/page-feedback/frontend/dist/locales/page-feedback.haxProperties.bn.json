@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "পৃষ্ঠা সম্পর্কে মতামত",
+    "description": "পৃষ্ঠাটি কাজে লেগেছে কি না পাঠকদের জিজ্ঞাসা করে এবং তাঁদের উত্তর সাইট টিমের কাছে পাঠায়"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "প্রশ্ন",
+        "description": "খালি রাখলে সাইটের প্রশ্ন"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "‘হ্যাঁ’ বোতাম",
+        "description": "খালি রাখলে সাইটের লেবেল"
+      },
+      {
+        "attribute": "no-label",
+        "title": "‘না’ বোতাম",
+        "description": "খালি রাখলে সাইটের লেবেল"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "মন্তব্যের বাক্স লুকান"
+      },
+      {
+        "attribute": "repeat",
+        "title": "পাঠককে একই ভিজিটে আবার উত্তর দিতে দিন"
+      }
+    ]
+  }
+}

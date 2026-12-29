@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Ön məlumatın idxalı (YAML, TOML, JSON)",
+  "plugin.description": "Sayt idxalçıları üçün səhifənin ön məlumatını və sayt konfiqurasiyasını (YAML, TOML və ya JSON) verilənlər kimi oxuyur."
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Hooldusrežiim",
+  "plugin.description": "Näitab külastajatele hoolduslehte ning peatab pluginate toimingud ja ajastatud tööd, kuni administraatorid töötavad.",
+  "settings.on.title": "Hooldusrežiim sees",
+  "settings.message.title": "Teade külastajatele",
+  "settings.pauseJobs.title": "Peata ajastatud tööd"
+}

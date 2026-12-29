@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Porównaj witryny",
+  "plugin.description": "Pokazuje strona po stronie, czym różnią się podobne witryny i która jest prawdopodobnie główna. Nigdy nie zmienia witryny.",
+  "admin.panel.title": "Porównaj witryny",
+  "admin.panel.group": "Administracja"
+}

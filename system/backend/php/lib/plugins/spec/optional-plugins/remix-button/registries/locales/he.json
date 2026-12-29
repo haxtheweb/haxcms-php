@@ -1,0 +1,8 @@
+{
+  "plugin.title": "כפתור ״רמיקס עם HAX״",
+  "plugin.description": "מוסיף כפתור ״רמיקס עם HAX״ לכותרת התחתונה של כל דף, כדי שמבקרים יוכלו לפתוח עותק של האתר ב-HAX כשהרישיון שלו מתיר זאת.",
+  "plugin.enableOptions.region.title": "מיקום הכפתור",
+  "plugin.enableOptions.region.description": "אזור הכותרת התחתונה בערכת הנושא של האתר. ברוב ערכות הנושא יש כותרת תחתונה ראשית; בחלקן יש גם שנייה.",
+  "plugin.enableOptions.region.options.footerPrimary": "כותרת תחתונה",
+  "plugin.enableOptions.region.options.footerSecondary": "כותרת תחתונה שנייה"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Arrangementer",
+  "plugin.description": "Samler arrangementene og stedene til et nettsted på ett sted, viser dem på hvilken som helst side og lar folk abonnere i sin egen kalender.",
+  "plugin.staticFallback": "Statiske kopier viser arrangementene og har med kalenderfilene slik de var ved siste publisering; redigering av arrangementer krever serveren.",
+  "settings.timeZone.title": "Tidssone",
+  "settings.timeZone.description": "Tidssonen som klokkeslett skrives inn og vises i, for eksempel America/New_York",
+  "admin.panel.title": "Arrangementer",
+  "admin.panel.group": "Innhold"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "אירועים",
+  "plugin.description": "שומר את האירועים ומקומות האירוע של אתר במקום אחד, מציג אותם בכל דף ומאפשר לאנשים להירשם אליהם בלוח השנה שלהם.",
+  "plugin.staticFallback": "עותקים סטטיים מציגים את האירועים וכוללים את קובצי לוח השנה כפי שהיו בפרסום האחרון; עריכת אירועים דורשת את השרת.",
+  "settings.timeZone.title": "אזור זמן",
+  "settings.timeZone.description": "אזור הזמן שבו מוקלדים ומוצגים הזמנים, למשל America/New_York",
+  "admin.panel.title": "אירועים",
+  "admin.panel.group": "תוכן"
+}

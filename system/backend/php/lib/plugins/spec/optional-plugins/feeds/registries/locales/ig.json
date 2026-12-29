@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feed RSS na Atom",
+  "plugin.description": "Na-ebipụta rss.xml na atom.xml nwere ibe kacha ọhụrụ, ka ndị na-agụ nwee ike isochi saịtị ahụ.",
+  "settings.limit.title": "Ibe dị na feed",
+  "settings.limit.description": "Ibe kacha ọhụrụ dịka ụbọchị e mere ha",
+  "settings.fullContent.title": "Ọdịnaya ibe zuru ezu na Atom",
+  "settings.fullContent.description": "Gbanyụọ: Atom na-ebu naanị nchịkọta"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Aldonas Google Analytics al publikigitaj paĝoj post la konsento de la vizitanto, uzante la mezuridentigilon agorditan por ĉiu retejo.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Via mezuridentigilo (G-XXXXXXXXXX, aŭ malnova UA-XXXXX-Y). Analytics ŝargiĝas nur post la konsento de vizitantoj."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Nhập front matter (YAML, TOML, JSON)",
+  "plugin.description": "Đọc front matter của trang và cấu hình trang web (YAML, TOML hoặc JSON) dưới dạng dữ liệu, cho các trình nhập trang web."
+}

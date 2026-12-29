@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Skjerament b'rsync",
+  "plugin.description": "Jikkopja s-sit fuq il-web server tiegħek b'rsync, minn buttuna «Deploy now» jew wara kull salvataġġ.",
+  "settings.target.title": "Destinazzjoni",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Ċavetta privata SSH",
+  "settings.privateKey.description": "Maħżuna fuq is-server biss u qatt ma terġa' tintwera",
+  "settings.deployOnCommit.title": "Skjera wara kull salvataġġ",
+  "settings.deployOnCommit.description": "Jikkopja s-sit kull darba li tiġi ssejvjata bidla",
+  "settings.dryRun.title": "Prova mingħajr bidliet",
+  "settings.dryRun.description": "Uri x'kieku jiġi kkupjat mingħajr ma tikkopja",
+  "admin.panel.title": "Skjerament b'rsync",
+  "admin.panel.group": "Pubblikazzjoni"
+}

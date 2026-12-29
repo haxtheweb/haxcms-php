@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálás Hugóból",
+  "plugin.description": "Egy Hugo-webhelyet (GitHub-adattárat vagy annak zip-fájlját) új webhellyé alakít, tartalomoldalanként egy oldallal."
+}

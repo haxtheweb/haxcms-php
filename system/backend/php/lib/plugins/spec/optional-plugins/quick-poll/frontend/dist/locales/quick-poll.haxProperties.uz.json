@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Soʻrovnoma",
+    "description": "Toʻgʻri javobi yoʻq savol, maqsad hamma qanday javob berganini koʻrishdir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Savol",
+        "description": "Hammaga beriladigan savol. Toʻgʻri javob yoʻq."
+      },
+      {
+        "property": "options",
+        "title": "Variantlar",
+        "description": "Ovoz beriladigan variantlar. Kamida ikkita qoʻshing.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Variant"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Natijalar koʻrsatiladigan vaqt",
+        "description": "Talaba hamma qanday ovoz berganini qachon koʻrishi.",
+        "options": {
+          "after": "Ovoz bergandan keyin",
+          "closed": "Soʻrovnoma yopilgandan keyin",
+          "never": "Faqat oʻqituvchi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Yopilish vaqti",
+        "description": "Ovoz berish toʻxtaydigan sana va vaqt. Soʻrovnoma ochiq qolishi uchun boʻsh qoldiring."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ovozni oʻzgartirishga ruxsat berish",
+        "description": "Talabaga shu tashrif davomida ovozini oʻzgartirishga ruxsat berish."
+      },
+      {
+        "property": "endpoint",
+        "title": "Natijalar manzili",
+        "description": "HAXcms saytida boʻsh qoldiring: «Tezkor soʻrovnoma» plagini oʻz manzilini toʻldiradi. Aks holda, ovozlarni sanab, jami natijani javob qilib qaytaradigan http yoki https manzilini yozing."
+      }
+    ]
+  }
+}

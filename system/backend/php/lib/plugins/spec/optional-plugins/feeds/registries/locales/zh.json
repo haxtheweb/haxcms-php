@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS 和 Atom 订阅源",
+  "plugin.description": "发布包含最新页面的 rss.xml 和 atom.xml，方便读者关注站点。",
+  "settings.limit.title": "订阅源中的页面数",
+  "settings.limit.description": "按创建日期取最新的页面",
+  "settings.fullContent.title": "在 Atom 中包含页面全文",
+  "settings.fullContent.description": "关闭时：Atom 仅包含摘要"
+}

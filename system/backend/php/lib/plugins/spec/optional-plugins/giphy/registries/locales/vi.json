@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Tìm trên Giphy từ trình soạn thảo và chèn ảnh động. Khóa API luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Khóa API Giphy",
+  "settings.apiKey.description": "Lưu trên máy chủ; không bao giờ gửi đến trình duyệt"
+}

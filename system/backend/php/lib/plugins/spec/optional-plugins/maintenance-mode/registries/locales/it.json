@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Modalità manutenzione",
+  "plugin.description": "Mostra ai visitatori una pagina di manutenzione e sospende le azioni dei plugin e le attività pianificate mentre gli amministratori lavorano.",
+  "settings.on.title": "Modalità manutenzione attiva",
+  "settings.message.title": "Messaggio per i visitatori",
+  "settings.pauseJobs.title": "Sospendi le attività pianificate"
+}

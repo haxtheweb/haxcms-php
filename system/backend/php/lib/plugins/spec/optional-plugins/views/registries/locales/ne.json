@@ -1,0 +1,8 @@
+{
+  "plugin.title": "दृश्यहरू",
+  "plugin.description": "कुनै पनि पृष्ठले देखाउन सकोस् भनेर साइटका पृष्ठ, ट्याग र अन्य स्रोतका सूचीहरू सुरक्षित गर्छ।",
+  "plugin.staticFallback": "स्थिर प्रतिहरूले अन्तिम प्रकाशनमा भएको कुरा देखाउँछन्।",
+  "admin.panel.title": "दृश्यहरू",
+  "admin.panel.group": "सामग्री",
+  "dashboard.views-menu.label": "दृश्यहरू"
+}

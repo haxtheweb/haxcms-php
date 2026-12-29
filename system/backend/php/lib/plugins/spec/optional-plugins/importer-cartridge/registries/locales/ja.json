@@ -1,0 +1,4 @@
+{
+  "plugin.title": "LMS からインポート（Common Cartridge）",
+  "plugin.description": "Canvas などの LMS から書き出した Common Cartridge 形式のコース (.imscc) を新しいサイトに変換します。"
+}

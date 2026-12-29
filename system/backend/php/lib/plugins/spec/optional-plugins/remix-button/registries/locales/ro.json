@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Butonul Remixați cu HAX",
+  "plugin.description": "Adaugă un buton „Remixați cu HAX” în subsolul fiecărei pagini, pentru ca vizitatorii să poată deschide o copie a site-ului în HAX când licența permite.",
+  "plugin.enableOptions.region.title": "Unde se așază butonul",
+  "plugin.enableOptions.region.description": "Zona de subsol din tema site-ului. Majoritatea temelor au subsolul principal; unele au și un al doilea.",
+  "plugin.enableOptions.region.options.footerPrimary": "Subsol",
+  "plugin.enableOptions.region.options.footerSecondary": "Al doilea subsol"
+}

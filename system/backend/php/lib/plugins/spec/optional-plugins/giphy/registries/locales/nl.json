@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Zoek op Giphy vanuit de editor en voeg bewegende afbeeldingen in. De API-sleutel blijft op de server.",
+  "settings.apiKey.title": "Giphy-API-sleutel",
+  "settings.apiKey.description": "Wordt op de server bewaard; nooit naar browsers gestuurd"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "קורסי SCORM",
+  "plugin.description": "מוסיף חבילת SCORM לאתר ומפעיל אותה בדף, תוך שמירת המקום והתוצאה של כל לומד.",
+  "plugin.staticFallback": "עותקים סטטיים מפעילים את הקורסים ושומרים את המקום של כל לומד בדפדפן שלו; הוספת חבילה דורשת את השרת.",
+  "admin.panel.title": "קורסי SCORM",
+  "admin.panel.group": "תוכן",
+  "merlin.scorm-add-course.option.title": "הוספת קורס SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "חיפוש קורס באתר זה"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Uvoto",
+    "description": "Umbuzo ongenampendulo ichanekileyo, apho injongo ikukubona indlela wonke umntu aphendule ngayo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Umbuzo",
+        "description": "Into ebuzwa wonke umntu. Akukho mpendulo ichanekileyo."
+      },
+      {
+        "property": "options",
+        "title": "Iinketho",
+        "description": "Izinto ekuvotelwa kuzo. Yongeza ubuncinane ezimbini.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Ukhetho"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Iziphumo zivela",
+        "description": "Xa umfundi ebona indlela wonke umntu avote ngayo.",
+        "options": {
+          "after": "Emva kokuvota",
+          "closed": "Emva kokuvalwa kovoto",
+          "never": "Ngumhlohli kuphela"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Luvalwa",
+        "description": "Umhla nexesha ukuvota okuma ngalo. Shiya kungenanto ukuze uvoto luhlale luvulekile."
+      },
+      {
+        "property": "allowChange",
+        "title": "Vumela ukutshintsha ivoti",
+        "description": "Vumela umfundi atshintshe ivoti yakhe kutyelelo olunye."
+      },
+      {
+        "property": "endpoint",
+        "title": "Idilesi yeziphumo",
+        "description": "Yishiye ingenanto kwisayithi ye-HAXcms: iplagi yoVoto olukhawulezayo izalisa idilesi yayo. Kungenjalo, idilesi ye-http okanye ye-https ebala iivoti ize iphendule ngesimbuku."
+      }
+    ]
+  }
+}

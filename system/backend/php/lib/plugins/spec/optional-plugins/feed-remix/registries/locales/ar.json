@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "يجمع أحدث المنشورات من خلاصات RSS وAtom لمواقع أخرى في عرض واحد.",
+  "plugin.staticFallback": "تعرض النسخ الثابتة ما كان موجودًا عند آخر نشر.",
+  "settings.feeds.title": "الخلاصات",
+  "settings.feeds.description": "عنوان خلاصة RSS أو Atom واحدة في كل سطر",
+  "settings.minutes.title": "الدقائق بين عمليات التحقق",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "المحتوى"
+}

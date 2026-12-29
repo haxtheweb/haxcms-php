@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "エディターから Giphy を検索し、アニメーション画像を挿入します。API キーはサーバーから外に出ません。",
+  "settings.apiKey.title": "Giphy の API キー",
+  "settings.apiKey.description": "サーバーに保存され、ブラウザーに送信されることはありません"
+}

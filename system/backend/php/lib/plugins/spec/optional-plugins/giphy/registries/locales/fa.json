@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "از ویرایشگر در Giphy جست‌وجو کنید و تصویرهای متحرک درج کنید. کلید API روی سرور می‌ماند.",
+  "settings.apiKey.title": "کلید API برای Giphy",
+  "settings.apiKey.description": "روی سرور ذخیره می‌شود؛ هرگز به مرورگرها فرستاده نمی‌شود"
+}

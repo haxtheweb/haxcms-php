@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Овозможува пребарување на YouTube од уредувачот и вметнување видеа, како и преглед на нивното траење и титлови во „Извештаи“. API-клучот останува на серверот.",
+  "settings.apiKey.title": "API-клуч за YouTube Data",
+  "settings.apiKey.description": "Од конзолата Google Cloud (YouTube Data API v3). Се чува на серверот; никогаш не се испраќа до прелистувачите."
+}

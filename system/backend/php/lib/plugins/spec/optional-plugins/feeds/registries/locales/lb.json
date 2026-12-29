@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- an Atom-Feeds",
+  "plugin.description": "Publizéiert rss.xml an atom.xml mat den neiste Säiten, fir datt d'Lieser dem Site nofollege kënnen.",
+  "settings.limit.title": "Säiten am Feed",
+  "settings.limit.description": "Déi neist Säiten nom Erstellungsdatum",
+  "settings.fullContent.title": "Ganzen Inhalt vun de Säiten am Atom",
+  "settings.fullContent.description": "Aus: Atom huet nëmmen de Resumé"
+}

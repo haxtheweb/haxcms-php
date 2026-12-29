@@ -1,0 +1,6 @@
+{
+  "plugin.title": "امتیازهای PageSpeed",
+  "plugin.description": "امتیازهای Lighthouse گوگل را برای سرعت، دسترس‌پذیری، بهترین شیوه‌ها و SEO در تنظیمات SEO نشان می‌دهد. به یک کلید API رایگان گوگل نیاز دارد که روی سرور می‌ماند.",
+  "settings.apiKey.title": "کلید API برای PageSpeed Insights",
+  "settings.apiKey.description": "رایگان از کنسول Google Cloud: ‏PageSpeed Insights API را روشن کنید و سپس یک کلید بسازید. کلید را به همان API محدود کنید. روی سرور نگه داشته می‌شود؛ هرگز به مرورگرها فرستاده نمی‌شود."
+}

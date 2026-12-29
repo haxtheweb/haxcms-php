@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vizualizări",
+  "plugin.description": "Salvează liste de pagini, etichete și alte surse ale unui site pentru ca orice pagină să le poată afișa.",
+  "plugin.staticFallback": "Copiile statice arată ce era acolo la ultima publicare.",
+  "admin.panel.title": "Vizualizări",
+  "admin.panel.group": "Conținut",
+  "dashboard.views-menu.label": "Vizualizări"
+}

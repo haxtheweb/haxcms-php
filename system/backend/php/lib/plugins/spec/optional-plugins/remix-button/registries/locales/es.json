@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Botón «Remezclar con HAX»",
+  "plugin.description": "Añade un botón «Remezclar con HAX» al pie de cada página, para que los visitantes puedan abrir una copia del sitio en HAX cuando su licencia lo permita.",
+  "plugin.enableOptions.region.title": "Dónde va el botón",
+  "plugin.enableOptions.region.description": "La región del pie de página del tema del sitio. La mayoría de los temas tienen el pie principal; algunos tienen además un segundo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pie de página",
+  "plugin.enableOptions.region.options.footerSecondary": "Segundo pie de página"
+}

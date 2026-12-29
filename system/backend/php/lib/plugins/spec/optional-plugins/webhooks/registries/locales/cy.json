@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Yn anfon neges JSON wedi'i llofnodi i'ch URLau eich hun bob tro y bydd tudalen neu'r wefan yn newid.",
+  "settings.endpoints.title": "Anfon i",
+  "settings.endpoints.description": "Un URL https ar bob llinell",
+  "settings.secret.title": "Cyfrinach llofnodi",
+  "settings.secret.description": "Mae pob neges yn cario X-HAX-Signature: sha256=<HMAC of the body>"
+}

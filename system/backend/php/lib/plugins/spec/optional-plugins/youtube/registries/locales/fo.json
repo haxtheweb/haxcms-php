@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Leita á YouTube úr ritlinum og set sjónbond inn, og sí longd og undirtekstir teirra í Frágreiðingum. API-lykilin verður verandi á ambætaranum.",
+  "settings.apiKey.title": "API-lykil til YouTube Data",
+  "settings.apiKey.description": "Frá Google Cloud-stýriborðinum (YouTube Data API v3). Verður goymdur á ambætaranum; verður ongantíð sendur til kagar."
+}

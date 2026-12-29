@@ -1,0 +1,175 @@
+- id: compare-sites-001
+  title: "the edited site is suggested over its untouched copy, whose own dates are newer"
+  operation: compareSitesScreen
+  given: "biology, and a copy made later whose site dates are newer; biology had a page edited and one added since"
+  when: "the two are compared"
+  then: "biology is likely canonical, with its reasons, and the page only it has is listed"
+  run:
+    system: true
+    sites: &two
+      - name: biology
+        path: /sites/biology/
+        url: https://hax.example.org/sites/biology/
+        site: { id: s1, title: Biology, metadata: { site: { created: 1700000000, updated: 1710000000, domain: "https://bio.example.org" } }, items: [{ id: p1, title: Cells, slug: cells, order: 0, parent: null, metadata: { updated: 1720000000 } }, { id: p2, title: Labs, slug: labs, order: 1, parent: null, metadata: { updated: 1700000500 } }, { id: p3, title: New, slug: new, order: 0, parent: p2, metadata: { updated: 1719000000 } }] }
+        content: { p1: "<p>Cells, second edition</p>", p2: "<p><img src=\"/sites/biology/files/a.png\"></p>", p3: "<p>New</p>" }
+      - name: biology-copy
+        path: /sites/biology-copy/
+        url: https://hax.example.org/sites/biology-copy/
+        site: { id: s2, title: "Biology (copy)", metadata: { site: { created: 1730000000, updated: 1730000000 } }, items: [{ id: p1, title: Cells, slug: cells, order: 0, parent: null, metadata: { updated: 1700000400 } }, { id: p2, title: Labs, slug: labs, order: 1, parent: null, metadata: { updated: 1700000500 } }] }
+        content: { p1: "<p>Cells</p>", p2: "<p><img src=\"https://hax.example.org/sites/biology-copy/files/a.png\"></p>\r\n" }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy" } }
+        expect:
+          status: 200
+          body: { query: { sites: "biology,biology-copy", a: biology, b: biology-copy, show: differences, page: 1, pageSize: 50 }, blocks: [{ type: filters }, { type: notice, level: success, text: "Likely canonical: Biology (biology). It has the newest page edit (2024-07-03) and 1 page no other site here has. Biology (copy) (biology-copy) has had no page edited since it was created." }, { type: table, rows: [{ site: "Biology (biology)", pages: 3, editedSince: 3, onlyHere: 1, domain: "https://bio.example.org" }, { pages: 2, editedSince: 0, onlyHere: 0, domain: "" }] }, { type: stats, items: [{ value: 1 }, { value: 0 }, { value: 1 }, { value: 1 }] }, { type: table, rows: [{ key: "p1|p1", status: Changed, differences: Content, matchedBy: Address }, { key: "p3|", page: New, status: "Only in Biology (biology)", updatedB: null }] }] }
+- id: compare-sites-002
+  title: "every page on request, with a file address that only names its own site counted as the same"
+  operation: compareSitesScreen
+  given: "the Labs page is the same but for each site's own files address and a line ending"
+  when: "every page is shown"
+  then: "Labs is Same, in the outline's order"
+  run:
+    system: true
+    sites: *two
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy", show: all } }
+        expect: { body: { blocks: [{}, {}, {}, {}, { caption: Every page, rows: [{ page: Cells }, { page: Labs, status: Same, differences: "" }, { page: New }] }] } }
+- id: compare-sites-003
+  title: "a page opens side by side with its stored source, and a side without the page says so"
+  operation: compareSitesScreen
+  given: "the same two sites"
+  when: "a changed page is opened, then one only the first site has, then one that is in neither"
+  then: "a compare block holds both sources; the missing side is null; an unknown page opens nothing and leaves the query"
+  run:
+    system: true
+    sites: *two
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy", open: "p1|p1" } }
+        expect: { body: { query: { open: "p1|p1" }, blocks: [{}, {}, {}, {}, { type: compare, caption: "Cells: Biology (biology) and Biology (copy) (biology-copy)", left: { label: "Biology (biology)", detail: "Cells, last edited 2024-07-03", source: "<p>Cells, second edition</p>" }, right: { source: "<p>Cells</p>" } }, { type: table }] } }
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy", open: "p3|" } }
+        expect: { body: { blocks: [{}, {}, {}, {}, { type: compare, left: { source: "<p>New</p>" }, right: { detail: This site has no such page, source: null } }, {}] } }
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy", open: "nope|nope" } }
+        expect: { status: 200, notContains: ["nope", "\"compare\""] }
+- id: compare-sites-004
+  title: "pages are matched by address, then by page id, then by a title used once"
+  operation: compareSitesScreen
+  given: "one page keeps its address under a new id, one keeps its id at a new address and parent, one has only its title in common, and two share a title used twice"
+  when: "the two sites are compared"
+  then: "each says how it was matched and what differs; the repeated title is not guessed at"
+  run:
+    system: true
+    sites:
+      - { name: one, site: { title: One, items: [{ id: a1, title: Intro, slug: intro, order: 0 }, { id: a2, title: Methods, slug: methods, order: 1 }, { id: a3, title: Glossary, slug: terms, order: 2 }, { id: a4, title: Quiz, slug: quiz-1, order: 3 }, { id: a5, title: Quiz, slug: quiz-2, order: 4 }] } }
+      - { name: two, site: { title: Two, items: [{ id: b1, title: Introduction, slug: intro, order: 0 }, { id: a2, title: Methods, slug: intro/methods, order: 0, parent: b1, metadata: { published: false } }, { id: b3, title: Glossary, slug: glossary, order: 2 }, { id: b4, title: Quiz, slug: quiz-a, order: 3 }] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "one,two" } }
+        expect: { body: { blocks: [{}, { level: success, text: "Likely canonical: One (one). It has 2 pages no other site here has." }, {}, {}, { rows: [{ page: Intro / Introduction, differences: Title, matchedBy: Address }, { page: Methods, differences: "Address, Moved, Published", matchedBy: Page ID }, { page: Glossary, differences: Address, matchedBy: Title (a guess) }, { key: "a4|", status: Only in One (one) }, { key: "a5|" }, { key: "|b4", status: Only in Two (two) }] }] } }
+- id: compare-sites-005
+  title: "when the signals point at different sites, none is suggested"
+  operation: compareSitesScreen
+  given: "three sites: one has the newest edit, another the most pages of its own"
+  when: "all three are compared, looking at the last two page by page"
+  then: "the notice names both and picks neither; the pair asked for is the one compared"
+  run:
+    system: true
+    sites: &three
+      - { name: fresh, site: { title: Fresh, metadata: { site: { created: 1700000000 } }, items: [{ id: p1, title: Home, slug: home, metadata: { updated: 1720000000 } }] } }
+      - { name: full, site: { title: Full, metadata: { site: { created: 1700000000 } }, items: [{ id: p1, title: Home, slug: home, metadata: { updated: 1710000000 } }, { id: p2, title: More, slug: more, order: 1, metadata: { updated: 1710000000 } }] } }
+      - { name: plain, site: { title: plain, metadata: { site: { created: 1700000000 } }, items: [{ id: p1, title: Home, slug: home, metadata: { updated: 1700000000 } }] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "fresh,full,plain", a: plain, b: full } }
+        expect: { body: { query: { a: plain, b: full }, blocks: [{}, { level: warning, text: "No clear canonical site. Fresh (fresh) has the newest page edit (2024-07-03), but Full (full) has 1 page no other site here has." }, { rows: [{}, {}, { site: plain }] }, {}, { rows: [{ page: More, status: Only in Full (full) }] }] } }
+      - call: { operation: compareSitesScreen, query: { sites: "fresh,full,plain", b: fresh } }
+        expect: { body: { query: { a: full, b: fresh } } }
+      - call: { operation: compareSitesScreen, query: { sites: "fresh,full,plain", a: full, b: full } }
+        expect: { body: { query: { a: full, b: fresh } } }
+- id: compare-sites-006
+  title: "identical sites: the one created first is likely the original, and with no dates nothing is claimed"
+  operation: compareSitesScreen
+  given: "two sites with the same page, then two with no dates at all"
+  when: "each two are compared"
+  then: "the older is named as likely the original; without dates the notice says nothing tells them apart"
+  run:
+    system: true
+    sites:
+      - { name: first, site: { title: First, metadata: { site: { created: 1600000000 } }, items: [{ id: p1, title: Home, slug: home, metadata: { updated: 1500000000 } }] } }
+      - { name: second, site: { title: Second, metadata: { site: { created: 1700000000 } }, items: [{ id: p1, title: Home, slug: home, metadata: { updated: 1500000000 } }] } }
+      - { name: "2023", site: { title: Course, items: [{ id: p1, title: Home, slug: home }] } }
+      - { name: "2024", site: { title: Course, items: [{ id: p1, title: Home, slug: home }] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "second,first" } }
+        expect: { body: { blocks: [{}, { level: info, text: "No site here has newer page edits or more pages of its own than the rest. First (first) was created first (2020-09-13), so it is likely the original." }, {}, {}, { rows: [], empty: "These two sites hold the same pages with the same content." }] } }
+      - call: { operation: compareSitesScreen, query: { sites: "2023,2024" } }
+        expect: { body: { query: { a: "2023", b: "2024" }, blocks: [{ fields: [{}, { options: { "2023": "Course (2023)", "2024": "Course (2024)" } }] }, { level: info, text: "Nothing here says which site is canonical: none has newer page edits or more pages of its own than the rest." }] } }
+- id: compare-sites-007
+  title: "sites with little in common are called out"
+  operation: compareSitesScreen
+  given: "two sites with no page in common"
+  when: "they are compared"
+  then: "a warning says they may not be versions of the same site"
+  run:
+    system: true
+    sites:
+      - { name: art, site: { title: Art, items: [{ id: a, title: Paint, slug: paint }] } }
+      - { name: math, site: { title: Math, items: [{ id: b, title: Sums, slug: sums }] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "art,math" } }
+        expect: { body: { blocks: [{}, { level: info }, {}, { type: notice, level: warning, text: "Art (art) and Math (math) have few pages in common, so they may not be versions of the same site." }, {}, {}] } }
+- id: compare-sites-008
+  title: "only sites the person can open are offered or compared"
+  operation: compareSitesScreen
+  given: "biology is open to everyone; two more only to u2"
+  when: "u1 opens the screen and asks for a hidden site by name; u2 does the same"
+  then: "u1 has nothing to compare and learns nothing of the others; u2 compares them"
+  run:
+    system: true
+    sites:
+      - { name: biology, site: { title: Biology, items: [] } }
+      - { name: hidden-one, access: [u2], site: { title: Hidden, items: [{ id: p1, title: Secret, slug: secret }] } }
+      - { name: hidden-two, access: [u2], site: { title: Hidden too, items: [] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "biology,hidden-one" } }
+        expect: { status: 200, body: { blocks: [{ type: notice, text: "Comparing needs at least two sites that you can open here." }] }, notContains: [hidden, Hidden, Secret] }
+      - asUser: { id: u2, name: second, roles: [author] }
+      - call: { operation: compareSitesScreen, query: { sites: "hidden-one,hidden-two,hidden-one,unknown" } }
+        expect: { body: { query: { sites: "hidden-one,hidden-two" } } }
+- id: compare-sites-009
+  title: "the picker comes first, and choosing one site asks for another"
+  operation: compareSitesScreen
+  given: "three sites"
+  when: "the screen opens with nothing chosen, then with one"
+  then: "a multiple select offers all three by name, and a notice asks for two or more"
+  run:
+    system: true
+    sites: *three
+    steps:
+      - call: { operation: compareSitesScreen }
+        expect: { body: { blocks: [{ type: filters, fields: [{ property: sites, inputMethod: select, multiple: true, options: { fresh: Fresh (fresh), full: Full (full), plain: plain } }], values: { sites: "" } }, { text: "Choose two or more sites to compare." }] } }
+      - call: { operation: compareSitesScreen, query: { sites: full } }
+        expect: { body: { query: { sites: full }, blocks: [{ values: { sites: full } }, { level: info }] } }
+- id: compare-sites-010
+  title: "the page list is paged, and a page past the end shows the last one"
+  operation: compareSitesScreen
+  given: "one site with three pages the other lacks"
+  when: "it is read two at a time, past the end"
+  then: "the last page holds the third"
+  run:
+    system: true
+    sites:
+      - { name: big, site: { title: Big, items: [{ id: a, title: A, slug: a, order: 0 }, { id: b, title: B, slug: b, order: 1 }, { id: c, title: C, slug: c, order: 2 }] } }
+      - { name: empty, site: { title: Empty, items: [] } }
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "big,empty", pageSize: "2", page: "9" } }
+        expect: { body: { query: { page: 2, pageSize: 2 }, blocks: [{}, {}, {}, {}, { rows: [{ page: C }], paging: { page: 2, pageSize: 2, total: 3 } }] } }
+- id: compare-sites-011
+  title: "a visitor cannot open the comparison"
+  operation: compareSitesScreen
+  given: "no credentials"
+  when: "the screen is asked for"
+  then: "the call is refused"
+  run:
+    system: true
+    sites: *two
+    steps:
+      - call: { operation: compareSitesScreen, query: { sites: "biology,biology-copy" }, credentials: none }
+        expect: { status: 401, notContains: [Biology] }

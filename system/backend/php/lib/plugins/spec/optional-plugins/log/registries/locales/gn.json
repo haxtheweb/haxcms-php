@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Tembiasakue ñongatuha",
+  "plugin.description": "Oñongatu kyhyjerã ha jejavy servidor-gua rembiasakue HAXcms ha itembipuru'i-gui, peteĩ pantalla reheve ohecha hag̃ua rogue rogue, ombogue ha oguenohẽ hag̃ua.",
+  "settings.maxEntries.title": "Mba'e oñeñongatútava",
+  "settings.maxEntries.description": "Umi ymaguaréva oñemboykete ohasávo kóva",
+  "settings.level.title": "Nivel iguyvevéva oñeñongatúva",
+  "settings.level.description": "Ypyguáramo kyhyjerã ha jejavy; Marandu oñongatu opa mba'e, ehecha hag̃ua peteĩ ñemohenda tendapegua remba'apo aja",
+  "settings.level.options.info": "Marandu",
+  "settings.level.options.warn": "Kyhyjerã",
+  "settings.level.options.error": "Jejavy",
+  "settings.traces.title": "Ehai pypore",
+  "settings.traces.description": "Eñongatu peteĩteĩ tembiapo pypore: peteĩteĩ hook, ñongatuha pyso, tenda ñemboty ha peteĩteĩ marandurenda oñemoñe'ẽ térã ojehaíva. Ñemohenda tendapegua térã ñeha'ã ñemohenda g̃uarã remba'apo aja; ogue ypyguáramo",
+  "settings.maxTraces.title": "Pypore oñeñongatútava",
+  "settings.maxTraces.description": "Pypore ymaguaréva oñemboykete ohasávo kóva",
+  "admin.panel.title": "Tembiasakue ñongatuha",
+  "admin.panel.group": "Ñangareko"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Dihêle ku sepanên din li şûna şîfreya kesekî bi tokenên ku ew dipejirîne li ser navê wî tevbigerin; token sînorkirî ne û dikarin werin betalkirin.",
+  "settings.issuer.title": "URL ya dabeşker",
+  "settings.issuer.description": "URL ya bingehîn a giştî ya vê HAXcms (https://cms.example.edu). Pêwîst e: hîn di bingehê de URLeke giştî ya asta pergalê tune ku were xwendin",
+  "settings.accessTokenMinutes.title": "Temenê tokenên gihîştinê (deqîqe)",
+  "settings.accessTokenMinutes.description": "Bi zanebûn kurt e; sepan wan bi xwe nû dikin",
+  "settings.refreshTokenDays.title": "Temenê tokenên nûkirinê (roj)",
+  "settings.refreshTokenDays.description": "Her bikaranîn tokena nûkirinê diguherîne (rotasyon)",
+  "settings.dynamicRegistration.title": "Bihêle ku sepan xwe bi xwe tomar bikin",
+  "settings.dynamicRegistration.description": "RFC 7591. Ji bo girêderên ku nikarin pêşwext werin tomarkirin pêwîst e; girtî ye heta ku tu wê hilbijêrî",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Rêveberî"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Редактордан YouTube сайтында іздеп, бейнелерді кірістіріңіз, олардың ұзақтығы мен субтитрлерін «Есептер» бөлімінен көріңіз. API кілті серверде қалады.",
+  "settings.apiKey.title": "YouTube Data API кілті",
+  "settings.apiKey.description": "Google Cloud консолінен (YouTube Data API v3). Серверде сақталады; браузерлерге ешқашан жіберілмейді."
+}

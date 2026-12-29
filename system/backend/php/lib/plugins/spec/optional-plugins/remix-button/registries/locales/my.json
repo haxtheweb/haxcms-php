@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX ဖြင့် ပြန်လည်ဖန်တီးရန်” ခလုတ်",
+  "plugin.description": "စာမျက်နှာတိုင်း၏ အောက်ခြေပိုင်းတွင် “HAX ဖြင့် ပြန်လည်ဖန်တီးရန်” ခလုတ် ထည့်သဖြင့် ဆိုက်၏ လိုင်စင် ခွင့်ပြုသောအခါ ဝင်ကြည့်သူများ ၎င်း၏မိတ္တူကို HAX တွင် ဖွင့်နိုင်သည်။",
+  "plugin.enableOptions.region.title": "ခလုတ်ထားမည့်နေရာ",
+  "plugin.enableOptions.region.description": "ဆိုက်အပြင်အဆင်၏ အောက်ခြေပိုင်းနေရာ။ အပြင်အဆင်အများစုတွင် ပင်မအောက်ခြေပိုင်း ရှိပြီး အချို့တွင် ဒုတိယတစ်ခုလည်း ရှိသည်။",
+  "plugin.enableOptions.region.options.footerPrimary": "အောက်ခြေပိုင်း",
+  "plugin.enableOptions.region.options.footerSecondary": "ဒုတိယ အောက်ခြေပိုင်း"
+}

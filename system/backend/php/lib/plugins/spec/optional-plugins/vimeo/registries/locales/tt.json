@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Мөхәррирдән Vimeo'да эзләү һәм видеолар өстәү. Керү токены серверда кала.",
+  "settings.apiKey.title": "Vimeo керү токены",
+  "settings.apiKey.description": "Серверда саклана; браузерларга беркайчан да җибәрелми"
+}

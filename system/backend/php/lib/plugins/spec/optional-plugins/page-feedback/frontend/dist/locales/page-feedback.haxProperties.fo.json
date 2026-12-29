@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Afturmelding um síðuna",
+    "description": "Spyr lesarar, um síðan hjálpti, og sendir svarið til toymið aftan fyri heimasíðuna"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Spurningur",
+        "description": "Spurningurin hjá heimasíðuni, tá ið teigurin er tómur"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knøttur",
+        "description": "Heitið hjá heimasíðuni, tá ið teigurin er tómur"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nei-knøttur",
+        "description": "Heitið hjá heimasíðuni, tá ið teigurin er tómur"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fjal viðmerkingateigin"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lat ein lesara svara aftur í somu vitjan"
+      }
+    ]
+  }
+}

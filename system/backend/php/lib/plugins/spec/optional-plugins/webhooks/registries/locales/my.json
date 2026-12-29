@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "စာမျက်နှာ သို့မဟုတ် ဆိုက် ပြောင်းလဲတိုင်း လက်မှတ်ထိုးထားသော JSON စာကို သင့်ကိုယ်ပိုင် URL များသို့ ပို့သည်။",
+  "settings.endpoints.title": "ပို့ရန်နေရာများ",
+  "settings.endpoints.description": "တစ်ကြောင်းလျှင် https URL တစ်ခု",
+  "settings.secret.title": "လက်မှတ်ထိုးရန် လျှို့ဝှက်ကုဒ်",
+  "settings.secret.description": "စာတိုင်းတွင် X-HAX-Signature: sha256=<HMAC of the body> ပါရှိသည်"
+}

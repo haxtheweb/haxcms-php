@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ekitaldiak",
+    "description": "Gune honetako ekitaldiak: datozenak, agenda bat, hilabete bat edo ekitaldi bakarra, beti eguneratuta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Goiburua",
+        "description": "Zer izen duen programazio honek."
+      },
+      {
+        "property": "layout",
+        "title": "Diseinua",
+        "description": "«Datozenak» zerrenda labur bat da; agendak ekitaldiak egunka biltzen ditu; hilabetea egutegi bat da.",
+        "options": {
+          "upcoming": "Datozenak",
+          "agenda": "Agenda",
+          "month": "Hilabetea",
+          "event": "Ekitaldi bat"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Taldea",
+        "description": "Talde, sail edo ildo hau bakarrik, Ekitaldiak pantailan idatzita dagoen bezala. Hutsik utziz gero, guztiak erakusten ditu."
+      },
+      {
+        "property": "category",
+        "title": "Kategoria",
+        "description": "Kategoria hau bakarrik. Hutsik utziz gero, guztiak erakusten ditu."
+      },
+      {
+        "property": "limit",
+        "title": "Zenbat",
+        "description": "Aldi berean zerrendatuko diren ekitaldien gehieneko kopurua."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Ekitaldi",
+        "description": "«Ekitaldi bat» aukerarako: haren IDa. Hutsik utziz gero, hurrengoa erakusten du."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ezkutatu harpidetza-esteka"
+      }
+    ]
+  }
+}

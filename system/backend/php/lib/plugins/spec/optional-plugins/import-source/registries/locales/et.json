@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Impordiallikas (hoidla või zip)",
+  "plugin.description": "Loeb saidi faile GitHubi hoidlast või selle üles laaditud zip-failist saidiimportijate jaoks."
+}

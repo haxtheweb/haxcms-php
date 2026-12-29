@@ -1,0 +1,6 @@
+id: views-menu
+surface: site
+placement: siteMenu
+icon: hax:admin-views
+label: Views
+action: { kind: screen }

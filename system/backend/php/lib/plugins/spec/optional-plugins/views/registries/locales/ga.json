@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Amharcthaí",
+  "plugin.description": "Sábhálann sé liostaí de leathanaigh, clibeanna agus foinsí eile suímh ionas gur féidir le leathanach ar bith iad a thaispeáint.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha an méid a bhí ann ag an bhfoilsiú deireanach.",
+  "admin.panel.title": "Amharcthaí",
+  "admin.panel.group": "Ábhar",
+  "dashboard.views-menu.label": "Amharcthaí"
+}

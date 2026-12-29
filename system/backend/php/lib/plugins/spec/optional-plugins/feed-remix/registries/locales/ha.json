@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Yana haɗa sabbin rubuce-rubuce daga hanyoyin RSS da Atom na wasu shafuka a kallo ɗaya.",
+  "plugin.staticFallback": "Kwafin da ba ya canzawa yana nuna abin da yake wurin a wallafar ƙarshe.",
+  "settings.feeds.title": "Hanyoyin labarai",
+  "settings.feeds.description": "Adireshin hanyar RSS ko Atom guda ɗaya a kowane layi",
+  "settings.minutes.title": "Mintoci tsakanin dubawa",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Abun ciki"
+}

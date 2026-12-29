@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ogledi",
+  "plugin.description": "Shranjuje sezname strani, oznak in drugih virov spletnega mesta, da jih lahko prikaže katera koli stran.",
+  "plugin.staticFallback": "Statične kopije prikazujejo to, kar je bilo ob zadnji objavi.",
+  "admin.panel.title": "Ogledi",
+  "admin.panel.group": "Vsebina",
+  "dashboard.views-menu.label": "Ogledi"
+}

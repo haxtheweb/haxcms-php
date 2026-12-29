@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Sivupalaute",
+    "description": "Kysyy lukijoilta, oliko sivusta apua, ja lähettää vastauksen sivuston tiimille"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Kysymys",
+        "description": "Sivuston kysymys, kun kenttä jätetään tyhjäksi"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Kyllä-painike",
+        "description": "Sivuston oma painiketeksti, kun kenttä jätetään tyhjäksi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Ei-painike",
+        "description": "Sivuston oma painiketeksti, kun kenttä jätetään tyhjäksi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Piilota kommenttikenttä"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Anna lukijan vastata uudelleen saman käynnin aikana"
+      }
+    ]
+  }
+}

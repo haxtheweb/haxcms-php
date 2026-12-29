@@ -1,0 +1,17 @@
+{
+  "loading": "{name} yuklanmoqda…",
+  "error": "«{name}»ni yuklab boʻlmadi. Nomi yoki raqamini tekshiring.",
+  "empty": "Pokémonni nomi yoki raqami boʻyicha tanlang.",
+  "hp": "HP",
+  "number": "{n}-raqam",
+  "artwork": "{name} rasmi",
+  "showBack": "Koʻrsatkichlarni koʻrsatish",
+  "showFront": "Old tomonini koʻrsatish",
+  "cry": "Ovozini eshittirish",
+  "stats": "Asosiy koʻrsatkichlar",
+  "abilities": "Qobiliyatlar",
+  "hidden": "yashirin",
+  "height": "Balandlik",
+  "weight": "Ogʻirlik",
+  "types": "Turlar"
+}

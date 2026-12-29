@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "מאפשר ליישומים אחרים לפעול בשם אדם באמצעות אסימונים שהוא מאשר, מוגבלים בהיקפם וניתנים לביטול, במקום הסיסמה שלו.",
+  "settings.issuer.title": "כתובת URL של המנפיק",
+  "settings.issuer.description": "כתובת ה-URL הציבורית הבסיסית של HAXcms זה (https://cms.example.edu). חובה: לליבה עדיין אין כתובת URL ציבורית ברמת המערכת שאפשר לקרוא",
+  "settings.accessTokenMinutes.title": "תוקף אסימוני גישה (בדקות)",
+  "settings.accessTokenMinutes.description": "קצר בכוונה; היישומים מחדשים אותם בעצמם",
+  "settings.refreshTokenDays.title": "תוקף אסימוני רענון (בימים)",
+  "settings.refreshTokenDays.description": "כל שימוש מחליף את אסימון הרענון (רוטציה)",
+  "settings.dynamicRegistration.title": "אפשרות ליישומים להירשם בעצמם",
+  "settings.dynamicRegistration.description": "RFC 7591. נדרש למחברים שאי אפשר לרשום מראש; כבוי עד שתבחרו להפעיל",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ניהול"
+}

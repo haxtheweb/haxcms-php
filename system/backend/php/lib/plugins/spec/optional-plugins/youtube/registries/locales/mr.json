@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "संपादकातून YouTube वर शोधा आणि व्हिडिओ घाला, आणि अहवालांमध्ये त्यांचा कालावधी व कॅप्शन पाहा. API की सर्व्हरवरच राहते.",
+  "settings.apiKey.title": "YouTube Data API की",
+  "settings.apiKey.description": "Google Cloud कन्सोलमधून (YouTube Data API v3). सर्व्हरवर ठेवली जाते; ब्राउझरकडे कधीही पाठवली जात नाही."
+}

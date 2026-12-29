@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Boshqa saytlarning RSS va Atom tasmalaridagi eng yangi yozuvlarni bitta koʻrinishda jamlaydi.",
+  "plugin.staticFallback": "Statik nusxalar oxirgi nashrda boʻlgan narsani koʻrsatadi.",
+  "settings.feeds.title": "Tasmalar",
+  "settings.feeds.description": "Har bir qatorda bitta RSS yoki Atom tasmasi manzili",
+  "settings.minutes.title": "Tekshiruvlar orasidagi daqiqalar",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Kontent"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rapida enketo",
+  "plugin.description": "Enketa bloko, kies voĉoj estas kalkulataj en la servilo, kun rezultoj por lernantoj, kiam la enketo permesas, kaj nuligo por redaktantoj.",
+  "plugin.staticFallback": "Statikaj kopioj ankoraŭ montras la enketon kaj konservas la voĉon de la leganto en tiu retumilo; por kalkuli voĉojn kaj montri rezultojn necesas la servilo.",
+  "settings.anonymousVoting.title": "Permesi al vizitantoj voĉdoni sen ensaluti",
+  "settings.anonymousVoting.description": "Ŝaltita: la retumilo de vizitanto ricevas hazardan ŝlosilon, por ke unu retumilo estu kalkulata unufoje (konservata nur kiel haketaĵo). Malŝaltita: nur ensalutintoj povas voĉdoni",
+  "settings.maxPerHour.title": "Maksimuma nombro de voĉoj hore",
+  "settings.maxPerHour.description": "Protekto kontraŭ inundo por la tuta retejo, kalkulata sen registri, kiu voĉdonis. 0 malŝaltas ĝin",
+  "admin.panel.title": "Rapida enketo",
+  "admin.panel.group": "Enhavo",
+  "dashboard.quick-poll-clear.label": "Forviŝi enketajn voĉojn",
+  "dashboard.quick-poll-clear.action.confirm": "Ĉu forviŝi ĉiujn voĉojn en la enketoj sur ĉi tiu paĝo? Poste oni povos voĉdoni denove.",
+  "dashboard.quick-poll-clear.action.done": "Forviŝitaj voĉoj: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Enketoj",
+  "dashboard.quick-poll-insights.action.title": "Rezultoj de la enketo",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Enketoj kun voĉoj"
+}

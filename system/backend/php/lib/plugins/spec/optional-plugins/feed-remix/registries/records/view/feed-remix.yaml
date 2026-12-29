@@ -1,0 +1,8 @@
+uuid: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27
+title: Feed remix
+description: The newest posts from every feed, together
+source: feed-remix.posts
+sort: "-created"
+limit: 25
+display: list
+search: true

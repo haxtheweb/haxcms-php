@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "એડિટરમાંથી Unsplash પર શોધો અને ખુલ્લા ફોટા ઉમેરો. ઍક્સેસ કી સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "Unsplash ઍક્સેસ કી",
+  "settings.apiKey.description": "સર્વર પર સંગ્રહિત; બ્રાઉઝરને ક્યારેય મોકલાતી નથી"
+}

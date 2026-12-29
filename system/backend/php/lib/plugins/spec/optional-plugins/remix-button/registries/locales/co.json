@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Buttone « Rimischjà cù HAX »",
+  "plugin.description": "Aghjunghje un buttone « Rimischjà cù HAX » à u pede d'ogni pagina, affinchì i visitatori possinu apre una copia di u situ in HAX quandu a so licenza u permette.",
+  "plugin.enableOptions.region.title": "Induve va u buttone",
+  "plugin.enableOptions.region.description": "A zona di pede di pagina di u tema di u situ. A maiò parte di i temi anu u pede di pagina principale; certi ne anu ancu un secondu.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pede di pagina",
+  "plugin.enableOptions.region.options.footerSecondary": "Secondu pede di pagina"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Редактордан Vimeo сайтында іздеп, бейнелерді кірістіріңіз. Қатынас токені серверде қалады.",
+  "settings.apiKey.title": "Vimeo қатынас токені",
+  "settings.apiKey.description": "Серверде сақталады; браузерлерге ешқашан жіберілмейді"
+}

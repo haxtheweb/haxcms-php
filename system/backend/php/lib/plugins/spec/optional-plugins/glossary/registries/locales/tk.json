@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sözlükçe",
+  "plugin.description": "Saýtyň sözlükçesini saklaýar we her adalgany sahypada ilkinji gabat gelýän ýerinde düşündirýär.",
+  "plugin.staticFallback": "Çap edilen sahypalar her kesgitlemäni sahypanyň içinde saklaýar; diňe sözlükçäni redaktirlemek üçin serwer gerek.",
+  "cli.list.summary": "Saýtyň sözlükçesini sanaw görnüşinde görkez"
+}

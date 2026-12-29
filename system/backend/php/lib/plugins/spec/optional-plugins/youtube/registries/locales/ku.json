@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Ji edîtorê li YouTube bigere û vîdyoyan têxe, û dirêjî û binnivîsên wan di Raporan de bibîne. Mifteya API li ser serverê dimîne.",
+  "settings.apiKey.title": "Mifteya YouTube Data API",
+  "settings.apiKey.description": "Ji konsola Google Cloud (YouTube Data API v3). Li ser serverê tê parastin; qet ji gerokan re nayê şandin."
+}

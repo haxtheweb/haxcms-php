@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Günlük",
+  "plugin.description": "HAXcms ve eklentilerinden gelen sunucu tarafı uyarı ve hataların geçmişini tutar; bunları sayfa sayfa gezmek, silmek ve dışa aktarmak için bir ekran sunar.",
+  "settings.maxEntries.title": "Saklanacak kayıt sayısı",
+  "settings.maxEntries.description": "Bu sayı aşılınca en eski kayıtlar silinir",
+  "settings.level.title": "Saklanan en düşük düzey",
+  "settings.level.description": "Varsayılan olarak uyarılar ve hatalar; bilgi düzeyi her şeyi saklar, çalışırken yerel bir kurulumu izlemek içindir",
+  "settings.level.options.info": "Bilgi",
+  "settings.level.options.warn": "Uyarılar",
+  "settings.level.options.error": "Hatalar",
+  "settings.traces.title": "İzleri kaydet",
+  "settings.traces.description": "Her işlemin izini tut: her kanca, depolama kapsamı, site kilidi ve okunan ya da yazılan her dosya. Çalışırken yerel bir kurulum veya test kurulumu içindir; varsayılan olarak kapalıdır",
+  "settings.maxTraces.title": "Saklanacak iz sayısı",
+  "settings.maxTraces.description": "Bu sayı aşılınca en eski izler silinir",
+  "admin.panel.title": "Günlük",
+  "admin.panel.group": "Yönetim"
+}

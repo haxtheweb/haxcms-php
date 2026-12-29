@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Zoek op Flickr vanuit de editor en voeg foto's in, gefilterd op licentie. De API-sleutel blijft op de server.",
+  "settings.apiKey.title": "Flickr-API-sleutel",
+  "settings.apiKey.description": "Wordt op de server bewaard; nooit naar browsers gestuurd"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mataro",
+  "plugin.description": "Inochengeta mazita emapeji, matagi nezvimwe zvinobva pasaiti kuti chero peji rizviratidze.",
+  "plugin.staticFallback": "Makopi asingachinji anoratidza zvaivepo pakuburitswa kwekupedzisira.",
+  "admin.panel.title": "Mataro",
+  "admin.panel.group": "Zvirimo",
+  "dashboard.views-menu.label": "Mataro"
+}

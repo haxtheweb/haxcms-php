@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kors SCORM",
+    "description": "Lezzjoni SCORM li tindaqq fil-paġna u żżomm il-post u r-riżultat ta' kull student."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titlu",
+        "description": "Jidher fuq il-kors. Ħalli vojt għat-titlu li jagħti l-pakkett innifsu."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Il-forma taż-żona li fiha jindaqq il-kors.",
+        "options": {
+          "wide": "Wiesgħa (16:9)",
+          "classic": "Klassika (4:3)",
+          "tall": "Għolja, għal kors li jiskrollja"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID tal-kors",
+        "description": "Liema mill-korsijiet SCORM ta' dan is-sit jintwera hawn. Żid wieħed minn Merlin b'Żid kors SCORM."
+      }
+    ]
+  }
+}

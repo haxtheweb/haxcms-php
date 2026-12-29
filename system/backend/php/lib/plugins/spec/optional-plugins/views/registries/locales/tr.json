@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Görünümler",
+  "plugin.description": "Bir sitenin sayfalarının, etiketlerinin ve diğer kaynaklarının listelerini kaydeder; böylece her sayfa bunları gösterebilir.",
+  "plugin.staticFallback": "Statik kopyalar son yayındaki içeriği gösterir.",
+  "admin.panel.title": "Görünümler",
+  "admin.panel.group": "İçerik",
+  "dashboard.views-menu.label": "Görünümler"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-ի քարտ",
+    "description": "Pokémon՝ որպես ինտերակտիվ քարտ, որը շրջվում է և ցույց տալիս նրա ցուցանիշները, PokeAPI-ից"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Անուն կամ համար (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Սկսել ցուցանիշների կողմից",
+        "description": "Ընթերցողները դեռ կարող են շրջել քարտը"
+      },
+      {
+        "attribute": "lang",
+        "title": "Քարտի բառերի լեզուն",
+        "description": "Անունները, տեսակը և խաղի տեքստը. դատարկի դեպքում՝ էջի լեզվով",
+        "options": {
+          "": "Էջի լեզուն"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-ի հասցե",
+        "description": "Միայն PokeAPI-ի սեփական սերվերում տեղակայված պատճենի համար, որը բանալի չի պահանջում (քարտերը բեռնվում են ընթերցողների դիտարկիչներում)"
+      }
+    ]
+  }
+}

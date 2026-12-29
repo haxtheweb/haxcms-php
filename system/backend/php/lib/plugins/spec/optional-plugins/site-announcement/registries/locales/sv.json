@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Webbplatsmeddelande",
+  "plugin.description": "Visar en rad med nyheter högst upp på varje sida på en webbplats, med vilket tema som helst, fram till ett slutdatum; besökare kan stänga den.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Inledning i fetstil, ren text (upp till 120 tecken).",
+  "settings.text.title": "Text",
+  "settings.text.description": "Meddelandet, ren text (upp till 500 tecken).",
+  "settings.link.title": "Länk",
+  "settings.link.description": "Valfritt. http(s), mailto eller en sökväg på den här webbplatsen.",
+  "settings.linkText.title": "Länktext",
+  "settings.linkText.description": "Standardvärdet är ”Läs mer”.",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Varumärke",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Lyckat",
+  "settings.variant.options.warning": "Varning",
+  "settings.variant.options.danger": "Fara",
+  "settings.ends.title": "Visa till och med",
+  "settings.ends.description": "Sista dagen det visas (YYYY-MM-DD). Tomt: tills det tas bort."
+}

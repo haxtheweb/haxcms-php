@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-kártya",
+    "description": "Egy Pokémon interaktív kártyaként, amely megfordítva a statisztikáit mutatja, a PokeAPI adataiból"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Név vagy szám (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Indulás a statisztikák oldaláról",
+        "description": "Az olvasók így is megfordíthatják a kártyát"
+      },
+      {
+        "attribute": "lang",
+        "title": "A kártya szövegeinek nyelve",
+        "description": "Nevek, fajta és játékszöveg; ha üres, az oldal nyelve",
+        "options": {
+          "": "Az oldal nyelve"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI címe",
+        "description": "Csak a PokeAPI olyan saját üzemeltetésű példányához, amelyhez nem kell kulcs (a kártyák az olvasók böngészőjében töltődnek be)"
+      }
+    ]
+  }
+}

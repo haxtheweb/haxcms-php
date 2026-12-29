@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Jekyll 导入",
+  "plugin.description": "将 Jekyll 站点（GitHub 仓库或其 zip 包）转换为新站点，包括文章和集合。"
+}

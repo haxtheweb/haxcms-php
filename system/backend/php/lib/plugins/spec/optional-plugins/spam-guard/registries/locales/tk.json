@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamdan goranmak",
+  "plugin.description": "Baglanyşygy aşa köp teswirleri ret edýär, gadagan sözli teswirleri bolsa gözden geçirmek üçin saklaýar.",
+  "settings.maxLinks.title": "Teswirde rugsat berilýän baglanyşyk sany",
+  "settings.blockedWords.title": "Şulary öz içine alýan teswirleri sakla",
+  "settings.blockedWords.description": "Her setirde bir söz ýa-da söz düzümi; gabat gelýän teswirler gözden geçirilmegine garaşýar"
+}

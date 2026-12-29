@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Publiseringsplan",
+  "plugin.description": "Publiserer og avpubliserer sider på tidspunktene forfatterne angir.",
+  "settings.timeZone.title": "Tidssone",
+  "settings.timeZone.description": "Tidssonen for klokkeslettene du skriver inn, for eksempel America/New_York",
+  "admin.panel.title": "Publiseringsplan",
+  "admin.panel.group": "Innhold"
+}

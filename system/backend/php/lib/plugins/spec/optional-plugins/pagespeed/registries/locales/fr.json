@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Scores PageSpeed",
+  "plugin.description": "Affiche dans les paramètres SEO les scores Lighthouse de Google pour la vitesse, l’accessibilité, les bonnes pratiques et le SEO. Nécessite une clé API Google gratuite, qui reste sur le serveur.",
+  "settings.apiKey.title": "Clé API PageSpeed Insights",
+  "settings.apiKey.description": "Gratuite depuis la console Google Cloud : activez l’API PageSpeed Insights, puis créez une clé. Limitez la clé à cette API. Conservée sur le serveur ; jamais envoyée aux navigateurs."
+}

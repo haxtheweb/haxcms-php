@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM 课程",
+  "plugin.description": "拿 SCORM 包加到网站上、辣页面上播放，记牢每个学习者个进度搭成绩。",
+  "plugin.staticFallback": "静态副本好播放课程，每个学习者个进度存辣伊自家个浏览器里；加课程包要用服务器。",
+  "admin.panel.title": "SCORM 课程",
+  "admin.panel.group": "内容",
+  "merlin.scorm-add-course.option.title": "加 SCORM 课程",
+  "merlin.scorm-add-course.option.value.placeholder": "寻搿个网站里个课程"
+}

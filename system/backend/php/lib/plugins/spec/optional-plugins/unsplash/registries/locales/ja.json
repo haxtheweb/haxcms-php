@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "エディターから Unsplash を検索し、自由に使える写真を挿入します。アクセスキーはサーバーから外に出ません。",
+  "settings.apiKey.title": "Unsplash のアクセスキー",
+  "settings.apiKey.description": "サーバーに保存され、ブラウザーに送信されることはありません"
+}

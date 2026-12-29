@@ -1,0 +1,4 @@
+{
+  "plugin.title": "导入 front matter（YAML、TOML、JSON）",
+  "plugin.description": "将页面的 front matter 和站点配置（YAML、TOML 或 JSON）读取为数据，供站点导入工具使用。"
+}

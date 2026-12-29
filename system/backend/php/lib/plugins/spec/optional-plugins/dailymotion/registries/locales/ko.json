@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Dailymotion 동영상",
+  "plugin.description": "Dailymotion에서 삽입할 동영상을 검색합니다. API 키는 필요하지 않습니다."
+}

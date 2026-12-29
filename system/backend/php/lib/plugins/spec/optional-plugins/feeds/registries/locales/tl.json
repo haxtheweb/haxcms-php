@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mga RSS at Atom feed",
+  "plugin.description": "Nagpa-publish ng rss.xml at atom.xml na may mga pinakabagong pahina, para masubaybayan ng mga mambabasa ang site.",
+  "settings.limit.title": "Mga pahina sa feed",
+  "settings.limit.description": "Ang mga pinakabagong pahina ayon sa petsa ng paggawa",
+  "settings.fullContent.title": "Buong nilalaman ng pahina sa Atom",
+  "settings.fullContent.description": "Naka-off: buod lang ang dala ng Atom"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Logg inn",
+  "userName": "Brukernavn",
+  "password": "Passord",
+  "wrongPassword": "Brukernavnet og passordet virket ikke.",
+  "notReached": "Fikk ikke kontakt med dette nettstedet. Prøv igjen.",
+  "signInToContinue": "Logg inn for å fortsette",
+  "appWants": "En app vil bruke dette nettstedet som deg. Logg inn for å se hva den ber om.",
+  "cannotApprove": "Denne forespørselen kan ikke godkjennes",
+  "nothingApproved": "Ingenting ble godkjent. Du kan lukke denne siden.",
+  "approve": "Godkjenn",
+  "doNotApprove": "Ikke godkjenn",
+  "approved": "Godkjent",
+  "notApproved": "Ikke godkjent",
+  "goingBack": "Sender deg tilbake til appen.",
+  "answerNotReached": "Det nådde ikke dette nettstedet. Prøv igjen.",
+  "letApp": "Vil du la {app} bruke dette nettstedet som deg?",
+  "ifYouApprove": "Hvis du godkjenner, går du tilbake til {address}. Appen har oppgitt navnet sitt selv; dette nettstedet har ikke kontrollert det. Du kan trekke dette tilbake når som helst under Tillegg, OAuth."
+}

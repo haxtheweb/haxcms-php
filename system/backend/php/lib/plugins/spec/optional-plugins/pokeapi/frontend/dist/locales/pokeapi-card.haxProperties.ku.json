@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Karta Pokémon",
+    "description": "Pokémonek wek karteke înteraktîf ku vedigere da ku statîstîkên wî nîşan bide, ji PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nav an hejmar (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Bi aliyê statîstîkan dest pê bike",
+        "description": "Xwîner dîsa jî dikarin kartê vegerînin"
+      },
+      {
+        "attribute": "lang",
+        "title": "Zimanê peyvên kartê",
+        "description": "Nav, cure û nivîsa lîstikê; eger vala be, zimanê rûpelê",
+        "options": {
+          "": "Zimanê rûpelê"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Navnîşana PokeAPI",
+        "description": "Tenê ji bo kopiyeke PokeAPI ya xwe-mêvandarkirî ya ku mifte naxwaze (kart di gerokên xwîneran de têne barkirin)"
+      }
+    ]
+  }
+}

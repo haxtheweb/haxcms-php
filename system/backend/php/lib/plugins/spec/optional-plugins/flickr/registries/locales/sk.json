@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Hľadajte na Flickr priamo z editora a vkladajte fotografie filtrované podľa licencie. Kľúč API zostáva na serveri.",
+  "settings.apiKey.title": "Kľúč API pre Flickr",
+  "settings.apiKey.description": "Uložený na serveri; do prehliadačov sa nikdy neposiela"
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync nisqawan churay",
+  "plugin.description": "Kitita kikiykipa web servidorniykiman rsync nisqawan copian, «Deploy now» butonmanta utaq sapa waqaychay qhipa.",
+  "settings.target.title": "Chayana sitio",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH puerto",
+  "settings.privateKey.title": "SSH pakasqa llave",
+  "settings.privateKey.description": "Servidorllapi waqaychasqa, manataq hayk'appas hukmanta qhawachisqachu",
+  "settings.deployOnCommit.title": "Sapa waqaychay qhipa churay",
+  "settings.deployOnCommit.description": "Sapa tikray waqaychasqa kaptin kitita copian",
+  "settings.dryRun.title": "Prueba purichiy",
+  "settings.dryRun.description": "Ima copiasqa kanman chayta qhawachiy, mana copiaspa",
+  "admin.panel.title": "rsync nisqawan churay",
+  "admin.panel.group": "Rikuchiy"
+}

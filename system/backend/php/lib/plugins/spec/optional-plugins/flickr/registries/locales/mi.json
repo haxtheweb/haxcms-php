@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Rapua a Flickr mai i te ētita, ka kōkuhu whakaahua, he mea tātari mā te raihana. Ka noho te kī API ki te tūmau.",
+  "settings.apiKey.title": "Kī API Flickr",
+  "settings.apiKey.description": "E rongoā ana i te tūmau; kāore rawa e tukuna ki ngā pūtirotiro"
+}

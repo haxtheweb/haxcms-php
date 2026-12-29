@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“用 HAX 改编”按钮",
+  "plugin.description": "在每个页面的页脚添加“用 HAX 改编”按钮，当站点许可证允许时，访客可以在 HAX 中打开站点的副本。",
+  "plugin.enableOptions.region.title": "按钮放置位置",
+  "plugin.enableOptions.region.description": "站点主题的页脚区域。大多数主题有主页脚；有些还有第二个页脚。",
+  "plugin.enableOptions.region.options.footerPrimary": "页脚",
+  "plugin.enableOptions.region.options.footerSecondary": "第二页脚"
+}

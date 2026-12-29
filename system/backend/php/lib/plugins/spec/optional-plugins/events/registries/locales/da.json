@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Begivenheder",
+  "plugin.description": "Samler et websteds begivenheder og mødesteder ét sted, viser dem på en hvilken som helst side og lader folk abonnere på dem i deres egen kalender.",
+  "plugin.staticFallback": "Statiske kopier viser begivenhederne og indeholder kalenderfilerne, som de så ud ved den seneste udgivelse; redigering af begivenheder kræver serveren.",
+  "settings.timeZone.title": "Tidszone",
+  "settings.timeZone.description": "Den tidszone, som tidspunkter indtastes og vises i, f.eks. America/New_York",
+  "admin.panel.title": "Begivenheder",
+  "admin.panel.group": "Indhold"
+}

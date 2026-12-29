@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "다른 사이트의 RSS 및 Atom 피드에서 최신 글을 하나의 보기에 모읍니다.",
+  "plugin.staticFallback": "정적 사본에는 마지막 게시 시점의 내용이 표시됩니다.",
+  "settings.feeds.title": "피드",
+  "settings.feeds.description": "한 줄에 RSS 또는 Atom 피드 주소 하나",
+  "settings.minutes.title": "확인 간격(분)",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "콘텐츠"
+}

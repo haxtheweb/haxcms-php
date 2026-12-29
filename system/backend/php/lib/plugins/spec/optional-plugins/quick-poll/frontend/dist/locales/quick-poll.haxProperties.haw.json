@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Koho balota",
+    "description": "He nīnau ʻaʻohe pane pololei, ʻo ka mea nui ka ʻike ʻana i ka pane ʻana o nā mea a pau."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Nīnau",
+        "description": "Ka mea i nīnau ʻia i nā mea a pau. ʻAʻohe pane pololei."
+      },
+      {
+        "property": "options",
+        "title": "Nā koho",
+        "description": "Nā koho e koho balota ai. E hoʻohui i ʻelua ma ka liʻiliʻi loa.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Koho"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Hōʻike ʻia nā hopena",
+        "description": "Ka manawa e ʻike ai ka haumāna i ke koho ʻana o nā mea a pau.",
+        "options": {
+          "after": "Ma hope o ke koho balota ʻana",
+          "closed": "Ma hope o ka pani ʻana o ke koho balota",
+          "never": "Ke kumu wale nō"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Pani",
+        "description": "Ka lā a me ka manawa e pau ai ke koho balota ʻana. E waiho hakahaka i noho hāmama ke koho balota."
+      },
+      {
+        "property": "allowChange",
+        "title": "E ʻae i ka hoʻololi koho",
+        "description": "E ʻae i ka haumāna e hoʻololi i kāna koho i ka kipa hoʻokahi."
+      },
+      {
+        "property": "endpoint",
+        "title": "Helu wahi hopena",
+        "description": "E waiho hakahaka ma kahi kahua HAXcms: na ka mea hoʻopili Koho balota wikiwiki e hoʻokomo i kona helu wahi ponoʻī. A i ʻole, he helu wahi http a i ʻole https e helu ana i nā koho a pane me nā huina."
+      }
+    ]
+  }
+}

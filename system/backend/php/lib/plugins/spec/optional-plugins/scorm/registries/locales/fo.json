@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-skeið",
+  "plugin.description": "Leggur ein SCORM-pakka afturat einari heimasíðu og spælir hann á einari síðu, og goymir staðið og úrslitið hjá hvørjum næmingi.",
+  "plugin.staticFallback": "Statisk avrit spæla skeiðini og goyma staðið hjá hvørjum næmingi í kaga hansara; at leggja ein pakka afturat krevur ambætaran.",
+  "admin.panel.title": "SCORM-skeið",
+  "admin.panel.group": "Innihald",
+  "merlin.scorm-add-course.option.title": "Legg SCORM-skeið afturat",
+  "merlin.scorm-add-course.option.value.placeholder": "Finn eitt skeið á hesi heimasíðuni"
+}

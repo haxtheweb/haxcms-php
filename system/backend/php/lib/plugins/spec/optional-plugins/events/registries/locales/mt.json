@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Avvenimenti",
+  "plugin.description": "Iżomm l-avvenimenti u l-postijiet ta' sit f'post wieħed, jurihom fi kwalunkwe paġna u jħalli lin-nies jabbonaw fil-kalendarju tagħhom stess.",
+  "plugin.staticFallback": "Il-kopji statiċi juru l-avvenimenti u jġorru l-fajls tal-kalendarju kif kienu fl-aħħar pubblikazzjoni; biex teditja l-avvenimenti hemm bżonn is-server.",
+  "settings.timeZone.title": "Żona tal-ħin",
+  "settings.timeZone.description": "Iż-żona li fiha jiġu ttajpjati u murija l-ħinijiet, bħal America/New_York",
+  "admin.panel.title": "Avvenimenti",
+  "admin.panel.group": "Kontenut"
+}

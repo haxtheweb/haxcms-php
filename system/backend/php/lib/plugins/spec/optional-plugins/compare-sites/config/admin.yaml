@@ -1,0 +1,6 @@
+# Listed in the workbench's Plugins area; Configure opens admin/plugins/compare-sites with this screen.
+panel:
+  title: Compare sites
+  group: Administration
+screen:
+  operation: compareSitesScreen

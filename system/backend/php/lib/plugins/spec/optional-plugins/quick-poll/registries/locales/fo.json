@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Skjót spurnarkanning",
+  "plugin.description": "Ein spurnarkanningarblokkur, har atkvøðurnar verða taldar á ambætaranum, við úrslitum til næmingar, tá ið kanningin loyvir tí, og nullstilling til ritstjórar.",
+  "plugin.staticFallback": "Statisk avrit vísa framvegis spurnarkanningina og goyma atkvøðuna hjá lesaranum í kaganum; at telja atkvøður og vísa úrslit krevur ambætaran.",
+  "settings.anonymousVoting.title": "Lat vitjandi atkvøða uttan at rita inn",
+  "settings.anonymousVoting.description": "Tendrað: kagin hjá vitjandi fær ein tilvildarligan lykil, so ein kagi telur eina ferð (verður bert goymdur sum hash). Sløkt: bert innritað fólk kunnu atkvøða",
+  "settings.maxPerHour.title": "Flestu atkvøður um tíman",
+  "settings.maxPerHour.description": "Ein verja móti ovfløði fyri alla heimasíðuna, sum telur uttan at skráseta, hvør atkvøddi. 0 sløkkir hana",
+  "admin.panel.title": "Skjót spurnarkanning",
+  "admin.panel.group": "Innihald",
+  "dashboard.quick-poll-clear.label": "Strika atkvøður í spurnarkanningum",
+  "dashboard.quick-poll-clear.action.confirm": "Strika allar atkvøður í spurnarkanningunum á hesi síðuni? Fólk kunnu atkvøða aftur aftaná.",
+  "dashboard.quick-poll-clear.action.done": "Strikaðar atkvøður: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Spurnarkanningar",
+  "dashboard.quick-poll-insights.action.title": "Úrslit av spurnarkanningum",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Spurnarkanningar við atkvøðum"
+}

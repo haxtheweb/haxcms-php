@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Renginiai",
+  "plugin.description": "Vienoje vietoje saugo svetainės renginius ir jų vietas, rodo juos bet kuriame puslapyje ir leidžia žmonėms prenumeruoti juos savo kalendoriuose.",
+  "plugin.staticFallback": "Statinėse kopijose rodomi renginiai ir pateikiami kalendoriaus failai, kokie jie buvo paskutinio paskelbimo metu; renginiams redaguoti reikia serverio.",
+  "settings.timeZone.title": "Laiko juosta",
+  "settings.timeZone.description": "Juosta, pagal kurią įvedami ir rodomi laikai, pvz., America/New_York",
+  "admin.panel.title": "Renginiai",
+  "admin.panel.group": "Turinys"
+}

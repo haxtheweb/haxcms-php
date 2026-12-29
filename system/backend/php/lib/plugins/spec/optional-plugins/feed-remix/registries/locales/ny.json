@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Imasonkhanitsa zolemba zaposachedwa kuchokera ku ma feed a RSS ndi Atom a masamba ena mu mawonekedwe amodzi.",
+  "plugin.staticFallback": "Makope osasintha amaonetsa zomwe zinalipo pa kusindikiza komaliza.",
+  "settings.feeds.title": "Ma feed",
+  "settings.feeds.description": "Adilesi ya feed imodzi ya RSS kapena Atom pa mzere uliwonse",
+  "settings.minutes.title": "Mphindi pakati pa kuwona",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Zomwe zili mkati"
+}

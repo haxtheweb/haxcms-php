@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentaarid",
+  "plugin.description": "Laseb lugejatel lehe lõpus kommenteerida. Külastajate kommentaarid ootavad, kuni toimetaja need kinnitab.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad kinnitatud kommentaare sellisena, nagu need olid avaldamise ajal; postitamiseks ja modereerimiseks on vaja serverit.",
+  "settings.guestComments.title": "Külastajad saavad kommenteerida",
+  "settings.guestComments.description": "Sisse logimata inimesed saavad kommenteerida nime all. Nende kommentaarid ootavad alati ülevaatust",
+  "settings.moderation.title": "Hoia uued kommentaarid ülevaatuseks kinni",
+  "settings.moderation.description": "Ootele jäävad ka nende sisse logitud inimeste kommentaarid, kes pole toimetajad",
+  "settings.anonymousRead.title": "Külastajad saavad kommentaare lugeda",
+  "settings.anonymousRead.description": "Sisse logimata inimesed näevad kinnitatud kommentaare",
+  "settings.snapshot.title": "Lisa kinnitatud kommentaarid avaldatud lehtedele",
+  "settings.snapshot.description": "Staatiline majutus näitab kommentaare sellisena, nagu need olid avaldamise ajal",
+  "settings.maxPerHour.title": "Külastajate kommentaare tunnis",
+  "settings.maxPerHour.description": "Suurim arv, mille kogu sait tunni jooksul vastu võtab; 0 tähendab, et piirangut pole",
+  "admin.panel.title": "Kommentaarid",
+  "admin.panel.group": "Sisu"
+}

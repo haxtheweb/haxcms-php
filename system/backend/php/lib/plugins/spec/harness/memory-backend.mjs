@@ -403,6 +403,31 @@ export function offeredBySitePlugins(sitePlugins, id) {
   return true;
 }
 
+// what ctx.sites tells a plugin about a site and its pages (spec/13 section 4a): these fields and no others, so the
+// rest of site.json (settings, git details, authors) stays with core. Times are ISO dates, null when not recorded.
+const isoOf = (t) => {
+  const n = typeof t === "string" && /^\d+$/.test(t) ? Number(t) : t;
+  return Number.isInteger(n) && n > 0 && n < 1e11 ? new Date(n * 1000).toISOString() : null;
+};
+const textOr = (v, other = null) => (typeof v === "string" && v !== "" ? v : other);
+export function siteSummary(s) {
+  const m = s.site || {};
+  const meta = (m.metadata && m.metadata.site) || {};
+  return {
+    name: s.name, id: textOr(m.id), title: textOr(m.title, s.name), path: textOr(s.path), url: textOr(s.url),
+    domain: textOr(meta.domain), created: isoOf(meta.created), updated: isoOf(meta.updated),
+    pageCount: Array.isArray(m.items) ? m.items.length : 0,
+    remixedFrom: s.remixedFrom ? { title: textOr(s.remixedFrom.title), source: textOr(s.remixedFrom.source) } : null,
+  };
+}
+export function sitePages(site) {
+  const items = site && Array.isArray(site.items) ? site.items : [];
+  return items.filter((i) => i && textOr(i.id)).map((i) => {
+    const meta = i.metadata || {};
+    return { id: i.id, title: textOr(i.title, i.id), slug: textOr(i.slug), parent: textOr(i.parent), order: Number.isFinite(Number(i.order)) ? Number(i.order) : 0, created: isoOf(meta.created), updated: isoOf(meta.updated), published: meta.published !== false };
+  });
+}
+
 export class MemoryBackend {
   constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server" } = {}) {
     // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
@@ -437,6 +462,8 @@ export class MemoryBackend {
     this.fetchCalls = [];
     this.fetchFakes = {};
     this.execFakes = {};
+    // the sites of this HAXcms, for ctx.sites (a case's run.sites)
+    this.otherSites = [];
     this.records = { config: { core: { appStore: { apiKeys: {} } } }, site: site ? { [site.id]: { id: site.id, title: site.name, ...NEW_SITE, metadata: { plugins: {} }, items: [] } } : {}, page: {}, file: {} };
   }
 
@@ -1189,6 +1216,48 @@ export class MemoryBackend {
     return { status: 200, file, type };
   }
 
+  // ---- other sites, read-only (ctx.sites, spec/13 section 4a) ----
+  // A backend replaces these two. openableSites: the sites the person asking (this.user) can open, all of them or the
+  // one named, as { name, path, url, site (its site.json), remixedFrom? }; none without a user. It is the only place
+  // access is decided, so it answers from core's own access check. siteContent: the stored HTML of one page (its entry
+  // in site.json) of a site openableSites returned, or null.
+  async openableSites(name = null) {
+    const id = this.user && this.user.id;
+    if (!id) return [];
+    return this.otherSites.filter((s) => (name === null || s.name === name) && (!s.access || s.access.includes(id)));
+  }
+  async siteContent(s, item) {
+    return s.content && Object.hasOwn(s.content, item.id) ? s.content[item.id] : null;
+  }
+  /** ctx.sites for one plugin call. A site is read once per call, so its pages are all from the same site.json. */
+  sitesFor(p) {
+    const opened = new Map();
+    const allowed = () => {
+      if (!(p.manifest.capabilities || []).includes("sites:read")) throw new Error(`${p.id} needs the sites:read capability to read this HAXcms's sites`);
+      if (this.site) throw new Error("ctx.sites: only the system engine reads across sites; a site's engine reads its own site");
+    };
+    const open = async (name) => {
+      allowed();
+      const key = String(name);
+      if (!opened.has(key)) {
+        const [s] = await this.openableSites(key);
+        opened.set(key, s ? { s, items: new Map(((s.site && s.site.items) || []).filter((i) => i && textOr(i.id)).map((i) => [i.id, i])) } : null);
+      }
+      return opened.get(key);
+    };
+    return {
+      list: async () => { allowed(); return (await this.openableSites()).map(siteSummary).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)); },
+      get: async (name) => { const o = await open(name); return o ? { ...siteSummary(o.s), pages: sitePages(o.s.site) } : null; },
+      content: async (name, pageId) => {
+        const o = await open(name);
+        // only a page the site lists: an id never reaches a file path on its own
+        const item = o && o.items.get(String(pageId));
+        const html = item ? await this.siteContent(o.s, item) : null;
+        return typeof html === "string" ? html : null;
+      },
+    };
+  }
+
   // ---- ctx (spec/13 section 4) ----
   userFor(p) {
     if (!this.user) return null;
@@ -1298,6 +1367,8 @@ export class MemoryBackend {
           return r;
         },
       },
+      // this HAXcms's sites, read-only and only the ones the user can open (spec/13 section 4a); needs sites:read
+      sites: backend.sitesFor(p),
       pluginEnabled: (id) => backend.active(id),
       transaction: Object.defineProperty(tx, "run", { value: (fn, opts = {}) => backend.transaction(fn, opts), enumerable: false, configurable: true }),
       hooks: {
@@ -1975,6 +2046,9 @@ export class MemoryBackend {
             return true;
           }
           case "hooks.fire": return ctx.hooks.fire(a, b, c || {});
+          case "sites.list": return ctx.sites.list();
+          case "sites.get": return ctx.sites.get(a);
+          case "sites.content": return ctx.sites.content(a, b);
           case "contracts.call": return ctx.contracts.call(a, b, c, msg.args[3] || {});
           // an upload handle from input.files, resolved to the file core saved (PHP reads it with ZipArchive in place)
           case "upload.path": { const path = this.uploads.get(String(a || "")); if (!path) throw new Error("the uploaded file is no longer available"); return path; }

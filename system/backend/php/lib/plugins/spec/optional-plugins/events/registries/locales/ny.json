@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Zochitika",
+  "plugin.description": "Imasunga zochitika ndi malo ochitikira a webusayiti pamalo amodzi, imazionetsa pa tsamba lililonse ndipo imalola anthu kuzilembetsa mu kalendala yawo.",
+  "plugin.staticFallback": "Makope osasintha amaonetsa zochitika ndipo amakhala ndi mafayilo a kalendala mmene analili pa kusindikiza komaliza; kukonza zochitika kumafuna seva.",
+  "settings.timeZone.title": "Dera la nthawi",
+  "settings.timeZone.description": "Dera lomwe nthawi zimalembedwa ndi kuonetsedwa, monga America/New_York",
+  "admin.panel.title": "Zochitika",
+  "admin.panel.group": "Zomwe zili mkati"
+}

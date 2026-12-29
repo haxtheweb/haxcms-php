@@ -1,0 +1,8 @@
+openapi: 3.1.0
+info: { title: fx-sites, version: 0.1.0 }
+x-hax-scope: system
+paths:
+  /list:
+    get: { operationId: fxSitesList, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /one:
+    get: { operationId: fxSitesOne, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }

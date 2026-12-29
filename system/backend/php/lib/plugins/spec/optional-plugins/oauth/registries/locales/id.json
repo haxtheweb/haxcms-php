@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Memungkinkan aplikasi lain bertindak atas nama seseorang dengan token yang mereka setujui, berlingkup terbatas dan dapat dicabut, alih-alih kata sandi mereka.",
+  "settings.issuer.title": "URL penerbit token",
+  "settings.issuer.description": "URL dasar publik HAXcms ini (https://cms.example.edu). Wajib: inti sistem belum memiliki URL publik tingkat sistem untuk dibaca",
+  "settings.accessTokenMinutes.title": "Masa berlaku token akses (menit)",
+  "settings.accessTokenMinutes.description": "Sengaja singkat; aplikasi mengambil token baru sendiri",
+  "settings.refreshTokenDays.title": "Masa berlaku token penyegaran (hari)",
+  "settings.refreshTokenDays.description": "Setiap pemakaian mengganti token penyegaran (rotasi)",
+  "settings.dynamicRegistration.title": "Izinkan aplikasi mendaftarkan diri",
+  "settings.dynamicRegistration.description": "RFC 7591. Diperlukan oleh konektor yang tidak dapat didaftarkan sebelumnya; nonaktif sampai Anda memilih mengaktifkannya",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrasi"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Овозможува пребарување на Flickr од уредувачот и вметнување фотографии, филтрирани по лиценца. API-клучот останува на серверот.",
+  "settings.apiKey.title": "API-клуч за Flickr",
+  "settings.apiKey.description": "Се чува на серверот; никогаш не се испраќа до прелистувачите"
+}

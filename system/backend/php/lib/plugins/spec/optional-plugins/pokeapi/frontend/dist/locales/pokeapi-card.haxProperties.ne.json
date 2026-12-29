@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon कार्ड",
+    "description": "PokeAPI बाट लिइएको Pokémon, पल्टाउँदा तथ्याङ्क देखिने अन्तरक्रियात्मक कार्डका रूपमा"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "नाम वा नम्बर (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "तथ्याङ्क भएको पाटोबाट सुरु गर्नुहोस्",
+        "description": "पाठकले अझै कार्ड पल्टाउन सक्छन्"
+      },
+      {
+        "attribute": "lang",
+        "title": "कार्डका शब्दहरूको भाषा",
+        "description": "नाम, प्रकार र खेलको पाठ; खाली छोडे पृष्ठकै भाषा",
+        "options": {
+          "": "पृष्ठको भाषा"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ठेगाना",
+        "description": "कुञ्जी नचाहिने, आफैँ होस्ट गरिएको PokeAPI प्रतिका लागि मात्र (कार्डहरू पाठकका ब्राउजरमा लोड हुन्छन्)"
+      }
+    ]
+  }
+}

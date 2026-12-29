@@ -1,0 +1,4 @@
+{
+  "plugin.title": "NASA の画像",
+  "plugin.description": "エディターから NASA の公開画像ライブラリを検索します。API キーは不要です。"
+}

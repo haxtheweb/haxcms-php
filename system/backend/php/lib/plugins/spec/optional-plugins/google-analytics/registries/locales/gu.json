@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "મુલાકાતી સંમતિ આપે પછી પ્રકાશિત પેજમાં Google Analytics ઉમેરે છે, દરેક સાઇટ માટે નક્કી કરેલા માપન આઈડીનો ઉપયોગ કરીને.",
+  "settings.measurementId.title": "Google Analytics આઈડી",
+  "settings.measurementId.description": "તમારું માપન આઈડી (G-XXXXXXXXXX, અથવા જૂનું UA-XXXXX-Y). મુલાકાતીઓ સંમતિ આપે પછી જ Analytics લોડ થાય છે."
+}

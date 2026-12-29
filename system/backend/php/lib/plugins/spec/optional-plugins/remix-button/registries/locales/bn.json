@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX দিয়ে রিমিক্স করুন’ বোতাম",
+  "plugin.description": "প্রতিটি পৃষ্ঠার ফুটারে একটি “HAX দিয়ে রিমিক্স করুন” বোতাম যোগ করে, যাতে সাইটের লাইসেন্স অনুমতি দিলে দর্শকেরা HAX-এ সাইটটির একটি কপি খুলতে পারেন।",
+  "plugin.enableOptions.region.title": "বোতামটি কোথায় বসবে",
+  "plugin.enableOptions.region.description": "সাইটের থিমের ফুটার অঞ্চল। বেশিরভাগ থিমে মূল ফুটার থাকে; কিছুতে দ্বিতীয়টিও থাকে।",
+  "plugin.enableOptions.region.options.footerPrimary": "ফুটার",
+  "plugin.enableOptions.region.options.footerSecondary": "দ্বিতীয় ফুটার"
+}

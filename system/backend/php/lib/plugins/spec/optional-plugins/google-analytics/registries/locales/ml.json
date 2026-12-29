@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ഓരോ സൈറ്റിനും നൽകിയ മെഷർമെന്റ് id ഉപയോഗിച്ച്, സന്ദർശകർ സമ്മതിച്ച ശേഷം പ്രസിദ്ധീകരിച്ച പേജുകളിൽ Google Analytics ചേർക്കുന്നു.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "നിങ്ങളുടെ മെഷർമെന്റ് id (G-XXXXXXXXXX, അല്ലെങ്കിൽ പഴയ UA-XXXXX-Y). സന്ദർശകർ സമ്മതിച്ച ശേഷം മാത്രമേ അനലിറ്റിക്സ് ലോഡ് ആകൂ."
+}

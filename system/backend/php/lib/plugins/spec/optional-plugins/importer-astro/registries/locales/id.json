@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Impor dari Astro",
+  "plugin.description": "Mengubah situs Astro atau Starlight (repositori GitHub atau zip repositori) menjadi situs baru."
+}

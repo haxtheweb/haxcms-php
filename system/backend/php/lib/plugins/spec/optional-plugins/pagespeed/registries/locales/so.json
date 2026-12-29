@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Dhibcaha PageSpeed",
+  "plugin.description": "Wuxuu dejinta SEO ku muujiyaa dhibcaha Lighthouse ee Google ee xawaaraha, helitaanka dadka oo dhan, hababka ugu wanaagsan iyo SEO. Wuxuu u baahan yahay fure API oo Google ah oo bilaash ah, kaas oo ku sii jira server-ka.",
+  "settings.apiKey.title": "Furaha API ee PageSpeed Insights",
+  "settings.apiKey.description": "Bilaash ka hel console-ka Google Cloud: shid PageSpeed Insights API, kadibna samee fure. Furaha ku koob API-gaas. Waxaa lagu hayaa server-ka; waligiis looma diro browser-yada."
+}

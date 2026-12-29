@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ແບບສຳຫຼວດດ່ວນ",
+  "plugin.description": "ບລັອກແບບສຳຫຼວດທີ່ນັບຄະແນນສຽງໃນເຊີບເວີ, ສະແດງຜົນໃຫ້ຜູ້ຮຽນເມື່ອແບບສຳຫຼວດອະນຸຍາດ ແລະ ໃຫ້ຜູ້ແກ້ໄຂຕັ້ງຄ່າຄືນໃໝ່ໄດ້.",
+  "plugin.staticFallback": "ສຳເນົາແບບຄົງທີ່ຍັງສະແດງແບບສຳຫຼວດ ແລະ ເກັບສຽງຂອງຜູ້ອ່ານໄວ້ໃນບຣາວເຊີນັ້ນ; ການນັບຄະແນນສຽງ ແລະ ການສະແດງຜົນຕ້ອງໃຊ້ເຊີບເວີ.",
+  "settings.anonymousVoting.title": "ໃຫ້ຜູ້ເຂົ້າຊົມລົງຄະແນນສຽງໄດ້ໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ",
+  "settings.anonymousVoting.description": "ເປີດ: ບຣາວເຊີຂອງຜູ້ເຂົ້າຊົມຈະໄດ້ຄີແບບສຸ່ມ ເພື່ອໃຫ້ໜຶ່ງບຣາວເຊີນັບຄັ້ງດຽວ (ເກັບເປັນ hash ເທົ່ານັ້ນ). ປິດ: ມີແຕ່ຄົນທີ່ເຂົ້າສູ່ລະບົບເທົ່ານັ້ນທີ່ລົງຄະແນນໄດ້",
+  "settings.maxPerHour.title": "ຈຳນວນສຽງສູງສຸດຕໍ່ຊົ່ວໂມງ",
+  "settings.maxPerHour.description": "ຕົວປ້ອງກັນການສົ່ງຖ້ວມສຳລັບທັງເວັບໄຊ, ນັບໂດຍບໍ່ບັນທຶກວ່າໃຜລົງຄະແນນ. ໃສ່ 0 ເພື່ອປິດ",
+  "admin.panel.title": "ແບບສຳຫຼວດດ່ວນ",
+  "admin.panel.group": "ເນື້ອຫາ",
+  "dashboard.quick-poll-clear.label": "ລ້າງຄະແນນສຽງຂອງແບບສຳຫຼວດ",
+  "dashboard.quick-poll-clear.action.confirm": "ລ້າງທຸກຄະແນນສຽງໃນແບບສຳຫຼວດຂອງໜ້ານີ້ບໍ? ຫຼັງຈາກນັ້ນຄົນສາມາດລົງຄະແນນໄດ້ອີກ.",
+  "dashboard.quick-poll-clear.action.done": "ລ້າງແລ້ວ {{cleared}} ຄະແນນສຽງ",
+  "dashboard.quick-poll-insights.label": "ແບບສຳຫຼວດ",
+  "dashboard.quick-poll-insights.action.title": "ຜົນແບບສຳຫຼວດ",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ແບບສຳຫຼວດທີ່ມີຄົນລົງຄະແນນ"
+}

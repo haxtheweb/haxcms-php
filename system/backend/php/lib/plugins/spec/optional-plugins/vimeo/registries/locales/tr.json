@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Düzenleyiciden Vimeo'da arama yapın ve videolar ekleyin. Erişim belirteci sunucuda kalır.",
+  "settings.apiKey.title": "Vimeo erişim belirteci",
+  "settings.apiKey.description": "Sunucuda saklanır; tarayıcılara asla gönderilmez"
+}

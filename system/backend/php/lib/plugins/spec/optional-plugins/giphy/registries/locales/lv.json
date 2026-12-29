@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Meklējiet Giphy no redaktora un ievietojiet animētus attēlus. API atslēga paliek serverī.",
+  "settings.apiKey.title": "Giphy API atslēga",
+  "settings.apiKey.description": "Glabājas serverī; nekad netiek sūtīta pārlūkiem"
+}

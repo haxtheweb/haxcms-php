@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ochrona przed spamem",
+  "plugin.description": "Odrzuca komentarze ze zbyt wieloma linkami, a te z zablokowanymi słowami wstrzymuje do zatwierdzenia.",
+  "settings.maxLinks.title": "Dozwolona liczba linków w komentarzu",
+  "settings.blockedWords.title": "Wstrzymuj komentarze zawierające",
+  "settings.blockedWords.description": "Jedno słowo lub wyrażenie w wierszu; pasujące komentarze czekają na zatwierdzenie"
+}

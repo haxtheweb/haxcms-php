@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Kutumira nersync",
+  "plugin.description": "Chinokopa saiti kuseva yako yewebhu nersync, kubva pabhatani re\"Deploy now\" kana mushure mekuchengeta kwega kwega.",
+  "settings.target.title": "Kwainoenda",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port yeSSH",
+  "settings.privateKey.title": "Key yakavanzika yeSSH",
+  "settings.privateKey.description": "Inochengetwa paseva chete uye haizoratidzwi zvakare",
+  "settings.deployOnCommit.title": "Tumira mushure mekuchengeta kwega kwega",
+  "settings.deployOnCommit.description": "Chinokopa saiti nguva dzese panochengetwa shanduko",
+  "settings.dryRun.title": "Kuedza kusingachinji chinhu",
+  "settings.dryRun.description": "Ratidza zvaizokopwa pasina kukopa",
+  "admin.panel.title": "Kutumira nersync",
+  "admin.panel.group": "Kuburitsa"
+}

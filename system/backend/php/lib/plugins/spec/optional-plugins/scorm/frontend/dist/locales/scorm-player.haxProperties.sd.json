@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM ڪورس",
+    "description": "هڪ SCORM سبق جيڪو صفحي تي هلي ٿو ۽ هر سکندڙ جي جاءِ ۽ نتيجو محفوظ رکي ٿو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "عنوان",
+        "description": "ڪورس جي مٿان ڏيکاريو ويندو آهي. پيڪيج جو پنهنجو عنوان استعمال ڪرڻ لاءِ خالي ڇڏيو."
+      },
+      {
+        "property": "shape",
+        "title": "شڪل",
+        "description": "ان حصي جي شڪل جنهن ۾ ڪورس هلي ٿو.",
+        "options": {
+          "wide": "ويڪرو (16:9)",
+          "classic": "ڪلاسڪ (4:3)",
+          "tall": "ڊگهو، اسڪرول ٿيندڙ ڪورس لاءِ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ڪورس ID",
+        "description": "هن سائيٽ جي SCORM ڪورسن مان هي ڪهڙو ڏيکاري ٿو. Merlin مان «SCORM ڪورس شامل ڪريو» سان ڪورس شامل ڪريو."
+      }
+    ]
+  }
+}

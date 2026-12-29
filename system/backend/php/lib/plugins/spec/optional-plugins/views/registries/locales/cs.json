@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Zobrazení",
+  "plugin.description": "Ukládá seznamy stránek, štítků a dalších zdrojů webu, aby je mohla zobrazit kterákoli stránka.",
+  "plugin.staticFallback": "Statické kopie ukazují to, co tam bylo při posledním zveřejnění.",
+  "admin.panel.title": "Zobrazení",
+  "admin.panel.group": "Obsah",
+  "dashboard.views-menu.label": "Zobrazení"
+}

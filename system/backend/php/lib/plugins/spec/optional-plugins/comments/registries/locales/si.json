@@ -1,0 +1,17 @@
+{
+  "plugin.title": "අදහස්",
+  "plugin.description": "පිටුවක අවසානයේ අදහස් දැක්වීමට පාඨකයන්ට ඉඩ දෙයි. අමුත්තන්ගේ අදහස් සංස්කාරකවරයෙකු අනුමත කරන තෙක් රැඳී සිටී.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් ප්‍රකාශයට පත් කළ අවස්ථාවේ තිබූ ආකාරයටම අනුමත අදහස් පෙන්වයි; අදහස් පළ කිරීමට සහ මැදිහත්කරණයට සේවාදායකය අවශ්‍යයි.",
+  "settings.guestComments.title": "අමුත්තන්ට අදහස් දැක්විය හැක",
+  "settings.guestComments.description": "පුරනය වී නැති අයට නමක් සමඟ අදහස් දැක්විය හැක. ඔවුන්ගේ අදහස් සැමවිටම සමාලෝචනය සඳහා රැඳී සිටී",
+  "settings.moderation.title": "නව අදහස් සමාලෝචනය සඳහා රඳවන්න",
+  "settings.moderation.description": "සංස්කාරකවරුන් නොවන, පුරනය වූ අයගේ අදහස් ද රැඳී සිටී",
+  "settings.anonymousRead.title": "අමුත්තන්ට අදහස් කියවිය හැක",
+  "settings.anonymousRead.description": "පුරනය වී නැති අයට අනුමත අදහස් පෙනේ",
+  "settings.snapshot.title": "අනුමත අදහස් ප්‍රකාශිත පිටුවලට ඇතුළත් කරන්න",
+  "settings.snapshot.description": "ස්ථිතික සත්කාරකත්වය ප්‍රකාශයට පත් කළ අවස්ථාවේ තිබූ ආකාරයටම අදහස් පෙන්වයි",
+  "settings.maxPerHour.title": "පැයකට අමුත්තන්ගේ අදහස්",
+  "settings.maxPerHour.description": "සමස්ත අඩවිය පැයකදී භාර ගන්නා උපරිමය; සීමාවක් නැති කිරීමට 0",
+  "admin.panel.title": "අදහස්",
+  "admin.panel.group": "අන්තර්ගතය"
+}

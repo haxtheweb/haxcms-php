@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ከአርታዒው Giphy ላይ ይፈልጋል፣ ተንቀሳቃሽ ምስሎችንም ያስገባል። የAPI ቁልፉ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የGiphy API ቁልፍ",
+  "settings.apiKey.description": "በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም"
+}

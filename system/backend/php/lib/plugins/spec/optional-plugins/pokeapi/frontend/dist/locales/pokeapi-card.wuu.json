@@ -1,0 +1,17 @@
+{
+  "loading": "{name} 装载当中…",
+  "error": "“{name}”装勿进来。请检查名字或者编号。",
+  "empty": "用名字或者编号选一只 Pokémon。",
+  "hp": "HP",
+  "number": "{n} 号",
+  "artwork": "{name} 个画像",
+  "showBack": "显示数值",
+  "showFront": "显示正面",
+  "cry": "放叫声",
+  "stats": "基础数值",
+  "abilities": "特性",
+  "hidden": "隐藏",
+  "height": "高度",
+  "weight": "分量",
+  "types": "属性"
+}

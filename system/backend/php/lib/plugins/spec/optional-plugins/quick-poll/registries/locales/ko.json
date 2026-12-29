@@ -1,0 +1,17 @@
+{
+  "plugin.title": "빠른 설문",
+  "plugin.description": "투표를 서버에서 집계하는 설문 블록입니다. 설문 설정이 허용하면 학습자에게 결과를 보여 주며, 편집자는 초기화할 수 있습니다.",
+  "plugin.staticFallback": "정적 사본에서도 설문이 표시되고 독자의 투표는 해당 브라우저에 보관됩니다. 투표 집계와 결과 표시에는 서버가 필요합니다.",
+  "settings.anonymousVoting.title": "방문자가 로그인 없이 투표할 수 있게 하기",
+  "settings.anonymousVoting.description": "켬: 브라우저당 한 번만 집계되도록 방문자의 브라우저에 무작위 키를 부여합니다(해시로만 저장). 끔: 로그인한 사람만 투표할 수 있습니다",
+  "settings.maxPerHour.title": "시간당 최대 투표 수",
+  "settings.maxPerHour.description": "사이트 전체를 대량 전송으로부터 보호합니다. 누가 투표했는지 기록하지 않고 셉니다. 0이면 끕니다",
+  "admin.panel.title": "빠른 설문",
+  "admin.panel.group": "콘텐츠",
+  "dashboard.quick-poll-clear.label": "설문 투표 지우기",
+  "dashboard.quick-poll-clear.action.confirm": "이 페이지에 있는 설문의 모든 투표를 지울까요? 이후에 다시 투표할 수 있습니다.",
+  "dashboard.quick-poll-clear.action.done": "투표 {{cleared}}표를 지웠습니다",
+  "dashboard.quick-poll-insights.label": "설문",
+  "dashboard.quick-poll-insights.action.title": "설문 결과",
+  "dashboard.quick-poll-insights.action.sections.0.title": "투표가 있는 설문"
+}

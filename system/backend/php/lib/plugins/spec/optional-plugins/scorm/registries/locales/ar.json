@@ -1,0 +1,9 @@
+{
+  "plugin.title": "مقررات SCORM",
+  "plugin.description": "تضيف حزمة SCORM إلى الموقع وتشغّلها في صفحة، مع حفظ موضع كل متعلم ونتيجته.",
+  "plugin.staticFallback": "تشغّل النسخ الثابتة المقررات وتحفظ موضع كل متعلم في متصفحه؛ أما إضافة حزمة فتحتاج إلى الخادم.",
+  "admin.panel.title": "مقررات SCORM",
+  "admin.panel.group": "المحتوى",
+  "merlin.scorm-add-course.option.title": "إضافة مقرر SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "ابحث عن مقرر في هذا الموقع"
+}

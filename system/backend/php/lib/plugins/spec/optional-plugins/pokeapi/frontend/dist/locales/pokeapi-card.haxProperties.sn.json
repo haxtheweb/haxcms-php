@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kadhi rePokémon",
+    "description": "Pokémon sekadhi rinotambidzana newe rinopidiguka kuratidza nhamba dzaro, kubva kuPokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Zita kana nhamba (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Tanga nedivi renhamba",
+        "description": "Vaverengi vanogonawo kupidigura kadhi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Mutauro wemazwi ekadhi",
+        "description": "Mazita, rudzi nemavara emutambo; mutauro wepeji kana pakasiiwa pasina chinhu",
+        "options": {
+          "": "Mutauro wepeji"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Kero yePokeAPI",
+        "description": "Ndeye kopi yePokeAPI yaunochengeta wega isingadi key chete (makadhi anovhurika mumabhurawuza evaverengi)"
+      }
+    ]
+  }
+}

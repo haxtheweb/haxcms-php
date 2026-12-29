@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Որոնեք YouTube-ում խմբագրիչից, տեղադրեք տեսանյութեր և դիտեք դրանց տևողությունն ու ենթագրերը «Հաշվետվություններ» բաժնում։ API բանալին մնում է սերվերում։",
+  "settings.apiKey.title": "YouTube Data API բանալի",
+  "settings.apiKey.description": "Google Cloud վահանակից (YouTube Data API v3)։ Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին։"
+}

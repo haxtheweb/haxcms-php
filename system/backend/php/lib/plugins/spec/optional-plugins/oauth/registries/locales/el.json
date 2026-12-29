@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Επιτρέπει σε άλλες εφαρμογές να ενεργούν εκ μέρους ενός ατόμου με διακριτικά που εγκρίνει το ίδιο, περιορισμένου εύρους και ανακλητά, αντί για τον κωδικό πρόσβασής του.",
+  "settings.issuer.title": "URL εκδότη",
+  "settings.issuer.description": "Η δημόσια βασική διεύθυνση URL αυτού του HAXcms (https://cms.example.edu). Υποχρεωτικό: ο πυρήνας δεν διαθέτει ακόμη δημόσια διεύθυνση URL σε επίπεδο συστήματος για ανάγνωση",
+  "settings.accessTokenMinutes.title": "Διάρκεια διακριτικών πρόσβασης (λεπτά)",
+  "settings.accessTokenMinutes.description": "Σκόπιμα σύντομη· οι εφαρμογές παίρνουν νέα μόνες τους",
+  "settings.refreshTokenDays.title": "Διάρκεια διακριτικών ανανέωσης (ημέρες)",
+  "settings.refreshTokenDays.description": "Κάθε χρήση αντικαθιστά το διακριτικό ανανέωσης (εναλλαγή)",
+  "settings.dynamicRegistration.title": "Να επιτρέπεται στις εφαρμογές να εγγράφονται μόνες τους",
+  "settings.dynamicRegistration.description": "RFC 7591. Χρειάζεται για συνδέσμους που δεν μπορούν να προεγγραφούν· ανενεργό μέχρι να το επιλέξετε",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Διαχείριση"
+}

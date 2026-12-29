@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Bætir Google Analytics við birtar síður eftir að gesturinn samþykkir, með mælingaauðkenninu sem er stillt fyrir hvern vef.",
+  "settings.measurementId.title": "Auðkenni Google Analytics",
+  "settings.measurementId.description": "Mælingaauðkennið þitt (G-XXXXXXXXXX, eða eldra UA-XXXXX-Y). Greiningin hleðst aðeins eftir að gestir samþykkja."
+}

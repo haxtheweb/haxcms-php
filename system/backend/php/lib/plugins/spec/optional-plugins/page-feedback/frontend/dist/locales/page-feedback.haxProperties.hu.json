@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Visszajelzés az oldalról",
+    "description": "Megkérdezi az olvasókat, hogy segített-e az oldal, és elküldi a válaszukat a webhely csapatának"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Kérdés",
+        "description": "Ha üres, a webhely kérdése jelenik meg"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Igen gomb",
+        "description": "Ha üres, a webhely címkéje jelenik meg"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nem gomb",
+        "description": "Ha üres, a webhely címkéje jelenik meg"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Megjegyzésmező elrejtése"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Az olvasó ugyanazon látogatás során újra válaszolhat"
+      }
+    ]
+  }
+}

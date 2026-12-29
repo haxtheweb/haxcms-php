@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Corsu SCORM",
+    "description": "Una lezzione SCORM chì si lancia in a pagina è cunserva a piazza è u risultatu d'ogni sculare."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titulu",
+        "description": "Mostratu sopra à u corsu. Lasciate viotu per aduprà u titulu datu da u pacchettu."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "A forma di a zona induve gira u corsu.",
+        "options": {
+          "wide": "Larga (16:9)",
+          "classic": "Classica (4:3)",
+          "tall": "Alta, per un corsu chì si sfila"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID di u corsu",
+        "description": "Quale di i corsi SCORM di stu situ hè mostratu quì. Aghjunghjitene unu da Merlin cù « Aghjunghje un corsu SCORM »."
+      }
+    ]
+  }
+}

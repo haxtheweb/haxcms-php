@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Søg på Giphy fra editoren, og indsæt animerede billeder. API-nøglen bliver på serveren.",
+  "settings.apiKey.title": "Giphy-API-nøgle",
+  "settings.apiKey.description": "Gemmes på serveren; sendes aldrig til browsere"
+}

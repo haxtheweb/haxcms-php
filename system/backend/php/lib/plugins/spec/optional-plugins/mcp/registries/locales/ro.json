@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Acces MCP",
+  "plugin.description": "Permite agenților AI pe care îi aprobi să folosească acest HAXcms prin MCP, doar pentru citire, cu excepția cazului în care permiți modificări.",
+  "settings.serverUrl.title": "URL-ul serverului MCP",
+  "settings.serverUrl.description": "URL-ul public al serverului tău haxcms-mcp. Tokenurile sunt emise doar pentru această adresă",
+  "settings.readOnly.title": "Agenții pot doar să citească",
+  "settings.readOnly.description": "Activat implicit. Dezactivează pentru a permite agenților pe care îi aprobi să modifice, să creeze și să șteargă conținut, fiecare acțiune doar dacă o aprobi și pe aceea"
+}

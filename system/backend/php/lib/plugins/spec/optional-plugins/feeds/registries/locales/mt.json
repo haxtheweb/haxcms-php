@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Feeds RSS u Atom",
+  "plugin.description": "Jippubblika rss.xml u atom.xml bl-aktar paġni ġodda, biex il-qarrejja jkunu jistgħu jsegwu s-sit.",
+  "settings.limit.title": "Paġni fil-feed",
+  "settings.limit.description": "L-aktar paġni ġodda skont id-data tal-ħolqien",
+  "settings.fullContent.title": "Il-kontenut sħiħ tal-paġni f'Atom",
+  "settings.fullContent.description": "Mitfi: Atom iġorr is-sommarju biss"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Annunziu di u situ",
+  "plugin.description": "Mostra una linea di nutizie in cima d'ogni pagina d'un situ, cù qualsiasi tema, finu à una data di fine; i visitatori ponu chjodela.",
+  "settings.title.title": "Titulu",
+  "settings.title.description": "Introduzzione in grassu, testu simplice (finu à 120 caratteri).",
+  "settings.text.title": "Testu",
+  "settings.text.description": "L'annunziu, testu simplice (finu à 500 caratteri).",
+  "settings.link.title": "Ligame",
+  "settings.link.description": "Facultativu. http(s), mailto, o un chjassu in stu situ.",
+  "settings.linkText.title": "Testu di u ligame",
+  "settings.linkText.description": "« Sapene di più » per difettu.",
+  "settings.variant.title": "Stile",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutru",
+  "settings.variant.options.success": "Successu",
+  "settings.variant.options.warning": "Avertimentu",
+  "settings.variant.options.danger": "Periculu",
+  "settings.ends.title": "Mustrà finu à u",
+  "settings.ends.description": "Ultimu ghjornu d'affissera (YYYY-MM-DD). Viotu: finu à ch'ellu sia cacciatu."
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ka tuku i ētahi atu taupānga ki te mahi mō tētahi tangata mā ngā tohu uru kua whakaaetia e ia, he whāiti te korahi, ka taea te tango atu, kaua mā tana kupuhipa.",
+  "settings.issuer.title": "URL kaituku",
+  "settings.issuer.description": "Te URL pūtake tūmatanui o tēnei HAXcms (https://cms.example.edu). Me whai: kāore anō he URL tūmatanui taumata pūnaha mā te iho e pānui",
+  "settings.accessTokenMinutes.title": "Te roa e mana ana ngā tohu uru (meneti)",
+  "settings.accessTokenMinutes.description": "He poto, ā, he mea āta pērā; mā ngā taupānga anō e tiki he mea hou",
+  "settings.refreshTokenDays.title": "Te roa e mana ana ngā tohu whakahou (rā)",
+  "settings.refreshTokenDays.description": "Ka whakakapia te tohu whakahou i ia whakamahinga (hurihanga)",
+  "settings.dynamicRegistration.title": "Tukua ngā taupānga kia rēhita i a rātou anō",
+  "settings.dynamicRegistration.description": "RFC 7591. E hiahiatia ana e ngā tūhononga kāore e taea te rēhita i mua; e weto ana kia kōwhiria rā anō e koe",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Whakahaerenga"
+}

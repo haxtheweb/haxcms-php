@@ -1,0 +1,19 @@
+{
+  "signIn": "Log ind",
+  "userName": "Brugernavn",
+  "password": "Adgangskode",
+  "wrongPassword": "Det brugernavn og den adgangskode virkede ikke.",
+  "notReached": "Der kunne ikke oprettes forbindelse til dette websted. Prøv igen.",
+  "signInToContinue": "Log ind for at fortsætte",
+  "appWants": "En app vil bruge dette websted som dig. Log ind for at se, hvad den beder om.",
+  "cannotApprove": "Denne anmodning kan ikke godkendes",
+  "nothingApproved": "Intet blev godkendt. Du kan lukke denne side.",
+  "approve": "Godkend",
+  "doNotApprove": "Godkend ikke",
+  "approved": "Godkendt",
+  "notApproved": "Ikke godkendt",
+  "goingBack": "Sender dig tilbage til appen.",
+  "answerNotReached": "Det nåede ikke frem til dette websted. Prøv igen.",
+  "letApp": "Vil du lade {app} bruge dette websted som dig?",
+  "ifYouApprove": "Hvis du godkender, går du tilbage til {address}. Appen har selv oplyst sit navn; dette websted har ikke kontrolleret det. Du kan altid trække det tilbage under Plugins, OAuth."
+}

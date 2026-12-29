@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Legger til Google Analytics på publiserte sider etter at den besøkende har samtykket, med måle-ID-en som er angitt for hvert nettsted.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Måle-ID-en din (G-XXXXXXXXXX, eller en eldre UA-XXXXX-Y). Analyseverktøyet lastes først når besøkende har samtykket."
+}

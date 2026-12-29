@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Prikomentoj pri la paĝo",
+    "description": "Demandas legantojn, ĉu la paĝo helpis, kaj sendas ilian respondon al la teamo de la retejo"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Demando",
+        "description": "La demando de la retejo, se lasita malplena"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Butono Jes",
+        "description": "La etikedo de la retejo, se lasita malplena"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Butono Ne",
+        "description": "La etikedo de la retejo, se lasita malplena"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Kaŝi la komentkampon"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permesi al leganto respondi denove dum la sama vizito"
+      }
+    ]
+  }
+}

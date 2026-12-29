@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Fittex Pokémon mill-editur u daħħalhom bħala kards interattivi bi statistika, abbiltajiet u l-ħsejjes tagħhom.",
+  "settings.apiBase.title": "Indirizz ta' PokeAPI",
+  "settings.apiBase.description": "Ħallih https://pokeapi.co/api/v2 sakemm ma tħaddimx il-kopja tiegħek ta' PokeAPI",
+  "settings.apiKey.title": "Ċavetta tal-mera",
+  "settings.apiKey.description": "Biss għal mera ospitata minnek stess li titlob ċavetta. PokeAPI nnifsu ma jeħtieġ l-ebda ċavetta. Maħżuna fuq is-server, tintbagħat biss lill-mera",
+  "settings.apiKeyHeader.title": "Header taċ-ċavetta tal-mera",
+  "settings.apiKeyHeader.description": "Il-header tat-talba li minnu l-mera taqra ċ-ċavetta",
+  "settings.cacheHours.title": "Żomm il-lista tal-Pokémon għal (sigħat)",
+  "settings.cacheHours.description": "PokeAPI jitlob lill-clients jużaw il-cache. It-tiftix juża l-lista maħżuna sakemm issir daqshekk qadima"
+}

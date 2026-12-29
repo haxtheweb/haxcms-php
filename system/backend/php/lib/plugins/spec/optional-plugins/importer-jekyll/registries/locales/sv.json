@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importera från Jekyll",
+  "plugin.description": "Gör om en Jekyll-webbplats (ett GitHub-kodförråd eller en zip av ett) till en ny webbplats, med dess inlägg och samlingar."
+}

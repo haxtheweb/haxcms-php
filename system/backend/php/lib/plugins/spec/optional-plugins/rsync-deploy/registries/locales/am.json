@@ -1,0 +1,15 @@
+{
+  "plugin.title": "የrsync ማሰማራት",
+  "plugin.description": "ከ«Deploy now» አዝራር ወይም ከእያንዳንዱ ማስቀመጥ በኋላ ድረ-ገጹን በrsync ወደ ራስዎ የድር አገልጋይ ይገለብጣል።",
+  "settings.target.title": "መድረሻ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "የSSH ወደብ",
+  "settings.privateKey.title": "የSSH የግል ቁልፍ",
+  "settings.privateKey.description": "በአገልጋዩ ላይ ብቻ ይቀመጣል፣ እንደገናም በፍጹም አይታይም",
+  "settings.deployOnCommit.title": "ከእያንዳንዱ ማስቀመጥ በኋላ አሰማራ",
+  "settings.deployOnCommit.description": "ለውጥ በተቀመጠ ቁጥር ድረ-ገጹን ይገለብጣል",
+  "settings.dryRun.title": "የሙከራ ሩጫ",
+  "settings.dryRun.description": "ሳይገለብጥ ምን እንደሚገለበጥ አሳይ",
+  "admin.panel.title": "የrsync ማሰማራት",
+  "admin.panel.group": "ኅትመት"
+}

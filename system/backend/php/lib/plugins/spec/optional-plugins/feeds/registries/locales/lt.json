@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ir Atom sklaidos kanalai",
+  "plugin.description": "Paskelbia rss.xml ir atom.xml su naujausiais puslapiais, kad skaitytojai galėtų sekti svetainę.",
+  "settings.limit.title": "Puslapių sklaidos kanale",
+  "settings.limit.description": "Naujausi puslapiai pagal sukūrimo datą",
+  "settings.fullContent.title": "Visas puslapio turinys Atom kanale",
+  "settings.fullContent.description": "Išjungta: Atom kanale pateikiama tik santrauka"
+}

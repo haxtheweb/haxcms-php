@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Digər saytların RSS və Atom lentlərindən ən son yazıları bir görünüşdə toplayır.",
+  "plugin.staticFallback": "Statik nüsxələr son dərcdə olanları göstərir.",
+  "settings.feeds.title": "Lentlər",
+  "settings.feeds.description": "Hər sətirdə bir RSS və ya Atom lentinin ünvanı",
+  "settings.minutes.title": "Yoxlamalar arasındakı dəqiqələr",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Məzmun"
+}

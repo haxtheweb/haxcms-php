@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permette ad altre app di agire per conto di una persona con token approvati da lei, limitati e revocabili, al posto della sua password.",
+  "settings.issuer.title": "URL dell'emittente",
+  "settings.issuer.description": "L'URL di base pubblico di questo HAXcms (https://cms.example.edu). Obbligatorio: il core non ha ancora un URL pubblico a livello di sistema da leggere",
+  "settings.accessTokenMinutes.title": "Durata dei token di accesso (minuti)",
+  "settings.accessTokenMinutes.description": "Volutamente breve; i client li rinnovano",
+  "settings.refreshTokenDays.title": "Durata dei token di aggiornamento (giorni)",
+  "settings.refreshTokenDays.description": "Ogni utilizzo sostituisce il token di aggiornamento (rotazione)",
+  "settings.dynamicRegistration.title": "Consenti alle app di registrarsi da sole",
+  "settings.dynamicRegistration.description": "RFC 7591. Necessario per i connettori che non possono essere preregistrati; disattivato finché non scegli di attivarlo",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Amministrazione"
+}

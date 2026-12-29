@@ -1,0 +1,8 @@
+{
+  "plugin.title": "خلاصات RSS وAtom",
+  "plugin.description": "تنشر rss.xml وatom.xml بأحدث الصفحات، ليتمكن القرّاء من متابعة الموقع.",
+  "settings.limit.title": "عدد الصفحات في الخلاصة",
+  "settings.limit.description": "أحدث الصفحات حسب تاريخ الإنشاء",
+  "settings.fullContent.title": "محتوى الصفحة الكامل في Atom",
+  "settings.fullContent.description": "عند الإيقاف: تحمل خلاصة Atom الملخص فقط"
+}

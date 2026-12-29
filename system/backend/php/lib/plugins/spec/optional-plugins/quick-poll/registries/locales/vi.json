@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Bình chọn nhanh",
+  "plugin.description": "Khối bình chọn có phiếu được đếm trên máy chủ, hiện kết quả cho người học khi cuộc bình chọn cho phép và cho biên tập viên đặt lại.",
+  "plugin.staticFallback": "Bản sao tĩnh vẫn hiện cuộc bình chọn và giữ phiếu của người đọc trong trình duyệt đó; việc đếm phiếu và hiện kết quả cần có máy chủ.",
+  "settings.anonymousVoting.title": "Cho phép khách truy cập bỏ phiếu mà không cần đăng nhập",
+  "settings.anonymousVoting.description": "Bật: trình duyệt của khách được cấp một khóa ngẫu nhiên để mỗi trình duyệt chỉ được tính một lần (chỉ lưu dưới dạng mã băm). Tắt: chỉ người đã đăng nhập mới bỏ phiếu được",
+  "settings.maxPerHour.title": "Số phiếu tối đa mỗi giờ",
+  "settings.maxPerHour.description": "Lớp chống gửi ồ ạt cho toàn trang web, đếm mà không ghi lại ai đã bỏ phiếu. 0 là tắt",
+  "admin.panel.title": "Bình chọn nhanh",
+  "admin.panel.group": "Nội dung",
+  "dashboard.quick-poll-clear.label": "Xóa phiếu bình chọn",
+  "dashboard.quick-poll-clear.action.confirm": "Xóa mọi phiếu trong các cuộc bình chọn trên trang này? Sau đó mọi người có thể bỏ phiếu lại.",
+  "dashboard.quick-poll-clear.action.done": "Đã xóa {{cleared}} phiếu",
+  "dashboard.quick-poll-insights.label": "Bình chọn",
+  "dashboard.quick-poll-insights.action.title": "Kết quả bình chọn",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Cuộc bình chọn đã có phiếu"
+}

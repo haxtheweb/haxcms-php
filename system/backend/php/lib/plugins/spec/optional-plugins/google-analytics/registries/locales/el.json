@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Προσθέτει το Google Analytics στις δημοσιευμένες σελίδες αφού συναινέσει ο επισκέπτης, με το αναγνωριστικό μέτρησης που έχει οριστεί για κάθε ιστότοπο.",
+  "settings.measurementId.title": "Αναγνωριστικό Google Analytics",
+  "settings.measurementId.description": "Το αναγνωριστικό μέτρησής σας (G-XXXXXXXXXX ή ένα παλαιού τύπου UA-XXXXX-Y). Τα αναλυτικά στοιχεία φορτώνονται μόνο αφού συναινέσουν οι επισκέπτες."
+}

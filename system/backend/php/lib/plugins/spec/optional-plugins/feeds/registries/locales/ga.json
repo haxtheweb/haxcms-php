@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fothaí RSS agus Atom",
+  "plugin.description": "Foilsíonn sé rss.xml agus atom.xml leis na leathanaigh is nuaí, ionas gur féidir le léitheoirí an suíomh a leanúint.",
+  "settings.limit.title": "Leathanaigh san fhotha",
+  "settings.limit.description": "Na leathanaigh is nuaí de réir dáta a gcruthaithe",
+  "settings.fullContent.title": "Ábhar iomlán na leathanach in Atom",
+  "settings.fullContent.description": "As: ní iompraíonn Atom ach an achoimre"
+}

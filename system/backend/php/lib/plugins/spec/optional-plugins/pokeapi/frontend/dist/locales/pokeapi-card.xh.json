@@ -1,0 +1,17 @@
+{
+  "loading": "Kulayishwa {name}…",
+  "error": "“{name}” ayikwazanga ukulayishwa. Jonga igama okanye inombolo.",
+  "empty": "Khetha iPokémon ngegama okanye ngenombolo.",
+  "hp": "HP",
+  "number": "Inombolo {n}",
+  "artwork": "Umzobo we-{name}",
+  "showBack": "Bonisa amanani",
+  "showFront": "Bonisa ubuso",
+  "cry": "Dlala isikhalo",
+  "stats": "Amanani asisiseko",
+  "abilities": "Izakhono",
+  "hidden": "ifihliwe",
+  "height": "Ukuphakama",
+  "weight": "Ubunzima",
+  "types": "Iintlobo"
+}

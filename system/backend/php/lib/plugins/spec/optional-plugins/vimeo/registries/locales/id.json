@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Cari di Vimeo dari editor dan sisipkan video. Token akses tetap berada di server.",
+  "settings.apiKey.title": "Token akses Vimeo",
+  "settings.apiKey.description": "Disimpan di server; tidak pernah dikirim ke peramban"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-scorer",
+  "plugin.description": "Viser Googles Lighthouse-scorer for hastighed, tilgængelighed, bedste praksis og SEO i SEO-indstillingerne. Kræver en gratis Google-API-nøgle, som bliver på serveren.",
+  "settings.apiKey.title": "PageSpeed Insights-API-nøgle",
+  "settings.apiKey.description": "Gratis fra Google Cloud-konsollen: slå PageSpeed Insights API til, og opret derefter en nøgle. Begræns nøglen til det API. Opbevares på serveren; sendes aldrig til browsere."
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "ʻEʻe",
+  "userName": "Inoa mea hoʻohana",
+  "password": "ʻŌlelo huna",
+  "wrongPassword": "ʻAʻole i holo kēlā inoa mea hoʻohana a me ka ʻōlelo huna.",
+  "notReached": "ʻAʻole hiki ke hiki i kēia kahua. E hoʻāʻo hou.",
+  "signInToContinue": "ʻEʻe no ka hoʻomau ʻana",
+  "appWants": "Makemake kahi polokalamu e hoʻohana i kēia kahua ma kou inoa. E ʻeʻe e ʻike i kāna e noi nei.",
+  "cannotApprove": "ʻAʻole hiki ke ʻae ʻia kēia noi",
+  "nothingApproved": "ʻAʻohe mea i ʻae ʻia. Hiki iā ʻoe ke pani i kēia ʻaoʻao.",
+  "approve": "E ʻae",
+  "doNotApprove": "Mai ʻae",
+  "approved": "Ua ʻae ʻia",
+  "notApproved": "ʻAʻole i ʻae ʻia",
+  "goingBack": "Ke hoʻihoʻi nei iā ʻoe i ka polokalamu.",
+  "answerNotReached": "ʻAʻole i hiki aku ia i kēia kahua. E hoʻāʻo hou.",
+  "letApp": "E ʻae anei iā {app} e hoʻohana i kēia kahua ma kou inoa?",
+  "ifYouApprove": "Inā ʻae ʻoe, e hoʻi ʻoe iā {address}. Na ka polokalamu i hāʻawi i kona inoa ponoʻī; ʻaʻole i nānā kēia kahua. Hiki iā ʻoe ke hoʻihoʻi i kēia i kēlā me kēia manawa ma Nā mea hoʻopili, OAuth."
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "এডিটর থেকে Pokémon খুঁজুন এবং পরিসংখ্যান, ক্ষমতা ও ডাকসহ ইন্টারঅ্যাকটিভ কার্ড হিসেবে বসান।",
+  "settings.apiBase.title": "PokeAPI ঠিকানা",
+  "settings.apiBase.description": "আপনি নিজের PokeAPI কপি না চালালে https://pokeapi.co/api/v2-ই রাখুন",
+  "settings.apiKey.title": "মিরর কী",
+  "settings.apiKey.description": "শুধু এমন নিজে হোস্ট করা মিররের জন্য যেটি কী চায়। PokeAPI-র নিজের কোনো কী লাগে না। সার্ভারে সংরক্ষিত, শুধু মিররে পাঠানো হয়",
+  "settings.apiKeyHeader.title": "মিরর কী হেডার",
+  "settings.apiKeyHeader.description": "যে রিকোয়েস্ট হেডার থেকে মিরর কী পড়ে",
+  "settings.cacheHours.title": "Pokémon তালিকা যত ঘণ্টা রাখা হবে",
+  "settings.cacheHours.description": "PokeAPI ক্লায়েন্টদের ক্যাশ করতে বলে। সংরক্ষিত তালিকা এত পুরোনো না হওয়া পর্যন্ত অনুসন্ধানে সেটিই ব্যবহৃত হয়"
+}

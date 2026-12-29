@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Kuvhota pfungwa",
+    "description": "Mubvunzo usina mhinduro yakarurama, uko chinangwa ndechekuona kuti munhu wese apindura sei."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Mubvunzo",
+        "description": "Zvinobvunzwa munhu wese. Hapana mhinduro yakarurama."
+      },
+      {
+        "property": "options",
+        "title": "Sarudzo",
+        "description": "Sarudzo dzekuvhotera. Wedzera mbiri kana kudarika.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Sarudzo"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Zvabuda zvinoratidzwa",
+        "description": "Nguva inoona mudzidzi kuti munhu wese avhota sei.",
+        "options": {
+          "after": "Mushure mekuvhota",
+          "closed": "Mushure mekuvharwa kwekuvhota",
+          "never": "Mudzidzisi chete"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Inovharwa",
+        "description": "Zuva nenguva inomira kuvhota. Siya pasina chinhu kuti kuvhota kurambe kwakavhurika."
+      },
+      {
+        "property": "allowChange",
+        "title": "Bvumira kushandura vhoti",
+        "description": "Rega mudzidzi ashandure vhoti yake pakushanya kumwe chete."
+      },
+      {
+        "property": "endpoint",
+        "title": "Kero yezvabuda",
+        "description": "Siya pasina chinhu pasaiti yeHAXcms: chiwedzerwa cheKuvhota nekukurumidza chinoisa kero yacho. Kana zvisina kudaro, kero yehttp kana https inoverenga mavhoti yopindura nehuwandu hwese."
+      }
+    ]
+  }
+}

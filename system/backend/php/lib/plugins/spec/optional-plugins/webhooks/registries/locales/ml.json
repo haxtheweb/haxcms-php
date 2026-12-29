@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "ഒരു പേജോ സൈറ്റോ മാറുമ്പോഴെല്ലാം, ഒപ്പിട്ട ഒരു JSON സന്ദേശം നിങ്ങളുടെ സ്വന്തം URL-കളിലേക്ക് അയയ്ക്കുന്നു.",
+  "settings.endpoints.title": "ഇവയിലേക്ക് അയയ്ക്കുക",
+  "settings.endpoints.description": "ഓരോ വരിയിലും ഒരു https URL",
+  "settings.secret.title": "ഒപ്പിടൽ രഹസ്യം",
+  "settings.secret.description": "ഓരോ സന്ദേശത്തിലും X-HAX-Signature: sha256=<HMAC of the body> ഉണ്ടാകും"
+}

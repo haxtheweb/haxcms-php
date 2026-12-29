@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Golek Pokémon saka editor lan lebokake minangka kertu interaktif kanthi statistik, kabisan lan swarane.",
+  "settings.apiBase.title": "Alamat PokeAPI",
+  "settings.apiBase.description": "Ben tetep https://pokeapi.co/api/v2 kajaba sampeyan nglakokake salinan PokeAPI dhewe",
+  "settings.apiKey.title": "Kunci cermin",
+  "settings.apiKey.description": "Mung kanggo cermin sing di-host dhewe lan njaluk kunci. PokeAPI dhewe ora butuh kunci. Disimpen ing server, mung dikirim menyang cermin",
+  "settings.apiKeyHeader.title": "Header kunci cermin",
+  "settings.apiKeyHeader.description": "Header panjaluk panggonan cermin maca kunci",
+  "settings.cacheHours.title": "Simpen dhaptar Pokémon suwene (jam)",
+  "settings.cacheHours.description": "PokeAPI njaluk klien nyimpen cache. Panggolekan nganggo dhaptar sing disimpen nganti umure semene"
+}

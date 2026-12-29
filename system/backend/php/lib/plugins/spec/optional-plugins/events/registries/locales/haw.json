@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Nā hanana",
+  "plugin.description": "Mālama i nā hanana a me nā wahi hanana o ke kahua ma kahi hoʻokahi, hōʻike iā lākou ma nā ʻaoʻao a pau a ʻae i ka poʻe e kau inoa ma kā lākou ʻalemanaka ponoʻī.",
+  "plugin.staticFallback": "Hōʻike nā kope paʻa i nā hanana a lawe i nā faila ʻalemanaka e like me ko lākou ʻano i ka paʻi hope loa; pono ka mea lawelawe no ka hoʻoponopono hanana.",
+  "settings.timeZone.title": "Kāʻei hola",
+  "settings.timeZone.description": "Ke kāʻei i kikokiko ʻia ai a i hōʻike ʻia ai nā manawa, e like me America/New_York",
+  "admin.panel.title": "Nā hanana",
+  "admin.panel.group": "ʻIke"
+}

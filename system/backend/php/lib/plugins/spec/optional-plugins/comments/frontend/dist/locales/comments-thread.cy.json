@@ -1,0 +1,17 @@
+{
+  "comments": "Sylwadau",
+  "noneYet": "Dim sylwadau eto.",
+  "someone": "Rhywun",
+  "waiting": "Yn aros am adolygiad",
+  "afterApproval": "Bydd eich enw a'ch sylw yn ymddangos yma ar ôl i olygydd eu cymeradwyo.",
+  "post": "Postio'r sylw",
+  "add": "Ychwanegu sylw",
+  "yourName": "Eich enw",
+  "leaveEmpty": "Gadewch hwn yn wag",
+  "nameFirst": "Ychwanegwch eich enw yn gyntaf.",
+  "commentFirst": "Ysgrifennwch sylw yn gyntaf.",
+  "notReached": "Wnaeth hynny ddim cyrraedd y wefan. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
+  "notTaken": "Doedd y wefan ddim yn gallu derbyn eich sylw nawr. Rhowch gynnig arall arni mewn eiliad.",
+  "thanksWaiting": "Diolch. Mae eich sylw yn aros am adolygiad.",
+  "posted": "Mae eich sylw wedi'i bostio."
+}

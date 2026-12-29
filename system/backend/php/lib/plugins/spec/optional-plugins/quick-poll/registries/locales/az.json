@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sürətli səsvermə",
+  "plugin.description": "Səsləri serverdə sayılan, sorğu icazə verdikdə nəticələri tələbələrə göstərən və redaktorların sıfırlaya bildiyi səsvermə bloku.",
+  "plugin.staticFallback": "Statik nüsxələr səsverməni yenə göstərir və oxucunun səsini həmin brauzerdə saxlayır; səsləri saymaq və nəticələri göstərmək üçün server lazımdır.",
+  "settings.anonymousVoting.title": "Ziyarətçilər daxil olmadan səs verə bilsin",
+  "settings.anonymousVoting.description": "Açıq: bir brauzer bir dəfə sayılsın deyə ziyarətçinin brauzerinə təsadüfi açar verilir (yalnız heş kimi saxlanılır). Bağlı: yalnız daxil olmuş şəxslər səs verə bilər",
+  "settings.maxPerHour.title": "Saatda maksimum səs sayı",
+  "settings.maxPerHour.description": "Bütün sayt üçün kütləvi göndərişdən qorunma; kimin səs verdiyi qeyd edilmədən sayılır. 0 onu söndürür",
+  "admin.panel.title": "Sürətli səsvermə",
+  "admin.panel.group": "Məzmun",
+  "dashboard.quick-poll-clear.label": "Səsvermə səslərini təmizlə",
+  "dashboard.quick-poll-clear.action.confirm": "Bu səhifədəki səsvermələrin bütün səsləri təmizlənsin? Bundan sonra insanlar yenidən səs verə bilər.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} səs təmizləndi",
+  "dashboard.quick-poll-insights.label": "Səsvermələr",
+  "dashboard.quick-poll-insights.action.title": "Səsvermə nəticələri",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Səs toplamış səsvermələr"
+}

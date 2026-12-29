@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Události",
+  "plugin.description": "Uchovává události a místa konání webu na jednom místě, zobrazuje je na libovolné stránce a umožňuje lidem odebírat je ve vlastním kalendáři.",
+  "plugin.staticFallback": "Statické kopie zobrazují události a obsahují soubory kalendáře ve stavu při posledním publikování; úpravy událostí vyžadují server.",
+  "settings.timeZone.title": "Časové pásmo",
+  "settings.timeZone.description": "Pásmo, ve kterém se časy zadávají a zobrazují, například America/New_York",
+  "admin.panel.title": "Události",
+  "admin.panel.group": "Obsah"
+}

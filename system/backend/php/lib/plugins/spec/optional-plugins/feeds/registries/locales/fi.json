@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- ja Atom-syötteet",
+  "plugin.description": "Julkaisee rss.xml- ja atom.xml-tiedostot uusimmista sivuista, jotta lukijat voivat seurata sivustoa.",
+  "settings.limit.title": "Sivuja syötteessä",
+  "settings.limit.description": "Uusimmat sivut luontipäivän mukaan",
+  "settings.fullContent.title": "Sivun koko sisältö Atom-syötteessä",
+  "settings.fullContent.description": "Pois: Atom sisältää vain tiivistelmän"
+}

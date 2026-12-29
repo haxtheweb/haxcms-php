@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "ዝግጅቶች",
+    "description": "የዚህ ድረ-ገጽ ዝግጅቶች፦ በቅርቡ የሚመጡ፣ አጀንዳ፣ ወር ወይም አንድ ዝግጅት፣ ሁልጊዜ ወቅታዊ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "አርዕስት",
+        "description": "ይህ የጊዜ ሰሌዳ ምን እንደሚባል።"
+      },
+      {
+        "property": "layout",
+        "title": "አቀማመጥ",
+        "description": "«በቅርቡ የሚመጡ» አጭር ዝርዝር ነው፤ አጀንዳ ዝግጅቶችን በቀን ይመድባል፤ ወር የቀን መቁጠሪያ ነው።",
+        "options": {
+          "upcoming": "በቅርቡ የሚመጡ",
+          "agenda": "አጀንዳ",
+          "month": "ወር",
+          "event": "አንድ ዝግጅት"
+        }
+      },
+      {
+        "property": "group",
+        "title": "ቡድን",
+        "description": "በዝግጅቶች ማያ ገጽ ላይ እንደተጻፈው ይህ ቡድን፣ ክፍል ወይም ዘርፍ ብቻ። ባዶ ከሆነ ሁሉንም ያሳያል።"
+      },
+      {
+        "property": "category",
+        "title": "ምድብ",
+        "description": "ይህ ምድብ ብቻ። ባዶ ከሆነ ሁሉንም ያሳያል።"
+      },
+      {
+        "property": "limit",
+        "title": "ስንት",
+        "description": "በአንድ ጊዜ የሚዘረዘሩ ከፍተኛ የዝግጅቶች ብዛት።"
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "ዝግጅት",
+        "description": "ለ«አንድ ዝግጅት»፦ መታወቂያው (id)። ባዶ ከሆነ ቀጣዩን ያሳያል።"
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "የደንበኝነት ምዝገባ አገናኙን ደብቅ"
+      }
+    ]
+  }
+}

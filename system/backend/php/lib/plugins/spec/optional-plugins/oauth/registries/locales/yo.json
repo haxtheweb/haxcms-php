@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ó ń jẹ́ kí àwọn áàpù mìíràn ṣiṣẹ́ fún ènìyàn pẹ̀lú àwọn token tí wọ́n fọwọ́ sí, tí ààlà wọn pàtó tí a sì lè fagilé, dípò ọ̀rọ̀ aṣínà wọn.",
+  "settings.issuer.title": "URL olùfúnni",
+  "settings.issuer.description": "URL ìpìlẹ̀ gbangba HAXcms yìí (https://cms.example.edu). Ó pọndandan: core kò tíì ní URL gbangba ti ipele ètò láti kà",
+  "settings.accessTokenMinutes.title": "Ìgbà tí àwọn access token máa ń lò (ìṣẹ́jú)",
+  "settings.accessTokenMinutes.description": "A mọ̀ọ́mọ̀ ṣe é ní kúkúrú; àwọn client ń gba tuntun fúnra wọn",
+  "settings.refreshTokenDays.title": "Ìgbà tí àwọn refresh token máa ń lò (ọjọ́)",
+  "settings.refreshTokenDays.description": "Ìlò kọ̀ọ̀kan ń rọ́pò refresh token náà (yíyípo)",
+  "settings.dynamicRegistration.title": "Jẹ́ kí àwọn áàpù forúkọsílẹ̀ fúnra wọn",
+  "settings.dynamicRegistration.description": "RFC 7591. Àwọn connector tí a kò lè forúkọ wọn sílẹ̀ ṣáájú nílò rẹ̀; ó wà ní pípa títí o ó fi yàn án",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Ìṣàkóso"
+}

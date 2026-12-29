@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Seolann sé teachtaireacht JSON shínithe chuig do chuid URLanna féin aon uair a athraíonn leathanach nó an suíomh.",
+  "settings.endpoints.title": "Seol chuig",
+  "settings.endpoints.description": "URL https amháin in aghaidh na líne",
+  "settings.secret.title": "Rún sínithe",
+  "settings.secret.description": "Iompraíonn gach teachtaireacht X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ឲ្យកម្មវិធីផ្សេងធ្វើសកម្មភាពជំនួសមនុស្ស ដោយប្រើថូខឹនដែលគេអនុម័ត ដែលមានវិសាលភាពកំណត់ និងអាចដកហូតបាន ជំនួសឲ្យពាក្យសម្ងាត់របស់គេ។",
+  "settings.issuer.title": "URL អ្នកចេញថូខឹន",
+  "settings.issuer.description": "URL គោលសាធារណៈរបស់ HAXcms នេះ (https://cms.example.edu)។ ចាំបាច់ត្រូវបំពេញ៖ ប្រព័ន្ធស្នូលមិនទាន់មាន URL សាធារណៈកម្រិតប្រព័ន្ធសម្រាប់អានទេ",
+  "settings.accessTokenMinutes.title": "អាយុកាលថូខឹនចូលប្រើ (នាទី)",
+  "settings.accessTokenMinutes.description": "ខ្លីដោយចេតនា; កម្មវិធីនឹងយកថូខឹនថ្មីដោយខ្លួនឯង",
+  "settings.refreshTokenDays.title": "អាយុកាលថូខឹនបន្តអាយុ (ថ្ងៃ)",
+  "settings.refreshTokenDays.description": "ការប្រើម្ដងៗជំនួសថូខឹនបន្តអាយុដោយថ្មី (ការបង្វិលប្ដូរ)",
+  "settings.dynamicRegistration.title": "ឲ្យកម្មវិធីចុះឈ្មោះដោយខ្លួនឯង",
+  "settings.dynamicRegistration.description": "RFC 7591។ ចាំបាច់សម្រាប់ឧបករណ៍ភ្ជាប់ដែលមិនអាចចុះឈ្មោះជាមុនបាន; បិទ រហូតដល់អ្នកជ្រើសបើក",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ការគ្រប់គ្រង"
+}

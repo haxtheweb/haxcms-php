@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentari",
+  "plugin.description": "Omogućava čitaocima da komentarišu na kraju stranice. Komentari posjetilaca čekaju da ih urednik odobri.",
+  "plugin.staticFallback": "Statičke kopije prikazuju odobrene komentare onakve kakvi su bili u vrijeme objave; za slanje i moderiranje potreban je server.",
+  "settings.guestComments.title": "Posjetioci mogu komentarisati",
+  "settings.guestComments.description": "Osobe koje nisu prijavljene mogu komentarisati uz navođenje imena. Njihovi komentari uvijek čekaju pregled",
+  "settings.moderation.title": "Zadrži nove komentare na pregledu",
+  "settings.moderation.description": "Čekaju i komentari prijavljenih osoba koje nisu urednici",
+  "settings.anonymousRead.title": "Posjetioci mogu čitati komentare",
+  "settings.anonymousRead.description": "Osobe koje nisu prijavljene vide odobrene komentare",
+  "settings.snapshot.title": "Uključi odobrene komentare u objavljene stranice",
+  "settings.snapshot.description": "Statički hosting prikazuje komentare onakve kakvi su bili u vrijeme objave",
+  "settings.maxPerHour.title": "Komentara posjetilaca po satu",
+  "settings.maxPerHour.description": "Najveći broj koji cijeli sajt prima u jednom satu; 0 znači bez ograničenja",
+  "admin.panel.title": "Komentari",
+  "admin.panel.group": "Sadržaj"
+}

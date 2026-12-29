@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Diriirsa rsync",
+  "plugin.description": "Qabduu «Deploy now» irraa yookiin olkaa'uu hunda booda marsariitii rsync'n gara sarvara weebii keetiitti garagalcha.",
+  "settings.target.title": "Bakka ga'umsaa",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Poortii SSH",
+  "settings.privateKey.title": "Furtuu dhuunfaa SSH",
+  "settings.privateKey.description": "Sarvara irratti qofa kuufama, lammatas gonkumaa hin agarsiifamu",
+  "settings.deployOnCommit.title": "Olkaa'uu hunda booda diriirsi",
+  "settings.deployOnCommit.description": "Yeroo jijjiiramni olkaa'amu hundatti marsariitii garagalcha",
+  "settings.dryRun.title": "Yaalii qofa",
+  "settings.dryRun.description": "Osoo hin garagalchin maal akka garagalfamu agarsiisi",
+  "admin.panel.title": "Diriirsa rsync",
+  "admin.panel.group": "Maxxansuu"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mga view",
+  "plugin.description": "Nagse-save ng mga listahan ng mga pahina, tag at iba pang pinagmulan ng site para maipakita ng anumang pahina.",
+  "plugin.staticFallback": "Ipinapakita ng mga static na kopya kung ano ang naroon noong huling paglathala.",
+  "admin.panel.title": "Mga view",
+  "admin.panel.group": "Nilalaman",
+  "dashboard.views-menu.label": "Mga view"
+}

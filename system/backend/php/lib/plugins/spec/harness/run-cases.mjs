@@ -65,6 +65,7 @@ async function runCase(c, runtime) {
   backend.execFakes = r.exec || {};
   backend.caseDir = dir;
   backend.fetchFakes = r.fetch || {};
+  backend.otherSites = r.sites || [];
   // run.uploads: { <handle>: <base64> } saved to files the way core saves an upload, so input.files can carry
   // { name, upload: <handle> } as a real backend hands it (haxtheweb/issues/3493)
   for (const [id, b64] of Object.entries(r.uploads || {})) {

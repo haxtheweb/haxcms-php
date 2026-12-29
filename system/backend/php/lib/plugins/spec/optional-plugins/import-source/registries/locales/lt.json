@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importavimo šaltinis (saugykla arba zip)",
+  "plugin.description": "Skaito svetainės failus iš GitHub saugyklos arba įkelto jos zip archyvo, skirtus svetainių importavimo priemonėms."
+}

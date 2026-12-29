@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ikustaldiak",
+  "plugin.description": "Gune bateko orrien, etiketen eta beste iturri batzuen zerrendak gordetzen ditu, edozein orrik erakuts ditzan.",
+  "plugin.staticFallback": "Kopia estatikoek azken argitalpenean zegoena erakusten dute.",
+  "admin.panel.title": "Ikustaldiak",
+  "admin.panel.group": "Edukia",
+  "dashboard.views-menu.label": "Ikustaldiak"
+}

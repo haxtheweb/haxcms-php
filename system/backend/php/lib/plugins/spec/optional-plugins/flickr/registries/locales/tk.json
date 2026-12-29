@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Redaktordan Flickr-de gözläň we ygtyýarnama boýunça süzülen suratlary goýuň. API açary serwerde galýar.",
+  "settings.apiKey.title": "Flickr API açary",
+  "settings.apiKey.description": "Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Canals RSS i Atom",
+  "plugin.description": "Publica rss.xml i atom.xml amb les pàgines més noves, perquè els lectors puguin seguir el lloc.",
+  "settings.limit.title": "Pàgines al canal",
+  "settings.limit.description": "Les pàgines més noves segons la data de creació",
+  "settings.fullContent.title": "Contingut complet de les pàgines a Atom",
+  "settings.fullContent.description": "Desactivat: Atom només porta el resum"
+}

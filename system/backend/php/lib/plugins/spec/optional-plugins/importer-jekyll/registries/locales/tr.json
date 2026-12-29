@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Jekyll'den içe aktar",
+  "plugin.description": "Bir Jekyll sitesini (GitHub deposu veya deponun zip dosyası), yazıları ve koleksiyonlarıyla birlikte yeni bir siteye dönüştürür."
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Sayt elanı",
+  "plugin.description": "Bitmə tarixinə qədər istənilən temada saytın hər səhifəsinin yuxarısında bir sətirlik xəbər göstərir; ziyarətçilər onu bağlaya bilər.",
+  "settings.title.title": "Başlıq",
+  "settings.title.description": "Qalın giriş ifadəsi, sadə mətn (ən çoxu 120 simvol).",
+  "settings.text.title": "Mətn",
+  "settings.text.description": "Elan, sadə mətn (ən çoxu 500 simvol).",
+  "settings.link.title": "Keçid",
+  "settings.link.description": "İstəyə bağlı. http(s), mailto və ya bu saytdakı yol.",
+  "settings.linkText.title": "Keçid mətni",
+  "settings.linkText.description": "Susmaya görə \"Daha ətraflı\".",
+  "settings.variant.title": "Üslub",
+  "settings.variant.options.brand": "Brend",
+  "settings.variant.options.neutral": "Neytral",
+  "settings.variant.options.success": "Uğur",
+  "settings.variant.options.warning": "Xəbərdarlıq",
+  "settings.variant.options.danger": "Təhlükə",
+  "settings.ends.title": "Bu tarixə qədər göstər",
+  "settings.ends.description": "Göstəriləcəyi son gün (YYYY-MM-DD). Boş olduqda: silinənə qədər."
+}

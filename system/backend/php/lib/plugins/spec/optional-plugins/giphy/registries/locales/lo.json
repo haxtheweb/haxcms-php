@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ຄົ້ນຫາ Giphy ຈາກຕົວແກ້ໄຂ ແລະ ແຊກຮູບເຄື່ອນໄຫວ. ຄີ API ຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ຄີ API ຂອງ Giphy",
+  "settings.apiKey.description": "ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ"
+}

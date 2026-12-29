@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Лог",
+  "plugin.description": "HAXcms болон түүний залгаасуудын серверийн анхааруулга, алдааны түүхийг хадгалж, хуудаслан үзэх, устгах, экспортлох дэлгэцтэй.",
+  "settings.maxEntries.title": "Хадгалах бичлэгийн тоо",
+  "settings.maxEntries.description": "Үүнээс хэтэрвэл хамгийн хуучин бичлэгүүдийг хасна",
+  "settings.level.title": "Хадгалах хамгийн доод түвшин",
+  "settings.level.description": "Анхдагчаар анхааруулга, алдаа; «Мэдээлэл» нь бүгдийг хадгална — ажиллах явцдаа локал суулгацыг ажиглахад зориулсан",
+  "settings.level.options.info": "Мэдээлэл",
+  "settings.level.options.warn": "Анхааруулга",
+  "settings.level.options.error": "Алдаанууд",
+  "settings.traces.title": "Мөр бичлэг хөтлөх",
+  "settings.traces.description": "Гүйлгээ бүрийн мөр бичлэгийг хадгална: hook бүр, хадгалалтын хүрээ, сайтын түгжээ, уншсан, бичсэн файл бүр. Ажиллах явцдаа локал суулгац эсвэл туршилтын байршуулалтад зориулсан; анхдагчаар унтраалттай",
+  "settings.maxTraces.title": "Хадгалах мөр бичлэгийн тоо",
+  "settings.maxTraces.description": "Үүнээс хэтэрвэл хамгийн хуучин мөр бичлэгүүдийг хасна",
+  "admin.panel.title": "Лог",
+  "admin.panel.group": "Удирдлага"
+}

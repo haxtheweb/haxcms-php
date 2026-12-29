@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Woordenlijst",
+  "plugin.description": "Houdt een woordenlijst voor de site bij en legt elke term uit waar die voor het eerst op een pagina voorkomt.",
+  "plugin.staticFallback": "Gepubliceerde pagina's bevatten elke definitie in de pagina zelf; alleen voor het bewerken van de woordenlijst is de server nodig.",
+  "cli.list.summary": "De woordenlijst van de site weergeven"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mafeed eRSS neAtom",
+  "plugin.description": "Chinoburitsa rss.xml ne atom.xml dzine mapeji matsva, kuitira kuti vaverengi vagone kutevera saiti.",
+  "settings.limit.title": "Mapeji mufeed",
+  "settings.limit.description": "Mapeji matsva maererano nezuva raakagadzirwa",
+  "settings.fullContent.title": "Zvese zviri papeji muAtom",
+  "settings.fullContent.description": "Kudzimwa: Atom inotakura pfupiso chete"
+}

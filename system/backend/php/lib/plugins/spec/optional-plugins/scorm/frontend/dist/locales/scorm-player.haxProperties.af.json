@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kursus",
+    "description": "'n SCORM-les wat op die bladsy speel en elke leerder se plek en uitslag hou."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titel",
+        "description": "Word bo die kursus gewys. Laat leeg vir die titel wat die pakket homself gee."
+      },
+      {
+        "property": "shape",
+        "title": "Vorm",
+        "description": "Die vorm van die area waarin die kursus speel.",
+        "options": {
+          "wide": "Breed (16:9)",
+          "classic": "Klassiek (4:3)",
+          "tall": "Hoog, vir 'n kursus wat rol"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kursus-ID",
+        "description": "Watter van hierdie webwerf se SCORM-kursusse hier gewys word. Voeg een by vanuit Merlin met Voeg SCORM-kursus by."
+      }
+    ]
+  }
+}

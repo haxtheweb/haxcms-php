@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Засварлагчаас Giphy-ээс хайж, хөдөлгөөнт зураг оруулна. API түлхүүр сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "Giphy API түлхүүр",
+  "settings.apiKey.description": "Сервер дээр хадгалагдана; хөтөч рүү хэзээ ч илгээхгүй"
+}

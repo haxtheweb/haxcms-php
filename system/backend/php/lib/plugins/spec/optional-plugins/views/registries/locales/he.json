@@ -1,0 +1,8 @@
+{
+  "plugin.title": "צפיות",
+  "plugin.description": "שומר רשימות של דפים, תגיות ומקורות אחרים באתר כדי שכל דף יוכל להציג אותן.",
+  "plugin.staticFallback": "עותקים סטטיים מציגים את מה שהיה בפרסום האחרון.",
+  "admin.panel.title": "צפיות",
+  "admin.panel.group": "תוכן",
+  "dashboard.views-menu.label": "צפיות"
+}

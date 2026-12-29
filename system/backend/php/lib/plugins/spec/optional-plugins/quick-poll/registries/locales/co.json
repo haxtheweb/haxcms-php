@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Scandagliu lestru",
+  "plugin.description": "Un bloccu di scandagliu chì i so voti sò contati nant'à u servitore, cù risultati per i sculari quandu u scandagliu u permette è una rimessa à zeru per l'editori.",
+  "plugin.staticFallback": "E copie statiche mostranu sempre u scandagliu è cunservanu u votu di u lettore in u so navigatore; per cuntà i voti è mustrà i risultati ci vole u servitore.",
+  "settings.anonymousVoting.title": "Lascià i visitatori vutà senza cunnettassi",
+  "settings.anonymousVoting.description": "Attivatu: u navigatore d'un visitatore riceve una chjave aleatoria affinchì un navigatore conti una sola volta (cunservata solu cum'è hash). Disattivatu: solu e persone cunnettate ponu vutà",
+  "settings.maxPerHour.title": "Numeru massimu di voti à l'ora",
+  "settings.maxPerHour.description": "Una prutezzione contr'à l'inundazione per tuttu u situ, contata senza arregistrà quale hà vutatu. 0 a disattiva",
+  "admin.panel.title": "Scandagliu lestru",
+  "admin.panel.group": "Cuntenutu",
+  "dashboard.quick-poll-clear.label": "Sguassà i voti di i scandagli",
+  "dashboard.quick-poll-clear.action.confirm": "Sguassà tutti i voti di i scandagli di sta pagina? A ghjente puderà vutà torna dopu.",
+  "dashboard.quick-poll-clear.action.done": "Voti sguassati: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Scandagli",
+  "dashboard.quick-poll-insights.action.title": "Risultati di i scandagli",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Scandagli cù voti"
+}

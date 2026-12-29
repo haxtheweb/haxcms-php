@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "د پاڼې په اړه نظر",
+    "description": "له لوستونکو پوښتي چې ایا پاڼه ورسره مرسته وکړه، او ځواب یې د سایټ ټیم ته لیږي"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "پوښتنه",
+        "description": "که تش پاتې شي، د سایټ پوښتنه"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "د «هو» تڼۍ",
+        "description": "که تش پاتې شي، د سایټ لیبل"
+      },
+      {
+        "attribute": "no-label",
+        "title": "د «نه» تڼۍ",
+        "description": "که تش پاتې شي، د سایټ لیبل"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "د تبصرې بکس پټول"
+      },
+      {
+        "attribute": "repeat",
+        "title": "لوستونکي ته په همدې لیدنه کې د بیا ځواب ورکولو اجازه"
+      }
+    ]
+  }
+}

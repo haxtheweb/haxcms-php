@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentar",
+  "plugin.description": "Ngidini pamaca menehi komentar ing pungkasan kaca. Komentar pengunjung ngenteni nganti disarujuki editor.",
+  "plugin.staticFallback": "Salinan statis nuduhake komentar sing wis disarujuki kaya nalika diterbitake; ngirim lan moderasi komentar butuh server.",
+  "settings.guestComments.title": "Pengunjung bisa komentar",
+  "settings.guestComments.description": "Wong sing durung mlebu bisa komentar nganggo jeneng. Komentare mesthi ngenteni ditinjau",
+  "settings.moderation.title": "Tahan komentar anyar kanggo ditinjau",
+  "settings.moderation.description": "Komentar saka wong sing wis mlebu nanging dudu editor uga ngenteni",
+  "settings.anonymousRead.title": "Pengunjung bisa maca komentar",
+  "settings.anonymousRead.description": "Wong sing durung mlebu bisa ndeleng komentar sing wis disarujuki",
+  "settings.snapshot.title": "Lebokake komentar sing wis disarujuki ing kaca sing diterbitake",
+  "settings.snapshot.description": "Hosting statis nuduhake komentar kaya nalika diterbitake",
+  "settings.maxPerHour.title": "Komentar pengunjung saben jam",
+  "settings.maxPerHour.description": "Paling akeh sing ditampa sakabehe situs sajrone sejam; 0 tegese tanpa wates",
+  "admin.panel.title": "Komentar",
+  "admin.panel.group": "Isi"
+}

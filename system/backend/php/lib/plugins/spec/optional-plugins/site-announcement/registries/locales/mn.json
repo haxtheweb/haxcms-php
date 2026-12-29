@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Сайтын зарлал",
+  "plugin.description": "Сайтын хуудас бүрийн дээд талд, ямар ч загвар дээр, дуусах огноо хүртэл нэг мөр мэдээ харуулна; зочид хааж болно.",
+  "settings.title.title": "Гарчиг",
+  "settings.title.description": "Тод эхлэл үг, энгийн текст (120 тэмдэгт хүртэл).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Зарлал, энгийн текст (500 тэмдэгт хүртэл).",
+  "settings.link.title": "Холбоос",
+  "settings.link.description": "Заавал биш. http(s), mailto эсвэл энэ сайт дахь зам.",
+  "settings.linkText.title": "Холбоосын текст",
+  "settings.linkText.description": "Анхдагчаар «Дэлгэрэнгүй».",
+  "settings.variant.title": "Хэв маяг",
+  "settings.variant.options.brand": "Брэнд",
+  "settings.variant.options.neutral": "Саармаг",
+  "settings.variant.options.success": "Амжилттай",
+  "settings.variant.options.warning": "Анхааруулга",
+  "settings.variant.options.danger": "Аюул",
+  "settings.ends.title": "Харуулах эцсийн хугацаа",
+  "settings.ends.description": "Харуулах сүүлийн өдөр (YYYY-MM-DD). Хоосон бол устгах хүртэл."
+}

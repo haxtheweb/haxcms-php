@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permette à altre appiecazione d'agisce per una persona cù gettoni ch'ella appruva, limitati è revucabili, invece di a so parolla d'intesa.",
+  "settings.issuer.title": "URL di l'emettitore",
+  "settings.issuer.description": "L'URL di basa publicu di stu HAXcms (https://cms.example.edu). Ubligatoriu: u core ùn hà ancu un URL publicu di sistema da leghje",
+  "settings.accessTokenMinutes.title": "Durata di i gettoni d'accessu (minuti)",
+  "settings.accessTokenMinutes.description": "Corta apposta; l'appiecazione i rinovanu da per elle",
+  "settings.refreshTokenDays.title": "Durata di i gettoni di rinovu (ghjorni)",
+  "settings.refreshTokenDays.description": "Ogni usu rimpiazza u gettone di rinovu (rotazione)",
+  "settings.dynamicRegistration.title": "Lascià l'appiecazione arregistrassi da per elle",
+  "settings.dynamicRegistration.description": "RFC 7591. Necessariu per i cunnettori chì ùn ponu esse arregistrati in anticipu; disattivatu finu à chì voi ùn u sceglite",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Amministrazione"
+}

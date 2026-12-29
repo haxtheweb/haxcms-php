@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "از ویرایشگر در Flickr جست‌وجو کنید و عکس‌ها را با پالایش بر اساس مجوز درج کنید. کلید API روی سرور می‌ماند.",
+  "settings.apiKey.title": "کلید API برای Flickr",
+  "settings.apiKey.description": "روی سرور ذخیره می‌شود؛ هرگز به مرورگرها فرستاده نمی‌شود"
+}

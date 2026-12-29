@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ìdìbò kíákíá",
+  "plugin.description": "Búlọ́ọ̀kù ìdìbò èrò tí a ń ka ìbò rẹ̀ lórí olùpèsè, pẹ̀lú àbájáde fún àwọn akẹ́kọ̀ọ́ nígbà tí ìdìbò bá gbà á láàyè àti àtúnto fún àwọn olóòtú.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà aláìyípadà ṣì ń fi ìdìbò náà hàn, wọ́n sì ń tọ́jú ìbò òǹkàwé nínú aṣàwákiri yẹn; kíka ìbò àti fífi àbájáde hàn nílò olùpèsè.",
+  "settings.anonymousVoting.title": "Jẹ́ kí àwọn àlejò dìbò láìwọlé",
+  "settings.anonymousVoting.description": "Tàn: aṣàwákiri àlejò ń gba kọ́kọ́rọ́ aláìlétò kí aṣàwákiri kan lè jẹ́ kíkà lẹ́ẹ̀kan (a fi pamọ́ gẹ́gẹ́ bí hash nìkan). Pa: àwọn tó wọlé nìkan ló lè dìbò",
+  "settings.maxPerHour.title": "Iye ìbò tó pọ̀ jùlọ ní wákàtí kan",
+  "settings.maxPerHour.description": "Ààbò lọ́wọ́ àkúnya ọ̀rọ̀ fún gbogbo ojú-òpó, a ń kà á láìṣàkọsílẹ̀ ẹni tó dìbò. 0 ń pa á",
+  "admin.panel.title": "Ìdìbò kíákíá",
+  "admin.panel.group": "Àkóónú",
+  "dashboard.quick-poll-clear.label": "Pa àwọn ìbò ìdìbò rẹ́",
+  "dashboard.quick-poll-clear.action.confirm": "Ṣé kí a pa gbogbo ìbò nínú àwọn ìdìbò lórí ojú-ìwé yìí rẹ́? Àwọn ènìyàn lè tún dìbò lẹ́yìn náà.",
+  "dashboard.quick-poll-clear.action.done": "A ti pa ìbò {{cleared}} rẹ́",
+  "dashboard.quick-poll-insights.label": "Àwọn ìdìbò èrò",
+  "dashboard.quick-poll-insights.action.title": "Àwọn àbájáde ìdìbò",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Àwọn ìdìbò tó ní ìbò"
+}

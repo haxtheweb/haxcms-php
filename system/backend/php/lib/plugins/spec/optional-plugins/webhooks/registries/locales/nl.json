@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Stuurt een ondertekend JSON-bericht naar je eigen URL's telkens wanneer een pagina of de site verandert.",
+  "settings.endpoints.title": "Versturen naar",
+  "settings.endpoints.description": "Eén https-URL per regel",
+  "settings.secret.title": "Ondertekeningsgeheim",
+  "settings.secret.description": "Elk bericht bevat X-HAX-Signature: sha256=<HMAC of the body>"
+}

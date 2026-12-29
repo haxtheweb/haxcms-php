@@ -1,0 +1,17 @@
+{
+  "comments": "Kommentarer",
+  "noneYet": "Inga kommentarer än.",
+  "someone": "Någon",
+  "waiting": "Väntar på granskning",
+  "afterApproval": "Ditt namn och din kommentar visas här när en redaktör har godkänt dem.",
+  "post": "Skicka kommentar",
+  "add": "Lägg till en kommentar",
+  "yourName": "Ditt namn",
+  "leaveEmpty": "Lämna detta tomt",
+  "nameFirst": "Lägg till ditt namn först.",
+  "commentFirst": "Skriv en kommentar först.",
+  "notReached": "Det nådde inte webbplatsen. Kontrollera anslutningen och försök igen.",
+  "notTaken": "Webbplatsen kunde inte ta emot din kommentar just nu. Försök igen om en liten stund.",
+  "thanksWaiting": "Tack. Din kommentar väntar på granskning.",
+  "posted": "Din kommentar har publicerats."
+}

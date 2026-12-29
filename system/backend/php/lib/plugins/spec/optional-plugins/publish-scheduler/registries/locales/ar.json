@@ -1,0 +1,8 @@
+{
+  "plugin.title": "جدولة النشر",
+  "plugin.description": "تنشر الصفحات وتلغي نشرها في الأوقات التي يحددها المؤلفون.",
+  "settings.timeZone.title": "المنطقة الزمنية",
+  "settings.timeZone.description": "المنطقة الزمنية للأوقات التي تكتبها، مثل America/New_York",
+  "admin.panel.title": "جدولة النشر",
+  "admin.panel.group": "المحتوى"
+}

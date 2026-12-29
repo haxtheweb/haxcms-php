@@ -1,0 +1,17 @@
+{
+  "loading": "{name} tê barkirin…",
+  "error": "“{name}” nehat barkirin. Nav an hejmarê kontrol bike.",
+  "empty": "Pokémonekî bi nav an hejmarê hilbijêre.",
+  "hp": "HP",
+  "number": "Hejmar {n}",
+  "artwork": "Wêneyê {name}",
+  "showBack": "Statîstîkan nîşan bide",
+  "showFront": "Rûyê pêşiyê nîşan bide",
+  "cry": "Dengê wî lêxe",
+  "stats": "Statîstîkên bingehîn",
+  "abilities": "Jêhatîbûn",
+  "hidden": "veşartî",
+  "height": "Bilindahî",
+  "weight": "Giranî",
+  "types": "Cure"
+}

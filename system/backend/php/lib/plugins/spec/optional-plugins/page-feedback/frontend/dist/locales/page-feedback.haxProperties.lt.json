@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Atsiliepimas apie puslapį",
+    "description": "Klausia skaitytojų, ar puslapis padėjo, ir siunčia jų atsakymą svetainės komandai"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Klausimas",
+        "description": "Jei tuščia, naudojamas svetainės klausimas"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Mygtukas „Taip“",
+        "description": "Jei tuščia, naudojama svetainės etiketė"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Mygtukas „Ne“",
+        "description": "Jei tuščia, naudojama svetainės etiketė"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Slėpti komentaro laukelį"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Leisti skaitytojui atsakyti dar kartą to paties apsilankymo metu"
+      }
+    ]
+  }
+}

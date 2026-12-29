@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kuatia'atã",
+    "description": "Peteĩ Pokémon kuatia'atã interactivo-ramo ojerérava ohechauka hag̃ua iestadística, PokeAPI-gui"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Téra térã papapy (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Eñepyrũ estadística gotyo",
+        "description": "Moñe'ẽhára ikatu gueteri ombojere kuatia'atã"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kuatia'atã ñe'ẽnguéra ñe'ẽ",
+        "description": "Téra, mba'eichagua ha ñembosarái moñe'ẽrã; kuatiarogue ñe'ẽ ojeheja ramo nandi",
+        "options": {
+          "": "Kuatiarogue ñe'ẽ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI kundaharape",
+        "description": "Peteĩ PokeAPI kópia nde remongu'éva ha noikotevẽiva clave g̃uarã añoite (kuatia'atã oñemyanyhẽ moñe'ẽhára navegador-pe)"
+      }
+    ]
+  }
+}

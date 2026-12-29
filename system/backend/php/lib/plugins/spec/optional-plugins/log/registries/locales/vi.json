@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Nhật ký",
+  "plugin.description": "Lưu lịch sử cảnh báo và lỗi phía máy chủ từ HAXcms và các plugin, có màn hình để xem từng trang, xóa và xuất.",
+  "settings.maxEntries.title": "Số mục được giữ",
+  "settings.maxEntries.description": "Các mục cũ nhất vượt quá số này sẽ bị xóa",
+  "settings.level.title": "Mức thấp nhất được giữ",
+  "settings.level.description": "Mặc định là cảnh báo và lỗi; mức thông tin giữ mọi thứ, để theo dõi bản cài đặt cục bộ trong khi bạn làm việc",
+  "settings.level.options.info": "Thông tin",
+  "settings.level.options.warn": "Cảnh báo",
+  "settings.level.options.error": "Lỗi",
+  "settings.traces.title": "Ghi dấu vết",
+  "settings.traces.description": "Giữ dấu vết của mọi giao dịch: từng hook, phạm vi lưu trữ, khóa trang web và từng tệp được đọc hoặc ghi. Dành cho bản cài đặt cục bộ hoặc bản triển khai thử nghiệm trong khi bạn làm việc; mặc định tắt",
+  "settings.maxTraces.title": "Số dấu vết được giữ",
+  "settings.maxTraces.description": "Các dấu vết cũ nhất vượt quá số này sẽ bị xóa",
+  "admin.panel.title": "Nhật ký",
+  "admin.panel.group": "Quản trị"
+}

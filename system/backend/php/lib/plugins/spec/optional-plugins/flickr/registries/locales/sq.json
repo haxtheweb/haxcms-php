@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Kërkoni në Flickr nga redaktori dhe futni foto, të filtruara sipas licencës. Çelësi API qëndron në server.",
+  "settings.apiKey.title": "Çelësi API i Flickr",
+  "settings.apiKey.description": "Ruhet në server; nuk u dërgohet kurrë shfletuesve"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kursên SCORM",
+  "plugin.description": "Pakêteke SCORM li malperê zêde dike û wê li rûpelekê dixebitîne, cih û encama her xwendekarî diparêze.",
+  "plugin.staticFallback": "Kopiyên statîk kursan dixebitînin û cihê her xwendekarî di geroka wî de diparêzin; ji bo zêdekirina pakêtekê server pêwîst e.",
+  "admin.panel.title": "Kursên SCORM",
+  "admin.panel.group": "Naverok",
+  "merlin.scorm-add-course.option.title": "Kursa SCORM lê zêde bike",
+  "merlin.scorm-add-course.option.value.placeholder": "Kursekê li vê malperê bibîne"
+}

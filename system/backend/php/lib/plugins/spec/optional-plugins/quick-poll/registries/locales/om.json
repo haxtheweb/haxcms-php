@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sagalee sassaabbii ariifataa",
+  "plugin.description": "Kutaa sagalee sassaabbii kan sagaleen isaa sarvara irratti lakkaa'amu, yeroo hayyamamu bu'aa barattootaaf agarsiisu, gulaaltotaafis haaromsituu qabu.",
+  "plugin.staticFallback": "Garagalchawwan dhaabbataan ammallee sagalee sassaabbii sana agarsiisu, sagalee dubbisaas biraawzara sana keessatti eegu; sagalee lakkaa'uu fi bu'aa agarsiisuuf sarvariin barbaachisa.",
+  "settings.anonymousVoting.title": "Daawwattoonni osoo hin seenin sagalee akka kennan hayyami",
+  "settings.anonymousVoting.description": "Banaa: biraawzarri tokko al tokko akka lakkaa'amuuf biraawzarri daawwataa furtuu tasaa argata (akka hash qofaatti kuufama). Cufaa: namoota seenan qofatu sagalee kennuu danda'a",
+  "settings.maxPerHour.title": "Sagalee baay'ee sa'aatii tokkotti",
+  "settings.maxPerHour.description": "Eegumsa lolaa ergaa marsariitii guutuuf, eenyu sagalee akka kenne osoo hin galmeessin lakkaa'ama. 0 ni cufa",
+  "admin.panel.title": "Sagalee sassaabbii ariifataa",
+  "admin.panel.group": "Qabiyyee",
+  "dashboard.quick-poll-clear.label": "Sagalee sassaabbii haqi",
+  "dashboard.quick-poll-clear.action.confirm": "Sagalee sassaabbiiwwan fuula kana irraa hunda haqnaa? Sana booda namoonni irra deebi'anii sagalee kennuu danda'u.",
+  "dashboard.quick-poll-clear.action.done": "Sagaleewwan haqaman: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Sagalee sassaabbiiwwan",
+  "dashboard.quick-poll-insights.action.title": "Bu'aa sagalee sassaabbii",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Sagalee sassaabbiiwwan sagalee qaban"
+}

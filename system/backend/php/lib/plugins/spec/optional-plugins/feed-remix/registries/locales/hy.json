@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Մեկ տեսքում համախմբում է այլ կայքերի RSS և Atom հոսքերի վերջին գրառումները։",
+  "plugin.staticFallback": "Ստատիկ պատճենները ցույց են տալիս այն, ինչ կար վերջին հրապարակման պահին։",
+  "settings.feeds.title": "Հոսքեր",
+  "settings.feeds.description": "Յուրաքանչյուր տողում մեկ RSS կամ Atom հոսքի հասցե",
+  "settings.minutes.title": "Րոպեներ ստուգումների միջև",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Բովանդակություն"
+}

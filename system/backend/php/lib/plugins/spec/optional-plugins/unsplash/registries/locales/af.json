@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Soek op Unsplash vanuit die redigeerder en voeg oop foto's in. Die toegangsleutel bly op die bediener.",
+  "settings.apiKey.title": "Unsplash-toegangsleutel",
+  "settings.apiKey.description": "Op die bediener gestoor; word nooit na blaaiers gestuur nie"
+}

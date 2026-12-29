@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Tuo Hugosta",
+  "plugin.description": "Muuttaa Hugo-sivuston (GitHub-tietovaraston tai sellaisen zip-paketin) uudeksi sivustoksi, yksi sivu kutakin sisältösivua kohti."
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "垃圾评论防护",
+  "plugin.description": "拒收链接过多的评论，并将含屏蔽词的评论暂缓以待审核。",
+  "settings.maxLinks.title": "一条评论中允许的链接数",
+  "settings.blockedWords.title": "暂缓含以下内容的评论",
+  "settings.blockedWords.description": "每行一个词或短语；匹配到的评论需等待审核"
+}

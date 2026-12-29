@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP prieiga",
+  "plugin.description": "Leidžia jūsų patvirtintiems DI agentams naudotis šiuo HAXcms per MCP – tik skaityti, nebent leisite keisti.",
+  "settings.serverUrl.title": "MCP serverio URL",
+  "settings.serverUrl.description": "Viešas jūsų haxcms-mcp serverio URL. Prieigos raktai išduodami tik šiam adresui",
+  "settings.readOnly.title": "Agentai gali tik skaityti",
+  "settings.readOnly.description": "Pagal numatymą įjungta. Išjunkite, kad jūsų patvirtinti agentai galėtų keisti, kurti ir trinti turinį – kiekvieną iš šių veiksmų tik tada, jei patvirtinsite ir jį"
+}

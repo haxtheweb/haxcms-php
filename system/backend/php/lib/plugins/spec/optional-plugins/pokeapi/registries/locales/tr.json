@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Düzenleyiciden Pokémon arayın ve istatistikleri, yetenekleri ve sesleriyle etkileşimli kartlar olarak ekleyin.",
+  "settings.apiBase.title": "PokeAPI adresi",
+  "settings.apiBase.description": "Kendi PokeAPI kopyanızı çalıştırmıyorsanız https://pokeapi.co/api/v2 olarak bırakın",
+  "settings.apiKey.title": "Yansı anahtarı",
+  "settings.apiKey.description": "Yalnızca anahtar isteyen, kendi barındırdığınız bir yansı içindir. PokeAPI'nin kendisi anahtar gerektirmez. Sunucuda saklanır, yalnızca yansıya gönderilir",
+  "settings.apiKeyHeader.title": "Yansı anahtarı üst bilgisi",
+  "settings.apiKeyHeader.description": "Yansının anahtarı okuduğu istek üst bilgisi",
+  "settings.cacheHours.title": "Pokémon listesini saklama süresi (saat)",
+  "settings.cacheHours.description": "PokeAPI istemcilerden önbellek kullanmalarını ister. Saklanan liste bu süreyi doldurana kadar aramalar onu kullanır"
+}

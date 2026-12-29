@@ -1,0 +1,8 @@
+{
+  "plugin.title": "HAX ilə remiks et düyməsi",
+  "plugin.description": "Hər səhifənin altbilgisinə \"HAX ilə remiks et\" düyməsi əlavə edir ki, lisenziya icazə verdikdə ziyarətçilər saytın nüsxəsini HAX-da aça bilsin.",
+  "plugin.enableOptions.region.title": "Düymənin yeri",
+  "plugin.enableOptions.region.description": "Sayt temasının altbilgi sahəsi. Əksər temalarda əsas altbilgi var; bəzilərində ikincisi də olur.",
+  "plugin.enableOptions.region.options.footerPrimary": "Altbilgi",
+  "plugin.enableOptions.region.options.footerSecondary": "İkinci altbilgi"
+}

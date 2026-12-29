@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Собирает последние записи из RSS- и Atom-лент других сайтов в одном представлении.",
+  "plugin.staticFallback": "Статические копии показывают то, что было при последней публикации.",
+  "settings.feeds.title": "Ленты",
+  "settings.feeds.description": "Адрес одной ленты RSS или Atom в каждой строке",
+  "settings.minutes.title": "Минут между проверками",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Содержимое"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tampilan",
+  "plugin.description": "Nyimpen dhaptar kaca, tenger, lan sumber liyane saka situs supaya kaca apa wae bisa nuduhake.",
+  "plugin.staticFallback": "Salinan statis nuduhake apa sing ana nalika terbitan pungkasan.",
+  "admin.panel.title": "Tampilan",
+  "admin.panel.group": "Isi",
+  "dashboard.views-menu.label": "Tampilan"
+}

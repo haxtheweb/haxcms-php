@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Eventoj",
+  "plugin.description": "Tenas la eventojn kaj ejojn de retejo en unu loko, montras ilin sur ajna paĝo kaj permesas al homoj aboni ilin en sia propra kalendaro.",
+  "plugin.staticFallback": "Statikaj kopioj montras la eventojn kaj enhavas la kalendarajn dosierojn tiaj, kiaj ili estis dum la lasta publikigo; por redakti eventojn necesas la servilo.",
+  "settings.timeZone.title": "Horzono",
+  "settings.timeZone.description": "La zono, en kiu horoj estas tajpataj kaj montrataj, ekzemple America/New_York",
+  "admin.panel.title": "Eventoj",
+  "admin.panel.group": "Enhavo"
+}

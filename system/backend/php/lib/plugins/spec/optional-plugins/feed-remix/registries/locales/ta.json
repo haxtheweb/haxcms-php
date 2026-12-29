@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "பிற தளங்களின் RSS, Atom ஊட்டங்களின் சமீபத்திய இடுகைகளை ஒரே காட்சியில் ஒன்றுசேர்க்கிறது.",
+  "plugin.staticFallback": "நிலையான நகல்கள் கடைசி வெளியீட்டில் இருந்ததைக் காட்டுகின்றன.",
+  "settings.feeds.title": "ஊட்டங்கள்",
+  "settings.feeds.description": "ஒவ்வொரு வரியிலும் ஒரு RSS அல்லது Atom ஊட்டத்தின் முகவரி",
+  "settings.minutes.title": "சரிபார்ப்புகளுக்கு இடையிலான நிமிடங்கள்",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "உள்ளடக்கம்"
+}

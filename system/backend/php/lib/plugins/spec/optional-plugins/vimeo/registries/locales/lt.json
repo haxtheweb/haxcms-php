@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Ieškokite Vimeo iš redaktoriaus ir įterpkite vaizdo įrašus. Prieigos raktas lieka serveryje.",
+  "settings.apiKey.title": "Vimeo prieigos raktas",
+  "settings.apiKey.description": "Saugomas serveryje; niekada nesiunčiamas į naršykles"
+}

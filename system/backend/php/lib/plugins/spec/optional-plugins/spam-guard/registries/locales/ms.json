@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Penghalang spam",
+  "plugin.description": "Menolak komen yang terlalu banyak pautan dan menahan komen yang mengandungi perkataan disekat untuk semakan.",
+  "settings.maxLinks.title": "Bilangan pautan yang dibenarkan dalam komen",
+  "settings.blockedWords.title": "Tahan komen yang mengandungi",
+  "settings.blockedWords.description": "Satu perkataan atau frasa setiap baris; komen yang sepadan menunggu semakan"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sammenlign websteder",
+  "plugin.description": "Viser side for side, hvordan lignende websteder adskiller sig, og hvilket der sandsynligvis er det primære. Det ændrer aldrig et websted.",
+  "admin.panel.title": "Sammenlign websteder",
+  "admin.panel.group": "Administration"
+}

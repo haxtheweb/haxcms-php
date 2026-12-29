@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ਹੋਰ ਐਪਾਂ ਨੂੰ ਕਿਸੇ ਵਿਅਕਤੀ ਦੇ ਪਾਸਵਰਡ ਦੀ ਬਜਾਏ ਉਸ ਦੇ ਮਨਜ਼ੂਰ ਕੀਤੇ ਟੋਕਨਾਂ ਨਾਲ ਉਸ ਵੱਲੋਂ ਕੰਮ ਕਰਨ ਦਿੰਦਾ ਹੈ; ਟੋਕਨਾਂ ਦਾ ਦਾਇਰਾ ਸੀਮਤ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਹ ਰੱਦ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।",
+  "settings.issuer.title": "ਜਾਰੀਕਰਤਾ (Issuer) URL",
+  "settings.issuer.description": "ਇਸ HAXcms ਦਾ ਜਨਤਕ ਮੂਲ URL (https://cms.example.edu)। ਲੋੜੀਂਦਾ: ਕੋਰ ਕੋਲ ਹਾਲੇ ਪੜ੍ਹਨ ਲਈ ਕੋਈ ਸਿਸਟਮ-ਪੱਧਰੀ ਜਨਤਕ URL ਨਹੀਂ ਹੈ",
+  "settings.accessTokenMinutes.title": "ਐਕਸੈਸ ਟੋਕਨ ਦੀ ਮਿਆਦ (ਮਿੰਟ)",
+  "settings.accessTokenMinutes.description": "ਜਾਣਬੁੱਝ ਕੇ ਛੋਟੀ; ਕਲਾਇੰਟ ਆਪਣੇ-ਆਪ ਨਵਾਂ ਲੈ ਲੈਂਦੇ ਹਨ",
+  "settings.refreshTokenDays.title": "ਰਿਫ੍ਰੈਸ਼ ਟੋਕਨ ਦੀ ਮਿਆਦ (ਦਿਨ)",
+  "settings.refreshTokenDays.description": "ਹਰ ਵਰਤੋਂ 'ਤੇ ਰਿਫ੍ਰੈਸ਼ ਟੋਕਨ ਬਦਲ ਜਾਂਦਾ ਹੈ (ਰੋਟੇਸ਼ਨ)",
+  "settings.dynamicRegistration.title": "ਐਪਾਂ ਨੂੰ ਖੁਦ ਰਜਿਸਟਰ ਹੋਣ ਦਿਓ",
+  "settings.dynamicRegistration.description": "RFC 7591। ਉਹਨਾਂ ਕਨੈਕਟਰਾਂ ਲਈ ਲੋੜੀਂਦਾ ਜਿਨ੍ਹਾਂ ਨੂੰ ਪਹਿਲਾਂ ਤੋਂ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ; ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਨਾ ਚੁਣੋ, ਬੰਦ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ਪ੍ਰਸ਼ਾਸਨ"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Hae YouTubesta editorissa ja lisää videoita sekä katso niiden kesto ja tekstitykset Raporteissa. API-avain pysyy palvelimella.",
+  "settings.apiKey.title": "YouTube Data API -avain",
+  "settings.apiKey.description": "Google Cloud -konsolista (YouTube Data API v3). Säilytetään palvelimella; ei koskaan lähetetä selaimille."
+}

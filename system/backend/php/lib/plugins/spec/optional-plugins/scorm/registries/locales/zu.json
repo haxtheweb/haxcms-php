@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Izifundo ze-SCORM",
+  "plugin.description": "Yengeza iphakheji le-SCORM esayithini bese ilidlala ekhasini, igcine lapho umfundi ngamunye efike khona nomphumela wakhe.",
+  "plugin.staticFallback": "Amakhophi angaguquki ayazidlala izifundo futhi agcine indawo yomfundi ngamunye esipheqululini sakhe; ukwengeza iphakheji kudinga iseva.",
+  "admin.panel.title": "Izifundo ze-SCORM",
+  "admin.panel.group": "Okuqukethwe",
+  "merlin.scorm-add-course.option.title": "Engeza isifundo se-SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Thola isifundo kuleli sayithi"
+}

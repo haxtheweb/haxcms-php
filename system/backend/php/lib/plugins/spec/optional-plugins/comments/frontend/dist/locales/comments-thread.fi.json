@@ -1,0 +1,17 @@
+{
+  "comments": "Kommentit",
+  "noneYet": "Ei vielä kommentteja.",
+  "someone": "Joku",
+  "waiting": "Odottaa tarkistusta",
+  "afterApproval": "Nimesi ja kommenttisi näkyvät tässä, kun toimittaja on hyväksynyt ne.",
+  "post": "Lähetä kommentti",
+  "add": "Lisää kommentti",
+  "yourName": "Nimesi",
+  "leaveEmpty": "Jätä tämä tyhjäksi",
+  "nameFirst": "Lisää ensin nimesi.",
+  "commentFirst": "Kirjoita ensin kommentti.",
+  "notReached": "Lähetys ei tavoittanut sivustoa. Tarkista yhteytesi ja yritä uudelleen.",
+  "notTaken": "Sivusto ei voinut juuri nyt ottaa kommenttiasi vastaan. Yritä hetken kuluttua uudelleen.",
+  "thanksWaiting": "Kiitos. Kommenttisi odottaa tarkistusta.",
+  "posted": "Kommenttisi on julkaistu."
+}

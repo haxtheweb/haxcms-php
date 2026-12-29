@@ -1,0 +1,19 @@
+{
+  "signIn": "Log masuk",
+  "userName": "Nama pengguna",
+  "password": "Kata laluan",
+  "wrongPassword": "Nama pengguna dan kata laluan itu tidak berjaya.",
+  "notReached": "Laman ini tidak dapat dicapai. Cuba lagi.",
+  "signInToContinue": "Log masuk untuk meneruskan",
+  "appWants": "Sebuah aplikasi mahu menggunakan laman ini sebagai anda. Log masuk untuk melihat apa yang dimintanya.",
+  "cannotApprove": "Permintaan ini tidak boleh diluluskan",
+  "nothingApproved": "Tiada apa-apa yang diluluskan. Anda boleh menutup halaman ini.",
+  "approve": "Luluskan",
+  "doNotApprove": "Jangan luluskan",
+  "approved": "Diluluskan",
+  "notApproved": "Tidak diluluskan",
+  "goingBack": "Membawa anda kembali ke aplikasi.",
+  "answerNotReached": "Ia tidak sampai ke laman ini. Cuba lagi.",
+  "letApp": "Benarkan {app} menggunakan laman ini sebagai anda?",
+  "ifYouApprove": "Jika anda luluskan, anda akan kembali ke {address}. Aplikasi ini memberikan namanya sendiri; laman ini belum menyemaknya. Anda boleh menarik balik kelulusan ini pada bila-bila masa dalam Pemalam, OAuth."
+}

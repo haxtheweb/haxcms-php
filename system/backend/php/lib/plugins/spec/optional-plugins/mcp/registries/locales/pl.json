@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Dostęp przez MCP",
+  "plugin.description": "Pozwala zatwierdzonym przez Ciebie agentom AI korzystać z tego HAXcms przez MCP, tylko do odczytu, chyba że zezwolisz na zmiany.",
+  "settings.serverUrl.title": "Adres URL serwera MCP",
+  "settings.serverUrl.description": "Publiczny adres URL Twojego serwera haxcms-mcp. Tokeny są wydawane tylko dla tego adresu",
+  "settings.readOnly.title": "Agenci mogą tylko czytać",
+  "settings.readOnly.description": "Domyślnie włączone. Wyłącz, aby pozwolić zatwierdzonym przez Ciebie agentom zmieniać, tworzyć i usuwać treści, każdą z tych czynności tylko wtedy, gdy ją także zatwierdzisz"
+}

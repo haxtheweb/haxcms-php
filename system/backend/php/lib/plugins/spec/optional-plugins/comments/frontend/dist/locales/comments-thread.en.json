@@ -1,0 +1,17 @@
+{
+  "comments": "Comments",
+  "noneYet": "No comments yet.",
+  "someone": "Someone",
+  "waiting": "Waiting for review",
+  "afterApproval": "Your name and comment appear here after an editor approves them.",
+  "post": "Post comment",
+  "add": "Add a comment",
+  "yourName": "Your name",
+  "leaveEmpty": "Leave this empty",
+  "nameFirst": "Add your name first.",
+  "commentFirst": "Write a comment first.",
+  "notReached": "That did not reach the site. Check your connection and try again.",
+  "notTaken": "The site could not take your comment just now. Please try again in a moment.",
+  "thanksWaiting": "Thanks. Your comment is waiting for review.",
+  "posted": "Your comment is posted."
+}

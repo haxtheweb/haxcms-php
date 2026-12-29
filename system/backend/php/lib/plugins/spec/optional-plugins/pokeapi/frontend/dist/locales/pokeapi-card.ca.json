@@ -1,0 +1,17 @@
+{
+  "loading": "S'està carregant {name}…",
+  "error": "No s'ha pogut carregar «{name}». Comproveu el nom o el número.",
+  "empty": "Trieu un Pokémon pel nom o pel número.",
+  "hp": "PS",
+  "number": "Número {n}",
+  "artwork": "Il·lustració de {name}",
+  "showBack": "Mostra les estadístiques",
+  "showFront": "Mostra l'anvers",
+  "cry": "Reprodueix el crit",
+  "stats": "Estadístiques base",
+  "abilities": "Habilitats",
+  "hidden": "oculta",
+  "height": "Alçada",
+  "weight": "Pes",
+  "types": "Tipus"
+}

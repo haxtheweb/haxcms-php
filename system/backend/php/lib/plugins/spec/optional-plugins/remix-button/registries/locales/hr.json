@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Gumb „Remiksaj s HAX-om“",
+  "plugin.description": "Dodaje gumb „Remiksaj s HAX-om“ u podnožje svake stranice, kako bi posjetitelji mogli otvoriti kopiju web-mjesta u HAX-u kada to licenca dopušta.",
+  "plugin.enableOptions.region.title": "Gdje se gumb nalazi",
+  "plugin.enableOptions.region.description": "Područje podnožja u temi web-mjesta. Većina tema ima glavno podnožje; neke imaju i drugo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Podnožje",
+  "plugin.enableOptions.region.options.footerSecondary": "Drugo podnožje"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Serĉi en Giphy el la redaktilo kaj enmeti animitajn bildojn. La API-ŝlosilo restas en la servilo.",
+  "settings.apiKey.title": "API-ŝlosilo de Giphy",
+  "settings.apiKey.description": "Konservata en la servilo; neniam sendata al retumiloj"
+}

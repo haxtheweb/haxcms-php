@@ -1,0 +1,22 @@
+# Compare sites: a screen in the workbench that says how similar sites differ and which one is likely the canonical
+# one (https://github.com/haxtheweb/issues/issues/1210). It only reads: ctx.sites has no way to change a site.
+specVersion: "0.1.0"
+id: compare-sites
+uuid: 5f16a612-3f6f-497e-b24b-b7fecce07b49
+title: Compare sites
+description: Shows how similar sites differ, page by page, and which one is likely the canonical one. It never changes a site.
+version: 0.1.0
+enableScopes: [system]   # it reads across sites, which only the system engine can (spec/13 section 4a)
+category: administration
+icon: icons:compare-arrows
+tags: [sites, compare, audit]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+capabilities: ["sites:read"]
+staticCapable: false

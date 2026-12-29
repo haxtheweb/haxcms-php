@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX સાથે રીમિક્સ કરો” બટન",
+  "plugin.description": "દરેક પેજના ફૂટરમાં “HAX સાથે રીમિક્સ કરો” બટન ઉમેરે છે, જેથી સાઇટનું લાઇસન્સ મંજૂરી આપે ત્યારે મુલાકાતીઓ સાઇટની નકલ HAX માં ખોલી શકે.",
+  "plugin.enableOptions.region.title": "બટન ક્યાં મૂકવું",
+  "plugin.enableOptions.region.description": "સાઇટની થીમનો ફૂટર વિસ્તાર. મોટાભાગની થીમમાં મુખ્ય ફૂટર હોય છે; કેટલીકમાં બીજું પણ હોય છે.",
+  "plugin.enableOptions.region.options.footerPrimary": "ફૂટર",
+  "plugin.enableOptions.region.options.footerSecondary": "બીજું ફૂટર"
+}

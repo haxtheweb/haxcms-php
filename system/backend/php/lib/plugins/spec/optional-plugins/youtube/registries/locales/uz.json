@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Muharrirdan YouTube’da qidiring va videolarni qoʻying, ularning davomiyligi va subtitrlarini Hisobotlarda koʻring. API kaliti serverda qoladi.",
+  "settings.apiKey.title": "YouTube Data API kaliti",
+  "settings.apiKey.description": "Google Cloud konsolidan (YouTube Data API v3). Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi."
+}

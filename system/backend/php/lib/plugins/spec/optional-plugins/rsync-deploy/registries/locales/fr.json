@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Déploiement rsync",
+  "plugin.description": "Copie le site sur votre propre serveur web avec rsync, à partir d’un bouton « Deploy now » ou après chaque enregistrement.",
+  "settings.target.title": "Destination",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Clé privée SSH",
+  "settings.privateKey.description": "Conservée uniquement sur le serveur et jamais réaffichée",
+  "settings.deployOnCommit.title": "Déployer après chaque enregistrement",
+  "settings.deployOnCommit.description": "Copie le site à chaque fois qu’une modification est enregistrée",
+  "settings.dryRun.title": "Simulation",
+  "settings.dryRun.description": "Montrer ce qui serait copié, sans rien copier",
+  "admin.panel.title": "Déploiement rsync",
+  "admin.panel.group": "Publication"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Commenti",
+  "plugin.description": "Permette ai lettori di commentare in fondo a una pagina. I commenti dei visitatori restano in attesa finché un redattore non li approva.",
+  "plugin.staticFallback": "Le copie statiche mostrano i commenti approvati com'erano al momento della pubblicazione; per inviarli e moderarli serve il server.",
+  "settings.guestComments.title": "I visitatori possono commentare",
+  "settings.guestComments.description": "Chi non ha effettuato l'accesso può commentare indicando un nome. I suoi commenti attendono sempre la revisione",
+  "settings.moderation.title": "Trattieni i nuovi commenti per la revisione",
+  "settings.moderation.description": "Restano in attesa anche i commenti di chi ha effettuato l'accesso ma non è un redattore",
+  "settings.anonymousRead.title": "I visitatori possono leggere i commenti",
+  "settings.anonymousRead.description": "Chi non ha effettuato l'accesso vede i commenti approvati",
+  "settings.snapshot.title": "Includi i commenti approvati nelle pagine pubblicate",
+  "settings.snapshot.description": "L'hosting statico mostra i commenti com'erano al momento della pubblicazione",
+  "settings.maxPerHour.title": "Commenti dei visitatori all'ora",
+  "settings.maxPerHour.description": "Il massimo che l'intero sito accetta in un'ora; 0 per nessun limite",
+  "admin.panel.title": "Commenti",
+  "admin.panel.group": "Contenuto"
+}

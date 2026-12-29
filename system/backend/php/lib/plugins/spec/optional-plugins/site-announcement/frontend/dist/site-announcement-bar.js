@@ -2,6 +2,14 @@
 // come from DDD tokens (every HAX theme loads them), with fallbacks. Everything it shows is baked in as attributes at
 // render (heading, text, link, link-text, variant, ends, site); it never asks the server.
 // Dismissing hides this announcement in this browser until its text, link or end date changes.
+import { words } from "./words.js";
+
+const ENGLISH = {
+  announcement: "Announcement",
+  learnMore: "Learn more",
+  dismiss: "Dismiss announcement",
+};
+
 const style = `
 /* signed in, the editor's bar is fixed over the top of the page and the theme leaves room for it below this one: sit in
    that room (haxtheweb/issues#3559 S76). Visitors have no such bar and it stays at the top */
@@ -64,10 +72,14 @@ class SiteAnnouncementBar extends HTMLElement {
     super();
     this.attachShadow({ mode: "open" });
     this._onScroll = () => this._publishHeight();
+    this.t = ENGLISH;
   }
 
   connectedCallback() {
     this.render();
+    // the announcement does not wait for its buttons' words
+    const t = words("site-announcement-bar", ENGLISH);
+    if (t !== ENGLISH) t.then((theirs) => { this.t = theirs; if (this.isConnected) this.render(); });
     globalThis.addEventListener("scroll", this._onScroll, { passive: true });
     globalThis.addEventListener("resize", this._onScroll, { passive: true });
   }
@@ -114,7 +126,7 @@ class SiteAnnouncementBar extends HTMLElement {
     const bar = document.createElement("div");
     bar.className = "bar";
     bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Announcement");
+    bar.setAttribute("aria-label", this.t.announcement);
     const p = document.createElement("p");
     if (title) {
       const strong = document.createElement("strong");
@@ -128,12 +140,12 @@ class SiteAnnouncementBar extends HTMLElement {
     if (href) {
       const a = document.createElement("a");
       a.href = href;
-      a.textContent = this.getAttribute("link-text") || "Learn more";
+      a.textContent = this.getAttribute("link-text") || this.t.learnMore;
       bar.append(a);
     }
     const close = document.createElement("button");
     close.type = "button";
-    close.setAttribute("aria-label", "Dismiss announcement");
+    close.setAttribute("aria-label", this.t.dismiss);
     close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
     close.addEventListener("click", () => this.dismiss());
     bar.append(close);

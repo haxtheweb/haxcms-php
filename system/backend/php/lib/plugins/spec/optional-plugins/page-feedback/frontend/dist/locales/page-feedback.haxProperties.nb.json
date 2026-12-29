@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Tilbakemelding om siden",
+    "description": "Spør leserne om siden var til hjelp, og sender svaret til nettstedsteamet"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Spørsmål",
+        "description": "Nettstedets spørsmål når feltet står tomt"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knapp",
+        "description": "Nettstedets etikett når feltet står tomt"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nei-knapp",
+        "description": "Nettstedets etikett når feltet står tomt"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Skjul kommentarfeltet"
+      },
+      {
+        "attribute": "repeat",
+        "title": "La en leser svare på nytt i samme besøk"
+      }
+    ]
+  }
+}

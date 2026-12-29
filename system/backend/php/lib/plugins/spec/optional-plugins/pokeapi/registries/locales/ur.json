@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ایڈیٹر سے Pokémon تلاش کریں اور انہیں اعداد و شمار، صلاحیتوں اور آوازوں والے انٹرایکٹو کارڈز کے طور پر شامل کریں۔",
+  "settings.apiBase.title": "PokeAPI کا پتہ",
+  "settings.apiBase.description": "https://pokeapi.co/api/v2 ہی رہنے دیں، جب تک آپ PokeAPI کی اپنی کاپی نہ چلاتے ہوں",
+  "settings.apiKey.title": "مرر کلید",
+  "settings.apiKey.description": "صرف خود ہوسٹ کیے گئے ایسے مرر کے لیے جو کلید مانگتا ہو۔ خود PokeAPI کو کسی کلید کی ضرورت نہیں۔ سرور پر محفوظ ہوتی ہے، صرف مرر کو بھیجی جاتی ہے",
+  "settings.apiKeyHeader.title": "مرر کلید کا ہیڈر",
+  "settings.apiKeyHeader.description": "درخواست کا وہ ہیڈر جس سے مرر کلید پڑھتا ہے",
+  "settings.cacheHours.title": "Pokémon کی فہرست رکھیں (گھنٹے)",
+  "settings.cacheHours.description": "PokeAPI کلائنٹس سے کیش کرنے کو کہتا ہے۔ تلاش محفوظ شدہ فہرست استعمال کرتی ہے جب تک وہ اتنی پرانی نہ ہو جائے"
+}

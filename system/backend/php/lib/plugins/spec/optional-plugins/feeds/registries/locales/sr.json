@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS и Atom фидови",
+  "plugin.description": "Објављује rss.xml и atom.xml са најновијим страницама, да би читаоци могли да прате сајт.",
+  "settings.limit.title": "Страница у фиду",
+  "settings.limit.description": "Најновије странице према датуму креирања",
+  "settings.fullContent.title": "Цео садржај страница у Atom-у",
+  "settings.fullContent.description": "Искључено: Atom садржи само сажетак"
+}

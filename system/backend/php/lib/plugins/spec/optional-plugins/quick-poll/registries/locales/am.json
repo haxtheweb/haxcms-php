@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ፈጣን የሕዝብ አስተያየት",
+  "plugin.description": "ድምፆቹ በአገልጋዩ ላይ የሚቆጠሩ የሕዝብ አስተያየት ብሎክ፤ አስተያየቱ ሲፈቅድ ለተማሪዎች ውጤቶችን ያሳያል፣ ለአርታዒዎችም ዳግም ማስጀመሪያ አለው።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች አሁንም የሕዝብ አስተያየቱን ያሳያሉ፣ የአንባቢውንም ድምፅ በዚያ አሳሽ ውስጥ ያቆያሉ፤ ድምፆችን መቁጠርና ውጤቶችን ማሳየት አገልጋይ ያስፈልጋቸዋል።",
+  "settings.anonymousVoting.title": "ጎብኚዎች ሳይገቡ ድምፅ እንዲሰጡ ፍቀድ",
+  "settings.anonymousVoting.description": "በርቷል፦ አንድ አሳሽ አንድ ጊዜ እንዲቆጠር የጎብኚው አሳሽ የዘፈቀደ ቁልፍ ይቀበላል (እንደ ሀሽ ብቻ ይቀመጣል)። ጠፍቷል፦ ድምፅ መስጠት የሚችሉት የገቡ ሰዎች ብቻ ናቸው",
+  "settings.maxPerHour.title": "ከፍተኛ ድምፆች በሰዓት",
+  "settings.maxPerHour.description": "ለመላው ድረ-ገጽ የመልእክት ጎርፍ መከላከያ፤ ማን ድምፅ እንደሰጠ ሳይመዘገብ ይቆጠራል። 0 ያጠፋዋል",
+  "admin.panel.title": "ፈጣን የሕዝብ አስተያየት",
+  "admin.panel.group": "ይዘት",
+  "dashboard.quick-poll-clear.label": "የሕዝብ አስተያየት ድምፆችን አጽዳ",
+  "dashboard.quick-poll-clear.action.confirm": "በዚህ ገጽ ባሉ የሕዝብ አስተያየቶች ውስጥ ያሉ ሁሉም ድምፆች ይጽዱ? ከዚያ በኋላ ሰዎች እንደገና ድምፅ መስጠት ይችላሉ።",
+  "dashboard.quick-poll-clear.action.done": "የጸዱ ድምፆች፦ {{cleared}}",
+  "dashboard.quick-poll-insights.label": "የሕዝብ አስተያየቶች",
+  "dashboard.quick-poll-insights.action.title": "የሕዝብ አስተያየት ውጤቶች",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ድምፅ የተሰጠባቸው የሕዝብ አስተያየቶች"
+}

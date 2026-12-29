@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "مقرر SCORM",
+    "description": "درس SCORM يعمل في الصفحة ويحفظ موضع كل متعلم ونتيجته."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "العنوان",
+        "description": "يظهر فوق المقرر. اتركه فارغًا لاستخدام العنوان الذي تحدده الحزمة لنفسها."
+      },
+      {
+        "property": "shape",
+        "title": "الشكل",
+        "description": "شكل المساحة التي يعمل فيها المقرر.",
+        "options": {
+          "wide": "عريض (16:9)",
+          "classic": "كلاسيكي (4:3)",
+          "tall": "طويل، لمقرر يُتصفَّح بالتمرير"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "معرّف المقرر",
+        "description": "أيّ مقررات SCORM في هذا الموقع يُعرض هنا. أضف مقررًا من Merlin باستخدام «إضافة مقرر SCORM»."
+      }
+    ]
+  }
+}

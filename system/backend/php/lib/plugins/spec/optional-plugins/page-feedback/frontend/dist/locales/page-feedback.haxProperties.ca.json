@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Opinió sobre la pàgina",
+    "description": "Pregunta als lectors si la pàgina els ha ajudat i envia la resposta a l'equip del lloc"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pregunta",
+        "description": "La pregunta del lloc si es deixa buit"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Botó «Sí»",
+        "description": "L'etiqueta del lloc si es deixa buit"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Botó «No»",
+        "description": "L'etiqueta del lloc si es deixa buit"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Amaga el quadre de comentaris"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permet que un lector torni a respondre en la mateixa visita"
+      }
+    ]
+  }
+}

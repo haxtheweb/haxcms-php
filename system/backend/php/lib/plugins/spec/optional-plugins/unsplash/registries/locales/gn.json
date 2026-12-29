@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Eheka Unsplash-pe mbosako'iha guive ha emoinge ta'ãnga ijurujáva. Jeike clave opyta servidor-pe.",
+  "settings.apiKey.title": "Unsplash jeike clave",
+  "settings.apiKey.description": "Oñeñongatu servidor-pe; araka'eve noñemondói navegador-pe"
+}

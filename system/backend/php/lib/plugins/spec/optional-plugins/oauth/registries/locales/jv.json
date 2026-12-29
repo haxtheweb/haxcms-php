@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ngidini aplikasi liya tumindak kanggo sawijining wong nganggo token sing disarujuki, diwatesi lan bisa dicabut, tanpa nganggo sandhine.",
+  "settings.issuer.title": "URL panerbit",
+  "settings.issuer.description": "URL dhasar umum HAXcms iki (https://cms.example.edu). Wajib: inti durung duwe URL umum tingkat sistem sing bisa diwaca",
+  "settings.accessTokenMinutes.title": "Umur token akses (menit)",
+  "settings.accessTokenMinutes.description": "Sengaja cendhak; aplikasi njupuk sing anyar dhewe",
+  "settings.refreshTokenDays.title": "Umur token panyegeran (dina)",
+  "settings.refreshTokenDays.description": "Saben dienggo, token panyegeran diganti (rotasi)",
+  "settings.dynamicRegistration.title": "Keparengake aplikasi ndhaftar dhewe",
+  "settings.dynamicRegistration.description": "RFC 7591. Dibutuhake dening konektor sing ora bisa didhaftar sadurunge; mati nganti sampeyan milih nguripake",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrasi"
+}

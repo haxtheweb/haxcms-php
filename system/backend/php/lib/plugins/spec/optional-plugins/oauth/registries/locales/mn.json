@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Бусад аппад нууц үгийн оронд тухайн хүний зөвшөөрсөн, хүрээ нь хязгаарлагдсан, цуцалж болох токеноор түүний өмнөөс үйлдэл хийх боломж олгоно.",
+  "settings.issuer.title": "Issuer URL (токен олгогчийн хаяг)",
+  "settings.issuer.description": "Энэ HAXcms-ийн нийтийн үндсэн URL (https://cms.example.edu). Заавал: цөмд унших системийн түвшний нийтийн URL одоогоор алга",
+  "settings.accessTokenMinutes.title": "Хандалтын токен хүчинтэй хугацаа (минут)",
+  "settings.accessTokenMinutes.description": "Зориуд богино; клиентүүд өөрсдөө шинэчилнэ",
+  "settings.refreshTokenDays.title": "Шинэчлэх токен хүчинтэй хугацаа (өдөр)",
+  "settings.refreshTokenDays.description": "Ашиглах бүрд шинэчлэх токен солигдоно (ротаци)",
+  "settings.dynamicRegistration.title": "Аппуудад өөрсдөө бүртгүүлэхийг зөвшөөрөх",
+  "settings.dynamicRegistration.description": "RFC 7591. Урьдчилан бүртгэх боломжгүй холбогчдод хэрэгтэй; та сонгох хүртэл унтраалттай",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Удирдлага"
+}

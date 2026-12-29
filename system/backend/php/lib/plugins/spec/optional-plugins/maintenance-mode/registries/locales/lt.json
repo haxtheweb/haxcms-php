@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Priežiūros režimas",
+  "plugin.description": "Rodo lankytojams priežiūros puslapį ir pristabdo papildinių veiksmus bei suplanuotas užduotis, kol dirba administratoriai.",
+  "settings.on.title": "Priežiūros režimas įjungtas",
+  "settings.message.title": "Pranešimas lankytojams",
+  "settings.pauseJobs.title": "Pristabdyti suplanuotas užduotis"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Leita eftir Pokémon úr ritlinum og set tey inn sum samvirkin kort við tølum, førleikum og ljóðum.",
+  "settings.apiBase.title": "PokeAPI-adressa",
+  "settings.apiBase.description": "Lat standa sum https://pokeapi.co/api/v2, um tú ikki koyrir títt egna avrit av PokeAPI",
+  "settings.apiKey.title": "Spegillykil",
+  "settings.apiKey.description": "Bert til ein egnan spegil, sum biður um ein. PokeAPI sjálvt hevur ikki brúk fyri lykli. Goymdur á ambætaranum, verður bert sendur til spegilin",
+  "settings.apiKeyHeader.title": "Høvd til spegillykil",
+  "settings.apiKeyHeader.description": "Fyrispurningshøvdið, sum spegilin lesur lykilin úr",
+  "settings.cacheHours.title": "Goym Pokémon-listan í (tímar)",
+  "settings.cacheHours.description": "PokeAPI biður klientar goyma fyribils. Leitingar brúka goymda listan, til hann er so gamal"
+}

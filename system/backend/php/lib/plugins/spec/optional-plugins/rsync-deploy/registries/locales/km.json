@@ -1,0 +1,15 @@
+{
+  "plugin.title": "ការដាក់ឲ្យប្រើតាម rsync",
+  "plugin.description": "ចម្លងគេហទំព័រទៅម៉ាស៊ីនមេវេបផ្ទាល់ខ្លួនរបស់អ្នកដោយ rsync ពីប៊ូតុង “Deploy now” ឬបន្ទាប់ពីការរក្សាទុករាល់ដង។",
+  "settings.target.title": "គោលដៅ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "ច្រក SSH",
+  "settings.privateKey.title": "កូនសោឯកជន SSH",
+  "settings.privateKey.description": "រក្សាទុកតែលើម៉ាស៊ីនមេ ហើយមិនបង្ហាញម្ដងទៀតឡើយ",
+  "settings.deployOnCommit.title": "ដាក់ឲ្យប្រើបន្ទាប់ពីការរក្សាទុករាល់ដង",
+  "settings.deployOnCommit.description": "ចម្លងគេហទំព័ររាល់ពេលការផ្លាស់ប្ដូរត្រូវបានរក្សាទុក",
+  "settings.dryRun.title": "ដំណើរការសាកល្បង",
+  "settings.dryRun.description": "បង្ហាញអ្វីដែលនឹងត្រូវចម្លង ដោយមិនចម្លងពិត",
+  "admin.panel.title": "ការដាក់ឲ្យប្រើតាម rsync",
+  "admin.panel.group": "ការបោះពុម្ពផ្សាយ"
+}

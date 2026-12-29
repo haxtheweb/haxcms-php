@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Cerca su YouTube dall'editor, inserisci video e consulta in Report la loro durata e i sottotitoli. La chiave API resta sul server.",
+  "settings.apiKey.title": "Chiave di YouTube Data API",
+  "settings.apiKey.description": "Dalla console Google Cloud (YouTube Data API v3). Conservata sul server; non viene mai inviata ai browser."
+}

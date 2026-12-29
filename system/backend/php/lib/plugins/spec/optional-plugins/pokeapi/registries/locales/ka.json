@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ეძებს Pokémon-ებს რედაქტორიდან და სვამს მათ ინტერაქტიულ ბარათებად მახასიათებლებით, უნარებითა და ხმებით.",
+  "settings.apiBase.title": "PokeAPI-ის მისამართი",
+  "settings.apiBase.description": "დატოვეთ https://pokeapi.co/api/v2, თუ PokeAPI-ის საკუთარ ასლს არ იყენებთ",
+  "settings.apiKey.title": "სარკე-სერვერის გასაღები",
+  "settings.apiKey.description": "მხოლოდ საკუთარ სერვერზე განთავსებული სარკისთვის, რომელიც გასაღებს ითხოვს. თავად PokeAPI-ს გასაღები არ სჭირდება. ინახება სერვერზე, იგზავნება მხოლოდ სარკე-სერვერზე",
+  "settings.apiKeyHeader.title": "სარკე-სერვერის გასაღების სათაური",
+  "settings.apiKeyHeader.description": "მოთხოვნის სათაური, საიდანაც სარკე-სერვერი გასაღებს კითხულობს",
+  "settings.cacheHours.title": "Pokémon-ების სიის შენახვის ვადა (საათები)",
+  "settings.cacheHours.description": "PokeAPI კლიენტებს ქეშირებას სთხოვს. ძიება შენახულ სიას იყენებს, სანამ ის ამ ხნის არ გახდება"
+}

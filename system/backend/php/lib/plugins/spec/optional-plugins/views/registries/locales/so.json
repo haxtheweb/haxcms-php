@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fiiro",
+  "plugin.description": "Waxay kaydisaa liisaska bogagga, sumadaha iyo ilaha kale ee goobta si bog kastaa u tuso.",
+  "plugin.staticFallback": "Koobiyada taagan waxay tusaan wixii jiray daabacaaddii ugu dambaysay.",
+  "admin.panel.title": "Fiiro",
+  "admin.panel.group": "Nuxur",
+  "dashboard.views-menu.label": "Fiiro"
+}

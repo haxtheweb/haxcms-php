@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Prideda Google Analytics į paskelbtus puslapius, kai lankytojas sutinka, ir naudoja kiekvienai svetainei nustatytą matavimo id.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Jūsų matavimo id (G-XXXXXXXXXX arba senasis UA-XXXXX-Y). Analizės įrankis įkeliamas tik lankytojams sutikus."
+}

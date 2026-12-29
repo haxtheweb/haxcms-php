@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knop Remixen met HAX",
+  "plugin.description": "Voegt een knop \"Remixen met HAX\" toe aan de voettekst van elke pagina, zodat bezoekers een kopie van de site in HAX kunnen openen als de licentie dat toestaat.",
+  "plugin.enableOptions.region.title": "Waar de knop komt",
+  "plugin.enableOptions.region.description": "Het voettekstgebied van het thema van de site. De meeste thema's hebben de hoofdvoettekst; sommige hebben ook een tweede.",
+  "plugin.enableOptions.region.options.footerPrimary": "Voettekst",
+  "plugin.enableOptions.region.options.footerSecondary": "Tweede voettekst"
+}

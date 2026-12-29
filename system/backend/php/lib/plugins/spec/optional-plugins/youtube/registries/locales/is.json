@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Leitaðu á YouTube úr ritlinum og settu inn myndbönd, og sjáðu lengd þeirra og skjátexta í Skýrslum. API-lykillinn helst á þjóninum.",
+  "settings.apiKey.title": "API-lykill fyrir YouTube Data",
+  "settings.apiKey.description": "Úr Google Cloud stjórnborðinu (YouTube Data API v3). Geymdur á þjóninum; aldrei sendur til vafra."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Skóre PageSpeed",
+  "plugin.description": "V nastaveniach SEO zobrazuje skóre Google Lighthouse za rýchlosť, prístupnosť, osvedčené postupy a SEO. Vyžaduje bezplatný kľúč Google API, ktorý zostáva na serveri.",
+  "settings.apiKey.title": "Kľúč API pre PageSpeed Insights",
+  "settings.apiKey.description": "Zadarmo z konzoly Google Cloud: zapnite PageSpeed Insights API a potom vytvorte kľúč. Kľúč obmedzte na toto API. Uchováva sa na serveri; do prehliadačov sa nikdy neposiela."
+}

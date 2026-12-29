@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Оценки PageSpeed",
+  "plugin.description": "Показывает в настройках SEO оценки Google Lighthouse по скорости, доступности, лучшим практикам и SEO. Нужен бесплатный ключ API Google, который остаётся на сервере.",
+  "settings.apiKey.title": "Ключ API PageSpeed Insights",
+  "settings.apiKey.description": "Бесплатно в консоли Google Cloud: включите PageSpeed Insights API, затем создайте ключ. Ограничьте ключ этим API. Хранится на сервере; никогда не передаётся в браузеры."
+}

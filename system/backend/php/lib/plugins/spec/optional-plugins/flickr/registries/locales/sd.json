@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ايڊيٽر مان Flickr تي ڳوليو ۽ لائسنس موجب ڇاڻيل تصويرون شامل ڪريو. API ڪي سرور تي ئي رهي ٿي.",
+  "settings.apiKey.title": "Flickr API ڪي",
+  "settings.apiKey.description": "سرور تي محفوظ ٿئي ٿي؛ برائوزرن ڏانهن ڪڏهن به نه موڪلي ويندي آهي"
+}

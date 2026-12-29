@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "让其他应用凭用户批准的令牌代其操作，而不使用用户的密码；令牌有权限范围限制，并可撤销。",
+  "settings.issuer.title": "签发方 URL",
+  "settings.issuer.description": "此 HAXcms 的公开基础 URL（https://cms.example.edu）。必填：核心目前还没有可读取的系统级公开 URL",
+  "settings.accessTokenMinutes.title": "访问令牌有效期（分钟）",
+  "settings.accessTokenMinutes.description": "有意设得较短；客户端会自动刷新",
+  "settings.refreshTokenDays.title": "刷新令牌有效期（天）",
+  "settings.refreshTokenDays.description": "每次使用都会替换刷新令牌（轮换）",
+  "settings.dynamicRegistration.title": "允许应用自行注册",
+  "settings.dynamicRegistration.description": "RFC 7591。无法预先注册的连接器需要此功能；在你选择开启前保持关闭",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "管理"
+}

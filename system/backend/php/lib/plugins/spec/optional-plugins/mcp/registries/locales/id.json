@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Akses MCP",
+  "plugin.description": "Memungkinkan agen AI yang Anda setujui memakai HAXcms ini melalui MCP, hanya baca kecuali Anda mengizinkan perubahan.",
+  "settings.serverUrl.title": "URL server MCP",
+  "settings.serverUrl.description": "URL publik server haxcms-mcp Anda. Token hanya diterbitkan untuk alamat ini",
+  "settings.readOnly.title": "Agen hanya boleh membaca",
+  "settings.readOnly.description": "Aktif secara bawaan. Nonaktifkan agar agen yang Anda setujui dapat mengubah, membuat, dan menghapus konten, masing-masing hanya jika Anda juga menyetujuinya"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM dersi",
+    "description": "Sayfada oynatılan ve her öğrencinin kaldığı yeri ve sonucunu saklayan bir SCORM dersi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Başlık",
+        "description": "Dersin üstünde gösterilir. Paketin kendi verdiği başlık için boş bırakın."
+      },
+      {
+        "property": "shape",
+        "title": "Biçim",
+        "description": "Dersin oynatıldığı alanın biçimi.",
+        "options": {
+          "wide": "Geniş (16:9)",
+          "classic": "Klasik (4:3)",
+          "tall": "Uzun, kaydırılan dersler için"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Ders kimliği",
+        "description": "Bu sitenin SCORM derslerinden hangisinin gösterileceği. Merlin'den SCORM dersi ekle ile ders ekleyin."
+      }
+    ]
+  }
+}

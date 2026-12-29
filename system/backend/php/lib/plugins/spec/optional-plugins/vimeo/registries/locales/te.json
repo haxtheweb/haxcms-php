@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ఎడిటర్ నుండే Vimeoలో వెతికి వీడియోలను చొప్పించండి. యాక్సెస్ టోకెన్ సర్వర్‌లోనే ఉంటుంది.",
+  "settings.apiKey.title": "Vimeo యాక్సెస్ టోకెన్",
+  "settings.apiKey.description": "సర్వర్‌లో నిల్వ చేయబడుతుంది; బ్రౌజర్‌లకు ఎప్పుడూ పంపబడదు"
+}

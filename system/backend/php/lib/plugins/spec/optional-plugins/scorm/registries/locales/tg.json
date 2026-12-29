@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Курсҳои SCORM",
+  "plugin.description": "Ба сомона бастаи SCORM илова мекунад ва онро дар саҳифа пахш намуда, ҷой ва натиҷаи ҳар хонандаро нигоҳ медорад.",
+  "plugin.staticFallback": "Нусхаҳои статикӣ курсҳоро пахш мекунанд ва ҷойи ҳар хонандаро дар браузери ӯ нигоҳ медоранд; барои илова кардани баста сервер лозим аст.",
+  "admin.panel.title": "Курсҳои SCORM",
+  "admin.panel.group": "Мундариҷа",
+  "merlin.scorm-add-course.option.title": "Илова кардани курси SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Дар ин сомона курс ёбед"
+}

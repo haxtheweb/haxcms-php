@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ស្វែងរក Giphy ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលរូបភាពមានចលនា។ កូនសោ API ស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "កូនសោ API របស់ Giphy",
+  "settings.apiKey.description": "រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ"
+}

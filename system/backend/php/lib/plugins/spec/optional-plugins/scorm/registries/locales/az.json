@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kursları",
+  "plugin.description": "Sayta SCORM paketi əlavə edir və onu səhifədə oynadır, hər tələbənin qaldığı yeri və nəticəsini saxlayır.",
+  "plugin.staticFallback": "Statik nüsxələr kursları oynadır və hər tələbənin qaldığı yeri onun brauzerində saxlayır; paket əlavə etmək üçün server lazımdır.",
+  "admin.panel.title": "SCORM kursları",
+  "admin.panel.group": "Məzmun",
+  "merlin.scorm-add-course.option.title": "SCORM kursu əlavə et",
+  "merlin.scorm-add-course.option.value.placeholder": "Bu saytda kurs tapın"
+}

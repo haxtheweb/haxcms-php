@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Logg",
+  "plugin.description": "Sparar en historik över varningar och fel på serversidan från HAXcms och dess tillägg, med en skärm för att bläddra, radera och exportera.",
+  "settings.maxEntries.title": "Antal poster att behålla",
+  "settings.maxEntries.description": "De äldsta posterna tas bort när antalet överskrids",
+  "settings.level.title": "Lägsta nivå som sparas",
+  "settings.level.description": "Varningar och fel som standard; info sparar allt, för att följa en lokal installation medan du arbetar",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Varningar",
+  "settings.level.options.error": "Fel",
+  "settings.traces.title": "Spela in spårningar",
+  "settings.traces.description": "Spara spårningen av varje transaktion: varje krok, lagringsomfånget, webbplatslåset och varje fil som läses eller skrivs. För en lokal installation eller en testdriftsättning medan du arbetar; av som standard",
+  "settings.maxTraces.title": "Antal spårningar att behålla",
+  "settings.maxTraces.description": "De äldsta spårningarna tas bort när antalet överskrids",
+  "admin.panel.title": "Logg",
+  "admin.panel.group": "Administration"
+}

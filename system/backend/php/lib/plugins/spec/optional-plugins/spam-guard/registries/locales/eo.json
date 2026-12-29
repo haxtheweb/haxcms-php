@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kontraŭspamilo",
+  "plugin.description": "Rifuzas komentojn kun tro da ligiloj kaj retenas por kontrolo tiujn kun blokitaj vortoj.",
+  "settings.maxLinks.title": "Permesataj ligiloj en komento",
+  "settings.blockedWords.title": "Reteni komentojn, kiuj enhavas",
+  "settings.blockedWords.description": "Unu vorto aŭ frazo en ĉiu linio; kongruaj komentoj atendas kontrolon"
+}

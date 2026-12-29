@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP رسائی",
+  "plugin.description": "تہاڈے منظور کیتے AI ایجنٹاں نوں MCP راہیں ایہہ HAXcms ورتن دیندا اے، صرف پڑھن لئی، جدوں تیکر تسیں تبدیلیاں دی اجازت نہ دیو۔",
+  "settings.serverUrl.title": "MCP سرور URL",
+  "settings.serverUrl.description": "تہاڈے haxcms-mcp سرور دا عوامی URL۔ ٹوکن صرف ایسے پتے لئی جاری ہوندے نیں",
+  "settings.readOnly.title": "ایجنٹ صرف پڑھ سکدے نیں",
+  "settings.readOnly.description": "ڈیفالٹ وچ چالو۔ بند کرو تاں جو تہاڈے منظور کیتے ایجنٹ مواد بدل، بنا تے مٹا سکن، ہر کم صرف اودوں جدوں تسیں اوہدی وی منظوری دیو"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Бутон „Ремикс с HAX“",
+  "plugin.description": "Добавя бутон „Ремикс с HAX“ в долния колонтитул на всяка страница, за да могат посетителите да отворят копие на сайта в HAX, когато лицензът му го позволява.",
+  "plugin.enableOptions.region.title": "Къде да стои бутонът",
+  "plugin.enableOptions.region.description": "Зоната на долния колонтитул в темата на сайта. Повечето теми имат основен долен колонтитул; някои имат и втори.",
+  "plugin.enableOptions.region.options.footerPrimary": "Долен колонтитул",
+  "plugin.enableOptions.region.options.footerSecondary": "Втори долен колонтитул"
+}

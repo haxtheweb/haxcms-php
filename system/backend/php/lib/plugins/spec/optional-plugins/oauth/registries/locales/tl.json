@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Hinahayaan ang ibang app na kumilos para sa isang tao gamit ang mga token na inaprubahan niya, na may saklaw at maaaring bawiin, sa halip na ang password niya.",
+  "settings.issuer.title": "Issuer URL",
+  "settings.issuer.description": "Ang pampublikong base URL ng HAXcms na ito (https://cms.example.edu). Kailangan: wala pang pampublikong URL sa antas ng system na mababasa ng core",
+  "settings.accessTokenMinutes.title": "Bisa ng mga access token (minuto)",
+  "settings.accessTokenMinutes.description": "Sadyang maikli; kusang kumukuha ng bago ang mga app",
+  "settings.refreshTokenDays.title": "Bisa ng mga refresh token (araw)",
+  "settings.refreshTokenDays.description": "Pinapalitan ng bawat paggamit ang refresh token (rotation)",
+  "settings.dynamicRegistration.title": "Hayaang magrehistro ang mga app nang kusa",
+  "settings.dynamicRegistration.description": "RFC 7591. Kailangan ng mga connector na hindi mairerehistro nang maaga; naka-off hanggang piliin mo",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrasyon"
+}

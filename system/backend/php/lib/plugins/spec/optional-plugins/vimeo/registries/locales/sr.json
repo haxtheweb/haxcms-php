@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Омогућава претрагу Vimeo-а из уређивача и уметање видео-снимака. Приступни токен остаје на серверу.",
+  "settings.apiKey.title": "Vimeo приступни токен",
+  "settings.apiKey.description": "Чува се на серверу; никада се не шаље прегледачима"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Peržiūros",
+  "plugin.description": "Išsaugo svetainės puslapių, žymų ir kitų šaltinių sąrašus, kad juos galėtų rodyti bet kuris puslapis.",
+  "plugin.staticFallback": "Statinės kopijos rodo tai, kas buvo paskutinio paskelbimo metu.",
+  "admin.panel.title": "Peržiūros",
+  "admin.panel.group": "Turinys",
+  "dashboard.views-menu.label": "Peržiūros"
+}

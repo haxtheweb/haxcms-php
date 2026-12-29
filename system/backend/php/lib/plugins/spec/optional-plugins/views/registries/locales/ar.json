@@ -1,0 +1,8 @@
+{
+  "plugin.title": "المشاهدات",
+  "plugin.description": "يحفظ قوائم بصفحات الموقع ووسومه ومصادر أخرى لتعرضها أي صفحة.",
+  "plugin.staticFallback": "تعرض النسخ الثابتة ما كان موجودًا عند آخر نشر.",
+  "admin.panel.title": "المشاهدات",
+  "admin.panel.group": "المحتوى",
+  "dashboard.views-menu.label": "المشاهدات"
+}

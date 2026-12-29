@@ -1,0 +1,19 @@
+{
+  "signIn": "Umellen",
+  "userName": "Benotzernumm",
+  "password": "Passwuert",
+  "wrongPassword": "Dëse Benotzernumm an dëst Passwuert hunn net funktionéiert.",
+  "notReached": "Dëse Site konnt net erreecht ginn. Probéiert nach eng Kéier.",
+  "signInToContinue": "Mellt Iech un, fir weiderzefueren",
+  "appWants": "Eng App wëll dëse Site an Ärem Numm benotzen. Mellt Iech un, fir ze gesinn, wat se freet.",
+  "cannotApprove": "Dës Ufro kann net guttgeheescht ginn",
+  "nothingApproved": "Näischt gouf guttgeheescht. Dir kënnt dës Säit zoumaachen.",
+  "approve": "Guttheeschen",
+  "doNotApprove": "Net guttheeschen",
+  "approved": "Guttgeheescht",
+  "notApproved": "Net guttgeheescht",
+  "goingBack": "Dir gitt zréck an d'App bruecht.",
+  "answerNotReached": "Dat ass net bei dësem Site ukomm. Probéiert nach eng Kéier.",
+  "letApp": "{app} erlaben, dëse Site an Ärem Numm ze benotzen?",
+  "ifYouApprove": "Wann Dir guttheescht, gitt Dir zréck op {address}. D'App huet hiren Numm selwer uginn; dëse Site huet en net iwwerpréift. Dir kënnt dat zu all Moment ënner Plugins, OAuth zréckzéien."
+}

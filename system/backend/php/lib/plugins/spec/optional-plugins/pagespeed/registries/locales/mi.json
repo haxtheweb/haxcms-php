@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Ngā kaute PageSpeed",
+  "plugin.description": "Ka whakaatu i roto i ngā tautuhinga SEO i ngā kaute Lighthouse a Google mō te tere, te āheinga urunga, ngā tikanga pai rawa me te SEO. Me whai kī API Google kore utu, ā, ka noho taua kī ki te tūmau.",
+  "settings.apiKey.title": "Kī API PageSpeed Insights",
+  "settings.apiKey.description": "Kore utu mai i te papatohu Google Cloud: whakakāhia te API PageSpeed Insights, kātahi ka hanga kī. Whakawhāitihia te kī ki taua API. Ka puritia ki te tūmau; kāore rawa e tukuna ki ngā pūtirotiro."
+}

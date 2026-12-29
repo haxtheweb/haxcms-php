@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Cerca su Unsplash dall'editor e inserisci foto libere. La chiave di accesso resta sul server.",
+  "settings.apiKey.title": "Chiave di accesso di Unsplash",
+  "settings.apiKey.description": "Conservata sul server; non viene mai inviata ai browser"
+}

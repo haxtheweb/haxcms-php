@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Quudinnada RSS iyo Atom",
+  "plugin.description": "Wuxuu daabacaa rss.xml iyo atom.xml oo leh bogagga ugu cusub, si akhristayaashu ula socdaan goobta.",
+  "settings.limit.title": "Bogagga quudinta",
+  "settings.limit.description": "Bogagga ugu cusub marka loo eego taariikhda la sameeyay",
+  "settings.fullContent.title": "Nuxurka buuxa ee bogga gudaha Atom",
+  "settings.fullContent.description": "Dansan: Atom wuxuu sidaa oo keliya soo koobid"
+}

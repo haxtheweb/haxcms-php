@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ఇతర సైట్‌ల RSS, Atom ఫీడ్‌ల నుండి తాజా పోస్ట్‌లను ఒకే వీక్షణలోకి తెస్తుంది.",
+  "plugin.staticFallback": "స్థిర ప్రతులు చివరి ప్రచురణ సమయంలో ఉన్నదాన్ని చూపుతాయి.",
+  "settings.feeds.title": "ఫీడ్‌లు",
+  "settings.feeds.description": "ప్రతి పంక్తిలో ఒక RSS లేదా Atom ఫీడ్ చిరునామా",
+  "settings.minutes.title": "తనిఖీల మధ్య నిమిషాలు",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "కంటెంట్"
+}

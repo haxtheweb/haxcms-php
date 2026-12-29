@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP jeike",
+  "plugin.description": "Oheja IA rembiapoha remoneĩva oiporu ko HAXcms MCP rupive, omoñe'ẽ hag̃ua añónte ndaha'éiramo remoneĩ ñemoambue.",
+  "settings.serverUrl.title": "MCP servidor URL",
+  "settings.serverUrl.description": "Nde servidor haxcms-mcp URL opavavépe g̃uarã. Token oñeme'ẽ ko kundaharape g̃uarã añoite",
+  "settings.readOnly.title": "Tembiapoha omoñe'ẽ añónte",
+  "settings.readOnly.description": "Hendy ypyguáramo. Embogue reheja hag̃ua tembiapoha remoneĩva omoambue, omoheñói ha ombogue tetepy, peteĩteĩva remoneĩramo avei upéva añónte"
+}

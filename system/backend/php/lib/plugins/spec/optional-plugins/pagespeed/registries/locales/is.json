@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-einkunnir",
+  "plugin.description": "Sýnir Lighthouse-einkunnir Google fyrir hraða, aðgengi, bestu starfsvenjur og SEO í SEO-stillingunum. Þarf ókeypis API-lykil frá Google, sem helst á þjóninum.",
+  "settings.apiKey.title": "API-lykill fyrir PageSpeed Insights",
+  "settings.apiKey.description": "Ókeypis úr Google Cloud stjórnborðinu: kveiktu á PageSpeed Insights API og búðu svo til lykil. Takmarkaðu lykilinn við það API. Geymdur á þjóninum; aldrei sendur til vafra."
+}

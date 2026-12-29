@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importo të dhënat e kreut (YAML, TOML, JSON)",
+  "plugin.description": "Lexon si të dhëna bllokun e kreut të faqeve dhe konfigurimin e sajtit (YAML, TOML ose JSON), për importuesit e sajteve."
+}

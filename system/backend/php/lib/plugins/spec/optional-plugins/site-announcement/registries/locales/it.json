@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Annuncio del sito",
+  "plugin.description": "Mostra una riga di notizie in cima a ogni pagina di un sito, con qualsiasi tema, fino a una data di fine; i visitatori possono chiuderla.",
+  "settings.title.title": "Titolo",
+  "settings.title.description": "Apertura in grassetto, testo semplice (fino a 120 caratteri).",
+  "settings.text.title": "Testo",
+  "settings.text.description": "L'annuncio, testo semplice (fino a 500 caratteri).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Facoltativo. http(s), mailto o un percorso in questo sito.",
+  "settings.linkText.title": "Testo del link",
+  "settings.linkText.description": "Il valore predefinito è «Scopri di più».",
+  "settings.variant.title": "Stile",
+  "settings.variant.options.brand": "Colore del marchio",
+  "settings.variant.options.neutral": "Neutro",
+  "settings.variant.options.success": "Operazione riuscita",
+  "settings.variant.options.warning": "Avviso",
+  "settings.variant.options.danger": "Pericolo",
+  "settings.ends.title": "Mostra fino al",
+  "settings.ends.description": "Ultimo giorno in cui mostrarlo (YYYY-MM-DD). Se vuoto: finché non viene rimosso."
+}

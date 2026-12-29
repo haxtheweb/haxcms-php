@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "د Pokémon کارت",
+    "description": "یو Pokémon د متقابل کارت په توګه چې اوړي ترڅو احصایې ښکاره کړي، له PokeAPI څخه"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "نوم یا شمېره (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "د احصایو له مخ څخه پیل",
+        "description": "لوستونکي لا هم کارت اړولی شي"
+      },
+      {
+        "attribute": "lang",
+        "title": "د کارت د ټکو ژبه",
+        "description": "نومونه، ډول او د لوبې متن؛ که تش پاتې شي د پاڼې ژبه",
+        "options": {
+          "": "د پاڼې ژبه"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "د PokeAPI پته",
+        "description": "یوازې د PokeAPI د هغې ځان‌کوربه کاپۍ لپاره چې کیلي ته اړتیا نه لري (کارتونه د لوستونکو په براوزرونو کې بارېږي)"
+      }
+    ]
+  }
+}

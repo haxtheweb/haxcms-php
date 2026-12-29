@@ -1,0 +1,17 @@
+{
+  "plugin.title": "التعليقات",
+  "plugin.description": "تتيح للقرّاء التعليق في نهاية الصفحة. تبقى تعليقات الزوار بانتظار موافقة أحد المحررين.",
+  "plugin.staticFallback": "تعرض النسخ الثابتة التعليقات المعتمدة كما كانت وقت النشر؛ أما النشر والإشراف فيحتاجان إلى الخادم.",
+  "settings.guestComments.title": "يمكن للزوار التعليق",
+  "settings.guestComments.description": "يمكن لمن لم يسجّلوا الدخول التعليق باسمٍ. تنتظر تعليقاتهم المراجعة دائمًا",
+  "settings.moderation.title": "إبقاء التعليقات الجديدة بانتظار المراجعة",
+  "settings.moderation.description": "تنتظر أيضًا تعليقات من سجّلوا الدخول من غير المحررين",
+  "settings.anonymousRead.title": "يمكن للزوار قراءة التعليقات",
+  "settings.anonymousRead.description": "يرى من لم يسجّلوا الدخول التعليقات المعتمدة",
+  "settings.snapshot.title": "تضمين التعليقات المعتمدة في الصفحات المنشورة",
+  "settings.snapshot.description": "تعرض الاستضافة الثابتة التعليقات كما كانت وقت النشر",
+  "settings.maxPerHour.title": "تعليقات الزوار في الساعة",
+  "settings.maxPerHour.description": "أقصى ما يستقبله الموقع كله في الساعة؛ 0 يعني بلا حدّ",
+  "admin.panel.title": "التعليقات",
+  "admin.panel.group": "المحتوى"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz iz ELMS:LN",
+  "plugin.description": "Pretvara objavljeno ELMS:LN ili HAXcms web-mjesto, prema njegovoj adresi, u novo web-mjesto s istom strukturom i stranicama."
+}

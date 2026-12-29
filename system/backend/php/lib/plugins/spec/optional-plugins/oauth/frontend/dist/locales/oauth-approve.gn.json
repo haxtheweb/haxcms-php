@@ -1,0 +1,19 @@
+{
+  "signIn": "Eike",
+  "userName": "Puruhára réra",
+  "password": "Ñe'ẽñemi",
+  "wrongPassword": "Upe puruhára réra ha ñe'ẽñemi ndoikói.",
+  "notReached": "Ndaikatúi ojeguahẽ ko tendápe. Eha'ã jey.",
+  "signInToContinue": "Eike resegi hag̃ua",
+  "appWants": "Peteĩ tembiporu'i oipuruse ko tenda nde rérape. Eike rehecha hag̃ua mba'épa ojerure.",
+  "cannotApprove": "Ko jerure ndaikatúi oñemoneĩ",
+  "nothingApproved": "Noñemoneĩri mba'eve. Ikatu remboty ko kuatiarogue.",
+  "approve": "Emoneĩ",
+  "doNotApprove": "Ani emoneĩ",
+  "approved": "Oñemoneĩma",
+  "notApproved": "Noñemoneĩri",
+  "goingBack": "Rogueraha jey tembiporu'ípe.",
+  "answerNotReached": "Upéva ndog̃uahẽi ko tendápe. Eha'ã jey.",
+  "letApp": "Ehejápa {app} toipuru ko tenda nde rérape?",
+  "ifYouApprove": "Remoneĩramo, rejevýta ko'ápe: {address}. Tembiporu'i ome'ẽ héra ijeheguiete; ko tenda ndohechajeýi upéva. Ikatu reipe'a jey ko ñemoneĩ oimeraẽ árape Tembipuru'i, OAuth-pe."
+}

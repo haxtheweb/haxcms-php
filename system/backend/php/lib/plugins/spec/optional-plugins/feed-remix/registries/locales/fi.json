@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Kokoaa muiden sivustojen RSS- ja Atom-syötteiden uusimmat julkaisut yhteen näkymään.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät sen, mitä oli viimeisimmässä julkaisussa.",
+  "settings.feeds.title": "Syötteet",
+  "settings.feeds.description": "Yhden RSS- tai Atom-syötteen osoite kullakin rivillä",
+  "settings.minutes.title": "Minuutteja tarkistusten välillä",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Sisältö"
+}

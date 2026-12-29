@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import front matter (YAML, TOML, JSON)",
+  "plugin.description": "Reads page front matter and site configuration (YAML, TOML or JSON) as data, for the site importers."
+}

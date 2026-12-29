@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Maghanap sa Flickr mula sa editor at maglagay ng mga litrato, na sinala ayon sa lisensya. Nananatili sa server ang API key.",
+  "settings.apiKey.title": "API key ng Flickr",
+  "settings.apiKey.description": "Nakaimbak sa server; hindi kailanman ipinapadala sa mga browser"
+}

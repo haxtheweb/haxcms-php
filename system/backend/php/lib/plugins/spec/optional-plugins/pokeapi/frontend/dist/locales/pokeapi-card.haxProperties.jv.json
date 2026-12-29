@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kertu Pokémon",
+    "description": "Pokémon minangka kertu interaktif sing bisa diwalik kanggo nuduhake statistike, saka PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Jeneng utawa nomer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Wiwiti saka sisih statistik",
+        "description": "Pamaca tetep bisa malik kertune"
+      },
+      {
+        "attribute": "lang",
+        "title": "Basa tembung ing kertu",
+        "description": "Jeneng, jinis lan teks game; basa kaca yen dikosongake",
+        "options": {
+          "": "Basa kaca"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Alamat PokeAPI",
+        "description": "Mung kanggo salinan PokeAPI sing di-host dhewe lan ora butuh kunci (kertu dimuat ing browser pamaca)"
+      }
+    ]
+  }
+}

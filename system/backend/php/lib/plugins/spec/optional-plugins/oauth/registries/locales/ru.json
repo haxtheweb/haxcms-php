@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Позволяет другим приложениям действовать от имени человека с помощью одобренных им токенов — с ограниченными правами и возможностью отзыва — вместо его пароля.",
+  "settings.issuer.title": "URL издателя (Issuer URL)",
+  "settings.issuer.description": "Публичный базовый URL этого HAXcms (https://cms.example.edu). Обязательно: в ядре пока нет общесистемного публичного URL, который можно было бы прочитать",
+  "settings.accessTokenMinutes.title": "Срок действия токенов доступа (минуты)",
+  "settings.accessTokenMinutes.description": "Намеренно короткий; клиенты обновляют их сами",
+  "settings.refreshTokenDays.title": "Срок действия токенов обновления (дни)",
+  "settings.refreshTokenDays.description": "Каждое использование заменяет токен обновления (ротация)",
+  "settings.dynamicRegistration.title": "Разрешить приложениям регистрироваться самим",
+  "settings.dynamicRegistration.description": "RFC 7591. Нужно коннекторам, которые нельзя зарегистрировать заранее; выключено, пока вы не включите",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Администрирование"
+}

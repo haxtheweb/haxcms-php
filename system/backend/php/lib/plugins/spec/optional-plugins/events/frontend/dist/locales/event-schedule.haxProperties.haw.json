@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Nā hanana",
+    "description": "Nā hanana o kēia kahua: nā mea e hiki mai ana, he papa hana, he mahina a i ʻole hoʻokahi hanana, hou mau."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Poʻo",
+        "description": "Ka inoa o kēia papa manawa."
+      },
+      {
+        "property": "layout",
+        "title": "Hoʻonohonoho",
+        "description": "He papa inoa pōkole ʻo E hiki mai ana; hoʻopūʻulu ka papa hana i nā hanana ma ka lā; he ʻalemanaka ka mahina.",
+        "options": {
+          "upcoming": "E hiki mai ana",
+          "agenda": "Papa hana",
+          "month": "Mahina",
+          "event": "Hoʻokahi hanana"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Pūʻulu",
+        "description": "ʻO kēia hui, ʻāpana a i ʻole alahele wale nō, i kākau ʻia e like me ka pale Nā hanana. Inā hakahaka, hōʻike ʻia nā mea a pau."
+      },
+      {
+        "property": "category",
+        "title": "Māhele",
+        "description": "ʻO kēia māhele wale nō. Inā hakahaka, hōʻike ʻia nā mea a pau."
+      },
+      {
+        "property": "limit",
+        "title": "ʻEhia",
+        "description": "Ka nui loa o nā hanana e helu ai i ka manawa hoʻokahi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Hanana",
+        "description": "No Hoʻokahi hanana: kona id. Inā hakahaka, hōʻike ʻia ka hanana aʻe."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Hūnā i ka loulou kau inoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "configure": [
+    {
+      "property": "feeds",
+      "title": "Feeds",
+      "description": "The address of one RSS or Atom feed on each line",
+      "inputMethod": "textarea"
+    },
+    {
+      "property": "minutes",
+      "title": "Minutes between checks",
+      "inputMethod": "number",
+      "min": 15,
+      "max": 10080
+    }
+  ],
+  "advanced": []
+}

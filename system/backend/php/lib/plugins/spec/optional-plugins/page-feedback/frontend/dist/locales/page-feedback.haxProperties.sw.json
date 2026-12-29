@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Maoni kuhusu ukurasa",
+    "description": "Huwauliza wasomaji ikiwa ukurasa ulisaidia na kutuma jibu lao kwa timu ya tovuti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Swali",
+        "description": "Swali la tovuti ikiachwa tupu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Kitufe cha \"Ndiyo\"",
+        "description": "Lebo ya tovuti ikiachwa tupu"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Kitufe cha \"Hapana\"",
+        "description": "Lebo ya tovuti ikiachwa tupu"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ficha kisanduku cha maoni"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Ruhusu msomaji ajibu tena katika ziara hiyohiyo"
+      }
+    ]
+  }
+}

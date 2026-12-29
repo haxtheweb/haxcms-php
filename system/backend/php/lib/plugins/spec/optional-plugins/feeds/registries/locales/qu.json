@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS Atom feedkunapas",
+  "plugin.description": "rss.xml atom.xml nisqakunata aswan musuq p'anqakunawan rikuchin, ñawinchaqkuna kitita qatinankupaq.",
+  "settings.limit.title": "Feed nisqapi p'anqakuna",
+  "settings.limit.description": "Kamasqa p'unchawman hina aswan musuq p'anqakuna",
+  "settings.fullContent.title": "Atom nisqapi p'anqapa llapan ukhun",
+  "settings.fullContent.description": "Wañusqa: Atom pisichasqallata apan"
+}

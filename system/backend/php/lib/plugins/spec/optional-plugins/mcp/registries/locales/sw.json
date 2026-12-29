@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ufikiaji wa MCP",
+  "plugin.description": "Huwaruhusu mawakala wa AI unaowaidhinisha kutumia HAXcms hii kupitia MCP, kwa kusoma tu isipokuwa ukiruhusu mabadiliko.",
+  "settings.serverUrl.title": "URL ya seva ya MCP",
+  "settings.serverUrl.description": "URL ya umma ya seva yako ya haxcms-mcp. Tokeni hutolewa kwa anwani hii pekee",
+  "settings.readOnly.title": "Mawakala wanaweza kusoma tu",
+  "settings.readOnly.description": "Imewashwa kwa chaguomsingi. Zima ili kuwaruhusu mawakala unaowaidhinisha kubadilisha, kuunda na kufuta maudhui, kila kimoja tu ukiidhinisha hicho pia"
+}

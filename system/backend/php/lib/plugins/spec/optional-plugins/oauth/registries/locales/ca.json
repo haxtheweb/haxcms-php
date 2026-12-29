@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permet que altres aplicacions actuïn en nom d'una persona amb testimonis que ella aprova, amb abast limitat i revocables, en lloc de la seva contrasenya.",
+  "settings.issuer.title": "URL de l'emissor",
+  "settings.issuer.description": "L'URL base públic d'aquest HAXcms (https://cms.example.edu). Obligatori: el nucli encara no té cap URL públic de sistema per llegir",
+  "settings.accessTokenMinutes.title": "Durada dels testimonis d'accés (minuts)",
+  "settings.accessTokenMinutes.description": "Curta a propòsit; les aplicacions els renoven soles",
+  "settings.refreshTokenDays.title": "Durada dels testimonis d'actualització (dies)",
+  "settings.refreshTokenDays.description": "Cada ús substitueix el testimoni d'actualització (rotació)",
+  "settings.dynamicRegistration.title": "Permet que les aplicacions es registrin soles",
+  "settings.dynamicRegistration.description": "RFC 7591. El necessiten els connectors que no es poden registrar prèviament; desactivat fins que no decidiu activar-lo",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administració"
+}

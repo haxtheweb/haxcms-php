@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ఎడిటర్ నుండే Flickrలో వెతికి, లైసెన్స్ ఆధారంగా ఫిల్టర్ చేసిన ఫోటోలను చొప్పించండి. API కీ సర్వర్‌లోనే ఉంటుంది.",
+  "settings.apiKey.title": "Flickr API కీ",
+  "settings.apiKey.description": "సర్వర్‌లో నిల్వ చేయబడుతుంది; బ్రౌజర్‌లకు ఎప్పుడూ పంపబడదు"
+}

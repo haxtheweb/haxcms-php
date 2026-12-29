@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Menghimpunkan siaran terkini daripada suapan RSS dan Atom laman lain dalam satu paparan.",
+  "plugin.staticFallback": "Salinan statik memaparkan apa yang ada semasa terbitan terakhir.",
+  "settings.feeds.title": "Suapan",
+  "settings.feeds.description": "Alamat satu suapan RSS atau Atom pada setiap baris",
+  "settings.minutes.title": "Minit antara semakan",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Kandungan"
+}

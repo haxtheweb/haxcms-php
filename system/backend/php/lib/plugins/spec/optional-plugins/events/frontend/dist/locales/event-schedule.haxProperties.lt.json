@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Renginiai",
+    "description": "Šios svetainės renginiai: artimiausi, darbotvarkė, mėnuo arba vienas renginys, visada aktualūs."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Antraštė",
+        "description": "Kaip vadinasi šis tvarkaraštis."
+      },
+      {
+        "property": "layout",
+        "title": "Išdėstymas",
+        "description": "Artimiausi – trumpas sąrašas; darbotvarkėje renginiai sugrupuoti pagal dienas; mėnuo – kalendorius.",
+        "options": {
+          "upcoming": "Artimiausi",
+          "agenda": "Darbotvarkė",
+          "month": "Mėnuo",
+          "event": "Vienas renginys"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupė",
+        "description": "Tik ši komanda, sekcija ar srautas, įrašyta taip, kaip ekrane „Renginiai“. Jei tuščia, rodomi visi."
+      },
+      {
+        "property": "category",
+        "title": "Kategorija",
+        "description": "Tik ši kategorija. Jei tuščia, rodomos visos."
+      },
+      {
+        "property": "limit",
+        "title": "Kiek",
+        "description": "Daugiausia, kiek renginių rodyti vienu metu."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Renginys",
+        "description": "Skirta „Vienam renginiui“: jo id. Jei tuščia, rodomas artimiausias."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Slėpti prenumeratos nuorodą"
+      }
+    ]
+  }
+}

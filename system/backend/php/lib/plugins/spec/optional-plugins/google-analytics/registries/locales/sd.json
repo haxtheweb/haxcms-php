@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "گهمندڙ جي رضامنديءَ کان پوءِ شايع ٿيل صفحن ۾ Google Analytics شامل ڪري ٿو، هر سائيٽ لاءِ مقرر ماپ ID استعمال ڪندي.",
+  "settings.measurementId.title": "Google Analytics جي ID",
+  "settings.measurementId.description": "توهان جي ماپ ID (G-XXXXXXXXXX، يا پراڻي UA-XXXXX-Y). اينالائيٽڪس صرف گهمندڙن جي رضامنديءَ کان پوءِ لوڊ ٿئي ٿو."
+}

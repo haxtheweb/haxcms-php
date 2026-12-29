@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pulsante Fai un remix con HAX",
+  "plugin.description": "Aggiunge un pulsante «Fai un remix con HAX» al piè di pagina di ogni pagina, così i visitatori possono aprire in HAX una copia del sito quando la licenza lo consente.",
+  "plugin.enableOptions.region.title": "Dove va il pulsante",
+  "plugin.enableOptions.region.description": "L'area del piè di pagina nel tema del sito. La maggior parte dei temi ha il piè di pagina principale; alcuni ne hanno anche un secondo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Piè di pagina",
+  "plugin.enableOptions.region.options.footerSecondary": "Secondo piè di pagina"
+}

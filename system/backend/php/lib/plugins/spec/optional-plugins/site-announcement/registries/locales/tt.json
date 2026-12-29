@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Сайт белдерүе",
+  "plugin.description": "Теләсә кайсы темада, сайтның һәр бите өстендә, соңгы датага кадәр бер юллык яңалык күрсәтә; килүчеләр аны ябып куя ала.",
+  "settings.title.title": "Исем",
+  "settings.title.description": "Калын кереш сүз, гади текст (120 символга кадәр).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Белдерү, гади текст (500 символга кадәр).",
+  "settings.link.title": "Сылтама",
+  "settings.link.description": "Мәҗбүри түгел. http(s), mailto яки бу сайттагы юл.",
+  "settings.linkText.title": "Сылтама тексты",
+  "settings.linkText.description": "Килешү буенча «Күбрәк белү».",
+  "settings.variant.title": "Стиль",
+  "settings.variant.options.brand": "Бренд",
+  "settings.variant.options.neutral": "Нейтраль",
+  "settings.variant.options.success": "Уңыш",
+  "settings.variant.options.warning": "Кисәтү",
+  "settings.variant.options.danger": "Куркыныч",
+  "settings.ends.title": "Күрсәтү вакыты (шушы көнгә кадәр)",
+  "settings.ends.description": "Күрсәтүнең соңгы көне (YYYY-MM-DD). Буш: бетерелгәнче."
+}

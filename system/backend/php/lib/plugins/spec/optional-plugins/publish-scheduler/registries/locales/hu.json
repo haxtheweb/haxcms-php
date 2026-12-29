@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Közzétételi ütemező",
+  "plugin.description": "A szerzők által megadott időpontokban teszi közzé és vonja vissza az oldalakat.",
+  "settings.timeZone.title": "Időzóna",
+  "settings.timeZone.description": "Az a zóna, amelyben a beírt időpontok értendők, például America/New_York",
+  "admin.panel.title": "Közzétételi ütemező",
+  "admin.panel.group": "Tartalom"
+}

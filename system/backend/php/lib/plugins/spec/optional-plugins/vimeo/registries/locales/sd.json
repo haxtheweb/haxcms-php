@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ايڊيٽر مان Vimeo تي ڳوليو ۽ وڊيوز شامل ڪريو. رسائي ٽوڪن سرور تي ئي رهي ٿو.",
+  "settings.apiKey.title": "Vimeo رسائي ٽوڪن",
+  "settings.apiKey.description": "سرور تي محفوظ ٿئي ٿي؛ برائوزرن ڏانهن ڪڏهن به نه موڪلي ويندي آهي"
+}

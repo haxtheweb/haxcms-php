@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Søk på Flickr fra redigeringen og sett inn bilder, filtrert etter lisens. API-nøkkelen blir værende på serveren.",
+  "settings.apiKey.title": "API-nøkkel for Flickr",
+  "settings.apiKey.description": "Lagres på serveren; sendes aldri til nettlesere"
+}

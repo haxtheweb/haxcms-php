@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ایڈیٹر توں YouTube تے لبھو تے ویڈیوز پاؤ، تے «رپورٹاں» وچ اوہناں دی لمبائی تے کیپشن ویکھو۔ API کنجی سرور تے ای رہندی اے۔",
+  "settings.apiKey.title": "YouTube Data API کنجی",
+  "settings.apiKey.description": "Google Cloud کنسول توں (YouTube Data API v3)۔ سرور تے رکھی جاندی اے؛ براؤزراں نوں کدے نہیں گھلی جاندی۔"
+}

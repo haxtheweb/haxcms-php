@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Sagalee sassaabbii",
+    "description": "Gaaffii deebii sirrii hin qabne, kaayyoon isaa akkaataa namni hundi deebise arguu dha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Gaaffii",
+        "description": "Wanta namni hundi gaafatamu. Deebiin sirrii hin jiru."
+      },
+      {
+        "property": "options",
+        "title": "Filannoowwan",
+        "description": "Filannoowwan sagaleen itti kennamu. Yoo xiqqaate lama dabali.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Filannoo"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Bu'aan yeroo mul'atu",
+        "description": "Barataan akkaataa namni hundi sagalee kenne yoom akka argu.",
+        "options": {
+          "after": "Erga sagalee kennanii booda",
+          "closed": "Erga sagalee sassaabbiin cufamee booda",
+          "never": "Barsiisaa qofaaf"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ni cufama",
+        "description": "Guyyaa fi sa'aatii sagalee kennuun dhaabbatu. Sagalee sassaabbiin banaa akka turuuf duwwaa dhiisi."
+      },
+      {
+        "property": "allowChange",
+        "title": "Sagalee jijjiiruu hayyami",
+        "description": "Barataan daawwannaa sana keessatti sagalee isaa akka jijjiiru hayyami."
+      },
+      {
+        "property": "endpoint",
+        "title": "Teessoo bu'aa",
+        "description": "Marsariitii HAXcms irratti duwwaa dhiisi: pilagiiniin «Sagalee sassaabbii ariifataa» teessoo mataa isaa guuta. Kanaan ala, teessoo http yookiin https sagalee lakkaa'ee waliigalaan deebisu."
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Навиштаҳои навтарини лентаҳои RSS ва Atom-и дигар сомонаҳоро дар як намо ҷамъ меорад.",
+  "plugin.staticFallback": "Нусхаҳои статикӣ он чиро, ки ҳангоми нашри охирин буд, нишон медиҳанд.",
+  "settings.feeds.title": "Лентаҳо",
+  "settings.feeds.description": "Нишонии як лентаи RSS ё Atom дар ҳар сатр",
+  "settings.minutes.title": "Дақиқаҳо байни санҷишҳо",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Мундариҷа"
+}

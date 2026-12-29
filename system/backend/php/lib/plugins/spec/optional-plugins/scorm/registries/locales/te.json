@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM కోర్సులు",
+  "plugin.description": "సైట్‌కు SCORM ప్యాకేజీని జోడించి పేజీలో ప్లే చేస్తుంది, ప్రతి విద్యార్థి స్థానం, ఫలితాన్ని ఉంచుతుంది.",
+  "plugin.staticFallback": "స్టాటిక్ కాపీలు కోర్సులను ప్లే చేసి, ప్రతి విద్యార్థి స్థానాన్ని వారి బ్రౌజర్‌లో ఉంచుతాయి; ప్యాకేజీని జోడించడానికి సర్వర్ అవసరం.",
+  "admin.panel.title": "SCORM కోర్సులు",
+  "admin.panel.group": "కంటెంట్",
+  "merlin.scorm-add-course.option.title": "SCORM కోర్సును జోడించు",
+  "merlin.scorm-add-course.option.value.placeholder": "ఈ సైట్‌లో కోర్సును కనుగొనండి"
+}

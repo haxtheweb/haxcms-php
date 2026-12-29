@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS と Atom のフィード",
+  "plugin.description": "最新のページを含む rss.xml と atom.xml を公開し、読者がサイトの更新を追えるようにします。",
+  "settings.limit.title": "フィードに含めるページ数",
+  "settings.limit.description": "作成日が新しいページから順に含めます",
+  "settings.fullContent.title": "Atom にページの全文を含める",
+  "settings.fullContent.description": "オフの場合、Atom には概要のみが含まれます"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Iżid Google Analytics mal-paġni ppubblikati wara li l-viżitatur jagħti l-kunsens, bl-ID tal-kejl issettjat għal kull sit.",
+  "settings.measurementId.title": "ID ta' Google Analytics",
+  "settings.measurementId.description": "L-ID tal-kejl tiegħek (G-XXXXXXXXXX, jew UA-XXXXX-Y antik). Analytics jillowdja biss wara li l-viżitaturi jagħtu l-kunsens."
+}

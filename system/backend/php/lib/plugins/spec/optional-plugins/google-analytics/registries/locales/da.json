@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Føjer Google Analytics til udgivne sider, når den besøgende har givet samtykke, med det måle-id, der er angivet for hvert websted.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Dit måle-id (G-XXXXXXXXXX eller et ældre UA-XXXXX-Y). Analytics indlæses først, når besøgende har givet samtykke."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed സ്കോറുകൾ",
+  "plugin.description": "വേഗത, പ്രവേശനക്ഷമത, മികച്ച രീതികൾ, SEO എന്നിവയ്ക്കുള്ള Google-ന്റെ Lighthouse സ്കോറുകൾ SEO ക്രമീകരണങ്ങളിൽ കാണിക്കുന്നു. സൗജന്യ Google API കീ വേണം, അത് സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "PageSpeed Insights API കീ",
+  "settings.apiKey.description": "Google Cloud console-ൽ നിന്ന് സൗജന്യം: PageSpeed Insights API ഓണാക്കുക, തുടർന്ന് ഒരു കീ ഉണ്ടാക്കുക. കീ ആ API-ക്ക് മാത്രമായി പരിമിതപ്പെടുത്തുക. സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല."
+}

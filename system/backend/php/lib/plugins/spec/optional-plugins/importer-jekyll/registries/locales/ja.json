@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Jekyll からインポート",
+  "plugin.description": "Jekyll のサイト（GitHub リポジトリまたはその zip）を、投稿とコレクションも含めて新しいサイトに変換します。"
+}

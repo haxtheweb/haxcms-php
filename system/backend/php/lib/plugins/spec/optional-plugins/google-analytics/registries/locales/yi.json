@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "גיט צו Google Analytics צו פֿאַרעפֿנטלעכטע בלעטער נאָך דעם ווי דער באַזוכער איז מסכּים, מיט דעם מעסטונג־ID וואָס איז באַשטימט פֿאַר יעדן וועבזײַטל.",
+  "settings.measurementId.title": "ID פֿון Google Analytics",
+  "settings.measurementId.description": "אײַער מעסטונג־ID (G-XXXXXXXXXX, אָדער אַן אַלטער UA-XXXXX-Y). Analytics לאָדט זיך ערשט נאָך דעם ווי באַזוכער זײַנען מסכּים."
+}

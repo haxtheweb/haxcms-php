@@ -1,0 +1,17 @@
+{
+  "plugin.title": "โพลด่วน",
+  "plugin.description": "บล็อกโพลที่นับคะแนนโหวตบนเซิร์ฟเวอร์ แสดงผลให้ผู้เรียนเมื่อโพลอนุญาต และให้ผู้แก้ไขรีเซ็ตได้",
+  "plugin.staticFallback": "สำเนาแบบคงที่ยังแสดงโพลและเก็บคะแนนโหวตของผู้อ่านไว้ในเบราว์เซอร์นั้น ส่วนการนับคะแนนและแสดงผลต้องใช้เซิร์ฟเวอร์",
+  "settings.anonymousVoting.title": "ให้ผู้เยี่ยมชมโหวตได้โดยไม่ต้องลงชื่อเข้าใช้",
+  "settings.anonymousVoting.description": "เปิด: เบราว์เซอร์ของผู้เยี่ยมชมจะได้คีย์สุ่มเพื่อให้หนึ่งเบราว์เซอร์นับครั้งเดียว (จัดเก็บเป็นแฮชเท่านั้น) ปิด: เฉพาะคนที่ลงชื่อเข้าใช้จึงโหวตได้",
+  "settings.maxPerHour.title": "จำนวนโหวตสูงสุดต่อชั่วโมง",
+  "settings.maxPerHour.description": "ตัวป้องกันการส่งท่วมสำหรับทั้งเว็บไซต์ โดยนับจำนวนโดยไม่บันทึกว่าใครโหวต ใส่ 0 เพื่อปิด",
+  "admin.panel.title": "โพลด่วน",
+  "admin.panel.group": "เนื้อหา",
+  "dashboard.quick-poll-clear.label": "ล้างคะแนนโหวตของโพล",
+  "dashboard.quick-poll-clear.action.confirm": "ล้างคะแนนโหวตทั้งหมดในโพลบนหน้านี้หรือไม่ หลังจากนั้นผู้คนจะโหวตใหม่ได้",
+  "dashboard.quick-poll-clear.action.done": "ล้างคะแนนโหวตแล้ว {{cleared}} รายการ",
+  "dashboard.quick-poll-insights.label": "โพล",
+  "dashboard.quick-poll-insights.action.title": "ผลโพล",
+  "dashboard.quick-poll-insights.action.sections.0.title": "โพลที่มีคนโหวต"
+}

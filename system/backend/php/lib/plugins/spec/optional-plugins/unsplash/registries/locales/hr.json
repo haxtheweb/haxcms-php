@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Pretražujte Unsplash iz uređivača i umećite otvorene fotografije. Pristupni ključ ostaje na poslužitelju.",
+  "settings.apiKey.title": "Unsplash pristupni ključ",
+  "settings.apiKey.description": "Pohranjuje se na poslužitelju; nikad se ne šalje preglednicima"
+}

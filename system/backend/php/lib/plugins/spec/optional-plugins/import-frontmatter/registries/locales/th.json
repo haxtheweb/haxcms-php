@@ -1,0 +1,4 @@
+{
+  "plugin.title": "นำเข้า front matter (YAML, TOML, JSON)",
+  "plugin.description": "อ่าน front matter ของหน้าและการกำหนดค่าเว็บไซต์ (YAML, TOML หรือ JSON) เป็นข้อมูล สำหรับตัวนำเข้าเว็บไซต์"
+}

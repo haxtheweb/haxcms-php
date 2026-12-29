@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Makomendi",
+  "plugin.description": "Chinobvumira vaverengi kupa makomendi pakupera kwepeji. Makomendi evashanyi anomirira kusvikira mupepeti aabvumira.",
+  "plugin.staticFallback": "Makopi asingachinji anoratidza makomendi akabvumirwa sezvaaive panguva yekuburitsa; kutumira nekutarisira makomendi kunoda seva.",
+  "settings.guestComments.title": "Vashanyi vanogona kupa makomendi",
+  "settings.guestComments.description": "Vanhu vasina kupinda vanogona kupa komendi nezita. Makomendi avo anogara akamirira kuongororwa",
+  "settings.moderation.title": "Bata makomendi matsva kuti aongororwe",
+  "settings.moderation.description": "Makomendi evanhu vakapinda vasiri vapepeti anomirirawo",
+  "settings.anonymousRead.title": "Vashanyi vanogona kuverenga makomendi",
+  "settings.anonymousRead.description": "Vanhu vasina kupinda vanoona makomendi akabvumirwa",
+  "settings.snapshot.title": "Isa makomendi akabvumirwa pamapeji akaburitswa",
+  "settings.snapshot.description": "Kuchengetwa kusingachinji kunoratidza makomendi sezvaaive panguva yekuburitsa",
+  "settings.maxPerHour.title": "Makomendi evashanyi paawa",
+  "settings.maxPerHour.description": "Huwandu hwakanyanya hunogamuchirwa nesaiti yese muawa imwe; 0 kana pasina muganhu",
+  "admin.panel.title": "Makomendi",
+  "admin.panel.group": "Zvirimo"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Търсене на покемони от редактора и вмъкването им като интерактивни карти с показатели, умения и викове.",
+  "settings.apiBase.title": "Адрес на PokeAPI",
+  "settings.apiBase.description": "Оставете https://pokeapi.co/api/v2, освен ако не поддържате собствено копие на PokeAPI",
+  "settings.apiKey.title": "Ключ за огледалото",
+  "settings.apiKey.description": "Само за самостоятелно хоствано огледало, което изисква ключ. Самият PokeAPI не се нуждае от ключ. Съхранява се на сървъра и се изпраща само до огледалото",
+  "settings.apiKeyHeader.title": "Заглавка за ключа на огледалото",
+  "settings.apiKeyHeader.description": "Заглавката на заявката, от която огледалото чете ключа",
+  "settings.cacheHours.title": "Пазене на списъка с покемони (часове)",
+  "settings.cacheHours.description": "PokeAPI моли клиентите да кешират. Търсенето използва запазения список, докато той не стане по-стар от това"
+}

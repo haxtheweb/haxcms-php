@@ -1,0 +1,17 @@
+{
+  "loading": "Įkeliama: {name}…",
+  "error": "Nepavyko įkelti „{name}“. Patikrinkite vardą arba numerį.",
+  "empty": "Pasirinkite Pokémon pagal vardą arba numerį.",
+  "hp": "HP",
+  "number": "Numeris {n}",
+  "artwork": "Iliustracija: {name}",
+  "showBack": "Rodyti statistiką",
+  "showFront": "Rodyti priekį",
+  "cry": "Leisti šauksmą",
+  "stats": "Pagrindinė statistika",
+  "abilities": "Gebėjimai",
+  "hidden": "paslėpta",
+  "height": "Aukštis",
+  "weight": "Svoris",
+  "types": "Tipai"
+}

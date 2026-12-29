@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Deploy gamit ang rsync",
+  "plugin.description": "Kinokopya ang site sa sarili mong web server gamit ang rsync, mula sa button na Deploy now o pagkatapos ng bawat pag-save.",
+  "settings.target.title": "Destinasyon",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port ng SSH",
+  "settings.privateKey.title": "Pribadong key ng SSH",
+  "settings.privateKey.description": "Sa server lang iniimbak at hindi na muling ipinapakita",
+  "settings.deployOnCommit.title": "Mag-deploy pagkatapos ng bawat pag-save",
+  "settings.deployOnCommit.description": "Kinokopya ang site tuwing may na-save na pagbabago",
+  "settings.dryRun.title": "Pagsubok na takbo",
+  "settings.dryRun.description": "Ipakita kung ano ang makokopya nang hindi kumokopya",
+  "admin.panel.title": "Deploy gamit ang rsync",
+  "admin.panel.group": "Pag-publish"
+}

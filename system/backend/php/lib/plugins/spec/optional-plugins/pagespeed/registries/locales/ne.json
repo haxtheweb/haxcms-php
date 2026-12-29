@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed अङ्कहरू",
+  "plugin.description": "गति, पहुँचयोग्यता, उत्तम अभ्यास र SEO का लागि Google का Lighthouse अङ्कहरू SEO सेटिङहरूमा देखाउँछ। निःशुल्क Google API कुञ्जी चाहिन्छ, जुन सर्भरमै रहन्छ।",
+  "settings.apiKey.title": "PageSpeed Insights API कुञ्जी",
+  "settings.apiKey.description": "Google Cloud कन्सोलबाट निःशुल्क: PageSpeed Insights API अन गर्नुहोस्, अनि कुञ्जी बनाउनुहोस्। कुञ्जीलाई त्यही API मा सीमित गर्नुहोस्। सर्भरमा राखिन्छ; ब्राउजरमा कहिल्यै पठाइँदैन।"
+}

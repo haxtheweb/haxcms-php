@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protection anti-spam",
+  "plugin.description": "Refuse les commentaires contenant trop de liens et retient pour relecture ceux qui contiennent des mots bloqués.",
+  "settings.maxLinks.title": "Liens autorisés dans un commentaire",
+  "settings.blockedWords.title": "Retenir les commentaires contenant",
+  "settings.blockedWords.description": "Un mot ou une expression par ligne ; les commentaires correspondants sont en attente de relecture"
+}

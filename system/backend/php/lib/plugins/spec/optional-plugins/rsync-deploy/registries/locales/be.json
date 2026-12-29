@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Разгортванне праз rsync",
+  "plugin.description": "Капіюе сайт на ваш уласны вэб-сервер праз rsync — па кнопцы «Deploy now» або пасля кожнага захавання.",
+  "settings.target.title": "Прызначэнне",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Порт SSH",
+  "settings.privateKey.title": "Прыватны ключ SSH",
+  "settings.privateKey.description": "Захоўваецца толькі на серверы і больш не паказваецца",
+  "settings.deployOnCommit.title": "Разгортваць пасля кожнага захавання",
+  "settings.deployOnCommit.description": "Капіюе сайт кожны раз, калі захоўваецца змена",
+  "settings.dryRun.title": "Пробны запуск",
+  "settings.dryRun.description": "Паказаць, што было б скапіявана, нічога не капіюючы",
+  "admin.panel.title": "Разгортванне праз rsync",
+  "admin.panel.group": "Публікацыя"
+}

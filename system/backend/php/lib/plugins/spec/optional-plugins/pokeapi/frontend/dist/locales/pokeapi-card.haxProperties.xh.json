@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Ikhadi lePokémon",
+    "description": "IPokémon njengekhadi elisebenzisanayo eliguqukayo ukubonisa izibalo zayo, evela kwi-PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Igama okanye inani (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Qala kwicala lezibalo",
+        "description": "Abafundi basengaliguqula ikhadi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Ulwimi lwamagama ekhadi",
+        "description": "Amagama, uhlobo nombhalo womdlalo; ulwimi lwephepha xa lushiywe lungenanto",
+        "options": {
+          "": "Ulwimi lwephepha"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Idilesi ye-PokeAPI",
+        "description": "Kuphela ikopi ye-PokeAPI oyibambe ngokwakho engafuni sitshixo (amakhadi alayisha kwiibhrawuza zabafundi)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM अभ्यासक्रम",
+  "plugin.description": "साइटमध्ये SCORM पॅकेज जोडते आणि ते पृष्ठावर चालवते, प्रत्येक विद्यार्थ्याचे स्थान आणि निकाल जपून ठेवत.",
+  "plugin.staticFallback": "स्थिर प्रती अभ्यासक्रम चालवतात आणि प्रत्येक विद्यार्थ्याचे स्थान त्याच्या ब्राउझरमध्ये ठेवतात; पॅकेज जोडण्यासाठी सर्व्हर लागतो.",
+  "admin.panel.title": "SCORM अभ्यासक्रम",
+  "admin.panel.group": "सामग्री",
+  "merlin.scorm-add-course.option.title": "SCORM अभ्यासक्रम जोडा",
+  "merlin.scorm-add-course.option.value.placeholder": "या साइटवरील अभ्यासक्रम शोधा"
+}

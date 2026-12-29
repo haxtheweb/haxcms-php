@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lader andre apps handle på en persons vegne med tokens, personen godkender, afgrænsede og tilbagekaldelige, i stedet for personens adgangskode.",
+  "settings.issuer.title": "Udsteder-URL",
+  "settings.issuer.description": "Dette HAXcms' offentlige basis-URL (https://cms.example.edu). Påkrævet: kernen har endnu ingen offentlig URL på systemniveau at læse",
+  "settings.accessTokenMinutes.title": "Adgangstokens gælder i (minutter)",
+  "settings.accessTokenMinutes.description": "Bevidst kort; klienter fornyer dem",
+  "settings.refreshTokenDays.title": "Fornyelsestokens gælder i (dage)",
+  "settings.refreshTokenDays.description": "Hver brug erstatter fornyelsestokenet (rotation)",
+  "settings.dynamicRegistration.title": "Lad apps registrere sig selv",
+  "settings.dynamicRegistration.description": "RFC 7591. Kræves af forbindelser, der ikke kan forhåndsregistreres; slået fra, indtil du vælger det",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administration"
+}

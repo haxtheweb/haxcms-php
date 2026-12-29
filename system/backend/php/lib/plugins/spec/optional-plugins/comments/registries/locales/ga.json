@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Tuairimí",
+  "plugin.description": "Ligeann sé do léitheoirí tuairimí a fhágáil ag deireadh leathanaigh. Fanann tuairimí cuairteoirí go dtí go gceadaíonn eagarthóir iad.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha na tuairimí ceadaithe mar a bhí siad tráth a bhfoilsithe; teastaíonn an freastalaí le haghaidh postála agus modhnóireachta.",
+  "settings.guestComments.title": "Is féidir le cuairteoirí tuairimí a fhágáil",
+  "settings.guestComments.description": "Is féidir le daoine nach bhfuil sínithe isteach tuairim a fhágáil faoi ainm. Fanann a dtuairimí le hathbhreithniú i gcónaí",
+  "settings.moderation.title": "Coinnigh tuairimí nua siar le haghaidh athbhreithnithe",
+  "settings.moderation.description": "Fanann tuairimí ó dhaoine sínithe isteach nach eagarthóirí iad freisin",
+  "settings.anonymousRead.title": "Is féidir le cuairteoirí tuairimí a léamh",
+  "settings.anonymousRead.description": "Feiceann daoine nach bhfuil sínithe isteach na tuairimí ceadaithe",
+  "settings.snapshot.title": "Cuir tuairimí ceadaithe sna leathanaigh fhoilsithe",
+  "settings.snapshot.description": "Taispeánann óstáil statach na tuairimí mar a bhí siad tráth a bhfoilsithe",
+  "settings.maxPerHour.title": "Tuairimí cuairteoirí in aghaidh na huaire",
+  "settings.maxPerHour.description": "An líon is mó a ghlacann an suíomh iomlán in uair an chloig; 0 mura bhfuil teorainn ann",
+  "admin.panel.title": "Tuairimí",
+  "admin.panel.group": "Ábhar"
+}

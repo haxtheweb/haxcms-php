@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Botón «Remesturar con HAX»",
+  "plugin.description": "Engade un botón «Remesturar con HAX» ao pé de cada páxina, para que os visitantes poidan abrir unha copia do sitio en HAX cando a súa licenza o permita.",
+  "plugin.enableOptions.region.title": "Onde vai o botón",
+  "plugin.enableOptions.region.description": "A rexión do pé de páxina do tema do sitio. A maioría dos temas teñen o pé principal; algúns teñen ademais un segundo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pé de páxina",
+  "plugin.enableOptions.region.options.footerSecondary": "Segundo pé de páxina"
+}

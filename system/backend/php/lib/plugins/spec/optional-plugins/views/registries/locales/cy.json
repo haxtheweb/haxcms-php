@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Golygon",
+  "plugin.description": "Yn cadw rhestrau o dudalennau, tagiau a ffynonellau eraill gwefan er mwyn i unrhyw dudalen eu dangos.",
+  "plugin.staticFallback": "Mae copïau statig yn dangos yr hyn oedd yno adeg y cyhoeddi diwethaf.",
+  "admin.panel.title": "Golygon",
+  "admin.panel.group": "Cynnwys",
+  "dashboard.views-menu.label": "Golygon"
+}

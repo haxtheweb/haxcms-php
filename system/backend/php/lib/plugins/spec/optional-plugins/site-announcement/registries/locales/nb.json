@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Kunngjøring på nettstedet",
+  "plugin.description": "Viser en linje med nyheter øverst på hver side på et nettsted, med et hvilket som helst tema, frem til en sluttdato; besøkende kan lukke den.",
+  "settings.title.title": "Tittel",
+  "settings.title.description": "Innledning i fet skrift, ren tekst (opptil 120 tegn).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Kunngjøringen, ren tekst (opptil 500 tegn).",
+  "settings.link.title": "Lenke",
+  "settings.link.description": "Valgfritt. http(s), mailto eller en sti på dette nettstedet.",
+  "settings.linkText.title": "Lenketekst",
+  "settings.linkText.description": "Standard er «Les mer».",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Merkevare",
+  "settings.variant.options.neutral": "Nøytral",
+  "settings.variant.options.success": "Suksess",
+  "settings.variant.options.warning": "Advarsel",
+  "settings.variant.options.danger": "Fare",
+  "settings.ends.title": "Vis til og med",
+  "settings.ends.description": "Siste dag den vises (YYYY-MM-DD). Tomt: til den fjernes."
+}

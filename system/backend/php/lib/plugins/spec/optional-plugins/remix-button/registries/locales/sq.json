@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Butoni “Rimikso me HAX”",
+  "plugin.description": "Shton një buton “Rimikso me HAX” në fundfaqen e çdo faqeje, që vizitorët të mund të hapin një kopje të sajtit në HAX kur licenca e tij e lejon.",
+  "plugin.enableOptions.region.title": "Ku vendoset butoni",
+  "plugin.enableOptions.region.description": "Zona e fundit të faqes në temën e sajtit. Shumica e temave kanë fundin kryesor; disa kanë edhe një të dytë.",
+  "plugin.enableOptions.region.options.footerPrimary": "Fundfaqja",
+  "plugin.enableOptions.region.options.footerSecondary": "Fundfaqja e dytë"
+}

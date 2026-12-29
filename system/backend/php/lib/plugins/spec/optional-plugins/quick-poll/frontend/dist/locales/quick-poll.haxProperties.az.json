@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Səsvermə",
+    "description": "Düzgün cavabı olmayan, məqsədi hamının necə cavab verdiyini görmək olan sual."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Sual",
+        "description": "Hamıya verilən sual. Düzgün cavab yoxdur."
+      },
+      {
+        "property": "options",
+        "title": "Seçimlər",
+        "description": "Səs veriləcək variantlar. Ən azı iki variant əlavə edin.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Seçim"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Nəticələrin göstərilmə vaxtı",
+        "description": "Tələbənin hamının necə səs verdiyini nə vaxt görəcəyi.",
+        "options": {
+          "after": "Səs verdikdən sonra",
+          "closed": "Səsvermə bağlandıqdan sonra",
+          "never": "Yalnız müəllim"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Bağlanma vaxtı",
+        "description": "Səsvermənin dayanacağı tarix və vaxt. Səsvermənin açıq qalması üçün boş saxlayın."
+      },
+      {
+        "property": "allowChange",
+        "title": "Səsi dəyişməyə icazə ver",
+        "description": "Tələbə eyni ziyarət zamanı səsini dəyişə bilsin."
+      },
+      {
+        "property": "endpoint",
+        "title": "Nəticələr ünvanı",
+        "description": "HAXcms saytında boş saxlayın: Sürətli səsvermə plagini öz ünvanını daxil edir. Əks halda, səsləri sayıb yekunları cavab olaraq qaytaran http və ya https ünvanı yazın."
+      }
+    ]
+  }
+}

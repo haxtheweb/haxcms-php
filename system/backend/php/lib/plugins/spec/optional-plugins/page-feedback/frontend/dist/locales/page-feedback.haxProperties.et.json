@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Lehe tagasiside",
+    "description": "Küsib lugejatelt, kas lehest oli abi, ja saadab vastuse saidi meeskonnale"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Küsimus",
+        "description": "Saidi küsimus, kui väli on tühi"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Jah-nupp",
+        "description": "Saidi silt, kui väli on tühi"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Ei-nupp",
+        "description": "Saidi silt, kui väli on tühi"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Peida kommentaarikast"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Luba lugejal sama külastuse ajal uuesti vastata"
+      }
+    ]
+  }
+}

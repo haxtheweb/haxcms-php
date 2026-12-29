@@ -1,0 +1,9 @@
+{
+  "plugin.title": "ዝግጅቶች",
+  "plugin.description": "የድረ-ገጹን ዝግጅቶችና ቦታዎች በአንድ ስፍራ ያቆያል፣ በማንኛውም ገጽ ላይ ያሳያቸዋል፣ ሰዎችም በራሳቸው የቀን መቁጠሪያ ደንበኝነት እንዲመዘገቡ ያስችላል።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች ዝግጅቶቹን ያሳያሉ፣ የቀን መቁጠሪያ ፋይሎቹንም በመጨረሻው ኅትመት እንደነበሩ ይይዛሉ፤ ዝግጅቶችን ማርትዕ አገልጋይ ያስፈልገዋል።",
+  "settings.timeZone.title": "የሰዓት ሰቅ",
+  "settings.timeZone.description": "ሰዓቶች የሚጻፉበትና የሚታዩበት ሰቅ፣ ለምሳሌ America/New_York",
+  "admin.panel.title": "ዝግጅቶች",
+  "admin.panel.group": "ይዘት"
+}

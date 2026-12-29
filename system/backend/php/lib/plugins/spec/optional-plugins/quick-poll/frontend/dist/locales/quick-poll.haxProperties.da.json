@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Afstemning",
+    "description": "Et spørgsmål uden et rigtigt svar, hvor pointen er at se, hvordan alle svarede."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Spørgsmål",
+        "description": "Det, alle bliver spurgt om. Der er ikke noget rigtigt svar."
+      },
+      {
+        "property": "options",
+        "title": "Valgmuligheder",
+        "description": "De valg, der kan stemmes på. Tilføj mindst to.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Valgmulighed"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Resultater vises",
+        "description": "Hvornår en kursist kan se, hvordan alle stemte.",
+        "options": {
+          "after": "Efter afstemning",
+          "closed": "Når afstemningen er lukket",
+          "never": "Kun underviseren"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Lukker",
+        "description": "Dato og klokkeslæt, hvor afstemningen stopper. Lad feltet være tomt for en afstemning, der forbliver åben."
+      },
+      {
+        "property": "allowChange",
+        "title": "Tillad at ændre en stemme",
+        "description": "Lad en kursist ændre sin stemme under samme besøg."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresse til resultater",
+        "description": "Lad feltet være tomt på et HAXcms-websted: pluginet Hurtig afstemning udfylder sin egen adresse. Ellers en http- eller https-adresse, der tæller stemmer og svarer med totalerne."
+      }
+    ]
+  }
+}

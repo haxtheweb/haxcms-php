@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sõnastik",
+  "plugin.description": "Peab saidi sõnastikku ja selgitab iga terminit seal, kus see lehel esimest korda esineb.",
+  "plugin.staticFallback": "Avaldatud lehtedel on iga definitsioon lehe sees olemas; serverit on vaja ainult sõnastiku muutmiseks.",
+  "cli.list.summary": "Loetle saidi sõnastik"
+}

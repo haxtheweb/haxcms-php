@@ -1,0 +1,4 @@
+{
+  "plugin.title": "የማስመጫ ምንጭ (ማከማቻ ወይም zip)",
+  "plugin.description": "ለድረ-ገጽ አስመጪዎች የድረ-ገጹን ፋይሎች ከGitHub ማከማቻ ወይም ከተሰቀለ zip ቅጂው ያነባል።"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "日志",
+  "plugin.description": "保存 HAXcms 及其插件在服务器端产生的警告和错误历史，并提供可翻页浏览、删除和导出的界面。",
+  "settings.maxEntries.title": "保留的条目数",
+  "settings.maxEntries.description": "超出此数量时删除最旧的条目",
+  "settings.level.title": "记录的最低级别",
+  "settings.level.description": "默认记录警告和错误；“信息”会记录所有内容，适合在工作时观察本地安装",
+  "settings.level.options.info": "信息",
+  "settings.level.options.warn": "警告",
+  "settings.level.options.error": "错误",
+  "settings.traces.title": "记录跟踪数据",
+  "settings.traces.description": "保留每个事务的跟踪数据：每个钩子、存储范围、站点锁以及读写的每个文件。适用于工作中的本地安装或测试部署；默认关闭",
+  "settings.maxTraces.title": "保留的跟踪数",
+  "settings.maxTraces.description": "超出此数量时删除最旧的跟踪数据",
+  "admin.panel.title": "日志",
+  "admin.panel.group": "管理"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Seeni",
+  "userName": "Maqaa fayyadamaa",
+  "password": "Jecha icciitii",
+  "wrongPassword": "Maqaan fayyadamaa fi jechi icciitii sun hin hojjenne.",
+  "notReached": "Marsariitii kana bira ga'uun hin danda'amne. Irra deebi'ii yaali.",
+  "signInToContinue": "Itti fufuuf seeni",
+  "appWants": "Appiin tokko akka keetti marsariitii kana fayyadamuu barbaada. Maal akka gaafatu ilaaluuf seeni.",
+  "cannotApprove": "Gaaffiin kun mirkanaa'uu hin danda'u",
+  "nothingApproved": "Homtuu hin mirkanoofne. Fuula kana cufuu dandeessa.",
+  "approve": "Mirkaneessi",
+  "doNotApprove": "Hin mirkaneessin",
+  "approved": "Mirkanaa'eera",
+  "notApproved": "Hin mirkanoofne",
+  "goingBack": "Gara appiitti si deebisaa jira.",
+  "answerNotReached": "Sun marsariitii kana bira hin geenye. Irra deebi'ii yaali.",
+  "letApp": "{app} akka keetti marsariitii kana haa fayyadamu?",
+  "ifYouApprove": "Yoo mirkaneessite, gara {address} deebita. Appiin maqaa mataa isaa kenne; marsariitiin kun hin mirkaneessine. Yeroo barbaaddetti Pilagiinota, OAuth keessatti hayyama kana deebifachuu dandeessa."
+}

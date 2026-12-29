@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Cummenti",
+  "plugin.description": "Permette à i lettori di cummentà in fondu di pagina. I cummenti di i visitatori aspettanu ch'un editore l'appruvi.",
+  "plugin.staticFallback": "E copie statiche mostranu i cummenti appruvati cum'elli eranu à u mumentu di a publicazione; per mandà è muderà ci vole u servitore.",
+  "settings.guestComments.title": "I visitatori ponu cummentà",
+  "settings.guestComments.description": "E persone micca cunnettate ponu cummentà cù un nome. I so cummenti aspettanu sempre d'esse riletti",
+  "settings.moderation.title": "Tene i novi cummenti in attesa di rilettura",
+  "settings.moderation.description": "Aspettanu ancu i cummenti di e persone cunnettate chì ùn sò micca editori",
+  "settings.anonymousRead.title": "I visitatori ponu leghje i cummenti",
+  "settings.anonymousRead.description": "E persone micca cunnettate vedenu i cummenti appruvati",
+  "settings.snapshot.title": "Include i cummenti appruvati in e pagine publicate",
+  "settings.snapshot.description": "L'ospitalità statica mostra i cummenti cum'elli eranu à u mumentu di a publicazione",
+  "settings.maxPerHour.title": "Cummenti di visitatori à l'ora",
+  "settings.maxPerHour.description": "U massimu chì tuttu u situ accetta in un'ora; 0 per ùn avè limite",
+  "admin.panel.title": "Cummenti",
+  "admin.panel.group": "Cuntenutu"
+}

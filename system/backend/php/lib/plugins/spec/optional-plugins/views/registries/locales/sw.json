@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Maoni",
+  "plugin.description": "Huhifadhi orodha za kurasa, lebo na vyanzo vingine vya tovuti ili ukurasa wowote uweze kuzionyesha.",
+  "plugin.staticFallback": "Nakala tuli huonyesha kilichokuwepo wakati wa uchapishaji wa mwisho.",
+  "admin.panel.title": "Maoni",
+  "admin.panel.group": "Maudhui",
+  "dashboard.views-menu.label": "Maoni"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "프런트 매터 가져오기(YAML, TOML, JSON)",
+  "plugin.description": "사이트 가져오기 도구를 위해 페이지의 프런트 매터와 사이트 구성(YAML, TOML 또는 JSON)을 데이터로 읽습니다."
+}

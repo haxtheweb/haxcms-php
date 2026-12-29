@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-Coursen",
+  "plugin.description": "Setzt e SCORM-Package op e Site derbäi a spillt en op enger Säit of, an hält vun all Léierenden d'Plaz an d'Resultat.",
+  "plugin.staticFallback": "Statesch Kopië spillen d'Coursen of an halen d'Plaz vun all Léierenden an hirem Browser; fir e Package derbäizesetze brauch et de Server.",
+  "admin.panel.title": "SCORM-Coursen",
+  "admin.panel.group": "Inhalt",
+  "merlin.scorm-add-course.option.title": "SCORM-Cours derbäisetzen",
+  "merlin.scorm-add-course.option.value.placeholder": "E Cours op dësem Site fannen"
+}

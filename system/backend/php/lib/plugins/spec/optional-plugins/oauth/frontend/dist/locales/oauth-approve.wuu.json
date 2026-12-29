@@ -1,0 +1,19 @@
+{
+  "signIn": "登录",
+  "userName": "用户名",
+  "password": "密码",
+  "wrongPassword": "搿个用户名搭密码勿对。",
+  "notReached": "连勿上搿个网站。请再试一趟。",
+  "signInToContinue": "登录以后继续",
+  "appWants": "有只应用想用侬个身份使用搿个网站。登录看看伊要点啥。",
+  "cannotApprove": "搿个请求批勿了",
+  "nothingApproved": "啥也呒没批准。侬好关脱搿只页面。",
+  "approve": "批准",
+  "doNotApprove": "勿批准",
+  "approved": "批准了",
+  "notApproved": "呒没批准",
+  "goingBack": "拨侬送回应用当中。",
+  "answerNotReached": "内容呒没送到搿个网站。请再试一趟。",
+  "letApp": "让 {app} 用侬个身份使用搿个网站？",
+  "ifYouApprove": "假使侬批准，会退转到 {address}。应用个名字是伊自家报个；搿个网站呒没核对过。侬随时好辣插件、OAuth 里收回。"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ਵਿਊ",
+  "plugin.description": "ਸਾਈਟ ਦੇ ਪੰਨਿਆਂ, ਟੈਗਾਂ ਅਤੇ ਹੋਰ ਸਰੋਤਾਂ ਦੀਆਂ ਸੂਚੀਆਂ ਸੰਭਾਲਦਾ ਹੈ ਤਾਂ ਜੋ ਕੋਈ ਵੀ ਪੰਨਾ ਉਹਨਾਂ ਨੂੰ ਦਿਖਾ ਸਕੇ।",
+  "plugin.staticFallback": "ਸਥਿਰ ਕਾਪੀਆਂ ਉਹ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਜੋ ਆਖਰੀ ਪ੍ਰਕਾਸ਼ਨ ਵੇਲੇ ਸੀ।",
+  "admin.panel.title": "ਵਿਊ",
+  "admin.panel.group": "ਸਮੱਗਰੀ",
+  "dashboard.views-menu.label": "ਵਿਊ"
+}

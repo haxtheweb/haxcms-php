@@ -1,0 +1,11 @@
+specVersion: "0.1.0"
+id: fx-sites-undeclared
+uuid: d6a223f1-6a60-49a0-b9c1-b13466f11ba1
+title: fx-sites-undeclared (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml

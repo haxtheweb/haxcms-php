@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Chwiliwch Vimeo o'r golygydd a mewnosodwch fideos. Mae'r tocyn mynediad yn aros ar y gweinydd.",
+  "settings.apiKey.title": "Tocyn mynediad Vimeo",
+  "settings.apiKey.description": "Wedi'i storio ar y gweinydd; byth yn cael ei anfon i borwyr"
+}

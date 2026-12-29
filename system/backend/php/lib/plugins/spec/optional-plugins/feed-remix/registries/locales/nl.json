@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Brengt de nieuwste berichten uit RSS- en Atom-feeds van andere sites samen in één weergave.",
+  "plugin.staticFallback": "Statische kopieën tonen wat er bij de laatste publicatie was.",
+  "settings.feeds.title": "Feeds",
+  "settings.feeds.description": "Het adres van één RSS- of Atom-feed per regel",
+  "settings.minutes.title": "Minuten tussen controles",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Inhoud"
+}

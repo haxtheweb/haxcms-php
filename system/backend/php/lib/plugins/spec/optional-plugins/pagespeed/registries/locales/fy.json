@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-skoares",
+  "plugin.description": "Toant yn de SEO-ynstellingen de Lighthouse-skoares fan Google foar snelheid, tagonklikens, best practices en SEO. Hat in fergese Google-API-kaai nedich, dy't op de server bliuwt.",
+  "settings.apiKey.title": "PageSpeed Insights-API-kaai",
+  "settings.apiKey.description": "Fergees fia de Google Cloud-konsole: skeakelje de PageSpeed Insights API yn en meitsje dan in kaai. Beheine de kaai ta dy API. Wurdt op de server bewarre; nea nei browsers stjoerd."
+}

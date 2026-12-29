@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Koho balota wikiwiki",
+  "plugin.description": "He poloka koho balota i helu ʻia kona mau koho ma ka mea lawelawe, me nā hopena no nā haumāna ke ʻae ke koho balota a me ka hoʻoponopono hou no nā mea hoʻoponopono.",
+  "plugin.staticFallback": "Hōʻike mau nā kope paʻa i ke koho balota a mālama i ke koho a ka mea heluhelu ma ia polokalamu kele pūnaewele; pono ka mea lawelawe no ka helu koho a me ka hōʻike hopena.",
+  "settings.anonymousVoting.title": "E ʻae i nā malihini e koho balota me ka ʻeʻe ʻole",
+  "settings.anonymousVoting.description": "Ā: loaʻa i ka polokalamu kele pūnaewele o ka malihini kahi kī ulia i helu hoʻokahi ʻia kahi polokalamu (mālama ʻia he hash wale nō). Pio: ʻo ka poʻe i ʻeʻe wale nō ke hiki ke koho",
+  "settings.maxPerHour.title": "Ka nui loa o nā koho balota i ka hola",
+  "settings.maxPerHour.description": "He pale waikahe no ke kahua holoʻokoʻa, i helu ʻia me ka hoʻopaʻa ʻole i ka mea nāna i koho. Hoʻopio ka 0",
+  "admin.panel.title": "Koho balota wikiwiki",
+  "admin.panel.group": "ʻIke",
+  "dashboard.quick-poll-clear.label": "Holoi i nā koho balota",
+  "dashboard.quick-poll-clear.action.confirm": "E holoi i nā koho a pau ma nā koho balota o kēia ʻaoʻao? Hiki i ka poʻe ke koho hou ma hope.",
+  "dashboard.quick-poll-clear.action.done": "Ua holoi ʻia nā koho: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Nā koho balota",
+  "dashboard.quick-poll-insights.action.title": "Nā hopena koho balota",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Nā koho balota me nā koho"
+}

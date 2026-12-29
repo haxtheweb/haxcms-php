@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Matukio",
+    "description": "Matukio ya tovuti hii: yanayokuja, ajenda, mwezi au tukio moja, yakiwa ya sasa kila wakati."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Kichwa",
+        "description": "Jina la ratiba hii."
+      },
+      {
+        "property": "layout",
+        "title": "Mpangilio",
+        "description": "Yanayokuja ni orodha fupi; ajenda hupanga matukio kwa siku; mwezi ni kalenda.",
+        "options": {
+          "upcoming": "Yanayokuja",
+          "agenda": "Ajenda",
+          "month": "Mwezi",
+          "event": "Tukio moja"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Kikundi",
+        "description": "Timu, sehemu au mkondo huu pekee, kama ilivyoandikwa kwenye skrini ya Matukio. Ikiachwa tupu huonyesha yote."
+      },
+      {
+        "property": "category",
+        "title": "Kategoria",
+        "description": "Kategoria hii pekee. Ikiachwa tupu huonyesha yote."
+      },
+      {
+        "property": "limit",
+        "title": "Mangapi",
+        "description": "Idadi ya juu ya matukio ya kuorodhesha kwa mara moja."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Tukio",
+        "description": "Kwa Tukio moja: kitambulisho chake. Ikiachwa tupu huonyesha linalofuata."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ficha kiungo cha kujisajili"
+      }
+    ]
+  }
+}

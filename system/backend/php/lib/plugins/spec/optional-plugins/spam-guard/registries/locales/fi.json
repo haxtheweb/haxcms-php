@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Roskapostisuoja",
+  "plugin.description": "Hylkää kommentit, joissa on liikaa linkkejä, ja pitää estettyjä sanoja sisältävät odottamassa tarkistusta.",
+  "settings.maxLinks.title": "Sallitut linkit kommentissa",
+  "settings.blockedWords.title": "Pidä odottamassa kommentit, jotka sisältävät",
+  "settings.blockedWords.description": "Yksi sana tai ilmaus riviä kohti; osumia sisältävät kommentit odottavat tarkistusta"
+}

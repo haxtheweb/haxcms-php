@@ -1,0 +1,17 @@
+{
+  "plugin.title": "لاگ",
+  "plugin.description": "HAXcms اور اس کے پلگ انز کے سرور سائیڈ انتباہات اور خرابیوں کی تاریخ رکھتا ہے، ایک اسکرین کے ساتھ جہاں اسے صفحہ بہ صفحہ دیکھا، حذف اور برآمد کیا جا سکتا ہے۔",
+  "settings.maxEntries.title": "رکھے جانے والے اندراجات",
+  "settings.maxEntries.description": "اس سے زیادہ ہونے پر پرانے ترین اندراجات ہٹا دیے جاتے ہیں",
+  "settings.level.title": "رکھی جانے والی کم ترین سطح",
+  "settings.level.description": "ڈیفالٹ طور پر انتباہات اور خرابیاں؛ «معلومات» سب کچھ رکھتی ہے، تاکہ کام کے دوران مقامی انسٹال پر نظر رکھی جا سکے",
+  "settings.level.options.info": "معلومات",
+  "settings.level.options.warn": "انتباہات",
+  "settings.level.options.error": "خرابیاں",
+  "settings.traces.title": "ٹریسز ریکارڈ کریں",
+  "settings.traces.description": "ہر ٹرانزیکشن کا ٹریس رکھیں: ہر hook، اسٹوریج کا دائرہ، سائٹ لاک اور پڑھی یا لکھی گئی ہر فائل۔ کام کے دوران مقامی انسٹال یا آزمائشی ڈیپلائمنٹ کے لیے؛ ڈیفالٹ طور پر آف",
+  "settings.maxTraces.title": "رکھے جانے والے ٹریسز",
+  "settings.maxTraces.description": "اس سے زیادہ ہونے پر پرانے ترین ٹریسز ہٹا دیے جاتے ہیں",
+  "admin.panel.title": "لاگ",
+  "admin.panel.group": "انتظامیہ"
+}

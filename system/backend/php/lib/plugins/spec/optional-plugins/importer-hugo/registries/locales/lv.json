@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importēšana no Hugo",
+  "plugin.description": "Pārvērš Hugo vietni (GitHub repozitoriju vai tā zip arhīvu) jaunā vietnē, pa vienai lapai no katras satura lapas."
+}

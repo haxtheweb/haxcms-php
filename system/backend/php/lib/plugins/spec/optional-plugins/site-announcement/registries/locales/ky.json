@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Сайттын кулактандыруусу",
+  "plugin.description": "Аяктоо күнүнө чейин каалаган темада сайттын ар бир барагынын үстүндө бир саптык жаңылык көрсөтөт; коноктор аны жаба алат.",
+  "settings.title.title": "Аталыш",
+  "settings.title.description": "Калың ариптеги кириш сөз айкашы, жөнөкөй текст (120 белгиге чейин).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Кулактандыруу, жөнөкөй текст (500 белгиге чейин).",
+  "settings.link.title": "Шилтеме",
+  "settings.link.description": "Милдеттүү эмес. http(s), mailto же ушул сайттагы жол.",
+  "settings.linkText.title": "Шилтеменин тексти",
+  "settings.linkText.description": "Демейки мааниси: «Көбүрөөк билүү».",
+  "settings.variant.title": "Стиль",
+  "settings.variant.options.brand": "Бренд",
+  "settings.variant.options.neutral": "Нейтралдуу",
+  "settings.variant.options.success": "Ийгилик",
+  "settings.variant.options.warning": "Эскертүү",
+  "settings.variant.options.danger": "Коркунуч",
+  "settings.ends.title": "Ушул күнгө чейин көрсөтүү",
+  "settings.ends.description": "Көрсөтүлө турган акыркы күн (YYYY-MM-DD). Бош болсо: алынып салынганга чейин."
+}

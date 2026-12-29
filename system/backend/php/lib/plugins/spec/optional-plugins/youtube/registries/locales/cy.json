@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Chwiliwch YouTube o'r golygydd a mewnosodwch fideos, a gweld eu hyd a'u capsiynau yn Adroddiadau. Mae'r allwedd API yn aros ar y gweinydd.",
+  "settings.apiKey.title": "Allwedd YouTube Data API",
+  "settings.apiKey.description": "O gonsol Google Cloud (YouTube Data API v3). Yn cael ei chadw ar y gweinydd; byth yn cael ei hanfon i borwyr."
+}

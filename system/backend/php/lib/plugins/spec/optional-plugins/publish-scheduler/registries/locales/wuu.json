@@ -1,0 +1,8 @@
+{
+  "plugin.title": "定时发布",
+  "plugin.description": "按作者设个时间发布搭取消发布页面。",
+  "settings.timeZone.title": "时区",
+  "settings.timeZone.description": "侬输入个时间所在个时区，比方讲 America/New_York",
+  "admin.panel.title": "定时发布",
+  "admin.panel.group": "内容"
+}

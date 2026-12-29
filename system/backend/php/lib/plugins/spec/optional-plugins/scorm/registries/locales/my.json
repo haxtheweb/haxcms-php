@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM သင်တန်းများ",
+  "plugin.description": "ဆိုက်တွင် SCORM package ထည့်ပြီး စာမျက်နှာပေါ်တွင် ဖွင့်ကာ ကျောင်းသားတစ်ဦးစီ၏ ရောက်ရှိရာနေရာနှင့် ရလဒ်ကို သိမ်းထားသည်။",
+  "plugin.staticFallback": "Static မိတ္တူများသည် သင်တန်းများကို ဖွင့်ပြီး ကျောင်းသားတစ်ဦးစီ၏ ရောက်ရှိရာနေရာကို ၎င်းတို့ဘရောက်ဇာတွင် သိမ်းထားသည်; package ထည့်ရန် ဆာဗာ လိုအပ်သည်။",
+  "admin.panel.title": "SCORM သင်တန်းများ",
+  "admin.panel.group": "အကြောင်းအရာ",
+  "merlin.scorm-add-course.option.title": "SCORM သင်တန်း ထည့်ရန်",
+  "merlin.scorm-add-course.option.value.placeholder": "ဤဆိုက်ရှိ သင်တန်းတစ်ခုကို ရှာရန်"
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "{name} 불러오는 중…",
+  "error": "“{name}”을(를) 불러올 수 없습니다. 이름이나 번호를 확인하세요.",
+  "empty": "이름이나 번호로 Pokémon을 고르세요.",
+  "hp": "HP",
+  "number": "{n}번",
+  "artwork": "{name} 그림",
+  "showBack": "능력치 보기",
+  "showFront": "앞면 보기",
+  "cry": "울음소리 재생",
+  "stats": "기본 능력치",
+  "abilities": "특성",
+  "hidden": "숨겨진",
+  "height": "높이",
+  "weight": "무게",
+  "types": "타입"
+}

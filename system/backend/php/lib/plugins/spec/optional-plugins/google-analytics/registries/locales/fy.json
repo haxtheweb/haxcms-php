@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Foeget Google Analytics ta oan publisearre siden neidat de besiker tastimming jûn hat, mei de mjit-id dy't foar elke webstek ynsteld is.",
+  "settings.measurementId.title": "Google Analytics-ID",
+  "settings.measurementId.description": "Jo mjit-id (G-XXXXXXXXXX, of in âlde UA-XXXXX-Y). Analytics wurdt pas laden neidat besikers tastimming jûn hawwe."
+}

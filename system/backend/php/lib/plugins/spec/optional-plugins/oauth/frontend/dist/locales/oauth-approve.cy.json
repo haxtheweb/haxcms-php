@@ -1,0 +1,19 @@
+{
+  "signIn": "Mewngofnodi",
+  "userName": "Enw defnyddiwr",
+  "password": "Cyfrinair",
+  "wrongPassword": "Wnaeth yr enw defnyddiwr a'r cyfrinair hynny ddim gweithio.",
+  "notReached": "Doedd dim modd cyrraedd y wefan hon. Rhowch gynnig arall arni.",
+  "signInToContinue": "Mewngofnodwch i barhau",
+  "appWants": "Mae ap eisiau defnyddio'r wefan hon fel chi. Mewngofnodwch i weld am beth mae'n gofyn.",
+  "cannotApprove": "Does dim modd cymeradwyo'r cais hwn",
+  "nothingApproved": "Chafodd dim byd ei gymeradwyo. Gallwch gau'r dudalen hon.",
+  "approve": "Cymeradwyo",
+  "doNotApprove": "Peidio â chymeradwyo",
+  "approved": "Wedi'i gymeradwyo",
+  "notApproved": "Heb ei gymeradwyo",
+  "goingBack": "Yn mynd â chi yn ôl i'r ap.",
+  "answerNotReached": "Wnaeth hynny ddim cyrraedd y wefan hon. Rhowch gynnig arall arni.",
+  "letApp": "Gadael i {app} ddefnyddio'r wefan hon fel chi?",
+  "ifYouApprove": "Os byddwch yn cymeradwyo, byddwch yn mynd yn ôl i {address}. Yr ap ei hun roddodd ei enw; dyw'r wefan hon ddim wedi'i wirio. Gallwch dynnu hyn yn ôl unrhyw bryd yn Ategion, OAuth."
+}

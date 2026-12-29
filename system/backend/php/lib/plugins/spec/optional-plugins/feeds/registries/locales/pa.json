@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ਅਤੇ Atom ਫ਼ੀਡ",
+  "plugin.description": "ਸਭ ਤੋਂ ਨਵੇਂ ਪੰਨਿਆਂ ਨਾਲ rss.xml ਅਤੇ atom.xml ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦਾ ਹੈ, ਤਾਂ ਜੋ ਪਾਠਕ ਸਾਈਟ ਨੂੰ ਫ਼ਾਲੋ ਕਰ ਸਕਣ।",
+  "settings.limit.title": "ਫ਼ੀਡ ਵਿੱਚ ਪੰਨੇ",
+  "settings.limit.description": "ਬਣਾਉਣ ਦੀ ਤਾਰੀਖ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਨਵੇਂ ਪੰਨੇ",
+  "settings.fullContent.title": "Atom ਵਿੱਚ ਪੰਨੇ ਦੀ ਪੂਰੀ ਸਮੱਗਰੀ",
+  "settings.fullContent.description": "ਬੰਦ: Atom ਵਿੱਚ ਸਿਰਫ਼ ਸਾਰ ਹੁੰਦਾ ਹੈ"
+}

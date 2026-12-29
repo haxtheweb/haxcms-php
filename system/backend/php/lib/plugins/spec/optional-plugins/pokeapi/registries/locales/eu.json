@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Bilatu Pokémonak editoretik eta txertatu txartel interaktibo gisa, estatistikekin, gaitasunekin eta oihuekin.",
+  "settings.apiBase.title": "PokeAPI helbidea",
+  "settings.apiBase.description": "Utzi https://pokeapi.co/api/v2, PokeAPIren zure kopia propioa exekutatzen ez baduzu",
+  "settings.apiKey.title": "Ispiluaren gakoa",
+  "settings.apiKey.description": "Gakoa eskatzen duen zeure ostatatutako ispilu baterako bakarrik. PokeAPIk berak ez du gakorik behar. Zerbitzarian gordetzen da, ispilura bakarrik bidaltzen da",
+  "settings.apiKeyHeader.title": "Ispiluaren gakoaren goiburua",
+  "settings.apiKeyHeader.description": "Ispiluak gakoa irakurtzeko erabiltzen duen eskaera-goiburua",
+  "settings.cacheHours.title": "Gorde Pokémonen zerrenda (orduak)",
+  "settings.cacheHours.description": "PokeAPIk bezeroei cachea erabiltzeko eskatzen die. Bilaketek gordetako zerrenda erabiltzen dute adin horretara iritsi arte"
+}

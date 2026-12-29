@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kursi",
+    "description": "Sahifada ishlaydigan va har bir talabaning toʻxtagan joyi va natijasini saqlaydigan SCORM darsi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Sarlavha",
+        "description": "Kurs ustida koʻrsatiladi. Paketning oʻzi bergan sarlavha uchun boʻsh qoldiring."
+      },
+      {
+        "property": "shape",
+        "title": "Shakl",
+        "description": "Kurs ishlaydigan maydonning shakli.",
+        "options": {
+          "wide": "Keng (16:9)",
+          "classic": "Klassik (4:3)",
+          "tall": "Baland, aylantiriladigan kurs uchun"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurs ID raqami",
+        "description": "Bu blok saytning qaysi SCORM kursini koʻrsatishi. Merlin’dan «SCORM kursi qoʻshish» orqali kurs qoʻshing."
+      }
+    ]
+  }
+}

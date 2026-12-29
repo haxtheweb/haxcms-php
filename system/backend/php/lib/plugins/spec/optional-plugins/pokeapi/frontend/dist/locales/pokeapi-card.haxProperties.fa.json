@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "کارت Pokémon",
+    "description": "یک Pokémon به‌صورت کارت تعاملی که پشت‌ورو می‌شود تا آمارش را نشان دهد، از PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "نام یا شماره (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "شروع از سمت آمار",
+        "description": "خوانندگان همچنان می‌توانند کارت را برگردانند"
+      },
+      {
+        "attribute": "lang",
+        "title": "زبان نوشته‌های کارت",
+        "description": "نام‌ها، نوع و متن بازی؛ اگر خالی بماند زبان صفحه",
+        "options": {
+          "": "زبان صفحه"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "نشانی PokeAPI",
+        "description": "فقط برای نسخهٔ خودمیزبان PokeAPI که به کلید نیاز ندارد (کارت‌ها در مرورگر خوانندگان بارگذاری می‌شوند)"
+      }
+    ]
+  }
+}

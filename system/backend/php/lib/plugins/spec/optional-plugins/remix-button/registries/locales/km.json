@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ប៊ូតុងរីមិចជាមួយ HAX",
+  "plugin.description": "បន្ថែមប៊ូតុង “រីមិចជាមួយ HAX” ទៅបាតកថានៃទំព័រនីមួយៗ ដើម្បីឲ្យភ្ញៀវចូលមើលអាចបើកច្បាប់ចម្លងនៃគេហទំព័រក្នុង HAX ពេលអាជ្ញាប័ណ្ណរបស់វាអនុញ្ញាត។",
+  "plugin.enableOptions.region.title": "ទីតាំងដាក់ប៊ូតុង",
+  "plugin.enableOptions.region.description": "តំបន់បាតកថានៃរចនាប័ទ្មរបស់គេហទំព័រ។ រចនាប័ទ្មភាគច្រើនមានបាតកថាមេ; ខ្លះមានបាតកថាទីពីរផងដែរ។",
+  "plugin.enableOptions.region.options.footerPrimary": "បាតកថា",
+  "plugin.enableOptions.region.options.footerSecondary": "បាតកថាទីពីរ"
+}

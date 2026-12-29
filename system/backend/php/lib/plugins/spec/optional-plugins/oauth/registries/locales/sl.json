@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Drugim aplikacijam omogoča, da delujejo v imenu osebe z žetoni, ki jih ta odobri, z omejenim obsegom in možnostjo preklica, namesto z njenim geslom.",
+  "settings.issuer.title": "URL izdajatelja",
+  "settings.issuer.description": "Javni osnovni URL tega HAXcms (https://cms.example.edu). Obvezno: jedro še nima javnega URL-ja na ravni sistema, ki bi ga lahko prebralo",
+  "settings.accessTokenMinutes.title": "Veljavnost dostopnih žetonov (minute)",
+  "settings.accessTokenMinutes.description": "Namenoma kratka; odjemalci jih obnovijo sami",
+  "settings.refreshTokenDays.title": "Veljavnost osvežitvenih žetonov (dnevi)",
+  "settings.refreshTokenDays.description": "Vsaka uporaba zamenja osvežitveni žeton (rotacija)",
+  "settings.dynamicRegistration.title": "Dovoli aplikacijam, da se registrirajo same",
+  "settings.dynamicRegistration.description": "RFC 7591. Potrebujejo ga konektorji, ki jih ni mogoče vnaprej registrirati; izklopljeno, dokler tega ne izberete",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Skrbništvo"
+}

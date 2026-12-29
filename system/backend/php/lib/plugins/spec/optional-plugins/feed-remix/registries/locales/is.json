@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Safnar nýjustu færslum úr RSS- og Atom-straumum annarra vefja í eina sýn.",
+  "plugin.staticFallback": "Kyrrstæð afrit sýna það sem var við síðustu útgáfu.",
+  "settings.feeds.title": "Straumar",
+  "settings.feeds.description": "Slóð eins RSS- eða Atom-straums í hverri línu",
+  "settings.minutes.title": "Mínútur milli athugana",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Efni"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Zochitika",
+    "description": "Zochitika za webusayiti iyi: zomwe zikubwera, ndandanda, mwezi kapena chochitika chimodzi, zatsopano nthawi zonse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Mutu",
+        "description": "Dzina la ndandanda iyi."
+      },
+      {
+        "property": "layout",
+        "title": "Kakonzedwe",
+        "description": "Zikubwera ndi mndandanda waufupi; ndandanda imasanja zochitika pa tsiku; mwezi ndi kalendala.",
+        "options": {
+          "upcoming": "Zikubwera",
+          "agenda": "Ndandanda",
+          "month": "Mwezi",
+          "event": "Chochitika chimodzi"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gulu",
+        "description": "Gulu, gawo kapena njira iyi yokha, yolembedwa monga momwe ilili pa sikirini ya Zochitika. Ikakhala yopanda kanthu imaonetsa zonse."
+      },
+      {
+        "property": "category",
+        "title": "Mtundu",
+        "description": "Mtundu uwu wokha. Ukakhala wopanda kanthu imaonetsa zonse."
+      },
+      {
+        "property": "limit",
+        "title": "Zingati",
+        "description": "Chiwerengero chachikulu cha zochitika zoti zilembedwe nthawi imodzi."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Chochitika",
+        "description": "Pa Chochitika chimodzi: id yake. Ikakhala yopanda kanthu imaonetsa chotsatira."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Bisani ulalo wolembetsa"
+      }
+    ]
+  }
+}

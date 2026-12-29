@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Bilatu Vimeo-n editoretik eta txertatu bideoak. Sarbide-tokena zerbitzarian geratzen da.",
+  "settings.apiKey.title": "Vimeo-ren sarbide-tokena",
+  "settings.apiKey.description": "Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen"
+}

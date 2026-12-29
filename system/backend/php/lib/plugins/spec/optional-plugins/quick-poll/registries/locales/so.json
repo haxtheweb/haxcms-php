@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Codbixin degdeg ah",
+  "plugin.description": "Baloog codbixin ah oo codadkiisa lagu tiriyo server-ka, oo ardayda u leh natiijo marka codbixintu oggolaato, tifaftirayaashana dib-u-dejin.",
+  "plugin.staticFallback": "Nuqullada aan isbeddelin weli waxay muujiyaan codbixinta, codka akhristahana browser-kaas ayay ku hayaan; tirinta codadka iyo muujinta natiijadu waxay u baahan yihiin server-ka.",
+  "settings.anonymousVoting.title": "U oggolow booqdayaashu inay codeeyaan iyagoon gelin",
+  "settings.anonymousVoting.description": "Shidan: browser-ka booqduhu wuxuu helaa fure aan kala sooc lahayn si hal browser hal mar loo tiriyo (waxaa loo kaydiyaa hash oo keliya). Dansan: kaliya dadka galay ayaa codayn kara",
+  "settings.maxPerHour.title": "Codadka ugu badan saacaddii",
+  "settings.maxPerHour.description": "Ilaalin ka dhan ah daadka fariimaha ee goobta oo dhan, oo la tiriyo iyadoon la duubin cidda codaysay. 0 ayaa damiya",
+  "admin.panel.title": "Codbixin degdeg ah",
+  "admin.panel.group": "Nuxur",
+  "dashboard.quick-poll-clear.label": "Nadiifi codadka codbixinta",
+  "dashboard.quick-poll-clear.action.confirm": "Ma nadiifinaysaa dhammaan codadka codbixinnada boggan? Dadku mar kale way codayn karaan kadib.",
+  "dashboard.quick-poll-clear.action.done": "Codadka la nadiifiyay: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Codbixinno",
+  "dashboard.quick-poll-insights.action.title": "Natiijada codbixinta",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Codbixinnada codadka leh"
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Ka raadi Pokémon tifaftiraha oo u geli kaarar is-dhexgal leh oo wata tirokoob, awoodo iyo dhawaaqyadooda.",
+  "settings.apiBase.title": "Cinwaanka PokeAPI",
+  "settings.apiBase.description": "U daa https://pokeapi.co/api/v2 haddaadan wadan nuqulkaaga PokeAPI",
+  "settings.apiKey.title": "Furaha muraayadda",
+  "settings.apiKey.description": "Kaliya muraayad aad adigu martigeliso oo fure weydiisata. PokeAPI laftiisu fure uma baahna. Waxaa lagu kaydiyaa server-ka, waxaana loo diraa muraayadda oo keliya",
+  "settings.apiKeyHeader.title": "Header-ka furaha muraayadda",
+  "settings.apiKeyHeader.description": "Header-ka codsiga ee muraayaddu furaha ka akhrido",
+  "settings.cacheHours.title": "Liiska Pokémon hay muddo (saacado)",
+  "settings.cacheHours.description": "PokeAPI wuxuu macaamiisha ka codsadaa inay kayd ku meel gaar ah hayaan. Raadintu waxay isticmaashaa liiska kaydsan ilaa uu da'daas gaaro"
+}

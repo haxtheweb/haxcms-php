@@ -1,0 +1,19 @@
+{
+  "signIn": "Banye",
+  "userName": "Aha onye ọrụ",
+  "password": "Okwuntughe",
+  "wrongPassword": "Aha onye ọrụ na okwuntughe ahụ anaghị arụ ọrụ.",
+  "notReached": "Enweghị ike iru saịtị a. Nwaa ọzọ.",
+  "signInToContinue": "Banye ka ị gaa n'ihu",
+  "appWants": "Otu ngwa chọrọ iji saịtị a dị ka gị. Banye ka ị hụ ihe ọ na-arịọ.",
+  "cannotApprove": "Enweghị ike ịkwado arịrịọ a",
+  "nothingApproved": "Ọ dịghị ihe akwadoro. Ị nwere ike imechi peeji a.",
+  "approve": "Kwado",
+  "doNotApprove": "Akwadola",
+  "approved": "Akwadoro",
+  "notApproved": "Akwadoghị",
+  "goingBack": "Na-akpọghachi gị na ngwa ahụ.",
+  "answerNotReached": "Nke ahụ eruteghị saịtị a. Nwaa ọzọ.",
+  "letApp": "Ka {app} jiri saịtị a dị ka gị?",
+  "ifYouApprove": "Ọ bụrụ na ị kwado, ị ga-alaghachi na {address}. Ngwa ahụ nyere aha ya n'onwe ya; saịtị a anwapụtabeghị ya. Ị nwere ike iwepụ ikike a mgbe ọ bụla na Ngwa mgbakwunye, OAuth."
+}

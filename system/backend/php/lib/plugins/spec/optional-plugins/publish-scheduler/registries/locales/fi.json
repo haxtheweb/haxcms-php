@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Julkaisuajastin",
+  "plugin.description": "Julkaisee sivuja ja poistaa niiden julkaisun tekijöiden asettamina aikoina.",
+  "settings.timeZone.title": "Aikavyöhyke",
+  "settings.timeZone.description": "Vyöhyke, jonka aikaa kirjoittamasi ajat ovat, esimerkiksi America/New_York",
+  "admin.panel.title": "Julkaisuajastin",
+  "admin.panel.group": "Sisältö"
+}

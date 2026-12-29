@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 ELMS:LN 导入",
+  "plugin.description": "根据网址将已发布的 ELMS:LN 或 HAXcms 站点转换为新站点，保留相同的大纲和页面。"
+}

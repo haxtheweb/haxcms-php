@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Enquesta ràpida",
+  "plugin.description": "Un bloc d'enquesta els vots del qual es compten al servidor, amb resultats per a l'alumnat quan l'enquesta ho permet i un reinici per als editors.",
+  "plugin.staticFallback": "Les còpies estàtiques continuen mostrant l'enquesta i conserven el vot del lector en aquell navegador; per comptar vots i mostrar resultats cal el servidor.",
+  "settings.anonymousVoting.title": "Permet que els visitants votin sense iniciar la sessió",
+  "settings.anonymousVoting.description": "Activat: el navegador de cada visitant rep una clau aleatòria perquè un navegador compti una sola vegada (es desa només com a hash). Desactivat: només poden votar les persones amb la sessió iniciada",
+  "settings.maxPerHour.title": "Màxim de vots per hora",
+  "settings.maxPerHour.description": "Una protecció contra allaus per a tot el lloc, comptada sense registrar qui ha votat. 0 la desactiva",
+  "admin.panel.title": "Enquesta ràpida",
+  "admin.panel.group": "Contingut",
+  "dashboard.quick-poll-clear.label": "Esborra els vots de les enquestes",
+  "dashboard.quick-poll-clear.action.confirm": "Voleu esborrar tots els vots de les enquestes d'aquesta pàgina? Després es podrà tornar a votar.",
+  "dashboard.quick-poll-clear.action.done": "Vots esborrats: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Enquestes",
+  "dashboard.quick-poll-insights.action.title": "Resultats de les enquestes",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Enquestes amb vots"
+}

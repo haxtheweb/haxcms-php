@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Viðlíkahaldsstøða",
+  "plugin.description": "Vísir vitjandi eina viðlíkahaldssíðu og steðgar íbótaatgerðum og tíðarsettum uppgávum, meðan umsitarar arbeiða.",
+  "settings.on.title": "Viðlíkahaldsstøða tendrað",
+  "settings.message.title": "Boð til vitjandi",
+  "settings.pauseJobs.title": "Steðga tíðarsettum uppgávum"
+}

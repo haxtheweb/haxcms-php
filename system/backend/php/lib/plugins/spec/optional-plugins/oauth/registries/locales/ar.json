@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "تتيح لتطبيقات أخرى التصرف نيابةً عن الشخص برموز مميزة يوافق عليها، محدودة النطاق وقابلة للإلغاء، بدلًا من كلمة مروره.",
+  "settings.issuer.title": "عنوان URL للمُصدِر",
+  "settings.issuer.description": "عنوان URL الأساسي العام لـ HAXcms هذا (https://cms.example.edu). مطلوب: لا يتوفر في النواة بعد عنوان عام على مستوى النظام يمكن قراءته",
+  "settings.accessTokenMinutes.title": "مدة صلاحية رموز الوصول (بالدقائق)",
+  "settings.accessTokenMinutes.description": "قصيرة عن قصد؛ والتطبيقات تجدّدها تلقائيًا",
+  "settings.refreshTokenDays.title": "مدة صلاحية رموز التحديث (بالأيام)",
+  "settings.refreshTokenDays.description": "كل استخدام يستبدل رمز التحديث (التدوير)",
+  "settings.dynamicRegistration.title": "السماح للتطبيقات بتسجيل نفسها",
+  "settings.dynamicRegistration.description": "RFC 7591. تحتاجه الموصِّلات التي لا يمكن تسجيلها مسبقًا؛ متوقف حتى تختار تفعيله",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "الإدارة"
+}

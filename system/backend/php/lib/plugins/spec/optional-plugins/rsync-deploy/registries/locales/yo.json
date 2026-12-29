@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ìfiránṣẹ́ rsync",
+  "plugin.description": "Ó ń da ojú-òpó náà kọ sí olùpèsè wẹ́ẹ̀bù tìrẹ pẹ̀lú rsync, láti bọ́tìnì \"Deploy now\" tàbí lẹ́yìn gbogbo ìfipamọ́.",
+  "settings.target.title": "Ibi tí ó ń lọ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Kọ́kọ́rọ́ àdáni SSH",
+  "settings.privateKey.description": "A fi pamọ́ sórí olùpèsè nìkan, a kì í sì tún fi hàn mọ́",
+  "settings.deployOnCommit.title": "Fi ránṣẹ́ lẹ́yìn gbogbo ìfipamọ́",
+  "settings.deployOnCommit.description": "Ó ń da ojú-òpó náà kọ nígbà kọ̀ọ̀kan tí a bá fi àyípadà pamọ́",
+  "settings.dryRun.title": "Ìdánrawò láìyípadà",
+  "settings.dryRun.description": "Fi ohun tí a ó dà kọ hàn láìdà á kọ",
+  "admin.panel.title": "Ìfiránṣẹ́ rsync",
+  "admin.panel.group": "Ìtẹ̀jáde"
+}

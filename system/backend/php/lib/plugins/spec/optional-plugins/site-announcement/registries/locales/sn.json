@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Chiziviso chesaiti",
+  "plugin.description": "Chinoratidza mutsetse mumwe wenhau pamusoro pepeji rega rega resaiti, pane chero dingindira, kusvikira zuva rekupedzisira; vashanyi vanogona kuuvhara.",
+  "settings.title.title": "Musoro",
+  "settings.title.description": "Mavara ekutanga akakora, mavara chete (anosvika 120).",
+  "settings.text.title": "Mavara",
+  "settings.text.description": "Chiziviso, mavara chete (anosvika 500).",
+  "settings.link.title": "Chinongedzo",
+  "settings.link.description": "Hazvimanikidzwi. http(s), mailto, kana nzira iri pasaiti ino.",
+  "settings.linkText.title": "Mavara echinongedzo",
+  "settings.linkText.description": "Pakutanga anoti \"Dzidza zvimwe\".",
+  "settings.variant.title": "Mutambiro",
+  "settings.variant.options.brand": "Ruvara rwemucherechedzo",
+  "settings.variant.options.neutral": "Isina divi",
+  "settings.variant.options.success": "Budiriro",
+  "settings.variant.options.warning": "Yambiro",
+  "settings.variant.options.danger": "Ngozi",
+  "settings.ends.title": "Ratidza kusvika",
+  "settings.ends.description": "Zuva rekupedzisira rekuchiratidza (YYYY-MM-DD). Pasina chinhu: kusvikira chabviswa."
+}

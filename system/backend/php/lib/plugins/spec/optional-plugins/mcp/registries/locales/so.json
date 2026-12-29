@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Gelitaanka MCP",
+  "plugin.description": "Wuxuu u oggolaadaa wakiillada AI ee aad ansixiso inay HAXcms-kan ku isticmaalaan MCP, akhris kaliya haddaadan oggolaan isbeddellada.",
+  "settings.serverUrl.title": "URL-ka server-ka MCP",
+  "settings.serverUrl.description": "URL-ka guud ee server-kaaga haxcms-mcp. Token-nada cinwaankan oo keliya ayaa loo bixiyaa",
+  "settings.readOnly.title": "Wakiilladu akhris kaliya ayay samayn karaan",
+  "settings.readOnly.description": "Caadiyan way shidan tahay. Dami si aad ugu oggolaato wakiillada aad ansixiso inay beddelaan, abuuraan oo tirtiraan nuxur, mid walbana kaliya haddaad taas sidoo kale ansixiso"
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "Inapakia {name}…",
+  "error": "Imeshindwa kupakia “{name}”. Angalia jina au nambari.",
+  "empty": "Chagua Pokémon kwa jina au nambari.",
+  "hp": "HP",
+  "number": "Nambari {n}",
+  "artwork": "Mchoro wa {name}",
+  "showBack": "Onyesha takwimu",
+  "showFront": "Onyesha upande wa mbele",
+  "cry": "Cheza mlio",
+  "stats": "Takwimu za msingi",
+  "abilities": "Uwezo",
+  "hidden": "iliyofichwa",
+  "height": "Urefu",
+  "weight": "Uzito",
+  "types": "Aina"
+}

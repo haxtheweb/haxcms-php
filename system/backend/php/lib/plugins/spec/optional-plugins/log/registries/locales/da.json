@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Log",
+  "plugin.description": "Gemmer en historik over advarsler og fejl på serversiden fra HAXcms og dets plugins, med en skærm til at bladre igennem, slette og eksportere den.",
+  "settings.maxEntries.title": "Poster, der skal gemmes",
+  "settings.maxEntries.description": "De ældste poster fjernes ud over dette antal",
+  "settings.level.title": "Laveste niveau, der gemmes",
+  "settings.level.description": "Advarsler og fejl som standard; info gemmer alt, så du kan holde øje med en lokal installation, mens du arbejder",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Advarsler",
+  "settings.level.options.error": "Fejl",
+  "settings.traces.title": "Optag sporinger",
+  "settings.traces.description": "Gem sporingen af hver transaktion: hver hook, lagerområdet, webstedslåsen og hver fil, der læses eller skrives. Til en lokal installation eller en testinstallation, mens du arbejder; slået fra som standard",
+  "settings.maxTraces.title": "Sporinger, der skal gemmes",
+  "settings.maxTraces.description": "De ældste sporinger fjernes ud over dette antal",
+  "admin.panel.title": "Log",
+  "admin.panel.group": "Administration"
+}

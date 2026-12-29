@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed бәяләре",
+  "plugin.description": "Тизлек, үтемлелек, иң яхшы тәҗрибәләр һәм SEO буенча Google Lighthouse бәяләрен SEO көйләүләрендә күрсәтә. Бушлай Google API ачкычы кирәк, ул серверда кала.",
+  "settings.apiKey.title": "PageSpeed Insights API ачкычы",
+  "settings.apiKey.description": "Google Cloud консоленнән бушлай алына: PageSpeed Insights API'ны кабызыгыз, аннары ачкыч ясагыз. Ачкычны шушы API белән чикләгез. Серверда саклана; браузерларга беркайчан да җибәрелми."
+}

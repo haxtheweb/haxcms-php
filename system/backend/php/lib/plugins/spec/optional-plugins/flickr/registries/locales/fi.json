@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Hae Flickristä editorissa ja lisää valokuvia lisenssin mukaan suodatettuina. API-avain pysyy palvelimella.",
+  "settings.apiKey.title": "Flickrin API-avain",
+  "settings.apiKey.description": "Tallennetaan palvelimelle; ei koskaan lähetetä selaimille"
+}

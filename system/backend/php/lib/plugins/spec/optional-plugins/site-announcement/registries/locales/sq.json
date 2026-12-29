@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Njoftimi i sajtit",
+  "plugin.description": "Shfaq një rresht lajmesh në krye të çdo faqeje të sajtit, në çdo temë, deri në një datë përfundimi; vizitorët mund ta mbyllin.",
+  "settings.title.title": "Titulli",
+  "settings.title.description": "Hyrje me shkronja të trasha, tekst i thjeshtë (deri në 120 karaktere).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Njoftimi, tekst i thjeshtë (deri në 500 karaktere).",
+  "settings.link.title": "Lidhja",
+  "settings.link.description": "Opsionale. http(s), mailto ose një shteg në këtë sajt.",
+  "settings.linkText.title": "Teksti i lidhjes",
+  "settings.linkText.description": "Si parazgjedhje është “Mëso më shumë”.",
+  "settings.variant.title": "Stili",
+  "settings.variant.options.brand": "Marka",
+  "settings.variant.options.neutral": "Asnjanës",
+  "settings.variant.options.success": "Sukses",
+  "settings.variant.options.warning": "Paralajmërim",
+  "settings.variant.options.danger": "Rrezik",
+  "settings.ends.title": "Shfaq deri më",
+  "settings.ends.description": "Dita e fundit e shfaqjes (YYYY-MM-DD). Bosh: derisa të hiqet."
+}

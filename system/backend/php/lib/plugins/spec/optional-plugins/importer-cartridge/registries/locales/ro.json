@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import dintr-un LMS (Common Cartridge)",
+  "plugin.description": "Transformă un export de curs Common Cartridge (.imscc) din Canvas sau din alt LMS într-un site nou."
+}

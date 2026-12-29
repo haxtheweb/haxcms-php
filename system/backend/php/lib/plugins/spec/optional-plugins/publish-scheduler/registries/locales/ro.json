@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Programarea publicării",
+  "plugin.description": "Publică și retrage paginile la orele stabilite de autori.",
+  "settings.timeZone.title": "Fus orar",
+  "settings.timeZone.description": "Fusul orar în care sunt orele pe care le introduci, de exemplu America/New_York",
+  "admin.panel.title": "Programarea publicării",
+  "admin.panel.group": "Conținut"
+}

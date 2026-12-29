@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Омогућава претрагу Flickr-а из уређивача и уметање фотографија, филтрираних по лиценци. API кључ остаје на серверу.",
+  "settings.apiKey.title": "Flickr API кључ",
+  "settings.apiKey.description": "Чува се на серверу; никада се не шаље прегледачима"
+}

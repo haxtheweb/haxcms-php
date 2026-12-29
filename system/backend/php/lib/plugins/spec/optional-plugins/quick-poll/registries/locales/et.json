@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kiirküsitlus",
+  "plugin.description": "Küsitlusplokk, mille hääli loetakse serveris; õppijad näevad tulemusi, kui küsitlus seda lubab, ja toimetajad saavad selle lähtestada.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad küsitlust endiselt ja jätavad lugeja hääle selles brauseris meelde; häälte lugemiseks ja tulemuste näitamiseks on vaja serverit.",
+  "settings.anonymousVoting.title": "Luba külastajatel sisse logimata hääletada",
+  "settings.anonymousVoting.description": "Sees: külastaja brauser saab juhusliku võtme, et üks brauser läheks arvesse ühe korra (salvestatakse ainult räsina). Väljas: hääletada saavad ainult sisse logitud inimesed",
+  "settings.maxPerHour.title": "Hääli tunnis kõige rohkem",
+  "settings.maxPerHour.description": "Kogu saidi üleujutuskaitse, mis loendab ilma salvestamata, kes hääletas. 0 lülitab selle välja",
+  "admin.panel.title": "Kiirküsitlus",
+  "admin.panel.group": "Sisu",
+  "dashboard.quick-poll-clear.label": "Tühjenda küsitluse hääled",
+  "dashboard.quick-poll-clear.action.confirm": "Kas tühjendada kõik selle lehe küsitluste hääled? Pärast seda saab uuesti hääletada.",
+  "dashboard.quick-poll-clear.action.done": "Tühjendatud hääli: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Küsitlused",
+  "dashboard.quick-poll-insights.action.title": "Küsitluse tulemused",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Häältega küsitlused"
+}

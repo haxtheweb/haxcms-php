@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "संपादक से Unsplash पर खोजें और खुले लाइसेंस वाली फ़ोटो डालें। ऐक्सेस कुंजी सर्वर पर ही रहती है।",
+  "settings.apiKey.title": "Unsplash ऐक्सेस कुंजी",
+  "settings.apiKey.description": "सर्वर पर संग्रहीत; ब्राउज़र को कभी नहीं भेजी जाती"
+}

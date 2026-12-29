@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ស្វែងរក Vimeo ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលវីដេអូ។ ថូខឹនចូលប្រើស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "ថូខឹនចូលប្រើ Vimeo",
+  "settings.apiKey.description": "រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ"
+}

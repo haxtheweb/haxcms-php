@@ -1,0 +1,20 @@
+{
+  "plugin.title": "साइट घोषणा",
+  "plugin.description": "जुनसुकै थिममा, साइटको हरेक पृष्ठको सबैभन्दा माथि एक पङ्क्तिको समाचार अन्तिम मितिसम्म देखाउँछ; आगन्तुकले यसलाई हटाउन सक्छन्।",
+  "settings.title.title": "शीर्षक",
+  "settings.title.description": "गाढा अक्षरको सुरुको वाक्यांश, सादा पाठ (अधिकतम 120 वर्ण)।",
+  "settings.text.title": "पाठ",
+  "settings.text.description": "घोषणा, सादा पाठ (अधिकतम 500 वर्ण)।",
+  "settings.link.title": "लिङ्क",
+  "settings.link.description": "वैकल्पिक। http(s), mailto, वा यस साइटको कुनै पाथ।",
+  "settings.linkText.title": "लिङ्कको पाठ",
+  "settings.linkText.description": "पूर्वनिर्धारित: “थप जान्नुहोस्”।",
+  "settings.variant.title": "शैली",
+  "settings.variant.options.brand": "ब्रान्ड",
+  "settings.variant.options.neutral": "तटस्थ",
+  "settings.variant.options.success": "सफलता",
+  "settings.variant.options.warning": "चेतावनी",
+  "settings.variant.options.danger": "खतरा",
+  "settings.ends.title": "कहिलेसम्म देखाउने",
+  "settings.ends.description": "यसलाई देखाइने अन्तिम दिन (YYYY-MM-DD)। खाली: नहटाएसम्म।"
+}

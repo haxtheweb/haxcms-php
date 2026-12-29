@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Registro",
+  "plugin.description": "Mantém um histórico de avisos e erros do servidor do HAXcms e dos plugins, com uma tela para navegar, excluir e exportar.",
+  "settings.maxEntries.title": "Entradas a manter",
+  "settings.maxEntries.description": "Acima desse número, as entradas mais antigas são descartadas",
+  "settings.level.title": "Nível mínimo mantido",
+  "settings.level.description": "Avisos e erros por padrão; “Informação” mantém tudo, para acompanhar uma instalação local enquanto você trabalha",
+  "settings.level.options.info": "Informação",
+  "settings.level.options.warn": "Avisos",
+  "settings.level.options.error": "Erros",
+  "settings.traces.title": "Gravar rastreamentos",
+  "settings.traces.description": "Manter o rastreamento de cada transação: cada hook, o escopo de armazenamento, o bloqueio do site e cada arquivo lido ou gravado. Para uma instalação local ou uma implantação de teste enquanto você trabalha; desligado por padrão",
+  "settings.maxTraces.title": "Rastreamentos a manter",
+  "settings.maxTraces.description": "Acima desse número, os rastreamentos mais antigos são descartados",
+  "admin.panel.title": "Registro",
+  "admin.panel.group": "Administração"
+}

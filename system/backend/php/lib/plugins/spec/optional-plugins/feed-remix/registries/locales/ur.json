@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "دوسری سائٹس کی RSS اور Atom فیڈز کی تازہ ترین پوسٹس کو ایک منظر میں جمع کرتا ہے۔",
+  "plugin.staticFallback": "جامد نقول وہ دکھاتی ہیں جو آخری اشاعت کے وقت موجود تھا۔",
+  "settings.feeds.title": "فیڈز",
+  "settings.feeds.description": "ہر سطر پر ایک RSS یا Atom فیڈ کا پتا",
+  "settings.minutes.title": "جانچ کے درمیان منٹ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "مواد"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Eventoj",
+    "description": "La eventoj de ĉi tiu retejo: kio venos, tagordo, monato aŭ unu evento, ĉiam aktualaj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titolo",
+        "description": "Kiel nomiĝas ĉi tiu programo."
+      },
+      {
+        "property": "layout",
+        "title": "Aranĝo",
+        "description": "«Venontaj» estas mallonga listo; tagordo grupigas eventojn laŭ tagoj; monato estas kalendaro.",
+        "options": {
+          "upcoming": "Venontaj",
+          "agenda": "Tagordo",
+          "month": "Monato",
+          "event": "Unu evento"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupo",
+        "description": "Nur ĉi tiu teamo, sekcio aŭ fadeno, skribita kiel sur la ekrano Eventoj. Malplena montras ĉiujn."
+      },
+      {
+        "property": "category",
+        "title": "Kategorio",
+        "description": "Nur ĉi tiu kategorio. Malplena montras ĉiujn."
+      },
+      {
+        "property": "limit",
+        "title": "Kiom",
+        "description": "La maksimuma nombro de eventoj listigataj samtempe."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Evento",
+        "description": "Por «Unu evento»: ĝia identigilo. Malplena montras la sekvan."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Kaŝi la abonligilon"
+      }
+    ]
+  }
+}

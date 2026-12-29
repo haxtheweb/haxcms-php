@@ -1,0 +1,9 @@
+{
+  "plugin.title": "វគ្គសិក្សា SCORM",
+  "plugin.description": "បន្ថែមកញ្ចប់ SCORM ទៅគេហទំព័រ ហើយចាក់វានៅលើទំព័រ ដោយរក្សាទីតាំង និងលទ្ធផលរបស់អ្នកសិក្សាម្នាក់ៗ។",
+  "plugin.staticFallback": "ច្បាប់ចម្លងឋិតិវន្តចាក់វគ្គសិក្សា និងរក្សាទីតាំងរបស់អ្នកសិក្សាម្នាក់ៗក្នុងកម្មវិធីរុករករបស់គេ; ការបន្ថែមកញ្ចប់ត្រូវការម៉ាស៊ីនមេ។",
+  "admin.panel.title": "វគ្គសិក្សា SCORM",
+  "admin.panel.group": "ខ្លឹមសារ",
+  "merlin.scorm-add-course.option.title": "បន្ថែមវគ្គសិក្សា SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "ស្វែងរកវគ្គសិក្សានៅលើគេហទំព័រនេះ"
+}

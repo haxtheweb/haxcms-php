@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Publish scheduler",
+  "plugin.description": "Publishes and unpublishes pages at the times authors set.",
+  "settings.timeZone.title": "Time zone",
+  "settings.timeZone.description": "The zone the times you type are in, such as America/New_York",
+  "admin.panel.title": "Publish scheduler",
+  "admin.panel.group": "Content"
+}

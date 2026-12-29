@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-tagong",
+  "plugin.description": "Lit AI-aginten dy't jo goedkarre dizze HAXcms fia MCP brûke, allinnich-lêze útsein as jo wizigingen tasteane.",
+  "settings.serverUrl.title": "URL fan de MCP-server",
+  "settings.serverUrl.description": "De iepenbiere URL fan jo haxcms-mcp-server. Tokens wurde allinnich foar dit adres útjûn",
+  "settings.readOnly.title": "Aginten meie allinnich lêze",
+  "settings.readOnly.description": "Standert oan. Set út om aginten dy't jo goedkarre ynhâld feroarje, meitsje en wiskje te litten, elk allinnich as jo dat ek goedkarre"
+}

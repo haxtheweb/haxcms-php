@@ -1,0 +1,17 @@
+{
+  "plugin.title": "تڪڙي راءِ شماري",
+  "plugin.description": "راءِ شماريءَ جو بلاڪ جنهن جا ووٽ سرور تي ڳڻيا وڃن ٿا، راءِ شماري اجازت ڏئي ته سکندڙن کي نتيجا ڏيکاري ٿو ۽ ايڊيٽرن کي ري سيٽ ڏئي ٿو.",
+  "plugin.staticFallback": "جامد ڪاپيون پوءِ به راءِ شماري ڏيکارين ٿيون ۽ پڙهندڙ جو ووٽ ان برائوزر ۾ رکن ٿيون؛ ووٽ ڳڻڻ ۽ نتيجا ڏيکارڻ لاءِ سرور گهرجي.",
+  "settings.anonymousVoting.title": "گهمندڙن کي سائن ان ڪرڻ کان سواءِ ووٽ ڏيڻ ڏيو",
+  "settings.anonymousVoting.description": "آن: گهمندڙ جي برائوزر کي هڪ بي ترتيب ڪي ملي ٿي ته جيئن هڪ برائوزر هڪ ڀيرو ڳڻيو وڃي (صرف هيش طور محفوظ). آف: صرف سائن ان ماڻهو ووٽ ڏئي سگهن ٿا",
+  "settings.maxPerHour.title": "هر ڪلاڪ ۾ وڌ ۾ وڌ ووٽ",
+  "settings.maxPerHour.description": "سڄي سائيٽ لاءِ پيغامن جي ٻوڏ کان بچاءُ، اهو رڪارڊ ڪرڻ کان سواءِ ڳڻيو ويندو آهي ته ڪنهن ووٽ ڏنو. 0 ان کي آف ڪري ٿو",
+  "admin.panel.title": "تڪڙي راءِ شماري",
+  "admin.panel.group": "مواد",
+  "dashboard.quick-poll-clear.label": "راءِ شماريءَ جا ووٽ صاف ڪريو",
+  "dashboard.quick-poll-clear.action.confirm": "ڇا هن صفحي جي راءِ شمارين جا سڀ ووٽ صاف ڪجن؟ ان کان پوءِ ماڻهو ٻيهر ووٽ ڏئي سگهن ٿا.",
+  "dashboard.quick-poll-clear.action.done": "صاف ڪيل ووٽ: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "راءِ شماريون",
+  "dashboard.quick-poll-insights.action.title": "راءِ شماريءَ جا نتيجا",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ووٽن واريون راءِ شماريون"
+}

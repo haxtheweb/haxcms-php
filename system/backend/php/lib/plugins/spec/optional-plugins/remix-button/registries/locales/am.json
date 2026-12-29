@@ -1,0 +1,8 @@
+{
+  "plugin.title": "የ«በHAX እንደገና ቀላቅል» አዝራር",
+  "plugin.description": "ፈቃዱ ሲፈቅድ ጎብኚዎች የድረ-ገጹን ቅጂ በHAX መክፈት እንዲችሉ በእያንዳንዱ ገጽ ግርጌ ላይ «በHAX እንደገና ቀላቅል» አዝራር ይጨምራል።",
+  "plugin.enableOptions.region.title": "አዝራሩ የሚቀመጥበት ቦታ",
+  "plugin.enableOptions.region.description": "የድረ-ገጹ ገጽታ የግርጌ ክፍል። አብዛኞቹ ገጽታዎች ዋና ግርጌ አላቸው፤ አንዳንዶቹ ሁለተኛም አላቸው።",
+  "plugin.enableOptions.region.options.footerPrimary": "ግርጌ",
+  "plugin.enableOptions.region.options.footerSecondary": "ሁለተኛ ግርጌ"
+}

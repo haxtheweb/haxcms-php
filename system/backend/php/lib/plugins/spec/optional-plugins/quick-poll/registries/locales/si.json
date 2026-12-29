@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ක්ෂණික මත විමසුම",
+  "plugin.description": "සේවාදායකයේ ඡන්ද ගණන් කරන මත විමසුම් කොටසක්; මත විමසුම ඉඩ දෙන විට සිසුන්ට ප්‍රතිඵල සහ සංස්කාරකවරුන්ට යළි පිහිටුවීමක් ඇත.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් ද මත විමසුම පෙන්වා පාඨකයාගේ ඡන්දය එම බ්‍රවුසරයේ තබා ගනී; ඡන්ද ගණන් කිරීමට සහ ප්‍රතිඵල පෙන්වීමට සේවාදායකය අවශ්‍යයි.",
+  "settings.anonymousVoting.title": "පුරනය නොවී ඡන්දය දීමට අමුත්තන්ට ඉඩ දෙන්න",
+  "settings.anonymousVoting.description": "සක්‍රිය නම්: එක් බ්‍රවුසරයක් එක් වරක් පමණක් ගණන් වන පරිදි අමුත්තාගේ බ්‍රවුසරයට අහඹු යතුරක් ලැබේ (hash එකක් ලෙස පමණක් ගබඩා වේ). අක්‍රිය නම්: පුරනය වූ අයට පමණක් ඡන්දය දිය හැක",
+  "settings.maxPerHour.title": "පැයකට උපරිම ඡන්ද",
+  "settings.maxPerHour.description": "සමස්ත අඩවියටම අධික ගලා ඒමෙන් ආරක්ෂාවක්; කවුරු ඡන්දය දුන්නාද යන්න සටහන් නොකර ගණන් කරයි. 0 මගින් එය අක්‍රිය වේ",
+  "admin.panel.title": "ක්ෂණික මත විමසුම",
+  "admin.panel.group": "අන්තර්ගතය",
+  "dashboard.quick-poll-clear.label": "මත විමසුම් ඡන්ද හිස් කරන්න",
+  "dashboard.quick-poll-clear.action.confirm": "මෙම පිටුවේ මත විමසුම්වල සෑම ඡන්දයක්ම හිස් කරන්නද? ඉන්පසු මිනිසුන්ට නැවත ඡන්දය දිය හැක.",
+  "dashboard.quick-poll-clear.action.done": "හිස් කළ ඡන්ද ගණන: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "මත විමසුම්",
+  "dashboard.quick-poll-insights.action.title": "මත විමසුම් ප්‍රතිඵල",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ඡන්ද ඇති මත විමසුම්"
+}

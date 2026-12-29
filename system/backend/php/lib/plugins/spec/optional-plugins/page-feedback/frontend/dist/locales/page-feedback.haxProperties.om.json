@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Yaada fuula irratti",
+    "description": "Fuulli sun gargaaree akka ta'e dubbistoota gaafata, deebii isaaniis garee marsariitiitti erga"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Gaaffii",
+        "description": "Yoo duwwaa dhiifame gaaffii marsariitii"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Qabduu «Eeyyee»",
+        "description": "Yoo duwwaa dhiifame moggaasa marsariitii"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Qabduu «Lakki»",
+        "description": "Yoo duwwaa dhiifame moggaasa marsariitii"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Saanduqa yaadaa dhoksi"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Dubbisaan daawwannaa sana keessatti irra deebi'ee akka deebisu hayyami"
+      }
+    ]
+  }
+}

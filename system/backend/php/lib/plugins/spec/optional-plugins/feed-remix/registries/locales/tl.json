@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Pinagsasama-sama sa isang view ang pinakabagong post mula sa mga RSS at Atom feed ng ibang site.",
+  "plugin.staticFallback": "Ipinapakita ng mga static na kopya kung ano ang naroon noong huling paglathala.",
+  "settings.feeds.title": "Mga feed",
+  "settings.feeds.description": "Ang address ng isang RSS o Atom feed sa bawat linya",
+  "settings.minutes.title": "Minuto sa pagitan ng pagsuri",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Nilalaman"
+}

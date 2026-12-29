@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "ສົ່ງຂໍ້ຄວາມ JSON ທີ່ລົງລາຍເຊັນໄປຫາ URL ຂອງທ່ານເອງ ທຸກຄັ້ງທີ່ໜ້າ ຫຼື ເວັບໄຊມີການປ່ຽນແປງ.",
+  "settings.endpoints.title": "ສົ່ງໄປຫາ",
+  "settings.endpoints.description": "ໜຶ່ງ URL https ຕໍ່ແຖວ",
+  "settings.secret.title": "ລະຫັດລັບສຳລັບລົງລາຍເຊັນ",
+  "settings.secret.description": "ແຕ່ລະຂໍ້ຄວາມມີ X-HAX-Signature: sha256=<HMAC of the body>"
+}

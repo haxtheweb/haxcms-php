@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-stig",
+  "plugin.description": "Vísir Lighthouse-stigini hjá Google fyri ferð, atkomuligheit, bestu mannagongdir og SEO í SEO-stillingunum. Krevur ein ókeypis API-lykil frá Google, sum verður verandi á ambætaranum.",
+  "settings.apiKey.title": "API-lykil til PageSpeed Insights",
+  "settings.apiKey.description": "Ókeypis frá Google Cloud-stýriborðinum: tendra PageSpeed Insights API og ger síðan ein lykil. Avmarka lykilin til hetta API. Verður goymdur á ambætaranum; verður ongantíð sendur til kagar."
+}

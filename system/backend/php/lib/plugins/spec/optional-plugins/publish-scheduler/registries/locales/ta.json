@@ -1,0 +1,8 @@
+{
+  "plugin.title": "வெளியீட்டுத் திட்டமிடல்",
+  "plugin.description": "ஆசிரியர்கள் குறிக்கும் நேரங்களில் பக்கங்களை வெளியிடுகிறது, வெளியீட்டிலிருந்து நீக்குகிறது.",
+  "settings.timeZone.title": "நேர மண்டலம்",
+  "settings.timeZone.description": "நீங்கள் உள்ளிடும் நேரங்களுக்கான மண்டலம், எ.கா. America/New_York",
+  "admin.panel.title": "வெளியீட்டுத் திட்டமிடல்",
+  "admin.panel.group": "உள்ளடக்கம்"
+}

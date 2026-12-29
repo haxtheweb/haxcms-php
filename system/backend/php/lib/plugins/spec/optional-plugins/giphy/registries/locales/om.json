@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Gulaalaa keessaa Giphy irraa barbaada, suuraawwan sochoo'an galcha. Furtuun API sarvara irratti hafa.",
+  "settings.apiKey.title": "Furtuu API Giphy",
+  "settings.apiKey.description": "Sarvara irratti kuufama; gara biraawzaroota gonkumaa hin ergamu"
+}

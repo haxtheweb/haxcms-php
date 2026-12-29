@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kursused",
+  "plugin.description": "Lisab saidile SCORM-paketi ja esitab seda lehel, jättes meelde iga õppija järje ja tulemuse.",
+  "plugin.staticFallback": "Staatilised koopiad esitavad kursusi ja jätavad iga õppija järje meelde tema brauseris; paketi lisamiseks on vaja serverit.",
+  "admin.panel.title": "SCORM-kursused",
+  "admin.panel.group": "Sisu",
+  "merlin.scorm-add-course.option.title": "Lisa SCORM-kursus",
+  "merlin.scorm-add-course.option.value.placeholder": "Otsi sellelt saidilt kursust"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "מגן ספאם",
+  "plugin.description": "דוחה תגובות עם יותר מדי קישורים ומשאיר בהמתנה לבדיקה תגובות עם מילים חסומות.",
+  "settings.maxLinks.title": "מספר הקישורים המותר בתגובה",
+  "settings.blockedWords.title": "השארה בהמתנה של תגובות שמכילות",
+  "settings.blockedWords.description": "מילה או ביטוי אחד בכל שורה; תגובות תואמות ממתינות לבדיקה"
+}

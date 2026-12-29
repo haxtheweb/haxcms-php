@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ffrydiau RSS ac Atom",
+  "plugin.description": "Yn cyhoeddi rss.xml ac atom.xml gyda'r tudalennau diweddaraf, fel y gall darllenwyr ddilyn y wefan.",
+  "settings.limit.title": "Tudalennau yn y ffrwd",
+  "settings.limit.description": "Y tudalennau diweddaraf yn ôl dyddiad creu",
+  "settings.fullContent.title": "Cynnwys llawn y dudalen yn Atom",
+  "settings.fullContent.description": "Wedi diffodd: dim ond y crynodeb y mae Atom yn ei gario"
+}

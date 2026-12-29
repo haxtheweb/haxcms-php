@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Siteleri karşılaştır",
+  "plugin.description": "Benzer sitelerin sayfa sayfa nasıl farklılaştığını ve hangisinin büyük olasılıkla asıl site olduğunu gösterir. Hiçbir siteyi değiştirmez.",
+  "admin.panel.title": "Siteleri karşılaştır",
+  "admin.panel.group": "Yönetim"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Zoek op Unsplash vanuit de editor en voeg vrije foto's in. De toegangssleutel blijft op de server.",
+  "settings.apiKey.title": "Unsplash-toegangssleutel",
+  "settings.apiKey.description": "Wordt op de server bewaard; nooit naar browsers gestuurd"
+}

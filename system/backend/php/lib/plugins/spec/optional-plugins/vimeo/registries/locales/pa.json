@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ Vimeo 'ਤੇ ਖੋਜੋ ਅਤੇ ਵੀਡੀਓ ਪਾਓ। ਐਕਸੈਸ ਟੋਕਨ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
+  "settings.apiKey.title": "Vimeo ਐਕਸੈਸ ਟੋਕਨ",
+  "settings.apiKey.description": "ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ"
+}

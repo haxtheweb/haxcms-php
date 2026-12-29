@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Omondo peteĩ JSON marandu oñemboheraguapýva nde URL teépe peteĩ kuatiarogue térã tenda iñambue vove.",
+  "settings.endpoints.title": "Emondo",
+  "settings.endpoints.description": "Peteĩ https URL peteĩteĩ líneape",
+  "settings.secret.title": "Ñemboheraguapy ñemiguã",
+  "settings.secret.description": "Peteĩteĩ marandu ogueraha X-HAX-Signature: sha256=<HMAC of the body>"
+}

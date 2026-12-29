@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Protokoll",
+  "plugin.description": "Féiert eng Geschicht vun de Warnungen a Feeler um Server vun HAXcms a senge Pluginen, mat engem Schierm fir duerchzebliederen, ze läschen an ze exportéieren.",
+  "settings.maxEntries.title": "Anträg, déi behale ginn",
+  "settings.maxEntries.description": "Doriwwer eraus ginn déi eelst Anträg ewechgehäit",
+  "settings.level.title": "Niddregsten Niveau, dee behale gëtt",
+  "settings.level.description": "Standardméisseg Warnungen a Feeler; Info hält alles, fir eng lokal Installatioun am Aen ze behalen, während Dir schafft",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Warnungen",
+  "settings.level.options.error": "Feeler",
+  "settings.traces.title": "Spueren ophuelen",
+  "settings.traces.description": "D'Spuer vun all Transaktioun behalen: all Hook, de Späicherberäich, d'Spär vum Site an all geliesen oder geschriwwe Fichier. Fir eng lokal Installatioun oder eng Testinstallatioun, während Dir schafft; standardméisseg aus",
+  "settings.maxTraces.title": "Spueren, déi behale ginn",
+  "settings.maxTraces.description": "Doriwwer eraus ginn déi eelst Spueren ewechgehäit",
+  "admin.panel.title": "Protokoll",
+  "admin.panel.group": "Administratioun"
+}

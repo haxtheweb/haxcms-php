@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Allichanamanta Flickr nisqapi maskay, licenciaman hina akllasqa fotokunata churay. API llaveqa servidorpim qhipan.",
+  "settings.apiKey.title": "Flickr API llave",
+  "settings.apiKey.description": "Servidorpi waqaychasqa; manam hayk'appas navegadorkunaman apachisqachu"
+}

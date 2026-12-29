@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ile dağıtım",
+  "plugin.description": "Siteyi \"Deploy now\" düğmesiyle veya her kaydetmeden sonra rsync ile kendi web sunucunuza kopyalar.",
+  "settings.target.title": "Hedef",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH bağlantı noktası",
+  "settings.privateKey.title": "SSH özel anahtarı",
+  "settings.privateKey.description": "Yalnızca sunucuda saklanır ve bir daha gösterilmez",
+  "settings.deployOnCommit.title": "Her kaydetmeden sonra dağıt",
+  "settings.deployOnCommit.description": "Her değişiklik kaydedildiğinde siteyi kopyalar",
+  "settings.dryRun.title": "Deneme çalıştırması",
+  "settings.dryRun.description": "Kopyalamadan, nelerin kopyalanacağını göster",
+  "admin.panel.title": "rsync ile dağıtım",
+  "admin.panel.group": "Yayımlama"
+}

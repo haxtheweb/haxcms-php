@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lar andre apper handle på vegne av en person med token personen godkjenner, avgrensede og mulige å trekke tilbake, i stedet for med passordet.",
+  "settings.issuer.title": "Utsteder-URL",
+  "settings.issuer.description": "Den offentlige basis-URL-en til dette HAXcms (https://cms.example.edu). Påkrevd: kjernen har ennå ingen offentlig URL på systemnivå å lese",
+  "settings.accessTokenMinutes.title": "Levetid for tilgangstoken (minutter)",
+  "settings.accessTokenMinutes.description": "Kort med vilje; klientene fornyer",
+  "settings.refreshTokenDays.title": "Levetid for fornyelsestoken (dager)",
+  "settings.refreshTokenDays.description": "Hver bruk erstatter fornyelsestokenet (rotasjon)",
+  "settings.dynamicRegistration.title": "La apper registrere seg selv",
+  "settings.dynamicRegistration.description": "RFC 7591. Trengs av koblinger som ikke kan forhåndsregistreres; av til du velger det",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrasjon"
+}

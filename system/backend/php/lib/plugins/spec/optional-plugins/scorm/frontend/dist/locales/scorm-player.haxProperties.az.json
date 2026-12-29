@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kursu",
+    "description": "Səhifədə oynadılan və hər tələbənin qaldığı yeri və nəticəsini saxlayan SCORM dərsi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Başlıq",
+        "description": "Kursun üstündə göstərilir. Paketin öz başlığından istifadə etmək üçün boş saxlayın."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Kursun oynadıldığı sahənin forması.",
+        "options": {
+          "wide": "Enli (16:9)",
+          "classic": "Klassik (4:3)",
+          "tall": "Hündür, sürüşdürülən kurs üçün"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurs ID-si",
+        "description": "Bu blokun saytın SCORM kurslarından hansını göstərdiyi. Merlin-dən SCORM kursu əlavə et ilə kurs əlavə edin."
+      }
+    ]
+  }
+}

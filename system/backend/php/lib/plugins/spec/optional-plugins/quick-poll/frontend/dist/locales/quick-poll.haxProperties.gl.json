@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Enquisa",
+    "description": "Unha pregunta sen resposta correcta, na que o interesante é ver como respondeu cadaquén."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pregunta",
+        "description": "O que se lle pregunta a todo o mundo. Non hai resposta correcta."
+      },
+      {
+        "property": "options",
+        "title": "Opcións",
+        "description": "As opcións que se poden votar. Engade polo menos dúas.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opción"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Os resultados móstranse",
+        "description": "Cando ve un estudante o que votaron os demais.",
+        "options": {
+          "after": "Despois de votar",
+          "closed": "Cando peche a enquisa",
+          "never": "Só ao docente"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Peche",
+        "description": "Data e hora na que remata a votación. Déixao baleiro para unha enquisa que siga aberta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permitir cambiar o voto",
+        "description": "Permitir que un estudante cambie o seu voto durante a mesma visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Enderezo dos resultados",
+        "description": "Déixao baleiro nun sitio HAXcms: o complemento «Enquisa rápida» pon o seu propio enderezo. Se non, un enderezo http ou https que conte os votos e responda cos totais."
+      }
+    ]
+  }
+}

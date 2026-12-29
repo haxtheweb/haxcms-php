@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Qasja MCP",
+  "plugin.description": "U lejon agjentëve të IA-së që miratoni ta përdorin këtë HAXcms përmes MCP, vetëm për lexim, përveç nëse lejoni ndryshime.",
+  "settings.serverUrl.title": "URL-ja e serverit MCP",
+  "settings.serverUrl.description": "URL-ja publike e serverit tuaj haxcms-mcp. Tokenët lëshohen vetëm për këtë adresë",
+  "settings.readOnly.title": "Agjentët mund vetëm të lexojnë",
+  "settings.readOnly.description": "Ndezur si parazgjedhje. Fikeni për t'u lejuar agjentëve që miratoni të ndryshojnë, krijojnë dhe fshijnë përmbajtje, secilin veprim vetëm nëse e miratoni edhe atë"
+}

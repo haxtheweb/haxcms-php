@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Sykje op Vimeo fanút de bewurker en foegje fideo's yn. It tagongstoken bliuwt op de server.",
+  "settings.apiKey.title": "Vimeo-tagongstoken",
+  "settings.apiKey.description": "Wurdt op de server bewarre; nea nei browsers stjoerd"
+}

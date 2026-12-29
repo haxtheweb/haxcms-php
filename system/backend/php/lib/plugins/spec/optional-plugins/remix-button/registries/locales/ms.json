@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Butang Adun semula dengan HAX",
+  "plugin.description": "Menambah butang “Adun semula dengan HAX” pada pengaki setiap halaman, supaya pelawat boleh membuka salinan laman dalam HAX apabila lesennya membenarkan.",
+  "plugin.enableOptions.region.title": "Kedudukan butang",
+  "plugin.enableOptions.region.description": "Kawasan pengaki pada tema laman. Kebanyakan tema mempunyai pengaki utama; sesetengahnya turut mempunyai pengaki kedua.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pengaki",
+  "plugin.enableOptions.region.options.footerSecondary": "Pengaki kedua"
+}

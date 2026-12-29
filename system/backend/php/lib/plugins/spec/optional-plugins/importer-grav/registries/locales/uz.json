@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Grav’dan import qilish",
+  "plugin.description": "Grav saytini (GitHub repozitoriysi yoki uning zip fayli) har bir sahifa jildi bitta sahifa boʻladigan yangi saytga aylantiradi."
+}

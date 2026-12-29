@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-Kurs",
+    "description": "Eine SCORM-Lektion, die auf der Seite läuft und Stand und Ergebnis aller Lernenden speichert."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titel",
+        "description": "Wird über dem Kurs angezeigt. Leer lassen für den Titel, den das Paket selbst mitbringt."
+      },
+      {
+        "property": "shape",
+        "title": "Form",
+        "description": "Die Form des Bereichs, in dem der Kurs läuft.",
+        "options": {
+          "wide": "Breit (16:9)",
+          "classic": "Klassisch (4:3)",
+          "tall": "Hoch, für einen Kurs, der scrollt"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurs-ID",
+        "description": "Welcher SCORM-Kurs dieser Website hier angezeigt wird. Einen Kurs fügst du in Merlin mit „SCORM-Kurs hinzufügen“ hinzu."
+      }
+    ]
+  }
+}

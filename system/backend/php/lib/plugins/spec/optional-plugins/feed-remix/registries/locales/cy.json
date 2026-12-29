@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Yn dod â'r postiadau diweddaraf o ffrydiau RSS ac Atom gwefannau eraill ynghyd mewn un wedd.",
+  "plugin.staticFallback": "Mae copïau statig yn dangos yr hyn oedd yno adeg y cyhoeddi diwethaf.",
+  "settings.feeds.title": "Ffrydiau",
+  "settings.feeds.description": "Cyfeiriad un ffrwd RSS neu Atom ar bob llinell",
+  "settings.minutes.title": "Munudau rhwng gwiriadau",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Cynnwys"
+}

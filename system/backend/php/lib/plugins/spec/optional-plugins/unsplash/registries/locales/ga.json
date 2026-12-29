@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Cuardaigh Unsplash ón eagarthóir agus cuir isteach grianghraif oscailte. Fanann an eochair rochtana ar an bhfreastalaí.",
+  "settings.apiKey.title": "Eochair rochtana Unsplash",
+  "settings.apiKey.description": "Stóráilte ar an bhfreastalaí; ní sheoltar chuig brabhsálaithe riamh í"
+}

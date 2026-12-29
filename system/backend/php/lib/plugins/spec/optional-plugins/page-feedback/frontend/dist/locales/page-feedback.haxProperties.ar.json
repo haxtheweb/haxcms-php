@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ملاحظات حول الصفحة",
+    "description": "تسأل القرّاء هل أفادتهم الصفحة، وترسل إجابتهم إلى فريق الموقع"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "السؤال",
+        "description": "يُستخدم سؤال الموقع إذا تُرك فارغًا"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "زر «نعم»",
+        "description": "تُستخدم تسمية الموقع إذا تُرك فارغًا"
+      },
+      {
+        "attribute": "no-label",
+        "title": "زر «لا»",
+        "description": "تُستخدم تسمية الموقع إذا تُرك فارغًا"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "إخفاء مربع التعليق"
+      },
+      {
+        "attribute": "repeat",
+        "title": "السماح للقارئ بالإجابة مرة أخرى في الزيارة نفسها"
+      }
+    ]
+  }
+}

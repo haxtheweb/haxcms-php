@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS და Atom არხები",
+  "plugin.description": "აქვეყნებს rss.xml და atom.xml ფაილებს უახლესი გვერდებით, რათა მკითხველებმა საიტს თვალი ადევნონ.",
+  "settings.limit.title": "გვერდები არხში",
+  "settings.limit.description": "შექმნის თარიღის მიხედვით უახლესი გვერდები",
+  "settings.fullContent.title": "გვერდის სრული შიგთავსი Atom-ში",
+  "settings.fullContent.description": "გამორთული: Atom მხოლოდ მოკლე შინაარსს შეიცავს"
+}

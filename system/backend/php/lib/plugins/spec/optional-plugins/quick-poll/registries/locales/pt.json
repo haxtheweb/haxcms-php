@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Enquete rápida",
+  "plugin.description": "Um bloco de enquete cujos votos são contados no servidor, com resultados para os alunos quando a enquete permite e uma opção de zerar para os editores.",
+  "plugin.staticFallback": "As cópias estáticas continuam mostrando a enquete e guardam o voto do leitor naquele navegador; contar votos e mostrar resultados exigem o servidor.",
+  "settings.anonymousVoting.title": "Permitir que visitantes votem sem entrar",
+  "settings.anonymousVoting.description": "Ligado: o navegador de cada visitante recebe uma chave aleatória para que um navegador conte uma só vez (armazenada apenas como hash). Desligado: somente pessoas conectadas podem votar",
+  "settings.maxPerHour.title": "Máximo de votos por hora",
+  "settings.maxPerHour.description": "Uma proteção contra enxurradas para o site inteiro, contada sem registrar quem votou. 0 desativa",
+  "admin.panel.title": "Enquete rápida",
+  "admin.panel.group": "Conteúdo",
+  "dashboard.quick-poll-clear.label": "Limpar votos das enquetes",
+  "dashboard.quick-poll-clear.action.confirm": "Limpar todos os votos das enquetes desta página? As pessoas poderão votar de novo depois.",
+  "dashboard.quick-poll-clear.action.done": "Votos apagados: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Enquetes",
+  "dashboard.quick-poll-insights.action.title": "Resultados das enquetes",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Enquetes com votos"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Viðhaldsstilling",
+  "plugin.description": "Sýnir gestum viðhaldssíðu og gerir hlé á aðgerðum viðbóta og tímasettum verkum meðan stjórnendur vinna.",
+  "settings.on.title": "Viðhaldsstilling virk",
+  "settings.message.title": "Skilaboð til gesta",
+  "settings.pauseJobs.title": "Gera hlé á tímasettum verkum"
+}

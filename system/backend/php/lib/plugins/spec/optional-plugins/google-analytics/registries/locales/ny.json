@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Imawonjezera Google Analytics m'masamba osindikizidwa mlendo atavomereza, pogwiritsa ntchito ID ya muyezo yoikidwa pa webusayiti iliyonse.",
+  "settings.measurementId.title": "ID ya Google Analytics",
+  "settings.measurementId.description": "ID yanu ya muyezo (G-XXXXXXXXXX, kapena UA-XXXXX-Y yakale). Analytics imatseguka alendo atavomereza okha."
+}

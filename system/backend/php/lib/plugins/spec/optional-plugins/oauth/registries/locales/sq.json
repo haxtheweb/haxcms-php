@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "U lejon aplikacioneve të tjera të veprojnë në emër të një personi me tokenë që ai i miraton, me fushëveprim të kufizuar dhe të revokueshëm, në vend të fjalëkalimit të tij.",
+  "settings.issuer.title": "URL-ja e lëshuesit",
+  "settings.issuer.description": "URL-ja bazë publike e këtij HAXcms (https://cms.example.edu). E detyrueshme: bërthama ende nuk ka URL publike në nivel sistemi për ta lexuar",
+  "settings.accessTokenMinutes.title": "Kohëzgjatja e tokenëve të qasjes (minuta)",
+  "settings.accessTokenMinutes.description": "E shkurtër me qëllim; klientët i rifreskojnë vetë",
+  "settings.refreshTokenDays.title": "Kohëzgjatja e tokenëve të rifreskimit (ditë)",
+  "settings.refreshTokenDays.description": "Çdo përdorim e zëvendëson tokenin e rifreskimit (rrotullim)",
+  "settings.dynamicRegistration.title": "Lejo që aplikacionet të regjistrohen vetë",
+  "settings.dynamicRegistration.description": "RFC 7591. Nevojitet për lidhësit që nuk mund të pararegjistrohen; fikur derisa ta zgjidhni ju",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrimi"
+}

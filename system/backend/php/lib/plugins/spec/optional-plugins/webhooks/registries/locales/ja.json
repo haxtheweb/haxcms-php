@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "ページやサイトが変更されるたびに、署名付きの JSON メッセージを指定した URL に送ります。",
+  "settings.endpoints.title": "送信先",
+  "settings.endpoints.description": "1 行に 1 つの https URL",
+  "settings.secret.title": "署名用シークレット",
+  "settings.secret.description": "各メッセージには X-HAX-Signature: sha256=<HMAC of the body> が付きます"
+}

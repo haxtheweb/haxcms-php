@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Омогућава претрагу YouTube-а из уређивача и уметање видео-снимака, као и увид у њихово трајање и титлове у „Извештајима“. API кључ остаје на серверу.",
+  "settings.apiKey.title": "YouTube Data API кључ",
+  "settings.apiKey.description": "Из Google Cloud конзоле (YouTube Data API v3). Чува се на серверу; никада се не шаље прегледачима."
+}

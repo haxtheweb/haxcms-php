@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Taruka",
+    "description": "Tarukan wannan gidan yanar gizo: abin da ke tafe, jadawali, wata ko taro guda, kullum a sabunce."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Kanun labari",
+        "description": "Sunan wannan jadawali."
+      },
+      {
+        "property": "layout",
+        "title": "Shimfiɗa",
+        "description": "Masu zuwa gajeren jeri ne; jadawali yana haɗa taruka bisa rana; wata kalanda ne.",
+        "options": {
+          "upcoming": "Masu zuwa",
+          "agenda": "Jadawali",
+          "month": "Wata",
+          "event": "Taro guda"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Ƙungiya",
+        "description": "Wannan tawaga, sashe ko layi kaɗai, kamar yadda aka rubuta a allon Taruka. Idan babu komai, za a nuna duka."
+      },
+      {
+        "property": "category",
+        "title": "Rukuni",
+        "description": "Wannan rukuni kaɗai. Idan babu komai, za a nuna duka."
+      },
+      {
+        "property": "limit",
+        "title": "Guda nawa",
+        "description": "Mafi yawan tarukan da za a jera a lokaci ɗaya."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Taro",
+        "description": "Ga Taro guda: id ɗinsa. Idan babu komai, za a nuna na gaba."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ɓoye mahaɗin rajista"
+      }
+    ]
+  }
+}

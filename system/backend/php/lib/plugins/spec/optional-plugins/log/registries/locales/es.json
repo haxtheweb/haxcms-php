@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Registro",
+  "plugin.description": "Guarda un historial de advertencias y errores del servidor de HAXcms y sus complementos, con una pantalla para recorrerlo, borrarlo y exportarlo.",
+  "settings.maxEntries.title": "Entradas que se conservan",
+  "settings.maxEntries.description": "Al superar este número se eliminan las entradas más antiguas",
+  "settings.level.title": "Nivel mínimo que se conserva",
+  "settings.level.description": "Advertencias y errores de forma predeterminada; «Información» lo guarda todo, para vigilar una instalación local mientras trabajas",
+  "settings.level.options.info": "Información",
+  "settings.level.options.warn": "Advertencias",
+  "settings.level.options.error": "Errores",
+  "settings.traces.title": "Grabar trazas",
+  "settings.traces.description": "Guardar la traza de cada transacción: cada hook, el ámbito de almacenamiento, el bloqueo del sitio y cada archivo leído o escrito. Para una instalación local o un despliegue de prueba mientras trabajas; desactivado de forma predeterminada",
+  "settings.maxTraces.title": "Trazas que se conservan",
+  "settings.maxTraces.description": "Al superar este número se eliminan las trazas más antiguas",
+  "admin.panel.title": "Registro",
+  "admin.panel.group": "Administración"
+}

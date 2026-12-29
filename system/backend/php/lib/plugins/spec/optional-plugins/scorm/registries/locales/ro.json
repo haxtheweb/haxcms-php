@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Cursuri SCORM",
+  "plugin.description": "Adaugă un pachet SCORM într-un site și îl redă pe o pagină, păstrând locul și rezultatul fiecărui cursant.",
+  "plugin.staticFallback": "Copiile statice redau cursurile și păstrează locul fiecărui cursant în browserul său; pentru adăugarea unui pachet este nevoie de server.",
+  "admin.panel.title": "Cursuri SCORM",
+  "admin.panel.group": "Conținut",
+  "merlin.scorm-add-course.option.title": "Adaugă curs SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Găsește un curs pe acest site"
+}

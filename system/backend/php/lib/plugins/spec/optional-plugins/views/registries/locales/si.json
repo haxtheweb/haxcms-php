@@ -1,0 +1,8 @@
+{
+  "plugin.title": "දසුන්",
+  "plugin.description": "ඕනෑම පිටුවකට පෙන්විය හැකි වන පරිදි අඩවියක පිටු, ටැග් සහ වෙනත් මූලාශ්‍රවල ලැයිස්තු සුරකියි.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් අවසන් ප්‍රකාශනයේදී තිබූ දේ පෙන්වයි.",
+  "admin.panel.title": "දසුන්",
+  "admin.panel.group": "අන්තර්ගතය",
+  "dashboard.views-menu.label": "දසුන්"
+}

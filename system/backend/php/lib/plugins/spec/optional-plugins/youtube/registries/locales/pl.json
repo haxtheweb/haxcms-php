@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Wyszukuj w YouTube z poziomu edytora i wstawiaj filmy, a w Raportach sprawdzaj ich długość i napisy. Klucz API pozostaje na serwerze.",
+  "settings.apiKey.title": "Klucz YouTube Data API",
+  "settings.apiKey.description": "Z konsoli Google Cloud (YouTube Data API v3). Przechowywany na serwerze; nigdy nie jest wysyłany do przeglądarek."
+}

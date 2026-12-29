@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Szybka ankieta",
+  "plugin.description": "Blok ankiety, w której głosy są liczone na serwerze, z wynikami dla uczniów, gdy ankieta na to pozwala, i z zerowaniem dla redaktorów.",
+  "plugin.staticFallback": "Kopie statyczne nadal pokazują ankietę i zachowują głos czytelnika w danej przeglądarce; liczenie głosów i pokazywanie wyników wymaga serwera.",
+  "settings.anonymousVoting.title": "Pozwól odwiedzającym głosować bez logowania",
+  "settings.anonymousVoting.description": "Włączone: przeglądarka odwiedzającego otrzymuje losowy klucz, aby jedna przeglądarka była liczona raz (przechowywany tylko jako skrót). Wyłączone: głosować mogą tylko osoby zalogowane",
+  "settings.maxPerHour.title": "Najwięcej głosów na godzinę",
+  "settings.maxPerHour.description": "Ochrona przed zalewem dla całej witryny; liczy bez zapisywania, kto głosował. 0 ją wyłącza",
+  "admin.panel.title": "Szybka ankieta",
+  "admin.panel.group": "Treść",
+  "dashboard.quick-poll-clear.label": "Wyczyść głosy w ankietach",
+  "dashboard.quick-poll-clear.action.confirm": "Wyczyścić wszystkie głosy w ankietach na tej stronie? Potem można będzie głosować ponownie.",
+  "dashboard.quick-poll-clear.action.done": "Wyczyszczone głosy: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ankiety",
+  "dashboard.quick-poll-insights.action.title": "Wyniki ankiet",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ankiety z głosami"
+}

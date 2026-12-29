@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Circate nant'à Flickr da l'editore è inserite fotò, filtrate secondu a licenza. A chjave API ferma nant'à u servitore.",
+  "settings.apiKey.title": "Chjave API Flickr",
+  "settings.apiKey.description": "Cunservata nant'à u servitore; mai mandata à i navigatori"
+}

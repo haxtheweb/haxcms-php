@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Caută Pokémon din editor și inserează-i ca fișe interactive cu statistici, abilități și strigăte.",
+  "settings.apiBase.title": "Adresa PokeAPI",
+  "settings.apiBase.description": "Lasă https://pokeapi.co/api/v2, dacă nu rulezi propria copie a PokeAPI",
+  "settings.apiKey.title": "Cheia oglinzii",
+  "settings.apiKey.description": "Doar pentru o oglindă găzduită de tine care cere o cheie. PokeAPI în sine nu are nevoie de cheie. Stocată pe server, trimisă doar oglinzii",
+  "settings.apiKeyHeader.title": "Antetul pentru cheia oglinzii",
+  "settings.apiKeyHeader.description": "Antetul cererii din care oglinda citește cheia",
+  "settings.cacheHours.title": "Păstrează lista de Pokémon timp de (ore)",
+  "settings.cacheHours.description": "PokeAPI cere clienților să folosească memoria cache. Căutările folosesc lista stocată până când ajunge la această vechime"
+}

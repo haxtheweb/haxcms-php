@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Evenementen",
+  "plugin.description": "Bewaart de evenementen en locaties van een site op één plek, toont ze op elke pagina en laat mensen zich erop abonneren in hun eigen agenda.",
+  "plugin.staticFallback": "Statische kopieën tonen de evenementen en bevatten de agendabestanden zoals ze bij de laatste publicatie waren; voor het bewerken van evenementen is de server nodig.",
+  "settings.timeZone.title": "Tijdzone",
+  "settings.timeZone.description": "De tijdzone waarin tijden worden ingevoerd en getoond, zoals America/New_York",
+  "admin.panel.title": "Evenementen",
+  "admin.panel.group": "Inhoud"
+}

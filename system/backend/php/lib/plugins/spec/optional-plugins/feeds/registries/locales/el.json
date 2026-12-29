@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ροές RSS και Atom",
+  "plugin.description": "Δημοσιεύει τα rss.xml και atom.xml με τις νεότερες σελίδες, ώστε οι αναγνώστες να μπορούν να παρακολουθούν τον ιστότοπο.",
+  "settings.limit.title": "Σελίδες στη ροή",
+  "settings.limit.description": "Οι νεότερες σελίδες κατά ημερομηνία δημιουργίας",
+  "settings.fullContent.title": "Πλήρες περιεχόμενο σελίδας στο Atom",
+  "settings.fullContent.description": "Ανενεργό: το Atom περιέχει μόνο την περίληψη"
+}

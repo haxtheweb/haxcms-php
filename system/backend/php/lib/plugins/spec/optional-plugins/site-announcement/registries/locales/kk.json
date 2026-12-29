@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Сайт хабарландыруы",
+  "plugin.description": "Аяқталу күніне дейін кез келген тақырыпта сайттың әр бетінің жоғарғы жағында бір жолдық жаңалық көрсетеді; келушілер оны жаба алады.",
+  "settings.title.title": "Тақырып",
+  "settings.title.description": "Қалың қаріппен берілетін кіріспе тіркес, кәдімгі мәтін (120 таңбаға дейін).",
+  "settings.text.title": "Мәтін",
+  "settings.text.description": "Хабарландыру, кәдімгі мәтін (500 таңбаға дейін).",
+  "settings.link.title": "Сілтеме",
+  "settings.link.description": "Міндетті емес. http(s), mailto немесе осы сайттағы жол.",
+  "settings.linkText.title": "Сілтеме мәтіні",
+  "settings.linkText.description": "Әдепкі мәні: «Толығырақ».",
+  "settings.variant.title": "Стиль",
+  "settings.variant.options.brand": "Бренд",
+  "settings.variant.options.neutral": "Бейтарап",
+  "settings.variant.options.success": "Сәтті",
+  "settings.variant.options.warning": "Ескерту",
+  "settings.variant.options.danger": "Қауіп",
+  "settings.ends.title": "Осы күнге дейін көрсету",
+  "settings.ends.description": "Көрсетілетін соңғы күн (YYYY-MM-DD). Бос болса: алып тасталғанша."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Palyginti svetaines",
+  "plugin.description": "Puslapis po puslapio parodo, kuo skiriasi panašios svetainės ir kuri tikriausiai yra pagrindinė. Niekada nekeičia svetainės.",
+  "admin.panel.title": "Palyginti svetaines",
+  "admin.panel.group": "Administravimas"
+}

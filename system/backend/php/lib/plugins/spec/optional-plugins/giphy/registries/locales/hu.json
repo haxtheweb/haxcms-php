@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Keressen a Giphyn a szerkesztőből, és szúrjon be animált képeket. Az API-kulcs a kiszolgálón marad.",
+  "settings.apiKey.title": "Giphy API-kulcs",
+  "settings.apiKey.description": "A kiszolgálón tárolva; soha nem küldjük el a böngészőknek"
+}

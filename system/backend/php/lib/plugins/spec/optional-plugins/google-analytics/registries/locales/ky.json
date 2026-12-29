@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Конок макулдук бергенден кийин, ар бир сайт үчүн коюлган өлчөө идентификаторун колдонуп, жарыяланган барактарга Google Analytics кошот.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Сиздин өлчөө идентификаторуңуз (G-XXXXXXXXXX же эски UA-XXXXX-Y). Analytics коноктор макулдук бергенден кийин гана жүктөлөт."
+}

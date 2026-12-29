@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Bûyer",
+  "plugin.description": "Bûyer û cihên bûyerên malperê li cihekî digire, wan li her rûpelî nîşan dide û dihêle ku mirov di salnameya xwe de bibin abone.",
+  "plugin.staticFallback": "Kopiyên statîk bûyeran nîşan didin û pelên salnameyê wek ku di weşandina dawîn de bûn dihewînin; ji bo sererastkirina bûyeran server pêwîst e.",
+  "settings.timeZone.title": "Herêma demê",
+  "settings.timeZone.description": "Herêma ku dem tê de têne nivîsandin û nîşandan, mînak America/New_York",
+  "admin.panel.title": "Bûyer",
+  "admin.panel.group": "Naverok"
+}

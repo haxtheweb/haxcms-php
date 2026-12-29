@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Makin PageSpeed",
+  "plugin.description": "Yana nuna makin Lighthouse na Google na sauri, sauƙin amfani ga kowa, hanyoyi mafi kyau da SEO a saitunan SEO. Ana buƙatar maɓallin API na Google na kyauta, wanda yake zama a sabar.",
+  "settings.apiKey.title": "Maɓallin API na PageSpeed Insights",
+  "settings.apiKey.description": "Kyauta daga na'urar sarrafa Google Cloud: kunna PageSpeed Insights API, sannan ka ƙirƙiri maɓalli. Iyakance maɓallin ga wannan API. Ana ajiye shi a sabar; ba a taɓa aika shi zuwa burauza."
+}

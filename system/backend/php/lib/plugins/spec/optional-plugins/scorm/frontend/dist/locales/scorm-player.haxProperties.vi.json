@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Khóa học SCORM",
+    "description": "Bài học SCORM chạy ngay trên trang và lưu vị trí cùng kết quả của từng người học."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Tiêu đề",
+        "description": "Hiện phía trên khóa học. Để trống để dùng tiêu đề do gói tự đặt."
+      },
+      {
+        "property": "shape",
+        "title": "Hình dạng",
+        "description": "Hình dạng của khu vực chạy khóa học.",
+        "options": {
+          "wide": "Rộng (16:9)",
+          "classic": "Cổ điển (4:3)",
+          "tall": "Cao, cho khóa học cần cuộn"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID khóa học",
+        "description": "Khóa học SCORM nào của trang web này được hiển thị. Thêm từ Merlin bằng Thêm khóa học SCORM."
+      }
+    ]
+  }
+}

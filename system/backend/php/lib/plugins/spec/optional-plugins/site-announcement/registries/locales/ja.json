@@ -1,0 +1,20 @@
+{
+  "plugin.title": "サイトのお知らせ",
+  "plugin.description": "どのテーマでも、サイトの全ページの最上部に 1 行のお知らせを終了日まで表示します。訪問者は閉じることができます。",
+  "settings.title.title": "タイトル",
+  "settings.title.description": "冒頭に太字で表示する文です。プレーンテキスト（120 文字以内）。",
+  "settings.text.title": "テキスト",
+  "settings.text.description": "お知らせの本文です。プレーンテキスト（500 文字以内）。",
+  "settings.link.title": "リンク",
+  "settings.link.description": "任意です。http(s)、mailto、またはこのサイト内のパスを指定できます。",
+  "settings.linkText.title": "リンクテキスト",
+  "settings.linkText.description": "初期値は「詳しく見る」です。",
+  "settings.variant.title": "スタイル",
+  "settings.variant.options.brand": "ブランド",
+  "settings.variant.options.neutral": "ニュートラル",
+  "settings.variant.options.success": "成功",
+  "settings.variant.options.warning": "警告",
+  "settings.variant.options.danger": "危険",
+  "settings.ends.title": "表示終了日",
+  "settings.ends.description": "表示する最終日（YYYY-MM-DD）です。空欄の場合は削除するまで表示します。"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spam amachaq",
+  "plugin.description": "Nisyu t'inkiyuq rimariykunata mana chaskin, hark'asqa simiyuqkunatataq qhawanapaq hap'in.",
+  "settings.maxLinks.title": "Huk rimariypi saqisqa t'inkikuna",
+  "settings.blockedWords.title": "Kaykunayuq rimariykunata hap'iy",
+  "settings.blockedWords.description": "Sapa siq'ipi huk simi utaq rimay; tupaq rimariykunaqa qhawanata suyan"
+}

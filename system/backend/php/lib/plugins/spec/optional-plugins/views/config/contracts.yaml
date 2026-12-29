@@ -1,0 +1,16 @@
+# What other plugins can do with views (spec/06, Provider contracts).
+contracts:
+  views.source:
+    description: Offers records a view can list
+    # describe(ctx, {}) -> { title, sources: [{ id, title, fields: [{ name, title, type, show? }] }] }
+    #   title is the plugin's own. A view names the source <plugin id>.<id>. type is text, tags, date (ISO 8601, UTC), number,
+    #   page, link or image; show: false keeps a field for filters and sorting only.
+    # records(ctx, { source, search, live }) -> { records: [{ id, title, <field>: value, search? }] }
+    #   every record the source has; views filters, sorts and cuts them. Only what any visitor may see: a view is public.
+    #   A key that is not one of the source's fields is never sent. search: more text to search in, never sent either, needed
+    #   only when the input's search is true. live: false while files are being written: answer from what is kept, fetch nothing.
+    operations: [describe, records]
+  views.snapshots:
+    description: Writes the files static copies read again, for a source whose records changed on their own
+    # write(ctx, {}) -> { written }
+    operations: [write]

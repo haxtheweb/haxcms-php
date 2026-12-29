@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vefkrókar",
+  "plugin.description": "Sendir undirrituð JSON-skilaboð á þínar eigin vefslóðir í hvert sinn sem síða eða vefurinn breytist.",
+  "settings.endpoints.title": "Senda til",
+  "settings.endpoints.description": "Ein https-slóð í hverri línu",
+  "settings.secret.title": "Undirritunarleyniorð",
+  "settings.secret.description": "Öllum skilaboðum fylgir X-HAX-Signature: sha256=<HMAC of the body>"
+}

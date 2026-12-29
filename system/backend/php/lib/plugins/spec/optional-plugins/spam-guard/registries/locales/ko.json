@@ -1,0 +1,7 @@
+{
+  "plugin.title": "스팸 차단",
+  "plugin.description": "링크가 너무 많은 댓글은 거부하고, 차단 단어가 있는 댓글은 검토를 위해 보류합니다.",
+  "settings.maxLinks.title": "댓글에 허용되는 링크 수",
+  "settings.blockedWords.title": "다음이 포함된 댓글 보류",
+  "settings.blockedWords.description": "한 줄에 단어나 문구 하나씩. 일치하는 댓글은 검토를 기다립니다"
+}

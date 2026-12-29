@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Her gava ku rûpelek an malper diguhere, peyameke JSON a îmzekirî ji URLên te re dişîne.",
+  "settings.endpoints.title": "Ji van re bişîne",
+  "settings.endpoints.description": "Di her rêzê de URLeke https",
+  "settings.secret.title": "Nepeniya îmzekirinê",
+  "settings.secret.description": "Her peyam X-HAX-Signature: sha256=<HMAC of the body> hildigire"
+}

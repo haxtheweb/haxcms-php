@@ -1,0 +1,6 @@
+{
+  "plugin.title": "ពិន្ទុ PageSpeed",
+  "plugin.description": "បង្ហាញពិន្ទុ Lighthouse របស់ Google សម្រាប់ល្បឿន ភាពងាយប្រើសម្រាប់គ្រប់គ្នា ការអនុវត្តល្អបំផុត និង SEO ក្នុងការកំណត់ SEO។ ត្រូវការកូនសោ API របស់ Google ដោយឥតគិតថ្លៃ ដែលស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "កូនសោ API របស់ PageSpeed Insights",
+  "settings.apiKey.description": "ឥតគិតថ្លៃពីកុងសូល Google Cloud៖ បើក PageSpeed Insights API រួចបង្កើតកូនសោ។ កំណត់កូនសោឲ្យប្រើបានតែជាមួយ API នោះ។ រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ។"
+}

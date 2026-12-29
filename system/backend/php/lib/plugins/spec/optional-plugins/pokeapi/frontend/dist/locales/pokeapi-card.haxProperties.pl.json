@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Karta Pokémona",
+    "description": "Pokémon jako interaktywna karta, która obraca się i pokazuje jego statystyki, z PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nazwa lub numer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Zacznij od strony ze statystykami",
+        "description": "Czytelnicy nadal mogą odwrócić kartę"
+      },
+      {
+        "attribute": "lang",
+        "title": "Język tekstów na karcie",
+        "description": "Nazwy, rodzaj i teksty z gry; gdy puste, język strony",
+        "options": {
+          "": "Język strony"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adres PokeAPI",
+        "description": "Tylko dla samodzielnie hostowanej kopii PokeAPI, która nie wymaga klucza (karty wczytują się w przeglądarkach czytelników)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Hľadajte na Unsplash priamo z editora a vkladajte voľne použiteľné fotografie. Prístupový kľúč zostáva na serveri.",
+  "settings.apiKey.title": "Prístupový kľúč Unsplash",
+  "settings.apiKey.description": "Uložený na serveri; do prehliadačov sa nikdy neposiela"
+}

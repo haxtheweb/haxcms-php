@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Wyszukuj Pokémony z poziomu edytora i wstawiaj je jako interaktywne karty ze statystykami, zdolnościami i odgłosami.",
+  "settings.apiBase.title": "Adres PokeAPI",
+  "settings.apiBase.description": "Zostaw https://pokeapi.co/api/v2, chyba że prowadzisz własną kopię PokeAPI",
+  "settings.apiKey.title": "Klucz serwera lustrzanego",
+  "settings.apiKey.description": "Tylko dla samodzielnie hostowanego serwera lustrzanego, który wymaga klucza. Samo PokeAPI nie potrzebuje klucza. Przechowywany na serwerze, wysyłany tylko do serwera lustrzanego",
+  "settings.apiKeyHeader.title": "Nagłówek klucza serwera lustrzanego",
+  "settings.apiKeyHeader.description": "Nagłówek żądania, z którego serwer lustrzany odczytuje klucz",
+  "settings.cacheHours.title": "Przechowuj listę Pokémonów (w godzinach)",
+  "settings.cacheHours.description": "PokeAPI prosi klientów o korzystanie z pamięci podręcznej. Wyszukiwanie używa zapisanej listy, dopóki nie osiągnie ona tego wieku"
+}

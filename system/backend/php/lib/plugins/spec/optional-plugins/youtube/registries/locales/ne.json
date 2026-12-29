@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "सम्पादकबाट YouTube मा खोज्नुहोस् र भिडियो घुसाउनुहोस्, अनि प्रतिवेदनहरूमा तिनको लम्बाइ र क्याप्सन हेर्नुहोस्। API कुञ्जी सर्भरमै रहन्छ।",
+  "settings.apiKey.title": "YouTube Data API कुञ्जी",
+  "settings.apiKey.description": "Google Cloud कन्सोलबाट (YouTube Data API v3)। सर्भरमा राखिन्छ; ब्राउजरमा कहिल्यै पठाइँदैन।"
+}

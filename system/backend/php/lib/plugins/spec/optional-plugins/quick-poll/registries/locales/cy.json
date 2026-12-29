@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Pôl cyflym",
+  "plugin.description": "Bloc pôl y caiff ei bleidleisiau eu cyfrif ar y gweinydd, gyda chanlyniadau i ddysgwyr pan fydd y pôl yn caniatáu ac ailosod i olygyddion.",
+  "plugin.staticFallback": "Mae copïau statig yn dal i ddangos y pôl ac yn cadw pleidlais y darllenydd yn y porwr hwnnw; mae cyfrif pleidleisiau a dangos canlyniadau angen y gweinydd.",
+  "settings.anonymousVoting.title": "Gadael i ymwelwyr bleidleisio heb fewngofnodi",
+  "settings.anonymousVoting.description": "Ymlaen: mae porwr ymwelydd yn cael allwedd ar hap fel bod un porwr yn cyfrif unwaith (wedi'i storio fel hash yn unig). Wedi diffodd: dim ond pobl sydd wedi mewngofnodi all bleidleisio",
+  "settings.maxPerHour.title": "Y nifer fwyaf o bleidleisiau yr awr",
+  "settings.maxPerHour.description": "Amddiffyniad rhag llifeiriant ar gyfer y wefan gyfan, yn cyfrif heb gofnodi pwy bleidleisiodd. Mae 0 yn ei ddiffodd",
+  "admin.panel.title": "Pôl cyflym",
+  "admin.panel.group": "Cynnwys",
+  "dashboard.quick-poll-clear.label": "Clirio pleidleisiau'r pôl",
+  "dashboard.quick-poll-clear.action.confirm": "Clirio pob pleidlais yn y polau ar y dudalen hon? Gall pobl bleidleisio eto wedyn.",
+  "dashboard.quick-poll-clear.action.done": "Cliriwyd {{cleared}} pleidlais",
+  "dashboard.quick-poll-insights.label": "Polau",
+  "dashboard.quick-poll-insights.action.title": "Canlyniadau'r pôl",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Polau gyda phleidleisiau"
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Implementare cu rsync",
+  "plugin.description": "Copiază site-ul pe propriul tău server web cu rsync, de la un buton „Deploy now” sau după fiecare salvare.",
+  "settings.target.title": "Destinație",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Cheie privată SSH",
+  "settings.privateKey.description": "Stocată doar pe server și nu mai este afișată niciodată",
+  "settings.deployOnCommit.title": "Implementează după fiecare salvare",
+  "settings.deployOnCommit.description": "Copiază site-ul de fiecare dată când se salvează o modificare",
+  "settings.dryRun.title": "Simulare",
+  "settings.dryRun.description": "Arată ce s-ar copia, fără a copia",
+  "admin.panel.title": "Implementare cu rsync",
+  "admin.panel.group": "Publicare"
+}

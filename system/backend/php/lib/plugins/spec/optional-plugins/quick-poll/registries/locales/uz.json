@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Tezkor soʻrovnoma",
+  "plugin.description": "Ovozlari serverda sanaladigan, soʻrovnoma ruxsat berganda natijalarni talabalarga koʻrsatadigan va muharrirlar nolga qaytara oladigan soʻrovnoma bloki.",
+  "plugin.staticFallback": "Statik nusxalar soʻrovnomani baribir koʻrsatadi va oʻquvchining ovozini shu brauzerda saqlaydi; ovozlarni sanash va natijalarni koʻrsatish uchun server kerak.",
+  "settings.anonymousVoting.title": "Tashrif buyuruvchilar tizimga kirmasdan ovoz bera oladi",
+  "settings.anonymousVoting.description": "Yoniq: bitta brauzer bir marta sanalishi uchun tashrif buyuruvchining brauzeriga tasodifiy kalit beriladi (faqat xesh sifatida saqlanadi). Oʻchiq: faqat tizimga kirgan odamlar ovoz bera oladi",
+  "settings.maxPerHour.title": "Soatiga eng koʻp ovozlar",
+  "settings.maxPerHour.description": "Butun sayt uchun haddan tashqari koʻp yuborishdan himoya; kim ovoz bergani yozib olinmasdan sanaladi. 0 uni oʻchiradi",
+  "admin.panel.title": "Tezkor soʻrovnoma",
+  "admin.panel.group": "Kontent",
+  "dashboard.quick-poll-clear.label": "Soʻrovnoma ovozlarini tozalash",
+  "dashboard.quick-poll-clear.action.confirm": "Ushbu sahifadagi soʻrovnomalarning barcha ovozlari tozalansinmi? Shundan keyin odamlar qayta ovoz bera oladi.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} ta ovoz tozalandi",
+  "dashboard.quick-poll-insights.label": "Soʻrovnomalar",
+  "dashboard.quick-poll-insights.action.title": "Soʻrovnoma natijalari",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ovoz berilgan soʻrovnomalar"
+}

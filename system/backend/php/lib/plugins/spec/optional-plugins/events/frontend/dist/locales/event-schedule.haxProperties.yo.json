@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Àwọn ìṣẹ̀lẹ̀",
+    "description": "Àwọn ìṣẹ̀lẹ̀ ojú-òpó yìí: ohun tó ń bọ̀, ètò ọjọ́, oṣù kan tàbí ìṣẹ̀lẹ̀ kan, tó bá ìgbà mu nígbà gbogbo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Àkọlé",
+        "description": "Orúkọ tí a ń pe ìṣètò yìí."
+      },
+      {
+        "property": "layout",
+        "title": "Ìtòlẹ́sẹẹsẹ",
+        "description": "Ohun tó ń bọ̀ jẹ́ àtòjọ kúkúrú; ètò ọjọ́ ń to àwọn ìṣẹ̀lẹ̀ sí ọjọ́ kọ̀ọ̀kan; oṣù jẹ́ kàlẹ́ńdà.",
+        "options": {
+          "upcoming": "Ohun tó ń bọ̀",
+          "agenda": "Ètò ọjọ́",
+          "month": "Oṣù",
+          "event": "Ìṣẹ̀lẹ̀ kan"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Ẹgbẹ́",
+        "description": "Ẹgbẹ́, abala tàbí ipa-ọ̀nà yìí nìkan, kọ ọ́ bí ó ṣe wà lórí ojú Àwọn ìṣẹ̀lẹ̀. Tí ó bá ṣófo, yóò fi gbogbo wọn hàn."
+      },
+      {
+        "property": "category",
+        "title": "Ẹ̀ka",
+        "description": "Ẹ̀ka yìí nìkan. Tí ó bá ṣófo, yóò fi gbogbo wọn hàn."
+      },
+      {
+        "property": "limit",
+        "title": "Mélòó",
+        "description": "Iye ìṣẹ̀lẹ̀ tó pọ̀ jùlọ láti tò lẹ́ẹ̀kan."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Ìṣẹ̀lẹ̀",
+        "description": "Fún Ìṣẹ̀lẹ̀ kan: id rẹ̀. Tí ó bá ṣófo, yóò fi èyí tó kàn hàn."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Fi ìjápọ̀ àtẹ̀lé pamọ́"
+      }
+    ]
+  }
+}

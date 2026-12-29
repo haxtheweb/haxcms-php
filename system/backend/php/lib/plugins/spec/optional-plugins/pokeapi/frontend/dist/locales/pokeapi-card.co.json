@@ -1,0 +1,17 @@
+{
+  "loading": "Caricamentu di {name}…",
+  "error": "Ùn s'hè pussutu caricà “{name}”. Verificate u nome o u numeru.",
+  "empty": "Sceglite un Pokémon cù u nome o u numeru.",
+  "hp": "PV",
+  "number": "Numeru {n}",
+  "artwork": "Illustrazione di {name}",
+  "showBack": "Mustrà e statistiche",
+  "showFront": "Mustrà a faccia",
+  "cry": "Sente u so gridu",
+  "stats": "Statistiche di basa",
+  "abilities": "Capacità",
+  "hidden": "piattata",
+  "height": "Altezza",
+  "weight": "Pesu",
+  "types": "Tipi"
+}

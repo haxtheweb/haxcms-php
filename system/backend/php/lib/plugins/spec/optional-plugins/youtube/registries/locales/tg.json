@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Аз муҳаррир дар YouTube ҷустуҷӯ мекунад ва видеоҳо мегузорад, инчунин давомнокӣ ва субтитрҳои онҳоро дар «Ҳисоботҳо» нишон медиҳад. Калиди API дар сервер мемонад.",
+  "settings.apiKey.title": "Калиди YouTube Data API",
+  "settings.apiKey.description": "Аз консоли Google Cloud (YouTube Data API v3). Дар сервер нигоҳ дошта мешавад; ҳеҷ гоҳ ба браузерҳо фиристода намешавад."
+}

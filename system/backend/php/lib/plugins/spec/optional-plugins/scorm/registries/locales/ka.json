@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM კურსები",
+  "plugin.description": "საიტს ამატებს SCORM პაკეტს და უშვებს მას გვერდზე, ინახავს თითოეული სტუდენტის ადგილსა და შედეგს.",
+  "plugin.staticFallback": "სტატიკური ასლები უშვებს კურსებს და თითოეული სტუდენტის ადგილს მის ბრაუზერში ინახავს; პაკეტის დამატებას სერვერი სჭირდება.",
+  "admin.panel.title": "SCORM კურსები",
+  "admin.panel.group": "შიგთავსი",
+  "merlin.scorm-add-course.option.title": "SCORM კურსის დამატება",
+  "merlin.scorm-add-course.option.value.placeholder": "იპოვეთ კურსი ამ საიტზე"
+}

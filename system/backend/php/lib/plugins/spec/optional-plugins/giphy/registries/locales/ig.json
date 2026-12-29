@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Chọọ na Giphy site na ndezi ma tinye foto na-emegharị. Igodo API na-anọ na sava.",
+  "settings.apiKey.title": "Igodo API Giphy",
+  "settings.apiKey.description": "Echekwara na sava; a naghị ezigara ya ihe nchọgharị ma ọlị"
+}

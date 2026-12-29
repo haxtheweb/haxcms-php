@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Guneko iragarkia",
+  "plugin.description": "Albiste-lerro bat erakusten du gune bateko orri guztien goialdean, edozein gairekin, amaiera-data batera arte; bisitariek itxi dezakete.",
+  "settings.title.title": "Izenburua",
+  "settings.title.description": "Hasiera lodia, testu soila (gehienez 120 karaktere).",
+  "settings.text.title": "Testua",
+  "settings.text.description": "Iragarkia, testu soila (gehienez 500 karaktere).",
+  "settings.link.title": "Esteka",
+  "settings.link.description": "Aukerakoa. http(s), mailto edo gune honetako bide bat.",
+  "settings.linkText.title": "Estekaren testua",
+  "settings.linkText.description": "Lehenespenez, «Informazio gehiago».",
+  "settings.variant.title": "Estiloa",
+  "settings.variant.options.brand": "Markaren kolorea",
+  "settings.variant.options.neutral": "Neutroa",
+  "settings.variant.options.success": "Ondo",
+  "settings.variant.options.warning": "Abisua",
+  "settings.variant.options.danger": "Arriskua",
+  "settings.ends.title": "Noiz arte erakutsi",
+  "settings.ends.description": "Erakusteko azken eguna (YYYY-MM-DD). Hutsik: kendu arte."
+}

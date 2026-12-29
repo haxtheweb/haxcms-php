@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP 액세스",
+  "plugin.description": "승인한 AI 에이전트가 MCP를 통해 이 HAXcms를 사용할 수 있게 합니다. 변경을 허용하지 않으면 읽기 전용입니다.",
+  "settings.serverUrl.title": "MCP 서버 URL",
+  "settings.serverUrl.description": "haxcms-mcp 서버의 공개 URL입니다. 토큰은 이 주소용으로만 발급됩니다",
+  "settings.readOnly.title": "에이전트 읽기 전용",
+  "settings.readOnly.description": "기본적으로 켜져 있습니다. 끄면 승인한 에이전트가 콘텐츠를 변경, 생성, 삭제할 수 있으며, 각 작업은 해당 작업까지 승인한 경우에만 가능합니다"
+}

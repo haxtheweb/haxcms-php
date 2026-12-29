@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookuri",
+  "plugin.description": "Trimite un mesaj JSON semnat către URL-urile tale de fiecare dată când se modifică o pagină sau site-ul.",
+  "settings.endpoints.title": "Trimite către",
+  "settings.endpoints.description": "Un URL https pe rând",
+  "settings.secret.title": "Secret de semnare",
+  "settings.secret.description": "Fiecare mesaj conține X-HAX-Signature: sha256=<HMAC of the body>"
+}

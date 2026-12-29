@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Despregamento con rsync",
+  "plugin.description": "Copia o sitio no teu propio servidor web con rsync, desde un botón «Deploy now» ou despois de cada gardado.",
+  "settings.target.title": "Destino",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porto SSH",
+  "settings.privateKey.title": "Clave privada SSH",
+  "settings.privateKey.description": "Gárdase só no servidor e non se volve mostrar",
+  "settings.deployOnCommit.title": "Despregar despois de cada gardado",
+  "settings.deployOnCommit.description": "Copia o sitio cada vez que se garda un cambio",
+  "settings.dryRun.title": "Simulacro",
+  "settings.dryRun.description": "Mostrar o que se copiaría sen copiar nada",
+  "admin.panel.title": "Despregamento con rsync",
+  "admin.panel.group": "Publicación"
+}

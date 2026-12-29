@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Busca en YouTube desde o editor, insire vídeos e consulta a súa duración e os seus subtítulos en Informes. A clave de API queda no servidor.",
+  "settings.apiKey.title": "Clave de API de YouTube Data",
+  "settings.apiKey.description": "Obtense na consola de Google Cloud (YouTube Data API v3). Gárdase no servidor; nunca se envía aos navegadores."
+}

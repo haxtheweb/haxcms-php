@@ -1,0 +1,19 @@
+{
+  "signIn": "Đăng nhập",
+  "userName": "Tên người dùng",
+  "password": "Mật khẩu",
+  "wrongPassword": "Tên người dùng và mật khẩu đó không đúng.",
+  "notReached": "Không kết nối được với trang web này. Hãy thử lại.",
+  "signInToContinue": "Đăng nhập để tiếp tục",
+  "appWants": "Một ứng dụng muốn sử dụng trang web này với tư cách là bạn. Đăng nhập để xem ứng dụng yêu cầu gì.",
+  "cannotApprove": "Không thể chấp thuận yêu cầu này",
+  "nothingApproved": "Chưa có gì được chấp thuận. Bạn có thể đóng trang này.",
+  "approve": "Chấp thuận",
+  "doNotApprove": "Không chấp thuận",
+  "approved": "Đã chấp thuận",
+  "notApproved": "Không được chấp thuận",
+  "goingBack": "Đang đưa bạn trở lại ứng dụng.",
+  "answerNotReached": "Nội dung chưa đến được trang web này. Hãy thử lại.",
+  "letApp": "Cho phép {app} sử dụng trang web này với tư cách là bạn?",
+  "ifYouApprove": "Nếu chấp thuận, bạn sẽ quay lại {address}. Ứng dụng tự xưng tên; trang web này chưa kiểm chứng. Bạn có thể thu hồi quyền này bất cứ lúc nào trong Plugin, OAuth."
+}

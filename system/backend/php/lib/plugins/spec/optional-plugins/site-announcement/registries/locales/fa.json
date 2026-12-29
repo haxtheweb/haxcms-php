@@ -1,0 +1,20 @@
+{
+  "plugin.title": "اعلان سایت",
+  "plugin.description": "یک سطر خبر را تا تاریخ پایان، بالای همهٔ صفحه‌های سایت و با هر پوسته‌ای نشان می‌دهد؛ بازدیدکنندگان می‌توانند آن را ببندند.",
+  "settings.title.title": "عنوان",
+  "settings.title.description": "عبارت آغازین پررنگ، متن ساده (حداکثر 120 نویسه).",
+  "settings.text.title": "متن",
+  "settings.text.description": "متن اعلان، متن ساده (حداکثر 500 نویسه).",
+  "settings.link.title": "پیوند",
+  "settings.link.description": "اختیاری. نشانی http(s)، ‏mailto یا مسیری در همین سایت.",
+  "settings.linkText.title": "متن پیوند",
+  "settings.linkText.description": "پیش‌فرض: «بیشتر بدانید».",
+  "settings.variant.title": "سبک",
+  "settings.variant.options.brand": "رنگ برند",
+  "settings.variant.options.neutral": "خنثی",
+  "settings.variant.options.success": "موفقیت",
+  "settings.variant.options.warning": "هشدار",
+  "settings.variant.options.danger": "خطر",
+  "settings.ends.title": "نمایش تا",
+  "settings.ends.description": "آخرین روز نمایش (YYYY-MM-DD). خالی: تا وقتی برداشته شود."
+}

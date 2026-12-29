@@ -1,0 +1,4 @@
+{
+  "plugin.title": "الاستيراد من Astro",
+  "plugin.description": "تحوّل موقع Astro أو Starlight (مستودع GitHub أو ملف zip له) إلى موقع جديد."
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "Ielādē: {name}…",
+  "error": "Neizdevās ielādēt „{name}”. Pārbaudiet nosaukumu vai numuru.",
+  "empty": "Izvēlieties Pokémon pēc nosaukuma vai numura.",
+  "hp": "HP",
+  "number": "Numurs {n}",
+  "artwork": "Attēls: {name}",
+  "showBack": "Rādīt rādītājus",
+  "showFront": "Rādīt priekšpusi",
+  "cry": "Atskaņot saucienu",
+  "stats": "Pamatrādītāji",
+  "abilities": "Spējas",
+  "hidden": "slēpta",
+  "height": "Augstums",
+  "weight": "Svars",
+  "types": "Tipi"
+}

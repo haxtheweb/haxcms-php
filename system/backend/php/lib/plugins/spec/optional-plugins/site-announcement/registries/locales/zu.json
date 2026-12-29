@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Isimemezelo sesayithi",
+  "plugin.description": "Ibonisa umugqa owodwa wezindaba phezulu kuwo wonke amakhasi esayithi, kunoma iyiphi ithimu, kuze kube usuku lokuphela; izivakashi zingawuvala.",
+  "settings.title.title": "Isihloko",
+  "settings.title.description": "Amagama okuqala agqamile, umbhalo ongenalutho olwengeziwe (kufika ezinhlamvini ezingu-120).",
+  "settings.text.title": "Umbhalo",
+  "settings.text.description": "Isimemezelo, umbhalo ongenalutho olwengeziwe (kufika ezinhlamvini ezingu-500).",
+  "settings.link.title": "Isixhumanisi",
+  "settings.link.description": "Akuphoqelekile. http(s), mailto, noma indlela ekuleli sayithi.",
+  "settings.linkText.title": "Umbhalo wesixhumanisi",
+  "settings.linkText.description": "Ngokuzenzakalelayo uthi \"Funda kabanzi\".",
+  "settings.variant.title": "Isitayela",
+  "settings.variant.options.brand": "Umbala womkhiqizo",
+  "settings.variant.options.neutral": "Okungathathi hlangothi",
+  "settings.variant.options.success": "Impumelelo",
+  "settings.variant.options.warning": "Isexwayiso",
+  "settings.variant.options.danger": "Ingozi",
+  "settings.ends.title": "Bonisa kuze kube",
+  "settings.ends.description": "Usuku lokugcina lokusibonisa (YYYY-MM-DD). Kungenalutho: kuze kube siyasuswa."
+}

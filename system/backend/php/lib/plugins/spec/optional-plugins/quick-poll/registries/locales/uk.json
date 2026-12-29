@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Швидке опитування",
+  "plugin.description": "Блок опитування: голоси підраховуються на сервері, учні бачать результати, коли це дозволено налаштуваннями опитування, а редактори можуть скинути голоси.",
+  "plugin.staticFallback": "Статичні копії так само показують опитування та зберігають голос читача в його браузері; для підрахунку голосів і показу результатів потрібен сервер.",
+  "settings.anonymousVoting.title": "Дозволити відвідувачам голосувати без входу",
+  "settings.anonymousVoting.description": "Увімкнено: браузер відвідувача отримує випадковий ключ, щоб один браузер враховувався один раз (зберігається лише як хеш). Вимкнено: голосувати можуть лише ті, хто ввійшов",
+  "settings.maxPerHour.title": "Найбільше голосів на годину",
+  "settings.maxPerHour.description": "Захист усього сайту від напливу повідомлень: підрахунок ведеться без запису, хто голосував. 0 вимикає захист",
+  "admin.panel.title": "Швидке опитування",
+  "admin.panel.group": "Вміст",
+  "dashboard.quick-poll-clear.label": "Очистити голоси опитувань",
+  "dashboard.quick-poll-clear.action.confirm": "Видалити всі голоси в опитуваннях на цій сторінці? Після цього люди зможуть голосувати знову.",
+  "dashboard.quick-poll-clear.action.done": "Видалено голосів: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Опитування",
+  "dashboard.quick-poll-insights.action.title": "Результати опитувань",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Опитування з голосами"
+}

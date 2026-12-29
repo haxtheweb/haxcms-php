@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Beýleki saýtlaryň RSS we Atom akymlaryndaky iň täze ýazgylary bir görnüşde jemleýär.",
+  "plugin.staticFallback": "Statik nusgalar soňky neşirde bolan zady görkezýär.",
+  "settings.feeds.title": "Akymlar",
+  "settings.feeds.description": "Her setirde bir RSS ýa-da Atom akymynyň salgysy",
+  "settings.minutes.title": "Barlaglaryň arasyndaky minutlar",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Mazmun"
+}

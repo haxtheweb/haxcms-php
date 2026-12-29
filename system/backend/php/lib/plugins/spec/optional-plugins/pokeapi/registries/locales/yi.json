@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "זוכט Pokémon פֿון רעדאַקטאָר און שטעלט זיי אַרײַן ווי אינטעראַקטיווע קאָרטלעך מיט סטאַטיסטיק, פֿעיִקייטן און געשרייען.",
+  "settings.apiBase.title": "PokeAPI־אַדרעס",
+  "settings.apiBase.description": "לאָזט ווי https://pokeapi.co/api/v2 סײַדן איר האָט אַן אייגענע קאָפּיע פֿון PokeAPI",
+  "settings.apiKey.title": "שפּיגל־שליסל",
+  "settings.apiKey.description": "נאָר פֿאַר אַן אייגן־געהאָסטן שפּיגל וואָס פֿאַרלאַנגט אַ שליסל. PokeAPI אַליין דאַרף נישט קיין שליסל. אָפּגעהיט אויפֿן סערווער, געשיקט נאָר צום שפּיגל",
+  "settings.apiKeyHeader.title": "header פֿאַרן שפּיגל־שליסל",
+  "settings.apiKeyHeader.description": "דער header פֿון דער בקשה, פֿון וועלכן דער שפּיגל לייענט דעם שליסל",
+  "settings.cacheHours.title": "ווי לאַנג צו האַלטן די Pokémon־רשימה (שעהען)",
+  "settings.cacheHours.description": "PokeAPI בעט די קליִענטן צו קעשירן. זוכענישן ניצן די אָפּגעהיטע רשימה ביז זי ווערט אַזוי אַלט"
+}

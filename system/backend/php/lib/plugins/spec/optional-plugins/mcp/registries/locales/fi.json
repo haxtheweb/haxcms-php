@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-käyttöoikeus",
+  "plugin.description": "Antaa hyväksymiesi tekoälyagenttien käyttää tätä HAXcms:ää MCP:n kautta, vain luku -tilassa, ellet salli muutoksia.",
+  "settings.serverUrl.title": "MCP-palvelimen URL-osoite",
+  "settings.serverUrl.description": "haxcms-mcp-palvelimesi julkinen URL-osoite. Tunnisteet myönnetään vain tälle osoitteelle",
+  "settings.readOnly.title": "Agentit voivat vain lukea",
+  "settings.readOnly.description": "Oletuksena käytössä. Poista käytöstä, jos haluat antaa hyväksymiesi agenttien muuttaa, luoda ja poistaa sisältöä, kunkin vain, jos hyväksyt myös sen"
+}

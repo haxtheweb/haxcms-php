@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kurzy SCORM",
+  "plugin.description": "Pridá na web balík SCORM a prehráva ho na stránke, pričom uchováva pozíciu a výsledok každého študenta.",
+  "plugin.staticFallback": "Statické kópie prehrávajú kurzy a uchovávajú pozíciu každého študenta v jeho prehliadači; pridanie balíka vyžaduje server.",
+  "admin.panel.title": "Kurzy SCORM",
+  "admin.panel.group": "Obsah",
+  "merlin.scorm-add-course.option.title": "Pridať kurz SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Nájdite kurz na tomto webe"
+}

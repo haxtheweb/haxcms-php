@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP girişi",
+  "plugin.description": "Təsdiq etdiyiniz süni intellekt agentlərinə MCP vasitəsilə bu HAXcms-dən istifadə etməyə imkan verir; dəyişikliklərə icazə verməsəniz, yalnız oxumaq olar.",
+  "settings.serverUrl.title": "MCP server URL-i",
+  "settings.serverUrl.description": "haxcms-mcp serverinizin açıq URL-i. Tokenlər yalnız bu ünvan üçün verilir",
+  "settings.readOnly.title": "Agentlər yalnız oxuya bilər",
+  "settings.readOnly.description": "Susmaya görə açıqdır. Təsdiq etdiyiniz agentlərin məzmunu dəyişməsinə, yaratmasına və silməsinə icazə vermək üçün bağlayın; hər biri bunu yalnız siz onu da təsdiq etdikdə edə bilər"
+}

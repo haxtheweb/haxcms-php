@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Jajak cepet",
+  "plugin.description": "Blok jajak pendapat sing swarane dietung ing server, kanthi asil kanggo siswa yen jajak pendapat ngidini lan reset kanggo editor.",
+  "plugin.staticFallback": "Salinan statis isih nuduhake jajak pendapat lan nyimpen swara pamaca ing browser kuwi; ngetung swara lan nuduhake asil butuh server.",
+  "settings.anonymousVoting.title": "Keparengake pengunjung milih tanpa mlebu",
+  "settings.anonymousVoting.description": "Urip: browser pengunjung oleh kunci acak supaya siji browser mung dietung sepisan (disimpen mung minangka hash). Mati: mung wong sing wis mlebu sing bisa milih",
+  "settings.maxPerHour.title": "Swara paling akeh saben jam",
+  "settings.maxPerHour.description": "Pangayoman saka banjir kiriman kanggo sakabehe situs, dietung tanpa nyathet sapa sing milih. 0 mateni",
+  "admin.panel.title": "Jajak cepet",
+  "admin.panel.group": "Isi",
+  "dashboard.quick-poll-clear.label": "Busak swara jajak pendapat",
+  "dashboard.quick-poll-clear.action.confirm": "Busak kabeh swara ing jajak pendapat kaca iki? Wong bisa milih maneh sawise kuwi.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} swara dibusak",
+  "dashboard.quick-poll-insights.label": "Jajak pendapat",
+  "dashboard.quick-poll-insights.action.title": "Asil jajak pendapat",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Jajak pendapat sing ana swarane"
+}

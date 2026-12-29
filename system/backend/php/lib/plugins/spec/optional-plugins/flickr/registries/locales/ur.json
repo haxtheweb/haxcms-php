@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ایڈیٹر سے Flickr پر تلاش کریں اور لائسنس کے حساب سے فلٹر کی گئی تصاویر شامل کریں۔ API کلید سرور پر ہی رہتی ہے۔",
+  "settings.apiKey.title": "Flickr API کلید",
+  "settings.apiKey.description": "سرور پر محفوظ ہوتی ہے؛ براؤزرز کو کبھی نہیں بھیجی جاتی"
+}

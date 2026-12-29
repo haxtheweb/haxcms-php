@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Rapua he Pokémon mai i te ētita, ka kōkuhu hei kāri pāhekoheko me ngā tatauranga, ngā pūkenga me ngā tangi.",
+  "settings.apiBase.title": "Wāhitau PokeAPI",
+  "settings.apiBase.description": "Waiho hei https://pokeapi.co/api/v2 ki te kore koe e whakahaere i tāu ake kape o PokeAPI",
+  "settings.apiKey.title": "Kī whakaata",
+  "settings.apiKey.description": "Mō tētahi whakaata manaaki-whaiaro anake e tono ana i tētahi. Kāore a PokeAPI ake e hiahia kī. E rongoā ana i te tūmau, ka tukuna ki te whakaata anake",
+  "settings.apiKeyHeader.title": "Pane kī whakaata",
+  "settings.apiKeyHeader.description": "Te pane tono e pānui ai te whakaata i te kī",
+  "settings.cacheHours.title": "Puritia te rārangi Pokémon mō (ngā haora)",
+  "settings.cacheHours.description": "E tono ana a PokeAPI kia keteroki ngā kiritaki. Ka whakamahi ngā rapunga i te rārangi kua rongoātia kia pērā rawa te tawhito"
+}

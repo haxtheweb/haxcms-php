@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Postavitev z rsync",
+  "plugin.description": "Spletno mesto z rsync kopira na vaš spletni strežnik, z gumbom »Deploy now« ali po vsakem shranjevanju.",
+  "settings.target.title": "Cilj",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Vrata SSH",
+  "settings.privateKey.title": "Zasebni ključ SSH",
+  "settings.privateKey.description": "Shranjen samo na strežniku in se ne prikaže več",
+  "settings.deployOnCommit.title": "Postavi po vsakem shranjevanju",
+  "settings.deployOnCommit.description": "Kopira spletno mesto vsakič, ko se sprememba shrani",
+  "settings.dryRun.title": "Poskusni zagon",
+  "settings.dryRun.description": "Pokaži, kaj bi se kopiralo, brez kopiranja",
+  "admin.panel.title": "Postavitev z rsync",
+  "admin.panel.group": "Objavljanje"
+}

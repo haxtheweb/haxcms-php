@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "සෑම අඩවියකටම සකසා ඇති මිනුම් id භාවිත කරමින්, අමුත්තා එකඟ වූ පසු ප්‍රකාශිත පිටුවලට Google Analytics එක් කරයි.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "ඔබේ මිනුම් id (G-XXXXXXXXXX, හෝ පැරණි UA-XXXXX-Y). අමුත්තන් එකඟ වූ පසුව පමණක් විශ්ලේෂණ පූරණය වේ."
+}

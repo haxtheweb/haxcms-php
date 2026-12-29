@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Khangela ku-Vimeo ukwisihleli uze ufake iividiyo. Ithokheni yofikelelo ihlala kwiseva.",
+  "settings.apiKey.title": "Ithokheni yofikelelo ye-Vimeo",
+  "settings.apiKey.description": "Sigcinwa kwiseva; asithunyelwa nanini na kwiibhrawuza"
+}

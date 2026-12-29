@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nnweta MCP",
+  "plugin.description": "Na-ekwe ka ndị nnọchiteanya AI ị kwadoro jiri HAXcms a site na MCP, naanị ịgụ ma ọ gwụla ma ikwere mgbanwe.",
+  "settings.serverUrl.title": "URL sava MCP",
+  "settings.serverUrl.description": "URL ọhaneze nke sava haxcms-mcp gị. A na-enye token naanị maka adreesị a",
+  "settings.readOnly.title": "Ndị nnọchiteanya nwere ike ịgụ naanị",
+  "settings.readOnly.description": "Agbanyere na ndabara. Gbanyụọ iji kwe ka ndị nnọchiteanya ị kwadoro gbanwee, mepụta ma hichapụ ọdịnaya, nke ọ bụla naanị ma ọ bụrụ na ịkwadokwara nke ahụ"
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync bidezko hedapena",
+  "plugin.description": "Gunea zure web-zerbitzarira kopiatzen du rsync bidez, «Deploy now» botoi batetik edo gordetze bakoitzaren ondoren.",
+  "settings.target.title": "Helburua",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH ataka",
+  "settings.privateKey.title": "SSH gako pribatua",
+  "settings.privateKey.description": "Zerbitzarian bakarrik gordetzen da eta ez da berriro erakusten",
+  "settings.deployOnCommit.title": "Hedatu gordetze bakoitzaren ondoren",
+  "settings.deployOnCommit.description": "Gunea kopiatzen du aldaketa bat gordetzen den bakoitzean",
+  "settings.dryRun.title": "Proba-exekuzioa",
+  "settings.dryRun.description": "Erakutsi zer kopiatuko litzatekeen, kopiatu gabe",
+  "admin.panel.title": "rsync bidezko hedapena",
+  "admin.panel.group": "Argitalpena"
+}

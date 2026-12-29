@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ايڊيٽر مان YouTube تي ڳوليو ۽ وڊيوز شامل ڪريو، ۽ «رپورٽون» ۾ انهن جي ڊيگهه ۽ ڪيپشن ڏسو. API ڪي سرور تي ئي رهي ٿي.",
+  "settings.apiKey.title": "YouTube Data API ڪي",
+  "settings.apiKey.description": "Google Cloud ڪنسول مان (YouTube Data API v3). سرور تي رکي ويندي آهي؛ برائوزرن ڏانهن ڪڏهن به نه موڪلي ويندي آهي."
+}

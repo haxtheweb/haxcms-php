@@ -1,0 +1,20 @@
+{
+  "plugin.title": "사이트 공지",
+  "plugin.description": "어떤 테마에서든 사이트의 모든 페이지 맨 위에 종료일까지 한 줄 소식을 표시합니다. 방문자는 닫을 수 있습니다.",
+  "settings.title.title": "제목",
+  "settings.title.description": "굵게 표시되는 첫머리 문구, 일반 텍스트(최대 120자).",
+  "settings.text.title": "텍스트",
+  "settings.text.description": "공지 내용, 일반 텍스트(최대 500자).",
+  "settings.link.title": "링크",
+  "settings.link.description": "선택 사항. http(s), mailto 또는 이 사이트의 경로.",
+  "settings.linkText.title": "링크 텍스트",
+  "settings.linkText.description": "기본값은 ‘더 알아보기’입니다.",
+  "settings.variant.title": "스타일",
+  "settings.variant.options.brand": "브랜드",
+  "settings.variant.options.neutral": "중립",
+  "settings.variant.options.success": "성공",
+  "settings.variant.options.warning": "경고",
+  "settings.variant.options.danger": "위험",
+  "settings.ends.title": "표시 종료일",
+  "settings.ends.description": "마지막으로 표시할 날짜(YYYY-MM-DD)입니다. 비워 두면 삭제할 때까지 표시합니다."
+}

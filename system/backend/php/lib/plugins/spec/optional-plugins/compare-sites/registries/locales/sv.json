@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Jämför webbplatser",
+  "plugin.description": "Visar sida för sida hur liknande webbplatser skiljer sig åt och vilken som troligen är huvudwebbplatsen. Det ändrar aldrig en webbplats.",
+  "admin.panel.title": "Jämför webbplatser",
+  "admin.panel.group": "Administration"
+}

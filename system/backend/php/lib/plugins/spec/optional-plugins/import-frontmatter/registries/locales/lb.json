@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Front Matter importéieren (YAML, TOML, JSON)",
+  "plugin.description": "Liest de Front Matter vun de Säiten an d'Konfiguratioun vum Site (YAML, TOML oder JSON) als Daten, fir d'Site-Importeren."
+}

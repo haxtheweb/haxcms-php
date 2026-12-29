@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Allichanamanta Vimeo nisqapi maskay, videokunata churay. Yaykuy tokenqa servidorpim qhipan.",
+  "settings.apiKey.title": "Vimeo yaykuy token",
+  "settings.apiKey.description": "Servidorpi waqaychasqa; manam hayk'appas navegadorkunaman apachisqachu"
+}

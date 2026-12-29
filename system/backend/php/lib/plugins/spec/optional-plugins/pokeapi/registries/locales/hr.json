@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Pretražujte Pokémone iz uređivača i umećite ih kao interaktivne kartice sa statistikama, sposobnostima i zvukovima.",
+  "settings.apiBase.title": "Adresa PokeAPI-ja",
+  "settings.apiBase.description": "Ostavite https://pokeapi.co/api/v2, osim ako koristite vlastitu kopiju PokeAPI-ja",
+  "settings.apiKey.title": "Ključ zrcalnog poslužitelja",
+  "settings.apiKey.description": "Samo za zrcalni poslužitelj na vlastitom hostingu koji traži ključ. Samom PokeAPI-ju ključ ne treba. Pohranjuje se na poslužitelju i šalje samo zrcalnom poslužitelju",
+  "settings.apiKeyHeader.title": "Zaglavlje ključa zrcalnog poslužitelja",
+  "settings.apiKeyHeader.description": "Zaglavlje zahtjeva iz kojeg zrcalni poslužitelj čita ključ",
+  "settings.cacheHours.title": "Čuvaj popis Pokémona (sati)",
+  "settings.cacheHours.description": "PokeAPI traži od klijenata predmemoriranje. Pretraživanja koriste pohranjeni popis dok ne dosegne ovu starost"
+}

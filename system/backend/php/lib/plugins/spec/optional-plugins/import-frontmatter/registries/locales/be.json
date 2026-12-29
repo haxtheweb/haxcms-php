@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Імпарт метаданых front matter (YAML, TOML, JSON)",
+  "plugin.description": "Счытвае front matter старонак і канфігурацыю сайта (YAML, TOML або JSON) як даныя для імпарцёраў сайтаў."
+}

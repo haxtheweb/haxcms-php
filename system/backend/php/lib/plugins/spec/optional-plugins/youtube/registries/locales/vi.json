@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Tìm trên YouTube từ trình soạn thảo và chèn video, đồng thời xem thời lượng và phụ đề của chúng trong Báo cáo. Khóa API luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Khóa YouTube Data API",
+  "settings.apiKey.description": "Lấy từ bảng điều khiển Google Cloud (YouTube Data API v3). Được giữ trên máy chủ; không bao giờ gửi đến trình duyệt."
+}

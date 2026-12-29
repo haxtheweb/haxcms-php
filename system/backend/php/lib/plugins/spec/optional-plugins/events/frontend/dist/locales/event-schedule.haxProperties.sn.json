@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Zviitiko",
+    "description": "Zviitiko zvesaiti ino: zviri kuuya, urongwa, mwedzi kana chiitiko chimwe, zvinogara zviri zvazvino."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Musoro",
+        "description": "Zita rinopiwa purogiramu iyi."
+      },
+      {
+        "property": "layout",
+        "title": "Marongerwo",
+        "description": "Zviri kuuya ndirwo runyorwa rupfupi; urongwa hunounganidza zviitiko nemazuva; mwedzi ikarenda.",
+        "options": {
+          "upcoming": "Zviri kuuya",
+          "agenda": "Urongwa",
+          "month": "Mwedzi",
+          "event": "Chiitiko chimwe"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Boka",
+        "description": "Boka, chikamu kana nhanho iyi chete, yakanyorwa sezvairi pasikirini yeZviitiko. Pasina chinhu inoratidza ese."
+      },
+      {
+        "property": "category",
+        "title": "Chikamu",
+        "description": "Chikamu ichi chete. Pasina chinhu inoratidza zvese."
+      },
+      {
+        "property": "limit",
+        "title": "Zvingani",
+        "description": "Huwandu hwakanyanya hwezviitiko zvekunyora panguva imwe."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Chiitiko",
+        "description": "Pachiitiko chimwe: id yacho. Pasina chinhu inoratidza chinotevera."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Viga chinongedzo chekunyoresa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "Ke hoʻouka nei iā {name}…",
+  "error": "ʻAʻole hiki ke hoʻouka iā “{name}”. E nānā i ka inoa a i ʻole ka helu.",
+  "empty": "E koho i kahi Pokémon ma ka inoa a i ʻole ka helu.",
+  "hp": "HP",
+  "number": "Helu {n}",
+  "artwork": "Kiʻi pena o {name}",
+  "showBack": "Hōʻike i nā helu",
+  "showFront": "Hōʻike i mua",
+  "cry": "Hoʻokani i ke kāhea",
+  "stats": "Nā helu kumu",
+  "abilities": "Nā hiki",
+  "hidden": "hūnā",
+  "height": "Kiʻekiʻe",
+  "weight": "Kaumaha",
+  "types": "Nā ʻano"
+}

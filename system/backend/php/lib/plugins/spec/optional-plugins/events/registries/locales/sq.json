@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ngjarjet",
+  "plugin.description": "I mban ngjarjet dhe vendet e zhvillimit të një sajti në një vend të vetëm, i shfaq në çdo faqe dhe i lejon njerëzit të abonohen në to në kalendarët e tyre.",
+  "plugin.staticFallback": "Kopjet statike shfaqin ngjarjet dhe përmbajnë skedarët e kalendarit ashtu siç ishin në publikimin e fundit; redaktimi i ngjarjeve kërkon serverin.",
+  "settings.timeZone.title": "Zona orare",
+  "settings.timeZone.description": "Zona në të cilën shkruhen dhe shfaqen oraret, p.sh. America/New_York",
+  "admin.panel.title": "Ngjarjet",
+  "admin.panel.group": "Përmbajtja"
+}

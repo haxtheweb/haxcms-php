@@ -1,0 +1,4 @@
+{
+  "plugin.title": "front matter درآمد کریں (YAML, TOML, JSON)",
+  "plugin.description": "سائٹ امپورٹرز کے لیے صفحے کا front matter اور سائٹ کی کنفیگریشن (YAML، TOML یا JSON) ڈیٹا کے طور پر پڑھتا ہے۔"
+}

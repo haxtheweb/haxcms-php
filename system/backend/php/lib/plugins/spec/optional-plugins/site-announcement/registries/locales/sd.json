@@ -1,0 +1,20 @@
+{
+  "plugin.title": "سائيٽ جو اعلان",
+  "plugin.description": "ڪنهن به ٿيم تي، سائيٽ جي هر صفحي جي مٿان، آخري تاريخ تائين خبر جي هڪ سٽ ڏيکاري ٿو؛ گهمندڙ ان کي بند ڪري سگهن ٿا.",
+  "settings.title.title": "عنوان",
+  "settings.title.description": "ٿلهو شروعاتي جملو، سادو متن (وڌ ۾ وڌ 120 اکر).",
+  "settings.text.title": "متن",
+  "settings.text.description": "اعلان، سادو متن (وڌ ۾ وڌ 500 اکر).",
+  "settings.link.title": "لنڪ",
+  "settings.link.description": "اختياري. http(s)، mailto، يا هن سائيٽ تي ڪو پاٿ.",
+  "settings.linkText.title": "لنڪ جو متن",
+  "settings.linkText.description": "ڊفالٽ «وڌيڪ ڄاڻو» آهي.",
+  "settings.variant.title": "اسٽائل",
+  "settings.variant.options.brand": "برانڊ",
+  "settings.variant.options.neutral": "غير جانبدار",
+  "settings.variant.options.success": "ڪاميابي",
+  "settings.variant.options.warning": "خبرداري",
+  "settings.variant.options.danger": "خطرو",
+  "settings.ends.title": "هن تاريخ تائين ڏيکاريو",
+  "settings.ends.description": "ڏيکارڻ جو آخري ڏينهن (YYYY-MM-DD). خالي: هٽائڻ تائين."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Wuxuu URL-yadaada u diraa fariin JSON ah oo saxiixan mar kasta oo bog ama goobtu isbeddesho.",
+  "settings.endpoints.title": "U dir",
+  "settings.endpoints.description": "Hal URL oo https ah sadarkiiba",
+  "settings.secret.title": "Sirta saxiixa",
+  "settings.secret.description": "Fariin kasta waxay sidataa X-HAX-Signature: sha256=<HMAC of the body>"
+}

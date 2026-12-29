@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Пошук пакемонаў з рэдактара і ўстаўка іх у выглядзе інтэрактыўных картак з характарыстыкамі, здольнасцямі і крыкамі.",
+  "settings.apiBase.title": "Адрас PokeAPI",
+  "settings.apiBase.description": "Пакіньце https://pokeapi.co/api/v2, калі ў вас няма ўласнай копіі PokeAPI",
+  "settings.apiKey.title": "Ключ люстэрка",
+  "settings.apiKey.description": "Толькі для самастойна размешчанага люстэрка, якое яго патрабуе. Самому PokeAPI ключ не патрэбны. Захоўваецца на серверы, адпраўляецца толькі на люстэрка",
+  "settings.apiKeyHeader.title": "Загаловак для ключа люстэрка",
+  "settings.apiKeyHeader.description": "Загаловак запыту, з якога люстэрка счытвае ключ",
+  "settings.cacheHours.title": "Колькі захоўваць спіс пакемонаў (гадзіны)",
+  "settings.cacheHours.description": "PokeAPI просіць кліентаў кэшаваць даныя. Пошук ідзе па захаваным спісе, пакуль ён не стане старэйшым за гэты тэрмін"
+}

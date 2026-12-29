@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ابحث في YouTube من المحرر وأدرج مقاطع فيديو، واطّلع على مدتها وترجماتها النصية في «التقارير». يبقى مفتاح API على الخادم.",
+  "settings.apiKey.title": "مفتاح YouTube Data API",
+  "settings.apiKey.description": "من وحدة تحكم Google Cloud ‏(YouTube Data API v3). يُحفظ على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات."
+}

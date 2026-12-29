@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM કોર્સ",
+  "plugin.description": "સાઇટમાં SCORM પેકેજ ઉમેરે છે અને તેને પેજ પર ચલાવે છે, દરેક વિદ્યાર્થીનું સ્થાન અને પરિણામ સાચવીને.",
+  "plugin.staticFallback": "સ્ટેટિક નકલો કોર્સ ચલાવે છે અને દરેક વિદ્યાર્થીનું સ્થાન તેના બ્રાઉઝરમાં રાખે છે; પેકેજ ઉમેરવા સર્વર જોઈએ.",
+  "admin.panel.title": "SCORM કોર્સ",
+  "admin.panel.group": "સામગ્રી",
+  "merlin.scorm-add-course.option.title": "SCORM કોર્સ ઉમેરો",
+  "merlin.scorm-add-course.option.value.placeholder": "આ સાઇટ પર કોર્સ શોધો"
+}

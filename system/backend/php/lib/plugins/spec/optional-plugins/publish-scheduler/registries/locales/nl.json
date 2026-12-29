@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Publicatieplanner",
+  "plugin.description": "Publiceert pagina's en haalt ze offline op de tijden die auteurs instellen.",
+  "settings.timeZone.title": "Tijdzone",
+  "settings.timeZone.description": "De tijdzone van de tijden die je invoert, zoals America/New_York",
+  "admin.panel.title": "Publicatieplanner",
+  "admin.panel.group": "Inhoud"
+}

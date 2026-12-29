@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Dostop MCP",
+  "plugin.description": "Agentom UI, ki jih odobrite, omogoča uporabo tega HAXcms prek MCP, samo za branje, razen če dovolite spremembe.",
+  "settings.serverUrl.title": "URL strežnika MCP",
+  "settings.serverUrl.description": "Javni URL vašega strežnika haxcms-mcp. Žetoni se izdajajo samo za ta naslov",
+  "settings.readOnly.title": "Agenti lahko samo berejo",
+  "settings.readOnly.description": "Privzeto vklopljeno. Izklopite, če želite agentom, ki jih odobrite, dovoliti spreminjanje, ustvarjanje in brisanje vsebine, vsako od teh dejanj le, če odobrite tudi to"
+}

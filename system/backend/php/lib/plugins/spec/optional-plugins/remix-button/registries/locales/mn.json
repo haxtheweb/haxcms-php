@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX-аар ремикс хийх» товч",
+  "plugin.description": "Хуудас бүрийн хөл хэсэгт «HAX-аар ремикс хийх» товч нэмнэ; ингэснээр лиценз нь зөвшөөрвөл зочид сайтын хуулбарыг HAX дээр нээж болно.",
+  "plugin.enableOptions.region.title": "Товчны байрлал",
+  "plugin.enableOptions.region.description": "Сайтын загварын хөл хэсэг. Ихэнх загвар үндсэн хөл хэсэгтэй; зарим нь хоёр дахьтай.",
+  "plugin.enableOptions.region.options.footerPrimary": "Хөл хэсэг",
+  "plugin.enableOptions.region.options.footerSecondary": "Хоёр дахь хөл хэсэг"
+}

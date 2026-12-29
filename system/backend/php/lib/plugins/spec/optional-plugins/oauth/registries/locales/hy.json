@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Թույլ է տալիս այլ հավելվածներին գործել մարդու անունից՝ նրա հաստատած, սահմանափակ իրավասությամբ և չեղարկելի թոքեններով՝ գաղտնաբառի փոխարեն։",
+  "settings.issuer.title": "Թողարկողի URL",
+  "settings.issuer.description": "Այս HAXcms-ի հանրային հիմնական URL-ը (https://cms.example.edu)։ Պարտադիր է. միջուկը դեռ չունի համակարգային մակարդակի հանրային URL, որը կարելի լինի կարդալ",
+  "settings.accessTokenMinutes.title": "Մուտքի թոքենների գործողության ժամկետ (րոպե)",
+  "settings.accessTokenMinutes.description": "Միտումնավոր կարճ է. հավելվածներն իրենք են ստանում նորը",
+  "settings.refreshTokenDays.title": "Թարմացման թոքենների գործողության ժամկետ (օր)",
+  "settings.refreshTokenDays.description": "Յուրաքանչյուր օգտագործում փոխարինում է թարմացման թոքենը (ռոտացիա)",
+  "settings.dynamicRegistration.title": "Թույլ տալ հավելվածներին ինքնուրույն գրանցվել",
+  "settings.dynamicRegistration.description": "RFC 7591։ Անհրաժեշտ է այն միակցիչներին, որոնք հնարավոր չէ նախապես գրանցել. անջատված է, մինչև դուք ընտրեք",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Կառավարում"
+}

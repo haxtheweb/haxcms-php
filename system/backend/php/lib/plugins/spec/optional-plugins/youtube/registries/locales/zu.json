@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Sesha ku-YouTube usesihlelini bese ufaka amavidiyo, futhi ubone ubude bawo nemibhalo engezansi kuMibiko. Ukhiye we-API uhlala kuseva.",
+  "settings.apiKey.title": "Ukhiye we-YouTube Data API",
+  "settings.apiKey.description": "Utholakala ku-Google Cloud console (YouTube Data API v3). Ugcinwa kuseva; awuthunyelwa nanini kuziphequluli."
+}

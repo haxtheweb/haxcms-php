@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync telepítés",
+  "plugin.description": "Az rsync segítségével a saját webszerverére másolja a webhelyet, a „Deploy now” gombbal vagy minden mentés után.",
+  "settings.target.title": "Célhely",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-port",
+  "settings.privateKey.title": "SSH privát kulcs",
+  "settings.privateKey.description": "Csak a kiszolgálón tárolva, és többé nem jelenik meg",
+  "settings.deployOnCommit.title": "Telepítés minden mentés után",
+  "settings.deployOnCommit.description": "Minden módosítás mentésekor átmásolja a webhelyet",
+  "settings.dryRun.title": "Próbafuttatás",
+  "settings.dryRun.description": "Megmutatja, mit másolna, másolás nélkül",
+  "admin.panel.title": "rsync telepítés",
+  "admin.panel.group": "Közzététel"
+}

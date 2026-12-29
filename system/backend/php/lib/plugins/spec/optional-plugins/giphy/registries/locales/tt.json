@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Мөхәррирдән Giphy'да эзләү һәм анимацияле рәсемнәр өстәү. API ачкычы серверда кала.",
+  "settings.apiKey.title": "Giphy API ачкычы",
+  "settings.apiKey.description": "Серверда саклана; браузерларга беркайчан да җибәрелми"
+}

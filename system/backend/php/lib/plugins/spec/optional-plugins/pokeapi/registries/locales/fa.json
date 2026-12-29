@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Pokémonها را از ویرایشگر جست‌وجو کنید و آن‌ها را به‌صورت کارت‌های تعاملی با آمار، توانایی‌ها و صداهایشان درج کنید.",
+  "settings.apiBase.title": "نشانی PokeAPI",
+  "settings.apiBase.description": "به‌صورت https://pokeapi.co/api/v2 بماند، مگر اینکه نسخهٔ خودتان از PokeAPI را اجرا می‌کنید",
+  "settings.apiKey.title": "کلید آینه",
+  "settings.apiKey.description": "فقط برای آینهٔ خودمیزبانی که کلید می‌خواهد. خود PokeAPI به کلید نیاز ندارد. روی سرور ذخیره می‌شود و فقط به آینه فرستاده می‌شود",
+  "settings.apiKeyHeader.title": "سرآیند کلید آینه",
+  "settings.apiKeyHeader.description": "سرآیند درخواست که آینه کلید را از آن می‌خواند",
+  "settings.cacheHours.title": "نگه داشتن فهرست Pokémon به مدت (ساعت)",
+  "settings.cacheHours.description": "PokeAPI از کلاینت‌ها می‌خواهد داده‌ها را در حافظهٔ نهان نگه دارند. جست‌وجوها تا وقتی فهرست ذخیره‌شده به این عمر برسد از آن استفاده می‌کنند"
+}

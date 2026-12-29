@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import din Grav",
+  "plugin.description": "Transformă un site Grav (un depozit GitHub sau o arhivă zip a acestuia) într-un site nou, câte o pagină pentru fiecare dosar de pagină."
+}

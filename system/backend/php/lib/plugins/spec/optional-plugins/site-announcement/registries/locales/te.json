@@ -1,0 +1,20 @@
+{
+  "plugin.title": "సైట్ ప్రకటన",
+  "plugin.description": "ఏ థీమ్‌లోనైనా, ముగింపు తేదీ వరకు, సైట్‌లోని ప్రతి పేజీ పైభాగంలో ఒక వరుస వార్తను చూపుతుంది; సందర్శకులు దాన్ని మూసివేయవచ్చు.",
+  "settings.title.title": "శీర్షిక",
+  "settings.title.description": "బోల్డ్ ప్రారంభ పదబంధం, సాదా వచనం (120 అక్షరాల వరకు).",
+  "settings.text.title": "వచనం",
+  "settings.text.description": "ప్రకటన, సాదా వచనం (500 అక్షరాల వరకు).",
+  "settings.link.title": "లింక్",
+  "settings.link.description": "ఐచ్ఛికం. http(s), mailto, లేదా ఈ సైట్‌లోని ఒక పాత్.",
+  "settings.linkText.title": "లింక్ వచనం",
+  "settings.linkText.description": "డిఫాల్ట్‌గా “మరింత తెలుసుకోండి”.",
+  "settings.variant.title": "శైలి",
+  "settings.variant.options.brand": "బ్రాండ్",
+  "settings.variant.options.neutral": "తటస్థం",
+  "settings.variant.options.success": "విజయం",
+  "settings.variant.options.warning": "హెచ్చరిక",
+  "settings.variant.options.danger": "ప్రమాదం",
+  "settings.ends.title": "ఎప్పటి వరకు చూపాలి",
+  "settings.ends.description": "చూపాల్సిన చివరి రోజు (YYYY-MM-DD). ఖాళీగా ఉంటే: తొలగించే వరకు."
+}

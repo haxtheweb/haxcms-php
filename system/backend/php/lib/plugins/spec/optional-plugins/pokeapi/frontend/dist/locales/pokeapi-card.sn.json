@@ -1,0 +1,17 @@
+{
+  "loading": "Kutakura {name}…",
+  "error": "Hatina kukwanisa kutakura “{name}”. Ongorora zita kana nhamba.",
+  "empty": "Sarudza Pokémon nezita kana nhamba.",
+  "hp": "HP",
+  "number": "Nhamba {n}",
+  "artwork": "Mufananidzo wakadhirowewa we{name}",
+  "showBack": "Ratidza manhamba",
+  "showFront": "Ratidza kumberi",
+  "cry": "Ridza kuchema",
+  "stats": "Manhamba ekutanga",
+  "abilities": "Unyanzvi",
+  "hidden": "zvakavanzwa",
+  "height": "Kureba",
+  "weight": "Huremu",
+  "types": "Marudzi"
+}

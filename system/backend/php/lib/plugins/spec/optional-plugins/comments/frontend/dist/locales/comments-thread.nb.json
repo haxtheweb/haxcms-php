@@ -1,0 +1,17 @@
+{
+  "comments": "Kommentarer",
+  "noneYet": "Ingen kommentarer ennå.",
+  "someone": "Noen",
+  "waiting": "Venter på gjennomgang",
+  "afterApproval": "Navnet ditt og kommentaren vises her når en redaktør har godkjent dem.",
+  "post": "Publiser kommentar",
+  "add": "Legg til en kommentar",
+  "yourName": "Navnet ditt",
+  "leaveEmpty": "La dette stå tomt",
+  "nameFirst": "Skriv inn navnet ditt først.",
+  "commentFirst": "Skriv en kommentar først.",
+  "notReached": "Det nådde ikke nettstedet. Sjekk tilkoblingen og prøv igjen.",
+  "notTaken": "Nettstedet kunne ikke ta imot kommentaren din akkurat nå. Prøv igjen om litt.",
+  "thanksWaiting": "Takk. Kommentaren din venter på gjennomgang.",
+  "posted": "Kommentaren din er publisert."
+}

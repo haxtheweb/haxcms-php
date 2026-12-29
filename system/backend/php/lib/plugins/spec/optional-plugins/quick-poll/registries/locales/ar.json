@@ -1,0 +1,17 @@
+{
+  "plugin.title": "استطلاع سريع",
+  "plugin.description": "كتلة استطلاع تُحتسب أصواتها على الخادم، مع عرض النتائج للمتعلمين عندما يسمح الاستطلاع، وإمكانية إعادة التعيين للمحررين.",
+  "plugin.staticFallback": "تظل النسخ الثابتة تعرض الاستطلاع وتحفظ صوت القارئ في ذلك المتصفح؛ أما عدّ الأصوات وعرض النتائج فيحتاجان إلى الخادم.",
+  "settings.anonymousVoting.title": "السماح للزوار بالتصويت دون تسجيل الدخول",
+  "settings.anonymousVoting.description": "عند التفعيل: يحصل متصفح الزائر على مفتاح عشوائي ليُحتسب كل متصفح مرة واحدة (لا يُخزَّن إلا على شكل تجزئة). عند الإيقاف: لا يمكن التصويت إلا لمن سجّلوا الدخول",
+  "settings.maxPerHour.title": "أقصى عدد للأصوات في الساعة",
+  "settings.maxPerHour.description": "حماية من الإغراق للموقع كله، تُحتسب دون تسجيل من صوّت. القيمة 0 توقفها",
+  "admin.panel.title": "استطلاع سريع",
+  "admin.panel.group": "المحتوى",
+  "dashboard.quick-poll-clear.label": "مسح أصوات الاستطلاعات",
+  "dashboard.quick-poll-clear.action.confirm": "هل تريد مسح جميع الأصوات في الاستطلاعات على هذه الصفحة؟ يمكن للناس التصويت مرة أخرى بعد ذلك.",
+  "dashboard.quick-poll-clear.action.done": "الأصوات الممسوحة: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "الاستطلاعات",
+  "dashboard.quick-poll-insights.action.title": "نتائج الاستطلاعات",
+  "dashboard.quick-poll-insights.action.sections.0.title": "استطلاعات فيها أصوات"
+}

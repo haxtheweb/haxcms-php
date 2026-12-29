@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Skoðanir",
+  "plugin.description": "Vistar lista yfir síður, merki og aðrar heimildir vefs svo hvaða síða sem er geti sýnt þá.",
+  "plugin.staticFallback": "Kyrrstæð afrit sýna það sem var við síðustu útgáfu.",
+  "admin.panel.title": "Skoðanir",
+  "admin.panel.group": "Efni",
+  "dashboard.views-menu.label": "Skoðanir"
+}

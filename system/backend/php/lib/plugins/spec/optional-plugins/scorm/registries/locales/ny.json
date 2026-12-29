@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Maphunziro a SCORM",
+  "plugin.description": "Imawonjezera phukusi la SCORM ku webusayiti ndi kuliseweretsa pa tsamba, kusunga pomwe wophunzira aliyense wafika ndi zotsatira zake.",
+  "plugin.staticFallback": "Makope osasintha amaseweretsa maphunziro ndipo amasunga pomwe wophunzira aliyense wafika mu msakatuli wake; kuwonjezera phukusi kumafuna seva.",
+  "admin.panel.title": "Maphunziro a SCORM",
+  "admin.panel.group": "Zomwe zili mkati",
+  "merlin.scorm-add-course.option.title": "Onjezani maphunziro a SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Pezani maphunziro pa webusayiti iyi"
+}

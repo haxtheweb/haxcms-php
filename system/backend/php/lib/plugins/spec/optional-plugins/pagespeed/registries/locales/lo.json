@@ -1,0 +1,6 @@
+{
+  "plugin.title": "ຄະແນນ PageSpeed",
+  "plugin.description": "ສະແດງຄະແນນ Lighthouse ຂອງ Google ດ້ານຄວາມໄວ, ການຊ່ວຍການເຂົ້າເຖິງ, ແນວທາງປະຕິບັດທີ່ດີທີ່ສຸດ ແລະ SEO ໃນການຕັ້ງຄ່າ SEO. ຕ້ອງໃຊ້ຄີ API ຂອງ Google ທີ່ຂໍໄດ້ຟຣີ, ເຊິ່ງຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ຄີ API ຂອງ PageSpeed Insights",
+  "settings.apiKey.description": "ຂໍໄດ້ຟຣີຈາກຄອນໂຊນ Google Cloud: ເປີດ PageSpeed Insights API, ແລ້ວສ້າງຄີ. ຈຳກັດຄີໃຫ້ໃຊ້ໄດ້ກັບ API ນັ້ນເທົ່ານັ້ນ. ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ."
+}

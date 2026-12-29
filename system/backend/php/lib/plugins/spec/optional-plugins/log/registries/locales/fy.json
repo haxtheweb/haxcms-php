@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Lochboek",
+  "plugin.description": "Hâldt in skiednis by fan warskôgings en flaters oan de serverkant fan HAXcms en de plugins, mei in skerm om dertroch te blêdzjen, se te wiskjen en te eksportearjen.",
+  "settings.maxEntries.title": "Tal te bewarjen fermeldingen",
+  "settings.maxEntries.description": "Boppe dit tal wurde de âldste fermeldingen wiske",
+  "settings.level.title": "Leechste nivo dat bewarre wurdt",
+  "settings.level.description": "Standert warskôgings en flaters; ynfo bewarret alles, om in lokale ynstallaasje yn de gaten te hâlden wylst jo wurkje",
+  "settings.level.options.info": "Ynfo",
+  "settings.level.options.warn": "Warskôgings",
+  "settings.level.options.error": "Flaters",
+  "settings.traces.title": "Traces fêstlizze",
+  "settings.traces.description": "Bewarje de trace fan elke transaksje: elke hook, it opslachberik, it webstekslot en elk lêzen of skreaun bestân. Foar in lokale ynstallaasje of in testynstallaasje wylst jo wurkje; standert út",
+  "settings.maxTraces.title": "Tal te bewarjen traces",
+  "settings.maxTraces.description": "Boppe dit tal wurde de âldste traces wiske",
+  "admin.panel.title": "Lochboek",
+  "admin.panel.group": "Behear"
+}

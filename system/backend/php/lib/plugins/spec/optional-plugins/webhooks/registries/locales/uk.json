@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Вебхуки",
+  "plugin.description": "Надсилає підписане повідомлення JSON на ваші URL щоразу, коли змінюється сторінка або сайт.",
+  "settings.endpoints.title": "Надсилати на",
+  "settings.endpoints.description": "По одному URL https у рядку",
+  "settings.secret.title": "Секрет для підпису",
+  "settings.secret.description": "Кожне повідомлення містить X-HAX-Signature: sha256=<HMAC of the body>"
+}

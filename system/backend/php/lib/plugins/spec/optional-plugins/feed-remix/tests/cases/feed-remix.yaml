@@ -1,0 +1,150 @@
+- id: feed-remix-001
+  title: "RSS and Atom feeds come together in the shipped view, newest first, once each"
+  operation: viewsResults
+  given: "an RSS feed with escaped markup, a duplicate and a post dated ahead, and an Atom feed"
+  when: "a visitor's page asks for the Feed remix view"
+  then: "posts are plain text in date order with their feed, author and tags; the one in both feeds is there once; no address or script gets through"
+  run:
+    now: "2027-01-10T12:00:00Z"
+    with: [optional-plugins/views]
+    settings: { feeds: "https://a.example.org/rss.xml\nhttps://b.example.org/atom.xml", minutes: 60 }
+    fetch:
+      https://a.example.org/rss.xml:
+        headers: { content-type: application/rss+xml }
+        body: |
+          <?xml version="1.0" encoding="utf-8"?>
+          <!DOCTYPE rss [ <!ENTITY boom "BOOM"> ]>
+          <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
+            <title>Lab &amp; News</title><link>https://a.example.org/</link>
+            <item><title>First &lt;b&gt;post&lt;/b&gt; &boom;</title><link>https://a.example.org/1</link><description><![CDATA[<p title="2 > 1">Hello &eacute; &amp; <script>alert(1)</script> welcome&nbsp;in</p>]]></description><dc:creator>Ada</dc:creator><category>Web</category><category>Open &amp; free</category><pubDate>Fri, 08 Jan 2027 09:30:00 -0500</pubDate><guid>one</guid></item>
+            <item><title>Shared</title><link>https://b.example.org/2</link><pubDate>Thu, 07 Jan 2027 10:00:00 GMT</pubDate></item>
+            <item><title>Ahead</title><link>javascript:alert(1)</link><pubDate>1 Feb 27 10:00 EST</pubDate></item>
+            <item><description>No title, only words</description><guid isPermaLink="true">https://a.example.org/4</guid></item>
+          </channel></rss>
+      https://b.example.org/atom.xml:
+        body: |
+          <feed xmlns="http://www.w3.org/2005/Atom"><title type="html">B &amp;amp; Co</title>
+            <entry><title>Second</title><link rel="self" href="https://b.example.org/self"/><link href="https://b.example.org/2?a=1&amp;b=2"/><updated>2027-01-09T08:00:00.123+02:00</updated><author><name>Lin</name></author><category term="web" label="Web"/><summary>Short</summary></entry>
+            <entry><title>Shared, again</title><link rel="alternate" href="https://b.example.org/2"/><published>2027-01-07T10:00:00Z</published></entry>
+          </feed>
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 } }
+        expect:
+          status: 200
+          body:
+            total: 5
+            view: { title: Feed remix, search: true, display: list }
+            records:
+              - { title: Ahead, url: "", created: "2027-01-10T12:00:00.000Z", source: "Lab & News" }
+              - { title: Second, url: "https://b.example.org/2?a=1&b=2", created: "2027-01-09T06:00:00.000Z", source: "B & Co", author: Lin, tags: [Web], description: Short }
+              - { title: "First post &boom;", url: "https://a.example.org/1", created: "2027-01-08T14:30:00.000Z", author: Ada, tags: [Web, "Open & free"], description: "Hello &eacute; & alert(1) welcome in" }
+              - { title: Shared, url: "https://b.example.org/2", created: "2027-01-07T10:00:00.000Z" }
+              - { title: "No title, only words", url: "https://a.example.org/4", created: "" }
+          notContains: ["BOOM", "<script", "javascript:"]
+      - call: { operation: viewsResults, credentials: none, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 }, query: { q: "WEB open" } }
+        expect: { status: 200, body: { total: 1, records: [{ title: "First post &boom;" }] } }
+- id: feed-remix-002
+  title: "Refresh reads the feeds and the screen shows how each is doing"
+  operation: feedRemixRefresh
+  given: "one feed that was never read"
+  when: "someone presses Refresh"
+  then: "its name, number of posts and the time are on the screen"
+  run:
+    now: "2027-01-10T12:00:00Z"
+    with: [optional-plugins/views]
+    settings: { feeds: "https://a.example.org/rss.xml", minutes: 60 }
+    fetch: { https://a.example.org/rss.xml: { body: "<rss><channel><title>A</title><item><title>Kept</title><link>https://a.example.org/1</link></item></channel></rss>" } }
+    steps:
+      - call: { operation: feedRemixScreen }
+        expect: { status: 200, body: { title: Feed remix, blocks: [{ type: stats }, { type: table, rows: [{ address: "https://a.example.org/rss.xml", title: a.example.org, posts: "0", state: Not read yet }] }, { type: actions }] } }
+      - call: { operation: feedRemixRefresh }
+        expect: { status: 200, body: { message: Read 1 feed } }
+      - call: { operation: feedRemixScreen }
+        expect: { status: 200, body: { blocks: [{ type: stats }, { type: table, rows: [{ title: A, posts: "1", checked: "2027-01-10T12:00:00.000Z", state: Working }] }, { type: actions }] } }
+- id: feed-remix-006
+  title: "a feed that is down keeps its last good posts, and visitors don't make the server ask again before its time"
+  operation: viewsResults
+  given: "posts read two hours ago from a feed that now answers 503, and posts read ten minutes ago from another"
+  when: "two visitors open the page one after the other"
+  then: "every post is still there; only the feed that was due is asked, once"
+  run:
+    now: "2027-01-10T12:00:00Z"
+    with: [optional-plugins/views]
+    settings: { feeds: "https://a.example.org/f\nhttps://b.example.org/f", minutes: 60 }
+    stores:
+      feeds:
+        https://a.example.org/f: { title: A, checkedAt: 1799575200000, error: "", items: [{ id: a1, title: From A, url: "https://a.example.org/1", description: "", created: "2027-01-09T00:00:00.000Z", source: A, author: "", tags: [] }] }
+        https://b.example.org/f: { title: B, checkedAt: 1799581800000, error: "", items: [{ id: b1, title: From B, url: "https://b.example.org/1", description: "", created: "2027-01-08T00:00:00.000Z", source: B, author: "", tags: [] }] }
+        https://gone.example.org/f: { title: Gone, checkedAt: 1799581800000, error: "", items: [{ id: c1, title: From a feed taken out, url: "", description: "", created: "2027-01-08T00:00:00.000Z", source: Gone, author: "", tags: [] }] }
+    fetch: { https://a.example.org/f: { status: 503, body: busy } }
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 } }
+        expect: { status: 200, body: { total: 2, records: [{ title: From A }, { title: From B }] }, fetch: { count: 1, contains: ["https://a.example.org/f"] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 } }
+        expect: { status: 200, body: { total: 2 }, fetch: { count: 0 } }
+      - call: { operation: feedRemixScreen }
+        expect: { status: 200, body: { blocks: [{ type: stats }, { type: table, rows: [{ title: A, posts: "1", state: The feed answered with 503 }, { title: B, state: Working }] }, { type: actions }] } }
+- id: feed-remix-003
+  title: "what is not a feed is said to be so, and nothing else is fetched"
+  operation: feedRemixRefresh
+  given: "a feed that answers 500, a page that is no feed, one cut short and one that moved to another site"
+  when: "Refresh"
+  then: "each says what is wrong; the other site is never asked"
+  run:
+    with: [optional-plugins/views]
+    settings: { feeds: "https://a.example.org/f\nhttps://b.example.org/f\nhttps://c.example.org/f\nhttps://d.example.org/f" }
+    fetch:
+      https://a.example.org/f: { status: 500, body: oops }
+      https://b.example.org/f: { body: "<!doctype html><html><head><title>Hi</title></head><body>Hello</body></html>" }
+      https://c.example.org/f: { body: "<rss><channel><title>C</title><item><title>x</title><link a=\"" }
+      https://d.example.org/f: { status: 301, headers: { location: "https://elsewhere.example.net/f" } }
+      https://elsewhere.example.net/f: { body: "<rss><channel><title>Else</title></channel></rss>" }
+    steps:
+      - call: { operation: feedRemixRefresh }
+        expect: { status: 200, body: { message: "Read 0 of 4 feeds; the list says what is wrong with the rest" } }
+      - call: { operation: feedRemixScreen }
+        expect: { status: 200, body: { blocks: [{ type: stats }, { type: table, rows: [{ state: The feed answered with 500 }, { state: There is no RSS or Atom feed at this address }, { state: The feed is not complete }, { state: "The feed has moved to another site; use its new address" }] }, { type: actions }] } }
+      - call: { operation: feedRemixScreen, credentials: none }
+        expect: { status: 401 }
+- id: feed-remix-004
+  title: "settings take web addresses only, one per line, each once; new feeds are read when they are saved"
+  hook: config.before.save
+  given: "no feeds"
+  when: "a line that is no address is saved, then two with a repeat"
+  then: "refused naming the line; then kept tidy, and the posts are there"
+  run:
+    with: [optional-plugins/views]
+    fetch: { https://a.example.org/f: { body: "<rss><channel><title>A</title><item><title>New</title></item></channel></rss>" } }
+    steps:
+      - config: { plugin: feed-remix, values: { feeds: "https://a.example.org/f\nfile:///etc/passwd" } }
+        expect: { status: 422, message: "\"file:///etc/passwd\" is not a web address" }
+      - config: { plugin: feed-remix, values: { feeds: "https://me:pw@a.example.org/f" } }
+        expect: { status: 422, message: "is not a web address" }
+      - config: { plugin: feed-remix, values: { feeds: " https://a.example.org/f \n\nhttps://a.example.org/f\n" } }
+        expect: { status: 200 }
+      - call: { operation: feedRemixScreen }
+        expect: { status: 200, body: { blocks: [{ type: stats, items: [{ value: 1 }, { value: 1 }] }, { type: table }, { type: actions }] } }
+- id: feed-remix-005
+  title: "the view goes with the plugin and says who to turn back on"
+  given: "the view on a page"
+  when: "feed-remix is turned off"
+  then: "visitors get a 404 that names nobody; someone signed in is told which plugin; the file for static copies is empty, and back when the plugin is"
+  run:
+    with: [optional-plugins/views]
+    records:
+      site: { title: Course }
+      page: [{ id: p1, title: One, slug: one, order: 0, content: '<site-view view="0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27"></site-view>', metadata: { created: 1767225600 } }]
+    steps:
+      - rebuild: {}
+      - managed: views-0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27.json
+        expect: { contains: ['"title":"Feed remix"'] }
+      - disable: feed-remix
+      - managed: views-0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27.json
+        expect: { contains: ["{}"], notContains: [title] }
+      - call: { operation: viewsResults, credentials: none, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 } }
+        expect: { status: 404, notContains: [Feed, feed-remix] }
+      - call: { operation: viewsMissing, params: { id: 0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27 } }
+        expect: { status: 200, body: { reason: plugin, plugin: { id: feed-remix, title: Feed remix } } }
+      - enable: feed-remix
+      - managed: views-0d9f4b36-c7e2-4a18-95d1-b80a6e3f5c27.json
+        expect: { contains: ['"title":"Feed remix"'] }

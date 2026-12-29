@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Rämpspostikaitse",
+  "plugin.description": "Lükkab tagasi liiga paljude linkidega kommentaarid ja hoiab blokeeritud sõnadega kommentaarid ülevaatuseks kinni.",
+  "settings.maxLinks.title": "Kommentaaris lubatud linke",
+  "settings.blockedWords.title": "Hoia kinni kommentaarid, mis sisaldavad",
+  "settings.blockedWords.description": "Üks sõna või fraas rea kohta; vastavad kommentaarid ootavad ülevaatust"
+}

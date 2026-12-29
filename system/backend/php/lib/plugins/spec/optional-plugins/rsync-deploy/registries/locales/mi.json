@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Horahanga rsync",
+  "plugin.description": "Ka tārua i te pae ki tō ake tūmau tukutuku mā rsync, mai i tētahi pātene \"Deploy now\", i muri rānei i ia tiakanga.",
+  "settings.target.title": "Ūnga",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Tauranga SSH",
+  "settings.privateKey.title": "Kī tūmataiti SSH",
+  "settings.privateKey.description": "E rongoā ana i te tūmau anake, kāore e whakaatuhia anō",
+  "settings.deployOnCommit.title": "Horaina i muri i ia tiakanga",
+  "settings.deployOnCommit.description": "Ka tārua i te pae i ngā wā katoa ka tiakina he panoni",
+  "settings.dryRun.title": "Whakamātau noa",
+  "settings.dryRun.description": "Whakaatu he aha ka tāruatia me te kore e tārua",
+  "admin.panel.title": "Horahanga rsync",
+  "admin.panel.group": "Whakaputanga"
+}
