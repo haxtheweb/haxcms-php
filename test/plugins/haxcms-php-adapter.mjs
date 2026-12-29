@@ -52,6 +52,7 @@ class PhpBackend {
   set user(v) { this.env.user = v; }
   set execFakes(v) { this.env.execFakes = v; }
   set fetchFakes(v) { this.env.fetchFakes = v; }
+  set otherSites(v) { this.env.otherSites = v; }
   set urlAliases(v) { this.env.urlAliases = v; }
   // a runner's --traces (spec/06, Comparing engines in CI): record every transaction, then read the lines back
   set traceAll(v) { this.env.traceAll = Boolean(v); }
