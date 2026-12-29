@@ -71,6 +71,7 @@
           "canonical": null,
           "pathauto": null,
           "publishPagesOn": null,
+          "recordRedirects": null,
           "sw": null,
           "forceUpgrade": null,
           "pageCache": null
@@ -146,6 +147,7 @@
           "canonical": null,
           "pathauto": null,
           "publishPagesOn": null,
+          "recordRedirects": null,
           "sw": null,
           "forceUpgrade": null,
           "pageCache": null
@@ -857,15 +859,8 @@
       "title": "Lists are cleaned: repeats and unusable entries go",
       "kind": "save",
       "changes": {
-        "keywords": [
-          "HAX",
-          "hax",
-          "OER"
-        ],
-        "mcp": [
-          "http://example.edu/mcp",
-          "https://example.edu/mcp"
-        ]
+        "keywords": ["HAX", "hax", "OER"],
+        "mcp": ["http://example.edu/mcp", "https://example.edu/mcp"]
       },
       "expect": {
         "manifest": {
@@ -896,13 +891,8 @@
                 "private": false,
                 "later": "kept"
               },
-              "keywords": [
-                "HAX",
-                "OER"
-              ],
-              "mcp": [
-                "https://example.edu/mcp"
-              ]
+              "keywords": ["HAX", "OER"],
+              "mcp": ["https://example.edu/mcp"]
             },
             "theme": {
               "element": "clean-two",
@@ -946,9 +936,7 @@
               "private": false,
               "later": "kept"
             },
-            "keywords": [
-              "HAX"
-            ]
+            "keywords": ["HAX"]
           },
           "theme": {
             "element": "clean-two",
@@ -1034,9 +1022,7 @@
       "title": "Text must be text",
       "kind": "save",
       "changes": {
-        "authorName": [
-          "Bea"
-        ]
+        "authorName": ["Bea"]
       },
       "expect": {
         "error": {
@@ -1541,9 +1527,7 @@
                 "private": false,
                 "later": "kept"
               },
-              "mcp": [
-                "https://example.edu/mcp"
-              ]
+              "mcp": ["https://example.edu/mcp"]
             },
             "theme": {
               "element": "clean-two",

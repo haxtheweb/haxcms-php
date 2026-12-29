@@ -18,7 +18,10 @@
  * - a move is recorded after site.json is written, and a failure to record
  *   it is logged, never the save's failure;
  * - a private site records no moves: its addresses are not for visitors, and
- *   this file is public. What it holds already stays;
+ *   this file is public. A site whose recordRedirects setting is off records
+ *   none either. What the file holds already stays;
+ * - a redirect added by hand never takes a page's address, replaces another
+ *   redirect, or leads back to itself through this site's own addresses;
  * - a redirect to a page that is unpublished or gone answers exactly as no
  *   redirect does, so it never says that the page exists.
  */
@@ -33,10 +36,11 @@ class SiteRedirectsException extends RuntimeException
     public $errorCode;
     public $status = 400;
 
-    public function __construct($errorCode, $message = '')
+    public function __construct($errorCode, $message = '', $status = 400)
     {
         parent::__construct($message !== '' ? $message : $errorCode);
         $this->errorCode = $errorCode;
+        $this->status = $status;
     }
 }
 
@@ -247,14 +251,20 @@ class SiteRedirects
         return strlen($r['from'] . ($r['url'] ?? $r['item'])) + self::ENTRY_BYTES;
     }
 
-    // the oldest automatic redirects make room
-    private static function withinLimits(array $redirects)
+    private static function sizeOf(array $redirects)
     {
-        $count = count($redirects);
         $size = 0;
         foreach ($redirects as $r) {
             $size += self::bytesOf($r);
         }
+        return $size;
+    }
+
+    // the oldest automatic redirects make room
+    private static function withinLimits(array $redirects)
+    {
+        $count = count($redirects);
+        $size = self::sizeOf($redirects);
         $out = array();
         foreach ($redirects as $r) {
             if (($count > self::MAX_ENTRIES || $size > self::MAX_BYTES) && $r['source'] === 'auto') {
@@ -310,6 +320,135 @@ class SiteRedirects
         return $value === true || $value === 'true';
     }
 
+    /** Whether the site wants moves recorded. On unless its setting says off. */
+    public static function isRecording($site)
+    {
+        $value = $site->manifest->metadata->site->settings->recordRedirects ?? true;
+        return $value !== false && $value !== 'false';
+    }
+
+    // the path of an address on the site's own domain, or null
+    private static function ownPath($url, $domain)
+    {
+        $base = rtrim((string) preg_replace('~^https?://~i', '', (string) $domain), '/');
+        $rest = (string) preg_replace('~^https?://~i', '', (string) $url);
+        if ($base === '' || stripos($rest, $base . '/') !== 0) {
+            return null;
+        }
+        return self::pathFromRequest(preg_split('/[?#]/', substr($rest, strlen($base)), 2)[0]);
+    }
+
+    private static function leadsBack($items, array $redirects, $domain, $from, $url)
+    {
+        $seen = array('k' . $from => true);
+        $path = self::ownPath($url, $domain);
+        while ($path !== null && !self::hasPageAt($items, $path)) {
+            if (isset($seen['k' . $path])) {
+                return true;
+            }
+            $seen['k' . $path] = true;
+            $next = null;
+            foreach ($redirects as $r) {
+                if ($r['from'] === $path) {
+                    $next = $r['url'] ?? null;
+                    break;
+                }
+            }
+            $path = $next === null ? null : self::ownPath($next, $domain);
+        }
+        return false;
+    }
+
+    /**
+     * The list with one redirect added by hand.
+     * @param array $redirects from redirectsOf
+     * @param array $items the site's pages (objects)
+     * @param mixed $input from, and item or url
+     * @param string $domain the site's address, or ''
+     * @return array a new list
+     * @throws SiteRedirectsException with the reason as its errorCode
+     */
+    public static function add(array $redirects, $items, $input, $domain = '')
+    {
+        $input = is_array($input) ? $input : array();
+        $from = self::normalizePath($input['from'] ?? null);
+        $entry = array('from' => $from);
+        foreach (array('item', 'url') as $key) {
+            if (array_key_exists($key, $input)) {
+                $entry[$key] = $input[$key];
+            }
+        }
+        $entry['source'] = 'manual';
+        $problem = self::entryProblem($entry);
+        if ($problem !== null) {
+            throw new SiteRedirectsException('invalid-redirects', 'The redirect ' . $problem);
+        }
+        if (isset($entry['item'])) {
+            $known = false;
+            foreach ($items as $item) {
+                $known = $known || (string) $item->id === $entry['item'];
+            }
+            if (!$known) {
+                throw new SiteRedirectsException('unknown-page', 'The redirect leads to a page that is not in this site');
+            }
+        }
+        if (self::hasPageAt($items, $from)) {
+            throw new SiteRedirectsException('page-has-address', 'A page has this address now', 409);
+        }
+        if (in_array($from, array_column($redirects, 'from'), true)) {
+            throw new SiteRedirectsException('redirect-exists', 'This address has a redirect already', 409);
+        }
+        if (isset($entry['url']) && self::leadsBack($items, $redirects, $domain, $from, $entry['url'])) {
+            throw new SiteRedirectsException('redirect-loop', 'The redirect would lead back to itself');
+        }
+        $list = self::withinLimits(array_merge($redirects, array($entry)));
+        if (count($list) > self::MAX_ENTRIES || self::sizeOf($list) > self::MAX_BYTES) {
+            throw new SiteRedirectsException('too-many-redirects', 'The site has as many redirects as it can hold', 409);
+        }
+        return $list;
+    }
+
+    /** The list without the redirect at an address. */
+    public static function remove(array $redirects, $from)
+    {
+        $path = self::normalizePath($from);
+        return array_values(array_filter($redirects, function ($r) use ($path) {
+            return $r['from'] !== $path;
+        }));
+    }
+
+    /** The list without the automatic redirects. */
+    public static function clearAutomatic(array $redirects)
+    {
+        return array_values(array_filter($redirects, function ($r) {
+            return $r['source'] !== 'auto';
+        }));
+    }
+
+    /**
+     * Change a site's list with the site's lock held.
+     * @param object $site
+     * @param callable $edit from the list stored now to the one to store;
+     *   what it throws leaves the file as it is
+     * @return array redirects (the list) and changed (bool)
+     */
+    public static function change($site, callable $edit)
+    {
+        $was = self::redirectsOf($site);
+        if ($edit($was) === $was) {
+            return array('redirects' => $was, 'changed' => false);
+        }
+        $redirects = array();
+        $changed = false;
+        self::storageFor($site)->update(self::KEY, function ($doc) use ($edit, &$redirects, &$changed) {
+            $stored = self::entriesOf($doc);
+            $redirects = $edit($stored);
+            $changed = $redirects !== $stored;
+            return array('redirects' => $redirects);
+        });
+        return array('redirects' => $redirects, 'changed' => $changed);
+    }
+
     /**
      * Keep the old addresses of pages a save moved. Never throws: the pages
      * are saved already, and a redirect that could not be kept must not fail
@@ -318,7 +457,7 @@ class SiteRedirects
     public static function remember($site, array $before, array $after)
     {
         try {
-            if (self::isPrivate($site)) {
+            if (self::isPrivate($site) || !self::isRecording($site)) {
                 return;
             }
             $was = self::redirectsOf($site);

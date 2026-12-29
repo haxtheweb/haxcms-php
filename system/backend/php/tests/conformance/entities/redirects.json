@@ -1785,6 +1785,1201 @@
           }
         }
       ]
+    },
+    {
+      "id": "RED-26",
+      "title": "a redirect added by hand goes to the end, as manual",
+      "steps": [
+        {
+          "op": "add",
+          "note": "to a page",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "item": "a"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "item": "a",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "outer slashes are dropped",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "/start/",
+            "item": "a"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "item": "a",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "a page that is not published can be the target",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "item": "b"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "item": "b",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "to another website",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "apply",
+            "url": "https://example.org/apply?a=1"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "apply",
+                "url": "https://example.org/apply?a=1",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "a whole number",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "2024",
+            "item": "a"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "2024",
+                "item": "a",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "what it says about its source is not believed",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "item": "a",
+            "source": "auto"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "item": "a",
+                "source": "manual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-27",
+      "title": "a redirect that can't be used is refused, with the reason",
+      "steps": [
+        {
+          "op": "add",
+          "note": "a file",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "files/a.pdf",
+            "item": "a"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "no address",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "",
+            "item": "a"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "not text",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": 7,
+            "item": "a"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "no target",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "two targets",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "item": "a",
+            "url": "https://example.org/"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "not http or https",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "url": "javascript:alert(1)"
+          },
+          "expect": {
+            "error": "invalid-redirects"
+          }
+        },
+        {
+          "op": "add",
+          "note": "not a page of this site",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "start",
+            "item": "z"
+          },
+          "expect": {
+            "error": "unknown-page"
+          }
+        },
+        {
+          "op": "add",
+          "note": "a page has it",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "new",
+            "item": "b"
+          },
+          "expect": {
+            "error": "page-has-address"
+          }
+        },
+        {
+          "op": "add",
+          "note": "a page that is not published has it",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "part/two",
+            "item": "a"
+          },
+          "expect": {
+            "error": "page-has-address"
+          }
+        },
+        {
+          "op": "add",
+          "note": "there is one already",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "",
+          "entry": {
+            "from": "old",
+            "item": "b"
+          },
+          "expect": {
+            "error": "redirect-exists"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-28",
+      "title": "a redirect never leads back to itself",
+      "steps": [
+        {
+          "op": "add",
+          "note": "straight back",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "https://example.edu/course/start"
+          },
+          "expect": {
+            "error": "redirect-loop"
+          }
+        },
+        {
+          "op": "add",
+          "note": "the same address with a slash, a query and other letters in the host",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "http://EXAMPLE.edu/course/start/?a=1#b"
+          },
+          "expect": {
+            "error": "redirect-loop"
+          }
+        },
+        {
+          "op": "add",
+          "note": "through another redirect",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "back",
+            "url": "https://example.edu/course/away"
+          },
+          "expect": {
+            "error": "redirect-loop"
+          }
+        },
+        {
+          "op": "add",
+          "note": "to one that leads to a page",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "https://example.edu/course/old"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "url": "https://example.edu/course/old",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "to a file of the site",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "https://example.edu/course/files/a.pdf"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "url": "https://example.edu/course/files/a.pdf",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "the same path on another website",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "https://example.org/course/start"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "url": "https://example.org/course/start",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "note": "a site beside this one",
+          "items": [
+            {
+              "id": "a",
+              "slug": "new"
+            },
+            {
+              "id": "b",
+              "slug": "part/two",
+              "metadata": {
+                "published": false
+              }
+            }
+          ],
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "domain": "https://example.edu/course/",
+          "entry": {
+            "from": "start",
+            "url": "https://example.edu/course-two/start"
+          },
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "start",
+                "url": "https://example.edu/course-two/start",
+                "source": "manual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-29",
+      "title": "adding by hand makes room by dropping automatic redirects, never others",
+      "steps": [
+        {
+          "op": "addAtCap",
+          "automatic": 1,
+          "manual": 999,
+          "expect": {
+            "count": 1000,
+            "automatic": 0,
+            "last": "one-more"
+          }
+        },
+        {
+          "op": "addAtCap",
+          "automatic": 0,
+          "manual": 1000,
+          "expect": {
+            "error": "too-many-redirects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-30",
+      "title": "taking redirects away",
+      "steps": [
+        {
+          "op": "remove",
+          "note": "one, whatever its source",
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "from": "/away",
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove",
+          "note": "one that is not there",
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            }
+          ],
+          "from": "nothing",
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "a",
+                "source": "auto"
+              },
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              }
+            ]
+          }
+        },
+        {
+          "op": "clearAutomatic",
+          "redirects": [
+            {
+              "from": "old",
+              "item": "a",
+              "source": "auto"
+            },
+            {
+              "from": "away",
+              "url": "https://example.edu/course/back",
+              "source": "manual"
+            },
+            {
+              "from": "node/1",
+              "item": "a",
+              "source": "import"
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "away",
+                "url": "https://example.edu/course/back",
+                "source": "manual"
+              },
+              {
+                "from": "node/1",
+                "item": "a",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RED-31",
+      "title": "whether a site records moves",
+      "steps": [
+        {
+          "op": "recording",
+          "note": "nothing said",
+          "settings": {},
+          "expect": {
+            "recording": true
+          }
+        },
+        {
+          "op": "recording",
+          "note": "on",
+          "settings": {
+            "recordRedirects": true
+          },
+          "expect": {
+            "recording": true
+          }
+        },
+        {
+          "op": "recording",
+          "note": "off",
+          "settings": {
+            "recordRedirects": false
+          },
+          "expect": {
+            "recording": false
+          }
+        },
+        {
+          "op": "recording",
+          "note": "off, as text",
+          "settings": {
+            "recordRedirects": "false"
+          },
+          "expect": {
+            "recording": false
+          }
+        }
+      ]
     }
   ]
 }

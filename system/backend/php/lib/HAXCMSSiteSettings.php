@@ -80,6 +80,8 @@ class HAXCMSSiteSettings
         'canonical' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'canonical', 'rule' => 'flag', 'form' => 'seoManifest'),
         'pathauto' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'pathauto', 'rule' => 'flag', 'form' => 'seoManifest'),
         'publishPagesOn' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'publishPagesOn', 'rule' => 'flag', 'form' => 'seoManifest'),
+        // absent means on (SiteRedirects.php)
+        'recordRedirects' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'recordRedirects', 'rule' => 'flag', 'form' => 'seoManifest'),
         'sw' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'sw', 'rule' => 'flag', 'form' => 'siteManifest'),
         'forceUpgrade' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'forceUpgrade', 'rule' => 'flag', 'form' => 'siteManifest'),
         'pageCache' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'pageCache', 'rule' => 'flag', 'form' => 'siteManifest'),
@@ -415,6 +417,12 @@ class HAXCMSSiteSettings
                 $holder->palette = $palette;
             }
         };
+    }
+
+    /** Whether the site's platform leaves a settings form on. */
+    public static function formAllowed($site, $form)
+    {
+        return self::platformAllows($site, $form);
     }
 
     /**
