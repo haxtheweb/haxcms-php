@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Golek ing Vimeo saka editor lan lebokake video. Token akses tetep ana ing server.",
+  "settings.apiKey.title": "Token akses Vimeo",
+  "settings.apiKey.description": "Disimpen ing server; ora tau dikirim menyang browser"
+}

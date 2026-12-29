@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ایڈیٹر توں Giphy تے لبھو تے ہلدیاں تصویراں پاؤ۔ API کنجی سرور تے ای رہندی اے۔",
+  "settings.apiKey.title": "Giphy API کنجی",
+  "settings.apiKey.description": "سرور تے محفوظ ہوندی اے؛ براؤزراں نوں کدے نہیں گھلی جاندی"
+}

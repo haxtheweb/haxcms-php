@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Pievieno Google Analytics publicētajām lapām pēc apmeklētāja piekrišanas, izmantojot katrai vietnei iestatīto mērījumu id.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Jūsu mērījumu id (G-XXXXXXXXXX vai vecais UA-XXXXX-Y). Analītika tiek ielādēta tikai pēc apmeklētāju piekrišanas."
+}

@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Sakani Pokémon kuchokera mu mkonzi ndipo aikeni ngati makadi omwe mungagwiritse nawo ntchito okhala ndi ziwerengero, maluso ndi kulira kwawo.",
+  "settings.apiBase.title": "Adiresi ya PokeAPI",
+  "settings.apiBase.description": "Siyani ngati https://pokeapi.co/api/v2 pokhapokha mukuyendetsa kope lanu la PokeAPI",
+  "settings.apiKey.title": "Key ya mirror",
+  "settings.apiKey.description": "Ya mirror yomwe mukuisunga nokha komanso yopempha key yokha. PokeAPI yokha siifuna key. Imasungidwa pa seva, imatumizidwa ku mirror yokha",
+  "settings.apiKeyHeader.title": "Header ya key ya mirror",
+  "settings.apiKeyHeader.description": "Header ya pempho yomwe mirror imawerengamo key",
+  "settings.cacheHours.title": "Sungani mndandanda wa Pokémon kwa (maola)",
+  "settings.cacheHours.description": "PokeAPI imapempha ma client kuti azisunga deta. Kusaka kumagwiritsa ntchito mndandanda wosungidwa mpaka utakula motere"
+}

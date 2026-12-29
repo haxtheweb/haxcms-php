@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Cnaipe “Athmheasc le HAX”",
+  "plugin.description": "Cuireann sé cnaipe “Athmheasc le HAX” le buntásc gach leathanaigh, ionas gur féidir le cuairteoirí cóip den suíomh a oscailt in HAX nuair a cheadaíonn a cheadúnas é.",
+  "plugin.enableOptions.region.title": "Cá dtéann an cnaipe",
+  "plugin.enableOptions.region.description": "Réigiún buntáisc théama an tsuímh. Tá an príomhbhuntásc ag formhór na dtéamaí; tá an dara ceann ag cuid acu freisin.",
+  "plugin.enableOptions.region.options.footerPrimary": "Buntásc",
+  "plugin.enableOptions.region.options.footerSecondary": "An dara buntásc"
+}

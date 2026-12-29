@@ -1,0 +1,17 @@
+{
+  "plugin.title": "نظرها",
+  "plugin.description": "به خوانندگان امکان می‌دهد در پایان صفحه نظر بگذارند. نظرهای بازدیدکنندگان تا تأیید ویراستار منتظر می‌مانند.",
+  "plugin.staticFallback": "نسخه‌های ایستا نظرهای تأییدشده را همان‌طور که در زمان انتشار بوده‌اند نشان می‌دهند؛ ارسال و بررسی نظرها به سرور نیاز دارد.",
+  "settings.guestComments.title": "بازدیدکنندگان می‌توانند نظر بدهند",
+  "settings.guestComments.description": "افرادی که وارد حساب نشده‌اند می‌توانند با یک نام نظر بدهند. نظرهایشان همیشه منتظر بررسی می‌ماند",
+  "settings.moderation.title": "نگه داشتن نظرهای تازه برای بررسی",
+  "settings.moderation.description": "نظرهای افراد واردشده‌ای که ویراستار نیستند نیز منتظر می‌ماند",
+  "settings.anonymousRead.title": "بازدیدکنندگان می‌توانند نظرها را بخوانند",
+  "settings.anonymousRead.description": "افرادی که وارد حساب نشده‌اند نظرهای تأییدشده را می‌بینند",
+  "settings.snapshot.title": "گنجاندن نظرهای تأییدشده در صفحه‌های منتشرشده",
+  "settings.snapshot.description": "میزبانی ایستا نظرها را همان‌طور که در زمان انتشار بوده‌اند نشان می‌دهد",
+  "settings.maxPerHour.title": "نظر بازدیدکنندگان در هر ساعت",
+  "settings.maxPerHour.description": "بیشترین تعدادی که کل سایت در یک ساعت می‌پذیرد؛ 0 یعنی بدون محدودیت",
+  "admin.panel.title": "نظرها",
+  "admin.panel.group": "محتوا"
+}

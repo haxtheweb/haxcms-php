@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Tsvaga paFlickr uri mumupepeti woisa mapikicha, akasefwa nerezinesi. API key inogara paseva.",
+  "settings.apiKey.title": "API key yeFlickr",
+  "settings.apiKey.description": "Inochengetwa paseva; haimbotumirwi kumabhurawuza"
+}

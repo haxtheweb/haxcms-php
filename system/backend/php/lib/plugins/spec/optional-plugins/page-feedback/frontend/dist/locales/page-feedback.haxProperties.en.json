@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Page feedback",
+    "description": "Asks readers whether the page helped and sends their answer to the site team"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Question",
+        "description": "The site's question when left empty"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Yes button",
+        "description": "The site's label when left empty"
+      },
+      {
+        "attribute": "no-label",
+        "title": "No button",
+        "description": "The site's label when left empty"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Hide the comment box"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Let a reader answer again in the same visit"
+      }
+    ]
+  }
+}

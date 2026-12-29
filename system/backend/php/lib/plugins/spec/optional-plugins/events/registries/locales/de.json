@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Veranstaltungen",
+  "plugin.description": "Verwaltet die Veranstaltungen und Veranstaltungsorte einer Website an einem Ort, zeigt sie auf beliebigen Seiten an und lässt Menschen sie im eigenen Kalender abonnieren.",
+  "plugin.staticFallback": "Statische Kopien zeigen die Veranstaltungen und enthalten die Kalenderdateien mit dem Stand der letzten Veröffentlichung; zum Bearbeiten von Veranstaltungen ist der Server nötig.",
+  "settings.timeZone.title": "Zeitzone",
+  "settings.timeZone.description": "Die Zeitzone, in der Uhrzeiten eingegeben und angezeigt werden, etwa America/New_York",
+  "admin.panel.title": "Veranstaltungen",
+  "admin.panel.group": "Inhalt"
+}

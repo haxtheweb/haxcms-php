@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Yana barin wasu manhajoji su yi aiki a madadin mutum ta amfani da token da ya amince da su, masu iyaka kuma ana iya soke su, maimakon kalmar sirrinsa.",
+  "settings.issuer.title": "URL na mai bayarwa",
+  "settings.issuer.description": "Tushen URL na jama'a na wannan HAXcms (https://cms.example.edu). Wajibi ne: har yanzu babban tsarin ba shi da URL na jama'a a matakin tsari da zai karanta",
+  "settings.accessTokenMinutes.title": "Tsawon lokacin token na shiga (mintuna)",
+  "settings.accessTokenMinutes.description": "Gajere ne da gangan; manhajoji suna sabunta su da kansu",
+  "settings.refreshTokenDays.title": "Tsawon lokacin token na sabuntawa (kwanaki)",
+  "settings.refreshTokenDays.description": "Kowane amfani yana maye gurbin token na sabuntawa (juyawa)",
+  "settings.dynamicRegistration.title": "Bar manhajoji su yi wa kansu rajista",
+  "settings.dynamicRegistration.description": "RFC 7591. Masu haɗawa da ba za a iya yi musu rajista tun farko ba suna buƙatarsa; a kashe yake har sai ka zaɓe shi",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Gudanarwa"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Ingxelo ngephepha",
+    "description": "Ibuza abafundi ukuba iphepha libancedile na ize ithumele impendulo yabo kwiqela lesayithi"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Umbuzo",
+        "description": "Umbuzo wesayithi xa ushiywe ungenanto"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Iqhosha likaEwe",
+        "description": "Ileyibhile yesayithi xa ishiywe ingenanto"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Iqhosha likaHayi",
+        "description": "Ileyibhile yesayithi xa ishiywe ingenanto"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fihla ibhokisi yezimvo"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Vumela umfundi aphendule kwakhona kutyelelo olunye"
+      }
+    ]
+  }
+}

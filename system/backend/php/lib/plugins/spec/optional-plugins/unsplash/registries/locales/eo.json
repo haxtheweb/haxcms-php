@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Serĉi en Unsplash el la redaktilo kaj enmeti malfermajn fotojn. La alirŝlosilo restas en la servilo.",
+  "settings.apiKey.title": "Alirŝlosilo de Unsplash",
+  "settings.apiKey.description": "Konservata en la servilo; neniam sendata al retumiloj"
+}

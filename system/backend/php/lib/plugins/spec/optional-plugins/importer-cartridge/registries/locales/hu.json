@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálás LMS-ből (Common Cartridge)",
+  "plugin.description": "Egy Canvasból vagy más LMS-ből származó Common Cartridge kurzusexportot (.imscc) új webhellyé alakít."
+}

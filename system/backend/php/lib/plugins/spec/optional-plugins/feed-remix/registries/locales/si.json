@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "වෙනත් අඩවිවල RSS සහ Atom සංග්‍රහවල නවතම පළකිරීම් එක් දසුනකට එකතු කරයි.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් අවසන් ප්‍රකාශනයේදී තිබූ දේ පෙන්වයි.",
+  "settings.feeds.title": "සංග්‍රහ",
+  "settings.feeds.description": "සෑම පේළියකම එක් RSS හෝ Atom සංග්‍රහයක ලිපිනය",
+  "settings.minutes.title": "පරීක්ෂා අතර මිනිත්තු",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "අන්තර්ගතය"
+}

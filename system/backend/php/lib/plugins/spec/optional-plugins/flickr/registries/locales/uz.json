@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Muharrirdan Flickr’da qidiring va litsenziya boʻyicha saralangan suratlarni qoʻying. API kaliti serverda qoladi.",
+  "settings.apiKey.title": "Flickr API kaliti",
+  "settings.apiKey.description": "Serverda saqlanadi; brauzerlarga hech qachon yuborilmaydi"
+}

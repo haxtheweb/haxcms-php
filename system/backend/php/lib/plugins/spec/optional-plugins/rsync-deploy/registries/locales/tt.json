@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync урнаштыруы",
+  "plugin.description": "«Deploy now» төймәсе аша яки һәр саклаудан соң сайтны rsync ярдәмендә үз веб-серверыгызга күчерә.",
+  "settings.target.title": "Билгеләнгән урын",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH порты",
+  "settings.privateKey.title": "SSH шәхси ачкычы",
+  "settings.privateKey.description": "Бары тик серверда саклана һәм бүтән беркайчан да күрсәтелми",
+  "settings.deployOnCommit.title": "Һәр саклаудан соң урнаштыру",
+  "settings.deployOnCommit.description": "Үзгәреш сакланган саен сайтны күчерә",
+  "settings.dryRun.title": "Сынап эшләтү",
+  "settings.dryRun.description": "Күчермичә генә, нәрсә күчереләчәген күрсәтү",
+  "admin.panel.title": "rsync урнаштыруы",
+  "admin.panel.group": "Бастыру"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "এডিটর থেকে YouTube-এ খুঁজুন ও ভিডিও বসান, এবং রিপোর্টে সেগুলোর দৈর্ঘ্য ও ক্যাপশন দেখুন। API কী সার্ভারেই থাকে।",
+  "settings.apiKey.title": "YouTube Data API কী",
+  "settings.apiKey.description": "Google Cloud কনসোল থেকে (YouTube Data API v3)। সার্ভারে রাখা হয়; ব্রাউজারে কখনো পাঠানো হয় না।"
+}

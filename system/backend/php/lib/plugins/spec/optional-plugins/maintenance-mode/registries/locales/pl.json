@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Tryb konserwacji",
+  "plugin.description": "Pokazuje odwiedzającym stronę o pracach konserwacyjnych i wstrzymuje działania wtyczek oraz zaplanowane zadania, gdy administratorzy pracują.",
+  "settings.on.title": "Tryb konserwacji włączony",
+  "settings.message.title": "Wiadomość dla odwiedzających",
+  "settings.pauseJobs.title": "Wstrzymaj zaplanowane zadania"
+}

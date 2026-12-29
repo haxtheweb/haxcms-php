@@ -1,0 +1,4 @@
+{
+  "plugin.title": "front matter တင်သွင်းခြင်း (YAML, TOML, JSON)",
+  "plugin.description": "ဆိုက်တင်သွင်းကိရိယာများအတွက် စာမျက်နှာ front matter နှင့် ဆိုက်ပြင်ဆင်သတ်မှတ်ချက် (YAML, TOML သို့မဟုတ် JSON) ကို ဒေတာအဖြစ် ဖတ်သည်။"
+}

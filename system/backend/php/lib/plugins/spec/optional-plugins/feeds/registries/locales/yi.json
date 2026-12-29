@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS־ און Atom־פֿידס",
+  "plugin.description": "פֿאַרעפֿנטלעכט rss.xml און atom.xml מיט די נײַסטע בלעטער, כּדי לייענער זאָלן קענען נאָכפֿאָלגן דאָס וועבזײַטל.",
+  "settings.limit.title": "בלעטער אין דעם פֿיד",
+  "settings.limit.description": "די נײַסטע בלעטער לויט דער דאַטע פֿון שאַפֿן",
+  "settings.fullContent.title": "דער פֿולער אינהאַלט פֿון בלאַט אין Atom",
+  "settings.fullContent.description": "אויסגעלאָשן: Atom טראָגט נאָר דעם קיצור"
+}

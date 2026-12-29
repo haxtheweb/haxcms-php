@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Manda un messaghju JSON firmatu à i vostri URL ogni volta ch'una pagina o u situ cambia.",
+  "settings.endpoints.title": "Mandà à",
+  "settings.endpoints.description": "Un URL https per linea",
+  "settings.secret.title": "Sicretu di firma",
+  "settings.secret.description": "Ogni messaghju porta X-HAX-Signature: sha256=<HMAC of the body>"
+}

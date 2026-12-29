@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "זוכט אויף Vimeo פֿון רעדאַקטאָר און שטעלט אַרײַן ווידעאָס. דער צוטריט־טאָקען בלײַבט אויפֿן סערווער.",
+  "settings.apiKey.title": "Vimeo צוטריט־טאָקען",
+  "settings.apiKey.description": "אָפּגעהיט אויפֿן סערווער; קיינמאָל נישט געשיקט צו בראַוזערס"
+}

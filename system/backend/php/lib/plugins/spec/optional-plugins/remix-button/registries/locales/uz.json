@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX bilan remiks qilish» tugmasi",
+  "plugin.description": "Har bir sahifaning pastki qismiga «HAX bilan remiks qilish» tugmasini qoʻshadi, shunda litsenziya ruxsat bersa, tashrif buyuruvchilar saytning nusxasini HAX’da ocha oladi.",
+  "plugin.enableOptions.region.title": "Tugma joylashadigan joy",
+  "plugin.enableOptions.region.description": "Sayt mavzusining pastki qism hududi. Koʻpchilik mavzularda asosiy pastki qism bor; baʼzilarida ikkinchisi ham bor.",
+  "plugin.enableOptions.region.options.footerPrimary": "Pastki qism",
+  "plugin.enableOptions.region.options.footerSecondary": "Ikkinchi pastki qism"
+}

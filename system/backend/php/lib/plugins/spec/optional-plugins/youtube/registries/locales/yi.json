@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "זוכט אויף YouTube פֿון רעדאַקטאָר און שטעלט אַרײַן ווידעאָס, און זעט זייער לענג און אונטערקעפּלעך אין „באַריכטן“. דער API־שליסל בלײַבט אויפֿן סערווער.",
+  "settings.apiKey.title": "YouTube Data API־שליסל",
+  "settings.apiKey.description": "פֿון דער Google Cloud קאָנסאָל (YouTube Data API v3). אָפּגעהיט אויפֿן סערווער; קיינמאָל נישט געשיקט צו בראַוזערס."
+}

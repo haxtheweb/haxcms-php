@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Mukana weMCP",
+  "plugin.description": "Chinobvumira vamiririri veAI vawabvumira kushandisa HAXcms iyi neMCP, kuverenga chete kunze kwekuti wabvumira shanduko.",
+  "settings.serverUrl.title": "URL yeseva yeMCP",
+  "settings.serverUrl.description": "URL yeruzhinji yeseva yako yehaxcms-mcp. Matokeni anopiwa kero iyi chete",
+  "settings.readOnly.title": "Vamiririri vanogona kuverenga chete",
+  "settings.readOnly.description": "Yakabatidzwa pakutanga. Dzima kuti vamiririri vawabvumira vakwanise kushandura, kugadzira nekudzima zvirimo, chimwe nechimwe chete kana wabvumirawo izvozvo"
+}

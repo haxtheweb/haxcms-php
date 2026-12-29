@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Cosaint ar thurscar",
+  "plugin.description": "Diúltaíonn sé do thuairimí a bhfuil an iomarca nasc iontu agus coinníonn sé siar iad siúd a bhfuil focail choiscthe iontu le haghaidh athbhreithnithe.",
+  "settings.maxLinks.title": "Líon na nasc a cheadaítear i dtuairim",
+  "settings.blockedWords.title": "Coinnigh siar tuairimí ina bhfuil",
+  "settings.blockedWords.description": "Focal nó frása amháin in aghaidh na líne; fanann tuairimí a mheaitseálann le hathbhreithniú"
+}

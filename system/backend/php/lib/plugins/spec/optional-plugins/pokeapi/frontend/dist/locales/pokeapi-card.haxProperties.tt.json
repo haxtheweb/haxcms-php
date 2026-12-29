@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon карточкасы",
+    "description": "PokeAPI'дан алынган, характеристикаларын күрсәтү өчен әйләнә торган интерактив карточка рәвешендәге Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Исеме яки номеры (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Характеристикалар ягыннан башлау",
+        "description": "Укучылар карточканы барыбер әйләндерә ала"
+      },
+      {
+        "attribute": "lang",
+        "title": "Карточкадагы сүзләрнең теле",
+        "description": "Исемнәр, төр һәм уен тексты; буш калса, бит теле кулланыла",
+        "options": {
+          "": "Бит теле"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI адресы",
+        "description": "Бары тик ачкыч кирәк булмаган үз PokeAPI күчермәгез өчен (карточкалар укучыларның браузерларында йөкләнә)"
+      }
+    ]
+  }
+}

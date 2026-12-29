@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "לאָזט אַנדערע אַפּס האַנדלען פֿאַר אַ מענטשן מיט טאָקענס וואָס ער באַשטעטיקט, באַגרענעצטע און אָפּרופֿלעכע, אַנשטאָט זײַן פּאַראָל.",
+  "settings.issuer.title": "URL פֿון אַרויסגעבער",
+  "settings.issuer.description": "דער עפֿנטלעכער באַזע־URL פֿון דעם HAXcms (https://cms.example.edu). פֿאַרלאַנגט: דער קערן האָט נאָך נישט קיין עפֿנטלעכן URL אויף סיסטעם־ניוואָ צו לייענען",
+  "settings.accessTokenMinutes.title": "ווי לאַנג צוטריט־טאָקענס גלטן (מינוטן)",
+  "settings.accessTokenMinutes.description": "בכּיוון קורץ; די אַפּס באַנײַען זיי אַליין",
+  "settings.refreshTokenDays.title": "ווי לאַנג באַנײַונג־טאָקענס גלטן (טעג)",
+  "settings.refreshTokenDays.description": "יעדע באַנוצונג בײַט דעם באַנײַונג־טאָקען (ראָטאַציע)",
+  "settings.dynamicRegistration.title": "לאָזן אַפּס זיך אַליין רעגיסטרירן",
+  "settings.dynamicRegistration.description": "RFC 7591. נייטיק פֿאַר קאָנעקטאָרן וואָס מע קען זיי נישט רעגיסטרירן פֿון פֿריִער; אויסגעלאָשן ביז איר קלײַבט עס אויס",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "אַדמיניסטראַציע"
+}

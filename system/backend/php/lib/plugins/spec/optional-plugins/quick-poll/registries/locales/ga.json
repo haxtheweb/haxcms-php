@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Vótaíocht thapa",
+  "plugin.description": "Bloc vótaíochta a gcomhairtear a vótaí ar an bhfreastalaí, le torthaí d’fhoghlaimeoirí nuair a cheadaíonn an vótaíocht é agus athshocrú d’eagarthóirí.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha an vótaíocht fós agus coinníonn siad vóta an léitheora sa bhrabhsálaí sin; teastaíonn an freastalaí chun vótaí a chomhaireamh agus torthaí a thaispeáint.",
+  "settings.anonymousVoting.title": "Lig do chuairteoirí vótáil gan síniú isteach",
+  "settings.anonymousVoting.description": "Ar siúl: faigheann brabhsálaí cuairteora eochair randamach ionas nach gcomhairtear brabhsálaí ach uair amháin (ní stóráiltear í ach mar hais). As: ní féidir ach le daoine sínithe isteach vótáil",
+  "settings.maxPerHour.title": "An líon is mó vótaí in aghaidh na huaire",
+  "settings.maxPerHour.description": "Cosaint ar thuile don suíomh iomlán, a chomhairtear gan taifead a dhéanamh ar cé a vótáil. Múchann 0 í",
+  "admin.panel.title": "Vótaíocht thapa",
+  "admin.panel.group": "Ábhar",
+  "dashboard.quick-poll-clear.label": "Glan vótaí na vótaíochta",
+  "dashboard.quick-poll-clear.action.confirm": "An bhfuil fonn ort gach vóta sna vótaíochtaí ar an leathanach seo a ghlanadh? Is féidir le daoine vótáil arís ina dhiaidh sin.",
+  "dashboard.quick-poll-clear.action.done": "Líon na vótaí a glanadh: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Vótaíochtaí",
+  "dashboard.quick-poll-insights.action.title": "Torthaí na vótaíochta",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Vótaíochtaí a bhfuil vótaí iontu"
+}

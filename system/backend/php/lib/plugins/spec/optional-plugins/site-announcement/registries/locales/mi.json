@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Pānuitanga pae",
+  "plugin.description": "Ka whakaatu i tētahi rārangi kōrero hou ki runga o ia whārangi o te pae, ahakoa te kaupapa āhua, tae noa ki te rā mutunga; ka taea e ngā manuhiri te kati.",
+  "settings.title.title": "Taitara",
+  "settings.title.description": "Kupu whakataki miramira, kuputuhi noa (kia 120 pūāhua rawa).",
+  "settings.text.title": "Kuputuhi",
+  "settings.text.description": "Te pānuitanga, kuputuhi noa (kia 500 pūāhua rawa).",
+  "settings.link.title": "Hono",
+  "settings.link.description": "Kōwhiringa. http(s), mailto, he ara rānei i tēnei pae.",
+  "settings.linkText.title": "Kupu hono",
+  "settings.linkText.description": "Ko \"Kia mōhio atu anō\" te taunoa.",
+  "settings.variant.title": "Kāhua",
+  "settings.variant.options.brand": "Waitohu",
+  "settings.variant.options.neutral": "Noa iho",
+  "settings.variant.options.success": "Angitu",
+  "settings.variant.options.warning": "Whakatūpato",
+  "settings.variant.options.danger": "Mōrearea",
+  "settings.ends.title": "Whakaatu tae noa ki",
+  "settings.ends.description": "Te rā whakamutunga hei whakaatu (YYYY-MM-DD). Takoto kau: kia tangohia rā anō."
+}

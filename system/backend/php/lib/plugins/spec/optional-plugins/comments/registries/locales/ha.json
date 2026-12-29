@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sharhi",
+  "plugin.description": "Yana barin masu karatu su yi sharhi a ƙarshen shafi. Sharhin maziyarta yana jira har sai edita ya amince da shi.",
+  "plugin.staticFallback": "Kwafin da ba sa canzawa suna nuna sharhin da aka amince da shi yadda yake a lokacin wallafawa; aika sharhi da kula da shi suna buƙatar sabar.",
+  "settings.guestComments.title": "Maziyarta za su iya yin sharhi",
+  "settings.guestComments.description": "Mutanen da ba su shiga ba za su iya yin sharhi da suna. Sharhinsu kullum yana jiran bita",
+  "settings.moderation.title": "Riƙe sabon sharhi domin bita",
+  "settings.moderation.description": "Sharhi daga mutanen da suka shiga amma ba edita ba ma yana jira",
+  "settings.anonymousRead.title": "Maziyarta za su iya karanta sharhi",
+  "settings.anonymousRead.description": "Mutanen da ba su shiga ba suna ganin sharhin da aka amince da shi",
+  "settings.snapshot.title": "Saka sharhin da aka amince da shi a shafukan da aka wallafa",
+  "settings.snapshot.description": "Ɗaukar nauyin kwafin da ba ya canzawa yana nuna sharhi yadda yake a lokacin wallafawa",
+  "settings.maxPerHour.title": "Sharhin maziyarta a kowace awa",
+  "settings.maxPerHour.description": "Mafi yawan da dukkan gidan yanar gizon ke karɓa a awa ɗaya; 0 na nufin babu iyaka",
+  "admin.panel.title": "Sharhi",
+  "admin.panel.group": "Abun ciki"
+}

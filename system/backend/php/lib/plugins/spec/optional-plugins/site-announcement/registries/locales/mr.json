@@ -1,0 +1,20 @@
+{
+  "plugin.title": "साइट घोषणा",
+  "plugin.description": "कोणत्याही थीमवर, साइटच्या प्रत्येक पृष्ठाच्या सर्वात वर बातमीची एक ओळ समाप्ती तारखेपर्यंत दाखवते; अभ्यागत ती बंद करू शकतात.",
+  "settings.title.title": "शीर्षक",
+  "settings.title.description": "ठळक सुरुवातीची ओळ, साधा मजकूर (कमाल 120 वर्ण).",
+  "settings.text.title": "मजकूर",
+  "settings.text.description": "घोषणा, साधा मजकूर (कमाल 500 वर्ण).",
+  "settings.link.title": "लिंक",
+  "settings.link.description": "ऐच्छिक. http(s), mailto किंवा या साइटवरील पाथ.",
+  "settings.linkText.title": "लिंकचा मजकूर",
+  "settings.linkText.description": "पूर्वनिर्धारित: “अधिक जाणून घ्या”.",
+  "settings.variant.title": "शैली",
+  "settings.variant.options.brand": "ब्रँड",
+  "settings.variant.options.neutral": "तटस्थ",
+  "settings.variant.options.success": "यशस्वी",
+  "settings.variant.options.warning": "इशारा",
+  "settings.variant.options.danger": "धोका",
+  "settings.ends.title": "कधीपर्यंत दाखवायचे",
+  "settings.ends.description": "ती दाखवण्याचा शेवटचा दिवस (YYYY-MM-DD). रिकामे: काढेपर्यंत."
+}

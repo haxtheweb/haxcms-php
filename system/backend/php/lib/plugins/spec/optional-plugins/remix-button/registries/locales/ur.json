@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX کے ساتھ ریمکس کریں» بٹن",
+  "plugin.description": "ہر صفحے کے فوٹر میں «HAX کے ساتھ ریمکس کریں» بٹن شامل کرتا ہے، تاکہ سائٹ کا لائسنس اجازت دے تو وزیٹرز HAX میں سائٹ کی کاپی کھول سکیں۔",
+  "plugin.enableOptions.region.title": "بٹن کہاں جائے",
+  "plugin.enableOptions.region.description": "سائٹ کے تھیم کا فوٹر حصہ۔ زیادہ تر تھیمز میں مرکزی فوٹر ہوتا ہے؛ کچھ میں دوسرا بھی ہوتا ہے۔",
+  "plugin.enableOptions.region.options.footerPrimary": "فوٹر",
+  "plugin.enableOptions.region.options.footerSecondary": "دوسرا فوٹر"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "အမြန်စစ်တမ်း",
+  "plugin.description": "မဲများကို ဆာဗာပေါ်တွင် ရေတွက်သော စစ်တမ်းဘလောက်; စစ်တမ်းက ခွင့်ပြုသောအခါ ကျောင်းသားများအတွက် ရလဒ်များနှင့် တည်းဖြတ်သူများအတွက် ပြန်လည်သတ်မှတ်ခြင်း ပါသည်။",
+  "plugin.staticFallback": "Static မိတ္တူများလည်း စစ်တမ်းကို ပြပြီး စာဖတ်သူ၏ မဲကို ထိုဘရောက်ဇာတွင် သိမ်းထားသည်; မဲရေတွက်ရန်နှင့် ရလဒ်ပြရန် ဆာဗာ လိုအပ်သည်။",
+  "settings.anonymousVoting.title": "ဝင်ကြည့်သူများ မဝင်ရောက်ဘဲ မဲပေးခွင့်ပြုရန်",
+  "settings.anonymousVoting.description": "ဖွင့်ထားလျှင်- ဘရောက်ဇာတစ်ခုကို တစ်ကြိမ်သာ ရေတွက်ရန် ဝင်ကြည့်သူ၏ ဘရောက်ဇာက ကျပန်းကီးတစ်ခု ရသည် (hash အဖြစ်သာ သိမ်းသည်)။ ပိတ်ထားလျှင်- ဝင်ရောက်ထားသူများသာ မဲပေးနိုင်သည်",
+  "settings.maxPerHour.title": "တစ်နာရီအတွင်း အများဆုံး မဲအရေအတွက်",
+  "settings.maxPerHour.description": "ဆိုက်တစ်ခုလုံးအတွက် အလုံးအရင်းဝင်လာမှု ကာကွယ်ချက်; မည်သူ မဲပေးသည်ကို မမှတ်ဘဲ ရေတွက်သည်။ 0 က ၎င်းကို ပိတ်သည်",
+  "admin.panel.title": "အမြန်စစ်တမ်း",
+  "admin.panel.group": "အကြောင်းအရာ",
+  "dashboard.quick-poll-clear.label": "စစ်တမ်းမဲများ ရှင်းရန်",
+  "dashboard.quick-poll-clear.action.confirm": "ဤစာမျက်နှာရှိ စစ်တမ်းများမှ မဲအားလုံးကို ရှင်းမလား။ ပြီးနောက် လူများ ထပ်မဲပေးနိုင်သည်။",
+  "dashboard.quick-poll-clear.action.done": "မဲ {{cleared}} ခု ရှင်းပြီးပါပြီ",
+  "dashboard.quick-poll-insights.label": "စစ်တမ်းများ",
+  "dashboard.quick-poll-insights.action.title": "စစ်တမ်းရလဒ်များ",
+  "dashboard.quick-poll-insights.action.sections.0.title": "မဲရှိသော စစ်တမ်းများ"
+}

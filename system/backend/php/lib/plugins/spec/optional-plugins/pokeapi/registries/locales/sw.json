@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Tafuta Pokémon kutoka kwenye kihariri na uwaingize kama kadi shirikishi zenye takwimu, uwezo na milio.",
+  "settings.apiBase.title": "Anwani ya PokeAPI",
+  "settings.apiBase.description": "Iache kama https://pokeapi.co/api/v2 isipokuwa unaendesha nakala yako ya PokeAPI",
+  "settings.apiKey.title": "Ufunguo wa kioo",
+  "settings.apiKey.description": "Kwa kioo unachokipangisha mwenyewe kinachouhitaji pekee. PokeAPI yenyewe haihitaji ufunguo. Huhifadhiwa kwenye seva, hutumwa kwa kioo pekee",
+  "settings.apiKeyHeader.title": "Kijajuu cha ufunguo wa kioo",
+  "settings.apiKeyHeader.description": "Kijajuu cha ombi ambacho kioo husomea ufunguo",
+  "settings.cacheHours.title": "Hifadhi orodha ya Pokémon kwa (saa)",
+  "settings.cacheHours.description": "PokeAPI inaomba wateja wahifadhi akiba. Utafutaji hutumia orodha iliyohifadhiwa hadi ifikie umri huu"
+}

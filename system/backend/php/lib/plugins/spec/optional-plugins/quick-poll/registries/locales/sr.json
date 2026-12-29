@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Брза анкета",
+  "plugin.description": "Блок анкете чији се гласови броје на серверу, са резултатима за ученике када анкета то дозвољава и ресетовањем за уреднике.",
+  "plugin.staticFallback": "Статичке копије и даље приказују анкету и чувају глас читаоца у том прегледачу; за бројање гласова и приказ резултата потребан је сервер.",
+  "settings.anonymousVoting.title": "Дозволи посетиоцима да гласају без пријаве",
+  "settings.anonymousVoting.description": "Укључено: прегледач посетиоца добија насумичан кључ да би се један прегледач рачунао једном (чува се само као хеш). Искључено: могу да гласају само пријављени",
+  "settings.maxPerHour.title": "Највише гласова на сат",
+  "settings.maxPerHour.description": "Заштита целог сајта од поплаве гласова, уз бројање без бележења ко је гласао. 0 је искључује",
+  "admin.panel.title": "Брза анкета",
+  "admin.panel.group": "Садржај",
+  "dashboard.quick-poll-clear.label": "Обриши гласове у анкетама",
+  "dashboard.quick-poll-clear.action.confirm": "Обрисати све гласове у анкетама на овој страници? Људи после тога могу поново да гласају.",
+  "dashboard.quick-poll-clear.action.done": "Обрисано гласова: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Анкете",
+  "dashboard.quick-poll-insights.action.title": "Резултати анкете",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Анкете са гласовима"
+}

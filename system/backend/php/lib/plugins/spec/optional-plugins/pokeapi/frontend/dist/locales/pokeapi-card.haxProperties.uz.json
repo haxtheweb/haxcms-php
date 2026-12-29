@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kartochkasi",
+    "description": "PokeAPI’dan olingan, koʻrsatkichlarini koʻrsatish uchun aylanadigan interaktiv kartochka koʻrinishidagi Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nomi yoki raqami (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Koʻrsatkichlar tomonidan boshlash",
+        "description": "Oʻquvchilar kartochkani baribir aylantira oladi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kartochkadagi soʻzlar tili",
+        "description": "Nomlar, turi va oʻyin matni; boʻsh qolsa, sahifa tili",
+        "options": {
+          "": "Sahifa tili"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI manzili",
+        "description": "Faqat kalit talab qilmaydigan, oʻzingiz joylashtirgan PokeAPI nusxasi uchun (kartochkalar oʻquvchilar brauzerida yuklanadi)"
+      }
+    ]
+  }
+}

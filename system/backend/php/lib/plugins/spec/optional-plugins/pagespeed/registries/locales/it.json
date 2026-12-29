@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Punteggi PageSpeed",
+  "plugin.description": "Mostra nelle impostazioni SEO i punteggi Lighthouse di Google per velocità, accessibilità, best practice e SEO. Serve una chiave API di Google gratuita, che resta sul server.",
+  "settings.apiKey.title": "Chiave API di PageSpeed Insights",
+  "settings.apiKey.description": "Gratuita dalla console Google Cloud: attiva l'API PageSpeed Insights, poi crea una chiave. Limita la chiave a quell'API. Conservata sul server; non viene mai inviata ai browser."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Cours SCORM",
+  "plugin.description": "Ajoute un paquet SCORM à un site et le lit sur une page, en conservant la progression et le résultat de chaque apprenant.",
+  "plugin.staticFallback": "Les copies statiques lisent les cours et conservent la progression de chaque apprenant dans son navigateur ; l’ajout d’un paquet nécessite le serveur.",
+  "admin.panel.title": "Cours SCORM",
+  "admin.panel.group": "Contenu",
+  "merlin.scorm-add-course.option.title": "Ajouter un cours SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Trouver un cours sur ce site"
+}

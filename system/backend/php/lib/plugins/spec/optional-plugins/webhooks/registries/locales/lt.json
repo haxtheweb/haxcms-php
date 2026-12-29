@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Siunčia pasirašytą JSON pranešimą į jūsų URL, kai pasikeičia puslapis ar svetainė.",
+  "settings.endpoints.title": "Siųsti į",
+  "settings.endpoints.description": "Po vieną https URL eilutėje",
+  "settings.secret.title": "Pasirašymo paslaptis",
+  "settings.secret.description": "Kiekviename pranešime yra X-HAX-Signature: sha256=<HMAC of the body>"
+}

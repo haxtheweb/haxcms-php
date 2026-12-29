@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Planificateur de publication",
+  "plugin.description": "Publie et dépublie les pages aux moments fixés par les auteurs.",
+  "settings.timeZone.title": "Fuseau horaire",
+  "settings.timeZone.description": "Le fuseau des heures que vous saisissez, par exemple America/New_York",
+  "admin.panel.title": "Planificateur de publication",
+  "admin.panel.group": "Contenu"
+}

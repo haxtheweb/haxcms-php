@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Ajoute Google Analytics aux pages publiées après le consentement du visiteur, avec l’ID de mesure défini pour chaque site.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Votre ID de mesure (G-XXXXXXXXXX, ou un ancien UA-XXXXX-Y). Analytics ne se charge qu’après le consentement des visiteurs."
+}

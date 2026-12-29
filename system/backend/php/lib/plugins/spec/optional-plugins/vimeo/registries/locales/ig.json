@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Chọọ na Vimeo site na ndezi ma tinye vidiyo. Token nnweta na-anọ na sava.",
+  "settings.apiKey.title": "Token nnweta Vimeo",
+  "settings.apiKey.description": "Echekwara na sava; a naghị ezigara ya ihe nchọgharị ma ọlị"
+}

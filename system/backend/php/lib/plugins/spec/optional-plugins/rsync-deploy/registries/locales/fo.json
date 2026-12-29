@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Útlegging við rsync",
+  "plugin.description": "Avritar heimasíðuna til tín egna vevambætara við rsync, frá knøttinum Deploy now ella eftir hvørja goyming.",
+  "settings.target.title": "Mál",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-portur",
+  "settings.privateKey.title": "Privatur SSH-lykil",
+  "settings.privateKey.description": "Verður bert goymdur á ambætaranum og ongantíð vístur aftur",
+  "settings.deployOnCommit.title": "Legg út eftir hvørja goyming",
+  "settings.deployOnCommit.description": "Avritar heimasíðuna, hvørja ferð ein broyting verður goymd",
+  "settings.dryRun.title": "Roynd uttan broytingar",
+  "settings.dryRun.description": "Vís, hvat hevði verið avritað, uttan at avrita",
+  "admin.panel.title": "Útlegging við rsync",
+  "admin.panel.group": "Útgáva"
+}

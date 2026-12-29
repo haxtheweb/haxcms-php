@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS i Atom feedovi",
+  "plugin.description": "Objavljuje rss.xml i atom.xml s najnovijim stranicama, tako da čitaoci mogu pratiti sajt.",
+  "settings.limit.title": "Stranica u feedu",
+  "settings.limit.description": "Najnovije stranice prema datumu kreiranja",
+  "settings.fullContent.title": "Cijeli sadržaj stranice u Atom feedu",
+  "settings.fullContent.description": "Isključeno: Atom sadrži samo sažetak"
+}

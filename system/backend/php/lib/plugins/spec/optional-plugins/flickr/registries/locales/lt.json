@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Ieškokite Flickr nuotraukų tiesiai iš redaktoriaus ir įterpkite jas, filtruodami pagal licenciją. API raktas lieka serveryje.",
+  "settings.apiKey.title": "Flickr API raktas",
+  "settings.apiKey.description": "Saugomas serveryje; niekada nesiunčiamas į naršykles"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ತ್ವರಿತ ಸಮೀಕ್ಷೆ",
+  "plugin.description": "ಮತಗಳನ್ನು ಸರ್ವರ್‌ನಲ್ಲಿ ಎಣಿಸುವ ಸಮೀಕ್ಷೆ ಬ್ಲಾಕ್; ಸಮೀಕ್ಷೆ ಅನುಮತಿಸಿದಾಗ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಫಲಿತಾಂಶಗಳು ಮತ್ತು ಸಂಪಾದಕರಿಗೆ ಮರುಹೊಂದಿಸುವಿಕೆ ಇರುತ್ತದೆ.",
+  "plugin.staticFallback": "ಸ್ಥಿರ ಪ್ರತಿಗಳೂ ಸಮೀಕ್ಷೆಯನ್ನು ತೋರಿಸುತ್ತವೆ ಮತ್ತು ಓದುಗರ ಮತವನ್ನು ಆ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರಿಸುತ್ತವೆ; ಮತ ಎಣಿಕೆ ಮತ್ತು ಫಲಿತಾಂಶ ತೋರಿಸಲು ಸರ್ವರ್ ಅಗತ್ಯ.",
+  "settings.anonymousVoting.title": "ಸಂದರ್ಶಕರು ಸೈನ್ ಇನ್ ಮಾಡದೆ ಮತ ಹಾಕಲು ಬಿಡಿ",
+  "settings.anonymousVoting.description": "ಆನ್ ಇದ್ದರೆ: ಒಂದು ಬ್ರೌಸರ್ ಒಮ್ಮೆ ಮಾತ್ರ ಎಣಿಕೆಯಾಗುವಂತೆ ಸಂದರ್ಶಕರ ಬ್ರೌಸರ್‌ಗೆ ಯಾದೃಚ್ಛಿಕ ಕೀ ಸಿಗುತ್ತದೆ (hash ಆಗಿ ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ). ಆಫ್ ಇದ್ದರೆ: ಸೈನ್ ಇನ್ ಆದವರು ಮಾತ್ರ ಮತ ಹಾಕಬಹುದು",
+  "settings.maxPerHour.title": "ಪ್ರತಿ ಗಂಟೆಗೆ ಗರಿಷ್ಠ ಮತಗಳು",
+  "settings.maxPerHour.description": "ಇಡೀ ಸೈಟ್‌ಗೆ ಮಹಾಪೂರ ತಡೆ; ಯಾರು ಮತ ಹಾಕಿದರು ಎಂದು ದಾಖಲಿಸದೆ ಎಣಿಸಲಾಗುತ್ತದೆ. 0 ಇದನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ",
+  "admin.panel.title": "ತ್ವರಿತ ಸಮೀಕ್ಷೆ",
+  "admin.panel.group": "ವಿಷಯ",
+  "dashboard.quick-poll-clear.label": "ಸಮೀಕ್ಷೆಯ ಮತಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ",
+  "dashboard.quick-poll-clear.action.confirm": "ಈ ಪುಟದ ಸಮೀಕ್ಷೆಗಳಲ್ಲಿರುವ ಪ್ರತಿ ಮತವನ್ನೂ ತೆರವುಗೊಳಿಸಬೇಕೇ? ನಂತರ ಜನರು ಮತ್ತೆ ಮತ ಹಾಕಬಹುದು.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} ಮತಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ",
+  "dashboard.quick-poll-insights.label": "ಸಮೀಕ್ಷೆಗಳು",
+  "dashboard.quick-poll-insights.action.title": "ಸಮೀಕ್ಷೆಯ ಫಲಿತಾಂಶಗಳು",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ಮತಗಳಿರುವ ಸಮೀಕ್ಷೆಗಳು"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importar do Grav",
+  "plugin.description": "Transforma um site Grav (um repositório do GitHub ou um zip dele) em um site novo, com uma página para cada pasta de página."
+}

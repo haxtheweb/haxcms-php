@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ukënnegung vum Site",
+  "plugin.description": "Weist eng Zeil Neiegkeeten uewen op all Säit vun engem Site, mat all Theme, bis zu engem Ennddatum; d'Visiteure kënne se zoumaachen.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Fett Aleedung, einfachen Text (bis zu 120 Zeechen).",
+  "settings.text.title": "Text",
+  "settings.text.description": "D'Ukënnegung, einfachen Text (bis zu 500 Zeechen).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Fakultativ. http(s), mailto oder e Wee op dësem Site.",
+  "settings.linkText.title": "Text vum Link",
+  "settings.linkText.description": "Standardméisseg „Méi liesen“.",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Markefaarf",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Erfolleg",
+  "settings.variant.options.warning": "Warnung",
+  "settings.variant.options.danger": "Gefor",
+  "settings.ends.title": "Weise bis",
+  "settings.ends.description": "Leschten Dag, un deem et gewise gëtt (YYYY-MM-DD). Eidel: bis et ewechgeholl gëtt."
+}

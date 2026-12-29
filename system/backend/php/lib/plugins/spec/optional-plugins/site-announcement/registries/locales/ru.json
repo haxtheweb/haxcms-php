@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Объявление сайта",
+  "plugin.description": "Показывает одну строку новостей вверху каждой страницы сайта с любой темой до даты окончания; посетители могут её закрыть.",
+  "settings.title.title": "Заголовок",
+  "settings.title.description": "Вступление жирным шрифтом, обычный текст (до 120 символов).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Само объявление, обычный текст (до 500 символов).",
+  "settings.link.title": "Ссылка",
+  "settings.link.description": "Необязательно. http(s), mailto или путь на этом сайте.",
+  "settings.linkText.title": "Текст ссылки",
+  "settings.linkText.description": "По умолчанию «Узнать больше».",
+  "settings.variant.title": "Стиль",
+  "settings.variant.options.brand": "Фирменный",
+  "settings.variant.options.neutral": "Нейтральный",
+  "settings.variant.options.success": "Успех",
+  "settings.variant.options.warning": "Предупреждение",
+  "settings.variant.options.danger": "Опасность",
+  "settings.ends.title": "Показывать до",
+  "settings.ends.description": "Последний день показа (YYYY-MM-DD). Если пусто — пока не уберут."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "หลักสูตร SCORM",
+  "plugin.description": "เพิ่มแพ็กเกจ SCORM ลงในเว็บไซต์และเล่นบนหน้า โดยเก็บตำแหน่งที่เรียนถึงและผลการเรียนของผู้เรียนแต่ละคน",
+  "plugin.staticFallback": "สำเนาแบบคงที่เล่นหลักสูตรได้และเก็บตำแหน่งที่เรียนถึงของผู้เรียนแต่ละคนไว้ในเบราว์เซอร์ของผู้เรียน ส่วนการเพิ่มแพ็กเกจต้องใช้เซิร์ฟเวอร์",
+  "admin.panel.title": "หลักสูตร SCORM",
+  "admin.panel.group": "เนื้อหา",
+  "merlin.scorm-add-course.option.title": "เพิ่มหลักสูตร SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "ค้นหาหลักสูตรในเว็บไซต์นี้"
+}

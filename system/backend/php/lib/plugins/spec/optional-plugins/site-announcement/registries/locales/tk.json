@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Saýtyň bildirişi",
+  "plugin.description": "Gutarýan senesine çenli, islendik temada saýtyň her sahypasynyň ýokarsynda bir setirlik habar görkezýär; myhmanlar ony ýapyp bilýär.",
+  "settings.title.title": "Ady",
+  "settings.title.description": "Galyň harply giriş sözi, ýönekeý tekst (iň köp 120 nyşan).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Bildiriş, ýönekeý tekst (iň köp 500 nyşan).",
+  "settings.link.title": "Baglanyşyk",
+  "settings.link.description": "Hökmany däl. http(s), mailto ýa-da bu saýtdaky ýol.",
+  "settings.linkText.title": "Baglanyşygyň teksti",
+  "settings.linkText.description": "Deslapky ýagdaýda «Has köp öwren».",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Brend",
+  "settings.variant.options.neutral": "Bitarap",
+  "settings.variant.options.success": "Üstünlik",
+  "settings.variant.options.warning": "Duýduryş",
+  "settings.variant.options.danger": "Howp",
+  "settings.ends.title": "Görkezmegiň soňky möhleti",
+  "settings.ends.description": "Görkeziljek soňky gün (YYYY-MM-DD). Boş bolsa: aýrylýança."
+}

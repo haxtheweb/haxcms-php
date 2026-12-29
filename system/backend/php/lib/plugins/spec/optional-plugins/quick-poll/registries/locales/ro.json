@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sondaj rapid",
+  "plugin.description": "Un bloc de sondaj ale cărui voturi sunt numărate pe server, cu rezultate pentru cursanți când sondajul permite și cu o resetare pentru editori.",
+  "plugin.staticFallback": "Copiile statice afișează în continuare sondajul și păstrează votul cititorului în acel browser; pentru numărarea voturilor și afișarea rezultatelor este nevoie de server.",
+  "settings.anonymousVoting.title": "Permite vizitatorilor să voteze fără autentificare",
+  "settings.anonymousVoting.description": "Activat: browserul vizitatorului primește o cheie aleatorie, astfel încât un browser este numărat o singură dată (stocată doar ca hash). Dezactivat: pot vota doar persoanele autentificate",
+  "settings.maxPerHour.title": "Numărul maxim de voturi pe oră",
+  "settings.maxPerHour.description": "O protecție împotriva trimiterilor în masă pentru întregul site, care numără fără a înregistra cine a votat. 0 o dezactivează",
+  "admin.panel.title": "Sondaj rapid",
+  "admin.panel.group": "Conținut",
+  "dashboard.quick-poll-clear.label": "Șterge voturile din sondaje",
+  "dashboard.quick-poll-clear.action.confirm": "Ștergi toate voturile din sondajele de pe această pagină? După aceea se poate vota din nou.",
+  "dashboard.quick-poll-clear.action.done": "Voturi șterse: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Sondaje",
+  "dashboard.quick-poll-insights.action.title": "Rezultatele sondajelor",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Sondaje cu voturi"
+}

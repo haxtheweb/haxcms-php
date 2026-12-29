@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Nhập từ Astro",
+  "plugin.description": "Chuyển một trang web Astro hoặc Starlight (kho mã GitHub hoặc tệp zip của kho) thành trang web mới."
+}

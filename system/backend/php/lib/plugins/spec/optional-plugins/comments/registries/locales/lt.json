@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentarai",
+  "plugin.description": "Leidžia skaitytojams komentuoti puslapio pabaigoje. Lankytojų komentarai laukia, kol juos patvirtins redaktorius.",
+  "plugin.staticFallback": "Statinėse kopijose rodomi patvirtinti komentarai, kokie jie buvo paskelbimo metu; rašymui ir moderavimui reikia serverio.",
+  "settings.guestComments.title": "Lankytojai gali komentuoti",
+  "settings.guestComments.description": "Neprisijungę žmonės gali komentuoti nurodę vardą. Jų komentarai visada laukia peržiūros",
+  "settings.moderation.title": "Sulaikyti naujus komentarus peržiūrai",
+  "settings.moderation.description": "Prisijungusių žmonių, kurie nėra redaktoriai, komentarai taip pat laukia",
+  "settings.anonymousRead.title": "Lankytojai gali skaityti komentarus",
+  "settings.anonymousRead.description": "Neprisijungę žmonės mato patvirtintus komentarus",
+  "settings.snapshot.title": "Įtraukti patvirtintus komentarus į paskelbtus puslapius",
+  "settings.snapshot.description": "Statinėje priegloboje komentarai rodomi tokie, kokie buvo paskelbimo metu",
+  "settings.maxPerHour.title": "Lankytojų komentarų per valandą",
+  "settings.maxPerHour.description": "Daugiausia, kiek visa svetainė priima per valandą; 0 – be apribojimo",
+  "admin.panel.title": "Komentarai",
+  "admin.panel.group": "Turinys"
+}

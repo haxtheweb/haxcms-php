@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Iruzkinak",
+  "plugin.description": "Irakurleei orri baten amaieran iruzkinak egiteko aukera ematen die. Bisitarien iruzkinak editore batek onartu arte zain geratzen dira.",
+  "plugin.staticFallback": "Kopia estatikoek onartutako iruzkinak argitaratu ziren unean zeuden bezala erakusten dituzte; bidaltzeko eta moderatzeko zerbitzaria behar da.",
+  "settings.guestComments.title": "Bisitariek iruzkinak egin ditzakete",
+  "settings.guestComments.description": "Saioa hasi ez dutenek izen batekin egin ditzakete iruzkinak. Haien iruzkinak beti geratzen dira berrikuspenaren zain",
+  "settings.moderation.title": "Atxiki iruzkin berriak berrikusteko",
+  "settings.moderation.description": "Saioa hasita duten baina editore ez direnen iruzkinak ere zain geratzen dira",
+  "settings.anonymousRead.title": "Bisitariek iruzkinak irakur ditzakete",
+  "settings.anonymousRead.description": "Saioa hasi ez dutenek onartutako iruzkinak ikusten dituzte",
+  "settings.snapshot.title": "Sartu onartutako iruzkinak argitaratutako orrietan",
+  "settings.snapshot.description": "Ostatatze estatikoak iruzkinak argitaratu ziren unean zeuden bezala erakusten ditu",
+  "settings.maxPerHour.title": "Bisitarien iruzkinak orduko",
+  "settings.maxPerHour.description": "Gune osoak ordubetean gehienez jasotzen duena; 0 mugarik ez izateko",
+  "admin.panel.title": "Iruzkinak",
+  "admin.panel.group": "Edukia"
+}

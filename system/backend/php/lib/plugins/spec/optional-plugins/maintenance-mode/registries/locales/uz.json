@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Texnik xizmat rejimi",
+  "plugin.description": "Administratorlar ishlayotgan paytda tashrif buyuruvchilarga texnik xizmat sahifasini koʻrsatadi hamda plagin amallari va rejalashtirilgan vazifalarni toʻxtatib turadi.",
+  "settings.on.title": "Texnik xizmat rejimi yoqilgan",
+  "settings.message.title": "Tashrif buyuruvchilar uchun xabar",
+  "settings.pauseJobs.title": "Rejalashtirilgan vazifalarni toʻxtatib turish"
+}

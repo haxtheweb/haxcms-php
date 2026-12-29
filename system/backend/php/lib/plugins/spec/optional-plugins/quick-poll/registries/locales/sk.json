@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rýchla anketa",
+  "plugin.description": "Blok s anketou, ktorej hlasy sa počítajú na serveri, s výsledkami pre študentov, keď to anketa dovolí, a s vynulovaním pre editorov.",
+  "plugin.staticFallback": "Statické kópie stále zobrazujú anketu a uchovávajú čitateľov hlas v danom prehliadači; sčítanie hlasov a zobrazenie výsledkov vyžaduje server.",
+  "settings.anonymousVoting.title": "Povoliť návštevníkom hlasovať bez prihlásenia",
+  "settings.anonymousVoting.description": "Zapnuté: prehliadač návštevníka dostane náhodný kľúč, aby sa jeden prehliadač počítal raz (ukladá sa len ako hash). Vypnuté: hlasovať môžu len prihlásení ľudia",
+  "settings.maxPerHour.title": "Najvyšší počet hlasov za hodinu",
+  "settings.maxPerHour.description": "Ochrana proti zahlteniu pre celý web; počíta sa bez záznamu o tom, kto hlasoval. 0 ju vypne",
+  "admin.panel.title": "Rýchla anketa",
+  "admin.panel.group": "Obsah",
+  "dashboard.quick-poll-clear.label": "Vymazať hlasy v anketách",
+  "dashboard.quick-poll-clear.action.confirm": "Vymazať všetky hlasy v anketách na tejto stránke? Ľudia potom môžu hlasovať znova.",
+  "dashboard.quick-poll-clear.action.done": "Vymazané hlasy: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ankety",
+  "dashboard.quick-poll-insights.action.title": "Výsledky ankiet",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ankety s hlasmi"
+}

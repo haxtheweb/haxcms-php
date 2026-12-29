@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ukuvota okusheshayo",
+  "plugin.description": "Ibhulokhi yokuvota amavoti ayo abalwa kuseva, enemiphumela yabafundi uma ukuvota kuvuma nokusetha kabusha kwabahleli.",
+  "plugin.staticFallback": "Amakhophi angaguquki asakubonisa ukuvota futhi agcine ivoti lomfundi kuleso siphequluli; ukubala amavoti nokubonisa imiphumela kudinga iseva.",
+  "settings.anonymousVoting.title": "Vumela izivakashi zivote ngaphandle kokungena",
+  "settings.anonymousVoting.description": "Kuvuliwe: isiphequluli sesivakashi sithola ukhiye ongahleliwe ukuze isiphequluli esisodwa sibalwe kanye (ugcinwa njenge-hash kuphela). Kuvaliwe: abantu abangenile kuphela abangavota",
+  "settings.maxPerHour.title": "Amavoti amaningi kakhulu ngehora",
+  "settings.maxPerHour.description": "Isivikelo ezikhukhuleni zemilayezo sesayithi lonke, sibalwa ngaphandle kokuqopha ukuthi ubani ovotile. 0 iyasivala",
+  "admin.panel.title": "Ukuvota okusheshayo",
+  "admin.panel.group": "Okuqukethwe",
+  "dashboard.quick-poll-clear.label": "Sula amavoti",
+  "dashboard.quick-poll-clear.action.confirm": "Sula wonke amavoti ekuvoteni okukuleli khasi? Abantu bangavota futhi ngemva kwalokho.",
+  "dashboard.quick-poll-clear.action.done": "Kusulwe amavoti angu-{{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ukuvota kwemibono",
+  "dashboard.quick-poll-insights.action.title": "Imiphumela yokuvota",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ukuvota okunamavoti"
+}

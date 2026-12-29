@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- ja Atom-vood",
+  "plugin.description": "Avaldab failid rss.xml ja atom.xml uusimate lehtedega, et lugejad saaksid saiti jälgida.",
+  "settings.limit.title": "Lehti voos",
+  "settings.limit.description": "Uusimad lehed loomiskuupäeva järgi",
+  "settings.fullContent.title": "Lehe täissisu Atom-voos",
+  "settings.fullContent.description": "Väljas: Atom sisaldab ainult kokkuvõtet"
+}

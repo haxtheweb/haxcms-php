@@ -1,0 +1,17 @@
+{
+  "loading": "Se încarcă {name}…",
+  "error": "Nu s-a putut încărca „{name}”. Verifică numele sau numărul.",
+  "empty": "Alege un Pokémon după nume sau număr.",
+  "hp": "PV",
+  "number": "Numărul {n}",
+  "artwork": "Ilustrație cu {name}",
+  "showBack": "Arată statisticile",
+  "showFront": "Arată fața",
+  "cry": "Redă strigătul",
+  "stats": "Statistici de bază",
+  "abilities": "Abilități",
+  "hidden": "ascunsă",
+  "height": "Înălțime",
+  "weight": "Greutate",
+  "types": "Tipuri"
+}

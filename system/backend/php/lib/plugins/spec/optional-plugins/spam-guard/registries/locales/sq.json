@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mbrojtje nga spami",
+  "plugin.description": "Refuzon komentet me shumë lidhje dhe mban për shqyrtim ato me fjalë të bllokuara.",
+  "settings.maxLinks.title": "Lidhje të lejuara në një koment",
+  "settings.blockedWords.title": "Mbaj komentet që përmbajnë",
+  "settings.blockedWords.description": "Një fjalë ose frazë për rresht; komentet që përputhen presin shqyrtimin"
+}

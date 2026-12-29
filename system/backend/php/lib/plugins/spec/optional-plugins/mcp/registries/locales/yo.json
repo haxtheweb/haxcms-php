@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Àǹfààní MCP",
+  "plugin.description": "Ó ń jẹ́ kí àwọn aṣojú AI tí o fọwọ́ sí lo HAXcms yìí nípasẹ̀ MCP, kíkà nìkan àyàfi tí o bá gba àwọn àyípadà láàyè.",
+  "settings.serverUrl.title": "URL olùpèsè MCP",
+  "settings.serverUrl.description": "URL gbangba olùpèsè haxcms-mcp rẹ. A ń fún ní àwọn token fún àdírẹ́ẹ̀sì yìí nìkan",
+  "settings.readOnly.title": "Àwọn aṣojú lè kàwé nìkan",
+  "settings.readOnly.description": "Ó wà ní títàn ní ìpilẹ̀ṣẹ̀. Pa á láti jẹ́ kí àwọn aṣojú tí o fọwọ́ sí yí àkóónú padà, ṣẹ̀dá rẹ̀ àti pa á rẹ́, ọ̀kọ̀ọ̀kan tí o bá fọwọ́ sí ìyẹn pẹ̀lú nìkan"
+}

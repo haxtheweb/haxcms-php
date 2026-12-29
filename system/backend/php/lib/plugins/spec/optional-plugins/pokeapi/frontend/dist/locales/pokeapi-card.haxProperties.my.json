@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon ကတ်",
+    "description": "PokeAPI မှ၊ လှန်လိုက်လျှင် စွမ်းရည်ကိန်းဂဏန်းများ ပြသည့် အပြန်အလှန်တုံ့ပြန်ကတ်အဖြစ် Pokémon တစ်ကောင်"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "အမည် သို့မဟုတ် နံပါတ် (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "ကိန်းဂဏန်းဘက်မှ စရန်",
+        "description": "စာဖတ်သူများ ကတ်ကို လှန်နိုင်သေးသည်"
+      },
+      {
+        "attribute": "lang",
+        "title": "ကတ်ပေါ်ရှိ စကားလုံးများ၏ ဘာသာစကား",
+        "description": "အမည်များ၊ အမျိုးအစားနှင့် ဂိမ်းစာသား; ဗလာထားလျှင် စာမျက်နှာ၏ ဘာသာစကား",
+        "options": {
+          "": "စာမျက်နှာ၏ ဘာသာစကား"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI လိပ်စာ",
+        "description": "ကီးမလိုသော ကိုယ်တိုင် host လုပ်ထားသည့် PokeAPI မိတ္တူအတွက်သာ (ကတ်များကို စာဖတ်သူများ၏ ဘရောက်ဇာတွင် ဖွင့်သည်)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ۽ Atom فيڊ",
+  "plugin.description": "نون ترين صفحن سان rss.xml ۽ atom.xml شايع ڪري ٿو، ته جيئن پڙهندڙ سائيٽ کي فالو ڪري سگهن.",
+  "settings.limit.title": "فيڊ ۾ صفحا",
+  "settings.limit.description": "ٺهڻ جي تاريخ موجب نوان ترين صفحا",
+  "settings.fullContent.title": "Atom ۾ صفحي جو مڪمل مواد",
+  "settings.fullContent.description": "آف: Atom ۾ صرف خلاصو هوندو آهي"
+}

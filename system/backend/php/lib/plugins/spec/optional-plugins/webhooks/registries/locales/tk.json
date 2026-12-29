@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-lar",
+  "plugin.description": "Sahypa ýa-da saýt her gezek üýtgände, öz URL salgylaryňyza gol çekilen JSON habaryny iberýär.",
+  "settings.endpoints.title": "Iberiljek salgylar",
+  "settings.endpoints.description": "Her setirde bir https URL salgysy",
+  "settings.secret.title": "Gol çekmek üçin gizlin açar",
+  "settings.secret.description": "Her habarda şu sözbaşy bolýar: X-HAX-Signature: sha256=<HMAC of the body>"
+}

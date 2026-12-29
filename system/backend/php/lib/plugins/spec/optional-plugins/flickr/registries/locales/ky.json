@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Редактордон Flickr'ден издеп, лицензия боюнча чыпкаланган сүрөттөрдү кыстарыңыз. API ачкычы серверде калат.",
+  "settings.apiKey.title": "Flickr API ачкычы",
+  "settings.apiKey.description": "Серверде сакталат; браузерлерге эч качан жөнөтүлбөйт"
+}

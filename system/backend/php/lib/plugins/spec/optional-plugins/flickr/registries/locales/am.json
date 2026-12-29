@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ከአርታዒው Flickr ላይ ይፈልጋል፣ በፈቃድ የተጣሩ ፎቶዎችንም ያስገባል። የAPI ቁልፉ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የFlickr API ቁልፍ",
+  "settings.apiKey.description": "በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም"
+}

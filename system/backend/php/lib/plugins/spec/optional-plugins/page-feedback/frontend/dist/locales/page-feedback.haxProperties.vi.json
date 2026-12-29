@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Phản hồi về trang",
+    "description": "Hỏi người đọc trang có giúp ích không và gửi câu trả lời của họ đến nhóm phụ trách trang web"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Câu hỏi",
+        "description": "Để trống thì dùng câu hỏi của trang web"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Nút “Có”",
+        "description": "Để trống thì dùng nhãn của trang web"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nút “Không”",
+        "description": "Để trống thì dùng nhãn của trang web"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ẩn ô bình luận"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Cho phép người đọc trả lời lại trong cùng lượt truy cập"
+      }
+    ]
+  }
+}

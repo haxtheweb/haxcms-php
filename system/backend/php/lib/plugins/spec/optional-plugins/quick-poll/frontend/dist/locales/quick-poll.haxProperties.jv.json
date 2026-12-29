@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Jajak pendapat",
+    "description": "Pitakonan tanpa wangsulan bener, sing penting weruh kepriye wong-wong mangsuli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pitakonan",
+        "description": "Apa sing ditakokake marang kabeh wong. Ora ana wangsulan sing bener."
+      },
+      {
+        "property": "options",
+        "title": "Pilihan",
+        "description": "Pilihan sing bisa dipilih. Tambahna paling ora loro.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Pilihan"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Asil dituduhake",
+        "description": "Kapan siswa ndeleng pilihane wong-wong.",
+        "options": {
+          "after": "Sawise milih",
+          "closed": "Sawise jajak pendapat ditutup",
+          "never": "Mung guru"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ditutup",
+        "description": "Tanggal lan wektu pamilihan mandheg. Kosongna yen jajak pendapat tetep bukak."
+      },
+      {
+        "property": "allowChange",
+        "title": "Keparengake ngganti swara",
+        "description": "Keparengake siswa ngganti swarane ing kunjungan sing padha."
+      },
+      {
+        "property": "endpoint",
+        "title": "Alamat asil",
+        "description": "Kosongna ing situs HAXcms: plugin Jajak cepet ngisi alamate dhewe. Yen ora, alamat http utawa https sing ngetung swara lan mangsuli kanthi gunggunge."
+      }
+    ]
+  }
+}

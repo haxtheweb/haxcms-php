@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ YouTube 'ਤੇ ਖੋਜੋ ਅਤੇ ਵੀਡੀਓ ਪਾਓ, ਅਤੇ ਰਿਪੋਰਟਾਂ ਵਿੱਚ ਉਹਨਾਂ ਦੀ ਲੰਬਾਈ ਤੇ ਕੈਪਸ਼ਨ ਦੇਖੋ। API ਕੁੰਜੀ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "settings.apiKey.title": "YouTube Data API ਕੁੰਜੀ",
+  "settings.apiKey.description": "Google Cloud ਕੰਸੋਲ ਤੋਂ (YouTube Data API v3)। ਸਰਵਰ 'ਤੇ ਰੱਖੀ ਜਾਂਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ।"
+}

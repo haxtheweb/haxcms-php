@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tombol Remix dengan HAX",
+  "plugin.description": "Menambahkan tombol “Remix dengan HAX” ke footer setiap halaman, sehingga pengunjung dapat membuka salinan situs di HAX jika lisensinya mengizinkan.",
+  "plugin.enableOptions.region.title": "Letak tombol",
+  "plugin.enableOptions.region.description": "Area footer pada tema situs. Sebagian besar tema memiliki footer utama; beberapa juga memiliki footer kedua.",
+  "plugin.enableOptions.region.options.footerPrimary": "Footer",
+  "plugin.enableOptions.region.options.footerSecondary": "Footer kedua"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lässt andere Apps im Namen einer Person handeln, mit von ihr genehmigten, begrenzten und widerrufbaren Tokens statt mit ihrem Passwort.",
+  "settings.issuer.title": "Issuer-URL",
+  "settings.issuer.description": "Die öffentliche Basis-URL dieses HAXcms (https://cms.example.edu). Erforderlich: Der Kern hat noch keine systemweite öffentliche URL, die er auslesen könnte",
+  "settings.accessTokenMinutes.title": "Gültigkeit der Zugriffstokens (Minuten)",
+  "settings.accessTokenMinutes.description": "Absichtlich kurz; Clients erneuern sie selbst",
+  "settings.refreshTokenDays.title": "Gültigkeit der Refresh-Tokens (Tage)",
+  "settings.refreshTokenDays.description": "Jede Verwendung ersetzt das Refresh-Token (Rotation)",
+  "settings.dynamicRegistration.title": "Apps dürfen sich selbst registrieren",
+  "settings.dynamicRegistration.description": "RFC 7591. Nötig für Konnektoren, die nicht vorab registriert werden können; aus, bis du es einschaltest",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Verwaltung"
+}

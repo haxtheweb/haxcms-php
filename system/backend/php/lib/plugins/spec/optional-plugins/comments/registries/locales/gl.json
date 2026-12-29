@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Comentarios",
+  "plugin.description": "Permite que os lectores comenten ao final dunha páxina. Os comentarios dos visitantes agardan ata que un editor os aprobe.",
+  "plugin.staticFallback": "As copias estáticas mostran os comentarios aprobados tal como estaban ao publicar; para publicar e moderar cómpre o servidor.",
+  "settings.guestComments.title": "Os visitantes poden comentar",
+  "settings.guestComments.description": "As persoas que non iniciaron sesión poden comentar cun nome. Os seus comentarios sempre agardan revisión",
+  "settings.moderation.title": "Reter os comentarios novos para revisión",
+  "settings.moderation.description": "Os comentarios de persoas con sesión iniciada que non son editores tamén agardan",
+  "settings.anonymousRead.title": "Os visitantes poden ler os comentarios",
+  "settings.anonymousRead.description": "As persoas que non iniciaron sesión ven os comentarios aprobados",
+  "settings.snapshot.title": "Incluír os comentarios aprobados nas páxinas publicadas",
+  "settings.snapshot.description": "O aloxamento estático mostra os comentarios tal como estaban ao publicar",
+  "settings.maxPerHour.title": "Comentarios de visitantes por hora",
+  "settings.maxPerHour.description": "O máximo que admite todo o sitio nunha hora; 0 para non ter límite",
+  "admin.panel.title": "Comentarios",
+  "admin.panel.group": "Contido"
+}

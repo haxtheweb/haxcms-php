@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ààbò lọ́wọ́ spam",
+  "plugin.description": "Ó ń kọ àwọn àsọyé tí ìjápọ̀ wọn pọ̀ jù, ó sì ń dá èyí tó ní àwọn ọ̀rọ̀ tí a dínà dúró fún àyẹ̀wò.",
+  "settings.maxLinks.title": "Iye ìjápọ̀ tí a gbà láàyè nínú àsọyé",
+  "settings.blockedWords.title": "Dá àwọn àsọyé tó ní èyí dúró",
+  "settings.blockedWords.description": "Ọ̀rọ̀ tàbí gbólóhùn kan ní ìlà kan; àwọn àsọyé tó bá bá a mu yóò dúró de àyẹ̀wò"
+}

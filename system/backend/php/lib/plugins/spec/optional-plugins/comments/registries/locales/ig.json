@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Okwu",
+  "plugin.description": "Na-ekwe ka ndị na-agụ kwuo okwu na njedebe ibe. Okwu ndị ọbịa na-echere ruo mgbe onye ndezi kwadoro ha.",
+  "plugin.staticFallback": "Mbipụta na-anaghị agbanwe agbanwe na-egosi okwu ndị akwadoro dị ka ha dị mgbe e bipụtara; iziga okwu na nlekọta ha chọrọ sava.",
+  "settings.guestComments.title": "Ndị ọbịa nwere ike ikwu okwu",
+  "settings.guestComments.description": "Ndị na-abanyeghị nwere ike iji aha kwuo okwu. Okwu ha na-echere nyocha mgbe niile",
+  "settings.moderation.title": "Jide okwu ọhụrụ ruo nyocha",
+  "settings.moderation.description": "Okwu si n'aka ndị banyere nke na-abụghị ndị ndezi na-echekwa kwa",
+  "settings.anonymousRead.title": "Ndị ọbịa nwere ike ịgụ okwu",
+  "settings.anonymousRead.description": "Ndị na-abanyeghị na-ahụ okwu ndị akwadoro",
+  "settings.snapshot.title": "Tinye okwu ndị akwadoro n'ibe ndị e bipụtara",
+  "settings.snapshot.description": "Nkwado anaghị agbanwe agbanwe na-egosi okwu dị ka ha dị mgbe e bipụtara",
+  "settings.maxPerHour.title": "Okwu ndị ọbịa kwa awa",
+  "settings.maxPerHour.description": "Ọnụọgụ kacha ukwuu saịtị dum na-anabata n'otu awa; 0 maka enweghị oke",
+  "admin.panel.title": "Okwu",
+  "admin.panel.group": "Ọdịnaya"
+}

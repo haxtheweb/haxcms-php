@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Piştî ku mêvan destûr da, Google Analytics li rûpelên weşandî zêde dike, bi ID ya pîvandinê ya ku ji bo her malperê hatiye danîn.",
+  "settings.measurementId.title": "ID ya Google Analytics",
+  "settings.measurementId.description": "ID ya te ya pîvandinê (G-XXXXXXXXXX, an UA-XXXXX-Y ya kevn). Analytics tenê piştî destûra mêvanan tê barkirin."
+}

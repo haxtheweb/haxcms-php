@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM course",
+    "description": "Isang SCORM na aralin na tumatakbo sa pahina at itinatabi ang posisyon at resulta ng bawat mag-aaral."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pamagat",
+        "description": "Ipinapakita sa itaas ng kurso. Iwanang walang laman para sa pamagat na ibinibigay ng package mismo."
+      },
+      {
+        "property": "shape",
+        "title": "Hugis",
+        "description": "Ang hugis ng lugar kung saan tumatakbo ang kurso.",
+        "options": {
+          "wide": "Malapad (16:9)",
+          "classic": "Klasiko (4:3)",
+          "tall": "Mataas, para sa kursong ini-scroll"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID ng kurso",
+        "description": "Alin sa mga SCORM course ng site na ito ang ipinapakita nito. Magdagdag mula sa Merlin gamit ang Magdagdag ng SCORM course."
+      }
+    ]
+  }
+}

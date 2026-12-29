@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ນຳເຂົ້າ front matter (YAML, TOML, JSON)",
+  "plugin.description": "ອ່ານ front matter ຂອງໜ້າ ແລະ ການຕັ້ງຄ່າເວັບໄຊ (YAML, TOML ຫຼື JSON) ເປັນຂໍ້ມູນ, ສຳລັບຕົວນຳເຂົ້າເວັບໄຊ."
+}

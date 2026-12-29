@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Εισαγωγή από Astro",
+  "plugin.description": "Μετατρέπει έναν ιστότοπο Astro ή Starlight (ένα αποθετήριο GitHub ή ένα zip του) σε νέο ιστότοπο."
+}

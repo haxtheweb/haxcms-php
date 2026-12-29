@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Otsi redaktorist Vimeost ja lisa videoid. Pääsuluba jääb serverisse.",
+  "settings.apiKey.title": "Vimeo pääsuluba",
+  "settings.apiKey.description": "Salvestatakse serveris; brauseritele ei saadeta kunagi"
+}

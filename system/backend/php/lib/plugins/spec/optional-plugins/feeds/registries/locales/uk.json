@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Стрічки RSS та Atom",
+  "plugin.description": "Публікує rss.xml та atom.xml з найновішими сторінками, щоб читачі могли стежити за сайтом.",
+  "settings.limit.title": "Сторінок у стрічці",
+  "settings.limit.description": "Найновіші сторінки за датою створення",
+  "settings.fullContent.title": "Повний вміст сторінок в Atom",
+  "settings.fullContent.description": "Вимкнено: Atom містить лише короткий опис"
+}

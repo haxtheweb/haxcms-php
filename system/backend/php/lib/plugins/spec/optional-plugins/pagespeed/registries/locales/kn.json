@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed ಅಂಕಗಳು",
+  "plugin.description": "ವೇಗ, ಪ್ರವೇಶಸಾಧ್ಯತೆ, ಉತ್ತಮ ಅಭ್ಯಾಸಗಳು ಮತ್ತು SEO ಗಾಗಿ Google ನ Lighthouse ಅಂಕಗಳನ್ನು SEO ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ತೋರಿಸುತ್ತದೆ. ಉಚಿತ Google API ಕೀ ಅಗತ್ಯ, ಅದು ಸರ್ವರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "settings.apiKey.title": "PageSpeed Insights API ಕೀ",
+  "settings.apiKey.description": "Google Cloud console ನಿಂದ ಉಚಿತವಾಗಿ ಸಿಗುತ್ತದೆ: PageSpeed Insights API ಆನ್ ಮಾಡಿ, ನಂತರ ಒಂದು ಕೀ ರಚಿಸಿ. ಕೀಯನ್ನು ಆ API ಗೆ ಮಾತ್ರ ಸೀಮಿತಗೊಳಿಸಿ. ಸರ್ವರ್‌ನಲ್ಲಿ ಇರಿಸಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ."
+}

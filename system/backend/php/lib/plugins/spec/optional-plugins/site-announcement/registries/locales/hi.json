@@ -1,0 +1,20 @@
+{
+  "plugin.title": "साइट घोषणा",
+  "plugin.description": "किसी भी थीम पर, साइट के हर पेज के सबसे ऊपर एक पंक्ति की खबर समाप्ति तारीख तक दिखाता है; विज़िटर उसे बंद कर सकते हैं।",
+  "settings.title.title": "शीर्षक",
+  "settings.title.description": "मोटे अक्षरों वाली शुरुआती पंक्ति, सादा टेक्स्ट (अधिकतम 120 वर्ण)।",
+  "settings.text.title": "टेक्स्ट",
+  "settings.text.description": "घोषणा, सादा टेक्स्ट (अधिकतम 500 वर्ण)।",
+  "settings.link.title": "लिंक",
+  "settings.link.description": "वैकल्पिक। http(s), mailto, या इस साइट का कोई पाथ।",
+  "settings.linkText.title": "लिंक का टेक्स्ट",
+  "settings.linkText.description": "डिफ़ॉल्ट: “और जानें”।",
+  "settings.variant.title": "शैली",
+  "settings.variant.options.brand": "ब्रांड",
+  "settings.variant.options.neutral": "तटस्थ",
+  "settings.variant.options.success": "सफलता",
+  "settings.variant.options.warning": "चेतावनी",
+  "settings.variant.options.danger": "खतरा",
+  "settings.ends.title": "कब तक दिखाएँ",
+  "settings.ends.description": "इसे दिखाने का आखिरी दिन (YYYY-MM-DD)। खाली: हटाए जाने तक।"
+}

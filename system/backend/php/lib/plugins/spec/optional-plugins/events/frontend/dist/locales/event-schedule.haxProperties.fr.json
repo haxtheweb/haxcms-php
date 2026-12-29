@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Événements",
+    "description": "Les événements de ce site : ce qui arrive bientôt, un agenda, un mois ou un seul événement, toujours à jour."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Intertitre",
+        "description": "Le nom de ce programme."
+      },
+      {
+        "property": "layout",
+        "title": "Mise en page",
+        "description": "« À venir » est une courte liste ; l’agenda regroupe les événements par jour ; le mois est un calendrier.",
+        "options": {
+          "upcoming": "À venir",
+          "agenda": "Agenda",
+          "month": "Mois",
+          "event": "Un événement"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Groupe",
+        "description": "Uniquement cette équipe, section ou filière, écrite comme dans l’écran Événements. Si le champ est vide, tout est affiché."
+      },
+      {
+        "property": "category",
+        "title": "Catégorie",
+        "description": "Uniquement cette catégorie. Si le champ est vide, tout est affiché."
+      },
+      {
+        "property": "limit",
+        "title": "Combien",
+        "description": "Le nombre maximal d’événements affichés à la fois."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Événement",
+        "description": "Pour « Un événement » : son identifiant. Si le champ est vide, le prochain est affiché."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Masquer le lien d’abonnement"
+      }
+    ]
+  }
+}

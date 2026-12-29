@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importér fra ELMS:LN",
+  "plugin.description": "Gør et udgivet ELMS:LN- eller HAXcms-websted, ud fra dets adresse, til et nyt websted med samme disposition og sider."
+}

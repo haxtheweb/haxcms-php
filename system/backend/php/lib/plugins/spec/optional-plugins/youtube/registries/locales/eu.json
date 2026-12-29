@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Bilatu YouTube-n editoretik eta txertatu bideoak, eta ikusi haien iraupena eta azpitituluak Txostenak atalean. API gakoa zerbitzarian geratzen da.",
+  "settings.apiKey.title": "YouTube Data API gakoa",
+  "settings.apiKey.description": "Google Cloud kontsolatik (YouTube Data API v3). Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Meklējiet Flickr no redaktora un ievietojiet fotoattēlus, filtrētus pēc licences. API atslēga paliek serverī.",
+  "settings.apiKey.title": "Flickr API atslēga",
+  "settings.apiKey.description": "Glabājas serverī; nekad netiek sūtīta pārlūkiem"
+}

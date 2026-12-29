@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Avvenimenti",
+    "description": "L-avvenimenti ta' dan is-sit: x'ġej, aġenda, xahar jew avveniment wieħed, dejjem aġġornati."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Intestatura",
+        "description": "X'jismu dan il-programm ta' avvenimenti."
+      },
+      {
+        "property": "layout",
+        "title": "Tqassim",
+        "description": "«Li ġejjin» hija lista qasira; l-aġenda tiġbor l-avvenimenti skont il-ġurnata; ix-xahar huwa kalendarju.",
+        "options": {
+          "upcoming": "Li ġejjin",
+          "agenda": "Aġenda",
+          "month": "Xahar",
+          "event": "Avveniment wieħed"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupp",
+        "description": "Dan it-tim, sezzjoni jew binarju biss, miktub kif jidher fl-iskrin tal-Avvenimenti. Jekk tħallih vojt, jintwerew kollha."
+      },
+      {
+        "property": "category",
+        "title": "Kategorija",
+        "description": "Din il-kategorija biss. Jekk tħalliha vojta, jintwerew kollha."
+      },
+      {
+        "property": "limit",
+        "title": "Kemm",
+        "description": "L-għadd massimu ta' avvenimenti li jiġu elenkati f'daqqa."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Avveniment",
+        "description": "Għal «Avveniment wieħed»: l-id tiegħu. Jekk tħallih vojt, jintwera dak li jmiss."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Aħbi l-link tal-abbonament"
+      }
+    ]
+  }
+}

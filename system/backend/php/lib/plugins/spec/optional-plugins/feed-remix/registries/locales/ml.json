@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "മറ്റ് സൈറ്റുകളുടെ RSS, Atom ഫീഡുകളിലെ പുതിയ പോസ്റ്റുകൾ ഒരു കാഴ്ചയിൽ ഒരുമിപ്പിക്കുന്നു.",
+  "plugin.staticFallback": "സ്ഥിര പകർപ്പുകൾ അവസാനം പ്രസിദ്ധീകരിച്ചപ്പോൾ ഉണ്ടായിരുന്നത് കാണിക്കുന്നു.",
+  "settings.feeds.title": "ഫീഡുകൾ",
+  "settings.feeds.description": "ഓരോ വരിയിലും ഒരു RSS അല്ലെങ്കിൽ Atom ഫീഡിന്റെ വിലാസം",
+  "settings.minutes.title": "പരിശോധനകൾക്കിടയിലെ മിനിറ്റുകൾ",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ഉള്ളടക്കം"
+}

@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info: { title: Feed remix, version: 0.1.0 }
+paths:
+  /screen:
+    get:
+      operationId: feedRemixScreen
+      summary: The plugin's screen, how each feed is doing
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+  /refresh:
+    post:
+      operationId: feedRemixRefresh
+      summary: Read every feed again now
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }

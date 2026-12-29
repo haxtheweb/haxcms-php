@@ -1,0 +1,17 @@
+{
+  "plugin.title": "评论",
+  "plugin.description": "让读者在页面末尾发表评论。访客的评论需经编辑批准后才会显示。",
+  "plugin.staticFallback": "静态副本显示发布时已批准的评论；发表和审核评论需要服务器。",
+  "settings.guestComments.title": "访客可以评论",
+  "settings.guestComments.description": "未登录的人可以填写名字后评论。他们的评论总是需要等待审核",
+  "settings.moderation.title": "新评论先暂缓，等待审核",
+  "settings.moderation.description": "非编辑的已登录用户发表的评论也需要等待审核",
+  "settings.anonymousRead.title": "访客可以阅读评论",
+  "settings.anonymousRead.description": "未登录的人可以看到已批准的评论",
+  "settings.snapshot.title": "在发布的页面中包含已批准的评论",
+  "settings.snapshot.description": "静态托管显示发布时的评论",
+  "settings.maxPerHour.title": "每小时访客评论数",
+  "settings.maxPerHour.description": "整个站点一小时内最多接收的数量；0 表示不限",
+  "admin.panel.title": "评论",
+  "admin.panel.group": "内容"
+}

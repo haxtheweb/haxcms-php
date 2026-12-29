@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ايڊيٽر مان Giphy تي ڳوليو ۽ متحرڪ تصويرون شامل ڪريو. API ڪي سرور تي ئي رهي ٿي.",
+  "settings.apiKey.title": "Giphy API ڪي",
+  "settings.apiKey.description": "سرور تي محفوظ ٿئي ٿي؛ برائوزرن ڏانهن ڪڏهن به نه موڪلي ويندي آهي"
+}

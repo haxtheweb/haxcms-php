@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Kitipa willakuynin",
+  "plugin.description": "Kitipa sapa p'anqanpa patanpi huk siq'i willakuyta qhawachin, mayqin rikch'aypipas, tukuna p'unchawkama; watukuqkuna wichq'ayta atin.",
+  "settings.title.title": "Suti",
+  "settings.title.description": "Rakhu qallariy, llana qillqa (120 sanampakama).",
+  "settings.text.title": "Qillqa",
+  "settings.text.description": "Willakuy, llana qillqa (500 sanampakama).",
+  "settings.link.title": "T'inki",
+  "settings.link.description": "Munaspalla. http(s), mailto, utaq kay kitipi ñan.",
+  "settings.linkText.title": "T'inkipa qillqan",
+  "settings.linkText.description": "Kikinmanta «Astawan yachay».",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Marca llimp'i",
+  "settings.variant.options.neutral": "Neutral",
+  "settings.variant.options.success": "Atipay",
+  "settings.variant.options.warning": "Paqtataq",
+  "settings.variant.options.danger": "Sinchi manchakuy",
+  "settings.ends.title": "Kaykama qhawachiy",
+  "settings.ends.description": "Qhawachinapaq qhipa p'unchaw (YYYY-MM-DD). Ch'usaq: qichunaykama."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Avvenimenti",
+  "plugin.description": "Tene l'avvenimenti è i lochi d'un situ in un solu postu, i mostra nant'à ogni pagina è permette d'abbunassi in u so propiu calendariu.",
+  "plugin.staticFallback": "E copie statiche mostranu l'avvenimenti è portanu i schedarii di calendariu cum'elli eranu à l'ultima publicazione; per mudificà l'avvenimenti ci vole u servitore.",
+  "settings.timeZone.title": "Fusu orariu",
+  "settings.timeZone.description": "U fusu in u quale l'ore sò scritte è mostrate, per esempiu America/New_York",
+  "admin.panel.title": "Avvenimenti",
+  "admin.panel.group": "Cuntenutu"
+}

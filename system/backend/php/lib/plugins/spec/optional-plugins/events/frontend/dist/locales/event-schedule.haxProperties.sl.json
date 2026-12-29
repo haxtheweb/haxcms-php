@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Dogodki",
+    "description": "Dogodki tega spletnega mesta: prihajajoči, spored, mesec ali en dogodek, vedno sproti posodobljeno."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Naslov",
+        "description": "Kako se imenuje ta urnik."
+      },
+      {
+        "property": "layout",
+        "title": "Postavitev",
+        "description": "Prihajajoči so kratek seznam; spored združuje dogodke po dnevih; mesec je koledar.",
+        "options": {
+          "upcoming": "Prihajajoči",
+          "agenda": "Spored",
+          "month": "Mesec",
+          "event": "En dogodek"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Skupina",
+        "description": "Samo ta ekipa, sekcija ali programski sklop, zapisan tako kot na zaslonu Dogodki. Če je prazno, so prikazani vsi."
+      },
+      {
+        "property": "category",
+        "title": "Kategorija",
+        "description": "Samo ta kategorija. Če je prazno, so prikazane vse."
+      },
+      {
+        "property": "limit",
+        "title": "Koliko",
+        "description": "Največje število dogodkov, prikazanih hkrati."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Dogodek",
+        "description": "Za postavitev En dogodek: njegov id. Če je prazno, se prikaže naslednji."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Skrij povezavo za naročanje"
+      }
+    ]
+  }
+}

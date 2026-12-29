@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "संपादक से Pokémon खोजें और उन्हें आँकड़ों, क्षमताओं और आवाज़ों वाले इंटरैक्टिव कार्ड के रूप में डालें।",
+  "settings.apiBase.title": "PokeAPI पता",
+  "settings.apiBase.description": "जब तक आप PokeAPI की अपनी प्रति नहीं चलाते, इसे https://pokeapi.co/api/v2 ही रहने दें",
+  "settings.apiKey.title": "मिरर कुंजी",
+  "settings.apiKey.description": "केवल खुद होस्ट किए गए उस मिरर के लिए जो कुंजी माँगता है। PokeAPI को खुद किसी कुंजी की ज़रूरत नहीं। सर्वर पर संग्रहीत, केवल मिरर को भेजी जाती है",
+  "settings.apiKeyHeader.title": "मिरर कुंजी हेडर",
+  "settings.apiKeyHeader.description": "रिक्वेस्ट हेडर जिससे मिरर कुंजी पढ़ता है",
+  "settings.cacheHours.title": "Pokémon सूची इतने घंटे रखें",
+  "settings.cacheHours.description": "PokeAPI क्लाइंट से कैश करने को कहता है। सूची इतनी पुरानी होने तक खोज में संग्रहीत सूची ही इस्तेमाल होती है"
+}

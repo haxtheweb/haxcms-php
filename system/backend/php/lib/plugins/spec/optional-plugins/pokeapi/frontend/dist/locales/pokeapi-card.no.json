@@ -1,0 +1,17 @@
+{
+  "loading": "Laster inn {name} …",
+  "error": "Kunne ikke laste inn «{name}». Sjekk navnet eller nummeret.",
+  "empty": "Velg en Pokémon etter navn eller nummer.",
+  "hp": "HP",
+  "number": "Nummer {n}",
+  "artwork": "Illustrasjon av {name}",
+  "showBack": "Vis egenskaper",
+  "showFront": "Vis forsiden",
+  "cry": "Spill av rop",
+  "stats": "Grunnverdier",
+  "abilities": "Evner",
+  "hidden": "skjult",
+  "height": "Høyde",
+  "weight": "Vekt",
+  "types": "Typer"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ಮತ್ತು Atom ಫೀಡ್‌ಗಳು",
+  "plugin.description": "ಓದುಗರು ಸೈಟ್ ಅನ್ನು ಅನುಸರಿಸಲು, ಹೊಸ ಪುಟಗಳೊಂದಿಗೆ rss.xml ಮತ್ತು atom.xml ಅನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ.",
+  "settings.limit.title": "ಫೀಡ್‌ನಲ್ಲಿರುವ ಪುಟಗಳು",
+  "settings.limit.description": "ರಚನೆಯ ದಿನಾಂಕದ ಪ್ರಕಾರ ಹೊಸ ಪುಟಗಳು",
+  "settings.fullContent.title": "Atom ನಲ್ಲಿ ಪುಟದ ಪೂರ್ಣ ವಿಷಯ",
+  "settings.fullContent.description": "ಆಫ್ ಇದ್ದರೆ: Atom ಸಾರಾಂಶವನ್ನು ಮಾತ್ರ ಹೊಂದಿರುತ್ತದೆ"
+}

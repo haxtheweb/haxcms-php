@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "מאגד בתצוגה אחת את הפוסטים האחרונים מהזנות RSS ו-Atom של אתרים אחרים.",
+  "plugin.staticFallback": "עותקים סטטיים מציגים את מה שהיה בפרסום האחרון.",
+  "settings.feeds.title": "הזנות",
+  "settings.feeds.description": "כתובת של הזנת RSS או Atom אחת בכל שורה",
+  "settings.minutes.title": "דקות בין בדיקות",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "תוכן"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Pasākumi",
+  "plugin.description": "Glabā vietnes pasākumus un norises vietas vienuviet, rāda tos jebkurā lapā un ļauj cilvēkiem tos abonēt savos kalendāros.",
+  "plugin.staticFallback": "Statiskajās kopijās redzami pasākumi un pieejami kalendāra faili tādi, kādi tie bija pēdējās publicēšanas brīdī; pasākumu rediģēšanai vajadzīgs serveris.",
+  "settings.timeZone.title": "Laika josla",
+  "settings.timeZone.description": "Josla, kurā laiki tiek ievadīti un rādīti, piemēram, America/New_York",
+  "admin.panel.title": "Pasākumi",
+  "admin.panel.group": "Saturs"
+}

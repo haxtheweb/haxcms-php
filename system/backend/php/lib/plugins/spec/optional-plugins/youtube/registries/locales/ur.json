@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ایڈیٹر سے YouTube پر تلاش کریں اور ویڈیوز شامل کریں، اور «رپورٹس» میں ان کی لمبائی اور کیپشنز دیکھیں۔ API کلید سرور پر ہی رہتی ہے۔",
+  "settings.apiKey.title": "YouTube Data API کلید",
+  "settings.apiKey.description": "Google Cloud کنسول سے (YouTube Data API v3)۔ سرور پر رکھی جاتی ہے؛ براؤزرز کو کبھی نہیں بھیجی جاتی۔"
+}

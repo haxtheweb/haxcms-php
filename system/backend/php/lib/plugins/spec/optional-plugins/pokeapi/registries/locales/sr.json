@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Претрага покемона из уређивача и њихово уметање као интерактивних картица са статистиком, способностима и криковима.",
+  "settings.apiBase.title": "PokeAPI адреса",
+  "settings.apiBase.description": "Оставите https://pokeapi.co/api/v2, осим ако не покрећете сопствену копију PokeAPI-ја",
+  "settings.apiKey.title": "Кључ за огледало",
+  "settings.apiKey.description": "Само за самостално хостовано огледало које тражи кључ. Самом PokeAPI-ју кључ није потребан. Чува се на серверу и шаље само огледалу",
+  "settings.apiKeyHeader.title": "Заглавље за кључ огледала",
+  "settings.apiKeyHeader.description": "Заглавље захтева из ког огледало чита кључ",
+  "settings.cacheHours.title": "Колико се чува списак покемона (сати)",
+  "settings.cacheHours.description": "PokeAPI тражи од клијената да кеширају. Претраге користе сачувани списак док не постане оволико стар"
+}

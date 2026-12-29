@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "အခြားဆိုက်များ၏ RSS နှင့် Atom ဖိဒ်များမှ နောက်ဆုံးပို့စ်များကို မြင်ကွင်းတစ်ခုတည်းတွင် စုစည်းပေးသည်။",
+  "plugin.staticFallback": "တည်ငြိမ်မိတ္တူများသည် နောက်ဆုံးထုတ်ဝေချိန်က ရှိခဲ့သည်များကို ပြသည်။",
+  "settings.feeds.title": "ဖိဒ်များ",
+  "settings.feeds.description": "စာကြောင်းတစ်ကြောင်းလျှင် RSS သို့မဟုတ် Atom ဖိဒ်လိပ်စာတစ်ခု",
+  "settings.minutes.title": "စစ်ဆေးမှုများကြား မိနစ်",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "အကြောင်းအရာ"
+}

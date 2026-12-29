@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Yengeza i-Google Analytics emakhasini ashicilelwe ngemva kokuba isivakashi sivumile, isebenzisa i-ID yokulinganisa esethelwe isayithi ngalinye.",
+  "settings.measurementId.title": "I-ID ye-Google Analytics",
+  "settings.measurementId.description": "I-ID yakho yokulinganisa (G-XXXXXXXXXX, noma i-UA-XXXXX-Y endala). I-Analytics ilayisha kuphela ngemva kokuba izivakashi zivumile."
+}

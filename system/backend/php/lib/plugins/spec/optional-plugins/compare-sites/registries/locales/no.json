@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sammenlign nettsteder",
+  "plugin.description": "Viser side for side hvordan lignende nettsteder er forskjellige, og hvilket som sannsynligvis er hovednettstedet. Det endrer aldri et nettsted.",
+  "admin.panel.title": "Sammenlign nettsteder",
+  "admin.panel.group": "Administrasjon"
+}

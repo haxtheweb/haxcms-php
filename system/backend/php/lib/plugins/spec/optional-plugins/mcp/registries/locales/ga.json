@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Rochtain MCP",
+  "plugin.description": "Ligeann sé do ghníomhairí AI a cheadaíonn tú an HAXcms seo a úsáid trí MCP, inléite amháin mura gceadaíonn tú athruithe.",
+  "settings.serverUrl.title": "URL an fhreastalaí MCP",
+  "settings.serverUrl.description": "URL poiblí do fhreastalaí haxcms-mcp. Ní eisítear comharthaí ach don seoladh seo",
+  "settings.readOnly.title": "Ní féidir le gníomhairí ach léamh",
+  "settings.readOnly.description": "Ar siúl de réir réamhshocraithe. Cuir as é chun ligean do ghníomhairí a cheadaíonn tú ábhar a athrú, a chruthú agus a scriosadh, gach gníomh acu sin ach amháin má cheadaíonn tú é sin freisin"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Povratne informacije o strani",
+    "description": "Bralce vpraša, ali jim je stran pomagala, in njihov odgovor pošlje ekipi spletnega mesta"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Vprašanje",
+        "description": "Če je prazno, vprašanje spletnega mesta"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Gumb Da",
+        "description": "Če je prazno, oznaka spletnega mesta"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Gumb Ne",
+        "description": "Če je prazno, oznaka spletnega mesta"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Skrij polje za komentar"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Dovoli bralcu, da med istim obiskom znova odgovori"
+      }
+    ]
+  }
+}

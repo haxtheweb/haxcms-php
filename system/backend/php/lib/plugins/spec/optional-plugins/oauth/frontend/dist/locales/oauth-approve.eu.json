@@ -1,0 +1,19 @@
+{
+  "signIn": "Hasi saioa",
+  "userName": "Erabiltzaile-izena",
+  "password": "Pasahitza",
+  "wrongPassword": "Erabiltzaile-izen eta pasahitz horiek ez dute balio izan.",
+  "notReached": "Ezin izan da gune honetara iritsi. Saiatu berriro.",
+  "signInToContinue": "Hasi saioa jarraitzeko",
+  "appWants": "Aplikazio batek gune hau zure izenean erabili nahi du. Hasi saioa zer eskatzen duen ikusteko.",
+  "cannotApprove": "Eskaera hau ezin da onartu",
+  "nothingApproved": "Ez da ezer onartu. Orri hau itxi dezakezu.",
+  "approve": "Onartu",
+  "doNotApprove": "Ez onartu",
+  "approved": "Onartuta",
+  "notApproved": "Ez da onartu",
+  "goingBack": "Aplikaziora itzultzen zaitugu.",
+  "answerNotReached": "Ez da gune honetara iritsi. Saiatu berriro.",
+  "letApp": "{app} aplikazioari gune hau zure izenean erabiltzen utzi?",
+  "ifYouApprove": "Onartzen baduzu, helbide honetara itzuliko zara: {address}. Aplikazioak berak eman du bere izena; gune honek ez du egiaztatu. Edozein unetan ken dezakezu baimen hau Pluginak, OAuth atalean."
+}

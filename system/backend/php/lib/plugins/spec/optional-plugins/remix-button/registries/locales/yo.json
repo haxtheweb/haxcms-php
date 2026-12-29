@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Bọ́tìnì \"Tún pọ̀ pẹ̀lú HAX\"",
+  "plugin.description": "Ó ń fi bọ́tìnì \"Tún pọ̀ pẹ̀lú HAX\" kún ìsàlẹ̀ ojú-ìwé kọ̀ọ̀kan, kí àwọn àlejò lè ṣí ẹ̀dà ojú-òpó náà nínú HAX nígbà tí ìwé-àṣẹ rẹ̀ bá gbà á láàyè.",
+  "plugin.enableOptions.region.title": "Ibi tí bọ́tìnì náà yóò lọ",
+  "plugin.enableOptions.region.description": "Agbègbè ìsàlẹ̀ ojú-ìwé ti àkòrí ojú-òpó. Ọ̀pọ̀ àkòrí ní ìsàlẹ̀ ojú-ìwé àkọ́kọ́; àwọn kan tún ní èkejì.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ìsàlẹ̀ ojú-ìwé",
+  "plugin.enableOptions.region.options.footerSecondary": "Ìsàlẹ̀ ojú-ìwé kejì"
+}

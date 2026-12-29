@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ایڈیٹر توں Unsplash تے لبھو تے کھلیاں فوٹواں پاؤ۔ رسائی کنجی سرور تے ای رہندی اے۔",
+  "settings.apiKey.title": "Unsplash رسائی کنجی",
+  "settings.apiKey.description": "سرور تے محفوظ ہوندی اے؛ براؤزراں نوں کدے نہیں گھلی جاندی"
+}

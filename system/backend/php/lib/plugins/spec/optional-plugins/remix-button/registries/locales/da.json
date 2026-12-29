@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Knappen Remix med HAX",
+  "plugin.description": "Tilføjer knappen \"Remix med HAX\" i sidefoden på hver side, så besøgende kan åbne en kopi af webstedet i HAX, når licensen tillader det.",
+  "plugin.enableOptions.region.title": "Hvor knappen placeres",
+  "plugin.enableOptions.region.description": "Sidefodsområdet i webstedets tema. De fleste temaer har den primære sidefod; nogle har også en ekstra.",
+  "plugin.enableOptions.region.options.footerPrimary": "Sidefod",
+  "plugin.enableOptions.region.options.footerSecondary": "Anden sidefod"
+}

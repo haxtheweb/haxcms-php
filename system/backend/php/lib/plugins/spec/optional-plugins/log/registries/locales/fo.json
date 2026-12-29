@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Loggur",
+  "plugin.description": "Goymir eina søgu av ávaringum og feilum á ambætarasíðuni frá HAXcms og íbótum tess, við einum skíggja til at blaða í, strika og útflyta hana.",
+  "settings.maxEntries.title": "Tal av innførslum at goyma",
+  "settings.maxEntries.description": "Elstu innførslurnar verða strikaðar, tá ið talið fer upp um hetta",
+  "settings.level.title": "Lægsta stig, sum verður goymt",
+  "settings.level.description": "Ávaringar og feilir sum fyrisett; upplýsing goymir alt, til at fylgja við einari lokalari innlegging, meðan tú arbeiðir",
+  "settings.level.options.info": "Upplýsing",
+  "settings.level.options.warn": "Ávaringar",
+  "settings.level.options.error": "Feilir",
+  "settings.traces.title": "Skráset spor",
+  "settings.traces.description": "Goym sporið av hvørjari flytingu: hvønn krók, goymsluøkið, heimasíðulásið og hvørja fílu, sum verður lisin ella skrivað. Til eina lokala innlegging ella eina royndaruppseting, meðan tú arbeiðir; sløkt sum fyrisett",
+  "settings.maxTraces.title": "Tal av sporum at goyma",
+  "settings.maxTraces.description": "Elstu sporini verða strikað, tá ið talið fer upp um hetta",
+  "admin.panel.title": "Loggur",
+  "admin.panel.group": "Umsiting"
+}

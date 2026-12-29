@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Maklum balas halaman",
+    "description": "Bertanya kepada pembaca sama ada halaman itu membantu dan menghantar jawapan mereka kepada pasukan laman"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Soalan",
+        "description": "Soalan laman jika dibiarkan kosong"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Butang “Ya”",
+        "description": "Label laman jika dibiarkan kosong"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Butang “Tidak”",
+        "description": "Label laman jika dibiarkan kosong"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Sembunyikan kotak komen"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Benarkan pembaca menjawab sekali lagi dalam lawatan yang sama"
+      }
+    ]
+  }
+}

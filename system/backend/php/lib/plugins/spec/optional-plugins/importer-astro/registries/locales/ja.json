@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Astro からインポート",
+  "plugin.description": "Astro または Starlight のサイト（GitHub リポジトリまたはその zip）を新しいサイトに変換します。"
+}

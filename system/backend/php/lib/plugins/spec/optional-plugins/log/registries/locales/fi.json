@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Loki",
+  "plugin.description": "Säilyttää historian HAXcms:n ja sen laajennusten palvelinpuolen varoituksista ja virheistä sekä tarjoaa näkymän sen selaamiseen, poistamiseen ja viemiseen.",
+  "settings.maxEntries.title": "Säilytettävien merkintöjen määrä",
+  "settings.maxEntries.description": "Vanhimmat merkinnät poistetaan, kun määrä ylittyy",
+  "settings.level.title": "Alin säilytettävä taso",
+  "settings.level.description": "Oletuksena varoitukset ja virheet; info säilyttää kaiken, paikallisen asennuksen seuraamiseen työskentelyn aikana",
+  "settings.level.options.info": "Tieto",
+  "settings.level.options.warn": "Varoitukset",
+  "settings.level.options.error": "Virheet",
+  "settings.traces.title": "Tallenna jäljitykset",
+  "settings.traces.description": "Säilytä jokaisen tapahtuman jäljitys: jokainen koukku, tallennuksen laajuus, sivuston lukko ja jokainen luettu tai kirjoitettu tiedosto. Paikalliseen asennukseen tai testiasennukseen työskentelyn ajaksi; oletuksena pois käytöstä",
+  "settings.maxTraces.title": "Säilytettävien jäljitysten määrä",
+  "settings.maxTraces.description": "Vanhimmat jäljitykset poistetaan, kun määrä ylittyy",
+  "admin.panel.title": "Loki",
+  "admin.panel.group": "Ylläpito"
+}

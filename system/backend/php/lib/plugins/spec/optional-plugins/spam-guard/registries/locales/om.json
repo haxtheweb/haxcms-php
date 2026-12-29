@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Eegduu ispaamii",
+  "plugin.description": "Yaadota hidhoo baay'ee qaban ni dida, kanneen jechoota dhorkaman qaban immoo gamaaggamaaf tursa.",
+  "settings.maxLinks.title": "Hidhoowwan yaada tokko keessatti hayyamaman",
+  "settings.blockedWords.title": "Yaadota kanneen qaban tursi",
+  "settings.blockedWords.description": "Sarara tokkotti jecha yookiin gaalee tokko; yaadonni wal simatan gamaaggama eeggatu"
+}

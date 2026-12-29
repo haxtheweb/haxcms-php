@@ -1,0 +1,17 @@
+{
+  "plugin.title": "लग",
+  "plugin.description": "HAXcms र त्यसका प्लगइनहरूका सर्भरतर्फका चेतावनी र त्रुटिहरूको इतिहास राख्छ, साथै त्यसलाई पाना पल्टाएर हेर्न, मेटाउन र निर्यात गर्न मिल्ने स्क्रिन दिन्छ।",
+  "settings.maxEntries.title": "राख्ने प्रविष्टिहरू",
+  "settings.maxEntries.description": "यो सङ्ख्याभन्दा बढी भए सबैभन्दा पुराना प्रविष्टि हटाइन्छन्",
+  "settings.level.title": "राखिने सबैभन्दा तल्लो तह",
+  "settings.level.description": "पूर्वनिर्धारित रूपमा चेतावनी र त्रुटिहरू; “जानकारी” ले सबै कुरा राख्छ, काम गर्दा स्थानीय स्थापना नियाल्नका लागि",
+  "settings.level.options.info": "जानकारी",
+  "settings.level.options.warn": "चेतावनीहरू",
+  "settings.level.options.error": "त्रुटिहरू",
+  "settings.traces.title": "ट्रेस रेकर्ड गर्नुहोस्",
+  "settings.traces.description": "हरेक ट्रान्ज्याक्सनको ट्रेस राख्नुहोस्: हरेक हुक, भण्डारण स्कोप, साइट लक र पढिएको वा लेखिएको हरेक फाइल। काम गर्दा स्थानीय स्थापना वा परीक्षण डिप्लोयमेन्टका लागि; पूर्वनिर्धारित रूपमा अफ",
+  "settings.maxTraces.title": "राख्ने ट्रेसहरू",
+  "settings.maxTraces.description": "यो सङ्ख्याभन्दा बढी भए सबैभन्दा पुराना ट्रेस हटाइन्छन्",
+  "admin.panel.title": "लग",
+  "admin.panel.group": "प्रशासन"
+}

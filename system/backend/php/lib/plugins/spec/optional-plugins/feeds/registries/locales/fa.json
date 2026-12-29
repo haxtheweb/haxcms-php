@@ -1,0 +1,8 @@
+{
+  "plugin.title": "خوراک‌های RSS و Atom",
+  "plugin.description": "rss.xml و atom.xml را با تازه‌ترین صفحه‌ها منتشر می‌کند تا خوانندگان بتوانند سایت را دنبال کنند.",
+  "settings.limit.title": "تعداد صفحه‌ها در خوراک",
+  "settings.limit.description": "تازه‌ترین صفحه‌ها بر اساس تاریخ ایجاد",
+  "settings.fullContent.title": "محتوای کامل صفحه در Atom",
+  "settings.fullContent.description": "خاموش: Atom فقط خلاصه را در بر دارد"
+}

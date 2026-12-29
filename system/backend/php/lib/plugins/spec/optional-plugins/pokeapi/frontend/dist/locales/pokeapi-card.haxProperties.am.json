@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "የPokémon ካርድ",
+    "description": "ስታቲስቲክሱን ለማሳየት የሚገለበጥ መስተጋብራዊ ካርድ ሆኖ የቀረበ Pokémon፣ ከPokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "ስም ወይም ቁጥር (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "በስታቲስቲክሱ ጎን ጀምር",
+        "description": "አንባቢዎች አሁንም ካርዱን መገልበጥ ይችላሉ"
+      },
+      {
+        "attribute": "lang",
+        "title": "የካርዱ ቃላት ቋንቋ",
+        "description": "ስሞች፣ ዓይነትና የጨዋታ ጽሑፍ፤ ባዶ ከሆነ የገጹ ቋንቋ",
+        "options": {
+          "": "የገጽ ቋንቋ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "የPokeAPI አድራሻ",
+        "description": "ቁልፍ ለማያስፈልገው በራስ ለሚስተናገድ የPokeAPI ቅጂ ብቻ (ካርዶች በአንባቢዎች አሳሾች ውስጥ ይጫናሉ)"
+      }
+    ]
+  }
+}

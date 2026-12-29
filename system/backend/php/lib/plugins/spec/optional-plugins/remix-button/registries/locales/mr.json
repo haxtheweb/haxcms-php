@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX सह रीमिक्स करा” बटण",
+  "plugin.description": "प्रत्येक पृष्ठाच्या तळभागात “HAX सह रीमिक्स करा” बटण जोडते, म्हणजे साइटच्या परवान्याने परवानगी असल्यास अभ्यागत साइटची प्रत HAX मध्ये उघडू शकतात.",
+  "plugin.enableOptions.region.title": "बटण कुठे ठेवायचे",
+  "plugin.enableOptions.region.description": "साइटच्या थीमचा तळभाग प्रदेश. बहुतेक थीममध्ये मुख्य तळभाग असतो; काहींमध्ये दुसराही असतो.",
+  "plugin.enableOptions.region.options.footerPrimary": "तळभाग",
+  "plugin.enableOptions.region.options.footerSecondary": "दुसरा तळभाग"
+}

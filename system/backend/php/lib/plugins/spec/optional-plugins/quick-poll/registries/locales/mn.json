@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Шуурхай санал асуулга",
+  "plugin.description": "Саналыг сервер дээр тоолдог санал асуулгын блок: санал асуулга зөвшөөрвөл суралцагчид дүнг харж, редакторууд тэглэж болно.",
+  "plugin.staticFallback": "Статик хуулбарууд санал асуулгыг харуулж, уншигчийн саналыг тэр хөтөч дээр хадгалсаар байна; санал тоолж, дүн харуулахад сервер хэрэгтэй.",
+  "settings.anonymousVoting.title": "Зочдод нэвтрэхгүйгээр санал өгөхийг зөвшөөрөх",
+  "settings.anonymousVoting.description": "Асаалттай: нэг хөтөч нэг удаа тоологдохын тулд зочны хөтөч санамсаргүй түлхүүр авна (зөвхөн хэш хэлбэрээр хадгална). Унтраалттай: зөвхөн нэвтэрсэн хүмүүс санал өгнө",
+  "settings.maxPerHour.title": "Нэг цагт авах саналын дээд тоо",
+  "settings.maxPerHour.description": "Бүх сайтыг хэт олон илгээлтээс хамгаална; хэн санал өгснийг бүртгэхгүйгээр тоолно. 0 бол унтраана",
+  "admin.panel.title": "Шуурхай санал асуулга",
+  "admin.panel.group": "Агуулга",
+  "dashboard.quick-poll-clear.label": "Санал асуулгын саналыг арилгах",
+  "dashboard.quick-poll-clear.action.confirm": "Энэ хуудасны санал асуулгуудын бүх саналыг арилгах уу? Дараа нь хүмүүс дахин санал өгч болно.",
+  "dashboard.quick-poll-clear.action.done": "Арилгасан санал: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Санал асуулгууд",
+  "dashboard.quick-poll-insights.action.title": "Санал асуулгын дүн",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Санал авсан асуулгууд"
+}

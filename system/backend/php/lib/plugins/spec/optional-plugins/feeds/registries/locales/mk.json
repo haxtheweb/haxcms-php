@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS и Atom канали",
+  "plugin.description": "Објавува rss.xml и atom.xml со најновите страници, за читателите да можат да го следат сајтот.",
+  "settings.limit.title": "Страници во каналот",
+  "settings.limit.description": "Најновите страници според датумот на создавање",
+  "settings.fullContent.title": "Целосна содржина на страниците во Atom",
+  "settings.fullContent.description": "Исклучено: Atom го содржи само резимето"
+}

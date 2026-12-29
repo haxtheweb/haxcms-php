@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Koondab teiste saitide RSS- ja Atom-voogude uusimad postitused ühte vaatesse.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad seda, mis oli olemas viimasel avaldamisel.",
+  "settings.feeds.title": "Vood",
+  "settings.feeds.description": "Igal real ühe RSS- või Atom-voo aadress",
+  "settings.minutes.title": "Minuteid kontrollide vahel",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Sisu"
+}

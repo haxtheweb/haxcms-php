@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Enquesta",
+    "description": "Una pregunta sense resposta correcta, en què l'interessant és veure què ha respost cadascú."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pregunta",
+        "description": "El que es pregunta a tothom. No hi ha cap resposta correcta."
+      },
+      {
+        "property": "options",
+        "title": "Opcions",
+        "description": "Les opcions que es poden votar. Afegiu-ne almenys dues.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opció"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Els resultats es mostren",
+        "description": "Quan un alumne veu què ha votat tothom.",
+        "options": {
+          "after": "Després de votar",
+          "closed": "Quan es tanqui l'enquesta",
+          "never": "Només al docent"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Tancament",
+        "description": "Data i hora en què s'acaba la votació. Deixeu-ho buit per a una enquesta que continuï oberta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permet canviar el vot",
+        "description": "Permet que un alumne canviï el seu vot durant la mateixa visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adreça dels resultats",
+        "description": "Deixeu-ho buit en un lloc HAXcms: el connector «Enquesta ràpida» hi posa la seva pròpia adreça. Si no, una adreça http o https que compti els vots i respongui amb els totals."
+      }
+    ]
+  }
+}

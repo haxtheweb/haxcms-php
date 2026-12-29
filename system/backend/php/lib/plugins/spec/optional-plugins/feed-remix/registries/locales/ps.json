@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "د نورو سایټونو د RSS او Atom فیډونو وروستۍ لیکنې په یوه لید کې راټولوي.",
+  "plugin.staticFallback": "ثابتې کاپۍ هغه څه ښيي چې د وروستي خپرېدو پر مهال وو.",
+  "settings.feeds.title": "فیډونه",
+  "settings.feeds.description": "په هره کرښه کې د یوه RSS یا Atom فیډ پته",
+  "settings.minutes.title": "د کتنو ترمنځ دقیقې",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "منځپانګه"
+}

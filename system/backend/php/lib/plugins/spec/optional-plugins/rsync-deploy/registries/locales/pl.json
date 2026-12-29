@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Wdrażanie przez rsync",
+  "plugin.description": "Kopiuje witrynę na Twój własny serwer WWW za pomocą rsync, przyciskiem „Deploy now” lub po każdym zapisie.",
+  "settings.target.title": "Miejsce docelowe",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Klucz prywatny SSH",
+  "settings.privateKey.description": "Przechowywany tylko na serwerze i nigdy więcej niepokazywany",
+  "settings.deployOnCommit.title": "Wdrażaj po każdym zapisie",
+  "settings.deployOnCommit.description": "Kopiuje witrynę po każdym zapisaniu zmiany",
+  "settings.dryRun.title": "Próbne uruchomienie",
+  "settings.dryRun.description": "Pokaż, co zostałoby skopiowane, bez kopiowania",
+  "admin.panel.title": "Wdrażanie przez rsync",
+  "admin.panel.group": "Publikowanie"
+}

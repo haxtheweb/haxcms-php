@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Instandhoudingsmodus",
+  "plugin.description": "Wys vir besoekers 'n instandhoudingsbladsy en onderbreek inpropaksies en geskeduleerde take terwyl administrateurs werk.",
+  "settings.on.title": "Instandhoudingsmodus aan",
+  "settings.message.title": "Boodskap vir besoekers",
+  "settings.pauseJobs.title": "Onderbreek geskeduleerde take"
+}

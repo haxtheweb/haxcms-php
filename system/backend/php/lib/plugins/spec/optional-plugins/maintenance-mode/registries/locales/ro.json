@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mod de mentenanță",
+  "plugin.description": "Afișează vizitatorilor o pagină de mentenanță și suspendă acțiunile pluginurilor și sarcinile programate cât timp lucrează administratorii.",
+  "settings.on.title": "Mod de mentenanță activ",
+  "settings.message.title": "Mesaj pentru vizitatori",
+  "settings.pauseJobs.title": "Suspendă sarcinile programate"
+}

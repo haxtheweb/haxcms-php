@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Pinagmulan ng import (repository o zip)",
+  "plugin.description": "Binabasa ang mga file ng site mula sa GitHub repository o sa na-upload na zip nito, para sa mga importer ng site."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Evenementer",
+  "plugin.description": "Hält d'Evenementer an d'Plaze vun engem Site op enger Plaz, weist se op all Säit a léisst d'Leit se an hirem eegene Kalenner abonnéieren.",
+  "plugin.staticFallback": "Statesch Kopië weisen d'Evenementer an hunn d'Kalennerfichieren esou, wéi se bei der leschter Publikatioun waren; fir Evenementer z'änneren brauch et de Server.",
+  "settings.timeZone.title": "Zäitzon",
+  "settings.timeZone.description": "D'Zon, an där d'Zäiten agedroen an ugewise ginn, wéi America/New_York",
+  "admin.panel.title": "Evenementer",
+  "admin.panel.group": "Inhalt"
+}

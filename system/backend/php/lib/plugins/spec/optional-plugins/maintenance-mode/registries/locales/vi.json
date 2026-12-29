@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Chế độ bảo trì",
+  "plugin.description": "Hiện trang bảo trì cho khách truy cập và tạm dừng các thao tác của plugin cùng tác vụ theo lịch trong khi quản trị viên làm việc.",
+  "settings.on.title": "Bật chế độ bảo trì",
+  "settings.message.title": "Thông báo cho khách truy cập",
+  "settings.pauseJobs.title": "Tạm dừng tác vụ theo lịch"
+}

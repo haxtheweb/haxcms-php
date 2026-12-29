@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "포켓몬 카드",
+    "description": "뒤집으면 능력치가 보이는 대화형 포켓몬 카드(PokeAPI 제공)"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "포켓몬",
+        "description": "이름 또는 번호(pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "능력치 면부터 보이기",
+        "description": "독자는 카드를 다시 뒤집을 수 있습니다"
+      },
+      {
+        "attribute": "lang",
+        "title": "카드에 표시할 언어",
+        "description": "이름, 분류, 게임 문구의 언어입니다. 비워 두면 페이지 언어를 사용합니다",
+        "options": {
+          "": "페이지 언어"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI 주소",
+        "description": "키가 필요 없는 자체 호스팅 PokeAPI에만 사용합니다(카드는 독자의 브라우저에서 로드됩니다)"
+      }
+    ]
+  }
+}

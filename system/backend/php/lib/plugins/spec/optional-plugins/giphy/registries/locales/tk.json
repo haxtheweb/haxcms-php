@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Redaktordan Giphy-de gözläň we hereketli suratlary goýuň. API açary serwerde galýar.",
+  "settings.apiKey.title": "Giphy API açary",
+  "settings.apiKey.description": "Serwerde saklanýar; brauzerlere hiç haçan iberilmeýär"
+}

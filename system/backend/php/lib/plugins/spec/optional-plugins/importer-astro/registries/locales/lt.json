@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importavimas iš Astro",
+  "plugin.description": "Paverčia Astro arba Starlight svetainę (GitHub saugyklą arba jos zip archyvą) nauja svetaine."
+}

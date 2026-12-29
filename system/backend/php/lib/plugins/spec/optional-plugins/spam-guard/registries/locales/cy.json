@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Gwarchodwr sbam",
+  "plugin.description": "Yn gwrthod sylwadau gyda gormod o ddolenni ac yn dal rhai â geiriau wedi'u rhwystro i'w hadolygu.",
+  "settings.maxLinks.title": "Dolenni a ganiateir mewn sylw",
+  "settings.blockedWords.title": "Dal sylwadau sy'n cynnwys",
+  "settings.blockedWords.description": "Un gair neu ymadrodd ar bob llinell; mae sylwadau sy'n cyfateb yn aros am adolygiad"
+}

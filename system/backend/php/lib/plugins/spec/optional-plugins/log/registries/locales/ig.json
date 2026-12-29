@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ndekọ ihe omume",
+  "plugin.description": "Na-edebe akụkọ ihe mere eme nke ịdọ aka ná ntị na njehie akụkụ sava site na HAXcms na ngwa mgbakwunye ya, ya na ihuenyo iji gafee ibe, hichapụ ma bupụta ya.",
+  "settings.maxEntries.title": "Ndekọ a ga-edebe",
+  "settings.maxEntries.description": "A na-ewepụ ndekọ kacha ochie ma ha gafee nke a",
+  "settings.level.title": "Ọkwa kacha ala a na-edebe",
+  "settings.level.description": "Ịdọ aka ná ntị na njehie site na ndabara; ozi na-edebe ihe niile, maka ilele ntinye mpaghara mgbe ị na-arụ ọrụ",
+  "settings.level.options.info": "Ozi",
+  "settings.level.options.warn": "Ịdọ aka ná ntị",
+  "settings.level.options.error": "Njehie",
+  "settings.traces.title": "Dekọọ traces",
+  "settings.traces.description": "Debe trace nke azụmahịa ọ bụla: hook ọ bụla, oke nchekwa, mkpọchi saịtị na faịlụ ọ bụla a gụrụ ma ọ bụ dere. Maka ntinye mpaghara ma ọ bụ ntinye nnwale mgbe ị na-arụ ọrụ; agbanyụrụ na ndabara",
+  "settings.maxTraces.title": "Traces a ga-edebe",
+  "settings.maxTraces.description": "A na-ewepụ traces kacha ochie ma ha gafee nke a",
+  "admin.panel.title": "Ndekọ ihe omume",
+  "admin.panel.group": "Nchịkwa"
+}

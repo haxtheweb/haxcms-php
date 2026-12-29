@@ -1,0 +1,17 @@
+{
+  "comments": "Şərhlər",
+  "noneYet": "Hələ şərh yoxdur.",
+  "someone": "Kimsə",
+  "waiting": "Yoxlanış gözlənilir",
+  "afterApproval": "Redaktor təsdiq etdikdən sonra adınız və şərhiniz burada görünəcək.",
+  "post": "Şərhi göndər",
+  "add": "Şərh əlavə et",
+  "yourName": "Adınız",
+  "leaveEmpty": "Bunu boş saxlayın",
+  "nameFirst": "Əvvəlcə adınızı əlavə edin.",
+  "commentFirst": "Əvvəlcə şərh yazın.",
+  "notReached": "Bu, sayta çatmadı. Bağlantınızı yoxlayıb yenidən cəhd edin.",
+  "notTaken": "Sayt hazırda şərhinizi qəbul edə bilmədi. Bir azdan yenidən cəhd edin.",
+  "thanksWaiting": "Təşəkkürlər. Şərhiniz yoxlanış gözləyir.",
+  "posted": "Şərhiniz dərc edildi."
+}

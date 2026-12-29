@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Amazwana",
+  "plugin.description": "Ivumela abafundi ukuthi baphawule ekugcineni kwekhasi. Amazwana ezivakashi alinda kuze kube umhleli uyawagunyaza.",
+  "plugin.staticFallback": "Amakhophi angaguquki abonisa amazwana agunyaziwe njengoba ayenjalo ngesikhathi sokushicilela; ukuthumela nokulawula amazwana kudinga iseva.",
+  "settings.guestComments.title": "Izivakashi zingaphawula",
+  "settings.guestComments.description": "Abantu abangangenile bangaphawula ngegama. Amazwana abo ahlala elinda ukubuyekezwa",
+  "settings.moderation.title": "Bamba amazwana amasha ukuze abuyekezwe",
+  "settings.moderation.description": "Amazwana abantu abangenile abangebona abahleli nawo ayalinda",
+  "settings.anonymousRead.title": "Izivakashi zingafunda amazwana",
+  "settings.anonymousRead.description": "Abantu abangangenile babona amazwana agunyaziwe",
+  "settings.snapshot.title": "Faka amazwana agunyaziwe emakhasini ashicilelwe",
+  "settings.snapshot.description": "Ukusingathwa okungaguquki kubonisa amazwana njengoba ayenjalo ngesikhathi sokushicilela",
+  "settings.maxPerHour.title": "Amazwana ezivakashi ngehora",
+  "settings.maxPerHour.description": "Inani eliphezulu isayithi lonke elilithatha ngehora; 0 uma kungekho mkhawulo",
+  "admin.panel.title": "Amazwana",
+  "admin.panel.group": "Okuqukethwe"
+}

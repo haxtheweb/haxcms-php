@@ -1,0 +1,87 @@
+openapi: 3.1.0
+info: { title: Views, version: 0.1.0 }
+components:
+  schemas:
+    viewsView:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        source: { type: string, description: "pages, tags, or <plugin id>.<source>" }
+        filters: { type: array, items: { type: object, required: [field, op, value], properties: { field: { type: string }, op: { type: string, enum: [is, isNot, contains, after, before, lastDays, more, less] }, value: { type: string } } } }
+        sort: { type: string, description: "A field, with - in front for descending" }
+        limit: { type: integer, minimum: 1, maximum: 200 }
+        fields: { type: array, items: { type: string } }
+        display: { type: string }
+        search: { type: boolean }
+paths:
+  /views:
+    get:
+      operationId: viewsList
+      x-hax-mcp: true
+      summary: Every view the site can show, its own and those plugins ship, and the sources a view can read
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+    post:
+      operationId: viewsCreate
+      summary: Save a new view
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/viewsView" } } } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }
+  /views/{id}:
+    get:
+      operationId: viewsGet
+      summary: One view and the pages that show it
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+    put:
+      operationId: viewsUpdate
+      summary: Change a view; fields left out stay as they are
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/viewsView" } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: It comes with a plugin and is read-only }, "422": { description: Not valid } }
+    delete:
+      operationId: viewsDelete
+      summary: Delete a view; pages that show it then show nothing in its place
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: It comes with a plugin and is read-only } }
+  /views/{id}/copy:
+    post:
+      operationId: viewsCopy
+      summary: Make a copy the site can edit, of its own view or one a plugin ships
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      requestBody: { required: false, content: { application/json: { schema: { type: object, properties: { title: { type: string } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /views/{id}/results:
+    get:
+      operationId: viewsResults
+      summary: What a view shows, as any visitor sees it
+      security: [{}, { bearerAuth: [] }]     # pages ask for it; the records are only ever what a visitor may see
+      x-hax-rate-limit: { requests: 600, per: minute }     # a class behind one address opens a page with several views at once
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+        - { name: q, in: query, description: "Words to search for, when the view has a search box", schema: { type: string } }
+      responses: { "200": { description: OK }, "404": { description: Nothing to show } }
+  /views/{id}/missing:
+    get:
+      operationId: viewsMissing
+      summary: Why a page shows nothing for a view, for the person editing it
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK } }
+  /preview:
+    post:
+      operationId: viewsPreview
+      summary: What a view that is not saved yet would show
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/viewsView" } } } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }

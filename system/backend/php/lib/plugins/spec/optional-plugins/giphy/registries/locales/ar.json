@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ابحث في Giphy من المحرر وأدرج الصور المتحركة. يبقى مفتاح API على الخادم.",
+  "settings.apiKey.title": "مفتاح API لخدمة Giphy",
+  "settings.apiKey.description": "يُخزَّن على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات"
+}

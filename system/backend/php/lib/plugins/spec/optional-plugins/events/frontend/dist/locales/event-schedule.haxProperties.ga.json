@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Imeachtaí",
+    "description": "Imeachtaí an tsuímh seo: a bhfuil le teacht, clár oibre, mí nó imeacht amháin, cothrom le dáta i gcónaí."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Ceannteideal",
+        "description": "An t-ainm atá ar an sceideal seo."
+      },
+      {
+        "property": "layout",
+        "title": "Leagan amach",
+        "description": "Liosta gearr is ea “Le teacht”; grúpálann clár oibre imeachtaí de réir lae; féilire is ea mí.",
+        "options": {
+          "upcoming": "Le teacht",
+          "agenda": "Clár oibre",
+          "month": "Mí",
+          "event": "Imeacht amháin"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grúpa",
+        "description": "An fhoireann, an rannóg nó an sruth seo amháin, scríofa mar atá ar an scáileán Imeachtaí. Má fhágtar folamh é, taispeántar gach ceann."
+      },
+      {
+        "property": "category",
+        "title": "Catagóir",
+        "description": "An chatagóir seo amháin. Má fhágtar folamh é, taispeántar gach ceann."
+      },
+      {
+        "property": "limit",
+        "title": "Cé mhéad",
+        "description": "An líon is mó imeachtaí le liostú ag an am céanna."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Imeacht",
+        "description": "Don rogha “Imeacht amháin”: aitheantas an imeachta. Má fhágtar folamh é, taispeántar an chéad imeacht eile."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Folaigh an nasc liostála"
+      }
+    ]
+  }
+}

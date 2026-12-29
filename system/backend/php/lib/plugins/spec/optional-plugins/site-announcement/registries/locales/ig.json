@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Ọkwa saịtị",
+  "plugin.description": "Na-egosi otu ahịrị akụkọ n'elu ibe ọ bụla nke saịtị, n'isiokwu ọ bụla, ruo ụbọchị njedebe; ndị ọbịa nwere ike imechi ya.",
+  "settings.title.title": "Aha",
+  "settings.title.description": "Okwu mmeghe gbara ọkpụrụkpụ, ederede nkịtị (ruo mkpụrụedemede 120).",
+  "settings.text.title": "Ederede",
+  "settings.text.description": "Ọkwa ahụ, ederede nkịtị (ruo mkpụrụedemede 500).",
+  "settings.link.title": "Njikọ",
+  "settings.link.description": "Nhọrọ. http(s), mailto, ma ọ bụ ụzọ dị na saịtị a.",
+  "settings.linkText.title": "Ederede njikọ",
+  "settings.linkText.description": "Na ndabara ọ bụ \"Mụta ọzọ\".",
+  "settings.variant.title": "Ụdị ọdịdị",
+  "settings.variant.options.brand": "Agba ụdị ahịa",
+  "settings.variant.options.neutral": "Na-anọpụ iche",
+  "settings.variant.options.success": "Ihe ịga nke ọma",
+  "settings.variant.options.warning": "Ịdọ aka ná ntị",
+  "settings.variant.options.danger": "Ihe egwu",
+  "settings.ends.title": "Gosi ruo",
+  "settings.ends.description": "Ụbọchị ikpeazụ a ga-egosi ya (YYYY-MM-DD). Oghere: ruo mgbe ewepụrụ ya."
+}

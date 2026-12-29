@@ -1,0 +1,8 @@
+{
+  "plugin.title": "‘HAX සමඟ රීමික්ස් කරන්න’ බොත්තම",
+  "plugin.description": "සෑම පිටුවකම පාදකයට “HAX සමඟ රීමික්ස් කරන්න” බොත්තමක් එක් කරයි, එවිට අඩවියේ බලපත්‍රය ඉඩ දෙන විට අමුත්තන්ට එහි පිටපතක් HAX තුළ විවෘත කළ හැක.",
+  "plugin.enableOptions.region.title": "බොත්තම යන තැන",
+  "plugin.enableOptions.region.description": "අඩවියේ තේමාවේ පාදක ප්‍රදේශය. බොහෝ තේමාවල ප්‍රධාන පාදකය ඇත; සමහරක දෙවැන්නක් ද ඇත.",
+  "plugin.enableOptions.region.options.footerPrimary": "පාදකය",
+  "plugin.enableOptions.region.options.footerSecondary": "දෙවන පාදකය"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Çäreler",
+  "plugin.description": "Saýtyň çärelerini we geçirilýän ýerlerini bir ýerde saklaýar, olary islendik sahypada görkezýär we adamlara öz senenamalaryndan ýazylmaga mümkinçilik berýär.",
+  "plugin.staticFallback": "Statiki nusgalar çäreleri görkezýär we senenama faýllaryny soňky çap edilişdäki ýagdaýynda saklaýar; çäreleri redaktirlemek üçin serwer gerek.",
+  "settings.timeZone.title": "Sagat guşaklygy",
+  "settings.timeZone.description": "Wagtlaryň girizilýän we görkezilýän sagat guşaklygy, meselem America/New_York",
+  "admin.panel.title": "Çäreler",
+  "admin.panel.group": "Mazmun"
+}

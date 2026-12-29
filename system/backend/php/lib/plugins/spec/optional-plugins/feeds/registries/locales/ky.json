@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS жана Atom тасмалары",
+  "plugin.description": "Эң жаңы барактар камтылган rss.xml жана atom.xml файлдарын жарыялайт, ошондо окурмандар сайтты байкап тура алат.",
+  "settings.limit.title": "Тасмадагы барактар",
+  "settings.limit.description": "Түзүлгөн күнү боюнча эң жаңы барактар",
+  "settings.fullContent.title": "Atom ичинде барактын толук мазмуну",
+  "settings.fullContent.description": "Өчүк: Atom кыскача мазмунду гана камтыйт"
+}

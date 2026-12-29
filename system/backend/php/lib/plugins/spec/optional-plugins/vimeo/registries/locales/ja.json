@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "エディターから Vimeo を検索し、動画を挿入します。アクセストークンはサーバーから外に出ません。",
+  "settings.apiKey.title": "Vimeo のアクセストークン",
+  "settings.apiKey.description": "サーバーに保存され、ブラウザーに送信されることはありません"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon அட்டை",
+    "description": "PokeAPI-இலிருந்து பெறப்படும், புரட்டினால் புள்ளிவிவரங்களைக் காட்டும் ஊடாடும் Pokémon அட்டை"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "பெயர் அல்லது எண் (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "புள்ளிவிவரப் பக்கத்துடன் தொடங்கு",
+        "description": "வாசகர்கள் அப்போதும் அட்டையைப் புரட்டலாம்"
+      },
+      {
+        "attribute": "lang",
+        "title": "அட்டையில் உள்ள சொற்களின் மொழி",
+        "description": "பெயர்கள், வகை, விளையாட்டு உரை; காலியாக விட்டால் பக்கத்தின் மொழி",
+        "options": {
+          "": "பக்கத்தின் மொழி"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI முகவரி",
+        "description": "விசை தேவையில்லாத, சுயமாக ஹோஸ்ட் செய்த PokeAPI நகலுக்கு மட்டும் (அட்டைகள் வாசகர்களின் உலாவிகளில் ஏற்றப்படும்)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Golek ing YouTube saka editor lan lebokake video, sarta deleng dawane lan teks katrangane ing Laporan. Kunci API tetep ana ing server.",
+  "settings.apiKey.title": "Kunci YouTube Data API",
+  "settings.apiKey.description": "Saka konsol Google Cloud (YouTube Data API v3). Disimpen ing server; ora tau dikirim menyang browser."
+}

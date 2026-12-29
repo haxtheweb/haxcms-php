@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Onderhoudsmodus",
+  "plugin.description": "Toont bezoekers een onderhoudspagina en pauzeert plug-inacties en geplande taken terwijl beheerders aan het werk zijn.",
+  "settings.on.title": "Onderhoudsmodus aan",
+  "settings.message.title": "Bericht voor bezoekers",
+  "settings.pauseJobs.title": "Geplande taken pauzeren"
+}

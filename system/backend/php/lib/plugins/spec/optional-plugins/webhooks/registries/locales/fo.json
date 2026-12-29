@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Sendir eini undirskrivað JSON-boð til tínar egnu URL-adressur, hvørja ferð ein síða ella heimasíðan verður broytt.",
+  "settings.endpoints.title": "Send til",
+  "settings.endpoints.description": "Ein https-URL í hvørjari reglu",
+  "settings.secret.title": "Undirskriftarloynilykil",
+  "settings.secret.description": "Øll boð hava X-HAX-Signature: sha256=<HMAC of the body>"
+}

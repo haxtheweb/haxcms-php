@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ページへのフィードバック",
+    "description": "ページが役に立ったかを読者に尋ね、回答をサイトの運営チームに送ります"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "質問",
+        "description": "空欄の場合はサイトの質問文を使います"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "「はい」ボタン",
+        "description": "空欄の場合はサイトのラベルを使います"
+      },
+      {
+        "attribute": "no-label",
+        "title": "「いいえ」ボタン",
+        "description": "空欄の場合はサイトのラベルを使います"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "コメント欄を非表示にする"
+      },
+      {
+        "attribute": "repeat",
+        "title": "読者が同じ訪問中にもう一度回答できるようにする"
+      }
+    ]
+  }
+}

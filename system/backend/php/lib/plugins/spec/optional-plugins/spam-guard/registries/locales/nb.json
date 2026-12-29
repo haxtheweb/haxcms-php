@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Søppelpostvern",
+  "plugin.description": "Avviser kommentarer med for mange lenker og holder tilbake dem med blokkerte ord til gjennomgang.",
+  "settings.maxLinks.title": "Tillatte lenker i en kommentar",
+  "settings.blockedWords.title": "Hold tilbake kommentarer som inneholder",
+  "settings.blockedWords.description": "Ett ord eller uttrykk per linje; kommentarer med treff venter på gjennomgang"
+}

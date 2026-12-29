@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "설문",
+    "description": "정답이 없는 질문으로, 모두가 어떻게 답했는지 보는 것이 목적입니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "질문",
+        "description": "모두에게 묻는 내용입니다. 정답은 없습니다."
+      },
+      {
+        "property": "options",
+        "title": "선택지",
+        "description": "투표할 선택지입니다. 두 개 이상 추가하세요.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "선택지"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "결과 표시 시점",
+        "description": "학습자가 모두의 투표 현황을 볼 수 있는 시점입니다.",
+        "options": {
+          "after": "투표 후",
+          "closed": "설문 마감 후",
+          "never": "강사에게만"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "마감",
+        "description": "투표가 끝나는 날짜와 시간입니다. 비워 두면 설문이 계속 열려 있습니다."
+      },
+      {
+        "property": "allowChange",
+        "title": "투표 변경 허용",
+        "description": "학습자가 같은 방문 중에 투표를 바꿀 수 있게 합니다."
+      },
+      {
+        "property": "endpoint",
+        "title": "결과 주소",
+        "description": "HAXcms 사이트에서는 비워 두세요. 빠른 설문 플러그인이 자체 주소를 채웁니다. 그 밖의 경우에는 투표를 집계해 합계를 응답하는 http 또는 https 주소를 입력하세요."
+      }
+    ]
+  }
+}

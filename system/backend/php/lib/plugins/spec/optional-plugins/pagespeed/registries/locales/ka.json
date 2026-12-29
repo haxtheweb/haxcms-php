@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed შეფასებები",
+  "plugin.description": "SEO პარამეტრებში აჩვენებს Google Lighthouse-ის შეფასებებს სიჩქარის, ხელმისაწვდომობის, საუკეთესო პრაქტიკებისა და SEO-ის მიხედვით. საჭიროა Google-ის უფასო API გასაღები, რომელიც სერვერზე რჩება.",
+  "settings.apiKey.title": "PageSpeed Insights-ის API გასაღები",
+  "settings.apiKey.description": "უფასოა Google Cloud კონსოლიდან: ჩართეთ PageSpeed Insights API, შემდეგ შექმენით გასაღები. შეზღუდეთ გასაღები ამ API-ით. ინახება სერვერზე; ბრაუზერებს არასოდეს ეგზავნება."
+}

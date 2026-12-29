@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ Giphy 'ਤੇ ਖੋਜੋ ਅਤੇ ਐਨੀਮੇਟਡ ਤਸਵੀਰਾਂ ਪਾਓ। API ਕੁੰਜੀ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "settings.apiKey.title": "Giphy API ਕੁੰਜੀ",
+  "settings.apiKey.description": "ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ"
+}

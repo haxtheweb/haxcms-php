@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Views",
+  "plugin.description": "Saves lists of a site's pages, tags and other sources so any page can show them.",
+  "plugin.staticFallback": "Static copies show what was there at the last publish.",
+  "admin.panel.title": "Views",
+  "admin.panel.group": "Content",
+  "dashboard.views-menu.label": "Views"
+}

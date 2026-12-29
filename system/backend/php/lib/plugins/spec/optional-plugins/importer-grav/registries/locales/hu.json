@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálás Gravból",
+  "plugin.description": "Egy Grav-webhelyet (GitHub-adattárat vagy annak zip-fájlját) új webhellyé alakít, oldalmappánként egy oldallal."
+}

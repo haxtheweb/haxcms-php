@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Kura ya maoni",
+    "description": "Swali lisilo na jibu sahihi, ambalo lengo lake ni kuona jinsi kila mtu alivyojibu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Swali",
+        "description": "Kile ambacho kila mtu anaulizwa. Hakuna jibu sahihi."
+      },
+      {
+        "property": "options",
+        "title": "Chaguo",
+        "description": "Machaguo ya kupigia kura. Ongeza angalau mawili.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Chaguo"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Matokeo yanaonekana",
+        "description": "Wakati mwanafunzi anapoona jinsi kila mtu alivyopiga kura.",
+        "options": {
+          "after": "Baada ya kupiga kura",
+          "closed": "Baada ya kura kufungwa",
+          "never": "Mwalimu pekee"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Inafungwa",
+        "description": "Tarehe na saa ambayo upigaji kura unakoma. Acha tupu kwa kura inayobaki wazi."
+      },
+      {
+        "property": "allowChange",
+        "title": "Ruhusu kubadilisha kura",
+        "description": "Ruhusu mwanafunzi abadilishe kura yake katika ziara hiyohiyo."
+      },
+      {
+        "property": "endpoint",
+        "title": "Anwani ya matokeo",
+        "description": "Acha tupu kwenye tovuti ya HAXcms: programu-jalizi ya Kura ya haraka hujaza anwani yake yenyewe. Vinginevyo, anwani ya http au https inayohesabu kura na kujibu kwa jumla."
+      }
+    ]
+  }
+}

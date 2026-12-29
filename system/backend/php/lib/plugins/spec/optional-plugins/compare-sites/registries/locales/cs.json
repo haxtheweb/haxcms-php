@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Porovnat weby",
+  "plugin.description": "Ukazuje, jak se podobné weby liší stránku po stránce a který z nich je pravděpodobně hlavní. Web nikdy nemění.",
+  "admin.panel.title": "Porovnat weby",
+  "admin.panel.group": "Správa"
+}

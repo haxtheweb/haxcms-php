@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Cursos SCORM",
+  "plugin.description": "Afegeix un paquet SCORM a un lloc i el reprodueix en una pàgina, tot conservant la posició i el resultat de cada alumne.",
+  "plugin.staticFallback": "Les còpies estàtiques reprodueixen els cursos i conserven la posició de cada alumne al seu navegador; per afegir un paquet cal el servidor.",
+  "admin.panel.title": "Cursos SCORM",
+  "admin.panel.group": "Contingut",
+  "merlin.scorm-add-course.option.title": "Afegeix un curs SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Cerca un curs en aquest lloc"
+}

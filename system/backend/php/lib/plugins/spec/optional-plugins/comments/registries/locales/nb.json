@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentarer",
+  "plugin.description": "Lar lesere kommentere nederst på en side. Kommentarer fra besøkende venter til en redaktør godkjenner dem.",
+  "plugin.staticFallback": "Statiske kopier viser de godkjente kommentarene slik de var da siden ble publisert; å skrive og moderere krever serveren.",
+  "settings.guestComments.title": "Besøkende kan kommentere",
+  "settings.guestComments.description": "Personer som ikke er logget inn, kan kommentere med et navn. Kommentarene deres venter alltid på gjennomgang",
+  "settings.moderation.title": "Hold nye kommentarer tilbake til gjennomgang",
+  "settings.moderation.description": "Kommentarer fra innloggede personer som ikke er redaktører, må også vente",
+  "settings.anonymousRead.title": "Besøkende kan lese kommentarer",
+  "settings.anonymousRead.description": "Personer som ikke er logget inn, ser godkjente kommentarer",
+  "settings.snapshot.title": "Ta med godkjente kommentarer på publiserte sider",
+  "settings.snapshot.description": "Statisk hosting viser kommentarene slik de var ved publisering",
+  "settings.maxPerHour.title": "Kommentarer fra besøkende per time",
+  "settings.maxPerHour.description": "Det meste hele nettstedet tar imot på en time; 0 for ingen grense",
+  "admin.panel.title": "Kommentarer",
+  "admin.panel.group": "Innhold"
+}

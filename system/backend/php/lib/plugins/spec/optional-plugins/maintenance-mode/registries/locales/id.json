@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mode pemeliharaan",
+  "plugin.description": "Menampilkan halaman pemeliharaan kepada pengunjung serta menjeda tindakan plugin dan tugas terjadwal selagi admin bekerja.",
+  "settings.on.title": "Mode pemeliharaan aktif",
+  "settings.message.title": "Pesan untuk pengunjung",
+  "settings.pauseJobs.title": "Jeda tugas terjadwal"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ngā akoranga SCORM",
+  "plugin.description": "Ka tāpiri i tētahi mōkihi SCORM ki te pae, ka whakatangi i te whārangi, ka pupuri i te wāhi me te hua o ia ākonga.",
+  "plugin.staticFallback": "Ka whakatangi ngā kape pateko i ngā akoranga, ka pupuri i te wāhi o ia ākonga ki tōna pūtirotiro; me whai tūmau te tāpiri mōkihi.",
+  "admin.panel.title": "Ngā akoranga SCORM",
+  "admin.panel.group": "Ihirangi",
+  "merlin.scorm-add-course.option.title": "Tāpiri akoranga SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Kimihia he akoranga i tēnei pae"
+}

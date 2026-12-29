@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Pretražujte Pokémone iz uređivača i umećite ih kao interaktivne kartice sa statistikama, sposobnostima i zvukovima.",
+  "settings.apiBase.title": "Adresa PokeAPI-ja",
+  "settings.apiBase.description": "Ostavite https://pokeapi.co/api/v2, osim ako koristite vlastitu kopiju PokeAPI-ja",
+  "settings.apiKey.title": "Ključ za mirror",
+  "settings.apiKey.description": "Samo za vlastito hostovani mirror koji traži ključ. Samom PokeAPI-ju ključ nije potreban. Čuva se na serveru i šalje samo mirroru",
+  "settings.apiKeyHeader.title": "Zaglavlje ključa za mirror",
+  "settings.apiKeyHeader.description": "Zaglavlje zahtjeva iz kojeg mirror čita ključ",
+  "settings.cacheHours.title": "Čuvaj listu Pokémona (sati)",
+  "settings.cacheHours.description": "PokeAPI traži od klijenata da keširaju. Pretrage koriste sačuvanu listu dok ne dostigne ovu starost"
+}

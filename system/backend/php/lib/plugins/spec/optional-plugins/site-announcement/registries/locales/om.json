@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Beeksisa marsariitii",
+  "plugin.description": "Gubbaa fuula marsariitii hundaa irratti, teemii kamiinuu, hanga guyyaa xumuraatti oduu sarara tokkoo agarsiisa; daawwattoonni cufuu ni danda'u.",
+  "settings.title.title": "Mata duree",
+  "settings.title.description": "Seensa furdaa, barreeffama salphaa (hanga arfiilee 120).",
+  "settings.text.title": "Barreeffama",
+  "settings.text.description": "Beeksisicha, barreeffama salphaa (hanga arfiilee 500).",
+  "settings.link.title": "Hidhoo",
+  "settings.link.description": "Dirqii miti. http(s), mailto, yookiin daandii marsariitii kana irraa.",
+  "settings.linkText.title": "Barreeffama hidhoo",
+  "settings.linkText.description": "Durtiin «Dabalataan baradhu».",
+  "settings.variant.title": "Akkaataa",
+  "settings.variant.options.brand": "Halluu biraandii",
+  "settings.variant.options.neutral": "Giddu galeessa",
+  "settings.variant.options.success": "Milkaa'ina",
+  "settings.variant.options.warning": "Akeekkachiisa",
+  "settings.variant.options.danger": "Balaa",
+  "settings.ends.title": "Hanga guyyaa kanaatti agarsiisi",
+  "settings.ends.description": "Guyyaa dhumaa itti agarsiifamu (YYYY-MM-DD). Duwwaa: hanga haqamutti."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Huongeza Google Analytics kwenye kurasa zilizochapishwa baada ya mgeni kukubali, ikitumia kitambulisho cha upimaji kilichowekwa kwa kila tovuti.",
+  "settings.measurementId.title": "Kitambulisho cha Google Analytics",
+  "settings.measurementId.description": "Kitambulisho chako cha upimaji (G-XXXXXXXXXX, au cha zamani UA-XXXXX-Y). Analytics hupakiwa tu baada ya wageni kukubali."
+}

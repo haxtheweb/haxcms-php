@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Wurdlist",
+  "plugin.description": "Hâldt in wurdlist foar de webstek by en leit elke term út dêr't dy foar it earst op in side foarkomt.",
+  "plugin.staticFallback": "Publisearre siden hawwe elke definysje yn de side sels; allinnich foar it bewurkjen fan de wurdlist is de server nedich.",
+  "cli.list.summary": "De wurdlist fan de webstek toane"
+}

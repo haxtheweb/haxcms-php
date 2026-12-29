@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Nemi Pokémon daga editan shafi ka saka su a matsayin katuna masu mu'amala da ƙididdiga, ƙwarewa da kukansu.",
+  "settings.apiBase.title": "Adireshin PokeAPI",
+  "settings.apiBase.description": "Bar shi a https://pokeapi.co/api/v2 sai dai idan kana gudanar da kwafinka na PokeAPI",
+  "settings.apiKey.title": "Maɓallin madubi",
+  "settings.apiKey.description": "Domin madubin da ka ɗauki nauyinsa da kanka mai neman maɓalli kaɗai. PokeAPI kansa ba ya buƙatar maɓalli. Ana ajiye shi a sabar, ana aika shi zuwa madubin kaɗai",
+  "settings.apiKeyHeader.title": "Header na maɓallin madubi",
+  "settings.apiKeyHeader.description": "Header na buƙata da madubin ke karanta maɓallin daga ciki",
+  "settings.cacheHours.title": "Adana jerin Pokémon na tsawon (awanni)",
+  "settings.cacheHours.description": "PokeAPI yana roƙon masu amfani da shi su adana bayanai. Bincike yana amfani da jerin da aka ajiye har sai ya kai wannan tsufa"
+}

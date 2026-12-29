@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Protokol",
+  "plugin.description": "Uchovává historii serverových varování a chyb z HAXcms a jeho pluginů, s obrazovkou pro procházení, mazání a export.",
+  "settings.maxEntries.title": "Počet uchovávaných záznamů",
+  "settings.maxEntries.description": "Nejstarší záznamy nad tento počet se zahazují",
+  "settings.level.title": "Nejnižší uchovávaná úroveň",
+  "settings.level.description": "Ve výchozím stavu varování a chyby; úroveň informací uchovává vše, pro sledování místní instalace během práce",
+  "settings.level.options.info": "Informace",
+  "settings.level.options.warn": "Varování",
+  "settings.level.options.error": "Chyby",
+  "settings.traces.title": "Zaznamenávat trasování",
+  "settings.traces.description": "Uchovávat trasování každé transakce: každý hook, rozsah úložiště, zámek webu a každý přečtený nebo zapsaný soubor. Pro místní instalaci nebo testovací nasazení během práce; ve výchozím stavu vypnuto",
+  "settings.maxTraces.title": "Počet uchovávaných trasování",
+  "settings.maxTraces.description": "Nejstarší trasování nad tento počet se zahazují",
+  "admin.panel.title": "Protokol",
+  "admin.panel.group": "Správa"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook'lar",
+  "plugin.description": "Bir sayfa veya site her değiştiğinde kendi URL'lerinize imzalı bir JSON mesajı gönderir.",
+  "settings.endpoints.title": "Gönderilecek adresler",
+  "settings.endpoints.description": "Her satıra bir https URL'si",
+  "settings.secret.title": "İmzalama gizli anahtarı",
+  "settings.secret.description": "Her mesaj şu üst bilgiyi taşır: X-HAX-Signature: sha256=<HMAC of the body>"
+}

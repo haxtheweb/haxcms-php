@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Hae Giphystä editorissa ja lisää animoituja kuvia. API-avain pysyy palvelimella.",
+  "settings.apiKey.title": "Giphyn API-avain",
+  "settings.apiKey.description": "Tallennetaan palvelimelle; ei koskaan lähetetä selaimille"
+}

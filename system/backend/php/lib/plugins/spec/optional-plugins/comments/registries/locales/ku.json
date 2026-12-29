@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Şîrove",
+  "plugin.description": "Dihêle ku xwîner li dawiya rûpelê şîrove binivîsin. Şîroveyên mêvanan li bendê dimînin heta ku edîtorek wan bipejirîne.",
+  "plugin.staticFallback": "Kopiyên statîk şîroveyên pejirandî wek ku di dema weşandinê de bûn nîşan didin; ji bo şandin û çavdêriya şîroveyan server pêwîst e.",
+  "settings.guestComments.title": "Mêvan dikarin şîrove bikin",
+  "settings.guestComments.description": "Kesên ku neketine dikarin bi navekî şîrove bikin. Şîroveyên wan her tim li benda nirxandinê dimînin",
+  "settings.moderation.title": "Şîroveyên nû ji bo nirxandinê bihêle li bendê",
+  "settings.moderation.description": "Şîroveyên kesên têketî yên ku ne edîtor in jî li bendê dimînin",
+  "settings.anonymousRead.title": "Mêvan dikarin şîroveyan bixwînin",
+  "settings.anonymousRead.description": "Kesên ku neketine şîroveyên pejirandî dibînin",
+  "settings.snapshot.title": "Şîroveyên pejirandî têxe rûpelên weşandî",
+  "settings.snapshot.description": "Mêvandariya statîk şîroveyan wek ku di dema weşandinê de bûn nîşan dide",
+  "settings.maxPerHour.title": "Şîroveyên mêvanan di saetekê de",
+  "settings.maxPerHour.description": "Herî zêde ku tevahiya malperê di saetekê de distîne; 0 ji bo bêsînor",
+  "admin.panel.title": "Şîrove",
+  "admin.panel.group": "Naverok"
+}

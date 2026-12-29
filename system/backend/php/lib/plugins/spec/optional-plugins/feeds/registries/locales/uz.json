@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS va Atom tasmalari",
+  "plugin.description": "Eng yangi sahifalar bilan rss.xml va atom.xml fayllarini nashr etadi, shunda oʻquvchilar saytni kuzatib borishi mumkin.",
+  "settings.limit.title": "Tasmadagi sahifalar",
+  "settings.limit.description": "Yaratilgan sanasi boʻyicha eng yangi sahifalar",
+  "settings.fullContent.title": "Atom’da sahifaning toʻliq matni",
+  "settings.fullContent.description": "Oʻchiq: Atom faqat qisqacha mazmunni oʻz ichiga oladi"
+}

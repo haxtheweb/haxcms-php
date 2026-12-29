@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync டிப்ளாய்",
+  "plugin.description": "‘Deploy now’ பொத்தானிலிருந்தோ ஒவ்வொரு சேமிப்புக்குப் பிறகோ, rsync மூலம் தளத்தை உங்கள் சொந்த வலைச் சேவையகத்துக்கு நகலெடுக்கிறது.",
+  "settings.target.title": "சேருமிடம்",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH போர்ட்",
+  "settings.privateKey.title": "SSH தனிப்பட்ட விசை",
+  "settings.privateKey.description": "சேவையகத்தில் மட்டுமே சேமிக்கப்படும்; மீண்டும் ஒருபோதும் காட்டப்படாது",
+  "settings.deployOnCommit.title": "ஒவ்வொரு சேமிப்புக்குப் பிறகும் டிப்ளாய் செய்",
+  "settings.deployOnCommit.description": "ஒவ்வொரு முறை மாற்றம் சேமிக்கப்படும்போதும் தளத்தை நகலெடுக்கிறது",
+  "settings.dryRun.title": "ஒத்திகை ஓட்டம்",
+  "settings.dryRun.description": "நகலெடுக்காமல், எவை நகலெடுக்கப்படும் என்று காட்டு",
+  "admin.panel.title": "rsync டிப்ளாய்",
+  "admin.panel.group": "வெளியீடு"
+}

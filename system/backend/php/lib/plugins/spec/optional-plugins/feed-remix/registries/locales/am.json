@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ከሌሎች ድረ-ገጾች የRSS እና Atom ምግቦች የቅርብ ጊዜ ልጥፎችን በአንድ እይታ ያሰባስባል።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች በመጨረሻው ህትመት ጊዜ የነበረውን ያሳያሉ።",
+  "settings.feeds.title": "ምግቦች",
+  "settings.feeds.description": "በእያንዳንዱ መስመር የአንድ RSS ወይም Atom ምግብ አድራሻ",
+  "settings.minutes.title": "በፍተሻዎች መካከል ያሉ ደቂቃዎች",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "ይዘት"
+}

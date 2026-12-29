@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "កាត Pokémon",
+    "description": "Pokémon ជាកាតអន្តរកម្មដែលត្រឡប់បង្ហាញស្ថិតិរបស់វា ទិន្នន័យពី PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "ឈ្មោះ ឬលេខ (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "ចាប់ផ្ដើមពីផ្នែកស្ថិតិ",
+        "description": "អ្នកអាននៅតែអាចត្រឡប់កាតបាន"
+      },
+      {
+        "attribute": "lang",
+        "title": "ភាសានៃពាក្យលើកាត",
+        "description": "ឈ្មោះ ប្រភេទ និងអត្ថបទពីហ្គេម; បើទុកទទេ នឹងប្រើភាសារបស់ទំព័រ",
+        "options": {
+          "": "ភាសារបស់ទំព័រ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "អាសយដ្ឋាន PokeAPI",
+        "description": "សម្រាប់តែច្បាប់ចម្លង PokeAPI បង្ហោះដោយខ្លួនឯងដែលមិនត្រូវការកូនសោ (កាតផ្ទុកក្នុងកម្មវិធីរុករករបស់អ្នកអាន)"
+      }
+    ]
+  }
+}

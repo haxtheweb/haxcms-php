@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Tuontilähde (tietovarasto tai zip)",
+  "plugin.description": "Lukee sivuston tiedostot GitHub-tietovarastosta tai ladatusta sellaisen zip-paketista sivustojen tuontityökaluille."
+}

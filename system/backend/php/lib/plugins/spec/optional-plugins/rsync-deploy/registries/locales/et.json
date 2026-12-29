@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-juurutus",
+  "plugin.description": "Kopeerib saidi rsynciga sinu enda veebiserverisse, nupust Deploy now või pärast iga salvestamist.",
+  "settings.target.title": "Sihtkoht",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH port",
+  "settings.privateKey.title": "SSH privaatvõti",
+  "settings.privateKey.description": "Salvestatakse ainult serveris ja seda ei näidata enam kunagi",
+  "settings.deployOnCommit.title": "Juuruta pärast iga salvestamist",
+  "settings.deployOnCommit.description": "Kopeerib saidi iga kord, kui muudatus salvestatakse",
+  "settings.dryRun.title": "Proovikäivitus",
+  "settings.dryRun.description": "Näita, mida kopeeritaks, ilma kopeerimata",
+  "admin.panel.title": "rsync-juurutus",
+  "admin.panel.group": "Avaldamine"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Կայքի հայտարարություն",
+  "plugin.description": "Ցանկացած թեմայում կայքի յուրաքանչյուր էջի վերևում ցույց է տալիս նորության մեկ տող մինչև ավարտի ամսաթիվը. այցելուները կարող են փակել այն։",
+  "settings.title.title": "Վերնագիր",
+  "settings.title.description": "Թավատառ ներածական արտահայտություն, պարզ տեքստ (մինչև 120 նիշ)։",
+  "settings.text.title": "Տեքստ",
+  "settings.text.description": "Հայտարարությունը, պարզ տեքստ (մինչև 500 նիշ)։",
+  "settings.link.title": "Հղում",
+  "settings.link.description": "Ոչ պարտադիր։ http(s), mailto կամ ուղի այս կայքում։",
+  "settings.linkText.title": "Հղման տեքստ",
+  "settings.linkText.description": "Լռելյայն՝ «Իմանալ ավելին»։",
+  "settings.variant.title": "Ոճ",
+  "settings.variant.options.brand": "Ապրանքանիշի",
+  "settings.variant.options.neutral": "Չեզոք",
+  "settings.variant.options.success": "Հաջողություն",
+  "settings.variant.options.warning": "Զգուշացում",
+  "settings.variant.options.danger": "Վտանգ",
+  "settings.ends.title": "Ցուցադրել մինչև",
+  "settings.ends.description": "Ցուցադրման վերջին օրը (YYYY-MM-DD)։ Դատարկ՝ մինչև հեռացնելը։"
+}

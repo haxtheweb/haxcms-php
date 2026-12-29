@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "页面反馈",
+    "description": "问读者页面有呒没帮助，拿回答发拨网站团队"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "问题",
+        "description": "空白就用网站个问题"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“是”按钮",
+        "description": "空白就用网站个标签"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“否”按钮",
+        "description": "空白就用网站个标签"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "拿评论框囥脱"
+      },
+      {
+        "attribute": "repeat",
+        "title": "让读者辣同一趟访问里再答一趟"
+      }
+    ]
+  }
+}

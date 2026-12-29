@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import din Jekyll",
+  "plugin.description": "Transformă un site Jekyll (un depozit GitHub sau o arhivă zip a acestuia) într-un site nou, cu articolele și colecțiile sale."
+}

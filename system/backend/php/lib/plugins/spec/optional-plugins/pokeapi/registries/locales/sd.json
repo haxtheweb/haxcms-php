@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ايڊيٽر مان Pokémon ڳوليو ۽ انهن کي انگن اکرن، صلاحيتن ۽ آوازن سان انٽرايڪٽو ڪارڊن طور شامل ڪريو.",
+  "settings.apiBase.title": "PokeAPI جو پتو",
+  "settings.apiBase.description": "https://pokeapi.co/api/v2 ئي رهڻ ڏيو، جيستائين توهان PokeAPI جي پنهنجي ڪاپي نه هلايو",
+  "settings.apiKey.title": "مرر ڪي",
+  "settings.apiKey.description": "صرف پاڻ هوسٽ ڪيل اهڙي مرر لاءِ جيڪو ڪي گهري. خود PokeAPI کي ڪا ڪي نه گهرجي. سرور تي محفوظ ٿئي ٿي، صرف مرر ڏانهن موڪلي ويندي آهي",
+  "settings.apiKeyHeader.title": "مرر ڪيءَ جو هيڊر",
+  "settings.apiKeyHeader.description": "درخواست جو اهو هيڊر جنهن مان مرر ڪي پڙهي ٿو",
+  "settings.cacheHours.title": "Pokémon جي فهرست رکو (ڪلاڪ)",
+  "settings.cacheHours.description": "PokeAPI ڪلائنٽن کي ڪيش ڪرڻ لاءِ چوي ٿو. ڳولائون محفوظ فهرست استعمال ڪن ٿيون جيستائين اها ايتري پراڻي نه ٿئي"
+}

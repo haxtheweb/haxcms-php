@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Dîtin",
+  "plugin.description": "Lîsteyên rûpel, etîket û çavkaniyên din ên malperekê tomar dike da ku her rûpel bikaribe wan nîşan bide.",
+  "plugin.staticFallback": "Kopiyên statîk tiştê ku di weşana dawî de hebû nîşan didin.",
+  "admin.panel.title": "Dîtin",
+  "admin.panel.group": "Naverok",
+  "dashboard.views-menu.label": "Dîtin"
+}

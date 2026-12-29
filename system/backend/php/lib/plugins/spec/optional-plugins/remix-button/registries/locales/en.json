@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Remix with HAX button",
+  "plugin.description": "Adds a \"Remix with HAX\" button to each page's footer, so visitors can open a copy of the site in HAX when its license allows it.",
+  "plugin.enableOptions.region.title": "Where the button goes",
+  "plugin.enableOptions.region.description": "The footer region of the site's theme. Most themes have the main footer; some also have a second one.",
+  "plugin.enableOptions.region.options.footerPrimary": "Footer",
+  "plugin.enableOptions.region.options.footerSecondary": "Second footer"
+}

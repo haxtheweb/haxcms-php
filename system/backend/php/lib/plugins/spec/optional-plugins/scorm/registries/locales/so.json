@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Koorsooyinka SCORM",
+  "plugin.description": "Wuxuu xirmo SCORM ah ku daraa goob oo bog ka daaraa, isagoo haya booska iyo natiijada arday kasta.",
+  "plugin.staticFallback": "Nuqullada aan isbeddelin way daaraan koorsooyinka, booska arday kastana browser-kiisa ayay ku hayaan; ku darista xirmo waxay u baahan tahay server-ka.",
+  "admin.panel.title": "Koorsooyinka SCORM",
+  "admin.panel.group": "Nuxur",
+  "merlin.scorm-add-course.option.title": "Ku dar koorso SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Ka raadi koorso goobtan"
+}

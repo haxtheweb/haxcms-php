@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Události",
+    "description": "Události tohoto webu: nadcházející, program, měsíc nebo jedna událost, vždy aktuální."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Nadpis",
+        "description": "Jak se tento rozvrh jmenuje."
+      },
+      {
+        "property": "layout",
+        "title": "Rozvržení",
+        "description": "Nadcházející je krátký seznam; program seskupuje události po dnech; měsíc je kalendář.",
+        "options": {
+          "upcoming": "Nadcházející",
+          "agenda": "Program",
+          "month": "Měsíc",
+          "event": "Jedna událost"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Skupina",
+        "description": "Jen tento tým, sekce nebo programová linie, zapsané stejně jako na obrazovce Události. Prázdné pole zobrazí všechny."
+      },
+      {
+        "property": "category",
+        "title": "Kategorie",
+        "description": "Jen tato kategorie. Prázdné pole zobrazí všechny."
+      },
+      {
+        "property": "limit",
+        "title": "Kolik",
+        "description": "Nejvyšší počet událostí zobrazených najednou."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Událost",
+        "description": "Pro rozvržení Jedna událost: její id. Prázdné pole zobrazí nejbližší další."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Skrýt odkaz k odběru"
+      }
+    ]
+  }
+}

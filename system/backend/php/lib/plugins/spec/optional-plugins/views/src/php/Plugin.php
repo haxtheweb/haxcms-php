@@ -1,0 +1,593 @@
+<?php
+// Views (PHP). Mirrors src/nodejs/index.js; both must answer the same and write identical bytes.
+class ViewsPlugin {
+  const DAY = 86400000;
+  const UUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D';
+  const NAME = '/^[a-z][A-Za-z0-9]{0,39}$/D';
+  // pages, tags, or <plugin id>.<source>
+  const SOURCE = '/^([a-z][a-z0-9]*(-[a-z0-9]+)*\.)?[a-z][a-z0-9]*(-[a-z0-9]+)*$/D';
+  // what each type of field can be asked; link and image fields are only shown
+  const OPS = ['text' => ['is', 'isNot', 'contains'], 'tags' => ['is', 'isNot'], 'page' => ['is', 'isNot'], 'date' => ['after', 'before', 'lastDays'], 'number' => ['is', 'more', 'less'], 'link' => [], 'image' => []];
+  const DISPLAYS = ['collection', 'table', 'grid', 'carousel', 'image-gallery', 'media-playlist', 'list', 'content', 'accordion', 'tabs', 'timeline', 'chart', 'tree'];
+  const MAX_LIMIT = 200;
+  const MAX_FILTERS = 20;
+  // a static copy has no server to search with, so the file of a view with a search box carries more than it shows at first
+  const MAX_SEARCHABLE = 500;
+  const MAX_VIEWS = 500;
+
+  private function bad($status, $error) { return ['status' => $status, 'body' => ['error' => $error]]; }
+  private function text($v) { return is_string($v) || is_int($v) || is_float($v) ? trim((string) $v) : ''; }
+  private function lower($v) { return mb_strtolower((string) $v, 'UTF-8'); }
+  private function cut($v, $most) { return mb_substr($v, 0, $most, 'UTF-8'); }
+  private function strip($v) { return trim(preg_replace('/\s+/u', ' ', preg_replace('/<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/', ' ', (string) ($v ?? '')))); }
+  // unix seconds or milliseconds (both appear in site.json) to an ISO date-time, or '' when there is none
+  private function iso($v) {
+    if ($v === null || $v === '' || !is_numeric($v) || $v + 0 <= 0) { return ''; }
+    $n = $v + 0;
+    $ms = (int) floor($n < 1e12 ? $n * 1000 : $n);
+    return $ms < 253402300800000 ? gmdate('Y-m-d\TH:i:s', intdiv($ms, 1000)) . sprintf('.%03dZ', $ms % 1000) : '';
+  }
+  private function tagsOf($record) {
+    $tags = $record['metadata']['tags'] ?? null;
+    $list = is_array($tags) ? $tags : (is_string($tags) ? explode(',', $tags) : []);
+    $out = [];
+    foreach ($list as $t) {
+      if (!is_string($t) && !is_int($t) && !is_float($t)) { continue; }
+      $t = trim((string) $t);
+      if ($t !== '' && !in_array($t, $out, true)) { $out[] = $t; }
+    }
+    return $out;
+  }
+
+  // ---- a view as it is kept ----
+  /** The view, cleaned, or a message saying what is wrong with it. Every writer and every shipped view goes through here. */
+  private function checked($record) {
+    $no = function ($message) { return ['view' => null, 'message' => $message]; };
+    $r = is_array($record) ? $record : [];
+    $title = $this->text($r['title'] ?? null);
+    if ($title === '') { return $no('A view needs a title'); }
+    if (mb_strlen($title, 'UTF-8') > 200) { return $no('A title is at most 200 characters'); }
+    $source = $this->text($r['source'] ?? null);
+    if (!preg_match(self::SOURCE, $source)) { return $no('Choose where the view reads from'); }
+    $filters = $r['filters'] ?? [];
+    if (!is_array($filters) || !array_is_list($filters) || count($filters) > self::MAX_FILTERS) { return $no('A view has at most ' . self::MAX_FILTERS . ' filters'); }
+    $kept = [];
+    foreach ($filters as $f) {
+      $f = is_array($f) ? $f : [];
+      $field = $this->text($f['field'] ?? null);
+      $op = $this->text($f['op'] ?? null);
+      $value = $this->text($f['value'] ?? null);
+      if (!preg_match(self::NAME, $field) || !in_array($op, array_merge(...array_values(self::OPS)), true)) { return $no('A filter names a field and how to compare it'); }
+      // a filter that is left empty would match nothing or everything; neither is what was meant
+      if ($value === '') { return $no('Give each filter a value, or remove it'); }
+      if (mb_strlen($value, 'UTF-8') > 500) { return $no("A filter's value is at most 500 characters"); }
+      if (in_array($op, ['after', 'before'], true) && !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) { return $no('Write a date like 2027-01-15'); }
+      if ($op === 'lastDays' && !preg_match('/^[1-9]\d{0,4}$/D', $value)) { return $no('Give a number of days, such as 30'); }
+      if (in_array($op, ['more', 'less'], true) && !preg_match('/^-?\d{1,15}(\.\d{1,6})?$/D', $value)) { return $no('Give a number to compare with'); }
+      $kept[] = ['field' => $field, 'op' => $op, 'value' => $value];
+    }
+    $sort = $this->text($r['sort'] ?? null);
+    if ($sort !== '' && !preg_match(self::NAME, preg_replace('/^-/', '', $sort))) { return $no('A view is sorted by one of its fields'); }
+    $limit = ($r['limit'] ?? null) === null || $r['limit'] === '' ? 25 : $r['limit'];
+    if (!is_numeric($limit) || $limit + 0 != (int) $limit || $limit < 1 || $limit > self::MAX_LIMIT) { return $no('A view shows 1 to ' . self::MAX_LIMIT . ' records'); }
+    $fields = $r['fields'] ?? [];
+    $named = is_array($fields) && array_is_list($fields) && count($fields) <= 50;
+    foreach ($named ? $fields : [] as $f) { $named = $named && is_string($f) && preg_match(self::NAME, $f); }
+    if (!$named) { return $no('Fields are named by the source'); }
+    $display = $this->text($r['display'] ?? null);
+    $display = $display === '' ? 'collection' : $display;
+    if (!in_array($display, self::DISPLAYS, true)) { return $no('"' . $this->cut($display, 40) . '" is not a way to show a view'); }
+    $from = is_array($r['sourcePlugin'] ?? null) ? $r['sourcePlugin'] : [];
+    $view = ['uuid' => $this->text($r['uuid'] ?? null), 'title' => $title, 'description' => $this->cut($this->text($r['description'] ?? null), 500), 'source' => $source, 'filters' => $kept, 'sort' => $sort, 'limit' => (int) $limit, 'fields' => array_values(array_unique($fields)), 'display' => $display, 'search' => ($r['search'] ?? false) === true];
+    $id = $this->cut($this->text($from['id'] ?? null), 80);
+    if ($id !== '') { $view['sourcePlugin'] = ['id' => $id, 'title' => $this->cut($this->text($from['title'] ?? null), 200) ?: $id]; }
+    return ['view' => $view, 'message' => null];
+  }
+  private function typesOf($source) { return array_column($source['fields'], 'type', 'name'); }
+  /** What does not fit the source a view reads from, as a message, or ''. */
+  private function misfit($view, $source) {
+    $types = $this->typesOf($source);
+    foreach ($view['filters'] as $f) {
+      if (!isset($types[$f['field']])) { return "{$source['title']} has no field \"{$f['field']}\""; }
+      if (!in_array($f['op'], self::OPS[$types[$f['field']]], true)) { return "\"{$f['field']}\" can't be compared that way"; }
+    }
+    $sort = preg_replace('/^-/', '', $view['sort']);
+    if ($sort !== '' && (!isset($types[$sort]) || in_array($types[$sort], ['tags', 'page', 'link', 'image'], true))) { return "{$source['title']} can't be sorted by \"$sort\""; }
+    foreach ($view['fields'] as $f) { if (!isset($types[$f])) { return "{$source['title']} has no field \"$f\""; } }
+    return '';
+  }
+
+  // ---- where records come from ----
+  private function own() {
+    return [
+      ['id' => 'pages', 'title' => 'Pages', 'fields' => [
+        ['name' => 'title', 'title' => 'Title', 'type' => 'text'],
+        ['name' => 'description', 'title' => 'Description', 'type' => 'text'],
+        ['name' => 'tags', 'title' => 'Tags', 'type' => 'tags'],
+        ['name' => 'created', 'title' => 'Created', 'type' => 'date'],
+        ['name' => 'updated', 'title' => 'Updated', 'type' => 'date'],
+        ['name' => 'image', 'title' => 'Image', 'type' => 'image'],
+        ['name' => 'slug', 'title' => 'Link', 'type' => 'link'],
+        ['name' => 'order', 'title' => 'Order in the site', 'type' => 'number', 'show' => false],
+        ['name' => 'parent', 'title' => 'Parent page', 'type' => 'page', 'show' => false],
+        ['name' => 'within', 'title' => 'Anywhere under', 'type' => 'page', 'show' => false],
+      ], 'plugin' => null],
+      ['id' => 'tags', 'title' => 'Tags', 'fields' => [['name' => 'title', 'title' => 'Tag', 'type' => 'text'], ['name' => 'count', 'title' => 'Count', 'type' => 'number']], 'plugin' => null],
+    ];
+  }
+  /** Only the pages any visitor can open, in the order of the site's menu. */
+  private function pageRecords($ctx, $searching) {
+    $all = array_values($ctx->entities->list('page'));
+    $open = array_flip(array_column($ctx->entities->list('page', ['listed' => true]), 'id'));
+    $byId = array_column($all, null, 'id');
+    $parentOf = function ($p) use ($byId) { $v = $p['parent'] ?? null; return $v !== null && $v !== '' && isset($byId[$v]) ? $v : ''; };
+    $under = [];
+    foreach ($all as $at => $p) { $under[$parentOf($p)][] = ['p' => $p, 'at' => $at, 'order' => is_numeric($p['order'] ?? null) ? $p['order'] + 0 : 0]; }
+    $out = [];
+    $seen = [];
+    $walk = function ($parent, $within) use (&$walk, &$out, &$seen, $under, $open, $parentOf, $searching) {
+      $list = $under[$parent] ?? [];
+      usort($list, function ($a, $b) { return ($a['order'] <=> $b['order']) ?: ($a['at'] <=> $b['at']); });
+      foreach ($list as $x) {
+        $p = $x['p'];
+        if (isset($seen[$p['id']])) { continue; }
+        $seen[$p['id']] = true;
+        if (isset($open[$p['id']])) {
+          $m = is_array($p['metadata'] ?? null) ? $p['metadata'] : [];
+          $slug = $this->text($p['slug'] ?? null);
+          $record = ['id' => $p['id'], 'title' => $this->text($p['title'] ?? null), 'description' => $this->strip($p['description'] ?? ''), 'tags' => $this->tagsOf($p), 'created' => $this->iso($m['created'] ?? null), 'updated' => $this->iso($m['updated'] ?? null) ?: $this->iso($m['created'] ?? null), 'image' => $this->text($m['image'] ?? null), 'slug' => $slug !== '' ? $slug : $p['id'], 'order' => count($out) + 1, 'parent' => $parentOf($p), 'within' => $within];
+          if ($searching) { $record['search'] = $this->strip($p['content'] ?? ''); }
+          $out[] = $record;
+        }
+        $walk($p['id'], array_merge($within, [$p['id']]));
+      }
+    };
+    $walk('', []);
+    return $out;
+  }
+  private function tagRecords($ctx) {
+    $counts = [];
+    foreach ($ctx->entities->list('page', ['listed' => true]) as $p) { foreach ($this->tagsOf($p) as $t) { $counts[$t] = ($counts[$t] ?? 0) + 1; } }
+    $out = [];
+    // a tag that is a number is an integer key here
+    foreach ($counts as $tag => $count) { $out[] = ['id' => (string) $tag, 'title' => (string) $tag, 'count' => $count]; }
+    return $out;
+  }
+  /** Every source a view can read now: the site's own, and what active plugins offer (views.source). */
+  private function sourcesOf($ctx) {
+    $out = $this->own();
+    foreach ($ctx->plugins->list() as $p) {
+      if ($p['id'] === 'views' || !in_array('views.source', $p['implements'] ?? [], true)) { continue; }
+      $said = $ctx->contracts->call('views.source', 'describe', [], ['plugin' => $p['id']]);
+      foreach (is_array($said['sources'] ?? null) ? $said['sources'] : [] as $s) {
+        $id = $p['id'] . '.' . $this->text($s['id'] ?? null);
+        $fields = [];
+        foreach (is_array($s['fields'] ?? null) ? $s['fields'] : [] as $f) {
+          $name = $this->text($f['name'] ?? null);
+          $type = $this->text($f['type'] ?? null);
+          if (!preg_match(self::NAME, $name) || !isset(self::OPS[$type]) || in_array($name, ['id', 'search'], true)) { continue; }
+          $title = $this->text($f['title'] ?? null);
+          $fields[] = ['name' => $name, 'title' => $title !== '' ? $title : $name, 'type' => $type] + (($f['show'] ?? null) === false ? ['show' => false] : []);
+        }
+        if (preg_match(self::SOURCE, $id) && in_array('title', array_column($fields, 'name'), true)) {
+          $title = $this->text($s['title'] ?? null);
+          $by = $this->text($said['title'] ?? null);
+          $out[] = ['id' => $id, 'title' => $title !== '' ? $title : $id, 'fields' => $fields, 'plugin' => ['id' => $p['id'], 'title' => $by !== '' ? $by : $p['id']]];
+        } else { $ctx->log->warn("{$p['id']} offers a source views can't read: it needs an id and fields with a title"); }
+      }
+    }
+    return $out;
+  }
+  private function sourceOf($ctx, $id) {
+    foreach ($this->sourcesOf($ctx) as $s) { if ($s['id'] === $id) { return $s; } }
+    return null;
+  }
+  private function recordsOf($ctx, $source, $searching, $live) {
+    if ($source['id'] === 'pages') { return $this->pageRecords($ctx, $searching); }
+    if ($source['id'] === 'tags') { return $this->tagRecords($ctx); }
+    $said = $ctx->contracts->call('views.source', 'records', ['source' => substr($source['id'], strlen($source['plugin']['id']) + 1), 'search' => $searching, 'live' => $live], ['plugin' => $source['plugin']['id']]);
+    return array_values(array_filter(is_array($said['records'] ?? null) ? $said['records'] : [], function ($r) { return is_array($r) && $this->text($r['id'] ?? null) !== ''; }));
+  }
+
+  // ---- filter, sort, cut ----
+  private function valuesOf($v) {
+    $out = [];
+    foreach (is_array($v) ? $v : [$v] as $x) { if ((is_string($x) || is_int($x) || is_float($x)) && (string) $x !== '') { $out[] = (string) $x; } }
+    return $out;
+  }
+  private function number($v) { return is_numeric($v) ? $v + 0 : null; }
+  /** Whether a record passes one filter. A field the record does not have passes none but isNot. */
+  private function passes($record, $filter, $type, $now) {
+    $have = array_map([$this, 'lower'], $this->valuesOf($record[$filter['field']] ?? null));
+    $op = $filter['op'];
+    $value = $filter['value'];
+    if ($op === 'is' || $op === 'isNot') {
+      $found = false;
+      if ($type === 'number') {
+        foreach ($have as $h) { $found = $found || ($this->number($h) !== null && $this->number($h) == $this->number($value)); }
+      } else {
+        foreach ($type === 'tags' ? explode(',', $value) : [$value] as $w) { $w = $this->lower(trim($w)); $found = $found || ($w !== '' && in_array($w, $have, true)); }
+      }
+      return $op === 'is' ? $found : !$found;
+    }
+    if (!$have) { return false; }
+    if ($op === 'contains') { foreach ($have as $h) { if (str_contains($h, $this->lower($value))) { return true; } } return false; }
+    if ($op === 'after') { return strcmp(substr($have[0], 0, 10), $value) > 0; }
+    if ($op === 'before') { return strcmp(substr($have[0], 0, 10), $value) < 0; }
+    if ($op === 'lastDays') { $at = strtotime(strtoupper($have[0])); return $at !== false && $at * 1000 >= $now - (int) $value * self::DAY; }
+    if ($this->number($have[0]) === null) { return false; }
+    return $op === 'more' ? $this->number($have[0]) > $this->number($value) : $this->number($have[0]) < $this->number($value);
+  }
+  /** What a view shows: everything a page needs to draw it, and nothing a visitor may not see. */
+  private function run($ctx, $view, $source, $q = '', $live = true, $most = 0) {
+    $words = $view['search'] ? preg_split('/\s+/u', $this->cut($this->lower($q), 200), -1, PREG_SPLIT_NO_EMPTY) : [];
+    $types = $this->typesOf($source);
+    $records = $this->recordsOf($ctx, $source, count($words) > 0, $live);
+    $now = $ctx->now();
+    $records = array_values(array_filter($records, function ($r) use ($view, $types, $now) {
+      foreach ($view['filters'] as $f) { if (!isset($types[$f['field']]) || !$this->passes($r, $f, $types[$f['field']], $now)) { return false; } }
+      return true;
+    }));
+    if ($words) {
+      $searched = array_column(array_filter($source['fields'], function ($f) { return ($f['show'] ?? true) !== false && in_array($f['type'], ['text', 'tags'], true); }), 'name');
+      $records = array_values(array_filter($records, function ($r) use ($searched, $words) {
+        $hay = [];
+        foreach ($searched as $f) { array_push($hay, ...$this->valuesOf($r[$f] ?? null)); }
+        $hay = $this->lower(implode(' ', array_merge($hay, [$this->text($r['search'] ?? null)])));
+        foreach ($words as $w) { if (!str_contains($hay, $w)) { return false; } }
+        return true;
+      }));
+    }
+    $by = preg_replace('/^-/', '', $view['sort']);
+    if (isset($types[$by])) {
+      $down = str_starts_with($view['sort'], '-') ? -1 : 1;
+      $key = function ($r) use ($by, $types) { $v = $this->valuesOf($r[$by] ?? null)[0] ?? null; return $v === null ? null : ($types[$by] === 'number' ? $this->number($v) : $this->lower($v)); };
+      // a record without the field goes last either way
+      $keyed = array_map(function ($r) use ($key) { return ['r' => $r, 'k' => $key($r)]; }, $records);
+      usort($keyed, function ($a, $b) use ($down) {
+        if ($a['k'] === null || $b['k'] === null) { return ($a['k'] === null ? 1 : 0) - ($b['k'] === null ? 1 : 0); }
+        return $down * (is_string($a['k']) ? strcmp($a['k'], $b['k']) : $a['k'] <=> $b['k']);
+      });
+      $records = array_column($keyed, 'r');
+    }
+    // Security (fields): only what the source says it shows is sent, whatever else its records carry
+    $shown = array_values(array_filter($source['fields'], function ($f) use ($view) {
+      if ($view['display'] === 'tree' && in_array($f['name'], ['parent', 'order'], true)) { return true; }
+      return ($f['show'] ?? true) !== false && ($f['name'] === 'title' || $f['type'] === 'link' || !$view['fields'] || in_array($f['name'], $view['fields'], true));
+    }));
+    $send = function ($r) use ($shown) {
+      $out = ['id' => $this->text($r['id'])];
+      foreach ($shown as $f) {
+        $values = $this->valuesOf($r[$f['name']] ?? null);
+        if ($f['type'] === 'tags') { $out[$f['name']] = $values; }
+        elseif ($f['type'] === 'number') { $out[$f['name']] = $values ? $this->number($values[0]) : null; }
+        // Security (links): http, https or an address in the site; never javascript: or data:
+        elseif (in_array($f['type'], ['link', 'image'], true)) { $out[$f['name']] = $values && !preg_match('/^(?!https?:)[a-z][a-z0-9+.-]*:/i', $values[0]) ? $values[0] : ''; }
+        else { $out[$f['name']] = implode(', ', $values); }
+      }
+      return $out;
+    };
+    return [
+      'view' => ['uuid' => $view['uuid'], 'title' => $view['title'], 'description' => $view['description'], 'display' => $view['display'], 'search' => $view['search'], 'limit' => $view['limit']],
+      'fields' => array_map(function ($f) { return ['name' => $f['name'], 'title' => $f['title'], 'type' => $f['type']]; }, $shown),
+      'total' => count($records),
+      'records' => array_map($send, array_slice($records, 0, $most ?: $view['limit'])),
+    ];
+  }
+
+  // ---- views by uuid ----
+  /** The view with this uuid, stored or shipped, or null. A shipped one that is not valid is as good as missing. */
+  private function find($ctx, $id) {
+    $uuid = $this->lower($this->text($id));
+    $record = preg_match(self::UUID, $uuid) ? $ctx->entities->get('view', $uuid) : null;
+    if (!$record) { return null; }
+    $c = $this->checked($record);
+    if (!$c['view']) { $ctx->log->warn("view $uuid is left out: {$c['message']}"); return null; }
+    return !empty($record['shipped']) ? $c['view'] + ['shipped' => $record['shipped']] : $c['view'];
+  }
+  private function isPrivate($ctx) { $site = $ctx->entities->get('site') ?: []; return in_array($site['metadata']['site']['settings']['private'] ?? null, [true, 'true'], true); }
+  private function answer($r) {
+    if (!empty($r['veto'])) { return $this->bad($r['veto']['status'] ?? 409, $r['veto']['message']); }
+    return !empty($r['conflict']) ? $this->bad(409, 'Someone else changed this view; open it again') : ['view' => $this->checked($r['record'])['view']];
+  }
+  /** Save what a request sent on top of what is there, once its source can answer it. */
+  private function save($ctx, $base, $body) {
+    $sent = is_array($body) ? $body : [];
+    $next = $base;
+    foreach (['title', 'description', 'source', 'filters', 'sort', 'limit', 'fields', 'display', 'search'] as $k) { if (array_key_exists($k, $sent)) { $next[$k] = $sent[$k]; } }
+    $c = $this->checked($next);
+    if (!$c['view']) { return $this->bad(422, $c['message']); }
+    $view = $c['view'];
+    $source = $this->sourceOf($ctx, $view['source']);
+    if (!$source) { return $this->bad(422, 'That source is not available; turn on the plugin that offers it'); }
+    $wrong = $this->misfit($view, $source);
+    if ($wrong !== '') { return $this->bad(422, $wrong); }
+    unset($view['sourcePlugin']);
+    if ($source['plugin']) { $view['sourcePlugin'] = $source['plugin']; }
+    return $this->answer($ctx->entities->save('view', $view));
+  }
+  /** The uuids a page's or region's content embeds. */
+  private function embedded($content) {
+    if (!str_contains((string) $content, '<site-view') || !preg_match_all('/\sview=["\']?([0-9a-fA-F]{8}-[0-9a-fA-F-]{27})/', (string) $content, $m)) { return []; }
+    return array_map([$this, 'lower'], $m[1]);
+  }
+  private function uuid() {
+    $b = random_bytes(16);
+    $b[6] = chr((ord($b[6]) & 0x0f) | 0x40);
+    $b[8] = chr((ord($b[8]) & 0x3f) | 0x80);
+    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($b), 4));
+  }
+
+  // ---- files a static copy reads ----
+  /**
+   * Write the results of every view a page or region shows, and empty the file of one nothing shows any more. $gone is a
+   * plugin being turned off: it still answers while its hooks run, and its views and sources are already left out.
+   */
+  private function writeFiles($ctx, $gone = '') {
+    $kept = $ctx->storage->read('files');
+    $before = array_values(array_filter(is_array($kept) ? $kept : [], function ($u) { return is_string($u) && preg_match(self::UUID, $u); }));
+    $now = [];
+    // a private site's pages are not for everyone, so neither is a list of them
+    if (!$this->isPrivate($ctx)) {
+      $used = [];
+      foreach (array_merge(array_values($ctx->entities->list('page')), array_values($ctx->entities->list('region'))) as $p) { array_push($used, ...$this->embedded($p['content'] ?? '')); }
+      $used = array_values(array_unique($used));
+      sort($used, SORT_STRING);
+      $sources = $used ? array_column($this->sourcesOf($ctx), null, 'id') : [];
+      foreach ($used as $uuid) {
+        $view = $this->find($ctx, $uuid);
+        $source = $view ? ($sources[$view['source']] ?? null) : null;
+        if (!$source || ($gone !== '' && in_array($gone, [$view['shipped']['plugin'] ?? null, $source['plugin']['id'] ?? null], true))) { continue; }
+        $this->put($ctx, $uuid, $this->run($ctx, $view, $source, '', false, $view['search'] ? self::MAX_SEARCHABLE : 0));
+        $now[] = $uuid;
+      }
+    }
+    foreach ($before as $uuid) { if (!in_array($uuid, $now, true)) { $this->put($ctx, $uuid, (object) []); } }
+    $next = array_values(array_unique(array_merge($now, $before)));
+    sort($next, SORT_STRING);
+    if ($next !== $before) { $ctx->storage->write('files', $next); }
+    return count($now);
+  }
+  private function put($ctx, $uuid, $results) {
+    $file = "views-$uuid.json";
+    $content = json_encode($results, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+    if ($ctx->files->readManaged($file) !== $content) { $ctx->files->writeManaged($file, $content); }
+  }
+  /** entity.before.*: any writer's view is held to the same rules. */
+  private function guard($ctx) {
+    $c = $this->checked($ctx->subject);
+    return $c['view'] ? array_merge($ctx->subject, $c['view']) : $ctx->veto($c['message'], 422);
+  }
+
+  /**
+   * Implements operation viewsList.
+   *
+   * Every view the site can show, by title: its own and those active plugins ship (marked shipped), each saying whether its source is there, and the sources with their fields for the builder.
+   *
+   * @param object $ctx
+   * @return array  { views, sources, displays }
+   */
+  public function viewsList($ctx) {
+    $sources = $this->sourcesOf($ctx);
+    $ids = array_column($sources, 'id');
+    $views = [];
+    foreach ($ctx->entities->list('view') as $r) {
+      $view = $this->checked($r)['view'];
+      if ($view) { $views[] = $view + (!empty($r['shipped']) ? ['shipped' => $r['shipped']] : []) + ['available' => in_array($view['source'], $ids, true)]; }
+    }
+    usort($views, function ($a, $b) { return strcmp($this->lower($a['title']), $this->lower($b['title'])) ?: strcmp($a['uuid'], $b['uuid']); });
+    return ['views' => $views, 'sources' => $sources, 'displays' => self::DISPLAYS];
+  }
+  /**
+   * Implements operation viewsGet.
+   *
+   * One view, and the pages that show it, so someone about to change or delete it knows where it is used.
+   *
+   * @param object $ctx
+   * @param array $req  params.id
+   * @return array  { view, pages: [{ id, title }] }, or a 404
+   */
+  public function viewsGet($ctx, $req) {
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    if (!$view) { return $this->bad(404, 'No such view'); }
+    $pages = [];
+    foreach ($ctx->entities->list('page') as $p) {
+      if (in_array($view['uuid'], $this->embedded($p['content'] ?? ''), true)) { $title = $this->text($p['title'] ?? null); $pages[] = ['id' => $p['id'], 'title' => $title !== '' ? $title : $p['id']]; }
+    }
+    return ['view' => $view, 'pages' => $pages];
+  }
+  /**
+   * Implements operation viewsCreate.
+   *
+   * Saves a new view after checking it against its source.
+   *
+   * @param object $ctx
+   * @param array $req  body: the view
+   * @return array  { view }, or a 422 saying what is wrong
+   */
+  public function viewsCreate($ctx, $req) {
+    if (count($ctx->entities->list('view')) >= self::MAX_VIEWS) { return $this->bad(422, 'A site keeps at most ' . self::MAX_VIEWS . ' views'); }
+    return $this->save($ctx, ['uuid' => $this->uuid()], $req['body'] ?? []);
+  }
+  /**
+   * Implements operation viewsUpdate.
+   *
+   * Changes one of the site's own views; every page that shows it follows. A shipped view is refused.
+   *
+   * @param object $ctx
+   * @param array $req  params.id; body: the fields that change
+   * @return array  { view }, a 404, a 409 for a shipped view or a 422
+   */
+  public function viewsUpdate($ctx, $req) {
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    if (!$view) { return $this->bad(404, 'No such view'); }
+    if (!empty($view['shipped'])) { return $this->bad(409, "This view comes with {$view['shipped']['title']} and is read-only; make a copy to change it"); }
+    return $this->save($ctx, $view, $req['body'] ?? []);
+  }
+  /**
+   * Implements operation viewsDelete.
+   *
+   * Deletes one of the site's own views. Pages that show it then show visitors nothing in its place.
+   *
+   * @param object $ctx
+   * @param array $req  params.id
+   * @return array  { deleted }, a 404 or a 409 for a shipped view
+   */
+  public function viewsDelete($ctx, $req) {
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    if (!$view) { return $this->bad(404, 'No such view'); }
+    if (!empty($view['shipped'])) { return $this->bad(409, "This view comes with {$view['shipped']['title']} and is read-only"); }
+    $r = $ctx->entities->delete('view', $view['uuid']);
+    return is_array($r) && !empty($r['veto']) ? $this->bad($r['veto']['status'] ?? 409, $r['veto']['message']) : ['deleted' => $view['uuid']];
+  }
+  /**
+   * Implements operation viewsCopy.
+   *
+   * Saves a view's settings under a new uuid as the site's own, which is how a shipped view is changed.
+   *
+   * @param object $ctx
+   * @param array $req  params.id; body.title: its name, else the original's with (copy)
+   * @return array  { view }, or a 404
+   */
+  public function viewsCopy($ctx, $req) {
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    if (!$view) { return $this->bad(404, 'No such view'); }
+    unset($view['shipped']);
+    $title = $this->text($req['body']['title'] ?? null);
+    return $this->save($ctx, array_merge($view, ['uuid' => $this->uuid(), 'title' => $title !== '' ? $title : $this->cut($view['title'], 190) . ' (copy)']), []);
+  }
+  /**
+   * Implements operation viewsResults.
+   *
+   * What a page shows for a view. Whoever asks gets what a visitor may see, so a page looks the same to its author. A private site answers only someone signed in; a view or source that is not there is a 404 that names no plugin.
+   *
+   * @param object $ctx
+   * @param array $req  params.id; query.q: words to search for, when the view has a search box
+   * @return array  { view, fields, total, records }, or a 404
+   */
+  public function viewsResults($ctx, $req) {
+    $view = !$ctx->user && $this->isPrivate($ctx) ? null : $this->find($ctx, $req['params']['id'] ?? '');
+    $source = $view ? $this->sourceOf($ctx, $view['source']) : null;
+    return $source ? $this->run($ctx, $view, $source, $this->text($req['query']['q'] ?? null)) : $this->bad(404, 'Nothing to show');
+  }
+  /**
+   * Implements operation viewsMissing.
+   *
+   * Why a page shows nothing for a view, so someone editing it can be told: the plugin that ships it or its source is off, or it was deleted.
+   *
+   * @param object $ctx
+   * @param array $req  params.id
+   * @return array  { reason: none | plugin | deleted, plugin?: { id, title } }
+   */
+  public function viewsMissing($ctx, $req) {
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    if ($view) {
+      if ($this->sourceOf($ctx, $view['source'])) { return ['reason' => 'none']; }
+      $id = explode('.', $view['source'])[0];
+      return ['reason' => 'plugin', 'plugin' => $view['sourcePlugin'] ?? ['id' => $id, 'title' => ($view['shipped']['plugin'] ?? '') === $id ? $view['shipped']['title'] : $id]];
+    }
+    $by = $ctx->entities->shippedBy('view', $this->lower($this->text($req['params']['id'] ?? '')));
+    return $by ? ['reason' => 'plugin', 'plugin' => ['id' => $by['plugin'], 'title' => $by['title']]] : ['reason' => 'deleted'];
+  }
+  /**
+   * Implements operation viewsPreview.
+   *
+   * Runs a view that is not saved, for the builder's live preview. The records are what a visitor would see.
+   *
+   * @param object $ctx
+   * @param array $req  body: the view
+   * @return array  as viewsResults, or a 422 saying what is wrong
+   */
+  public function viewsPreview($ctx, $req) {
+    $body = is_array($req['body'] ?? null) ? $req['body'] : [];
+    $c = $this->checked(array_merge($body, $this->text($body['title'] ?? null) !== '' ? [] : ['title' => 'Preview']));
+    if (!$c['view']) { return $this->bad(422, $c['message']); }
+    $source = $this->sourceOf($ctx, $c['view']['source']);
+    if (!$source) { return $this->bad(422, 'That source is not available; turn on the plugin that offers it'); }
+    $wrong = $this->misfit($c['view'], $source);
+    return $wrong !== '' ? $this->bad(422, $wrong) : $this->run($ctx, $c['view'], $source);
+  }
+
+  /**
+   * Implements contract views.snapshots, operation write.
+   *
+   * Writes the files static copies read again. A source calls it when its records changed without a page being saved.
+   *
+   * @param object $ctx
+   * @return array  { written }
+   */
+  public function viewsSnapshotsWrite($ctx) { return ['written' => $this->writeFiles($ctx)]; }
+
+  /**
+   * Implements hook entity.before.create.
+   *
+   * Holds every new view to the same rules, whoever writes it: a title, a source, whole filters, a known display.
+   *
+   * @param object $ctx
+   * @return array  the view, cleaned
+   */
+  public function entityBeforeCreate($ctx) { return $this->guard($ctx); }
+  /**
+   * Implements hook entity.before.update.
+   *
+   * Holds a changed view to the same rules as a new one.
+   *
+   * @param object $ctx
+   * @return array  the view, cleaned
+   */
+  public function entityBeforeUpdate($ctx) { return $this->guard($ctx); }
+  /**
+   * Implements hook entity.after.update.
+   *
+   * Writes the files static copies read, so they show the view as it is now.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function entityAfterUpdate($ctx) { $this->writeFiles($ctx); }
+  /**
+   * Implements hook entity.after.delete.
+   *
+   * Empties the deleted view's file, so a static copy shows nothing in its place.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function entityAfterDelete($ctx) { $this->writeFiles($ctx); }
+  /**
+   * Implements hook rebuild.after.
+   *
+   * Writes the results of every view a page or region shows, for copies of the site with no server.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function rebuildAfter($ctx) { $this->writeFiles($ctx); }
+  /**
+   * Implements hook plugin.after.enable.
+   *
+   * A plugin that ships views or offers a source is on: the files are written again with what it brought.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function pluginAfterEnable($ctx) { $this->writeFiles($ctx); }
+  /**
+   * Implements hook plugin.after.disable.
+   *
+   * A plugin's views and sources are gone: the files of views that needed them are emptied.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function pluginAfterDisable($ctx) { if (($ctx->subject['id'] ?? '') !== 'views') { $this->writeFiles($ctx, $ctx->subject['id']); } }
+  /**
+   * Implements hook plugin.after.upgrade.
+   *
+   * A new version may ship its views changed: the files are written again.
+   *
+   * @param object $ctx
+   * @return void
+   */
+  public function pluginAfterUpgrade($ctx) { $this->writeFiles($ctx); }
+}

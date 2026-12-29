@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Zviitiko",
+  "plugin.description": "Chinochengeta zviitiko nenzvimbo dzazvo zvesaiti panzvimbo imwe, chichizviratidza pane chero peji uye chichiita kuti vanhu vanyorese mukarenda yavo.",
+  "plugin.staticFallback": "Makopi asingachinji anoratidza zviitiko uye anotakura mafaira ekarenda sezvaaive pakuburitsa kwekupedzisira; kugadzirisa zviitiko kunoda seva.",
+  "settings.timeZone.title": "Nzvimbo yenguva",
+  "settings.timeZone.description": "Nzvimbo yenguva inonyorerwa nekuratidzirwa nguva, seAmerica/New_York",
+  "admin.panel.title": "Zviitiko",
+  "admin.panel.group": "Zvirimo"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Umpan RSS dan Atom",
+  "plugin.description": "Menerbitkan rss.xml dan atom.xml berisi halaman terbaru, sehingga pembaca dapat mengikuti situs.",
+  "settings.limit.title": "Halaman dalam umpan",
+  "settings.limit.description": "Halaman terbaru menurut tanggal pembuatan",
+  "settings.fullContent.title": "Konten halaman lengkap di Atom",
+  "settings.fullContent.description": "Nonaktif: Atom hanya memuat ringkasan"
+}

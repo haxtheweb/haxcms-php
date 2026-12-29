@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Anket",
+    "description": "Doğru cevabı olmayan, amacı herkesin ne yanıt verdiğini görmek olan bir soru."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Soru",
+        "description": "Herkese sorulan soru. Doğru cevap yoktur."
+      },
+      {
+        "property": "options",
+        "title": "Seçenekler",
+        "description": "Oylanacak seçenekler. En az iki tane ekleyin.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Seçenek"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Sonuçların gösterilme zamanı",
+        "description": "Bir öğrencinin herkesin nasıl oy verdiğini ne zaman göreceği.",
+        "options": {
+          "after": "Oy verdikten sonra",
+          "closed": "Anket kapandıktan sonra",
+          "never": "Yalnızca eğitmen"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Kapanış",
+        "description": "Oylamanın sona ereceği tarih ve saat. Anketin açık kalması için boş bırakın."
+      },
+      {
+        "property": "allowChange",
+        "title": "Oyu değiştirmeye izin ver",
+        "description": "Öğrenci aynı ziyaret sırasında oyunu değiştirebilsin."
+      },
+      {
+        "property": "endpoint",
+        "title": "Sonuç adresi",
+        "description": "HAXcms sitesinde boş bırakın: Hızlı anket eklentisi kendi adresini doldurur. Aksi hâlde, oyları sayıp toplamları yanıt olarak döndüren bir http veya https adresi yazın."
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "维护模式",
+  "plugin.description": "在管理员操作期间向访客显示维护页面，并暂停插件操作和计划任务。",
+  "settings.on.title": "开启维护模式",
+  "settings.message.title": "给访客的消息",
+  "settings.pauseJobs.title": "暂停计划任务"
+}

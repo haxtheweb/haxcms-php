@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ਡਿਪਲੌਇ",
+  "plugin.description": "rsync ਨਾਲ ਸਾਈਟ ਨੂੰ ਤੁਹਾਡੇ ਆਪਣੇ ਵੈੱਬ ਸਰਵਰ 'ਤੇ ਕਾਪੀ ਕਰਦਾ ਹੈ, “Deploy now” ਬਟਨ ਤੋਂ ਜਾਂ ਹਰ ਵਾਰ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ।",
+  "settings.target.title": "ਮੰਜ਼ਿਲ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH ਪੋਰਟ",
+  "settings.privateKey.title": "SSH ਨਿੱਜੀ ਕੁੰਜੀ",
+  "settings.privateKey.description": "ਸਿਰਫ਼ ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮੁੜ ਕਦੇ ਨਹੀਂ ਦਿਖਾਈ ਜਾਂਦੀ",
+  "settings.deployOnCommit.title": "ਹਰ ਵਾਰ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ ਡਿਪਲੌਇ ਕਰੋ",
+  "settings.deployOnCommit.description": "ਹਰ ਵਾਰ ਕੋਈ ਤਬਦੀਲੀ ਸੰਭਾਲੇ ਜਾਣ 'ਤੇ ਸਾਈਟ ਕਾਪੀ ਕਰਦਾ ਹੈ",
+  "settings.dryRun.title": "ਡਰਾਈ ਰਨ",
+  "settings.dryRun.description": "ਕਾਪੀ ਕੀਤੇ ਬਿਨਾਂ ਦਿਖਾਓ ਕਿ ਕੀ ਕਾਪੀ ਹੋਵੇਗਾ",
+  "admin.panel.title": "rsync ਡਿਪਲੌਇ",
+  "admin.panel.group": "ਪ੍ਰਕਾਸ਼ਨ"
+}

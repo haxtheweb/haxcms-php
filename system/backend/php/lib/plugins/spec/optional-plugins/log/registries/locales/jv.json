@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Log",
+  "plugin.description": "Nyimpen riwayat pepeling lan kasalahan sisih server saka HAXcms lan plugine, kanthi layar kanggo mbukak kaca-kacane, mbusak lan ngekspor.",
+  "settings.maxEntries.title": "Entri sing disimpen",
+  "settings.maxEntries.description": "Entri paling lawas dibuwang yen ngluwihi iki",
+  "settings.level.title": "Tingkat paling endhek sing disimpen",
+  "settings.level.description": "Gawane pepeling lan kasalahan; info nyimpen kabeh, kanggo ngawasi pamasangan lokal nalika sampeyan nyambut gawe",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Pepeling",
+  "settings.level.options.error": "Kasalahan",
+  "settings.traces.title": "Rekam jejak",
+  "settings.traces.description": "Simpen jejak saben transaksi: saben hook, cakupan panyimpenan, kunci situs lan saben berkas sing diwaca utawa ditulis. Kanggo pamasangan lokal utawa uji coba nalika sampeyan nyambut gawe; gawane mati",
+  "settings.maxTraces.title": "Jejak sing disimpen",
+  "settings.maxTraces.description": "Jejak paling lawas dibuwang yen ngluwihi iki",
+  "admin.panel.title": "Log",
+  "admin.panel.group": "Administrasi"
+}

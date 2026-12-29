@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "页面反馈",
+    "description": "询问读者页面是否有帮助，并将其回答发送给站点团队"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "问题",
+        "description": "留空时使用站点设置的问题"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“是”按钮",
+        "description": "留空时使用站点设置的标签"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“否”按钮",
+        "description": "留空时使用站点设置的标签"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "隐藏评论框"
+      },
+      {
+        "attribute": "repeat",
+        "title": "允许读者在同一次访问中再次回答"
+      }
+    ]
+  }
+}

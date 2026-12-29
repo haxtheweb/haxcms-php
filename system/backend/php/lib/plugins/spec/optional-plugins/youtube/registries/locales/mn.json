@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Засварлагчаас YouTube-ээс хайж, видео оруулж, урт, хадмалыг нь Тайлангууд хэсэгт харна. API түлхүүр сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "YouTube Data API түлхүүр",
+  "settings.apiKey.description": "Google Cloud консолоос (YouTube Data API v3). Сервер дээр хадгална; хөтөч рүү хэзээ ч илгээхгүй."
+}

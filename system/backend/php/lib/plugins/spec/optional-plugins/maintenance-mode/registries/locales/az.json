@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Texniki xidmət rejimi",
+  "plugin.description": "Administratorlar işləyərkən ziyarətçilərə texniki xidmət səhifəsi göstərir, plagin əməliyyatlarını və planlaşdırılmış tapşırıqları dayandırır.",
+  "settings.on.title": "Texniki xidmət rejimi açıqdır",
+  "settings.message.title": "Ziyarətçilər üçün mesaj",
+  "settings.pauseJobs.title": "Planlaşdırılmış tapşırıqları dayandır"
+}

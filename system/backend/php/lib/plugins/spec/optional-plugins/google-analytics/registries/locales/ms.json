@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Menambah Google Analytics pada halaman terbitan selepas pelawat memberikan persetujuan, menggunakan ID pengukuran yang ditetapkan bagi setiap laman.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "ID pengukuran anda (G-XXXXXXXXXX, atau jenis lama UA-XXXXX-Y). Analitik dimuatkan hanya selepas pelawat memberikan persetujuan."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importar do Hugo",
+  "plugin.description": "Transforma um site Hugo (um repositório do GitHub ou um zip dele) em um site novo, com uma página para cada página de conteúdo."
+}

@@ -1,0 +1,17 @@
+{
+  "loading": "正在加载 {name}…",
+  "error": "无法加载“{name}”。请检查名称或编号。",
+  "empty": "按名称或编号选择一只宝可梦。",
+  "hp": "HP",
+  "number": "编号 {n}",
+  "artwork": "{name} 的插画",
+  "showBack": "显示属性值",
+  "showFront": "显示正面",
+  "cry": "播放叫声",
+  "stats": "种族值",
+  "abilities": "特性",
+  "hidden": "隐藏",
+  "height": "身高",
+  "weight": "体重",
+  "types": "属性"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Zaštita od neželjenog sadržaja",
+  "plugin.description": "Odbija komentare s previše poveznica, a one s blokiranim riječima zadržava na pregledu.",
+  "settings.maxLinks.title": "Dopušteni broj poveznica u komentaru",
+  "settings.blockedWords.title": "Zadrži komentare koji sadrže",
+  "settings.blockedWords.description": "Jedna riječ ili izraz po retku; komentari koji ih sadrže čekaju pregled"
+}

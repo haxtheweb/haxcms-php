@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Башка сайттардын RSS жана Atom түрмөктөрүндөгү акыркы жазууларды бир көрүнүштө чогултат.",
+  "plugin.staticFallback": "Статикалык көчүрмөлөр акыркы жарыялоодо болгонду көрсөтөт.",
+  "settings.feeds.title": "Түрмөктөр",
+  "settings.feeds.description": "Ар бир сапта бир RSS же Atom түрмөгүнүн дареги",
+  "settings.minutes.title": "Текшерүүлөрдүн ортосундагы мүнөттөр",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Мазмун"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Кнопка «Рэмікс з HAX»",
+  "plugin.description": "Дадае кнопку «Рэмікс з HAX» у ніжні калонтытул кожнай старонкі, каб наведвальнікі маглі адкрыць копію сайта ў HAX, калі гэта дазваляе ліцэнзія.",
+  "plugin.enableOptions.region.title": "Дзе размясціць кнопку",
+  "plugin.enableOptions.region.description": "Вобласць ніжняга калонтытула ў тэме сайта. У большасці тэм ёсць асноўны ніжні калонтытул; у некаторых ёсць яшчэ і другі.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ніжні калонтытул",
+  "plugin.enableOptions.region.options.footerSecondary": "Другі ніжні калонтытул"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Cúrsaí SCORM",
+  "plugin.description": "Cuireann sé pacáiste SCORM le suíomh agus seinneann sé ar leathanach é, ag coinneáil áit agus thoradh gach foghlaimeora.",
+  "plugin.staticFallback": "Seinneann cóipeanna statacha na cúrsaí agus coinníonn siad áit gach foghlaimeora ina bhrabhsálaí; teastaíonn an freastalaí chun pacáiste a chur leis.",
+  "admin.panel.title": "Cúrsaí SCORM",
+  "admin.panel.group": "Ábhar",
+  "merlin.scorm-add-course.option.title": "Cuir cúrsa SCORM leis",
+  "merlin.scorm-add-course.option.value.placeholder": "Aimsigh cúrsa ar an suíomh seo"
+}

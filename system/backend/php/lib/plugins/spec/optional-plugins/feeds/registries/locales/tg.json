@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Лентаҳои RSS ва Atom",
+  "plugin.description": "Файлҳои rss.xml ва atom.xml-ро бо саҳифаҳои навтарин нашр мекунад, то хонандагон сомонаро пайгирӣ карда тавонанд.",
+  "settings.limit.title": "Шумораи саҳифаҳо дар лента",
+  "settings.limit.description": "Саҳифаҳои навтарин аз рӯи санаи эҷод",
+  "settings.fullContent.title": "Мундариҷаи пурраи саҳифа дар Atom",
+  "settings.fullContent.description": "Хомӯш: Atom танҳо хулосаро дар бар мегирад"
+}

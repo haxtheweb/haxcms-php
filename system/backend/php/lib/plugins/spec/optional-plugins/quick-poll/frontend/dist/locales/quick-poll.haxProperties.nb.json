@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Avstemning",
+    "description": "Et spørsmål uten riktig svar, der poenget er å se hvordan alle svarte."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Spørsmål",
+        "description": "Det alle blir spurt om. Det finnes ikke noe riktig svar."
+      },
+      {
+        "property": "options",
+        "title": "Alternativer",
+        "description": "Alternativene det kan stemmes på. Legg til minst to.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Alternativ"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Resultatene vises",
+        "description": "Når en student får se hva alle stemte.",
+        "options": {
+          "after": "Etter å ha stemt",
+          "closed": "Når avstemningen er avsluttet",
+          "never": "Bare for læreren"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Avsluttes",
+        "description": "Dato og klokkeslett da stemmingen stopper. La stå tomt for en avstemning som forblir åpen."
+      },
+      {
+        "property": "allowChange",
+        "title": "Tillat å endre stemme",
+        "description": "La en student endre stemmen sin i samme besøk."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresse for resultater",
+        "description": "La stå tomt på et HAXcms-nettsted: tillegget Hurtigavstemning fyller inn sin egen adresse. Ellers en http- eller https-adresse som teller stemmer og svarer med summene."
+      }
+    ]
+  }
+}

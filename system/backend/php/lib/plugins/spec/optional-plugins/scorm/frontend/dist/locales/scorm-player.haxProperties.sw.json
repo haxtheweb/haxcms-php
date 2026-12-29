@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kozi ya SCORM",
+    "description": "Somo la SCORM linalocheza kwenye ukurasa na kuhifadhi mahali alipofika na matokeo ya kila mwanafunzi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Kichwa",
+        "description": "Huonyeshwa juu ya kozi. Acha tupu ili kutumia kichwa ambacho kifurushi chenyewe kinajipa."
+      },
+      {
+        "property": "shape",
+        "title": "Umbo",
+        "description": "Umbo la eneo ambamo kozi inacheza.",
+        "options": {
+          "wide": "Pana (16:9)",
+          "classic": "La kawaida (4:3)",
+          "tall": "Refu, kwa kozi inayosogezwa"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kitambulisho cha kozi",
+        "description": "Ni kozi ipi kati ya kozi za SCORM za tovuti hii inaonyeshwa hapa. Ongeza moja kutoka Merlin kwa Ongeza kozi ya SCORM."
+      }
+    ]
+  }
+}

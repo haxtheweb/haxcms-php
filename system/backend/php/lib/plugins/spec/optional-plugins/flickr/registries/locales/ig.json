@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Chọọ na Flickr site na ndezi ma tinye foto, ndị a họpụtara site n'ikike. Igodo API na-anọ na sava.",
+  "settings.apiKey.title": "Igodo API Flickr",
+  "settings.apiKey.description": "Echekwara na sava; a naghị ezigara ya ihe nchọgharị ma ọlị"
+}

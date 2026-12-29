@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Jurnal",
+  "plugin.description": "HAXcms və onun plaginlərindən gələn server tərəfi xəbərdarlıq və xətaların tarixçəsini saxlayır; onu səhifə-səhifə nəzərdən keçirmək, silmək və ixrac etmək üçün ekran təqdim edir.",
+  "settings.maxEntries.title": "Saxlanılacaq qeydlərin sayı",
+  "settings.maxEntries.description": "Bu saydan artıq olduqda ən köhnə qeydlər silinir",
+  "settings.level.title": "Saxlanılan ən aşağı səviyyə",
+  "settings.level.description": "Susmaya görə xəbərdarlıqlar və xətalar; məlumat səviyyəsi hər şeyi saxlayır, işləyərkən lokal quraşdırmanı izləmək üçündür",
+  "settings.level.options.info": "Məlumat",
+  "settings.level.options.warn": "Xəbərdarlıqlar",
+  "settings.level.options.error": "Xətalar",
+  "settings.traces.title": "İzləri qeyd et",
+  "settings.traces.description": "Hər əməliyyatın izini saxla: hər qarmaq (hook), yaddaş əhatəsi, sayt kilidi və oxunan və ya yazılan hər fayl. İşləyərkən lokal quraşdırma və ya sınaq yerləşdirməsi üçündür; susmaya görə bağlıdır",
+  "settings.maxTraces.title": "Saxlanılacaq izlərin sayı",
+  "settings.maxTraces.description": "Bu saydan artıq olduqda ən köhnə izlər silinir",
+  "admin.panel.title": "Jurnal",
+  "admin.panel.group": "İdarəetmə"
+}

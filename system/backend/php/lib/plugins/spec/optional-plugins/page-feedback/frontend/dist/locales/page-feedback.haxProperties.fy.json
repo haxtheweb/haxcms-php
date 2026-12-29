@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback oer de side",
+    "description": "Freget lêzers oft de side holpen hat en stjoert harren antwurd nei it webstekteam"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Fraach",
+        "description": "De fraach fan de webstek as jo dit leech litte"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knop",
+        "description": "It label fan de webstek as jo dit leech litte"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nee-knop",
+        "description": "It label fan de webstek as jo dit leech litte"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "It fjild foar reaksjes ferstopje"
+      },
+      {
+        "attribute": "repeat",
+        "title": "In lêzer op 'e nij antwurdzje litte by itselde besite"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import aus einem LMS (Common Cartridge)",
+  "plugin.description": "Macht aus einem Common Cartridge-Kursexport (.imscc) aus Canvas oder einem anderen LMS eine neue Website."
+}

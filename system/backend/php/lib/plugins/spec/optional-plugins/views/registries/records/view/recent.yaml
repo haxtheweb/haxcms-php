@@ -1,0 +1,8 @@
+uuid: 3a0c6f52-8e1b-4d7a-b5c9-1f2e7d604b83
+title: Recent pages
+description: The pages changed last
+source: pages
+sort: "-updated"
+limit: 10
+fields: [title, description, updated, tags]
+display: list

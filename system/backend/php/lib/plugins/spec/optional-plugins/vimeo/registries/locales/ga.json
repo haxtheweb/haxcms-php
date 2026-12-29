@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Cuardaigh Vimeo ón eagarthóir agus cuir isteach físeáin. Fanann an comhartha rochtana ar an bhfreastalaí.",
+  "settings.apiKey.title": "Comhartha rochtana Vimeo",
+  "settings.apiKey.description": "Stóráilte ar an bhfreastalaí; ní sheoltar chuig brabhsálaithe riamh í"
+}

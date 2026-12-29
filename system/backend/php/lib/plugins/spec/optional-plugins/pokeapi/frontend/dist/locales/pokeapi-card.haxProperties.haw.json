@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kāleka Pokémon",
+    "description": "He Pokémon ma ke ʻano he kāleka pāʻani e huli ana e hōʻike i kāna mau helu, mai PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Inoa a i ʻole helu (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "E hoʻomaka ma ka ʻaoʻao helu",
+        "description": "Hiki nō i nā mea heluhelu ke huli i ke kāleka"
+      },
+      {
+        "attribute": "lang",
+        "title": "ʻŌlelo o nā huaʻōlelo o ke kāleka",
+        "description": "Nā inoa, ke ʻano a me ka kikokikona pāʻani; ka ʻōlelo o ka ʻaoʻao ke waiho hakahaka ʻia",
+        "options": {
+          "": "ʻŌlelo o ka ʻaoʻao"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Helu wahi PokeAPI",
+        "description": "No kahi kope hoʻokipa ponoʻī o PokeAPI wale nō ʻaʻole pono i kī (hoʻouka nā kāleka ma nā polokalamu kele pūnaewele o nā mea heluhelu)"
+      }
+    ]
+  }
+}

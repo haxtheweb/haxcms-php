@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentit",
+  "plugin.description": "Antaa lukijoiden kommentoida sivun lopussa. Kävijöiden kommentit odottavat, kunnes toimittaja hyväksyy ne.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät hyväksytyt kommentit sellaisina kuin ne olivat julkaisuhetkellä; kirjoittaminen ja moderointi vaativat palvelimen.",
+  "settings.guestComments.title": "Kävijät voivat kommentoida",
+  "settings.guestComments.description": "Kirjautumattomat voivat kommentoida nimellä. Heidän kommenttinsa odottavat aina tarkistusta",
+  "settings.moderation.title": "Pidä uudet kommentit odottamassa tarkistusta",
+  "settings.moderation.description": "Myös sisäänkirjautuneiden, jotka eivät ole toimittajia, kommentit odottavat",
+  "settings.anonymousRead.title": "Kävijät voivat lukea kommentteja",
+  "settings.anonymousRead.description": "Kirjautumattomat näkevät hyväksytyt kommentit",
+  "settings.snapshot.title": "Sisällytä hyväksytyt kommentit julkaistuihin sivuihin",
+  "settings.snapshot.description": "Staattinen ylläpitopalvelu näyttää kommentit sellaisina kuin ne olivat julkaisuhetkellä",
+  "settings.maxPerHour.title": "Kävijöiden kommentteja tunnissa",
+  "settings.maxPerHour.description": "Enimmäismäärä, jonka koko sivusto ottaa vastaan tunnissa; 0 = ei rajaa",
+  "admin.panel.title": "Kommentit",
+  "admin.panel.group": "Sisältö"
+}

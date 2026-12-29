@@ -1,0 +1,20 @@
+{
+  "plugin.title": "សេចក្ដីប្រកាសគេហទំព័រ",
+  "plugin.description": "បង្ហាញព័ត៌មានមួយបន្ទាត់នៅខាងលើគ្រប់ទំព័ររបស់គេហទំព័រ លើរចនាប័ទ្មណាក៏បាន រហូតដល់កាលបរិច្ឆេទបញ្ចប់; ភ្ញៀវចូលមើលអាចបិទវាបាន។",
+  "settings.title.title": "ចំណងជើង",
+  "settings.title.description": "ឃ្លានាំមុខអក្សរដិត អត្ថបទធម្មតា (រហូតដល់ 120 តួអក្សរ)។",
+  "settings.text.title": "អត្ថបទ",
+  "settings.text.description": "សេចក្ដីប្រកាស អត្ថបទធម្មតា (រហូតដល់ 500 តួអក្សរ)។",
+  "settings.link.title": "តំណ",
+  "settings.link.description": "ស្រេចចិត្ត។ http(s), mailto ឬផ្លូវ (path) នៅលើគេហទំព័រនេះ។",
+  "settings.linkText.title": "អត្ថបទតំណ",
+  "settings.linkText.description": "លំនាំដើមគឺ “ស្វែងយល់បន្ថែម”។",
+  "settings.variant.title": "ម៉ូត",
+  "settings.variant.options.brand": "ពណ៌ម៉ាក",
+  "settings.variant.options.neutral": "ពណ៌អព្យាក្រឹត",
+  "settings.variant.options.success": "ជោគជ័យ",
+  "settings.variant.options.warning": "ការព្រមាន",
+  "settings.variant.options.danger": "គ្រោះថ្នាក់",
+  "settings.ends.title": "បង្ហាញរហូតដល់",
+  "settings.ends.description": "ថ្ងៃចុងក្រោយដែលត្រូវបង្ហាញ (YYYY-MM-DD)។ ទទេ៖ រហូតដល់ដកចេញ។"
+}

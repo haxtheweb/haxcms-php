@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Bera saman vefi",
+  "plugin.description": "Sýnir síðu fyrir síðu hvernig svipaðir vefir eru ólíkir og hver er líklega aðalvefurinn. Það breytir aldrei vef.",
+  "admin.panel.title": "Bera saman vefi",
+  "admin.panel.group": "Stjórnsýsla"
+}

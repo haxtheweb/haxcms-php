@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Редактордан Unsplash сайтында іздеп, ашық фотоларды кірістіріңіз. Қатынас кілті серверде қалады.",
+  "settings.apiKey.title": "Unsplash қатынас кілті",
+  "settings.apiKey.description": "Серверде сақталады; браузерлерге ешқашан жіберілмейді"
+}

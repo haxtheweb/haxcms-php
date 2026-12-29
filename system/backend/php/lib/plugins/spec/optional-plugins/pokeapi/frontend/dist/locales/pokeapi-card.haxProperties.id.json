@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kartu Pokémon",
+    "description": "Pokémon sebagai kartu interaktif yang bisa dibalik untuk melihat statistiknya, dari PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nama atau nomor (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Mulai dari sisi statistik",
+        "description": "Pembaca tetap bisa membalik kartu"
+      },
+      {
+        "attribute": "lang",
+        "title": "Bahasa tulisan pada kartu",
+        "description": "Nama, jenis, dan teks gim; memakai bahasa halaman jika dikosongkan",
+        "options": {
+          "": "Bahasa halaman"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Alamat PokeAPI",
+        "description": "Hanya untuk salinan PokeAPI yang di-hosting sendiri dan tidak memerlukan kunci (kartu dimuat di peramban pembaca)"
+      }
+    ]
+  }
+}

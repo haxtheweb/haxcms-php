@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Bantay laban sa spam",
+  "plugin.description": "Tinatanggihan ang mga komentong may napakaraming link at hino-hold para suriin ang mga may naka-block na salita.",
+  "settings.maxLinks.title": "Mga link na pinapayagan sa isang komento",
+  "settings.blockedWords.title": "I-hold ang mga komentong may",
+  "settings.blockedWords.description": "Isang salita o parirala bawat linya; naghihintay ng pagsusuri ang mga komentong tumutugma"
+}

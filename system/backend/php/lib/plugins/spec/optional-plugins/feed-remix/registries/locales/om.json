@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Maxxansawwan haaraa dhangala'aa RSS fi Atom marsariitiiwwan biroo irraa mul'ata tokko keessatti walitti qaba.",
+  "plugin.staticFallback": "Garagalchi dhaabbataan waan yeroo maxxansa dhumaa ture agarsiisa.",
+  "settings.feeds.title": "Dhangala'oo",
+  "settings.feeds.description": "Sarara tokko irratti teessoo dhangala'aa RSS yookaan Atom tokko",
+  "settings.minutes.title": "Daqiiqaa sakatta'iinsa gidduu",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Qabiyyee"
+}

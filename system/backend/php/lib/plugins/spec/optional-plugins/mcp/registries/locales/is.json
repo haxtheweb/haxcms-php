@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-aðgangur",
+  "plugin.description": "Leyfir gervigreindarfulltrúum sem þú samþykkir að nota þetta HAXcms gegnum MCP, eingöngu til lesturs nema þú leyfir breytingar.",
+  "settings.serverUrl.title": "Vefslóð MCP-þjóns",
+  "settings.serverUrl.description": "Opinber vefslóð haxcms-mcp þjónsins þíns. Tókar eru aðeins gefnir út fyrir þetta vistfang",
+  "settings.readOnly.title": "Fulltrúar mega aðeins lesa",
+  "settings.readOnly.description": "Kveikt sjálfgefið. Slökktu til að leyfa fulltrúum sem þú samþykkir að breyta, búa til og eyða efni, hverjum og einum aðeins ef þú samþykkir það líka"
+}

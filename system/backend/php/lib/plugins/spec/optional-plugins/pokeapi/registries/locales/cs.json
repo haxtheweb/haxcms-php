@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Hledejte Pokémony přímo z editoru a vkládejte je jako interaktivní karty se statistikami, schopnostmi a zvuky.",
+  "settings.apiBase.title": "Adresa PokeAPI",
+  "settings.apiBase.description": "Ponechte https://pokeapi.co/api/v2, pokud neprovozujete vlastní kopii PokeAPI",
+  "settings.apiKey.title": "Klíč zrcadla",
+  "settings.apiKey.description": "Jen pro zrcadlo na vlastním hostingu, které klíč vyžaduje. Samotné PokeAPI klíč nepotřebuje. Ukládá se na serveru a posílá se jen zrcadlu",
+  "settings.apiKeyHeader.title": "Hlavička s klíčem zrcadla",
+  "settings.apiKeyHeader.description": "Hlavička požadavku, ze které zrcadlo čte klíč",
+  "settings.cacheHours.title": "Uchovávat seznam Pokémonů (hodiny)",
+  "settings.cacheHours.description": "PokeAPI žádá klienty o ukládání do mezipaměti. Hledání používá uložený seznam, dokud nedosáhne tohoto stáří"
+}

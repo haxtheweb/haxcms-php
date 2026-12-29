@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ស្វែងរក Unsplash ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលរូបថតបើកចំហ។ កូនសោចូលប្រើស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "កូនសោចូលប្រើ Unsplash",
+  "settings.apiKey.description": "រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ"
+}

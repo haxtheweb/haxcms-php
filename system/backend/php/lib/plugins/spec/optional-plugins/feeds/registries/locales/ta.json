@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS மற்றும் Atom ஓடைகள்",
+  "plugin.description": "வாசகர்கள் தளத்தைப் பின்தொடர, புதிய பக்கங்களுடன் rss.xml மற்றும் atom.xml கோப்புகளை வெளியிடுகிறது.",
+  "settings.limit.title": "ஓடையில் உள்ள பக்கங்கள்",
+  "settings.limit.description": "உருவாக்கிய தேதிப்படி புதிய பக்கங்கள்",
+  "settings.fullContent.title": "Atom-இல் பக்கத்தின் முழு உள்ளடக்கம்",
+  "settings.fullContent.description": "முடக்கினால்: Atom சுருக்கத்தை மட்டுமே கொண்டிருக்கும்"
+}

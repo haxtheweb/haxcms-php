@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ha Atom feed",
+  "plugin.description": "Omosarambi rss.xml ha atom.xml kuatiarogue ipyahuvéva reheve, moñe'ẽhára ikatu hag̃uáicha ohapykueho tenda.",
+  "settings.limit.title": "Kuatiarogue feed-pe",
+  "settings.limit.description": "Kuatiarogue ipyahuvéva ojejapo'ypy árape",
+  "settings.fullContent.title": "Kuatiarogue tetepy tuichakue Atom-pe",
+  "settings.fullContent.description": "Oguéva: Atom ogueraha mombykypy añoite"
+}

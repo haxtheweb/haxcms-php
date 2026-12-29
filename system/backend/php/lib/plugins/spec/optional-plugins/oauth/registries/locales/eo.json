@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Permesas al aliaj aplikaĵoj agi nome de persono per ĵetonoj, kiujn ĝi aprobas, limigitaj kaj revokeblaj, anstataŭ per ĝia pasvorto.",
+  "settings.issuer.title": "URL de la eldonanto",
+  "settings.issuer.description": "La publika baza URL de ĉi tiu HAXcms (https://cms.example.edu). Deviga: la kerno ankoraŭ ne havas sisteman publikan URL-on por legi",
+  "settings.accessTokenMinutes.title": "Daŭro de alirĵetonoj (minutoj)",
+  "settings.accessTokenMinutes.description": "Intence mallonga; klientoj renovigas ilin",
+  "settings.refreshTokenDays.title": "Daŭro de renovigaj ĵetonoj (tagoj)",
+  "settings.refreshTokenDays.description": "Ĉiu uzo anstataŭigas la renovigan ĵetonon (rotacio)",
+  "settings.dynamicRegistration.title": "Permesi al aplikaĵoj registri sin mem",
+  "settings.dynamicRegistration.description": "RFC 7591. Necesa por konektiloj, kiujn oni ne povas antaŭregistri; malŝaltita, ĝis vi elektos ĝin",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrado"
+}

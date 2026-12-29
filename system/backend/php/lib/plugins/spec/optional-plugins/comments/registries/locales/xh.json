@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Izimvo",
+  "plugin.description": "Ivumela abafundi ukuba banike izimvo ekupheleni kwephepha. Izimvo zabatyeleli zilinda de umhleli azivume.",
+  "plugin.staticFallback": "Iikopi ezingaguqukiyo zibonisa izimvo ezivunyiweyo njengoko zazinjalo ngexesha lokupapashwa; ukuthumela nokulawula izimvo kufuna iseva.",
+  "settings.guestComments.title": "Abatyeleli banokunika izimvo",
+  "settings.guestComments.description": "Abantu abangangenanga banokunika izimvo ngegama. Izimvo zabo zihlala zilinda ukuhlolwa",
+  "settings.moderation.title": "Bamba izimvo ezintsha ukuze zihlolwe",
+  "settings.moderation.description": "Izimvo ezivela kubantu abangeneyo abangengabo abahleli nazo ziyalinda",
+  "settings.anonymousRead.title": "Abatyeleli banokufunda izimvo",
+  "settings.anonymousRead.description": "Abantu abangangenanga babona izimvo ezivunyiweyo",
+  "settings.snapshot.title": "Faka izimvo ezivunyiweyo kumaphepha apapashiweyo",
+  "settings.snapshot.description": "Ukubanjwa okungaguqukiyo kubonisa izimvo njengoko zazinjalo ngexesha lokupapashwa",
+  "settings.maxPerHour.title": "Izimvo zabatyeleli ngeyure",
+  "settings.maxPerHour.description": "Elona nani isayithi iphela ilithathayo ngeyure; 0 xa kungekho mda",
+  "admin.panel.title": "Izimvo",
+  "admin.panel.group": "Umxholo"
+}

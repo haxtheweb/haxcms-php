@@ -1,0 +1,4 @@
+{
+  "plugin.title": "นำเข้าจาก Astro",
+  "plugin.description": "เปลี่ยนเว็บไซต์ Astro หรือ Starlight (ที่เก็บบน GitHub หรือไฟล์ zip ของที่เก็บ) ให้เป็นเว็บไซต์ใหม่"
+}

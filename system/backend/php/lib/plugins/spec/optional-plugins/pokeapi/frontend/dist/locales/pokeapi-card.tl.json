@@ -1,0 +1,17 @@
+{
+  "loading": "Nilo-load ang {name}…",
+  "error": "Hindi ma-load ang “{name}”. Tingnan ang pangalan o numero.",
+  "empty": "Pumili ng Pokémon ayon sa pangalan o numero.",
+  "hp": "HP",
+  "number": "Numero {n}",
+  "artwork": "Larawan ni {name}",
+  "showBack": "Ipakita ang stats",
+  "showFront": "Ipakita ang harap",
+  "cry": "I-play ang huni",
+  "stats": "Mga batayang stat",
+  "abilities": "Mga kakayahan",
+  "hidden": "nakatago",
+  "height": "Taas",
+  "weight": "Bigat",
+  "types": "Mga uri"
+}

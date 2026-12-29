@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Avviż tas-sit",
+  "plugin.description": "Juri linja ta' aħbarijiet fil-quċċata ta' kull paġna ta' sit, fuq kwalunkwe tema, sa data tat-tmiem; il-viżitaturi jistgħu jagħlquha.",
+  "settings.title.title": "Titlu",
+  "settings.title.description": "Bidu b'tipa grassa, test sempliċi (sa 120 karattru).",
+  "settings.text.title": "Test",
+  "settings.text.description": "L-avviż, test sempliċi (sa 500 karattru).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Mhux obbligatorju. http(s), mailto, jew path f'dan is-sit.",
+  "settings.linkText.title": "Test tal-link",
+  "settings.linkText.description": "Jekk jitħalla vojt, ikun «Kompli taqra».",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Marka",
+  "settings.variant.options.neutral": "Newtrali",
+  "settings.variant.options.success": "Suċċess",
+  "settings.variant.options.warning": "Twissija",
+  "settings.variant.options.danger": "Periklu",
+  "settings.ends.title": "Uri sa",
+  "settings.ends.description": "L-aħħar jum li fih jintwera (YYYY-MM-DD). Vojt: sakemm jitneħħa."
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Eventi",
+  "plugin.description": "Raccoglie in un unico posto eventi e sedi di un sito, li mostra in qualsiasi pagina e permette di iscriversi dal proprio calendario.",
+  "plugin.staticFallback": "Le copie statiche mostrano gli eventi e includono i file di calendario com'erano all'ultima pubblicazione; per modificare gli eventi serve il server.",
+  "settings.timeZone.title": "Fuso orario",
+  "settings.timeZone.description": "Il fuso in cui gli orari vengono digitati e mostrati, ad esempio America/New_York",
+  "admin.panel.title": "Eventi",
+  "admin.panel.group": "Contenuto"
+}

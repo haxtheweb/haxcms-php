@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "เพิ่ม Google Analytics ในหน้าที่เผยแพร่หลังจากผู้เยี่ยมชมยินยอม โดยใช้รหัสการวัดผลที่ตั้งไว้ของแต่ละเว็บไซต์",
+  "settings.measurementId.title": "ID ของ Google Analytics",
+  "settings.measurementId.description": "รหัสการวัดผลของคุณ (G-XXXXXXXXXX หรือแบบเก่า UA-XXXXX-Y) การวิเคราะห์จะโหลดหลังจากผู้เยี่ยมชมยินยอมแล้วเท่านั้น"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "တည်းဖြတ်ကိရိယာမှ Giphy တွင် ရှာပြီး လှုပ်ရှားရုပ်ပုံများ ထည့်ပါ။ API ကီးသည် ဆာဗာပေါ်တွင်သာ ရှိနေသည်။",
+  "settings.apiKey.title": "Giphy API ကီး",
+  "settings.apiKey.description": "ဆာဗာပေါ်တွင် သိမ်းထားသည်; ဘရောက်ဇာများသို့ ဘယ်တော့မျှ မပို့ပါ"
+}

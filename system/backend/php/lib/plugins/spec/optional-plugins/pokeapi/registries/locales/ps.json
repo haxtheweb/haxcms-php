@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "له سمونګر څخه Pokémon ولټوئ او د متقابلو کارتونو په توګه یې د احصایو، وړتیاوو او غږونو سره ځای پر ځای کړئ.",
+  "settings.apiBase.title": "د PokeAPI پته",
+  "settings.apiBase.description": "https://pokeapi.co/api/v2 همداسې پرېږدئ، مګر دا چې تاسو د PokeAPI خپله کاپي چلوئ",
+  "settings.apiKey.title": "د هېنداره‌يي کاپۍ کیلي",
+  "settings.apiKey.description": "یوازې د هغې ځان‌کوربه هېنداره‌يي کاپۍ لپاره چې کیلي غواړي. PokeAPI پخپله کیلي ته اړتیا نه لري. په سرور کې ساتل کېږي او یوازې هېنداره‌يي کاپۍ ته لیږل کېږي",
+  "settings.apiKeyHeader.title": "د هېنداره‌يي کاپۍ د کیلي سرلیک (header)",
+  "settings.apiKeyHeader.description": "د غوښتنې سرلیک (header) چې هېنداره‌يي کاپي کیلي ترې لولي",
+  "settings.cacheHours.title": "د Pokémon لړلیک ساتل (ساعتونه)",
+  "settings.cacheHours.description": "PokeAPI له کلاینټانو غواړي چې کیش وکړي. لټونونه ساتل شوی لړلیک تر هغه کاروي چې دومره زوړ شي"
+}

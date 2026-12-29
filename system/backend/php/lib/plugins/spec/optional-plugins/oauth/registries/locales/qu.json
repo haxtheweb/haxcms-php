@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Huk appkunata huk runapa sutinpi ruwayta saqin, pay hayñisqan tupuyuq, qichuy atina tokenkunawan, yaykuna siminpa rantinpi.",
+  "settings.issuer.title": "Quqpa URL nisqan",
+  "settings.issuer.description": "Kay HAXcms nisqapa llapanpaq teqsi URL (https://cms.example.edu). Munasqam: core nisqaqa manaraqmi sistema nivelpi llapanpaq URL ñawinchanapaq kanchu",
+  "settings.accessTokenMinutes.title": "Yaykuy tokenkunapa duraynin (minutokuna)",
+  "settings.accessTokenMinutes.description": "Munaspam pisilla; clientekunam musuqchan",
+  "settings.refreshTokenDays.title": "Musuqchay tokenkunapa duraynin (p'unchawkuna)",
+  "settings.refreshTokenDays.description": "Sapa llamk'achiy musuqchay tokenta rantin (rotacion)",
+  "settings.dynamicRegistration.title": "Appkunata kikin qillqakuyta saqiy",
+  "settings.dynamicRegistration.description": "RFC 7591. Mana ñawpaqmanta qillqakuy atiq conectorkunapaq munasqa; akllanaykikama wañusqa",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Kamachiy"
+}

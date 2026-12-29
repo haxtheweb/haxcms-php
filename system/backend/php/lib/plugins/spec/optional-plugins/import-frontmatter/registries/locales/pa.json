@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ਫ਼ਰੰਟ ਮੈਟਰ ਆਯਾਤ (YAML, TOML, JSON)",
+  "plugin.description": "ਸਾਈਟ ਇੰਪੋਰਟਰਾਂ ਲਈ ਪੰਨੇ ਦਾ ਫ਼ਰੰਟ ਮੈਟਰ ਅਤੇ ਸਾਈਟ ਸੰਰਚਨਾ (YAML, TOML ਜਾਂ JSON) ਡੇਟਾ ਵਜੋਂ ਪੜ੍ਹਦਾ ਹੈ।"
+}

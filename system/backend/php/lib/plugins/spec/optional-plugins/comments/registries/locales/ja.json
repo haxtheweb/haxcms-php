@@ -1,0 +1,17 @@
+{
+  "plugin.title": "コメント",
+  "plugin.description": "読者がページの末尾にコメントできるようにします。訪問者のコメントは、編集者が承認するまで保留されます。",
+  "plugin.staticFallback": "静的コピーには公開した時点の承認済みコメントが表示されます。投稿と管理にはサーバーが必要です。",
+  "settings.guestComments.title": "訪問者がコメントできる",
+  "settings.guestComments.description": "サインインしていない人も、名前を入力してコメントできます。そのコメントは常に確認待ちになります",
+  "settings.moderation.title": "新しいコメントを確認まで保留する",
+  "settings.moderation.description": "編集者ではないサインイン済みユーザーのコメントも保留されます",
+  "settings.anonymousRead.title": "訪問者がコメントを読める",
+  "settings.anonymousRead.description": "サインインしていない人にも承認済みコメントが表示されます",
+  "settings.snapshot.title": "公開ページに承認済みコメントを含める",
+  "settings.snapshot.description": "静的ホスティングでは、公開した時点のコメントが表示されます",
+  "settings.maxPerHour.title": "1 時間あたりの訪問者コメント数",
+  "settings.maxPerHour.description": "サイト全体で 1 時間に受け付ける上限です。0 にすると無制限になります",
+  "admin.panel.title": "コメント",
+  "admin.panel.group": "コンテンツ"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Antaa muiden sovellusten toimia käyttäjän puolesta tämän hyväksymillä, rajatuilla ja peruutettavilla tunnisteilla salasanan sijaan.",
+  "settings.issuer.title": "Myöntäjän URL-osoite",
+  "settings.issuer.description": "Tämän HAXcms:n julkinen perus-URL-osoite (https://cms.example.edu). Pakollinen: ytimellä ei vielä ole järjestelmätason julkista URL-osoitetta luettavaksi",
+  "settings.accessTokenMinutes.title": "Käyttötunnisteen voimassaoloaika (minuutteina)",
+  "settings.accessTokenMinutes.description": "Tarkoituksella lyhyt; asiakasohjelmat uusivat sen",
+  "settings.refreshTokenDays.title": "Päivitystunnisteen voimassaoloaika (päivinä)",
+  "settings.refreshTokenDays.description": "Jokainen käyttö korvaa päivitystunnisteen (kierrätys)",
+  "settings.dynamicRegistration.title": "Salli sovellusten rekisteröityä itse",
+  "settings.dynamicRegistration.description": "RFC 7591. Tarvitaan liittimille, joita ei voi rekisteröidä etukäteen; pois käytöstä, kunnes valitset sen",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Ylläpito"
+}

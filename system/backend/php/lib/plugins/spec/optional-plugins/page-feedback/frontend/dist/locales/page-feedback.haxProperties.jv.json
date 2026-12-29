@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Umpan balik kaca",
+    "description": "Takon pamaca apa kaca kuwi mbiyantu lan ngirim wangsulane menyang tim situs"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pitakonan",
+        "description": "Pitakonan situs yen dikosongake"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Tombol \"Ya\"",
+        "description": "Label situs yen dikosongake"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Tombol \"Ora\"",
+        "description": "Label situs yen dikosongake"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Dhelikake kothak komentar"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Keparengake pamaca mangsuli maneh ing kunjungan sing padha"
+      }
+    ]
+  }
+}

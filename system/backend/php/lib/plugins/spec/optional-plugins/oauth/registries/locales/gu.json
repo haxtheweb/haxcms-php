@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "બીજી એપ્સને વ્યક્તિના પાસવર્ડને બદલે તેણે મંજૂર કરેલા ટોકન વડે તેના વતી કામ કરવા દે છે; ટોકનનો વ્યાપ મર્યાદિત હોય છે અને તે રદ કરી શકાય છે.",
+  "settings.issuer.title": "ઇશ્યુઅર (Issuer) URL",
+  "settings.issuer.description": "આ HAXcms નું સાર્વજનિક બેઝ URL (https://cms.example.edu). જરૂરી: કોર પાસે હજી વાંચવા માટે કોઈ સિસ્ટમ-સ્તરનું સાર્વજનિક URL નથી",
+  "settings.accessTokenMinutes.title": "ઍક્સેસ ટોકનની અવધિ (મિનિટ)",
+  "settings.accessTokenMinutes.description": "જાણીજોઈને ટૂંકી; ક્લાયન્ટ જાતે નવું મેળવી લે છે",
+  "settings.refreshTokenDays.title": "રિફ્રેશ ટોકનની અવધિ (દિવસ)",
+  "settings.refreshTokenDays.description": "દરેક ઉપયોગે રિફ્રેશ ટોકન બદલાય છે (રોટેશન)",
+  "settings.dynamicRegistration.title": "એપ્સને જાતે નોંધણી કરવા દો",
+  "settings.dynamicRegistration.description": "RFC 7591. જે કનેક્ટર્સની અગાઉથી નોંધણી થઈ શકતી નથી તેમના માટે જરૂરી; તમે પસંદ ન કરો ત્યાં સુધી બંધ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "વહીવટ"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Regjimi i mirëmbajtjes",
+  "plugin.description": "U shfaq vizitorëve një faqe mirëmbajtjeje dhe pezullon veprimet e shtojcave dhe punët e planifikuara ndërsa administratorët punojnë.",
+  "settings.on.title": "Regjimi i mirëmbajtjes ndezur",
+  "settings.message.title": "Mesazhi për vizitorët",
+  "settings.pauseJobs.title": "Pezullo punët e planifikuara"
+}

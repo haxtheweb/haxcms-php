@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "अभ्यागताने संमती दिल्यानंतर प्रकाशित पृष्ठांमध्ये Google Analytics जोडते, प्रत्येक साइटसाठी ठरवलेला मापन आयडी वापरून.",
+  "settings.measurementId.title": "Google Analytics आयडी",
+  "settings.measurementId.description": "तुमचा मापन आयडी (G-XXXXXXXXXX, किंवा जुना UA-XXXXX-Y). अभ्यागतांनी संमती दिल्यानंतरच Analytics लोड होते."
+}

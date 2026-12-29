@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "Ստորագրված JSON հաղորդագրություն է ուղարկում ձեր URL-ներին, երբ փոխվում է էջը կամ կայքը։",
+  "settings.endpoints.title": "Ուղարկել",
+  "settings.endpoints.description": "Մեկ https URL յուրաքանչյուր տողում",
+  "settings.secret.title": "Ստորագրման գաղտնի բանալի",
+  "settings.secret.description": "Յուրաքանչյուր հաղորդագրություն ունի X-HAX-Signature: sha256=<HMAC of the body>"
+}

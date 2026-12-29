@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Geirfa",
+  "plugin.description": "Yn cadw geirfa i'r wefan ac yn esbonio pob term lle mae'n ymddangos gyntaf ar dudalen.",
+  "plugin.staticFallback": "Mae'r tudalennau a gyhoeddir yn cario pob diffiniad o fewn y dudalen; dim ond golygu'r eirfa sydd angen y gweinydd.",
+  "cli.list.summary": "Rhestru geirfa'r wefan"
+}

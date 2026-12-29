@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync izvietošana",
+  "plugin.description": "Ar rsync kopē vietni uz jūsu tīmekļa serveri, nospiežot pogu „Deploy now” vai pēc katras saglabāšanas.",
+  "settings.target.title": "Galamērķis",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH ports",
+  "settings.privateKey.title": "SSH privātā atslēga",
+  "settings.privateKey.description": "Glabājas tikai serverī un vairs nekad netiek rādīta",
+  "settings.deployOnCommit.title": "Izvietot pēc katras saglabāšanas",
+  "settings.deployOnCommit.description": "Kopē vietni katru reizi, kad tiek saglabātas izmaiņas",
+  "settings.dryRun.title": "Izmēģinājuma palaišana",
+  "settings.dryRun.description": "Parādīt, kas tiktu kopēts, neko nekopējot",
+  "admin.panel.title": "rsync izvietošana",
+  "admin.panel.group": "Publicēšana"
+}

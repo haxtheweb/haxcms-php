@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback sulla pagina",
+    "description": "Chiede ai lettori se la pagina è stata utile e invia la risposta al team del sito"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Domanda",
+        "description": "Se vuoto, la domanda del sito"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Pulsante Sì",
+        "description": "Se vuoto, l'etichetta del sito"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Pulsante No",
+        "description": "Se vuoto, l'etichetta del sito"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Nascondi la casella dei commenti"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Consenti a un lettore di rispondere di nuovo nella stessa visita"
+      }
+    ]
+  }
+}

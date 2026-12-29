@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "ផ្ញើសារ JSON ដែលបានចុះហត្ថលេខាទៅ URL ផ្ទាល់ខ្លួនរបស់អ្នក រាល់ពេលទំព័រ ឬគេហទំព័រមានការផ្លាស់ប្ដូរ។",
+  "settings.endpoints.title": "ផ្ញើទៅ",
+  "settings.endpoints.description": "URL https មួយក្នុងមួយបន្ទាត់",
+  "settings.secret.title": "កូដសម្ងាត់សម្រាប់ចុះហត្ថលេខា",
+  "settings.secret.description": "សារនីមួយៗមាន X-HAX-Signature: sha256=<HMAC of the body>"
+}

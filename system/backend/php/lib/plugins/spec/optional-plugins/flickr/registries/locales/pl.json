@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Wyszukuj w Flickr z poziomu edytora i wstawiaj zdjęcia filtrowane według licencji. Klucz API pozostaje na serwerze.",
+  "settings.apiKey.title": "Klucz API Flickr",
+  "settings.apiKey.description": "Przechowywany na serwerze; nigdy nie jest wysyłany do przeglądarek"
+}

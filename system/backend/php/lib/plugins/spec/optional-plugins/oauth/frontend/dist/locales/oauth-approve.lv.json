@@ -1,0 +1,19 @@
+{
+  "signIn": "Pierakstīties",
+  "userName": "Lietotājvārds",
+  "password": "Parole",
+  "wrongPassword": "Šis lietotājvārds un parole nederēja.",
+  "notReached": "Šo vietni neizdevās sasniegt. Mēģiniet vēlreiz.",
+  "signInToContinue": "Pierakstieties, lai turpinātu",
+  "appWants": "Kāda lietotne vēlas izmantot šo vietni jūsu vārdā. Pierakstieties, lai redzētu, ko tā prasa.",
+  "cannotApprove": "Šo pieprasījumu nevar apstiprināt",
+  "nothingApproved": "Nekas netika apstiprināts. Varat aizvērt šo lapu.",
+  "approve": "Apstiprināt",
+  "doNotApprove": "Neapstiprināt",
+  "approved": "Apstiprināts",
+  "notApproved": "Nav apstiprināts",
+  "goingBack": "Atgriežam jūs lietotnē.",
+  "answerNotReached": "Tas nenonāca līdz šai vietnei. Mēģiniet vēlreiz.",
+  "letApp": "Vai ļaut lietotnei {app} izmantot šo vietni jūsu vārdā?",
+  "ifYouApprove": "Ja apstiprināsiet, jūs atgriezīsieties adresē {address}. Lietotne savu nosaukumu norādīja pati; šī vietne to nav pārbaudījusi. Šo atļauju jebkurā laikā varat atsaukt sadaļā Spraudņi, OAuth."
+}

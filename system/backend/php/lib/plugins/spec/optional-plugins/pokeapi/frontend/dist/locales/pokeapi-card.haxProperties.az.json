@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kartı",
+    "description": "PokeAPI-dən götürülən, göstəricilərini görmək üçün çevrilən interaktiv kart şəklində Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Ad və ya nömrə (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Göstəricilər tərəfindən başla",
+        "description": "Oxucular kartı yenə də çevirə bilər"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kartdakı sözlərin dili",
+        "description": "Adlar, növ və oyun mətni; boş olduqda səhifənin dili",
+        "options": {
+          "": "Səhifənin dili"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ünvanı",
+        "description": "Yalnız açar tələb etməyən, özünüzün yerləşdirdiyi PokeAPI nüsxəsi üçündür (kartlar oxucuların brauzerində yüklənir)"
+      }
+    ]
+  }
+}

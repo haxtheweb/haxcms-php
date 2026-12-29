@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz uvodnih metapodatkov (YAML, TOML, JSON)",
+  "plugin.description": "Bere uvodne metapodatke strani in konfiguracijo spletnega mesta (YAML, TOML ali JSON) kot podatke za uvoznike spletnih mest."
+}

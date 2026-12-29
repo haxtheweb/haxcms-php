@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Kërkoni në Giphy nga redaktori dhe futni imazhe të animuara. Çelësi API qëndron në server.",
+  "settings.apiKey.title": "Çelësi API i Giphy",
+  "settings.apiKey.description": "Ruhet në server; nuk u dërgohet kurrë shfletuesve"
+}

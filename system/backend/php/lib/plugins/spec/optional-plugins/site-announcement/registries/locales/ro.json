@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Anunț pe site",
+  "plugin.description": "Afișează un rând de noutăți în partea de sus a fiecărei pagini a unui site, pe orice temă, până la o dată de final; vizitatorii îl pot închide.",
+  "settings.title.title": "Titlu",
+  "settings.title.description": "Început cu litere aldine, text simplu (până la 120 de caractere).",
+  "settings.text.title": "Text",
+  "settings.text.description": "Anunțul, text simplu (până la 500 de caractere).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Opțional. http(s), mailto sau o cale de pe acest site.",
+  "settings.linkText.title": "Textul linkului",
+  "settings.linkText.description": "Implicit este „Află mai multe”.",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Marcă",
+  "settings.variant.options.neutral": "Neutru",
+  "settings.variant.options.success": "Succes",
+  "settings.variant.options.warning": "Avertisment",
+  "settings.variant.options.danger": "Pericol",
+  "settings.ends.title": "Afișează până la",
+  "settings.ends.description": "Ultima zi în care se afișează (YYYY-MM-DD). Gol: până când este eliminat."
+}

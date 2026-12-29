@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "סקר",
+    "description": "שאלה בלי תשובה נכונה, שמטרתה לראות איך כולם ענו."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "שאלה",
+        "description": "מה ששואלים את כולם. אין תשובה נכונה."
+      },
+      {
+        "property": "options",
+        "title": "אפשרויות",
+        "description": "האפשרויות להצבעה. הוסיפו לפחות שתיים.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "אפשרות"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "הצגת התוצאות",
+        "description": "מתי לומד רואה איך כולם הצביעו.",
+        "options": {
+          "after": "אחרי ההצבעה",
+          "closed": "אחרי סגירת הסקר",
+          "never": "למרצה בלבד"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "מועד סגירה",
+        "description": "התאריך והשעה שבהם ההצבעה מסתיימת. השאירו ריק לסקר שנשאר פתוח."
+      },
+      {
+        "property": "allowChange",
+        "title": "אפשרות לשנות הצבעה",
+        "description": "מאפשר ללומד לשנות את ההצבעה שלו במהלך אותו ביקור."
+      },
+      {
+        "property": "endpoint",
+        "title": "כתובת התוצאות",
+        "description": "באתר HAXcms השאירו ריק: תוסף ״סקר מהיר״ ממלא את הכתובת שלו. אחרת, כתובת http או https שסופרת הצבעות ומחזירה את הסכומים."
+      }
+    ]
+  }
+}

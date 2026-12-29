@@ -1,0 +1,8 @@
+uuid: c94e17d8-2b5f-4a63-8d0e-6a7b3f91c2e5
+title: Tags
+description: Every tag, the most used first
+source: tags
+sort: "-count"
+limit: 100
+fields: [title, count]
+display: table

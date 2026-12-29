@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ምዝግብ ማስታወሻ",
+  "plugin.description": "ከHAXcms እና ከተሰኪዎቹ የሚመጡ የአገልጋይ ወገን ማስጠንቀቂያዎችንና ስህተቶችን ታሪክ ያቆያል፤ በገጽ በገጽ ለማየት፣ ለመሰረዝና ለመላክ የሚያስችል ማያ ገጽ አለው።",
+  "settings.maxEntries.title": "የሚቀመጡ ግቤቶች ብዛት",
+  "settings.maxEntries.description": "ከዚህ በላይ ሲሆን አሮጌዎቹ ግቤቶች ይወገዳሉ",
+  "settings.level.title": "የሚቀመጥ ዝቅተኛው ደረጃ",
+  "settings.level.description": "በነባሪ ማስጠንቀቂያዎችና ስህተቶች፤ «መረጃ» ሁሉንም ያቆያል — እየሠሩ የአካባቢ ጭነትን ለመከታተል",
+  "settings.level.options.info": "መረጃ",
+  "settings.level.options.warn": "ማስጠንቀቂያዎች",
+  "settings.level.options.error": "ስህተቶች",
+  "settings.traces.title": "ዱካዎችን መዝግብ",
+  "settings.traces.description": "የእያንዳንዱን ግብይት ዱካ አቆይ፦ እያንዳንዱ hook፣ የማከማቻ ወሰን፣ የድረ-ገጽ መቆለፊያ፣ እና የተነበበ ወይም የተጻፈ እያንዳንዱ ፋይል። እየሠሩ ለአካባቢ ጭነት ወይም ለሙከራ ማሰማራት፤ በነባሪ የጠፋ",
+  "settings.maxTraces.title": "የሚቀመጡ ዱካዎች ብዛት",
+  "settings.maxTraces.description": "ከዚህ በላይ ሲሆን አሮጌዎቹ ዱካዎች ይወገዳሉ",
+  "admin.panel.title": "ምዝግብ ማስታወሻ",
+  "admin.panel.group": "አስተዳደር"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX نال ریمکس کرو» بٹن",
+  "plugin.description": "ہر صفحے دے فوٹر وچ «HAX نال ریمکس کرو» بٹن پاؤندا اے، تاں جو سائٹ دا لائسنس اجازت دیوے تاں وزیٹر HAX وچ سائٹ دی کاپی کھول سکن۔",
+  "plugin.enableOptions.region.title": "بٹن کتھے جاوے",
+  "plugin.enableOptions.region.description": "سائٹ دے تھیم دا فوٹر حصہ۔ بہتے تھیماں وچ مکھ فوٹر ہوندا اے؛ کجھ وچ دوجا وی ہوندا اے۔",
+  "plugin.enableOptions.region.options.footerPrimary": "فوٹر",
+  "plugin.enableOptions.region.options.footerSecondary": "دوجا فوٹر"
+}

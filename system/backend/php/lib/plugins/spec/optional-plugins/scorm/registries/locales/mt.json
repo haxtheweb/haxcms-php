@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Korsijiet SCORM",
+  "plugin.description": "Iżid pakkett SCORM ma' sit u jdoqqu f'paġna, filwaqt li jżomm il-post u r-riżultat ta' kull student.",
+  "plugin.staticFallback": "Il-kopji statiċi jdoqqu l-korsijiet u jżommu l-post ta' kull student fil-browser tiegħu; biex iżżid pakkett hemm bżonn is-server.",
+  "admin.panel.title": "Korsijiet SCORM",
+  "admin.panel.group": "Kontenut",
+  "merlin.scorm-add-course.option.title": "Żid kors SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Sib kors f'dan is-sit"
+}

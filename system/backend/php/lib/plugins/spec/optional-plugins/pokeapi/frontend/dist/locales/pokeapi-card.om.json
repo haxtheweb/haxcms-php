@@ -1,0 +1,17 @@
+{
+  "loading": "{name} fe'aa jira…",
+  "error": "“{name}” fe'uun hin danda'amne. Maqaa yookiin lakkoofsa mirkaneessi.",
+  "empty": "Pokémon maqaa yookiin lakkoofsaan filadhu.",
+  "hp": "HP",
+  "number": "Lakkoofsa {n}",
+  "artwork": "Fakkii {name}",
+  "showBack": "Istaatiksii agarsiisi",
+  "showFront": "Fuuldura agarsiisi",
+  "cry": "Iyya taphachiisi",
+  "stats": "Istaatiksii bu'uuraa",
+  "abilities": "Dandeettiiwwan",
+  "hidden": "dhokataa",
+  "height": "Dheerina",
+  "weight": "Ulfaatina",
+  "types": "Gosoota"
+}

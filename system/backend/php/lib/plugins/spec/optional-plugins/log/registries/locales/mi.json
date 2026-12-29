@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Pūkete pūnaha",
+  "plugin.description": "Ka pupuri i te hītori o ngā whakatūpato me ngā hapa taha tūmau mai i HAXcms me āna mono, me tētahi mata hei huri whārangi, hei muku, hei kawewaho hoki.",
+  "settings.maxEntries.title": "Ngā tāurunga hei pupuri",
+  "settings.maxEntries.description": "Ka makaia ngā tāurunga tawhito rawa ina hipa atu i tēnei",
+  "settings.level.title": "Taumata iti rawa e puritia ana",
+  "settings.level.description": "Ko ngā whakatūpato me ngā hapa te taunoa; ka pupuri a Mōhiohio i ngā mea katoa, hei mātaki i tētahi tāutanga ā-rohe i a koe e mahi ana",
+  "settings.level.options.info": "Mōhiohio",
+  "settings.level.options.warn": "Ngā whakatūpato",
+  "settings.level.options.error": "Ngā hapa",
+  "settings.traces.title": "Hopukina ngā tapuwae",
+  "settings.traces.description": "Puritia te tapuwae o ia whakawhitinga: ia matau, te korahi rokiroki, te raka pae me ia kōnae kua pānuitia, kua tuhia rānei. Mō tētahi tāutanga ā-rohe, tētahi horahanga whakamātautau rānei i a koe e mahi ana; e weto ana hei taunoa",
+  "settings.maxTraces.title": "Ngā tapuwae hei pupuri",
+  "settings.maxTraces.description": "Ka makaia ngā tapuwae tawhito rawa ina hipa atu i tēnei",
+  "admin.panel.title": "Pūkete pūnaha",
+  "admin.panel.group": "Whakahaerenga"
+}

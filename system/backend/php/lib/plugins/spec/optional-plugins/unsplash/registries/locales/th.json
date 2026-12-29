@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ค้นหา Unsplash จากตัวแก้ไขและแทรกรูปถ่ายแบบเปิด คีย์การเข้าถึงจะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "คีย์การเข้าถึงของ Unsplash",
+  "settings.apiKey.description": "จัดเก็บบนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Obavijest na sajtu",
+  "plugin.description": "Prikazuje jedan red vijesti na vrhu svake stranice sajta, na bilo kojoj temi, do krajnjeg datuma; posjetioci ga mogu zatvoriti.",
+  "settings.title.title": "Naslov",
+  "settings.title.description": "Podebljani uvod, običan tekst (do 120 znakova).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Obavijest, običan tekst (do 500 znakova).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Neobavezno. http(s), mailto ili putanja na ovom sajtu.",
+  "settings.linkText.title": "Tekst linka",
+  "settings.linkText.description": "Standardno je „Saznaj više“.",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Boja brenda",
+  "settings.variant.options.neutral": "Neutralno",
+  "settings.variant.options.success": "Uspjeh",
+  "settings.variant.options.warning": "Upozorenje",
+  "settings.variant.options.danger": "Opasnost",
+  "settings.ends.title": "Prikazuj do",
+  "settings.ends.description": "Posljednji dan prikazivanja (YYYY-MM-DD). Prazno: dok se ne ukloni."
+}

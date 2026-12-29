@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed ලකුණු",
+  "plugin.description": "වේගය, ප්‍රවේශ්‍යතාව, හොඳම භාවිත සහ SEO සඳහා Google හි Lighthouse ලකුණු SEO සැකසුම්වල පෙන්වයි. නොමිලේ ලැබෙන Google API යතුරක් අවශ්‍යයි, එය සේවාදායකයේම රැඳේ.",
+  "settings.apiKey.title": "PageSpeed Insights API යතුර",
+  "settings.apiKey.description": "Google Cloud console වෙතින් නොමිලේ: PageSpeed Insights API සක්‍රිය කර, පසුව යතුරක් සාදන්න. යතුර එම API එකට පමණක් සීමා කරන්න. සේවාදායකයේ තබා ගනී; බ්‍රවුසර් වෙත කිසිවිටෙක නොයවයි."
+}

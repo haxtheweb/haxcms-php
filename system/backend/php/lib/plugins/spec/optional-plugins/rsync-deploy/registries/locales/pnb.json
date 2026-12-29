@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ڈیپلائے",
+  "plugin.description": "«Deploy now» بٹن توں یا ہر واری محفوظ کرن مگروں، rsync نال سائٹ نوں تہاڈے اپنے ویب سرور تے کاپی کردا اے۔",
+  "settings.target.title": "منزل",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH پورٹ",
+  "settings.privateKey.title": "SSH نجی کنجی",
+  "settings.privateKey.description": "صرف سرور تے محفوظ ہوندی اے تے مڑ کدے نہیں وکھائی جاندی",
+  "settings.deployOnCommit.title": "ہر واری محفوظ کرن مگروں ڈیپلائے کرو",
+  "settings.deployOnCommit.description": "ہر واری تبدیلی محفوظ ہون تے سائٹ کاپی کردا اے",
+  "settings.dryRun.title": "آزمائشی رن",
+  "settings.dryRun.description": "کاپی کیتے بناں وکھاؤ کہ کیہ کاپی ہووے گا",
+  "admin.panel.title": "rsync ڈیپلائے",
+  "admin.panel.group": "اشاعت"
+}

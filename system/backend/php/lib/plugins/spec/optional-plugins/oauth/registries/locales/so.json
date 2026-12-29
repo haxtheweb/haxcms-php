@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Wuxuu u oggolaadaa abab kale inay qof magaciisa ku shaqeeyaan iyagoo adeegsanaya token-no uu ansixiyo, oo xaddidan lana laabi karo, halkii furihiisa sirta ah.",
+  "settings.issuer.title": "URL-ka bixiyaha",
+  "settings.issuer.description": "URL-ka aasaasiga ah ee guud ee HAXcms-kan (https://cms.example.edu). Waa lagama maarmaan: xuddunta weli ma laha URL guud oo heerka nidaamka ah oo la akhriyo",
+  "settings.accessTokenMinutes.title": "Muddada token-nada gelitaanku shaqeeyaan (daqiiqado)",
+  "settings.accessTokenMinutes.description": "Si ula kac ah ayay u gaaban tahay; ababku iyagaa cusbooneysiiya",
+  "settings.refreshTokenDays.title": "Muddada token-nada cusbooneysiintu shaqeeyaan (maalmo)",
+  "settings.refreshTokenDays.description": "Isticmaal kasta wuxuu beddelaa token-ka cusbooneysiinta (wareejin)",
+  "settings.dynamicRegistration.title": "U oggolow ababku inay isdiiwaangeliyaan",
+  "settings.dynamicRegistration.description": "RFC 7591. Waxaa u baahan isku-xirayaasha aan horay loo diiwaangelin karin; way dansan tahay ilaa aad doorato",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Maamulka"
+}

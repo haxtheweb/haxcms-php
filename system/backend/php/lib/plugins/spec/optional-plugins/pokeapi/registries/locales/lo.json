@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ຄົ້ນຫາໂປເກມອນຈາກຕົວແກ້ໄຂ ແລະ ແຊກເປັນບັດແບບໂຕ້ຕອບໄດ້ ພ້ອມຄ່າສະຖານະ, ຄວາມສາມາດ ແລະ ສຽງຮ້ອງ.",
+  "settings.apiBase.title": "ທີ່ຢູ່ PokeAPI",
+  "settings.apiBase.description": "ປ່ອຍໄວ້ເປັນ https://pokeapi.co/api/v2 ເວັ້ນເສຍແຕ່ທ່ານໃຊ້ງານສຳເນົາ PokeAPI ຂອງທ່ານເອງ",
+  "settings.apiKey.title": "ຄີຂອງ mirror",
+  "settings.apiKey.description": "ໃຊ້ສະເພາະກັບ mirror ທີ່ໂຮສເອງເຊິ່ງຂໍຄີ. ຕົວ PokeAPI ເອງບໍ່ຕ້ອງໃຊ້ຄີ. ເກັບໄວ້ໃນເຊີບເວີ, ສົ່ງໄປຫາ mirror ເທົ່ານັ້ນ",
+  "settings.apiKeyHeader.title": "header ຂອງຄີ mirror",
+  "settings.apiKeyHeader.description": "header ຂອງຄຳຂໍທີ່ mirror ໃຊ້ອ່ານຄີ",
+  "settings.cacheHours.title": "ເກັບລາຍຊື່ໂປເກມອນໄວ້ (ຊົ່ວໂມງ)",
+  "settings.cacheHours.description": "PokeAPI ຂໍໃຫ້ໄຄລເອນແຄດຂໍ້ມູນ. ການຄົ້ນຫາຈະໃຊ້ລາຍຊື່ທີ່ເກັບໄວ້ຈົນກວ່າມັນຈະເກົ່າເຖິງຂະໜາດນີ້"
+}

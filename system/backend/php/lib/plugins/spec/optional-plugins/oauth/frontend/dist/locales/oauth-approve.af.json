@@ -1,0 +1,19 @@
+{
+  "signIn": "Meld aan",
+  "userName": "Gebruikersnaam",
+  "password": "Wagwoord",
+  "wrongPassword": "Daardie gebruikersnaam en wagwoord het nie gewerk nie.",
+  "notReached": "Hierdie webwerf kon nie bereik word nie. Probeer weer.",
+  "signInToContinue": "Meld aan om voort te gaan",
+  "appWants": "'n Toepassing wil hierdie webwerf as jy gebruik. Meld aan om te sien wat dit vra.",
+  "cannotApprove": "Hierdie versoek kan nie goedgekeur word nie",
+  "nothingApproved": "Niks is goedgekeur nie. Jy kan hierdie bladsy toemaak.",
+  "approve": "Keur goed",
+  "doNotApprove": "Moenie goedkeur nie",
+  "approved": "Goedgekeur",
+  "notApproved": "Nie goedgekeur nie",
+  "goingBack": "Neem jou terug na die toepassing.",
+  "answerNotReached": "Dit het nie hierdie webwerf bereik nie. Probeer weer.",
+  "letApp": "Laat {app} hierdie webwerf as jy gebruik?",
+  "ifYouApprove": "As jy goedkeur, gaan jy terug na {address}. Die toepassing het sy eie naam gegee; hierdie webwerf het dit nie nagegaan nie. Jy kan dit enige tyd terugtrek by Inproppe, OAuth."
+}

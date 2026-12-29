@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Sondaggio rapido",
+  "plugin.description": "Un blocco sondaggio i cui voti vengono contati sul server, con i risultati per gli studenti quando il sondaggio lo consente e un azzeramento per i redattori.",
+  "plugin.staticFallback": "Le copie statiche mostrano comunque il sondaggio e conservano il voto del lettore in quel browser; per contare i voti e mostrare i risultati serve il server.",
+  "settings.anonymousVoting.title": "Consenti ai visitatori di votare senza accedere",
+  "settings.anonymousVoting.description": "Attivo: il browser del visitatore riceve una chiave casuale, così ogni browser conta una volta (salvata solo come hash). Disattivato: può votare solo chi ha effettuato l'accesso",
+  "settings.maxPerHour.title": "Numero massimo di voti all'ora",
+  "settings.maxPerHour.description": "Una protezione contro l'invio massiccio per l'intero sito, che conta senza registrare chi ha votato. 0 la disattiva",
+  "admin.panel.title": "Sondaggio rapido",
+  "admin.panel.group": "Contenuto",
+  "dashboard.quick-poll-clear.label": "Azzera i voti dei sondaggi",
+  "dashboard.quick-poll-clear.action.confirm": "Cancellare tutti i voti dei sondaggi in questa pagina? Dopo si potrà votare di nuovo.",
+  "dashboard.quick-poll-clear.action.done": "Voti cancellati: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Sondaggi",
+  "dashboard.quick-poll-insights.action.title": "Risultati dei sondaggi",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Sondaggi con voti"
+}

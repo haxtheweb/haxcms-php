@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Eheka Giphy-pe mbosako'iha guive ha emoinge ta'ãnga oku'éva. Clave API opyta servidor-pe.",
+  "settings.apiKey.title": "Giphy clave API",
+  "settings.apiKey.description": "Oñeñongatu servidor-pe; araka'eve noñemondói navegador-pe"
+}

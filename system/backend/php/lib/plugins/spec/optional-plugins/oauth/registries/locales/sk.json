@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Umožňuje iným aplikáciám konať za osobu pomocou tokenov, ktoré schváli, s obmedzeným rozsahom a možnosťou odvolania, namiesto jej hesla.",
+  "settings.issuer.title": "URL vydavateľa",
+  "settings.issuer.description": "Verejná základná URL tohto HAXcms (https://cms.example.edu). Povinné: jadro zatiaľ nemá systémovú verejnú URL, ktorú by mohlo prečítať",
+  "settings.accessTokenMinutes.title": "Platnosť prístupových tokenov (minúty)",
+  "settings.accessTokenMinutes.description": "Zámerne krátka; klienti ich obnovujú",
+  "settings.refreshTokenDays.title": "Platnosť obnovovacích tokenov (dni)",
+  "settings.refreshTokenDays.description": "Každé použitie nahradí obnovovací token (rotácia)",
+  "settings.dynamicRegistration.title": "Povoliť aplikáciám, aby sa registrovali samy",
+  "settings.dynamicRegistration.description": "RFC 7591. Potrebujú to konektory, ktoré nemožno zaregistrovať vopred; vypnuté, kým to nezvolíte",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Správa"
+}

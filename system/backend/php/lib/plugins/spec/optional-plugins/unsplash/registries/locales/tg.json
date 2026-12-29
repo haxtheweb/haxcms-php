@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Аз муҳаррир дар Unsplash ҷустуҷӯ мекунад ва суратҳои кушода мегузорад. Калиди дастрасӣ дар сервер мемонад.",
+  "settings.apiKey.title": "Калиди дастрасии Unsplash",
+  "settings.apiKey.description": "Дар сервер нигоҳ дошта мешавад; ҳеҷ гоҳ ба браузерҳо фиристода намешавад"
+}

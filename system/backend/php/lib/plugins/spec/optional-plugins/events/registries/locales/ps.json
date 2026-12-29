@@ -1,0 +1,9 @@
+{
+  "plugin.title": "پیښې",
+  "plugin.description": "د سایټ پیښې او ځایونه په یو ځای کې ساتي، په هره پاڼه کې یې ښيي او خلکو ته اجازه ورکوي چې په خپله جنتري کې یې ګډون وکړي.",
+  "plugin.staticFallback": "جامدې کاپۍ پیښې ښيي او د جنترۍ فایلونه هغسې لري لکه په وروستي خپرولو کې چې وو؛ د پیښو سمون ته سرور اړین دی.",
+  "settings.timeZone.title": "د وخت سیمه",
+  "settings.timeZone.description": "هغه سیمه چې وختونه پکې لیکل او ښودل کېږي، لکه America/New_York",
+  "admin.panel.title": "پیښې",
+  "admin.panel.group": "منځپانګه"
+}

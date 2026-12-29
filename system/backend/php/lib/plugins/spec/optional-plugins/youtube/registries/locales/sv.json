@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Sök på YouTube från redigeraren och infoga videor, och se deras längd och undertexter i Rapporter. API-nyckeln stannar på servern.",
+  "settings.apiKey.title": "API-nyckel för YouTube Data",
+  "settings.apiKey.description": "Från Google Cloud-konsolen (YouTube Data API v3). Förvaras på servern; skickas aldrig till webbläsare."
+}

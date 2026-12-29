@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ابحث في Unsplash من المحرر وأدرج صورًا مفتوحة الترخيص. يبقى مفتاح الوصول على الخادم.",
+  "settings.apiKey.title": "مفتاح الوصول إلى Unsplash",
+  "settings.apiKey.description": "يُخزَّن على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات"
+}

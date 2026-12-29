@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM 课程",
+    "description": "在页面上播放的 SCORM 课时，会保存每位学习者的进度和成绩。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "标题",
+        "description": "显示在课程上方。留空则使用课程包自带的标题。"
+      },
+      {
+        "property": "shape",
+        "title": "形状",
+        "description": "课程播放区域的形状。",
+        "options": {
+          "wide": "宽屏（16:9）",
+          "classic": "经典（4:3）",
+          "tall": "竖长形，适合需要滚动的课程"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "课程 ID",
+        "description": "指定此处显示本站点的哪一门 SCORM 课程。可在 Merlin 中通过“添加 SCORM 课程”添加。"
+      }
+    ]
+  }
+}

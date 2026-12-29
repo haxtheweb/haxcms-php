@@ -1,0 +1,19 @@
+{
+  "signIn": "Iniciar sesión",
+  "userName": "Nombre de usuario",
+  "password": "Contraseña",
+  "wrongPassword": "Ese nombre de usuario y contraseña no funcionaron.",
+  "notReached": "No se pudo acceder a este sitio. Inténtalo de nuevo.",
+  "signInToContinue": "Inicia sesión para continuar",
+  "appWants": "Una aplicación quiere usar este sitio en tu nombre. Inicia sesión para ver qué pide.",
+  "cannotApprove": "Esta solicitud no se puede aprobar",
+  "nothingApproved": "No se aprobó nada. Puedes cerrar esta página.",
+  "approve": "Aprobar",
+  "doNotApprove": "No aprobar",
+  "approved": "Aprobada",
+  "notApproved": "No aprobada",
+  "goingBack": "Volviendo a la aplicación.",
+  "answerNotReached": "Eso no llegó a este sitio. Inténtalo de nuevo.",
+  "letApp": "¿Permitir que {app} use este sitio en tu nombre?",
+  "ifYouApprove": "Si lo apruebas, volverás a {address}. La aplicación indicó su propio nombre; este sitio no lo ha comprobado. Puedes retirar este permiso en cualquier momento en Complementos, OAuth."
+}

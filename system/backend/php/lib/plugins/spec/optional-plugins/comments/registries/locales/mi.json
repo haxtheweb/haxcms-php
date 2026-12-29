@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ngā tākupu",
+  "plugin.description": "Ka taea e ngā kaipānui te tākupu ki te mutunga o te whārangi. Ka tatari ngā tākupu a ngā manuhiri kia whakaaetia rā anō e tētahi ētita.",
+  "plugin.staticFallback": "Ka whakaatu ngā kape pateko i ngā tākupu kua whakaaetia pērā i te wā o te whakaputanga; me whai tūmau te tuku me te whakahaere tākupu.",
+  "settings.guestComments.title": "Ka āhei ngā manuhiri ki te tākupu",
+  "settings.guestComments.description": "Ka āhei te hunga kāore anō kia takiuru ki te tākupu me tētahi ingoa. Ka tatari tonu ā rātou tākupu kia arotakehia",
+  "settings.moderation.title": "Puritia ngā tākupu hou mō te arotake",
+  "settings.moderation.description": "Ka tatari hoki ngā tākupu a te hunga kua takiuru engari ehara i te ētita",
+  "settings.anonymousRead.title": "Ka āhei ngā manuhiri ki te pānui tākupu",
+  "settings.anonymousRead.description": "Ka kite te hunga kāore anō kia takiuru i ngā tākupu kua whakaaetia",
+  "settings.snapshot.title": "Whakaurua ngā tākupu kua whakaaetia ki ngā whārangi kua whakaputaina",
+  "settings.snapshot.description": "Ka whakaatu te manaakitanga pateko i ngā tākupu pērā i te wā o te whakaputanga",
+  "settings.maxPerHour.title": "Ngā tākupu manuhiri ia haora",
+  "settings.maxPerHour.description": "Te nuinga rawa ka tangohia e te pae katoa i te haora kotahi; 0 mō te kore here",
+  "admin.panel.title": "Ngā tākupu",
+  "admin.panel.group": "Ihirangi"
+}

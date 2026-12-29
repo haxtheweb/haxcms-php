@@ -1,0 +1,8 @@
+{
+  "plugin.title": "הזנות RSS ו-Atom",
+  "plugin.description": "מפרסם את rss.xml ואת atom.xml עם הדפים החדשים ביותר, כדי שקוראים יוכלו לעקוב אחר האתר.",
+  "settings.limit.title": "דפים בהזנה",
+  "settings.limit.description": "הדפים החדשים ביותר לפי תאריך יצירה",
+  "settings.fullContent.title": "תוכן הדף המלא ב-Atom",
+  "settings.fullContent.description": "כבוי: Atom כולל את התקציר בלבד"
+}

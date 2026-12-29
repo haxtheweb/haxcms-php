@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Načrtovalnik objav",
+  "plugin.description": "Objavlja strani in preklicuje njihovo objavo ob časih, ki jih določijo avtorji.",
+  "settings.timeZone.title": "Časovni pas",
+  "settings.timeZone.description": "Pas, v katerem so časi, ki jih vnašate, na primer America/New_York",
+  "admin.panel.title": "Načrtovalnik objav",
+  "admin.panel.group": "Vsebina"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "E huli ma Vimeo mai ka mea hoʻoponopono a hoʻokomo i nā wikiō. Noho ka token komo ma ka mea lawelawe.",
+  "settings.apiKey.title": "Token komo Vimeo",
+  "settings.apiKey.description": "Mālama ʻia ma ka mea lawelawe; ʻaʻole loa e hoʻouna ʻia i nā polokalamu kele pūnaewele"
+}

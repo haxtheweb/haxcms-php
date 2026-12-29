@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "એડિટરમાંથી Pokémon શોધો અને તેમને આંકડા, ક્ષમતાઓ અને અવાજ ધરાવતાં ઇન્ટરેક્ટિવ કાર્ડ તરીકે ઉમેરો.",
+  "settings.apiBase.title": "PokeAPI સરનામું",
+  "settings.apiBase.description": "તમે PokeAPI ની પોતાની નકલ ન ચલાવતા હો તો https://pokeapi.co/api/v2 જ રહેવા દો",
+  "settings.apiKey.title": "મિરર કી",
+  "settings.apiKey.description": "ફક્ત કી માંગતા, જાતે હોસ્ટ કરેલા મિરર માટે. PokeAPI ને પોતાને કોઈ કી જોઈતી નથી. સર્વર પર સંગ્રહિત, ફક્ત મિરરને મોકલાય છે",
+  "settings.apiKeyHeader.title": "મિરર કી હેડર",
+  "settings.apiKeyHeader.description": "જે રિક્વેસ્ટ હેડરમાંથી મિરર કી વાંચે છે",
+  "settings.cacheHours.title": "Pokémon યાદી આટલા કલાક રાખો",
+  "settings.cacheHours.description": "PokeAPI ક્લાયન્ટને કૅશ કરવા કહે છે. સંગ્રહિત યાદી આટલી જૂની ન થાય ત્યાં સુધી શોધમાં તે જ વપરાય છે"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ស្វែងរក YouTube ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលវីដេអូ និងមើលរយៈពេល និងចំណងជើងរងរបស់វាក្នុងរបាយការណ៍។ កូនសោ API ស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "កូនសោ YouTube Data API",
+  "settings.apiKey.description": "ពីកុងសូល Google Cloud (YouTube Data API v3)។ រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ។"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ಸಂಪಾದಕದಿಂದಲೇ Vimeo ನಲ್ಲಿ ಹುಡುಕಿ ವೀಡಿಯೊಗಳನ್ನು ಸೇರಿಸಿ. ಪ್ರವೇಶ ಟೋಕನ್ ಸರ್ವರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "settings.apiKey.title": "Vimeo ಪ್ರವೇಶ ಟೋಕನ್",
+  "settings.apiKey.description": "ಸರ್ವರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ"
+}

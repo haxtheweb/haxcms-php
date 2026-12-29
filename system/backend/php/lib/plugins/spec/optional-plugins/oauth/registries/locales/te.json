@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ఇతర యాప్‌లు ఒక వ్యక్తి పాస్‌వర్డ్‌కు బదులుగా, వారు ఆమోదించిన, పరిమిత పరిధి గల, రద్దు చేయగల టోకెన్లతో వారి తరఫున పని చేసేలా చేస్తుంది.",
+  "settings.issuer.title": "జారీదారు URL",
+  "settings.issuer.description": "ఈ HAXcms పబ్లిక్ బేస్ URL (https://cms.example.edu). తప్పనిసరి: చదవడానికి coreలో ఇంకా సిస్టమ్ స్థాయి పబ్లిక్ URL లేదు",
+  "settings.accessTokenMinutes.title": "యాక్సెస్ టోకెన్ల గడువు (నిమిషాలు)",
+  "settings.accessTokenMinutes.description": "కావాలనే తక్కువ; యాప్‌లు కొత్తదాన్ని వాటంతటవే పొందుతాయి",
+  "settings.refreshTokenDays.title": "రిఫ్రెష్ టోకెన్ల గడువు (రోజులు)",
+  "settings.refreshTokenDays.description": "ప్రతి వినియోగం రిఫ్రెష్ టోకెన్‌ను మారుస్తుంది (రొటేషన్)",
+  "settings.dynamicRegistration.title": "యాప్‌లు స్వయంగా నమోదు చేసుకోనివ్వు",
+  "settings.dynamicRegistration.description": "RFC 7591. ముందుగా నమోదు చేయలేని కనెక్టర్‌లకు అవసరం; మీరు ఎంచుకునే వరకు ఆఫ్‌లో ఉంటుంది",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "నిర్వహణ"
+}

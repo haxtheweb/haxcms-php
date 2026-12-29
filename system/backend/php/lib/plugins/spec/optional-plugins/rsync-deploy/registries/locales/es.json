@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Despliegue con rsync",
+  "plugin.description": "Copia el sitio a tu propio servidor web con rsync, desde un botón «Deploy now» o después de cada guardado.",
+  "settings.target.title": "Destino",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Puerto SSH",
+  "settings.privateKey.title": "Clave privada SSH",
+  "settings.privateKey.description": "Se guarda solo en el servidor y no se vuelve a mostrar",
+  "settings.deployOnCommit.title": "Desplegar después de cada guardado",
+  "settings.deployOnCommit.description": "Copia el sitio cada vez que se guarda un cambio",
+  "settings.dryRun.title": "Simulacro",
+  "settings.dryRun.description": "Mostrar lo que se copiaría sin copiar nada",
+  "admin.panel.title": "Despliegue con rsync",
+  "admin.panel.group": "Publicación"
+}

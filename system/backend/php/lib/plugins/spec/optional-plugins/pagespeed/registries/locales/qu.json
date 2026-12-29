@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed puntuacionkuna",
+  "plugin.description": "SEO churanakunapi Google Lighthouse puntuacionkunata qhawachin: utqay kay, accesibilidad, allin ruwaykuna, SEO. Mana qullqiyuq Google API llaveta munan, servidorpi qhipaqta.",
+  "settings.apiKey.title": "PageSpeed Insights API llave",
+  "settings.apiKey.description": "Google Cloud consolamanta mana qullqiyuq: PageSpeed Insights API nisqata hap'ichiy, chaymanta llaveta ruway. Llaveta chay API nisqallaman tupuchay. Servidorpi waqaychasqa; manam hayk'appas navegadorkunaman apachisqachu."
+}

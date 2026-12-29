@@ -1,0 +1,19 @@
+{
+  "signIn": "Inloggen",
+  "userName": "Gebruikersnaam",
+  "password": "Wachtwoord",
+  "wrongPassword": "Die gebruikersnaam en dat wachtwoord werkten niet.",
+  "notReached": "Deze site kon niet worden bereikt. Probeer het opnieuw.",
+  "signInToContinue": "Log in om door te gaan",
+  "appWants": "Een app wil deze site namens jou gebruiken. Log in om te zien waar hij om vraagt.",
+  "cannotApprove": "Dit verzoek kan niet worden goedgekeurd",
+  "nothingApproved": "Er is niets goedgekeurd. Je kunt deze pagina sluiten.",
+  "approve": "Goedkeuren",
+  "doNotApprove": "Niet goedkeuren",
+  "approved": "Goedgekeurd",
+  "notApproved": "Niet goedgekeurd",
+  "goingBack": "Je wordt teruggestuurd naar de app.",
+  "answerNotReached": "Dat heeft deze site niet bereikt. Probeer het opnieuw.",
+  "letApp": "{app} deze site namens jou laten gebruiken?",
+  "ifYouApprove": "Als je goedkeurt, ga je terug naar {address}. De app heeft zijn eigen naam opgegeven; deze site heeft die niet gecontroleerd. Je kunt dit op elk moment intrekken in Plug-ins, OAuth."
+}

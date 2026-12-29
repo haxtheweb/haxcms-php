@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-ak",
+  "plugin.description": "Sinatutako JSON mezu bat bidaltzen du zure URLetara orri bat edo gunea aldatzen den bakoitzean.",
+  "settings.endpoints.title": "Nora bidali",
+  "settings.endpoints.description": "https URL bat lerroko",
+  "settings.secret.title": "Sinatzeko sekretua",
+  "settings.secret.description": "Mezu bakoitzak X-HAX-Signature: sha256=<HMAC of the body> darama"
+}

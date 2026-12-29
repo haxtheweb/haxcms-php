@@ -1,0 +1,19 @@
+{
+  "signIn": "Skrá inn",
+  "userName": "Notandanafn",
+  "password": "Lykilorð",
+  "wrongPassword": "Þetta notandanafn og lykilorð virkuðu ekki.",
+  "notReached": "Ekki náðist í þennan vef. Reyndu aftur.",
+  "signInToContinue": "Skráðu þig inn til að halda áfram",
+  "appWants": "Forrit vill nota þennan vef í þínu nafni. Skráðu þig inn til að sjá hvað það biður um.",
+  "cannotApprove": "Ekki er hægt að samþykkja þessa beiðni",
+  "nothingApproved": "Ekkert var samþykkt. Þú getur lokað þessari síðu.",
+  "approve": "Samþykkja",
+  "doNotApprove": "Ekki samþykkja",
+  "approved": "Samþykkt",
+  "notApproved": "Ekki samþykkt",
+  "goingBack": "Fer með þig aftur í forritið.",
+  "answerNotReached": "Þetta náði ekki til þessa vefs. Reyndu aftur.",
+  "letApp": "Leyfa {app} að nota þennan vef í þínu nafni?",
+  "ifYouApprove": "Ef þú samþykkir ferðu aftur á {address}. Forritið gaf sjálft upp nafn sitt; þessi vefur hefur ekki sannreynt það. Þú getur afturkallað þetta hvenær sem er undir Viðbætur, OAuth."
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "पृष्ठ प्रतिक्रिया",
+    "description": "पृष्ठले मद्दत गर्‍यो कि भनी पाठकलाई सोध्छ र उनीहरूको जवाफ साइट टोलीलाई पठाउँछ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "प्रश्न",
+        "description": "खाली छोडे साइटको प्रश्न"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“हो” बटन",
+        "description": "खाली छोडे साइटको लेबल"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“होइन” बटन",
+        "description": "खाली छोडे साइटको लेबल"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "टिप्पणी बाकस लुकाउनुहोस्"
+      },
+      {
+        "attribute": "repeat",
+        "title": "पाठकलाई उही भ्रमणमा फेरि जवाफ दिन दिनुहोस्"
+      }
+    ]
+  }
+}

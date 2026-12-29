@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Útgávuætlan",
+  "plugin.description": "Gevur síður út og tekur tær aftur á teimum tíðum, sum høvundar áseta.",
+  "settings.timeZone.title": "Tíðarøki",
+  "settings.timeZone.description": "Tíðarøkið hjá klokkutíðunum, sum tú skrivar, t.d. America/New_York",
+  "admin.panel.title": "Útgávuætlan",
+  "admin.panel.group": "Innihald"
+}

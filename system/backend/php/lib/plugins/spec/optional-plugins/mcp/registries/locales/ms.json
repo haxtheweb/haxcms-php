@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Akses MCP",
+  "plugin.description": "Membolehkan ejen AI yang anda luluskan menggunakan HAXcms ini melalui MCP, baca sahaja melainkan anda membenarkan perubahan.",
+  "settings.serverUrl.title": "URL pelayan MCP",
+  "settings.serverUrl.description": "URL awam pelayan haxcms-mcp anda. Token dikeluarkan untuk alamat ini sahaja",
+  "settings.readOnly.title": "Ejen hanya boleh membaca",
+  "settings.readOnly.description": "Hidup secara lalai. Matikan untuk membenarkan ejen yang anda luluskan mengubah, mencipta dan memadam kandungan, setiap satu hanya jika anda meluluskannya juga"
+}

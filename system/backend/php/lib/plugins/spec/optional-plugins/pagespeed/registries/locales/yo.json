@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Àwọn máàkì PageSpeed",
+  "plugin.description": "Ó ń fi àwọn máàkì Lighthouse ti Google hàn fún ìyára, ìráàyè, àwọn ìṣe tó dára jùlọ àti SEO nínú ètò SEO. Ó nílò kọ́kọ́rọ́ API Google ọ̀fẹ́, tí kì í kúrò lórí olùpèsè.",
+  "settings.apiKey.title": "Kọ́kọ́rọ́ API PageSpeed Insights",
+  "settings.apiKey.description": "Ọ̀fẹ́ ni láti Google Cloud console: tan PageSpeed Insights API, lẹ́yìn náà ṣe kọ́kọ́rọ́ kan. Fi ààlà kọ́kọ́rọ́ náà sí API yẹn nìkan. A ń pa á mọ́ lórí olùpèsè; a kì í fi ránṣẹ́ sí àwọn aṣàwákiri láéláé."
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "دوسری ایپس کو کسی شخص کے پاس ورڈ کے بجائے اس کے منظور کردہ ٹوکنز کے ساتھ اس کی طرف سے کام کرنے دیتا ہے، جن کا دائرہ محدود ہوتا ہے اور جو منسوخ کیے جا سکتے ہیں۔",
+  "settings.issuer.title": "جاری کنندہ URL",
+  "settings.issuer.description": "اس HAXcms کا عوامی بنیادی URL (https://cms.example.edu)۔ لازمی: کور میں ابھی پڑھنے کے لیے سسٹم سطح کا کوئی عوامی URL نہیں ہے",
+  "settings.accessTokenMinutes.title": "رسائی ٹوکنز کی مدت (منٹ)",
+  "settings.accessTokenMinutes.description": "جان بوجھ کر مختصر؛ ایپس خود نیا ٹوکن لے لیتی ہیں",
+  "settings.refreshTokenDays.title": "ریفریش ٹوکنز کی مدت (دن)",
+  "settings.refreshTokenDays.description": "ہر استعمال ریفریش ٹوکن کو بدل دیتا ہے (روٹیشن)",
+  "settings.dynamicRegistration.title": "ایپس کو خود رجسٹر ہونے دیں",
+  "settings.dynamicRegistration.description": "RFC 7591۔ ان کنیکٹرز کو درکار ہے جنہیں پہلے سے رجسٹر نہیں کیا جا سکتا؛ جب تک آپ خود نہ چنیں، آف رہتا ہے",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "انتظامیہ"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Evenimente",
+  "plugin.description": "Păstrează evenimentele și locațiile unui site într-un singur loc, le afișează pe orice pagină și permite abonarea din propriul calendar.",
+  "plugin.staticFallback": "Copiile statice afișează evenimentele și includ fișierele de calendar așa cum erau la ultima publicare; pentru editarea evenimentelor este nevoie de server.",
+  "settings.timeZone.title": "Fus orar",
+  "settings.timeZone.description": "Fusul în care orele sunt introduse și afișate, de exemplu America/New_York",
+  "admin.panel.title": "Evenimente",
+  "admin.panel.group": "Conținut"
+}

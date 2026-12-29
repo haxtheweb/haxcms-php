@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-aliro",
+  "plugin.description": "Permesas al AI-agentoj, kiujn vi aprobas, uzi ĉi tiun HAXcms per MCP, nurlege krom se vi permesas ŝanĝojn.",
+  "settings.serverUrl.title": "URL de la MCP-servilo",
+  "settings.serverUrl.description": "La publika URL de via servilo haxcms-mcp. Ĵetonoj estas eldonataj nur por ĉi tiu adreso",
+  "settings.readOnly.title": "Agentoj rajtas nur legi",
+  "settings.readOnly.description": "Defaŭlte ŝaltita. Malŝaltu por permesi al agentoj, kiujn vi aprobas, ŝanĝi, krei kaj forigi enhavon, ĉiun agon nur se vi aprobas ankaŭ ĝin"
+}

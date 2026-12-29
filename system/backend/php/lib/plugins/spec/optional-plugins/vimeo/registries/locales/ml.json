@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ Vimeo-ൽ തിരഞ്ഞ് വീഡിയോകൾ ചേർക്കുക. ആക്സസ് ടോക്കൺ സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "Vimeo ആക്സസ് ടോക്കൺ",
+  "settings.apiKey.description": "സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nā webhook",
+  "plugin.description": "Hoʻouna i kahi leka JSON i pūlima ʻia i kāu mau URL ponoʻī i nā manawa a pau e loli ai kahi ʻaoʻao a i ʻole ke kahua.",
+  "settings.endpoints.title": "Hoʻouna i",
+  "settings.endpoints.description": "Hoʻokahi URL https no kēlā me kēia lālani",
+  "settings.secret.title": "Mea huna pūlima",
+  "settings.secret.description": "Lawe kēlā me kēia leka i ka X-HAX-Signature: sha256=<HMAC of the body>"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Compara llocs",
+  "plugin.description": "Mostra en què difereixen els llocs semblants, pàgina a pàgina, i quin és probablement el principal. No canvia mai cap lloc.",
+  "admin.panel.title": "Compara llocs",
+  "admin.panel.group": "Administració"
+}

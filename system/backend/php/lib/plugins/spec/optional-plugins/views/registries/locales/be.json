@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Прагляды",
+  "plugin.description": "Захоўвае спісы старонак, тэгаў і іншых крыніц сайта, каб іх магла паказаць любая старонка.",
+  "plugin.staticFallback": "Статычныя копіі паказваюць тое, што было пры апошняй публікацыі.",
+  "admin.panel.title": "Прагляды",
+  "admin.panel.group": "Змесціва",
+  "dashboard.views-menu.label": "Прагляды"
+}

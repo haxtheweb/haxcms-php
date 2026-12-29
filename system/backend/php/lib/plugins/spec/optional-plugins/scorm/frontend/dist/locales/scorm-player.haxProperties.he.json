@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "קורס SCORM",
+    "description": "שיעור SCORM שמופעל בדף ושומר את המקום והתוצאה של כל לומד."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "כותרת",
+        "description": "מוצגת מעל הקורס. השאירו ריק כדי להשתמש בכותרת שהחבילה נותנת לעצמה."
+      },
+      {
+        "property": "shape",
+        "title": "צורה",
+        "description": "צורת האזור שבו הקורס מופעל.",
+        "options": {
+          "wide": "רחב (16:9)",
+          "classic": "קלאסי (4:3)",
+          "tall": "גבוה, לקורס שנגלל"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "מזהה קורס",
+        "description": "איזה מקורסי ה-SCORM של אתר זה יוצג כאן. אפשר להוסיף קורס מ-Merlin באמצעות ״הוספת קורס SCORM״."
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Pinda",
+  "userName": "Zita remushandisi",
+  "password": "Pasiwedhi",
+  "wrongPassword": "Zita remushandisi nepasiwedhi izvozvo hazvina kushanda.",
+  "notReached": "Saiti iyi haina kukwanisa kusvikwa. Edza zvakare.",
+  "signInToContinue": "Pinda kuti uenderere mberi",
+  "appWants": "Imwe app inoda kushandisa saiti iyi seiwe. Pinda kuti uone zvainokumbira.",
+  "cannotApprove": "Chikumbiro ichi hachigoni kubvumirwa",
+  "nothingApproved": "Hapana chabvumirwa. Unogona kuvhara peji iri.",
+  "approve": "Bvumira",
+  "doNotApprove": "Usabvumira",
+  "approved": "Zvabvumirwa",
+  "notApproved": "Hazvina kubvumirwa",
+  "goingBack": "Tiri kukudzosera kuapp.",
+  "answerNotReached": "Izvozvo hazvina kusvika pasaiti iyi. Edza zvakare.",
+  "letApp": "Rega {app} ishandise saiti iyi seiwe?",
+  "ifYouApprove": "Kana ukabvumira, unodzokera ku{address}. App yakazvipa zita rayo; saiti iyi haina kuriongorora. Unogona kudzosa mvumo iyi chero nguva muZviwedzerwa, OAuth."
+}

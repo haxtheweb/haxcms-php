@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Keressen a Vimeón a szerkesztőből, és szúrjon be videókat. A hozzáférési token a kiszolgálón marad.",
+  "settings.apiKey.title": "Vimeo hozzáférési token",
+  "settings.apiKey.description": "A kiszolgálón tárolva; soha nem küldjük el a böngészőknek"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nupp „Remiksi HAX-iga“",
+  "plugin.description": "Lisab iga lehe jalusesse nupu „Remiksi HAX-iga“, et külastajad saaksid avada saidi koopia HAX-is, kui litsents seda lubab.",
+  "plugin.enableOptions.region.title": "Kuhu nupp läheb",
+  "plugin.enableOptions.region.description": "Saidi teema jaluseala. Enamikul teemadel on põhijalus; mõnel on ka teine.",
+  "plugin.enableOptions.region.options.footerPrimary": "Jalus",
+  "plugin.enableOptions.region.options.footerSecondary": "Teine jalus"
+}

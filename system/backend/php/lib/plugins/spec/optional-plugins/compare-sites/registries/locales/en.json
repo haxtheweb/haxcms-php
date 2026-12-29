@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Compare sites",
+  "plugin.description": "Shows how similar sites differ, page by page, and which one is likely the canonical one. It never changes a site.",
+  "admin.panel.title": "Compare sites",
+  "admin.panel.group": "Administration"
+}

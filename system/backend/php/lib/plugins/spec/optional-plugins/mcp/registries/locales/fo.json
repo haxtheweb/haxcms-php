@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-atgongd",
+  "plugin.description": "Letur VL-agentar, sum tú góðkennir, brúka hetta HAXcms gjøgnum MCP, bert til lesna, um tú ikki loyvir broytingum.",
+  "settings.serverUrl.title": "URL til MCP-ambætaran",
+  "settings.serverUrl.description": "Almenna URL-adressan hjá haxcms-mcp-ambætara tínum. Token verða bert givin út til hesa adressuna",
+  "settings.readOnly.title": "Agentar kunnu bert lesa",
+  "settings.readOnly.description": "Tendrað sum fyrisett. Sløkk fyri at lata agentar, sum tú góðkennir, broyta, stovna og strika innihald, hvønn einstakan bert um tú eisini góðkennir tað"
+}

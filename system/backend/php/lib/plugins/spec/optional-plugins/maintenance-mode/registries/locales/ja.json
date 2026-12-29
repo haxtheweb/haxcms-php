@@ -1,0 +1,7 @@
+{
+  "plugin.title": "メンテナンスモード",
+  "plugin.description": "管理者の作業中、訪問者にメンテナンスページを表示し、プラグインの操作と予約ジョブを一時停止します。",
+  "settings.on.title": "メンテナンスモードをオンにする",
+  "settings.message.title": "訪問者へのメッセージ",
+  "settings.pauseJobs.title": "予約ジョブを一時停止する"
+}

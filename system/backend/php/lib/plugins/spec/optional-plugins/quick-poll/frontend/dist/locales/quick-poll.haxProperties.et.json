@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Küsitlus",
+    "description": "Küsimus, millel pole õiget vastust ja mille mõte on näha, kuidas kõik vastasid."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Küsimus",
+        "description": "See, mida kõigilt küsitakse. Õiget vastust pole."
+      },
+      {
+        "property": "options",
+        "title": "Valikud",
+        "description": "Valikud, mille poolt hääletada. Lisa vähemalt kaks.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Valik"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Tulemused kuvatakse",
+        "description": "Millal õppija näeb, kuidas kõik hääletasid.",
+        "options": {
+          "after": "Pärast hääletamist",
+          "closed": "Pärast küsitluse sulgemist",
+          "never": "Ainult õpetajale"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Sulgub",
+        "description": "Kuupäev ja kellaaeg, mil hääletamine lõpeb. Jäta tühjaks, kui küsitlus jääb avatuks."
+      },
+      {
+        "property": "allowChange",
+        "title": "Luba häält muuta",
+        "description": "Luba õppijal sama külastuse ajal oma häält muuta."
+      },
+      {
+        "property": "endpoint",
+        "title": "Tulemuste aadress",
+        "description": "HAXcms-i saidil jäta tühjaks: plugin Kiirküsitlus täidab oma aadressi ise. Muidu http- või https-aadress, mis loeb hääli ja vastab koondarvudega."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Erga daawwataan walii galee booda, ID safartuu marsariitii hundaaf qindaa'e fayyadamuun Google Analytics fuulota maxxanfaman irratti dabala.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "ID safartuu kee (G-XXXXXXXXXX, yookiin UA-XXXXX-Y isa durii). Analytics erga daawwattoonni walii galanii booda qofa fe'ama."
+}

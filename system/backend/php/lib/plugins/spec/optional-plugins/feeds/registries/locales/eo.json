@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fluoj RSS kaj Atom",
+  "plugin.description": "Publikigas rss.xml kaj atom.xml kun la plej novaj paĝoj, por ke legantoj povu sekvi la retejon.",
+  "settings.limit.title": "Paĝoj en la fluo",
+  "settings.limit.description": "La plej novaj paĝoj laŭ dato de kreo",
+  "settings.fullContent.title": "Plena enhavo de paĝoj en Atom",
+  "settings.fullContent.description": "Malŝaltita: Atom enhavas nur la resumon"
+}

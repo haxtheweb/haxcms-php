@@ -1,0 +1,19 @@
+{
+  "signIn": "Yaykuy",
+  "userName": "Ruraqpa sutin",
+  "password": "Yaykuna simi",
+  "wrongPassword": "Chay ruraq suti yaykuna simipas manam allinchu karqan.",
+  "notReached": "Kay kitiman manam chayayta atikurqanchu. Yapamanta kallpachakuy.",
+  "signInToContinue": "Qatinapaq yaykuy",
+  "appWants": "Huk app kay kitita sutiykipi llamk'achiyta munan. Ima mañakusqanta qhawanaykipaq yaykuy.",
+  "cannotApprove": "Kay mañakuyqa manam hayñiyta atikunchu",
+  "nothingApproved": "Manam imapas hayñisqachu. Kay p'anqata wichq'ayta atinki.",
+  "approve": "Hayñiy",
+  "doNotApprove": "Ama hayñiychu",
+  "approved": "Hayñisqa",
+  "notApproved": "Mana hayñisqa",
+  "goingBack": "Appman kutichichkaykiku.",
+  "answerNotReached": "Chayqa manam kay kitiman chayanchu. Yapamanta kallpachakuy.",
+  "letApp": "{app} kay kitita sutiykipi llamk'achinanta saqinkichu?",
+  "ifYouApprove": "Hayñinki chayqa, {address} nisqaman kutinki. Appqa kikinmi sutinta quwarqan; kay kitiqa manam chayta chiqaqchanchu. Kayta ima pachapas Plugins, OAuth nisqapi qichuyta atinki."
+}

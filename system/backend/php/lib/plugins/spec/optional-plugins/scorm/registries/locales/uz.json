@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kurslari",
+  "plugin.description": "Saytga SCORM paketini qoʻshadi va uni sahifada ishga tushiradi, har bir talabaning toʻxtagan joyi va natijasini saqlaydi.",
+  "plugin.staticFallback": "Statik nusxalar kurslarni ishga tushiradi va har bir talabaning toʻxtagan joyini uning brauzerida saqlaydi; paket qoʻshish uchun server kerak.",
+  "admin.panel.title": "SCORM kurslari",
+  "admin.panel.group": "Kontent",
+  "merlin.scorm-add-course.option.title": "SCORM kursi qoʻshish",
+  "merlin.scorm-add-course.option.value.placeholder": "Ushbu saytdan kurs toping"
+}

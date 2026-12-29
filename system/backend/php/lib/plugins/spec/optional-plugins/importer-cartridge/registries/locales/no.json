@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importer fra en læringsplattform (Common Cartridge)",
+  "plugin.description": "Gjør en Common Cartridge-kurseksport (.imscc) fra Canvas eller en annen læringsplattform om til et nytt nettsted."
+}

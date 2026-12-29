@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "له سمونګر څخه په Unsplash کې لټون وکړئ او آزاد انځورونه ځای پر ځای کړئ. د لاسرسي کیلي په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د Unsplash د لاسرسي کیلي",
+  "settings.apiKey.description": "په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي"
+}

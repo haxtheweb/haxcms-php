@@ -1,0 +1,8 @@
+{
+  "plugin.title": "មើល",
+  "plugin.description": "រក្សាទុកបញ្ជីទំព័រ ស្លាក និងប្រភពផ្សេងទៀតរបស់គេហទំព័រ ដើម្បីឱ្យទំព័រណាមួយអាចបង្ហាញបាន។",
+  "plugin.staticFallback": "ច្បាប់ចម្លងឋិតិវន្តបង្ហាញអ្វីដែលមាននៅពេលបោះពុម្ពផ្សាយចុងក្រោយ។",
+  "admin.panel.title": "មើល",
+  "admin.panel.group": "ខ្លឹមសារ",
+  "dashboard.views-menu.label": "មើល"
+}

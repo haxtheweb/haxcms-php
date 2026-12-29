@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Tafuta kwenye Flickr kutoka kwenye kihariri na uingize picha, zilizochujwa kwa leseni. Ufunguo wa API hubaki kwenye seva.",
+  "settings.apiKey.title": "Ufunguo wa API wa Flickr",
+  "settings.apiKey.description": "Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari"
+}

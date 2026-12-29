@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "کله چې کومه پاڼه یا سایټ بدل شي، ستاسو خپلو URLونو ته لاسلیک شوی JSON پیغام لیږي.",
+  "settings.endpoints.title": "لیږل دې ته",
+  "settings.endpoints.description": "په هره کرښه کې یو https URL",
+  "settings.secret.title": "د لاسلیک راز",
+  "settings.secret.description": "هر پیغام X-HAX-Signature: sha256=<HMAC of the body> له ځان سره لري"
+}

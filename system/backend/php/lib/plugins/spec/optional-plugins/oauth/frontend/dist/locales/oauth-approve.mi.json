@@ -1,0 +1,19 @@
+{
+  "signIn": "Takiuru",
+  "userName": "Ingoa kaiwhakamahi",
+  "password": "Kupuhipa",
+  "wrongPassword": "Kāore i tika taua ingoa kaiwhakamahi me te kupuhipa.",
+  "notReached": "Kāore i taea te toro atu ki tēnei pae. Whakamātau anō.",
+  "signInToContinue": "Takiuru kia haere tonu",
+  "appWants": "Kei te hiahia tētahi taupānga ki te whakamahi i tēnei pae hei a koe. Takiuru kia kite i āna tono.",
+  "cannotApprove": "Kāore e taea te whakaae i tēnei tono",
+  "nothingApproved": "Kāore he mea i whakaaetia. Ka taea e koe te kati i tēnei whārangi.",
+  "approve": "Whakaae",
+  "doNotApprove": "Kaua e whakaae",
+  "approved": "Kua whakaaetia",
+  "notApproved": "Kāore i whakaaetia",
+  "goingBack": "E whakahoki ana i a koe ki te taupānga.",
+  "answerNotReached": "Kāore tērā i tae ki tēnei pae. Whakamātau anō.",
+  "letApp": "Tukua a {app} ki te whakamahi i tēnei pae hei a koe?",
+  "ifYouApprove": "Ki te whakaae koe, ka hoki koe ki {address}. Nā te taupānga anō tōna ingoa i hoatu; kāore tēnei pae i tirotiro. Ka taea e koe te tango i tēnei whakaaetanga i ngā wā katoa i Ngā mono, OAuth."
+}

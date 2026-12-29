@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Flytja inn front matter (YAML, TOML, JSON)",
+  "plugin.description": "Les front matter síðna og stillingar vefsins (YAML, TOML eða JSON) sem gögn, fyrir vefinnflutningstólin."
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kursus",
+    "description": "SCORM-õppetund, mida esitatakse lehel ja mis jätab meelde iga õppija järje ja tulemuse."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pealkiri",
+        "description": "Kuvatakse kursuse kohal. Jäta tühjaks, et kasutada paketi enda pealkirja."
+      },
+      {
+        "property": "shape",
+        "title": "Kuju",
+        "description": "Ala kuju, milles kursust esitatakse.",
+        "options": {
+          "wide": "Lai (16:9)",
+          "classic": "Klassikaline (4:3)",
+          "tall": "Kõrge, keritava kursuse jaoks"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kursuse ID",
+        "description": "Millist selle saidi SCORM-kursust siin näidatakse. Lisa kursus Merlinist käsuga Lisa SCORM-kursus."
+      }
+    ]
+  }
+}

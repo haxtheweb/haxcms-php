@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Eventos",
+  "plugin.description": "Reúne los eventos y lugares de un sitio en un solo lugar, los muestra en cualquier página y permite suscribirse desde el calendario de cada persona.",
+  "plugin.staticFallback": "Las copias estáticas muestran los eventos e incluyen los archivos de calendario tal como estaban en la última publicación; para editar eventos se necesita el servidor.",
+  "settings.timeZone.title": "Zona horaria",
+  "settings.timeZone.description": "La zona en la que se escriben y muestran las horas, como America/New_York",
+  "admin.panel.title": "Eventos",
+  "admin.panel.group": "Contenido"
+}

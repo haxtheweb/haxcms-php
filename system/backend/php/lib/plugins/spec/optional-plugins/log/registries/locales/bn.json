@@ -1,0 +1,17 @@
+{
+  "plugin.title": "লগ",
+  "plugin.description": "HAXcms ও তার প্লাগইনগুলোর সার্ভার-দিকের সতর্কতা ও ত্রুটির ইতিহাস রাখে, সঙ্গে সেটি পাতা ধরে দেখা, মোছা ও এক্সপোর্ট করার একটি স্ক্রিন দেয়।",
+  "settings.maxEntries.title": "যতগুলো এন্ট্রি রাখা হবে",
+  "settings.maxEntries.description": "এর বেশি হলে সবচেয়ে পুরোনো এন্ট্রি বাদ দেওয়া হয়",
+  "settings.level.title": "সর্বনিম্ন যে স্তর রাখা হবে",
+  "settings.level.description": "ডিফল্টভাবে সতর্কতা ও ত্রুটি; ‘তথ্য’ সবকিছু রাখে, কাজ করার সময় লোকাল ইনস্টল নজরে রাখার জন্য",
+  "settings.level.options.info": "তথ্য",
+  "settings.level.options.warn": "সতর্কতা",
+  "settings.level.options.error": "ত্রুটি",
+  "settings.traces.title": "ট্রেস রেকর্ড করুন",
+  "settings.traces.description": "প্রতিটি লেনদেনের ট্রেস রাখুন: প্রতিটি হুক, স্টোরেজ স্কোপ, সাইট লক এবং পড়া বা লেখা প্রতিটি ফাইল। কাজ করার সময় লোকাল ইনস্টল বা টেস্ট ডিপ্লয়মেন্টের জন্য; ডিফল্টভাবে বন্ধ",
+  "settings.maxTraces.title": "যতগুলো ট্রেস রাখা হবে",
+  "settings.maxTraces.description": "এর বেশি হলে সবচেয়ে পুরোনো ট্রেস বাদ দেওয়া হয়",
+  "admin.panel.title": "লগ",
+  "admin.panel.group": "প্রশাসন"
+}

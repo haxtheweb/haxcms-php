@@ -1,0 +1,17 @@
+{
+  "loading": "{name} wird geladen…",
+  "error": "„{name}“ konnte nicht geladen werden. Prüfe den Namen oder die Nummer.",
+  "empty": "Wähle ein Pokémon nach Name oder Nummer.",
+  "hp": "KP",
+  "number": "Nummer {n}",
+  "artwork": "Illustration von {name}",
+  "showBack": "Werte anzeigen",
+  "showFront": "Vorderseite anzeigen",
+  "cry": "Ruf abspielen",
+  "stats": "Basiswerte",
+  "abilities": "Fähigkeiten",
+  "hidden": "versteckt",
+  "height": "Größe",
+  "weight": "Gewicht",
+  "types": "Typen"
+}

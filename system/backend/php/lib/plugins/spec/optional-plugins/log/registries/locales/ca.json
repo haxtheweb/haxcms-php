@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Registre",
+  "plugin.description": "Manté un historial dels advertiments i errors del servidor de HAXcms i dels seus connectors, amb una pantalla per recórrer-lo, suprimir-lo i exportar-lo.",
+  "settings.maxEntries.title": "Entrades a conservar",
+  "settings.maxEntries.description": "Més enllà d'aquest nombre, s'eliminen les entrades més antigues",
+  "settings.level.title": "Nivell mínim que es conserva",
+  "settings.level.description": "Advertiments i errors per defecte; «Informació» ho conserva tot, per vigilar una instal·lació local mentre treballeu",
+  "settings.level.options.info": "Informació",
+  "settings.level.options.warn": "Advertiments",
+  "settings.level.options.error": "Errors",
+  "settings.traces.title": "Enregistra traces",
+  "settings.traces.description": "Conserva la traça de cada transacció: cada hook, l'àmbit d'emmagatzematge, el bloqueig del lloc i cada fitxer llegit o escrit. Per a una instal·lació local o un desplegament de prova mentre treballeu; desactivat per defecte",
+  "settings.maxTraces.title": "Traces a conservar",
+  "settings.maxTraces.description": "Més enllà d'aquest nombre, s'eliminen les traces més antigues",
+  "admin.panel.title": "Registre",
+  "admin.panel.group": "Administració"
+}

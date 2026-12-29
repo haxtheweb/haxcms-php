@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Denník",
+  "plugin.description": "Uchováva históriu serverových upozornení a chýb z HAXcms a jeho doplnkov, s obrazovkou na prechádzanie, mazanie a export.",
+  "settings.maxEntries.title": "Počet uchovávaných záznamov",
+  "settings.maxEntries.description": "Najstaršie záznamy nad tento počet sa zahadzujú",
+  "settings.level.title": "Najnižšia uchovávaná úroveň",
+  "settings.level.description": "Predvolene upozornenia a chyby; úroveň informácií uchováva všetko, na sledovanie lokálnej inštalácie počas práce",
+  "settings.level.options.info": "Informácia",
+  "settings.level.options.warn": "Upozornenia",
+  "settings.level.options.error": "Chyby",
+  "settings.traces.title": "Zaznamenávať trasovanie",
+  "settings.traces.description": "Uchovávať trasovanie každej transakcie: každý hook, rozsah úložiska, zámok webu a každý prečítaný alebo zapísaný súbor. Pre lokálnu inštaláciu alebo testovacie nasadenie počas práce; predvolene vypnuté",
+  "settings.maxTraces.title": "Počet uchovávaných trasovaní",
+  "settings.maxTraces.description": "Najstaršie trasovania nad tento počet sa zahadzujú",
+  "admin.panel.title": "Denník",
+  "admin.panel.group": "Správa"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "د خپرولو مهالویش جوړوونکی",
+  "plugin.description": "پاڼې د لیکوالانو په ټاکلو وختونو کې خپروي او له خپرېدو یې باسي.",
+  "settings.timeZone.title": "د وخت سیمه",
+  "settings.timeZone.description": "هغه سیمه چې ستاسو لیکلي وختونه پکې دي، لکه America/New_York",
+  "admin.panel.title": "د خپرولو مهالویش جوړوونکی",
+  "admin.panel.group": "منځپانګه"
+}

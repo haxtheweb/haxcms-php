@@ -1,0 +1,7 @@
+{
+  "plugin.title": "מצב תחזוקה",
+  "plugin.description": "מציג למבקרים דף תחזוקה ומשהה פעולות תוספים ומשימות מתוזמנות בזמן שמנהלי המערכת עובדים.",
+  "settings.on.title": "מצב תחזוקה פעיל",
+  "settings.message.title": "הודעה למבקרים",
+  "settings.pauseJobs.title": "השהיית משימות מתוזמנות"
+}

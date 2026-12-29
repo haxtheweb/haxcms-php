@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Nemi bidiyoyi a YouTube daga editan shafi ka saka su, kuma ka ga tsawonsu da rubutun maganarsu a Rahotanni. Maɓallin API yana zama a sabar.",
+  "settings.apiKey.title": "Maɓallin API na YouTube Data",
+  "settings.apiKey.description": "Daga na'urar sarrafa Google Cloud (YouTube Data API v3). Ana ajiye shi a sabar; ba a taɓa aika shi zuwa burauza."
+}

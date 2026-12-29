@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz iz alata Astro",
+  "plugin.description": "Pretvara Astro ili Starlight web-mjesto (GitHub repozitorij ili njegov zip) u novo web-mjesto."
+}

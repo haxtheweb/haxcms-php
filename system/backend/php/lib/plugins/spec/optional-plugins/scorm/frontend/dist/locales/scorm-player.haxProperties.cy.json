@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Cwrs SCORM",
+    "description": "Gwers SCORM sy'n chwarae ar y dudalen ac yn cadw lle a chanlyniad pob dysgwr."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Teitl",
+        "description": "Yn cael ei ddangos uwchben y cwrs. Gadewch yn wag ar gyfer y teitl y mae'r pecyn yn ei roi iddo'i hun."
+      },
+      {
+        "property": "shape",
+        "title": "Siâp",
+        "description": "Siâp yr ardal y mae'r cwrs yn chwarae ynddi.",
+        "options": {
+          "wide": "Llydan (16:9)",
+          "classic": "Clasurol (4:3)",
+          "tall": "Tal, ar gyfer cwrs sy'n sgrolio"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID y cwrs",
+        "description": "Pa un o gyrsiau SCORM y wefan hon y mae hwn yn ei ddangos. Ychwanegwch un o Merlin gydag Ychwanegu cwrs SCORM."
+      }
+    ]
+  }
+}

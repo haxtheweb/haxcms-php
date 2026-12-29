@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Uvoz front matter podataka (YAML, TOML, JSON)",
+  "plugin.description": "Čita front matter stranica i konfiguraciju web-mjesta (YAML, TOML ili JSON) kao podatke, za uvoznike web-mjesta."
+}

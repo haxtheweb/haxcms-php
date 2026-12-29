@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Digwyddiadau",
+  "plugin.description": "Yn cadw digwyddiadau a lleoliadau gwefan mewn un lle, yn eu dangos ar unrhyw dudalen ac yn gadael i bobl danysgrifio yn eu calendr eu hunain.",
+  "plugin.staticFallback": "Mae copïau statig yn dangos y digwyddiadau ac yn cario'r ffeiliau calendr fel yr oeddent adeg y cyhoeddi diwethaf; mae golygu digwyddiadau angen y gweinydd.",
+  "settings.timeZone.title": "Cylchfa amser",
+  "settings.timeZone.description": "Y gylchfa y caiff amseroedd eu teipio a'u dangos ynddi, fel America/New_York",
+  "admin.panel.title": "Digwyddiadau",
+  "admin.panel.group": "Cynnwys"
+}

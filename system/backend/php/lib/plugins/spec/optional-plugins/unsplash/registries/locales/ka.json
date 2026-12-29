@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "ეძებს Unsplash-ზე რედაქტორიდან და სვამს ღია ფოტოებს. წვდომის გასაღები სერვერზე რჩება.",
+  "settings.apiKey.title": "Unsplash-ის წვდომის გასაღები",
+  "settings.apiKey.description": "ინახება სერვერზე; ბრაუზერებს არასოდეს ეგზავნება"
+}

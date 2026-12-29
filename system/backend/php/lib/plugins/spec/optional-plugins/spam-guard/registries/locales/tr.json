@@ -1,0 +1,7 @@
+{
+  "plugin.title": "İstenmeyen ileti koruması",
+  "plugin.description": "Çok fazla bağlantı içeren yorumları reddeder, engellenen sözcükler içerenleri incelemeye alır.",
+  "settings.maxLinks.title": "Bir yorumda izin verilen bağlantı sayısı",
+  "settings.blockedWords.title": "Şunları içeren yorumları beklet",
+  "settings.blockedWords.description": "Her satıra bir sözcük veya ifade; eşleşen yorumlar inceleme bekler"
+}

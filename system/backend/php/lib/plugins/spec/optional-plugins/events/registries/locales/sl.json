@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Dogodki",
+  "plugin.description": "Hrani dogodke in prizorišča spletnega mesta na enem mestu, jih prikazuje na poljubni strani in ljudem omogoča naročanje nanje v lastnem koledarju.",
+  "plugin.staticFallback": "Statične kopije prikazujejo dogodke in vsebujejo koledarske datoteke, kakršne so bile ob zadnji objavi; za urejanje dogodkov je potreben strežnik.",
+  "settings.timeZone.title": "Časovni pas",
+  "settings.timeZone.description": "Pas, v katerem se časi vnašajo in prikazujejo, na primer America/New_York",
+  "admin.panel.title": "Dogodki",
+  "admin.panel.group": "Vsebina"
+}

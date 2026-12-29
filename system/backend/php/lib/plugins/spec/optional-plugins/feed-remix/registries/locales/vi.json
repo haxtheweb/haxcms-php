@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Gom các bài mới nhất từ nguồn cấp RSS và Atom của trang web khác vào một chế độ xem.",
+  "plugin.staticFallback": "Bản sao tĩnh hiển thị những gì có ở lần xuất bản cuối.",
+  "settings.feeds.title": "Nguồn cấp",
+  "settings.feeds.description": "Mỗi dòng là địa chỉ của một nguồn cấp RSS hoặc Atom",
+  "settings.minutes.title": "Số phút giữa các lần kiểm tra",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Nội dung"
+}

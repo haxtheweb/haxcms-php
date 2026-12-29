@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ukukhipha nge-rsync",
+  "plugin.description": "Ikopisha isayithi kuseva yakho yewebhu nge-rsync, ngenkinobho ethi \"Deploy now\" noma ngemva kokulondoloza ngakunye.",
+  "settings.target.title": "Indawo okuyiwa kuyo",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Imbobo ye-SSH",
+  "settings.privateKey.title": "Ukhiye oyimfihlo we-SSH",
+  "settings.privateKey.description": "Ugcinwa kuseva kuphela futhi awuphindi uboniswe",
+  "settings.deployOnCommit.title": "Khipha ngemva kokulondoloza ngakunye",
+  "settings.deployOnCommit.description": "Ikopisha isayithi njalo lapho kulondolozwa ushintsho",
+  "settings.dryRun.title": "Ukuzama okungashintshi lutho",
+  "settings.dryRun.description": "Bonisa obekuzokopishwa ngaphandle kokukopisha",
+  "admin.panel.title": "Ukukhipha nge-rsync",
+  "admin.panel.group": "Ukushicilela"
+}

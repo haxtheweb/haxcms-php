@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Membolehkan aplikasi lain bertindak bagi pihak seseorang menggunakan token yang diluluskan oleh orang itu, berskop dan boleh ditarik balik, sebagai ganti kata laluan mereka.",
+  "settings.issuer.title": "URL pengeluar token",
+  "settings.issuer.description": "URL asas awam HAXcms ini (https://cms.example.edu). Wajib: teras belum mempunyai URL awam peringkat sistem untuk dibaca",
+  "settings.accessTokenMinutes.title": "Tempoh hayat token akses (minit)",
+  "settings.accessTokenMinutes.description": "Sengaja singkat; aplikasi mendapatkan token baharu sendiri",
+  "settings.refreshTokenDays.title": "Tempoh hayat token segar semula (hari)",
+  "settings.refreshTokenDays.description": "Setiap penggunaan menggantikan token segar semula (penggiliran)",
+  "settings.dynamicRegistration.title": "Benarkan aplikasi mendaftarkan diri",
+  "settings.dynamicRegistration.description": "RFC 7591. Diperlukan oleh penyambung yang tidak boleh didaftarkan terlebih dahulu; dimatikan sehingga anda memilih untuk menghidupkannya",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Pentadbiran"
+}

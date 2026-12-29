@@ -1,0 +1,17 @@
+{
+  "plugin.title": "تبصرا",
+  "plugin.description": "پڙهندڙن کي صفحي جي آخر ۾ تبصرو ڪرڻ ڏئي ٿو. گهمندڙن جا تبصرا ايڊيٽر جي منظوريءَ تائين انتظار ۾ رهن ٿا.",
+  "plugin.staticFallback": "جامد ڪاپيون منظور ٿيل تبصرا ائين ئي ڏيکارين ٿيون جيئن اشاعت وقت هئا؛ تبصرا موڪلڻ ۽ نگرانيءَ لاءِ سرور گهرجي.",
+  "settings.guestComments.title": "گهمندڙ تبصرو ڪري سگهن ٿا",
+  "settings.guestComments.description": "جيڪي ماڻهو سائن ان ناهن سي نالي سان تبصرو ڪري سگهن ٿا. انهن جا تبصرا هميشه نظرثانيءَ جو انتظار ڪن ٿا",
+  "settings.moderation.title": "نوان تبصرا نظرثانيءَ لاءِ روڪيو",
+  "settings.moderation.description": "سائن ان ٿيل جيڪي ماڻهو ايڊيٽر ناهن، انهن جا تبصرا پڻ انتظار ڪن ٿا",
+  "settings.anonymousRead.title": "گهمندڙ تبصرا پڙهي سگهن ٿا",
+  "settings.anonymousRead.description": "جيڪي ماڻهو سائن ان ناهن سي منظور ٿيل تبصرا ڏسن ٿا",
+  "settings.snapshot.title": "شايع ٿيل صفحن ۾ منظور ٿيل تبصرا شامل ڪريو",
+  "settings.snapshot.description": "جامد هوسٽنگ تبصرا ائين ئي ڏيکاري ٿي جيئن اشاعت وقت هئا",
+  "settings.maxPerHour.title": "هر ڪلاڪ ۾ گهمندڙن جا تبصرا",
+  "settings.maxPerHour.description": "سڄي سائيٽ هڪ ڪلاڪ ۾ وڌ ۾ وڌ ايترا وٺي ٿي؛ 0 معنيٰ ڪا حد ناهي",
+  "admin.panel.title": "تبصرا",
+  "admin.panel.group": "مواد"
+}

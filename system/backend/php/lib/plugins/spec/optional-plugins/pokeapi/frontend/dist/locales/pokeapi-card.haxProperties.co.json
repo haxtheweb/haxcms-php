@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Carta Pokémon",
+    "description": "Un Pokémon cum'è carta interattiva chì si volta per mustrà e so statistiche, da PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nome o numeru (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Principià da u latu di e statistiche",
+        "description": "I lettori ponu sempre vultà a carta"
+      },
+      {
+        "attribute": "lang",
+        "title": "Lingua di u testu di a carta",
+        "description": "Nomi, spezia è testu di u ghjocu; a lingua di a pagina quandu u campu hè viotu",
+        "options": {
+          "": "Lingua di a pagina"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Indirizzu di PokeAPI",
+        "description": "Solu per una copia di PokeAPI ospitata da voi chì ùn dumanda micca chjave (e carte si caricanu in i navigatori di i lettori)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Voti yofulumira",
+  "plugin.description": "Gawo la voti lomwe mavoti ake amawerengedwa pa seva, ndi zotsatira za ophunzira voti ikalola komanso kuyambiranso kwa akonzi.",
+  "plugin.staticFallback": "Makope osasintha amaonetsabe voti ndipo amasunga voti ya wowerenga mu msakatuli umenewo; kuwerenga mavoti ndi kuonetsa zotsatira kumafuna seva.",
+  "settings.anonymousVoting.title": "Lolani alendo avote osalowa",
+  "settings.anonymousVoting.description": "Yayatsidwa: msakatuli wa mlendo umalandira key yongopangidwa mwachisawawa kuti msakatuli umodzi uwerengedwe kamodzi (imasungidwa ngati hash yokha). Yazimitsidwa: anthu olowa okha ndi omwe atha kuvota",
+  "settings.maxPerHour.title": "Mavoti ambiri kwambiri pa ola limodzi",
+  "settings.maxPerHour.description": "Chitetezo ku chigumula cha mauthenga pa webusayiti yonse, owerengedwa osalemba amene wavota. 0 imachizimitsa",
+  "admin.panel.title": "Voti yofulumira",
+  "admin.panel.group": "Zomwe zili mkati",
+  "dashboard.quick-poll-clear.label": "Chotsani mavoti",
+  "dashboard.quick-poll-clear.action.confirm": "Muchotse voti iliyonse m'mavoti a pa tsamba ili? Anthu atha kuvotanso pambuyo pake.",
+  "dashboard.quick-poll-clear.action.done": "Mavoti {{cleared}} achotsedwa",
+  "dashboard.quick-poll-insights.label": "Mavoti",
+  "dashboard.quick-poll-insights.action.title": "Zotsatira za voti",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Mavoti omwe ali ndi ovota"
+}

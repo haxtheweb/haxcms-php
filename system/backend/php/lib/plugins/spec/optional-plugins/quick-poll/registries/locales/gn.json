@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ñeporandu pya'e",
+  "plugin.description": "Ñeporandu bloque ivóto oñeipapáva servidor-pe, osẽva reheve temimbo'ekuérape g̃uarã ñeporandu oheja vove ha ñemboguejey mbosako'iharakuérape g̃uarã.",
+  "plugin.staticFallback": "Kópia estática ohechauka gueteri ñeporandu ha oñongatu moñe'ẽhára voto upe navegador-pe; voto ñeipapa ha osẽva jehechauka oikotevẽ servidor.",
+  "settings.anonymousVoting.title": "Eheja tenda rechahára ovota oike'ỹre",
+  "settings.anonymousVoting.description": "Hendy: tenda rechahára navegador ohupyty peteĩ clave aleatoria peteĩ navegador oñeipapa hag̃ua peteĩ jey (oñeñongatu hash-ramo añoite). Ogue: tapicha oikéva añoite ikatu ovota",
+  "settings.maxPerHour.title": "Voto hetaveha peteĩ aravópe",
+  "settings.maxPerHour.description": "Marandu ryrýi jokoha tenda tuichakuépe, oñeipapa oñeñongatu'ỹre máva ovota. 0 ombogue",
+  "admin.panel.title": "Ñeporandu pya'e",
+  "admin.panel.group": "Tetepy",
+  "dashboard.quick-poll-clear.label": "Embogue ñeporandu voto",
+  "dashboard.quick-poll-clear.action.confirm": "Emboguépa opaite voto ko kuatiarogue ñeporandukuérape? Tapichakuéra ikatu ovota jey upe rire.",
+  "dashboard.quick-poll-clear.action.done": "Oñemboguéma {{cleared}} voto",
+  "dashboard.quick-poll-insights.label": "Ñeporandu",
+  "dashboard.quick-poll-insights.action.title": "Ñeporandu osẽva",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ñeporandu orekóva voto"
+}

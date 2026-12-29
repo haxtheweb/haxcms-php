@@ -1,0 +1,17 @@
+{
+  "loading": "{name} wurdt laden…",
+  "error": "“{name}” koe net laden wurde. Kontrolearje de namme of it nûmer.",
+  "empty": "Kies in Pokémon op namme of nûmer.",
+  "hp": "HP",
+  "number": "Nûmer {n}",
+  "artwork": "Tekening fan {name}",
+  "showBack": "Statistiken toane",
+  "showFront": "Foarkant toane",
+  "cry": "Rop ôfspylje",
+  "stats": "Basisstatistiken",
+  "abilities": "Feardichheden",
+  "hidden": "ferburgen",
+  "height": "Hichte",
+  "weight": "Gewicht",
+  "types": "Typen"
+}

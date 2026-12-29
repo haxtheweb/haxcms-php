@@ -1,0 +1,17 @@
+{
+  "loading": "{name} waa la soo rarayaa…",
+  "error": "Lama soo rari karin “{name}”. Hubi magaca ama lambarka.",
+  "empty": "Pokémon ku dooro magac ama lambar.",
+  "hp": "HP",
+  "number": "Lambarka {n}",
+  "artwork": "Sawir-gacmeedka {name}",
+  "showBack": "Muuji tirakoobka",
+  "showFront": "Muuji dhanka hore",
+  "cry": "Daar qaylada",
+  "stats": "Tirakoobka aasaasiga ah",
+  "abilities": "Awoodaha",
+  "hidden": "qarsoon",
+  "height": "Dherer",
+  "weight": "Miisaan",
+  "types": "Noocyada"
+}

@@ -1,0 +1,7 @@
+stores:
+  - id: views          # travels with the site and is published: a view never holds anything private
+    scope: site
+    file: views.json
+  - id: files          # which views have a file, so one no page shows any more is emptied, not left stale
+    scope: site
+    file: files.json

@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Na-achịkọta ozi kacha ọhụrụ sitere na ntinye RSS na Atom nke saịtị ndị ọzọ n'otu nlele.",
+  "plugin.staticFallback": "Oyiri na-agbanweghị agbanwe na-egosi ihe dị ebe ahụ na mbipụta ikpeazụ.",
+  "settings.feeds.title": "Ntinye ozi",
+  "settings.feeds.description": "Adreesị otu ntinye RSS ma ọ bụ Atom n'ahịrị ọ bụla",
+  "settings.minutes.title": "Nkeji n'etiti nlele",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Ọdịnaya"
+}

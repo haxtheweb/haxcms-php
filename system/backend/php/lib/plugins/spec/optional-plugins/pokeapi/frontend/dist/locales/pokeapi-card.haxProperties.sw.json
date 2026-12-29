@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kadi ya Pokémon",
+    "description": "Pokémon kama kadi shirikishi inayogeuka kuonyesha takwimu zake, kutoka PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Jina au nambari (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Anza kwenye upande wa takwimu",
+        "description": "Wasomaji bado wanaweza kugeuza kadi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Lugha ya maneno ya kadi",
+        "description": "Majina, aina na maandishi ya mchezo; lugha ya ukurasa ikiachwa tupu",
+        "options": {
+          "": "Lugha ya ukurasa"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Anwani ya PokeAPI",
+        "description": "Kwa nakala ya PokeAPI unayoipangisha mwenyewe isiyohitaji ufunguo pekee (kadi hupakiwa kwenye vivinjari vya wasomaji)"
+      }
+    ]
+  }
+}

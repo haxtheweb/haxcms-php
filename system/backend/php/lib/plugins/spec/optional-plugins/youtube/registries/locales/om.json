@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Gulaalaa keessaa YouTube irraa barbaada, viidiyoowwan galcha, dheerinaa fi barreeffama jalaa isaaniis Gabaasota keessatti agarsiisa. Furtuun API sarvara irratti hafa.",
+  "settings.apiKey.title": "Furtuu YouTube Data API",
+  "settings.apiKey.description": "Koonsoolii Google Cloud irraa (YouTube Data API v3). Sarvara irratti kuufama; gara biraawzaroota gonkumaa hin ergamu."
+}

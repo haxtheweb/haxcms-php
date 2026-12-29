@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vidoj",
+  "plugin.description": "Konservas listojn de paĝoj, etikedoj kaj aliaj fontoj de retejo, por ke ajna paĝo montru ilin.",
+  "plugin.staticFallback": "Statikaj kopioj montras tion, kio estis tie je la lasta publikigo.",
+  "admin.panel.title": "Vidoj",
+  "admin.panel.group": "Enhavo",
+  "dashboard.views-menu.label": "Vidoj"
+}

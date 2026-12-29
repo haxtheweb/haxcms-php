@@ -1,0 +1,15 @@
+{
+  "plugin.title": "په rsync ځای پرځای کول",
+  "plugin.description": "سایټ د rsync په وسیله ستاسو خپل ویب سرور ته کاپي کوي، د «Deploy now» له تڼۍ یا له هر خوندي کولو وروسته.",
+  "settings.target.title": "مقصد",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH پورټ",
+  "settings.privateKey.title": "د SSH خصوصي کیلي",
+  "settings.privateKey.description": "یوازې په سرور کې ساتل کېږي او بیا هېڅکله نه ښودل کېږي",
+  "settings.deployOnCommit.title": "له هر خوندي کولو وروسته ځای پرځای کول",
+  "settings.deployOnCommit.description": "هر ځل چې بدلون خوندي شي سایټ کاپي کوي",
+  "settings.dryRun.title": "ازمایښتي چلول",
+  "settings.dryRun.description": "پرته له کاپي کولو وښيئ چې څه به کاپي شي",
+  "admin.panel.title": "په rsync ځای پرځای کول",
+  "admin.panel.group": "خپرول"
+}

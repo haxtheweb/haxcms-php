@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Begivenheder",
+    "description": "Dette websteds begivenheder: det kommende, en dagsorden, en måned eller en enkelt begivenhed, altid opdateret."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Overskrift",
+        "description": "Hvad dette program hedder."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "Kommende er en kort liste; en dagsorden grupperer begivenheder efter dag; en måned er en kalender.",
+        "options": {
+          "upcoming": "Kommende",
+          "agenda": "Dagsorden",
+          "month": "Måned",
+          "event": "Én begivenhed"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gruppe",
+        "description": "Kun dette hold, denne sektion eller dette spor, skrevet som på skærmen Begivenheder. Tomt viser alle."
+      },
+      {
+        "property": "category",
+        "title": "Kategori",
+        "description": "Kun denne kategori. Tomt viser alle."
+      },
+      {
+        "property": "limit",
+        "title": "Hvor mange",
+        "description": "Det højeste antal begivenheder, der vises på én gang."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Begivenhed",
+        "description": "Til Én begivenhed: dens id. Tomt viser den næste."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Skjul abonnementslinket"
+      }
+    ]
+  }
+}

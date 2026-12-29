@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Пошук покемонів з редактора та вставлення їх як інтерактивних карток із характеристиками, здібностями й криками.",
+  "settings.apiBase.title": "Адреса PokeAPI",
+  "settings.apiBase.description": "Залиште https://pokeapi.co/api/v2, якщо у вас немає власної копії PokeAPI",
+  "settings.apiKey.title": "Ключ дзеркала",
+  "settings.apiKey.description": "Лише для самостійно розміщеного дзеркала, яке його вимагає. Самому PokeAPI ключ не потрібен. Зберігається на сервері, надсилається лише на дзеркало",
+  "settings.apiKeyHeader.title": "Заголовок для ключа дзеркала",
+  "settings.apiKeyHeader.description": "Заголовок запиту, з якого дзеркало зчитує ключ",
+  "settings.cacheHours.title": "Скільки зберігати список покемонів (години)",
+  "settings.cacheHours.description": "PokeAPI просить клієнтів кешувати дані. Пошук іде за збереженим списком, доки він не стане старшим за цей термін"
+}

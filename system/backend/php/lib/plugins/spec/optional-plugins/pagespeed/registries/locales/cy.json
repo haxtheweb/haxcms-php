@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Sgoriau PageSpeed",
+  "plugin.description": "Yn dangos sgoriau Lighthouse Google ar gyfer cyflymder, hygyrchedd, arferion gorau ac SEO yn y gosodiadau SEO. Mae angen allwedd API Google am ddim, sy'n aros ar y gweinydd.",
+  "settings.apiKey.title": "Allwedd API PageSpeed Insights",
+  "settings.apiKey.description": "Am ddim o gonsol Google Cloud: trowch yr API PageSpeed Insights ymlaen, yna crëwch allwedd. Cyfyngwch yr allwedd i'r API hwnnw. Yn cael ei chadw ar y gweinydd; byth yn cael ei hanfon i borwyr."
+}

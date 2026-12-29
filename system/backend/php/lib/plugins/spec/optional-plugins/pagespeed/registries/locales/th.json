@@ -1,0 +1,6 @@
+{
+  "plugin.title": "คะแนน PageSpeed",
+  "plugin.description": "แสดงคะแนน Lighthouse ของ Google ด้านความเร็ว การช่วยการเข้าถึง แนวทางปฏิบัติที่ดีที่สุด และ SEO ในการตั้งค่า SEO ต้องใช้คีย์ API ของ Google ซึ่งขอได้ฟรี และคีย์จะอยู่บนเซิร์ฟเวอร์เท่านั้น",
+  "settings.apiKey.title": "คีย์ API ของ PageSpeed Insights",
+  "settings.apiKey.description": "ขอได้ฟรีจากคอนโซล Google Cloud: เปิด PageSpeed Insights API แล้วสร้างคีย์ จำกัดคีย์ให้ใช้ได้กับ API นั้นเท่านั้น เก็บไว้บนเซิร์ฟเวอร์ ไม่ส่งไปยังเบราว์เซอร์เลย"
+}

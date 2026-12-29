@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ડિપ્લોય",
+  "plugin.description": "rsync વડે સાઇટને તમારા પોતાના વેબ સર્વર પર કૉપિ કરે છે, “Deploy now” બટનથી અથવા દરેક વાર સાચવ્યા પછી.",
+  "settings.target.title": "ગંતવ્ય",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH પોર્ટ",
+  "settings.privateKey.title": "SSH ખાનગી કી",
+  "settings.privateKey.description": "ફક્ત સર્વર પર સંગ્રહિત અને ફરી ક્યારેય બતાવાતી નથી",
+  "settings.deployOnCommit.title": "દરેક વાર સાચવ્યા પછી ડિપ્લોય કરો",
+  "settings.deployOnCommit.description": "દરેક વાર ફેરફાર સચવાય ત્યારે સાઇટ કૉપિ કરે છે",
+  "settings.dryRun.title": "ડ્રાય રન",
+  "settings.dryRun.description": "કૉપિ કર્યા વિના શું કૉપિ થશે તે બતાવો",
+  "admin.panel.title": "rsync ડિપ્લોય",
+  "admin.panel.group": "પ્રકાશન"
+}

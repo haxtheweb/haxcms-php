@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS, Atom ഫീഡുകൾ",
+  "plugin.description": "വായനക്കാർക്ക് സൈറ്റ് പിന്തുടരാനായി, ഏറ്റവും പുതിയ പേജുകളടങ്ങിയ rss.xml, atom.xml എന്നിവ പ്രസിദ്ധീകരിക്കുന്നു.",
+  "settings.limit.title": "ഫീഡിലെ പേജുകൾ",
+  "settings.limit.description": "സൃഷ്ടിച്ച തീയതി പ്രകാരം ഏറ്റവും പുതിയ പേജുകൾ",
+  "settings.fullContent.title": "Atom-ൽ പേജിന്റെ മുഴുവൻ ഉള്ളടക്കം",
+  "settings.fullContent.description": "ഓഫാണെങ്കിൽ: Atom-ൽ സംഗ്രഹം മാത്രം"
+}

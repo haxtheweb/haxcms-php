@@ -1,0 +1,4 @@
+{
+  "plugin.title": "front matter አስመጣ (YAML, TOML, JSON)",
+  "plugin.description": "ለድረ-ገጽ አስመጪዎች የገጾችን front matter እና የድረ-ገጹን ውቅር (YAML፣ TOML ወይም JSON) እንደ ውሂብ ያነባል።"
+}

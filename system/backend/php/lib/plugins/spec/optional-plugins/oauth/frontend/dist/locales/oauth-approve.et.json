@@ -1,0 +1,19 @@
+{
+  "signIn": "Logi sisse",
+  "userName": "Kasutajanimi",
+  "password": "Parool",
+  "wrongPassword": "See kasutajanimi ja parool ei sobinud.",
+  "notReached": "Selle saidiga ei saanud ühendust. Proovi uuesti.",
+  "signInToContinue": "Jätkamiseks logi sisse",
+  "appWants": "Rakendus soovib seda saiti sinu nimel kasutada. Logi sisse, et näha, mida see küsib.",
+  "cannotApprove": "Seda taotlust ei saa kinnitada",
+  "nothingApproved": "Midagi ei kinnitatud. Võid selle lehe sulgeda.",
+  "approve": "Kinnita",
+  "doNotApprove": "Ära kinnita",
+  "approved": "Kinnitatud",
+  "notApproved": "Ei kinnitatud",
+  "goingBack": "Viime sind rakendusse tagasi.",
+  "answerNotReached": "See ei jõudnud sellele saidile. Proovi uuesti.",
+  "letApp": "Kas lubada rakendusel {app} seda saiti sinu nimel kasutada?",
+  "ifYouApprove": "Kui kinnitad, lähed tagasi aadressile {address}. Rakendus esitas oma nime ise; see sait pole seda kontrollinud. Saad selle loa igal ajal tagasi võtta jaotises Pluginad, OAuth."
+}

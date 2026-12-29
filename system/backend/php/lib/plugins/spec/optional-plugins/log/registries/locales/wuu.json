@@ -1,0 +1,17 @@
+{
+  "plugin.title": "日志",
+  "plugin.description": "保存 HAXcms 搭伊个插件辣服务器端出个警告搭错误记录，还有一个界面好翻页看、删脱、导出。",
+  "settings.maxEntries.title": "保留几条",
+  "settings.maxEntries.description": "超过搿个数就删脱顶老个",
+  "settings.level.title": "记录个最低级别",
+  "settings.level.description": "默认记警告搭错误；“信息”啥侪记，做事体辰光好看牢本地安装",
+  "settings.level.options.info": "信息",
+  "settings.level.options.warn": "警告",
+  "settings.level.options.error": "错误",
+  "settings.traces.title": "记录跟踪数据",
+  "settings.traces.description": "每个事务个跟踪数据侪保留：每个钩子、存储范围、网站锁搭读写过个每个文件。拨做事体辰光个本地安装或者测试部署用；默认关脱",
+  "settings.maxTraces.title": "保留几条跟踪数据",
+  "settings.maxTraces.description": "超过搿个数就删脱顶老个跟踪数据",
+  "admin.panel.title": "日志",
+  "admin.panel.group": "管理"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Fittex f'Unsplash mill-editur u daħħal ritratti miftuħa. Iċ-ċavetta tal-aċċess tibqa' fuq is-server.",
+  "settings.apiKey.title": "Ċavetta tal-aċċess ta' Unsplash",
+  "settings.apiKey.description": "Maħżuna fuq is-server; qatt ma tintbagħat lill-browsers"
+}

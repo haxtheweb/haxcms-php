@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Umlindi we-spam",
+  "plugin.description": "Iyazala izimvo ezinamakhonkco amaninzi kakhulu kwaye ibambe ezinamagama avaliweyo ukuze zihlolwe.",
+  "settings.maxLinks.title": "Amakhonkco avunyelwe kwizimvo",
+  "settings.blockedWords.title": "Bamba izimvo eziqulethe",
+  "settings.blockedWords.description": "Igama elinye okanye ibinzana kumgca ngamnye; izimvo ezingqamanayo zilinda ukuhlolwa"
+}

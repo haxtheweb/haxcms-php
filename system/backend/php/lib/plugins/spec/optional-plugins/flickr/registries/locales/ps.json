@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "له سمونګر څخه په Flickr کې لټون وکړئ او د جواز له مخې فلټر شوي انځورونه ځای پر ځای کړئ. API کیلي په سرور کې پاتې کېږي.",
+  "settings.apiKey.title": "د Flickr API کیلي",
+  "settings.apiKey.description": "په سرور کې ساتل کېږي؛ هېڅکله براوزرونو ته نه لیږل کېږي"
+}

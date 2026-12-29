@@ -1,0 +1,17 @@
+{
+  "plugin.title": "تبصرے",
+  "plugin.description": "قارئین کو صفحے کے آخر میں تبصرہ کرنے دیتا ہے۔ وزیٹرز کے تبصرے کسی ایڈیٹر کی منظوری تک منتظر رہتے ہیں۔",
+  "plugin.staticFallback": "سٹیٹک کاپیاں منظور شدہ تبصرے ویسے ہی دکھاتی ہیں جیسے اشاعت کے وقت تھے؛ تبصرہ بھیجنے اور نگرانی کے لیے سرور درکار ہے۔",
+  "settings.guestComments.title": "وزیٹرز تبصرہ کر سکتے ہیں",
+  "settings.guestComments.description": "جو لوگ سائن ان نہیں ہیں وہ نام کے ساتھ تبصرہ کر سکتے ہیں۔ ان کے تبصرے ہمیشہ جائزے کے منتظر رہتے ہیں",
+  "settings.moderation.title": "نئے تبصرے جائزے کے لیے روکیں",
+  "settings.moderation.description": "سائن ان شدہ ایسے لوگوں کے تبصرے بھی منتظر رہتے ہیں جو ایڈیٹر نہیں ہیں",
+  "settings.anonymousRead.title": "وزیٹرز تبصرے پڑھ سکتے ہیں",
+  "settings.anonymousRead.description": "جو لوگ سائن ان نہیں ہیں وہ منظور شدہ تبصرے دیکھتے ہیں",
+  "settings.snapshot.title": "منظور شدہ تبصرے شائع شدہ صفحات میں شامل کریں",
+  "settings.snapshot.description": "سٹیٹک ہوسٹنگ تبصرے ویسے ہی دکھاتی ہے جیسے اشاعت کے وقت تھے",
+  "settings.maxPerHour.title": "فی گھنٹہ وزیٹرز کے تبصرے",
+  "settings.maxPerHour.description": "پوری سائٹ ایک گھنٹے میں زیادہ سے زیادہ اتنے قبول کرتی ہے؛ 0 کا مطلب کوئی حد نہیں",
+  "admin.panel.title": "تبصرے",
+  "admin.panel.group": "مواد"
+}

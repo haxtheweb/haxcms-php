@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Cofnod",
+  "plugin.description": "Yn cadw hanes o rybuddion a gwallau ochr y gweinydd gan HAXcms a'i ategion, gyda sgrin i fynd drwyddo fesul tudalen, ei ddileu a'i allforio.",
+  "settings.maxEntries.title": "Nifer y cofnodion i'w cadw",
+  "settings.maxEntries.description": "Mae'r cofnodion hynaf yn cael eu gollwng y tu hwnt i hyn",
+  "settings.level.title": "Y lefel isaf a gedwir",
+  "settings.level.description": "Rhybuddion a gwallau yn ddiofyn; mae Gwybodaeth yn cadw popeth, ar gyfer gwylio gosodiad lleol wrth i chi weithio",
+  "settings.level.options.info": "Gwybodaeth",
+  "settings.level.options.warn": "Rhybuddion",
+  "settings.level.options.error": "Gwallau",
+  "settings.traces.title": "Cofnodi olion",
+  "settings.traces.description": "Cadw ôl pob trafodyn: pob hook, y cwmpas storio, clo'r wefan a phob ffeil a ddarllenir neu a ysgrifennir. Ar gyfer gosodiad lleol neu leoliad prawf wrth i chi weithio; wedi diffodd yn ddiofyn",
+  "settings.maxTraces.title": "Nifer yr olion i'w cadw",
+  "settings.maxTraces.description": "Mae'r olion hynaf yn cael eu gollwng y tu hwnt i hyn",
+  "admin.panel.title": "Cofnod",
+  "admin.panel.group": "Gweinyddu"
+}

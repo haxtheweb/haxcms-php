@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Na-agbakwunye Google Analytics n'ibe ndị e bipụtara mgbe onye ọbịa kwetara, na-eji ID ọtụtụ a tọrọ maka saịtị ọ bụla.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "ID ọtụtụ gị (G-XXXXXXXXXX, ma ọ bụ UA-XXXXX-Y ochie). Analytics na-ebudata naanị mgbe ndị ọbịa kwetara."
+}

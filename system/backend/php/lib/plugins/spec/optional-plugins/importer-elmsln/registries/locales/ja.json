@@ -1,0 +1,4 @@
+{
+  "plugin.title": "ELMS:LN からインポート",
+  "plugin.description": "公開されている ELMS:LN または HAXcms のサイトを、そのアドレスから、同じアウトラインとページを持つ新しいサイトに変換します。"
+}

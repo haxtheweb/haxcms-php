@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooker",
+  "plugin.description": "Sender en signert JSON-melding til dine egne URL-er hver gang en side eller nettstedet endres.",
+  "settings.endpoints.title": "Send til",
+  "settings.endpoints.description": "Én https-URL per linje",
+  "settings.secret.title": "Signeringshemmelighet",
+  "settings.secret.description": "Hver melding har med X-HAX-Signature: sha256=<HMAC of the body>"
+}

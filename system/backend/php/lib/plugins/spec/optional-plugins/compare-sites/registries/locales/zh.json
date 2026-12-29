@@ -1,0 +1,6 @@
+{
+  "plugin.title": "比较站点",
+  "plugin.description": "逐页显示相似站点的差异，以及哪一个可能是主站点。它从不更改任何站点。",
+  "admin.panel.title": "比较站点",
+  "admin.panel.group": "管理"
+}

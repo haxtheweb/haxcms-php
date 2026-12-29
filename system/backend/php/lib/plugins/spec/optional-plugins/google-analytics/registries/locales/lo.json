@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ເພີ່ມ Google Analytics ໃສ່ໜ້າທີ່ເຜີຍແຜ່ຫຼັງຈາກຜູ້ເຂົ້າຊົມຍິນຍອມ, ໂດຍໃຊ້ລະຫັດການວັດຜົນທີ່ຕັ້ງໄວ້ສຳລັບແຕ່ລະເວັບໄຊ.",
+  "settings.measurementId.title": "ID ຂອງ Google Analytics",
+  "settings.measurementId.description": "ລະຫັດການວັດຜົນຂອງທ່ານ (G-XXXXXXXXXX ຫຼື ແບບເກົ່າ UA-XXXXX-Y). ການວິເຄາະຈະໂຫຼດຫຼັງຈາກຜູ້ເຂົ້າຊົມຍິນຍອມແລ້ວເທົ່ານັ້ນ."
+}

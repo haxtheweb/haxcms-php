@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Front matter ymportearje (YAML, TOML, JSON)",
+  "plugin.description": "Lêst de front matter fan siden en de konfiguraasje fan de webstek (YAML, TOML of JSON) as gegevens, foar de webstek-ymporteurs."
+}

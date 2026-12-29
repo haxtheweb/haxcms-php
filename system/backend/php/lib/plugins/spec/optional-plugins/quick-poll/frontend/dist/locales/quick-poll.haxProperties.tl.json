@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Poll",
+    "description": "Isang tanong na walang tamang sagot, kung saan ang mahalaga ay makita kung paano sumagot ang lahat."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Tanong",
+        "description": "Ang itinatanong sa lahat. Walang tamang sagot."
+      },
+      {
+        "property": "options",
+        "title": "Mga opsyon",
+        "description": "Ang mga pagpipiliang pagbobotohan. Magdagdag ng kahit dalawa.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opsyon"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Lalabas ang mga resulta",
+        "description": "Kung kailan makikita ng mag-aaral kung paano bumoto ang lahat.",
+        "options": {
+          "after": "Pagkatapos bumoto",
+          "closed": "Pagkasara ng poll",
+          "never": "Guro lang"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Magsasara",
+        "description": "Petsa at oras ng pagtigil ng botohan. Iwanang walang laman para manatiling bukas ang poll."
+      },
+      {
+        "property": "allowChange",
+        "title": "Payagan ang pagbago ng boto",
+        "description": "Hayaang baguhin ng mag-aaral ang boto niya sa parehong pagbisita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Address ng mga resulta",
+        "description": "Iwanang walang laman sa HAXcms site: inilalagay ng plugin na Mabilisang poll ang sarili nitong address. Kung hindi, isang http o https na address na nagbibilang ng boto at sumasagot ng mga kabuuan."
+      }
+    ]
+  }
+}

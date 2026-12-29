@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Je'epy",
+  "plugin.description": "Oheja moñe'ẽhára ohai je'epy kuatiarogue pahápe. Tenda rechaharakuéra je'epy oha'arõ peteĩ mbosako'iha omoneĩ peve.",
+  "plugin.staticFallback": "Kópia estática ohechauka je'epy oñemoneĩva'ekue oĩháicha oñemosarambi jave; ñemondo ha moderación oikotevẽ servidor.",
+  "settings.guestComments.title": "Tenda rechahára ikatu ohai je'epy",
+  "settings.guestComments.description": "Tapicha ndoikéiva ikatu ohai je'epy héra reheve. Ije'epy akóinte oha'arõ ojehechajey hag̃ua",
+  "settings.moderation.title": "Ejoko je'epy pyahu ojehechajey hag̃ua",
+  "settings.moderation.description": "Tapicha oikéva ha nda'úiva mbosako'ihára je'epy avei oha'arõ",
+  "settings.anonymousRead.title": "Tenda rechahára ikatu omoñe'ẽ je'epy",
+  "settings.anonymousRead.description": "Tapicha ndoikéiva ohecha je'epy oñemoneĩva",
+  "settings.snapshot.title": "Emoinge je'epy oñemoneĩva kuatiarogue oñemosarambívape",
+  "settings.snapshot.description": "Hosting estático ohechauka je'epy oĩháicha oñemosarambi jave",
+  "settings.maxPerHour.title": "Tenda rechahára je'epy peteĩ aravópe",
+  "settings.maxPerHour.description": "Heta vevéva tenda tuichakue ohupytýva peteĩ aravópe; 0 ndorekói hag̃ua límite",
+  "admin.panel.title": "Je'epy",
+  "admin.panel.group": "Tetepy"
+}

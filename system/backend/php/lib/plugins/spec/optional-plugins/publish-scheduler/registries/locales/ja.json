@@ -1,0 +1,8 @@
+{
+  "plugin.title": "公開スケジューラー",
+  "plugin.description": "著者が設定した日時にページを公開、非公開にします。",
+  "settings.timeZone.title": "タイムゾーン",
+  "settings.timeZone.description": "入力する時刻のタイムゾーンです（例: America/New_York）",
+  "admin.panel.title": "公開スケジューラー",
+  "admin.panel.group": "コンテンツ"
+}

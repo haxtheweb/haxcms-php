@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Arrangementer",
+    "description": "Arrangementene på dette nettstedet: det som kommer, en agenda, en måned eller ett arrangement, alltid oppdatert."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Overskrift",
+        "description": "Hva denne timeplanen heter."
+      },
+      {
+        "property": "layout",
+        "title": "Oppsett",
+        "description": "Kommende er en kort liste; en agenda grupperer arrangementer etter dag; en måned er en kalender.",
+        "options": {
+          "upcoming": "Kommende",
+          "agenda": "Agenda",
+          "month": "Måned",
+          "event": "Ett arrangement"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gruppe",
+        "description": "Bare dette laget, denne seksjonen eller dette sporet, skrevet slik det står på skjermen Arrangementer. Tomt felt viser alle."
+      },
+      {
+        "property": "category",
+        "title": "Kategori",
+        "description": "Bare denne kategorien. Tomt felt viser alle."
+      },
+      {
+        "property": "limit",
+        "title": "Antall",
+        "description": "Det største antallet arrangementer som vises samtidig."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Arrangement",
+        "description": "For Ett arrangement: id-en til arrangementet. Tomt felt viser det neste."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Skjul abonnementslenken"
+      }
+    ]
+  }
+}

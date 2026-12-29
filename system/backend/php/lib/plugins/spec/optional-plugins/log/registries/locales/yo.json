@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Àkọsílẹ̀ ìṣẹ̀lẹ̀",
+  "plugin.description": "Ó ń pa ìtàn àwọn ìkìlọ̀ àti àṣìṣe ẹ̀gbẹ́ olùpèsè láti HAXcms àti àwọn plugin rẹ̀ mọ́, pẹ̀lú ojú kan láti ṣí wọn lójú-ìwé kọ̀ọ̀kan, pa wọ́n rẹ́ àti kó wọn jáde.",
+  "settings.maxEntries.title": "Àwọn àkọsílẹ̀ láti tọ́jú",
+  "settings.maxEntries.description": "A ó yọ àwọn àkọsílẹ̀ tó pẹ́ jùlọ kúrò tí wọ́n bá ju èyí lọ",
+  "settings.level.title": "Ìpele tó kéré jùlọ tí a ń tọ́jú",
+  "settings.level.description": "Àwọn ìkìlọ̀ àti àṣìṣe ni ìpilẹ̀ṣẹ̀; ìfitónilétí ń tọ́jú ohun gbogbo, fún ṣíṣọ́ ìfisórí ti ara ẹni nígbà tí o bá ń ṣiṣẹ́",
+  "settings.level.options.info": "Ìfitónilétí",
+  "settings.level.options.warn": "Àwọn ìkìlọ̀",
+  "settings.level.options.error": "Àwọn àṣìṣe",
+  "settings.traces.title": "Gba àwọn ipasẹ̀ sílẹ̀",
+  "settings.traces.description": "Tọ́jú ipasẹ̀ gbogbo ìṣe: hook kọ̀ọ̀kan, ààlà ìpamọ́, títì ojú-òpó àti fáìlì kọ̀ọ̀kan tí a kà tàbí kọ. Fún ìfisórí ti ara ẹni tàbí ìfiránṣẹ́ ìdánwò nígbà tí o bá ń ṣiṣẹ́; ó wà ní pípa ní ìpilẹ̀ṣẹ̀",
+  "settings.maxTraces.title": "Àwọn ipasẹ̀ láti tọ́jú",
+  "settings.maxTraces.description": "A ó yọ àwọn ipasẹ̀ tó pẹ́ jùlọ kúrò tí wọ́n bá ju èyí lọ",
+  "admin.panel.title": "Àkọsílẹ̀ ìṣẹ̀lẹ̀",
+  "admin.panel.group": "Ìṣàkóso"
+}

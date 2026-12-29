@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Iqokelela izithuba zamva nje ezivela kwiifidi ze-RSS nee-Atom zezinye iisayithi kumbono omnye.",
+  "plugin.staticFallback": "Iikopi ezimileyo zibonisa oko bekukho kupapasho lokugqibela.",
+  "settings.feeds.title": "Iifidi",
+  "settings.feeds.description": "Idilesi yefidi enye ye-RSS okanye ye-Atom kumgca ngamnye",
+  "settings.minutes.title": "Imizuzu phakathi kokuhlola",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Umxholo"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Penjadual penerbitan",
+  "plugin.description": "Menerbitkan dan menyahterbitkan halaman pada masa yang ditetapkan pengarang.",
+  "settings.timeZone.title": "Zon waktu",
+  "settings.timeZone.description": "Zon bagi waktu yang anda taip, seperti America/New_York",
+  "admin.panel.title": "Penjadual penerbitan",
+  "admin.panel.group": "Kandungan"
+}

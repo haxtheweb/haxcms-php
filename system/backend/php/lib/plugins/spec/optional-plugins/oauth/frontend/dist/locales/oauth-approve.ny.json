@@ -1,0 +1,19 @@
+{
+  "signIn": "Lowani",
+  "userName": "Dzina la wogwiritsa ntchito",
+  "password": "Mawu achinsinsi",
+  "wrongPassword": "Dzina ndi mawu achinsinsiwo sizinagwire ntchito.",
+  "notReached": "Webusayiti iyi sinathe kufikiridwa. Yesaninso.",
+  "signInToContinue": "Lowani kuti mupitirize",
+  "appWants": "Pulogalamu ina ikufuna kugwiritsa ntchito webusayiti iyi ngati inuyo. Lowani kuti muone zomwe ikupempha.",
+  "cannotApprove": "Pempho ili silingavomerezedwe",
+  "nothingApproved": "Palibe chomwe chavomerezedwa. Mutha kutseka tsamba ili.",
+  "approve": "Vomerezani",
+  "doNotApprove": "Musavomereze",
+  "approved": "Zavomerezedwa",
+  "notApproved": "Sizinavomerezedwe",
+  "goingBack": "Tikukubwezani ku pulogalamu.",
+  "answerNotReached": "Zimenezo sizinafike pa webusayiti iyi. Yesaninso.",
+  "letApp": "Kodi mulola {app} kugwiritsa ntchito webusayiti iyi ngati inuyo?",
+  "ifYouApprove": "Mukavomereza, mubwerera ku {address}. Pulogalamuyi yadzipatsa yokha dzina; webusayiti iyi sinalitsimikizire. Mutha kuchotsa chilolezochi nthawi iliyonse mu Mapulagini, OAuth."
+}

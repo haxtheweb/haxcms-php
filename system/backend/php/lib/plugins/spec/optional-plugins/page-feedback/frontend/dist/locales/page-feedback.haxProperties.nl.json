@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback over de pagina",
+    "description": "Vraagt lezers of de pagina heeft geholpen en stuurt hun antwoord naar het siteteam"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Vraag",
+        "description": "De vraag van de site als je dit leeg laat"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Ja-knop",
+        "description": "Het label van de site als je dit leeg laat"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nee-knop",
+        "description": "Het label van de site als je dit leeg laat"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Het opmerkingenveld verbergen"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Een lezer opnieuw laten antwoorden tijdens hetzelfde bezoek"
+      }
+    ]
+  }
+}

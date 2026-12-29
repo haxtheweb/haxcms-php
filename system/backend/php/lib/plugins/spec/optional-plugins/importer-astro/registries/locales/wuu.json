@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Astro 导入",
+  "plugin.description": "拿一个 Astro 或者 Starlight 网站（GitHub 仓库或者伊个 zip 包）变成新网站。"
+}

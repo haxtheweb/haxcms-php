@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Тез сурамжылоо",
+  "plugin.description": "Добуштары серверде саналган, сурамжылоо уруксат бергенде жыйынтыктарды окуучуларга көрсөткөн жана редакторлор нөлдөй алган сурамжылоо блогу.",
+  "plugin.staticFallback": "Статикалык көчүрмөлөр сурамжылоону баары бир көрсөтөт жана окурмандын добушун ошол браузерде сактайт; добуштарды саноо жана жыйынтыктарды көрсөтүү үчүн сервер керек.",
+  "settings.anonymousVoting.title": "Коноктор кирбей эле добуш бере алат",
+  "settings.anonymousVoting.description": "Күйүк: бир браузер бир жолу саналышы үчүн коноктун браузерине туш келди ачкыч берилет (хэш түрүндө гана сакталат). Өчүк: кирген адамдар гана добуш бере алат",
+  "settings.maxPerHour.title": "Бир сааттагы эң көп добуш саны",
+  "settings.maxPerHour.description": "Бүт сайтты өтө көп жөнөтүүдөн коргоо; ким добуш бергени жазылбай эле саналат. 0 аны өчүрөт",
+  "admin.panel.title": "Тез сурамжылоо",
+  "admin.panel.group": "Мазмун",
+  "dashboard.quick-poll-clear.label": "Сурамжылоо добуштарын тазалоо",
+  "dashboard.quick-poll-clear.action.confirm": "Бул барактагы сурамжылоолордун бардык добуштары тазалансынбы? Андан кийин адамдар кайра добуш бере алат.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} добуш тазаланды",
+  "dashboard.quick-poll-insights.label": "Сурамжылоолор",
+  "dashboard.quick-poll-insights.action.title": "Сурамжылоонун жыйынтыктары",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Добуш берилген сурамжылоолор"
+}

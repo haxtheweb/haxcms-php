@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-kurssi",
+    "description": "SCORM-oppitunti, joka toistetaan sivulla ja joka säilyttää kunkin opiskelijan kohdan ja tuloksen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Otsikko",
+        "description": "Näytetään kurssin yläpuolella. Jätä tyhjäksi, niin käytetään paketin omaa otsikkoa."
+      },
+      {
+        "property": "shape",
+        "title": "Muoto",
+        "description": "Sen alueen muoto, jolla kurssi toistetaan.",
+        "options": {
+          "wide": "Laaja (16:9)",
+          "classic": "Perinteinen (4:3)",
+          "tall": "Korkea, vieritettävälle kurssille"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kurssin tunniste",
+        "description": "Mikä tämän sivuston SCORM-kursseista tässä näytetään. Lisää kurssi Merlinistä toiminnolla Lisää SCORM-kurssi."
+      }
+    ]
+  }
+}

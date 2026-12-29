@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Mapointi a PageSpeed",
+  "plugin.description": "Imaonetsa mapointi a Lighthouse a Google a liwiro, kufikika ndi aliyense, njira zabwino ndi SEO mu zokonda za SEO. Ikufunika API key yaulere ya Google, yomwe imakhala pa seva.",
+  "settings.apiKey.title": "API key ya PageSpeed Insights",
+  "settings.apiKey.description": "Yaulere kuchokera ku Google Cloud console: yatsani PageSpeed Insights API, kenako pangani key. Ikani malire a key pa API imeneyo. Imasungidwa pa seva; situmizidwa konse kwa asakatuli."
+}

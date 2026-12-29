@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "სხვა აპებს საშუალებას აძლევს, პაროლის ნაცვლად ადამიანის მიერ დამტკიცებული, შეზღუდული და გაუქმებადი ტოკენებით იმოქმედონ მისი სახელით.",
+  "settings.issuer.title": "Issuer URL (ტოკენის გამცემის მისამართი)",
+  "settings.issuer.description": "ამ HAXcms-ის საჯარო საბაზო URL (https://cms.example.edu). სავალდებულოა: ბირთვს ჯერ არ აქვს სისტემის დონის საჯარო URL, რომ წაიკითხოს",
+  "settings.accessTokenMinutes.title": "წვდომის ტოკენების მოქმედების ვადა (წუთები)",
+  "settings.accessTokenMinutes.description": "განზრახ მოკლეა; კლიენტები თავად ანახლებენ",
+  "settings.refreshTokenDays.title": "განახლების ტოკენების მოქმედების ვადა (დღეები)",
+  "settings.refreshTokenDays.description": "ყოველი გამოყენება ცვლის განახლების ტოკენს (როტაცია)",
+  "settings.dynamicRegistration.title": "აპებისთვის თვითრეგისტრაციის დაშვება",
+  "settings.dynamicRegistration.description": "RFC 7591. საჭიროა კონექტორებისთვის, რომელთა წინასწარ რეგისტრაცია შეუძლებელია; გამორთულია, სანამ თავად არ აირჩევთ",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "ადმინისტრირება"
+}

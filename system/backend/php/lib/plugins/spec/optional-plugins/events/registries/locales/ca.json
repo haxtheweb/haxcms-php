@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Esdeveniments",
+  "plugin.description": "Aplega els esdeveniments i els espais d'un lloc en un sol indret, els mostra en qualsevol pàgina i permet subscriure-s'hi des del calendari de cadascú.",
+  "plugin.staticFallback": "Les còpies estàtiques mostren els esdeveniments i porten els fitxers de calendari tal com eren a l'última publicació; per editar esdeveniments cal el servidor.",
+  "settings.timeZone.title": "Fus horari",
+  "settings.timeZone.description": "El fus en què s'escriuen i es mostren les hores, com ara America/New_York",
+  "admin.panel.title": "Esdeveniments",
+  "admin.panel.group": "Contingut"
+}

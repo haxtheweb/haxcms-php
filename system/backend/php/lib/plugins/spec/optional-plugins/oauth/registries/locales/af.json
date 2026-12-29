@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Laat ander toepassings namens iemand optree met toegangstekens wat die persoon goedkeur, met 'n beperkte omvang en herroepbaar, in plaas van die persoon se wagwoord.",
+  "settings.issuer.title": "Uitreiker-URL",
+  "settings.issuer.description": "Hierdie HAXcms se openbare basis-URL (https://cms.example.edu). Vereis: die kern het nog geen openbare URL op stelselvlak om te lees nie",
+  "settings.accessTokenMinutes.title": "Toegangstekens hou (minute)",
+  "settings.accessTokenMinutes.description": "Doelbewus kort; kliënte verfris dit",
+  "settings.refreshTokenDays.title": "Verfristekens hou (dae)",
+  "settings.refreshTokenDays.description": "Elke gebruik vervang die verfristeken (rotasie)",
+  "settings.dynamicRegistration.title": "Laat toepassings hulself registreer",
+  "settings.dynamicRegistration.description": "RFC 7591. Nodig vir verbindings wat nie vooraf geregistreer kan word nie; af totdat jy dit kies",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administrasie"
+}

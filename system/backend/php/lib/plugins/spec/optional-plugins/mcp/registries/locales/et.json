@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-juurdepääs",
+  "plugin.description": "Laseb sinu kinnitatud tehisaru agentidel kasutada seda HAXcms-i MCP kaudu, kirjutuskaitstult, kui sa muudatusi ei luba.",
+  "settings.serverUrl.title": "MCP serveri URL",
+  "settings.serverUrl.description": "Sinu haxcms-mcp serveri avalik URL. Load väljastatakse ainult sellele aadressile",
+  "settings.readOnly.title": "Agendid tohivad ainult lugeda",
+  "settings.readOnly.description": "Vaikimisi sees. Lülita välja, et lubada sinu kinnitatud agentidel sisu muuta, luua ja kustutada, igaühel ainult siis, kui sa ka selle kinnitad"
+}

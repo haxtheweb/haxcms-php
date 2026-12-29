@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Qaamuuska erayada",
+  "plugin.description": "Wuxuu hayaa qaamuuska erayada goobta, eray kastana wuxuu sharxaa meesha uu ugu horreyn kaga soo baxo bog.",
+  "plugin.staticFallback": "Bogagga la daabacay waxay qeexitaan kasta ku sitaan bogga gudihiisa; kaliya tafatirka qaamuuska ayaa u baahan server-ka.",
+  "cli.list.summary": "Liis garee qaamuuska goobta"
+}

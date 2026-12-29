@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Įvadinių duomenų importavimas (YAML, TOML, JSON)",
+  "plugin.description": "Skaito puslapių įvadinius duomenis ir svetainės konfigūraciją (YAML, TOML arba JSON) kaip duomenis, skirtus svetainių importavimo priemonėms."
+}

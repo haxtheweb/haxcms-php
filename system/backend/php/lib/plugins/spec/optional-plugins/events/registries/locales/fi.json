@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Tapahtumat",
+  "plugin.description": "Pitää sivuston tapahtumat ja tapahtumapaikat yhdessä paikassa, näyttää ne millä tahansa sivulla ja antaa ihmisten tilata ne omaan kalenteriinsa.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät tapahtumat ja sisältävät kalenteritiedostot sellaisina kuin ne olivat viimeisimmässä julkaisussa; tapahtumien muokkaaminen vaatii palvelimen.",
+  "settings.timeZone.title": "Aikavyöhyke",
+  "settings.timeZone.description": "Vyöhyke, jonka mukaan ajat kirjoitetaan ja näytetään, esimerkiksi America/New_York",
+  "admin.panel.title": "Tapahtumat",
+  "admin.panel.group": "Sisältö"
+}

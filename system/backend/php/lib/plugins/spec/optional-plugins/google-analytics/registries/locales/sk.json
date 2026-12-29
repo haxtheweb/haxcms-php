@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Po udelení súhlasu návštevníkom pridá do zverejnených stránok Google Analytics s ID merania nastaveným pre daný web.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Vaše ID merania (G-XXXXXXXXXX alebo staršie UA-XXXXX-Y). Analytika sa načíta až po súhlase návštevníka."
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Hirgelinta rsync",
+  "plugin.description": "Wuxuu goobta ugu koobiyeeyaa server-kaaga webka rsync, batoonka \"Deploy now\" ama kaydin kasta kadib.",
+  "settings.target.title": "Meesha loo dirayo",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Dekedda SSH",
+  "settings.privateKey.title": "Furaha gaarka ah ee SSH",
+  "settings.privateKey.description": "Waxaa lagu kaydiyaa server-ka oo keliya, marnabana mar kale lama muujiyo",
+  "settings.deployOnCommit.title": "Hirgeli kaydin kasta kadib",
+  "settings.deployOnCommit.description": "Wuxuu goobta koobiyeeyaa mar kasta oo isbeddel la kaydiyo",
+  "settings.dryRun.title": "Tijaabo aan waxba beddelin",
+  "settings.dryRun.description": "Muuji waxa la koobiyeyn lahaa iyadoon la koobiyeyn",
+  "admin.panel.title": "Hirgelinta rsync",
+  "admin.panel.group": "Daabacaadda"
+}

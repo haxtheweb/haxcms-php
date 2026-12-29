@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Feedback despre pagină",
+    "description": "Întreabă cititorii dacă pagina i-a ajutat și trimite răspunsul lor echipei site-ului"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Întrebare",
+        "description": "Întrebarea site-ului, dacă e gol"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Butonul Da",
+        "description": "Eticheta site-ului, dacă e gol"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Butonul Nu",
+        "description": "Eticheta site-ului, dacă e gol"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Ascunde caseta de comentarii"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permite unui cititor să răspundă din nou în aceeași vizită"
+      }
+    ]
+  }
+}

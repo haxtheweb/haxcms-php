@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ਸੰਪਾਦਕ ਤੋਂ Flickr 'ਤੇ ਖੋਜੋ ਅਤੇ ਲਾਇਸੈਂਸ ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰਕੇ ਫ਼ੋਟੋਆਂ ਪਾਓ। API ਕੁੰਜੀ ਸਰਵਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "settings.apiKey.title": "Flickr API ਕੁੰਜੀ",
+  "settings.apiKey.description": "ਸਰਵਰ 'ਤੇ ਸਟੋਰ ਹੁੰਦੀ ਹੈ; ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ"
+}

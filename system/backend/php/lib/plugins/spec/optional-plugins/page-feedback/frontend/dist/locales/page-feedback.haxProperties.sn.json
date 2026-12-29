@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Mhinduro yepeji",
+    "description": "Chinobvunza vaverengi kana peji rakabatsira chotumira mhinduro yavo kuchikwata chesaiti"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Mubvunzo",
+        "description": "Mubvunzo wesaiti kana pakasiiwa pasina chinhu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bhatani raHongu",
+        "description": "Zita resaiti kana pakasiiwa pasina chinhu"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Bhatani raKwete",
+        "description": "Zita resaiti kana pakasiiwa pasina chinhu"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Viga bhokisi rekomendi"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Rega muverengi apindure zvakare pakushanya kumwe chete"
+      }
+    ]
+  }
+}

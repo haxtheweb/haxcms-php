@@ -1,0 +1,7 @@
+{
+  "plugin.title": "垃圾评论防护",
+  "plugin.description": "链接忒多个评论勿收，带屏蔽词个评论扣牢等审核。",
+  "settings.maxLinks.title": "一条评论里允许几个链接",
+  "settings.blockedWords.title": "带下头内容个评论扣牢",
+  "settings.blockedWords.description": "一行一个词或者短语；对得上个评论要等审核"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "投票",
+    "description": "正解のない質問です。みんながどう答えたかを知ることが目的です。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "質問",
+        "description": "全員に尋ねる内容です。正解はありません。"
+      },
+      {
+        "property": "options",
+        "title": "選択肢",
+        "description": "投票で選ぶ項目です。2 つ以上追加してください。",
+        "properties": [
+          {
+            "property": "label",
+            "title": "選択肢"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "結果の表示タイミング",
+        "description": "学習者がみんなの投票結果を見られるタイミングです。",
+        "options": {
+          "after": "投票後",
+          "closed": "投票の締め切り後",
+          "never": "講師のみ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "締め切り",
+        "description": "投票を締め切る日時です。空欄の場合は投票を受け付け続けます。"
+      },
+      {
+        "property": "allowChange",
+        "title": "投票の変更を許可する",
+        "description": "学習者が同じ訪問中に投票を変更できるようにします。"
+      },
+      {
+        "property": "endpoint",
+        "title": "結果のアドレス",
+        "description": "HAXcms のサイトでは空欄のままにしてください。クイック投票プラグインが自身のアドレスを自動で入力します。それ以外の場合は、票を集計して合計を返す http または https のアドレスを指定してください。"
+      }
+    ]
+  }
+}

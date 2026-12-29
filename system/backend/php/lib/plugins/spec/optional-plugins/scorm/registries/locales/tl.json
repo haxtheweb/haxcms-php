@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Mga SCORM course",
+  "plugin.description": "Nagdaragdag ng SCORM package sa site at pinapatakbo ito sa pahina, habang itinatabi ang posisyon at resulta ng bawat mag-aaral.",
+  "plugin.staticFallback": "Pinapatakbo ng mga static na kopya ang mga kurso at itinatabi ang posisyon ng bawat mag-aaral sa browser nila; kailangan ng server para magdagdag ng package.",
+  "admin.panel.title": "Mga SCORM course",
+  "admin.panel.group": "Nilalaman",
+  "merlin.scorm-add-course.option.title": "Magdagdag ng SCORM course",
+  "merlin.scorm-add-course.option.value.placeholder": "Maghanap ng kurso sa site na ito"
+}

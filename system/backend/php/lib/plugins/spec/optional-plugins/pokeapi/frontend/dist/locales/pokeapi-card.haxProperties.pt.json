@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Carta Pokémon",
+    "description": "Um Pokémon como carta interativa que vira para mostrar os atributos, direto da PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Nome ou número (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Começar pelo lado dos atributos",
+        "description": "Os leitores ainda podem virar a carta"
+      },
+      {
+        "attribute": "lang",
+        "title": "Idioma do texto da carta",
+        "description": "Nomes, espécie e texto do jogo; o idioma da página, se ficar vazio",
+        "options": {
+          "": "Idioma da página"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Endereço da PokeAPI",
+        "description": "Somente para uma cópia auto-hospedada da PokeAPI que não precise de chave (as cartas carregam nos navegadores dos leitores)"
+      }
+    ]
+  }
+}

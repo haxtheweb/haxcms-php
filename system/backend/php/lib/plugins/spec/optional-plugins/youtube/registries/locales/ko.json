@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "편집기에서 YouTube를 검색해 동영상을 삽입하고, 보고서에서 동영상 길이와 자막을 확인합니다. API 키는 서버에만 남습니다.",
+  "settings.apiKey.title": "YouTube Data API 키",
+  "settings.apiKey.description": "Google Cloud 콘솔(YouTube Data API v3)에서 발급받습니다. 서버에 보관되며 브라우저로는 절대 전송되지 않습니다."
+}

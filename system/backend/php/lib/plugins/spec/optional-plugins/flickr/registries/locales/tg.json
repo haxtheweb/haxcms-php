@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Аз муҳаррир дар Flickr ҷустуҷӯ мекунад ва суратҳоро, ки аз рӯи иҷозатнома полоиш шудаанд, мегузорад. Калиди API дар сервер мемонад.",
+  "settings.apiKey.title": "Калиди API-и Flickr",
+  "settings.apiKey.description": "Дар сервер нигоҳ дошта мешавад; ҳеҷ гоҳ ба браузерҳо фиристода намешавад"
+}

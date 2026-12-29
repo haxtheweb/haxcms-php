@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Мөхәррирдән Pokémon эзләү һәм аларны характеристикалары, сәләтләре һәм тавышлары булган интерактив карточкалар итеп өстәү.",
+  "settings.apiBase.title": "PokeAPI адресы",
+  "settings.apiBase.description": "PokeAPI'ның үз күчермәгезне эшләтмәсәгез, https://pokeapi.co/api/v2 итеп калдырыгыз",
+  "settings.apiKey.title": "Көзге сервер ачкычы",
+  "settings.apiKey.description": "Бары тик ачкыч сорый торган үз көзге серверыгыз өчен. PokeAPI'ның үзенә ачкыч кирәк түгел. Серверда саклана, бары тик көзге серверга гына җибәрелә",
+  "settings.apiKeyHeader.title": "Көзге сервер ачкычы башлыгы",
+  "settings.apiKeyHeader.description": "Көзге сервер ачкычны укый торган сорау башлыгы",
+  "settings.cacheHours.title": "Pokémon исемлеген саклау вакыты (сәгать)",
+  "settings.cacheHours.description": "PokeAPI клиентлардан кэшлауны сорый. Сакланган исемлек шушы вакытка җиткәнче эзләүләр аны куллана"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Caută pe Unsplash din editor și inserează fotografii libere. Cheia de acces rămâne pe server.",
+  "settings.apiKey.title": "Cheie de acces Unsplash",
+  "settings.apiKey.description": "Stocată pe server; nu este trimisă niciodată către browsere"
+}

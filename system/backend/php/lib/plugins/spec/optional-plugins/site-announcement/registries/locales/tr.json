@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Site duyurusu",
+  "plugin.description": "Sitenin her sayfasının en üstünde, hangi temada olursa olsun, bitiş tarihine kadar tek satırlık bir haber gösterir; ziyaretçiler kapatabilir.",
+  "settings.title.title": "Başlık",
+  "settings.title.description": "Kalın giriş ifadesi, düz metin (en fazla 120 karakter).",
+  "settings.text.title": "Metin",
+  "settings.text.description": "Duyuru, düz metin (en fazla 500 karakter).",
+  "settings.link.title": "Bağlantı",
+  "settings.link.description": "İsteğe bağlı. http(s), mailto veya bu sitedeki bir yol.",
+  "settings.linkText.title": "Bağlantı metni",
+  "settings.linkText.description": "Varsayılan: \"Daha fazla bilgi\".",
+  "settings.variant.title": "Stil",
+  "settings.variant.options.brand": "Marka",
+  "settings.variant.options.neutral": "Nötr",
+  "settings.variant.options.success": "Başarılı",
+  "settings.variant.options.warning": "Uyarı",
+  "settings.variant.options.danger": "Tehlike",
+  "settings.ends.title": "Şu tarihe kadar göster",
+  "settings.ends.description": "Gösterileceği son gün (YYYY-MM-DD). Boş: kaldırılana kadar."
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Wuxuu Google Analytics ku daraa bogagga la daabacay kadib marka booqduhu oggolaado, isagoo isticmaalaya aqoonsiga cabbirka ee goob kasta loo dejiyay.",
+  "settings.measurementId.title": "Aqoonsiga Google Analytics",
+  "settings.measurementId.description": "Aqoonsigaaga cabbirka (G-XXXXXXXXXX, ama UA-XXXXX-Y oo hore). Analytics wuxuu soo shubmaa kaliya kadib marka booqdayaashu oggolaadaan."
+}

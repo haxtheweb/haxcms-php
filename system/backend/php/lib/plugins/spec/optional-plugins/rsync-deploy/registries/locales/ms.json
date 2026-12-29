@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Atur guna rsync",
+  "plugin.description": "Menyalin laman ke pelayan web anda sendiri dengan rsync, daripada butang Deploy now atau selepas setiap simpanan.",
+  "settings.target.title": "Destinasi",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Kunci peribadi SSH",
+  "settings.privateKey.description": "Disimpan di pelayan sahaja dan tidak akan dipaparkan lagi",
+  "settings.deployOnCommit.title": "Atur guna selepas setiap simpanan",
+  "settings.deployOnCommit.description": "Menyalin laman setiap kali perubahan disimpan",
+  "settings.dryRun.title": "Larian percubaan",
+  "settings.dryRun.description": "Tunjukkan apa yang akan disalin tanpa menyalin",
+  "admin.panel.title": "Atur guna rsync",
+  "admin.panel.group": "Penerbitan"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ngā tirohanga",
+  "plugin.description": "Ka tiaki i ngā rārangi o ngā whārangi, ngā tūtohu me ētahi atu puna o tētahi pae kia taea ai e tētahi whārangi te whakaatu.",
+  "plugin.staticFallback": "Ka whakaatu ngā tārua pateko i ngā mea i reira i te whakaputanga whakamutunga.",
+  "admin.panel.title": "Ngā tirohanga",
+  "admin.panel.group": "Ihirangi",
+  "dashboard.views-menu.label": "Ngā tirohanga"
+}

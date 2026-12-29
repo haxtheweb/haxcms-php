@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Yn ychwanegu Google Analytics at dudalennau a gyhoeddir ar ôl i'r ymwelydd gydsynio, gan ddefnyddio'r id mesur a osodwyd ar gyfer pob gwefan.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Eich id mesur (G-XXXXXXXXXX, neu UA-XXXXX-Y o'r hen system). Dim ond ar ôl i ymwelwyr gydsynio y mae Analytics yn llwytho."
+}

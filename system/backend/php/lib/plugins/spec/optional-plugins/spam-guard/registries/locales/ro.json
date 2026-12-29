@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Protecție antispam",
+  "plugin.description": "Refuză comentariile cu prea multe linkuri și le reține pentru verificare pe cele cu cuvinte blocate.",
+  "settings.maxLinks.title": "Linkuri permise într-un comentariu",
+  "settings.blockedWords.title": "Reține comentariile care conțin",
+  "settings.blockedWords.description": "Un cuvânt sau o expresie pe rând; comentariile care se potrivesc așteaptă verificarea"
+}

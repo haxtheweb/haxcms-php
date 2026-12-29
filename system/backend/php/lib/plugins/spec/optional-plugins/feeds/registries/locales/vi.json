@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nguồn cấp RSS và Atom",
+  "plugin.description": "Xuất bản rss.xml và atom.xml chứa các trang mới nhất, để người đọc theo dõi trang web.",
+  "settings.limit.title": "Số trang trong nguồn cấp",
+  "settings.limit.description": "Các trang mới nhất theo ngày tạo",
+  "settings.fullContent.title": "Toàn bộ nội dung trang trong Atom",
+  "settings.fullContent.description": "Tắt: Atom chỉ chứa phần tóm tắt"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import source (repository or zip)",
+  "plugin.description": "Reads a site's files from a GitHub repository or an uploaded zip of one, for the site importers."
+}

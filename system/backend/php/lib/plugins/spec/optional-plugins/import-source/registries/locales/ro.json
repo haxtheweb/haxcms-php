@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Sursă de import (depozit sau zip)",
+  "plugin.description": "Citește fișierele unui site dintr-un depozit GitHub sau dintr-o arhivă zip încărcată a acestuia, pentru importatoarele de site-uri."
+}

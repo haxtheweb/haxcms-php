@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rajistar abubuwa",
+  "plugin.description": "Yana adana tarihin gargaɗi da kurakurai na ɓangaren sabar daga HAXcms da ƙarin kayan aikinsa, tare da allon duba su shafi-shafi, gogewa da fitar da su.",
+  "settings.maxEntries.title": "Adadin bayanan rajista da za a adana",
+  "settings.maxEntries.description": "Ana watsar da tsofaffin bayanai da suka wuce wannan",
+  "settings.level.title": "Matakin mafi ƙanƙanta da ake adanawa",
+  "settings.level.description": "Gargaɗi da kurakurai a tsoho; matakin bayani yana adana komai, don lura da girkawar kwamfutarka yayin da kake aiki",
+  "settings.level.options.info": "Bayani",
+  "settings.level.options.warn": "Gargaɗi",
+  "settings.level.options.error": "Kurakurai",
+  "settings.traces.title": "Ɗauki bin diddigi",
+  "settings.traces.description": "Adana bin diddigin kowace hada-hada: kowane hook, iyakar ajiya, kulle gidan yanar gizo da kowane fayil da aka karanta ko aka rubuta. Don girkawa a kwamfutarka ko girkawar gwaji yayin da kake aiki; a kashe yake a tsoho",
+  "settings.maxTraces.title": "Adadin bin diddigi da za a adana",
+  "settings.maxTraces.description": "Ana watsar da tsofaffin bin diddigi da suka wuce wannan",
+  "admin.panel.title": "Rajistar abubuwa",
+  "admin.panel.group": "Gudanarwa"
+}

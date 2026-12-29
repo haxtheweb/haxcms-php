@@ -1,0 +1,4 @@
+{
+  "plugin.title": "İdxal mənbəyi (repozitoriya və ya zip)",
+  "plugin.description": "Sayt idxalçıları üçün saytın fayllarını GitHub repozitoriyasından və ya onun yüklənmiş zip faylından oxuyur."
+}

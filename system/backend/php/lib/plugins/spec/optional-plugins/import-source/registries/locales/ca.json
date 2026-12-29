@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Origen de la importació (repositori o zip)",
+  "plugin.description": "Llegeix els fitxers d'un lloc des d'un repositori de GitHub o d'un zip del repositori que s'hagi pujat, per als importadors de llocs."
+}

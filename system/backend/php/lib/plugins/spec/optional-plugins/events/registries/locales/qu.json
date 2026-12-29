@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Ruwakuykuna",
+  "plugin.description": "Huk kitipa ruwakuyninkunata maypi kasqanwan huk sitiollapi waqaychan, mayqin p'anqapipas qhawachin, runakunatataq kikinpa calendarionpi qillqakuyta saqin.",
+  "plugin.staticFallback": "Estático copiakunaqa ruwakuykunata qhawachin, calendario willañiqikunatapas qhipa rikuchiypi hina apan; ruwakuykunata allichanapaqqa servidorta munan.",
+  "settings.timeZone.title": "Pacha suyu",
+  "settings.timeZone.description": "Horakuna qillqasqa qhawachisqa ima suyu, kayhina America/New_York",
+  "admin.panel.title": "Ruwakuykuna",
+  "admin.panel.group": "Ukhunpi kaq"
+}

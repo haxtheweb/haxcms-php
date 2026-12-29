@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Sykje Pokémon fanút de bewurker en foegje se yn as ynteraktive kaarten mei statistiken, feardichheden en roppen.",
+  "settings.apiBase.title": "PokeAPI-adres",
+  "settings.apiBase.description": "Lit op https://pokeapi.co/api/v2 stean, útsein as jo in eigen kopy fan PokeAPI draaie",
+  "settings.apiKey.title": "Kaai fan de mirror",
+  "settings.apiKey.description": "Allinnich foar in sels hoste mirror dy't derom freget. PokeAPI sels hat gjin kaai nedich. Op de server bewarre en allinnich nei de mirror stjoerd",
+  "settings.apiKeyHeader.title": "Header foar de mirrorkaai",
+  "settings.apiKeyHeader.description": "De fersykheader dêr't de mirror de kaai út lêst",
+  "settings.cacheHours.title": "De Pokémonlist bewarje foar (oeren)",
+  "settings.cacheHours.description": "PokeAPI freget clients om te cachen. Sykopdrachten brûke de opsleine list oant dy sa âld is"
+}

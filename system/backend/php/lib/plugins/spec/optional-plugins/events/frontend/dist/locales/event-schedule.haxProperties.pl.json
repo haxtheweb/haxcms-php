@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Wydarzenia",
+    "description": "Wydarzenia z tej witryny: nadchodzące, plan, miesiąc lub jedno wydarzenie, zawsze aktualne."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Nagłówek",
+        "description": "Nazwa tego harmonogramu."
+      },
+      {
+        "property": "layout",
+        "title": "Układ",
+        "description": "„Nadchodzące” to krótka lista; plan grupuje wydarzenia według dni; miesiąc to kalendarz.",
+        "options": {
+          "upcoming": "Nadchodzące",
+          "agenda": "Plan",
+          "month": "Miesiąc",
+          "event": "Jedno wydarzenie"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupa",
+        "description": "Tylko ten zespół, ta sekcja lub ścieżka, zapisane tak jak na ekranie Wydarzenia. Puste pole pokazuje wszystkie."
+      },
+      {
+        "property": "category",
+        "title": "Kategoria",
+        "description": "Tylko ta kategoria. Puste pole pokazuje wszystkie."
+      },
+      {
+        "property": "limit",
+        "title": "Ile",
+        "description": "Największa liczba wydarzeń na liście naraz."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Wydarzenie",
+        "description": "Dla układu „Jedno wydarzenie”: jego identyfikator. Puste pole pokazuje następne."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ukryj link do subskrypcji"
+      }
+    ]
+  }
+}

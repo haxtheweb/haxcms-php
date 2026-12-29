@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "זוכט אויף Flickr פֿון רעדאַקטאָר און שטעלט אַרײַן פֿאָטאָס, געפֿילטערט לויט ליצענץ. דער API־שליסל בלײַבט אויפֿן סערווער.",
+  "settings.apiKey.title": "Flickr API־שליסל",
+  "settings.apiKey.description": "אָפּגעהיט אויפֿן סערווער; קיינמאָל נישט געשיקט צו בראַוזערס"
+}

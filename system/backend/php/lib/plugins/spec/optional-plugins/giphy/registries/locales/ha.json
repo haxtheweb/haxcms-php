@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Nemi hotuna masu motsi a Giphy daga editan shafi ka saka su. Maɓallin API yana zama a sabar.",
+  "settings.apiKey.title": "Maɓallin API na Giphy",
+  "settings.apiKey.description": "Ana ajiye shi a sabar; ba a taɓa aika shi zuwa burauza"
+}

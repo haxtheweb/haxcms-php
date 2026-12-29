@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync డిప్లాయ్",
+  "plugin.description": "‘Deploy now’ బటన్ నుండి లేదా ప్రతి సేవ్ తర్వాత, rsyncతో సైట్‌ను మీ సొంత వెబ్ సర్వర్‌కు కాపీ చేస్తుంది.",
+  "settings.target.title": "గమ్యస్థానం",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH పోర్ట్",
+  "settings.privateKey.title": "SSH ప్రైవేట్ కీ",
+  "settings.privateKey.description": "సర్వర్‌లో మాత్రమే నిల్వ చేయబడుతుంది, మళ్లీ ఎప్పుడూ చూపబడదు",
+  "settings.deployOnCommit.title": "ప్రతి సేవ్ తర్వాత డిప్లాయ్ చేయి",
+  "settings.deployOnCommit.description": "మార్పు సేవ్ అయిన ప్రతిసారీ సైట్‌ను కాపీ చేస్తుంది",
+  "settings.dryRun.title": "ట్రయల్ రన్",
+  "settings.dryRun.description": "కాపీ చేయకుండా, ఏవి కాపీ అవుతాయో చూపు",
+  "admin.panel.title": "rsync డిప్లాయ్",
+  "admin.panel.group": "ప్రచురణ"
+}

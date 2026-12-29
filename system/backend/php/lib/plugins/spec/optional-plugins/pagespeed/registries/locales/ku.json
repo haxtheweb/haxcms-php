@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Pûanên PageSpeed",
+  "plugin.description": "Pûanên Lighthouse ên Google ji bo lez, gihîştinbarî, rêbazên baş û SEO di mîhengên SEO de nîşan dide. Mifteyeke API ya Google ya bêpere pêwîst e, ku li ser serverê dimîne.",
+  "settings.apiKey.title": "Mifteya API ya PageSpeed Insights",
+  "settings.apiKey.description": "Ji konsola Google Cloud bêpere: PageSpeed Insights API veke, paşê mifteyekê çêbike. Mifteyê bi wê API yê sînordar bike. Li ser serverê tê parastin; qet ji gerokan re nayê şandin."
+}

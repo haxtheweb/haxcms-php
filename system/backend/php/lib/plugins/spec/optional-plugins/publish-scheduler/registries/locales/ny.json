@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Wokonzera nthawi yosindikiza",
+  "plugin.description": "Imasindikiza ndi kuchotsa masamba pa nthawi zomwe olemba aika.",
+  "settings.timeZone.title": "Dera la nthawi",
+  "settings.timeZone.description": "Dera la nthawi zomwe mumalemba, monga America/New_York",
+  "admin.panel.title": "Wokonzera nthawi yosindikiza",
+  "admin.panel.group": "Zomwe zili mkati"
+}

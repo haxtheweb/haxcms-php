@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS- en Atom-feeds",
+  "plugin.description": "Publisearret rss.xml en atom.xml mei de nijste siden, sadat lêzers de webstek folgje kinne.",
+  "settings.limit.title": "Siden yn de feed",
+  "settings.limit.description": "De nijste siden op oanmaakdatum",
+  "settings.fullContent.title": "Folsleine side-ynhâld yn Atom",
+  "settings.fullContent.description": "Út: Atom befettet allinnich de gearfetting"
+}

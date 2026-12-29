@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import de front matter (YAML, TOML, JSON)",
+  "plugin.description": "Citește ca date front matter-ul paginilor și configurația site-ului (YAML, TOML sau JSON), pentru importatoarele de site-uri."
+}

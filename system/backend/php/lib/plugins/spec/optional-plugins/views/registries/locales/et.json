@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vaatamised",
+  "plugin.description": "Salvestab saidi lehtede, siltide ja muude allikate loendeid, et iga leht saaks neid näidata.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad seda, mis oli olemas viimasel avaldamisel.",
+  "admin.panel.title": "Vaatamised",
+  "admin.panel.group": "Sisu",
+  "dashboard.views-menu.label": "Vaatamised"
+}

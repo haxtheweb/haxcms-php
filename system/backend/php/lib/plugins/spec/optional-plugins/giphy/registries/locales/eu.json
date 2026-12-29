@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Bilatu Giphy-n editoretik eta txertatu irudi animatuak. API gakoa zerbitzarian geratzen da.",
+  "settings.apiKey.title": "Giphy-ren API gakoa",
+  "settings.apiKey.description": "Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen"
+}

@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, basename, resolve } from "node:path";
 import { missingDocblocks } from "./plugin-docs.mjs";
 import { backendNeeds, targetSummary, TARGET_NAMES } from "./backend-needs.mjs";
+import { pluginText } from "./plugin-text.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -78,6 +79,7 @@ function derivedTags(m, dir) {
   if (["experimental", "deprecated", "obsolete"].includes(m.lifecycle)) t.push("not-stable");
   if (m.untested === true) t.push("untested");
   if (has("users:full")) t.push("full-user-records");
+  if (has("sites:read")) t.push("reads-all-sites");
   if ((m.egress || []).some((e) => e && e.any === true)) t.push("reaches-any-host");
   if ((m.egress || []).some((e) => e && e.input)) t.push("reaches-given-url");
   if ([...(m.egress || []), ...((m.privacy && m.privacy.recipients) || [])].some((e) => e && e.setting)) t.push("admin-chosen-hosts");
@@ -476,19 +478,18 @@ function validatePlugin(manifestPath) {
     if (toolNames.has(d.name)) err(rel(f), `duplicate tool "${d.name}"`);
     toolNames.add(d.name);
   }
-  // declarative UI strings are translated by key: <registry>.<file id>.<dot path> (dashboard.first-steps.action.steps.0.title)
-  const declared = (reg, key) => {
-    const [r, id, ...path] = key.split(".");
-    if (r !== reg) return null;
-    const f = listFiles(join(dir, `registries/${reg}`), [".yaml", ".yml", ".json"]).map((x) => readAny(x)).find((x) => (x.id || x.command) === id);
-    if (!f) return "no-entry";
-    const v = path.reduce((o, k) => (o == null ? undefined : o[k]), f);
-    return typeof v === "string";
-  };
+  // what the plugin says about itself is translated by key (spec/07, Plugin text in other languages)
+  const texts = pluginText(dir);
   for (const f of listFiles(join(dir, "registries/locales"), [".yaml", ".yml", ".json"])) {
     const o = readAny(f);
     if (!validators.locale(o)) { fmt(validators.locale.errors).forEach((e) => err(`${rel(f)}${e.path === "/" ? "" : e.path}`, e.message)); continue; }
-    for (const k of Object.keys(o)) for (const reg of ["dashboard", "cli", "merlin"]) { const r = declared(reg, k); if (r === "no-entry") err(`${rel(f)}/${k}`, `no ${reg} entry "${k.split(".")[1]}" in this plugin`); else if (r === null) continue; else if (!r) err(`${rel(f)}/${k}`, `${k} does not name a text in that ${reg} entry`); }
+    for (const k of Object.keys(o)) {
+      const [part, id] = k.split(".");
+      if (!["plugin", "settings", "admin", "dashboard", "cli", "merlin"].includes(part) || Object.hasOwn(texts, k)) continue;
+      const entries = ["dashboard", "cli", "merlin"].includes(part);
+      if (entries && !Object.keys(texts).some((t) => t.startsWith(`${part}.${id}.`))) err(`${rel(f)}/${k}`, `no ${part} entry "${id}" in this plugin`);
+      else err(`${rel(f)}/${k}`, entries ? `${k} does not name a text in that ${part} entry` : `${k} does not name a text of this plugin`);
+    }
   }
   const settingsPath = m.settings && join(dir, m.settings);
   if (settingsPath && existsSync(settingsPath)) {
@@ -549,6 +550,7 @@ function validatePlugin(manifestPath) {
   // where it can be turned on (spec/03): what the manifest says elsewhere has to fit its enableScopes
   if (Array.isArray(m.enableScopes)) {
     const sc = m.enableScopes;
+    if ((m.capabilities || []).includes("sites:read") && !sc.includes("system")) err("/enableScopes", "sites:read works in the system engine only (spec/13 section 4a), and enableScopes does not include system");
     if (m.everySite === true && !sc.includes("site")) err("/everySite", "everySite turns the plugin on site by site, and enableScopes does not include site");
     if (!sc.includes("system") && m.settingsScope && m.settingsScope !== "site") err("/settingsScope", `a plugin turned on only for sites keeps its settings per site: settingsScope must be site, not ${m.settingsScope}`);
     if (!sc.includes("site") && m.settingsScope && m.settingsScope !== "system") err("/settingsScope", `a plugin turned on only for the system keeps system settings: settingsScope must be system, not ${m.settingsScope}`);

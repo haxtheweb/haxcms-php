@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Редактордон Giphy'ден издеп, анимациялуу сүрөттөрдү кыстарыңыз. API ачкычы серверде калат.",
+  "settings.apiKey.title": "Giphy API ачкычы",
+  "settings.apiKey.description": "Серверде сакталат; браузерлерге эч качан жөнөтүлбөйт"
+}

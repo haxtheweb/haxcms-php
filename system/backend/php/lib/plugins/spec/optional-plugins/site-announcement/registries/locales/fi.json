@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Sivuston tiedote",
+  "plugin.description": "Näyttää yhden uutisrivin sivuston jokaisen sivun yläreunassa, millä tahansa teemalla, päättymispäivään asti; kävijät voivat sulkea sen.",
+  "settings.title.title": "Otsikko",
+  "settings.title.description": "Lihavoitu aloitus, pelkkää tekstiä (enintään 120 merkkiä).",
+  "settings.text.title": "Teksti",
+  "settings.text.description": "Tiedote, pelkkää tekstiä (enintään 500 merkkiä).",
+  "settings.link.title": "Linkki",
+  "settings.link.description": "Valinnainen. http(s), mailto tai polku tällä sivustolla.",
+  "settings.linkText.title": "Linkin teksti",
+  "settings.linkText.description": "Oletus on ”Lisätietoa”.",
+  "settings.variant.title": "Tyyli",
+  "settings.variant.options.brand": "Brändi",
+  "settings.variant.options.neutral": "Neutraali",
+  "settings.variant.options.success": "Onnistui",
+  "settings.variant.options.warning": "Varoitus",
+  "settings.variant.options.danger": "Vaara",
+  "settings.ends.title": "Näytä tähän asti",
+  "settings.ends.description": "Viimeinen näyttöpäivä (YYYY-MM-DD). Tyhjä: kunnes poistetaan."
+}

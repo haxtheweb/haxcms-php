@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Erregistroa",
+  "plugin.description": "HAXcms-ren eta haren pluginen zerbitzari aldeko abisu eta erroreen historia gordetzen du, orrialdez orrialde ikusteko, ezabatzeko eta esportatzeko pantaila batekin.",
+  "settings.maxEntries.title": "Gordetzeko sarrerak",
+  "settings.maxEntries.description": "Kopuru honetatik gora, sarrera zaharrenak baztertzen dira",
+  "settings.level.title": "Gordetako mailarik baxuena",
+  "settings.level.description": "Lehenespenez, abisuak eta erroreak; «Informazioa» aukerak dena gordetzen du, lan egin bitartean instalazio lokal bat begiratzeko",
+  "settings.level.options.info": "Informazioa",
+  "settings.level.options.warn": "Abisuak",
+  "settings.level.options.error": "Erroreak",
+  "settings.traces.title": "Erregistratu trazak",
+  "settings.traces.description": "Gorde transakzio bakoitzaren traza: hook bakoitza, biltegiratze-esparrua, gunearen blokeoa eta irakurri edo idatzitako fitxategi bakoitza. Lan egin bitartean instalazio lokal edo probako hedapen baterako; lehenespenez desaktibatuta",
+  "settings.maxTraces.title": "Gordetzeko trazak",
+  "settings.maxTraces.description": "Kopuru honetatik gora, traza zaharrenak baztertzen dira",
+  "admin.panel.title": "Erregistroa",
+  "admin.panel.group": "Administrazioa"
+}

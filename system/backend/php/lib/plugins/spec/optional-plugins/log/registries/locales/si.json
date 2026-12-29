@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ලොගය",
+  "plugin.description": "HAXcms සහ එහි ප්ලගිනවල සේවාදායක පාර්ශ්වයේ අනතුරු ඇඟවීම් හා දෝෂවල ඉතිහාසයක් තබා ගනී; එය පිටුවෙන් පිටුව බැලීමට, මැකීමට සහ අපනයනය කිරීමට තිරයක් ඇත.",
+  "settings.maxEntries.title": "තබා ගත යුතු සටහන්",
+  "settings.maxEntries.description": "මෙම සීමාව ඉක්මවූ විට පැරණිතම සටහන් ඉවත් කෙරේ",
+  "settings.level.title": "තබා ගන්නා අවම මට්ටම",
+  "settings.level.description": "පෙරනිමියෙන් අනතුරු ඇඟවීම් සහ දෝෂ; ‘තොරතුරු’ සියල්ල තබා ගනී, ඔබ වැඩ කරන අතරතුර දේශීය ස්ථාපනයක් නිරීක්ෂණයට",
+  "settings.level.options.info": "තොරතුරු",
+  "settings.level.options.warn": "අනතුරු ඇඟවීම්",
+  "settings.level.options.error": "දෝෂ",
+  "settings.traces.title": "හෝඩුවාවන් සටහන් කරන්න",
+  "settings.traces.description": "සෑම ගනුදෙනුවකම හෝඩුවාව තබා ගන්න: සෑම hook එකක්ම, ගබඩා විෂය පථය, අඩවි අගුල සහ කියවූ හෝ ලියූ සෑම ගොනුවක්ම. ඔබ වැඩ කරන අතරතුර දේශීය ස්ථාපනයක් හෝ පරීක්ෂණ යෙදවුමක් සඳහා; පෙරනිමියෙන් අක්‍රියයි",
+  "settings.maxTraces.title": "තබා ගත යුතු හෝඩුවාවන්",
+  "settings.maxTraces.description": "මෙම සීමාව ඉක්මවූ විට පැරණිතම හෝඩුවාවන් ඉවත් කෙරේ",
+  "admin.panel.title": "ලොගය",
+  "admin.panel.group": "පරිපාලනය"
+}

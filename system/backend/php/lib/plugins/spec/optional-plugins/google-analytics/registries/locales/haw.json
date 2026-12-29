@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Hoʻohui iā Google Analytics i nā ʻaoʻao i paʻi ʻia ma hope o ka ʻae ʻana o ka malihini, me ka hoʻohana i ke id ana i kau ʻia no kēlā me kēia kahua.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Kāu id ana (G-XXXXXXXXXX, a i ʻole UA-XXXXX-Y kahiko). Hoʻouka ʻia ʻo Analytics ma hope wale nō o ka ʻae ʻana o nā malihini."
+}

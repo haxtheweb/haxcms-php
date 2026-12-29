@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Rapua a YouTube mai i te ētita, ka kōkuhu ataata, ka kite i tō rātou roa me ngā kupu hauraro i ngā Pūrongo. Ka noho te kī API ki te tūmau.",
+  "settings.apiKey.title": "Kī YouTube Data API",
+  "settings.apiKey.description": "Mai i te papatohu Google Cloud (YouTube Data API v3). Ka puritia ki te tūmau; kāore rawa e tukuna ki ngā pūtirotiro."
+}

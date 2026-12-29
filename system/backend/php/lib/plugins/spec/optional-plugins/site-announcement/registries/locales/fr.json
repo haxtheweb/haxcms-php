@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Annonce du site",
+  "plugin.description": "Affiche une ligne d’actualité en haut de chaque page d’un site, avec n’importe quel thème, jusqu’à une date de fin ; les visiteurs peuvent la fermer.",
+  "settings.title.title": "Titre",
+  "settings.title.description": "Accroche en gras, texte brut (120 caractères maximum).",
+  "settings.text.title": "Texte",
+  "settings.text.description": "L’annonce, en texte brut (500 caractères maximum).",
+  "settings.link.title": "Lien",
+  "settings.link.description": "Facultatif. http(s), mailto ou un chemin sur ce site.",
+  "settings.linkText.title": "Texte du lien",
+  "settings.linkText.description": "« En savoir plus » par défaut.",
+  "settings.variant.title": "Style",
+  "settings.variant.options.brand": "Marque",
+  "settings.variant.options.neutral": "Neutre",
+  "settings.variant.options.success": "Réussite",
+  "settings.variant.options.warning": "Avertissement",
+  "settings.variant.options.danger": "Danger",
+  "settings.ends.title": "Afficher jusqu’au",
+  "settings.ends.description": "Dernier jour d’affichage (YYYY-MM-DD). Vide : jusqu’à son retrait."
+}

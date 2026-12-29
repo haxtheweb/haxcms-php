@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Kitufe cha \"Changanya upya kwa HAX\"",
+  "plugin.description": "Huongeza kitufe cha \"Changanya upya kwa HAX\" kwenye kijachini cha kila ukurasa, ili wageni waweze kufungua nakala ya tovuti katika HAX leseni yake inaporuhusu.",
+  "plugin.enableOptions.region.title": "Mahali kitufe kinapowekwa",
+  "plugin.enableOptions.region.description": "Eneo la kijachini la mandhari ya tovuti. Mandhari mengi yana kijachini kikuu; baadhi pia yana cha pili.",
+  "plugin.enableOptions.region.options.footerPrimary": "Kijachini",
+  "plugin.enableOptions.region.options.footerSecondary": "Kijachini cha pili"
+}

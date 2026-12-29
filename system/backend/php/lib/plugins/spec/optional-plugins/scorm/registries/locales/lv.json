@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM kursi",
+  "plugin.description": "Pievieno vietnei SCORM pakotni un atskaņo to lapā, saglabājot katra izglītojamā vietu un rezultātu.",
+  "plugin.staticFallback": "Statiskajās kopijās kursi tiek atskaņoti un katra izglītojamā vieta saglabājas viņa pārlūkā; pakotnes pievienošanai vajadzīgs serveris.",
+  "admin.panel.title": "SCORM kursi",
+  "admin.panel.group": "Saturs",
+  "merlin.scorm-add-course.option.title": "Pievienot SCORM kursu",
+  "merlin.scorm-add-course.option.value.placeholder": "Atrodiet kursu šajā vietnē"
+}

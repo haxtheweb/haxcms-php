@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importbron (repository of zip)",
+  "plugin.description": "Leest de bestanden van een site uit een GitHub-repository of een geüploade zip daarvan, voor de site-importers."
+}

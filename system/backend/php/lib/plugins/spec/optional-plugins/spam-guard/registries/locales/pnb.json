@@ -1,0 +1,7 @@
+{
+  "plugin.title": "سپیم توں بچاء",
+  "plugin.description": "بہتے لنکاں والے تبصرے رد کردا اے تے روکے ہوئے لفظاں والے تبصرے جائزے لئی روک لیندا اے۔",
+  "settings.maxLinks.title": "اک تبصرے وچ اجازت والے لنک",
+  "settings.blockedWords.title": "ایہناں لفظاں والے تبصرے روکو",
+  "settings.blockedWords.description": "ہر سطر وچ اک لفظ یا فقرہ؛ رلدے تبصرے جائزے دی اڈیک کردے نیں"
+}

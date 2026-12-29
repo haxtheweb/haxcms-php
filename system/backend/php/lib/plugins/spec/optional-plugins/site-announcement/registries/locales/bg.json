@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Съобщение на сайта",
+  "plugin.description": "Показва един ред с новини най-горе на всяка страница на сайта, при всяка тема, до крайна дата; посетителите могат да го затворят.",
+  "settings.title.title": "Заглавие",
+  "settings.title.description": "Въвеждащ текст с удебелен шрифт, обикновен текст (до 120 знака).",
+  "settings.text.title": "Текст",
+  "settings.text.description": "Самото съобщение, обикновен текст (до 500 знака).",
+  "settings.link.title": "Връзка",
+  "settings.link.description": "По желание. http(s), mailto или път в този сайт.",
+  "settings.linkText.title": "Текст на връзката",
+  "settings.linkText.description": "По подразбиране „Научи повече“.",
+  "settings.variant.title": "Стил",
+  "settings.variant.options.brand": "Фирмен",
+  "settings.variant.options.neutral": "Неутрален",
+  "settings.variant.options.success": "Успех",
+  "settings.variant.options.warning": "Предупреждение",
+  "settings.variant.options.danger": "Опасност",
+  "settings.ends.title": "Показване до",
+  "settings.ends.description": "Последен ден на показване (YYYY-MM-DD). Ако е празно – докато не бъде премахнато."
+}

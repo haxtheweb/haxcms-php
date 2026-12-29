@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Pasākumi",
+    "description": "Šīs vietnes pasākumi: gaidāmie, darba kārtība, mēnesis vai viens pasākums, vienmēr aktuāli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Virsraksts",
+        "description": "Kā sauc šo grafiku."
+      },
+      {
+        "property": "layout",
+        "title": "Izkārtojums",
+        "description": "Gaidāmie ir īss saraksts; darba kārtība grupē pasākumus pa dienām; mēnesis ir kalendārs.",
+        "options": {
+          "upcoming": "Gaidāmie",
+          "agenda": "Darba kārtība",
+          "month": "Mēnesis",
+          "event": "Viens pasākums"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupa",
+        "description": "Tikai šī komanda, sekcija vai plūsma, rakstīta tā, kā ekrānā „Pasākumi”. Ja tukšs, tiek rādīti visi."
+      },
+      {
+        "property": "category",
+        "title": "Kategorija",
+        "description": "Tikai šī kategorija. Ja tukšs, tiek rādītas visas."
+      },
+      {
+        "property": "limit",
+        "title": "Cik",
+        "description": "Lielākais vienlaikus uzskaitāmo pasākumu skaits."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Pasākums",
+        "description": "Izvēlei „Viens pasākums”: tā id. Ja tukšs, tiek rādīts nākamais."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Paslēpt abonēšanas saiti"
+      }
+    ]
+  }
+}

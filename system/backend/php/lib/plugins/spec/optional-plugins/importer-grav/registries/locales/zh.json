@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Grav 导入",
+  "plugin.description": "将 Grav 站点（GitHub 仓库或其 zip 包）转换为新站点，每个页面文件夹对应一个页面。"
+}

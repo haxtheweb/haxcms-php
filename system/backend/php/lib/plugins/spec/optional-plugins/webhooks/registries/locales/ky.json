@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook'тор",
+  "plugin.description": "Барак же сайт өзгөргөн сайын өз URL даректериңизге кол коюлган JSON билдирүүсүн жөнөтөт.",
+  "settings.endpoints.title": "Жөнөтүлө турган даректер",
+  "settings.endpoints.description": "Ар бир сапта бир https URL дареги",
+  "settings.secret.title": "Кол коюунун жашыруун ачкычы",
+  "settings.secret.description": "Ар бир билдирүүдө ушул баш маалымат болот: X-HAX-Signature: sha256=<HMAC of the body>"
+}

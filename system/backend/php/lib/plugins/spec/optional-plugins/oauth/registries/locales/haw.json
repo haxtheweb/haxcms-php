@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Hiki i nā polokalamu ʻē aʻe ke hana no kekahi kanaka me nā token āna i ʻae ai, i kaupalena ʻia a hiki ke hoʻopau ʻia, ma kahi o kāna ʻōlelo huna.",
+  "settings.issuer.title": "URL mea hoʻopuka",
+  "settings.issuer.description": "Ka URL kumu ākea o kēia HAXcms (https://cms.example.edu). Pono: ʻaʻohe URL ākea ma ka pae ʻōnaehana a ke kikowaena e heluhelu ai i kēia manawa",
+  "settings.accessTokenMinutes.title": "Ka lōʻihi o nā token komo (minuke)",
+  "settings.accessTokenMinutes.description": "Pōkole me ka manaʻo; kiʻi nā polokalamu i mea hou na lākou iho",
+  "settings.refreshTokenDays.title": "Ka lōʻihi o nā token hōʻano hou (lā)",
+  "settings.refreshTokenDays.description": "Pani kēlā me kēia hoʻohana i ka token hōʻano hou (kaʻapuni)",
+  "settings.dynamicRegistration.title": "E ʻae i nā polokalamu e hoʻopaʻa inoa iā lākou iho",
+  "settings.dynamicRegistration.description": "RFC 7591. Pono i nā mea hoʻohui ʻaʻole hiki ke hoʻopaʻa inoa ʻē ʻia; pio a hiki i kou koho ʻana",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Hoʻoponopono luna"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Mndandanda wa matanthauzo",
+  "plugin.description": "Imasunga mndandanda wa matanthauzo a webusayiti ndipo imafotokoza mawu aliwonse pomwe aonekera koyamba pa tsamba.",
+  "plugin.staticFallback": "Masamba osindikizidwa amakhala ndi tanthauzo lililonse mkati mwa tsamba; kukonza mndandanda wa matanthauzo kokha ndi komwe kumafuna seva.",
+  "cli.list.summary": "Lembani mndandanda wa matanthauzo a webusayiti"
+}

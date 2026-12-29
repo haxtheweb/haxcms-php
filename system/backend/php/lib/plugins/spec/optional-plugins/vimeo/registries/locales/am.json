@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ከአርታዒው Vimeo ላይ ይፈልጋል፣ ቪዲዮዎችንም ያስገባል። የመዳረሻ ቶከኑ በአገልጋዩ ላይ ይቆያል።",
+  "settings.apiKey.title": "የVimeo መዳረሻ ቶከን",
+  "settings.apiKey.description": "በአገልጋዩ ላይ ይቀመጣል፤ ወደ አሳሾች በፍጹም አይላክም"
+}

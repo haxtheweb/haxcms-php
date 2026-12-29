@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamfilter",
+  "plugin.description": "Wegeret reaksjes mei te folle keppelingen en hâldt reaksjes mei blokkearre wurden fêst foar kontrôle.",
+  "settings.maxLinks.title": "Tal keppelingen dat yn in reaksje mei",
+  "settings.blockedWords.title": "Reaksjes fêsthâlde dy't dit befetsje",
+  "settings.blockedWords.description": "Ien wurd of wurdgroep per rigel; reaksjes dy't hjirmei oerienkomme, wachtsje op kontrôle"
+}

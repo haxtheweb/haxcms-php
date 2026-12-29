@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Iščite po Flickr kar iz urejevalnika in vstavljajte fotografije, filtrirane po licenci. Ključ API ostane na strežniku.",
+  "settings.apiKey.title": "Ključ API za Flickr",
+  "settings.apiKey.description": "Shranjen na strežniku; nikoli se ne pošlje brskalnikom"
+}

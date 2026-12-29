@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Snabbomröstning",
+  "plugin.description": "Ett omröstningsblock där rösterna räknas på servern, med resultat för studenterna när omröstningen tillåter det och en nollställning för redaktörer.",
+  "plugin.staticFallback": "Statiska kopior visar fortfarande omröstningen och sparar läsarens röst i den webbläsaren; att räkna röster och visa resultat kräver servern.",
+  "settings.anonymousVoting.title": "Låt besökare rösta utan att logga in",
+  "settings.anonymousVoting.description": "På: besökarens webbläsare får en slumpmässig nyckel så att en webbläsare räknas en gång (lagras bara som hash). Av: bara inloggade kan rösta",
+  "settings.maxPerHour.title": "Högsta antal röster per timme",
+  "settings.maxPerHour.description": "Ett skydd mot översvämning för hela webbplatsen, räknat utan att registrera vem som röstade. 0 stänger av det",
+  "admin.panel.title": "Snabbomröstning",
+  "admin.panel.group": "Innehåll",
+  "dashboard.quick-poll-clear.label": "Rensa omröstningarnas röster",
+  "dashboard.quick-poll-clear.action.confirm": "Vill du rensa alla röster i omröstningarna på den här sidan? Man kan rösta igen efteråt.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} röster rensade",
+  "dashboard.quick-poll-insights.label": "Omröstningar",
+  "dashboard.quick-poll-insights.action.title": "Omröstningsresultat",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Omröstningar med röster"
+}

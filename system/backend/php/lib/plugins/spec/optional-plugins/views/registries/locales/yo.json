@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Àwọn ìwò",
+  "plugin.description": "Ó ń tọ́jú àkójọ àwọn ojú-ìwé, àmì àti àwọn orísun mìíràn ti ojúlé kan kí ojú-ìwé èyíkéyìí lè fi wọ́n hàn.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà àìyípadà ń fi ohun tó wà níbẹ̀ nígbà ìtẹ̀jáde tó kẹ́yìn hàn.",
+  "admin.panel.title": "Àwọn ìwò",
+  "admin.panel.group": "Àkóónú",
+  "dashboard.views-menu.label": "Àwọn ìwò"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Comentaris",
+  "plugin.description": "Permet als lectors comentar al final d'una pàgina. Els comentaris dels visitants esperen fins que un editor els aprova.",
+  "plugin.staticFallback": "Les còpies estàtiques mostren els comentaris aprovats tal com eren en el moment de publicar; per publicar i moderar cal el servidor.",
+  "settings.guestComments.title": "Els visitants poden comentar",
+  "settings.guestComments.description": "Les persones que no han iniciat la sessió poden comentar amb un nom. Els seus comentaris sempre esperen revisió",
+  "settings.moderation.title": "Reté els comentaris nous per revisar-los",
+  "settings.moderation.description": "Els comentaris de persones amb la sessió iniciada que no són editors també esperen",
+  "settings.anonymousRead.title": "Els visitants poden llegir els comentaris",
+  "settings.anonymousRead.description": "Les persones que no han iniciat la sessió veuen els comentaris aprovats",
+  "settings.snapshot.title": "Inclou els comentaris aprovats a les pàgines publicades",
+  "settings.snapshot.description": "L'allotjament estàtic mostra els comentaris tal com eren en el moment de publicar",
+  "settings.maxPerHour.title": "Comentaris de visitants per hora",
+  "settings.maxPerHour.description": "El màxim que admet tot el lloc en una hora; 0 per no tenir límit",
+  "admin.panel.title": "Comentaris",
+  "admin.panel.group": "Contingut"
+}

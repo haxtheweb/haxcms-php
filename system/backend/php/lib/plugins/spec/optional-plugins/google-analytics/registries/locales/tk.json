@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Her saýt üçin bellenen ölçeg identifikatoryny ulanyp, myhman razylyk berenden soň, çap edilen sahypalara Google Analytics goşýar.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Siziň ölçeg identifikatoryňyz (G-XXXXXXXXXX ýa-da köne UA-XXXXX-Y). Analytics diňe myhmanlar razylyk berenden soň ýüklenýär."
+}

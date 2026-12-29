@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Այցելուի համաձայնությունից հետո ավելացնում է Google Analytics-ը հրապարակված էջերում՝ օգտագործելով յուրաքանչյուր կայքի համար սահմանված չափման id-ն։",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Ձեր չափման id-ն (G-XXXXXXXXXX կամ հին տիպի UA-XXXXX-Y)։ Վերլուծական գործիքը բեռնվում է միայն այցելուների համաձայնությունից հետո։"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Ngjarjet",
+    "description": "Ngjarjet e këtij sajti: ato që vijnë, një axhendë, një muaj ose një ngjarje e vetme, gjithmonë të përditësuara."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titull seksioni",
+        "description": "Si quhet ky orar."
+      },
+      {
+        "property": "layout",
+        "title": "Faqosja",
+        "description": "“Së shpejti” është një listë e shkurtër; axhenda i grupon ngjarjet sipas ditëve; muaji është një kalendar.",
+        "options": {
+          "upcoming": "Së shpejti",
+          "agenda": "Axhenda",
+          "month": "Muaji",
+          "event": "Një ngjarje"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupi",
+        "description": "Vetëm ky ekip, seksion ose drejtim, i shkruar si në ekranin Ngjarjet. Bosh i shfaq të gjitha."
+      },
+      {
+        "property": "category",
+        "title": "Kategoria",
+        "description": "Vetëm kjo kategori. Bosh i shfaq të gjitha."
+      },
+      {
+        "property": "limit",
+        "title": "Sa",
+        "description": "Numri më i madh i ngjarjeve që renditen njëherësh."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Ngjarja",
+        "description": "Për “Një ngjarje”: id-ja e saj. Bosh shfaq të radhës."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Fshih lidhjen e abonimit"
+      }
+    ]
+  }
+}

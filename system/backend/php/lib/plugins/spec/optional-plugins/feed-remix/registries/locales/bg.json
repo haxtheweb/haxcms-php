@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Събира най-новите публикации от RSS и Atom емисиите на други сайтове в един изглед.",
+  "plugin.staticFallback": "Статичните копия показват каквото е имало при последното публикуване.",
+  "settings.feeds.title": "Емисии",
+  "settings.feeds.description": "Адресът на една RSS или Atom емисия на всеки ред",
+  "settings.minutes.title": "Минути между проверките",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Съдържание"
+}

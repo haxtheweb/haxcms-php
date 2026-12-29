@@ -1,0 +1,17 @@
+{
+  "loading": "{name} kargatzen…",
+  "error": "Ezin izan da “{name}” kargatu. Egiaztatu izena edo zenbakia.",
+  "empty": "Aukeratu Pokémon bat izenaren edo zenbakiaren arabera.",
+  "hp": "HP",
+  "number": "{n} zenbakia",
+  "artwork": "{name}: irudia",
+  "showBack": "Erakutsi estatistikak",
+  "showFront": "Erakutsi aurrealdea",
+  "cry": "Jo oihua",
+  "stats": "Oinarrizko estatistikak",
+  "abilities": "Trebetasunak",
+  "hidden": "ezkutua",
+  "height": "Altuera",
+  "weight": "Pisua",
+  "types": "Motak"
+}

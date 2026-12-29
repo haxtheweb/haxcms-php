@@ -1,0 +1,17 @@
+{
+  "loading": "Chargement de {name}…",
+  "error": "Impossible de charger « {name} ». Vérifiez le nom ou le numéro.",
+  "empty": "Choisissez un Pokémon par son nom ou son numéro.",
+  "hp": "PV",
+  "number": "Numéro {n}",
+  "artwork": "Illustration : {name}",
+  "showBack": "Voir les stats",
+  "showFront": "Voir le recto",
+  "cry": "Écouter le cri",
+  "stats": "Stats de base",
+  "abilities": "Talents",
+  "hidden": "caché",
+  "height": "Hauteur",
+  "weight": "Poids",
+  "types": "Types"
+}

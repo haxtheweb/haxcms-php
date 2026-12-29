@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "از ویرایشگر در YouTube جست‌وجو کنید و ویدیو درج کنید و مدت و زیرنویس آن‌ها را در «گزارش‌ها» ببینید. کلید API روی سرور می‌ماند.",
+  "settings.apiKey.title": "کلید YouTube Data API",
+  "settings.apiKey.description": "از کنسول Google Cloud ‏(YouTube Data API v3). روی سرور نگه داشته می‌شود؛ هرگز به مرورگرها فرستاده نمی‌شود."
+}

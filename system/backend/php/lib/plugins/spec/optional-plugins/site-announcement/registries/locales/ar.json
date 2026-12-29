@@ -1,0 +1,20 @@
+{
+  "plugin.title": "إعلان الموقع",
+  "plugin.description": "تعرض سطرًا إخباريًا واحدًا أعلى كل صفحة من صفحات الموقع، مع أي سمة، حتى تاريخ انتهاء محدد؛ ويمكن للزوار إغلاقه.",
+  "settings.title.title": "العنوان",
+  "settings.title.description": "مقدمة بخط عريض، نص عادي (حتى 120 حرفًا).",
+  "settings.text.title": "نص",
+  "settings.text.description": "نص الإعلان، نص عادي (حتى 500 حرف).",
+  "settings.link.title": "الرابط",
+  "settings.link.description": "اختياري. رابط http(s) أو mailto أو مسار في هذا الموقع.",
+  "settings.linkText.title": "نص الرابط",
+  "settings.linkText.description": "القيمة الافتراضية «اعرف المزيد».",
+  "settings.variant.title": "النمط",
+  "settings.variant.options.brand": "لون العلامة",
+  "settings.variant.options.neutral": "محايد",
+  "settings.variant.options.success": "نجاح",
+  "settings.variant.options.warning": "تحذير",
+  "settings.variant.options.danger": "خطر",
+  "settings.ends.title": "يُعرض حتى",
+  "settings.ends.description": "آخر يوم لعرضه (YYYY-MM-DD). إذا تُرك فارغًا: حتى تتم إزالته."
+}

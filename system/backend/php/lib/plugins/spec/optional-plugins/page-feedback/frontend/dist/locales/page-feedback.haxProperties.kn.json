@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ಪುಟದ ಪ್ರತಿಕ್ರಿಯೆ",
+    "description": "ಪುಟ ಸಹಾಯವಾಯಿತೇ ಎಂದು ಓದುಗರನ್ನು ಕೇಳುತ್ತದೆ ಮತ್ತು ಅವರ ಉತ್ತರವನ್ನು ಸೈಟ್ ತಂಡಕ್ಕೆ ಕಳುಹಿಸುತ್ತದೆ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ಪ್ರಶ್ನೆ",
+        "description": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಸೈಟ್‌ನ ಪ್ರಶ್ನೆ"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "‘ಹೌದು’ ಬಟನ್",
+        "description": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಸೈಟ್‌ನ ಲೇಬಲ್"
+      },
+      {
+        "attribute": "no-label",
+        "title": "‘ಇಲ್ಲ’ ಬಟನ್",
+        "description": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಸೈಟ್‌ನ ಲೇಬಲ್"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "ಕಾಮೆಂಟ್ ಪೆಟ್ಟಿಗೆ ಮರೆಮಾಡಿ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "ಅದೇ ಭೇಟಿಯಲ್ಲಿ ಓದುಗರು ಮತ್ತೆ ಉತ್ತರಿಸಲು ಬಿಡಿ"
+      }
+    ]
+  }
+}

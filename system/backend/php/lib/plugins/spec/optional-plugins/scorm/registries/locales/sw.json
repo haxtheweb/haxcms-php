@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kozi za SCORM",
+  "plugin.description": "Huongeza kifurushi cha SCORM kwenye tovuti na kukicheza kwenye ukurasa, huku ikihifadhi mahali alipofika na matokeo ya kila mwanafunzi.",
+  "plugin.staticFallback": "Nakala tuli hucheza kozi na kuhifadhi mahali alipofika kila mwanafunzi katika kivinjari chake; kuongeza kifurushi kunahitaji seva.",
+  "admin.panel.title": "Kozi za SCORM",
+  "admin.panel.group": "Maudhui",
+  "merlin.scorm-add-course.option.title": "Ongeza kozi ya SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Tafuta kozi kwenye tovuti hii"
+}

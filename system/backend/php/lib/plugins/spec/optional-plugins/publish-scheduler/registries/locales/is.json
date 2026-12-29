@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Birtingaráætlun",
+  "plugin.description": "Birtir síður og tekur þær úr birtingu á þeim tímum sem höfundar velja.",
+  "settings.timeZone.title": "Tímabelti",
+  "settings.timeZone.description": "Tímabeltið sem tímarnir sem þú slærð inn eru í, t.d. America/New_York",
+  "admin.panel.title": "Birtingaráætlun",
+  "admin.panel.group": "Efni"
+}

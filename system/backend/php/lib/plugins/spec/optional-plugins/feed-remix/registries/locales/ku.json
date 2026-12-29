@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Şandiyên herî nû yên ji xwedîkirinên RSS û Atom ên malperên din di dîmenekê de dicivîne.",
+  "plugin.staticFallback": "Kopiyên statîk tiştê ku di weşana dawî de hebû nîşan didin.",
+  "settings.feeds.title": "Xwedîkirin",
+  "settings.feeds.description": "Navnîşana xwedîkirineke RSS an Atom li ser her rêzê",
+  "settings.minutes.title": "Xulekên di navbera kontrolan de",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Naverok"
+}

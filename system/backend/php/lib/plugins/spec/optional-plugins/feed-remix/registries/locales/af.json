@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Bring die nuutste plasings uit ander werwe se RSS- en Atom-voere in een aansig bymekaar.",
+  "plugin.staticFallback": "Statiese kopieë wys wat by die laaste publikasie daar was.",
+  "settings.feeds.title": "Voere",
+  "settings.feeds.description": "Die adres van een RSS- of Atom-voer op elke reël",
+  "settings.minutes.title": "Minute tussen kontroles",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Inhoud"
+}

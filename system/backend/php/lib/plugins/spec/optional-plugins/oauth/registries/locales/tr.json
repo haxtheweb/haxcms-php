@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Diğer uygulamaların bir kişinin parolasıyla değil, onun onayladığı, kapsamı sınırlı ve iptal edilebilir belirteçlerle onun adına işlem yapmasını sağlar.",
+  "settings.issuer.title": "Veren URL'si",
+  "settings.issuer.description": "Bu HAXcms'in herkese açık temel URL'si (https://cms.example.edu). Zorunlu: çekirdekte henüz okunabilecek sistem düzeyinde bir herkese açık URL yok",
+  "settings.accessTokenMinutes.title": "Erişim belirteçlerinin süresi (dakika)",
+  "settings.accessTokenMinutes.description": "Bilerek kısa tutulur; istemciler yeniler",
+  "settings.refreshTokenDays.title": "Yenileme belirteçlerinin süresi (gün)",
+  "settings.refreshTokenDays.description": "Her kullanımda yenileme belirteci yenisiyle değiştirilir (döndürme)",
+  "settings.dynamicRegistration.title": "Uygulamalar kendilerini kaydedebilsin",
+  "settings.dynamicRegistration.description": "RFC 7591. Önceden kaydedilemeyen bağlayıcılar için gereklidir; siz seçene kadar kapalıdır",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Yönetim"
+}

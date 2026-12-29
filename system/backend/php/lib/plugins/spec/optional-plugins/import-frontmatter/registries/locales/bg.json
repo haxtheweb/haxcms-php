@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Импортиране на front matter (YAML, TOML, JSON)",
+  "plugin.description": "Чете front matter на страниците и конфигурацията на сайта (YAML, TOML или JSON) като данни за импортиращите приставки."
+}

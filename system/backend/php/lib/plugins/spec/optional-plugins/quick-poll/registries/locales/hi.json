@@ -1,0 +1,17 @@
+{
+  "plugin.title": "त्वरित पोल",
+  "plugin.description": "एक पोल ब्लॉक जिसके वोट सर्वर पर गिने जाते हैं; पोल की अनुमति होने पर शिक्षार्थियों को परिणाम दिखते हैं और संपादक वोट रीसेट कर सकते हैं।",
+  "plugin.staticFallback": "स्टैटिक प्रतियाँ अब भी पोल दिखाती हैं और पाठक का वोट उसी ब्राउज़र में रखती हैं; वोट गिनने और परिणाम दिखाने के लिए सर्वर चाहिए।",
+  "settings.anonymousVoting.title": "विज़िटर को बिना साइन इन किए वोट देने दें",
+  "settings.anonymousVoting.description": "चालू: विज़िटर के ब्राउज़र को एक यादृच्छिक कुंजी मिलती है, ताकि एक ब्राउज़र एक ही बार गिना जाए (केवल हैश के रूप में संग्रहीत)। बंद: केवल साइन इन किए लोग वोट दे सकते हैं",
+  "settings.maxPerHour.title": "प्रति घंटे अधिकतम वोट",
+  "settings.maxPerHour.description": "पूरी साइट के लिए बाढ़ जैसे वोटों से सुरक्षा, यह दर्ज किए बिना गिनती होती है कि किसने वोट दिया। 0 से यह बंद हो जाती है",
+  "admin.panel.title": "त्वरित पोल",
+  "admin.panel.group": "सामग्री",
+  "dashboard.quick-poll-clear.label": "पोल के वोट साफ़ करें",
+  "dashboard.quick-poll-clear.action.confirm": "इस पेज के पोल के सभी वोट साफ़ करें? लोग इसके बाद फिर से वोट दे सकते हैं।",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} वोट साफ़ किए गए",
+  "dashboard.quick-poll-insights.label": "पोल",
+  "dashboard.quick-poll-insights.action.title": "पोल के परिणाम",
+  "dashboard.quick-poll-insights.action.sections.0.title": "वोट वाले पोल"
+}

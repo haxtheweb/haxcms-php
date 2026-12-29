@@ -1,0 +1,17 @@
+{
+  "loading": "Laai {name}…",
+  "error": "Kon nie “{name}” laai nie. Gaan die naam of nommer na.",
+  "empty": "Kies 'n Pokémon volgens naam of nommer.",
+  "hp": "HP",
+  "number": "Nommer {n}",
+  "artwork": "Kunswerk van {name}",
+  "showBack": "Wys statistieke",
+  "showFront": "Wys voorkant",
+  "cry": "Speel roep",
+  "stats": "Basisstatistieke",
+  "abilities": "Vermoëns",
+  "hidden": "versteek",
+  "height": "Hoogte",
+  "weight": "Gewig",
+  "types": "Tipes"
+}

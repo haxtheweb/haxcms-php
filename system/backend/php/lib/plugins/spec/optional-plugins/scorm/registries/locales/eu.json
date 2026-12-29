@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM ikastaroak",
+  "plugin.description": "SCORM pakete bat gehitzen du gune batera eta orri batean erreproduzitzen du, ikasle bakoitzaren kokapena eta emaitza gordez.",
+  "plugin.staticFallback": "Kopia estatikoek ikastaroak erreproduzitzen dituzte eta ikasle bakoitzaren kokapena haren nabigatzailean gordetzen dute; pakete bat gehitzeko zerbitzaria behar da.",
+  "admin.panel.title": "SCORM ikastaroak",
+  "admin.panel.group": "Edukia",
+  "merlin.scorm-add-course.option.title": "Gehitu SCORM ikastaroa",
+  "merlin.scorm-add-course.option.value.placeholder": "Bilatu ikastaro bat gune honetan"
+}

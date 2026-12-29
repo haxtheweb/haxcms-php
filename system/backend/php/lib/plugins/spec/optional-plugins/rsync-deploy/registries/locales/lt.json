@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync diegimas",
+  "plugin.description": "Su rsync nukopijuoja svetainę į jūsų žiniatinklio serverį paspaudus mygtuką „Deploy now“ arba po kiekvieno išsaugojimo.",
+  "settings.target.title": "Paskirties vieta",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH prievadas",
+  "settings.privateKey.title": "SSH privatusis raktas",
+  "settings.privateKey.description": "Saugomas tik serveryje ir daugiau niekada nerodomas",
+  "settings.deployOnCommit.title": "Įdiegti po kiekvieno išsaugojimo",
+  "settings.deployOnCommit.description": "Nukopijuoja svetainę kaskart išsaugojus pakeitimą",
+  "settings.dryRun.title": "Bandomasis paleidimas",
+  "settings.dryRun.description": "Parodyti, kas būtų nukopijuota, nieko nekopijuojant",
+  "admin.panel.title": "rsync diegimas",
+  "admin.panel.group": "Publikavimas"
+}

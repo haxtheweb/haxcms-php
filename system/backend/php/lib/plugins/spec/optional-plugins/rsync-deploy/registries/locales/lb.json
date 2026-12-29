@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-Deployment",
+  "plugin.description": "Kopéiert de Site mat rsync op Ären eegene Webserver, iwwer e Knapp „Deploy now“ oder no all Späicheren.",
+  "settings.target.title": "Zil",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-Port",
+  "settings.privateKey.title": "Privaten SSH-Schlëssel",
+  "settings.privateKey.description": "Gëtt nëmmen um Server gespäichert an ni méi gewisen",
+  "settings.deployOnCommit.title": "No all Späicheren deployen",
+  "settings.deployOnCommit.description": "Kopéiert de Site all Kéier, wann eng Ännerung gespäichert gëtt",
+  "settings.dryRun.title": "Testlaf",
+  "settings.dryRun.description": "Weisen, wat kopéiert géif ginn, ouni ze kopéieren",
+  "admin.panel.title": "rsync-Deployment",
+  "admin.panel.group": "Publizéieren"
+}

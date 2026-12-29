@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Gulaalaa keessaa Flickr irraa barbaada, suuraawwan hayyamaan calalaman galcha. Furtuun API sarvara irratti hafa.",
+  "settings.apiKey.title": "Furtuu API Flickr",
+  "settings.apiKey.description": "Sarvara irratti kuufama; gara biraawzaroota gonkumaa hin ergamu"
+}

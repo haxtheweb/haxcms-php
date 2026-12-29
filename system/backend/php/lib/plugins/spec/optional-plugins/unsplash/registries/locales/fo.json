@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Leita á Unsplash úr ritlinum og set fríar myndir inn. Atgongulykilin verður verandi á ambætaranum.",
+  "settings.apiKey.title": "Atgongulykil til Unsplash",
+  "settings.apiKey.description": "Goymdur á ambætaranum; verður ongantíð sendur til kagar"
+}

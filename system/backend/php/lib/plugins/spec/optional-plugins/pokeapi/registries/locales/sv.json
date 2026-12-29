@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Sök efter Pokémon från redigeraren och infoga dem som interaktiva kort med värden, förmågor och läten.",
+  "settings.apiBase.title": "Adress till PokeAPI",
+  "settings.apiBase.description": "Lämna som https://pokeapi.co/api/v2 om du inte kör en egen kopia av PokeAPI",
+  "settings.apiKey.title": "Spegelns nyckel",
+  "settings.apiKey.description": "Bara för en egen spegel som kräver en. PokeAPI behöver ingen nyckel. Lagras på servern, skickas bara till spegeln",
+  "settings.apiKeyHeader.title": "Header för spegelns nyckel",
+  "settings.apiKeyHeader.description": "Den begärandeheader som spegeln läser nyckeln från",
+  "settings.cacheHours.title": "Spara Pokémon-listan i (timmar)",
+  "settings.cacheHours.description": "PokeAPI ber klienter att cachelagra. Sökningar använder den sparade listan tills den är så här gammal"
+}

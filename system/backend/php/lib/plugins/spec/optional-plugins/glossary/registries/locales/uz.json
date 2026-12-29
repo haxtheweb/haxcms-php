@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Lugʻatcha",
+  "plugin.description": "Sayt lugʻatchasini yuritadi va har bir atamani sahifada birinchi uchragan joyida izohlaydi.",
+  "plugin.staticFallback": "Nashr etilgan sahifalar har bir taʼrifni sahifaning ichida saqlaydi; faqat lugʻatchani tahrirlash uchun server kerak.",
+  "cli.list.summary": "Sayt lugʻatchasini roʻyxat qilib chiqarish"
+}

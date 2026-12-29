@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ٻين ايپن کي ڪنهن شخص جي پاسورڊ بدران سندس منظور ڪيل ٽوڪنن سان سندس طرفان ڪم ڪرڻ ڏئي ٿو، جن جو دائرو محدود ۽ منسوخ ٿيڻ جوڳو هوندو آهي.",
+  "settings.issuer.title": "جاري ڪندڙ URL",
+  "settings.issuer.description": "هن HAXcms جو عوامي بنيادي URL (https://cms.example.edu). لازمي: ڪور ۾ اڃا پڙهڻ لاءِ سسٽم سطح جو ڪو عوامي URL ناهي",
+  "settings.accessTokenMinutes.title": "رسائي ٽوڪنن جي مدت (منٽ)",
+  "settings.accessTokenMinutes.description": "ڄاڻي واڻي مختصر؛ ايپون پاڻ نوان ٽوڪن وٺن ٿيون",
+  "settings.refreshTokenDays.title": "ريفريش ٽوڪنن جي مدت (ڏينهن)",
+  "settings.refreshTokenDays.description": "هر استعمال ريفريش ٽوڪن کي بدلائي ٿو (روٽيشن)",
+  "settings.dynamicRegistration.title": "ايپن کي پاڻ رجسٽر ٿيڻ ڏيو",
+  "settings.dynamicRegistration.description": "RFC 7591. انهن ڪنيڪٽرن کي گهرجي جيڪي اڳواٽ رجسٽر نٿا ٿي سگهن؛ جيستائين توهان نه چونڊيو، آف رهندو",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "انتظام"
+}

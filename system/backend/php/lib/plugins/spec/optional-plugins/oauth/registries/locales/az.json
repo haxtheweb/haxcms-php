@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Başqa tətbiqlərə insanın şifrəsi ilə deyil, onun təsdiq etdiyi, əhatəsi məhdud və ləğv edilə bilən tokenlərlə onun adından hərəkət etməyə imkan verir.",
+  "settings.issuer.title": "Verən tərəfin URL-i",
+  "settings.issuer.description": "Bu HAXcms-in açıq əsas URL-i (https://cms.example.edu). Mütləqdir: nüvədə hələ oxuna biləcək sistem səviyyəli açıq URL yoxdur",
+  "settings.accessTokenMinutes.title": "Giriş tokenlərinin müddəti (dəqiqə)",
+  "settings.accessTokenMinutes.description": "Qəsdən qısadır; klientlər onu yeniləyir",
+  "settings.refreshTokenDays.title": "Yeniləmə tokenlərinin müddəti (gün)",
+  "settings.refreshTokenDays.description": "Hər istifadədə yeniləmə tokeni yenisi ilə əvəz olunur (rotasiya)",
+  "settings.dynamicRegistration.title": "Tətbiqlər özünü qeydiyyatdan keçirə bilər",
+  "settings.dynamicRegistration.description": "RFC 7591. Əvvəlcədən qeydiyyatdan keçirilə bilməyən konnektorlar üçün lazımdır; siz seçənə qədər bağlıdır",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "İdarəetmə"
+}

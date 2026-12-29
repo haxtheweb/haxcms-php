@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Enquete",
+    "description": "Uma pergunta sem resposta certa, em que o interessante é ver como cada um respondeu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pergunta",
+        "description": "O que se pergunta a todos. Não há resposta certa."
+      },
+      {
+        "property": "options",
+        "title": "Opções",
+        "description": "As alternativas para votar. Adicione pelo menos duas.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Opção"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Os resultados aparecem",
+        "description": "Quando um aluno vê como todos votaram.",
+        "options": {
+          "after": "Depois de votar",
+          "closed": "Depois que a enquete fechar",
+          "never": "Somente para o instrutor"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Encerramento",
+        "description": "Data e hora em que a votação termina. Deixe vazio para uma enquete que continue aberta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Permitir mudar o voto",
+        "description": "Permitir que um aluno mude o voto durante a mesma visita."
+      },
+      {
+        "property": "endpoint",
+        "title": "Endereço dos resultados",
+        "description": "Deixe vazio em um site HAXcms: o plugin “Enquete rápida” preenche o próprio endereço. Caso contrário, um endereço http ou https que conte os votos e responda com os totais."
+      }
+    ]
+  }
+}

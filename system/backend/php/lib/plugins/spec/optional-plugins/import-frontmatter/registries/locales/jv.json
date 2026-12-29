@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Impor front matter (YAML, TOML, JSON)",
+  "plugin.description": "Maca front matter kaca lan konfigurasi situs (YAML, TOML utawa JSON) minangka data, kanggo pangimpor situs."
+}

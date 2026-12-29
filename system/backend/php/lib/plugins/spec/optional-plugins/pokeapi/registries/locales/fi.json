@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Hae Pokémoneja editorissa ja lisää ne vuorovaikutteisina kortteina, joissa on tilastot, kyvyt ja ääntelyt.",
+  "settings.apiBase.title": "PokeAPI-osoite",
+  "settings.apiBase.description": "Jätä arvoksi https://pokeapi.co/api/v2, ellet käytä omaa PokeAPI-kopiota",
+  "settings.apiKey.title": "Peilipalvelimen avain",
+  "settings.apiKey.description": "Vain itse ylläpidetylle peilille, joka vaatii avaimen. PokeAPI itse ei tarvitse avainta. Tallennetaan palvelimelle ja lähetetään vain peilille",
+  "settings.apiKeyHeader.title": "Peilin avaimen otsake",
+  "settings.apiKeyHeader.description": "Pyynnön otsake, josta peili lukee avaimen",
+  "settings.cacheHours.title": "Säilytä Pokémon-luetteloa (tuntia)",
+  "settings.cacheHours.description": "PokeAPI pyytää asiakasohjelmia käyttämään välimuistia. Haut käyttävät tallennettua luetteloa, kunnes se on näin vanha"
+}

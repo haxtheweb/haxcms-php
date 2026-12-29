@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Bandingkan laman",
+  "plugin.description": "Menunjukkan perbezaan laman yang serupa, halaman demi halaman, dan yang mana mungkin laman utama. Ia tidak pernah mengubah laman.",
+  "admin.panel.title": "Bandingkan laman",
+  "admin.panel.group": "Pentadbiran"
+}

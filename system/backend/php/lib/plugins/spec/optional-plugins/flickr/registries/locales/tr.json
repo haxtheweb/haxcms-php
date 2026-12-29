@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Düzenleyiciden Flickr'da arama yapın ve lisansa göre süzülmüş fotoğraflar ekleyin. API anahtarı sunucuda kalır.",
+  "settings.apiKey.title": "Flickr API anahtarı",
+  "settings.apiKey.description": "Sunucuda saklanır; tarayıcılara asla gönderilmez"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookid",
+  "plugin.description": "Saadab sinu enda URL-idele allkirjastatud JSON-sõnumi iga kord, kui leht või sait muutub.",
+  "settings.endpoints.title": "Saada aadressidele",
+  "settings.endpoints.description": "Üks https-URL rea kohta",
+  "settings.secret.title": "Allkirjastamise saladus",
+  "settings.secret.description": "Iga sõnumiga on kaasas X-HAX-Signature: sha256=<HMAC of the body>"
+}

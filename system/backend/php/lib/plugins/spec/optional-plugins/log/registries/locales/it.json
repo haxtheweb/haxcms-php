@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Registro",
+  "plugin.description": "Conserva la cronologia di avvisi ed errori lato server di HAXcms e dei suoi plugin, con una schermata per sfogliarla, eliminarla ed esportarla.",
+  "settings.maxEntries.title": "Voci da conservare",
+  "settings.maxEntries.description": "Oltre questo numero, le voci più vecchie vengono eliminate",
+  "settings.level.title": "Livello minimo conservato",
+  "settings.level.description": "Per impostazione predefinita avvisi ed errori; «Info» conserva tutto, per tenere d'occhio un'installazione locale mentre lavori",
+  "settings.level.options.info": "Info",
+  "settings.level.options.warn": "Avvisi",
+  "settings.level.options.error": "Errori",
+  "settings.traces.title": "Registra le tracce",
+  "settings.traces.description": "Conserva la traccia di ogni transazione: ogni hook, l'ambito di archiviazione, il blocco del sito e ogni file letto o scritto. Per un'installazione locale o di prova mentre lavori; disattivato per impostazione predefinita",
+  "settings.maxTraces.title": "Tracce da conservare",
+  "settings.maxTraces.description": "Oltre questo numero, le tracce più vecchie vengono eliminate",
+  "admin.panel.title": "Registro",
+  "admin.panel.group": "Amministrazione"
+}

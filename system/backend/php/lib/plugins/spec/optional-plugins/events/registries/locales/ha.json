@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Taruka",
+  "plugin.description": "Yana adana tarukan gidan yanar gizo da wuraren yinsu a wuri ɗaya, yana nuna su a kowane shafi, kuma yana barin mutane su yi rajista a kalandarsu.",
+  "plugin.staticFallback": "Kwafin da ba sa canzawa suna nuna taruka kuma suna ɗauke da fayilolin kalanda yadda suke a wallafawa ta ƙarshe; gyara taruka yana buƙatar sabar.",
+  "settings.timeZone.title": "Yankin lokaci",
+  "settings.timeZone.description": "Yankin da ake rubuta lokuta da nuna su a ciki, misali America/New_York",
+  "admin.panel.title": "Taruka",
+  "admin.panel.group": "Abun ciki"
+}

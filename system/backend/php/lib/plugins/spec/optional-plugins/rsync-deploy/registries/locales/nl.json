@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync-deployment",
+  "plugin.description": "Kopieert de site met rsync naar je eigen webserver, via een knop \"Deploy now\" of na elke keer opslaan.",
+  "settings.target.title": "Bestemming",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-poort",
+  "settings.privateKey.title": "SSH-privésleutel",
+  "settings.privateKey.description": "Alleen op de server bewaard en nooit meer getoond",
+  "settings.deployOnCommit.title": "Deployen na elke keer opslaan",
+  "settings.deployOnCommit.description": "Kopieert de site telkens wanneer een wijziging wordt opgeslagen",
+  "settings.dryRun.title": "Proefdraaien",
+  "settings.dryRun.description": "Tonen wat er gekopieerd zou worden, zonder te kopiëren",
+  "admin.panel.title": "rsync-deployment",
+  "admin.panel.group": "Publiceren"
+}

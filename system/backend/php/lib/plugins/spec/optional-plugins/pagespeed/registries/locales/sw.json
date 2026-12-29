@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Alama za PageSpeed",
+  "plugin.description": "Huonyesha alama za Lighthouse za Google za kasi, ufikivu, mbinu bora na SEO katika mipangilio ya SEO. Inahitaji ufunguo wa API wa Google usiolipiwa, ambao hubaki kwenye seva.",
+  "settings.apiKey.title": "Ufunguo wa API wa PageSpeed Insights",
+  "settings.apiKey.description": "Bila malipo kutoka kwenye dashibodi ya Google Cloud: washa PageSpeed Insights API, kisha utengeneze ufunguo. Weka kikomo cha ufunguo kwa API hiyo. Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari."
+}

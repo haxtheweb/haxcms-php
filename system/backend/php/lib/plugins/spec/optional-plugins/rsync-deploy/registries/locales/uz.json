@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync orqali joylashtirish",
+  "plugin.description": "Saytni «Deploy now» tugmasi bilan yoki har bir saqlashdan keyin rsync orqali oʻz veb-serveringizga nusxalaydi.",
+  "settings.target.title": "Manzil",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH porti",
+  "settings.privateKey.title": "SSH shaxsiy kaliti",
+  "settings.privateKey.description": "Faqat serverda saqlanadi va boshqa koʻrsatilmaydi",
+  "settings.deployOnCommit.title": "Har bir saqlashdan keyin joylashtirish",
+  "settings.deployOnCommit.description": "Har safar oʻzgarish saqlanganda saytni nusxalaydi",
+  "settings.dryRun.title": "Sinov yurgizish",
+  "settings.dryRun.description": "Nusxalamasdan, nima nusxalanishini koʻrsatish",
+  "admin.panel.title": "rsync orqali joylashtirish",
+  "admin.panel.group": "Nashr qilish"
+}

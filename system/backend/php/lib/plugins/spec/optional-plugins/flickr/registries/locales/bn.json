@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "এডিটর থেকে Flickr-এ খুঁজুন এবং লাইসেন্স অনুযায়ী ফিল্টার করে ছবি বসান। API কী সার্ভারেই থাকে।",
+  "settings.apiKey.title": "Flickr API কী",
+  "settings.apiKey.description": "সার্ভারে সংরক্ষিত; ব্রাউজারে কখনো পাঠানো হয় না"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-kort",
+    "description": "En Pokémon som ett interaktivt kort som vänds för att visa dess värden, från PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Namn eller nummer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Börja på sidan med värden",
+        "description": "Läsare kan fortfarande vända på kortet"
+      },
+      {
+        "attribute": "lang",
+        "title": "Språk för kortets ord",
+        "description": "Namn, typ och speltext; sidans språk när fältet lämnas tomt",
+        "options": {
+          "": "Sidans språk"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adress till PokeAPI",
+        "description": "Bara för en egen kopia av PokeAPI som inte kräver någon nyckel (korten laddas i läsarnas webbläsare)"
+      }
+    ]
+  }
+}

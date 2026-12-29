@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-Zugriff",
+  "plugin.description": "Lässt von dir zugelassene KI-Agenten dieses HAXcms über MCP nutzen, nur lesend, sofern du keine Änderungen erlaubst.",
+  "settings.serverUrl.title": "URL des MCP-Servers",
+  "settings.serverUrl.description": "Die öffentliche URL deines haxcms-mcp-Servers. Tokens werden nur für diese Adresse ausgestellt",
+  "settings.readOnly.title": "Agenten dürfen nur lesen",
+  "settings.readOnly.description": "Standardmäßig an. Schalte es aus, damit von dir zugelassene Agenten Inhalte ändern, erstellen und löschen können, jeweils nur, wenn du auch das erlaubst"
+}

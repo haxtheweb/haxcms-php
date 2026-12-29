@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ຄົ້ນຫາ YouTube ຈາກຕົວແກ້ໄຂ ແລະ ແຊກວິດີໂອ, ແລະ ເບິ່ງຄວາມຍາວ ແລະ ຄຳບັນຍາຍຂອງມັນໃນລາຍງານ. ຄີ API ຢູ່ໃນເຊີບເວີເທົ່ານັ້ນ.",
+  "settings.apiKey.title": "ຄີ YouTube Data API",
+  "settings.apiKey.description": "ຈາກຄອນໂຊນ Google Cloud (YouTube Data API v3). ເກັບໄວ້ໃນເຊີບເວີ; ບໍ່ສົ່ງໄປຫາບຣາວເຊີເລີຍ."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importavimas iš Grav",
+  "plugin.description": "Paverčia Grav svetainę (GitHub saugyklą arba jos zip archyvą) nauja svetaine, po vieną puslapį kiekvienam puslapio aplankui."
+}

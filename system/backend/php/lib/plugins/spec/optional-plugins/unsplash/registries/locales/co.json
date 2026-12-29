@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Circate nant'à Unsplash da l'editore è inserite fotò libere. A chjave d'accessu ferma nant'à u servitore.",
+  "settings.apiKey.title": "Chjave d'accessu Unsplash",
+  "settings.apiKey.description": "Cunservata nant'à u servitore; mai mandata à i navigatori"
+}

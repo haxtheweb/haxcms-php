@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import from ELMS:LN",
+  "plugin.description": "Turns a published ELMS:LN or HAXcms site, by its address, into a new site with the same outline and pages."
+}

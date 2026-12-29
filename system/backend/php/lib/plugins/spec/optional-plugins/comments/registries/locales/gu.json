@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ટિપ્પણીઓ",
+  "plugin.description": "વાચકોને પેજના અંતે ટિપ્પણી કરવા દે છે. મુલાકાતીઓની ટિપ્પણીઓ એડિટર મંજૂર કરે ત્યાં સુધી રાહ જુએ છે.",
+  "plugin.staticFallback": "સ્ટેટિક નકલો પ્રકાશન સમયે હતી તેવી મંજૂર ટિપ્પણીઓ બતાવે છે; ટિપ્પણી પોસ્ટ કરવા અને મૉડરેશન માટે સર્વર જોઈએ.",
+  "settings.guestComments.title": "મુલાકાતીઓ ટિપ્પણી કરી શકે",
+  "settings.guestComments.description": "સાઇન ઇન ન કરેલા લોકો નામ આપીને ટિપ્પણી કરી શકે છે. તેમની ટિપ્પણીઓ હંમેશાં સમીક્ષાની રાહ જુએ છે",
+  "settings.moderation.title": "નવી ટિપ્પણીઓ સમીક્ષા માટે રોકી રાખો",
+  "settings.moderation.description": "સાઇન ઇન કરેલા પણ એડિટર ન હોય તેવા લોકોની ટિપ્પણીઓ પણ રાહ જુએ છે",
+  "settings.anonymousRead.title": "મુલાકાતીઓ ટિપ્પણીઓ વાંચી શકે",
+  "settings.anonymousRead.description": "સાઇન ઇન ન કરેલા લોકો મંજૂર ટિપ્પણીઓ જુએ છે",
+  "settings.snapshot.title": "પ્રકાશિત પેજમાં મંજૂર ટિપ્પણીઓ સામેલ કરો",
+  "settings.snapshot.description": "સ્ટેટિક હોસ્ટિંગ પ્રકાશન સમયે હતી તેવી ટિપ્પણીઓ બતાવે છે",
+  "settings.maxPerHour.title": "પ્રતિ કલાક મુલાકાતીઓની ટિપ્પણીઓ",
+  "settings.maxPerHour.description": "આખી સાઇટ એક કલાકમાં વધુમાં વધુ કેટલી લે; કોઈ મર્યાદા ન રાખવા 0",
+  "admin.panel.title": "ટિપ્પણીઓ",
+  "admin.panel.group": "સામગ્રી"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "প্রকাশনা শিডিউলার",
+  "plugin.description": "লেখকদের ঠিক করা সময়ে পৃষ্ঠা প্রকাশ ও অপ্রকাশ করে।",
+  "settings.timeZone.title": "সময় অঞ্চল",
+  "settings.timeZone.description": "আপনি যে সময় লেখেন তা যে অঞ্চলের, যেমন America/New_York",
+  "admin.panel.title": "প্রকাশনা শিডিউলার",
+  "admin.panel.group": "কনটেন্ট"
+}

@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ሌሎች መተግበሪያዎች በይለፍ ቃል ፈንታ ሰውየው ባጸደቃቸው፣ ወሰን ባላቸውና ሊሻሩ በሚችሉ ቶከኖች በእሱ ስም እንዲሠሩ ያስችላል።",
+  "settings.issuer.title": "Issuer URL (የቶከን ሰጪ አድራሻ)",
+  "settings.issuer.description": "የዚህ HAXcms ይፋዊ መሠረታዊ URL (https://cms.example.edu)። ግዴታ ነው፦ ዋናው ሥርዓት እስካሁን ሊያነበው የሚችል የሥርዓት ደረጃ ይፋዊ URL የለውም",
+  "settings.accessTokenMinutes.title": "የመዳረሻ ቶከኖች የሚቆዩበት ጊዜ (ደቂቃዎች)",
+  "settings.accessTokenMinutes.description": "ሆን ተብሎ አጭር ነው፤ ደንበኛ መተግበሪያዎች ራሳቸው ያድሳሉ",
+  "settings.refreshTokenDays.title": "የማደሻ ቶከኖች የሚቆዩበት ጊዜ (ቀናት)",
+  "settings.refreshTokenDays.description": "እያንዳንዱ አጠቃቀም የማደሻ ቶከኑን ይተካል (ማፈራረቅ)",
+  "settings.dynamicRegistration.title": "መተግበሪያዎች ራሳቸውን እንዲመዘግቡ ፍቀድ",
+  "settings.dynamicRegistration.description": "RFC 7591። አስቀድመው ሊመዘገቡ ለማይችሉ አያያዦች ያስፈልጋል፤ እርስዎ እስኪመርጡት ድረስ ጠፍቷል",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "አስተዳደር"
+}

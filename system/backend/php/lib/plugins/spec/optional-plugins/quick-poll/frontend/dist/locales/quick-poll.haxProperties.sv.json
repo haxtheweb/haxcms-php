@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Omröstning",
+    "description": "En fråga utan rätt svar, där poängen är att se hur alla svarade."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Fråga",
+        "description": "Det som alla får frågan om. Det finns inget rätt svar."
+      },
+      {
+        "property": "options",
+        "title": "Alternativ",
+        "description": "Alternativen att rösta på. Lägg till minst två.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Alternativ"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Resultaten visas",
+        "description": "När en student får se hur alla röstade.",
+        "options": {
+          "after": "Efter att ha röstat",
+          "closed": "När omröstningen har stängt",
+          "never": "Bara för läraren"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Stänger",
+        "description": "Datum och tid då röstningen upphör. Lämna tomt för en omröstning som förblir öppen."
+      },
+      {
+        "property": "allowChange",
+        "title": "Tillåt att rösten ändras",
+        "description": "Låt en student ändra sin röst under samma besök."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adress för resultat",
+        "description": "Lämna tomt på en HAXcms-webbplats: tillägget Snabbomröstning fyller i sin egen adress. Ange annars en http- eller https-adress som räknar röster och svarar med summorna."
+      }
+    ]
+  }
+}

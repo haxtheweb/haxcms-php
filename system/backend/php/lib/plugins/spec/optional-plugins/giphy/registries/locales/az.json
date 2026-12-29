@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Redaktordan Giphy-də axtarış edin və animasiyalı şəkillər əlavə edin. API açarı serverdə qalır.",
+  "settings.apiKey.title": "Giphy API açarı",
+  "settings.apiKey.description": "Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Düzenleyiciden YouTube'da arama yapın ve videolar ekleyin; sürelerini ve altyazılarını Raporlar'da görün. API anahtarı sunucuda kalır.",
+  "settings.apiKey.title": "YouTube Data API anahtarı",
+  "settings.apiKey.description": "Google Cloud konsolundan (YouTube Data API v3). Sunucuda tutulur; tarayıcılara asla gönderilmez."
+}

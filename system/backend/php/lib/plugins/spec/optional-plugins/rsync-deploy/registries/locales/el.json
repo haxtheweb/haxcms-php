@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Ανάπτυξη με rsync",
+  "plugin.description": "Αντιγράφει τον ιστότοπο στον δικό σας διακομιστή ιστού με rsync, από το κουμπί «Deploy now» ή μετά από κάθε αποθήκευση.",
+  "settings.target.title": "Προορισμός",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Θύρα SSH",
+  "settings.privateKey.title": "Ιδιωτικό κλειδί SSH",
+  "settings.privateKey.description": "Αποθηκεύεται μόνο στον διακομιστή και δεν εμφανίζεται ποτέ ξανά",
+  "settings.deployOnCommit.title": "Ανάπτυξη μετά από κάθε αποθήκευση",
+  "settings.deployOnCommit.description": "Αντιγράφει τον ιστότοπο κάθε φορά που αποθηκεύεται μια αλλαγή",
+  "settings.dryRun.title": "Δοκιμαστική εκτέλεση",
+  "settings.dryRun.description": "Εμφάνιση όσων θα αντιγράφονταν, χωρίς αντιγραφή",
+  "admin.panel.title": "Ανάπτυξη με rsync",
+  "admin.panel.group": "Δημοσίευση"
+}

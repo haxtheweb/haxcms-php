@@ -1,0 +1,17 @@
+{
+  "loading": "Laadimine: {name}…",
+  "error": "Ei õnnestunud laadida: „{name}“. Kontrolli nime või numbrit.",
+  "empty": "Vali Pokémon nime või numbri järgi.",
+  "hp": "HP",
+  "number": "Number {n}",
+  "artwork": "Pilt: {name}",
+  "showBack": "Näita näitajaid",
+  "showFront": "Näita esikülge",
+  "cry": "Mängi häälitsust",
+  "stats": "Põhinäitajad",
+  "abilities": "Võimed",
+  "hidden": "peidetud",
+  "height": "Kõrgus",
+  "weight": "Kaal",
+  "types": "Tüübid"
+}

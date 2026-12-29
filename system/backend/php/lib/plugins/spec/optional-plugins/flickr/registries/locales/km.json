@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ស្វែងរក Flickr ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលរូបថត ដោយត្រងតាមអាជ្ញាប័ណ្ណ។ កូនសោ API ស្ថិតនៅលើម៉ាស៊ីនមេជានិច្ច។",
+  "settings.apiKey.title": "កូនសោ API របស់ Flickr",
+  "settings.apiKey.description": "រក្សាទុកលើម៉ាស៊ីនមេ; មិនផ្ញើទៅកម្មវិធីរុករកឡើយ"
+}

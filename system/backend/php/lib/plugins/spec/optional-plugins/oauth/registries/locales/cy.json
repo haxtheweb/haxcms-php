@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Yn gadael i apiau eraill weithredu dros berson gyda thocynnau y mae'n eu cymeradwyo, wedi'u cyfyngu o ran cwmpas ac y gellir eu dirymu, yn lle ei gyfrinair.",
+  "settings.issuer.title": "URL y cyhoeddwr",
+  "settings.issuer.description": "URL sylfaen cyhoeddus yr HAXcms hwn (https://cms.example.edu). Gofynnol: does gan y craidd ddim URL cyhoeddus ar lefel system i'w ddarllen eto",
+  "settings.accessTokenMinutes.title": "Mae tocynnau mynediad yn para (munudau)",
+  "settings.accessTokenMinutes.description": "Byr yn fwriadol; mae apiau'n cael un newydd eu hunain",
+  "settings.refreshTokenDays.title": "Mae tocynnau adnewyddu yn para (diwrnodau)",
+  "settings.refreshTokenDays.description": "Mae pob defnydd yn disodli'r tocyn adnewyddu (cylchdroi)",
+  "settings.dynamicRegistration.title": "Gadael i apiau gofrestru eu hunain",
+  "settings.dynamicRegistration.description": "RFC 7591. Ei angen ar gysylltwyr na ellir eu cofrestru ymlaen llaw; wedi diffodd nes i chi ei ddewis",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Gweinyddu"
+}

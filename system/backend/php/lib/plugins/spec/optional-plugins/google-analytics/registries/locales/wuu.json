@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "访客同意以后，用每个网站设个衡量 ID，拿 Google Analytics 加到发布个页面上。",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "侬个衡量 ID（G-XXXXXXXXXX，或者老式个 UA-XXXXX-Y）。访客同意以后分析功能才会加载。"
+}

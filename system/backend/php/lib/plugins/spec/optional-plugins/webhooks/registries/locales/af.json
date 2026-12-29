@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhake",
+  "plugin.description": "Stuur 'n ondertekende JSON-boodskap na jou eie URL's wanneer 'n bladsy of die webwerf verander.",
+  "settings.endpoints.title": "Stuur na",
+  "settings.endpoints.description": "Een https-URL per reël",
+  "settings.secret.title": "Ondertekeningsgeheim",
+  "settings.secret.description": "Elke boodskap bevat X-HAX-Signature: sha256=<HMAC of the body>"
+}

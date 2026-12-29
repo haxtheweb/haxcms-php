@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lets other apps act for a person with tokens they approve, scoped and revocable, instead of their password.",
+  "settings.issuer.title": "Issuer URL",
+  "settings.issuer.description": "This HAXcms's public base URL (https://cms.example.edu). Required: core has no system-level public URL to read yet",
+  "settings.accessTokenMinutes.title": "Access tokens last (minutes)",
+  "settings.accessTokenMinutes.description": "Short on purpose; clients refresh",
+  "settings.refreshTokenDays.title": "Refresh tokens last (days)",
+  "settings.refreshTokenDays.description": "Each use replaces the refresh token (rotation)",
+  "settings.dynamicRegistration.title": "Let apps register themselves",
+  "settings.dynamicRegistration.description": "RFC 7591. Needed by connectors that cannot be pre-registered; off until you choose it",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Administration"
+}

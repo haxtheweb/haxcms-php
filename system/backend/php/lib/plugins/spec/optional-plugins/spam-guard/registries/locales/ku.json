@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Parastina ji spamê",
+  "plugin.description": "Şîroveyên bi pir girêdanan red dike û yên bi peyvên astengkirî ji bo nirxandinê li bendê dihêle.",
+  "settings.maxLinks.title": "Hejmara girêdanên destûrdayî di şîroveyekê de",
+  "settings.blockedWords.title": "Şîroveyên ku van dihewînin li bendê bihêle",
+  "settings.blockedWords.description": "Di her rêzê de peyvek an hevokek; şîroveyên lihevhatî li benda nirxandinê dimînin"
+}

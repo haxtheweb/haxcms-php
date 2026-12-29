@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Isibhengezo sesayithi",
+  "plugin.description": "Ibonisa umgca omnye weendaba phezulu kwiphepha ngalinye lesayithi, kuwo nawuphi na umxholo, kude kube ngumhla wokuphela; abatyeleli banokuwuvala.",
+  "settings.title.title": "Isihloko",
+  "settings.title.description": "Amagama okuqala angqindilili, umbhalo ongenazihombo (ukuya kuma-120 oonobumba).",
+  "settings.text.title": "Umbhalo",
+  "settings.text.description": "Isibhengezo, umbhalo ongenazihombo (ukuya kuma-500 oonobumba).",
+  "settings.link.title": "Ikhonkco",
+  "settings.link.description": "Alinyanzelekanga. http(s), mailto, okanye indlela ekule sayithi.",
+  "settings.linkText.title": "Umbhalo wekhonkco",
+  "settings.linkText.description": "Ngokungagqibekanga nguthi \"Funda ngakumbi\".",
+  "settings.variant.title": "Isimbo",
+  "settings.variant.options.brand": "Umbala wophawu",
+  "settings.variant.options.neutral": "Ongathathi cala",
+  "settings.variant.options.success": "Impumelelo",
+  "settings.variant.options.warning": "Isilumkiso",
+  "settings.variant.options.danger": "Ingozi",
+  "settings.ends.title": "Bonisa kude kube",
+  "settings.ends.description": "Usuku lokugqibela lokusibonisa (YYYY-MM-DD). Kungenanto: de sisuswe."
+}

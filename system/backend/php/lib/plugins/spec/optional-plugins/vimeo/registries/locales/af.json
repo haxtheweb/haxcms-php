@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Soek op Vimeo vanuit die redigeerder en voeg video's in. Die toegangsteken bly op die bediener.",
+  "settings.apiKey.title": "Vimeo-toegangsteken",
+  "settings.apiKey.description": "Op die bediener gestoor; word nooit na blaaiers gestuur nie"
+}

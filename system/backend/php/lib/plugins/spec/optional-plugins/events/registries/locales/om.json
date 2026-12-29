@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Taateewwan",
+  "plugin.description": "Taateewwanii fi bakkeewwan marsariitii bakka tokkotti qabata, fuula kamiyyuu irratti agarsiisa, akkasumas namoonni kalaandarii ofii isaaniitiin akka galmaa'an taasisa.",
+  "plugin.staticFallback": "Garagalchawwan dhaabbataan taateewwan agarsiisu, faayiliiwwan kalaandariis akkuma maxxansa dhumaatti turanitti qabatu; taateewwan gulaaluuf sarvariin barbaachisa.",
+  "settings.timeZone.title": "Godina sa'aatii",
+  "settings.timeZone.description": "Godina sa'aatiin itti barreeffamuu fi mul'atu, fakkeenyaaf America/New_York",
+  "admin.panel.title": "Taateewwan",
+  "admin.panel.group": "Qabiyyee"
+}

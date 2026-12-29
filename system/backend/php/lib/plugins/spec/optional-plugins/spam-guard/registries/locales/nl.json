@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamfilter",
+  "plugin.description": "Weigert reacties met te veel links en houdt reacties met geblokkeerde woorden vast voor beoordeling.",
+  "settings.maxLinks.title": "Toegestaan aantal links in een reactie",
+  "settings.blockedWords.title": "Reacties vasthouden die dit bevatten",
+  "settings.blockedWords.description": "Eén woord of woordgroep per regel; reacties die hiermee overeenkomen, wachten op beoordeling"
+}

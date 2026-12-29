@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "এডিটর থেকে Giphy-তে খুঁজুন এবং অ্যানিমেটেড ছবি বসান। API কী সার্ভারেই থাকে।",
+  "settings.apiKey.title": "Giphy API কী",
+  "settings.apiKey.description": "সার্ভারে সংরক্ষিত; ব্রাউজারে কখনো পাঠানো হয় না"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Tafuta kwenye Giphy kutoka kwenye kihariri na uingize picha zenye mwendo. Ufunguo wa API hubaki kwenye seva.",
+  "settings.apiKey.title": "Ufunguo wa API wa Giphy",
+  "settings.apiKey.description": "Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Fittex f'Giphy mill-editur u daħħal immaġnijiet animati. Iċ-ċavetta API tibqa' fuq is-server.",
+  "settings.apiKey.title": "Ċavetta API ta' Giphy",
+  "settings.apiKey.description": "Maħżuna fuq is-server; qatt ma tintbagħat lill-browsers"
+}

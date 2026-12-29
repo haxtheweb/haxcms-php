@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importazzjoni ta' front matter (YAML, TOML, JSON)",
+  "plugin.description": "Jaqra l-front matter tal-paġni u l-konfigurazzjoni tas-sit (YAML, TOML jew JSON) bħala data, għall-importaturi tas-siti."
+}

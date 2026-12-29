@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ба барномаҳои дигар имкон медиҳад, ки ба ҷои рамз бо токенҳое, ки шахс тасдиқ мекунад, маҳдуд ва бозхонданшавандаанд, аз номи ӯ амал кунанд.",
+  "settings.issuer.title": "URL-и диҳандаи токен (Issuer)",
+  "settings.issuer.description": "URL-и оммавии асосии ин HAXcms (https://cms.example.edu). Ҳатмӣ: дар ядро ҳоло URL-и оммавии сатҳи система барои хондан нест",
+  "settings.accessTokenMinutes.title": "Муҳлати амали токенҳои дастрасӣ (дақиқа)",
+  "settings.accessTokenMinutes.description": "Қасдан кӯтоҳ; барномаҳо худашон нав мекунанд",
+  "settings.refreshTokenDays.title": "Муҳлати амали токенҳои навсозӣ (рӯз)",
+  "settings.refreshTokenDays.description": "Ҳар истифода токени навсозиро иваз мекунад (ротатсия)",
+  "settings.dynamicRegistration.title": "Иҷозати худсабтшавӣ ба барномаҳо",
+  "settings.dynamicRegistration.description": "RFC 7591. Барои пайвасткунакҳое лозим аст, ки пешакӣ сабт кардан мумкин нест; то вақте ки интихоб накунед, хомӯш аст",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Маъмурият"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Žurnalas",
+  "plugin.description": "Saugo HAXcms ir jo papildinių serverio įspėjimų bei klaidų istoriją, su ekranu jai peržiūrėti puslapiais, ištrinti ir eksportuoti.",
+  "settings.maxEntries.title": "Saugomų įrašų skaičius",
+  "settings.maxEntries.description": "Viršijus šį skaičių seniausi įrašai pašalinami",
+  "settings.level.title": "Žemiausias saugomas lygis",
+  "settings.level.description": "Pagal numatymą – įspėjimai ir klaidos; informacijos lygis saugo viską, kad galėtumėte stebėti vietinį diegimą dirbdami",
+  "settings.level.options.info": "Informacija",
+  "settings.level.options.warn": "Įspėjimai",
+  "settings.level.options.error": "Klaidos",
+  "settings.traces.title": "Įrašyti pėdsakus",
+  "settings.traces.description": "Saugoti kiekvienos transakcijos pėdsaką: kiekvieną kabliuką, saugyklos sritį, svetainės užraktą ir kiekvieną perskaitytą ar įrašytą failą. Skirta vietiniam diegimui ar bandomajai aplinkai, kol dirbate; pagal numatymą išjungta",
+  "settings.maxTraces.title": "Saugomų pėdsakų skaičius",
+  "settings.maxTraces.description": "Viršijus šį skaičių seniausi pėdsakai pašalinami",
+  "admin.panel.title": "Žurnalas",
+  "admin.panel.group": "Administravimas"
+}

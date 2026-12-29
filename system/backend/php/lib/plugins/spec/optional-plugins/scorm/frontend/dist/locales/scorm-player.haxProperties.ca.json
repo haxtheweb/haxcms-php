@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Curs SCORM",
+    "description": "Una lliçó SCORM que es reprodueix a la pàgina i conserva la posició i el resultat de cada alumne."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Títol",
+        "description": "Es mostra a sobre del curs. Deixeu-ho buit per fer servir el títol que porta el paquet."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "La forma de l'àrea on es reprodueix el curs.",
+        "options": {
+          "wide": "Panoràmica (16:9)",
+          "classic": "Clàssica (4:3)",
+          "tall": "Alta, per a un curs amb desplaçament"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID del curs",
+        "description": "Quin dels cursos SCORM d'aquest lloc es mostra aquí. Afegiu-ne un des de Merlin amb «Afegeix un curs SCORM»."
+      }
+    ]
+  }
+}

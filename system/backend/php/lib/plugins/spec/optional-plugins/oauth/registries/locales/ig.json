@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Na-ekwe ka ngwa ndị ọzọ rụọ ọrụ n'aha mmadụ site na token ha kwadoro, nwere oke ma nwee ike ịkagbu, kama okwuntughe ha.",
+  "settings.issuer.title": "URL onye na-enye",
+  "settings.issuer.description": "URL ntọala ọhaneze nke HAXcms a (https://cms.example.edu). Achọrọ ya: core enwebeghị URL ọhaneze n'ogo sistemụ ọ ga-agụ",
+  "settings.accessTokenMinutes.title": "Access token na-adịru (nkeji)",
+  "settings.accessTokenMinutes.description": "Ọ dị mkpụmkpụ kpachaara anya; ndị client na-enweta ọhụrụ",
+  "settings.refreshTokenDays.title": "Refresh token na-adịru (ụbọchị)",
+  "settings.refreshTokenDays.description": "Ojiji ọ bụla na-edochi refresh token ahụ (ntụgharị)",
+  "settings.dynamicRegistration.title": "Kwe ka ngwa debanye aha ha n'onwe ha",
+  "settings.dynamicRegistration.description": "RFC 7591. Connector ndị a na-enweghị ike idebanye aha na mbụ chọrọ ya; agbanyụrụ ruo mgbe ị họrọ ya",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Nchịkwa"
+}

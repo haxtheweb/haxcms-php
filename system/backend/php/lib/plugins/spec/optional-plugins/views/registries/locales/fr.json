@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vues",
+  "plugin.description": "Enregistre des listes de pages, d'étiquettes et d'autres sources d'un site pour que toute page puisse les afficher.",
+  "plugin.staticFallback": "Les copies statiques montrent ce qui était là à la dernière publication.",
+  "admin.panel.title": "Vues",
+  "admin.panel.group": "Contenu",
+  "dashboard.views-menu.label": "Vues"
+}

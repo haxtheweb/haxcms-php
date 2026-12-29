@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Anketa",
+    "description": "Otázka bez správnej odpovede, pri ktorej ide o to vidieť, ako odpovedali všetci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Otázka",
+        "description": "Na čo sa pýtame všetkých. Správna odpoveď neexistuje."
+      },
+      {
+        "property": "options",
+        "title": "Možnosti",
+        "description": "Možnosti, o ktorých sa hlasuje. Pridajte aspoň dve.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Možnosť"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Zobrazenie výsledkov",
+        "description": "Kedy študent uvidí, ako všetci hlasovali.",
+        "options": {
+          "after": "Po hlasovaní",
+          "closed": "Po uzavretí ankety",
+          "never": "Len vyučujúci"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Uzávierka",
+        "description": "Dátum a čas, keď sa hlasovanie skončí. Pri ankete, ktorá zostáva otvorená, ponechajte prázdne."
+      },
+      {
+        "property": "allowChange",
+        "title": "Povoliť zmenu hlasu",
+        "description": "Dovoliť študentovi zmeniť hlas počas tej istej návštevy."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adresa pre výsledky",
+        "description": "Na webe HAXcms ponechajte prázdne: doplnok Rýchla anketa doplní svoju adresu sám. Inak zadajte adresu http alebo https, ktorá sčítava hlasy a odpovedá súčtami."
+      }
+    ]
+  }
+}

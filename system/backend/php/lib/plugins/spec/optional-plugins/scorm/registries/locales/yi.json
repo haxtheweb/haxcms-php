@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM־קורסן",
+  "plugin.description": "גיט צו אַ SCORM־פּעקל צו אַ וועבזײַטל און שפּילט עס אויף אַ בלאַט, און האַלט יעדן לערנערס אָרט און רעזולטאַט.",
+  "plugin.staticFallback": "סטאַטישע קאָפּיעס שפּילן די קורסן און האַלטן יעדן לערנערס אָרט אין זײַן בראַוזער; צו צוגעבן אַ פּעקל דאַרף מען דעם סערווער.",
+  "admin.panel.title": "SCORM־קורסן",
+  "admin.panel.group": "אינהאַלט",
+  "merlin.scorm-add-course.option.title": "צוגעבן SCORM־קורס",
+  "merlin.scorm-add-course.option.value.placeholder": "געפֿינען אַ קורס אויף דעם וועבזײַטל"
+}

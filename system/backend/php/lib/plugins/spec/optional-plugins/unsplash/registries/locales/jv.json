@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Golek ing Unsplash saka editor lan lebokake foto terbuka. Kunci akses tetep ana ing server.",
+  "settings.apiKey.title": "Kunci akses Unsplash",
+  "settings.apiKey.description": "Disimpen ing server; ora tau dikirim menyang browser"
+}

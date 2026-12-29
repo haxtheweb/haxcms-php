@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Busca Pokémon desde o editor e insíreos como tarxetas interactivas con estatísticas, habilidades e berros.",
+  "settings.apiBase.title": "Enderezo de PokeAPI",
+  "settings.apiBase.description": "Déixao en https://pokeapi.co/api/v2, a menos que executes a túa propia copia de PokeAPI",
+  "settings.apiKey.title": "Clave do espello",
+  "settings.apiKey.description": "Só para un espello autoaloxado que a pida. PokeAPI non precisa ningunha clave. Gárdase no servidor e só se envía ao espello",
+  "settings.apiKeyHeader.title": "Cabeceira da clave do espello",
+  "settings.apiKeyHeader.description": "A cabeceira da solicitude da que o espello le a clave",
+  "settings.cacheHours.title": "Conservar a lista de Pokémon durante (horas)",
+  "settings.cacheHours.description": "PokeAPI pide aos clientes que usen caché. As buscas usan a lista gardada ata que alcanza esta antigüidade"
+}

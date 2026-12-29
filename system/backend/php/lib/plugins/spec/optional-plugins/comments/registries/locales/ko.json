@@ -1,0 +1,17 @@
+{
+  "plugin.title": "댓글",
+  "plugin.description": "독자가 페이지 끝에 댓글을 남길 수 있게 합니다. 방문자의 댓글은 편집자가 승인할 때까지 대기합니다.",
+  "plugin.staticFallback": "정적 사본에는 게시 시점의 승인된 댓글이 표시됩니다. 댓글 작성과 관리에는 서버가 필요합니다.",
+  "settings.guestComments.title": "방문자 댓글 허용",
+  "settings.guestComments.description": "로그인하지 않은 사람도 이름을 적고 댓글을 달 수 있습니다. 이러한 댓글은 항상 검토를 기다립니다",
+  "settings.moderation.title": "새 댓글을 검토 전까지 보류",
+  "settings.moderation.description": "편집자가 아닌 로그인 사용자의 댓글도 대기합니다",
+  "settings.anonymousRead.title": "방문자 댓글 읽기 허용",
+  "settings.anonymousRead.description": "로그인하지 않은 사람에게 승인된 댓글이 표시됩니다",
+  "settings.snapshot.title": "게시된 페이지에 승인된 댓글 포함",
+  "settings.snapshot.description": "정적 호스팅에는 게시 시점의 댓글이 표시됩니다",
+  "settings.maxPerHour.title": "시간당 방문자 댓글 수",
+  "settings.maxPerHour.description": "사이트 전체가 한 시간에 받는 최대 개수입니다. 0은 제한 없음",
+  "admin.panel.title": "댓글",
+  "admin.panel.group": "콘텐츠"
+}

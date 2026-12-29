@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Snelle poll",
+  "plugin.description": "Een pollblok waarvan de stemmen op de server worden geteld, met resultaten voor leerlingen wanneer de poll dat toestaat en een resetoptie voor editors.",
+  "plugin.staticFallback": "Statische kopieën tonen de poll nog steeds en bewaren de stem van de lezer in die browser; voor het tellen van stemmen en het tonen van resultaten is de server nodig.",
+  "settings.anonymousVoting.title": "Bezoekers laten stemmen zonder in te loggen",
+  "settings.anonymousVoting.description": "Aan: de browser van een bezoeker krijgt een willekeurige sleutel, zodat één browser één keer telt (alleen als hash opgeslagen). Uit: alleen ingelogde mensen kunnen stemmen",
+  "settings.maxPerHour.title": "Maximaal aantal stemmen per uur",
+  "settings.maxPerHour.description": "Een bescherming tegen overspoeling voor de hele site, geteld zonder vast te leggen wie heeft gestemd. 0 schakelt dit uit",
+  "admin.panel.title": "Snelle poll",
+  "admin.panel.group": "Inhoud",
+  "dashboard.quick-poll-clear.label": "Pollstemmen wissen",
+  "dashboard.quick-poll-clear.action.confirm": "Alle stemmen in de polls op deze pagina wissen? Daarna kan er opnieuw worden gestemd.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} stemmen gewist",
+  "dashboard.quick-poll-insights.label": "Polls",
+  "dashboard.quick-poll-insights.action.title": "Pollresultaten",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Polls met stemmen"
+}

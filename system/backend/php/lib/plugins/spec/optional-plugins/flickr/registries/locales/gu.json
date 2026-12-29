@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "એડિટરમાંથી Flickr પર શોધો અને લાઇસન્સ પ્રમાણે ફિલ્ટર કરેલા ફોટા ઉમેરો. API કી સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "Flickr API કી",
+  "settings.apiKey.description": "સર્વર પર સંગ્રહિત; બ્રાઉઝરને ક્યારેય મોકલાતી નથી"
+}

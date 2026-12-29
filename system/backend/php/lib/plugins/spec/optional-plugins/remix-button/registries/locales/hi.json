@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX के साथ रीमिक्स करें” बटन",
+  "plugin.description": "हर पेज के फ़ुटर में “HAX के साथ रीमिक्स करें” बटन जोड़ता है, ताकि साइट का लाइसेंस अनुमति देने पर विज़िटर उसकी एक प्रति HAX में खोल सकें।",
+  "plugin.enableOptions.region.title": "बटन कहाँ लगे",
+  "plugin.enableOptions.region.description": "साइट की थीम का फ़ुटर क्षेत्र। ज़्यादातर थीम में मुख्य फ़ुटर होता है; कुछ में दूसरा भी होता है।",
+  "plugin.enableOptions.region.options.footerPrimary": "फ़ुटर",
+  "plugin.enableOptions.region.options.footerSecondary": "दूसरा फ़ुटर"
+}

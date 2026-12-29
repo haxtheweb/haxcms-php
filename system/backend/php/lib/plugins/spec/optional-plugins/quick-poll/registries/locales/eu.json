@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Inkesta azkarra",
+  "plugin.description": "Botoak zerbitzarian zenbatzen dituen inkesta-bloke bat, ikasleentzako emaitzekin inkestak uzten duenean eta editoreentzako berrezartze-aukerarekin.",
+  "plugin.staticFallback": "Kopia estatikoek inkesta erakusten jarraitzen dute eta irakurlearen botoa nabigatzaile horretan gordetzen dute; botoak zenbatzeko eta emaitzak erakusteko zerbitzaria behar da.",
+  "settings.anonymousVoting.title": "Utzi bisitariei saioa hasi gabe bozkatzen",
+  "settings.anonymousVoting.description": "Aktibatuta: bisitariaren nabigatzaileak ausazko gako bat jasotzen du, nabigatzaile bakoitza behin zenbatzeko (hash gisa bakarrik gordetzen da). Desaktibatuta: saioa hasita dutenek bakarrik bozka dezakete",
+  "settings.maxPerHour.title": "Gehieneko boto kopurua orduko",
+  "settings.maxPerHour.description": "Gune osoa mezu-uholdeetatik babesten du, nork bozkatu duen erregistratu gabe zenbatuz. 0 balioak desaktibatu egiten du",
+  "admin.panel.title": "Inkesta azkarra",
+  "admin.panel.group": "Edukia",
+  "dashboard.quick-poll-clear.label": "Garbitu inkestetako botoak",
+  "dashboard.quick-poll-clear.action.confirm": "Orri honetako inkestetako boto guztiak garbitu? Ondoren, jendeak berriro bozka dezake.",
+  "dashboard.quick-poll-clear.action.done": "Garbitutako botoak: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Inkestak",
+  "dashboard.quick-poll-insights.action.title": "Inkestaren emaitzak",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Botoak dituzten inkestak"
+}

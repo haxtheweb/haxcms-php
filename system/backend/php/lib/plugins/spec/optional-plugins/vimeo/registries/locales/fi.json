@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Hae Vimeosta editorissa ja lisää videoita. Käyttötunniste pysyy palvelimella.",
+  "settings.apiKey.title": "Vimeon käyttötunniste",
+  "settings.apiKey.description": "Tallennetaan palvelimelle; ei koskaan lähetetä selaimille"
+}

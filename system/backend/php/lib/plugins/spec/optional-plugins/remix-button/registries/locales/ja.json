@@ -1,0 +1,8 @@
+{
+  "plugin.title": "「HAX でリミックス」ボタン",
+  "plugin.description": "各ページのフッターに「HAX でリミックス」ボタンを追加します。ライセンスで許可されている場合、訪問者はサイトのコピーを HAX で開けます。",
+  "plugin.enableOptions.region.title": "ボタンの配置先",
+  "plugin.enableOptions.region.description": "サイトのテーマのフッター領域です。ほとんどのテーマにはメインフッターがあり、2 つ目のフッターを持つテーマもあります。",
+  "plugin.enableOptions.region.options.footerPrimary": "フッター",
+  "plugin.enableOptions.region.options.footerSecondary": "2 つ目のフッター"
+}

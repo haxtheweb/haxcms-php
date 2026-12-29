@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Regjistri",
+  "plugin.description": "Mban një histori të paralajmërimeve dhe gabimeve në anën e serverit nga HAXcms dhe shtojcat e tij, me një ekran për t'i shfletuar, fshirë dhe eksportuar.",
+  "settings.maxEntries.title": "Zëra që mbahen",
+  "settings.maxEntries.description": "Zërat më të vjetër hiqen përtej këtij numri",
+  "settings.level.title": "Niveli më i ulët që mbahet",
+  "settings.level.description": "Si parazgjedhje paralajmërimet dhe gabimet; niveli i informacionit mban gjithçka, për të vëzhguar një instalim lokal ndërsa punoni",
+  "settings.level.options.info": "Informacion",
+  "settings.level.options.warn": "Paralajmërime",
+  "settings.level.options.error": "Gabime",
+  "settings.traces.title": "Regjistro gjurmët",
+  "settings.traces.description": "Mbaj gjurmën e çdo transaksioni: çdo hook, hapësirën e ruajtjes, kyçjen e sajtit dhe çdo skedar të lexuar ose të shkruar. Për një instalim lokal ose një mjedis prove ndërsa punoni; fikur si parazgjedhje",
+  "settings.maxTraces.title": "Gjurmë që mbahen",
+  "settings.maxTraces.description": "Gjurmët më të vjetra hiqen përtej këtij numri",
+  "admin.panel.title": "Regjistri",
+  "admin.panel.group": "Administrimi"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Nút Phối lại với HAX",
+  "plugin.description": "Thêm nút “Phối lại với HAX” vào chân mỗi trang, để khách truy cập có thể mở một bản sao của trang web trong HAX khi giấy phép của trang cho phép.",
+  "plugin.enableOptions.region.title": "Vị trí đặt nút",
+  "plugin.enableOptions.region.description": "Vùng chân trang trong giao diện của trang web. Hầu hết giao diện có chân trang chính; một số còn có chân trang thứ hai.",
+  "plugin.enableOptions.region.options.footerPrimary": "Chân trang",
+  "plugin.enableOptions.region.options.footerSecondary": "Chân trang thứ hai"
+}

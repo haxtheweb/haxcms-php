@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync տեղակայում",
+  "plugin.description": "rsync-ով պատճենում է կայքը ձեր սեփական վեբ սերվեր՝ «Deploy now» կոճակով կամ յուրաքանչյուր պահպանումից հետո։",
+  "settings.target.title": "Նպատակակետ",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH պորտ",
+  "settings.privateKey.title": "SSH մասնավոր բանալի",
+  "settings.privateKey.description": "Պահվում է միայն սերվերում և այլևս երբեք չի ցուցադրվում",
+  "settings.deployOnCommit.title": "Տեղակայել յուրաքանչյուր պահպանումից հետո",
+  "settings.deployOnCommit.description": "Պատճենում է կայքը ամեն անգամ, երբ փոփոխություն է պահպանվում",
+  "settings.dryRun.title": "Փորձնական գործարկում",
+  "settings.dryRun.description": "Ցույց տալ, թե ինչ կպատճենվեր՝ առանց պատճենելու",
+  "admin.panel.title": "rsync տեղակայում",
+  "admin.panel.group": "Հրապարակում"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Zoek op YouTube vanuit de editor en voeg video's in, en bekijk hun lengte en ondertiteling in Rapporten. De API-sleutel blijft op de server.",
+  "settings.apiKey.title": "YouTube Data API-sleutel",
+  "settings.apiKey.description": "Uit de Google Cloud-console (YouTube Data API v3). Wordt op de server bewaard; nooit naar browsers gestuurd."
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kursa SCORM",
+    "description": "Waneyeke SCORM ku li rûpelê dixebite û cih û encama her xwendekarî diparêze."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Sernav",
+        "description": "Li jora kursê tê nîşandan. Vala bihêle da ku sernavê ku pakêt dide xwe were bikaranîn."
+      },
+      {
+        "property": "shape",
+        "title": "Şikil",
+        "description": "Şiklê qada ku kurs tê de dixebite.",
+        "options": {
+          "wide": "Fireh (16:9)",
+          "classic": "Klasîk (4:3)",
+          "tall": "Bilind, ji bo kurseke ku tê gerandin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID ya kursê",
+        "description": "Kîjan ji kursên SCORM ên vê malperê ev nîşan dide. Ji Merlin bi “Kursa SCORM lê zêde bike” yekê lê zêde bike."
+      }
+    ]
+  }
+}

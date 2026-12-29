@@ -1,0 +1,17 @@
+{
+  "plugin.title": "تبصرې",
+  "plugin.description": "لوستونکو ته اجازه ورکوي چې د پاڼې په پای کې تبصره وکړي. د لیدونکو تبصرې تر هغه منتظرې وي چې یو سمونګر یې تایید کړي.",
+  "plugin.staticFallback": "جامدې کاپۍ تایید شوې تبصرې هغسې ښيي لکه د خپرولو پر وخت چې وې؛ د تبصرو لیږلو او څارنې ته سرور اړین دی.",
+  "settings.guestComments.title": "لیدونکي تبصره کولی شي",
+  "settings.guestComments.description": "هغه خلک چې ننوتلي نه دي، د یو نوم سره تبصره کولی شي. د دوی تبصرې تل د بیاکتنې په تمه وي",
+  "settings.moderation.title": "نوې تبصرې د بیاکتنې لپاره وساتئ",
+  "settings.moderation.description": "د هغو ننوتلو خلکو تبصرې هم منتظرې وي چې سمونګر نه دي",
+  "settings.anonymousRead.title": "لیدونکي تبصرې لوستلی شي",
+  "settings.anonymousRead.description": "هغه خلک چې ننوتلي نه دي، تایید شوې تبصرې ویني",
+  "settings.snapshot.title": "په خپرو شویو پاڼو کې تایید شوې تبصرې شاملول",
+  "settings.snapshot.description": "جامد کوربه توب تبصرې هغسې ښيي لکه د خپرولو پر وخت چې وې",
+  "settings.maxPerHour.title": "په هر ساعت کې د لیدونکو تبصرې",
+  "settings.maxPerHour.description": "هغه تر ټولو زیات شمېر چې ټول سایټ یې په یو ساعت کې مني؛ 0 یعنې هېڅ حد نشته",
+  "admin.panel.title": "تبصرې",
+  "admin.panel.group": "منځپانګه"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM curso",
+    "description": "P'anqapi puriq SCORM yachay, sapa yachakuqpa chayasqanta lluqsiynintapas waqaychaq."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Suti",
+        "description": "Curso hawanpi qhawachisqa. Paquetepa kikin qusqan sutipaq ch'usaqta saqiy."
+      },
+      {
+        "property": "shape",
+        "title": "Rikch'ay",
+        "description": "Curso purinan suyupa rikch'aynin.",
+        "options": {
+          "wide": "Kinray (16:9)",
+          "classic": "Clásico (4:3)",
+          "tall": "Sayaq, uraykuq cursopaq"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Curso ID",
+        "description": "Kay kitipa mayqin SCORM cursonta qhawachin. Merlin nisqamanta «SCORM cursota yapay» nisqawan hukta yapay."
+      }
+    ]
+  }
+}

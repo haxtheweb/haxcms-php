@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Reunește într-o singură vizualizare cele mai noi postări din fluxurile RSS și Atom ale altor site-uri.",
+  "plugin.staticFallback": "Copiile statice arată ce era acolo la ultima publicare.",
+  "settings.feeds.title": "Fluxuri",
+  "settings.feeds.description": "Adresa unui flux RSS sau Atom pe fiecare rând",
+  "settings.minutes.title": "Minute între verificări",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Conținut"
+}

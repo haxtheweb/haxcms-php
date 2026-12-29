@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Àwọn ìṣẹ̀lẹ̀",
+  "plugin.description": "Ó ń kó àwọn ìṣẹ̀lẹ̀ àti ibi ìṣẹ̀lẹ̀ ojú-òpó sí ibì kan, ó ń fi wọ́n hàn lórí ojú-ìwé èyíkéyìí, ó sì ń jẹ́ kí àwọn ènìyàn ṣe àtẹ̀lé nínú kàlẹ́ńdà tiwọn.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà aláìyípadà ń fi àwọn ìṣẹ̀lẹ̀ hàn, wọ́n sì ní àwọn fáìlì kàlẹ́ńdà bí wọ́n ṣe wà ní àtẹ̀jáde tó kẹ́yìn; àtúnṣe àwọn ìṣẹ̀lẹ̀ nílò olùpèsè.",
+  "settings.timeZone.title": "Agbègbè àkókò",
+  "settings.timeZone.description": "Agbègbè tí a fi ń tẹ àkókò àti èyí tí a fi ń fi wọ́n hàn, bíi America/New_York",
+  "admin.panel.title": "Àwọn ìṣẹ̀lẹ̀",
+  "admin.panel.group": "Àkóónú"
+}

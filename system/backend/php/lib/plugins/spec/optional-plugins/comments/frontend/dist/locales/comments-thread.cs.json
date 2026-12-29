@@ -1,0 +1,17 @@
+{
+  "comments": "Komentáře",
+  "noneYet": "Zatím žádné komentáře.",
+  "someone": "Někdo",
+  "waiting": "Čeká na kontrolu",
+  "afterApproval": "Vaše jméno a komentář se zde zobrazí, až je editor schválí.",
+  "post": "Odeslat komentář",
+  "add": "Přidat komentář",
+  "yourName": "Vaše jméno",
+  "leaveEmpty": "Nechte prázdné",
+  "nameFirst": "Nejprve doplňte své jméno.",
+  "commentFirst": "Nejprve napište komentář.",
+  "notReached": "Na web se to nedostalo. Zkontrolujte připojení a zkuste to znovu.",
+  "notTaken": "Web teď nemohl váš komentář přijmout. Zkuste to prosím za chvíli znovu.",
+  "thanksWaiting": "Děkujeme. Váš komentář čeká na kontrolu.",
+  "posted": "Váš komentář byl zveřejněn."
+}

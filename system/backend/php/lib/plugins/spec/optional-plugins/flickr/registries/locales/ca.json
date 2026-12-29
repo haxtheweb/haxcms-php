@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Cerqueu a Flickr des de l'editor i inseriu fotos, filtrades per llicència. La clau d'API es queda al servidor.",
+  "settings.apiKey.title": "Clau d'API de Flickr",
+  "settings.apiKey.description": "Es desa al servidor; no s'envia mai als navegadors"
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kartīte",
+    "description": "Pokémon kā interaktīva kartīte, kas apgriežas un parāda tā rādītājus, no PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Vārds vai numurs (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Sākt ar rādītāju pusi",
+        "description": "Lasītāji kartīti tik un tā var apgriezt"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kartītes vārdu valoda",
+        "description": "Vārdi, veids un spēles teksts; ja tukšs – lapas valoda",
+        "options": {
+          "": "Lapas valoda"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI adrese",
+        "description": "Tikai pašmitinātai PokeAPI kopijai, kurai nevajag atslēgu (kartītes ielādējas lasītāju pārlūkos)"
+      }
+    ]
+  }
+}

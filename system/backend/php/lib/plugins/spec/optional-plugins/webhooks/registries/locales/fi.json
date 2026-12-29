@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhookit",
+  "plugin.description": "Lähettää allekirjoitetun JSON-viestin omiin URL-osoitteisiisi aina, kun sivu tai sivusto muuttuu.",
+  "settings.endpoints.title": "Vastaanottajat",
+  "settings.endpoints.description": "Yksi https-URL-osoite riviä kohti",
+  "settings.secret.title": "Allekirjoitussalaisuus",
+  "settings.secret.description": "Jokaisessa viestissä on X-HAX-Signature: sha256=<HMAC of the body>"
+}

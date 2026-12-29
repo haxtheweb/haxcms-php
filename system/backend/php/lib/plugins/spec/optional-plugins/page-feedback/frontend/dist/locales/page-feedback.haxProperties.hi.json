@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "पेज पर प्रतिक्रिया",
+    "description": "पाठकों से पूछता है कि पेज से मदद मिली या नहीं, और उनका जवाब साइट टीम को भेजता है"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "प्रश्न",
+        "description": "खाली छोड़ने पर साइट का प्रश्न"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“हाँ” बटन",
+        "description": "खाली छोड़ने पर साइट का लेबल"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“नहीं” बटन",
+        "description": "खाली छोड़ने पर साइट का लेबल"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "टिप्पणी बॉक्स छिपाएँ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "पाठक को उसी विज़िट में दोबारा जवाब देने दें"
+      }
+    ]
+  }
+}

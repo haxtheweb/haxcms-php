@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Führt die neuesten Beiträge aus RSS- und Atom-Feeds anderer Websites in einer Ansicht zusammen.",
+  "plugin.staticFallback": "Statische Kopien zeigen, was bei der letzten Veröffentlichung da war.",
+  "settings.feeds.title": "Feeds",
+  "settings.feeds.description": "Die Adresse eines RSS- oder Atom-Feeds pro Zeile",
+  "settings.minutes.title": "Minuten zwischen den Prüfungen",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Inhalt"
+}

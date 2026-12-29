@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Hugo 导入",
+  "plugin.description": "将 Hugo 站点（GitHub 仓库或其 zip 包）转换为新站点，每个内容页对应一个页面。"
+}

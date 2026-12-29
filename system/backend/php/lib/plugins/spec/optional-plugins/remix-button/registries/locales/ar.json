@@ -1,0 +1,8 @@
+{
+  "plugin.title": "زر «أعد المزج باستخدام HAX»",
+  "plugin.description": "تضيف زر «أعد المزج باستخدام HAX» إلى تذييل كل صفحة، ليتمكن الزوار من فتح نسخة من الموقع في HAX عندما يسمح ترخيصه بذلك.",
+  "plugin.enableOptions.region.title": "موضع الزر",
+  "plugin.enableOptions.region.description": "منطقة التذييل في سمة الموقع. تحتوي معظم السمات على التذييل الرئيسي؛ وبعضها يحتوي أيضًا على تذييل ثانٍ.",
+  "plugin.enableOptions.region.options.footerPrimary": "التذييل",
+  "plugin.enableOptions.region.options.footerSecondary": "التذييل الثاني"
+}

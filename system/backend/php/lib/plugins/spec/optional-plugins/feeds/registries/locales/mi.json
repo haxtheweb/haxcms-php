@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ngā whāngai RSS me Atom",
+  "plugin.description": "Ka whakaputa i rss.xml me atom.xml me ngā whārangi hou katoa, kia taea ai e ngā kaipānui te whai i te pae.",
+  "settings.limit.title": "Ngā whārangi i te whāngai",
+  "settings.limit.description": "Ngā whārangi hou katoa mā te rā hanga",
+  "settings.fullContent.title": "Ihirangi whārangi katoa i Atom",
+  "settings.fullContent.description": "Weto: ko te whakarāpopototanga anake kei a Atom"
+}

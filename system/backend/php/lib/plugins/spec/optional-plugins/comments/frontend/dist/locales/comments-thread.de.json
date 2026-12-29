@@ -1,0 +1,17 @@
+{
+  "comments": "Kommentare",
+  "noneYet": "Noch keine Kommentare.",
+  "someone": "Jemand",
+  "waiting": "Wartet auf Prüfung",
+  "afterApproval": "Dein Name und dein Kommentar erscheinen hier, sobald jemand aus der Redaktion sie freigegeben hat.",
+  "post": "Kommentar senden",
+  "add": "Kommentar hinzufügen",
+  "yourName": "Dein Name",
+  "leaveEmpty": "Leer lassen",
+  "nameFirst": "Gib zuerst deinen Namen ein.",
+  "commentFirst": "Schreib zuerst einen Kommentar.",
+  "notReached": "Das ist nicht auf der Website angekommen. Prüfe deine Verbindung und versuche es erneut.",
+  "notTaken": "Die Website konnte deinen Kommentar gerade nicht annehmen. Bitte versuche es gleich noch einmal.",
+  "thanksWaiting": "Danke. Dein Kommentar wartet auf Prüfung.",
+  "posted": "Dein Kommentar wurde veröffentlicht."
+}

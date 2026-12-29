@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Circate nant'à Vimeo da l'editore è inserite video. U gettone d'accessu ferma nant'à u servitore.",
+  "settings.apiKey.title": "Gettone d'accessu Vimeo",
+  "settings.apiKey.description": "Cunservata nant'à u servitore; mai mandata à i navigatori"
+}

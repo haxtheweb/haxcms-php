@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Chinowedzera Google Analytics kumapeji akaburitswa kana mushanyi abvuma, chichishandisa measurement ID yakaiswa pasaiti imwe neimwe.",
+  "settings.measurementId.title": "ID yeGoogle Analytics",
+  "settings.measurementId.description": "Measurement ID yako (G-XXXXXXXXXX, kana UA-XXXXX-Y yekare). Analytics inotanga kushanda chete kana vashanyi vabvuma."
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Napló",
+  "plugin.description": "Megőrzi a HAXcms és bővítményei kiszolgálóoldali figyelmeztetéseinek és hibáinak előzményeit, egy képernyővel, ahol lapozhatók, törölhetők és exportálhatók.",
+  "settings.maxEntries.title": "Megtartandó bejegyzések",
+  "settings.maxEntries.description": "Ezen felül a legrégebbi bejegyzések törlődnek",
+  "settings.level.title": "Legalacsonyabb megőrzött szint",
+  "settings.level.description": "Alapértelmezés szerint figyelmeztetések és hibák; az információs szint mindent megtart, hogy munka közben figyelhesse a helyi telepítést",
+  "settings.level.options.info": "Információ",
+  "settings.level.options.warn": "Figyelmeztetések",
+  "settings.level.options.error": "Hibák",
+  "settings.traces.title": "Nyomkövetések rögzítése",
+  "settings.traces.description": "Minden tranzakció nyomkövetésének megőrzése: minden horog, a tárolási hatókör, a webhelyzár és minden beolvasott vagy kiírt fájl. Helyi telepítéshez vagy tesztkörnyezethez munka közben; alapértelmezés szerint ki van kapcsolva",
+  "settings.maxTraces.title": "Megtartandó nyomkövetések",
+  "settings.maxTraces.description": "Ezen felül a legrégebbi nyomkövetések törlődnek",
+  "admin.panel.title": "Napló",
+  "admin.panel.group": "Adminisztráció"
+}

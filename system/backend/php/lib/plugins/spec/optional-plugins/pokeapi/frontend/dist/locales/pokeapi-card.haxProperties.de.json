@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-Karte",
+    "description": "Ein Pokémon als interaktive Karte, die sich umdreht und seine Statuswerte zeigt, von PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Name oder Nummer (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Mit der Seite der Statuswerte beginnen",
+        "description": "Lesende können die Karte trotzdem umdrehen"
+      },
+      {
+        "attribute": "lang",
+        "title": "Sprache der Texte auf der Karte",
+        "description": "Namen, Art und Spieltext; wenn leer, die Sprache der Seite",
+        "options": {
+          "": "Sprache der Seite"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-Adresse",
+        "description": "Nur für eine selbst gehostete Kopie von PokeAPI, die keinen Schlüssel braucht (Karten werden in den Browsern der Lesenden geladen)"
+      }
+    ]
+  }
+}

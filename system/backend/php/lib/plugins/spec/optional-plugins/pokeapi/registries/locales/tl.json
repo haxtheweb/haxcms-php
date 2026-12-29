@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Maghanap ng Pokémon mula sa editor at ilagay ang mga ito bilang interactive na card na may mga stat, abilidad at huni.",
+  "settings.apiBase.title": "Address ng PokeAPI",
+  "settings.apiBase.description": "Iwanang https://pokeapi.co/api/v2 maliban kung nagpapatakbo ka ng sarili mong kopya ng PokeAPI",
+  "settings.apiKey.title": "Key ng mirror",
+  "settings.apiKey.description": "Para lang sa sariling-host na mirror na humihingi nito. Walang kailangang key ang PokeAPI mismo. Iniimbak sa server, ipinapadala lang sa mirror",
+  "settings.apiKeyHeader.title": "Header ng key ng mirror",
+  "settings.apiKeyHeader.description": "Ang request header kung saan binabasa ng mirror ang key",
+  "settings.cacheHours.title": "Itabi ang listahan ng Pokémon nang (oras)",
+  "settings.cacheHours.description": "Hinihiling ng PokeAPI na mag-cache ang mga client. Ginagamit ng mga paghahanap ang nakaimbak na listahan hanggang umabot ito sa ganitong tagal"
+}

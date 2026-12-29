@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Lượt xem",
+  "plugin.description": "Lưu danh sách trang, thẻ và các nguồn khác của trang web để bất kỳ trang nào cũng có thể hiển thị.",
+  "plugin.staticFallback": "Bản sao tĩnh hiển thị những gì có ở lần xuất bản cuối.",
+  "admin.panel.title": "Lượt xem",
+  "admin.panel.group": "Nội dung",
+  "dashboard.views-menu.label": "Lượt xem"
+}

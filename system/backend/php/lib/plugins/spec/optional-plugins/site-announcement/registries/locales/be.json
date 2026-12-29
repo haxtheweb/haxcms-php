@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Аб’ява сайта",
+  "plugin.description": "Паказвае адзін радок навін уверсе кожнай старонкі сайта з любой тэмай да канчатковай даты; наведвальнікі могуць яго закрыць.",
+  "settings.title.title": "Загаловак",
+  "settings.title.description": "Уступ тоўстым шрыфтам, звычайны тэкст (да 120 сімвалаў).",
+  "settings.text.title": "Тэкст",
+  "settings.text.description": "Сама аб’ява, звычайны тэкст (да 500 сімвалаў).",
+  "settings.link.title": "Спасылка",
+  "settings.link.description": "Неабавязкова. http(s), mailto або шлях на гэтым сайце.",
+  "settings.linkText.title": "Тэкст спасылкі",
+  "settings.linkText.description": "Прадвызначана «Даведацца больш».",
+  "settings.variant.title": "Стыль",
+  "settings.variant.options.brand": "Фірмовы",
+  "settings.variant.options.neutral": "Нейтральны",
+  "settings.variant.options.success": "Поспех",
+  "settings.variant.options.warning": "Папярэджанне",
+  "settings.variant.options.danger": "Небяспека",
+  "settings.ends.title": "Паказваць да",
+  "settings.ends.description": "Апошні дзень паказу (YYYY-MM-DD). Калі пуста — пакуль не прыбяруць."
+}

@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ഡിപ്ലോയ്",
+  "plugin.description": "‘Deploy now’ ബട്ടണിൽ നിന്നോ ഓരോ സേവിനു ശേഷമോ, rsync ഉപയോഗിച്ച് സൈറ്റ് നിങ്ങളുടെ സ്വന്തം വെബ് സെർവറിലേക്ക് പകർത്തുന്നു.",
+  "settings.target.title": "ലക്ഷ്യസ്ഥാനം",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH പോർട്ട്",
+  "settings.privateKey.title": "SSH സ്വകാര്യ കീ",
+  "settings.privateKey.description": "സെർവറിൽ മാത്രം സൂക്ഷിക്കുന്നു, വീണ്ടും ഒരിക്കലും കാണിക്കില്ല",
+  "settings.deployOnCommit.title": "ഓരോ സേവിനു ശേഷവും ഡിപ്ലോയ് ചെയ്യുക",
+  "settings.deployOnCommit.description": "ഒരു മാറ്റം സേവ് ചെയ്യുമ്പോഴെല്ലാം സൈറ്റ് പകർത്തുന്നു",
+  "settings.dryRun.title": "പരീക്ഷണ ഓട്ടം",
+  "settings.dryRun.description": "പകർത്താതെ, എന്തെല്ലാം പകർത്തുമെന്ന് കാണിക്കുക",
+  "admin.panel.title": "rsync ഡിപ്ലോയ്",
+  "admin.panel.group": "പ്രസിദ്ധീകരണം"
+}

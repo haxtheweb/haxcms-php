@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mantentze-modua",
+  "plugin.description": "Bisitariei mantentze-orri bat erakusten die eta pluginen ekintzak eta programatutako atazak pausatzen ditu administratzaileek lan egiten duten bitartean.",
+  "settings.on.title": "Mantentze-modua aktibatuta",
+  "settings.message.title": "Bisitarientzako mezua",
+  "settings.pauseJobs.title": "Pausatu programatutako atazak"
+}

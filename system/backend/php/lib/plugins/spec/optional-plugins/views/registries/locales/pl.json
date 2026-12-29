@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Wyświetlenia",
+  "plugin.description": "Zapisuje listy stron, tagów i innych źródeł witryny, aby każda strona mogła je pokazać.",
+  "plugin.staticFallback": "Kopie statyczne pokazują to, co było przy ostatniej publikacji.",
+  "admin.panel.title": "Wyświetlenia",
+  "admin.panel.group": "Zawartość",
+  "dashboard.views-menu.label": "Wyświetlenia"
+}

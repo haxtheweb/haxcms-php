@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook-ҳо",
+  "plugin.description": "Ҳар боре ки саҳифа ё сомона тағйир меёбад, ба URL-ҳои худи шумо паёми имзошудаи JSON мефиристад.",
+  "settings.endpoints.title": "Фиристодан ба",
+  "settings.endpoints.description": "Дар ҳар сатр як URL-и https",
+  "settings.secret.title": "Калиди махфии имзо",
+  "settings.secret.description": "Ҳар паём сарлавҳаи X-HAX-Signature: sha256=<HMAC of the body> дорад"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Reaksjes",
+  "plugin.description": "Lit lêzers reagearje ûnderoan in side. Reaksjes fan besikers wachtsje oant in bewurker se goedkart.",
+  "plugin.staticFallback": "Statyske kopyen toane de goedkarde reaksjes sa't se by it publisearjen wiene; foar it pleatsen en moderearjen is de server nedich.",
+  "settings.guestComments.title": "Besikers kinne reagearje",
+  "settings.guestComments.description": "Minsken dy't net oanmeld binne, kinne mei in namme reagearje. Harren reaksjes wachtsje altyd op kontrôle",
+  "settings.moderation.title": "Nije reaksjes fêsthâlde foar kontrôle",
+  "settings.moderation.description": "Reaksjes fan oanmelde minsken dy't gjin bewurker binne, wachtsje ek",
+  "settings.anonymousRead.title": "Besikers kinne reaksjes lêze",
+  "settings.anonymousRead.description": "Minsken dy't net oanmeld binne, sjogge de goedkarde reaksjes",
+  "settings.snapshot.title": "Goedkarde reaksjes opnimme yn publisearre siden",
+  "settings.snapshot.description": "By statyske hosting binne de reaksjes te sjen sa't se by it publisearjen wiene",
+  "settings.maxPerHour.title": "Reaksjes fan besikers per oere",
+  "settings.maxPerHour.description": "It measte dat de hiele webstek yn in oere oannimt; 0 foar gjin limyt",
+  "admin.panel.title": "Reaksjes",
+  "admin.panel.group": "Ynhâld"
+}

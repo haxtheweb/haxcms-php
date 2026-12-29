@@ -1,0 +1,17 @@
+{
+  "comments": "Komentāri",
+  "noneYet": "Komentāru vēl nav.",
+  "someone": "Kāds",
+  "waiting": "Gaida pārskatīšanu",
+  "afterApproval": "Jūsu vārds un komentārs parādīsies šeit, kad redaktors tos apstiprinās.",
+  "post": "Publicēt komentāru",
+  "add": "Pievienot komentāru",
+  "yourName": "Jūsu vārds",
+  "leaveEmpty": "Atstājiet šo tukšu",
+  "nameFirst": "Vispirms ierakstiet savu vārdu.",
+  "commentFirst": "Vispirms uzrakstiet komentāru.",
+  "notReached": "Tas nenonāca līdz vietnei. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+  "notTaken": "Vietne šobrīd nevarēja pieņemt jūsu komentāru. Lūdzu, pēc brīža mēģiniet vēlreiz.",
+  "thanksWaiting": "Paldies. Jūsu komentārs gaida pārskatīšanu.",
+  "posted": "Jūsu komentārs ir publicēts."
+}

@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Chilengezo cha webusayiti",
+  "plugin.description": "Imaonetsa mzere umodzi wa nkhani pamwamba pa tsamba lililonse la webusayiti, pa mawonekedwe aliwonse, mpaka tsiku lomaliza; alendo atha kuutseka.",
+  "settings.title.title": "Mutu",
+  "settings.title.description": "Mawu oyamba akuda bii, mawu wamba (mpaka zilembo 120).",
+  "settings.text.title": "Mawu",
+  "settings.text.description": "Chilengezo, mawu wamba (mpaka zilembo 500).",
+  "settings.link.title": "Ulalo",
+  "settings.link.description": "Sichokakamiza. http(s), mailto, kapena njira ya pa webusayiti iyi.",
+  "settings.linkText.title": "Mawu a ulalo",
+  "settings.linkText.description": "Mwachizolowezi amakhala \"Dziwani zambiri\".",
+  "settings.variant.title": "Kaonekedwe",
+  "settings.variant.options.brand": "Mtundu wa chizindikiro",
+  "settings.variant.options.neutral": "Wopanda mbali",
+  "settings.variant.options.success": "Kupambana",
+  "settings.variant.options.warning": "Chenjezo",
+  "settings.variant.options.danger": "Ngozi",
+  "settings.ends.title": "Onetsani mpaka",
+  "settings.ends.description": "Tsiku lomaliza loti chionetsedwe (YYYY-MM-DD). Yopanda kanthu: mpaka chitachotsedwa."
+}

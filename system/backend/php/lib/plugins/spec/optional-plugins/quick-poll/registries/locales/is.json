@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Skyndikönnun",
+  "plugin.description": "Könnunarkubbur þar sem atkvæði eru talin á þjóninum, með niðurstöðum fyrir nemendur þegar könnunin leyfir og núllstillingu fyrir ritstjóra.",
+  "plugin.staticFallback": "Kyrrstæð afrit sýna könnunina áfram og muna atkvæði lesandans í þeim vafra; til að telja atkvæði og sýna niðurstöður þarf þjóninn.",
+  "settings.anonymousVoting.title": "Leyfa gestum að kjósa án innskráningar",
+  "settings.anonymousVoting.description": "Kveikt: vafri gests fær handahófskenndan lykil svo hver vafri teljist einu sinni (aðeins geymdur sem tætigildi). Slökkt: aðeins innskráð fólk getur kosið",
+  "settings.maxPerHour.title": "Hámarksfjöldi atkvæða á klukkustund",
+  "settings.maxPerHour.description": "Flóðvörn fyrir allan vefinn sem telur án þess að skrá hver kaus. 0 slekkur á henni",
+  "admin.panel.title": "Skyndikönnun",
+  "admin.panel.group": "Efni",
+  "dashboard.quick-poll-clear.label": "Hreinsa atkvæði kannana",
+  "dashboard.quick-poll-clear.action.confirm": "Hreinsa öll atkvæði í könnununum á þessari síðu? Fólk getur kosið aftur á eftir.",
+  "dashboard.quick-poll-clear.action.done": "Hreinsuð atkvæði: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Kannanir",
+  "dashboard.quick-poll-insights.action.title": "Niðurstöður könnunar",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Kannanir með atkvæðum"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Tsvaga paGiphy uri mumupepeti woisa mifananidzo inofamba. API key inogara paseva.",
+  "settings.apiKey.title": "API key yeGiphy",
+  "settings.apiKey.description": "Inochengetwa paseva; haimbotumirwi kumabhurawuza"
+}

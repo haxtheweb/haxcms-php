@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ntuli aka ngwa ngwa",
+  "plugin.description": "Ngọngọ ntuli aka nke a na-agụ votu ya na sava, nwere nsonaazụ maka ụmụ akwụkwọ mgbe ntuli aka kwere na nrụpụta ọhụrụ maka ndị ndezi.",
+  "plugin.staticFallback": "Mbipụta na-anaghị agbanwe agbanwe ka na-egosi ntuli aka ma na-edebe votu onye na-agụ n'ihe nchọgharị ahụ; ịgụ votu na igosi nsonaazụ chọrọ sava.",
+  "settings.anonymousVoting.title": "Kwe ka ndị ọbịa tụọ votu n'abanyeghị",
+  "settings.anonymousVoting.description": "Gbanyere: ihe nchọgharị onye ọbịa na-enweta igodo enweghị usoro ka a gụọ otu ihe nchọgharị otu ugboro (echekwara naanị dị ka hash). Gbanyụrụ: naanị ndị banyere nwere ike ịtụ votu",
+  "settings.maxPerHour.title": "Votu kacha ukwuu kwa awa",
+  "settings.maxPerHour.description": "Nchebe megide idei ozi maka saịtị dum, a na-agụ ya na-edekọghị onye tụrụ votu. 0 na-agbanyụ ya",
+  "admin.panel.title": "Ntuli aka ngwa ngwa",
+  "admin.panel.group": "Ọdịnaya",
+  "dashboard.quick-poll-clear.label": "Hichapụ votu ntuli aka",
+  "dashboard.quick-poll-clear.action.confirm": "Hichapụ votu ọ bụla na ntuli aka dị n'ibe a? Ndị mmadụ nwere ike ịtụ votu ọzọ emesịa.",
+  "dashboard.quick-poll-clear.action.done": "Ehichapụrụ votu {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Ntuli aka",
+  "dashboard.quick-poll-insights.action.title": "Nsonaazụ ntuli aka",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ntuli aka nwere votu"
+}

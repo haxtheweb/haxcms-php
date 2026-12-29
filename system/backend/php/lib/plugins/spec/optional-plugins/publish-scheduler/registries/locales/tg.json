@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Банақшагири нашр",
+  "plugin.description": "Саҳифаҳоро дар вақтҳои муқаррарнамудаи муаллифон нашр мекунад ва аз нашр мегирад.",
+  "settings.timeZone.title": "Минтақаи вақт",
+  "settings.timeZone.description": "Минтақаи вақтҳое, ки шумо ворид мекунед, масалан America/New_York",
+  "admin.panel.title": "Банақшагири нашр",
+  "admin.panel.group": "Мундариҷа"
+}

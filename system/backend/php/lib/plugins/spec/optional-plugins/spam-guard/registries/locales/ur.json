@@ -1,0 +1,7 @@
+{
+  "plugin.title": "اسپام سے بچاؤ",
+  "plugin.description": "بہت زیادہ لنکس والے تبصرے مسترد کرتا ہے اور ممنوعہ الفاظ والے تبصرے جائزے کے لیے روک لیتا ہے۔",
+  "settings.maxLinks.title": "ایک تبصرے میں اجازت شدہ لنکس",
+  "settings.blockedWords.title": "ان الفاظ والے تبصرے روکیں",
+  "settings.blockedWords.description": "ہر سطر میں ایک لفظ یا فقرہ؛ مماثل تبصرے جائزے کے منتظر رہتے ہیں"
+}

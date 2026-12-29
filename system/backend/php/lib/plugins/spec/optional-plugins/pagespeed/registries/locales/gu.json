@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed સ્કોર",
+  "plugin.description": "ઝડપ, ઍક્સેસિબિલિટી, શ્રેષ્ઠ પદ્ધતિઓ અને SEO માટે Google ના Lighthouse સ્કોર SEO સેટિંગ્સમાં બતાવે છે. મફત Google API કી જોઈએ, જે સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "PageSpeed Insights API કી",
+  "settings.apiKey.description": "Google Cloud કન્સોલમાંથી મફત: PageSpeed Insights API ચાલુ કરો, પછી કી બનાવો. કીને ફક્ત તે API પૂરતી મર્યાદિત કરો. સર્વર પર રખાય છે; બ્રાઉઝરને ક્યારેય મોકલાતી નથી."
+}

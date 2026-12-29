@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Avvenimenti",
+    "description": "L'avvenimenti di stu situ: ciò chì vene, un'agenda, un mese o un solu avvenimentu, sempre aghjurnati."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titulu",
+        "description": "U nome di stu prugramma."
+      },
+      {
+        "property": "layout",
+        "title": "Dispusizione",
+        "description": "« Prossimamente » hè una lista corta; l'agenda aggruppa l'avvenimenti per ghjornu; u mese hè un calendariu.",
+        "options": {
+          "upcoming": "Prossimamente",
+          "agenda": "Agenda",
+          "month": "Mese",
+          "event": "Un avvenimentu"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Gruppu",
+        "description": "Solu sta squadra, sezzione o percorsu, scrittu cum'è nant'à u screnu Avvenimenti. Viotu mostra tuttu."
+      },
+      {
+        "property": "category",
+        "title": "Categuria",
+        "description": "Solu sta categuria. Viotu mostra tuttu."
+      },
+      {
+        "property": "limit",
+        "title": "Quanti",
+        "description": "U numeru massimu d'avvenimenti da mustrà in una volta."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Avvenimentu",
+        "description": "Per « Un avvenimentu »: u so identificatore. Viotu mostra u prossimu."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Piattà u ligame d'abbunamentu"
+      }
+    ]
+  }
+}

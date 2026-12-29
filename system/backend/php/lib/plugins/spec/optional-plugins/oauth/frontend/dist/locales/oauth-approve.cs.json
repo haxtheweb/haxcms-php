@@ -1,0 +1,19 @@
+{
+  "signIn": "Přihlásit se",
+  "userName": "Uživatelské jméno",
+  "password": "Heslo",
+  "wrongPassword": "Toto uživatelské jméno a heslo nefungují.",
+  "notReached": "K tomuto webu se nepodařilo připojit. Zkuste to znovu.",
+  "signInToContinue": "Pro pokračování se přihlaste",
+  "appWants": "Aplikace chce používat tento web vaším jménem. Přihlaste se a zjistěte, o co žádá.",
+  "cannotApprove": "Tento požadavek nelze schválit",
+  "nothingApproved": "Nic nebylo schváleno. Tuto stránku můžete zavřít.",
+  "approve": "Schválit",
+  "doNotApprove": "Neschvalovat",
+  "approved": "Schváleno",
+  "notApproved": "Neschváleno",
+  "goingBack": "Vracíme vás do aplikace.",
+  "answerNotReached": "Na tento web se to nedostalo. Zkuste to znovu.",
+  "letApp": "Povolit aplikaci {app} používat tento web vaším jménem?",
+  "ifYouApprove": "Pokud žádost schválíte, vrátíte se na adresu {address}. Název si aplikace uvedla sama; tento web ho neověřil. Souhlas můžete kdykoli odvolat v sekci Pluginy, OAuth."
+}

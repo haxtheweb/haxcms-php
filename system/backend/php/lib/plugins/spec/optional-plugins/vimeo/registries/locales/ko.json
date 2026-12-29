@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "편집기에서 Vimeo를 검색하고 동영상을 삽입합니다. 액세스 토큰은 서버에만 남습니다.",
+  "settings.apiKey.title": "Vimeo 액세스 토큰",
+  "settings.apiKey.description": "서버에 저장되며 브라우저로는 절대 전송되지 않습니다"
+}

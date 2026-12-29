@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Àwọn ẹ̀kọ́ SCORM",
+  "plugin.description": "Ó ń fi àkójọpọ̀ SCORM kún ojú-òpó, ó sì ń ṣe é lórí ojú-ìwé, ó ń tọ́jú ibi tí akẹ́kọ̀ọ́ kọ̀ọ̀kan dé àti àbájáde rẹ̀.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà aláìyípadà ń ṣe àwọn ẹ̀kọ́ náà, wọ́n sì ń tọ́jú ibi tí akẹ́kọ̀ọ́ kọ̀ọ̀kan dé nínú aṣàwákiri wọn; fífi àkójọpọ̀ kún un nílò olùpèsè.",
+  "admin.panel.title": "Àwọn ẹ̀kọ́ SCORM",
+  "admin.panel.group": "Àkóónú",
+  "merlin.scorm-add-course.option.title": "Fi ẹ̀kọ́ SCORM kún un",
+  "merlin.scorm-add-course.option.value.placeholder": "Wá ẹ̀kọ́ kan lórí ojú-òpó yìí"
+}

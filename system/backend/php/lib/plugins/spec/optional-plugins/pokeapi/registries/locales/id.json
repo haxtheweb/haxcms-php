@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Cari Pokémon dari editor dan sisipkan sebagai kartu interaktif berisi statistik, kemampuan, dan suaranya.",
+  "settings.apiBase.title": "Alamat PokeAPI",
+  "settings.apiBase.description": "Biarkan https://pokeapi.co/api/v2 kecuali Anda menjalankan salinan PokeAPI sendiri",
+  "settings.apiKey.title": "Kunci mirror",
+  "settings.apiKey.description": "Hanya untuk mirror yang di-hosting sendiri dan meminta kunci. PokeAPI sendiri tidak memerlukan kunci. Disimpan di server, hanya dikirim ke mirror",
+  "settings.apiKeyHeader.title": "Header kunci mirror",
+  "settings.apiKeyHeader.description": "Header permintaan tempat mirror membaca kunci",
+  "settings.cacheHours.title": "Simpan daftar Pokémon selama (jam)",
+  "settings.cacheHours.description": "PokeAPI meminta klien melakukan cache. Pencarian memakai daftar tersimpan sampai usianya mencapai batas ini"
+}

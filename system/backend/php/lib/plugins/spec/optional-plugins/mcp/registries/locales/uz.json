@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP orqali kirish",
+  "plugin.description": "Siz tasdiqlagan sunʼiy intellekt agentlariga ushbu HAXcms’dan MCP orqali foydalanish imkonini beradi; oʻzgarishlarga ruxsat bermasangiz, faqat oʻqish mumkin.",
+  "settings.serverUrl.title": "MCP server URL manzili",
+  "settings.serverUrl.description": "haxcms-mcp serveringizning ommaviy URL manzili. Tokenlar faqat shu manzil uchun beriladi",
+  "settings.readOnly.title": "Agentlar faqat oʻqiy oladi",
+  "settings.readOnly.description": "Sukut boʻyicha yoqilgan. Siz tasdiqlagan agentlarga kontentni oʻzgartirish, yaratish va oʻchirishga ruxsat berish uchun oʻchiring; har biri buni faqat siz buni ham tasdiqlasangiz qila oladi"
+}

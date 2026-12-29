@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Recherchez des Pokémon depuis l’éditeur et insérez-les sous forme de cartes interactives avec statistiques, talents et cris.",
+  "settings.apiBase.title": "Adresse de PokeAPI",
+  "settings.apiBase.description": "Laissez https://pokeapi.co/api/v2, sauf si vous utilisez votre propre copie de PokeAPI",
+  "settings.apiKey.title": "Clé du miroir",
+  "settings.apiKey.description": "Uniquement pour un miroir auto-hébergé qui en demande une. PokeAPI elle-même n’a pas besoin de clé. Conservée sur le serveur, envoyée uniquement au miroir",
+  "settings.apiKeyHeader.title": "En-tête de la clé du miroir",
+  "settings.apiKeyHeader.description": "L’en-tête de requête dans lequel le miroir lit la clé",
+  "settings.cacheHours.title": "Conserver la liste des Pokémon pendant (heures)",
+  "settings.cacheHours.description": "PokeAPI demande aux clients de mettre les données en cache. Les recherches utilisent la liste enregistrée jusqu’à ce qu’elle atteigne cet âge"
+}

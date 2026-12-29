@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "از ویرایشگر در Vimeo جست‌وجو کنید و ویدیو درج کنید. توکن دسترسی روی سرور می‌ماند.",
+  "settings.apiKey.title": "توکن دسترسی Vimeo",
+  "settings.apiKey.description": "روی سرور ذخیره می‌شود؛ هرگز به مرورگرها فرستاده نمی‌شود"
+}

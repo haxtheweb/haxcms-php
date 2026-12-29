@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "অন্য সাইটের RSS ও Atom ফিড থেকে সাম্প্রতিক পোস্ট এক ভিউতে একত্র করে।",
+  "plugin.staticFallback": "স্থির অনুলিপি শেষ প্রকাশের সময় যা ছিল তা দেখায়।",
+  "settings.feeds.title": "ফিড",
+  "settings.feeds.description": "প্রতি লাইনে একটি RSS বা Atom ফিডের ঠিকানা",
+  "settings.minutes.title": "যাচাইয়ের মধ্যবর্তী মিনিট",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "বিষয়বস্তু"
+}

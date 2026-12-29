@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Suapan RSS dan Atom",
+  "plugin.description": "Menerbitkan rss.xml dan atom.xml yang mengandungi halaman terbaharu, supaya pembaca dapat mengikuti laman.",
+  "settings.limit.title": "Halaman dalam suapan",
+  "settings.limit.description": "Halaman terbaharu mengikut tarikh dicipta",
+  "settings.fullContent.title": "Kandungan penuh halaman dalam Atom",
+  "settings.fullContent.description": "Mati: Atom membawa ringkasan sahaja"
+}

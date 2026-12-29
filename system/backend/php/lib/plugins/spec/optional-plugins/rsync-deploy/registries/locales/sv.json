@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Driftsättning med rsync",
+  "plugin.description": "Kopierar webbplatsen till din egen webbserver med rsync, från knappen Deploy now eller efter varje sparning.",
+  "settings.target.title": "Mål",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH-port",
+  "settings.privateKey.title": "Privat SSH-nyckel",
+  "settings.privateKey.description": "Lagras bara på servern och visas aldrig igen",
+  "settings.deployOnCommit.title": "Driftsätt efter varje sparning",
+  "settings.deployOnCommit.description": "Kopierar webbplatsen varje gång en ändring sparas",
+  "settings.dryRun.title": "Testkörning",
+  "settings.dryRun.description": "Visa vad som skulle kopieras utan att kopiera",
+  "admin.panel.title": "Driftsättning med rsync",
+  "admin.panel.group": "Publicering"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "ఎడిటర్ నుండే YouTubeలో వెతికి వీడియోలను చొప్పించండి, వాటి నిడివిని, క్యాప్షన్‌లను నివేదికలలో చూడండి. API కీ సర్వర్‌లోనే ఉంటుంది.",
+  "settings.apiKey.title": "YouTube Data API కీ",
+  "settings.apiKey.description": "Google Cloud console నుండి (YouTube Data API v3). సర్వర్‌లో ఉంచబడుతుంది; బ్రౌజర్‌లకు ఎప్పుడూ పంపబడదు."
+}

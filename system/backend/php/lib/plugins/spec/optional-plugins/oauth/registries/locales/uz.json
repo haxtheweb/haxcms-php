@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Boshqa ilovalarga odamning paroli bilan emas, u tasdiqlagan, doirasi cheklangan va bekor qilinadigan tokenlar bilan uning nomidan ish koʻrish imkonini beradi.",
+  "settings.issuer.title": "Beruvchi URL manzili",
+  "settings.issuer.description": "Ushbu HAXcms’ning ommaviy asosiy URL manzili (https://cms.example.edu). Majburiy: yadroda hozircha oʻqish mumkin boʻlgan tizim darajasidagi ommaviy URL yoʻq",
+  "settings.accessTokenMinutes.title": "Kirish tokenlarining amal qilish muddati (daqiqa)",
+  "settings.accessTokenMinutes.description": "Ataylab qisqa; mijoz ilovalar uni yangilab turadi",
+  "settings.refreshTokenDays.title": "Yangilash tokenlarining amal qilish muddati (kun)",
+  "settings.refreshTokenDays.description": "Har safar ishlatilganda yangilash tokeni yangisiga almashtiriladi (rotatsiya)",
+  "settings.dynamicRegistration.title": "Ilovalar oʻzini roʻyxatdan oʻtkaza oladi",
+  "settings.dynamicRegistration.description": "RFC 7591. Oldindan roʻyxatdan oʻtkazib boʻlmaydigan konnektorlar uchun kerak; siz tanlamaguningizcha oʻchiq",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Boshqaruv"
+}

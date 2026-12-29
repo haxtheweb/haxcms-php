@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "အခြားအက်ပ်များကို လူတစ်ဦး၏ စကားဝှက်အစား ၎င်းအတည်ပြုသော၊ နယ်ပယ်ကန့်သတ်ထားပြီး ပြန်ရုပ်သိမ်းနိုင်သော တိုကင်များဖြင့် ၎င်းကိုယ်စား လုပ်ဆောင်ခွင့် ပေးသည်။",
+  "settings.issuer.title": "ထုတ်ပေးသူ URL",
+  "settings.issuer.description": "ဤ HAXcms ၏ အများသုံး အခြေခံ URL (https://cms.example.edu)။ မဖြစ်မနေ လိုအပ်သည်- core တွင် ဖတ်ရန် စနစ်အဆင့် အများသုံး URL မရှိသေးပါ",
+  "settings.accessTokenMinutes.title": "ဝင်ရောက်ခွင့်တိုကင် သက်တမ်း (မိနစ်)",
+  "settings.accessTokenMinutes.description": "တမင် တိုထားသည်; အက်ပ်များက အသစ်ကို အလိုအလျောက် ယူသည်",
+  "settings.refreshTokenDays.title": "refresh တိုကင် သက်တမ်း (ရက်)",
+  "settings.refreshTokenDays.description": "အသုံးပြုတိုင်း refresh တိုကင်ကို အစားထိုးသည် (အလှည့်ကျပြောင်းခြင်း)",
+  "settings.dynamicRegistration.title": "အက်ပ်များကို ကိုယ်တိုင် မှတ်ပုံတင်ခွင့်ပေးရန်",
+  "settings.dynamicRegistration.description": "RFC 7591။ ကြိုတင်မှတ်ပုံတင်၍ မရသော connector များအတွက် လိုအပ်သည်; သင် ရွေးချယ်သည်အထိ ပိတ်ထားသည်",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "စီမံခန့်ခွဲမှု"
+}

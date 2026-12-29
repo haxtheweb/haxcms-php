@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "辣编辑器里寻 Flickr、插照片，好按许可证筛选。API 密钥只留辣服务器上。",
+  "settings.apiKey.title": "Flickr API 密钥",
+  "settings.apiKey.description": "存辣服务器上；从来勿发拨浏览器"
+}

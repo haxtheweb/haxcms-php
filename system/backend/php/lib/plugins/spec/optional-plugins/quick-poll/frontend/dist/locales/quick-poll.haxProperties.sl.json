@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Anketa",
+    "description": "Vprašanje brez pravilnega odgovora, pri katerem je bistvo videti, kako so odgovorili vsi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Vprašanje",
+        "description": "Vprašanje za vse. Pravilnega odgovora ni."
+      },
+      {
+        "property": "options",
+        "title": "Možnosti",
+        "description": "Možnosti, med katerimi se glasuje. Dodajte vsaj dve.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Možnost"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Prikaz rezultatov",
+        "description": "Kdaj učenec vidi, kako so glasovali vsi.",
+        "options": {
+          "after": "Po glasovanju",
+          "closed": "Po zaprtju ankete",
+          "never": "Samo predavatelj"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Zapre se",
+        "description": "Datum in čas, ko se glasovanje konča. Pustite prazno za anketo, ki ostane odprta."
+      },
+      {
+        "property": "allowChange",
+        "title": "Dovoli spremembo glasu",
+        "description": "Dovoli učencu, da med istim obiskom spremeni svoj glas."
+      },
+      {
+        "property": "endpoint",
+        "title": "Naslov za rezultate",
+        "description": "Na spletnem mestu HAXcms pustite prazno: vtičnik Hitra anketa sam vpiše svoj naslov. Sicer vnesite naslov http ali https, ki šteje glasove in odgovori s skupnimi vsotami."
+      }
+    ]
+  }
+}

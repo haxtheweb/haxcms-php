@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync განთავსება",
+  "plugin.description": "საიტს rsync-ით აკოპირებს თქვენს ვებ სერვერზე, ღილაკიდან „Deploy now“ ან ყოველი შენახვის შემდეგ.",
+  "settings.target.title": "დანიშნულების ადგილი",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH პორტი",
+  "settings.privateKey.title": "SSH პირადი გასაღები",
+  "settings.privateKey.description": "ინახება მხოლოდ სერვერზე და აღარასოდეს ჩანს",
+  "settings.deployOnCommit.title": "განთავსება ყოველი შენახვის შემდეგ",
+  "settings.deployOnCommit.description": "აკოპირებს საიტს ყოველი ცვლილების შენახვისას",
+  "settings.dryRun.title": "საცდელი გაშვება",
+  "settings.dryRun.description": "აჩვენებს, რა დაკოპირდებოდა, კოპირების გარეშე",
+  "admin.panel.title": "rsync განთავსება",
+  "admin.panel.group": "გამოქვეყნება"
+}

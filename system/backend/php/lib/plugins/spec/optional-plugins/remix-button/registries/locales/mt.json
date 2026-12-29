@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Buttuna Agħmel remix b'HAX",
+  "plugin.description": "Iżid buttuna «Agħmel remix b'HAX» mal-qiegħ ta' kull paġna, biex il-viżitaturi jkunu jistgħu jiftħu kopja tas-sit f'HAX meta l-liċenzja tiegħu tippermetti.",
+  "plugin.enableOptions.region.title": "Fejn titqiegħed il-buttuna",
+  "plugin.enableOptions.region.description": "Iż-żona tal-qiegħ fit-tema tas-sit. Ħafna temi għandhom il-qiegħ prinċipali; xi wħud għandhom ukoll it-tieni wieħed.",
+  "plugin.enableOptions.region.options.footerPrimary": "Qiegħ il-paġna",
+  "plugin.enableOptions.region.options.footerSecondary": "It-tieni qiegħ il-paġna"
+}

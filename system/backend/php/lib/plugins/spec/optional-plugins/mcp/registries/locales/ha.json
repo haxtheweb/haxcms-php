@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Damar shiga ta MCP",
+  "plugin.description": "Yana barin wakilan AI da ka amince da su su yi amfani da wannan HAXcms ta MCP, karatu kaɗai sai dai idan ka ba da izinin canje-canje.",
+  "settings.serverUrl.title": "URL na sabar MCP",
+  "settings.serverUrl.description": "URL na jama'a na sabarka ta haxcms-mcp. Ana ba da token ga wannan adireshi kaɗai",
+  "settings.readOnly.title": "Wakilai karatu kaɗai za su iya yi",
+  "settings.readOnly.description": "A kunne yake a tsoho. Kashe shi don barin wakilan da ka amince da su su canza, su ƙirƙira kuma su goge abun ciki, kowanne sai idan ka amince da shi ma"
+}

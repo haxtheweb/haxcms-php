@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Sündmused",
+    "description": "Selle saidi sündmused: tulekul olevad, päevakava, kuu või üks sündmus, alati ajakohased."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pealkiri",
+        "description": "Selle ajakava nimetus."
+      },
+      {
+        "property": "layout",
+        "title": "Paigutus",
+        "description": "Tulekul on lühike loend; päevakava rühmitab sündmused päevade kaupa; kuu on kalender.",
+        "options": {
+          "upcoming": "Tulekul",
+          "agenda": "Päevakava",
+          "month": "Kuu",
+          "event": "Üks sündmus"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Rühm",
+        "description": "Ainult see võistkond, sektsioon või suund, kirjutatud nii nagu kuval Sündmused. Tühi näitab kõiki."
+      },
+      {
+        "property": "category",
+        "title": "Kategooria",
+        "description": "Ainult see kategooria. Tühi näitab kõiki."
+      },
+      {
+        "property": "limit",
+        "title": "Mitu",
+        "description": "Korraga loetletavate sündmuste suurim arv."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Sündmus",
+        "description": "Valiku Üks sündmus puhul: sündmuse ID. Tühi näitab järgmist."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Peida tellimislink"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Log",
+  "plugin.description": "Menyimpan sejarah amaran dan ralat di bahagian pelayan daripada HAXcms dan pemalamnya, dengan skrin untuk menyelak, memadam dan mengeksportnya.",
+  "settings.maxEntries.title": "Entri untuk disimpan",
+  "settings.maxEntries.description": "Entri paling lama yang melebihi jumlah ini digugurkan",
+  "settings.level.title": "Tahap terendah yang disimpan",
+  "settings.level.description": "Amaran dan ralat secara lalai; maklumat menyimpan semuanya, untuk memerhati pemasangan setempat semasa anda bekerja",
+  "settings.level.options.info": "Maklumat",
+  "settings.level.options.warn": "Amaran",
+  "settings.level.options.error": "Ralat",
+  "settings.traces.title": "Rekodkan jejak",
+  "settings.traces.description": "Simpan jejak setiap transaksi: setiap hook, skop storan, kunci laman dan setiap fail yang dibaca atau ditulis. Untuk pemasangan setempat atau atur guna ujian semasa anda bekerja; dimatikan secara lalai",
+  "settings.maxTraces.title": "Jejak untuk disimpan",
+  "settings.maxTraces.description": "Jejak paling lama yang melebihi jumlah ini digugurkan",
+  "admin.panel.title": "Log",
+  "admin.panel.group": "Pentadbiran"
+}

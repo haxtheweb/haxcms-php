@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ابحث في Flickr من المحرر وأدرج الصور مع تصفيتها حسب الترخيص. يبقى مفتاح API على الخادم.",
+  "settings.apiKey.title": "مفتاح API لخدمة Flickr",
+  "settings.apiKey.description": "يُخزَّن على الخادم؛ ولا يُرسَل أبدًا إلى المتصفحات"
+}

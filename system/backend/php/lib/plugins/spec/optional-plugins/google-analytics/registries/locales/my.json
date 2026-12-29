@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ဆိုက်တစ်ခုစီအတွက် သတ်မှတ်ထားသော တိုင်းတာမှု id ကို သုံး၍ ဝင်ကြည့်သူ သဘောတူပြီးနောက် ထုတ်ဝေထားသော စာမျက်နှာများတွင် Google Analytics ကို ထည့်သည်။",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "သင့်တိုင်းတာမှု id (G-XXXXXXXXXX သို့မဟုတ် အဟောင်း UA-XXXXX-Y)။ ဝင်ကြည့်သူများ သဘောတူပြီးမှသာ analytics ကို ဖွင့်သည်။"
+}

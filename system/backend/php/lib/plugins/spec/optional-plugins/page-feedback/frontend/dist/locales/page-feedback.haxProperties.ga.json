@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Aiseolas ar an leathanach",
+    "description": "Fiafraíonn sé de léitheoirí ar chabhraigh an leathanach leo agus seolann sé a bhfreagra chuig foireann an tsuímh"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Ceist",
+        "description": "Ceist an tsuímh nuair a fhágtar folamh é"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Cnaipe “Tá”",
+        "description": "Lipéad an tsuímh nuair a fhágtar folamh é"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Cnaipe “Níl”",
+        "description": "Lipéad an tsuímh nuair a fhágtar folamh é"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Folaigh an bosca tráchta"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Lig do léitheoir freagra a thabhairt arís sa chuairt chéanna"
+      }
+    ]
+  }
+}

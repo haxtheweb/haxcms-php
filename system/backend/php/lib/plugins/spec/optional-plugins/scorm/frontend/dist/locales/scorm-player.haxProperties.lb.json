@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-Cours",
+    "description": "Eng SCORM-Lektioun, déi op der Säit leeft an d'Plaz an d'Resultat vun all Léierenden hält."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Titel",
+        "description": "Gëtt iwwer dem Cours gewisen. Eidel loosse fir den Titel, deen de Package sech selwer gëtt."
+      },
+      {
+        "property": "shape",
+        "title": "Form",
+        "description": "D'Form vum Beräich, an deem de Cours leeft.",
+        "options": {
+          "wide": "Breet (16:9)",
+          "classic": "Klassesch (4:3)",
+          "tall": "Héich, fir e Cours, dee scrollt"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Cours-ID",
+        "description": "Wéi ee vun de SCORM-Coursen vun dësem Site hei gewise gëtt. Setzt een iwwer Merlin mat „SCORM-Cours derbäisetzen“ derbäi."
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Scóir PageSpeed",
+  "plugin.description": "Taispeánann sé scóir Lighthouse ó Google do luas, inrochtaineacht, dea-chleachtais agus SEO sna socruithe SEO. Teastaíonn eochair API Google saor in aisce, a fhanann ar an bhfreastalaí.",
+  "settings.apiKey.title": "Eochair API PageSpeed Insights",
+  "settings.apiKey.description": "Saor in aisce ó chonsól Google Cloud: cuir an PageSpeed Insights API ar siúl, ansin déan eochair. Cuir an eochair faoi theorainn an API sin. Coinnítear ar an bhfreastalaí í; ní sheoltar chuig brabhsálaithe riamh í."
+}

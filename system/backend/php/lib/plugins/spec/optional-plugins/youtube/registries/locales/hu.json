@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Keressen a YouTube-on a szerkesztőből, szúrjon be videókat, és nézze meg a hosszukat és a feliratokat a Jelentésekben. Az API-kulcs a kiszolgálón marad.",
+  "settings.apiKey.title": "YouTube Data API-kulcs",
+  "settings.apiKey.description": "A Google Cloud konzolból (YouTube Data API v3). A kiszolgálón marad; soha nem küldjük el a böngészőknek."
+}

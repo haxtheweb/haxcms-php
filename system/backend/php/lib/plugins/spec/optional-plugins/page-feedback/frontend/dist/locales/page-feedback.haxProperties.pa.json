@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "ਪੰਨੇ ਬਾਰੇ ਫ਼ੀਡਬੈਕ",
+    "description": "ਪਾਠਕਾਂ ਨੂੰ ਪੁੱਛਦਾ ਹੈ ਕਿ ਕੀ ਪੰਨੇ ਨਾਲ ਮਦਦ ਮਿਲੀ ਅਤੇ ਉਹਨਾਂ ਦਾ ਜਵਾਬ ਸਾਈਟ ਟੀਮ ਨੂੰ ਭੇਜਦਾ ਹੈ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ਸਵਾਲ",
+        "description": "ਖਾਲੀ ਛੱਡਣ 'ਤੇ ਸਾਈਟ ਦਾ ਸਵਾਲ"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "“ਹਾਂ” ਬਟਨ",
+        "description": "ਖਾਲੀ ਛੱਡਣ 'ਤੇ ਸਾਈਟ ਦਾ ਲੇਬਲ"
+      },
+      {
+        "attribute": "no-label",
+        "title": "“ਨਹੀਂ” ਬਟਨ",
+        "description": "ਖਾਲੀ ਛੱਡਣ 'ਤੇ ਸਾਈਟ ਦਾ ਲੇਬਲ"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "ਟਿੱਪਣੀ ਬਾਕਸ ਲੁਕਾਓ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "ਪਾਠਕ ਨੂੰ ਉਸੇ ਫੇਰੀ ਵਿੱਚ ਮੁੜ ਜਵਾਬ ਦੇਣ ਦਿਓ"
+      }
+    ]
+  }
+}

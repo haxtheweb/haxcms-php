@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Glosario",
+  "plugin.description": "Kitipa glosariota waqaychan, sapa simitataq huk p'anqapi ñawpaq kutita rikurisqanpi sut'inchan.",
+  "plugin.staticFallback": "Rikuchisqa p'anqakunaqa sapa sut'inchayta p'anqa ukhupi apan; glosario allichanallapaqmi servidorta munan.",
+  "cli.list.summary": "Kitipa glosarionta sinrichiy"
+}

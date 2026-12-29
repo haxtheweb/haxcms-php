@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Näkymät",
+  "plugin.description": "Tallentaa luetteloita sivuston sivuista, tunnisteista ja muista lähteistä, jotta mikä tahansa sivu voi näyttää ne.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät sen, mitä oli viimeisimmässä julkaisussa.",
+  "admin.panel.title": "Näkymät",
+  "admin.panel.group": "Sisältö",
+  "dashboard.views-menu.label": "Näkymät"
+}

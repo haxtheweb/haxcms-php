@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "エディターから YouTube を検索して動画を挿入し、レポートで動画の長さと字幕を確認できます。API キーはサーバーから外に出ません。",
+  "settings.apiKey.title": "YouTube Data API のキー",
+  "settings.apiKey.description": "Google Cloud コンソール（YouTube Data API v3）で取得します。サーバーに保管され、ブラウザーに送信されることはありません。"
+}

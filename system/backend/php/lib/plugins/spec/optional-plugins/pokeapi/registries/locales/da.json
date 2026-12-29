@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Søg efter Pokémon fra editoren, og indsæt dem som interaktive kort med statistik, evner og skrig.",
+  "settings.apiBase.title": "PokeAPI-adresse",
+  "settings.apiBase.description": "Lad den stå som https://pokeapi.co/api/v2, medmindre du kører din egen kopi af PokeAPI",
+  "settings.apiKey.title": "Spejlnøgle",
+  "settings.apiKey.description": "Kun til et selvhostet spejl, der kræver en. PokeAPI selv behøver ingen nøgle. Gemmes på serveren og sendes kun til spejlet",
+  "settings.apiKeyHeader.title": "Header til spejlnøglen",
+  "settings.apiKeyHeader.description": "Den forespørgselsheader, spejlet læser nøglen fra",
+  "settings.cacheHours.title": "Behold Pokémon-listen i (timer)",
+  "settings.cacheHours.description": "PokeAPI beder klienter om at cache. Søgninger bruger den gemte liste, indtil den er så gammel"
+}

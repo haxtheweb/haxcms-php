@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Woro-woro situs",
+  "plugin.description": "Nuduhake sak larik kabar ing ndhuwur saben kaca situs, ing tema apa wae, nganti tanggal pungkasan; pengunjung bisa nutup.",
+  "settings.title.title": "Irah-irahan",
+  "settings.title.description": "Pambuka kandel, teks biasa (paling akeh 120 karakter).",
+  "settings.text.title": "Teks",
+  "settings.text.description": "Woro-worone, teks biasa (paling akeh 500 karakter).",
+  "settings.link.title": "Pranala",
+  "settings.link.description": "Opsional. http(s), mailto, utawa path ing situs iki.",
+  "settings.linkText.title": "Teks pranala",
+  "settings.linkText.description": "Gawane \"Ngerteni luwih akeh\".",
+  "settings.variant.title": "Gaya",
+  "settings.variant.options.brand": "Merek",
+  "settings.variant.options.neutral": "Netral",
+  "settings.variant.options.success": "Kasil",
+  "settings.variant.options.warning": "Pepeling",
+  "settings.variant.options.danger": "Bebaya",
+  "settings.ends.title": "Tuduhake nganti",
+  "settings.ends.description": "Dina pungkasan kanggo nuduhake (YYYY-MM-DD). Kosong: nganti dibusak."
+}

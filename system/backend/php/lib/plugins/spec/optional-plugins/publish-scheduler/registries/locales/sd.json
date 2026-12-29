@@ -1,0 +1,8 @@
+{
+  "plugin.title": "اشاعت شيڊيولر",
+  "plugin.description": "ليکڪن جي مقرر ڪيل وقتن تي صفحا شايع ۽ غير شايع ڪري ٿو.",
+  "settings.timeZone.title": "ٽائيم زون",
+  "settings.timeZone.description": "اهو زون جنهن ۾ توهان جا لکيل وقت آهن، جهڙوڪ America/New_York",
+  "admin.panel.title": "اشاعت شيڊيولر",
+  "admin.panel.group": "مواد"
+}

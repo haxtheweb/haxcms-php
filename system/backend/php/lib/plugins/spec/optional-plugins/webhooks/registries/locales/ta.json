@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "ஒரு பக்கமோ தளமோ மாறும் போதெல்லாம், கையொப்பமிட்ட JSON செய்தியை உங்கள் சொந்த URL-களுக்கு அனுப்புகிறது.",
+  "settings.endpoints.title": "இங்கு அனுப்பு",
+  "settings.endpoints.description": "ஒரு வரிக்கு ஒரு https URL",
+  "settings.secret.title": "கையொப்ப ரகசியம்",
+  "settings.secret.description": "ஒவ்வொரு செய்தியும் X-HAX-Signature: sha256=<HMAC of the body> என்பதைக் கொண்டிருக்கும்"
+}

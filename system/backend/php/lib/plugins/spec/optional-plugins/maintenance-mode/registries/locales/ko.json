@@ -1,0 +1,7 @@
+{
+  "plugin.title": "유지보수 모드",
+  "plugin.description": "관리자가 작업하는 동안 방문자에게 유지보수 페이지를 보여 주고 플러그인 동작과 예약 작업을 일시 중지합니다.",
+  "settings.on.title": "유지보수 모드 켜기",
+  "settings.message.title": "방문자에게 보낼 메시지",
+  "settings.pauseJobs.title": "예약 작업 일시 중지"
+}

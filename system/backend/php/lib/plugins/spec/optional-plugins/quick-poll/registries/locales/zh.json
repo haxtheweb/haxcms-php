@@ -1,0 +1,17 @@
+{
+  "plugin.title": "快速投票",
+  "plugin.description": "一种投票块，票数在服务器上统计；投票设置允许时向学习者显示结果，编辑可以重置投票。",
+  "plugin.staticFallback": "静态副本仍会显示投票，并将读者的投票保存在该浏览器中；统计票数和显示结果需要服务器。",
+  "settings.anonymousVoting.title": "允许访客无需登录即可投票",
+  "settings.anonymousVoting.description": "开启时：访客的浏览器会获得一个随机密钥，使每个浏览器只计一次（仅以哈希值存储）。关闭时：只有已登录的人可以投票",
+  "settings.maxPerHour.title": "每小时最多投票数",
+  "settings.maxPerHour.description": "防止整个站点被刷屏的保护措施，计数时不记录谁投了票。0 表示关闭",
+  "admin.panel.title": "快速投票",
+  "admin.panel.group": "内容",
+  "dashboard.quick-poll-clear.label": "清除投票数据",
+  "dashboard.quick-poll-clear.action.confirm": "要清除本页面所有投票中的全部票数吗？清除后大家可以重新投票。",
+  "dashboard.quick-poll-clear.action.done": "已清除 {{cleared}} 票",
+  "dashboard.quick-poll-insights.label": "投票",
+  "dashboard.quick-poll-insights.action.title": "投票结果",
+  "dashboard.quick-poll-insights.action.sections.0.title": "已有票数的投票"
+}

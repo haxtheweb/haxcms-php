@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "משוב על הדף",
+    "description": "שואל את הקוראים אם הדף עזר להם ושולח את תשובתם לצוות האתר"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "שאלה",
+        "description": "כשהשדה ריק, השאלה שהוגדרה לאתר"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "כפתור ״כן״",
+        "description": "כשהשדה ריק, התווית שהוגדרה לאתר"
+      },
+      {
+        "attribute": "no-label",
+        "title": "כפתור ״לא״",
+        "description": "כשהשדה ריק, התווית שהוגדרה לאתר"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "הסתרת תיבת התגובה"
+      },
+      {
+        "attribute": "repeat",
+        "title": "אפשרות לקורא לענות שוב באותו ביקור"
+      }
+    ]
+  }
+}

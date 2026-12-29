@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Redaktordan Pokémon axtarın və onları göstəriciləri, bacarıqları və səsləri olan interaktiv kartlar kimi əlavə edin.",
+  "settings.apiBase.title": "PokeAPI ünvanı",
+  "settings.apiBase.description": "Öz PokeAPI nüsxənizi işlətmirsinizsə, https://pokeapi.co/api/v2 olaraq saxlayın",
+  "settings.apiKey.title": "Güzgü açarı",
+  "settings.apiKey.description": "Yalnız açar tələb edən, özünüzün yerləşdirdiyi güzgü üçündür. PokeAPI-nin özünə açar lazım deyil. Serverdə saxlanılır, yalnız güzgüyə göndərilir",
+  "settings.apiKeyHeader.title": "Güzgü açarının başlığı",
+  "settings.apiKeyHeader.description": "Güzgünün açarı oxuduğu sorğu başlığı",
+  "settings.cacheHours.title": "Pokémon siyahısını saxlama müddəti (saat)",
+  "settings.cacheHours.description": "PokeAPI klientlərdən keşləməyi xahiş edir. Axtarışlar saxlanılan siyahıdan o bu qədər köhnələnə qədər istifadə edir"
+}

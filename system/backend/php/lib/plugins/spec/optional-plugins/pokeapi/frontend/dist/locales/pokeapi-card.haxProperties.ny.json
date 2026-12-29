@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Khadi la Pokémon",
+    "description": "Pokémon ngati khadi lomwe mungagwiritse nalo ntchito lotembenuka kuonetsa ziwerengero zake, kuchokera ku PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Dzina kapena nambala (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Yambani pa mbali ya ziwerengero",
+        "description": "Owerenga atha kutembenuzabe khadi"
+      },
+      {
+        "attribute": "lang",
+        "title": "Chilankhulo cha mawu a pa khadi",
+        "description": "Mayina, mtundu ndi mawu a masewera; chilankhulo cha tsamba chikasiyidwa chopanda kanthu",
+        "options": {
+          "": "Chilankhulo cha tsamba"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adiresi ya PokeAPI",
+        "description": "Ya kope la PokeAPI lomwe mukulisunga nokha losafuna key yokha (makadi amatseguka mu asakatuli a owerenga)"
+      }
+    ]
+  }
+}

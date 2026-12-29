@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS અને Atom ફીડ",
+  "plugin.description": "સૌથી નવાં પાનાં સાથે rss.xml અને atom.xml પ્રકાશિત કરે છે, જેથી વાચકો સાઇટને ફૉલો કરી શકે.",
+  "settings.limit.title": "ફીડમાં પાનાં",
+  "settings.limit.description": "બનાવવાની તારીખ પ્રમાણે સૌથી નવાં પાનાં",
+  "settings.fullContent.title": "Atom માં પેજની પૂરી સામગ્રી",
+  "settings.fullContent.description": "બંધ: Atom માં ફક્ત સારાંશ હોય છે"
+}

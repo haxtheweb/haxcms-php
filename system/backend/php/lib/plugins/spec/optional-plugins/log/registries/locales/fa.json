@@ -1,0 +1,17 @@
+{
+  "plugin.title": "گزارش رویدادهای سیستم",
+  "plugin.description": "سابقهٔ هشدارها و خطاهای سمت سرور از HAXcms و افزونه‌هایش را نگه می‌دارد، با صفحه‌ای برای مرور، حذف و برون‌بری آن.",
+  "settings.maxEntries.title": "تعداد مدخل‌های نگه‌داری‌شده",
+  "settings.maxEntries.description": "با گذشتن از این تعداد، قدیمی‌ترین مدخل‌ها حذف می‌شوند",
+  "settings.level.title": "پایین‌ترین سطح نگه‌داری‌شده",
+  "settings.level.description": "به‌طور پیش‌فرض هشدارها و خطاها؛ «اطلاعات» همه چیز را نگه می‌دارد، برای زیر نظر گرفتن یک نصب محلی هنگام کار",
+  "settings.level.options.info": "اطلاعات",
+  "settings.level.options.warn": "هشدارها",
+  "settings.level.options.error": "خطاها",
+  "settings.traces.title": "ثبت ردگیری‌ها",
+  "settings.traces.description": "ردگیری هر تراکنش را نگه دارید: هر قلاب، محدودهٔ ذخیره‌سازی، قفل سایت و هر فایلی که خوانده یا نوشته می‌شود. برای نصب محلی یا استقرار آزمایشی هنگام کار؛ به‌طور پیش‌فرض خاموش است",
+  "settings.maxTraces.title": "تعداد ردگیری‌های نگه‌داری‌شده",
+  "settings.maxTraces.description": "با گذشتن از این تعداد، قدیمی‌ترین ردگیری‌ها حذف می‌شوند",
+  "admin.panel.title": "گزارش رویدادهای سیستم",
+  "admin.panel.group": "مدیریت"
+}

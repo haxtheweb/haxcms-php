@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Log",
+  "plugin.description": "Nag-iingat ng kasaysayan ng mga babala at error sa panig ng server mula sa HAXcms at mga plugin nito, na may screen para isa-isang tingnan ang mga pahina, burahin at i-export ito.",
+  "settings.maxEntries.title": "Mga entry na itatabi",
+  "settings.maxEntries.description": "Inaalis ang mga pinakalumang entry kapag lumampas dito",
+  "settings.level.title": "Pinakamababang antas na itatabi",
+  "settings.level.description": "Mga babala at error bilang default; itinatabi ng Impormasyon ang lahat, para sa pagbabantay sa lokal na install habang nagtatrabaho ka",
+  "settings.level.options.info": "Impormasyon",
+  "settings.level.options.warn": "Mga babala",
+  "settings.level.options.error": "Mga error",
+  "settings.traces.title": "Magtala ng mga trace",
+  "settings.traces.description": "Itabi ang trace ng bawat transaksyon: bawat hook, ang saklaw ng storage, ang lock ng site at bawat file na binasa o isinulat. Para sa lokal na install o test deployment habang nagtatrabaho ka; naka-off bilang default",
+  "settings.maxTraces.title": "Mga trace na itatabi",
+  "settings.maxTraces.description": "Inaalis ang mga pinakalumang trace kapag lumampas dito",
+  "admin.panel.title": "Log",
+  "admin.panel.group": "Administrasyon"
+}

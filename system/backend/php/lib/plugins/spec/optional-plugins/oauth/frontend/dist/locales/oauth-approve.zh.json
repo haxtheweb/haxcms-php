@@ -1,0 +1,19 @@
+{
+  "signIn": "登录",
+  "userName": "用户名",
+  "password": "密码",
+  "wrongPassword": "用户名或密码不正确。",
+  "notReached": "无法连接此站点。请重试。",
+  "signInToContinue": "登录后继续",
+  "appWants": "有一个应用想以你的身份使用此站点。登录即可查看它请求的内容。",
+  "cannotApprove": "无法批准此请求",
+  "nothingApproved": "未批准任何内容。你可以关闭此页面。",
+  "approve": "批准",
+  "doNotApprove": "不批准",
+  "approved": "已批准",
+  "notApproved": "未批准",
+  "goingBack": "正在返回应用。",
+  "answerNotReached": "内容未能送达此站点。请重试。",
+  "letApp": "要允许 {app} 以你的身份使用此站点吗？",
+  "ifYouApprove": "如果你批准，将返回 {address}。应用的名称由它自行提供，本站点未做核实。你可以随时在“插件”中的 OAuth 里撤销授权。"
+}

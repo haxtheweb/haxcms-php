@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Cerqueu a Unsplash des de l'editor i inseriu fotos lliures. La clau d'accés es queda al servidor.",
+  "settings.apiKey.title": "Clau d'accés d'Unsplash",
+  "settings.apiKey.description": "Es desa al servidor; no s'envia mai als navegadors"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentet",
+  "plugin.description": "U lejon lexuesve të komentojnë në fund të faqes. Komentet e vizitorëve presin derisa t'i miratojë një redaktor.",
+  "plugin.staticFallback": "Kopjet statike shfaqin komentet e miratuara ashtu siç ishin në çastin e publikimit; postimi dhe moderimi kërkojnë serverin.",
+  "settings.guestComments.title": "Vizitorët mund të komentojnë",
+  "settings.guestComments.description": "Personat që nuk kanë hyrë mund të komentojnë me një emër. Komentet e tyre presin gjithmonë shqyrtimin",
+  "settings.moderation.title": "Mbaj komentet e reja për shqyrtim",
+  "settings.moderation.description": "Presin edhe komentet e personave të hyrë që nuk janë redaktorë",
+  "settings.anonymousRead.title": "Vizitorët mund të lexojnë komentet",
+  "settings.anonymousRead.description": "Personat që nuk kanë hyrë shohin komentet e miratuara",
+  "settings.snapshot.title": "Përfshi komentet e miratuara në faqet e publikuara",
+  "settings.snapshot.description": "Strehimi statik i shfaq komentet ashtu siç ishin në çastin e publikimit",
+  "settings.maxPerHour.title": "Komente nga vizitorët në orë",
+  "settings.maxPerHour.description": "Maksimumi që pranon i gjithë sajti në një orë; 0 për pa kufi",
+  "admin.panel.title": "Komentet",
+  "admin.panel.group": "Përmbajtja"
+}

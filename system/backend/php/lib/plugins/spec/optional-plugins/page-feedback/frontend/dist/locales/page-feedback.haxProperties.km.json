@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "មតិកែលម្អអំពីទំព័រ",
+    "description": "សួរអ្នកអានថាតើទំព័របានជួយឬទេ ហើយផ្ញើចម្លើយរបស់គេទៅក្រុមគេហទំព័រ"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "សំណួរ",
+        "description": "បើទុកទទេ នឹងប្រើសំណួររបស់គេហទំព័រ"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "ប៊ូតុង “បាទ/ចាស”",
+        "description": "បើទុកទទេ នឹងប្រើស្លាករបស់គេហទំព័រ"
+      },
+      {
+        "attribute": "no-label",
+        "title": "ប៊ូតុង “ទេ”",
+        "description": "បើទុកទទេ នឹងប្រើស្លាករបស់គេហទំព័រ"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "លាក់ប្រអប់មតិ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "ឲ្យអ្នកអានឆ្លើយម្ដងទៀតក្នុងការចូលមើលដដែល"
+      }
+    ]
+  }
+}

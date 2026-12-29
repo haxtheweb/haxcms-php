@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed գնահատականներ",
+  "plugin.description": "SEO կարգավորումներում ցույց է տալիս Google Lighthouse-ի գնահատականները արագության, մատչելիության, լավագույն փորձի և SEO-ի համար։ Պահանջում է անվճար Google API բանալի, որը մնում է սերվերում։",
+  "settings.apiKey.title": "PageSpeed Insights API բանալի",
+  "settings.apiKey.description": "Անվճար ստացվում է Google Cloud վահանակից. միացրեք PageSpeed Insights API-ն, ապա ստեղծեք բանալի։ Սահմանափակեք բանալին միայն այդ API-ով։ Պահվում է սերվերում. երբեք չի ուղարկվում դիտարկիչներին։"
+}

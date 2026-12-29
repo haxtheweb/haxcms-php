@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import from Grav",
+  "plugin.description": "Turns a Grav site (a GitHub repository or a zip of one) into a new site, one page per page folder."
+}

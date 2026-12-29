@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Tìm trên Vimeo từ trình soạn thảo và chèn video. Token truy cập luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Token truy cập Vimeo",
+  "settings.apiKey.description": "Lưu trên máy chủ; không bao giờ gửi đến trình duyệt"
+}

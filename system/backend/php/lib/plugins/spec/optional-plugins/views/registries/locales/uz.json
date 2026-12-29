@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ko'rishlar",
+  "plugin.description": "Istalgan sahifa koʻrsata olishi uchun sayt sahifalari, teglari va boshqa manbalari roʻyxatlarini saqlaydi.",
+  "plugin.staticFallback": "Statik nusxalar oxirgi nashrda boʻlgan narsani koʻrsatadi.",
+  "admin.panel.title": "Ko'rishlar",
+  "admin.panel.group": "Kontent",
+  "dashboard.views-menu.label": "Ko'rishlar"
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Ẹ̀kọ́ SCORM",
+    "description": "Ẹ̀kọ́ SCORM tí ń ṣiṣẹ́ lórí ojú-ìwé, tí ó sì ń tọ́jú ibi tí akẹ́kọ̀ọ́ kọ̀ọ̀kan dé àti àbájáde rẹ̀."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Àkọlé",
+        "description": "A ń fi hàn lókè ẹ̀kọ́ náà. Fi sílẹ̀ ní òfo láti lo àkọlé tí àkójọpọ̀ náà fún ara rẹ̀."
+      },
+      {
+        "property": "shape",
+        "title": "Ìrísí",
+        "description": "Ìrísí agbègbè tí ẹ̀kọ́ náà ti ń ṣiṣẹ́.",
+        "options": {
+          "wide": "Fífẹ̀ (16:9)",
+          "classic": "Ti àtijọ́ (4:3)",
+          "tall": "Gíga, fún ẹ̀kọ́ tí a ń yí lọ sísàlẹ̀"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID ẹ̀kọ́",
+        "description": "Èwo nínú àwọn ẹ̀kọ́ SCORM ojú-òpó yìí ni èyí ń fi hàn. Fi ọ̀kan kún un láti Merlin pẹ̀lú Fi ẹ̀kọ́ SCORM kún un."
+      }
+    ]
+  }
+}

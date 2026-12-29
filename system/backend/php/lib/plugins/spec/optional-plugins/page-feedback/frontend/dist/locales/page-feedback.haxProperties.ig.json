@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Nzaghachi peeji",
+    "description": "Na-ajụ ndị na-agụ ma ibe ahụ nyere aka ma zigara ndị otu saịtị azịza ha"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Ajụjụ",
+        "description": "Ajụjụ saịtị ahụ ma ọ bụrụ na ahapụrụ ya oghere"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Bọtịnụ Ee",
+        "description": "Akara aha saịtị ahụ ma ọ bụrụ na ahapụrụ ya oghere"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Bọtịnụ Mba",
+        "description": "Akara aha saịtị ahụ ma ọ bụrụ na ahapụrụ ya oghere"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Zoo igbe okwu"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Kwe ka onye na-agụ zaa ọzọ n'otu nleta ahụ"
+      }
+    ]
+  }
+}

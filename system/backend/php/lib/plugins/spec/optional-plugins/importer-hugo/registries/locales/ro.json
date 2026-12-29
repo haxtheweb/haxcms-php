@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import din Hugo",
+  "plugin.description": "Transformă un site Hugo (un depozit GitHub sau o arhivă zip a acestuia) într-un site nou, câte o pagină pentru fiecare pagină de conținut."
+}

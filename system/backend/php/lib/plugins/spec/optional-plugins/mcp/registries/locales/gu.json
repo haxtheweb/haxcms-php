@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP ઍક્સેસ",
+  "plugin.description": "તમે મંજૂર કરેલા AI એજન્ટને MCP દ્વારા આ HAXcms વાપરવા દે છે; તમે ફેરફારની મંજૂરી ન આપો ત્યાં સુધી ફક્ત વાંચવા માટે.",
+  "settings.serverUrl.title": "MCP સર્વર URL",
+  "settings.serverUrl.description": "તમારા haxcms-mcp સર્વરનું સાર્વજનિક URL. ટોકન ફક્ત આ સરનામા માટે જ અપાય છે",
+  "settings.readOnly.title": "એજન્ટ ફક્ત વાંચી શકે",
+  "settings.readOnly.description": "ડિફૉલ્ટ રૂપે ચાલુ. તમે મંજૂર કરેલા એજન્ટને સામગ્રી બદલવા, બનાવવા અને કાઢી નાખવા દેવા માટે બંધ કરો; દરેક કામ ત્યારે જ, જ્યારે તમે તેને પણ મંજૂર કરો"
+}

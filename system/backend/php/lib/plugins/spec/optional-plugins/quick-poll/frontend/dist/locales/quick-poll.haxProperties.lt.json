@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Apklausa",
+    "description": "Klausimas be teisingo atsakymo, kurio esmė – pamatyti, kaip atsakė visi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Klausimas",
+        "description": "Ko klausiama visų. Teisingo atsakymo nėra."
+      },
+      {
+        "property": "options",
+        "title": "Parinktys",
+        "description": "Variantai, už kuriuos balsuojama. Pridėkite bent du.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Variantas"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Rezultatai rodomi",
+        "description": "Kada besimokantysis pamato, kaip visi balsavo.",
+        "options": {
+          "after": "Po balsavimo",
+          "closed": "Apklausai pasibaigus",
+          "never": "Tik dėstytojui"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Pasibaigia",
+        "description": "Data ir laikas, kada balsavimas baigiasi. Palikite tuščią, jei apklausa turi likti atvira."
+      },
+      {
+        "property": "allowChange",
+        "title": "Leisti keisti balsą",
+        "description": "Leisti besimokančiajam pakeisti savo balsą to paties apsilankymo metu."
+      },
+      {
+        "property": "endpoint",
+        "title": "Rezultatų adresas",
+        "description": "HAXcms svetainėje palikite tuščią: papildinys „Greitoji apklausa“ įrašo savo adresą. Kitu atveju – http arba https adresas, kuris skaičiuoja balsus ir atsako sumomis."
+      }
+    ]
+  }
+}

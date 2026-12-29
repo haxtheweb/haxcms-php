@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Хуткае апытанне",
+  "plugin.description": "Блок апытання: галасы падлічваюцца на серверы, навучэнцы бачаць вынікі, калі гэта дазволена наладамі апытання, а рэдактары могуць скінуць галасы.",
+  "plugin.staticFallback": "Статычныя копіі па-ранейшаму паказваюць апытанне і захоўваюць голас чытача ў яго браўзеры; для падліку галасоў і паказу вынікаў патрэбны сервер.",
+  "settings.anonymousVoting.title": "Дазволіць наведвальнікам галасаваць без уваходу",
+  "settings.anonymousVoting.description": "Уключана: браўзер наведвальніка атрымлівае выпадковы ключ, каб адзін браўзер улічваўся адзін раз (захоўваецца толькі ў выглядзе хэша). Выключана: галасаваць могуць толькі тыя, хто ўвайшоў",
+  "settings.maxPerHour.title": "Найбольш галасоў за гадзіну",
+  "settings.maxPerHour.description": "Ахова ўсяго сайта ад наплыву паведамленняў: падлік вядзецца без запісу, хто галасаваў. 0 выключае ахову",
+  "admin.panel.title": "Хуткае апытанне",
+  "admin.panel.group": "Змесціва",
+  "dashboard.quick-poll-clear.label": "Ачысціць галасы апытанняў",
+  "dashboard.quick-poll-clear.action.confirm": "Выдаліць усе галасы ў апытаннях на гэтай старонцы? Пасля гэтага людзі змогуць галасаваць зноў.",
+  "dashboard.quick-poll-clear.action.done": "Выдалена галасоў: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Апытанні",
+  "dashboard.quick-poll-insights.action.title": "Вынікі апытанняў",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Апытанні з галасамі"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Uzturēšanas režīms",
+  "plugin.description": "Rāda apmeklētājiem uzturēšanas lapu un aptur spraudņu darbības un plānotos darbus, kamēr strādā administratori.",
+  "settings.on.title": "Uzturēšanas režīms ieslēgts",
+  "settings.message.title": "Ziņojums apmeklētājiem",
+  "settings.pauseJobs.title": "Apturēt plānotos darbus"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "فوری رائے شماری",
+  "plugin.description": "رائے شماری کا بلاک جس کے ووٹ سرور پر گنے جاتے ہیں، جب رائے شماری اجازت دے تو سیکھنے والوں کو نتائج دکھاتا ہے اور ایڈیٹرز کو ری سیٹ کا اختیار دیتا ہے۔",
+  "plugin.staticFallback": "سٹیٹک کاپیاں پھر بھی رائے شماری دکھاتی ہیں اور قاری کا ووٹ اسی براؤزر میں رکھتی ہیں؛ ووٹ گننے اور نتائج دکھانے کے لیے سرور درکار ہے۔",
+  "settings.anonymousVoting.title": "وزیٹرز کو سائن ان کیے بغیر ووٹ دینے دیں",
+  "settings.anonymousVoting.description": "آن: وزیٹر کے براؤزر کو ایک بے ترتیب کلید ملتی ہے تاکہ ایک براؤزر ایک بار گنا جائے (صرف ہیش کے طور پر محفوظ)۔ آف: صرف سائن ان لوگ ووٹ دے سکتے ہیں",
+  "settings.maxPerHour.title": "فی گھنٹہ زیادہ سے زیادہ ووٹ",
+  "settings.maxPerHour.description": "پوری سائٹ کے لیے پیغامات کی بھرمار سے بچاؤ، یہ ریکارڈ کیے بغیر گنا جاتا ہے کہ کس نے ووٹ دیا۔ 0 اسے آف کر دیتا ہے",
+  "admin.panel.title": "فوری رائے شماری",
+  "admin.panel.group": "مواد",
+  "dashboard.quick-poll-clear.label": "رائے شماری کے ووٹ صاف کریں",
+  "dashboard.quick-poll-clear.action.confirm": "اس صفحے کی رائے شماریوں کے تمام ووٹ صاف کریں؟ اس کے بعد لوگ دوبارہ ووٹ دے سکتے ہیں۔",
+  "dashboard.quick-poll-clear.action.done": "صاف کیے گئے ووٹ: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "رائے شماریاں",
+  "dashboard.quick-poll-insights.action.title": "رائے شماری کے نتائج",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ووٹ والی رائے شماریاں"
+}

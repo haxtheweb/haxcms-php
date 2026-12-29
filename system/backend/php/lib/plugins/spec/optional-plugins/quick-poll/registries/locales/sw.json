@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kura ya haraka",
+  "plugin.description": "Kizuizi cha kura ya maoni ambacho kura zake huhesabiwa kwenye seva, chenye matokeo kwa wanafunzi kura inaporuhusu na kuweka upya kwa wahariri.",
+  "plugin.staticFallback": "Nakala tuli bado huonyesha kura ya maoni na kuhifadhi kura ya msomaji katika kivinjari hicho; kuhesabu kura na kuonyesha matokeo kunahitaji seva.",
+  "settings.anonymousVoting.title": "Ruhusu wageni wapige kura bila kuingia",
+  "settings.anonymousVoting.description": "Imewashwa: kivinjari cha mgeni hupata ufunguo wa nasibu ili kivinjari kimoja kihesabiwe mara moja (huhifadhiwa kama hash tu). Imezimwa: watu walioingia pekee wanaweza kupiga kura",
+  "settings.maxPerHour.title": "Idadi ya juu ya kura kwa saa",
+  "settings.maxPerHour.description": "Kinga dhidi ya mafuriko ya ujumbe kwa tovuti nzima, inayohesabiwa bila kurekodi nani alipiga kura. 0 huizima",
+  "admin.panel.title": "Kura ya haraka",
+  "admin.panel.group": "Maudhui",
+  "dashboard.quick-poll-clear.label": "Futa kura zilizopigwa",
+  "dashboard.quick-poll-clear.action.confirm": "Ufute kila kura katika kura za maoni kwenye ukurasa huu? Watu wanaweza kupiga kura tena baadaye.",
+  "dashboard.quick-poll-clear.action.done": "Kura zilizofutwa: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Kura za maoni",
+  "dashboard.quick-poll-insights.action.title": "Matokeo ya kura ya maoni",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Kura za maoni zenye kura"
+}

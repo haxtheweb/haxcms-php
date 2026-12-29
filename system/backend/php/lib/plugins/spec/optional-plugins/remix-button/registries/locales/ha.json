@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Maɓallin \"Sake haɗawa da HAX\"",
+  "plugin.description": "Yana ƙara maɓallin \"Sake haɗawa da HAX\" a ƙasan kowane shafi, don maziyarta su iya buɗe kwafin gidan yanar gizon a HAX idan lasisinsa ya yarda.",
+  "plugin.enableOptions.region.title": "Inda maɓallin zai tafi",
+  "plugin.enableOptions.region.description": "Yankin ƙasan shafi na jigon gidan yanar gizon. Yawancin jigogi suna da babban ƙasan shafi; wasu kuma suna da na biyu.",
+  "plugin.enableOptions.region.options.footerPrimary": "Ƙasan shafi",
+  "plugin.enableOptions.region.options.footerSecondary": "Ƙasan shafi na biyu"
+}

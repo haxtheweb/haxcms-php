@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Cari di Flickr dari editor dan sisipkan foto, disaring menurut lisensi. Kunci API tetap berada di server.",
+  "settings.apiKey.title": "Kunci API Flickr",
+  "settings.apiKey.description": "Disimpan di server; tidak pernah dikirim ke peramban"
+}

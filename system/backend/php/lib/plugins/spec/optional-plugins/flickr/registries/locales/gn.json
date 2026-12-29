@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Eheka Flickr-pe mbosako'iha guive ha emoinge ta'ãnga, ñemboguapyre licencia rupive. Clave API opyta servidor-pe.",
+  "settings.apiKey.title": "Flickr clave API",
+  "settings.apiKey.description": "Oñeñongatu servidor-pe; araka'eve noñemondói navegador-pe"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Bûyer",
+    "description": "Bûyerên vê malperê: ya ku tê, ajandayek, mehek an bûyerek, her tim rojane."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Sernivîs",
+        "description": "Navê vê bernameya demê."
+      },
+      {
+        "property": "layout",
+        "title": "Rêzkirin",
+        "description": "“Yên ku tên” lîsteyeke kurt e; ajanda bûyeran li gorî rojê kom dike; meh salnameyek e.",
+        "options": {
+          "upcoming": "Yên ku tên",
+          "agenda": "Ajanda",
+          "month": "Meh",
+          "event": "Bûyerek"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Kom",
+        "description": "Tenê ev tîm, beş an rê, wek ku li ser ekrana Bûyeran hatiye nivîsandin. Vala her yekê nîşan dide."
+      },
+      {
+        "property": "category",
+        "title": "Kategorî",
+        "description": "Tenê ev kategorî. Vala her yekê nîşan dide."
+      },
+      {
+        "property": "limit",
+        "title": "Çend",
+        "description": "Herî zêde çend bûyer di carekê de werin rêzkirin."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Bûyer",
+        "description": "Ji bo “Bûyerek”: ID ya wê. Vala bûyera pêş nîşan dide."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Girêdana abonetiyê veşêre"
+      }
+    ]
+  }
+}

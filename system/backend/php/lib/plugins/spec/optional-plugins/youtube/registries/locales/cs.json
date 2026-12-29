@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Hledejte na YouTube přímo z editoru a vkládejte videa a v Přehledech sledujte jejich délku a titulky. Klíč API zůstává na serveru.",
+  "settings.apiKey.title": "Klíč YouTube Data API",
+  "settings.apiKey.description": "Z konzole Google Cloud (YouTube Data API v3). Uchovává se na serveru; do prohlížečů se nikdy neposílá."
+}

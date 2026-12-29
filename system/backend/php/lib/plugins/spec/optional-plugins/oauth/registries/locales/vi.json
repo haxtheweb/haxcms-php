@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Cho phép ứng dụng khác thay mặt một người bằng các token do người đó duyệt, có phạm vi giới hạn và thu hồi được, thay vì dùng mật khẩu của họ.",
+  "settings.issuer.title": "URL bên cấp phát",
+  "settings.issuer.description": "URL gốc công khai của HAXcms này (https://cms.example.edu). Bắt buộc: phần lõi chưa có URL công khai cấp hệ thống để đọc",
+  "settings.accessTokenMinutes.title": "Thời hạn token truy cập (phút)",
+  "settings.accessTokenMinutes.description": "Cố ý để ngắn; ứng dụng tự lấy token mới",
+  "settings.refreshTokenDays.title": "Thời hạn token làm mới (ngày)",
+  "settings.refreshTokenDays.description": "Mỗi lần dùng sẽ thay token làm mới (xoay vòng)",
+  "settings.dynamicRegistration.title": "Cho phép ứng dụng tự đăng ký",
+  "settings.dynamicRegistration.description": "RFC 7591. Cần cho các trình kết nối không thể đăng ký trước; tắt cho đến khi bạn chọn bật",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Quản trị"
+}

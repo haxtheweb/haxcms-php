@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Atburðaskrá",
+  "plugin.description": "Heldur sögu yfir viðvaranir og villur á þjóninum frá HAXcms og viðbótum þess, með skjá til að fletta, eyða og flytja hana út.",
+  "settings.maxEntries.title": "Fjöldi færslna sem á að geyma",
+  "settings.maxEntries.description": "Elstu færslunum er hent umfram þetta",
+  "settings.level.title": "Lægsta stig sem er geymt",
+  "settings.level.description": "Viðvaranir og villur sjálfgefið; upplýsingar geyma allt, til að fylgjast með staðbundinni uppsetningu meðan þú vinnur",
+  "settings.level.options.info": "Upplýsingar",
+  "settings.level.options.warn": "Viðvaranir",
+  "settings.level.options.error": "Villur",
+  "settings.traces.title": "Skrá rakningar",
+  "settings.traces.description": "Geyma rakningu allra færsluaðgerða: hvern krók, geymslusviðið, læsingu vefsins og hverja skrá sem er lesin eða skrifuð. Fyrir staðbundna uppsetningu eða prófunaruppsetningu meðan þú vinnur; slökkt sjálfgefið",
+  "settings.maxTraces.title": "Fjöldi rakninga sem á að geyma",
+  "settings.maxTraces.description": "Elstu rakningunum er hent umfram þetta",
+  "admin.panel.title": "Atburðaskrá",
+  "admin.panel.group": "Stjórnsýsla"
+}

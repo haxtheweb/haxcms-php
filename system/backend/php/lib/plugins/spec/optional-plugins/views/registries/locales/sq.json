@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pamjet",
+  "plugin.description": "Ruan lista të faqeve, etiketave dhe burimeve të tjera të një sajti që çdo faqe t'i shfaqë.",
+  "plugin.staticFallback": "Kopjet statike tregojnë atë që ishte në publikimin e fundit.",
+  "admin.panel.title": "Pamjet",
+  "admin.panel.group": "Përmbajtja",
+  "dashboard.views-menu.label": "Pamjet"
+}

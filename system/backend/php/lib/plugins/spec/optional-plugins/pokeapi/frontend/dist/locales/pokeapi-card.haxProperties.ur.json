@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon کارڈ",
+    "description": "ایک Pokémon انٹرایکٹو کارڈ کی شکل میں جو پلٹ کر اس کے اعداد و شمار دکھاتا ہے، PokeAPI سے"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "نام یا نمبر (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "اعداد و شمار والے رخ سے شروع کریں",
+        "description": "قارئین پھر بھی کارڈ پلٹ سکتے ہیں"
+      },
+      {
+        "attribute": "lang",
+        "title": "کارڈ کے الفاظ کی زبان",
+        "description": "نام، قسم اور گیم کا متن؛ خالی چھوڑنے پر صفحے کی زبان",
+        "options": {
+          "": "صفحے کی زبان"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI کا پتہ",
+        "description": "صرف PokeAPI کی خود ہوسٹ کی گئی ایسی کاپی کے لیے جسے کلید درکار نہیں (کارڈز قارئین کے براؤزرز میں لوڈ ہوتے ہیں)"
+      }
+    ]
+  }
+}

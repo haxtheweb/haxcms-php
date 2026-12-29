@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ii-webhook",
+  "plugin.description": "Ithumela umyalezo we-JSON osayiniweyo kwii-URL zakho ngalo lonke ixesha iphepha okanye isayithi itshintsha.",
+  "settings.endpoints.title": "Thumela ku",
+  "settings.endpoints.description": "I-URL enye ye-https kumgca ngamnye",
+  "settings.secret.title": "Imfihlo yokusayina",
+  "settings.secret.description": "Umyalezo ngamnye uphatha i-X-HAX-Signature: sha256=<HMAC of the body>"
+}

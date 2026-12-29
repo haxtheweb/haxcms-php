@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Sự kiện",
+  "plugin.description": "Lưu sự kiện và địa điểm của trang web ở một nơi, hiển thị chúng trên bất kỳ trang nào và cho phép mọi người đăng ký vào lịch riêng của mình.",
+  "plugin.staticFallback": "Bản sao tĩnh hiển thị sự kiện và kèm các tệp lịch đúng như lần xuất bản gần nhất; việc chỉnh sửa sự kiện cần có máy chủ.",
+  "settings.timeZone.title": "Múi giờ",
+  "settings.timeZone.description": "Múi giờ dùng khi nhập và hiển thị thời gian, ví dụ America/New_York",
+  "admin.panel.title": "Sự kiện",
+  "admin.panel.group": "Nội dung"
+}

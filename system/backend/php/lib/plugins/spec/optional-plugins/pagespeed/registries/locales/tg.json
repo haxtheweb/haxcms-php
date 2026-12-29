@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Баҳоҳои PageSpeed",
+  "plugin.description": "Баҳоҳои Google Lighthouse-ро оид ба суръат, дастрасӣ, таҷрибаҳои беҳтарин ва SEO дар танзимоти SEO нишон медиҳад. Калиди ройгони Google API лозим аст, ки дар сервер мемонад.",
+  "settings.apiKey.title": "Калиди API-и PageSpeed Insights",
+  "settings.apiKey.description": "Аз консоли Google Cloud ройгон: PageSpeed Insights API-ро фаъол кунед, сипас калид созед. Калидро бо ҳамон API маҳдуд кунед. Дар сервер нигоҳ дошта мешавад; ҳеҷ гоҳ ба браузерҳо фиристода намешавад."
+}

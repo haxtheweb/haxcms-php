@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Tsvaga paYouTube uri mumupepeti woisa mavhidhiyo, uye ona kureba kwawo nemavara awo muMishumo. API key inogara paseva.",
+  "settings.apiKey.title": "Key yeYouTube Data API",
+  "settings.apiKey.description": "Kubva kuGoogle Cloud console (YouTube Data API v3). Inochengetwa paseva; haimbotumirwi kumabhurawuza."
+}

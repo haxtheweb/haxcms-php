@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon карт",
+    "description": "PokeAPI-ээс авсан, эргэж үзүүлэлтээ харуулдаг интерактив карт хэлбэрийн Pokémon"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Нэр эсвэл дугаар (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Үзүүлэлтийн талаас эхлэх",
+        "description": "Уншигчид картыг эргүүлж болно"
+      },
+      {
+        "attribute": "lang",
+        "title": "Картын үгсийн хэл",
+        "description": "Нэр, төрөл, тоглоомын текст; хоосон бол хуудасны хэл",
+        "options": {
+          "": "Хуудасны хэл"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI хаяг",
+        "description": "Зөвхөн түлхүүр шаарддаггүй, өөрөө байршуулсан PokeAPI хуулбарт зориулсан (картууд уншигчийн хөтөч дээр ачаална)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM kurss",
+    "description": "SCORM nodarbība, ko atskaņo lapā un kas saglabā katra izglītojamā vietu un rezultātu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Nosaukums",
+        "description": "Rādīts virs kursa. Atstājiet tukšu, lai izmantotu pakotnes norādīto nosaukumu."
+      },
+      {
+        "property": "shape",
+        "title": "Forma",
+        "description": "Tā apgabala forma, kurā atskaņo kursu.",
+        "options": {
+          "wide": "Plats (16:9)",
+          "classic": "Klasisks (4:3)",
+          "tall": "Augsts – ritināmam kursam"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Kursa ID",
+        "description": "Kuru no šīs vietnes SCORM kursiem rādīt. Pievienojiet kursu no Merlin ar „Pievienot SCORM kursu”."
+      }
+    ]
+  }
+}

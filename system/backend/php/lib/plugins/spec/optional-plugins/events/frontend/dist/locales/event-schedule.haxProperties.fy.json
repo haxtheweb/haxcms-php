@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Eveneminten",
+    "description": "De eveneminten fan dizze webstek: wat deroan komt, in aginda, in moanne of ien evenemint, altyd aktueel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Kop",
+        "description": "Hoe't dit programma hjit."
+      },
+      {
+        "property": "layout",
+        "title": "Yndieling",
+        "description": "Ynkoarten is in koarte list; in aginda groepearret eveneminten per dei; in moanne is in kalinder.",
+        "options": {
+          "upcoming": "Ynkoarten",
+          "agenda": "Aginda",
+          "month": "Moanne",
+          "event": "Ien evenemint"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Groep",
+        "description": "Allinnich dit team, dizze seksje of dit spoar, skreaun lykas op it skerm Eveneminten. Leech toant alles."
+      },
+      {
+        "property": "category",
+        "title": "Kategory",
+        "description": "Allinnich dizze kategory. Leech toant alles."
+      },
+      {
+        "property": "limit",
+        "title": "Hoefolle",
+        "description": "It measte tal eveneminten dat tagelyk toand wurdt."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Evenemint",
+        "description": "Foar Ien evenemint: de id dêrfan. Leech toant it folgjende."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "De abonnearkeppeling ferstopje"
+      }
+    ]
+  }
+}

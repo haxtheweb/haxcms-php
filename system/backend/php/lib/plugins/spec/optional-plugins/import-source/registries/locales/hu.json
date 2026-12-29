@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importálási forrás (adattár vagy zip)",
+  "plugin.description": "Beolvassa egy webhely fájljait egy GitHub-adattárból vagy annak feltöltött zip-fájljából a webhelyimportálók számára."
+}

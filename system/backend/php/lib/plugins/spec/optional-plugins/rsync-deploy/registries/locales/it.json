@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Distribuzione con rsync",
+  "plugin.description": "Copia il sito sul tuo server web con rsync, da un pulsante «Deploy now» o dopo ogni salvataggio.",
+  "settings.target.title": "Destinazione",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Porta SSH",
+  "settings.privateKey.title": "Chiave privata SSH",
+  "settings.privateKey.description": "Conservata solo sul server e mai più mostrata",
+  "settings.deployOnCommit.title": "Distribuisci dopo ogni salvataggio",
+  "settings.deployOnCommit.description": "Copia il sito ogni volta che una modifica viene salvata",
+  "settings.dryRun.title": "Simulazione",
+  "settings.dryRun.description": "Mostra che cosa verrebbe copiato senza copiarlo",
+  "admin.panel.title": "Distribuzione con rsync",
+  "admin.panel.group": "Pubblicazione"
+}

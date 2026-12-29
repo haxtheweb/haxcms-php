@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kaundula",
+  "plugin.description": "Imasunga mbiri ya machenjezo ndi zolakwika za pa seva zochokera ku HAXcms ndi mapulagini ake, ndi sikirini yowerengera masamba, kuzichotsa ndi kuzitulutsa.",
+  "settings.maxEntries.title": "Zolembedwa zoti zisungidwe",
+  "settings.maxEntries.description": "Zolembedwa zakale kwambiri zimachotsedwa zikapitirira apa",
+  "settings.level.title": "Mulingo wotsikitsitsa wosungidwa",
+  "settings.level.description": "Machenjezo ndi zolakwika mwachizolowezi; zidziwitso zimasunga chilichonse, poyang'anira kuyika kwapakompyuta yanu pamene mukugwira ntchito",
+  "settings.level.options.info": "Zidziwitso",
+  "settings.level.options.warn": "Machenjezo",
+  "settings.level.options.error": "Zolakwika",
+  "settings.traces.title": "Lembani ma trace",
+  "settings.traces.description": "Sungani trace ya ntchito iliyonse: hook iliyonse, malire osungira, loko ya webusayiti ndi fayilo iliyonse yowerengedwa kapena yolembedwa. Ya kuyika kwapakompyuta yanu kapena koyesera pamene mukugwira ntchito; yazimitsidwa mwachizolowezi",
+  "settings.maxTraces.title": "Ma trace oti asungidwe",
+  "settings.maxTraces.description": "Ma trace akale kwambiri amachotsedwa akapitirira apa",
+  "admin.panel.title": "Kaundula",
+  "admin.panel.group": "Kayendetsedwe"
+}

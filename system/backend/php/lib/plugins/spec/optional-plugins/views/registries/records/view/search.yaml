@@ -1,0 +1,8 @@
+uuid: 58d2b7ea-f016-4c39-a48b-e3d5096c1f7a
+title: Search
+description: Every page, with a search box
+source: pages
+limit: 25
+fields: [title, description, tags]
+display: list
+search: true

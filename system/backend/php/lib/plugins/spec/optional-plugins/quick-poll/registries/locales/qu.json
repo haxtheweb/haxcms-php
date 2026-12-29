@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Utqay tapukuy",
+  "plugin.description": "Tapukuy bloque, votonkuna servidorpi yupasqa, tapukuy saqiptin yachakuqkunapaq lluqsiyninkunayuq, allichaqkunapaqtaq musuqmanta churanayuq.",
+  "plugin.staticFallback": "Estático copiakunaqa tapukuyta qhawachillanpuni, ñawinchaqpa votontapas chay navegadorpi waqaychan; voto yupanapaq lluqsiyninkuna qhawachinapaqqa servidorta munan.",
+  "settings.anonymousVoting.title": "Watukuqkunata mana yaykuspa votayta saqiy",
+  "settings.anonymousVoting.description": "Hap'isqa: watukuqpa navegadornin mana yachasqa llaveta chaskin, huk navegador huk kutilla yupasqa kananpaq (hash hinalla waqaychasqa). Wañusqa: yaykusqa runakunalla votayta atin",
+  "settings.maxPerHour.title": "Sapa horapi aswan achka votokuna",
+  "settings.maxPerHour.description": "Llapan kitita achka willakuy lloqllamanta amachan, pi votasqanta mana qillqaspa yupan. 0 wañuchin",
+  "admin.panel.title": "Utqay tapukuy",
+  "admin.panel.group": "Ukhunpi kaq",
+  "dashboard.quick-poll-clear.label": "Tapukuy votokunata pichay",
+  "dashboard.quick-poll-clear.action.confirm": "Kay p'anqapi tapukuykunapa llapan votonta pichankichu? Chaymanta runakuna hukmanta votayta atinqa.",
+  "dashboard.quick-poll-clear.action.done": "Pichasqa votokuna: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Tapukuykuna",
+  "dashboard.quick-poll-insights.action.title": "Tapukuypa lluqsiyninkuna",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Votoyuq tapukuykuna"
+}

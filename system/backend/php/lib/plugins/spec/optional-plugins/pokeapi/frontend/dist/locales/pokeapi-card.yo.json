@@ -1,0 +1,17 @@
+{
+  "loading": "{name} ń ṣí lọ́wọ́…",
+  "error": "A kò lè ṣí “{name}”. Ṣàyẹ̀wò orúkọ tàbí nọ́mbà náà.",
+  "empty": "Yan Pokémon kan pẹ̀lú orúkọ tàbí nọ́mbà.",
+  "hp": "HP",
+  "number": "Nọ́mbà {n}",
+  "artwork": "Àwòrán ọnà ti {name}",
+  "showBack": "Fi àwọn ìṣirò hàn",
+  "showFront": "Fi iwájú hàn",
+  "cry": "Gbọ́ igbe rẹ̀",
+  "stats": "Àwọn ìṣirò ìpìlẹ̀",
+  "abilities": "Àwọn agbára",
+  "hidden": "tó farasin",
+  "height": "Gíga",
+  "weight": "Ìwúwo",
+  "types": "Àwọn irú"
+}

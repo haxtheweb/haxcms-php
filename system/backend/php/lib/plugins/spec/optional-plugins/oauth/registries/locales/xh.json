@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Ivumela ezinye ii-app zenze egameni lomntu ngeethokheni azivumileyo, ezinemida nezinokurhoxiswa, endaweni yephasiwedi yakhe.",
+  "settings.issuer.title": "I-URL yomkhuphi",
+  "settings.issuer.description": "I-URL esisiseko kawonkewonke yale HAXcms (https://cms.example.edu). Iyafuneka: i-core ayikabi nayo i-URL kawonkewonke yenqanaba lenkqubo enokuyifunda",
+  "settings.accessTokenMinutes.title": "Ii-access token zihlala (imizuzu)",
+  "settings.accessTokenMinutes.description": "Zimfutshane ngabom; ii-client zifumana ezintsha",
+  "settings.refreshTokenDays.title": "Ii-refresh token zihlala (iintsuku)",
+  "settings.refreshTokenDays.description": "Ukusetyenziswa ngakunye kutshintsha i-refresh token (ujikeleziso)",
+  "settings.dynamicRegistration.title": "Vumela ii-app zizibhalise ngokwazo",
+  "settings.dynamicRegistration.description": "RFC 7591. Ifunwa zii-connector ezingenakubhaliswa kwangaphambili; icimile de uyikhethe",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Ulawulo"
+}

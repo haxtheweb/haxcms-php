@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "የSCORM ኮርስ",
+    "description": "በገጹ ላይ የሚጫወትና የእያንዳንዱን ተማሪ ቦታና ውጤት የሚያቆይ የSCORM ትምህርት።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "ርዕስ",
+        "description": "ከኮርሱ በላይ ይታያል። ጥቅሉ ለራሱ የሚሰጠውን ርዕስ ለመጠቀም ባዶ ይተዉት።"
+      },
+      {
+        "property": "shape",
+        "title": "ቅርጽ",
+        "description": "ኮርሱ የሚጫወትበት ቦታ ቅርጽ።",
+        "options": {
+          "wide": "ሰፊ (16:9)",
+          "classic": "ክላሲክ (4:3)",
+          "tall": "ረጅም፣ ለሚሸበለል ኮርስ"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "የኮርስ ID",
+        "description": "ከዚህ ድረ-ገጽ የSCORM ኮርሶች የትኛውን እንደሚያሳይ። ከMerlin «SCORM ኮርስ ጨምር»ን በመጠቀም ይጨምሩ።"
+      }
+    ]
+  }
+}

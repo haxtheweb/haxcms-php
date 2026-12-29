@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Maonesero",
+  "plugin.description": "Imasunga mindandanda ya masamba, ma tagi ndi magwero ena a tsamba kuti tsamba lililonse lizitha kuzionetsa.",
+  "plugin.staticFallback": "Makope osasintha amaonetsa zomwe zinalipo pa kusindikiza komaliza.",
+  "admin.panel.title": "Maonesero",
+  "admin.panel.group": "Zomwe zili mkati",
+  "dashboard.views-menu.label": "Maonesero"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "એડિટરમાંથી Vimeo પર શોધો અને વીડિયો ઉમેરો. ઍક્સેસ ટોકન સર્વર પર જ રહે છે.",
+  "settings.apiKey.title": "Vimeo ઍક્સેસ ટોકન",
+  "settings.apiKey.description": "સર્વર પર સંગ્રહિત; બ્રાઉઝરને ક્યારેય મોકલાતી નથી"
+}

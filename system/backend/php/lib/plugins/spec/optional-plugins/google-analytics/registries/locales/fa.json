@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "پس از رضایت بازدیدکننده، Google Analytics را با شناسهٔ سنجشِ تنظیم‌شده برای هر سایت به صفحه‌های منتشرشده می‌افزاید.",
+  "settings.measurementId.title": "شناسه Google Analytics",
+  "settings.measurementId.description": "شناسهٔ سنجش شما (G-XXXXXXXXXX، یا شناسهٔ قدیمی UA-XXXXX-Y). تحلیل آمار فقط پس از رضایت بازدیدکنندگان بارگذاری می‌شود."
+}

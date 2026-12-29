@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Saidi teadaanne",
+  "plugin.description": "Näitab saidi iga lehe ülaosas üht uudiserida, mis tahes teema puhul, kuni lõppkuupäevani; külastajad saavad selle sulgeda.",
+  "settings.title.title": "Pealkiri",
+  "settings.title.description": "Paksus kirjas sissejuhatus, lihttekst (kuni 120 tähemärki).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "Teadaanne, lihttekst (kuni 500 tähemärki).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Valikuline. http(s), mailto või tee sellel saidil.",
+  "settings.linkText.title": "Lingi tekst",
+  "settings.linkText.description": "Vaikimisi „Loe edasi“.",
+  "settings.variant.title": "Stiil",
+  "settings.variant.options.brand": "Brändivärv",
+  "settings.variant.options.neutral": "Neutraalne",
+  "settings.variant.options.success": "Õnnestus",
+  "settings.variant.options.warning": "Hoiatus",
+  "settings.variant.options.danger": "Oht",
+  "settings.ends.title": "Näita kuni",
+  "settings.ends.description": "Viimane näitamise päev (YYYY-MM-DD). Tühi: kuni eemaldamiseni."
+}

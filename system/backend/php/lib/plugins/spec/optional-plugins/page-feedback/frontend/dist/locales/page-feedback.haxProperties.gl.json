@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Opinión sobre a páxina",
+    "description": "Pregunta aos lectores se a páxina lles axudou e envía a súa resposta ao equipo do sitio"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pregunta",
+        "description": "A pregunta do sitio se queda baleiro"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Botón «Si»",
+        "description": "A etiqueta do sitio se queda baleiro"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Botón «Non»",
+        "description": "A etiqueta do sitio se queda baleiro"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Agochar o cadro de comentarios"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Permitir que un lector responda de novo na mesma visita"
+      }
+    ]
+  }
+}

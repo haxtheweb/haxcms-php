@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Meklējiet Pokémon no redaktora un ievietojiet tos kā interaktīvas kartītes ar rādītājiem, spējām un saucieniem.",
+  "settings.apiBase.title": "PokeAPI adrese",
+  "settings.apiBase.description": "Atstājiet https://pokeapi.co/api/v2, ja vien neizmantojat savu PokeAPI kopiju",
+  "settings.apiKey.title": "Spoguļservera atslēga",
+  "settings.apiKey.description": "Tikai pašmitinātam spoguļserverim, kas to prasa. Pašam PokeAPI atslēga nav vajadzīga. Glabājas serverī, tiek sūtīta tikai spoguļserverim",
+  "settings.apiKeyHeader.title": "Spoguļservera atslēgas galvene",
+  "settings.apiKeyHeader.description": "Pieprasījuma galvene, no kuras spoguļserveris nolasa atslēgu",
+  "settings.cacheHours.title": "Glabāt Pokémon sarakstu (stundas)",
+  "settings.cacheHours.description": "PokeAPI prasa klientiem izmantot kešatmiņu. Meklēšana izmanto saglabāto sarakstu, līdz tas sasniedz šo vecumu"
+}

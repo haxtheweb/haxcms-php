@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Bilatu Unsplash-en editoretik eta txertatu argazki irekiak. Sarbide-gakoa zerbitzarian geratzen da.",
+  "settings.apiKey.title": "Unsplash-en sarbide-gakoa",
+  "settings.apiKey.description": "Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen"
+}

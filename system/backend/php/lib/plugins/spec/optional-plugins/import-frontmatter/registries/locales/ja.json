@@ -1,0 +1,4 @@
+{
+  "plugin.title": "フロントマターの読み込み（YAML、TOML、JSON）",
+  "plugin.description": "サイトインポーター向けに、ページのフロントマターとサイトの構成（YAML、TOML、JSON）をデータとして読み取ります。"
+}

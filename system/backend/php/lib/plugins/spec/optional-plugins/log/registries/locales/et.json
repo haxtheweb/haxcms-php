@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Logi",
+  "plugin.description": "Säilitab HAXcms-i ja selle pluginate serveripoolsete hoiatuste ja vigade ajalugu ning pakub kuva selle sirvimiseks, kustutamiseks ja eksportimiseks.",
+  "settings.maxEntries.title": "Säilitatavate kirjete arv",
+  "settings.maxEntries.description": "Selle arvu ületamisel kustutatakse vanimad kirjed",
+  "settings.level.title": "Madalaim säilitatav tase",
+  "settings.level.description": "Vaikimisi hoiatused ja vead; info säilitab kõik, kohaliku paigalduse jälgimiseks töö ajal",
+  "settings.level.options.info": "Teave",
+  "settings.level.options.warn": "Hoiatused",
+  "settings.level.options.error": "Vead",
+  "settings.traces.title": "Salvesta jäljed",
+  "settings.traces.description": "Säilita iga tehingu jälg: iga konks, salvestusulatus, saidi lukk ning iga loetud või kirjutatud fail. Kohaliku paigalduse või testpaigalduse jaoks töö ajal; vaikimisi väljas",
+  "settings.maxTraces.title": "Säilitatavate jälgede arv",
+  "settings.maxTraces.description": "Selle arvu ületamisel kustutatakse vanimad jäljed",
+  "admin.panel.title": "Logi",
+  "admin.panel.group": "Haldus"
+}

@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM cursokuna",
+  "plugin.description": "SCORM paqueteta kitiman yapan, p'anqapitaq purichin, sapa yachakuqpa chayasqanta lluqsiynintapas waqaychaspa.",
+  "plugin.staticFallback": "Estático copiakunaqa cursokunata purichin, sapa yachakuqpa chayasqanta navegadorninpi waqaychan; paquete yapanapaqqa servidorta munan.",
+  "admin.panel.title": "SCORM cursokuna",
+  "admin.panel.group": "Ukhunpi kaq",
+  "merlin.scorm-add-course.option.title": "SCORM cursota yapay",
+  "merlin.scorm-add-course.option.value.placeholder": "Kay kitipi cursota tariy"
+}

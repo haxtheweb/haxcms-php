@@ -1,0 +1,19 @@
+{
+  "signIn": "Entrar",
+  "userName": "Nome de usuário",
+  "password": "Senha",
+  "wrongPassword": "Esse nome de usuário e senha não funcionaram.",
+  "notReached": "Não foi possível acessar este site. Tente novamente.",
+  "signInToContinue": "Entre para continuar",
+  "appWants": "Um aplicativo quer usar este site em seu nome. Entre para ver o que ele pede.",
+  "cannotApprove": "Esta solicitação não pode ser aprovada",
+  "nothingApproved": "Nada foi aprovado. Você pode fechar esta página.",
+  "approve": "Aprovar",
+  "doNotApprove": "Não aprovar",
+  "approved": "Aprovado",
+  "notApproved": "Não aprovado",
+  "goingBack": "Voltando ao aplicativo.",
+  "answerNotReached": "Isso não chegou a este site. Tente novamente.",
+  "letApp": "Permitir que {app} use este site em seu nome?",
+  "ifYouApprove": "Se você aprovar, voltará para {address}. O próprio aplicativo informou o nome dele; este site não o verificou. Você pode revogar isso a qualquer momento em Plugins, OAuth."
+}

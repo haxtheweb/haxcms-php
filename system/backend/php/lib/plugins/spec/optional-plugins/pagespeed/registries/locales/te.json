@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed స్కోర్‌లు",
+  "plugin.description": "వేగం, యాక్సెసిబిలిటీ, ఉత్తమ పద్ధతులు, SEO కోసం Google Lighthouse స్కోర్‌లను SEO సెట్టింగ్‌లలో చూపుతుంది. ఉచిత Google API కీ అవసరం, అది సర్వర్‌లోనే ఉంటుంది.",
+  "settings.apiKey.title": "PageSpeed Insights API కీ",
+  "settings.apiKey.description": "Google Cloud console నుండి ఉచితంగా లభిస్తుంది: PageSpeed Insights APIని ఆన్ చేసి, తర్వాత ఒక కీని తయారు చేయండి. కీని ఆ APIకి మాత్రమే పరిమితం చేయండి. సర్వర్‌లో ఉంచబడుతుంది; బ్రౌజర్‌లకు ఎప్పుడూ పంపబడదు."
+}

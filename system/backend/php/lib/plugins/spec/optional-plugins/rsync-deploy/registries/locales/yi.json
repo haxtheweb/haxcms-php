@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync־אַרויפֿשטעלונג",
+  "plugin.description": "קאָפּירט דאָס וועבזײַטל צו אײַער אייגענעם וועב־סערווער מיט rsync, פֿון אַ קנעפּל „Deploy now“ אָדער נאָך יעדן אָפּהיטן.",
+  "settings.target.title": "צילאָרט",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH־פּאָרט",
+  "settings.privateKey.title": "פּריוואַטער SSH־שליסל",
+  "settings.privateKey.description": "אָפּגעהיט נאָר אויפֿן סערווער און קיינמאָל נישט געוויזן נאָך אַ מאָל",
+  "settings.deployOnCommit.title": "אַרויפֿשטעלן נאָך יעדן אָפּהיטן",
+  "settings.deployOnCommit.description": "קאָפּירט דאָס וועבזײַטל יעדעס מאָל ווען אַן ענדערונג ווערט אָפּגעהיט",
+  "settings.dryRun.title": "פּראָבע־לויף",
+  "settings.dryRun.description": "ווײַזן וואָס וואָלט קאָפּירט געוואָרן, אָן קאָפּירן",
+  "admin.panel.title": "rsync־אַרויפֿשטעלונג",
+  "admin.panel.group": "פֿאַרעפֿנטלעכונג"
+}

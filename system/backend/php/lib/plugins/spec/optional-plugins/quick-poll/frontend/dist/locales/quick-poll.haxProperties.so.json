@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Codbixin",
+    "description": "Su'aal aan lahayn jawaab sax ah, oo ujeeddadu tahay in la arko sida qof walba u jawaabay."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Su'aal",
+        "description": "Waxa qof walba la weydiiyo. Jawaab saxan ma jirto."
+      },
+      {
+        "property": "options",
+        "title": "Ikhtiyaarro",
+        "description": "Doorashooyinka loo codaynayo. Ku dar ugu yaraan laba.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Ikhtiyaar"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Natiijadu waxay soo baxaysaa",
+        "description": "Goorta ardaygu arko sida qof walba u codeeyay.",
+        "options": {
+          "after": "Codaynta kadib",
+          "closed": "Kadib marka codbixintu xirmato",
+          "never": "Macallinka oo keliya"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Way xirmaysaa",
+        "description": "Taariikhda iyo waqtiga codayntu joogsato. Madhan u daa codbixin furnaanaysa."
+      },
+      {
+        "property": "allowChange",
+        "title": "Oggolow beddelidda codka",
+        "description": "U oggolow ardaygu inuu codkiisa beddelo inta lagu jiro isla booqashada."
+      },
+      {
+        "property": "endpoint",
+        "title": "Cinwaanka natiijada",
+        "description": "Goob HAXcms ah madhan u daa: kaabaha Codbixin degdeg ah ayaa cinwaankiisa buuxiya. Haddii kale, cinwaan http ama https ah oo codadka tiriya oo ku jawaaba wadarta."
+      }
+    ]
+  }
+}

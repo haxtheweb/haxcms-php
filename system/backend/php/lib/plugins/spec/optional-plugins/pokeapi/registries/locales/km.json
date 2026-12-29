@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "ស្វែងរក Pokémon ពីកម្មវិធីកែសម្រួល ហើយបញ្ចូលជាកាតអន្តរកម្ម ដែលមានស្ថិតិ សមត្ថភាព និងសំឡេងស្រែក។",
+  "settings.apiBase.title": "អាសយដ្ឋាន PokeAPI",
+  "settings.apiBase.description": "ទុកជា https://pokeapi.co/api/v2 លុះត្រាតែអ្នកដំណើរការច្បាប់ចម្លង PokeAPI ផ្ទាល់ខ្លួន",
+  "settings.apiKey.title": "កូនសោ mirror",
+  "settings.apiKey.description": "សម្រាប់តែ mirror បង្ហោះដោយខ្លួនឯងដែលទាមទារកូនសោ។ PokeAPI ផ្ទាល់មិនត្រូវការកូនសោទេ។ រក្សាទុកលើម៉ាស៊ីនមេ ផ្ញើតែទៅ mirror ប៉ុណ្ណោះ",
+  "settings.apiKeyHeader.title": "header សម្រាប់កូនសោ mirror",
+  "settings.apiKeyHeader.description": "header នៃសំណើដែល mirror អានកូនសោ",
+  "settings.cacheHours.title": "រក្សាបញ្ជី Pokémon ទុករយៈពេល (ម៉ោង)",
+  "settings.cacheHours.description": "PokeAPI ស្នើឲ្យកម្មវិធីភ្ញៀវរក្សាទិន្នន័យក្នុង cache។ ការស្វែងរកប្រើបញ្ជីដែលបានរក្សាទុក រហូតដល់វាចាស់ដល់កម្រិតនេះ"
+}

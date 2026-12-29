@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Hurtig afstemning",
+  "plugin.description": "En afstemningsblok, hvor stemmerne tælles på serveren, med resultater til kursister, når afstemningen tillader det, og en nulstilling til redaktører.",
+  "plugin.staticFallback": "Statiske kopier viser stadig afstemningen og gemmer læserens stemme i den pågældende browser; optælling af stemmer og visning af resultater kræver serveren.",
+  "settings.anonymousVoting.title": "Lad besøgende stemme uden at logge ind",
+  "settings.anonymousVoting.description": "Til: en besøgendes browser får en tilfældig nøgle, så én browser tæller én gang (gemmes kun som hash). Fra: kun indloggede personer kan stemme",
+  "settings.maxPerHour.title": "Flest stemmer pr. time",
+  "settings.maxPerHour.description": "Et værn mod oversvømmelse for hele webstedet, talt uden at registrere, hvem der stemte. 0 slår det fra",
+  "admin.panel.title": "Hurtig afstemning",
+  "admin.panel.group": "Indhold",
+  "dashboard.quick-poll-clear.label": "Ryd afstemningsstemmer",
+  "dashboard.quick-poll-clear.action.confirm": "Vil du rydde alle stemmer i afstemningerne på denne side? Folk kan stemme igen bagefter.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} stemmer ryddet",
+  "dashboard.quick-poll-insights.label": "Afstemninger",
+  "dashboard.quick-poll-insights.action.title": "Afstemningsresultater",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Afstemninger med stemmer"
+}

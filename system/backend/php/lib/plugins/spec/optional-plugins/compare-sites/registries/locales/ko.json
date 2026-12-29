@@ -1,0 +1,6 @@
+{
+  "plugin.title": "사이트 비교",
+  "plugin.description": "비슷한 사이트가 페이지별로 어떻게 다른지, 어느 것이 대표 사이트일 가능성이 높은지 보여줍니다. 사이트를 변경하지 않습니다.",
+  "admin.panel.title": "사이트 비교",
+  "admin.panel.group": "관리"
+}

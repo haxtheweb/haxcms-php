@@ -1,0 +1,7 @@
+{
+  "plugin.title": "د سپام مخنیوی",
+  "plugin.description": "هغه تبصرې ردوي چې ډېر لینکونه لري او هغه چې بند شوي ټکي لري د بیاکتنې لپاره ساتي.",
+  "settings.maxLinks.title": "په یوه تبصره کې اجازه شوي لینکونه",
+  "settings.blockedWords.title": "هغه تبصرې ساتل چې دا ولري",
+  "settings.blockedWords.description": "په هره کرښه کې یو ټکی یا عبارت؛ سمون خوړونکې تبصرې د بیاکتنې په تمه وي"
+}

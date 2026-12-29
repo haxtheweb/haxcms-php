@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Impor dari Grav",
+  "plugin.description": "Mengubah situs Grav (repositori GitHub atau zip repositori) menjadi situs baru, satu halaman untuk tiap folder halaman."
+}

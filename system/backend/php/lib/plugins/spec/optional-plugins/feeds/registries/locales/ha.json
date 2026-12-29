@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ciyarwar RSS da Atom",
+  "plugin.description": "Yana wallafa rss.xml da atom.xml tare da sababbin shafuka, don masu karatu su iya bin gidan yanar gizon.",
+  "settings.limit.title": "Shafukan da ke cikin ciyarwa",
+  "settings.limit.description": "Sababbin shafuka bisa ranar ƙirƙira",
+  "settings.fullContent.title": "Cikakken abun cikin shafi a Atom",
+  "settings.fullContent.description": "A kashe: Atom yana ɗauke da taƙaitawa kaɗai"
+}

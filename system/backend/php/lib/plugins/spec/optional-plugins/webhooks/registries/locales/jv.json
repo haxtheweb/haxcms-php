@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhook",
+  "plugin.description": "Ngirim pesen JSON sing ditandatangani menyang URL sampeyan dhewe saben ana kaca utawa situs sing owah.",
+  "settings.endpoints.title": "Kirim menyang",
+  "settings.endpoints.description": "Siji URL https saben larik",
+  "settings.secret.title": "Rahasia tandha tangan",
+  "settings.secret.description": "Saben pesen nggawa X-HAX-Signature: sha256=<HMAC of the body>"
+}

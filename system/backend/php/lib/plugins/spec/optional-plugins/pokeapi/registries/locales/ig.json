@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Chọọ Pokémon site na ndezi ma tinye ha dị ka kaadị mmekọrịta nwere ọnụọgụ, ikike na mkpu ha.",
+  "settings.apiBase.title": "Adreesị PokeAPI",
+  "settings.apiBase.description": "Hapụ ya dị ka https://pokeapi.co/api/v2 ọ gwụla ma ị na-arụ mbipụta PokeAPI nke gị",
+  "settings.apiKey.title": "Igodo mirror",
+  "settings.apiKey.description": "Naanị maka mirror ị na-akwado n'onwe gị nke na-arịọ ya. PokeAPI n'onwe ya achọghị igodo. Echekwara na sava, ezipụ naanị na mirror",
+  "settings.apiKeyHeader.title": "Header igodo mirror",
+  "settings.apiKeyHeader.description": "Header arịrịọ nke mirror si na ya agụ igodo ahụ",
+  "settings.cacheHours.title": "Debe ndepụta Pokémon ruo (awa)",
+  "settings.cacheHours.description": "PokeAPI na-arịọ ndị client ka ha chekwaa data. Ọchụchọ na-eji ndepụta echekwara ruo mgbe ọ kara nka otu a"
+}

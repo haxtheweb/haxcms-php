@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP-åtkomst",
+  "plugin.description": "Låter AI-agenter som du godkänner använda detta HAXcms via MCP, skrivskyddat om du inte tillåter ändringar.",
+  "settings.serverUrl.title": "URL till MCP-servern",
+  "settings.serverUrl.description": "Den offentliga URL:en till din haxcms-mcp-server. Token utfärdas bara för den här adressen",
+  "settings.readOnly.title": "Agenter får bara läsa",
+  "settings.readOnly.description": "På som standard. Stäng av för att låta agenter som du godkänner ändra, skapa och radera innehåll, var och en bara om du även godkänner det"
+}

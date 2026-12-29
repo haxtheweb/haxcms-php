@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Nā papa SCORM",
+  "plugin.description": "Hoʻohui i kahi pūʻolo SCORM i ke kahua a hoʻokani iā ia ma kahi ʻaoʻao, me ka mālama ʻana i ke wahi a me ka hopena o kēlā me kēia haumāna.",
+  "plugin.staticFallback": "Hoʻokani nā kope paʻa i nā papa a mālama i ke wahi o kēlā me kēia haumāna ma kāna polokalamu kele pūnaewele; pono ka mea lawelawe no ka hoʻohui pūʻolo.",
+  "admin.panel.title": "Nā papa SCORM",
+  "admin.panel.group": "ʻIke",
+  "merlin.scorm-add-course.option.title": "Hoʻohui papa SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "E ʻimi i papa ma kēia kahua"
+}

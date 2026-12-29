@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon කාඩ්පත",
+    "description": "PokeAPI වෙතින්, පෙරළූ විට සංඛ්‍යාලේඛන පෙන්වන අන්තර්ක්‍රියාකාරී කාඩ්පතක් ලෙස Pokémon කෙනෙක්"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "නම හෝ අංකය (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "සංඛ්‍යාලේඛන පැත්තෙන් අරඹන්න",
+        "description": "පාඨකයන්ට තවමත් කාඩ්පත පෙරළිය හැක"
+      },
+      {
+        "attribute": "lang",
+        "title": "කාඩ්පතේ වචනවල භාෂාව",
+        "description": "නම්, වර්ගය සහ ක්‍රීඩා පෙළ; හිස්ව තැබුවහොත් පිටුවේ භාෂාව",
+        "options": {
+          "": "පිටුවේ භාෂාව"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI ලිපිනය",
+        "description": "යතුරක් අවශ්‍ය නොවන, ස්වයං-සත්කාරක PokeAPI පිටපතක් සඳහා පමණි (කාඩ්පත් පාඨකයන්ගේ බ්‍රවුසරවල පූරණය වේ)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "త్వరిత పోల్",
+  "plugin.description": "సర్వర్‌లో ఓట్లు లెక్కించే పోల్ బ్లాక్; పోల్ అనుమతించినప్పుడు విద్యార్థులకు ఫలితాలు, ఎడిటర్లకు రీసెట్ ఉంటాయి.",
+  "plugin.staticFallback": "స్టాటిక్ కాపీలు కూడా పోల్‌ను చూపి, పాఠకుని ఓటును ఆ బ్రౌజర్‌లో ఉంచుతాయి; ఓట్లు లెక్కించడానికి, ఫలితాలు చూపడానికి సర్వర్ అవసరం.",
+  "settings.anonymousVoting.title": "సందర్శకులు సైన్ ఇన్ చేయకుండా ఓటు వేయనివ్వు",
+  "settings.anonymousVoting.description": "ఆన్‌లో ఉంటే: ఒక బ్రౌజర్ ఒక్కసారే లెక్కించబడేలా సందర్శకుని బ్రౌజర్‌కు యాదృచ్ఛిక కీ లభిస్తుంది (hash‌గా మాత్రమే నిల్వ చేయబడుతుంది). ఆఫ్‌లో ఉంటే: సైన్ ఇన్ చేసిన వారు మాత్రమే ఓటు వేయగలరు",
+  "settings.maxPerHour.title": "గంటకు గరిష్ఠ ఓట్లు",
+  "settings.maxPerHour.description": "మొత్తం సైట్‌కు వెల్లువ నిరోధకం; ఎవరు ఓటు వేశారో నమోదు చేయకుండా లెక్కిస్తుంది. 0 దీన్ని ఆఫ్ చేస్తుంది",
+  "admin.panel.title": "త్వరిత పోల్",
+  "admin.panel.group": "కంటెంట్",
+  "dashboard.quick-poll-clear.label": "పోల్ ఓట్లను క్లియర్ చేయి",
+  "dashboard.quick-poll-clear.action.confirm": "ఈ పేజీలోని పోల్‌లలో ఉన్న ప్రతి ఓటును క్లియర్ చేయాలా? తర్వాత ప్రజలు మళ్లీ ఓటు వేయవచ్చు.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} ఓట్లు క్లియర్ చేయబడ్డాయి",
+  "dashboard.quick-poll-insights.label": "పోల్‌లు",
+  "dashboard.quick-poll-insights.action.title": "పోల్ ఫలితాలు",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ఓట్లు ఉన్న పోల్‌లు"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Vinnige peiling",
+  "plugin.description": "'n Peilingblok waarvan die stemme op die bediener getel word, met uitslae vir leerders wanneer die peiling dit toelaat en 'n terugstelling vir redigeerders.",
+  "plugin.staticFallback": "Statiese kopieë wys steeds die peiling en hou die leser se stem in daardie blaaier; om stemme te tel en uitslae te wys is die bediener nodig.",
+  "settings.anonymousVoting.title": "Laat besoekers stem sonder om aan te meld",
+  "settings.anonymousVoting.description": "Aan: 'n besoeker se blaaier kry 'n lukrake sleutel sodat een blaaier een keer tel (slegs as 'n hutswaarde gestoor). Af: slegs aangemelde mense kan stem",
+  "settings.maxPerHour.title": "Meeste stemme per uur",
+  "settings.maxPerHour.description": "'n Vloedbeskerming vir die hele webwerf, getel sonder om aan te teken wie gestem het. 0 skakel dit af",
+  "admin.panel.title": "Vinnige peiling",
+  "admin.panel.group": "Inhoud",
+  "dashboard.quick-poll-clear.label": "Wis peilingstemme",
+  "dashboard.quick-poll-clear.action.confirm": "Wis elke stem in die peilings op hierdie bladsy? Mense kan daarna weer stem.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} stemme gewis",
+  "dashboard.quick-poll-insights.label": "Peilings",
+  "dashboard.quick-poll-insights.action.title": "Peilinguitslae",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Peilings met stemme"
+}

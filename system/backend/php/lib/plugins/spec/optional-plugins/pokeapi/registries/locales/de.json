@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Suche im Editor nach Pokémon und füge sie als interaktive Karten mit Statuswerten, Fähigkeiten und Rufen ein.",
+  "settings.apiBase.title": "PokeAPI-Adresse",
+  "settings.apiBase.description": "Belasse https://pokeapi.co/api/v2, sofern du keine eigene Kopie von PokeAPI betreibst",
+  "settings.apiKey.title": "Mirror-Schlüssel",
+  "settings.apiKey.description": "Nur für einen selbst gehosteten Mirror, der einen verlangt. PokeAPI selbst braucht keinen Schlüssel. Auf dem Server gespeichert und nur an den Mirror gesendet",
+  "settings.apiKeyHeader.title": "Header für den Mirror-Schlüssel",
+  "settings.apiKeyHeader.description": "Der Anfrage-Header, aus dem der Mirror den Schlüssel liest",
+  "settings.cacheHours.title": "Pokémon-Liste behalten für (Stunden)",
+  "settings.cacheHours.description": "PokeAPI bittet Clients, Daten zwischenzuspeichern. Suchen nutzen die gespeicherte Liste, bis sie so alt ist"
+}

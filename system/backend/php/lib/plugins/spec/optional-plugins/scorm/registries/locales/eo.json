@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kursoj",
+  "plugin.description": "Aldonas SCORM-pakaĵon al retejo kaj ludas ĝin sur paĝo, konservante la lokon kaj rezulton de ĉiu lernanto.",
+  "plugin.staticFallback": "Statikaj kopioj ludas la kursojn kaj konservas la lokon de ĉiu lernanto en ties retumilo; por aldoni pakaĵon necesas la servilo.",
+  "admin.panel.title": "SCORM-kursoj",
+  "admin.panel.group": "Enhavo",
+  "merlin.scorm-add-course.option.title": "Aldoni SCORM-kurson",
+  "merlin.scorm-add-course.option.value.placeholder": "Trovi kurson en ĉi tiu retejo"
+}

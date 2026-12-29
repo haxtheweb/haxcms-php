@@ -16,16 +16,42 @@
 //   page-id, named (the site stores who sent it, so the thank-you does not promise anonymity), repeat (allow more
 //   than one answer per page in a browser session).
 
-const DEFAULTS = {
+import { LOCALES, words, fill } from "./words.js";
+
+const ENGLISH = {
   question: "Was this page helpful?",
   yesLabel: "Yes",
   noLabel: "No",
-  reasons: [
-    { id: "confusing", label: "Confusing" },
-    { id: "out-of-date", label: "Out of date" },
-    { id: "broken", label: "Broken link or media" },
-    { id: "missing", label: "Missing something" },
-  ],
+  confusing: "Confusing",
+  "out-of-date": "Out of date",
+  broken: "Broken link or media",
+  missing: "Missing something",
+  whatWasWrong: "What was wrong? Pick any.",
+  tellUsMore: "Tell us more (optional)",
+  couldAdd: "Anything we could add? (optional)",
+  leaveOutNames: "Please leave out names and other personal details.",
+  sentWithName: "Sent with your name because you are signed in.",
+  send: "Send to the site team",
+  sending: "Sending…",
+  pageFeedback: "Page feedback",
+  wasSent: "Your feedback on this page was sent.",
+  selected: "{answer} selected.",
+  canPick: "You can pick what was wrong.",
+  canComment: "You can add a comment.",
+  thenSend: "Then send it to the site team.",
+  thanks: "Thanks.",
+  noName: "No name is attached.",
+  thanksSent: "Thanks. Sent to the site team.",
+  notReached: "That did not reach the site. Check your connection and try again.",
+  notNow: "This page cannot take feedback right now. Nothing was sent.",
+  notAccepted: "The site could not accept that. Shorten or change your comment and try again.",
+  tooMany: "The site has had a lot of feedback in the last hour. Please try again later.",
+  notTaken: "The site could not take your feedback just now. Please try again in a moment.",
+  teamWillSee: "The site team will see this.",
+};
+
+const DEFAULTS = {
+  reasons: ["confusing", "out-of-date", "broken", "missing"].map((id) => ({ id, label: ENGLISH[id] })),
   commentMaxLength: 1000,
 };
 
@@ -175,6 +201,11 @@ function cleanReasons(list) {
 }
 
 export class PageFeedback extends HTMLElement {
+  /** Where the editor finds this block's settings labels in other languages. */
+  static get haxPropertiesLocales() {
+    return { localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES };
+  }
+
   static get tag() { return "page-feedback"; }
   static get observedAttributes() {
     return ["data-config", "question", "yes-label", "no-label", "reasons", "no-comments", "comment-max-length", "endpoint", "page-id", "named", "repeat"];
@@ -189,11 +220,15 @@ export class PageFeedback extends HTMLElement {
     this._picked = {};
     this._sending = false;
     this._sent = false;
+    this.t = ENGLISH;
   }
 
   connectedCallback() {
     this._ready = true;
     this._build();
+    const t = words("page-feedback", ENGLISH);
+    // a reader who has already started answering keeps the words they started with
+    if (t !== ENGLISH) t.then((theirs) => { if (this._helpful === null) { this.t = theirs; this._build(); } });
   }
 
   attributeChangedCallback() {
@@ -207,9 +242,11 @@ export class PageFeedback extends HTMLElement {
     const text = (attr, key) => {
       const own = this.getAttribute(attr);
       if (own !== null && own.trim() !== "") return own;
-      return typeof site[key] === "string" && site[key].trim() !== "" ? site[key] : DEFAULTS[key];
+      // settings nobody changed arrive as the English they ship with: those are translated, a site's own words never are
+      return typeof site[key] === "string" && site[key].trim() !== "" && site[key] !== ENGLISH[key] ? site[key] : this.t[key];
     };
-    const reasons = cleanReasons(parseJson(this.getAttribute("reasons"))) || cleanReasons(site.reasons) || DEFAULTS.reasons;
+    const reasons = cleanReasons(parseJson(this.getAttribute("reasons")))
+      || (cleanReasons(site.reasons) || DEFAULTS.reasons).map(({ id, label }) => ({ id, label: Object.hasOwn(ENGLISH, id) && ENGLISH[id] === label ? this.t[id] : label }));
     const max = Number(this.getAttribute("comment-max-length") || site.commentMaxLength || DEFAULTS.commentMaxLength);
     const endpoint = this.getAttribute("endpoint") || (typeof site.endpoint === "string" ? site.endpoint : "");
     return {
@@ -268,21 +305,21 @@ export class PageFeedback extends HTMLElement {
       return b;
     });
     this._why = make("div", { class: "why", role: "group", "aria-labelledby": "pf-why-" + n, hidden: "" }, [
-      make("p", { class: "whyq", id: "pf-why-" + n, text: "What was wrong? Pick any." }),
+      make("p", { class: "whyq", id: "pf-why-" + n, text: this.t.whatWasWrong }),
       make("div", { class: "opts" }, this._chips),
     ]);
 
-    this._label = make("label", { for: "pf-c-" + n, text: "Tell us more (optional)" });
+    this._label = make("label", { for: "pf-c-" + n, text: this.t.tellUsMore });
     this._text = make("textarea", { id: "pf-c-" + n, maxlength: String(c.commentMaxLength), "aria-describedby": "pf-h-" + n });
     this._commentBox = make("div", { class: "comment" }, [
       this._label,
       this._text,
-      make("p", { class: "hint", id: "pf-h-" + n, text: c.anonymous ? "Please leave out names and other personal details." : "Sent with your name because you are signed in." }),
+      make("p", { class: "hint", id: "pf-h-" + n, text: c.anonymous ? this.t.leaveOutNames : this.t.sentWithName }),
     ]);
     if (!c.allowComments) this._commentBox.hidden = true;
 
     this._err = make("p", { class: "err", role: "alert", hidden: "" });
-    this._send = make("button", { type: "button", class: "send", text: "Send to the site team" });
+    this._send = make("button", { type: "button", class: "send", text: this.t.send });
     this._send.addEventListener("click", () => this._submit());
     this._more = make("div", { class: "more", hidden: "" }, [this._why, this._commentBox, this._err, this._send]);
 
@@ -293,9 +330,9 @@ export class PageFeedback extends HTMLElement {
     ]);
     this._thanks = make("p", { class: "thanks", tabindex: "-1", hidden: "" });
     this._live = make("div", { class: "sr", role: "status", "aria-live": "polite" });
-    root.appendChild(make("section", { class: "pf", "aria-label": "Page feedback" }, [this._form, this._thanks, this._live]));
+    root.appendChild(make("section", { class: "pf", "aria-label": this.t.pageFeedback }, [this._form, this._thanks, this._live]));
 
-    if (this._alreadySent()) this._showThanks("Your feedback on this page was sent.", false);
+    if (this._alreadySent()) this._showThanks(this.t.wasSent, false);
   }
 
   _choose(helpful) {
@@ -305,14 +342,14 @@ export class PageFeedback extends HTMLElement {
     this._no.setAttribute("aria-pressed", helpful ? "false" : "true");
     const hasReasons = !helpful && this._chips.length > 0;
     this._why.hidden = !hasReasons;
-    this._label.textContent = helpful ? "Anything we could add? (optional)" : "Tell us more (optional)";
+    this._label.textContent = helpful ? this.t.couldAdd : this.t.tellUsMore;
     this._more.hidden = false;
     this._err.hidden = true;
     const c = this.config;
-    const parts = [(helpful ? c.yesLabel : c.noLabel) + " selected."];
-    if (hasReasons) parts.push("You can pick what was wrong.");
-    if (c.allowComments) parts.push("You can add a comment.");
-    parts.push("Then send it to the site team.");
+    const parts = [fill(this.t.selected, { answer: helpful ? c.yesLabel : c.noLabel })];
+    if (hasReasons) parts.push(this.t.canPick);
+    if (c.allowComments) parts.push(this.t.canComment);
+    parts.push(this.t.thenSend);
     this._say(parts.join(" "));
   }
 
@@ -321,19 +358,19 @@ export class PageFeedback extends HTMLElement {
     this._sent = true;
     this._form.hidden = true;
     this._thanks.textContent = "";
-    this._thanks.appendChild(make("strong", { text: "Thanks." }));
-    this._thanks.appendChild(document.createTextNode(" " + sentence + (c.anonymous ? " No name is attached." : "")));
+    this._thanks.appendChild(make("strong", { text: this.t.thanks }));
+    this._thanks.appendChild(document.createTextNode(" " + sentence + (c.anonymous ? " " + this.t.noName : "")));
     this._thanks.hidden = false;
     if (focus) {
       this._thanks.focus();
-      this._say("Thanks. Sent to the site team.");
+      this._say(this.t.thanksSent);
     }
   }
 
   _fail(message) {
     this._sending = false;
     this._send.removeAttribute("aria-disabled");
-    this._send.textContent = "Send to the site team";
+    this._send.textContent = this.t.send;
     this._err.textContent = message;
     this._err.hidden = false;
   }
@@ -348,7 +385,7 @@ export class PageFeedback extends HTMLElement {
     if (c.endpoint) {
       this._sending = true;
       this._send.setAttribute("aria-disabled", "true");
-      this._send.textContent = "Sending…";
+      this._send.textContent = this.t.sending;
       let res = null;
       try {
         res = await globalThis.fetch(new URL(c.endpoint, document.baseURI).toString(), {
@@ -358,16 +395,16 @@ export class PageFeedback extends HTMLElement {
           body: JSON.stringify({ pageId: c.pageId, helpful, reasons, comment }),
         });
       } catch (e) {
-        this._fail("That did not reach the site. Check your connection and try again.");
+        this._fail(this.t.notReached);
         return;
       }
       if (!res.ok) {
         const messages = {
-          404: "This page cannot take feedback right now. Nothing was sent.",
-          422: "The site could not accept that. Shorten or change your comment and try again.",
-          429: "The site has had a lot of feedback in the last hour. Please try again later.",
+          404: this.t.notNow,
+          422: this.t.notAccepted,
+          429: this.t.tooMany,
         };
-        this._fail(messages[res.status] || "The site could not take your feedback just now. Please try again in a moment.");
+        this._fail(messages[res.status] || this.t.notTaken);
         return;
       }
       this._sending = false;
@@ -385,7 +422,7 @@ export class PageFeedback extends HTMLElement {
       composed: true,
       detail: { activityDisplay: "interacted", xapi: false, objectName: "Page feedback", objectId: "page-feedback", objectDetail: helpful ? "helpful" : "not helpful" },
     }));
-    this._showThanks("The site team will see this.", true);
+    this._showThanks(this.t.teamWillSee, true);
   }
 }
 

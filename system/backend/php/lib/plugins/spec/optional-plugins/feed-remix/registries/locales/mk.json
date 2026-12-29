@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Ги собира најновите објави од RSS и Atom каналите на други сајтови во еден приказ.",
+  "plugin.staticFallback": "Статичките копии го прикажуваат она што било при последното објавување.",
+  "settings.feeds.title": "Канали",
+  "settings.feeds.description": "Адресата на еден RSS или Atom канал во секој ред",
+  "settings.minutes.title": "Минути меѓу проверките",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Содржина"
+}

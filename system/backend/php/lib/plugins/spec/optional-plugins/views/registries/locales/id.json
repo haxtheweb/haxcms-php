@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tampilan",
+  "plugin.description": "Menyimpan daftar halaman, tag, dan sumber lain dari sebuah situs agar halaman mana pun dapat menampilkannya.",
+  "plugin.staticFallback": "Salinan statis menampilkan apa yang ada saat publikasi terakhir.",
+  "admin.panel.title": "Tampilan",
+  "admin.panel.group": "Konten",
+  "dashboard.views-menu.label": "Tampilan"
+}

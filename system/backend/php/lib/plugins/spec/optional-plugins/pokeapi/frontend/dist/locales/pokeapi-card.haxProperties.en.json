@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon card",
+    "description": "A Pokémon as an interactive card that flips to show its stats, from PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Name or number (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Start on the stats side",
+        "description": "Readers can still turn the card over"
+      },
+      {
+        "attribute": "lang",
+        "title": "Language of the card's words",
+        "description": "Names, kind and game text; the page's language when left empty",
+        "options": {
+          "": "Page language"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI address",
+        "description": "Only for a self-hosted copy of PokeAPI that needs no key (cards load in readers' browsers)"
+      }
+    ]
+  }
+}

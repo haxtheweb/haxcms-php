@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importa el front matter (YAML, TOML, JSON)",
+  "plugin.description": "Llegeix com a dades el front matter de les pàgines i la configuració del lloc (YAML, TOML o JSON), per als importadors de llocs."
+}

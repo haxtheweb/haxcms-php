@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync 部署",
+  "plugin.description": "使用 rsync 将站点复制到你自己的网页服务器，可通过“Deploy now”按钮执行，或在每次保存后执行。",
+  "settings.target.title": "目标位置",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH 端口",
+  "settings.privateKey.title": "SSH 私钥",
+  "settings.privateKey.description": "仅存储在服务器上，且不会再次显示",
+  "settings.deployOnCommit.title": "每次保存后部署",
+  "settings.deployOnCommit.description": "每次保存更改时复制站点",
+  "settings.dryRun.title": "试运行",
+  "settings.dryRun.description": "显示将要复制的内容，但不实际复制",
+  "admin.panel.title": "rsync 部署",
+  "admin.panel.group": "发布"
+}

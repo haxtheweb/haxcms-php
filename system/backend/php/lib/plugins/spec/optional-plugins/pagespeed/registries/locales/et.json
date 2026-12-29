@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeedi punktisummad",
+  "plugin.description": "Näitab SEO-seadetes Google'i Lighthouse'i punktisummasid kiiruse, ligipääsetavuse, parimate tavade ja SEO kohta. Vajab tasuta Google'i API-võtit, mis jääb serverisse.",
+  "settings.apiKey.title": "PageSpeed Insightsi API-võti",
+  "settings.apiKey.description": "Tasuta Google Cloudi konsoolist: lülita sisse PageSpeed Insights API ja loo seejärel võti. Piira võti selle API-ga. Hoitakse serveris; brauseritele ei saadeta kunagi."
+}

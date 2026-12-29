@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Allichanamanta Giphy nisqapi maskay, kuyuq rikch'akunata churay. API llaveqa servidorpim qhipan.",
+  "settings.apiKey.title": "Giphy API llave",
+  "settings.apiKey.description": "Servidorpi waqaychasqa; manam hayk'appas navegadorkunaman apachisqachu"
+}

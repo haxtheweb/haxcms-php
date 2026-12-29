@@ -1,0 +1,17 @@
+{
+  "comments": "Comentaris",
+  "noneYet": "Encara no hi ha comentaris.",
+  "someone": "Algú",
+  "waiting": "Pendent de revisió",
+  "afterApproval": "El vostre nom i el comentari apareixeran aquí quan un editor els aprovi.",
+  "post": "Publica el comentari",
+  "add": "Afegeix un comentari",
+  "yourName": "El vostre nom",
+  "leaveEmpty": "Deixeu-ho buit",
+  "nameFirst": "Primer afegiu el vostre nom.",
+  "commentFirst": "Primer escriviu un comentari.",
+  "notReached": "Això no ha arribat al lloc. Comproveu la connexió i torneu-ho a provar.",
+  "notTaken": "El lloc no ha pogut rebre el comentari ara mateix. Torneu-ho a provar d'aquí a un moment.",
+  "thanksWaiting": "Gràcies. El comentari està pendent de revisió.",
+  "posted": "El comentari s'ha publicat."
+}

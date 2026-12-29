@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "ጎብኚው ከተስማማ በኋላ ለእያንዳንዱ ድረ-ገጽ የተቀመጠውን የመለኪያ መታወቂያ በመጠቀም Google Analyticsን በታተሙ ገጾች ላይ ይጨምራል።",
+  "settings.measurementId.title": "የGoogle Analytics ID",
+  "settings.measurementId.description": "የመለኪያ መታወቂያዎ (G-XXXXXXXXXX ወይም የቆየው UA-XXXXX-Y)። Analytics የሚጫነው ጎብኚዎች ከተስማሙ በኋላ ብቻ ነው።"
+}

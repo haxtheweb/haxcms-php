@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM դասընթացներ",
+  "plugin.description": "Ավելացնում է SCORM փաթեթ կայքում և նվագարկում այն էջում՝ պահելով յուրաքանչյուր սովորողի տեղն ու արդյունքը։",
+  "plugin.staticFallback": "Ստատիկ պատճենները նվագարկում են դասընթացները և յուրաքանչյուր սովորողի տեղը պահում նրա դիտարկիչում. փաթեթ ավելացնելու համար անհրաժեշտ է սերվեր։",
+  "admin.panel.title": "SCORM դասընթացներ",
+  "admin.panel.group": "Բովանդակություն",
+  "merlin.scorm-add-course.option.title": "Ավելացնել SCORM դասընթաց",
+  "merlin.scorm-add-course.option.value.placeholder": "Գտեք դասընթաց այս կայքում"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "„Remix HAX-szal” gomb",
+  "plugin.description": "Minden oldal láblécéhez hozzáad egy „Remix HAX-szal” gombot, hogy a látogatók megnyithassák a webhely másolatát a HAX-ban, ha a licence engedi.",
+  "plugin.enableOptions.region.title": "Hová kerüljön a gomb",
+  "plugin.enableOptions.region.description": "A webhely témájának lábléc-régiója. A legtöbb témában van fő lábléc; némelyikben egy második is.",
+  "plugin.enableOptions.region.options.footerPrimary": "Lábléc",
+  "plugin.enableOptions.region.options.footerSecondary": "Második lábléc"
+}

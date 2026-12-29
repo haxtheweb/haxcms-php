@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-námskeið",
+  "plugin.description": "Bætir SCORM-pakka við vef og spilar hann á síðu, og geymir stað og árangur hvers nemanda.",
+  "plugin.staticFallback": "Kyrrstæð afrit spila námskeiðin og geyma stað hvers nemanda í vafra hans; til að bæta við pakka þarf þjóninn.",
+  "admin.panel.title": "SCORM-námskeið",
+  "admin.panel.group": "Efni",
+  "merlin.scorm-add-course.option.title": "Bæta við SCORM-námskeiði",
+  "merlin.scorm-add-course.option.value.placeholder": "Finndu námskeið á þessum vef"
+}

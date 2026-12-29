@@ -1,0 +1,9 @@
+{
+  "plugin.title": "د SCORM کورسونه",
+  "plugin.description": "سایټ ته د SCORM بسته زیاتوي او په پاڼه کې یې چلوي، د هر زده کوونکي ځای او پایله ساتي.",
+  "plugin.staticFallback": "جامدې کاپۍ کورسونه چلوي او د هر زده کوونکي ځای د هغه په براوزر کې ساتي؛ د بستې زیاتولو ته سرور اړین دی.",
+  "admin.panel.title": "د SCORM کورسونه",
+  "admin.panel.group": "منځپانګه",
+  "merlin.scorm-add-course.option.title": "د SCORM کورس زیاتول",
+  "merlin.scorm-add-course.option.value.placeholder": "په دې سایټ کې کورس ومومئ"
+}

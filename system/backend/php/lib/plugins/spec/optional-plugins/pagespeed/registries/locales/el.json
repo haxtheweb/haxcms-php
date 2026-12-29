@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Βαθμολογίες PageSpeed",
+  "plugin.description": "Εμφανίζει στις ρυθμίσεις SEO τις βαθμολογίες του Google Lighthouse για ταχύτητα, προσβασιμότητα, βέλτιστες πρακτικές και SEO. Χρειάζεται ένα δωρεάν κλειδί Google API, το οποίο μένει στον διακομιστή.",
+  "settings.apiKey.title": "Κλειδί API του PageSpeed Insights",
+  "settings.apiKey.description": "Διατίθεται δωρεάν από την κονσόλα Google Cloud: ενεργοποιήστε το PageSpeed Insights API και έπειτα δημιουργήστε ένα κλειδί. Περιορίστε το κλειδί σε αυτό το API. Φυλάσσεται στον διακομιστή· δεν αποστέλλεται ποτέ σε προγράμματα περιήγησης."
+}

@@ -1,0 +1,4 @@
+# The screen in Site Settings: saved views, and a builder with a live preview. Pages show views with core's site-view.
+tag: views-builder
+path: frontend/dist/views-builder.js
+role: admin

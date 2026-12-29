@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon kortelė",
+    "description": "Pokémon kaip interaktyvi kortelė, kuri apsiverčia ir parodo jo statistiką; duomenys iš PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Vardas arba numeris (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Pradėti nuo statistikos pusės",
+        "description": "Skaitytojai vis tiek gali apversti kortelę"
+      },
+      {
+        "attribute": "lang",
+        "title": "Kortelės žodžių kalba",
+        "description": "Vardai, rūšis ir žaidimo tekstas; jei tuščia – puslapio kalba",
+        "options": {
+          "": "Puslapio kalba"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI adresas",
+        "description": "Tik savo serveryje laikomai PokeAPI kopijai, kuriai nereikia rakto (kortelės įkeliamos skaitytojų naršyklėse)"
+      }
+    ]
+  }
+}

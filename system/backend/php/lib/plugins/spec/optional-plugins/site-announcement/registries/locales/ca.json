@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Anunci del lloc",
+  "plugin.description": "Mostra una línia de notícies a dalt de cada pàgina d'un lloc, amb qualsevol tema, fins a una data de finalització; els visitants la poden tancar.",
+  "settings.title.title": "Títol",
+  "settings.title.description": "Entradeta en negreta, text sense format (fins a 120 caràcters).",
+  "settings.text.title": "Text",
+  "settings.text.description": "L'anunci, text sense format (fins a 500 caràcters).",
+  "settings.link.title": "Enllaç",
+  "settings.link.description": "Opcional. http(s), mailto o un camí d'aquest lloc.",
+  "settings.linkText.title": "Text de l'enllaç",
+  "settings.linkText.description": "Per defecte, «Més informació».",
+  "settings.variant.title": "Estil",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutre",
+  "settings.variant.options.success": "Èxit",
+  "settings.variant.options.warning": "Avís",
+  "settings.variant.options.danger": "Perill",
+  "settings.ends.title": "Mostra fins a",
+  "settings.ends.description": "Últim dia en què es mostra (YYYY-MM-DD). Buit: fins que es tregui."
+}

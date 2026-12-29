@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Siteaankondiging",
+  "plugin.description": "Toont één regel nieuws boven aan elke pagina van een site, bij elk thema, tot een einddatum; bezoekers kunnen die sluiten.",
+  "settings.title.title": "Titel",
+  "settings.title.description": "Vetgedrukte inleiding, platte tekst (maximaal 120 tekens).",
+  "settings.text.title": "Tekst",
+  "settings.text.description": "De aankondiging, platte tekst (maximaal 500 tekens).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Optioneel. http(s), mailto of een pad op deze site.",
+  "settings.linkText.title": "Linktekst",
+  "settings.linkText.description": "Standaard \"Meer informatie\".",
+  "settings.variant.title": "Stijl",
+  "settings.variant.options.brand": "Huisstijl",
+  "settings.variant.options.neutral": "Neutraal",
+  "settings.variant.options.success": "Succes",
+  "settings.variant.options.warning": "Waarschuwing",
+  "settings.variant.options.danger": "Gevaar",
+  "settings.ends.title": "Tonen tot",
+  "settings.ends.description": "Laatste dag waarop het wordt getoond (YYYY-MM-DD). Leeg: tot het wordt verwijderd."
+}

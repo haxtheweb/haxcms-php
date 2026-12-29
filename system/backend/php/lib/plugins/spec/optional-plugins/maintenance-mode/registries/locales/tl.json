@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Maintenance mode",
+  "plugin.description": "Nagpapakita sa mga bisita ng pahina ng maintenance at ipinagpapaliban ang mga aksyon ng plugin at mga nakaiskedyul na gawain habang nagtatrabaho ang mga admin.",
+  "settings.on.title": "Naka-on ang maintenance mode",
+  "settings.message.title": "Mensahe para sa mga bisita",
+  "settings.pauseJobs.title": "I-pause ang mga nakaiskedyul na gawain"
+}

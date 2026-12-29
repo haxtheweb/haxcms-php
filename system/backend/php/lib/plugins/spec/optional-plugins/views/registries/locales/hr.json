@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pregledi",
+  "plugin.description": "Sprema popise stranica, oznaka i drugih izvora web-mjesta kako bi ih svaka stranica mogla prikazati.",
+  "plugin.staticFallback": "Statičke kopije prikazuju ono što je bilo pri posljednjoj objavi.",
+  "admin.panel.title": "Pregledi",
+  "admin.panel.group": "Sadržaj",
+  "dashboard.views-menu.label": "Pregledi"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Tafuta kwenye Vimeo kutoka kwenye kihariri na uingize video. Tokeni ya ufikiaji hubaki kwenye seva.",
+  "settings.apiKey.title": "Tokeni ya ufikiaji ya Vimeo",
+  "settings.apiKey.description": "Huhifadhiwa kwenye seva; kamwe hautumwi kwa vivinjari"
+}

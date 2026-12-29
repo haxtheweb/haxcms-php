@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Séier Ofstëmmung",
+  "plugin.description": "E Block mat enger Ofstëmmung, deem seng Stëmmen um Server gezielt ginn, mat Resultater fir d'Léierend, wann d'Ofstëmmung et erlaabt, an engem Zerécksetze fir d'Redakteren.",
+  "plugin.staticFallback": "Statesch Kopië weisen d'Ofstëmmung nach ëmmer an halen dem Lieser seng Stëmm an deem Browser; fir Stëmmen ze zielen a Resultater ze weise brauch et de Server.",
+  "settings.anonymousVoting.title": "Visiteuren ouni Umellung ofstëmme loossen",
+  "settings.anonymousVoting.description": "Un: de Browser vun engem Visiteur kritt en zoufällege Schlëssel, fir datt ee Browser eemol zielt (nëmmen als Hash gespäichert). Aus: nëmmen ugemellte Leit kënnen ofstëmmen",
+  "settings.maxPerHour.title": "Héchstzuel vu Stëmme pro Stonn",
+  "settings.maxPerHour.description": "E Schutz géint Iwwerschwemmung fir de ganze Site, gezielt ouni festzehalen, wien ofgestëmmt huet. 0 schalt en aus",
+  "admin.panel.title": "Séier Ofstëmmung",
+  "admin.panel.group": "Inhalt",
+  "dashboard.quick-poll-clear.label": "Stëmme vun den Ofstëmmunge läschen",
+  "dashboard.quick-poll-clear.action.confirm": "All Stëmm an den Ofstëmmungen op dëser Säit läschen? Duerno kënnen d'Leit nees ofstëmmen.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} Stëmme geläscht",
+  "dashboard.quick-poll-insights.label": "Ofstëmmungen",
+  "dashboard.quick-poll-insights.action.title": "Resultater vun der Ofstëmmung",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Ofstëmmunge mat Stëmmen"
+}

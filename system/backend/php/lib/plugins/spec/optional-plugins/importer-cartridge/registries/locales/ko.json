@@ -1,0 +1,4 @@
+{
+  "plugin.title": "LMS에서 가져오기(Common Cartridge)",
+  "plugin.description": "Canvas나 다른 LMS에서 내보낸 Common Cartridge 과정 파일(.imscc)을 새 사이트로 변환합니다."
+}

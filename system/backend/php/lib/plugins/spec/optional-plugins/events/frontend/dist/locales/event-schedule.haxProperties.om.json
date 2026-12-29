@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Taateewwan",
+    "description": "Taateewwan marsariitii kanaa: kan dhufaa jiran, ajandaa, ji'a yookiin taatee tokko, yeroo hunda haaraa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Mata duree",
+        "description": "Sagantaan kun maal jedhamee akka waamamu."
+      },
+      {
+        "property": "layout",
+        "title": "Qindaa'ina fuulaa",
+        "description": "«Dhufaa jiru» tarree gabaabaa dha; ajandaan taateewwan guyyaadhaan garee godha; ji'i kalaandarii dha.",
+        "options": {
+          "upcoming": "Dhufaa jiru",
+          "agenda": "Ajandaa",
+          "month": "Ji'a",
+          "event": "Taatee tokko"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Garee",
+        "description": "Garee, kutaa yookiin damee kana qofa, akkuma fuula Taateewwanii irratti barreeffametti. Duwwaan hunda agarsiisa."
+      },
+      {
+        "property": "category",
+        "title": "Ramaddii",
+        "description": "Ramaddii kana qofa. Duwwaan hunda agarsiisa."
+      },
+      {
+        "property": "limit",
+        "title": "Meeqa",
+        "description": "Baay'ina guddaa taateewwanii al tokkotti tarreeffaman."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Taatee",
+        "description": "«Taatee tokko»f: id isaa. Duwwaan isa itti aanu agarsiisa."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Hidhoo galmee dhoksi"
+      }
+    ]
+  }
+}

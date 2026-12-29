@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Leitaðu á Giphy úr ritlinum og settu inn hreyfimyndir. API-lykillinn helst á þjóninum.",
+  "settings.apiKey.title": "API-lykill fyrir Giphy",
+  "settings.apiKey.description": "Geymdur á þjóninum; aldrei sendur til vafra"
+}

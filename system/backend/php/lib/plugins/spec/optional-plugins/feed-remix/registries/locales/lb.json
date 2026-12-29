@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Bréngt déi neist Bäiträg aus RSS- an Atom-Feede vun anere Site an enger Usiicht zesummen.",
+  "plugin.staticFallback": "Statesch Kopië weisen dat, wat bei der leschter Verëffentlechung do war.",
+  "settings.feeds.title": "Feeden",
+  "settings.feeds.description": "D'Adress vun engem RSS- oder Atom-Feed op all Zeil",
+  "settings.minutes.title": "Minutten tëscht de Kontrollen",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Inhalt"
+}

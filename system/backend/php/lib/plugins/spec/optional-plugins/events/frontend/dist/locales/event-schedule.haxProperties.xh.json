@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Imisitho",
+    "description": "Imisitho yale sayithi: ezizayo, i-ajenda, inyanga okanye umsitho omnye, zihlala zihlaziyiwe."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Intloko",
+        "description": "Igama elinikwa le shedyuli."
+      },
+      {
+        "property": "layout",
+        "title": "Ubeko",
+        "description": "Ezizayo luluhlu olufutshane; i-ajenda iqokelela imisitho ngosuku; inyanga yikhalenda.",
+        "options": {
+          "upcoming": "Ezizayo",
+          "agenda": "I-ajenda",
+          "month": "Inyanga",
+          "event": "Umsitho omnye"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Iqela",
+        "description": "Kuphela eli qela, icandelo okanye umkhondo, ubhale njengoko kunjalo kwiscreen seMisitho. Xa kungenanto kubonisa zonke."
+      },
+      {
+        "property": "category",
+        "title": "Udidi",
+        "description": "Olu didi kuphela. Xa kungenanto kubonisa zonke."
+      },
+      {
+        "property": "limit",
+        "title": "Zingaphi",
+        "description": "Elona nani lemisitho liza kudweliswa ngaxeshanye."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Umsitho",
+        "description": "Kumsitho omnye: i-id yawo. Xa kungenanto kubonisa olandelayo."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Fihla ikhonkco lokubhalisa"
+      }
+    ]
+  }
+}

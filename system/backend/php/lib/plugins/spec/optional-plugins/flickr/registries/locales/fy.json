@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Sykje op Flickr fanút de bewurker en foegje foto's yn, filtere op lisinsje. De API-kaai bliuwt op de server.",
+  "settings.apiKey.title": "Flickr-API-kaai",
+  "settings.apiKey.description": "Wurdt op de server bewarre; nea nei browsers stjoerd"
+}

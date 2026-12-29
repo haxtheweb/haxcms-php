@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed puntuazioak",
+  "plugin.description": "Google-ren Lighthouse puntuazioak erakusten ditu SEO ezarpenetan: abiadura, irisgarritasuna, jardunbide egokiak eta SEO. Doako Google API gako bat behar du, zerbitzarian geratzen dena.",
+  "settings.apiKey.title": "PageSpeed Insights-en API gakoa",
+  "settings.apiKey.description": "Doakoa Google Cloud kontsolan: aktibatu PageSpeed Insights APIa eta sortu gako bat. Mugatu gakoa API horretara. Zerbitzarian gordetzen da; ez da inoiz nabigatzaileetara bidaltzen."
+}

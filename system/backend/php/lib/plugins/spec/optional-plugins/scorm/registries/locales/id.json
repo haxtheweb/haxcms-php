@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Kursus SCORM",
+  "plugin.description": "Menambahkan paket SCORM ke situs dan memutarnya di halaman, dengan menyimpan posisi dan hasil tiap pelajar.",
+  "plugin.staticFallback": "Salinan statis memutar kursus dan menyimpan posisi tiap pelajar di peramban mereka; menambahkan paket memerlukan server.",
+  "admin.panel.title": "Kursus SCORM",
+  "admin.panel.group": "Konten",
+  "merlin.scorm-add-course.option.title": "Tambahkan kursus SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Cari kursus di situs ini"
+}

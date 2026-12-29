@@ -1,0 +1,18 @@
+openapi: 3.1.0
+info: { title: Compare sites, version: 0.1.0 }
+x-hax-scope: system
+paths:
+  /screen:
+    get:
+      operationId: compareSitesScreen
+      summary: The comparison's screen in the workbench (schema/admin-screen.schema.json)
+      security: [{ bearerAuth: [], userTokenHeader: [] }]
+      parameters:
+        - { name: sites, in: query, description: "names of the sites to compare, joined with commas; at most 10 are used", schema: { type: string, maxLength: 2000 } }
+        - { name: a, in: query, description: "the first site of the page by page comparison (default: the first one chosen)", schema: { type: string } }
+        - { name: b, in: query, description: "the second site of the page by page comparison (default: the second one chosen)", schema: { type: string } }
+        - { name: show, in: query, description: "differences (default) or every page", schema: { enum: [differences, all] } }
+        - { name: open, in: query, description: "the page shown side by side, as a row's key", schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses: { "200": { description: a screen document } }

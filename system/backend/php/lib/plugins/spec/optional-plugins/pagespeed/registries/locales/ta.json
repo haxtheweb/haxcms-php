@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed மதிப்பெண்கள்",
+  "plugin.description": "வேகம், அணுகல்தன்மை, சிறந்த நடைமுறைகள், SEO ஆகியவற்றுக்கான Google-இன் Lighthouse மதிப்பெண்களை SEO அமைப்புகளில் காட்டுகிறது. இலவச Google API விசை தேவை; அது சேவையகத்திலேயே இருக்கும்.",
+  "settings.apiKey.title": "PageSpeed Insights API விசை",
+  "settings.apiKey.description": "Google Cloud console-இல் இலவசமாகக் கிடைக்கும்: PageSpeed Insights API-ஐ இயக்கி, பிறகு ஒரு விசையை உருவாக்கவும். விசையை அந்த API-க்கு மட்டும் வரம்பிடவும். சேவையகத்தில் வைக்கப்படும்; உலாவிகளுக்கு ஒருபோதும் அனுப்பப்படாது."
+}

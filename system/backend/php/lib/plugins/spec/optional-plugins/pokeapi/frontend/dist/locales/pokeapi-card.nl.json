@@ -1,0 +1,17 @@
+{
+  "loading": "{name} laden…",
+  "error": "‘{name}’ kon niet worden geladen. Controleer de naam of het nummer.",
+  "empty": "Kies een Pokémon op naam of nummer.",
+  "hp": "HP",
+  "number": "Nummer {n}",
+  "artwork": "Illustratie van {name}",
+  "showBack": "Statistieken tonen",
+  "showFront": "Voorkant tonen",
+  "cry": "Roep afspelen",
+  "stats": "Basiswaarden",
+  "abilities": "Vaardigheden",
+  "hidden": "verborgen",
+  "height": "Hoogte",
+  "weight": "Gewicht",
+  "types": "Types"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "وضع الصيانة",
+  "plugin.description": "تعرض للزوار صفحة صيانة وتوقف مؤقتًا إجراءات الإضافات والمهام المجدولة أثناء عمل المسؤولين.",
+  "settings.on.title": "وضع الصيانة مفعّل",
+  "settings.message.title": "رسالة للزوار",
+  "settings.pauseJobs.title": "إيقاف المهام المجدولة مؤقتًا"
+}

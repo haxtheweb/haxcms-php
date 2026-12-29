@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooky",
+  "plugin.description": "Posiela na vaše adresy URL podpísanú správu JSON vždy, keď sa zmení stránka alebo web.",
+  "settings.endpoints.title": "Posielať na",
+  "settings.endpoints.description": "Jedna URL https na riadok",
+  "settings.secret.title": "Tajný kľúč na podpisovanie",
+  "settings.secret.description": "Každá správa nesie X-HAX-Signature: sha256=<HMAC of the body>"
+}

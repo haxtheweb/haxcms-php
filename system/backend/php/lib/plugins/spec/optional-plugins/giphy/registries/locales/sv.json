@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Sök på Giphy från redigeraren och infoga animerade bilder. API-nyckeln stannar på servern.",
+  "settings.apiKey.title": "API-nyckel för Giphy",
+  "settings.apiKey.description": "Lagras på servern; skickas aldrig till webbläsare"
+}

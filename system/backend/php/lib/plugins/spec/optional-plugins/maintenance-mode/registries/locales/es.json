@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Modo de mantenimiento",
+  "plugin.description": "Muestra a los visitantes una página de mantenimiento y pausa las acciones de los complementos y las tareas programadas mientras trabajan los administradores.",
+  "settings.on.title": "Modo de mantenimiento activado",
+  "settings.message.title": "Mensaje para los visitantes",
+  "settings.pauseJobs.title": "Pausar las tareas programadas"
+}

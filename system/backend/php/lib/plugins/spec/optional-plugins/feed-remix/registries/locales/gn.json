@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Ombyaty peteĩ jehechápe umi marandu pyahuvéva ambue tenda RSS ha Atom-gui.",
+  "plugin.staticFallback": "Umi kopia oku'e'ỹva ohechauka mba'épa oĩ ypahague ñemoherakuãme.",
+  "settings.feeds.title": "Marandu syry",
+  "settings.feeds.description": "Peteĩ RSS térã Atom kundaharape káda líneape",
+  "settings.minutes.title": "Aravo'i jehechajey mbytépe",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Tetepy"
+}

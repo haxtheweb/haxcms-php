@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Zdroj importu (repozitář nebo zip)",
+  "plugin.description": "Čte soubory webu z repozitáře na GitHub nebo z jeho nahraného archivu zip pro importéry webů."
+}

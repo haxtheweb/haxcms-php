@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon कार्ड",
+    "description": "PokeAPI मधील Pokémon, उलटून त्याची आकडेवारी दाखवणाऱ्या परस्परसंवादी कार्डाच्या रूपात"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "नाव किंवा क्रमांक (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "आकडेवारीच्या बाजूने सुरू करा",
+        "description": "वाचक तरीही कार्ड उलटू शकतात"
+      },
+      {
+        "attribute": "lang",
+        "title": "कार्डावरील शब्दांची भाषा",
+        "description": "नावे, प्रकार आणि गेममधील मजकूर; रिकामे ठेवल्यास पृष्ठाची भाषा",
+        "options": {
+          "": "पृष्ठाची भाषा"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI पत्ता",
+        "description": "फक्त की न लागणाऱ्या, स्वतः होस्ट केलेल्या PokeAPI प्रतीसाठी (कार्डे वाचकांच्या ब्राउझरमध्ये लोड होतात)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Կարծիք էջի մասին",
+    "description": "Հարցնում է ընթերցողներին՝ արդյոք էջն օգնեց, և նրանց պատասխանն ուղարկում կայքի թիմին"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Հարց",
+        "description": "Դատարկի դեպքում՝ կայքի հարցը"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "«Այո» կոճակ",
+        "description": "Դատարկի դեպքում՝ կայքի պիտակը"
+      },
+      {
+        "attribute": "no-label",
+        "title": "«Ոչ» կոճակ",
+        "description": "Դատարկի դեպքում՝ կայքի պիտակը"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Թաքցնել մեկնաբանության դաշտը"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Թույլ տալ ընթերցողին նույն այցի ընթացքում կրկին պատասխանել"
+      }
+    ]
+  }
+}

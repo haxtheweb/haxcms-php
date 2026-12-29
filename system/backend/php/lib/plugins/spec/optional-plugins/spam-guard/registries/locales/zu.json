@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Isivikelo se-spam",
+  "plugin.description": "Yenqaba amazwana anezixhumanisi eziningi kakhulu futhi ibambe anamagama avinjelwe ukuze abuyekezwe.",
+  "settings.maxLinks.title": "Izixhumanisi ezivunyelwe emazwaneni",
+  "settings.blockedWords.title": "Bamba amazwana aqukethe",
+  "settings.blockedWords.description": "Igama elilodwa noma ibinzana emugqeni ngamunye; amazwana afanayo alinda ukubuyekezwa"
+}

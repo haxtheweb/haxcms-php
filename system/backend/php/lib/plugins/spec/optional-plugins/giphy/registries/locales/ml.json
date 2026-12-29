@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ Giphy-ൽ തിരഞ്ഞ് ആനിമേറ്റഡ് ചിത്രങ്ങൾ ചേർക്കുക. API കീ സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "Giphy API കീ",
+  "settings.apiKey.description": "സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല"
+}

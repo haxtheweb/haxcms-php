@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Spurnarkanning",
+    "description": "Ein spurningur uttan rætt svar, har endamálið er at síggja, hvussu øll svaraðu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Spurningur",
+        "description": "Tað, sum øll verða spurd um. Einki svar er tað rætta."
+      },
+      {
+        "property": "options",
+        "title": "Møguleikar",
+        "description": "Møguleikarnir at atkvøða um. Legg í minsta lagi tveir afturat.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Møguleiki"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Úrslitini síggjast",
+        "description": "Nær ein næmingur sær, hvussu øll atkvøddu.",
+        "options": {
+          "after": "Eftir at hava atkvøtt",
+          "closed": "Tá ið spurnarkanningin er liðug",
+          "never": "Bert lærarin"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Endar",
+        "description": "Dagur og tíð, tá ið atkvøðugreiðslan steðgar. Lat standa tómt fyri eina spurnarkanning, sum verður verandi opin."
+      },
+      {
+        "property": "allowChange",
+        "title": "Loyv at broyta atkvøðu",
+        "description": "Lat ein næming broyta sína atkvøðu í somu vitjan."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adressa til úrslit",
+        "description": "Lat standa tómt á einari HAXcms-heimasíðu: íbótin Skjót spurnarkanning fyllir sína egnu adressu út. Annars ein http- ella https-adressa, sum telur atkvøður og svarar við samanteljingunum."
+      }
+    ]
+  }
+}

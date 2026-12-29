@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "在编辑器中搜索 Unsplash 并插入开放授权的照片。访问密钥只保留在服务器上。",
+  "settings.apiKey.title": "Unsplash 访问密钥",
+  "settings.apiKey.description": "存储在服务器上；绝不发送给浏览器"
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importér front matter (YAML, TOML, JSON)",
+  "plugin.description": "Læser sidernes front matter og webstedets konfiguration (YAML, TOML eller JSON) som data til webstedsimportørerne."
+}

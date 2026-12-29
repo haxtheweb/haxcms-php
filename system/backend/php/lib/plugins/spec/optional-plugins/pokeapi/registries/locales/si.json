@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "සංස්කාරකයෙන්ම Pokémon සොයා, සංඛ්‍යාලේඛන, හැකියාවන් සහ හඬවල් සහිත අන්තර්ක්‍රියාකාරී කාඩ්පත් ලෙස ඇතුළු කරන්න.",
+  "settings.apiBase.title": "PokeAPI ලිපිනය",
+  "settings.apiBase.description": "ඔබ PokeAPI හි තමන්ගේම පිටපතක් ධාවනය නොකරන්නේ නම් https://pokeapi.co/api/v2 ලෙසම තබන්න",
+  "settings.apiKey.title": "දර්පණ යතුර",
+  "settings.apiKey.description": "යතුරක් ඉල්ලන, ස්වයං-සත්කාරක දර්පණයක් සඳහා පමණි. PokeAPI හට යතුරක් අවශ්‍ය නැත. සේවාදායකයේ ගබඩා කරන අතර දර්පණයට පමණක් යවයි",
+  "settings.apiKeyHeader.title": "දර්පණ යතුර් header",
+  "settings.apiKeyHeader.description": "දර්පණය යතුර කියවන ඉල්ලීම් header එක",
+  "settings.cacheHours.title": "Pokémon ලැයිස්තුව තබා ගන්නා කාලය (පැය)",
+  "settings.cacheHours.description": "හැඹිලිගත කරන ලෙස PokeAPI යෙදුම්වලින් ඉල්ලයි. ගබඩා කළ ලැයිස්තුව මෙතරම් පැරණි වන තෙක් සෙවීම් එය භාවිත කරයි"
+}

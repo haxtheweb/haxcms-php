@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Görüşler",
+  "plugin.description": "Islendik sahypa görkezip biler ýaly, saýtyň sahypalarynyň, bellikleriniň we beýleki çeşmeleriniň sanawlaryny saklaýar.",
+  "plugin.staticFallback": "Statik nusgalar soňky neşirde bolan zady görkezýär.",
+  "admin.panel.title": "Görüşler",
+  "admin.panel.group": "Mazmun",
+  "dashboard.views-menu.label": "Görüşler"
+}

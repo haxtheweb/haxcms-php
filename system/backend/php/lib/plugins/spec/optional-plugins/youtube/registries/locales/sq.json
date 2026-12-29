@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Kërkoni në YouTube nga redaktori dhe futni video, dhe shihni kohëzgjatjen dhe titrat e tyre te Raportet. Çelësi API qëndron në server.",
+  "settings.apiKey.title": "Çelësi i YouTube Data API",
+  "settings.apiKey.description": "Nga konsola e Google Cloud (YouTube Data API v3). Mbahet në server; nuk u dërgohet kurrë shfletuesve."
+}

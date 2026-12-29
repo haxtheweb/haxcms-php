@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Imisitho",
+  "plugin.description": "Igcina imisitho neendawo zayo zesayithi ndaweni nye, izibonise kulo naliphi na iphepha kwaye ivumele abantu babhalisele kwikhalenda yabo.",
+  "plugin.staticFallback": "Iikopi ezingaguqukiyo zibonisa imisitho kwaye ziphatha iifayile zekhalenda njengoko zazinjalo ekupapasheni kokugqibela; ukuhlela imisitho kufuna iseva.",
+  "settings.timeZone.title": "Indawo yexesha",
+  "settings.timeZone.description": "Indawo amaxesha abhalwa kuyo aze aboniswe ngayo, njenge-America/New_York",
+  "admin.panel.title": "Imisitho",
+  "admin.panel.group": "Umxholo"
+}

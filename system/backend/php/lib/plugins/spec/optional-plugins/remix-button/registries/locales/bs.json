@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Dugme „Remiksuj s HAX-om“",
+  "plugin.description": "Dodaje dugme „Remiksuj s HAX-om“ u podnožje svake stranice, tako da posjetioci mogu otvoriti kopiju sajta u HAX-u kada to licenca dozvoljava.",
+  "plugin.enableOptions.region.title": "Gdje se dugme nalazi",
+  "plugin.enableOptions.region.description": "Područje podnožja u temi sajta. Većina tema ima glavno podnožje; neke imaju i drugo.",
+  "plugin.enableOptions.region.options.footerPrimary": "Podnožje",
+  "plugin.enableOptions.region.options.footerSecondary": "Drugo podnožje"
+}

@@ -1,0 +1,17 @@
+{
+  "comments": "Izohlar",
+  "noneYet": "Hozircha izohlar yoʻq.",
+  "someone": "Kimdir",
+  "waiting": "Tekshiruv kutilmoqda",
+  "afterApproval": "Ismingiz va izohingiz muharrir tasdiqlagach shu yerda koʻrinadi.",
+  "post": "Izohni yuborish",
+  "add": "Izoh qoʻshish",
+  "yourName": "Ismingiz",
+  "leaveEmpty": "Buni boʻsh qoldiring",
+  "nameFirst": "Avval ismingizni kiriting.",
+  "commentFirst": "Avval izoh yozing.",
+  "notReached": "Bu saytga yetib bormadi. Ulanishni tekshirib, qayta urinib koʻring.",
+  "notTaken": "Sayt hozir izohingizni qabul qila olmadi. Birozdan keyin qayta urinib koʻring.",
+  "thanksWaiting": "Rahmat. Izohingiz tekshiruv kutmoqda.",
+  "posted": "Izohingiz joylandi."
+}

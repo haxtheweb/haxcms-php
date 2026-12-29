@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP 访问",
+  "plugin.description": "让你批准的 AI 代理通过 MCP 使用此 HAXcms；除非你允许更改，否则为只读。",
+  "settings.serverUrl.title": "MCP 服务器 URL",
+  "settings.serverUrl.description": "你的 haxcms-mcp 服务器的公开 URL。令牌仅针对此地址签发",
+  "settings.readOnly.title": "代理只能读取",
+  "settings.readOnly.description": "默认开启。关闭后，你批准的代理可以更改、创建和删除内容，且每一项操作都需要你另行批准"
+}

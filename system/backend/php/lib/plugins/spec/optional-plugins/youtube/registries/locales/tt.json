@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Мөхәррирдән YouTube'та эзләү һәм видеолар өстәү, аларның озынлыгын һәм субтитрларын «Хисаплар»да күрү. API ачкычы серверда кала.",
+  "settings.apiKey.title": "YouTube Data API ачкычы",
+  "settings.apiKey.description": "Google Cloud консоленнән (YouTube Data API v3). Серверда саклана; браузерларга беркайчан да җибәрелми."
+}

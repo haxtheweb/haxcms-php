@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "辣编辑器里寻 Giphy、插动图。API 密钥只留辣服务器上。",
+  "settings.apiKey.title": "Giphy API 密钥",
+  "settings.apiKey.description": "存辣服务器上；从来勿发拨浏览器"
+}

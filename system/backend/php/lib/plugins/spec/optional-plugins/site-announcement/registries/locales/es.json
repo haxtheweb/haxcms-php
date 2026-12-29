@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Anuncio del sitio",
+  "plugin.description": "Muestra una línea de noticias en la parte superior de cada página de un sitio, con cualquier tema, hasta una fecha final; los visitantes pueden cerrarla.",
+  "settings.title.title": "Título",
+  "settings.title.description": "Entradilla en negrita, texto sin formato (hasta 120 caracteres).",
+  "settings.text.title": "Texto",
+  "settings.text.description": "El anuncio, texto sin formato (hasta 500 caracteres).",
+  "settings.link.title": "Enlace",
+  "settings.link.description": "Opcional. http(s), mailto o una ruta de este sitio.",
+  "settings.linkText.title": "Texto del enlace",
+  "settings.linkText.description": "De forma predeterminada, «Más información».",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutro",
+  "settings.variant.options.success": "Éxito",
+  "settings.variant.options.warning": "Advertencia",
+  "settings.variant.options.danger": "Peligro",
+  "settings.ends.title": "Mostrar hasta",
+  "settings.ends.description": "Último día en que se muestra (YYYY-MM-DD). Vacío: hasta que se quite."
+}

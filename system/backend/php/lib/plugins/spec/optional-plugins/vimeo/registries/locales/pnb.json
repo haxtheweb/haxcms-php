@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ایڈیٹر توں Vimeo تے لبھو تے ویڈیوز پاؤ۔ رسائی ٹوکن سرور تے ای رہندا اے۔",
+  "settings.apiKey.title": "Vimeo رسائی ٹوکن",
+  "settings.apiKey.description": "سرور تے محفوظ ہوندی اے؛ براؤزراں نوں کدے نہیں گھلی جاندی"
+}

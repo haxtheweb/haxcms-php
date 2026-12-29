@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Увоз из LMS-а (Common Cartridge)",
+  "plugin.description": "Претвара извоз курса у формату Common Cartridge (.imscc) из Canvas-а или другог LMS-а у нови сајт."
+}

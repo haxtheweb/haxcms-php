@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Faallooyin",
+  "plugin.description": "Wuxuu u oggolaadaa akhristayaasha inay faallo ka bixiyaan dhammaadka bogga. Faallooyinka booqdayaashu waxay sugayaan ilaa tifaftire ansixiyo.",
+  "plugin.staticFallback": "Nuqullada aan isbeddelin waxay muujiyaan faallooyinka la ansixiyay sidii ay ahaayeen waqtigii daabacaadda; dirista iyo kormeerka faallooyinku waxay u baahan yihiin server-ka.",
+  "settings.guestComments.title": "Booqdayaashu way faallayn karaan",
+  "settings.guestComments.description": "Dadka aan gelin magac ayay ku faallayn karaan. Faallooyinkoodu mar walba waxay sugaan dib-u-eegis",
+  "settings.moderation.title": "Faallooyinka cusub u hay dib-u-eegis",
+  "settings.moderation.description": "Faallooyinka dadka galay ee aan tifaftirayaal ahayn iyaguna way sugaan",
+  "settings.anonymousRead.title": "Booqdayaashu way akhrin karaan faallooyinka",
+  "settings.anonymousRead.description": "Dadka aan gelin waxay arkaan faallooyinka la ansixiyay",
+  "settings.snapshot.title": "Faallooyinka la ansixiyay ku dar bogagga la daabacay",
+  "settings.snapshot.description": "Martigelinta nuqullada aan isbeddelin waxay muujisaa faallooyinka sidii ay ahaayeen waqtigii daabacaadda",
+  "settings.maxPerHour.title": "Faallooyinka booqdayaasha saacaddii",
+  "settings.maxPerHour.description": "Inta ugu badan ee goobta oo dhan ay saacad qaadato; 0 macnaheedu waa xad la'aan",
+  "admin.panel.title": "Faallooyin",
+  "admin.panel.group": "Nuxur"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Digwyddiadau",
+    "description": "Digwyddiadau'r wefan hon: yr hyn sydd ar y gweill, agenda, mis neu un digwyddiad, bob amser yn gyfredol."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Pennawd",
+        "description": "Beth yw enw'r amserlen hon."
+      },
+      {
+        "property": "layout",
+        "title": "Cynllun",
+        "description": "Rhestr fer yw Ar y gweill; mae agenda yn grwpio digwyddiadau fesul diwrnod; calendr yw mis.",
+        "options": {
+          "upcoming": "Ar y gweill",
+          "agenda": "Agenda",
+          "month": "Mis",
+          "event": "Un digwyddiad"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grŵp",
+        "description": "Y tîm, yr adran neu'r trywydd hwn yn unig, wedi'i ysgrifennu fel ar y sgrin Digwyddiadau. Os yw'n wag, dangosir pob un."
+      },
+      {
+        "property": "category",
+        "title": "Categori",
+        "description": "Y categori hwn yn unig. Os yw'n wag, dangosir pob un."
+      },
+      {
+        "property": "limit",
+        "title": "Faint",
+        "description": "Y nifer fwyaf o ddigwyddiadau i'w rhestru ar unwaith."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Digwyddiad",
+        "description": "Ar gyfer Un digwyddiad: ei id. Os yw'n wag, dangosir yr un nesaf."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Cuddio'r ddolen danysgrifio"
+      }
+    ]
+  }
+}

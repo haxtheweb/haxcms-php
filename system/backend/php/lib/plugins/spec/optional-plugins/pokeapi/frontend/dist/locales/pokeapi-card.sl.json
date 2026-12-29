@@ -1,0 +1,17 @@
+{
+  "loading": "Nalaganje: {name} …",
+  "error": "Ni bilo mogoče naložiti »{name}«. Preverite ime ali številko.",
+  "empty": "Izberite Pokémona po imenu ali številki.",
+  "hp": "HP",
+  "number": "Številka {n}",
+  "artwork": "Ilustracija: {name}",
+  "showBack": "Prikaži statistiko",
+  "showFront": "Prikaži sprednjo stran",
+  "cry": "Predvajaj oglašanje",
+  "stats": "Osnovna statistika",
+  "abilities": "Sposobnosti",
+  "hidden": "skrita",
+  "height": "Višina",
+  "weight": "Teža",
+  "types": "Vrste"
+}

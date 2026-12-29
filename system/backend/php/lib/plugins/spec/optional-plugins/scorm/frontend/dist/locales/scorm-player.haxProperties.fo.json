@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM-skeið",
+    "description": "Ein SCORM-undirvísingartími, sum verður spældur á síðuni og goymir staðið og úrslitið hjá hvørjum næmingi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Heiti",
+        "description": "Verður víst omanfyri skeiðið. Lat standa tómt fyri heitið, sum pakkin sjálvur hevur."
+      },
+      {
+        "property": "shape",
+        "title": "Skap",
+        "description": "Skapið á økinum, sum skeiðið verður spælt í.",
+        "options": {
+          "wide": "Breitt (16:9)",
+          "classic": "Klassiskt (4:3)",
+          "tall": "Høgt, til eitt skeið, sum skal rullast"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Eyðkenni hjá skeiði",
+        "description": "Hvørt av SCORM-skeiðunum hjá heimasíðuni verður víst her. Legg eitt afturat úr Merlin við “Legg SCORM-skeið afturat”."
+      }
+    ]
+  }
+}

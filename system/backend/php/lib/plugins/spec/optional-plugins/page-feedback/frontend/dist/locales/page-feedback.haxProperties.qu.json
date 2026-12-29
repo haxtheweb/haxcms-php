@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "P'anqamanta yuyayniyki",
+    "description": "Ñawinchaqkunata tapun p'anqa yanapasqanmanta, kutichiynintataq kiti equipoman apachin"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Tapukuy",
+        "description": "Ch'usaq kaptinqa kitipa tapukuynin"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Arí butón",
+        "description": "Ch'usaq kaptinqa kitipa etiquetan"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Mana butón",
+        "description": "Ch'usaq kaptinqa kitipa etiquetan"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Rimariy cajata pakay"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Ñawinchaqta kikin watukuypi hukmanta kutichiyta saqiy"
+      }
+    ]
+  }
+}

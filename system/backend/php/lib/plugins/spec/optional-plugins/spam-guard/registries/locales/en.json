@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spam guard",
+  "plugin.description": "Refuses comments with too many links and holds ones with blocked words for review.",
+  "settings.maxLinks.title": "Links allowed in a comment",
+  "settings.blockedWords.title": "Hold comments containing",
+  "settings.blockedWords.description": "One word or phrase per line; matching comments wait for review"
+}

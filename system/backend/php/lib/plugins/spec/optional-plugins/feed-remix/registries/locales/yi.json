@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "ברענגט צוזאַמען אין איין בליק די נײַסטע פּאָסטן פון RSS און Atom פידס פון אַנדערע וועבזייטלעך.",
+  "plugin.staticFallback": "סטאַטישע קאָפּיעס ווייַזן וואָס איז געווען בײַ דער לעצטער פֿאַרעפֿנטלעכונג.",
+  "settings.feeds.title": "פידס",
+  "settings.feeds.description": "דער אַדרעס פון איין RSS אָדער Atom פיד אויף יעדער שורה",
+  "settings.minutes.title": "מינוטן צווישן קאָנטראָלן",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "אינהאַלט"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "ការស្ទង់មតិរហ័ស",
+  "plugin.description": "ប្លុកស្ទង់មតិដែលរាប់សំឡេងឆ្នោតលើម៉ាស៊ីនមេ ដោយបង្ហាញលទ្ធផលដល់អ្នកសិក្សាពេលការស្ទង់មតិអនុញ្ញាត និងឲ្យអ្នកកែសម្រួលកំណត់ឡើងវិញ។",
+  "plugin.staticFallback": "ច្បាប់ចម្លងឋិតិវន្តនៅតែបង្ហាញការស្ទង់មតិ និងរក្សាសំឡេងឆ្នោតរបស់អ្នកអានក្នុងកម្មវិធីរុករកនោះ; ការរាប់សំឡេង និងការបង្ហាញលទ្ធផលត្រូវការម៉ាស៊ីនមេ។",
+  "settings.anonymousVoting.title": "ឲ្យភ្ញៀវចូលមើលបោះឆ្នោតដោយមិនចាំបាច់ចូលគណនី",
+  "settings.anonymousVoting.description": "បើក៖ កម្មវិធីរុករករបស់ភ្ញៀវទទួលបានកូនសោចៃដន្យ ដើម្បីឲ្យកម្មវិធីរុករកមួយរាប់តែម្ដង (រក្សាទុកជា hash ប៉ុណ្ណោះ)។ បិទ៖ មានតែអ្នកដែលបានចូលគណនីអាចបោះឆ្នោតបាន",
+  "settings.maxPerHour.title": "ចំនួនសំឡេងឆ្នោតច្រើនបំផុតក្នុងមួយម៉ោង",
+  "settings.maxPerHour.description": "ការការពារកុំឲ្យផ្ញើលើសលប់សម្រាប់គេហទំព័រទាំងមូល ដោយរាប់ដោយមិនកត់ត្រាថានរណាបោះឆ្នោត។ 0 គឺបិទវា",
+  "admin.panel.title": "ការស្ទង់មតិរហ័ស",
+  "admin.panel.group": "ខ្លឹមសារ",
+  "dashboard.quick-poll-clear.label": "ជម្រះសំឡេងឆ្នោតស្ទង់មតិ",
+  "dashboard.quick-poll-clear.action.confirm": "ជម្រះសំឡេងឆ្នោតទាំងអស់ក្នុងការស្ទង់មតិលើទំព័រនេះឬ? មនុស្សអាចបោះឆ្នោតម្ដងទៀតបន្ទាប់ពីនោះ។",
+  "dashboard.quick-poll-clear.action.done": "បានជម្រះសំឡេងឆ្នោត {{cleared}}",
+  "dashboard.quick-poll-insights.label": "ការស្ទង់មតិ",
+  "dashboard.quick-poll-insights.action.title": "លទ្ធផលស្ទង់មតិ",
+  "dashboard.quick-poll-insights.action.sections.0.title": "ការស្ទង់មតិដែលមានសំឡេងឆ្នោត"
+}

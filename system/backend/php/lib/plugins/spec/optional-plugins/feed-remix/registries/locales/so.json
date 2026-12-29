@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Waxay isku keentaa qoraalladii ugu dambeeyay ee quudinta RSS iyo Atom ee goobaha kale hal muuqaal.",
+  "plugin.staticFallback": "Koobiyada taagan waxay tusaan wixii jiray daabacaaddii ugu dambaysay.",
+  "settings.feeds.title": "Quudinno",
+  "settings.feeds.description": "Cinwaanka hal quudin RSS ama Atom ah sadar kasta",
+  "settings.minutes.title": "Daqiiqadaha u dhexeeya hubinta",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Nuxur"
+}

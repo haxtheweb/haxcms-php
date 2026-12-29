@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "חיפוש ב-Vimeo מתוך העורך והוספת סרטונים. אסימון הגישה נשאר בשרת.",
+  "settings.apiKey.title": "אסימון גישה של Vimeo",
+  "settings.apiKey.description": "נשמר בשרת; לעולם לא נשלח לדפדפנים"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Visualitzacions",
+  "plugin.description": "Desa llistes de pàgines, etiquetes i altres fonts del lloc perquè qualsevol pàgina les pugui mostrar.",
+  "plugin.staticFallback": "Les còpies estàtiques mostren el que hi havia en l'última publicació.",
+  "admin.panel.title": "Visualitzacions",
+  "admin.panel.group": "Contingut",
+  "dashboard.views-menu.label": "Visualitzacions"
+}

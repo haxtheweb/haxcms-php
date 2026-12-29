@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Планіроўшчык публікацыі",
+  "plugin.description": "Публікуе старонкі і здымае іх з публікацыі ў зададзены аўтарамі час.",
+  "settings.timeZone.title": "Часавы пояс",
+  "settings.timeZone.description": "Пояс, у якім указаны ўведзены вамі час, напрыклад America/New_York",
+  "admin.panel.title": "Планіроўшчык публікацыі",
+  "admin.panel.group": "Змесціва"
+}

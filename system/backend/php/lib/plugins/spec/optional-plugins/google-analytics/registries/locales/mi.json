@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Ka tāpiri i Google Analytics ki ngā whārangi kua whakaputaina i muri i te whakaaetanga a te manuhiri, mā te id ine kua tautuhia mō ia pae.",
+  "settings.measurementId.title": "ID Google Analytics",
+  "settings.measurementId.description": "Tō id ine (G-XXXXXXXXXX, he UA-XXXXX-Y tawhito rānei). Ka utaina a Analytics i muri anake i te whakaaetanga a ngā manuhiri."
+}

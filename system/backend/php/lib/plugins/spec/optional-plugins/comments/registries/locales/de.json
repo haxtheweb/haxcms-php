@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentare",
+  "plugin.description": "Lässt Lesende am Ende einer Seite kommentieren. Kommentare von Besuchern warten, bis die Redaktion sie freigibt.",
+  "plugin.staticFallback": "Statische Kopien zeigen die freigegebenen Kommentare mit dem Stand der Veröffentlichung; zum Schreiben und Moderieren ist der Server nötig.",
+  "settings.guestComments.title": "Besucher können kommentieren",
+  "settings.guestComments.description": "Nicht angemeldete Personen können mit einem Namen kommentieren. Ihre Kommentare warten immer auf Prüfung",
+  "settings.moderation.title": "Neue Kommentare zur Prüfung zurückhalten",
+  "settings.moderation.description": "Kommentare von Angemeldeten ohne Redaktionsrechte warten ebenfalls",
+  "settings.anonymousRead.title": "Besucher können Kommentare lesen",
+  "settings.anonymousRead.description": "Nicht angemeldete Personen sehen freigegebene Kommentare",
+  "settings.snapshot.title": "Freigegebene Kommentare in veröffentlichte Seiten aufnehmen",
+  "settings.snapshot.description": "Beim statischen Hosting erscheinen die Kommentare mit dem Stand der Veröffentlichung",
+  "settings.maxPerHour.title": "Besucherkommentare pro Stunde",
+  "settings.maxPerHour.description": "So viele nimmt die gesamte Website höchstens pro Stunde an; 0 für keine Begrenzung",
+  "admin.panel.title": "Kommentare",
+  "admin.panel.group": "Inhalt"
+}

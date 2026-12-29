@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "ಸಂಪಾದಕದಿಂದಲೇ Flickr ನಲ್ಲಿ ಹುಡುಕಿ, ಪರವಾನಗಿ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿದ ಫೋಟೊಗಳನ್ನು ಸೇರಿಸಿ. API ಕೀ ಸರ್ವರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+  "settings.apiKey.title": "Flickr API ಕೀ",
+  "settings.apiKey.description": "ಸರ್ವರ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ; ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ"
+}

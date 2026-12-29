@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS 및 Atom 피드",
+  "plugin.description": "최신 페이지가 담긴 rss.xml과 atom.xml을 게시하여 독자가 사이트 소식을 받아 볼 수 있게 합니다.",
+  "settings.limit.title": "피드에 넣을 페이지 수",
+  "settings.limit.description": "생성일 기준 최신 페이지",
+  "settings.fullContent.title": "Atom에 페이지 전체 내용 포함",
+  "settings.fullContent.description": "끄면 Atom에는 요약만 담깁니다"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Брза анкета",
+  "plugin.description": "Блок со анкета чии гласови се бројат на серверот, со резултати за учениците кога анкетата дозволува и ресетирање за уредниците.",
+  "plugin.staticFallback": "Статичните копии сепак ја прикажуваат анкетата и го чуваат гласот на читателот во тој прелистувач; за броење гласови и прикажување резултати е потребен серверот.",
+  "settings.anonymousVoting.title": "Дозволи посетителите да гласаат без најавување",
+  "settings.anonymousVoting.description": "Вклучено: прелистувачот на посетителот добива случаен клуч за еден прелистувач да се брои еднаш (се чува само како хеш). Исклучено: можат да гласаат само најавени луѓе",
+  "settings.maxPerHour.title": "Најмногу гласови на час",
+  "settings.maxPerHour.description": "Заштита на целиот сајт од преплавување, со броење без да се бележи кој гласал. 0 ја исклучува",
+  "admin.panel.title": "Брза анкета",
+  "admin.panel.group": "Содржина",
+  "dashboard.quick-poll-clear.label": "Исчисти ги гласовите од анкетите",
+  "dashboard.quick-poll-clear.action.confirm": "Да се исчистат ли сите гласови во анкетите на оваа страница? Потоа луѓето можат да гласаат повторно.",
+  "dashboard.quick-poll-clear.action.done": "Исчистени гласови: {{cleared}}",
+  "dashboard.quick-poll-insights.label": "Анкети",
+  "dashboard.quick-poll-insights.action.title": "Резултати од анкетата",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Анкети со гласови"
+}

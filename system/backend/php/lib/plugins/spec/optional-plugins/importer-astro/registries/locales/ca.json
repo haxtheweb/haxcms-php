@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importa des d'Astro",
+  "plugin.description": "Converteix un lloc d'Astro o Starlight (un repositori de GitHub o un zip d'aquest) en un lloc nou."
+}

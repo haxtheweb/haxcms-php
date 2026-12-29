@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importera från Grav",
+  "plugin.description": "Gör om en Grav-webbplats (ett GitHub-kodförråd eller en zip av ett) till en ny webbplats, en sida per sidmapp."
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "មតិព័ត៌មាន RSS និង Atom",
+  "plugin.description": "បោះពុម្ពផ្សាយ rss.xml និង atom.xml ដែលមានទំព័រថ្មីបំផុត ដើម្បីឲ្យអ្នកអានអាចតាមដានគេហទំព័រ។",
+  "settings.limit.title": "ចំនួនទំព័រក្នុងមតិព័ត៌មាន",
+  "settings.limit.description": "ទំព័រថ្មីបំផុតតាមកាលបរិច្ឆេទបង្កើត",
+  "settings.fullContent.title": "ខ្លឹមសារទំព័រពេញលេញក្នុង Atom",
+  "settings.fullContent.description": "បិទ៖ Atom មានតែសេចក្ដីសង្ខេប"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "MCP piekļuve",
+  "plugin.description": "Ļauj jūsu apstiprinātiem MI aģentiem izmantot šo HAXcms, izmantojot MCP – tikai lasīšanai, ja vien neatļaujat izmaiņas.",
+  "settings.serverUrl.title": "MCP servera URL",
+  "settings.serverUrl.description": "Jūsu haxcms-mcp servera publiskais URL. Piekļuves pilnvaras tiek izsniegtas tikai šai adresei",
+  "settings.readOnly.title": "Aģenti drīkst tikai lasīt",
+  "settings.readOnly.description": "Pēc noklusējuma ieslēgts. Izslēdziet, lai jūsu apstiprinātie aģenti varētu mainīt, veidot un dzēst saturu – katru no šīm darbībām tikai tad, ja apstiprināt arī to"
+}

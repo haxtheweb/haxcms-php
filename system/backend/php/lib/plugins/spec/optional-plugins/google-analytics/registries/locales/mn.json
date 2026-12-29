@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Зочин зөвшөөрсний дараа сайт бүрд тохируулсан хэмжилтийн ID-г ашиглан нийтлэгдсэн хуудсанд Google Analytics нэмнэ.",
+  "settings.measurementId.title": "Google Analytics-ийн дугаар",
+  "settings.measurementId.description": "Таны хэмжилтийн ID (G-XXXXXXXXXX эсвэл хуучин UA-XXXXX-Y). Analytics зөвхөн зочид зөвшөөрсний дараа ачаална."
+}

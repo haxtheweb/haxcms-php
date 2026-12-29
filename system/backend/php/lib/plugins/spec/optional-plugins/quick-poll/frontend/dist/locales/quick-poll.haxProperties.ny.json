@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Voti",
+    "description": "Funso lopanda yankho lolondola, pomwe cholinga ndi kuona mmene aliyense wayankhira."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Funso",
+        "description": "Zomwe aliyense akufunsidwa. Palibe yankho lolondola."
+      },
+      {
+        "property": "options",
+        "title": "Zosankha",
+        "description": "Zosankha zoti avotere. Onjezani zosachepera ziwiri.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Chosankha"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Zotsatira zimaonekera",
+        "description": "Nthawi yomwe wophunzira amaona mmene aliyense wavotera.",
+        "options": {
+          "after": "Pambuyo povota",
+          "closed": "Voti ikatsekedwa",
+          "never": "Mphunzitsi yekha"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Imatsekedwa",
+        "description": "Tsiku ndi nthawi yomwe kuvota kumatha. Siyani yopanda kanthu kuti voti ikhale yotsegula."
+      },
+      {
+        "property": "allowChange",
+        "title": "Lolani kusintha voti",
+        "description": "Lolani wophunzira asinthe voti yake paulendo womwewo."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adiresi ya zotsatira",
+        "description": "Siyani yopanda kanthu pa webusayiti ya HAXcms: pulagini ya Voti yofulumira imadzaza adiresi yake. Apo ayi, adiresi ya http kapena https yomwe imawerenga mavoti ndi kuyankha ndi chiwerengero chonse."
+      }
+    ]
+  }
+}

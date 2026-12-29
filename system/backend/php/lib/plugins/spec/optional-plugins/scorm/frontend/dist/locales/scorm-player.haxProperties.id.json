@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Kursus SCORM",
+    "description": "Pelajaran SCORM yang diputar di halaman serta menyimpan posisi dan hasil tiap pelajar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Judul",
+        "description": "Ditampilkan di atas kursus. Kosongkan untuk memakai judul bawaan paket."
+      },
+      {
+        "property": "shape",
+        "title": "Bentuk",
+        "description": "Bentuk area tempat kursus diputar.",
+        "options": {
+          "wide": "Lebar (16:9)",
+          "classic": "Klasik (4:3)",
+          "tall": "Tinggi, untuk kursus yang perlu digulir"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "ID kursus",
+        "description": "Kursus SCORM mana dari situs ini yang ditampilkan. Tambahkan dari Merlin dengan Tambahkan kursus SCORM."
+      }
+    ]
+  }
+}

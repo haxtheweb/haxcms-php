@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Komentoj",
+  "plugin.description": "Permesas al legantoj komenti ĉe la fino de paĝo. La komentoj de vizitantoj atendas, ĝis redaktanto aprobas ilin.",
+  "plugin.staticFallback": "Statikaj kopioj montras la aprobitajn komentojn tiaj, kiaj ili estis dum la publikigo; por afiŝado kaj moderigado necesas la servilo.",
+  "settings.guestComments.title": "Vizitantoj povas komenti",
+  "settings.guestComments.description": "Homoj, kiuj ne ensalutis, povas komenti kun nomo. Iliaj komentoj ĉiam atendas kontrolon",
+  "settings.moderation.title": "Reteni novajn komentojn por kontrolo",
+  "settings.moderation.description": "Ankaŭ atendas la komentoj de ensalutintoj, kiuj ne estas redaktantoj",
+  "settings.anonymousRead.title": "Vizitantoj povas legi komentojn",
+  "settings.anonymousRead.description": "Homoj, kiuj ne ensalutis, vidas la aprobitajn komentojn",
+  "settings.snapshot.title": "Inkluzivi aprobitajn komentojn en publikigitaj paĝoj",
+  "settings.snapshot.description": "Statika gastigado montras la komentojn tiaj, kiaj ili estis dum la publikigo",
+  "settings.maxPerHour.title": "Komentoj de vizitantoj hore",
+  "settings.maxPerHour.description": "La maksimumo, kiun la tuta retejo akceptas en unu horo; 0 por neniu limo",
+  "admin.panel.title": "Komentoj",
+  "admin.panel.group": "Enhavo"
+}

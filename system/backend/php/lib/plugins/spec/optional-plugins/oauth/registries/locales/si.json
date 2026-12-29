@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "වෙනත් යෙදුම්වලට පුද්ගලයෙකුගේ මුරපදය වෙනුවට, ඔවුන් අනුමත කරන, සීමිත විෂය පථයක් ඇති, අවලංගු කළ හැකි ටෝකන මගින් ඔවුන් වෙනුවෙන් ක්‍රියා කිරීමට ඉඩ දෙයි.",
+  "settings.issuer.title": "නිකුත්කරු URL",
+  "settings.issuer.description": "මෙම HAXcms හි පොදු මූලික URL (https://cms.example.edu). අවශ්‍යයි: කියවීමට core හි තවම පද්ධති මට්ටමේ පොදු URL එකක් නැත",
+  "settings.accessTokenMinutes.title": "ප්‍රවේශ ටෝකන වලංගු කාලය (මිනිත්තු)",
+  "settings.accessTokenMinutes.description": "හිතාමතාම කෙටියි; යෙදුම් ස්වයංක්‍රීයව නව එකක් ලබා ගනී",
+  "settings.refreshTokenDays.title": "නැවුම් කිරීමේ ටෝකන වලංගු කාලය (දින)",
+  "settings.refreshTokenDays.description": "සෑම භාවිතයකදීම නැවුම් කිරීමේ ටෝකනය ප්‍රතිස්ථාපනය වේ (භ්‍රමණය)",
+  "settings.dynamicRegistration.title": "යෙදුම්වලට තමන්ම ලියාපදිංචි වීමට ඉඩ දෙන්න",
+  "settings.dynamicRegistration.description": "RFC 7591. කල්තියා ලියාපදිංචි කළ නොහැකි සම්බන්ධක සඳහා අවශ්‍යයි; ඔබ තෝරන තෙක් අක්‍රියයි",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "පරිපාලනය"
+}

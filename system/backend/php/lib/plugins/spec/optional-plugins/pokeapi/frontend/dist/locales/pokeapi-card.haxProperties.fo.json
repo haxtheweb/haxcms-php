@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Pokémon-kort",
+    "description": "Eitt Pokémon sum samvirkið kort, sum vendir sær fyri at vísa tølini, frá PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Navn ella nummar (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Byrja á síðuni við tølum",
+        "description": "Lesarar kunnu framvegis venda kortinum"
+      },
+      {
+        "attribute": "lang",
+        "title": "Mál á orðunum á kortinum",
+        "description": "Nøvn, slag og spælitekstur; málið á síðuni, tá ið teigurin er tómur",
+        "options": {
+          "": "Málið á síðuni"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "PokeAPI-adressa",
+        "description": "Bert til eitt egið avrit av PokeAPI, sum ikki hevur brúk fyri lykli (kortini verða løðd í kaganum hjá lesarum)"
+      }
+    ]
+  }
+}

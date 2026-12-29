@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pātene \"Ranu anō me HAX\"",
+  "plugin.description": "Ka tāpiri i tētahi pātene \"Ranu anō me HAX\" ki te hiku o ia whārangi, kia taea ai e ngā manuhiri te whakatuwhera i tētahi kape o te pae i HAX ina whakaaetia e tōna raihana.",
+  "plugin.enableOptions.region.title": "Te wāhi mō te pātene",
+  "plugin.enableOptions.region.description": "Te wāhanga hiku o te kaupapa āhua o te pae. He hiku matua tō te nuinga o ngā kaupapa āhua; he hiku tuarua anō tō ētahi.",
+  "plugin.enableOptions.region.options.footerPrimary": "Hiku",
+  "plugin.enableOptions.region.options.footerSecondary": "Hiku tuarua"
+}

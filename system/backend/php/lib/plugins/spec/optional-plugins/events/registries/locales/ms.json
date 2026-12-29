@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Acara",
+  "plugin.description": "Menyimpan acara dan tempat acara sesebuah laman di satu tempat, memaparkannya pada mana-mana halaman dan membolehkan orang melanggan dalam kalendar mereka sendiri.",
+  "plugin.staticFallback": "Salinan statik memaparkan acara dan membawa fail kalendar sebagaimana adanya semasa terbitan terakhir; menyunting acara memerlukan pelayan.",
+  "settings.timeZone.title": "Zon waktu",
+  "settings.timeZone.description": "Zon yang digunakan untuk menaip dan memaparkan waktu, seperti America/New_York",
+  "admin.panel.title": "Acara",
+  "admin.panel.group": "Kandungan"
+}

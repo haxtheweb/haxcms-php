@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Fejléc-metaadatok importálása (YAML, TOML, JSON)",
+  "plugin.description": "Adatként olvassa be az oldalak fejléc-metaadatait és a webhely konfigurációját (YAML, TOML vagy JSON) a webhelyimportálók számára."
+}

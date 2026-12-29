@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed سکور",
+  "plugin.description": "SEO سیٹنگاں وچ رفتار، رسائی، چنگے طریقیاں تے SEO لئی Google دے Lighthouse سکور وکھاؤندا اے۔ اک مفت Google API کنجی دی لوڑ اے، جیہڑی سرور تے ای رہندی اے۔",
+  "settings.apiKey.title": "PageSpeed Insights API کنجی",
+  "settings.apiKey.description": "Google Cloud کنسول توں مفت: PageSpeed Insights API چالو کرو، فیر اک کنجی بناؤ۔ کنجی نوں اوسے API تیکر محدود کرو۔ سرور تے رکھی جاندی اے؛ براؤزراں نوں کدے نہیں گھلی جاندی۔"
+}

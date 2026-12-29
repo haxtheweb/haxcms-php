@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "V enem pogledu združi najnovejše objave iz virov RSS in Atom drugih spletnih mest.",
+  "plugin.staticFallback": "Statične kopije prikazujejo to, kar je bilo ob zadnji objavi.",
+  "settings.feeds.title": "Viri",
+  "settings.feeds.description": "Naslov enega vira RSS ali Atom v vsaki vrstici",
+  "settings.minutes.title": "Minute med preverjanji",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Vsebina"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tagaiskedyul ng pag-publish",
+  "plugin.description": "Nagpa-publish at nag-a-unpublish ng mga pahina sa mga oras na itinakda ng mga may-akda.",
+  "settings.timeZone.title": "Time zone",
+  "settings.timeZone.description": "Ang zone ng mga oras na tina-type mo, gaya ng America/New_York",
+  "admin.panel.title": "Tagaiskedyul ng pag-publish",
+  "admin.panel.group": "Nilalaman"
+}

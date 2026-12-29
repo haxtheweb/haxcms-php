@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ukuvota",
+    "description": "Umbuzo ongenayo impendulo eyiyona, lapho inhloso kuwukubona ukuthi wonke umuntu uphendule kanjani."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Umbuzo",
+        "description": "Lokho okubuzwa wonke umuntu. Ayikho impendulo eyiyona."
+      },
+      {
+        "property": "options",
+        "title": "Izinketho",
+        "description": "Okungakhethwa uma kuvotwa. Engeza okungenani okubili.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Inketho"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Imiphumela ivela",
+        "description": "Lapho umfundi ebona khona ukuthi wonke umuntu uvote kanjani.",
+        "options": {
+          "after": "Ngemva kokuvota",
+          "closed": "Ngemva kokuvalwa kokuvota",
+          "never": "Uthisha kuphela"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Kuvalwa",
+        "description": "Usuku nesikhathi ukuvota okuma ngaso. Shiya kungenalutho ukuze ukuvota kuhlale kuvuliwe."
+      },
+      {
+        "property": "allowChange",
+        "title": "Vumela ukushintsha ivoti",
+        "description": "Vumela umfundi ashintshe ivoti lakhe ekuvakasheni okufanayo."
+      },
+      {
+        "property": "endpoint",
+        "title": "Ikheli lemiphumela",
+        "description": "Lishiye lingenalutho esayithini le-HAXcms: i-plugin ethi Ukuvota okusheshayo ifaka ikheli layo. Uma kungenjalo, ikheli le-http noma le-https elibala amavoti liphendule ngezibalo eziphelele."
+      }
+    ]
+  }
+}

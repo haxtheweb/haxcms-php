@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Ndemanga",
+  "plugin.description": "Imalola owerenga kupereka ndemanga kumapeto kwa tsamba. Ndemanga za alendo zimadikira mpaka mkonzi azivomereze.",
+  "plugin.staticFallback": "Makope osasintha amaonetsa ndemanga zovomerezedwa mmene zinalili panthawi yosindikiza; kutumiza ndi kuyang'anira ndemanga kumafuna seva.",
+  "settings.guestComments.title": "Alendo atha kupereka ndemanga",
+  "settings.guestComments.description": "Anthu omwe sanalowe atha kupereka ndemanga ndi dzina. Ndemanga zawo zimadikira kuunikidwa nthawi zonse",
+  "settings.moderation.title": "Sungani ndemanga zatsopano kuti ziunikidwe",
+  "settings.moderation.description": "Ndemanga za anthu olowa omwe si akonzi zimadikiranso",
+  "settings.anonymousRead.title": "Alendo atha kuwerenga ndemanga",
+  "settings.anonymousRead.description": "Anthu omwe sanalowe amaona ndemanga zovomerezedwa",
+  "settings.snapshot.title": "Ikani ndemanga zovomerezedwa m'masamba osindikizidwa",
+  "settings.snapshot.description": "Kusunga kosasintha kumaonetsa ndemanga mmene zinalili panthawi yosindikiza",
+  "settings.maxPerHour.title": "Ndemanga za alendo pa ola limodzi",
+  "settings.maxPerHour.description": "Chiwerengero chachikulu chomwe webusayiti yonse imalandira pa ola limodzi; 0 kuti pasakhale malire",
+  "admin.panel.title": "Ndemanga",
+  "admin.panel.group": "Zomwe zili mkati"
+}

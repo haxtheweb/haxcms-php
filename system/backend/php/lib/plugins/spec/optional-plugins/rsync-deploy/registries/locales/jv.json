@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Deploy rsync",
+  "plugin.description": "Nyalin situs menyang server web sampeyan dhewe nganggo rsync, saka tombol Deploy now utawa sawise saben nyimpen.",
+  "settings.target.title": "Tujuan",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Kunci pribadi SSH",
+  "settings.privateKey.description": "Mung disimpen ing server lan ora dituduhake maneh",
+  "settings.deployOnCommit.title": "Deploy sawise saben nyimpen",
+  "settings.deployOnCommit.description": "Nyalin situs saben ana owah-owahan sing disimpen",
+  "settings.dryRun.title": "Uji coba",
+  "settings.dryRun.description": "Tuduhake apa sing bakal disalin tanpa nyalin",
+  "admin.panel.title": "Deploy rsync",
+  "admin.panel.group": "Penerbitan"
+}

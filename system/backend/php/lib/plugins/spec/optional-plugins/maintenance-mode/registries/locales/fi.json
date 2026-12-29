@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Huoltotila",
+  "plugin.description": "Näyttää kävijöille huoltosivun ja keskeyttää laajennusten toiminnot ja ajastetut tehtävät, kun ylläpitäjät työskentelevät.",
+  "settings.on.title": "Huoltotila käytössä",
+  "settings.message.title": "Viesti kävijöille",
+  "settings.pauseJobs.title": "Keskeytä ajastetut tehtävät"
+}

@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Pōti",
+    "description": "He pātai kāore he whakautu tika, ko te mea nui kia kitea i pēhea te whakautu a te katoa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Pātai",
+        "description": "Te mea e pātaia ana ki te katoa. Kāore he whakautu tika."
+      },
+      {
+        "property": "options",
+        "title": "Kōwhiringa",
+        "description": "Ngā kōwhiringa hei pōti. Tāpiritia kia rua neke atu.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Kōwhiringa"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Ka puta ngā hua",
+        "description": "Te wā e kite ai te ākonga i pēhea te pōti a te katoa.",
+        "options": {
+          "after": "I muri i te pōtitanga",
+          "closed": "I muri i te katinga o te pōti",
+          "never": "Kaiako anake"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Ka kati",
+        "description": "Te rā me te wā e mutu ai te pōtitanga. Waiho kia takoto kau kia tuwhera tonu ai te pōti."
+      },
+      {
+        "property": "allowChange",
+        "title": "Tukua te panoni pōti",
+        "description": "Tukua te ākonga kia panoni i tana pōti i te toronga kotahi."
+      },
+      {
+        "property": "endpoint",
+        "title": "Wāhitau hua",
+        "description": "Waiho kia takoto kau i tētahi pae HAXcms: mā te mono Pōti tere e whakauru tōna ake wāhitau. Ki te kore, he wāhitau http, https rānei e tatau ana i ngā pōti, e whakahoki ana i ngā tapeke."
+      }
+    ]
+  }
+}

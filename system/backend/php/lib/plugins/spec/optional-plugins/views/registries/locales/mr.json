@@ -1,0 +1,8 @@
+{
+  "plugin.title": "व्ह्यूज",
+  "plugin.description": "साइटची पृष्ठे, टॅग आणि इतर स्रोतांच्या याद्या जतन करते, जेणेकरून कोणतेही पृष्ठ त्या दाखवू शकेल.",
+  "plugin.staticFallback": "स्थिर प्रती शेवटच्या प्रकाशनाच्या वेळी जे होते ते दाखवतात.",
+  "admin.panel.title": "व्ह्यूज",
+  "admin.panel.group": "सामग्री",
+  "dashboard.views-menu.label": "व्ह्यूज"
+}

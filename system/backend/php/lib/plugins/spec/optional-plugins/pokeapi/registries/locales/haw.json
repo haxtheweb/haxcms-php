@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "E huli i nā Pokémon mai ka mea hoʻoponopono a hoʻokomo iā lākou ma ke ʻano he kāleka pāʻani me nā helu, nā mākau a me nā leo.",
+  "settings.apiBase.title": "Helu wahi PokeAPI",
+  "settings.apiBase.description": "E waiho ma https://pokeapi.co/api/v2 ke ʻole ʻoe e holo i kāu kope ponoʻī o PokeAPI",
+  "settings.apiKey.title": "Kī aniani",
+  "settings.apiKey.description": "No kahi aniani hoʻokipa ponoʻī wale nō e noi ana i hoʻokahi. ʻAʻole pono ʻo PokeAPI iho i kī. Mālama ʻia ma ka mea lawelawe, hoʻouna ʻia i ke aniani wale nō",
+  "settings.apiKeyHeader.title": "Poʻomanaʻo kī aniani",
+  "settings.apiKeyHeader.description": "Ke poʻomanaʻo noi a ke aniani e heluhelu ai i ke kī",
+  "settings.cacheHours.title": "E mālama i ka papa inoa Pokémon no (hola)",
+  "settings.cacheHours.description": "Noi ʻo PokeAPI i nā polokalamu e hoʻohana ana iā ia e mālama i ka ʻikepili. Hoʻohana nā huli i ka papa inoa i mālama ʻia a hiki i kona kahiko ʻana pēnei"
+}

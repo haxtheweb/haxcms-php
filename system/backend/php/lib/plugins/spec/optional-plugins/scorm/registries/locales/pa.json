@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM ਕੋਰਸ",
+  "plugin.description": "ਸਾਈਟ ਵਿੱਚ SCORM ਪੈਕੇਜ ਜੋੜਦਾ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਪੰਨੇ 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ, ਹਰ ਵਿਦਿਆਰਥੀ ਦੀ ਥਾਂ ਅਤੇ ਨਤੀਜਾ ਸਾਂਭ ਕੇ।",
+  "plugin.staticFallback": "ਸਥਿਰ ਕਾਪੀਆਂ ਕੋਰਸ ਚਲਾਉਂਦੀਆਂ ਹਨ ਅਤੇ ਹਰ ਵਿਦਿਆਰਥੀ ਦੀ ਥਾਂ ਉਸ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰੱਖਦੀਆਂ ਹਨ; ਪੈਕੇਜ ਜੋੜਨ ਲਈ ਸਰਵਰ ਚਾਹੀਦਾ ਹੈ।",
+  "admin.panel.title": "SCORM ਕੋਰਸ",
+  "admin.panel.group": "ਸਮੱਗਰੀ",
+  "merlin.scorm-add-course.option.title": "SCORM ਕੋਰਸ ਜੋੜੋ",
+  "merlin.scorm-add-course.option.value.placeholder": "ਇਸ ਸਾਈਟ 'ਤੇ ਕੋਈ ਕੋਰਸ ਲੱਭੋ"
+}

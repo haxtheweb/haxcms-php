@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Веб-куки",
+  "plugin.description": "Испраќа потпишана JSON-порака до вашите URL-адреси секогаш кога ќе се промени страница или сајтот.",
+  "settings.endpoints.title": "Испраќај до",
+  "settings.endpoints.description": "По една https-адреса во секој ред",
+  "settings.secret.title": "Тајна за потпишување",
+  "settings.secret.description": "Секоја порака носи X-HAX-Signature: sha256=<HMAC of the body>"
+}

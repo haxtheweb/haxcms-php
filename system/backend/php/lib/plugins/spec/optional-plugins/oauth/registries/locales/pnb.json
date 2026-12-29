@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "دوجیاں ایپاں نوں کسے بندے دے پاس ورڈ دی تھاں اوہدے منظور کیتے ٹوکناں نال اوہدے ولوں کم کرن دیندا اے، جیہناں دا دائرہ محدود ہوندا اے تے جیہڑے منسوخ ہو سکدے نیں۔",
+  "settings.issuer.title": "جاری کرن والے دا URL",
+  "settings.issuer.description": "ایس HAXcms دا عوامی بنیادی URL (https://cms.example.edu)۔ ضروری: کور وچ حالے پڑھن لئی سسٹم پدھر دا کوئی عوامی URL نہیں",
+  "settings.accessTokenMinutes.title": "رسائی ٹوکناں دی مدت (منٹ)",
+  "settings.accessTokenMinutes.description": "جان بجھ کے تھوڑی؛ ایپاں آپے نواں ٹوکن لے لیندیاں نیں",
+  "settings.refreshTokenDays.title": "ریفریش ٹوکناں دی مدت (دن)",
+  "settings.refreshTokenDays.description": "ہر ورتوں ریفریش ٹوکن نوں بدل دیندی اے (روٹیشن)",
+  "settings.dynamicRegistration.title": "ایپاں نوں آپ رجسٹر ہون دیو",
+  "settings.dynamicRegistration.description": "RFC 7591۔ اوہناں کنیکٹراں نوں لوڑ اے جیہڑے پہلاں رجسٹر نہیں ہو سکدے؛ جدوں تیکر تسیں آپ نہ چنو، بند رہندا اے",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "انتظام"
+}

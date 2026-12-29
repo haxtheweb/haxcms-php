@@ -1,0 +1,8 @@
+{
+  "plugin.title": "व्यूज़",
+  "plugin.description": "साइट के पृष्ठों, टैग और अन्य स्रोतों की सूचियाँ सहेजता है ताकि कोई भी पृष्ठ उन्हें दिखा सके।",
+  "plugin.staticFallback": "स्थिर प्रतियाँ वही दिखाती हैं जो पिछले प्रकाशन के समय था।",
+  "admin.panel.title": "व्यूज़",
+  "admin.panel.group": "सामग्री",
+  "dashboard.views-menu.label": "व्यूज़"
+}

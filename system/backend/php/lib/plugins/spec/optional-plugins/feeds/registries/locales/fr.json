@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Flux RSS et Atom",
+  "plugin.description": "Publie rss.xml et atom.xml avec les pages les plus récentes, pour que les lecteurs puissent suivre le site.",
+  "settings.limit.title": "Pages dans le flux",
+  "settings.limit.description": "Les pages les plus récentes, par date de création",
+  "settings.fullContent.title": "Contenu complet des pages dans Atom",
+  "settings.fullContent.description": "Désactivé : Atom ne contient que le résumé"
+}

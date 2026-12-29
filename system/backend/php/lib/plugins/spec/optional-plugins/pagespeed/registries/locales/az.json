@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed balları",
+  "plugin.description": "Google-un Lighthouse sürət, əlçatanlıq, qabaqcıl təcrübələr və SEO ballarını SEO parametrlərində göstərir. Pulsuz Google API açarı tələb edir; açar serverdə qalır.",
+  "settings.apiKey.title": "PageSpeed Insights API açarı",
+  "settings.apiKey.description": "Google Cloud konsolundan pulsuz əldə edilir: PageSpeed Insights API-ni açın, sonra açar yaradın. Açarı həmin API ilə məhdudlaşdırın. Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir."
+}

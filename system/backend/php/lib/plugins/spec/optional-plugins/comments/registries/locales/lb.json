@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentaren",
+  "plugin.description": "Léisst d'Lieser um Enn vun enger Säit kommentéieren. D'Kommentare vu Visiteure waarden, bis e Redakter se guttheescht.",
+  "plugin.staticFallback": "Statesch Kopië weisen déi guttgeheescht Kommentaren esou, wéi se bei der Publikatioun waren; fir ze posten an ze moderéiere brauch et de Server.",
+  "settings.guestComments.title": "Visiteure kënne kommentéieren",
+  "settings.guestComments.description": "Leit, déi net ugemellt sinn, kënne mat engem Numm kommentéieren. Hir Kommentare waarden ëmmer op d'Iwwerpréiwung",
+  "settings.moderation.title": "Nei Kommentare fir d'Iwwerpréiwung zeréckhalen",
+  "settings.moderation.description": "Och d'Kommentare vun ugemellte Leit, déi keng Redaktere sinn, waarden",
+  "settings.anonymousRead.title": "Visiteure kënne Kommentare liesen",
+  "settings.anonymousRead.description": "Leit, déi net ugemellt sinn, gesinn déi guttgeheescht Kommentaren",
+  "settings.snapshot.title": "Guttgeheescht Kommentaren a publizéiert Säiten ophuelen",
+  "settings.snapshot.description": "Beim statesche Hosting gesäit een d'Kommentaren esou, wéi se bei der Publikatioun waren",
+  "settings.maxPerHour.title": "Visiteurskommentare pro Stonn",
+  "settings.maxPerHour.description": "Sou vill hëlt de ganze Site héchstens an enger Stonn un; 0 fir keng Limitt",
+  "admin.panel.title": "Kommentaren",
+  "admin.panel.group": "Inhalt"
+}

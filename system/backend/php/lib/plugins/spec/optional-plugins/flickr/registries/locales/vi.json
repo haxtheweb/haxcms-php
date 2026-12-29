@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Tìm trên Flickr ngay từ trình soạn thảo và chèn ảnh, lọc theo giấy phép. Khóa API luôn nằm trên máy chủ.",
+  "settings.apiKey.title": "Khóa API Flickr",
+  "settings.apiKey.description": "Lưu trên máy chủ; không bao giờ gửi đến trình duyệt"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "חיפוש ב-Flickr מתוך העורך והוספת תמונות, עם סינון לפי רישיון. מפתח ה-API נשאר בשרת.",
+  "settings.apiKey.title": "מפתח API של Flickr",
+  "settings.apiKey.description": "נשמר בשרת; לעולם לא נשלח לדפדפנים"
+}

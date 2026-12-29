@@ -1,0 +1,17 @@
+{
+  "loading": "Načítava sa {name}…",
+  "error": "Nepodarilo sa načítať „{name}“. Skontrolujte názov alebo číslo.",
+  "empty": "Vyberte Pokémona podľa mena alebo čísla.",
+  "hp": "HP",
+  "number": "Číslo {n}",
+  "artwork": "Ilustrácia: {name}",
+  "showBack": "Zobraziť štatistiky",
+  "showFront": "Zobraziť prednú stranu",
+  "cry": "Prehrať zvolanie",
+  "stats": "Základné štatistiky",
+  "abilities": "Schopnosti",
+  "hidden": "skrytá",
+  "height": "Výška",
+  "weight": "Váha",
+  "types": "Typy"
+}

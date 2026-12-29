@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Imicimbi",
+  "plugin.description": "Igcina imicimbi nezindawo zayo zesayithi endaweni eyodwa, iyibonise kunoma yiliphi ikhasi futhi ivumele abantu babhalise kukhalenda labo.",
+  "plugin.staticFallback": "Amakhophi angaguquki abonisa imicimbi futhi aphatha amafayela ekhalenda njengoba ayenjalo ekushicileleni kokugcina; ukuhlela imicimbi kudinga iseva.",
+  "settings.timeZone.title": "Izoni yesikhathi",
+  "settings.timeZone.description": "Izoni izikhathi ezibhalwa futhi ziboniswe ngayo, njenge-America/New_York",
+  "admin.panel.title": "Imicimbi",
+  "admin.panel.group": "Okuqukethwe"
+}

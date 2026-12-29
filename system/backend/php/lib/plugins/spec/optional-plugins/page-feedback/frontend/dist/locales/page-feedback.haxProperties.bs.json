@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Povratne informacije o stranici",
+    "description": "Pita čitaoce je li im stranica pomogla i šalje njihov odgovor timu sajta"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Pitanje",
+        "description": "Pitanje postavljeno za sajt ako je prazno"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Dugme Da",
+        "description": "Oznaka postavljena za sajt ako je prazno"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Dugme Ne",
+        "description": "Oznaka postavljena za sajt ako je prazno"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Sakrij polje za komentar"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Dozvoli čitaocu da ponovo odgovori tokom iste posjete"
+      }
+    ]
+  }
+}

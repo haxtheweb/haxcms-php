@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Maghanap sa Giphy mula sa editor at maglagay ng mga gumagalaw na larawan. Nananatili sa server ang API key.",
+  "settings.apiKey.title": "API key ng Giphy",
+  "settings.apiKey.description": "Nakaimbak sa server; hindi kailanman ipinapadala sa mga browser"
+}

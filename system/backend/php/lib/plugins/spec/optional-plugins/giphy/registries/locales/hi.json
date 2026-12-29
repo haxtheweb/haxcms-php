@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "संपादक से Giphy पर खोजें और एनिमेटेड चित्र डालें। API कुंजी सर्वर पर ही रहती है।",
+  "settings.apiKey.title": "Giphy API कुंजी",
+  "settings.apiKey.description": "सर्वर पर संग्रहीत; ब्राउज़र को कभी नहीं भेजी जाती"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-tellings",
+  "plugin.description": "Wys Google se Lighthouse-tellings vir spoed, toeganklikheid, beste praktyke en SEO in die SEO-instellings. Benodig 'n gratis Google-API-sleutel, wat op die bediener bly.",
+  "settings.apiKey.title": "PageSpeed Insights-API-sleutel",
+  "settings.apiKey.description": "Gratis van die Google Cloud-konsole: skakel die PageSpeed Insights API aan en skep dan 'n sleutel. Beperk die sleutel tot daardie API. Word op die bediener gehou; word nooit na blaaiers gestuur nie."
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Athugasemdir",
+  "plugin.description": "Leyfir lesendum að skrifa athugasemdir neðst á síðu. Athugasemdir gesta bíða þar til ritstjóri samþykkir þær.",
+  "plugin.staticFallback": "Kyrrstæð afrit sýna samþykktu athugasemdirnar eins og þær voru við birtingu; til að skrifa og ritstýra þarf þjóninn.",
+  "settings.guestComments.title": "Gestir geta skrifað athugasemdir",
+  "settings.guestComments.description": "Fólk sem er ekki innskráð getur skrifað athugasemd undir nafni. Athugasemdir þess bíða alltaf yfirferðar",
+  "settings.moderation.title": "Halda nýjum athugasemdum til yfirferðar",
+  "settings.moderation.description": "Athugasemdir frá innskráðum notendum sem eru ekki ritstjórar bíða líka",
+  "settings.anonymousRead.title": "Gestir geta lesið athugasemdir",
+  "settings.anonymousRead.description": "Fólk sem er ekki innskráð sér samþykktar athugasemdir",
+  "settings.snapshot.title": "Hafa samþykktar athugasemdir með á birtum síðum",
+  "settings.snapshot.description": "Kyrrstæð hýsing sýnir athugasemdirnar eins og þær voru við birtingu",
+  "settings.maxPerHour.title": "Athugasemdir gesta á klukkustund",
+  "settings.maxPerHour.description": "Hámarkið sem allur vefurinn tekur við á klukkustund; 0 fyrir engin mörk",
+  "admin.panel.title": "Athugasemdir",
+  "admin.panel.group": "Efni"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Milisho ya RSS na Atom",
+  "plugin.description": "Huchapisha rss.xml na atom.xml zenye kurasa mpya zaidi, ili wasomaji waweze kufuatilia tovuti.",
+  "settings.limit.title": "Kurasa katika mlisho",
+  "settings.limit.description": "Kurasa mpya zaidi kulingana na tarehe ya kuundwa",
+  "settings.fullContent.title": "Maudhui kamili ya ukurasa katika Atom",
+  "settings.fullContent.description": "Imezimwa: Atom hubeba muhtasari pekee"
+}

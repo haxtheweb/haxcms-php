@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooks",
+  "plugin.description": "કોઈ પેજ કે સાઇટ બદલાય ત્યારે તમારા પોતાના URL પર સહી કરેલો JSON સંદેશ મોકલે છે.",
+  "settings.endpoints.title": "અહીં મોકલો",
+  "settings.endpoints.description": "દરેક લીટીમાં એક https URL",
+  "settings.secret.title": "સહી માટેનું સિક્રેટ",
+  "settings.secret.description": "દરેક સંદેશ સાથે X-HAX-Signature: sha256=<HMAC of the body> હોય છે"
+}

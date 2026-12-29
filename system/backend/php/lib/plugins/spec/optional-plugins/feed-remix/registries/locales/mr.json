@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "इतर साइटच्या RSS आणि Atom फीडमधील नवीनतम पोस्ट एका दृश्यात एकत्र आणते.",
+  "plugin.staticFallback": "स्थिर प्रती शेवटच्या प्रकाशनाच्या वेळी जे होते ते दाखवतात.",
+  "settings.feeds.title": "फीड",
+  "settings.feeds.description": "प्रत्येक ओळीवर एका RSS किंवा Atom फीडचा पत्ता",
+  "settings.minutes.title": "तपासण्यांमधील मिनिटे",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "सामग्री"
+}

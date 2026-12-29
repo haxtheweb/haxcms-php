@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "सम्पादकबाट Flickr मा खोज्नुहोस् र इजाजतपत्रअनुसार छानेर फोटो घुसाउनुहोस्। API कुञ्जी सर्भरमै रहन्छ।",
+  "settings.apiKey.title": "Flickr API कुञ्जी",
+  "settings.apiKey.description": "सर्भरमा भण्डारण गरिन्छ; ब्राउजरमा कहिल्यै पठाइँदैन"
+}

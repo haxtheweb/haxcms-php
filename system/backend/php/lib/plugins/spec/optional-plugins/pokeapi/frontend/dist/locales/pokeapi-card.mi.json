@@ -1,0 +1,17 @@
+{
+  "loading": "E uta ana i {name}…",
+  "error": "Kāore i taea te uta i “{name}”. Tirohia te ingoa, te tau rānei.",
+  "empty": "Kōwhiria he Pokémon mā te ingoa, mā te tau rānei.",
+  "hp": "HP",
+  "number": "Tau {n}",
+  "artwork": "Toi o {name}",
+  "showBack": "Whakaatu tatauranga",
+  "showFront": "Whakaatu te mua",
+  "cry": "Whakatangi te karanga",
+  "stats": "Ngā tatauranga taketake",
+  "abilities": "Ngā āheinga",
+  "hidden": "huna",
+  "height": "Teitei",
+  "weight": "Taumaha",
+  "types": "Ngā momo"
+}

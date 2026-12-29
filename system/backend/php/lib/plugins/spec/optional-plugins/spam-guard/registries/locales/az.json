@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spamdan qorunma",
+  "plugin.description": "Həddindən çox keçidi olan şərhləri rədd edir, bloklanmış sözlər olanları isə yoxlanışa saxlayır.",
+  "settings.maxLinks.title": "Şərhdə icazə verilən keçid sayı",
+  "settings.blockedWords.title": "Bunları ehtiva edən şərhləri saxla",
+  "settings.blockedWords.description": "Hər sətirdə bir söz və ya ifadə; uyğun gələn şərhlər yoxlanış gözləyir"
+}

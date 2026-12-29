@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Aviso do site",
+  "plugin.description": "Mostra uma linha de notícia no topo de todas as páginas de um site, em qualquer tema, até uma data final; os visitantes podem dispensá-la.",
+  "settings.title.title": "Título",
+  "settings.title.description": "Chamada inicial em negrito, texto simples (até 120 caracteres).",
+  "settings.text.title": "Texto",
+  "settings.text.description": "O aviso, em texto simples (até 500 caracteres).",
+  "settings.link.title": "Link",
+  "settings.link.description": "Opcional. http(s), mailto ou um caminho neste site.",
+  "settings.linkText.title": "Texto do link",
+  "settings.linkText.description": "O padrão é “Saber mais”.",
+  "settings.variant.title": "Estilo",
+  "settings.variant.options.brand": "Marca",
+  "settings.variant.options.neutral": "Neutro",
+  "settings.variant.options.success": "Sucesso",
+  "settings.variant.options.warning": "Aviso",
+  "settings.variant.options.danger": "Perigo",
+  "settings.ends.title": "Mostrar até",
+  "settings.ends.description": "Último dia de exibição (YYYY-MM-DD). Vazio: até ser removido."
+}

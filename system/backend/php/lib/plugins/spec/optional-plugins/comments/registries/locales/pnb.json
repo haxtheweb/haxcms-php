@@ -1,0 +1,17 @@
+{
+  "plugin.title": "تبصرے",
+  "plugin.description": "پڑھن والیاں نوں صفحے دے اخیر تے تبصرہ کرن دیندا اے۔ وزیٹراں دے تبصرے ایڈیٹر دی منظوری تیکر اڈیکدے نیں۔",
+  "plugin.staticFallback": "سٹیٹک کاپیاں منظور شدہ تبصرے اوویں ای وکھاؤندیاں نیں جیویں اشاعت ویلے سن؛ تبصرہ گھلن تے نگرانی لئی سرور دی لوڑ اے۔",
+  "settings.guestComments.title": "وزیٹر تبصرہ کر سکدے نیں",
+  "settings.guestComments.description": "جیہڑے لوک سائن ان نہیں اوہ ناں نال تبصرہ کر سکدے نیں۔ اوہناں دے تبصرے ہمیشہ جائزے دی اڈیک کردے نیں",
+  "settings.moderation.title": "نویں تبصرے جائزے لئی روکو",
+  "settings.moderation.description": "سائن ان ہوئے جیہڑے لوک ایڈیٹر نہیں، اوہناں دے تبصرے وی اڈیکدے نیں",
+  "settings.anonymousRead.title": "وزیٹر تبصرے پڑھ سکدے نیں",
+  "settings.anonymousRead.description": "جیہڑے لوک سائن ان نہیں اوہ منظور شدہ تبصرے ویکھدے نیں",
+  "settings.snapshot.title": "منظور شدہ تبصرے شائع ہوئے صفحیاں وچ شامل کرو",
+  "settings.snapshot.description": "سٹیٹک ہوسٹنگ تبصرے اوویں ای وکھاؤندی اے جیویں اشاعت ویلے سن",
+  "settings.maxPerHour.title": "ہر گھنٹے وزیٹراں دے تبصرے",
+  "settings.maxPerHour.description": "پوری سائٹ اک گھنٹے وچ ودھ توں ودھ اینے لیندی اے؛ 0 دا مطلب کوئی حد نہیں",
+  "admin.panel.title": "تبصرے",
+  "admin.panel.group": "مواد"
+}

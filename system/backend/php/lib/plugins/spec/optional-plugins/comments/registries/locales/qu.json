@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Rimariykuna",
+  "plugin.description": "Ñawinchaqkunata p'anqa tukukuypi rimariyta saqin. Watukuqkunapa rimariyninkunaqa huk allichaq hayñinankama suyan.",
+  "plugin.staticFallback": "Estático copiakunaqa hayñisqa rimariykunata rikuchisqa pachapi hina qhawachin; apachiypaq qhawaypaqpas servidorta munan.",
+  "settings.guestComments.title": "Watukuqkuna rimariyta atinku",
+  "settings.guestComments.description": "Mana yaykusqa runakunaqa sutiwan rimariyta atinku. Paykunapa rimariyninqa sapa kutim qhawanata suyan",
+  "settings.moderation.title": "Musuq rimariykunata qhawanapaq hap'iy",
+  "settings.moderation.description": "Yaykusqa runakunapa rimariyninpas, mana allichaq kaqtinku, suyanmi",
+  "settings.anonymousRead.title": "Watukuqkuna rimariykunata ñawinchayta atinku",
+  "settings.anonymousRead.description": "Mana yaykusqa runakunaqa hayñisqa rimariykunata rikunku",
+  "settings.snapshot.title": "Hayñisqa rimariykunata rikuchisqa p'anqakunaman churay",
+  "settings.snapshot.description": "Estático hosting nisqaqa rimariykunata rikuchisqa pachapi hina qhawachin",
+  "settings.maxPerHour.title": "Sapa horapi watukuqkunapa rimariynin",
+  "settings.maxPerHour.description": "Llapan kiti huk horapi aswan achka chaskisqan; 0 mana tupuyuq kananpaq",
+  "admin.panel.title": "Rimariykuna",
+  "admin.panel.group": "Ukhunpi kaq"
+}

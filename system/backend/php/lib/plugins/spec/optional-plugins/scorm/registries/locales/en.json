@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM courses",
+  "plugin.description": "Adds a SCORM package to a site and plays it on a page, keeping each learner's place and result.",
+  "plugin.staticFallback": "Static copies play the courses and keep each learner's place in their browser; adding a package needs the server.",
+  "admin.panel.title": "SCORM courses",
+  "admin.panel.group": "Content",
+  "merlin.scorm-add-course.option.title": "Add SCORM course",
+  "merlin.scorm-add-course.option.value.placeholder": "Find a course on this site"
+}

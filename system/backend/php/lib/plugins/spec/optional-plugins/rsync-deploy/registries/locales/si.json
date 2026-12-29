@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync යෙදවීම",
+  "plugin.description": "‘Deploy now’ බොත්තමකින් හෝ සෑම සුරැකීමකටම පසු, rsync මගින් අඩවිය ඔබේම වෙබ් සේවාදායකයට පිටපත් කරයි.",
+  "settings.target.title": "ගමනාන්තය",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH පෝට්",
+  "settings.privateKey.title": "SSH පෞද්ගලික යතුර",
+  "settings.privateKey.description": "සේවාදායකයේ පමණක් ගබඩා වන අතර නැවත කිසිවිටෙක නොපෙන්වයි",
+  "settings.deployOnCommit.title": "සෑම සුරැකීමකටම පසු යොදවන්න",
+  "settings.deployOnCommit.description": "වෙනස්කමක් සුරකින සෑම විටම අඩවිය පිටපත් කරයි",
+  "settings.dryRun.title": "අත්හදා බැලීමේ ධාවනය",
+  "settings.dryRun.description": "පිටපත් නොකර, පිටපත් වන දේ පෙන්වන්න",
+  "admin.panel.title": "rsync යෙදවීම",
+  "admin.panel.group": "ප්‍රකාශනය"
+}

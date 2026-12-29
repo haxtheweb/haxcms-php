@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Lehetővé teszi, hogy más alkalmazások a jelszó helyett a felhasználó által jóváhagyott, korlátozott hatókörű és visszavonható tokenekkel járjanak el a nevében.",
+  "settings.issuer.title": "Kibocsátó URL-címe",
+  "settings.issuer.description": "Ennek a HAXcms-nek a nyilvános alap URL-címe (https://cms.example.edu). Kötelező: a rendszermagban még nincs kiolvasható rendszerszintű nyilvános URL",
+  "settings.accessTokenMinutes.title": "Hozzáférési tokenek élettartama (perc)",
+  "settings.accessTokenMinutes.description": "Szándékosan rövid; a kliensek maguktól frissítik",
+  "settings.refreshTokenDays.title": "Frissítési tokenek élettartama (nap)",
+  "settings.refreshTokenDays.description": "Minden használat lecseréli a frissítési tokent (rotáció)",
+  "settings.dynamicRegistration.title": "Az alkalmazások regisztrálhatják magukat",
+  "settings.dynamicRegistration.description": "RFC 7591. Azokhoz a csatlakozókhoz kell, amelyeket nem lehet előre regisztrálni; ki van kapcsolva, amíg Ön be nem kapcsolja",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Adminisztráció"
+}

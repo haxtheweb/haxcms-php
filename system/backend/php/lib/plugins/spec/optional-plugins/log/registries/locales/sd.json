@@ -1,0 +1,17 @@
+{
+  "plugin.title": "لاگ",
+  "plugin.description": "HAXcms ۽ ان جي پلگ انز جي سرور پاسي وارين خبردارين ۽ غلطين جي تاريخ رکي ٿو، هڪ اسڪرين سان جتي ان کي صفحو صفحو ڏسي، ڊاهي ۽ برآمد ڪري سگهجي ٿو.",
+  "settings.maxEntries.title": "رکڻ لاءِ اندراج",
+  "settings.maxEntries.description": "ان کان وڌيڪ ٿيڻ تي سڀ کان پراڻا اندراج هٽايا وڃن ٿا",
+  "settings.level.title": "رکيل گهٽ ۾ گهٽ سطح",
+  "settings.level.description": "ڊفالٽ طور خبرداريون ۽ غلطيون؛ «معلومات» سڀ ڪجهه رکي ٿي، ته جيئن ڪم دوران مقامي انسٽال تي نظر رکي سگهجي",
+  "settings.level.options.info": "معلومات",
+  "settings.level.options.warn": "خبرداريون",
+  "settings.level.options.error": "غلطيون",
+  "settings.traces.title": "ٽريس رڪارڊ ڪريو",
+  "settings.traces.description": "هر ٽرانزيڪشن جو ٽريس رکو: هر hook، اسٽوريج جو دائرو، سائيٽ لاڪ ۽ پڙهيل يا لکيل هر فائل. ڪم دوران مقامي انسٽال يا آزمائشي ڊيپلائيمينٽ لاءِ؛ ڊفالٽ طور آف",
+  "settings.maxTraces.title": "رکڻ لاءِ ٽريس",
+  "settings.maxTraces.description": "ان کان وڌيڪ ٿيڻ تي سڀ کان پراڻا ٽريس هٽايا وڃن ٿا",
+  "admin.panel.title": "لاگ",
+  "admin.panel.group": "انتظام"
+}

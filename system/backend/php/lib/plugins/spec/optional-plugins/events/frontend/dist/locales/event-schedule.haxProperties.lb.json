@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Evenementer",
+    "description": "D'Evenementer vun dësem Site: wat kënnt, eng Agenda, e Mount oder een Evenement, ëmmer aktuell."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Iwwerschrëft",
+        "description": "Wéi dëse Programm heescht."
+      },
+      {
+        "property": "layout",
+        "title": "Layout",
+        "description": "„Geschwënn“ ass eng kuerz Lëscht; eng Agenda gruppéiert d'Evenementer no Deeg; e Mount ass e Kalenner.",
+        "options": {
+          "upcoming": "Geschwënn",
+          "agenda": "Agenda",
+          "month": "Mount",
+          "event": "Een Evenement"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupp",
+        "description": "Nëmmen dës Ekipp, Sektioun oder Schinn, esou geschriwwe wéi um Evenementer-Schierm. Eidel weist alles."
+      },
+      {
+        "property": "category",
+        "title": "Kategorie",
+        "description": "Nëmmen dës Kategorie. Eidel weist alles."
+      },
+      {
+        "property": "limit",
+        "title": "Wéi vill",
+        "description": "Sou vill Evenementer ginn héchstens op eemol opgelëscht."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Evenement",
+        "description": "Fir „Een Evenement“: seng ID. Eidel weist dat nächst."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Den Abonnement-Link verstoppen"
+      }
+    ]
+  }
+}

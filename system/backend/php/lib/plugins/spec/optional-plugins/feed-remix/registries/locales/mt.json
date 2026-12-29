@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Jiġbor f'veduta waħda l-aħħar kitbiet mill-feeds RSS u Atom ta' siti oħra.",
+  "plugin.staticFallback": "Il-kopji statiċi juru dak li kien hemm fl-aħħar pubblikazzjoni.",
+  "settings.feeds.title": "Feeds",
+  "settings.feeds.description": "L-indirizz ta' feed RSS jew Atom wieħed fuq kull linja",
+  "settings.minutes.title": "Minuti bejn il-verifiki",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Kontenut"
+}

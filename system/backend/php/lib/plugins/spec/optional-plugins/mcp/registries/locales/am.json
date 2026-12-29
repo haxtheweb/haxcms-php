@@ -1,0 +1,8 @@
+{
+  "plugin.title": "የMCP መዳረሻ",
+  "plugin.description": "እርስዎ ያጸደቋቸው የAI ወኪሎች ይህን HAXcms በMCP በኩል እንዲጠቀሙ ያስችላል፤ ለውጦችን ካልፈቀዱ በስተቀር ለንባብ ብቻ።",
+  "settings.serverUrl.title": "የMCP አገልጋይ URL",
+  "settings.serverUrl.description": "የhaxcms-mcp አገልጋይዎ ይፋዊ URL። ቶከኖች የሚሰጡት ለዚህ አድራሻ ብቻ ነው",
+  "settings.readOnly.title": "ወኪሎች ማንበብ ብቻ ይችላሉ",
+  "settings.readOnly.description": "በነባሪ የበራ። እርስዎ ያጸደቋቸው ወኪሎች ይዘትን እንዲቀይሩ፣ እንዲፈጥሩና እንዲሰርዙ ለመፍቀድ ያጥፉት፤ እያንዳንዳቸው የሚቻሉት ያንንም ካጸደቁ ብቻ ነው"
+}

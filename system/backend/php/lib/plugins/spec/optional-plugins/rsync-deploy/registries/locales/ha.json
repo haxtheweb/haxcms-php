@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Girkawa da rsync",
+  "plugin.description": "Yana kwafe gidan yanar gizon zuwa sabarka ta yanar gizo da rsync, daga maɓallin \"Deploy now\" ko bayan kowace ajiya.",
+  "settings.target.title": "Inda za a kai",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Tashar SSH",
+  "settings.privateKey.title": "Maɓallin sirri na SSH",
+  "settings.privateKey.description": "Ana ajiye shi a sabar kaɗai kuma ba a sake nuna shi",
+  "settings.deployOnCommit.title": "Girka bayan kowace ajiya",
+  "settings.deployOnCommit.description": "Yana kwafe gidan yanar gizon duk lokacin da aka ajiye canji",
+  "settings.dryRun.title": "Gwaji ba tare da canji ba",
+  "settings.dryRun.description": "Nuna abin da za a kwafa ba tare da kwafawa ba",
+  "admin.panel.title": "Girkawa da rsync",
+  "admin.panel.group": "Wallafawa"
+}

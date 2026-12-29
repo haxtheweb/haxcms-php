@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS һәм Atom тасмалары",
+  "plugin.description": "Укучылар сайтны күзәтеп бара алсын өчен, иң яңа битләр белән rss.xml һәм atom.xml бастыра.",
+  "settings.limit.title": "Тасмадагы битләр",
+  "settings.limit.description": "Ясалу датасы буенча иң яңа битләр",
+  "settings.fullContent.title": "Atom'да битнең тулы эчтәлеге",
+  "settings.fullContent.description": "Сүндерелгән: Atom бары тик кыскача эчтәлекне генә бирә"
+}

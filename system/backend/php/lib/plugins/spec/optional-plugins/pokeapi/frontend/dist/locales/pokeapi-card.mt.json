@@ -1,0 +1,17 @@
+{
+  "loading": "Qed jitgħabba {name}…",
+  "error": "Ma setax jitgħabba “{name}”. Iċċekkja l-isem jew in-numru.",
+  "empty": "Agħżel Pokémon bl-isem jew bin-numru.",
+  "hp": "HP",
+  "number": "Numru {n}",
+  "artwork": "Disinn ta' {name}",
+  "showBack": "Uri l-istatistika",
+  "showFront": "Uri n-naħa ta' quddiem",
+  "cry": "Doqq l-għajta",
+  "stats": "Statistika bażika",
+  "abilities": "Abbiltajiet",
+  "hidden": "moħbija",
+  "height": "Għoli",
+  "weight": "Piż",
+  "types": "Tipi"
+}

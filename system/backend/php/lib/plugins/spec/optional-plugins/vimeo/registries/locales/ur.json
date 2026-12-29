@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ایڈیٹر سے Vimeo پر تلاش کریں اور ویڈیوز شامل کریں۔ رسائی ٹوکن سرور پر ہی رہتا ہے۔",
+  "settings.apiKey.title": "Vimeo رسائی ٹوکن",
+  "settings.apiKey.description": "سرور پر محفوظ ہوتی ہے؛ براؤزرز کو کبھی نہیں بھیجی جاتی"
+}

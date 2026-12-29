@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Endurgjöf um síðuna",
+    "description": "Spyr lesendur hvort síðan hafi hjálpað og sendir svar þeirra til teymis vefsins"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Spurning",
+        "description": "Spurning vefsins þegar reiturinn er auður"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Já-hnappur",
+        "description": "Heiti vefsins þegar reiturinn er auður"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Nei-hnappur",
+        "description": "Heiti vefsins þegar reiturinn er auður"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Fela athugasemdareitinn"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Leyfa lesanda að svara aftur í sömu heimsókn"
+      }
+    ]
+  }
+}

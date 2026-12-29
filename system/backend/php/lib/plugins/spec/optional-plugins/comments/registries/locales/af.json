@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Kommentaar",
+  "plugin.description": "Laat lesers toe om aan die einde van 'n bladsy kommentaar te lewer. Besoekers se kommentaar wag totdat 'n redigeerder dit goedkeur.",
+  "plugin.staticFallback": "Statiese kopieë wys die goedgekeurde kommentaar soos dit tydens publikasie was; vir plasing en moderering is die bediener nodig.",
+  "settings.guestComments.title": "Besoekers kan kommentaar lewer",
+  "settings.guestComments.description": "Mense wat nie aangemeld is nie, kan met 'n naam kommentaar lewer. Hulle kommentaar wag altyd vir nasien",
+  "settings.moderation.title": "Hou nuwe kommentaar terug vir nasien",
+  "settings.moderation.description": "Kommentaar van aangemelde mense wat nie redigeerders is nie, wag ook",
+  "settings.anonymousRead.title": "Besoekers kan kommentaar lees",
+  "settings.anonymousRead.description": "Mense wat nie aangemeld is nie, sien goedgekeurde kommentaar",
+  "settings.snapshot.title": "Sluit goedgekeurde kommentaar by gepubliseerde bladsye in",
+  "settings.snapshot.description": "Statiese huisvesting wys die kommentaar soos dit tydens publikasie was",
+  "settings.maxPerHour.title": "Besoekerskommentaar per uur",
+  "settings.maxPerHour.description": "Die meeste wat die hele webwerf in 'n uur aanvaar; 0 vir geen beperking",
+  "admin.panel.title": "Kommentaar",
+  "admin.panel.group": "Inhoud"
+}

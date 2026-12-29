@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Katin Pokémon",
+    "description": "Pokémon a matsayin kati mai mu'amala wanda ke juyawa don nuna ƙididdigarsa, daga PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Suna ko lamba (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Fara da ɓangaren ƙididdiga",
+        "description": "Masu karatu har yanzu za su iya juya katin"
+      },
+      {
+        "attribute": "lang",
+        "title": "Harshen kalmomin katin",
+        "description": "Sunaye, nau'i da rubutun wasan; harshen shafin idan an bar shi babu komai",
+        "options": {
+          "": "Harshen shafi"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adireshin PokeAPI",
+        "description": "Domin kwafin PokeAPI da ka ɗauki nauyinsa da kanka wanda ba ya buƙatar maɓalli kaɗai (katuna suna lodawa a burauzar masu karatu)"
+      }
+    ]
+  }
+}

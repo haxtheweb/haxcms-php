@@ -1,0 +1,17 @@
+{
+  "plugin.title": "로그",
+  "plugin.description": "HAXcms와 플러그인에서 발생한 서버 측 경고 및 오류 기록을 보관하며, 페이지를 넘겨 보고 삭제하고 내보낼 수 있는 화면을 제공합니다.",
+  "settings.maxEntries.title": "보관할 항목 수",
+  "settings.maxEntries.description": "이 수를 넘으면 가장 오래된 항목부터 삭제됩니다",
+  "settings.level.title": "기록할 최저 수준",
+  "settings.level.description": "기본값은 경고와 오류입니다. ‘정보’는 모두 기록하며, 작업하면서 로컬 설치를 살펴볼 때 사용합니다",
+  "settings.level.options.info": "정보",
+  "settings.level.options.warn": "경고",
+  "settings.level.options.error": "오류",
+  "settings.traces.title": "추적 기록",
+  "settings.traces.description": "모든 트랜잭션의 추적 기록(각 훅, 저장 범위, 사이트 잠금, 읽거나 쓴 각 파일)을 보관합니다. 작업 중인 로컬 설치나 테스트 배포용이며 기본값은 꺼짐입니다",
+  "settings.maxTraces.title": "보관할 추적 기록 수",
+  "settings.maxTraces.description": "이 수를 넘으면 가장 오래된 추적 기록부터 삭제됩니다",
+  "admin.panel.title": "로그",
+  "admin.panel.group": "관리"
+}

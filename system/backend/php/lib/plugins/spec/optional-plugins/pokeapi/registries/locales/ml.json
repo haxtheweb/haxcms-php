@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ Pokémon-നെ തിരഞ്ഞ്, സ്ഥിതിവിവരങ്ങളും കഴിവുകളും ശബ്ദങ്ങളുമുള്ള ഇന്ററാക്ടീവ് കാർഡുകളായി ചേർക്കുക.",
+  "settings.apiBase.title": "PokeAPI വിലാസം",
+  "settings.apiBase.description": "PokeAPI-യുടെ സ്വന്തം പകർപ്പ് പ്രവർത്തിപ്പിക്കുന്നില്ലെങ്കിൽ https://pokeapi.co/api/v2 എന്നുതന്നെ വിടുക",
+  "settings.apiKey.title": "മിറർ കീ",
+  "settings.apiKey.description": "കീ ആവശ്യപ്പെടുന്ന, സ്വയം ഹോസ്റ്റ് ചെയ്ത മിററിന് മാത്രം. PokeAPI-ക്ക് കീ ആവശ്യമില്ല. സെർവറിൽ സൂക്ഷിക്കുന്നു, മിററിലേക്ക് മാത്രം അയയ്ക്കുന്നു",
+  "settings.apiKeyHeader.title": "മിറർ കീ header",
+  "settings.apiKeyHeader.description": "മിറർ കീ വായിക്കുന്ന അഭ്യർത്ഥന header",
+  "settings.cacheHours.title": "Pokémon പട്ടിക സൂക്ഷിക്കുന്ന സമയം (മണിക്കൂർ)",
+  "settings.cacheHours.description": "കാഷ് ചെയ്യാൻ PokeAPI ആപ്പുകളോട് ആവശ്യപ്പെടുന്നു. സൂക്ഷിച്ച പട്ടിക ഇത്ര പഴയതാകുന്നതുവരെ തിരയലുകൾ അതാണ് ഉപയോഗിക്കുക"
+}

@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Çäreler",
+    "description": "Bu saýtyň çäreleri: golaýlaşýanlar, gün tertibi, bir aýlyk senenama ýa-da ýekeje çäre; elmydama täze."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Sözbaşy",
+        "description": "Bu tertibiň ady."
+      },
+      {
+        "property": "layout",
+        "title": "Ýerleşiş",
+        "description": "Golaýlaşýanlar gysga sanawdyr; gün tertibi çäreleri günler boýunça toparlaýar; aý bolsa senenamadyr.",
+        "options": {
+          "upcoming": "Golaýlaşýanlar",
+          "agenda": "Gün tertibi",
+          "month": "Aý",
+          "event": "Ýekeje çäre"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Topar",
+        "description": "Diňe şu topar, bölüm ýa-da ugur, Çäreler ekranynda ýazylyşy ýaly. Boş bolsa, hemmesi görkezilýär."
+      },
+      {
+        "property": "category",
+        "title": "Kategoriýa",
+        "description": "Diňe şu kategoriýa. Boş bolsa, hemmesi görkezilýär."
+      },
+      {
+        "property": "limit",
+        "title": "Näçe sany",
+        "description": "Bir gezekde sanawda görkezilýän iň köp çäre sany."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Çäre",
+        "description": "Ýekeje çäre üçin: onuň identifikatory. Boş bolsa, indiki çäre görkezilýär."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Ýazylmak baglanyşygyny gizle"
+      }
+    ]
+  }
+}

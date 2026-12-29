@@ -1,0 +1,20 @@
+{
+  "plugin.title": "站点公告",
+  "plugin.description": "在任何主题下，于站点每个页面顶部显示一行消息，直到结束日期为止；访客可以将其关闭。",
+  "settings.title.title": "标题",
+  "settings.title.description": "开头的粗体引语，纯文本（最多 120 个字符）。",
+  "settings.text.title": "文本",
+  "settings.text.description": "公告内容，纯文本（最多 500 个字符）。",
+  "settings.link.title": "链接",
+  "settings.link.description": "可选。http(s)、mailto 或本站点上的路径。",
+  "settings.linkText.title": "链接文字",
+  "settings.linkText.description": "默认为“了解更多”。",
+  "settings.variant.title": "样式",
+  "settings.variant.options.brand": "品牌",
+  "settings.variant.options.neutral": "中性",
+  "settings.variant.options.success": "成功",
+  "settings.variant.options.warning": "警告",
+  "settings.variant.options.danger": "危险",
+  "settings.ends.title": "显示截止日期",
+  "settings.ends.description": "最后显示日期（YYYY-MM-DD）。留空：一直显示到被移除。"
+}

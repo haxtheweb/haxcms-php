@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Fittex f'YouTube mill-editur u daħħal vidjows, u ara t-tul u s-sottotitoli tagħhom f'Rapporti. Iċ-ċavetta API tibqa' fuq is-server.",
+  "settings.apiKey.title": "Ċavetta YouTube Data API",
+  "settings.apiKey.description": "Mill-console ta' Google Cloud (YouTube Data API v3). Tinżamm fuq is-server; qatt ma tintbagħat lill-browsers."
+}

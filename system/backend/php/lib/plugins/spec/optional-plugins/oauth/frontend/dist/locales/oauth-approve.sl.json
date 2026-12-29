@@ -1,0 +1,19 @@
+{
+  "signIn": "Prijava",
+  "userName": "Uporabniško ime",
+  "password": "Geslo",
+  "wrongPassword": "To uporabniško ime in geslo nista delovala.",
+  "notReached": "Tega spletnega mesta ni bilo mogoče doseči. Poskusite znova.",
+  "signInToContinue": "Za nadaljevanje se prijavite",
+  "appWants": "Aplikacija želi uporabljati to spletno mesto v vašem imenu. Prijavite se, da vidite, kaj zahteva.",
+  "cannotApprove": "Te zahteve ni mogoče odobriti",
+  "nothingApproved": "Nič ni bilo odobreno. To stran lahko zaprete.",
+  "approve": "Odobri",
+  "doNotApprove": "Ne odobri",
+  "approved": "Odobreno",
+  "notApproved": "Ni odobreno",
+  "goingBack": "Vračamo vas v aplikacijo.",
+  "answerNotReached": "To ni doseglo tega spletnega mesta. Poskusite znova.",
+  "letApp": "Ali dovolite, da aplikacija {app} uporablja to spletno mesto v vašem imenu?",
+  "ifYouApprove": "Če odobrite, se vrnete na {address}. Aplikacija je ime navedla sama; to spletno mesto ga ni preverilo. Dovoljenje lahko kadar koli prekličete v razdelku Vtičniki, OAuth."
+}

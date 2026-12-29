@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Voer voorstuk in (YAML, TOML, JSON)",
+  "plugin.description": "Lees bladsye se voorstuk en die werfkonfigurasie (YAML, TOML of JSON) as data, vir die werfinvoerders."
+}

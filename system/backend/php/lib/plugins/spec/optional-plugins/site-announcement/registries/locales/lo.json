@@ -1,0 +1,20 @@
+{
+  "plugin.title": "ປະກາດຂອງເວັບໄຊ",
+  "plugin.description": "ສະແດງຂ່າວໜຶ່ງແຖວຢູ່ເທິງສຸດຂອງທຸກໜ້າໃນເວັບໄຊ, ໃຊ້ໄດ້ກັບທຸກຊຸດຮູບແບບ, ຈົນເຖິງວັນສິ້ນສຸດ; ຜູ້ເຂົ້າຊົມສາມາດປິດມັນໄດ້.",
+  "settings.title.title": "ຫົວຂໍ້",
+  "settings.title.description": "ຂໍ້ຄວາມນຳຕົວໜາ, ຂໍ້ຄວາມທຳມະດາ (ບໍ່ເກີນ 120 ຕົວອັກສອນ).",
+  "settings.text.title": "ຂໍ້ຄວາມ",
+  "settings.text.description": "ເນື້ອໃນປະກາດ, ຂໍ້ຄວາມທຳມະດາ (ບໍ່ເກີນ 500 ຕົວອັກສອນ).",
+  "settings.link.title": "ລິ້ງ",
+  "settings.link.description": "ບໍ່ບັງຄັບ. http(s), mailto ຫຼື path ໃນເວັບໄຊນີ້.",
+  "settings.linkText.title": "ຂໍ້ຄວາມຂອງລິ້ງ",
+  "settings.linkText.description": "ຄ່າເລີ່ມຕົ້ນແມ່ນ “ຮຽນຮູ້ເພີ່ມເຕີມ”.",
+  "settings.variant.title": "ຮູບແບບ",
+  "settings.variant.options.brand": "ສີຂອງແບຣນ",
+  "settings.variant.options.neutral": "ສີກາງ",
+  "settings.variant.options.success": "ສຳເລັດ",
+  "settings.variant.options.warning": "ຄຳເຕືອນ",
+  "settings.variant.options.danger": "ອັນຕະລາຍ",
+  "settings.ends.title": "ສະແດງຈົນເຖິງ",
+  "settings.ends.description": "ມື້ສຸດທ້າຍທີ່ຈະສະແດງ (YYYY-MM-DD). ຖ້າປ່ອຍວ່າງ: ຈົນກວ່າຈະເອົາອອກ."
+}

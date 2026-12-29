@@ -1,0 +1,9 @@
+{
+  "plugin.title": "SCORM-kurs",
+  "plugin.description": "Legger til en SCORM-pakke på et nettsted og spiller den av på en side, og tar vare på hver students plass og resultat.",
+  "plugin.staticFallback": "Statiske kopier spiller av kursene og tar vare på hver students plass i nettleseren deres; å legge til en pakke krever serveren.",
+  "admin.panel.title": "SCORM-kurs",
+  "admin.panel.group": "Innhold",
+  "merlin.scorm-add-course.option.title": "Legg til SCORM-kurs",
+  "merlin.scorm-add-course.option.value.placeholder": "Finn et kurs på dette nettstedet"
+}

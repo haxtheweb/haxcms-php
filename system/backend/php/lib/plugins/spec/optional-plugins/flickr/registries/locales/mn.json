@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "Засварлагчаас Flickr-ээс хайж, лицензээр шүүсэн зураг оруулна. API түлхүүр сервер дээр үлдэнэ.",
+  "settings.apiKey.title": "Flickr API түлхүүр",
+  "settings.apiKey.description": "Сервер дээр хадгалагдана; хөтөч рүү хэзээ ч илгээхгүй"
+}

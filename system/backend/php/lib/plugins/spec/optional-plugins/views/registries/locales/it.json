@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Visualizzazioni",
+  "plugin.description": "Salva elenchi di pagine, etichette e altre fonti di un sito perché qualsiasi pagina possa mostrarli.",
+  "plugin.staticFallback": "Le copie statiche mostrano ciò che c'era all'ultima pubblicazione.",
+  "admin.panel.title": "Visualizzazioni",
+  "admin.panel.group": "Contenuto",
+  "dashboard.views-menu.label": "Visualizzazioni"
+}

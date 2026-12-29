@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Webhooki",
+  "plugin.description": "Wysyła na Twoje adresy URL podpisaną wiadomość JSON przy każdej zmianie strony lub witryny.",
+  "settings.endpoints.title": "Wysyłaj do",
+  "settings.endpoints.description": "Jeden adres URL https w wierszu",
+  "settings.secret.title": "Sekret do podpisywania",
+  "settings.secret.description": "Każda wiadomość zawiera X-HAX-Signature: sha256=<HMAC of the body>"
+}

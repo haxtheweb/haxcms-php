@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Wá lórí YouTube láti inú olóòtú kí o sì fi àwọn fídíò sí i, kí o sì rí gígùn wọn àti àwọn àkọlé abẹ́ fídíò nínú Àwọn ìjábọ̀. Kọ́kọ́rọ́ API náà kì í kúrò lórí olùpèsè.",
+  "settings.apiKey.title": "Kọ́kọ́rọ́ YouTube Data API",
+  "settings.apiKey.description": "Láti Google Cloud console (YouTube Data API v3). A ń pa á mọ́ lórí olùpèsè; a kì í fi ránṣẹ́ sí àwọn aṣàwákiri láéláé."
+}

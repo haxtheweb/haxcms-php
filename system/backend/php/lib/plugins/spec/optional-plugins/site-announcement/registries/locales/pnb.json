@@ -1,0 +1,20 @@
+{
+  "plugin.title": "سائٹ دا اعلان",
+  "plugin.description": "کسے وی تھیم تے، سائٹ دے ہر صفحے دے اتے، چھیکڑلی تاریخ تیکر خبر دی اک سطر وکھاؤندا اے؛ وزیٹر ایہنوں بند کر سکدے نیں۔",
+  "settings.title.title": "عنوان",
+  "settings.title.description": "موٹا شروعاتی جملہ، سادہ لکھت (ودھ توں ودھ 120 حرف)۔",
+  "settings.text.title": "متن",
+  "settings.text.description": "اعلان، سادہ لکھت (ودھ توں ودھ 500 حرف)۔",
+  "settings.link.title": "لنک",
+  "settings.link.description": "مرضی تے۔ http(s)، mailto، یا ایس سائٹ دا کوئی پاتھ۔",
+  "settings.linkText.title": "لنک دی لکھت",
+  "settings.linkText.description": "ڈیفالٹ «ہور جانو» اے۔",
+  "settings.variant.title": "سٹائل",
+  "settings.variant.options.brand": "برانڈ",
+  "settings.variant.options.neutral": "غیر جانبدار",
+  "settings.variant.options.success": "کامیابی",
+  "settings.variant.options.warning": "خبرداری",
+  "settings.variant.options.danger": "خطرہ",
+  "settings.ends.title": "ایس تاریخ تیکر وکھاؤ",
+  "settings.ends.description": "وکھاون دا چھیکڑلا دن (YYYY-MM-DD)۔ خالی: ہٹائے جان تیکر۔"
+}

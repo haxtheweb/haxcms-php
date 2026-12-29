@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import aus ELMS:LN",
+  "plugin.description": "Macht aus einer veröffentlichten ELMS:LN- oder HAXcms-Website, anhand ihrer Adresse, eine neue Website mit derselben Gliederung und denselben Seiten."
+}

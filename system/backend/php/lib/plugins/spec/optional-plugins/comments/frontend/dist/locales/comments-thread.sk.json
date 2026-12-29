@@ -1,0 +1,17 @@
+{
+  "comments": "Komentáre",
+  "noneYet": "Zatiaľ žiadne komentáre.",
+  "someone": "Niekto",
+  "waiting": "Čaká na schválenie",
+  "afterApproval": "Vaše meno a komentár sa tu zobrazia po schválení editorom.",
+  "post": "Odoslať komentár",
+  "add": "Pridať komentár",
+  "yourName": "Vaše meno",
+  "leaveEmpty": "Toto pole nechajte prázdne",
+  "nameFirst": "Najprv zadajte svoje meno.",
+  "commentFirst": "Najprv napíšte komentár.",
+  "notReached": "Na web sa to nedostalo. Skontrolujte pripojenie a skúste to znova.",
+  "notTaken": "Web teraz nemohol prijať váš komentár. Skúste to znova o chvíľu.",
+  "thanksWaiting": "Ďakujeme. Váš komentár čaká na schválenie.",
+  "posted": "Váš komentár bol zverejnený."
+}

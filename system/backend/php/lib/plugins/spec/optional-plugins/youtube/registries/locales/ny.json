@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Sakani pa YouTube kuchokera mu mkonzi ndipo ikani makanema, komanso onani kutalika kwawo ndi mawu ake olembedwa mu Malipoti. API key imakhala pa seva.",
+  "settings.apiKey.title": "Key ya YouTube Data API",
+  "settings.apiKey.description": "Kuchokera ku Google Cloud console (YouTube Data API v3). Imasungidwa pa seva; situmizidwa konse kwa asakatuli."
+}

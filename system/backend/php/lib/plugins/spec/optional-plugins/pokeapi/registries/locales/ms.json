@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Cari Pokémon daripada editor dan sisipkannya sebagai kad interaktif dengan statistik, kebolehan dan bunyinya.",
+  "settings.apiBase.title": "Alamat PokeAPI",
+  "settings.apiBase.description": "Kekalkan https://pokeapi.co/api/v2 melainkan anda menjalankan salinan PokeAPI anda sendiri",
+  "settings.apiKey.title": "Kunci cermin",
+  "settings.apiKey.description": "Hanya untuk cermin yang dihos sendiri dan meminta kunci. PokeAPI sendiri tidak memerlukan kunci. Disimpan di pelayan, dihantar hanya kepada cermin",
+  "settings.apiKeyHeader.title": "Pengepala kunci cermin",
+  "settings.apiKeyHeader.description": "Pengepala permintaan tempat cermin membaca kunci",
+  "settings.cacheHours.title": "Simpan senarai Pokémon selama (jam)",
+  "settings.cacheHours.description": "PokeAPI meminta klien membuat cache. Carian menggunakan senarai tersimpan sehingga usianya sampai tahap ini"
+}

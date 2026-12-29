@@ -1,0 +1,19 @@
+{
+  "signIn": "Kirish",
+  "userName": "Foydalanuvchi nomi",
+  "password": "Parol",
+  "wrongPassword": "Bu foydalanuvchi nomi va parol mos kelmadi.",
+  "notReached": "Bu saytga ulanib boʻlmadi. Qayta urinib koʻring.",
+  "signInToContinue": "Davom etish uchun kiring",
+  "appWants": "Bir ilova bu saytdan sizning nomingizdan foydalanmoqchi. Nima soʻrayotganini koʻrish uchun kiring.",
+  "cannotApprove": "Bu soʻrovni tasdiqlab boʻlmaydi",
+  "nothingApproved": "Hech narsa tasdiqlanmadi. Bu sahifani yopishingiz mumkin.",
+  "approve": "Tasdiqlash",
+  "doNotApprove": "Tasdiqlamaslik",
+  "approved": "Tasdiqlandi",
+  "notApproved": "Tasdiqlanmadi",
+  "goingBack": "Sizni ilovaga qaytarmoqdamiz.",
+  "answerNotReached": "Bu saytga yetib bormadi. Qayta urinib koʻring.",
+  "letApp": "{app} ilovasiga bu saytdan sizning nomingizdan foydalanishga ruxsat berasizmi?",
+  "ifYouApprove": "Tasdiqlasangiz, {address} manziliga qaytasiz. Ilova nomini oʻzi bergan; bu sayt uni tekshirmagan. Ruxsatni istalgan vaqtda Plaginlar, OAuth boʻlimida qaytarib olishingiz mumkin."
+}

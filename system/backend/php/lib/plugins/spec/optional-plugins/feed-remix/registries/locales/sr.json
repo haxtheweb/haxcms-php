@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "Окупља најновије објаве из RSS и Atom довода других сајтова у једном приказу.",
+  "plugin.staticFallback": "Статичке копије приказују оно што је било при последњем објављивању.",
+  "settings.feeds.title": "Доводи",
+  "settings.feeds.description": "Адреса једног RSS или Atom довода у сваком реду",
+  "settings.minutes.title": "Минута између провера",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "Садржај"
+}

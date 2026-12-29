@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Hae Unsplashista editorissa ja lisää avoimia valokuvia. Käyttöavain pysyy palvelimella.",
+  "settings.apiKey.title": "Unsplashin käyttöavain",
+  "settings.apiKey.description": "Tallennetaan palvelimelle; ei koskaan lähetetä selaimille"
+}

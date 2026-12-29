@@ -1,0 +1,17 @@
+{
+  "comments": "Komentari",
+  "noneYet": "Još nema komentara.",
+  "someone": "Netko",
+  "waiting": "Čeka pregled",
+  "afterApproval": "Vaše ime i komentar prikazat će se ovdje nakon što ih urednik odobri.",
+  "post": "Objavi komentar",
+  "add": "Dodaj komentar",
+  "yourName": "Vaše ime",
+  "leaveEmpty": "Ostavite prazno",
+  "nameFirst": "Najprije dodajte svoje ime.",
+  "commentFirst": "Najprije napišite komentar.",
+  "notReached": "To nije stiglo do web-mjesta. Provjerite vezu i pokušajte ponovno.",
+  "notTaken": "Web-mjesto trenutačno nije moglo primiti vaš komentar. Pokušajte ponovno za koji trenutak.",
+  "thanksWaiting": "Hvala. Vaš komentar čeka pregled.",
+  "posted": "Vaš je komentar objavljen."
+}

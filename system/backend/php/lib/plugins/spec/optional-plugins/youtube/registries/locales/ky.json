@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Редактордон YouTube'тан издеп, видеолорду кыстарыңыз, алардын узактыгын жана субтитрлерин «Отчеттор» бөлүмүнөн көрүңүз. API ачкычы серверде калат.",
+  "settings.apiKey.title": "YouTube Data API ачкычы",
+  "settings.apiKey.description": "Google Cloud консолунан (YouTube Data API v3). Серверде сакталат; браузерлерге эч качан жөнөтүлбөйт."
+}

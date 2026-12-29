@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "ให้แอปอื่นดำเนินการแทนบุคคลด้วยโทเค็นที่บุคคลนั้นอนุมัติ ซึ่งจำกัดขอบเขตและเพิกถอนได้ แทนการใช้รหัสผ่าน",
+  "settings.issuer.title": "URL ของผู้ออกโทเค็น",
+  "settings.issuer.description": "URL ฐานสาธารณะของ HAXcms นี้ (https://cms.example.edu) จำเป็นต้องกรอก เพราะระบบแกนหลักยังไม่มี URL สาธารณะระดับระบบให้อ่าน",
+  "settings.accessTokenMinutes.title": "อายุโทเค็นการเข้าถึง (นาที)",
+  "settings.accessTokenMinutes.description": "ตั้งใจให้สั้น แอปจะขอโทเค็นใหม่เอง",
+  "settings.refreshTokenDays.title": "อายุโทเค็นรีเฟรช (วัน)",
+  "settings.refreshTokenDays.description": "โทเค็นรีเฟรชจะถูกแทนที่ทุกครั้งที่ใช้ (การหมุนเวียน)",
+  "settings.dynamicRegistration.title": "ให้แอปลงทะเบียนตัวเองได้",
+  "settings.dynamicRegistration.description": "RFC 7591 จำเป็นสำหรับตัวเชื่อมต่อที่ลงทะเบียนล่วงหน้าไม่ได้ ปิดไว้จนกว่าคุณจะเลือกเปิด",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "การดูแลระบบ"
+}

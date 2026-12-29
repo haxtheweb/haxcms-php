@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Google Analytics",
+  "plugin.description": "Dodaje Google Analytics na objavljene stranice nakon što posjetilac da pristanak, koristeći mjerni ID postavljen za svaki sajt.",
+  "settings.measurementId.title": "Google Analytics ID",
+  "settings.measurementId.description": "Vaš mjerni ID (G-XXXXXXXXXX ili stari UA-XXXXX-Y). Analitika se učitava tek nakon što posjetioci daju pristanak."
+}

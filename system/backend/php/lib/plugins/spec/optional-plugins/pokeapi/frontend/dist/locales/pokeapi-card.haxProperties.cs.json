@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Karta Pokémona",
+    "description": "Pokémon jako interaktivní karta, která se otočí a ukáže jeho statistiky, z PokeAPI"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Jméno nebo číslo (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Začít na straně se statistikami",
+        "description": "Čtenáři mohou kartu stále otočit"
+      },
+      {
+        "attribute": "lang",
+        "title": "Jazyk textu na kartě",
+        "description": "Jména, druh a text ze hry; pokud je prázdné, jazyk stránky",
+        "options": {
+          "": "Jazyk stránky"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Adresa PokeAPI",
+        "description": "Jen pro kopii PokeAPI na vlastním hostingu, která nepotřebuje klíč (karty se načítají v prohlížečích čtenářů)"
+      }
+    ]
+  }
+}

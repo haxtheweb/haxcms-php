@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Oheja ambue tembiporu'i omba'apo peteĩ tapicha rérape token ha'e omoneĩva reheve, pyso oñembyapýva ha ikatúva ojeipe'a, iñe'ẽñemi rangue.",
+  "settings.issuer.title": "Ome'ẽva URL",
+  "settings.issuer.description": "Ko HAXcms URL ypy opavavépe g̃uarã (https://cms.example.edu). Tekotevẽ: core ndorekói gueteri sistema URL opavavépe g̃uarã omoñe'ẽ hag̃ua",
+  "settings.accessTokenMinutes.title": "Jeike token oiko aja (aravo'i)",
+  "settings.accessTokenMinutes.description": "Mbyky ojehechápe; tembiporu'i ohupyty pyahu ijeheguiete",
+  "settings.refreshTokenDays.title": "Token ñembopyahu oiko aja (ára)",
+  "settings.refreshTokenDays.description": "Peteĩteĩ jeporu omyengovia token ñembopyahu (rotación)",
+  "settings.dynamicRegistration.title": "Eheja tembiporu'i oñemboheraguapy ijehegui",
+  "settings.dynamicRegistration.description": "RFC 7591. Oikotevẽ umi conector ndaikatúiva oñemboheraguapy mboyve; ogue reiporavo peve",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Ñangareko"
+}

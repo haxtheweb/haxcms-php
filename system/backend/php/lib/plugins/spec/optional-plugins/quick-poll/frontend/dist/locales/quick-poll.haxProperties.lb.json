@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Ofstëmmung",
+    "description": "Eng Fro ouni richteg Äntwert, bei där et drëms geet ze gesinn, wéi jiddereen geäntwert huet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Fro",
+        "description": "Wat jiddereen gefrot gëtt. Et gëtt keng richteg Äntwert."
+      },
+      {
+        "property": "options",
+        "title": "Optiounen",
+        "description": "D'Méiglechkeeten, fir déi ofgestëmmt gëtt. Setzt der mindestens zwou derbäi.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Optioun"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Resultater siichtbar",
+        "description": "Wéini e Léierende gesäit, wéi jiddereen ofgestëmmt huet.",
+        "options": {
+          "after": "Nom Ofstëmmen",
+          "closed": "Nodeems d'Ofstëmmung eriwwer ass",
+          "never": "Nëmmen d'Léierpersoun"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Geet op en Enn",
+        "description": "Datum an Auerzäit, wou d'Ofstëmmen ophält. Eidel loosse fir eng Ofstëmmung, déi op bleift."
+      },
+      {
+        "property": "allowChange",
+        "title": "Erlaben, eng Stëmm z'änneren",
+        "description": "E Léierende seng Stëmm beim selwechte Besuch ännere loossen."
+      },
+      {
+        "property": "endpoint",
+        "title": "Adress fir d'Resultater",
+        "description": "Op engem HAXcms-Site eidel loossen: de Plugin „Séier Ofstëmmung“ dréit seng eegen Adress an. Soss eng http- oder https-Adress, déi Stëmmen zielt a mat den Totaler äntwert."
+      }
+    ]
+  }
+}

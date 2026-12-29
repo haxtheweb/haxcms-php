@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Penerapan rsync",
+  "plugin.description": "Menyalin situs ke server web Anda sendiri dengan rsync, dari tombol Deploy now atau setiap selesai menyimpan.",
+  "settings.target.title": "Tujuan",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port SSH",
+  "settings.privateKey.title": "Kunci privat SSH",
+  "settings.privateKey.description": "Hanya disimpan di server dan tidak pernah ditampilkan lagi",
+  "settings.deployOnCommit.title": "Terapkan setiap selesai menyimpan",
+  "settings.deployOnCommit.description": "Menyalin situs setiap kali ada perubahan yang disimpan",
+  "settings.dryRun.title": "Uji coba tanpa perubahan",
+  "settings.dryRun.description": "Tampilkan apa yang akan disalin tanpa menyalin",
+  "admin.panel.title": "Penerapan rsync",
+  "admin.panel.group": "Penerbitan"
+}

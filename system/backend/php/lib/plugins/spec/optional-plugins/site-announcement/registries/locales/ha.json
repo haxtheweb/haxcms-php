@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Sanarwar gidan yanar gizo",
+  "plugin.description": "Yana nuna layi ɗaya na labari a saman kowane shafi na gidan yanar gizo, a kowane jigo, har zuwa ranar ƙarewa; maziyarta za su iya rufe shi.",
+  "settings.title.title": "Take",
+  "settings.title.description": "Gabatarwa mai kauri, rubutu kawai (har haruffa 120).",
+  "settings.text.title": "Rubutu",
+  "settings.text.description": "Sanarwar, rubutu kawai (har haruffa 500).",
+  "settings.link.title": "Mahaɗi",
+  "settings.link.description": "Zaɓi ne. http(s), mailto, ko hanya a wannan gidan yanar gizo.",
+  "settings.linkText.title": "Rubutun mahaɗi",
+  "settings.linkText.description": "Idan ba a rubuta komai ba, zai zama \"Ƙarin bayani\".",
+  "settings.variant.title": "Salo",
+  "settings.variant.options.brand": "Alama",
+  "settings.variant.options.neutral": "Tsaka-tsaki",
+  "settings.variant.options.success": "Nasara",
+  "settings.variant.options.warning": "Gargaɗi",
+  "settings.variant.options.danger": "Haɗari",
+  "settings.ends.title": "Nuna har zuwa",
+  "settings.ends.description": "Ranar ƙarshe ta nunawa (YYYY-MM-DD). Babu komai: har sai an cire."
+}

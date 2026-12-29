@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Kaardii Pokémon",
+    "description": "Pokémon akka kaardii walqunnamtii istaatiksii isaa agarsiisuuf garagalutti, PokeAPI irraa"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "pokemon",
+        "title": "Pokémon",
+        "description": "Maqaa yookiin lakkoofsa (pikachu, 25, mr-mime)"
+      },
+      {
+        "attribute": "flipped",
+        "title": "Gama istaatiksiitiin jalqabi",
+        "description": "Dubbistoonni ammallee kaardii garagalchuu ni danda'u"
+      },
+      {
+        "attribute": "lang",
+        "title": "Afaan jechoota kaardii",
+        "description": "Maqaawwan, gosaa fi barreeffama tapha; duwwaa yoo ta'e afaan fuulaa",
+        "options": {
+          "": "Afaan fuulaa"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "api-base",
+        "title": "Teessoo PokeAPI",
+        "description": "Garagalcha PokeAPI ofiin keessummeessitu kan furtuu hin barbaanne qofaaf (kaardiiwwan biraawzara dubbistootaa keessatti fe'amu)"
+      }
+    ]
+  }
+}

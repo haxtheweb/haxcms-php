@@ -1,0 +1,15 @@
+{
+  "plugin.title": "פריסה באמצעות rsync",
+  "plugin.description": "מעתיק את האתר לשרת האינטרנט שלכם באמצעות rsync, מכפתור ״Deploy now״ או אחרי כל שמירה.",
+  "settings.target.title": "יעד",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "יציאת SSH",
+  "settings.privateKey.title": "מפתח SSH פרטי",
+  "settings.privateKey.description": "נשמר בשרת בלבד ולא מוצג שוב לעולם",
+  "settings.deployOnCommit.title": "פריסה אחרי כל שמירה",
+  "settings.deployOnCommit.description": "מעתיק את האתר בכל פעם שנשמר שינוי",
+  "settings.dryRun.title": "הרצת ניסיון",
+  "settings.dryRun.description": "הצגת מה שהיה מועתק, בלי להעתיק",
+  "admin.panel.title": "פריסה באמצעות rsync",
+  "admin.panel.group": "פרסום"
+}

@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Zvinyorwa zvezviitika",
+  "plugin.description": "Chinochengeta nhoroondo yeyambiro nezvikanganiso zvepaseva kubva kuHAXcms nezviwedzerwa zvayo, nesikirini yekupfuura nemumapeji, kudzima nekuburitsa.",
+  "settings.maxEntries.title": "Zvinyorwa zvekuchengeta",
+  "settings.maxEntries.description": "Zvinyorwa zvakura zvinobviswa kana zvadarika apa",
+  "settings.level.title": "Danho repasi pasi rinochengetwa",
+  "settings.level.description": "Yambiro nezvikanganiso nguva dzese; ruzivo runochengeta zvese, pakutarisa kuiswa kwepakombiyuta yako uchishanda",
+  "settings.level.options.info": "Ruzivo",
+  "settings.level.options.warn": "Yambiro",
+  "settings.level.options.error": "Zvikanganiso",
+  "settings.traces.title": "Rekodha matrace",
+  "settings.traces.description": "Chengeta trace yebasa rega rega: hook imwe neimwe, muganhu wekuchengetera, kukiyiwa kwesaiti nefaira rega rega rinoverengwa kana kunyorwa. Ndeyekuiswa kwepakombiyuta yako kana kwekuedza uchishanda; yakadzimwa pakutanga",
+  "settings.maxTraces.title": "Matrace ekuchengeta",
+  "settings.maxTraces.description": "Matrace akura anobviswa kana adarika apa",
+  "admin.panel.title": "Zvinyorwa zvezviitika",
+  "admin.panel.group": "Utongi"
+}

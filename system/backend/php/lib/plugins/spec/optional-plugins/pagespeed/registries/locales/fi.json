@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed-pisteet",
+  "plugin.description": "Näyttää SEO-asetuksissa Googlen Lighthouse-pisteet nopeudesta, saavutettavuudesta, parhaista käytännöistä ja SEO:sta. Vaatii maksuttoman Googlen API-avaimen, joka pysyy palvelimella.",
+  "settings.apiKey.title": "PageSpeed Insights API -avain",
+  "settings.apiKey.description": "Maksuton Google Cloud -konsolista: ota PageSpeed Insights API käyttöön ja luo sitten avain. Rajoita avain kyseiseen API:in. Säilytetään palvelimella; ei koskaan lähetetä selaimille."
+}

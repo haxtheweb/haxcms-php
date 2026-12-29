@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Омогућава претрагу Giphy-ја из уређивача и уметање анимираних слика. API кључ остаје на серверу.",
+  "settings.apiKey.title": "Giphy API кључ",
+  "settings.apiKey.description": "Чува се на серверу; никада се не шаље прегледачима"
+}

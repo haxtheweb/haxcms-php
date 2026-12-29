@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«Birnahastu HAXekin» botoia",
+  "plugin.description": "«Birnahastu HAXekin» botoi bat gehitzen du orri bakoitzaren orri-oinean, bisitariek gunearen kopia bat HAXen ireki dezaten lizentziak uzten duenean.",
+  "plugin.enableOptions.region.title": "Non jartzen den botoia",
+  "plugin.enableOptions.region.description": "Gunearen gaiaren orri-oinaren eremua. Gai gehienek orri-oin nagusia dute; batzuek bigarren bat ere bai.",
+  "plugin.enableOptions.region.options.footerPrimary": "Orri-oina",
+  "plugin.enableOptions.region.options.footerSecondary": "Bigarren orri-oina"
+}

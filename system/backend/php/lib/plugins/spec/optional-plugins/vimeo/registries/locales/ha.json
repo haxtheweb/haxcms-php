@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "Nemi bidiyoyi a Vimeo daga editan shafi ka saka su. Token na shiga yana zama a sabar.",
+  "settings.apiKey.title": "Token na shiga na Vimeo",
+  "settings.apiKey.description": "Ana ajiye shi a sabar; ba a taɓa aika shi zuwa burauza"
+}

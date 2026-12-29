@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Flussi RSS è Atom",
+  "plugin.description": "Publica rss.xml è atom.xml cù e pagine più nove, affinchì i lettori possinu seguità u situ.",
+  "settings.limit.title": "Pagine in u flussu",
+  "settings.limit.description": "E pagine più nove secondu a data di creazione",
+  "settings.fullContent.title": "Cuntenutu sanu di e pagine in Atom",
+  "settings.fullContent.description": "Disattivatu: Atom porta solu u riassuntu"
+}

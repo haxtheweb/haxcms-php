@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Bandingkan situs",
+  "plugin.description": "Menunjukkan perbedaan situs yang mirip, halaman demi halaman, dan mana yang kemungkinan situs utama. Tidak pernah mengubah situs.",
+  "admin.panel.title": "Bandingkan situs",
+  "admin.panel.group": "Administrasi"
+}

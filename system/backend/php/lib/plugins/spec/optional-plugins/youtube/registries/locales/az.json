@@ -1,0 +1,6 @@
+{
+  "plugin.title": "YouTube",
+  "plugin.description": "Redaktordan YouTube-da axtarış edin və videolar əlavə edin, onların müddətini və altyazılarını Hesabatlar bölməsində görün. API açarı serverdə qalır.",
+  "settings.apiKey.title": "YouTube Data API açarı",
+  "settings.apiKey.description": "Google Cloud konsolundan (YouTube Data API v3). Serverdə saxlanılır; heç vaxt brauzerlərə göndərilmir."
+}

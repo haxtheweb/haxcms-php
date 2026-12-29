@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "辣编辑器里寻 Vimeo、插视频。访问令牌只留辣服务器上。",
+  "settings.apiKey.title": "Vimeo 访问令牌",
+  "settings.apiKey.description": "存辣服务器上；从来勿发拨浏览器"
+}

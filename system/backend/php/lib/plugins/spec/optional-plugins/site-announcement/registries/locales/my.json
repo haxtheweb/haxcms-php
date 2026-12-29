@@ -1,0 +1,20 @@
+{
+  "plugin.title": "ဆိုက်ကြေညာချက်",
+  "plugin.description": "မည်သည့်အပြင်အဆင်တွင်မဆို ပြီးဆုံးရက်အထိ ဆိုက်၏ စာမျက်နှာတိုင်း ထိပ်တွင် သတင်းတစ်ကြောင်း ပြသည်; ဝင်ကြည့်သူများ ၎င်းကို ပိတ်နိုင်သည်။",
+  "settings.title.title": "ခေါင်းစဉ်",
+  "settings.title.description": "စာလုံးထူ အဖွင့်စကားစု၊ ရိုးရိုးစာသား (စာလုံး 120 အထိ)။",
+  "settings.text.title": "စာသား",
+  "settings.text.description": "ကြေညာချက်၊ ရိုးရိုးစာသား (စာလုံး 500 အထိ)။",
+  "settings.link.title": "လင့်ခ်",
+  "settings.link.description": "မဖြစ်မနေ မဟုတ်ပါ။ http(s)၊ mailto သို့မဟုတ် ဤဆိုက်ရှိ path တစ်ခု။",
+  "settings.linkText.title": "လင့်ခ်စာသား",
+  "settings.linkText.description": "မူလအားဖြင့် “ပိုမိုလေ့လာရန်”။",
+  "settings.variant.title": "ပုံစံ",
+  "settings.variant.options.brand": "အမှတ်တံဆိပ်",
+  "settings.variant.options.neutral": "ကြားနေ",
+  "settings.variant.options.success": "အောင်မြင်ပါသည်",
+  "settings.variant.options.warning": "သတိပေးချက်",
+  "settings.variant.options.danger": "အန္တရာယ်",
+  "settings.ends.title": "ဤရက်အထိ ပြရန်",
+  "settings.ends.description": "ပြမည့် နောက်ဆုံးရက် (YYYY-MM-DD)။ ဗလာထားလျှင်- ဖယ်ရှားသည်အထိ။"
+}

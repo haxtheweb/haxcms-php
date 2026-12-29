@@ -1,0 +1,15 @@
+{
+  "plugin.title": "rsync ilə yerləşdirmə",
+  "plugin.description": "Saytı \"Deploy now\" düyməsi ilə və ya hər yadda saxlamadan sonra rsync vasitəsilə öz veb serverinizə köçürür.",
+  "settings.target.title": "Təyinat yeri",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "SSH portu",
+  "settings.privateKey.title": "SSH şəxsi açarı",
+  "settings.privateKey.description": "Yalnız serverdə saxlanılır və bir daha göstərilmir",
+  "settings.deployOnCommit.title": "Hər yadda saxlamadan sonra yerləşdir",
+  "settings.deployOnCommit.description": "Hər dəfə dəyişiklik yadda saxlananda saytı köçürür",
+  "settings.dryRun.title": "Sınaq icrası",
+  "settings.dryRun.description": "Köçürmədən nəyin köçürüləcəyini göstər",
+  "admin.panel.title": "rsync ilə yerləşdirmə",
+  "admin.panel.group": "Dərc"
+}

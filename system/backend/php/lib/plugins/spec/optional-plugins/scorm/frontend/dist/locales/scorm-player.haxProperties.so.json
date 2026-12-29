@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "Koorso SCORM",
+    "description": "Cashar SCORM ah oo bogga ka daarma oo haya booska iyo natiijada arday kasta."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Cinwaan",
+        "description": "Waxaa lagu muujiyaa koorsada korkeeda. Madhan u daa si loo isticmaalo cinwaanka xirmadu isa siiso."
+      },
+      {
+        "property": "shape",
+        "title": "Qaabka muuqaalka",
+        "description": "Qaabka aagga koorsadu ka daarto.",
+        "options": {
+          "wide": "Ballaaran (16:9)",
+          "classic": "Caadiga hore (4:3)",
+          "tall": "Dheer, koorso la rogrogo"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Aqoonsiga koorsada",
+        "description": "Tee koorsooyinka SCORM ee goobtan ayay tani muujinaysaa. Mid ka dar Merlin adigoo isticmaalaya Ku dar koorso SCORM."
+      }
+    ]
+  }
+}

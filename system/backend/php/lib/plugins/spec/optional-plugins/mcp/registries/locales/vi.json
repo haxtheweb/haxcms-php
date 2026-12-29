@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Truy cập MCP",
+  "plugin.description": "Cho phép các tác nhân AI mà bạn duyệt dùng HAXcms này qua MCP, chỉ đọc trừ khi bạn cho phép thay đổi.",
+  "settings.serverUrl.title": "URL máy chủ MCP",
+  "settings.serverUrl.description": "URL công khai của máy chủ haxcms-mcp của bạn. Token chỉ được cấp cho địa chỉ này",
+  "settings.readOnly.title": "Tác nhân chỉ được đọc",
+  "settings.readOnly.description": "Mặc định bật. Tắt để cho phép các tác nhân bạn đã duyệt thay đổi, tạo và xóa nội dung, mỗi tác nhân chỉ được làm nếu bạn cũng duyệt quyền đó"
+}

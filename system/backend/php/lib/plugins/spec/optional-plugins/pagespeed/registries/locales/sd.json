@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed اسڪور",
+  "plugin.description": "SEO سيٽنگن ۾ رفتار، رسائي، بهترين طريقن ۽ SEO لاءِ Google جا Lighthouse اسڪور ڏيکاري ٿو. مفت Google API ڪيءَ جي ضرورت آهي، جيڪا سرور تي ئي رهي ٿي.",
+  "settings.apiKey.title": "PageSpeed Insights API ڪي",
+  "settings.apiKey.description": "Google Cloud ڪنسول مان مفت: PageSpeed Insights API آن ڪريو، پوءِ هڪ ڪي ٺاهيو. ڪيءَ کي ان API تائين محدود ڪريو. سرور تي رکي ويندي آهي؛ برائوزرن ڏانهن ڪڏهن به نه موڪلي ويندي آهي."
+}

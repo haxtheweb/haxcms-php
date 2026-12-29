@@ -1,0 +1,15 @@
+{
+  "plugin.title": "Kutumiza ndi rsync",
+  "plugin.description": "Imakopera webusayiti ku seva yanu ya intaneti pogwiritsa ntchito rsync, kuchokera ku batani la \"Deploy now\" kapena pambuyo pa kusunga kulikonse.",
+  "settings.target.title": "Komwe ikupita",
+  "settings.target.description": "user@host:/path/to/webroot",
+  "settings.port.title": "Port ya SSH",
+  "settings.privateKey.title": "Key yachinsinsi ya SSH",
+  "settings.privateKey.description": "Imasungidwa pa seva yokha ndipo siionetsedwanso",
+  "settings.deployOnCommit.title": "Tumizani pambuyo pa kusunga kulikonse",
+  "settings.deployOnCommit.description": "Imakopera webusayiti nthawi iliyonse kusintha kukasungidwa",
+  "settings.dryRun.title": "Kuyesera kosasintha",
+  "settings.dryRun.description": "Onetsani zomwe zingakoperedwe osazikopera",
+  "admin.panel.title": "Kutumiza ndi rsync",
+  "admin.panel.group": "Kusindikiza"
+}

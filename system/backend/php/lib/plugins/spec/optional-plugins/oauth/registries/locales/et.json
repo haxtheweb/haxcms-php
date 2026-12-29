@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Laseb teistel rakendustel tegutseda inimese nimel parooli asemel tema kinnitatud lubadega, mis on piiratud ulatusega ja tühistatavad.",
+  "settings.issuer.title": "Väljaandja URL",
+  "settings.issuer.description": "Selle HAXcms-i avalik baas-URL (https://cms.example.edu). Kohustuslik: tuumal pole veel süsteemitaseme avalikku URL-i, mida lugeda",
+  "settings.accessTokenMinutes.title": "Pääsuloa kehtivus (minutites)",
+  "settings.accessTokenMinutes.description": "Meelega lühike; kliendid uuendavad",
+  "settings.refreshTokenDays.title": "Värskendusloa kehtivus (päevades)",
+  "settings.refreshTokenDays.description": "Iga kasutus asendab värskendusloa (rotatsioon)",
+  "settings.dynamicRegistration.title": "Luba rakendustel end ise registreerida",
+  "settings.dynamicRegistration.description": "RFC 7591. Vajalik konnektoritele, mida ei saa eelregistreerida; väljas, kuni sa selle valid",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Haldus"
+}

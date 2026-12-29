@@ -1,0 +1,8 @@
+{
+  "plugin.title": "«HAX bilen remiks et» düwmesi",
+  "plugin.description": "Her sahypanyň aşaky bölümine «HAX bilen remiks et» düwmesini goşýar, şonda ygtyýarnama rugsat berende, myhmanlar saýtyň nusgasyny HAX-da açyp bilýär.",
+  "plugin.enableOptions.region.title": "Düwmäniň ýerleşýän ýeri",
+  "plugin.enableOptions.region.description": "Saýtyň temasynyň aşaky bölüm sebiti. Köp temalarda esasy aşaky bölüm bar; käbirlerinde ikinjisi hem bar.",
+  "plugin.enableOptions.region.options.footerPrimary": "Aşaky bölüm",
+  "plugin.enableOptions.region.options.footerSecondary": "Ikinji aşaky bölüm"
+}

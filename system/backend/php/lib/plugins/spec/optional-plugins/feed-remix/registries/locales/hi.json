@@ -1,0 +1,10 @@
+{
+  "plugin.title": "Feed remix",
+  "plugin.description": "दूसरी साइटों के RSS और Atom फ़ीड की नई पोस्ट एक दृश्य में साथ लाता है।",
+  "plugin.staticFallback": "स्थिर प्रतियाँ वही दिखाती हैं जो पिछले प्रकाशन के समय था।",
+  "settings.feeds.title": "फ़ीड",
+  "settings.feeds.description": "हर पंक्ति में एक RSS या Atom फ़ीड का पता",
+  "settings.minutes.title": "जाँचों के बीच के मिनट",
+  "admin.panel.title": "Feed remix",
+  "admin.panel.group": "सामग्री"
+}

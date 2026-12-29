@@ -1,0 +1,6 @@
+{
+  "plugin.title": "PageSpeed স্কোর",
+  "plugin.description": "গতি, অ্যাক্সেসিবিলিটি, সর্বোত্তম চর্চা ও SEO-র জন্য Google-এর Lighthouse স্কোর SEO সেটিংসে দেখায়। একটি বিনামূল্যের Google API কী লাগে, যা সার্ভারেই থাকে।",
+  "settings.apiKey.title": "PageSpeed Insights API কী",
+  "settings.apiKey.description": "Google Cloud কনসোল থেকে বিনামূল্যে: PageSpeed Insights API চালু করুন, তারপর একটি কী তৈরি করুন। কী-টি শুধু সেই API-তে সীমাবদ্ধ করুন। সার্ভারে রাখা হয়; ব্রাউজারে কখনো পাঠানো হয় না।"
+}

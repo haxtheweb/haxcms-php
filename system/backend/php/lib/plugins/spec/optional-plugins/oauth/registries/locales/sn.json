@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "Chinobvumira mamwe maapp kushandira munhu nematokeni aanobvumira, ane muganhu uye anogona kudzimwa, panzvimbo pepasiwedhi yake.",
+  "settings.issuer.title": "URL yemupi",
+  "settings.issuer.description": "URL huru yeruzhinji yeHAXcms iyi (https://cms.example.edu). Inodiwa: core haisati ine URL yeruzhinji yesisitimu yekuverenga",
+  "settings.accessTokenMinutes.title": "Maaccess token anogara (maminitsi)",
+  "settings.accessTokenMinutes.description": "Mapfupi nemaune; maclient anotora matsva",
+  "settings.refreshTokenDays.title": "Marefresh token anogara (mazuva)",
+  "settings.refreshTokenDays.description": "Kushandisa kwega kwega kunotsiva refresh token (kuchinjanisa)",
+  "settings.dynamicRegistration.title": "Rega maapp azvinyoresere",
+  "settings.dynamicRegistration.description": "RFC 7591. Inodiwa nemaconnector asingagoni kunyoreswa pachine nguva; yakadzimwa kusvikira waisarudza",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "Utongi"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Unsplash",
+  "plugin.description": "Keressen az Unsplashen a szerkesztőből, és szúrjon be szabadon használható fotókat. A hozzáférési kulcs a kiszolgálón marad.",
+  "settings.apiKey.title": "Unsplash hozzáférési kulcs",
+  "settings.apiKey.description": "A kiszolgálón tárolva; soha nem küldjük el a böngészőknek"
+}

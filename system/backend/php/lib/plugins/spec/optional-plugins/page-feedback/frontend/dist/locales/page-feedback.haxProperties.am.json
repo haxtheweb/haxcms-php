@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "የገጽ ግብረመልስ",
+    "description": "ገጹ እንደረዳቸው አንባቢዎችን ይጠይቃል፣ መልሳቸውንም ለድረ-ገጹ ቡድን ይልካል"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "ጥያቄ",
+        "description": "ባዶ ሲተው የድረ-ገጹ ጥያቄ"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "የ«አዎ» አዝራር",
+        "description": "ባዶ ሲተው የድረ-ገጹ መለያ"
+      },
+      {
+        "attribute": "no-label",
+        "title": "የ«አይ» አዝራር",
+        "description": "ባዶ ሲተው የድረ-ገጹ መለያ"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "የአስተያየት ሳጥኑን ደብቅ"
+      },
+      {
+        "attribute": "repeat",
+        "title": "አንባቢ በዚያው ጉብኝት እንደገና እንዲመልስ ፍቀድ"
+      }
+    ]
+  }
+}

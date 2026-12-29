@@ -1,0 +1,32 @@
+{
+  "gizmo": {
+    "title": "SCORM mbo'esyry",
+    "description": "Peteĩ SCORM mbo'epy oikóva kuatiaroguépe ha oñongatúva peteĩteĩ temimbo'e renda ha resultado."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Téra",
+        "description": "Ojehechauka mbo'esyry ári. Eheja nandi ojeporu hag̃ua téra paquete ome'ẽva ijehegui."
+      },
+      {
+        "property": "shape",
+        "title": "Ysaja",
+        "description": "Mbo'esyry oikoha renda ysaja.",
+        "options": {
+          "wide": "Ipe (16:9)",
+          "classic": "Clásico (4:3)",
+          "tall": "Yvate, mbo'esyry ojeguerahávape g̃uarã"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "course",
+        "title": "Mbo'esyry ID",
+        "description": "Mávapa ko tenda SCORM mbo'esyrygui kóva ohechauka. Embojoapy peteĩ Merlin guive Embojoapy SCORM mbo'esyry rupive."
+      }
+    ]
+  }
+}

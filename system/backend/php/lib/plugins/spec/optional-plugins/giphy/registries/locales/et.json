@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Otsi redaktorist Giphyst ja lisa animeeritud pilte. API-võti jääb serverisse.",
+  "settings.apiKey.title": "Giphy API-võti",
+  "settings.apiKey.description": "Salvestatakse serveris; brauseritele ei saadeta kunagi"
+}

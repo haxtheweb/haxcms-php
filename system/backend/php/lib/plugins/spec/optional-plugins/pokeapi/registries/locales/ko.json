@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "편집기에서 포켓몬을 검색해 능력치, 특성, 울음소리가 담긴 대화형 카드로 삽입합니다.",
+  "settings.apiBase.title": "PokeAPI 주소",
+  "settings.apiBase.description": "PokeAPI를 직접 운영하지 않는다면 https://pokeapi.co/api/v2 그대로 두세요",
+  "settings.apiKey.title": "미러 키",
+  "settings.apiKey.description": "키를 요구하는 자체 호스팅 미러에만 필요합니다. PokeAPI 자체는 키가 필요 없습니다. 서버에 저장되며 미러로만 전송됩니다",
+  "settings.apiKeyHeader.title": "미러 키 헤더",
+  "settings.apiKeyHeader.description": "미러가 키를 읽는 요청 헤더",
+  "settings.cacheHours.title": "포켓몬 목록 보관 시간(시간 단위)",
+  "settings.cacheHours.description": "PokeAPI는 클라이언트에 캐시를 요청합니다. 이 시간이 지나기 전까지는 저장된 목록으로 검색합니다"
+}

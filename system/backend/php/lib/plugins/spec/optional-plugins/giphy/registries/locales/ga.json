@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "Cuardaigh Giphy ón eagarthóir agus cuir isteach íomhánna beoite. Fanann an eochair API ar an bhfreastalaí.",
+  "settings.apiKey.title": "Eochair API Giphy",
+  "settings.apiKey.description": "Stóráilte ar an bhfreastalaí; ní sheoltar chuig brabhsálaithe riamh í"
+}

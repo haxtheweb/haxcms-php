@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Dnevnik",
+  "plugin.description": "Vodi historiju serverskih upozorenja i grešaka iz HAXcms-a i njegovih dodataka, s ekranom za listanje, brisanje i izvoz.",
+  "settings.maxEntries.title": "Broj zapisa koji se čuvaju",
+  "settings.maxEntries.description": "Najstariji zapisi preko ovog broja se brišu",
+  "settings.level.title": "Najniži nivo koji se čuva",
+  "settings.level.description": "Standardno upozorenja i greške; nivo informacija čuva sve, za praćenje lokalne instalacije dok radite",
+  "settings.level.options.info": "Informacija",
+  "settings.level.options.warn": "Upozorenja",
+  "settings.level.options.error": "Greške",
+  "settings.traces.title": "Bilježi tragove",
+  "settings.traces.description": "Čuva trag svake transakcije: svaki hook, opseg pohrane, zaključavanje sajta i svaku pročitanu ili upisanu datoteku. Za lokalnu instalaciju ili testnu instalaciju dok radite; standardno isključeno",
+  "settings.maxTraces.title": "Broj tragova koji se čuvaju",
+  "settings.maxTraces.description": "Najstariji tragovi preko ovog broja se brišu",
+  "admin.panel.title": "Dnevnik",
+  "admin.panel.group": "Administracija"
+}

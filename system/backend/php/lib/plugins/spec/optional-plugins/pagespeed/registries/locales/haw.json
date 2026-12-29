@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Nā helu PageSpeed",
+  "plugin.description": "Hōʻike ma nā hoʻonohonoho SEO i nā helu Lighthouse a Google no ka wikiwiki, ka hiki ke komo, nā hana maikaʻi loa a me SEO. Pono ke kī API Google manuahi, e noho ana ma ka mea lawelawe.",
+  "settings.apiKey.title": "Kī API PageSpeed Insights",
+  "settings.apiKey.description": "Manuahi mai ka papa kuhikuhi Google Cloud: e hoʻā i ka API PageSpeed Insights, a laila e hana i kī. E kaupalena i ke kī i kēlā API. Mālama ʻia ma ka mea lawelawe; ʻaʻole loa e hoʻouna ʻia i nā polokalamu kele pūnaewele."
+}

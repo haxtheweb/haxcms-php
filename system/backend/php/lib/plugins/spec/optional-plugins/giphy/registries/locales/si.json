@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Giphy",
+  "plugin.description": "සංස්කාරකයෙන්ම Giphy හි සොයා සජීවිකරණ රූප ඇතුළු කරන්න. API යතුර සේවාදායකයේම රැඳේ.",
+  "settings.apiKey.title": "Giphy API යතුර",
+  "settings.apiKey.description": "සේවාදායකයේ ගබඩා කර ඇත; බ්‍රවුසර් වෙත කිසිවිටෙක නොයවයි"
+}

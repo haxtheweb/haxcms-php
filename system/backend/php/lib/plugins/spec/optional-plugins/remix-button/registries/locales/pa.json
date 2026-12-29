@@ -1,0 +1,8 @@
+{
+  "plugin.title": "“HAX ਨਾਲ ਰੀਮਿਕਸ ਕਰੋ” ਬਟਨ",
+  "plugin.description": "ਹਰ ਪੰਨੇ ਦੇ ਫੁੱਟਰ ਵਿੱਚ “HAX ਨਾਲ ਰੀਮਿਕਸ ਕਰੋ” ਬਟਨ ਜੋੜਦਾ ਹੈ, ਤਾਂ ਜੋ ਸਾਈਟ ਦਾ ਲਾਇਸੈਂਸ ਆਗਿਆ ਦੇਣ 'ਤੇ ਦਰਸ਼ਕ ਸਾਈਟ ਦੀ ਕਾਪੀ HAX ਵਿੱਚ ਖੋਲ੍ਹ ਸਕਣ।",
+  "plugin.enableOptions.region.title": "ਬਟਨ ਕਿੱਥੇ ਲੱਗੇ",
+  "plugin.enableOptions.region.description": "ਸਾਈਟ ਦੇ ਥੀਮ ਦਾ ਫੁੱਟਰ ਖੇਤਰ। ਜ਼ਿਆਦਾਤਰ ਥੀਮਾਂ ਵਿੱਚ ਮੁੱਖ ਫੁੱਟਰ ਹੁੰਦਾ ਹੈ; ਕੁਝ ਵਿੱਚ ਦੂਜਾ ਵੀ ਹੁੰਦਾ ਹੈ।",
+  "plugin.enableOptions.region.options.footerPrimary": "ਫੁੱਟਰ",
+  "plugin.enableOptions.region.options.footerSecondary": "ਦੂਜਾ ਫੁੱਟਰ"
+}

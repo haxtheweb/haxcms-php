@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Yaadota",
+  "plugin.description": "Dubbistoonni dhuma fuulaa irratti yaada akka kennan taasisa. Yaadni daawwattootaa hanga gulaalaan mirkaneessutti ni eega.",
+  "plugin.staticFallback": "Garagalchawwan dhaabbataan yaadota mirkanaa'an akkuma yeroo maxxansaatti turanitti agarsiisu; barreessuu fi to'achuuf sarvariin barbaachisa.",
+  "settings.guestComments.title": "Daawwattoonni yaada kennuu ni danda'u",
+  "settings.guestComments.description": "Namoonni hin seenin maqaadhaan yaada kennuu ni danda'u. Yaadni isaanii yeroo hunda gamaaggama eeggata",
+  "settings.moderation.title": "Yaada haaraa gamaaggamaaf tursi",
+  "settings.moderation.description": "Yaadni namoota seenanii kan gulaalaa hin taane illee ni eega",
+  "settings.anonymousRead.title": "Daawwattoonni yaadota dubbisuu ni danda'u",
+  "settings.anonymousRead.description": "Namoonni hin seenin yaadota mirkanaa'an arguu danda'u",
+  "settings.snapshot.title": "Yaadota mirkanaa'an fuulota maxxanfaman keessatti hammadhu",
+  "settings.snapshot.description": "Keessummeessaan dhaabbataan yaadota akkuma yeroo maxxansaatti turanitti agarsiisa",
+  "settings.maxPerHour.title": "Yaada daawwattootaa sa'aatii tokkotti",
+  "settings.maxPerHour.description": "Baay'ina guddaa marsariitiin guutuun sa'aatii tokkotti fudhatu; daangaa dhabsiisuuf 0",
+  "admin.panel.title": "Yaadota",
+  "admin.panel.group": "Qabiyyee"
+}

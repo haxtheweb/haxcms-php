@@ -1,0 +1,12 @@
+{
+  "plugin.title": "PokeAPI",
+  "plugin.description": "Засварлагчаас Pokémon хайж, үзүүлэлт, чадвар, дуу авиатай нь интерактив карт болгон оруулна.",
+  "settings.apiBase.title": "PokeAPI хаяг",
+  "settings.apiBase.description": "PokeAPI-ийн өөрийн хуулбарыг ажиллуулдаггүй бол https://pokeapi.co/api/v2 хэвээр орхино уу",
+  "settings.apiKey.title": "Толин серверийн түлхүүр",
+  "settings.apiKey.description": "Зөвхөн түлхүүр шаарддаг, өөрөө байршуулсан толин серверт зориулсан. PokeAPI-д өөрт нь түлхүүр хэрэггүй. Сервер дээр хадгалж, зөвхөн толин сервер рүү илгээнэ",
+  "settings.apiKeyHeader.title": "Толин серверийн түлхүүрийн толгой",
+  "settings.apiKeyHeader.description": "Толин сервер түлхүүрийг уншдаг хүсэлтийн толгой",
+  "settings.cacheHours.title": "Pokémon жагсаалтыг хадгалах хугацаа (цаг)",
+  "settings.cacheHours.description": "PokeAPI клиентүүдээс кэшлэхийг хүсдэг. Хадгалсан жагсаалтыг энэ хугацаа дуустал хайлтад ашиглана"
+}

@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Vimeo",
+  "plugin.description": "ეძებს Vimeo-ზე რედაქტორიდან და სვამს ვიდეოებს. წვდომის ტოკენი სერვერზე რჩება.",
+  "settings.apiKey.title": "Vimeo-ს წვდომის ტოკენი",
+  "settings.apiKey.description": "ინახება სერვერზე; ბრაუზერებს არასოდეს ეგზავნება"
+}

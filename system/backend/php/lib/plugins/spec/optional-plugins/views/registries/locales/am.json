@@ -1,0 +1,8 @@
+{
+  "plugin.title": "እይታዎች",
+  "plugin.description": "የድረ-ገጽ ገጾችን፣ መለያዎችንና ሌሎች ምንጮችን ዝርዝር ያስቀምጣል፣ ማንኛውም ገጽ እንዲያሳያቸው።",
+  "plugin.staticFallback": "ቋሚ ቅጂዎች በመጨረሻው ህትመት ጊዜ የነበረውን ያሳያሉ።",
+  "admin.panel.title": "እይታዎች",
+  "admin.panel.group": "ይዘት",
+  "dashboard.views-menu.label": "እይታዎች"
+}

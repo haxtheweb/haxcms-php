@@ -1,0 +1,8 @@
+{
+  "plugin.title": "RSS ve Atom akışları",
+  "plugin.description": "En yeni sayfaları içeren rss.xml ve atom.xml dosyalarını yayımlar; böylece okurlar siteyi takip edebilir.",
+  "settings.limit.title": "Akıştaki sayfa sayısı",
+  "settings.limit.description": "Oluşturulma tarihine göre en yeni sayfalar",
+  "settings.fullContent.title": "Atom'da sayfanın tam içeriği",
+  "settings.fullContent.description": "Kapalı: Atom yalnızca özeti taşır"
+}

@@ -1,0 +1,19 @@
+{
+  "signIn": "Kirjaudu sisään",
+  "userName": "Käyttäjänimi",
+  "password": "Salasana",
+  "wrongPassword": "Käyttäjänimi ja salasana eivät kelvanneet.",
+  "notReached": "Tähän sivustoon ei saatu yhteyttä. Yritä uudelleen.",
+  "signInToContinue": "Kirjaudu sisään jatkaaksesi",
+  "appWants": "Sovellus haluaa käyttää tätä sivustoa sinun nimissäsi. Kirjaudu sisään nähdäksesi, mitä se pyytää.",
+  "cannotApprove": "Tätä pyyntöä ei voi hyväksyä",
+  "nothingApproved": "Mitään ei hyväksytty. Voit sulkea tämän sivun.",
+  "approve": "Hyväksy",
+  "doNotApprove": "Älä hyväksy",
+  "approved": "Hyväksytty",
+  "notApproved": "Ei hyväksytty",
+  "goingBack": "Sinut viedään takaisin sovellukseen.",
+  "answerNotReached": "Lähetys ei tavoittanut tätä sivustoa. Yritä uudelleen.",
+  "letApp": "Sallitaanko, että {app} käyttää tätä sivustoa sinun nimissäsi?",
+  "ifYouApprove": "Jos hyväksyt, palaat osoitteeseen {address}. Sovellus ilmoitti nimensä itse; tämä sivusto ei ole tarkistanut sitä. Voit perua luvan milloin tahansa kohdassa Laajennukset, OAuth."
+}

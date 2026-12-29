@@ -1,0 +1,17 @@
+{
+  "plugin.title": "Tinjauan pantas",
+  "plugin.description": "Blok tinjauan yang undinya dikira di pelayan, dengan keputusan untuk pelajar apabila tinjauan membenarkan dan tetapan semula untuk penyunting.",
+  "plugin.staticFallback": "Salinan statik masih memaparkan tinjauan dan menyimpan undi pembaca dalam pelayar itu; mengira undi dan memaparkan keputusan memerlukan pelayan.",
+  "settings.anonymousVoting.title": "Benarkan pelawat mengundi tanpa log masuk",
+  "settings.anonymousVoting.description": "Hidup: pelayar pelawat mendapat kunci rawak supaya satu pelayar dikira sekali (disimpan sebagai hash sahaja). Mati: hanya orang yang telah log masuk boleh mengundi",
+  "settings.maxPerHour.title": "Undi paling banyak sejam",
+  "settings.maxPerHour.description": "Penghalang banjir kiriman untuk seluruh laman, dikira tanpa merekodkan siapa yang mengundi. 0 mematikannya",
+  "admin.panel.title": "Tinjauan pantas",
+  "admin.panel.group": "Kandungan",
+  "dashboard.quick-poll-clear.label": "Kosongkan undi tinjauan",
+  "dashboard.quick-poll-clear.action.confirm": "Kosongkan semua undi dalam tinjauan pada halaman ini? Orang boleh mengundi semula selepas itu.",
+  "dashboard.quick-poll-clear.action.done": "{{cleared}} undi dikosongkan",
+  "dashboard.quick-poll-insights.label": "Tinjauan",
+  "dashboard.quick-poll-insights.action.title": "Keputusan tinjauan",
+  "dashboard.quick-poll-insights.action.sections.0.title": "Tinjauan yang ada undi"
+}

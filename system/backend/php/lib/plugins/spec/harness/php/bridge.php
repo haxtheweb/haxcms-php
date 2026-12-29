@@ -33,6 +33,7 @@ class HarnessStorage {
     if (isset($this->refused[$id])) { throw new Exception($this->refused[$id]); }
     if (isset($this->packageStores[$id])) { throw new Exception("store \"$id\" is read-only (package scope)"); }
     $this->state[$id] = $value; $this->written[$id] = $value;
+    unset($this->overrides[$id]);
     harness_rpc('storage.write', [$id, $value]);
   }
   /** Read, change and write one store as a single step (spec/04). $fn gets the stored value and returns the new one. */
@@ -41,6 +42,8 @@ class HarnessStorage {
     if (isset($this->packageStores[$id])) { throw new Exception("store \"$id\" is read-only (package scope)"); }
     // the engine holds the store's update lock (spec/04) while this runs, and hands back the value as stored now
     $this->state[$id] = harness_rpc('storage.lock', [$id, 'acquire']);
+    // that value is the store as it is now, a case's seeded one included, so the seed no longer stands in for it
+    unset($this->overrides[$id]);
     try {
       $next = $fn($this->stored($id));
       if ($next !== null) { $this->write($id, $next); }
@@ -239,9 +242,16 @@ class HarnessHooks {
   public function fire($name, $subject, $opts = []) { return harness_rpc('hooks.fire', [$name, $subject, (object) $opts]); }
 }
 
+// ctx->sites (spec/13 section 4a): answered by the engine, which checks the capability and who is asking
+class HarnessSites {
+  public function list() { return harness_rpc('sites.list', []); }
+  public function get($name) { return harness_rpc('sites.get', [$name]); }
+  public function content($name, $pageId) { return harness_rpc('sites.content', [$name, $pageId]); }
+}
+
 class HarnessCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user;
-  public $archive; public $contracts; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
+  public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
   public function __construct($in) {
     $c = $in['ctx'];
     $this->subject = $c['subject'] ?? null;
@@ -263,6 +273,7 @@ class HarnessCtx {
     $this->hooks = new HarnessHooks();
     $this->archive = new HarnessArchive();
     $this->contracts = new HarnessContracts();
+    $this->sites = new HarnessSites();
     $this->config = new HarnessConfig($this);
     $this->plugins = new HarnessPlugins($in['activePlugins'] ?? [], $in['skillsByAudience'] ?? [], $in['operations'] ?? [], $in['prompts'] ?? []);
     $this->files = new HarnessFiles($in['managedFiles'] ?? []);

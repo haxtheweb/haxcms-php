@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Antispam",
+  "plugin.description": "Rifiuta i commenti con troppi link e trattiene per la revisione quelli con parole bloccate.",
+  "settings.maxLinks.title": "Link consentiti in un commento",
+  "settings.blockedWords.title": "Trattieni i commenti che contengono",
+  "settings.blockedWords.description": "Una parola o frase per riga; i commenti corrispondenti attendono la revisione"
+}

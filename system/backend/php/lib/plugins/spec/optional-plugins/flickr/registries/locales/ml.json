@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Flickr",
+  "plugin.description": "എഡിറ്ററിൽ നിന്നുതന്നെ Flickr-ൽ തിരഞ്ഞ്, ലൈസൻസ് അനുസരിച്ച് ഫിൽട്ടർ ചെയ്ത ഫോട്ടോകൾ ചേർക്കുക. API കീ സെർവറിൽത്തന്നെ തുടരും.",
+  "settings.apiKey.title": "Flickr API കീ",
+  "settings.apiKey.description": "സെർവറിൽ സൂക്ഷിക്കുന്നു; ബ്രൗസറുകളിലേക്ക് ഒരിക്കലും അയയ്ക്കില്ല"
+}

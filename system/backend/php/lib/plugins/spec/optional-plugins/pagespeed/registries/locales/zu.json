@@ -1,0 +1,6 @@
+{
+  "plugin.title": "Amaphuzu e-PageSpeed",
+  "plugin.description": "Ibonisa amaphuzu e-Lighthouse ka-Google esivinini, ukufinyeleleka, izindlela ezinhle kakhulu ne-SEO kuzilungiselelo ze-SEO. Idinga ukhiye we-API ka-Google wamahhala, ohlala kuseva.",
+  "settings.apiKey.title": "Ukhiye we-API we-PageSpeed Insights",
+  "settings.apiKey.description": "Utholakala mahhala ku-Google Cloud console: vula i-PageSpeed Insights API, bese wenza ukhiye. Khawulela ukhiye kuleyo API. Ugcinwa kuseva; awuthunyelwa nanini kuziphequluli."
+}

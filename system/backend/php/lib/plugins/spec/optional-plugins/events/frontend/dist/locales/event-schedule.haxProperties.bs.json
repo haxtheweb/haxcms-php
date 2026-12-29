@@ -1,0 +1,52 @@
+{
+  "gizmo": {
+    "title": "Događaji",
+    "description": "Događaji ovog sajta: predstojeće, agenda, mjesec ili jedan događaj, uvijek ažurno."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "heading",
+        "title": "Naslov",
+        "description": "Kako se zove ovaj raspored."
+      },
+      {
+        "property": "layout",
+        "title": "Raspored",
+        "description": "Predstojeće je kratak popis; agenda grupiše događaje po danima; mjesec je kalendar.",
+        "options": {
+          "upcoming": "Predstojeće",
+          "agenda": "Agenda",
+          "month": "Mjesec",
+          "event": "Jedan događaj"
+        }
+      },
+      {
+        "property": "group",
+        "title": "Grupa",
+        "description": "Samo ovaj tim, sekcija ili tok, napisan kao na ekranu Događaji. Ako je prazno, prikazuju se svi."
+      },
+      {
+        "property": "category",
+        "title": "Kategorija",
+        "description": "Samo ova kategorija. Ako je prazno, prikazuju se sve."
+      },
+      {
+        "property": "limit",
+        "title": "Koliko",
+        "description": "Najveći broj događaja koji se prikazuju odjednom."
+      }
+    ],
+    "advanced": [
+      {
+        "property": "event",
+        "title": "Događaj",
+        "description": "Za prikaz „Jedan događaj“: njegov id. Ako je prazno, prikazuje se sljedeći."
+      },
+      {
+        "property": "hideSubscribe",
+        "title": "Sakrij link za pretplatu"
+      }
+    ]
+  }
+}

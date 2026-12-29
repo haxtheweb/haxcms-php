@@ -1,0 +1,6 @@
+{
+  "plugin.title": "术语表",
+  "plugin.description": "维护站点术语表，并在每个术语首次出现于页面时给出解释。",
+  "plugin.staticFallback": "发布的页面内自带每条释义；只有编辑术语表时才需要服务器。",
+  "cli.list.summary": "列出站点的术语表"
+}

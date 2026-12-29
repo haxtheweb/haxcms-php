@@ -1,0 +1,14 @@
+{
+  "plugin.title": "OAuth",
+  "plugin.description": "به برنامه‌های دیگر امکان می‌دهد با توکن‌هایی که شخص تأیید می‌کند، با دامنهٔ محدود و قابل ابطال، به‌جای گذرواژهٔ او از طرف وی عمل کنند.",
+  "settings.issuer.title": "URL صادرکننده",
+  "settings.issuer.description": "URL پایهٔ عمومی این HAXcms (https://cms.example.edu). الزامی است: هسته هنوز URL عمومی در سطح سیستم برای خواندن ندارد",
+  "settings.accessTokenMinutes.title": "مدت اعتبار توکن‌های دسترسی (دقیقه)",
+  "settings.accessTokenMinutes.description": "عمداً کوتاه است؛ برنامه‌ها خودشان توکن تازه می‌گیرند",
+  "settings.refreshTokenDays.title": "مدت اعتبار توکن‌های تازه‌سازی (روز)",
+  "settings.refreshTokenDays.description": "هر بار استفاده، توکن تازه‌سازی را جایگزین می‌کند (چرخش)",
+  "settings.dynamicRegistration.title": "اجازه به برنامه‌ها برای ثبت خودشان",
+  "settings.dynamicRegistration.description": "RFC 7591. برای اتصال‌دهنده‌هایی که نمی‌توان آن‌ها را از پیش ثبت کرد لازم است؛ تا وقتی خودتان انتخابش نکنید خاموش است",
+  "admin.panel.title": "OAuth",
+  "admin.panel.group": "مدیریت"
+}

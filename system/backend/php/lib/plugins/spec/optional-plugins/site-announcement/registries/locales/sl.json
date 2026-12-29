@@ -1,0 +1,20 @@
+{
+  "plugin.title": "Obvestilo spletnega mesta",
+  "plugin.description": "Na vrhu vsake strani spletnega mesta, pri kateri koli temi, do končnega datuma prikazuje eno vrstico z novico; obiskovalci jo lahko zaprejo.",
+  "settings.title.title": "Naslov",
+  "settings.title.description": "Krepki uvodni del, navadno besedilo (do 120 znakov).",
+  "settings.text.title": "Besedilo",
+  "settings.text.description": "Obvestilo, navadno besedilo (do 500 znakov).",
+  "settings.link.title": "Povezava",
+  "settings.link.description": "Neobvezno. http(s), mailto ali pot na tem spletnem mestu.",
+  "settings.linkText.title": "Besedilo povezave",
+  "settings.linkText.description": "Privzeto je »Več o tem«.",
+  "settings.variant.title": "Slog",
+  "settings.variant.options.brand": "Barva znamke",
+  "settings.variant.options.neutral": "Nevtralno",
+  "settings.variant.options.success": "Uspeh",
+  "settings.variant.options.warning": "Opozorilo",
+  "settings.variant.options.danger": "Nevarnost",
+  "settings.ends.title": "Prikazuj do",
+  "settings.ends.description": "Zadnji dan prikaza (YYYY-MM-DD). Prazno: dokler ni odstranjeno."
+}

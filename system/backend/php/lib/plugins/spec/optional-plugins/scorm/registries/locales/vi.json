@@ -1,0 +1,9 @@
+{
+  "plugin.title": "Khóa học SCORM",
+  "plugin.description": "Thêm gói SCORM vào trang web và chạy trên một trang, lưu vị trí và kết quả của từng người học.",
+  "plugin.staticFallback": "Bản sao tĩnh chạy được khóa học và lưu vị trí của từng người học trong trình duyệt của họ; việc thêm gói cần có máy chủ.",
+  "admin.panel.title": "Khóa học SCORM",
+  "admin.panel.group": "Nội dung",
+  "merlin.scorm-add-course.option.title": "Thêm khóa học SCORM",
+  "merlin.scorm-add-course.option.value.placeholder": "Tìm khóa học trên trang web này"
+}

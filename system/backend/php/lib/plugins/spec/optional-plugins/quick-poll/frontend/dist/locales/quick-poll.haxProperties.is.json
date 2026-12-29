@@ -1,0 +1,53 @@
+{
+  "gizmo": {
+    "title": "Könnun",
+    "description": "Spurning án rétts svars, þar sem tilgangurinn er að sjá hvernig allir svöruðu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "question",
+        "title": "Spurning",
+        "description": "Það sem allir eru spurðir um. Það er ekkert rétt svar."
+      },
+      {
+        "property": "options",
+        "title": "Valkostir",
+        "description": "Valkostirnir sem kosið er um. Bættu við að minnsta kosti tveimur.",
+        "properties": [
+          {
+            "property": "label",
+            "title": "Valkostur"
+          }
+        ]
+      },
+      {
+        "property": "showResults",
+        "title": "Niðurstöður birtast",
+        "description": "Hvenær nemandi sér hvernig allir kusu.",
+        "options": {
+          "after": "Eftir að hafa kosið",
+          "closed": "Þegar könnuninni lýkur",
+          "never": "Aðeins fyrir kennara"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "property": "closes",
+        "title": "Lýkur",
+        "description": "Dagsetning og tími þegar kosningu lýkur. Hafðu autt fyrir könnun sem er áfram opin."
+      },
+      {
+        "property": "allowChange",
+        "title": "Leyfa að atkvæði sé breytt",
+        "description": "Leyfa nemanda að breyta atkvæði sínu í sömu heimsókn."
+      },
+      {
+        "property": "endpoint",
+        "title": "Vistfang niðurstaðna",
+        "description": "Hafðu autt á HAXcms-vef: viðbótin Skyndikönnun fyllir inn eigið vistfang. Annars http- eða https-vistfang sem telur atkvæði og svarar með heildartölunum."
+      }
+    ]
+  }
+}

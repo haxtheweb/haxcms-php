@@ -1,0 +1,35 @@
+{
+  "gizmo": {
+    "title": "Atsauksmes par lapu",
+    "description": "Jautā lasītājiem, vai lapa palīdzēja, un nosūta viņu atbildi vietnes komandai"
+  },
+  "settings": {
+    "configure": [
+      {
+        "attribute": "question",
+        "title": "Jautājums",
+        "description": "Ja tukšs, izmanto vietnes jautājumu"
+      },
+      {
+        "attribute": "yes-label",
+        "title": "Poga „Jā”",
+        "description": "Ja tukšs, izmanto vietnes etiķeti"
+      },
+      {
+        "attribute": "no-label",
+        "title": "Poga „Nē”",
+        "description": "Ja tukšs, izmanto vietnes etiķeti"
+      }
+    ],
+    "advanced": [
+      {
+        "attribute": "no-comments",
+        "title": "Paslēpt komentāra lauku"
+      },
+      {
+        "attribute": "repeat",
+        "title": "Ļaut lasītājam atbildēt vēlreiz tajā pašā apmeklējumā"
+      }
+    ]
+  }
+}
