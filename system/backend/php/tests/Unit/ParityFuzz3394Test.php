@@ -449,12 +449,6 @@ class ParityFuzz3394Test extends TestCase
             'Custom element not found',
             'CUSTOM_ELEMENT_NOT_FOUND'
         );
-        $this->assertError(
-            $this->send('views.php', 'GET', 'v1/views/%20', '', array('viewId' => '  ')),
-            404,
-            'View not found',
-            'VIEW_NOT_FOUND'
-        );
     }
 
     public function test21IdThatIsNotAValidEncoding(): void

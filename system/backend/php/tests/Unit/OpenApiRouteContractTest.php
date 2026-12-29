@@ -311,4 +311,14 @@ class OpenApiRouteContractTest extends TestCase
         $this->assertSame('authenticated', SiteRouteUtils::getSiteApiRouteAuthPolicy('', 'POST'));
         $this->assertSame('authenticated', SiteRouteUtils::getSiteApiRouteAuthPolicy('', 'DELETE'));
     }
+
+    /** saved views belong to the views plugin (haxtheweb/issues#2958) */
+    public function testCoreHasNoViewsOrDisplaysRoutes(): void
+    {
+        $left = array();
+        foreach (SiteRoutesMap::getRoutesMap() as $routes) {
+            $left = array_merge($left, preg_grep('#^v1/(views|displays)(/|$)#', array_keys($routes)));
+        }
+        $this->assertSame(array(), $left);
+    }
 }
