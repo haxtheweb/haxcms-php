@@ -232,7 +232,6 @@ return function ($context) {
         return $schema;
     };
     $buildSchemaDescriptors = function ($webcomponentName = '', $webcomponentHaxProperties = null) use (
-        $apiBasePath,
         $buildHaxPropertiesSchema,
         $buildHaxSchemaFromProperties
     ) {
@@ -362,25 +361,6 @@ return function ($context) {
                 ),
             ),
             array(
-                'id' => 'view-display-schema',
-                'title' => 'View/Display Schema',
-                'version' => '1.0.0',
-                'kind' => 'viewSchema',
-                'mediaType' => 'application/json',
-                'appliesTo' => array('view'),
-                'links' => array('views' => $apiBasePath . '/v1/views'),
-                'schema' => array(
-                    'type' => 'object',
-                    'properties' => array(
-                        'id' => array('type' => 'string'),
-                        'title' => array('type' => 'string'),
-                        'description' => array('type' => 'string'),
-                        'query' => array('type' => 'object'),
-                        'display' => array('type' => 'object'),
-                    ),
-                ),
-            ),
-            array(
                 'id' => 'xapi-statement-schema',
                 'title' => 'xAPI Statement',
                 'version' => '1.0.3',
@@ -409,7 +389,7 @@ return function ($context) {
                 'version' => '1.0.0',
                 'kind' => 'queryContract',
                 'mediaType' => 'application/json',
-                'appliesTo' => array('items', 'content', 'files', 'search', 'reports', 'views'),
+                'appliesTo' => array('items', 'content', 'files', 'search', 'reports'),
                 'schema' => array(
                     'type' => 'object',
                     'properties' => array(
@@ -441,7 +421,7 @@ return function ($context) {
     $schemas = $buildSchemaDescriptors($filterWebcomponentName, $webcomponentHaxProperties);
     if ($filterKind != '') {
         $schemas = array_values(array_filter($schemas, function ($schema) use ($filterKind) {
-            return isset($schema['kind']) && (string) $schema['kind'] === $filterKind;
+            return (string) $schema['kind'] === $filterKind;
         }));
     }
     SiteRouteUtils::sendFormattedResponse(
