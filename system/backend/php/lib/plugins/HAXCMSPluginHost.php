@@ -731,7 +731,22 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         if ($body !== null && !is_string($body)) {
             $body = json_encode($body);
         }
-        return SsrfGuard::safeFetchOnce($url, $init['method'] ?? 'GET', (array) ($init['headers'] ?? []), $body, null, self::fetchTimeout($init['timeoutMs'] ?? null));
+        return SsrfGuard::safeFetchOnce($url, $init['method'] ?? 'GET', self::fetchHeaders((array) ($init['headers'] ?? [])), $body, null, self::fetchTimeout($init['timeoutMs'] ?? null));
+    }
+
+    /**
+     * What ctx->fetch sends: the plugin's headers, and HAXcms as the User-Agent when it names none. Some sites,
+     * GitHub's API among them, refuse a request without one. Same as haxcms-nodejs's fetchHeaders.
+     */
+    public static function fetchHeaders(array $headers)
+    {
+        foreach (array_keys($headers) as $name) {
+            if (strtolower((string) $name) === 'user-agent') {
+                return $headers;
+            }
+        }
+        $headers['user-agent'] = 'HAXcms/1.0 (+https://haxtheweb.org)';
+        return $headers;
     }
 
     /**
