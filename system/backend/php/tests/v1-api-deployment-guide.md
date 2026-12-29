@@ -8,7 +8,7 @@ The HAXcms PHP backend now supports a v1 REST API that mirrors the NodeJS backen
 
 ### 1. Prerequisites
 
-- Apache or Nginx with PHP 8.1+
+- Apache or Nginx with PHP 8.3+
 - `mod_rewrite` enabled (Apache) or equivalent URL rewriting (Nginx)
 - Existing HAXcms `_config` directory with `config.php`, `config.json`, `SALT.txt`, and keys
 - The `Authorization` HTTP header must be forwarded to PHP:

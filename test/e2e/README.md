@@ -55,7 +55,7 @@ HAXCMS_E2E_VIEWPORT=820x900 HAXCMS_E2E_NO_DDEV=1 HAXCMS_E2E_BASE_URL=http://127.
 - **Chrome/Chromium** installed on the host. The harness auto-detects
   `/usr/bin/google-chrome` (and common alternatives). Override with
   `PUPPETEER_EXECUTABLE_PATH=/path/to/chrome` for non-standard installs.
-- **Node >= 18.20.3**.
+- **Node 22 or newer** (26, the latest LTS, is what CI runs).
 - devDependencies (`puppeteer-core`, `sharp`, `axe-core`, `pixelmatch`, `pngjs`,
   `fs-extra`, `axios`) — run `npm install` (or `yarn`) at the repo root.
 

@@ -3,10 +3,10 @@
   "name": "haxtheweb/haxcms-php Dev Container",
   "image": "mcr.microsoft.com/devcontainers/php:8.3",
 
-  // Install Node 22 for the end-to-end test tooling (npm run test:e2e).
+  // Install Node 26 for the end-to-end test tooling (npm run test:e2e).
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
-      "nodeVersion": "22"
+      "nodeVersion": "26"
     }
   },
 

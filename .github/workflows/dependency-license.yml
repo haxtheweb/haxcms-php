@@ -57,7 +57,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: 26
       - name: Check licenses of new dependencies
         env:
           # JSON output of the previous step, read only from the environment
@@ -79,7 +79,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 24
+          node-version: 26
       - name: Install npm dependency tree (no install scripts)
         # package-lock.json / yarn.lock are gitignored in this repo, so this
         # resolves the tree a contributor would get today. Scripts are skipped:
