@@ -612,6 +612,17 @@ class HAXCMSPluginSystem
                 'user' => $opts['user'] ?? null,
                 'liveNetwork' => true,
                 'liveExec' => true,
+                // ctx->sites (spec/13 section 4a): this HAXcms's sites, as the user can open them
+                'sites' => [
+                    function ($user, $name) use ($root) {
+                        require_once __DIR__ . '/HAXCMSPluginSites.php';
+                        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+                        return is_object($haxcms) ? HAXCMSPluginSites::openableSites($haxcms, $user, $name, $root) : [];
+                    },
+                    function ($site, $item) {
+                        return HAXCMSPluginSites::siteContent($site, $item);
+                    },
+                ],
             ]);
             $found = self::pluginDirsFor(null, $root);
             $on = self::enabledFor(null, $config, $found['dev']);

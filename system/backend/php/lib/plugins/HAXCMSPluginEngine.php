@@ -107,6 +107,8 @@ class HAXCMSPluginEngine
     public $fetchFakes = [];
     public $execFakes = [];
     public $urlAliases = [];
+    /** @var array the sites of this HAXcms, for ctx->sites (a case's run.sites) */
+    public $otherSites = [];
     public $records;
     /** @var HAXCMSPluginTransaction|null */
     public $currentTx = null;
@@ -169,6 +171,88 @@ class HAXCMSPluginEngine
         if ($this->site === null) {
             throw new RuntimeException("$what: needs a site; this is the system engine");
         }
+    }
+
+    // ---- other sites, read-only (ctx->sites, spec/13 section 4a) ----
+    // The host replaces these two. openableSites: the sites the person asking ($this->user) can open, all of them or
+    // the one named, as [name, path, url, site (its site.json), remixedFrom?]; none without a user. It is the only
+    // place access is decided. siteContent: the stored HTML of one page (its entry in site.json), or null.
+    public function openableSites($name = null)
+    {
+        $id = $this->user['id'] ?? null;
+        if (!$id) {
+            return [];
+        }
+        return array_values(array_filter($this->otherSites, function ($s) use ($name, $id) {
+            return ($name === null || $s['name'] === $name) && (!isset($s['access']) || in_array($id, $s['access'], true));
+        }));
+    }
+    public function siteContent(array $site, array $item)
+    {
+        return $site['content'][$item['id']] ?? null;
+    }
+    public function requireSites($p)
+    {
+        if (!in_array('sites:read', $p->manifest['capabilities'] ?? [], true)) {
+            throw new RuntimeException("{$p->id} needs the sites:read capability to read this HAXcms's sites");
+        }
+        if ($this->site !== null) {
+            throw new RuntimeException("ctx.sites: only the system engine reads across sites; a site's engine reads its own site");
+        }
+    }
+    // what ctx->sites tells a plugin about a site and its pages: these fields and no others, so the rest of site.json
+    // (settings, git details, authors) stays with core. Times are ISO dates, null when not recorded.
+    private static function isoOf($t)
+    {
+        $n = is_string($t) && preg_match('/^\d{1,12}$/D', $t) ? (int) $t : $t;
+        if (is_float($n) && $n > 0 && $n < 1e11 && floor($n) === $n) {
+            $n = (int) $n;
+        }
+        return is_int($n) && $n > 0 && $n < 100000000000 ? gmdate('Y-m-d\TH:i:s', $n) . '.000Z' : null;
+    }
+    private static function textOr($v, $other = null)
+    {
+        return is_string($v) && $v !== '' ? $v : $other;
+    }
+    public static function siteSummary(array $s)
+    {
+        $m = $s['site'] ?? [];
+        $meta = is_array($m['metadata']['site'] ?? null) ? $m['metadata']['site'] : [];
+        $remix = $s['remixedFrom'] ?? null;
+        return [
+            'name' => $s['name'],
+            'id' => self::textOr($m['id'] ?? null),
+            'title' => self::textOr($m['title'] ?? null, $s['name']),
+            'path' => self::textOr($s['path'] ?? null),
+            'url' => self::textOr($s['url'] ?? null),
+            'domain' => self::textOr($meta['domain'] ?? null),
+            'created' => self::isoOf($meta['created'] ?? null),
+            'updated' => self::isoOf($meta['updated'] ?? null),
+            'pageCount' => is_array($m['items'] ?? null) ? count($m['items']) : 0,
+            'remixedFrom' => $remix ? ['title' => self::textOr($remix['title'] ?? null), 'source' => self::textOr($remix['source'] ?? null)] : null,
+        ];
+    }
+    public static function sitePages(array $site)
+    {
+        $out = [];
+        foreach (is_array($site['items'] ?? null) ? $site['items'] : [] as $i) {
+            if (!is_array($i) || self::textOr($i['id'] ?? null) === null) {
+                continue;
+            }
+            $meta = is_array($i['metadata'] ?? null) ? $i['metadata'] : [];
+            $order = $i['order'] ?? 0;
+            $out[] = [
+                'id' => $i['id'],
+                'title' => self::textOr($i['title'] ?? null, $i['id']),
+                'slug' => self::textOr($i['slug'] ?? null),
+                'parent' => self::textOr($i['parent'] ?? null),
+                'order' => is_numeric($order) ? $order + 0 : 0,
+                'created' => self::isoOf($meta['created'] ?? null),
+                'updated' => self::isoOf($meta['updated'] ?? null),
+                'published' => ($meta['published'] ?? true) !== false,
+            ];
+        }
+        return $out;
     }
 
     // ---- spec files ----

@@ -282,6 +282,59 @@ class HAXCMSPluginCtxAssets
     }
 }
 
+// ctx->sites (spec/13 section 4a): this HAXcms's sites, read-only and only the ones the user can open. One per plugin
+// call, and it reads a site once, so its pages are all from the same site.json.
+class HAXCMSPluginCtxSites
+{
+    private $e;
+    private $p;
+    /** @var array<string, array|null> by "n:<name>": a numeric name would become an integer key */
+    private $opened = [];
+    public function __construct($e, $p)
+    {
+        $this->e = $e;
+        $this->p = $p;
+    }
+    private function open($name)
+    {
+        $this->e->requireSites($this->p);
+        $key = 'n:' . $name;
+        if (!array_key_exists($key, $this->opened)) {
+            $s = $this->e->openableSites((string) $name)[0] ?? null;
+            $items = [];
+            foreach ($s['site']['items'] ?? [] as $i) {
+                if (is_array($i) && is_string($i['id'] ?? null) && $i['id'] !== '') {
+                    $items[$i['id']] = $i;
+                }
+            }
+            $this->opened[$key] = $s ? ['s' => $s, 'items' => $items] : null;
+        }
+        return $this->opened[$key];
+    }
+    public function list()
+    {
+        $this->e->requireSites($this->p);
+        $out = array_map([HAXCMSPluginEngine::class, 'siteSummary'], $this->e->openableSites());
+        usort($out, function ($a, $b) {
+            return strcmp($a['name'], $b['name']);
+        });
+        return $out;
+    }
+    public function get($name)
+    {
+        $o = $this->open($name);
+        return $o ? HAXCMSPluginEngine::siteSummary($o['s']) + ['pages' => HAXCMSPluginEngine::sitePages($o['s']['site'])] : null;
+    }
+    public function content($name, $pageId)
+    {
+        $o = $this->open($name);
+        // only a page the site lists: an id never reaches a file path on its own
+        $item = $o['items'][(string) $pageId] ?? null;
+        $html = $item ? $this->e->siteContent($o['s'], $item) : null;
+        return is_string($html) ? $html : null;
+    }
+}
+
 class HAXCMSPluginCtxArchive
 {
     private $e;
@@ -402,6 +455,7 @@ class HAXCMSPluginCtx
     public $assets;
     public $files;
     public $registries;
+    public $sites;
     /** @var array<int, array> warnings added with warn() */
     public $warnings = [];
     private $e;
@@ -433,6 +487,7 @@ class HAXCMSPluginCtx
         $this->assets = new HAXCMSPluginCtxAssets($e, $p);
         $this->entities = new HAXCMSPluginCtxEntities($e, $p);
         $this->registries = new HAXCMSPluginCtxRegistries($e);
+        $this->sites = new HAXCMSPluginCtxSites($e, $p);
     }
 
     public function veto($message, $status = 409)

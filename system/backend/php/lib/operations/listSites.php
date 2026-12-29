@@ -34,7 +34,7 @@ trait OperationsRouteListSites {
       if ($pageCheck !== null) {
         $status['pageCheck'] = (object) $pageCheck;
       }
-      $remix = $this->remixedFrom($site, $sitesRoot . '/' . $item);
+      $remix = self::remixedFrom($site, $sitesRoot . '/' . $item);
       if ($remix !== null) {
         $status['remixedFrom'] = (object) $remix;
       }
@@ -56,7 +56,7 @@ trait OperationsRouteListSites {
    * and license. Only a site with attribution on is read, so other sites
    * cost nothing. Parity: haxcms-nodejs lib/siteRecords.js remixedFrom.
    */
-  private function remixedFrom($manifest, $siteFolder) {
+  public static function remixedFrom($manifest, $siteFolder) {
     $record = new stdClass();
     $record->siteDirectory = $siteFolder;
     $record->manifest = $manifest;
