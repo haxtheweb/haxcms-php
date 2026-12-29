@@ -580,6 +580,82 @@ class JSONOutlineSchema implements JsonSerializable
         return $list;
     }
     /**
+     * Pages in the order a reader meets them: top-level pages by order, each
+     * followed by its sub-pages by order, all the way down. The order pages
+     * are stored in is not this order (a sub-page whose order is lower than
+     * its parent's is stored ahead of it), so anything that needs "the page
+     * before" or "the first page" asks here (haxtheweb/issues#3593). Kept
+     * identical in haxcms-nodejs (JSONOutlineSchema.readingOrder), checked on
+     * both sides with tests/fixtures/reading-order-vectors.json.
+     *
+     * A page whose parent is missing, or is itself, counts as top-level. Pages
+     * with the same order keep the place they are stored in. Every page comes
+     * out exactly once: pages only reachable through a loop of parents follow
+     * the rest, in stored order.
+     */
+    public static function readingOrder($items)
+    {
+        $list = array();
+        if (is_array($items) || is_object($items)) {
+            foreach ($items as $item) {
+                if (is_object($item)) {
+                    $list[] = $item;
+                }
+            }
+        }
+        $idOf = function ($item) {
+            $id = $item->id ?? '';
+            return is_scalar($id) ? (string) $id : '';
+        };
+        $known = array();
+        foreach ($list as $item) {
+            $known[$idOf($item)] = true;
+        }
+        $roots = array();
+        $children = array();
+        foreach ($list as $item) {
+            $parent = $item->parent ?? null;
+            $parentId = is_scalar($parent) ? (string) $parent : '';
+            if ($parent === null || $parentId === '' || $parentId === $idOf($item) || !isset($known[$parentId])) {
+                $roots[] = $item;
+                continue;
+            }
+            $children[$parentId][] = $item;
+        }
+        // usort is stable from PHP 8.0, so equal orders keep their stored place
+        $byOrder = function ($pages) {
+            usort($pages, array(__CLASS__, 'compareByOrder'));
+            return $pages;
+        };
+        $sorted = array();
+        $placed = array();
+        // a stack, not recursion: depth is whatever the outline holds
+        $stack = array_reverse($byOrder($roots));
+        while (count($stack) > 0) {
+            $item = array_pop($stack);
+            $key = spl_object_id($item);
+            if (isset($placed[$key])) {
+                continue;
+            }
+            $placed[$key] = true;
+            $sorted[] = $item;
+            $id = $idOf($item);
+            if (isset($children[$id])) {
+                foreach (array_reverse($byOrder($children[$id])) as $child) {
+                    $stack[] = $child;
+                }
+            }
+        }
+        foreach ($list as $item) {
+            $key = spl_object_id($item);
+            if (!isset($placed[$key])) {
+                $placed[$key] = true;
+                $sorted[] = $item;
+            }
+        }
+        return $sorted;
+    }
+    /**
      * Organize the items based on tree order. This makes front end navigation line up correctly
      */
     public function orderTree($items)

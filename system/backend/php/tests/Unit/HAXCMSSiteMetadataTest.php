@@ -297,6 +297,76 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertStringNotContainsString('<link rel="next"', $metadata);
     }
 
+    /**
+     * Prev, next and the front page follow the outline, not the order pages
+     * are stored in (haxtheweb/issues#3593). Same case as haxcms-nodejs
+     * test/unit/haxcms-site-operations.test.cjs.
+     */
+    public function testGetSiteMetadataPrevNextAndFrontPageFollowTheOutline(): void
+    {
+        $page = function ($id, $parent, $order, $published = true) {
+            return (object) array(
+                'id' => $id,
+                'parent' => $parent,
+                'order' => $order,
+                'indent' => $parent ? 1 : 0,
+                'title' => $id,
+                'slug' => $parent ? $parent . '/' . $id : $id,
+                'location' => 'pages/' . $id . '/index.html',
+                'metadata' => (object) ($published ? array() : array('published' => false)),
+            );
+        };
+        // stored the way a Kit stores them: a sub-page first, top-level pages
+        // and sub-pages mixed
+        $this->site->manifest->items = array(
+            $page('kid-a', 'journal', 0),
+            $page('home', null, 0),
+            $page('kid-b', 'journal', 1),
+            $page('talk', null, 1),
+            $page('draft', null, 2, false),
+            $page('journal', null, 3),
+            $page('about', null, 4),
+        );
+        $links = function ($id) {
+            foreach ($this->site->manifest->items as $item) {
+                if ($item->id === $id) {
+                    $html = $this->site->getSiteMetadata($item);
+                    preg_match('/<link rel="prev" href="([^"]*)"/', $html, $prev);
+                    preg_match('/<link rel="next" href="([^"]*)"/', $html, $next);
+                    preg_match('/property="og:type" content="([^"]*)"/', $html, $type);
+                    return array($prev[1] ?? null, $next[1] ?? null, $type[1] ?? null);
+                }
+            }
+            return null;
+        };
+        $this->assertSame(array(null, 'talk', 'website'), $links('home'));
+        // the unpublished page between them is skipped
+        $this->assertSame(array('home', 'journal', 'article'), $links('talk'));
+        $this->assertSame(array('talk', 'journal/kid-a', 'article'), $links('journal'));
+        // the page stored first is a sub-page, not the front page
+        $this->assertSame(array('journal', 'journal/kid-b', 'article'), $links('kid-a'));
+        $this->assertSame(array('journal/kid-a', 'about', 'article'), $links('kid-b'));
+        $this->assertSame(array('journal/kid-b', null, 'article'), $links('about'));
+        // a page visitors can't open names no neighbours
+        $draft = $links('draft');
+        $this->assertNull($draft[0]);
+        $this->assertNull($draft[1]);
+    }
+
+    /**
+     * A title with a double quote leaves valid JSON-LD (haxtheweb/issues#3593).
+     */
+    public function testGetSiteMetadataJsonLdStaysValidWithQuotedTitles(): void
+    {
+        $this->site->manifest->title = 'Rerun "quoted" & done';
+        $metadata = $this->site->getSiteMetadata($this->homePage());
+        $this->assertSame(1, preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $metadata, $found));
+        $data = json_decode($found[1], true);
+        $this->assertIsArray($data);
+        $names = array_column($data['@graph'], 'name');
+        $this->assertContains('Rerun "quoted" & done', $names);
+    }
+
     public function testGetSiteMetadataLicenseLink(): void
     {
         $metadata = $this->site->getSiteMetadata($this->homePage());
