@@ -284,4 +284,85 @@ class FallbackRendererPageLookupTest extends TestCase
         $html = $this->render('/two', '/index.php');
         $this->assertStringContainsString('<link rel="canonical" href="https://example.com/two" />', $html);
     }
+
+    // old page addresses (haxtheweb/issues#3580), over HTTP: the CLI SAPI
+    // keeps no headers
+    private function writeRedirects(): void
+    {
+        $manifest = json_decode(file_get_contents($this->siteDir . '/site.json'), true);
+        $manifest['items'][0]['metadata'] = array('published' => false);
+        $manifest['items'][2]['slug'] = "two/it's café";
+        file_put_contents($this->siteDir . '/site.json', json_encode($manifest));
+        mkdir($this->siteDir . '/_config/settings', 0777, true);
+        file_put_contents($this->siteDir . '/_config/settings/redirects.json', json_encode(array('redirects' => array(
+            array('from' => 'old', 'item' => 'item-two', 'source' => 'auto'),
+            array('from' => 'a/child', 'item' => 'item-two-child', 'source' => 'auto'),
+            array('from' => 'was-one', 'item' => 'item-one', 'source' => 'auto'),
+            array('from' => 'gone', 'item' => 'nobody', 'source' => 'auto'),
+            array('from' => 'two', 'item' => 'item-two-child', 'source' => 'auto'),
+            array('from' => 'away', 'url' => 'https://example.com/x?y=1', 'source' => 'manual'),
+            array('from' => 'bad', 'url' => 'javascript:alert(1)', 'source' => 'manual'),
+        ))));
+    }
+
+    public static function movedRequests(): array
+    {
+        return array(
+            'web root'             => array('/old', '/index.php', null, 'GET', '/two'),
+            'sub-directory, query' => array('/site/old?a=1', '/site/index.php', null, 'GET', '/site/two?a=1'),
+            'closing slash'        => array('/site/old/', '/site/index.php', null, 'GET', '/site/two'),
+            'vanity address'       => array('/dept/old', '/index.php', '/dept/', 'GET', '/dept/two'),
+            'letters to encode'    => array('/a/child', '/index.php', null, 'GET', '/two/it%27s%20caf%C3%A9'),
+            'another website'      => array('/away?a=1', '/index.php', null, 'GET', 'https://example.com/x?y=1'),
+            'HEAD'                 => array('/old', '/index.php', null, 'HEAD', '/two'),
+            'POST'                 => array('/old', '/index.php', null, 'POST', null),
+            'unpublished page'     => array('/was-one', '/index.php', null, 'GET', null),
+            'page that is gone'    => array('/gone', '/index.php', null, 'GET', null),
+            'not http or https'    => array('/bad', '/index.php', null, 'GET', null),
+            'never a page'         => array('/nope', '/index.php', null, 'GET', null),
+        );
+    }
+
+    #[DataProvider('movedRequests')]
+    public function testAnOldAddressLeadsToThePage($uri, $script, $base, $method, $expected): void
+    {
+        $this->writeRedirects();
+        list($status, $location) = $this->serve($uri, $script, $base, $method);
+        $this->assertSame($expected === null ? 404 : 301, $status);
+        $this->assertSame($expected, $location);
+    }
+
+    public function testAPageWinsOverARedirectAtItsAddress(): void
+    {
+        $this->writeRedirects();
+        $this->assertSame(array(200, null), $this->serve('/two', '/index.php', null, 'GET'));
+    }
+
+    /** One request over HTTP: [status, Location or null]. */
+    private function serve($uri, $script, $base, $method): array
+    {
+        $router = $this->workDir . '/router.php';
+        file_put_contents($router, '<?php $_SERVER["SCRIPT_NAME"] = ' . var_export($script, true) . '; chdir(' . var_export($this->siteDir, true) . '); include ' . var_export($this->siteDir . '/index.php', true) . ';');
+        $probe = stream_socket_server('tcp://127.0.0.1:0');
+        $address = stream_socket_get_name($probe, false);
+        fclose($probe);
+        $env = getenv();
+        unset($env['HAXSITE_BASE_URL']);
+        if ($base !== null) {
+            $env['HAXSITE_BASE_URL'] = $base;
+        }
+        $proc = proc_open(array(PHP_BINARY, '-S', $address, $router), array(1 => array('file', '/dev/null', 'w'), 2 => array('file', '/dev/null', 'w')), $pipes, $this->siteDir, $env);
+        try {
+            $headers = false;
+            for ($i = 0; $i < 100 && $headers === false; $i++) {
+                usleep(50000);
+                $headers = @get_headers('http://' . $address . $uri, true, stream_context_create(array('http' => array('method' => $method, 'follow_location' => 0, 'ignore_errors' => true))));
+            }
+            $this->assertIsArray($headers);
+            return array((int) substr($headers[0], 9, 3), $headers['Location'] ?? null);
+        } finally {
+            proc_terminate($proc);
+            proc_close($proc);
+        }
+    }
 }

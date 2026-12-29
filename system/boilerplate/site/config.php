@@ -234,6 +234,13 @@ if (!isset($GLOBALS['HAXCMS'])) {
         $this->page = $this->loadNodeByLocation();
         // an unknown slug is a real 404, same as multi-site (lib/HAXSiteConfig.php)
         if ($this->pageNotFound && !headers_sent()) {
+          // unless a page used to have this address (haxtheweb/issues#3580)
+          $moved = $this->redirectFor($this->getRequestedPagePath());
+          if ($moved !== '') {
+            header('Cache-Control: no-cache');
+            header('Location: ' . $moved, TRUE, 301);
+            exit;
+          }
           http_response_code(404);
         }
         // Security (SEC-SANITIZE): site.json may come from an untrusted import, so every
@@ -1316,6 +1323,43 @@ HAXCMS_VIEW_TRANSITIONS;
         }
       }
       return $this->manifest->items[0];
+    }
+    /**
+     * Where a path this site has no page at leads now, or '': the page that
+     * used to have the address, or the address someone set by hand
+     * (_config/settings/redirects.json, haxtheweb/issues#3580). The same
+     * answers as SiteRedirects::locationFor in the HAXcms backends, for page
+     * addresses. A page that is unpublished or gone answers ''.
+     * @param string $path from getRequestedPagePath()
+     * @return string for a Location header; never made from the request
+     */
+    public function redirectFor($path) {
+      $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET';
+      $file = __DIR__ . '/_config/settings/redirects.json';
+      if ($path === '' || ($method !== 'GET' && $method !== 'HEAD') || !is_file($file)) {
+        return '';
+      }
+      $doc = json_decode((string) file_get_contents($file), TRUE);
+      foreach (is_array($doc) && isset($doc['redirects']) && is_array($doc['redirects']) ? $doc['redirects'] : array() as $entry) {
+        if (!is_array($entry) || !isset($entry['from']) || $entry['from'] !== $path) {
+          continue;
+        }
+        if (isset($entry['url'])) {
+          return is_string($entry['url']) && preg_match('~^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][^\x00-\x20\x7f"<>\\\\]*)?$~iD', $entry['url']) === 1 ? $entry['url'] : '';
+        }
+        foreach ($this->readingPages() as $item) {
+          if (isset($entry['item'], $item->id) && (string) $item->id === $entry['item']) {
+            $slug = trim((string) $item->slug, '/');
+            if ($slug === '') {
+              return '';
+            }
+            $query = isset($_SERVER['QUERY_STRING']) ? (string) $_SERVER['QUERY_STRING'] : '';
+            return $this->basePath . implode('/', array_map('rawurlencode', explode('/', $slug))) . ($query === '' ? '' : '?' . $query);
+          }
+        }
+        return '';
+      }
+      return '';
     }
     /**
      * Was the requested page missing? (index.php swaps in the page miss shell)
