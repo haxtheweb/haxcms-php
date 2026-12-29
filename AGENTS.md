@@ -131,7 +131,7 @@ The PHP backend lives in `system/backend/php`. The web component build tooling d
   - This repo has no `precheck` script. If the change is mirrored in `haxcms-nodejs`, run `npm run precheck` there too: its Prettier check also covers new test files, which ESLint skips.
   - In the PR description, say which checks you ran.
   - Run `npm test` to ensure all tests pass.
-  - Run `npm run lint` to verify code style.
+  - Run `npm run lint:php` (PHPStan) to check the PHP.
   - Run `hax audit` for web components to confirm DDD compliance.
 - **Commit Guidelines**:
   - Use clear, descriptive commit messages (e.g., "Add i18n support to my-element").
