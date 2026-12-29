@@ -25,7 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ubuntu: "22.04", php: "8.3" }
           - { ubuntu: "24.04", php: "8.3" }
           - { ubuntu: "26.04", php: "8.5" }
     container: "ubuntu:${{ matrix.ubuntu }}"

@@ -9,7 +9,7 @@
  *
  * Fails (exit 1) when:
  * - package.json engines.node does not allow NODE_LTS (">=22" is fine: it
- *   is a floor; "22.x" or "<24" is not)
+ *   is a floor; "22.x" or "<26" is not)
  * - .nvmrc or .node-version names another version
  * - a workflow node-version names one version and it is not NODE_LTS
  * - a workflow node-version matrix (the supported range, e.g. [22, 24, 26])
@@ -31,9 +31,9 @@ import process from "node:process";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-export const NODE_LTS = 24;
+export const NODE_LTS = 26;
 
-// a single version names the LTS when its major is NODE_LTS: 24, 24.x, ^24, v24.11.0, lts/*
+// a single version names the LTS when its major is NODE_LTS: 26, 26.x, ^26, v26.11.0, lts/*
 export function isLts(value, lts = NODE_LTS) {
   const v = String(value)
     .trim()
@@ -43,7 +43,7 @@ export function isLts(value, lts = NODE_LTS) {
   return !!m && Number(m[1]) === lts;
 }
 
-// an engines range allows the LTS: ">=22", ">=22 <27", "^24", "24.x", "22 || 24"
+// an engines range allows the LTS: ">=22", ">=22 <27", "^26", "26.x", "24 || 26"
 export function allowsLts(range, lts = NODE_LTS) {
   return String(range)
     .split("||")
@@ -149,22 +149,22 @@ export function dockerNotes(dockerfiles, lts = NODE_LTS) {
 
 function selfTest() {
   const cases = [
-    ["isLts 24.x", isLts("24.x"), true],
+    ["isLts 26.x", isLts("26.x"), true],
     ["isLts 22", isLts("22"), false],
     ["isLts lts/*", isLts("lts/*"), true],
-    ["engines >=22 allows 24", allowsLts(">=22"), true],
-    ["engines >=22 <27 allows 24", allowsLts(">=22 <27"), true],
-    ["engines 22.x refuses 24", allowsLts("22.x"), false],
-    ["engines <24 refuses 24", allowsLts("<24"), false],
-    ["engines 22 || 24 allows 24", allowsLts("22 || 24"), true],
+    ["engines >=22 allows 26", allowsLts(">=22"), true],
+    ["engines >=22 <27 allows 26", allowsLts(">=22 <27"), true],
+    ["engines 22.x refuses 26", allowsLts("22.x"), false],
+    ["engines <26 refuses 26", allowsLts("<26"), false],
+    ["engines 24 || 26 allows 26", allowsLts("24 || 26"), true],
     [
       "clean repo",
       findings({
         pkg: { engines: { node: ">=22" } },
-        versionFiles: { ".nvmrc": "24\n" },
+        versionFiles: { ".nvmrc": "26\n" },
         workflows: {
           "a.yml":
-            "  node-version: 24\n  node-version: [22, 24, 26]\n  node-version: ${{ matrix.node-version }}\n",
+            "  node-version: 26\n  node-version: [22, 24, 26]\n  node-version: ${{ matrix.node-version }}\n",
         },
       }).length,
       0,
@@ -174,20 +174,20 @@ function selfTest() {
       findings({
         workflows: { "a.yml": "x\n      node-version: 22\n" },
       }).join(),
-      "a.yml:2: node-version 22 is not Node 24 (latest LTS)",
+      "a.yml:2: node-version 22 is not Node 26 (latest LTS)",
     ],
     [
       "matrix without the LTS",
       findings({
         workflows: { "a.yml": "        node-version: [20, 22]\n" },
       }).join(),
-      "a.yml:1: node-version matrix [20, 22] leaves out Node 24 (latest LTS)",
+      "a.yml:1: node-version matrix [20, 22] leaves out Node 26 (latest LTS)",
     ],
     [
       "block matrix with the LTS",
       findings({
         workflows: {
-          "a.yml": "        node-version:\n          - 22\n          - 24\n",
+          "a.yml": "        node-version:\n          - 24\n          - 26\n",
         },
       }).length,
       0,
@@ -211,7 +211,7 @@ function selfTest() {
       "docker node:22",
       dockerNotes({
         Dockerfile:
-          "FROM node:22-slim@sha256:abc AS build\nFROM node:24-slim\nFROM php:8.3-apache\n",
+          "FROM node:22-slim@sha256:abc AS build\nFROM node:26-slim\nFROM php:8.3-apache\n",
       }).length,
       1,
     ],
