@@ -48,5 +48,6 @@ function haxcms_plugin_test_host(array $o)
         // the reference's frozen clock, so time-based cases mean the same thing (a case's run.now overrides it)
         'now' => HAXCMSPluginEngine::parseTime('2026-01-01T00:00:00Z'),
     ] + (array_key_exists('user', $o) ? ['user' => $o['user']] : []) + (!empty($o['target']) ? ['target' => $o['target']] : []));
+    $host->knowsVisitors = !empty($o['knowsVisitors']);
     return $host;
 }

@@ -17,7 +17,7 @@ class IamTenant
     {
         return is_string($name)
             && strlen($name) <= 128
-            && preg_match('/^[A-Za-z0-9][A-Za-z0-9._@-]*$/', $name) === 1
+            && preg_match('/^[A-Za-z0-9][A-Za-z0-9._@-]*$/D', $name) === 1
             && strpos($name, '..') === false;
     }
 

@@ -441,6 +441,8 @@ class HAXCMSPluginCtx
     public $plugin;
     public $site;
     public $user;
+    /** @var array|null who is using the site (id, displayName), for an operation that asks (spec/05); null elsewhere */
+    public $visitor = null;
     public $archive;
     public $contracts;
     /** @var HAXCMSPluginTransaction */

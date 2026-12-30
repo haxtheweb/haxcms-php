@@ -128,6 +128,8 @@ class HAXCMSPluginEngine
     /** @var array schema/targets.json of the spec: needs and what each deployment target provides */
     private $targets;
     public $target = 'server';
+    /** @var bool whether the deployment signs this site's visitors in (spec/05, Who is visiting) */
+    public $knowsVisitors = false;
     private static $specCache = [];
 
     /**
@@ -160,6 +162,8 @@ class HAXCMSPluginEngine
         $this->site = $site;
         $this->frozenNow = array_key_exists('now', $o) ? $o['now'] : self::parseTime('2026-01-01T00:00:00Z');
         $this->user = array_key_exists('user', $o) ? $o['user'] : ['id' => 'u1', 'name' => 'admin', 'displayName' => 'Admin', 'roles' => ['admin'], 'avatar' => null, 'email' => 'admin@example.invalid', 'passwordHash' => 'never-exposed'];
+        // whether this site's visitors are people the deployment has signed in (ctx->site knowsVisitors, spec/05)
+        $this->knowsVisitors = ($o['knowsVisitors'] ?? false) === true;
         $this->hookTimeout = $o['hookTimeout'] ?? 5000;
         $this->records = ['config' => ['core' => ['appStore' => ['apiKeys' => []]]], 'site' => $site !== null ? [$site['id'] => ['id' => $site['id'], 'title' => $site['name']] + self::NEW_SITE + ['metadata' => ['plugins' => []], 'items' => []]] : [], 'page' => [], 'file' => []];
     }
@@ -490,7 +494,7 @@ class HAXCMSPluginEngine
             $this->reload();
             return $this;
         }
-        $next = new self(['haxcmsVersion' => $this->haxcms['version'], 'site' => $this->site, 'user' => $this->user, 'hookTimeout' => $this->hookTimeout, 'target' => $this->target, 'now' => $this->frozenNow, 'specDir' => $this->specDir]);
+        $next = new self(['haxcmsVersion' => $this->haxcms['version'], 'site' => $this->site, 'user' => $this->user, 'hookTimeout' => $this->hookTimeout, 'target' => $this->target, 'knowsVisitors' => $this->knowsVisitors, 'now' => $this->frozenNow, 'specDir' => $this->specDir]);
         $this->carryInto($next);
         $next->load($this->loadedWith['dirs'], $this->loadedWith['options']);
         return $next;
@@ -655,6 +659,7 @@ class HAXCMSPluginEngine
                             'proxy' => $op['x-hax-proxy'] ?? null,
                             'rateLimit' => $op['x-hax-rate-limit'] ?? null,
                             'reauth' => is_string($op['x-hax-reauth'] ?? null) && $op['x-hax-reauth'] !== '' ? ($m['id'] ?? '') . '.' . $op['x-hax-reauth'] : null,
+                            'visitor' => in_array($op['x-hax-visitor'] ?? null, ['required', 'optional'], true) ? $op['x-hax-visitor'] : null,
                         ];
                     }
                 }
@@ -1461,7 +1466,7 @@ class HAXCMSPluginEngine
         $rec = $this->records['site'][$this->site['id']] ?? [];
         $domain = $rec['metadata']['site']['domain'] ?? null;
         $url = rtrim((string) ($domain ?: "https://haxcms.example.invalid/sites/{$this->site['name']}/"), '/') . '/';
-        return $this->site + ['url' => $url];
+        return $this->site + ['url' => $url, 'knowsVisitors' => $this->knowsVisitors === true];
     }
     public function elements($p)
     {
@@ -2171,6 +2176,19 @@ class HAXCMSPluginEngine
             }
         }
         return $out;
+    }
+    const VISITOR_HEADERS = ['cache-control' => 'private, no-store'];
+
+    /** The visitor an operation gets: the person signed in to edit, else who the deployment says it is. Never a role. */
+    private function visitorOf($visitor, $credentials)
+    {
+        $from = $credentials !== 'none' && $this->user ? $this->user : $visitor;
+        $id = is_array($from) && is_string($from['id'] ?? null) ? trim($from['id']) : '';
+        if ($id === '') {
+            return null;
+        }
+        $name = $from['displayName'] ?? null;
+        return ['id' => $id, 'displayName' => is_string($name) && trim($name) !== '' ? $name : $id];
     }
     public function makeCtx($p, array $extras = [])
     {
@@ -3425,7 +3443,9 @@ class HAXCMSPluginEngine
     /** $client is who is calling when nobody is signed in: the request's address. */
     // $reauth: the scope of the fresh sign-in check the backend's route layer has just accepted for this caller (it
     // checked the nonce and used it up), or null
-    public function call($operationId, array $request = [], $credentials = 'both', $client = null, $reauth = null)
+    // $visitor: who the deployment's own sign-in says is using the site (id, displayName), or null. It is never read
+    // from the request, and it is not a credential: it opens nothing $credentials does not
+    public function call($operationId, array $request = [], $credentials = 'both', $client = null, $reauth = null, $visitor = null)
     {
         $p = null;
         foreach ($this->plugins as $x) {
@@ -3471,6 +3491,13 @@ class HAXCMSPluginEngine
         if (!empty($op['reauth']) && $reauth !== $op['reauth']) {
             return self::reauthRefusal($op['reauth']);
         }
+        // Security (SEC-VISITOR): only an operation that asks (x-hax-visitor), of a plugin whose admin was told
+        // (visitors:identity), learns who is visiting; one that requires it is refused before any hook or plugin code
+        $asks = $op['visitor'] ?? null;
+        $who = $asks && in_array('visitors:identity', $p->manifest['capabilities'] ?? [], true) ? $this->visitorOf($visitor, $credentials) : null;
+        if ($asks === 'required' && !$who) {
+            return ['status' => 401, 'headers' => self::VISITOR_HEADERS, 'body' => ['error' => 'unauthorized', 'code' => 'SIGN_IN_REQUIRED']];
+        }
         // anonymous calls are limited per operation and client (spec/05): 60 a minute unless x-hax-rate-limit says otherwise
         if ($credentials === 'none' && ($op['public'] || $optional)) {
             $lim = is_array($op['rateLimit'] ?? null) && (int) ($op['rateLimit']['requests'] ?? 0) > 0 ? $op['rateLimit'] : self::RATE_DEFAULT;
@@ -3491,11 +3518,12 @@ class HAXCMSPluginEngine
             $after = $this->fire('rest.after.request', ['status' => $res['status'], 'headers' => [], 'body' => $res['body']]);
             return array_merge($res, (array) $after['subject']);
         }
-        $makeOpCtx = function () use ($p, $req, $credentials) {
+        $makeOpCtx = function () use ($p, $req, $credentials, $who) {
             $c = $this->makeCtx($p, ['request' => $req]);
             if ($credentials === 'none') {
                 $c->user = null;
             }
+            $c->visitor = $who;
             return $c;
         };
         $ctx = $op['atomic'] ? null : $makeOpCtx();
@@ -3517,7 +3545,15 @@ class HAXCMSPluginEngine
             $envelope = self::isAssoc($v) && is_int($v['status'] ?? null) && !array_diff(array_keys($v), ['status', 'headers', 'body']);
             $res = $envelope ? $v : ['status' => 200, 'body' => $v];
             $after = $this->fire('rest.after.request', ['status' => $res['status'], 'headers' => $res['headers'] ?? [], 'body' => $res['body'] ?? null]);
-            return array_merge($res, (array) $after['subject'], ['warnings' => $ctx->warnings]);
+            $out = array_merge($res, (array) $after['subject'], ['warnings' => $ctx->warnings]);
+            if ($asks) {
+                // Security (SEC-VISITOR): what depends on who is visiting is kept by nothing in between
+                $out['headers'] = array_filter((array) ($out['headers'] ?? []), function ($k) {
+                    return strtolower((string) $k) !== 'cache-control';
+                }, ARRAY_FILTER_USE_KEY);
+                $out['headers'] = array_merge($out['headers'], self::VISITOR_HEADERS);
+            }
+            return $out;
         } catch (\Throwable $e) {
             $this->log[] = ['level' => 'error', 'plugin' => $p->id, 'message' => $e->getMessage()];
             $rolled = $e instanceof HAXCMSPluginRolledBack;
