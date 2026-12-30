@@ -37,7 +37,7 @@ export default {
      */
     "rebuild.after": async (ctx) => {
       // a feed is read away from the site, so its links have to be whole addresses: with none known there is no feed
-      if (!ctx.site.hasUrl) return;
+      if (ctx.site.hasUrl === false) return;
       const site = (await ctx.entities.get("site")) || {};
       const base = ctx.site.url;
       const updated = ms(site.metadata && site.metadata.site && site.metadata.site.updated, ctx.now());

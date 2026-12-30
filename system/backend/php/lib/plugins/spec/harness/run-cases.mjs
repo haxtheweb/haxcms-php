@@ -99,6 +99,12 @@ for (const f of files) {
   for (const c of cases) {
     if (!c.run) continue;
     if (targetArg && c.run.target && c.run.target !== targetArg) continue;
+    // a backend's adapter lists the newer options it can set up (export const supports); a case that needs another
+    // one is reported as not run, so a backend released before the option doesn't fail for it
+    if (c.run.hasUrl === false && backendFactory && !(backendFactory.supports || []).includes("hasUrl")) {
+      notRun.push({ id: c.id, reason: "this backend's adapter cannot set up a site with no address (hasUrl)" });
+      continue;
+    }
     const blocked = companionThatCannotRun(c);
     const rts = runtimes.filter((rt) => !c.runtimes || c.runtimes.includes(rt));
     const per = {};
@@ -116,7 +122,7 @@ for (const f of files) {
   }
 }
 const failed = results.filter((r) => !r.ok);
-if (asJson) console.log(JSON.stringify({ plugin: manifest.id, runtimes, skipped, ...(targetArg ? { target: targetArg, notRun } : {}), results }, null, 2));
+if (asJson) console.log(JSON.stringify({ plugin: manifest.id, runtimes, skipped, ...(targetArg ? { target: targetArg } : {}), ...(targetArg || notRun.length ? { notRun } : {}), results }, null, 2));
 else {
   for (const r of results) console.log(`${r.ok ? "ok  " : "FAIL"} ${manifest.id} ${r.id} [${r.runtime}]${r.ok ? "" : "\n      " + r.errors.join("\n      ")}`);
   for (const s of skipped) console.log(`skip ${manifest.id} ${s}`);

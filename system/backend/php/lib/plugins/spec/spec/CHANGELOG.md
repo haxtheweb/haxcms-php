@@ -21,7 +21,7 @@ Entry format:
 
 ### A plugin can tell that the site has no public address (0.1.0 draft)
 - Change: spec/13 (`ctx.site.hasUrl`) and `run.hasUrl` in `schema/test-case.schema.json`. `ctx.site.url` always holds a URL, a placeholder when the site has no Domain, and plugins wrote that placeholder into feeds, calendars and webhook payloads. `hasUrl` is false then (https://github.com/haxtheweb/issues/issues/3596).
-- Upgrade recipe: a plugin that writes `ctx.site.url` where people or other sites will follow it checks `ctx.site.hasUrl` first and leaves the address out. A backend sets it from the site's Domain or its own configured public URL.
+- Upgrade recipe: a plugin that writes `ctx.site.url` where people or other sites will follow it leaves the address out when `ctx.site.hasUrl === false`; a backend from before this says nothing, which means the address is good. A backend sets it from the site's Domain or its own configured public URL, and its test adapter exports `supports = ["hasUrl"]`.
 - Fixture: `optional-plugins/feeds/tests/cases/feeds.yaml` (feeds-006).
 
 ### Quizzes the server grades, and views that download (0.1.0 draft)

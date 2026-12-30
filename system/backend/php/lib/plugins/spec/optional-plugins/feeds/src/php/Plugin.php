@@ -45,7 +45,7 @@ class FeedsPlugin {
    */
   public function rebuildAfter($ctx) {
     // a feed is read away from the site, so its links have to be whole addresses: with none known there is no feed
-    if (!$ctx->site['hasUrl']) { return; }
+    if (($ctx->site['hasUrl'] ?? true) === false) { return; }
     $site = $ctx->entities->get('site') ?: [];
     $base = $ctx->site['url'];
     $updated = $this->ms($site['metadata']['site']['updated'] ?? null, $ctx->now());

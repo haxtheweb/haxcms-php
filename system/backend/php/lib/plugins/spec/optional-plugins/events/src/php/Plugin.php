@@ -368,7 +368,7 @@ class EventsPlugin {
     foreach ($before as $f) { if (!in_array($f['file'], $files, true)) { $all[] = $f; } }
     if (self::json($all) !== self::json($before)) { $ctx->storage->write('feeds', $all); }
     // a calendar is read away from the site: a link in it is a whole address, or left out
-    $whole = $ctx->site['hasUrl'] ? $links : [];
+    $whole = ($ctx->site['hasUrl'] ?? true) ? $links : [];
     $ctx->files->writeManaged('events.ics', self::calendar($events, $title, $host, $whole));
     foreach ($all as $f) {
       $some = array_filter($events, function ($e) use ($f) { return $e[$f['kind']] === $f['name']; });
@@ -905,11 +905,11 @@ class EventsPlugin {
     $links = $this->pageLinks($ctx);
     $status = ['scheduled' => 'EventScheduled', 'cancelled' => 'EventCancelled', 'postponed' => 'EventPostponed'];
     foreach ($events as $e) {
-      $node = ['@type' => 'Event'] + ($ctx->site['hasUrl'] ? ['@id' => "{$ctx->site['url']}#event-{$e['uuid']}"] : []) + ['name' => $e['title'], 'startDate' => $e['start'], 'eventStatus' => "https://schema.org/{$status[$e['status']]}"];
+      $node = ['@type' => 'Event'] + (($ctx->site['hasUrl'] ?? true) ? ['@id' => "{$ctx->site['url']}#event-{$e['uuid']}"] : []) + ['name' => $e['title'], 'startDate' => $e['start'], 'eventStatus' => "https://schema.org/{$status[$e['status']]}"];
       if ($e['end'] !== '') { $node['endDate'] = $e['end']; }
       if ($e['description'] !== '') { $node['description'] = $e['description']; }
       if ($e['venue']) { $node['location'] = ['@type' => 'Place', 'name' => self::venueName($e['venue']), 'address' => $e['venue']['address'] !== '' ? $e['venue']['address'] : $e['venue']['name']]; }
-      if ($ctx->site['hasUrl'] && isset($links[$e['page']])) { $node['url'] = $links[$e['page']]; }
+      if (($ctx->site['hasUrl'] ?? true) && isset($links[$e['page']])) { $node['url'] = $links[$e['page']]; }
       $s['graph'][] = $node;
     }
     return $s;
