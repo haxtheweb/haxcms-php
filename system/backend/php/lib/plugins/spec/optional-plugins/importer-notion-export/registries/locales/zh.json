@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Notion 导入 (.zip)",
+  "plugin.description": "将 Notion 导出文件转换为新站点，包括其页面、数据库和文件。"
+}

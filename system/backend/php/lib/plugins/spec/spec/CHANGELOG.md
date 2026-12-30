@@ -39,6 +39,11 @@ Entry format:
 - Upgrade recipe: nothing for a plugin that lists the types it wants in `entities`. One that subscribes to `entity.*` with no `entities` list now also hears these: check `ctx.entityType` before reading fields, since settings are `{ id, values }`. A backend calls the hooks where a route saves, never in its storage layer, which also writes the plugin system's own records.
 - Fixture: `conformance/fixtures/fx-core-saves` with `conformance/core-saves.json`, run by each backend against its own API.
 
+### Archives in archives, and Notion exports (0.1.0 draft)
+- Change: spec/13 (`ctx.archive`, `files: [{ path, entry, inside }]`). A source for `archive.read`, `archive.list` and `archive.extract` may name an archive kept in the archive with `inside`, and core copies an importer's files out of one too. `optional-plugins/importer-notion-export` is the first to need it: what Notion hands people is a zip with one or more zips in it (https://github.com/haxtheweb/issues/issues/3585).
+- Upgrade recipe: nothing for a plugin. A backend copies the inner archive to a temporary file under the per-entry limits, reads that, and removes it (`insideArchive` is the reference); `extractArchiveEntries` takes `inside` on each entry and copies each inner archive out once.
+- Fixture: `conformance/fixtures/fx-archive` with plat-028; `optional-plugins/importer-notion-export/tests/cases/notion.yaml`.
+
 ### Gzipped tars, and Moodle backups (0.1.0 draft)
 - Change: spec/13 (`ctx.archive`, `files: [{ path, entry }]`). `archive.read`, `archive.list` and `archive.extract` open a gzipped tar as well as a zip, told apart by the first bytes, and core copies an importer's files out of either. `optional-plugins/importer-moodle` is the first to need it: a Moodle course backup (`.mbz`) is a gzipped tar unless the Moodle site is set to make zips (https://github.com/haxtheweb/issues/issues/3585).
 - Upgrade recipe: nothing for a plugin; one that takes `.zip` uploads may add `.tgz` to `uploads`. A backend reads gzipped tars in `ctx.archive` under the limits in spec/13 (`harness/tar.mjs` is the reference), and copies all of an importer's `entry` files in one pass (`extractArchiveEntries`), since each pass reads a tar from its start.

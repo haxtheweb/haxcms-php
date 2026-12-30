@@ -174,6 +174,9 @@ class PluginTestArchive {
       $tmp = tempnam(sys_get_temp_dir(), 'hxz'); file_put_contents($tmp, $bin);
       $path = $tmp;
     }
+    // an archive kept in the archive: a temporary copy of it is what is read
+    list($path, $copied) = $this->within($path, $tmp, is_array($source) ? ($source['inside'] ?? null) : null, $opts);
+    if ($copied) { $tmp = $path; }
     $h = @fopen($path, 'rb');
     $sig = $h ? fread($h, 4) : '';
     if ($h) { fclose($h); }
@@ -184,6 +187,11 @@ class PluginTestArchive {
     $max = $opts['maxEntries'] ?? 5000;
     if ($z->numFiles > $max) { $z->close(); if ($tmp) { @unlink($tmp); } throw new Exception("zip archive has {$z->numFiles} entries (limit $max)"); }
     return [$z, $tmp];
+  }
+  private function within($path, $tmp, $inside, $opts) {
+    try { $found = HarnessTar::inside($path, $inside, $opts); } catch (\Throwable $e) { if ($tmp) { @unlink($tmp); } throw $e; }
+    if ($found[1] && $tmp) { @unlink($tmp); }
+    return $found;
   }
   private static function guard($st, $opts) {
     $maxEntry = $opts['maxEntryBytes'] ?? self::MAX_ENTRY_BYTES; $ratio = $opts['maxRatio'] ?? self::MAX_RATIO;

@@ -283,11 +283,13 @@ function extractRefusal(name) {
  * inflated a part at a time, so a large file never sits in memory. The same guards as archive.read, and the bytes
  * written are counted against the entry's stated size. Resolves to the number of bytes written.
  */
-export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIMITS.maxEntries, maxEntryBytes, maxRatio } = {}) {
+export async function extractZipEntry(source, name, dest, opts = {}) {
   const r = zipReader(source);
+  try { return await writeZipEntry(r, zipIndex(r, opts.maxEntries ?? ZIP_LIMITS.maxEntries).find((x) => x.name === name), name, dest, opts); } finally { r.close(); }
+}
+async function writeZipEntry(r, e, name, dest, { maxEntryBytes, maxRatio } = {}) {
   let fd = null;
   try {
-    const e = zipIndex(r, maxEntries).find((x) => x.name === name);
     if (!e) throw new Error(`the archive has no entry ${name}`);
     guardEntry(e, { maxEntryBytes, maxRatio });
     const { openSync: open, writeSync: write } = await import("node:fs");
@@ -326,7 +328,6 @@ export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIM
     return written;
   } finally {
     if (fd !== null) { const { closeSync: close } = await import("node:fs"); try { close(fd); } catch { /* closed already */ } }
-    r.close();
   }
 }
 /**
@@ -341,6 +342,25 @@ async function eitherArchive(source, opts, zip, tar) {
   } finally { r.close(); }
 }
 const guardTarEntry = (e, opts) => { const max = opts.maxEntryBytes ?? ZIP_LIMITS.maxEntryBytes; if (e.size > max) throw new Error(`tar entry ${e.name} is larger than ${max} bytes`); };
+
+/**
+ * An archive kept in another one (a Notion export is a zip of zips): `inside` is the path of its entry in `source`. It is
+ * copied to a temporary file under the same per-entry guards as any entry, given to `run`, and removed. One level: what
+ * `run` reads there is never opened as an archive in turn. Without `inside`, `run` gets the source as it is.
+ */
+export async function insideArchive(source, inside, opts, run) {
+  if (inside === undefined || inside === null) return run(source);
+  if (typeof inside !== "string" || inside === "") throw new Error("inside is the path of an archive in the archive");
+  // a browser's file system starts without a folder for temporary files
+  mkdirSync(tmpdir(), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), "hax-archive-"));
+  try {
+    const dest = join(dir, "inner");
+    const [done] = await extractArchiveEntries(source, [{ entry: inside, dest }], opts);
+    if (done.problem !== undefined) throw new Error(done.problem);
+    return await run({ path: dest });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
 
 /** ctx.archive.read: { path: utf8 text } (or base64 with binary) for entries whose path matches `match`. */
 export function readArchive(source, opts = {}) {
@@ -377,15 +397,32 @@ export function planArchiveExtract(source, to, opts = {}) {
 }
 
 /**
- * Several entries of an archive written to disk, `wanted` being [{ entry, dest }]: core's side of files: [{ path, entry }]
- * (import.platform) and of archive.extract. A zip is opened at each entry; a gzipped tar is read once for all of them.
+ * Several entries of an archive written to disk, `wanted` being [{ entry, dest, inside? }]: core's side of files:
+ * [{ path, entry, inside? }] (import.platform) and of archive.extract. A zip's list of entries, or a gzipped tar, is
+ * read once for all of them, and an archive in the archive (`inside`) is copied out once for all of its entries.
  * Resolves to one result per wanted entry, in order: { entry, bytes } or { entry, problem }. One that fails does not stop
  * the others; an archive that can't be read at all is thrown.
  */
-export function extractArchiveEntries(source, wanted, opts = {}) {
+export async function extractArchiveEntries(source, wanted, opts = {}) {
+  if (wanted.some((w) => w.inside !== undefined && w.inside !== null)) {
+    const out = [];
+    const groups = new Map();
+    wanted.forEach((w, i) => { const key = w.inside ?? null; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(i); });
+    for (const [inside, at] of groups) {
+      let done;
+      try { done = await insideArchive(source, inside, opts, (inner) => extractArchiveEntries(inner, at.map((i) => ({ entry: wanted[i].entry, dest: wanted[i].dest })), opts)); } catch (e) { done = at.map((i) => ({ entry: wanted[i].entry, problem: e.message })); }
+      at.forEach((i, n) => { out[i] = done[n]; });
+    }
+    return out;
+  }
   return eitherArchive(source, opts, async () => {
     const out = [];
-    for (const { entry, dest } of wanted) { try { out.push({ entry, bytes: await extractZipEntry(source, entry, dest, opts) }); } catch (e) { out.push({ entry, problem: e.message }); } }
+    const r = zipReader(source);
+    try {
+      const at = new Map();
+      for (const e of zipIndex(r, opts.maxEntries ?? ZIP_LIMITS.maxEntries)) if (!at.has(e.name)) at.set(e.name, e);
+      for (const { entry, dest } of wanted) { try { out.push({ entry, bytes: await writeZipEntry(r, at.get(entry), entry, dest, opts) }); } catch (e) { out.push({ entry, problem: e.message }); } }
+    } finally { r.close(); }
     return out;
   }, async (r, limits) => {
     const { writeSync: write } = await import("node:fs");
@@ -1453,10 +1490,10 @@ export class MemoryBackend {
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
       // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
       archive: {
-        read: async (source, opts = {}) => readArchive(backend.archiveSource(p, source), opts),
-        list: async (source, opts = {}) => listArchive(backend.archiveSource(p, source), opts),
+        read: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => readArchive(a, opts)),
+        list: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => listArchive(a, opts)),
         // { to: "files/<folder>", match? } -> { files: { path: bytes }, skipped: [{ entry, reason }] }; needs files:write
-        extract: async (source, opts = {}) => backend.extractToSite(p, backend.archiveSource(p, source), opts),
+        extract: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => backend.extractToSite(p, a, opts)),
       },
       // an uploaded file that is no archive, as text (spec/13): the file entry from input.files, { data } or { upload }
       upload: { text: async (source, opts = {}) => readUploadText(source, backend.uploads, opts) },
