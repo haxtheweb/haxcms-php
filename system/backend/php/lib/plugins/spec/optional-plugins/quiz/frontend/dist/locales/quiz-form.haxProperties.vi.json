@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Câu đố",
+    "description": "Hiển thị bài trắc nghiệm do trang chấm."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Câu đố",
+        "description": "Hiển thị bài trắc nghiệm do trang chấm.",
+        "options": {
+          "": "Không có"
+        }
+      }
+    ]
+  }
+}

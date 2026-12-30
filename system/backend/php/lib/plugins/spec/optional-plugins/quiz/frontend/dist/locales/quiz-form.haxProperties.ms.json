@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kuiz",
+    "description": "Menunjukkan kuiz yang dinilai laman."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kuiz",
+        "description": "Menunjukkan kuiz yang dinilai laman.",
+        "options": {
+          "": "Tiada"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Nīnauele",
+    "description": "Hōʻike i kahi hōʻike pōkole e kaha ʻia e ka pūnaewele."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Nīnauele",
+        "description": "Hōʻike i kahi hōʻike pōkole e kaha ʻia e ka pūnaewele.",
+        "options": {
+          "": "ʻAʻohe"
+        }
+      }
+    ]
+  }
+}

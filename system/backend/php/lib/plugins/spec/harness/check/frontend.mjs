@@ -115,9 +115,9 @@ function describeMissing(spec, fromFile) {
   if (!at) return `${name} is not installed where the check looks (the plugin's node_modules, HAX_PLUGIN_CHECK_MODULES, this package)`;
   return `${spec}: the installed ${name} (${JSON.parse(readFileSync(at, "utf8")).version}) has no such file; point HAX_PLUGIN_CHECK_MODULES at a build that does`;
 }
-// point bare specifiers at what the server can answer; relative and absolute ones are left alone
+// point bare specifiers at what the server can answer; relative and absolute ones are left alone, and so is "from" as a word in a list
 function rewriteImports(code, file, inPackage = false) {
-  return code.replace(/(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"'\n]+)\2/g, (all, lead, quote, spec) => {
+  return code.replace(/((?<!["'`])\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"'\n]+)\2/g, (all, lead, quote, spec) => {
     if (/^[a-z][a-z0-9+.-]*:/i.test(spec) || spec.startsWith("/")) return all;
     if (spec.startsWith(".")) {
       // a package's own relative imports: hand out a token for each file, inside that package only
@@ -157,6 +157,12 @@ const server = createServer((req, res) => {
       res.writeHead(200, { "content-type": "text/javascript" });
       return res.end(`export * from ${JSON.stringify(packageUrl(found))};\n`);
     }
+  }
+  // a plugin asks for a file of one it depends on by its address on a site, ../../<id>/assets/<file> (spec/07, Authoring)
+  const other = /^(\/[a-z-]+)\/[a-z0-9-]+\/([a-z0-9-]+)\/assets\/([A-Za-z0-9._/-]+)$/.exec(url.pathname);
+  if (other) {
+    res.writeHead(302, { location: `${other[1]}/${other[2]}/frontend/dist/${other[3]}` });
+    return res.end();
   }
   const file = resolve(root, "." + decodeURIComponent(url.pathname));
   if ((file !== root && !file.startsWith(root + sep)) || !existsSync(file) || !statSync(file).isFile()) {

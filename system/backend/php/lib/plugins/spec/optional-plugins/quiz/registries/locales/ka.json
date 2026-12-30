@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ვიქტორინა",
+  "plugin.description": "ქმნის ქვიზებს, რომლებსაც სერვერი აფასებს, და ინახავს, ვინ ჩააბარა.",
+  "admin.panel.title": "ქვიზები",
+  "admin.panel.group": "შიგთავსი",
+  "dashboard.quiz-menu.label": "ქვიზები"
+}

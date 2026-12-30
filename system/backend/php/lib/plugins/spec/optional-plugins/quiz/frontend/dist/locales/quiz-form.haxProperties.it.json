@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Mostra un quiz valutato dal sito."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Quiz",
+        "description": "Mostra un quiz valutato dal sito.",
+        "options": {
+          "": "Nessuno"
+        }
+      }
+    ]
+  }
+}

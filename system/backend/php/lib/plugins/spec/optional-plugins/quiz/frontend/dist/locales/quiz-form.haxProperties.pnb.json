@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "کوئز",
+    "description": "سائٹ دی جانچی کوئز وکھاؤندا اے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "کوئز",
+        "description": "سائٹ دی جانچی کوئز وکھاؤندا اے۔",
+        "options": {
+          "": "کوئی نہیں"
+        }
+      }
+    ]
+  }
+}

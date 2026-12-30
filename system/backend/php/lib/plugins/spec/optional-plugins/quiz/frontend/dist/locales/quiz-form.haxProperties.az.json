@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Test",
+    "description": "Saytın qiymətləndirdiyi testi göstərir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Test",
+        "description": "Saytın qiymətləndirdiyi testi göstərir.",
+        "options": {
+          "": "Heç biri"
+        }
+      }
+    ]
+  }
+}

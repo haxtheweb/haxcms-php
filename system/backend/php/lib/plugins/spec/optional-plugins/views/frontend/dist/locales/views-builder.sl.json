@@ -32,6 +32,7 @@
   "displayAs": "Prikaži kot",
   "howMany": "Koliko",
   "letSearch": "Dovoli obiskovalcem iskanje",
+  "exportCsv": "Izvozi CSV",
   "fields": "Polja, ki jih prikaže vsak zapis",
   "filter": "Filter",
   "add": "Dodaj",

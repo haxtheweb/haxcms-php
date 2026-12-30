@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ક્વિઝ",
+  "plugin.description": "સર્વર તપાસે એવી ક્વિઝ બનાવે છે અને કોણ પાસ થયું તે રાખે છે.",
+  "admin.panel.title": "ક્વિઝ",
+  "admin.panel.group": "સામગ્રી",
+  "dashboard.quiz-menu.label": "ક્વિઝ"
+}

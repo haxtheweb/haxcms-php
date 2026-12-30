@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "کوئز",
+    "description": "سائٹ کا جانچا ہوا کوئز دکھاتا ہے۔"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "کوئز",
+        "description": "سائٹ کا جانچا ہوا کوئز دکھاتا ہے۔",
+        "options": {
+          "": "کوئی نہیں"
+        }
+      }
+    ]
+  }
+}

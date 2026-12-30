@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kvíz",
+    "description": "Megjelenít egy kvízt, amelyet a webhely értékel."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kvíz",
+        "description": "Megjelenít egy kvízt, amelyet a webhely értékel.",
+        "options": {
+          "": "Nincs"
+        }
+      }
+    ]
+  }
+}

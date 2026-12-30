@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Tworzy quizy oceniane przez serwer i zapisuje, kto zaliczył.",
+  "admin.panel.title": "Quizy",
+  "admin.panel.group": "Treść",
+  "dashboard.quiz-menu.label": "Quizy"
+}

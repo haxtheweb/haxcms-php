@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kuiz",
+    "description": "Tregon një kuiz që e vlerëson faqja."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kuiz",
+        "description": "Tregon një kuiz që e vlerëson faqja.",
+        "options": {
+          "": "Asnjë"
+        }
+      }
+    ]
+  }
+}

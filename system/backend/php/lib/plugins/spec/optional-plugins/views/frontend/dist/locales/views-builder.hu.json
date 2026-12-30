@@ -32,6 +32,7 @@
   "displayAs": "Megjelenítés módja",
   "howMany": "Mennyi",
   "letSearch": "A látogatók kereshessenek",
+  "exportCsv": "CSV exportálása",
   "fields": "Az egyes rekordokban megjelenő mezők",
   "filter": "Szűrés",
   "add": "Hozzáadás",

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kwiz",
+    "description": "Juri kwiżż li s-sit jikkoreġi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kwiz",
+        "description": "Juri kwiżż li s-sit jikkoreġi.",
+        "options": {
+          "": "Xejn"
+        }
+      }
+    ]
+  }
+}

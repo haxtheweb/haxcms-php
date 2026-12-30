@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Κουίζ",
+  "plugin.description": "Δημιουργεί κουίζ που βαθμολογεί ο διακομιστής και κρατά ποιοι πέρασαν.",
+  "admin.panel.title": "Κουίζ",
+  "admin.panel.group": "Περιεχόμενο",
+  "dashboard.quiz-menu.label": "Κουίζ"
+}

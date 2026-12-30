@@ -18,6 +18,7 @@ entities:
       fields: { type: array, note: "which fields each record shows; empty shows them all" }
       display: { type: string, note: "one of site-view's displays" }
       search: { type: boolean, note: "visitors get a search box" }
+      download: { type: boolean, note: "people who can edit the site can download everything it matches as CSV" }
       private: { type: boolean, note: "true on a view a plugin ships for people who can edit the site; the site's own private views are privateView" }
   privateView:
     description: A view only people who can edit the site see results from; the same fields as view
@@ -37,4 +38,5 @@ entities:
       fields: { type: array, note: "which fields each record shows; empty shows them all" }
       display: { type: string, note: "one of site-view's displays" }
       search: { type: boolean, note: "visitors get a search box" }
+      download: { type: boolean, note: "people who can edit the site can download everything it matches as CSV" }
       private: { type: boolean, note: "always true" }

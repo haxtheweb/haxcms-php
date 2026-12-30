@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Test",
+  "plugin.description": "Serverin qiymətləndirdiyi testlər hazırlayır və kimin keçdiyini saxlayır.",
+  "admin.panel.title": "Testlər",
+  "admin.panel.group": "Məzmun",
+  "dashboard.quiz-menu.label": "Testlər"
+}

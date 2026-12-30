@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Віктарына",
+  "plugin.description": "Стварае тэсты, якія правярае сервер, і захоўвае, хто здаў.",
+  "admin.panel.title": "Тэсты",
+  "admin.panel.group": "Змесціва",
+  "dashboard.quiz-menu.label": "Тэсты"
+}

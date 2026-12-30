@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Pagsusulit",
+    "description": "Nagpapakita ng quiz na mina-markahan ng site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Pagsusulit",
+        "description": "Nagpapakita ng quiz na mina-markahan ng site.",
+        "options": {
+          "": "Wala"
+        }
+      }
+    ]
+  }
+}

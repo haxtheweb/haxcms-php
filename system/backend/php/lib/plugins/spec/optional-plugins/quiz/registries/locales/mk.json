@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Квиз",
+  "plugin.description": "Прави квизови што ги оценува серверот и чува кој положил.",
+  "admin.panel.title": "Квизови",
+  "admin.panel.group": "Содржина",
+  "dashboard.quiz-menu.label": "Квизови"
+}

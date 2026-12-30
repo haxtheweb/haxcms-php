@@ -1,0 +1,7 @@
+{
+  "plugin.title": "퀴즈",
+  "plugin.description": "서버가 채점하는 퀴즈를 만들고 합격자를 보관합니다.",
+  "admin.panel.title": "퀴즈",
+  "admin.panel.group": "콘텐츠",
+  "dashboard.quiz-menu.label": "퀴즈"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "测验",
+  "plugin.description": "制作由服务器打分个测验，并保存啥人通过。",
+  "admin.panel.title": "测验",
+  "admin.panel.group": "内容",
+  "dashboard.quiz-menu.label": "测验"
+}

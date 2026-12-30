@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ule obere",
+    "description": "Na-egosi ule nke saịtị na-aka akara."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Ule obere",
+        "description": "Na-egosi ule nke saịtị na-aka akara.",
+        "options": {
+          "": "Ọ dịghị"
+        }
+      }
+    ]
+  }
+}

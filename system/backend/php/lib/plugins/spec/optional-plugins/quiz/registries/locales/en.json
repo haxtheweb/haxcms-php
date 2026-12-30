@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Makes quizzes the server grades, and keeps who passed.",
+  "admin.panel.title": "Quizzes",
+  "admin.panel.group": "Content",
+  "dashboard.quiz-menu.label": "Quizzes"
+}

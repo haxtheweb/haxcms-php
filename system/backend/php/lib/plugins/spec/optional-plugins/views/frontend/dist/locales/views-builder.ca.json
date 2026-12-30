@@ -32,6 +32,7 @@
   "displayAs": "Mostra com a",
   "howMany": "Quants",
   "letSearch": "Permet que els visitants cerquin",
+  "exportCsv": "Exporta en CSV",
   "fields": "Camps que mostra cada registre",
   "filter": "Filtre",
   "add": "Afegeix",

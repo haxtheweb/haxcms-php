@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kvîz",
+    "description": "Quizek ku malper dinirxîne nîşan dide."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kvîz",
+        "description": "Quizek ku malper dinirxîne nîşan dide.",
+        "options": {
+          "": "Tune"
+        }
+      }
+    ]
+  }
+}

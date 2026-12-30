@@ -1,0 +1,8 @@
+# A quiz on a page, graded by the server.
+tag: quiz-form
+path: frontend/dist/quiz-form.js
+role: block
+haxProperties: frontend/dist/quiz-form.haxProperties.json
+xapi:
+  tracks: false
+  reason: The site's own record of who passed is kept on the server; this version adds nothing to what the browser keeps.

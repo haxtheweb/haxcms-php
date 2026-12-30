@@ -1,0 +1,41 @@
+# Quiz (https://github.com/haxtheweb/issues/issues/3584). A quiz is a form that is graded: its questions are a public record,
+# its answers are kept on the server only, and so is who passed. Its screen and its block extend the ones forms has.
+specVersion: "0.1.0"
+id: quiz
+uuid: 7e2d4b90-5c1a-4f38-9b67-d0a3c8e5f142
+title: Quiz
+description: Makes quizzes the server grades, and keeps who passed.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: icons:assignment-turned-in
+tags: [quiz, assessment, training]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+dependencies: ["forms@>=0.3.0", "views@>=0.3.0"]   # the first that can be extended; the first that downloads
+implements: [views.source]
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+tagPrefix: quiz-
+staticCapable: false   # there is nobody to grade it
+capabilities: ["site:read", "items:read", "userData:read", "userData:write", "visitors:identity"]
+privacy:
+  tracking: false
+  categories: [functional]
+  requiresConsent: []
+  cookies: []
+  recipients: []
+hooks:
+  - name: entity.before.create     # every writer is held to the same rules, and an answer never gets into the public record
+    entities: [quiz]
+  - name: entity.before.update
+    entities: [quiz]
+  - name: entity.after.delete      # a deleted quiz's answers and results go with it
+    entities: [quiz]

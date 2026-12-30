@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kviz",
+    "description": "Prikazuje kviz koji ocjenjuje web-mjesto."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kviz",
+        "description": "Prikazuje kviz koji ocjenjuje web-mjesto.",
+        "options": {
+          "": "Ništa"
+        }
+      }
+    ]
+  }
+}

@@ -32,6 +32,7 @@
   "displayAs": "표시 방식",
   "howMany": "표시 개수",
   "letSearch": "방문자 검색 허용",
+  "exportCsv": "CSV 내보내기",
   "fields": "각 레코드에 표시할 필드",
   "filter": "필터",
   "add": "추가",

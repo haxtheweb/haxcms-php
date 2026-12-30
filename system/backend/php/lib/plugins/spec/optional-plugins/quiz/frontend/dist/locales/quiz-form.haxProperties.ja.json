@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "クイズ",
+    "description": "サイトが採点するクイズを表示します。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "クイズ",
+        "description": "サイトが採点するクイズを表示します。",
+        "options": {
+          "": "なし"
+        }
+      }
+    ]
+  }
+}

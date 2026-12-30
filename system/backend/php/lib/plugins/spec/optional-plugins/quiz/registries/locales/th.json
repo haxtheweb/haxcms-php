@@ -1,0 +1,7 @@
+{
+  "plugin.title": "แบบทดสอบ",
+  "plugin.description": "สร้างแบบทดสอบที่เซิร์ฟเวอร์ตรวจให้ และเก็บว่าใครผ่าน",
+  "admin.panel.title": "แบบทดสอบ",
+  "admin.panel.group": "เนื้อหา",
+  "dashboard.quiz-menu.label": "แบบทดสอบ"
+}

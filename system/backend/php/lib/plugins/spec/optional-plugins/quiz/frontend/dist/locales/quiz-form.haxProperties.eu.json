@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Galdetegia",
+    "description": "Guneak zuzentzen duen galdetegi bat erakusten du."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Galdetegia",
+        "description": "Guneak zuzentzen duen galdetegi bat erakusten du.",
+        "options": {
+          "": "Bat ere ez"
+        }
+      }
+    ]
+  }
+}

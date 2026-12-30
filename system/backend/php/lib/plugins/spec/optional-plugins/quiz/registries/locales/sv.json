@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Gör quiz som servern rättar och sparar vem som blev godkänd.",
+  "admin.panel.title": "Quiz",
+  "admin.panel.group": "Innehåll",
+  "dashboard.quiz-menu.label": "Quiz"
+}

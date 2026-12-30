@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Quizzes the server grades, and views that download (0.1.0 draft)
+- Change: `optional-plugins/quiz` 0.1.0 (https://github.com/haxtheweb/issues/issues/3584), `optional-plugins/forms` 0.3.0, `optional-plugins/views` 0.3.0. Quiz is the first plugin whose elements extend another plugin's; spec/07 (Front-end assets) says how one loads the other's file, and the front-end check answers that address. A view has `download`, which lets people who can edit the site get everything it matches as CSV (`viewsDownload`). Forms keeps a signed-in person's submissions under `account`, which is now the key core's export and erase look for.
+- Upgrade recipe: nothing for a plugin. One that builds on forms lists `forms@>=0.3.0`, imports `../../forms/assets/forms-builder.js` or `forms-form.js` and overrides their statics. One that ships a view worth downloading adds `download: true`.
+- Fixture: `optional-plugins/quiz/tests/cases/quiz.yaml` (quiz-001 to quiz-006).
+
 ### A plugin can know who is visiting (0.1.0 draft)
 - Change: spec/05 (new section, Who is visiting), spec/08 (`visitors:identity`, derived tag `knows-visitors`), spec/13 (`ctx.visitor`, `ctx.site.knowsVisitors`, `visitor` on `call`), and `visitor`, `run.knowsVisitors` and `expect.headers` in `schema/test-case.schema.json`. An operation with `x-hax-visitor` learns the id and name of the person the deployment signed in, apart from who may edit the site (https://github.com/haxtheweb/issues/issues/3556). `optional-plugins/forms` 0.2.0 is the first to use it: a form can be from the person signed in, and a private site's forms open for them.
 - Upgrade recipe: nothing for a plugin that does not need it. One that does adds `visitors:identity` to `capabilities` and `x-hax-visitor` to the operations, reads `ctx.visitor`, and offers what depends on it only when `ctx.site.knowsVisitors`. A backend passes `visitor` to `call` from its deployment's own sign-in and sets `knowsVisitors`; one that does neither keeps working, and nobody is known there.

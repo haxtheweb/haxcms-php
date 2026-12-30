@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Pātaitai",
+    "description": "Ka whakaatu i tētahi pātaitai ka mākahia e te pae."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Pātaitai",
+        "description": "Ka whakaatu i tētahi pātaitai ka mākahia e te pae.",
+        "options": {
+          "": "Kore"
+        }
+      }
+    ]
+  }
+}

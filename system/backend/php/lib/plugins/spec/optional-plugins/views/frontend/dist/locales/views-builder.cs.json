@@ -32,6 +32,7 @@
   "displayAs": "Zobrazit jako",
   "howMany": "Kolik",
   "letSearch": "Povolit návštěvníkům hledat",
+  "exportCsv": "Exportovat CSV",
   "fields": "Pole, která každý záznam zobrazuje",
   "filter": "Filtr",
   "add": "Přidat",

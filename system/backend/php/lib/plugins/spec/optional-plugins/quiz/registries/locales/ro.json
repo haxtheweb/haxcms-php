@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Test",
+  "plugin.description": "Creează teste corectate de server și păstrează cine a promovat.",
+  "admin.panel.title": "Chestionare",
+  "admin.panel.group": "Conținut",
+  "dashboard.quiz-menu.label": "Chestionare"
+}

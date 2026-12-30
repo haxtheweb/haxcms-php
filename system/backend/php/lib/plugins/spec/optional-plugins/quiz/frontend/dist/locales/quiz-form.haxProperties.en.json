@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Shows a quiz that the site grades."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Quiz",
+        "description": "Shows a quiz that the site grades.",
+        "options": {
+          "": "None"
+        }
+      }
+    ]
+  }
+}

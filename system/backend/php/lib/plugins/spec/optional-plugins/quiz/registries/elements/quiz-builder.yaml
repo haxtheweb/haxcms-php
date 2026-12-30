@@ -1,0 +1,4 @@
+# The screen in Site Settings: the quizzes, a builder with a live preview, and who took them.
+tag: quiz-builder
+path: frontend/dist/quiz-builder.js
+role: admin

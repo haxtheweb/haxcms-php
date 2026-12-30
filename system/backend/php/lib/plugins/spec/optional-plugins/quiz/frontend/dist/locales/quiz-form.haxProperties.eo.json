@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kvizo",
+    "description": "Montras kvizon, kiun la retejo taksas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kvizo",
+        "description": "Montras kvizon, kiun la retejo taksas.",
+        "options": {
+          "": "Neniu"
+        }
+      }
+    ]
+  }
+}

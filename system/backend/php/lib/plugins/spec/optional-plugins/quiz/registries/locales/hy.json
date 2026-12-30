@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Թեստ",
+  "plugin.description": "Ստեղծում է հարցաշարեր, որոնք գնահատում է սերվերը, և պահում, թե ով է հանձնել։",
+  "admin.panel.title": "Թեստեր",
+  "admin.panel.group": "Բովանդակություն",
+  "dashboard.quiz-menu.label": "Թեստեր"
+}

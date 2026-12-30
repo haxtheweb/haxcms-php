@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ukuhlolwa okufushane",
+    "description": "Ibonisa imibuzo emakwa isayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Ukuhlolwa okufushane",
+        "description": "Ibonisa imibuzo emakwa isayithi.",
+        "options": {
+          "": "Lutho"
+        }
+      }
+    ]
+  }
+}

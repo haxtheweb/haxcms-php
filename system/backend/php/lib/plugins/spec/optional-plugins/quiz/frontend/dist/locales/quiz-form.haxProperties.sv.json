@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Visar ett quiz som webbplatsen rättar."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Quiz",
+        "description": "Visar ett quiz som webbplatsen rättar.",
+        "options": {
+          "": "Ingen"
+        }
+      }
+    ]
+  }
+}

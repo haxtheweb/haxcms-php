@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "חידון",
+    "description": "מציג חידון שהאתר בודק."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "חידון",
+        "description": "מציג חידון שהאתר בודק.",
+        "options": {
+          "": "ללא"
+        }
+      }
+    ]
+  }
+}

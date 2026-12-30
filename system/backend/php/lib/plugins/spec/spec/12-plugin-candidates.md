@@ -50,6 +50,7 @@ Required core plugins load automatically and cannot be disabled; making them plu
 | `views` | saved lists a page embeds, and the files static copies read | built (`optional-plugins/views`) | a `shippable` entity, contracts `views.source` / `views.snapshots`, a screen of its own, `rebuild.after`, `plugin.after.*` |
 | `feed-remix` | posts from other sites' RSS and Atom feeds in one view | built (`optional-plugins/feed-remix`) | implements `views.source`, ships a view, guarded fetch to addresses from a setting |
 | `forms` | forms people fill in on a page, and a private list of what they sent | built (`optional-plugins/forms`) | a `shippable` entity, private `siteData`, a private `views.source`, defines `forms.*` hooks |
+| `quiz` | quizzes the server grades, and a private list of who passed | built (`optional-plugins/quiz`) | extends the screen and block of `forms`, answers in private `siteData`, `x-hax-visitor`, a shipped view that downloads |
 | `comments` | threaded comments with moderation | new | entity in `siteData` with `personalData`, `entity.before.create` / `.read`, `entity.after.delete` cascade, `render.after.body` |
 | importers | one plugin per platform (implements `import.platform`) | extract (the existing site importers) | `register.before.contracts`, `site.before.create` |
 | exporters | PDF, EPUB, DOCX and other formats | extract (PDF export) / new | `site.after.export` |

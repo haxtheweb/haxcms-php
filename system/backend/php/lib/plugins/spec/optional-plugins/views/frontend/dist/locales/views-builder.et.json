@@ -32,6 +32,7 @@
   "displayAs": "Kuva kujul",
   "howMany": "Mitu",
   "letSearch": "Luba külastajatel otsida",
+  "exportCsv": "Ekspordi CSV",
   "fields": "Väljad, mida iga kirje näitab",
   "filter": "Filtreeri",
   "add": "Lisa",

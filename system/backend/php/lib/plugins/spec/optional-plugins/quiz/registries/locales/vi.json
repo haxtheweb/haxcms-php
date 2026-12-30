@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Câu đố",
+  "plugin.description": "Tạo bài trắc nghiệm do máy chủ chấm và lưu ai đã đạt.",
+  "admin.panel.title": "Bài kiểm tra",
+  "admin.panel.group": "Nội dung",
+  "dashboard.quiz-menu.label": "Bài kiểm tra"
+}

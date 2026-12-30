@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Tambayoyi",
+    "description": "Yana nuna jarabawa da shafin ke gyarawa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Tambayoyi",
+        "description": "Yana nuna jarabawa da shafin ke gyarawa.",
+        "options": {
+          "": "Babu"
+        }
+      }
+    ]
+  }
+}

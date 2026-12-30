@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "ڪوئز",
+    "description": "سائيٽ جو جاچيل ڪوئز ڏيکاري ٿو."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "ڪوئز",
+        "description": "سائيٽ جو جاچيل ڪوئز ڏيکاري ٿو.",
+        "options": {
+          "": "ڪوبه نه"
+        }
+      }
+    ]
+  }
+}

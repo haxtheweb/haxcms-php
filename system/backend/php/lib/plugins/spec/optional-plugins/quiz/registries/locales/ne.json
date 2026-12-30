@@ -1,0 +1,7 @@
+{
+  "plugin.title": "प्रश्नोत्तरी",
+  "plugin.description": "सर्भरले जाँच्ने क्विज बनाउँछ र को उत्तीर्ण भयो राख्छ।",
+  "admin.panel.title": "क्विजहरू",
+  "admin.panel.group": "सामग्री",
+  "dashboard.quiz-menu.label": "क्विजहरू"
+}

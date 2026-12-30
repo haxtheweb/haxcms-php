@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info: { title: Quiz, version: 0.1.0 }
+components:
+  schemas:
+    quizQuiz:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        fields: { type: array, maxItems: 100, items: { type: object, required: [type, label], properties: { name: { type: string, description: "f1, f2…; leave it out for a new question" }, type: { type: string, enum: [radio, checkboxes, truefalse, number] }, label: { type: string }, help: { type: string }, options: { type: array, items: { type: string } }, points: { type: integer, minimum: 1, maximum: 100 }, right: { description: "The correct answer: an option (radio), the options (checkboxes), true or false, or a number. Kept on the server; left out, it stays as it is" }, note: { type: string, description: What people may read about it afterwards. Kept on the server } } } }
+        from: { type: string, enum: [signed-in, anonymous], description: "signed-in keeps the result for the person signed in; anonymous is practice and keeps nothing" }
+        passMark: { type: integer, minimum: 0, maximum: 100 }
+        tries: { type: integer, minimum: 0, maximum: 100, description: 0 for no limit }
+        showTries: { type: boolean }
+        validDays: { type: integer, minimum: 0, maximum: 3650, description: 0 for always }
+        shuffle: { type: boolean }
+        opens: { type: string, description: "ISO 8601 in UTC, or empty" }
+        closes: { type: string, description: "ISO 8601 in UTC, or empty" }
+        open: { type: boolean }
+        showOwn: { type: boolean }
+        showRight: { type: boolean }
+        showNotes: { type: boolean }
+        showCorrect: { type: boolean }
+        showPassed: { type: boolean }
+        submitLabel: { type: string }
+        passText: { type: string }
+        failText: { type: string }
+paths:
+  /quizzes:
+    get:
+      operationId: quizList
+      summary: Every quiz with its answers, and how many people took and passed each
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK }, "403": { description: Not an editor } }
+    post:
+      operationId: quizCreate
+      summary: Save a new quiz
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/quizQuiz" } } } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "422": { description: Not valid } }
+  /quizzes/{id}:
+    get:
+      operationId: quizGet
+      summary: One quiz with its answers, and the pages that show it
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+    put:
+      operationId: quizUpdate
+      summary: Change a quiz; what is left out stays as it is
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/quizQuiz" } } } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found }, "422": { description: Not valid } }
+    delete:
+      operationId: quizDelete
+      summary: Delete a quiz and every result it has
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /quizzes/{id}/copy:
+    post:
+      operationId: quizCopy
+      summary: Make a copy of a quiz with its answers and none of its results
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody: { required: false, content: { application/json: { schema: { type: object, properties: { title: { type: string } } } } } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /quizzes/{id}/show:
+    get:
+      operationId: quizShow
+      summary: What a page needs to draw a quiz, and how the person signed in did on it. Never an answer
+      security: [{}, { bearerAuth: [] }]     # pages ask for it
+      x-hax-visitor: optional
+      x-hax-rate-limit: { requests: 600, per: minute }     # a class behind one address opens the page at once
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Nothing to show } }
+  /quizzes/{id}/answers:
+    post:
+      operationId: quizAnswer
+      summary: Grade one attempt. A score is never read from the request, and neither is who it is from
+      security: [{}, { bearerAuth: [] }]
+      x-hax-visitor: optional
+      x-hax-rate-limit: { requests: 120, per: minute }     # a class behind one address finishes at once
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [values], properties: { values: { type: object, description: The answers by question name } } } } } }
+      responses: { "200": { description: Graded }, "401": { description: "Only people who are signed in can take this quiz" }, "403": { description: From another site }, "404": { description: No such quiz }, "409": { description: "Closed, not ready, or no attempts left" }, "422": { description: "Some questions are not answered; problems says which" }, "503": { description: The site keeps no more } }
+  /quizzes/{id}/results:
+    get:
+      operationId: quizResults
+      summary: Who took a quiz and how it went, for people who can edit the site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+        - { name: q, in: query, description: Words to look for, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /results/delete:
+    post:
+      operationId: quizResultsDelete
+      summary: Delete results for good, or every result one person has
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { ids: { type: array, items: { type: string } }, account: { type: string } } } } } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "422": { description: Nothing was named } }

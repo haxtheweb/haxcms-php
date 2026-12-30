@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Erstellt Quiz, die der Server bewertet, und speichert, wer bestanden hat.",
+  "admin.panel.title": "Quizze",
+  "admin.panel.group": "Inhalt",
+  "dashboard.quiz-menu.label": "Quizze"
+}

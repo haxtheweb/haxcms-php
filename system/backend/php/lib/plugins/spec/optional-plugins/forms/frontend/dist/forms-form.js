@@ -18,15 +18,16 @@ const [{ LitElement, html, css, nothing }, { DDDSuper }, { DDDBlockStyles, rende
   // a request as the person signed in, for a private site; outside HAXcms, a plain one
   lib("@haxtheweb/haxcms-elements/lib/core/utils/site-api-auth-fetch.js").catch(() => ({ siteApiFetch: (...asking) => fetch(...asking), getSiteApiJwt: () => "" })),
 ]);
+// for a plugin whose block extends this one
+export { html, css, nothing, lib, siteApiFetch, getSiteApiJwt };
 // each upgrades in place when it arrives
 for (const path of ["simple-fields/lib/simple-fields-field.js", "simple-icon/lib/simple-icon-lite.js", "simple-icon/lib/simple-icons.js"]) {
   lib(`@haxtheweb/${path}`).catch((e) => console.warn(`forms-form: ${path} did not load`, e));
 }
 
-const ROUTE = "x/api/v1/plugins/forms/";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 // what each type of question is on the page; what a browser helps to fill in
-const INPUT = { text: "text", email: "email", textarea: "textarea", select: "select", radio: "radio", checkbox: "checkbox", number: "number", date: "date" };
+const INPUT = { text: "text", email: "email", textarea: "textarea", select: "select", radio: "radio", checkbox: "checkbox", checkboxes: "checkbox", number: "number", date: "date" };
 const PROBLEMS = { required: "needed", invalid: "choose", long: "tooLong", email: "notEmail", date: "notDate", number: "notNumber" };
 
 /**
@@ -42,12 +43,42 @@ const PROBLEMS = { required: "needed", invalid: "choose", long: "tooLong", email
  * <forms-form form="5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60"></forms-form>
  * ```
  *
+ * A plugin whose records are forms of another kind extends it (quiz does): the statics say what differs.
+ *
  * @fires forms-form-sent - it was received; the detail is the form's uuid, never an answer
  * @element forms-form
  */
 export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
   static get tag() {
     return "forms-form";
+  }
+
+  /** Where its server answers, for one record. */
+  static get route() {
+    return "x/api/v1/plugins/forms/forms/";
+  }
+
+  /** The attribute that names the record. */
+  static get source() {
+    return "form";
+  }
+
+  /** The operation the editor lists them with. */
+  static get lister() {
+    return { plugin: "forms", operation: "formsList", key: "forms" };
+  }
+
+  /** For an element that extends this one: its own words in English, where they are translated, and which of them stand in for a word here. */
+  static get words() {
+    return {};
+  }
+
+  static get wordFiles() {
+    return null;
+  }
+
+  static get instead() {
+    return {};
   }
 
   constructor() {
@@ -89,8 +120,10 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       failed: "This could not be sent. Your answers are still here; please try again.",
       leaveEmpty: "Leave this empty",
       noForm: "None",
+      ...this.constructor.words,
     };
     this.registerLocalization({ context: this, namespace: "forms", localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES });
+    if (this.constructor.wordFiles) this.registerLocalization({ context: this, ...this.constructor.wordFiles, keys: Object.keys(this.constructor.words) });
   }
 
   static get properties() {
@@ -120,7 +153,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     if (changed.has("preview") && this.preview) {
       this._form = this.preview;
       this._state = "ready";
-    } else if (changed.has("form") && !this.preview) {
+    } else if (changed.has(this.constructor.source) && !this.preview) {
       this._form = null;
       this._values = {};
       this._problems = {};
@@ -131,13 +164,23 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     }
   }
 
+  /** A word, or the one that stands in for it. */
+  _w(key) {
+    return this.t[this.constructor.instead[key] || key];
+  }
+
   // ---- the server ----
+  /** The record in what the server answered. */
+  _recordIn(said) {
+    return said.form;
+  }
+
   _url(what) {
-    return new URL(`${ROUTE}forms/${this._id}/${what}`, globalThis.document.baseURI).href;
+    return new URL(`${this.constructor.route}${this._id}/${what}`, globalThis.document.baseURI).href;
   }
 
   get _id() {
-    return String(this.form || "").trim().toLowerCase();
+    return String(this[this.constructor.source] || "").trim().toLowerCase();
   }
 
   async _load() {
@@ -146,7 +189,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     if (UUID.test(id)) {
       try {
         const answer = await siteApiFetch(this._url("show"), { headers: { Accept: "application/json" } });
-        form = answer.ok ? (await answer.json()).form : null;
+        form = answer.ok ? this._recordIn(await answer.json()) : null;
       } catch {
         form = null;
       }
@@ -209,20 +252,22 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     }
     this._drop();
     if (!this.isConnected) return;
-    if (result.status === 200) {
-      this._state = "sent";
-      this._values = {};
-      this.dispatchEvent(new CustomEvent("forms-form-sent", { bubbles: true, composed: true, detail: { form: this._id } }));
-      return this._focus(".sent");
-    }
+    if (result.status === 200) return this._received(result.said);
     this._state = "ready";
     if (result.said.problems) {
       this._problems = result.said.problems;
       return this._toProblems();
     }
     // 4xx answers say what to do in words made for people
-    this._error = (result.said.code === "SIGN_IN_REQUIRED" && this.t.signIn) || (result.status >= 400 && result.said.error) || this.t.failed;
+    this._error = (result.said.code === "SIGN_IN_REQUIRED" && this._w("signIn")) || (result.status >= 400 && result.said.error) || this.t.failed;
     return this._focus(".problems");
+  }
+
+  _received() {
+    this._state = "sent";
+    this._values = {};
+    this.dispatchEvent(new CustomEvent("forms-form-sent", { bubbles: true, composed: true, detail: { form: this._id } }));
+    return this._focus(".sent");
   }
 
   _again() {
@@ -272,9 +317,13 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     this._focus(".problems");
   }
 
+  _empty(q) {
+    return q.type === "checkbox" ? false : q.type === "checkboxes" ? [] : "";
+  }
+
   _change(q, value) {
-    const next = q.type === "checkbox" ? value === true : (value ?? "");
-    if ((this._values[q.name] ?? (q.type === "checkbox" ? false : "")) === next) return;
+    const next = q.type === "checkbox" ? value === true : q.type === "checkboxes" ? (Array.isArray(value) ? value : []) : (value ?? "");
+    if (JSON.stringify(this._values[q.name] ?? this._empty(q)) === JSON.stringify(next)) return;
     this._values = { ...this._values, [q.name]: next };
     if (this._problems[q.name]) {
       const { [q.name]: _gone, ...left } = this._problems;
@@ -369,6 +418,11 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
           font-size: var(--ddd-font-size-4xs);
           font-weight: var(--ddd-font-weight-bold);
           line-height: 1.5;
+        }
+        /* a long question wraps inside its frame */
+        simple-fields-field::part(fieldset-legend) {
+          display: block;
+          overflow-wrap: anywhere;
         }
         simple-fields-field::part(field-desc) {
           font-family: var(--ddd-font-navigation);
@@ -492,16 +546,16 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   _renderQuestion(q) {
     const problem = this._problem(q);
-    const options = q.options ? [...(q.type === "select" ? [{ value: "", text: this.t.choose }] : []), ...q.options.map((o) => ({ value: o, text: o }))] : [];
+    const options = q.options ? [...(q.type === "select" ? [{ value: "", text: this.t.choose }] : []), ...q.options.map((o) => (typeof o === "string" ? { value: o, text: o } : o))] : [];
     return html`<simple-fields-field
       id="${q.name}"
       type="${INPUT[q.type] || "text"}"
       label="${q.label}"
       .description="${q.help || ""}"
       .itemsList="${options}"
-      .value="${this._values[q.name] ?? (q.type === "checkbox" ? false : "")}"
-      ?stacked="${!["checkbox", "radio"].includes(q.type)}"
-      ?block-options="${q.type === "radio"}"
+      .value="${this._values[q.name] ?? this._empty(q)}"
+      ?stacked="${!["checkbox", "checkboxes", "radio"].includes(q.type)}"
+      ?block-options="${["checkboxes", "radio"].includes(q.type)}"
       ?required="${q.required}"
       ?error="${problem !== ""}"
       .errorMessage="${problem}"
@@ -527,8 +581,8 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       return html`<div class="sent" role="status" tabindex="-1"><p class="text">${form.confirmation || this.t.thanks}</p></div>
         <button type="button" class="plain" @click="${this._again}"><simple-icon-lite icon="icons:refresh" aria-hidden="true"></simple-icon-lite>${this.t.another}</button>`;
     }
-    if (form.open === false && !this.preview) return html`<p>${this.t.closedNow}</p>`;
-    if (form.signIn) return html`<p>${this.t.signIn}</p>`;
+    if (form.open === false && !this.preview) return html`<p>${this._w("closedNow")}</p>`;
+    if (form.signIn) return html`<p>${this._w("signIn")}</p>`;
     // whose name goes with it is said before anything is sent; the builder's preview has nobody to name
     const sentAs = form.from === "signed-in" ? form.sentAs || (this.preview ? "abc123" : "") : "";
     const sending = this._state === "sending";
@@ -547,11 +601,11 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
   render() {
     if (this._state === "missing") {
       // only someone who can do something about it is told
-      return getSiteApiJwt() ? html`<div class="note" role="note">${this.form ? this.t.gone : this.t.pick}</div>` : nothing;
+      return getSiteApiJwt() ? html`<div class="note" role="note">${this._id ? this._w("gone") : this._w("pick")}</div>` : nothing;
     }
     if (this._state === "loading") return html`<p role="status">${this.t.loading}</p>`;
     return html`<div class="ddd-block" role="group" aria-labelledby="hdr">
-      ${renderDDDBlockHeader({ id: "hdr", icon: "icons:assignment", label: this.t.form, title: this._form.title, titleTag: "h3" })}
+      ${renderDDDBlockHeader({ id: "hdr", icon: "icons:assignment", label: this._w("form"), title: this._form.title, titleTag: "h3" })}
       <div class="ddd-block-body">${this._renderBody()}</div>
     </div>`;
   }
@@ -572,12 +626,13 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   /** Fill the Form setting with the site's forms, asked for each time the block is picked. */
   haxsetupActiveElementForm(props) {
-    const field = props && props.settings && (props.settings.configure || []).find((f) => f.property === "form");
+    const field = props && props.settings && (props.settings.configure || []).find((f) => f.property === this.constructor.source);
     if (!field) return;
     const options = { "": this.t.noForm };
     for (const f of this.__forms || []) options[f.uuid] = f.title;
     // still loading, or gone: what is set stays set
-    if (this.form && !options[this.form]) options[this.form] = this._form ? this._form.title : this.form;
+    const set = this[this.constructor.source];
+    if (set && !options[set]) options[set] = this._form ? this._form.title : set;
     field.options = options;
     if (!this.__forms) this._loadForms();
   }
@@ -585,8 +640,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
   async _loadForms() {
     this.__forms = [];
     const { sitePluginsApi } = await lib("@haxtheweb/haxcms-elements/lib/core/utils/haxcms-site-plugins-api.js");
-    const answer = await sitePluginsApi().callPluginOperation("forms", "formsList");
-    this.__forms = answer && answer.status === 200 && Array.isArray(answer.data.forms) ? answer.data.forms : [];
+    const { plugin, operation, key } = this.constructor.lister;
+    const answer = await sitePluginsApi().callPluginOperation(plugin, operation);
+    this.__forms = answer && answer.status === 200 && Array.isArray(answer.data[key]) ? answer.data[key] : [];
     const hax = globalThis.HaxStore && globalThis.HaxStore.requestAvailability ? globalThis.HaxStore.requestAvailability() : null;
     if (this.__forms.length && hax && hax.activeNode === this) await hax.refreshActiveNodeForm();
     setTimeout(() => { this.__forms = null; }, 5000);
@@ -602,4 +658,5 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
   }
 }
 
-globalThis.customElements.define(FormsForm.tag, FormsForm);
+// a plugin that extends it may have loaded this file by another address
+if (!globalThis.customElements.get(FormsForm.tag)) globalThis.customElements.define(FormsForm.tag, FormsForm);

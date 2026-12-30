@@ -105,6 +105,15 @@ describe("views-builder", () => {
     expect(last("viewsPreview").body.filters.length).to.equal(1);
   });
 
+  it("downloads only a view that allows it", async () => {
+    const el = await make();
+    expect(button(el, "Export CSV: Mine")).to.equal(undefined);
+    el._views = el._views.map((v) => ({ ...v, download: true }));
+    await el.updateComplete;
+    await press(el, "Export CSV: Mine");
+    expect(last("viewsDownload").params).to.deep.equal({ id: "own" });
+  });
+
   it("names the pages that show a view before deleting it", async () => {
     const el = await make();
     await press(el, "Delete: Mine");

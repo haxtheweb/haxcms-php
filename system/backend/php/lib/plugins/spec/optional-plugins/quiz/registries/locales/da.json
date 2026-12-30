@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Laver quizzer, som serveren retter, og gemmer hvem der bestod.",
+  "admin.panel.title": "Quizzer",
+  "admin.panel.group": "Indhold",
+  "dashboard.quiz-menu.label": "Quizzer"
+}

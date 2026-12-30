@@ -1,0 +1,177 @@
+- id: quiz-001
+  title: "the answers stay on the server"
+  operation: quizCreate
+  given: "a site"
+  when: "an editor saves a quiz with its answers, and a visitor and the site's own files are read"
+  then: "the editor gets them back; the record, and what a page gets, never has them; another writer can't put them in the record"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    records: { quiz: &quizzes [{ uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Band Saw, from: anonymous, passMark: 100, showRight: true, showNotes: true, version: 1, fields: [{ name: f1, type: radio, label: Blade height, options: ["Just above the work", "All the way up"], points: 1 }, { name: f2, type: checkboxes, label: Wear, options: [Glasses, Gloves, Ties], points: 2 }, { name: f3, type: truefalse, label: Push with your thumb, points: 1 }, { name: f4, type: number, label: Inches from the blade, points: 1 }] }] }
+    stores: { keys: &keys { aaaaaaaa-0000-4000-8000-00000000000a: { f1: { right: "Just above the work", note: "Keep the guard low" }, f2: { right: [Glasses], note: "" }, f3: { right: "false", note: "Use a push stick" }, f4: { right: 3, note: "" } } } }
+    steps:
+      - call: { operation: quizCreate, body: { title: Drill, fields: [{ type: radio, label: Bit, options: [Sharp, Dull], right: Sharp, note: SECRETNOTE }, { type: number, label: Speed, right: "2.50" }] } }
+        expect: { status: 200, body: { quiz: { title: Drill, passMark: 75, from: signed-in, version: 1, unanswered: 0, fields: [{ name: f1, right: Sharp, note: SECRETNOTE }, { name: f2, right: 2.5 }] } } }
+      - call: { operation: quizList }
+        expect: { status: 200, body: { quizzes: [{ title: Band Saw, unanswered: 0, results: 0 }, { title: Drill }] } }
+      - call: { operation: quizShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { quiz: { ready: true, open: true, fields: [{ name: f1 }, { name: f2 }, { name: f3 }, { name: f4 }] } }, absent: [right, note, answer], notContains: ["Keep the guard low", "push stick"] }
+      - call: { operation: quizList, credentials: none }
+        expect: { status: 401 }
+      - record: { type: quiz, id: aaaaaaaa-0000-4000-8000-00000000000a }
+        expect: { notContains: ['"right"', '"note"'] }
+      - save: { type: quiz, record: { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Band Saw, fields: [{ name: f1, type: radio, label: Blade height, options: [A, B], right: A, note: LEAKED }] } }
+      - record: { type: quiz, id: aaaaaaaa-0000-4000-8000-00000000000a }
+        expect: { notContains: [LEAKED, '"right"'] }
+- id: quiz-002
+  title: "the server grades, and says only what the quiz is set to show"
+  operation: quizAnswer
+  given: "a practice quiz that needs 100 percent and shows which answers were right, and the notes"
+  when: "someone leaves questions out, sends what is not a choice, gets one wrong while claiming a score, then gets all right"
+  then: "422 naming the questions; a score from the answers alone, without the correct answer; then a pass; nothing is kept"
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    records: { quiz: *quizzes }
+    stores: { keys: *keys }
+    steps:
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "Sideways", f2: [], f4: near } } }
+        expect: { status: 422, body: { problems: { f1: invalid, f2: required, f3: required, f4: number } } }
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "Just above the work", f2: [Gloves, Glasses], f3: "false", f4: "3" }, score: 100, passed: true, name: Mallory } }
+        expect: { status: 200, headers: { cache-control: "private, no-store" }, body: { result: { score: 60, points: 3, of: 5, passed: false, questions: [{ name: f1, right: true, note: "Keep the guard low" }, { name: f2, right: false }, { name: f3, right: true }, { name: f4, right: true }] } }, absent: [answer, used] }
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "Just above the work", f2: [Glasses], f3: false, f4: 3.0 } } }
+        expect: { status: 200, body: { result: { score: 100, passed: true } } }
+      - call: { operation: quizAnswer, credentials: none, headers: { origin: "https://evil.example" }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: {} } }
+        expect: { status: 403 }
+      - call: { operation: quizResults, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 0 } }
+- id: quiz-003
+  title: "who passed is kept once for each person, and comes from the sign-in"
+  operation: quizAnswer
+  given: "a private site that knows its visitors, and a quiz for them"
+  when: "nobody, then two visitors take it, one failing, passing and failing again"
+  then: "nobody gets nothing; each person has one result with the sign-in's name; a pass keeps its date and is not lost; only editors read results; one person's can be deleted"
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    knowsVisitors: true
+    records: &people
+      site: { title: Shop, metadata: { site: { settings: { private: true } } } }
+      quiz: &one [{ uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: "Band Saw", passMark: 100, passText: "See the shop desk", version: 4, fields: [{ name: f1, type: truefalse, label: Glasses on, points: 1 }] }, { uuid: bbbbbbbb-0000-4000-8000-00000000000b, title: "=Drill", passMark: 50, tries: 2, validDays: 30, version: 1, fields: [{ name: f1, type: truefalse, label: Hair tied back, points: 1 }] }]
+    stores: { keys: &both { aaaaaaaa-0000-4000-8000-00000000000a: { f1: { right: "true", note: "" } }, bbbbbbbb-0000-4000-8000-00000000000b: { f1: { right: "true", note: "" } } } }
+    steps:
+      - call: { operation: quizShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 404 }
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "true" }, account: abc123 } }
+        expect: { status: 404 }
+      - call: { operation: quizShow, credentials: none, visitor: { id: abc123, displayName: Ada }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { quiz: { sentAs: Ada, used: 0, fields: [{ name: f1 }] } }, absent: [mine], notContains: ["See the shop desk"] }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123, displayName: Ada }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "false" }, name: Mallory, account: zzz999 } }
+        expect: { status: 200, body: { result: { score: 0, passed: false, used: 1 } }, notContains: ["See the shop desk"] }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123, displayName: Ada }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "true" } } }
+        expect: { status: 200, body: { result: { score: 100, passed: true, used: 2, message: "See the shop desk" } } }
+      - clock: "2026-02-01T00:00:00Z"
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123, displayName: Ada }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "false" } } }
+        expect: { status: 200, body: { result: { passed: false, used: 3 } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: xyz789 }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "false" } } }
+        expect: { status: 200 }
+      - call: { operation: quizShow, credentials: none, visitor: { id: abc123, displayName: Ada }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { quiz: { mine: { status: Passed, score: 100, passedAt: "2026-01-01T00:00:00.000Z", until: "" } } }, notContains: [xyz789] }
+      - call: { operation: quizResults, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 2, items: [{ account: xyz789, name: xyz789, status: Not passed }, { account: abc123, name: Ada, status: Passed, tries: 3, version: 4 }] }, notContains: [Mallory, zzz999] }
+      - call: { operation: quizResults, credentials: none, visitor: { id: abc123 }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 401 }
+      - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
+      - call: { operation: quizResults, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 403 }
+      - call: { operation: quizList }
+        expect: { status: 403 }
+      - asUser: { id: u1, name: admin, displayName: Admin, roles: [admin], avatar: null }
+      - call: { operation: quizResultsDelete, body: { account: abc123 } }
+        expect: { status: 200, body: { deleted: 1 } }
+      - call: { operation: quizResults, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 1 } }
+- id: quiz-004
+  title: "attempts run out, and so does a pass that is set to"
+  operation: quizAnswer
+  given: "a quiz with two attempts whose pass lasts 30 days"
+  when: "someone fails twice; someone else passes, comes back after it ran out and tries again"
+  then: "a third attempt is refused; the pass is over after 30 days, and the attempts start again"
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    knowsVisitors: true
+    records: *people
+    stores: { keys: *both }
+    steps:
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "false" } } }
+        expect: { status: 200, body: { result: { used: 1, spent: false } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "false" } } }
+        expect: { status: 200, body: { result: { used: 2, spent: true } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: abc123 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "true" } } }
+        expect: { status: 409, message: "You have no attempts left" }
+      - call: { operation: quizShow, credentials: none, visitor: { id: abc123 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b } }
+        expect: { status: 200, body: { quiz: { spent: true, used: 2 } }, notContains: ["Hair tied back"] }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: xyz789 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "true" } } }
+        expect: { status: 200, body: { result: { passed: true, until: "2026-01-31T00:00:00.000Z" } } }
+      - clock: "2026-01-31T00:00:00Z"
+      - call: { operation: quizShow, credentials: none, visitor: { id: xyz789 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b } }
+        expect: { status: 200, body: { quiz: { spent: false, used: 0, mine: { status: Expired } } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: xyz789 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "false" } } }
+        expect: { status: 200, body: { result: { used: 1 } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: xyz789 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "false" } } }
+        expect: { status: 200, body: { result: { used: 2, spent: true } } }
+      - call: { operation: quizAnswer, credentials: none, visitor: { id: xyz789 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b }, body: { values: { f1: "true" } } }
+        expect: { status: 409 }
+- id: quiz-005
+  title: "who passed is a view: filtered to one quiz, and downloaded whole"
+  operation: viewsDownload
+  given: "people who passed and did not"
+  when: "an editor opens Who passed, downloads it, and makes a view of one quiz with only the names"
+  then: "only passes that count are listed; the file has a heading and one row each, and no cell is a formula; nobody else gets it"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    knowsVisitors: true
+    records: *people
+    stores:
+      keys: *both
+      records: [{ id: "aaaaaaaa-0000-4000-8000-00000000000a:abc123", quiz: aaaaaaaa-0000-4000-8000-00000000000a, account: abc123, name: abc123, tries: 1, score: 100, passed: true, passedAt: "2025-12-01T00:00:00.000Z", at: "2025-12-01T00:00:00.000Z", version: 1 }, { id: "aaaaaaaa-0000-4000-8000-00000000000a:bcd234", quiz: aaaaaaaa-0000-4000-8000-00000000000a, account: bcd234, name: bcd234, tries: 1, score: 0, passed: false, passedAt: "", at: "2025-12-02T00:00:00.000Z", version: 1 }, { id: "bbbbbbbb-0000-4000-8000-00000000000b:abc123", quiz: bbbbbbbb-0000-4000-8000-00000000000b, account: abc123, name: abc123, tries: 1, score: 50, passed: true, passedAt: "2025-12-20T00:00:00.000Z", at: "2025-12-20T00:00:00.000Z", version: 1 }, { id: "bbbbbbbb-0000-4000-8000-00000000000b:cde345", quiz: bbbbbbbb-0000-4000-8000-00000000000b, account: cde345, name: cde345, tries: 1, score: 50, passed: true, passedAt: "2025-10-20T00:00:00.000Z", at: "2025-10-20T00:00:00.000Z", version: 1 }]
+    steps:
+      - call: { operation: viewsResults, params: { id: 2b9e6c14-83d7-4a5f-b012-6f4c9d7e3a58 } }
+        expect: { status: 200, body: { total: 2, view: { private: true } }, notContains: [bcd234, cde345] }
+      - call: { operation: viewsResults, credentials: none, visitor: { id: abc123 }, params: { id: 2b9e6c14-83d7-4a5f-b012-6f4c9d7e3a58 } }
+        expect: { status: 404 }
+      - call: { operation: viewsDownload, params: { id: 2b9e6c14-83d7-4a5f-b012-6f4c9d7e3a58 } }
+        expect: { status: 200, headers: { cache-control: "private, no-store" }, body: { name: who-passed.csv, type: text/csv }, contains: ["Name,Account,Quiz,Score,Passed on,Good until", "abc123,abc123,Band Saw,100,2025-12-01T00:00:00.000Z,", "abc123,abc123,'=Drill,50,2025-12-20T00:00:00.000Z,2026-01-19T00:00:00.000Z"] }
+      - call: { operation: viewsDownload, credentials: none, params: { id: 2b9e6c14-83d7-4a5f-b012-6f4c9d7e3a58 } }
+        expect: { status: 401 }
+      - call: { operation: viewsPreview, body: { source: quiz.q-aaaaaaaa-0000-4000-8000-00000000000a, filters: [{ field: status, op: is, value: passed }], fields: [title] } }
+        expect: { status: 200, body: { total: 1, records: [{ title: abc123 }] } }
+- id: quiz-006
+  title: "a quiz opens, closes and waits for its answers; changing it makes another version"
+  operation: quizUpdate
+  given: "a quiz"
+  when: "it is set to open later, loses an answer, and changes"
+  then: "it takes nothing before it opens or without every answer; the version goes up only when what is graded changes; deleting it deletes its answers"
+  run:
+    with: [optional-plugins/views, optional-plugins/forms]
+    records: { quiz: *quizzes, page: [{ id: p1, title: Saw page, content: '<quiz-form quiz="AAAAAAAA-0000-4000-8000-00000000000a"></quiz-form>' }] }
+    stores: { keys: *keys }
+    steps:
+      - call: { operation: quizUpdate, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { opens: "2026-01-02T00:00Z", closes: "2026-01-01T00:00Z" } }
+        expect: { status: 422, message: "A quiz closes after it opens" }
+      - call: { operation: quizUpdate, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { opens: "2026-01-02T00:00Z", description: Read first } }
+        expect: { status: 200, body: { quiz: { version: 1, opens: "2026-01-02T00:00:00.000Z", unanswered: 0 } } }
+      - call: { operation: quizShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { quiz: { open: false } }, notContains: [Blade height] }
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: {} } }
+        expect: { status: 409, message: "This quiz is closed" }
+      - clock: "2026-01-02T00:00:00Z"
+      - call: { operation: quizUpdate, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { fields: [{ name: f1, type: radio, label: Blade height, options: [Low, High] }] } }
+        expect: { status: 200, body: { quiz: { version: 2, unanswered: 1, fields: [{ name: f1, right: "", note: "Keep the guard low" }] } } }
+      - call: { operation: quizAnswer, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: Low } } }
+        expect: { status: 409, message: "This quiz is not ready yet" }
+      - call: { operation: quizGet, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { pages: [{ id: p1 }] } }
+      - call: { operation: quizDelete, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200 }
+      - call: { operation: quizShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 404 }

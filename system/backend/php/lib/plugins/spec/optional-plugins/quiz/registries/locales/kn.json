@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ರಸಪ್ರಶ್ನೆ",
+  "plugin.description": "ಸರ್ವರ್ ಮೌಲ್ಯಮಾಪನ ಮಾಡುವ ರಸಪ್ರಶ್ನೆಗಳನ್ನು ರಚಿಸುತ್ತದೆ ಮತ್ತು ಯಾರು ಉತ್ತೀರ್ಣರಾದರು ಎಂದು ಇಡುತ್ತದೆ.",
+  "admin.panel.title": "ರಸಪ್ರಶ್ನೆಗಳು",
+  "admin.panel.group": "ವಿಷಯ",
+  "dashboard.quiz-menu.label": "ರಸಪ್ರಶ್ನೆಗಳು"
+}

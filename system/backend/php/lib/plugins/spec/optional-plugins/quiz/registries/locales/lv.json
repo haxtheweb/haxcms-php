@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Tests",
+  "plugin.description": "Veido viktorīnas, ko vērtē serveris, un saglabā, kas nokārtoja.",
+  "admin.panel.title": "Testi",
+  "admin.panel.group": "Saturs",
+  "dashboard.quiz-menu.label": "Testi"
+}

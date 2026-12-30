@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Maakt quizzen die de server nakijkt en bewaart wie er geslaagd is.",
+  "admin.panel.title": "Quizzen",
+  "admin.panel.group": "Inhoud",
+  "dashboard.quiz-menu.label": "Quizzen"
+}

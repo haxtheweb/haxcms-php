@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kuiz",
+  "plugin.description": "Krijon kuize që i vlerëson serveri dhe ruan kush kaloi.",
+  "admin.panel.title": "Kuize",
+  "admin.panel.group": "Përmbajtja",
+  "dashboard.quiz-menu.label": "Kuize"
+}

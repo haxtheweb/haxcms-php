@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Тест",
+  "plugin.description": "Создаёт тесты, которые проверяет сервер, и хранит, кто сдал.",
+  "admin.panel.title": "Тесты",
+  "admin.panel.group": "Контент",
+  "dashboard.quiz-menu.label": "Тесты"
+}

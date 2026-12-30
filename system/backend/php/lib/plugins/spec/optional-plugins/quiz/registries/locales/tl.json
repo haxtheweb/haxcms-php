@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Pagsusulit",
+  "plugin.description": "Gumagawa ng mga quiz na mina-markahan ng server, at itinatago kung sino ang pumasa.",
+  "admin.panel.title": "Mga pagsusulit",
+  "admin.panel.group": "Nilalaman",
+  "dashboard.quiz-menu.label": "Mga pagsusulit"
+}

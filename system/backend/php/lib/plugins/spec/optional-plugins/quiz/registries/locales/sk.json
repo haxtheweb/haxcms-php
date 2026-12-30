@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kvíz",
+  "plugin.description": "Vytvára kvízy, ktoré hodnotí server, a uchováva, kto uspel.",
+  "admin.panel.title": "Kvízy",
+  "admin.panel.group": "Obsah",
+  "dashboard.quiz-menu.label": "Kvízy"
+}

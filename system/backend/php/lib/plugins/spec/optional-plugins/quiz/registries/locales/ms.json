@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kuiz",
+  "plugin.description": "Membuat kuiz yang dinilai pelayan dan menyimpan siapa yang lulus.",
+  "admin.panel.title": "Kuiz",
+  "admin.panel.group": "Kandungan",
+  "dashboard.quiz-menu.label": "Kuiz"
+}

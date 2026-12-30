@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Wiktorina",
+    "description": "Saýtyň bahalandyrýan testini görkezýär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Wiktorina",
+        "description": "Saýtyň bahalandyrýan testini görkezýär.",
+        "options": {
+          "": "Hiç biri"
+        }
+      }
+    ]
+  }
+}

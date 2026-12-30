@@ -1,0 +1,11 @@
+uuid: 2b9e6c14-83d7-4a5f-b012-6f4c9d7e3a58
+title: Who passed
+description: Everyone with a pass that still counts, for every quiz. Make a copy to list one quiz.
+source: quiz.results
+filters: [{ field: status, op: is, value: Passed }]
+sort: title
+limit: 200
+fields: [title, account, quiz, score, passed, until]
+display: table
+search: true
+download: true

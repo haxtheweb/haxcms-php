@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kvizo",
+  "plugin.description": "Faras kvizojn, kiujn la servilo taksas, kaj konservas kiu sukcesis.",
+  "admin.panel.title": "Kvizoj",
+  "admin.panel.group": "Enhavo",
+  "dashboard.quiz-menu.label": "Kvizoj"
+}

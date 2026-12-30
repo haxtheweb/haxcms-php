@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Bvunzo",
+    "description": "Inoratidza mibvunzo inomakwa nesaiti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Bvunzo",
+        "description": "Inoratidza mibvunzo inomakwa nesaiti.",
+        "options": {
+          "": "Hapana"
+        }
+      }
+    ]
+  }
+}

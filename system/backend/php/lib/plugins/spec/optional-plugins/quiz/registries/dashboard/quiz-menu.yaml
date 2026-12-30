@@ -1,0 +1,6 @@
+id: quiz-menu
+surface: site
+placement: siteMenu
+icon: icons:assignment-turned-in
+label: Quizzes
+action: { kind: screen }

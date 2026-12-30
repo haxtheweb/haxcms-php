@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "ጥያቄ",
+    "description": "ጣቢያው የሚያርመውን ፈተና ያሳያል።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "ጥያቄ",
+        "description": "ጣቢያው የሚያርመውን ፈተና ያሳያል።",
+        "options": {
+          "": "ምንም"
+        }
+      }
+    ]
+  }
+}
