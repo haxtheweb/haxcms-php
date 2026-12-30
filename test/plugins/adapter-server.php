@@ -99,7 +99,7 @@ while (($line = fgets(STDIN)) !== false) {
                 unset($r['transaction']);
                 break;
             case 'call':
-                $r = $engine->call($a[0], $a[1] ?? [], $a[2]['credentials'] ?? 'both', $a[2]['client'] ?? null);
+                $r = $engine->call($a[0], $a[1] ?? [], $a[2]['credentials'] ?? 'both', $a[2]['client'] ?? null, $a[2]['reauth'] ?? null);
                 break;
             case 'txBegin':
                 $openTx[] = $engine->beginTransaction($a[0] ?? []);

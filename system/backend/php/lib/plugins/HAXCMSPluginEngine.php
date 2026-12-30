@@ -533,7 +533,7 @@ class HAXCMSPluginEngine
     public function load(array $dirs, array $o = [])
     {
         // what this engine was loaded with, so restart() can load the next request's engine the same way
-        $this->loadedWith = ['dirs' => $dirs, 'options' => array_intersect_key($o, array_flip(['settings', 'enabled', 'disabled', 'blocked', 'required', 'sitePlugins']))];
+        $this->loadedWith = ['dirs' => $dirs, 'options' => array_intersect_key($o, array_flip(['settings', 'enabled', 'disabled', 'blocked', 'required', 'sitePlugins', 'lacks']))];
         // the deployment's sitePlugins enabled list: which plugins site owners are offered (spec/03); null offers all
         $this->sitePlugins = array_key_exists('sitePlugins', $o) ? $o['sitePlugins'] : null;
         $settings = $o['settings'] ?? [];
@@ -616,6 +616,21 @@ class HAXCMSPluginEngine
             $fit = $this->targetFit($m, $p->needs, $this->target);
             $p->targetUnmet = $fit['unmet'];
             $p->limited = $fit['limited'];
+            // `lacks`: what this deployment does not have though its target provides it (spec/14): a HAXiam deployment
+            // has no fresh sign-in check. Counted like a need the target itself lacks.
+            $lacks = is_array($o['lacks'] ?? null) ? $o['lacks'] : [];
+            foreach ($p->needs as $n) {
+                $need = $this->targets['needs'][$n] ?? null;
+                if (!in_array($n, $lacks, true) || $need === null || in_array("backend.$n", array_column(array_merge($p->targetUnmet, $p->limited), 'key'), true)) {
+                    continue;
+                }
+                $lack = ['key' => "backend.$n", 'message' => 'Needs ' . $need['title'] . ', which this deployment does not have'];
+                if (!empty($need['hard'])) {
+                    $p->targetUnmet[] = $lack;
+                } else {
+                    $p->limited[] = $lack;
+                }
+            }
             // traces are for core and system plugins (spec/06, Traces): a site plugin that asks runs without one
             if ($p->tier === 'site') {
                 foreach ($m['hooks'] ?? [] as $h) {
@@ -639,6 +654,7 @@ class HAXCMSPluginEngine
                             'security' => $op['security'] ?? $api['security'] ?? [],
                             'proxy' => $op['x-hax-proxy'] ?? null,
                             'rateLimit' => $op['x-hax-rate-limit'] ?? null,
+                            'reauth' => is_string($op['x-hax-reauth'] ?? null) && $op['x-hax-reauth'] !== '' ? ($m['id'] ?? '') . '.' . $op['x-hax-reauth'] : null,
                         ];
                     }
                 }
@@ -886,6 +902,7 @@ class HAXCMSPluginEngine
             'schedule' => !empty($m['schedules']) && is_array($m['schedules']),
             'network' => in_array('network:egress', $caps, true),
             'secrets' => in_array('settings:secret', $caps, true),
+            'reauthentication' => !empty($m['reauthentication']) && is_array($m['reauthentication']),
         ];
         $out = [];
         foreach (array_keys($this->targets['needs']) as $n) {
@@ -971,7 +988,6 @@ class HAXCMSPluginEngine
                 'dependencies' => array_map(function ($d) {
                     return explode('@', $d)[0];
                 }, $m['dependencies'] ?? []),
-                'dependents' => $dependents,
                 // works better with these (spec/02): a screen offers them, never turns them on
                 'suggests' => array_map(function ($d) {
                     return explode('@', $d)[0];
@@ -985,9 +1001,13 @@ class HAXCMSPluginEngine
                 // where it can be turned on, and whether site owners are offered it (spec/03)
                 'enableScopes' => self::enableScopesOf($m),
                 'offered' => in_array('site', self::enableScopesOf($m), true) && ($p->tier === 'site' || self::offeredBySitePlugins($this->sitePlugins, $p->id)),
+                // the fresh sign-in check turning it on asks for (spec/03), so a screen asks before it sends the enable
+                'enableReauth' => self::enableReauthOf($m),
                 // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
                 'settingsForm' => count($p->form ?: []) > 0,
                 'admin' => $p->admin,
+                // last, as in the reference engine: the parity run compares the answers as text
+                'dependents' => $dependents,
             ];
         }
         return $out;
@@ -1893,6 +1913,19 @@ class HAXCMSPluginEngine
         return ['options' => $options];
     }
     /** @param array $opts options: the plugin's enable choices (spec/03), checked here */
+    /** The scope turning this plugin on asks for (spec/03, spec/05), or null. */
+    public static function enableReauthOf($m)
+    {
+        $declared = is_array($m) ? ($m['reauthentication'] ?? null) : null;
+        return is_array($declared) && !empty($declared['enable']) ? ($m['id'] ?? '') . '.enable' : null;
+    }
+
+    /** What refuses an operation or an enable that asks for a fresh sign-in check the caller has not just passed. */
+    public static function reauthRefusal($scope)
+    {
+        return ['status' => 403, 'body' => ['error' => 'A fresh sign-in check is required', 'code' => 'REAUTH_REQUIRED', 'scope' => $scope]];
+    }
+
     public function enable($id, $opts = [])
     {
         $p = $this->get($id);
@@ -1916,6 +1949,13 @@ class HAXCMSPluginEngine
         if ($p->targetUnmet) {
             $why = implode('; ', array_column($p->targetUnmet, 'message'));
             return ['status' => 409, 'body' => ['error' => "this plugin cannot run here: $why", 'unmet' => $p->targetUnmet]];
+        }
+        // Security (SEC-REAUTH): a plugin whose manifest says reauthentication.enable is turned on only by a caller who has just
+        // passed the fresh sign-in check for <id>.enable (spec/03); a Kit, an import or a script carries none, so it
+        // stays off
+        $enableScope = self::enableReauthOf($p->manifest);
+        if ($enableScope !== null && (is_array($opts) ? ($opts['reauth'] ?? null) : null) !== $enableScope) {
+            return self::reauthRefusal($enableScope);
         }
         $choices = $this->enableChoices($p, is_array($opts) ? ($opts['options'] ?? null) : null);
         if (isset($choices['error'])) {
@@ -3383,7 +3423,9 @@ class HAXCMSPluginEngine
      * @param string $credentials both (user and site tokens), jwt (a JWT only) or none
      */
     /** $client is who is calling when nobody is signed in: the request's address. */
-    public function call($operationId, array $request = [], $credentials = 'both', $client = null)
+    // $reauth: the scope of the fresh sign-in check the backend's route layer has just accepted for this caller (it
+    // checked the nonce and used it up), or null
+    public function call($operationId, array $request = [], $credentials = 'both', $client = null, $reauth = null)
     {
         $p = null;
         foreach ($this->plugins as $x) {
@@ -3423,6 +3465,11 @@ class HAXCMSPluginEngine
             if ($needsUser && $credentials !== 'both') {
                 return ['status' => 401, 'body' => ['error' => $needsSite ? 'X-HAXCMS-Site-Token header is required for this endpoint' : self::USER_TOKEN_REQUIRED]];
             }
+        }
+        // Security (SEC-REAUTH): an operation that names a fresh sign-in check (x-hax-reauth, spec/05) runs only when the backend
+        // says this caller has just passed it for exactly that scope; before any hook or plugin code
+        if (!empty($op['reauth']) && $reauth !== $op['reauth']) {
+            return self::reauthRefusal($op['reauth']);
         }
         // anonymous calls are limited per operation and client (spec/05): 60 a minute unless x-hax-rate-limit says otherwise
         if ($credentials === 'none' && ($op['public'] || $optional)) {

@@ -547,6 +547,23 @@ HTML;
     }
 
     /** POST .../plugins/<id>/enable|disable. @return bool true when the request was one of these and was answered */
+    /**
+     * The fresh sign-in check a plugin operation or enable asks for (spec/05, haxtheweb/issues#3505).
+     * @param string|null $scope the scope it needs, when it needs one
+     * @return array scope: the one the caller proved, to hand to the engine; refused: the 403 body when a check is
+     *   needed and the request carries no good nonce for it
+     */
+    public static function presentedReauth($scope)
+    {
+        if (!is_string($scope) || $scope === '') {
+            return ['scope' => null, 'refused' => null];
+        }
+        include_once dirname(__FILE__) . '/../HAXCMSReauthentication.php';
+        return \HAXCMSReauthentication::check($GLOBALS['HAXCMS'], $scope)
+            ? ['scope' => $scope, 'refused' => null]
+            : ['scope' => null, 'refused' => \HAXCMSReauthentication::requiredResponse($scope)];
+    }
+
     private static function toggle($scope, $rest, $site, $context)
     {
         if (!preg_match('#^([^/]+)/(enable|disable)$#', (string) $rest, $m) || $context->method !== 'POST') {
@@ -563,6 +580,20 @@ HTML;
         }
         $opts = ['user' => HAXCMSPluginSystem::userRecord($auth['userName']), 'lang' => self::lang()];
         if ($m[2] === 'enable') {
+            // Security (SEC-REAUTH): a plugin may ask for a fresh sign-in check before it is turned on (spec/03).
+            // Turning one off never asks.
+            try {
+                $reauth = self::presentedReauth(HAXCMSPluginSystem::enableReauthScope($site, $m[1], $opts));
+            } catch (\Throwable $e) {
+                error_log('HAXcms plugins: enable failed: ' . $e->getMessage());
+                self::send(500, ['status' => 500, 'data' => ['message' => 'server error']]);
+                return true;
+            }
+            if ($reauth['refused'] !== null) {
+                self::send(403, $reauth['refused']);
+                return true;
+            }
+            $opts['reauth'] = $reauth['scope'];
             // an enable may carry the plugin's enable choices, and a system enable everySite (spec/03)
             $body = self::requestBody($context);
             $opts['options'] = is_array($body['options'] ?? null) ? $body['options'] : null;
@@ -578,7 +609,7 @@ HTML;
         if ($r['status'] !== 200) {
             $body = is_array($r['body'] ?? null) ? $r['body'] : [];
             $data = ['message' => $body['error'] ?? 'refused'];
-            foreach (['dependencies', 'dependents', 'status', 'previous'] as $k) {
+            foreach (['dependencies', 'dependents', 'status', 'previous', 'code', 'scope'] as $k) {
                 if (array_key_exists($k, $body)) {
                     $data[$k] = $body[$k];
                 }
@@ -890,13 +921,21 @@ HTML;
             if ($access === 'none') {
                 $credentials = 'none';
             }
+            // Security (SEC-REAUTH): an operation that names a fresh sign-in check (x-hax-reauth, spec/05) runs only
+            // for a caller who presents an unused nonce for that scope, made for them. It is checked and used up
+            // here, before any plugin code; the engine refuses the call again without it.
+            $reauth = self::presentedReauth($p->ops[$match['operationId']]['reauth'] ?? null);
+            if ($reauth['refused'] !== null) {
+                self::send(403, $reauth['refused']);
+                return;
+            }
             $r = $h->call($match['operationId'], [
                 'params' => $match['params'],
                 'query' => self::requestQuery(),
                 'body' => self::requestBody($context),
                 'headers' => self::requestHeaders(),
             // an anonymous call is counted against the caller's address (spec/05)
-            ], $credentials, self::clientAddress());
+            ], $credentials, self::clientAddress(), $reauth['scope']);
             // what the operation logged goes to the log sinks
             HAXCMSPluginSystem::settle($h);
             self::send($r['status'] ?? 200, array_key_exists('body', $r) ? $r['body'] : null, $r['headers'] ?? []);

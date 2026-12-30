@@ -442,4 +442,47 @@ class PageCacheTest extends TestCase
         HAXCMSPageCache::put('disk', $other, $entry);
         $this->assertSame($entry, HAXCMSPageCache::fetch('disk', $other));
     }
+
+    /**
+     * The page kept is the page sent: what a plugin adds once the shell is
+     * printed (HAXSiteConfig::finishPluginRender, a later shutdown function)
+     * is in it, and a page a plugin marks as not to be kept there is not kept.
+     * Runs in its own process, since shutdown functions only run at the end.
+     */
+    public function testThePageIsKeptAfterPluginsHaveFinishedIt(): void
+    {
+        foreach (array(false, true) as $skip) {
+            $key = $this->key() . ($skip ? '-skip' : '');
+            $script = '<?php
+putenv("HAXCMS_PAGE_CACHE_DIR=" . $argv[2]);
+require $argv[1];
+$capture = new ReflectionProperty("HAXCMSPageCache", "capture");
+$capture->setValue(null, array("storage" => "disk", "key" => $argv[3], "siteKey" => $argv[3] . "-site", "siteKnown" => false));
+ob_start();
+register_shutdown_function(array("HAXCMSPageCache", "finishLast"));
+ob_start();
+register_shutdown_function(function () use ($argv) {
+    $html = ob_get_clean();
+    if ($argv[4] === "1") {
+        HAXCMSPageCache::skipThisResponse();
+    }
+    print str_replace("</head>", "<b>plugin</b></head>", $html);
+});
+http_response_code(200);
+print "<head></head>";
+';
+            $file = tempnam(sys_get_temp_dir(), 'hax-cache-order-');
+            file_put_contents($file, $script);
+            $out = shell_exec(implode(' ', array_map('escapeshellarg', array(PHP_BINARY, $file, dirname(__DIR__, 2) . '/lib/PageCache.php', $this->cacheDir, $key, $skip ? '1' : '0'))) . ' 2>&1');
+            unlink($file);
+            $this->assertSame('<head><b>plugin</b></head>', $out);
+            $kept = HAXCMSPageCache::fetch('disk', $key);
+            if ($skip) {
+                $this->assertNull($kept);
+            } else {
+                $this->assertIsArray($kept);
+                $this->assertSame($out, gzdecode($kept['body']));
+            }
+        }
+    }
 }
