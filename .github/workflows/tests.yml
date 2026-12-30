@@ -63,6 +63,32 @@ jobs:
         run: composer install --prefer-dist --no-interaction --no-progress
       - name: Run PHPUnit
         run: vendor/bin/phpunit
+  # Each way a site is deployed, in the web server most installs have, with the
+  # .htaccess files HAXcms ships (haxtheweb/issues#3580). PHPUnit above runs
+  # the same tests on PHP's own server. The runner's own PHP and Apache, on the
+  # Ubuntu release the HAXiam nightly uses.
+  redirects-apache:
+    name: Redirects in Apache
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: system/backend/php
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Apache with mod_php
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apache2 libapache2-mod-php8.3
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Redirects in Apache
+        env:
+          HAX_TEST_APACHE: "1"
+        run: php8.3 vendor/bin/phpunit --filter RedirectsDeploymentTest
   # Dependency vulnerability audit (haxtheweb/issues#3092).
   # BLOCKING on a pull request that changes composer.lock (it brings the
   # dependency in, like haxcms-nodejs's blocking npm audit), on the nightly

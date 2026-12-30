@@ -52,7 +52,10 @@ class IamTenant
             return null;
         }
         $pieces = explode('/', $documentRoot);
-        $index = count($pieces) - 4;
+        // .../users_sites/<name>/_sites/<site>, a folder without a slash after
+        // it: one piece less than the same folder with one
+        $isSite = end($pieces) !== '' && in_array($pieces[count($pieces) - 2] ?? '', array('sites', '_sites'), true);
+        $index = count($pieces) - ($isSite ? 3 : 4);
         if ($index < 0) {
             return null;
         }
