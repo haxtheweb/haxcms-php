@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ഇഷ്ടാനുസൃത CSS, JavaScript",
+  "plugin.description": "സൈറ്റിന്റെ സ്വന്തം CSS-ഉം JavaScript-ഉം എല്ലാ പേജുകളിലും ചേർക്കുന്നു. ഓണാക്കുമ്പോഴും സേവ് ചെയ്യുമ്പോഴും ഇത് നിങ്ങൾ തന്നെയെന്ന് സ്ഥിരീകരിക്കണം.",
+  "plugin.staticFallback": "സ്ഥിര പകർപ്പുകൾ അവസാനം പ്രസിദ്ധീകരിച്ചപ്പോൾ ഉണ്ടായിരുന്നത് കാണിക്കുന്നു.",
+  "admin.panel.title": "ഇഷ്ടാനുസൃത CSS, JavaScript",
+  "admin.panel.group": "രൂപഭാവം",
+  "dashboard.custom-code-menu.label": "ഇഷ്ടാനുസൃത CSS, JavaScript"
+}

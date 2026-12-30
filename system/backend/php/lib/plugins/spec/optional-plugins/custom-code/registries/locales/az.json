@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Fərdi CSS və JavaScript",
+  "plugin.description": "Saytın öz CSS və JavaScript kodunu hər səhifəyə əlavə edir. Həm yandırmaq, həm də saxlamaq üçün siz olduğunuzu təsdiqləməlisiniz.",
+  "plugin.staticFallback": "Statik nüsxələr son dərcdə olanları göstərir.",
+  "admin.panel.title": "Fərdi CSS və JavaScript",
+  "admin.panel.group": "Görünüş",
+  "dashboard.custom-code-menu.label": "Fərdi CSS və JavaScript"
+}

@@ -72,6 +72,8 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       another: "Send another",
       starred: "Questions with * need an answer.",
       anonymous: "This form is anonymous. Your name is not kept.",
+      sentAs: "Sent as {name}",
+      signIn: "Sign in to use this form.",
       choose: "Choose one",
       closedNow: "This form is closed.",
       gone: "This form was deleted. Visitors see nothing here.",
@@ -219,7 +221,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       return this._toProblems();
     }
     // 4xx answers say what to do in words made for people
-    this._error = (result.status >= 400 && result.said.error) || this.t.failed;
+    this._error = (result.said.code === "SIGN_IN_REQUIRED" && this.t.signIn) || (result.status >= 400 && result.said.error) || this.t.failed;
     return this._focus(".problems");
   }
 
@@ -526,6 +528,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
         <button type="button" class="plain" @click="${this._again}"><simple-icon-lite icon="icons:refresh" aria-hidden="true"></simple-icon-lite>${this.t.another}</button>`;
     }
     if (form.open === false && !this.preview) return html`<p>${this.t.closedNow}</p>`;
+    if (form.signIn) return html`<p>${this.t.signIn}</p>`;
+    // whose name goes with it is said before anything is sent; the builder's preview has nobody to name
+    const sentAs = form.from === "signed-in" ? form.sentAs || (this.preview ? "abc123" : "") : "";
     const sending = this._state === "sending";
     const asked = this._questions;
     return html`${form.description ? html`<p class="text">${form.description}</p>` : nothing}
@@ -534,6 +539,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
         ${this._renderProblems()} ${asked.map((q) => this._renderQuestion(q))}
         <div class="trap" aria-hidden="true"><label>${this.t.leaveEmpty}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
         ${form.from === "anonymous" ? html`<p class="muted">${this.t.anonymous}</p>` : nothing}
+        ${sentAs ? html`<p class="muted">${this.t.sentAs.replace("{name}", () => sentAs)}</p>` : nothing}
         <button type="submit" aria-disabled="${sending ? "true" : nothing}"><simple-icon-lite icon="icons:send" aria-hidden="true"></simple-icon-lite>${sending ? this.t.sending : form.submitLabel || this.t.send}</button>
       </form>`;
   }

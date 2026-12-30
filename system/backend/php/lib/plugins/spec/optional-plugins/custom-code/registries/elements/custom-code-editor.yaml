@@ -1,0 +1,4 @@
+# The screen in Site Settings: the site's CSS and JavaScript, each with a switch, and a preview that runs in a sandbox.
+tag: custom-code-editor
+path: frontend/dist/custom-code-editor.js
+role: admin

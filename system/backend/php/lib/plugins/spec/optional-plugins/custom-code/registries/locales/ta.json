@@ -1,0 +1,8 @@
+{
+  "plugin.title": "தனிப்பயன் CSS மற்றும் JavaScript",
+  "plugin.description": "தளத்தின் சொந்த CSS மற்றும் JavaScript ஐ ஒவ்வொரு பக்கத்திலும் சேர்க்கிறது. இயக்கும்போதும் சேமிக்கும்போதும் இது நீங்கள்தான் என்பதை உறுதிப்படுத்த வேண்டும்.",
+  "plugin.staticFallback": "நிலையான நகல்கள் கடைசி வெளியீட்டில் இருந்ததைக் காட்டுகின்றன.",
+  "admin.panel.title": "தனிப்பயன் CSS மற்றும் JavaScript",
+  "admin.panel.group": "தோற்றம்",
+  "dashboard.custom-code-menu.label": "தனிப்பயன் CSS மற்றும் JavaScript"
+}

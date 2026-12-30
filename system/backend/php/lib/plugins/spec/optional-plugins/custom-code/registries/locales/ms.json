@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS dan JavaScript Tersuai",
+  "plugin.description": "Menambah CSS dan JavaScript laman sendiri pada setiap halaman. Menghidupkannya dan menyimpan kedua-duanya meminta anda mengesahkan bahawa ini memang anda.",
+  "plugin.staticFallback": "Salinan statik memaparkan apa yang ada semasa terbitan terakhir.",
+  "admin.panel.title": "CSS dan JavaScript Tersuai",
+  "admin.panel.group": "Penampilan",
+  "dashboard.custom-code-menu.label": "CSS dan JavaScript Tersuai"
+}

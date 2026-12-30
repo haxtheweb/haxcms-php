@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Арнайы CSS және JavaScript",
+  "plugin.description": "Сайттың өз CSS және JavaScript кодын әр бетке қосады. Қосу да, сақтау да бұл сіз екеніңізді растауды сұрайды.",
+  "plugin.staticFallback": "Статикалық көшірмелер соңғы жариялау кезінде болғанды көрсетеді.",
+  "admin.panel.title": "Арнайы CSS және JavaScript",
+  "admin.panel.group": "Сыртқы түрі",
+  "dashboard.custom-code-menu.label": "Арнайы CSS және JavaScript"
+}

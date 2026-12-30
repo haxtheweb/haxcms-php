@@ -1,0 +1,8 @@
+{
+  "plugin.title": "अनुकूलित CSS र JavaScript",
+  "plugin.description": "साइटको आफ्नै CSS र JavaScript हरेक पृष्ठमा थप्छ। यसलाई खोल्दा र सुरक्षित गर्दा दुवै पटक यो तपाईं नै हो भनी पुष्टि गर्नुपर्छ।",
+  "plugin.staticFallback": "स्थिर प्रतिहरूले अन्तिम प्रकाशनमा भएको कुरा देखाउँछन्।",
+  "admin.panel.title": "अनुकूलित CSS र JavaScript",
+  "admin.panel.group": "रूपरङ",
+  "dashboard.custom-code-menu.label": "अनुकूलित CSS र JavaScript"
+}

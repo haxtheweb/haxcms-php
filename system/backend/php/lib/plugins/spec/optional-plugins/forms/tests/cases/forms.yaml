@@ -301,3 +301,60 @@
         expect: { contains: ['"Word: fine"'] }
       - call: { operation: formsList }
         expect: { status: 200, body: { kept: 1 } }
+- id: forms-011
+  title: "a form from the person signed in keeps the name the site's sign-in gives, and no other"
+  operation: formsSubmit
+  given: "a private site that knows its visitors, with a form from the person signed in and an anonymous one"
+  when: "nobody, then a visitor, opens and sends them, the visitor claiming to be someone else"
+  then: "nobody gets no form; the visitor gets both, is told the name that will be kept, and the submission has the sign-in's name and account; the anonymous form keeps neither; a visitor never reads submissions; everything from one account can be deleted"
+  parityIgnore: [check]
+  run:
+    with: [optional-plugins/views]
+    knowsVisitors: true
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records:
+      site: { title: Shop, metadata: { site: { settings: { private: true } } } }
+      form:
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Safety, from: signed-in, fields: [{ name: f1, type: text, label: Tool, required: true }] }
+        - { uuid: bbbbbbbb-0000-4000-8000-00000000000b, title: Quiet, from: anonymous, fields: [{ name: f1, type: text, label: Say }] }
+    steps:
+      - call: { operation: formsList }
+        expect: { status: 200, body: { knowsVisitors: true } }
+      - call: { operation: formsShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 404, headers: { cache-control: "private, no-store" } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: Lathe }, name: Ada, account: abc123 } }
+        expect: { status: 404 }
+      - call: { operation: formsShow, credentials: none, visitor: { id: abc123, displayName: "Ada Lovelace" }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { form: { from: signed-in, sentAs: "Ada Lovelace", fields: [{ name: f1 }] } }, headers: { cache-control: "private, no-store" } }
+      - call: { operation: formsShow, credentials: none, visitor: { id: abc123 }, params: { id: bbbbbbbb-0000-4000-8000-00000000000b } }
+        expect: { status: 200, notContains: [abc123, sentAs] }
+      - call: { operation: formsSubmit, credentials: none, visitor: { id: abc123, displayName: "Ada Lovelace" }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: Lathe }, name: Mallory, email: m@example.com, account: zzz999, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200, body: { received: true } }
+      - call: { operation: formsSubmissions, credentials: none, visitor: { id: abc123 }, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 401 }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, query: { q: abc123 } }
+        expect: { status: 200, body: { total: 1, items: [{ name: "Ada Lovelace", account: abc123, values: { f1: Lathe } }] }, notContains: [Mallory, zzz999, m@example.com] }
+      - call: { operation: formsExport, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, contains: ["Sent,Page,Name,Account,Tool", "Ada Lovelace,abc123,Lathe"] }
+      - call: { operation: formsSubmissionsDelete, body: { account: other1 } }
+        expect: { status: 200, body: { deleted: 0 } }
+      - call: { operation: formsSubmissionsDelete, body: { account: abc123 } }
+        expect: { status: 200, body: { deleted: 1 } }
+- id: forms-012
+  title: "a form from the person signed in takes nothing where nobody is"
+  operation: formsSubmit
+  given: "an open site with a form from the person signed in"
+  when: "nobody opens it and sends it"
+  then: "it says to sign in, shows no questions, and refuses what is sent"
+  run:
+    with: [optional-plugins/views]
+    records:
+      form:
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Safety, from: signed-in, fields: [{ name: f1, type: text, label: Tool }] }
+    steps:
+      - call: { operation: formsList }
+        expect: { status: 200, body: { knowsVisitors: false } }
+      - call: { operation: formsShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { form: { signIn: true } }, notContains: [Tool] }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: Lathe }, name: Ada } }
+        expect: { status: 401, body: { code: SIGN_IN_REQUIRED } }

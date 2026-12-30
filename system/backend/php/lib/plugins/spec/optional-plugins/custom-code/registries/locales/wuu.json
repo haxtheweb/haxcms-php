@@ -1,0 +1,8 @@
+{
+  "plugin.title": "自定义 CSS 搭 JavaScript",
+  "plugin.description": "拿网站自家个 CSS 搭 JavaScript 加到每只页面。开启搭保存侪会请侬确认是侬本人。",
+  "plugin.staticFallback": "静态副本显示上趟发布辰光个内容。",
+  "admin.panel.title": "自定义 CSS 搭 JavaScript",
+  "admin.panel.group": "外观",
+  "dashboard.custom-code-menu.label": "自定义 CSS 搭 JavaScript"
+}

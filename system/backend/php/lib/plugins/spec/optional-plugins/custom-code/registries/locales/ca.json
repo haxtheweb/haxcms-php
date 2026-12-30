@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS i JavaScript personalitzats",
+  "plugin.description": "Afegeix el CSS i el JavaScript propis del lloc a cada pàgina. Tant activar-ho com desar demanen que confirmis que ets tu.",
+  "plugin.staticFallback": "Les còpies estàtiques mostren el que hi havia en l'última publicació.",
+  "admin.panel.title": "CSS i JavaScript personalitzats",
+  "admin.panel.group": "Aparença",
+  "dashboard.custom-code-menu.label": "CSS i JavaScript personalitzats"
+}

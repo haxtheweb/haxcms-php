@@ -3,11 +3,12 @@ import "../frontend/dist/forms-builder.js";
 
 const form = (more) => ({ uuid: "own", title: "Mine", description: "", from: "contact", fields: [{ name: "f1", type: "text", label: "First", help: "", required: false }, { name: "f2", type: "radio", label: "Second", help: "", required: true, options: ["A", "B"] }], submitLabel: "", confirmation: "", open: true, keepDays: 0, next: 3, retired: [], submissions: 2, ...more });
 
-let forms, sent, calls, host;
+let forms, sent, calls, host, knowsVisitors;
 beforeEach(() => {
   forms = [form(), form({ uuid: "ship", title: "Contact <b>us</b>", submissions: 0, shipped: { plugin: "forms", title: "Forms" } })];
   sent = [{ id: "s2", at: "2026-12-29T10:00:00.000Z", name: "Ada", email: "ada@example.com", pageTitle: "Trips", values: { f1: "<i>hello</i>", f2: "A" } }, { id: "s1", at: "2026-12-28T10:00:00.000Z", name: "Bo", email: "bo@example.com", pageTitle: "", values: { f2: "B" } }];
   calls = [];
+  knowsVisitors = false;
   host = {
     query: {},
     unsaved: false,
@@ -17,13 +18,13 @@ beforeEach(() => {
     notify(text) { this.said.push(text); },
     async call(op, { params, query, body } = {}) {
       calls.push({ op, params, query, body });
-      if (op === "formsList") return structuredClone({ forms, kept: 2, most: 5000 });
+      if (op === "formsList") return structuredClone({ forms, kept: 2, most: 5000, knowsVisitors });
       if (op === "formsGet") return { form: forms.find((f) => f.uuid === params.id), pages: params.id === "own" ? [{ id: "p", title: "Trips" }] : [] };
       if (op === "formsCreate" || op === "formsUpdate") { if (body.title === "Bad") throw new Error("A form needs a title"); return { form: form({ ...body, uuid: (params && params.id) || "new" }) }; }
       if (op === "formsCopy") { const made = form({ ...forms.find((f) => f.uuid === params.id), uuid: "copy", title: body.title, shipped: undefined }); forms.push(made); return { form: made }; }
       if (op === "formsDelete") { forms = forms.filter((f) => f.uuid !== params.id); return {}; }
       if (op === "formsSubmissions") { const items = sent.filter((s) => !query.q || JSON.stringify(s).includes(query.q)); return { form: { uuid: params.id, title: "Mine", from: "contact" }, questions: [{ name: "f1", type: "text", label: "First" }, { name: "f2", type: "radio", label: "Second" }], items, total: items.length, page: 1, pageSize: 25 }; }
-      if (op === "formsSubmissionsDelete") { const before = sent.length; sent = sent.filter((s) => !(body.ids || []).includes(s.id) && s.email !== body.email); return { deleted: before - sent.length }; }
+      if (op === "formsSubmissionsDelete") { const before = sent.length; sent = sent.filter((s) => !(body.ids || []).includes(s.id) && !(body.email && s.email === body.email) && !(body.account && s.account === body.account)); return { deleted: before - sent.length }; }
       return {};
     },
   };
@@ -127,5 +128,36 @@ describe("forms-builder", () => {
     expect(el.shadowRoot.textContent).to.contain("No results found.");
     el._look("zebra");
     await waitUntil(() => last("formsSubmissions").query.q === "zebra");
+  });
+
+  it("offers a form from the person signed in only where the site knows its visitors", async () => {
+    const picker = (el) => [...el.shadowRoot.querySelectorAll("simple-fields-field")].find((f) => (f.itemsList || []).some((o) => o.value === "anonymous"));
+    const choices = (el) => picker(el).itemsList.map((o) => o.value);
+    let el = await make();
+    await press(el, "Edit: Mine");
+    expect(choices(el)).to.deep.equal(["contact", "anonymous"]);
+    knowsVisitors = true;
+    host.query = {};
+    el = await make();
+    await press(el, "Edit: Mine");
+    expect(choices(el)).to.deep.equal(["contact", "anonymous", "signed-in"]);
+    // one that is already set stays readable where the site stopped knowing them
+    knowsVisitors = false;
+    host.query = {};
+    forms = [form({ from: "signed-in" })];
+    el = await make();
+    await press(el, "Edit: Mine");
+    expect(choices(el)).to.include("signed-in");
+  });
+
+  it("deletes everything from one account", async () => {
+    sent = [{ id: "s3", at: "2026-12-29T10:00:00.000Z", name: "Ada", account: "abc123", pageTitle: "", values: { f1: "x" } }];
+    const el = await make();
+    await press(el, "Submissions: Mine");
+    expect(el.shadowRoot.textContent).to.contain("abc123");
+    await press(el, "Delete all from this person: Ada");
+    expect(el.shadowRoot.textContent).to.contain("Delete everything Ada sent");
+    await press(el, "Delete");
+    expect(last("formsSubmissionsDelete").body).to.deep.equal({ account: "abc123" });
   });
 });

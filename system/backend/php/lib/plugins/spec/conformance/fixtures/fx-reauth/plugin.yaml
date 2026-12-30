@@ -1,0 +1,15 @@
+specVersion: "0.1.0"
+id: fx-reauth
+uuid: 8f2d6c1a-4b7e-5d93-a1c8-3e5f7a9b2d46
+title: fx-reauth (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+# saving, and turning the plugin on, each need a fresh sign-in check (spec/05)
+reauthentication:
+  save: password-or-passkey
+  enable: password-or-passkey

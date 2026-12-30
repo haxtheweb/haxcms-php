@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS neJavaScript eyenzelwe wena",
+  "plugin.description": "Yongeza iCSS neJavaScript zesayithi kwiphepha ngalinye. Ukuyivula nokugcina zombini zicela ukuba uqinisekise ukuba nguwe.",
+  "plugin.staticFallback": "Iikopi ezimileyo zibonisa oko bekukho kupapasho lokugqibela.",
+  "admin.panel.title": "CSS neJavaScript eyenzelwe wena",
+  "admin.panel.group": "Inkangeleko",
+  "dashboard.custom-code-menu.label": "CSS neJavaScript eyenzelwe wena"
+}

@@ -1,0 +1,9 @@
+openapi: 3.1.0
+info: { title: fx-visitor, version: 0.1.0 }
+paths:
+  /mine:
+    get: { operationId: fxVisitorMine, x-hax-public: true, x-hax-visitor: required, security: [], responses: { "200": { description: OK }, "401": { description: Nobody is signed in } } }
+  /maybe:
+    get: { operationId: fxVisitorMaybe, x-hax-public: true, x-hax-visitor: optional, security: [], responses: { "200": { description: OK } } }
+  /plain:
+    get: { operationId: fxVisitorPlain, x-hax-public: true, security: [], responses: { "200": { description: OK } } }

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "કસ્ટમ CSS અને JavaScript",
+  "plugin.description": "સાઇટના પોતાના CSS અને JavaScript દરેક પૃષ્ઠ પર ઉમેરે છે. તેને ચાલુ કરવું અને સાચવવું બંને તમે જ છો તેની પુષ્ટિ માગે છે.",
+  "plugin.staticFallback": "સ્થિર નકલો છેલ્લા પ્રકાશન વખતે જે હતું તે બતાવે છે.",
+  "admin.panel.title": "કસ્ટમ CSS અને JavaScript",
+  "admin.panel.group": "દેખાવ",
+  "dashboard.custom-code-menu.label": "કસ્ટમ CSS અને JavaScript"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS និង JavaScript ផ្ទាល់ខ្លួន",
+  "plugin.description": "បន្ថែម CSS និង JavaScript របស់គេហទំព័រទៅគ្រប់ទំព័រ។ ការបើក និងការរក្សាទុក សុទ្ធតែសុំឱ្យអ្នកបញ្ជាក់ថាជាអ្នក។",
+  "plugin.staticFallback": "ច្បាប់ចម្លងឋិតិវន្តបង្ហាញអ្វីដែលមាននៅពេលបោះពុម្ពផ្សាយចុងក្រោយ។",
+  "admin.panel.title": "CSS និង JavaScript ផ្ទាល់ខ្លួន",
+  "admin.panel.group": "រូបរាង",
+  "dashboard.custom-code-menu.label": "CSS និង JavaScript ផ្ទាល់ខ្លួន"
+}

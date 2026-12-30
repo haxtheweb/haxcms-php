@@ -248,7 +248,7 @@ class PluginTestContracts {
 }
 
 class PluginTestCtx {
-  public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user;
+  public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
   public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
   public $fetchCalls = []; public $execCalls = [];
   private $enabled; private $nowMs; private $egress; private $fetchFakes; private $execAllowed; private $execFakes;
@@ -270,6 +270,7 @@ class PluginTestCtx {
     $this->plugin = ['id' => $pluginId];
     $this->site = $o['site'] ?? ['id' => 'site-1', 'name' => 'test-site', 'url' => 'https://example.org/'];
     $this->user = array_key_exists('user', $o) ? $o['user'] : ['name' => 'admin'];
+    $this->visitor = $o['visitor'] ?? null;
     $this->transaction = ['id' => 't1', 'origin' => 'test', 'bulk' => false, 'marks' => []];
     $this->enabled = $o['enabled'] ?? [$pluginId];
     $this->nowMs = $o['now'] ?? 1767225600000; // 2026-01-01T00:00:00Z, fixed so output is repeatable

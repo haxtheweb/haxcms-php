@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Aangepaste CSS en JavaScript",
+  "plugin.description": "Voegt de eigen CSS en JavaScript van de site toe aan elke pagina. Bij het inschakelen en bij het opslaan moet je bevestigen dat jij het bent.",
+  "plugin.staticFallback": "Statische kopieën tonen wat er bij de laatste publicatie was.",
+  "admin.panel.title": "Aangepaste CSS en JavaScript",
+  "admin.panel.group": "Uiterlijk",
+  "dashboard.custom-code-menu.label": "Aangepaste CSS en JavaScript"
+}

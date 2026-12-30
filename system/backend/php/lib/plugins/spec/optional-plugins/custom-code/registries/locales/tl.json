@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Custom na CSS at JavaScript",
+  "plugin.description": "Idinaragdag ang sariling CSS at JavaScript ng site sa bawat pahina. Parehong hinihingi ng pag-on at pag-save na kumpirmahin mong ikaw ito.",
+  "plugin.staticFallback": "Ipinapakita ng mga static na kopya kung ano ang naroon noong huling paglathala.",
+  "admin.panel.title": "Custom na CSS at JavaScript",
+  "admin.panel.group": "Hitsura",
+  "dashboard.custom-code-menu.label": "Custom na CSS at JavaScript"
+}

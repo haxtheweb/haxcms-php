@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Oanpaste CSS en JavaScript",
+  "plugin.description": "Foeget de eigen CSS en JavaScript fan de side ta oan elke pagina. Sawol by it oansetten as by it bewarjen moatte jo befêstigje dat jo it binne.",
+  "plugin.staticFallback": "Statyske kopyen litte sjen wat der by de lêste publikaasje wie.",
+  "admin.panel.title": "Oanpaste CSS en JavaScript",
+  "admin.panel.group": "Uterlik",
+  "dashboard.custom-code-menu.label": "Oanpaste CSS en JavaScript"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Прилагођени CSS и JavaScript",
+  "plugin.description": "Додаје сопствени CSS и JavaScript сајта на сваку страницу. И укључивање и чување траже да потврдите да сте то ви.",
+  "plugin.staticFallback": "Статичке копије приказују оно што је било при последњем објављивању.",
+  "admin.panel.title": "Прилагођени CSS и JavaScript",
+  "admin.panel.group": "Изглед",
+  "dashboard.custom-code-menu.label": "Прилагођени CSS и JavaScript"
+}

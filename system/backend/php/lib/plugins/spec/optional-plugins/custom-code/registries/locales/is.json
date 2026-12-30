@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Sérsniðið CSS og JavaScript",
+  "plugin.description": "Bætir eigin CSS og JavaScript vefsins við hverja síðu. Bæði þegar kveikt er á því og þegar vistað er þarftu að staðfesta að þetta sért þú.",
+  "plugin.staticFallback": "Kyrrstæð afrit sýna það sem var við síðustu útgáfu.",
+  "admin.panel.title": "Sérsniðið CSS og JavaScript",
+  "admin.panel.group": "Útlit",
+  "dashboard.custom-code-menu.label": "Sérsniðið CSS og JavaScript"
+}

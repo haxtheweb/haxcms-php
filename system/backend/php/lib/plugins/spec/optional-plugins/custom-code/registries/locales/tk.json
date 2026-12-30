@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Aýratyn CSS we JavaScript",
+  "plugin.description": "Saýtyň öz CSS we JavaScript koduny her sahypa goşýar. Açmak hem, ýatda saklamak hem munuň sizdigiňizi tassyklamagyňyzy soraýar.",
+  "plugin.staticFallback": "Statik nusgalar soňky neşirde bolan zady görkezýär.",
+  "admin.panel.title": "Aýratyn CSS we JavaScript",
+  "admin.panel.group": "Daşky görnüş",
+  "dashboard.custom-code-menu.label": "Aýratyn CSS we JavaScript"
+}

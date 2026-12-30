@@ -6,21 +6,22 @@
     "visitors": { "title": "a backend that visitors and other services can reach", "from": "an x-hax-public or optional-auth operation", "hard": false },
     "schedule": { "title": "scheduled jobs", "from": "schedules", "hard": false },
     "network": { "title": "outbound requests", "from": "network:egress capability", "hard": false },
-    "secrets": { "title": "secret settings kept on a server", "from": "settings:secret capability", "hard": false }
+    "secrets": { "title": "secret settings kept on a server", "from": "settings:secret capability", "hard": false },
+    "reauthentication": { "title": "a fresh sign-in check", "from": "reauthentication in the manifest", "hard": true }
   },
   "targets": {
     "server": {
       "title": "hosted server",
       "about": "haxcms-nodejs or haxcms-php on a host people reach over the web",
       "runtimes": ["nodejs", "php"],
-      "provides": ["backend", "process", "visitors", "schedule", "network", "secrets"],
+      "provides": ["backend", "process", "visitors", "schedule", "network", "secrets", "reauthentication"],
       "partial": {}
     },
     "desktop": {
       "title": "desktop app",
       "about": "haxcms-nodejs inside haxcms-desktop, on one person's computer",
       "runtimes": ["nodejs"],
-      "provides": ["backend", "process", "network", "secrets"],
+      "provides": ["backend", "process", "network", "secrets", "reauthentication"],
       "partial": { "schedule": "jobs run only while the app is open" }
     },
     "cli": {

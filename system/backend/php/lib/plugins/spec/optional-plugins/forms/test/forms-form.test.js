@@ -134,4 +134,25 @@ describe("forms-form", () => {
     await send(el);
     expect(Object.keys(sentTo()[0].body)).to.not.include.members(["name"]);
   });
+
+  it("says whose name goes with a form from the person signed in, and sends no name itself", async () => {
+    answers.show = () => reply(200, { form: { ...FORM, from: "signed-in", sentAs: "$& <i>Ada</i>" } });
+    const el = await make();
+    expect(el.shadowRoot.querySelectorAll("simple-fields-field").length).to.equal(2);
+    expect(el.shadowRoot.textContent).to.contain("Sent as $& <i>Ada</i>");
+    await expect(el).shadowDom.to.be.accessible();
+    fill(el, GOOD);
+    answers.submissions = () => reply(401, { error: "unauthorized", code: "SIGN_IN_REQUIRED" });
+    await send(el);
+    expect(el.shadowRoot.querySelector(".problems").textContent).to.contain("Sign in to use this form.");
+    expect(sentTo()[0].body).to.not.have.any.keys("name", "email", "account");
+  });
+
+  it("asks someone nobody knows to sign in, and shows no questions", async () => {
+    answers.show = () => reply(200, { form: { ...FORM, from: "signed-in", signIn: true, fields: [] } });
+    const el = await make();
+    expect(el.shadowRoot.textContent).to.contain("Sign in to use this form.");
+    expect(el.shadowRoot.querySelector("form")).to.equal(null);
+    await expect(el).shadowDom.to.be.accessible();
+  });
 });

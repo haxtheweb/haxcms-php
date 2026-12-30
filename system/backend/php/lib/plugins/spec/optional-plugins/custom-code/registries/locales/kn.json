@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ಕಸ್ಟಮ್ CSS ಮತ್ತು JavaScript",
+  "plugin.description": "ಸೈಟ್‌ನ ಸ್ವಂತ CSS ಮತ್ತು JavaScript ಅನ್ನು ಪ್ರತಿ ಪುಟಕ್ಕೂ ಸೇರಿಸುತ್ತದೆ. ಆನ್ ಮಾಡುವಾಗ ಮತ್ತು ಉಳಿಸುವಾಗ ಎರಡೂ ಬಾರಿ ಇದು ನೀವೇ ಎಂದು ದೃಢೀಕರಿಸಬೇಕು.",
+  "plugin.staticFallback": "ಸ್ಥಿರ ಪ್ರತಿಗಳು ಕೊನೆಯ ಪ್ರಕಟಣೆಯಲ್ಲಿ ಇದ್ದುದನ್ನು ತೋರಿಸುತ್ತವೆ.",
+  "admin.panel.title": "ಕಸ್ಟಮ್ CSS ಮತ್ತು JavaScript",
+  "admin.panel.group": "ಗೋಚರತೆ",
+  "dashboard.custom-code-menu.label": "ಕಸ್ಟಮ್ CSS ಮತ್ತು JavaScript"
+}

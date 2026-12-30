@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS u JavaScript personalizzati",
+  "plugin.description": "Iżid is-CSS u l-JavaScript tas-sit stess ma' kull paġna. Kemm biex tixgħelu kif ukoll biex tissejvja, trid tikkonferma li int.",
+  "plugin.staticFallback": "Il-kopji statiċi juru dak li kien hemm fl-aħħar pubblikazzjoni.",
+  "admin.panel.title": "CSS u JavaScript personalizzati",
+  "admin.panel.group": "Dehra",
+  "dashboard.custom-code-menu.label": "CSS u JavaScript personalizzati"
+}

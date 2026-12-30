@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Ыңгайлаштырылган CSS жана JavaScript",
+  "plugin.description": "Сайттын өз CSS жана JavaScript кодун ар бир баракка кошот. Күйгүзүү да, сактоо да бул сиз экениңизди ырастоону сурайт.",
+  "plugin.staticFallback": "Статикалык көчүрмөлөр акыркы жарыялоодо болгонду көрсөтөт.",
+  "admin.panel.title": "Ыңгайлаштырылган CSS жана JavaScript",
+  "admin.panel.group": "Сырткы көрүнүш",
+  "dashboard.custom-code-menu.label": "Ыңгайлаштырылган CSS жана JavaScript"
+}

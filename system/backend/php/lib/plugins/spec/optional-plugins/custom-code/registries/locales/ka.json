@@ -1,0 +1,8 @@
+{
+  "plugin.title": "მორგებული CSS და JavaScript",
+  "plugin.description": "საიტის საკუთარ CSS-სა და JavaScript-ს ამატებს ყველა გვერდზე. ჩართვაც და შენახვაც გთხოვთ დაადასტუროთ, რომ ეს თქვენ ხართ.",
+  "plugin.staticFallback": "სტატიკური ასლები აჩვენებს იმას, რაც ბოლო გამოქვეყნებისას იყო.",
+  "admin.panel.title": "მორგებული CSS და JavaScript",
+  "admin.panel.group": "იერსახე",
+  "dashboard.custom-code-menu.label": "მორგებული CSS და JavaScript"
+}

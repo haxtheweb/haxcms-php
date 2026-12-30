@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS û JavaScript a taybet",
+  "plugin.description": "CSS û JavaScript a malperê bi xwe li her rûpelê zêde dike. Hem vekirin hem jî tomarkirin ji te dixwazin ku tu piştrast bikî ku ev tu yî.",
+  "plugin.staticFallback": "Kopiyên statîk tiştê ku di weşana dawî de hebû nîşan didin.",
+  "admin.panel.title": "CSS û JavaScript a taybet",
+  "admin.panel.group": "Xuyang",
+  "dashboard.custom-code-menu.label": "CSS û JavaScript a taybet"
+}

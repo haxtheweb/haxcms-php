@@ -79,6 +79,7 @@ function derivedTags(m, dir) {
   if (["experimental", "deprecated", "obsolete"].includes(m.lifecycle)) t.push("not-stable");
   if (m.untested === true) t.push("untested");
   if (has("users:full")) t.push("full-user-records");
+  if (has("visitors:identity")) t.push("knows-visitors");
   if (has("sites:read")) t.push("reads-all-sites");
   if ((m.egress || []).some((e) => e && e.any === true)) t.push("reaches-any-host");
   if ((m.egress || []).some((e) => e && e.input)) t.push("reaches-given-url");
@@ -206,6 +207,36 @@ function validatePlugin(manifestPath) {
     for (const [path, ops] of Object.entries(api.paths || {})) for (const [verb, op] of Object.entries(ops || {})) {
       const rl = op && typeof op === "object" ? op["x-hax-rate-limit"] : undefined;
       if (rl !== undefined && !(rl && Number.isInteger(rl.requests) && rl.requests > 0 && ["second", "minute", "hour"].includes(rl.per))) err(`${m.openapi}/paths/${path}/${verb}`, "x-hax-rate-limit must be { requests: <whole number above 0>, per: second | minute | hour }");
+      // x-hax-reauth (spec/05, A fresh sign-in check): one of the actions the manifest's reauthentication lists, never
+      // `enable` (that one guards turning the plugin on), and only on an operation that always asks who is calling
+      const ra = op && typeof op === "object" ? op["x-hax-reauth"] : undefined;
+      if (ra !== undefined) {
+        const where = `${m.openapi}/paths/${path}/${verb}`;
+        const actions = m.reauthentication && typeof m.reauthentication === "object" ? Object.keys(m.reauthentication) : [];
+        const sec = op.security || api.security || [];
+        if (typeof ra !== "string" || !actions.includes(ra)) err(where, `x-hax-reauth must name an action of the manifest's reauthentication (${actions.filter((a) => a !== "enable").join(", ") || "none declared"})`);
+        else if (ra === "enable") err(where, "x-hax-reauth: enable is reserved for turning the plugin on; give the operation an action of its own");
+        if (op["x-hax-public"] === true || !Array.isArray(sec) || sec.some((r) => !r || !("bearerAuth" in r))) err(where, "x-hax-reauth needs an operation that always asks for bearerAuth: not x-hax-public, and no empty {} requirement");
+        if (op["x-hax-proxy"] !== undefined) err(where, "x-hax-reauth cannot be combined with x-hax-proxy");
+      }
+      // x-hax-visitor (spec/05, Who is visiting): for a site operation visitors can reach, of a plugin that declares
+      // the capability its admin is shown
+      const vi = op && typeof op === "object" ? op["x-hax-visitor"] : undefined;
+      if (vi !== undefined) {
+        const where = `${m.openapi}/paths/${path}/${verb}`;
+        const sec = op.security || api.security || [];
+        if (!["required", "optional"].includes(vi)) err(where, "x-hax-visitor must be required or optional");
+        if (!(m.capabilities || []).includes("visitors:identity")) err(where, "x-hax-visitor needs the visitors:identity capability");
+        if (op["x-hax-public"] !== true && !(Array.isArray(sec) && sec.some((r) => r && !Object.keys(r).length))) err(where, "x-hax-visitor is for an operation visitors can reach: x-hax-public, or an empty {} requirement next to a real one");
+        if ((op["x-hax-scope"] || api["x-hax-scope"] || "site") !== "site") err(where, "x-hax-visitor works on site operations only: a visitor visits a site");
+        if (op["x-hax-proxy"] !== undefined) err(where, "x-hax-visitor cannot be combined with x-hax-proxy");
+      }
+    }
+    // every action the manifest declares is used: `enable` by turning the plugin on, any other by an operation
+    if (m.reauthentication && typeof m.reauthentication === "object") {
+      const named = new Set();
+      for (const ops of Object.values(api.paths || {})) for (const op of Object.values(ops || {})) if (op && typeof op === "object" && typeof op["x-hax-reauth"] === "string") named.add(op["x-hax-reauth"]);
+      for (const action of Object.keys(m.reauthentication)) if (action !== "enable" && !named.has(action)) err("plugin.yaml/reauthentication", `no operation names the action "${action}" with x-hax-reauth`);
     }
     for (const path of Object.keys(api.paths || {})) { const first = String(path).split("/").filter(Boolean)[0]; if (RESERVED_PATHS.includes(first)) err(`${m.openapi}/paths/${path}`, `"${first}" is a reserved sub-path of /plugins/<id>/ that core answers itself; choose another path`); }
     const scopes = [api["x-hax-scope"], ...Object.values(api.paths || {}).flatMap((p) => Object.values(p).map((op) => op && op["x-hax-scope"]))].filter((x) => x !== undefined);

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Vlastné CSS a JavaScript",
+  "plugin.description": "Pridá na každú stránku vlastné CSS a JavaScript webu. Zapnutie aj uloženie vyžadujú potvrdenie, že ste to vy.",
+  "plugin.staticFallback": "Statické kópie ukazujú to, čo tam bolo pri poslednom zverejnení.",
+  "admin.panel.title": "Vlastné CSS a JavaScript",
+  "admin.panel.group": "Vzhľad",
+  "dashboard.custom-code-menu.label": "Vlastné CSS a JavaScript"
+}

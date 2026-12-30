@@ -16,6 +16,7 @@ export function check(out, e = {}) {
   const text = typeof target === "string" ? target : JSON.stringify(target);
   if (e.status !== undefined && out.status !== e.status) errors.push(`status ${out.status}, expected ${e.status}`);
   if (e.body !== undefined) { const m = subset(out.body, e.body, "body"); if (m) errors.push(m); }
+  if (e.headers !== undefined) { const m = subset(out.headers || {}, e.headers, "headers"); if (m) errors.push(m); }
   if (e.subject !== undefined) { const m = subset(out.subject, e.subject, "subject"); if (m) errors.push(m); }
   for (const k of e.absent || []) if (hasKey(target, k)) errors.push(`"${k}" should be absent`);
   for (const s of e.contains || []) if (!String(text).includes(s)) errors.push(`should contain ${JSON.stringify(s)}`);

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Үзенчәлекле CSS һәм JavaScript",
+  "plugin.description": "Сайтның үз CSS һәм JavaScript кодын һәр биткә өсти. Кабызу да, саклау да бу сез икәнегезне расларга сорый.",
+  "plugin.staticFallback": "Статик күчермәләр соңгы бастыруда булганны күрсәтә.",
+  "admin.panel.title": "Үзенчәлекле CSS һәм JavaScript",
+  "admin.panel.group": "Тышкы күренеш",
+  "dashboard.custom-code-menu.label": "Үзенчәлекле CSS һәм JavaScript"
+}

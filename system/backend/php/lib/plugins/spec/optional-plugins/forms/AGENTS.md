@@ -16,7 +16,8 @@ Forms as entities in a public site store, submissions in a private one, the scre
 - `formsShow` is what a visitor gets. Never add counts, settings or anything about submissions to it.
 - A question's `name` (`f1`, `f2`…) is never changed or given to another question. One taken off goes to `retired`, so old answers still say what was asked.
 - The server checks every answer again. The block's own checks only save people a trip.
-- `formsSubmit` keeps what the form asks for and nothing about the request. An anonymous form drops a name and email address even when they are sent.
+- `formsSubmit` keeps what the form asks for and nothing about the request. An anonymous form drops a name and email address even when they are sent, and never keeps `ctx.visitor`.
+- A form that is `signed-in` takes the name and account from `ctx.visitor` and nowhere else (spec/05, Who is visiting). `formsShow` gives the name back only to that person. A visitor never reads submissions: that is `ctx.user`'s.
 - The check is signed for one form, runs out, and is used once. The server says how much work it is (`BITS`, the same in Node and PHP).
 - An answer is text. The screen, the CSV and the view never treat it as markup, and the CSV keeps a spreadsheet from reading one as a formula.
 - When the store is full, refuse new submissions. Never drop old ones to make room.
@@ -33,4 +34,5 @@ Forms as entities in a public site store, submissions in a private one, the scre
 - Old submissions are still there: `keepDays` is applied when submissions are read, sent or deleted, and by the `prune` schedule where the backend runs schedules (https://github.com/haxtheweb/issues/issues/3581).
 
 ## Upgrade notes
+0.2.0: a form can be from the person signed in (`from: signed-in`), a private site's forms open for its visitors, and a submission may have `account`. Nothing stored changes.
 0.1.0 is the first version.

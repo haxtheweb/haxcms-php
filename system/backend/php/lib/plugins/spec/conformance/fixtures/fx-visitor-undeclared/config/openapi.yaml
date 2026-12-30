@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info: { title: fx-visitor-undeclared, version: 0.1.0 }
+paths:
+  /mine:
+    get: { operationId: fxVisitorUndeclaredMine, x-hax-public: true, x-hax-visitor: required, security: [], responses: { "200": { description: OK }, "401": { description: Nobody is signed in } } }
+  /maybe:
+    get: { operationId: fxVisitorUndeclaredMaybe, x-hax-public: true, x-hax-visitor: optional, security: [], responses: { "200": { description: OK } } }

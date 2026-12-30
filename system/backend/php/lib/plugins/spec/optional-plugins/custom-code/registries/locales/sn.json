@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS neJavaScript zvako",
+  "plugin.description": "Inowedzera CSS neJavaScript zvesaiti pachayo papeji rega rega. Kuibatidza nekuchengeta zvese zvinokukumbira kuti usimbise kuti ndiwe.",
+  "plugin.staticFallback": "Makopi asingachinji anoratidza zvaivepo pakuburitswa kwekupedzisira.",
+  "admin.panel.title": "CSS neJavaScript zvako",
+  "admin.panel.group": "Chitarisiko",
+  "dashboard.custom-code-menu.label": "CSS neJavaScript zvako"
+}

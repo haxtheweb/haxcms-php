@@ -81,7 +81,7 @@ The element is an entry in the plugin's `registries/elements` with `role: admin`
 |---|---|
 | `plugin` | `{ id, title }` |
 | `scope`, `site` | `site` with `{ id, url }`, or `system` with `null` |
-| `call(operationId, { params, query, body })` | calls one of this plugin's own operations in this scope, with the person's credentials added. Resolves to the response body; rejects with an `Error` carrying the answer's message, `status` and `body`. Another plugin's operation, core's or one of the other scope is refused before anything is sent |
+| `call(operationId, { params, query, body })` | calls one of this plugin's own operations in this scope, with the person's credentials added. Resolves to the response body; rejects with an `Error` carrying the answer's message, `status` and `body`. Another plugin's operation, core's or one of the other scope is refused before anything is sent. When the operation asks for a fresh sign-in check (spec/05) the host asks the person, then sends the call again once with the nonce; the element sees only the final answer, and a person who cancels rejects it with `status` 403 |
 | `query`, `setQuery(values)` | the screen's own values kept in the address, so a reload or a shared link returns to the same place |
 | `setUnsaved(boolean)` | while true, the host asks before the person leaves the screen or closes the dialog |
 | `notify(message, level)` | shows plain text in the host's own status line or toast; `level` is `info`, `success`, `warn` or `error` |

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS și JavaScript personalizate",
+  "plugin.description": "Adaugă CSS-ul și JavaScript-ul propriu al site-ului pe fiecare pagină. Atât activarea, cât și salvarea îți cer să confirmi că ești tu.",
+  "plugin.staticFallback": "Copiile statice arată ce era acolo la ultima publicare.",
+  "admin.panel.title": "CSS și JavaScript personalizate",
+  "admin.panel.group": "Aspect",
+  "dashboard.custom-code-menu.label": "CSS și JavaScript personalizate"
+}

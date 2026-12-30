@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS eta JavaScript pertsonalizatuak",
+  "plugin.description": "Gunearen CSS eta JavaScript propioak gehitzen ditu orri guztietan. Aktibatzeak zein gordetzeak zu zarela berrestea eskatzen dute.",
+  "plugin.staticFallback": "Kopia estatikoek azken argitalpenean zegoena erakusten dute.",
+  "admin.panel.title": "CSS eta JavaScript pertsonalizatuak",
+  "admin.panel.group": "Itxura",
+  "dashboard.custom-code-menu.label": "CSS eta JavaScript pertsonalizatuak"
+}

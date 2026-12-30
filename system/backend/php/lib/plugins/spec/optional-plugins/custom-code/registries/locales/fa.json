@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS و JavaScript سفارشی",
+  "plugin.description": "CSS و JavaScript خود سایت را به همهٔ صفحه‌ها اضافه می‌کند. هم روشن کردن و هم ذخیره کردن از شما می‌خواهد تأیید کنید که خودتان هستید.",
+  "plugin.staticFallback": "نسخه‌های ایستا آنچه را در آخرین انتشار بوده نشان می‌دهند.",
+  "admin.panel.title": "CSS و JavaScript سفارشی",
+  "admin.panel.group": "ظاهر",
+  "dashboard.custom-code-menu.label": "CSS و JavaScript سفارشی"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS na JavaScript maalum",
+  "plugin.description": "Huongeza CSS na JavaScript za tovuti yenyewe kwenye kila ukurasa. Kuiwasha na kuhifadhi vyote vinakuomba uthibitishe kuwa ni wewe.",
+  "plugin.staticFallback": "Nakala tuli huonyesha kilichokuwepo wakati wa uchapishaji wa mwisho.",
+  "admin.panel.title": "CSS na JavaScript maalum",
+  "admin.panel.group": "Mwonekano",
+  "dashboard.custom-code-menu.label": "CSS na JavaScript maalum"
+}

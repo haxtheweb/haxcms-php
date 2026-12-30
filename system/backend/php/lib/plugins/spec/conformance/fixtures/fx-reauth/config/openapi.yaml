@@ -1,0 +1,8 @@
+openapi: 3.1.0
+info: { title: fx-reauth, version: 0.1.0 }
+x-hax-scope: system
+paths:
+  /read:
+    get: { operationId: fxReauthRead, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /save:
+    post: { operationId: fxReauthSave, x-hax-reauth: save, security: [{ bearerAuth: [], userTokenHeader: [] }], responses: { "200": { description: OK }, "403": { description: A fresh sign-in check is required } } }

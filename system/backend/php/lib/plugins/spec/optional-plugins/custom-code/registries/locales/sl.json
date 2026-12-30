@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS in JavaScript po meri",
+  "plugin.description": "Vsaki strani doda lastna CSS in JavaScript spletnega mesta. Tako pri vklopu kot pri shranjevanju morate potrditi, da ste to vi.",
+  "plugin.staticFallback": "Statične kopije prikazujejo to, kar je bilo ob zadnji objavi.",
+  "admin.panel.title": "CSS in JavaScript po meri",
+  "admin.panel.group": "Videz",
+  "dashboard.custom-code-menu.label": "CSS in JavaScript po meri"
+}

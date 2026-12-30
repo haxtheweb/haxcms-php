@@ -1,0 +1,6 @@
+id: custom-code-menu
+surface: site
+placement: siteMenu
+icon: hax:admin-code
+label: Custom CSS and JavaScript
+action: { kind: screen }

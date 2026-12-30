@@ -1,0 +1,13 @@
+specVersion: "0.1.0"
+id: fx-visitor
+uuid: 3c7a1e58-92d4-4f6b-8a03-b5e19d4c7f21
+title: fx-visitor (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+# who is visiting (spec/05): required, optional, and an operation that does not ask
+capabilities: ["visitors:identity"]

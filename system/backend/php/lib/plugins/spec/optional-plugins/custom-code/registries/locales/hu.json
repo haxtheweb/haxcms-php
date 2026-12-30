@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Egyéni CSS és JavaScript",
+  "plugin.description": "A webhely saját CSS- és JavaScript-kódját adja minden oldalhoz. A bekapcsoláskor és a mentéskor is meg kell erősítened, hogy te vagy az.",
+  "plugin.staticFallback": "A statikus másolatok azt mutatják, ami a legutóbbi közzétételkor ott volt.",
+  "admin.panel.title": "Egyéni CSS és JavaScript",
+  "admin.panel.group": "Megjelenés",
+  "dashboard.custom-code-menu.label": "Egyéni CSS és JavaScript"
+}

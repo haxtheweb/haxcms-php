@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS ແລະ JavaScript ກຳນົດເອງ",
+  "plugin.description": "ເພີ່ມ CSS ແລະ JavaScript ຂອງເວັບໄຊໃສ່ທຸກໜ້າ. ການເປີດໃຊ້ ແລະ ການບັນທຶກ ລ້ວນແຕ່ຂໍໃຫ້ທ່ານຢືນຢັນວ່າແມ່ນທ່ານ.",
+  "plugin.staticFallback": "ສຳເນົາຄົງທີ່ສະແດງສິ່ງທີ່ມີຢູ່ຕອນເຜີຍແຜ່ຄັ້ງສຸດທ້າຍ.",
+  "admin.panel.title": "CSS ແລະ JavaScript ກຳນົດເອງ",
+  "admin.panel.group": "ຮູບລັກສະນະ",
+  "dashboard.custom-code-menu.label": "CSS ແລະ JavaScript ກຳນົດເອງ"
+}

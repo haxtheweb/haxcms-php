@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS a JavaScript personol",
+  "plugin.description": "Yn ychwanegu CSS a JavaScript y wefan ei hun at bob tudalen. Mae ei droi ymlaen a chadw ill dau yn gofyn i chi gadarnhau mai chi sydd yno.",
+  "plugin.staticFallback": "Mae copïau statig yn dangos yr hyn oedd yno adeg y cyhoeddi diwethaf.",
+  "admin.panel.title": "CSS a JavaScript personol",
+  "admin.panel.group": "Golwg",
+  "dashboard.custom-code-menu.label": "CSS a JavaScript personol"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pasirinktinis CSS ir JavaScript",
+  "plugin.description": "Prideda svetainės CSS ir JavaScript prie kiekvieno puslapio. Įjungiant ir įrašant prašoma patvirtinti, kad tai jūs.",
+  "plugin.staticFallback": "Statinės kopijos rodo tai, kas buvo paskutinio paskelbimo metu.",
+  "admin.panel.title": "Pasirinktinis CSS ir JavaScript",
+  "admin.panel.group": "Išvaizda",
+  "dashboard.custom-code-menu.label": "Pasirinktinis CSS ir JavaScript"
+}

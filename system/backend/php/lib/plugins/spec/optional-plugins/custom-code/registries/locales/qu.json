@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Kikin CSS, JavaScript",
+  "plugin.description": "Llikapa kikin CSS nisqata, JavaScript nisqatapas sapa p'anqaman yapan. Hap'ichiypas waqaychaypas qampuni kasqaykita takyachinaykita mañan.",
+  "plugin.staticFallback": "Mana kuyuq copiakuna qhipa kaq qillqa lluqsichiypi kasqanta rikuchin.",
+  "admin.panel.title": "Kikin CSS, JavaScript",
+  "admin.panel.group": "Rikch'ay",
+  "dashboard.custom-code-menu.label": "Kikin CSS, JavaScript"
+}

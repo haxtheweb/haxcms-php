@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS lan JavaScript khusus",
+  "plugin.description": "Nambahake CSS lan JavaScript dhuweke situs menyang saben kaca. Ngaktifake lan nyimpen loro-lorone njaluk sampeyan ngonfirmasi yen iki pancen sampeyan.",
+  "plugin.staticFallback": "Salinan statis nuduhake apa sing ana nalika terbitan pungkasan.",
+  "admin.panel.title": "CSS lan JavaScript khusus",
+  "admin.panel.group": "Tampilan",
+  "dashboard.custom-code-menu.label": "CSS lan JavaScript khusus"
+}

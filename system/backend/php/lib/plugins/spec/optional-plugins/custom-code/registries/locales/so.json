@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS iyo JavaScript gaar ah",
+  "plugin.description": "Wuxuu bog kasta ku daraa CSS iyo JavaScript u gaar ah goobta. Shidista iyo kaydinta labaduba waxay kaa codsadaan inaad xaqiijiso inaad adigu tahay.",
+  "plugin.staticFallback": "Koobiyada taagan waxay tusaan wixii jiray daabacaaddii ugu dambaysay.",
+  "admin.panel.title": "CSS iyo JavaScript gaar ah",
+  "admin.panel.group": "Muuqaalka",
+  "dashboard.custom-code-menu.label": "CSS iyo JavaScript gaar ah"
+}

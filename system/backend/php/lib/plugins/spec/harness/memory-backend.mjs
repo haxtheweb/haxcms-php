@@ -386,7 +386,23 @@ export const REGISTRY_REFUSALS = Object.freeze({
   notOffered: "not offered to sites by this deployment",
   // an enable where the target lacks what the plugin cannot do without (spec/14)
   cannotRunHere: "this plugin cannot run here",
+  // an operation or an enable that asks for a fresh sign-in check, from a caller who has not just given one (spec/05)
+  reauthRequired: "A fresh sign-in check is required",
 });
+
+// A fresh sign-in check (spec/05): the scope of one of a plugin's actions, and what refuses a caller without it.
+export const REAUTH_ENABLE = "enable";
+export const reauthScope = (id, action) => `${id}.${action}`;
+/** The scope turning this plugin on asks for, or null (spec/03). */
+export function enableReauthOf(m) {
+  const declared = m && m.reauthentication;
+  return declared && typeof declared === "object" && declared[REAUTH_ENABLE] ? reauthScope(m.id, REAUTH_ENABLE) : null;
+}
+// what an operation that needs to know who is visiting answers when nobody is signed in (spec/05, Who is visiting)
+const VISITOR_CAPABILITY = "visitors:identity";
+const VISITOR_HEADERS = { "cache-control": "private, no-store" };
+const signInRefusal = () => ({ status: 401, headers: { ...VISITOR_HEADERS }, body: { error: "unauthorized", code: "SIGN_IN_REQUIRED" } });
+const reauthRefusal = (scope) => ({ status: 403, body: { error: REGISTRY_REFUSALS.reauthRequired, code: "REAUTH_REQUIRED", scope } });
 
 // where a plugin can be turned on (spec/03): the manifest's enableScopes, both scopes when it says nothing
 export function enableScopesOf(m) {
@@ -429,7 +445,7 @@ export function sitePages(site) {
 }
 
 export class MemoryBackend {
-  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server" } = {}) {
+  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false } = {}) {
     // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
     // be active here and which run with a caveat
     if (!TARGETS.targets[target]) throw new Error(`unknown target "${target}"; known: ${Object.keys(TARGETS.targets).join(", ")}`);
@@ -446,6 +462,8 @@ export class MemoryBackend {
     // fixed clock for byte-identical output across runtimes (ctx.now); a case may set run.now
     this.now = Date.parse("2026-01-01T00:00:00Z");
     this.user = user;
+    // whether this site's visitors are people the deployment has signed in (ctx.site.knowsVisitors, spec/05)
+    this.knowsVisitors = knowsVisitors === true;
     this.hookTimeout = hookTimeout;
     this.plugins = []; // in cascade order
     this.memory = new Map(); // store contents by key
@@ -484,7 +502,7 @@ export class MemoryBackend {
   // is not on it, not required and not locked is `available` (installed, off) and none of its code is loaded. Left out,
   // every plugin found is enabled, which is what test cases over a handful of fixtures want.
   // `sitePlugins`, when given, is the deployment's sitePlugins enabled list (spec/03, Plugins offered to sites).
-  async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records, sitePlugins = null } = {}) {
+  async load(dirs, { settings = {}, stores = {}, enabled, disabled = [], blocked = [], required = [], records, sitePlugins = null, lacks = [] } = {}) {
     // what this engine was loaded with, so restart() can load a fresh engine the same way
     this.loadedWith = { dirs, options: { settings, enabled, disabled, blocked, required, sitePlugins } };
     this.sitePlugins = sitePlugins;
@@ -522,12 +540,18 @@ export class MemoryBackend {
       const fit = targetFit(m, p.needs, this.target);
       p.targetUnmet = fit.unmet;
       p.limited = fit.limited;
+      // `lacks`: what this deployment does not have though its target provides it (spec/14): a HAXiam deployment has
+      // no fresh sign-in check. Counted like a need the target itself lacks.
+      for (const n of p.needs) {
+        if (!lacks.includes(n) || !TARGETS.needs[n] || [...p.targetUnmet, ...p.limited].some((u) => u.key === `backend.${n}`)) continue;
+        (TARGETS.needs[n].hard ? p.targetUnmet : p.limited).push({ key: `backend.${n}`, message: `Needs ${TARGETS.needs[n].title}, which this deployment does not have` });
+      }
       // traces are for core and system plugins (spec/06, Traces): a site plugin that asks runs without one
       if (p.tier === "site" && (m.hooks || []).some((h) => h && h.trace === true)) p.limited = [...p.limited, { key: "hook.trace", message: "Traces are for core and system plugins; this site plugin gets no trace." }];
       if (api) {
         for (const [path, verbs] of Object.entries(api.paths || {})) for (const [verb, op] of Object.entries(verbs)) {
           if (!op || !op.operationId) continue;
-          p.ops[op.operationId] = { operationId: op.operationId, path, verb, scope: op["x-hax-scope"] || api["x-hax-scope"] || "site", public: op["x-hax-public"] === true, atomic: (op["x-hax-transaction"] || api["x-hax-transaction"]) === "atomic", security: op.security || api.security || [], proxy: op["x-hax-proxy"] || null, rateLimit: op["x-hax-rate-limit"] || null };
+          p.ops[op.operationId] = { operationId: op.operationId, path, verb, scope: op["x-hax-scope"] || api["x-hax-scope"] || "site", public: op["x-hax-public"] === true, atomic: (op["x-hax-transaction"] || api["x-hax-transaction"]) === "atomic", security: op.security || api.security || [], proxy: op["x-hax-proxy"] || null, rateLimit: op["x-hax-rate-limit"] || null, reauth: typeof op["x-hax-reauth"] === "string" && op["x-hax-reauth"] ? reauthScope(m.id, op["x-hax-reauth"]) : null, visitor: ["required", "optional"].includes(op["x-hax-visitor"]) ? op["x-hax-visitor"] : null };
         }
       }
       if (m.datastores) for (const s of readAny(join(p.dir, m.datastores)).stores) p.stores[s.id] = s;
@@ -615,6 +639,8 @@ export class MemoryBackend {
         // where it can be turned on, and whether site owners are offered it (spec/03)
         enableScopes: enableScopesOf(m),
         offered: enableScopesOf(m).includes("site") && (p.tier === "site" || offeredBySitePlugins(this.sitePlugins, p.id)),
+        // the fresh sign-in check turning it on asks for (spec/03), so a screen asks before it sends the enable
+        enableReauth: enableReauthOf(m),
         // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
         settingsForm: (p.form || []).length > 0,
         admin: p.admin || null,
@@ -847,7 +873,7 @@ export class MemoryBackend {
     const rec = (this.records.site || {})[this.site.id] || {};
     const domain = rec.metadata && rec.metadata.site && rec.metadata.site.domain;
     const url = String(domain || `https://haxcms.example.invalid/sites/${this.site.name}/`).replace(/\/?$/, "/");
-    return { ...this.site, url };
+    return { ...this.site, url, knowsVisitors: this.knowsVisitors === true };
   }
   elements(p) {
     const d = join(p.dir, "registries/elements");
@@ -1066,6 +1092,10 @@ export class MemoryBackend {
     // it could never do its job on this target (spec/14), so it is not turned on; one already on (a site that moved
     // here) stays on, inactive, and can be turned off
     if ((p.targetUnmet || []).length) return { status: 409, body: { error: `${REGISTRY_REFUSALS.cannotRunHere}: ${p.targetUnmet.map((u) => u.message).join("; ")}`, unmet: p.targetUnmet } };
+    // Security: a plugin whose manifest says reauthentication.enable is turned on only by a caller who has just passed
+    // the fresh sign-in check for <id>.enable (spec/03); a Kit, an import or a script carries none, so it stays off
+    const enableScope = enableReauthOf(p.manifest);
+    if (enableScope && opts.reauth !== enableScope) return reauthRefusal(enableScope);
     const choices = this.enableChoices(p, opts.options);
     if (choices.error) return { status: 400, body: { error: choices.error } };
     const subject = this.lifecycleSubject(p, choices.options);
@@ -1267,6 +1297,13 @@ export class MemoryBackend {
     return out;
   }
 
+  /** The visitor an operation gets: the person signed in to edit, else who the deployment says it is. Never a role. */
+  visitorOf(visitor, credentials) {
+    const from = credentials !== "none" && this.user ? this.user : visitor;
+    const id = from && typeof from.id === "string" ? from.id.trim() : "";
+    return id === "" ? null : { id, displayName: typeof from.displayName === "string" && from.displayName.trim() !== "" ? from.displayName : id };
+  }
+
   makeCtx(p, extras = {}) {
     const backend = this;
     const warnings = [];
@@ -1306,6 +1343,8 @@ export class MemoryBackend {
       site: backend.siteInfo(),
       now: () => backend.now,
       user: backend.userFor(p),
+      // who is using the site (spec/05): set by call() for an operation that asks, null everywhere else
+      visitor: null,
       log: Object.fromEntries(["info", "warn", "error"].map((level) => [level, (message, data) => backend.log.push({ level, plugin: p.id, message, data })])),
       fetch: async (url, init = {}) => backend.fetchFor(p, url, init, call),
       config: { save: async (values) => backend.saveConfig(p.id, values) },
@@ -1694,7 +1733,7 @@ export class MemoryBackend {
       await this.reload();
       return this;
     }
-    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target });
+    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target, knowsVisitors: this.knowsVisitors });
     next.memory = this.memory;
     next.now = this.now;
     next.execFakes = this.execFakes;
@@ -1989,7 +2028,7 @@ export class MemoryBackend {
       contractImpls: Object.fromEntries(Object.keys(CORE_CONTRACTS).map((n) => [n, this.plugins.filter((x) => x.status === "active" && implEntry(x.manifest, n) && x.manifest.entry && x.manifest.entry.php).map((x) => ({ plugin: x.id, entry: join(x.dir, x.manifest.entry.php), class: studly(x.id), method: contractMethod(n, CORE_CONTRACTS[n].operations[0]), accepts: implEntry(x.manifest, n).accepts || null, dispatch: CORE_CONTRACTS[n].dispatch || "all" }))])),
       fetch: { egress: (p.manifest.capabilities || []).includes("network:egress") ? this.egressHosts(p, this.callOf(ctx)) : [], fakes: this.fetchFakes || {} },
       exec: { allowed: (p.manifest.capabilities || []).includes("exec:run") ? p.manifest.exec || [] : [], fakes: this.execFakes || {} },
-      ctx: { now: this.now, entityType: ctx.entityType, subject: ctx.subject, previous: ctx.previous, settings: ctx.settings, haxcms: ctx.haxcms, plugin: ctx.plugin, site: ctx.site, user: ctx.user, transaction: { id: ctx.transaction.id, origin: ctx.transaction.origin, bulk: ctx.transaction.bulk, marks: ctx.transaction.marks }, stores: storeState, enabled: this.plugins.filter((x) => x.status === "active").map((x) => x.id) },
+      ctx: { now: this.now, entityType: ctx.entityType, subject: ctx.subject, previous: ctx.previous, settings: ctx.settings, haxcms: ctx.haxcms, plugin: ctx.plugin, site: ctx.site, user: ctx.user, visitor: ctx.visitor || null, transaction: { id: ctx.transaction.id, origin: ctx.transaction.origin, bulk: ctx.transaction.bulk, marks: ctx.transaction.marks }, stores: storeState, enabled: this.plugins.filter((x) => x.status === "active").map((x) => x.id) },
     };
     const out = await this.runPhp(input, p, ctx);
     if (out.missing) return { missing: true };
@@ -2162,7 +2201,11 @@ export class MemoryBackend {
 
   // ---- operations (spec/13 section 5) ----
   // `client` is who is calling when nobody is signed in: the request's address, as the backend's own limiter sees it
-  async call(operationId, request = {}, { credentials = "both", client = null } = {}) {
+  // `reauth`: the scope of the fresh sign-in check the backend's route layer has just accepted for this caller (it
+  // checked the nonce and used it up), or null
+  // `visitor`: who the deployment's own sign-in says is using the site, { id, displayName }, or null. It is never read
+  // from the request, and it is not a credential: it opens nothing `credentials` does not
+  async call(operationId, request = {}, { credentials = "both", client = null, reauth = null, visitor = null } = {}) {
     const p = this.plugins.find((x) => x.ops[operationId]);
     if (!p || p.status !== "active") return { status: 404, body: { error: "not found" } };
     const op = p.ops[operationId];
@@ -2179,6 +2222,14 @@ export class MemoryBackend {
       if (needsJwt && credentials === "none") return { status: 401, body: { error: "unauthorized" } };
       if (needsUser && credentials !== "both") return { status: 401, body: { error: op.security.some((req) => "siteTokenHeader" in req) ? "X-HAXCMS-Site-Token header is required for this endpoint" : USER_TOKEN_REQUIRED } };
     }
+    // Security: an operation that names a fresh sign-in check (x-hax-reauth, spec/05) runs only when the backend
+    // says this caller has just passed it for exactly that scope; before any hook or plugin code
+    if (op.reauth && reauth !== op.reauth) return reauthRefusal(op.reauth);
+    // Security: only an operation that asks (x-hax-visitor), of a plugin whose admin was told (visitors:identity),
+    // learns who is visiting; one that requires it is refused before any hook or plugin code (spec/05)
+    const who = op.visitor && (p.manifest.capabilities || []).includes(VISITOR_CAPABILITY) ? this.visitorOf(visitor, credentials) : null;
+    if (op.visitor === "required" && !who) return signInRefusal();
+    const answered = (r) => (op.visitor ? { ...r, headers: { ...Object.fromEntries(Object.entries(r.headers || {}).filter(([k]) => k.toLowerCase() !== "cache-control")), ...VISITOR_HEADERS } } : r);
     // anonymous calls are limited per operation and client (spec/05): 60 a minute unless x-hax-rate-limit says otherwise
     if (credentials === "none" && (op.public || optional)) {
       const lim = op.rateLimit && Number(op.rateLimit.requests) > 0 ? op.rateLimit : RATE_DEFAULT;
@@ -2198,7 +2249,7 @@ export class MemoryBackend {
       const after = await this.fire("rest.after.request", { status: res.status, headers: {}, body: res.body });
       return { ...res, ...after.subject };
     }
-    const makeOpCtx = () => { const c = this.makeCtx(p, { request: req }); if (credentials === "none") c.user = null; return c; }; // no credentials, no user, even on a public route
+    const makeOpCtx = () => { const c = this.makeCtx(p, { request: req }); if (credentials === "none") c.user = null; c.visitor = who; return c; }; // no credentials, no user, even on a public route
     let ctx = op.atomic ? null : makeOpCtx();
     try {
       // x-hax-transaction: atomic wraps the whole operation; a veto it returns or a throw rolls everything back
@@ -2213,7 +2264,7 @@ export class MemoryBackend {
       const res = envelope ? v : { status: 200, body: v };
       if (Buffer.isBuffer(res.body)) res.body = res.body.toString("utf8");
       const after = await this.fire("rest.after.request", { status: res.status, headers: res.headers || {}, body: res.body });
-      return { ...res, ...after.subject, warnings: ctx.__warnings };
+      return answered({ ...res, ...after.subject, warnings: ctx.__warnings });
     } catch (e) {
       this.log.push({ level: "error", plugin: p.id, message: String(e && e.message) });
       // a rolled-back atomic operation: a veto keeps its status and message, anything else stays a generic 500

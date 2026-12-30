@@ -1,0 +1,8 @@
+{
+  "plugin.title": "カスタム CSS と JavaScript",
+  "plugin.description": "サイト独自の CSS と JavaScript をすべてのページに追加します。有効にするときも保存するときも、本人確認が必要です。",
+  "plugin.staticFallback": "静的コピーには、最後に公開した時点の内容が表示されます。",
+  "admin.panel.title": "カスタム CSS と JavaScript",
+  "admin.panel.group": "外観",
+  "dashboard.custom-code-menu.label": "カスタム CSS と JavaScript"
+}

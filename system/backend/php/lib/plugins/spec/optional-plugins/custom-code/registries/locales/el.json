@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Προσαρμοσμένο CSS και JavaScript",
+  "plugin.description": "Προσθέτει το CSS και το JavaScript του ιστότοπου σε κάθε σελίδα. Η ενεργοποίηση και η αποθήκευση ζητούν να επιβεβαιώσετε ότι είστε εσείς.",
+  "plugin.staticFallback": "Τα στατικά αντίγραφα δείχνουν ό,τι υπήρχε στην τελευταία δημοσίευση.",
+  "admin.panel.title": "Προσαρμοσμένο CSS και JavaScript",
+  "admin.panel.group": "Εμφάνιση",
+  "dashboard.custom-code-menu.label": "Προσαρμοσμένο CSS και JavaScript"
+}

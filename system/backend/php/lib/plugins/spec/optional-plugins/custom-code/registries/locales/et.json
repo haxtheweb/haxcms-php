@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Kohandatud CSS ja JavaScript",
+  "plugin.description": "Lisab saidi enda CSS-i ja JavaScripti igale lehele. Nii sisselülitamisel kui ka salvestamisel palutakse kinnitada, et see oled sina.",
+  "plugin.staticFallback": "Staatilised koopiad näitavad seda, mis oli olemas viimasel avaldamisel.",
+  "admin.panel.title": "Kohandatud CSS ja JavaScript",
+  "admin.panel.group": "Välimus",
+  "dashboard.custom-code-menu.label": "Kohandatud CSS ja JavaScript"
+}

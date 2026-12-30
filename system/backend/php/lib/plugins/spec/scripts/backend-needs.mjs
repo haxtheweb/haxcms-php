@@ -36,6 +36,7 @@ export function backendNeeds(manifest, api = null) {
     schedule: Array.isArray(m.schedules) && m.schedules.length > 0,
     network: caps.includes("network:egress"),
     secrets: caps.includes("settings:secret"),
+    reauthentication: !!m.reauthentication && typeof m.reauthentication === "object" && Object.keys(m.reauthentication).length > 0,
   };
   return Object.keys(TARGETS.needs).filter((n) => has[n]);
 }

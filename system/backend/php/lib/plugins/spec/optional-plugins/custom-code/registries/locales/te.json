@@ -1,0 +1,8 @@
+{
+  "plugin.title": "అనుకూల CSS మరియు JavaScript",
+  "plugin.description": "సైట్ సొంత CSS మరియు JavaScript ను ప్రతి పేజీకి జోడిస్తుంది. ఆన్ చేసేటప్పుడు, సేవ్ చేసేటప్పుడు ఇది మీరేనని నిర్ధారించాలి.",
+  "plugin.staticFallback": "స్థిర ప్రతులు చివరి ప్రచురణ సమయంలో ఉన్నదాన్ని చూపుతాయి.",
+  "admin.panel.title": "అనుకూల CSS మరియు JavaScript",
+  "admin.panel.group": "రూపురేఖలు",
+  "dashboard.custom-code-menu.label": "అనుకూల CSS మరియు JavaScript"
+}

@@ -10,6 +10,58 @@ Part of the HAXcms plugin specification (decision source: https://github.com/hax
 - **Version confidentiality** (https://github.com/haxtheweb/issues/issues/3174) applies unchanged: no route exposes the HAXcms version without both credentials, and unauthenticated entity listings contain only site-scope descriptors.
 - **List conventions** follow the existing API: `page.limit`, `page.offset`, `sort`, `filter[...]`, `fields`.
 
+## A fresh sign-in check
+
+Some actions are worth asking "is it still you?" for: saving code that runs for every visitor, turning on a plugin that does. A plugin does not build that itself. It says which of its actions need it, and core does the asking and the checking (https://github.com/haxtheweb/issues/issues/3505).
+
+```yaml
+# plugin.yaml
+reauthentication:
+  save: password-or-passkey      # an action, and the proof it accepts
+  enable: password-or-passkey    # reserved: turning the plugin on
+```
+
+```yaml
+# config/openapi.yaml
+/code:
+  post: { operationId: customCodeSave, x-hax-reauth: save, security: [{ bearerAuth: [], siteTokenHeader: [] }] }
+```
+
+- **Scopes.** The scope of an action is `<plugin id>.<action>`: `custom-code.save`. A plugin can only name its own actions, so its check can never stand in for another plugin's or for one of core's (`user.password`).
+- **What the caller does.** It asks core's `session/reauthenticate` for a nonce for that scope, giving the proof (today the account's password), and sends the nonce in `X-HAXCMS-Reauthentication` with the request. A nonce belongs to one user and one scope, lasts 60 seconds and is accepted once.
+- **What core does.** Before any hook or plugin code, the backend's route layer checks the nonce for the operation's scope and uses it up, then tells the engine which scope the caller proved. Without it the answer is `403` with `code: REAUTH_REQUIRED` and the `scope`, and nothing of the plugin runs. Who is calling is asked first, so a caller with no credentials gets the usual `401`.
+- **What the plugin sees.** Nothing. Its operation runs or it does not; it never receives the nonce, the proof or a key.
+- **Turning it on.** With the reserved action `enable`, an enable in any scope needs the check for `<plugin id>.enable` (spec/03). Turning it off never does.
+- **The proof.** `password-or-passkey`: whatever the account's strongest proof is. The password today; a passkey once the account has one.
+- **Where there is no check.** A deployment that signs people in somewhere else (HAXiam), one that runs without sign-in, the browser and the command line have nothing to check proof against. A plugin with `reauthentication` cannot be turned on there (spec/14, the `reauthentication` need).
+- **The validator** refuses an `x-hax-reauth` that is not an action the manifest lists, one that names `enable`, one on a public, optional-auth or proxy operation, and a listed action no operation names.
+- **Screens.** A plugin's own screen calls its operations through `pluginHost.call` (spec/07 7.1a). When the answer is `REAUTH_REQUIRED` the host asks the person, gets the nonce and sends the call again, once. The element never sees the nonce.
+
+## Who is visiting
+
+`ctx.user` is the person signed in to edit the site. Most people who use a site are not that person, and on most sites nobody knows who they are. Some deployments do: a private site behind a university's sign-in lets in only people it can name. An operation that needs that name asks for it (https://github.com/haxtheweb/issues/issues/3556).
+
+```yaml
+# plugin.yaml
+capabilities: ["visitors:identity"]
+```
+
+```yaml
+# config/openapi.yaml
+/sign-off:
+  post: { operationId: trainingSignOff, x-hax-visitor: required, security: [{}, { bearerAuth: [] }] }
+```
+
+- **What the plugin gets.** `ctx.visitor`: `{ id, displayName }`, or `null` when nobody is known. `id` is what the deployment's sign-in calls the person and stays the same between visits; `displayName` is that id where the sign-in gives no name. There is no role, email address or group in it.
+- **It is not `ctx.user`.** A visitor may not edit, and `ctx.visitor` never opens anything `ctx.user` guards. Check `ctx.user` for who may change the site or read what others sent. For someone signed in to edit, `ctx.visitor` is that same person.
+- **`required`** answers `401` with `code: SIGN_IN_REQUIRED` when nobody is known, before any hook or plugin code. **`optional`** runs either way.
+- **Only where it is asked for.** An operation without `x-hax-visitor`, and any operation of a plugin without the capability, gets `null`. Hooks, schedules and system operations never have a visitor.
+- **Where the name comes from.** The deployment's own sign-in, on the server. Core never takes it from the request: not from a header, a query or a body, and a plugin must not either. A request that changes something names its visitor only when it comes from the site's own address.
+- **Which sites know.** `ctx.site.knowsVisitors` is true only where the deployment signs every visitor in. Today that is a private HAXiam site on a deployment that turned it on. Everywhere else it is false and `ctx.visitor` is the editor or `null`, so a plugin offers what depends on it only when `knowsVisitors` is true.
+- **Answers are not kept.** Every answer of an operation that asks is sent with `Cache-Control: private, no-store`.
+- **Say so.** A plugin that keeps the name tells the person before they send anything, and lets the site's editors delete what it kept about one person.
+- **The validator** refuses `x-hax-visitor` without the capability, with another value, on an operation that needs an editor's credentials, on a system operation and on a proxy.
+
 ## Well-known documents
 
 Some standards fix a URL at the root of the origin (RFC 8615), outside `/v1/plugins/<id>/`. The root belongs to core, so a plugin cannot place a route there; instead a public, system-scope GET operation may carry `x-hax-well-known: <name>` and core also serves it at `/.well-known/<name>` (and at the path-inserted form for a HAXcms installed under a sub-path). Only names core reserves are accepted: `oauth-authorization-server` (RFC 8414), `oauth-protected-resource` (RFC 9728) and `openid-configuration`. One plugin per name; the loader refuses a second claim. The validator checks the name, `x-hax-public: true`, GET and `x-hax-scope: system`.

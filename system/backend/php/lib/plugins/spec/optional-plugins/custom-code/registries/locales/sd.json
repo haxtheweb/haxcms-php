@@ -1,0 +1,8 @@
+{
+  "plugin.title": "پنهنجو CSS ۽ JavaScript",
+  "plugin.description": "سائيٽ جو پنهنجو CSS ۽ JavaScript هر صفحي ۾ شامل ڪري ٿو. ان کي چالو ڪرڻ ۽ محفوظ ڪرڻ، ٻنهي ۾ توهان کي تصديق ڪرڻي پوي ٿي ته هي توهان ئي آهيو.",
+  "plugin.staticFallback": "جامد ڪاپيون اهو ڏيکارين ٿيون جيڪو آخري اشاعت وقت هو.",
+  "admin.panel.title": "پنهنجو CSS ۽ JavaScript",
+  "admin.panel.group": "ظاهري صورت",
+  "dashboard.custom-code-menu.label": "پنهنجو CSS ۽ JavaScript"
+}

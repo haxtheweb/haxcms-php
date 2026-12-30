@@ -1,0 +1,8 @@
+{
+  "plugin.title": "自定义 CSS 和 JavaScript",
+  "plugin.description": "将网站自己的 CSS 和 JavaScript 添加到每个页面。启用和保存时都会要求你确认是本人操作。",
+  "plugin.staticFallback": "静态副本显示上次发布时的内容。",
+  "admin.panel.title": "自定义 CSS 和 JavaScript",
+  "admin.panel.group": "外观",
+  "dashboard.custom-code-menu.label": "自定义 CSS 和 JavaScript"
+}

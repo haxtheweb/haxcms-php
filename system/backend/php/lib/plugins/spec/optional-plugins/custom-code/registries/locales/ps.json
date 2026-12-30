@@ -1,0 +1,8 @@
+{
+  "plugin.title": "دودیز CSS او JavaScript",
+  "plugin.description": "د سایټ خپل CSS او JavaScript هرې پاڼې ته ورزیاتوي. د دې فعالول او خوندي کول دواړه غواړي چې تایید کړئ دا تاسو یاست.",
+  "plugin.staticFallback": "ثابتې کاپۍ هغه څه ښيي چې د وروستي خپرېدو پر مهال وو.",
+  "admin.panel.title": "دودیز CSS او JavaScript",
+  "admin.panel.group": "بڼه",
+  "dashboard.custom-code-menu.label": "دودیز CSS او JavaScript"
+}

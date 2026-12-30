@@ -8,7 +8,7 @@ components:
         title: { type: string }
         description: { type: string }
         fields: { type: array, maxItems: 60, items: { type: object, required: [type, label], properties: { name: { type: string, description: "f1, f2…; leave it out for a new question" }, type: { type: string, enum: [text, email, textarea, select, radio, checkbox, number, date] }, label: { type: string }, help: { type: string }, required: { type: boolean }, options: { type: array, items: { type: string } }, min: { type: number }, max: { type: number } } } }
-        from: { type: string, enum: [contact, anonymous], description: "contact asks for a name and an email address and requires them; anonymous keeps nothing about the person" }
+        from: { type: string, enum: [contact, anonymous, signed-in], description: "contact asks for a name and an email address and requires them; anonymous keeps nothing about the person; signed-in keeps the name and account of the person signed in, where the site knows its visitors" }
         submitLabel: { type: string }
         confirmation: { type: string }
         open: { type: boolean }
@@ -60,6 +60,7 @@ paths:
       operationId: formsShow
       summary: What a page needs to draw a form
       security: [{}, { bearerAuth: [] }]     # pages ask for it
+      x-hax-visitor: optional
       x-hax-rate-limit: { requests: 600, per: minute }     # a class behind one address opens the page at once
       parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
       responses: { "200": { description: OK }, "404": { description: Nothing to show } }
@@ -68,14 +69,16 @@ paths:
       operationId: formsCheck
       summary: The quiet check for one submission, which the browser works out and sends back
       security: [{}, { bearerAuth: [] }]
+      x-hax-visitor: optional
       x-hax-rate-limit: { requests: 300, per: minute }
       parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
       responses: { "200": { description: OK }, "404": { description: Nothing to show } }
   /forms/{id}/submissions:
     post:
       operationId: formsSubmit
-      summary: Send a form. Open to visitors; nothing about who sent it is read from the request
+      summary: Send a form. Open to visitors; who sent it is never read from the request
       security: [{}, { bearerAuth: [] }]     # a private site's pages are for people who are signed in
+      x-hax-visitor: optional
       x-hax-rate-limit: { requests: 60, per: minute }     # a class behind one address signs up at once; the quiet check slows a bot
       parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
       requestBody:
@@ -91,7 +94,7 @@ paths:
                 page: { type: string, description: The id of the page it was sent from }
                 check: { type: string, description: "What /check answered, a colon and the number that solves it" }
                 website: { type: string, description: Always empty; people don't see it }
-      responses: { "200": { description: Kept }, "403": { description: From another site }, "404": { description: No such form }, "409": { description: "Closed, or the check is used up: ask for another and send again" }, "422": { description: "Some answers need another look; problems says which" }, "429": { description: Too many at once }, "503": { description: The site keeps no more } }
+      responses: { "200": { description: Kept }, "401": { description: "Only people who are signed in can send this form" }, "403": { description: From another site }, "404": { description: No such form }, "409": { description: "Closed, or the check is used up: ask for another and send again" }, "422": { description: "Some answers need another look; problems says which" }, "429": { description: Too many at once }, "503": { description: The site keeps no more } }
     get:
       operationId: formsSubmissions
       summary: What people sent with a form, for people who can edit the site
@@ -113,7 +116,7 @@ paths:
   /submissions/delete:
     post:
       operationId: formsSubmissionsDelete
-      summary: Delete submissions for good, or everything one email address sent
+      summary: Delete submissions for good, or everything one person sent
       security: [{ bearerAuth: [], siteTokenHeader: [] }]
-      requestBody: { content: { application/json: { schema: { type: object, properties: { ids: { type: array, items: { type: string } }, email: { type: string } } } } } }
+      requestBody: { content: { application/json: { schema: { type: object, properties: { ids: { type: array, items: { type: string } }, email: { type: string }, account: { type: string } } } } } }
       responses: { "200": { description: OK }, "403": { description: Not an editor }, "422": { description: Nothing was named } }

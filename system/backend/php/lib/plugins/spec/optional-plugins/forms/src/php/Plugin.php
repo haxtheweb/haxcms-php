@@ -1,7 +1,8 @@
 <?php
 // Forms (PHP). Mirrors src/nodejs/index.js; both must answer the same.
-// Security (anonymous): no account, address or browser is read from a request anywhere in this file. What is kept is what
-// the person typed, when, and on which page.
+// Security (anonymous): no address or browser is read from a request anywhere in this file. What is kept is what the person
+// typed, when, and on which page. Who is visiting ($ctx->visitor) opens a private site's forms, and is kept only by a form
+// that is from the person signed in, which says so on the page.
 class FormsPlugin {
   const HOUR = 3600000;
   const DAY = 86400000;
@@ -53,7 +54,7 @@ class FormsPlugin {
     if ($this->size($title) > 200) { return $no('A title is at most 200 characters'); }
     $from = $this->text($r['from'] ?? null);
     $from = $from === '' ? 'contact' : $from;
-    if (!in_array($from, ['contact', 'anonymous'], true)) { return $no('Choose who submissions are from: contact or anonymous'); }
+    if (!in_array($from, ['contact', 'anonymous', 'signed-in'], true)) { return $no('Choose who submissions are from: contact, anonymous or signed-in'); }
     $given = $r['fields'] ?? [];
     if (!$this->isList($given) || count($given) > self::MAX_FIELDS) { return $no('A form has at most ' . self::MAX_FIELDS . ' questions'); }
     $next = is_int($r['next'] ?? null) && $r['next'] > 0 && $r['next'] < 10000 ? $r['next'] : 1;
@@ -139,9 +140,10 @@ class FormsPlugin {
     $c = $this->checked($next);
     return $c['form'] ? $this->answer($ctx->entities->save('form', $c['form'])) : $this->bad(422, $c['message']);
   }
+  private function siteOf($ctx) { return (array) $ctx->site + ['knowsVisitors' => false]; }
   private function isPrivate($ctx) { $site = $ctx->entities->get('site') ?: []; return in_array($site['metadata']['site']['settings']['private'] ?? null, [true, 'true'], true); }
-  /** The form a page may show: none on a private site to someone who is not signed in. */
-  private function forPage($ctx, $id) { return !$ctx->user && $this->isPrivate($ctx) ? null : $this->find($ctx, $id); }
+  /** The form a page may show: none on a private site to someone nobody has signed in. */
+  private function forPage($ctx, $id) { return !$ctx->user && !$ctx->visitor && $this->isPrivate($ctx) ? null : $this->find($ctx, $id); }
   /** The uuids a page's content embeds. */
   private function embedded($content) {
     if (!str_contains((string) $content, '<forms-form') || !preg_match_all('/<forms-form\b[^>]*?\sform=["\']?([0-9a-fA-F]{8}-[0-9a-fA-F-]{27})/', (string) $content, $m)) { return []; }
@@ -271,7 +273,7 @@ class FormsPlugin {
     $forms = $this->allForms($ctx);
     $list = $this->isEditor($ctx->user) ? $this->kept($ctx, $forms) : [];
     $counts = array_count_values(array_column($list, 'form'));
-    return ['forms' => array_map(function ($f) use ($counts) { return $f + ['submissions' => $counts[$f['uuid']] ?? 0]; }, $forms), 'kept' => count($list), 'most' => self::MAX_KEPT];
+    return ['forms' => array_map(function ($f) use ($counts) { return $f + ['submissions' => $counts[$f['uuid']] ?? 0]; }, $forms), 'kept' => count($list), 'most' => self::MAX_KEPT, 'knowsVisitors' => $this->siteOf($ctx)['knowsVisitors'] === true];
   }
   /**
    * Implements operation formsGet.
@@ -353,7 +355,7 @@ class FormsPlugin {
   /**
    * Implements operation formsShow.
    *
-   * What a page needs to draw a form. A private site answers only someone signed in; a form that is not there is a 404 that names no plugin.
+   * What a page needs to draw a form. A private site answers only someone signed in; a form that is not there is a 404 that names no plugin. A form from the person signed in tells them the name it will keep, or that they have to sign in.
    *
    * @param object $ctx
    * @param array $req
@@ -362,7 +364,9 @@ class FormsPlugin {
   public function formsShow($ctx, $req) {
     $form = $this->forPage($ctx, $req['params']['id'] ?? '');
     if (!$form) { return $this->bad(404, 'Nothing to show'); }
-    return ['form' => ['uuid' => $form['uuid'], 'title' => $form['title'], 'description' => $form['description'], 'fields' => $form['open'] ? $form['fields'] : [], 'from' => $form['from'], 'submitLabel' => $form['submitLabel'], 'confirmation' => $form['confirmation'], 'open' => $form['open']]];
+    $signIn = $form['from'] === 'signed-in' && !$ctx->visitor;
+    $who = $form['from'] !== 'signed-in' ? [] : ($signIn ? ['signIn' => true] : ['sentAs' => $ctx->visitor['displayName']]);
+    return ['form' => ['uuid' => $form['uuid'], 'title' => $form['title'], 'description' => $form['description'], 'fields' => $form['open'] && !$signIn ? $form['fields'] : [], 'from' => $form['from'], 'submitLabel' => $form['submitLabel'], 'confirmation' => $form['confirmation'], 'open' => $form['open']] + $who];
   }
   /**
    * Implements operation formsCheck.
@@ -399,12 +403,14 @@ class FormsPlugin {
     $form = $this->forPage($ctx, $req['params']['id'] ?? '');
     if (!$form) { return $this->bad(404, 'This form is no longer here'); }
     if (!$form['open']) { return $this->bad(409, 'This form is closed'); }
+    // Security (signed in): the name comes from the site's sign-in, never from what was sent
+    if ($form['from'] === 'signed-in' && !$ctx->visitor) { return $this->bad(401, 'unauthorized', ['code' => 'SIGN_IN_REQUIRED']); }
     // said out loud: a person whose browser filled it in must not think it was sent
     if ($this->text($b['website'] ?? null) !== '') { return $this->bad(422, 'This could not be sent. Reload the page and try again.'); }
     $given = is_array($b['values'] ?? null) ? $b['values'] : [];
     $problems = [];
     $values = [];
-    $contact = [];
+    $contact = $form['from'] === 'signed-in' ? ['name' => $ctx->visitor['displayName'], 'account' => $ctx->visitor['id']] : [];
     if ($form['from'] === 'contact') {
       foreach (['name' => 'text', 'email' => 'email'] as $name => $type) {
         $v = $this->valueOf(['type' => $type, 'required' => true], $b[$name] ?? null);
@@ -427,7 +433,7 @@ class FormsPlugin {
     $page = is_string($b['page'] ?? null) && strlen($b['page']) <= 200 && $b['page'] !== '' ? $ctx->entities->get('page', $b['page']) : null;
     $answers = [];
     foreach ($form['fields'] as $f) { if (array_key_exists($f['name'], $values)) { $answers[] = ['name' => $f['name'], 'label' => $f['label'], 'type' => $f['type'], 'value' => $values[$f['name']]]; } }
-    $subject = ['form' => ['uuid' => $form['uuid'], 'title' => $form['title']], 'page' => $page ? ['id' => $page['id'], 'title' => $this->text($page['title'] ?? null) ?: $page['id']] : null, 'name' => $contact['name'] ?? '', 'email' => $contact['email'] ?? '', 'answers' => $answers];
+    $subject = ['form' => ['uuid' => $form['uuid'], 'title' => $form['title']], 'page' => $page ? ['id' => $page['id'], 'title' => $this->text($page['title'] ?? null) ?: $page['id']] : null, 'name' => $contact['name'] ?? '', 'email' => $contact['email'] ?? '', 'account' => $contact['account'] ?? '', 'answers' => $answers];
     $before = $ctx->hooks->fire('forms.before.submit', $subject);
     if (!empty($before['veto'])) { return $this->bad($before['veto']['status'] ?? 422, $before['veto']['message']); }
     $took = $this->take($ctx, $nonce, (int) explode('.', $b['check'])[0]);
@@ -459,7 +465,7 @@ class FormsPlugin {
     $asked = $this->questions($form);
     $found = $this->newest(array_values(array_filter($this->kept($ctx, $this->allForms($ctx)), function ($s) use ($form, $asked, $words) {
       if ($s['form'] !== $form['uuid']) { return false; }
-      $hay = [$s['name'] ?? '', $s['email'] ?? '', $s['pageTitle'] ?? ''];
+      $hay = [$s['name'] ?? '', $s['email'] ?? '', $s['account'] ?? '', $s['pageTitle'] ?? ''];
       foreach ($asked as $f) { $hay[] = $this->shown($s['values'][$f['name']] ?? null); }
       $hay = $this->lower(implode(' ', $hay));
       foreach ($words as $w) { if (!str_contains($hay, $w)) { return false; } }
@@ -471,7 +477,7 @@ class FormsPlugin {
   /**
    * Implements operation formsSubmissionsDelete.
    *
-   * Deletes submissions for good: the ones named, or with email everything that address sent with any form.
+   * Deletes submissions for good: the ones named, or with email or account everything that person sent with any form.
    *
    * @param object $ctx
    * @param array $req
@@ -482,14 +488,15 @@ class FormsPlugin {
     $b = is_array($req['body'] ?? null) ? $req['body'] : [];
     $ids = array_map([$this, 'text'], is_array($b['ids'] ?? null) ? $b['ids'] : []);
     $email = $this->lower($this->text($b['email'] ?? null));
-    if (!$ids && $email === '') { return $this->bad(422, 'Say which submissions to delete'); }
+    $account = $this->text($b['account'] ?? null);
+    if (!$ids && $email === '' && $account === '') { return $this->bad(422, 'Say which submissions to delete'); }
     $forms = $this->allForms($ctx);
     $addresses = [];
     foreach ($forms as $f) { $addresses[$f['uuid']] = array_column(array_filter($this->questions($f), function ($q) { return $q['type'] === 'email'; }), 'name'); }
     $deleted = 0;
-    $this->change($ctx, $forms, function ($list) use (&$deleted, $ids, $email, $addresses) {
-      $left = array_values(array_filter($list, function ($s) use ($ids, $email, $addresses) {
-        if (in_array($s['id'], $ids, true)) { return false; }
+    $this->change($ctx, $forms, function ($list) use (&$deleted, $ids, $email, $account, $addresses) {
+      $left = array_values(array_filter($list, function ($s) use ($ids, $email, $account, $addresses) {
+        if (in_array($s['id'], $ids, true) || ($account !== '' && ($s['account'] ?? '') === $account)) { return false; }
         if ($email === '') { return true; }
         if ($this->lower($this->text($s['email'] ?? null)) === $email) { return false; }
         foreach ($addresses[$s['form']] ?? [] as $n) { if ($this->lower($this->text($s['values'][$n] ?? null)) === $email) { return false; } }
@@ -520,13 +527,16 @@ class FormsPlugin {
       $all = array_map(function ($s) use ($form, $asked) {
         $answers = [];
         foreach ($asked as $f) { if (isset($s['values'][$f['name']])) { $answers[] = ['question' => $f['label'], 'answer' => $s['values'][$f['name']]]; } }
-        return ['id' => $s['id'], 'sent' => $s['at'], 'page' => $s['pageTitle'] ?? ''] + ($form['from'] === 'contact' || ($s['email'] ?? '') !== '' ? ['name' => $s['name'] ?? '', 'email' => $s['email'] ?? ''] : []) + ['answers' => $answers];
+        return ['id' => $s['id'], 'sent' => $s['at'], 'page' => $s['pageTitle'] ?? ''] + ($form['from'] === 'contact' || ($s['email'] ?? '') !== '' ? ['name' => $s['name'] ?? '', 'email' => $s['email'] ?? ''] : []) + (($s['account'] ?? '') !== '' ? ['name' => $s['name'] ?? '', 'account' => $s['account']] : []) + ['answers' => $answers];
       }, $items);
       return $this->fresh200(['name' => "$file.json", 'type' => 'application/json', 'content' => json_encode(['form' => $form['title'], 'submissions' => $all], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS | JSON_INVALID_UTF8_SUBSTITUTE) . "\n"]);
     }
-    $who = $form['from'] === 'contact' || array_filter(array_column($items, 'email'));
-    $content = $this->row(array_merge(['Sent', 'Page'], $who ? ['Name', 'Email'] : [], array_column($asked, 'label')));
-    foreach ($items as $s) { $content .= $this->row(array_merge([$s['at'], $s['pageTitle'] ?? ''], $who ? [$s['name'] ?? '', $s['email'] ?? ''] : [], array_map(function ($f) use ($s) { return $s['values'][$f['name']] ?? null; }, $asked))); }
+    $mail = $form['from'] === 'contact' || array_filter(array_column($items, 'email'));
+    $accounts = $form['from'] === 'signed-in' || array_filter(array_column($items, 'account'));
+    $heads = array_merge($mail || $accounts ? ['Name'] : [], $mail ? ['Email'] : [], $accounts ? ['Account'] : []);
+    $whose = function ($s) use ($mail, $accounts) { return array_merge($mail || $accounts ? [$s['name'] ?? ''] : [], $mail ? [$s['email'] ?? ''] : [], $accounts ? [$s['account'] ?? ''] : []); };
+    $content = $this->row(array_merge(['Sent', 'Page'], $heads, array_column($asked, 'label')));
+    foreach ($items as $s) { $content .= $this->row(array_merge([$s['at'], $s['pageTitle'] ?? ''], $whose($s), array_map(function ($f) use ($s) { return $s['values'][$f['name']] ?? null; }, $asked))); }
     return $this->fresh200(['name' => "$file.csv", 'type' => 'text/csv', 'content' => $content]);
   }
 
@@ -542,10 +552,11 @@ class FormsPlugin {
     $start = [['name' => 'title', 'title' => 'From', 'type' => 'text']];
     $end = [['name' => 'created', 'title' => 'Sent', 'type' => 'date'], ['name' => 'page', 'title' => 'Page', 'type' => 'text']];
     $email = [['name' => 'email', 'title' => 'Email', 'type' => 'text']];
-    $sources = [['id' => 'submissions', 'title' => 'Form submissions', 'private' => true, 'fields' => array_merge($start, [['name' => 'form', 'title' => 'Form', 'type' => 'text']], $end, $email)]];
+    $account = [['name' => 'account', 'title' => 'Account', 'type' => 'text']];
+    $sources = [['id' => 'submissions', 'title' => 'Form submissions', 'private' => true, 'fields' => array_merge($start, [['name' => 'form', 'title' => 'Form', 'type' => 'text']], $end, $email, $account)]];
     foreach ($this->allForms($ctx) as $f) {
       $own = array_map(function ($q) { return ['name' => $q['name'], 'title' => $this->cut($q['label'], 80), 'type' => in_array($q['type'], ['number', 'date'], true) ? $q['type'] : 'text']; }, $this->questions($f));
-      $sources[] = ['id' => "f-{$f['uuid']}", 'title' => 'Form: ' . $this->cut($f['title'], 100), 'private' => true, 'fields' => array_merge($start, $end, $f['from'] === 'contact' ? $email : [], $own)];
+      $sources[] = ['id' => "f-{$f['uuid']}", 'title' => 'Form: ' . $this->cut($f['title'], 100), 'private' => true, 'fields' => array_merge($start, $end, $f['from'] === 'contact' ? $email : [], $f['from'] === 'signed-in' ? $account : [], $own)];
     }
     return ['title' => 'Forms', 'sources' => $sources];
   }
@@ -566,7 +577,7 @@ class FormsPlugin {
     foreach ($this->newest($this->kept($ctx, $forms)) as $s) {
       $form = $byId[$s['form']] ?? null;
       if (!$form || ($source !== 'submissions' && $source !== "f-{$s['form']}")) { continue; }
-      $record = ['id' => $s['id'], 'title' => $this->nameOf($s, $form), 'form' => $form['title'], 'created' => $s['at'], 'page' => $s['pageTitle'] ?? '', 'email' => $s['email'] ?? ''];
+      $record = ['id' => $s['id'], 'title' => $this->nameOf($s, $form), 'form' => $form['title'], 'created' => $s['at'], 'page' => $s['pageTitle'] ?? '', 'email' => $s['email'] ?? '', 'account' => $s['account'] ?? ''];
       foreach ($this->questions($form) as $q) { $v = $s['values'][$q['name']] ?? null; $record[$q['name']] = $q['type'] === 'number' ? $v : $this->shown($v); }
       $records[] = $record;
     }

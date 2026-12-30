@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS àti JavaScript àdáni",
+  "plugin.description": "Ó ń fi CSS àti JavaScript ti ojúlé náà fúnra rẹ̀ kún gbogbo ojú-ewé. Títan-án àti fífipamọ́ méjèèjì ń béèrè pé kí o jẹ́rìí sí i pé ìwọ ni.",
+  "plugin.staticFallback": "Àwọn ẹ̀dà àìyípadà ń fi ohun tó wà níbẹ̀ nígbà ìtẹ̀jáde tó kẹ́yìn hàn.",
+  "admin.panel.title": "CSS àti JavaScript àdáni",
+  "admin.panel.group": "Ìrísí",
+  "dashboard.custom-code-menu.label": "CSS àti JavaScript àdáni"
+}

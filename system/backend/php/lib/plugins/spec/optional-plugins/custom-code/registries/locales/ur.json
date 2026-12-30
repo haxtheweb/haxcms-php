@@ -1,0 +1,8 @@
+{
+  "plugin.title": "حسب ضرورت CSS اور JavaScript",
+  "plugin.description": "سائٹ کا اپنا CSS اور JavaScript ہر صفحے میں شامل کرتا ہے۔ اسے آن کرنے اور محفوظ کرنے، دونوں پر آپ سے تصدیق مانگی جاتی ہے کہ یہ آپ ہی ہیں۔",
+  "plugin.staticFallback": "جامد نقول وہ دکھاتی ہیں جو آخری اشاعت کے وقت موجود تھا۔",
+  "admin.panel.title": "حسب ضرورت CSS اور JavaScript",
+  "admin.panel.group": "ظاہری شکل",
+  "dashboard.custom-code-menu.label": "حسب ضرورت CSS اور JavaScript"
+}
