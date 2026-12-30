@@ -279,6 +279,118 @@ paths:
           description: One-time sign-in links are turned off on this deployment
         "429":
           description: Too many failed attempts from this client
+  /system/api/v1/session/assurance:
+    get:
+      tags:
+        - session
+      operationId: sessionAssurance
+      summary: Say what proof the signed-in account can give for a fresh sign-in check
+      description: >
+        A fresh sign-in check protects sensitive actions (haxtheweb/issues#3505):
+        someone already signed in proves again that it is them and gets a
+        nonce for one named action. This says which kinds of proof the account
+        has. The caller is identified by a real access token and that user's
+        own request token. Returns 404 where the check is not offered: on
+        HAXiam deployments, where identity is handled upstream, and where the
+        server lets requests in without an access token (the no-login runner).
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The proof this account can give
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      methods:
+                        type: array
+                        items:
+                          type: string
+                          enum: [password]
+                      passkeyCount:
+                        type: integer
+                      passkeysAvailable:
+                        type: boolean
+                      expiresInSeconds:
+                        type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+  /system/api/v1/session/reauthenticate:
+    post:
+      tags:
+        - session
+      operationId: sessionReauthenticate
+      summary: Check the signed-in account's password again and issue a nonce for one action
+      description: >
+        Answers a nonce for the named scope (for example `custom-code.save`).
+        A protected route asks for it in the `X-HAXCMS-Reauthentication`
+        header. The nonce belongs to this user and this scope, lasts 60
+        seconds and is accepted once. A wrong password counts against the same
+        limit as session/login and answers 429 with Retry-After once that
+        limit is reached. Returns 404 where the check is not offered (see
+        session/assurance).
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scope, password]
+              properties:
+                scope:
+                  type: string
+                  maxLength: 96
+                  pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+                password:
+                  type: string
+                  format: password
+                  maxLength: 1024
+      responses:
+        "200":
+          description: A nonce for the scope
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      nonce:
+                        type: string
+                      scope:
+                        type: string
+                      expiresAt:
+                        type: integer
+                        description: When the nonce stops being accepted, in milliseconds since the epoch
+                      expiresInSeconds:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+        "429":
+          description: Too many failed attempts for this account or client
   /system/api/v1/session/refresh:
     get:
       tags:

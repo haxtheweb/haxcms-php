@@ -565,6 +565,9 @@ class HAXCMSPluginSystem
                 'settings' => self::pluginSettings($found['dirs'], $siteRef, $config),
                 // which plugins site owners are offered; the engine refuses a site enable of one it leaves out
                 'sitePlugins' => self::readSitePlugins($config),
+                // what this deployment does not have though its target does (spec/14): no fresh sign-in check on
+                // HAXiam, so a plugin that needs one cannot be turned on here
+                'lacks' => self::deploymentLacks(),
             ]);
             self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own']);
             foreach ($carried['warnings'] as $text) {
@@ -633,6 +636,7 @@ class HAXCMSPluginSystem
                 'settings' => self::pluginSettings($found['dirs'], null, $config),
                 // the system list says, per plugin, whether sites are offered it (spec/03)
                 'sitePlugins' => self::readSitePlugins($config),
+                'lacks' => self::deploymentLacks(),
             ]);
             self::$hosts[$key] = $h;
         }
@@ -1241,6 +1245,31 @@ class HAXCMSPluginSystem
      * $opts['options'] are its enable choices (spec/03): checked by the engine (400 when refused), kept on its record
      * and answered back. $opts['everySite'] on a system enable turns it on site by site instead (enableEverySite).
      */
+    /** What this deployment does not have though its target provides it (spec/14). */
+    public static function deploymentLacks()
+    {
+        include_once dirname(__FILE__) . '/../HAXCMSReauthentication.php';
+        $haxcms = $GLOBALS['HAXCMS'] ?? null;
+        // a web request on HAXiam has no fresh sign-in check; the command line is its own target, which has none
+        return is_object($haxcms) && \MagicLinkService::isHaxiamDeployment($haxcms) ? ['reauthentication'] : [];
+    }
+
+    /**
+     * The scope of the fresh sign-in check that turning this plugin on asks for (spec/03, haxtheweb/issues#3505):
+     * `<id>.enable` when its manifest says `reauthentication.enable`, otherwise null. The route checks the caller's
+     * nonce for it and passes it to enable() as $opts['reauth']; a caller with none (a Kit, an import) leaves the
+     * plugin off.
+     */
+    public static function enableReauthScope($site, $id, array $opts = [])
+    {
+        if (!is_string($id) || !preg_match(self::ID, $id)) {
+            return null;
+        }
+        $h = $site ? self::host($site, $opts) : self::systemHost($opts);
+        $p = $h ? $h->get($id) : null;
+        return $p ? HAXCMSPluginEngine::enableReauthOf($p->manifest) : null;
+    }
+
     public static function enable($site, $id, array $opts = [])
     {
         if (!is_string($id) || !preg_match(self::ID, $id)) {
@@ -1266,7 +1295,11 @@ class HAXCMSPluginSystem
         // already on: nothing runs again, and the choices it was turned on with stay (choosing again is off and on)
         $already = $p->status === 'active' || $p->status === 'inactive';
         $given = $opts['options'] ?? null;
-        $r = $already ? ['status' => 200] : $h->enable($id, ['options' => is_array($given) && !($given && array_is_list($given)) ? $given : null]);
+        $r = $already ? ['status' => 200] : $h->enable($id, [
+            'options' => is_array($given) && !($given && array_is_list($given)) ? $given : null,
+            // the fresh sign-in check the caller proved, when the plugin asks for one (spec/03)
+            'reauth' => is_string($opts['reauth'] ?? null) ? $opts['reauth'] : null,
+        ]);
         if ($r['status'] !== 200) {
             return $r;
         }
