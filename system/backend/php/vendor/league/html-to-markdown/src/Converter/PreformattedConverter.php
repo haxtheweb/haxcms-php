@@ -26,7 +26,15 @@ class PreformattedConverter implements ConverterInterface, ConfigurationAwareInt
             return RawHtml::fromCode($this->getContent($element), 'pre');
         }
 
-        return $this->convertToFencedCodeBlock($element) . "\n\n";
+        $codeBlock = $this->convertToFencedCodeBlock($element);
+        $markdown  = Backticks::withReliableEnd($codeBlock);
+
+        // Some parsers would take the items after this one for part of an HTML block, or the marker for an underline
+        if ($markdown !== $codeBlock && $element->isDescendantOf('li')) {
+            $markdown = '<wbr>' . $markdown;
+        }
+
+        return $markdown . "\n\n";
     }
 
     private function getContent(ElementInterface $element): string
@@ -36,17 +44,20 @@ class PreformattedConverter implements ConverterInterface, ConfigurationAwareInt
 
     private function convertToFencedCodeBlock(ElementInterface $element): string
     {
-        $preContent = $this->getContent($element);
+        // Markdown ends a line at any of these, but whatever is around this only indents or prefixes lines ending in `\n`
+        $preContent = \str_replace(["\r\n", "\r"], "\n", $this->getContent($element));
 
         // A newline right after the <pre> start tag is not part of the content (HTML spec), but the parser keeps it.
         // Not done in getContent(), as a <pre> kept as raw HTML gets this newline dropped when it is rendered.
-        $preContent = \preg_replace('/^(?:\r\n|\r|\n)/', '', $preContent);
+        $preContent = \preg_replace('/^\n/', '', $preContent);
         \assert($preContent !== null);
 
         // A nested code tag has already been converted into a fenced code block, so there's nothing more to convert
         $trimmedContent = \trim($preContent);
         if ($this->isFencedCodeBlock($trimmedContent)) {
-            return $trimmedContent;
+            $hasCustomFence = $this->config !== null && $this->config->getOption(Backticks::HAS_CUSTOM_FENCE) === true;
+
+            return $hasCustomFence ? $trimmedContent : Backticks::withFenceLanguage($trimmedContent);
         }
 
         // If the execution reaches this point it means it's just a pre tag, with no code tag nested
@@ -55,10 +66,6 @@ class PreformattedConverter implements ConverterInterface, ConfigurationAwareInt
         if ($preContent === '') {
             return "```\n```";
         }
-
-        // Normalizing new lines
-        $preContent = \preg_replace('/\r\n|\r|\n/', "\n", $preContent);
-        \assert(\is_string($preContent));
 
         // Ensure there's a newline at the end
         if (\strrpos($preContent, "\n") !== \strlen($preContent) - \strlen("\n")) {
@@ -72,12 +79,13 @@ class PreformattedConverter implements ConverterInterface, ConfigurationAwareInt
 
     private function isFencedCodeBlock(string $markdown): bool
     {
-        if (\preg_match('/^(`{3,})[^`\n]*\n(.*\n)?\1\z/s', $markdown, $matches) !== 1) {
+        // Some parsers would take a line with a `|` in it as the start of a table instead, depending on the next line
+        if (\preg_match('/^(`{3,})[^`|\n]*\n(.*\n)?\1\z/s', $markdown, $matches) !== 1) {
             return false;
         }
 
         // Anything else containing a fence of its own would end the block early
-        return Backticks::longestRun($matches[2] ?? '') < \strlen($matches[1]);
+        return \strlen($matches[1]) <= Backticks::MAX_FENCE_LENGTH && Backticks::longestRun($matches[2] ?? '') < \strlen($matches[1]);
     }
 
     /**

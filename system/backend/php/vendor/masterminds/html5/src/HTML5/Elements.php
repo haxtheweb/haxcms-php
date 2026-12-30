@@ -71,6 +71,12 @@ class Elements
      */
     const BLOCK_ONLY_INLINE = 128;
 
+    // From 13.1.2: "pre", "listing", "textarea"
+    /**
+     * Indicates that a newline immediately after the start tag is not part of the content.
+     */
+    const IGNORE_FIRST_NEWLINE = 256;
+
     /**
      * Elements with optional end tags that cause auto-closing of previous and parent tags,
      * as example most of the table related tags, see https://www.w3.org/TR/html401/struct/tables.html
@@ -170,7 +176,7 @@ class Elements
         'output' => 65, // NORMAL | BLOCK_TAG
         'p' => 209, // NORMAL | AUTOCLOSE_P | BLOCK_TAG | BLOCK_ONLY_INLINE
         'param' => 9, // NORMAL | VOID_TAG
-        'pre' => 81, // NORMAL | AUTOCLOSE_P | BLOCK_TAG
+        'pre' => 337, // NORMAL | AUTOCLOSE_P | BLOCK_TAG | IGNORE_FIRST_NEWLINE
         'progress' => 1,
         'q' => 1,
         'rp' => 1,
@@ -192,7 +198,7 @@ class Elements
         'table' => 65, // NORMAL | BLOCK_TAG
         'tbody' => 1,
         'td' => 1,
-        'textarea' => 5, // NORMAL | TEXT_RCDATA
+        'textarea' => 261, // NORMAL | TEXT_RCDATA | IGNORE_FIRST_NEWLINE
         'tfoot' => 65, // NORMAL | BLOCK_TAG
         'th' => 1,
         'thead' => 1,
@@ -214,12 +220,12 @@ class Elements
         'frameset' => 1,
         'center' => 16,
         'dir' => 16,
-        'listing' => 16, // AUTOCLOSE_P
+        'listing' => 272, // AUTOCLOSE_P | IGNORE_FIRST_NEWLINE
         'plaintext' => 48, // AUTOCLOSE_P | TEXT_PLAINTEXT
         'applet' => 0,
         'marquee' => 0,
         'isindex' => 8, // VOID_TAG
-        'xmp' => 20, // AUTOCLOSE_P | VOID_TAG | RAW_TEXT
+        'xmp' => 18, // AUTOCLOSE_P | RAW_TEXT
         'noembed' => 2, // RAW_TEXT
         );
 
@@ -508,6 +514,60 @@ class Elements
     }
 
     /**
+     * Test if a start tag ends SVG and MathML content, see "the rules for parsing tokens in foreign content".
+     *
+     * @param string $name       The lower case name of the element.
+     * @param array  $attributes The attributes of the start tag.
+     *
+     * @return bool
+     */
+    public static function isForeignContentBreakout($name, $attributes = array())
+    {
+        if ('font' === $name) {
+            return isset($attributes['color']) || isset($attributes['face']) || isset($attributes['size']);
+        }
+
+        return isset(static::$foreignContentBreakout[$name]);
+    }
+
+    /**
+     * Test if the content of a MathML element is parsed as HTML, except for mglyph and malignmark.
+     *
+     * @param string $name The name of the element.
+     *
+     * @return bool
+     */
+    public static function isMathMlTextIntegrationPoint($name)
+    {
+        return in_array(strtolower($name), array('mi', 'mo', 'mn', 'ms', 'mtext'), true);
+    }
+
+    /**
+     * Test if the content of an SVG or MathML element is parsed as HTML.
+     *
+     * @param bool        $isSvg    True for an SVG element, false for a MathML one.
+     * @param string      $name     The name of the element.
+     * @param string|null $encoding The "encoding" attribute of the element.
+     *
+     * @return bool
+     */
+    public static function isHtmlIntegrationPoint($isSvg, $name, $encoding = null)
+    {
+        $name = strtolower($name);
+        if ($isSvg) {
+            return 'foreignobject' === $name || 'desc' === $name || 'title' === $name;
+        }
+
+        if ('annotation-xml' === $name) {
+            $encoding = strtolower((string) $encoding);
+
+            return 'text/html' === $encoding || 'application/xhtml+xml' === $encoding;
+        }
+
+        return static::isMathMlTextIntegrationPoint($name);
+    }
+
+    /**
      * Test if an element is a valid html5 element.
      *
      * @param string $name The name of the element.
@@ -636,4 +696,56 @@ class Elements
 
         return $name;
     }
+
+    /**
+     * The HTML start tags which end SVG and MathML content.
+     *
+     * @var array
+     */
+    private static $foreignContentBreakout = array(
+        'b' => true,
+        'big' => true,
+        'blockquote' => true,
+        'body' => true,
+        'br' => true,
+        'center' => true,
+        'code' => true,
+        'dd' => true,
+        'div' => true,
+        'dl' => true,
+        'dt' => true,
+        'em' => true,
+        'embed' => true,
+        'h1' => true,
+        'h2' => true,
+        'h3' => true,
+        'h4' => true,
+        'h5' => true,
+        'h6' => true,
+        'head' => true,
+        'hr' => true,
+        'i' => true,
+        'img' => true,
+        'li' => true,
+        'listing' => true,
+        'menu' => true,
+        'meta' => true,
+        'nobr' => true,
+        'ol' => true,
+        'p' => true,
+        'pre' => true,
+        'ruby' => true,
+        's' => true,
+        'small' => true,
+        'span' => true,
+        'strong' => true,
+        'strike' => true,
+        'sub' => true,
+        'sup' => true,
+        'table' => true,
+        'tt' => true,
+        'u' => true,
+        'ul' => true,
+        'var' => true,
+    );
 }

@@ -16,17 +16,17 @@ class Scanner
     /**
      * The string data we're parsing.
      */
-    private $data;
+    private string $data;
 
     /**
      * The current integer byte position we are in $data.
      */
-    private $char;
+    private int $char;
 
     /**
      * Length of $data; when $char === $data, we are at the end-of-file.
      */
-    private $EOF;
+    private int $EOF;
 
     /**
      * Cached byte offset, line and column of the last position lookup.
@@ -34,9 +34,9 @@ class Scanner
      * Lets currentLine() and columnOffset() advance from the previous lookup
      * instead of rescanning the input from the start for every parse error.
      */
-    private $posChar = 0;
-    private $posLine = 1;
-    private $posColumn = 0;
+    private int $posChar = 0;
+    private int $posLine = 1;
+    private int $posColumn = 0;
 
     /**
      * Parse errors.
@@ -73,6 +73,23 @@ class Scanner
     }
 
     /**
+     * Consume the chars matching a regular expression at the current position.
+     *
+     * @param string $pattern A pattern anchored with "\G".
+     *
+     * @return string[]|null The match and its groups, or null if there is none and nothing was consumed.
+     */
+    public function matchPattern($pattern)
+    {
+        if (1 !== preg_match($pattern, $this->data, $match, 0, $this->char)) {
+            return null;
+        }
+        $this->char += strlen($match[0]);
+
+        return $match;
+    }
+
+    /**
      * Check if upcomming chars match the given sequence.
      *
      * This will read the stream for the $sequence. If it's
@@ -95,6 +112,63 @@ class Scanner
         $portion = substr($this->data, $this->char, strlen($sequence));
 
         return $caseSensitive ? $portion === $sequence : 0 === strcasecmp($portion, $sequence);
+    }
+
+    /**
+     * Find the next occurrence of a sequence. Does not advance the scanner.
+     *
+     * @param string $sequence
+     *
+     * @return int|false The position of the sequence, or false if there is none.
+     */
+    public function find($sequence)
+    {
+        return strpos($this->data, $sequence, $this->char);
+    }
+
+    /**
+     * Get the data between two positions.
+     *
+     * @param int $start
+     * @param int $end
+     *
+     * @return string
+     */
+    public function slice($start, $end)
+    {
+        return (string) substr($this->data, $start, $end - $start);
+    }
+
+    /**
+     * Check if the upcoming characters are an end tag for the given tag name.
+     *
+     * The name must be followed by whitespace, "/" or ">", so "</style >" and
+     * "</style/>" match but "</styles>" does not. Does not advance the scanner.
+     *
+     * @param string $name          The tag name.
+     * @param bool   $caseSensitive
+     *
+     * @return bool
+     */
+    public function endTagMatches($name, $caseSensitive = true)
+    {
+        // Most "<" are not followed by "/"; rule those out without a substring.
+        $slash = $this->char + 1;
+        if (!isset($this->data[$slash]) || '/' !== $this->data[$slash] || '<' !== $this->data[$this->char]) {
+            return false;
+        }
+
+        $len = strlen($name) + 2;
+        $portion = substr($this->data, $this->char, $len + 1);
+        if (strlen($portion) <= $len) {
+            return false;
+        }
+
+        $matches = $caseSensitive
+            ? 0 === substr_compare($portion, $name, 2, $len - 2)
+            : 0 === substr_compare($portion, $name, 2, $len - 2, true);
+
+        return $matches && false !== strpos("\t\n\f />", $portion[$len]);
     }
 
     /**
@@ -263,10 +337,8 @@ class Scanner
 
     /**
      * Move the cached line/column forward to the given byte offset.
-     *
-     * @param int $offset
      */
-    private function advancePosition($offset)
+    private function advancePosition(int $offset): void
     {
         if ($offset < $this->posChar) {
             $this->posChar = 0;
@@ -350,12 +422,8 @@ class Scanner
 
     /**
      * Replace linefeed characters according to the spec.
-     *
-     * @param $data
-     *
-     * @return string
      */
-    private function replaceLinefeeds($data)
+    private function replaceLinefeeds(string $data): string
     {
         /*
          * U+000D CARRIAGE RETURN (CR) characters and U+000A LINE FEED (LF) characters are treated specially.
@@ -387,7 +455,7 @@ class Scanner
      * @return mixed Index or false if no match is found. You should use strong
      *               equality when checking the result, since index could be 0.
      */
-    private function doCharsUntil($bytes, $max = null)
+    private function doCharsUntil($bytes, ?int $max = null)
     {
         if ($this->char >= $this->EOF) {
             return false;
@@ -418,7 +486,7 @@ class Scanner
      *
      * @return string
      */
-    private function doCharsWhile($bytes, $max = null)
+    private function doCharsWhile($bytes, ?int $max = null)
     {
         if ($this->char >= $this->EOF) {
             return false;

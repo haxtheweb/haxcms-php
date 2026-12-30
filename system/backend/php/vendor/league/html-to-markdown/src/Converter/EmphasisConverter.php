@@ -10,6 +10,7 @@ use League\HTMLToMarkdown\ConfigurationAwareInterface;
 use League\HTMLToMarkdown\Element;
 use League\HTMLToMarkdown\ElementInterface;
 use League\HTMLToMarkdown\EmphasisNeighbors;
+use League\HTMLToMarkdown\LineStart;
 use League\HTMLToMarkdown\NoBreakSpaces;
 use League\HTMLToMarkdown\PreConverterInterface;
 
@@ -45,9 +46,10 @@ class EmphasisConverter implements ConverterInterface, ConfigurationAwareInterfa
      */
     public function preConvert(ElementInterface $element): void
     {
-        // The first of the run has already taken in the rest
+        // The first of the run has already taken in the rest. A converter extending this one can have tags without a name
+        // here, just like any other element, which would all be taken for the same kind.
         $tag = $this->getNormTag($element);
-        if (! $element instanceof Element || $this->getNormTag($element->getPreviousSibling()) === $tag) {
+        if (! $element instanceof Element || $tag === '' || $this->getNormTag($element->getPreviousSibling()) === $tag) {
             return;
         }
 
@@ -92,10 +94,10 @@ class EmphasisConverter implements ConverterInterface, ConfigurationAwareInterfa
             return $start === \strlen($spaced) ? $this->withoutKeptBreaks($element, $value) : $value;
         }
 
-        $end      = (int) $matches[0][1];
-        $leading  = \substr($spaced, 0, $start);
-        $content  = \substr($value, $start, $end - $start);
-        $trailing = \substr($spaced, $end);
+        $end      = $matches[0][1];
+        $leading  = (string) \substr($spaced, 0, $start);
+        $content  = (string) \substr($value, $start, $end - $start);
+        $trailing = (string) \substr($spaced, $end);
         if ($content === '') {
             return $value;
         }
@@ -111,7 +113,20 @@ class EmphasisConverter implements ConverterInterface, ConfigurationAwareInterfa
 
         // Kept as HTML if the delimiters wouldn't be recognized next to what's around them, such as in `**Note:**text`
         if (! $this->config->getOption('strip_tags') && ! (new EmphasisNeighbors($this->config))->allowDelimiters($element, $leading, $content, $trailing, $style)) {
+            // Alone on the first line of a paragraph, the tag would start an HTML block. Some parsers count these as whitespace
+            // after it, depending on the language they're written in.
+            \preg_match('~^[\s\x00-\x1F\x{FEFF}]*+~u', $content, $matches);
+            $prefix .= $matches[0] ?? '';
+            $content = (string) \substr($content, \strlen($matches[0] ?? ''));
+            if ($content === '') {
+                return $prefix . $suffix;
+            }
+
             return $prefix . '<' . $element->getTagName() . '>' . $content . '</' . $element->getTagName() . '>' . $suffix;
+        }
+
+        if (\trim($style) === '' && LineStart::endsInDashes($content . $trailing)) {
+            $suffix = "\n\n";
         }
 
         return $prefix . $style . $content . $style . $suffix;
@@ -119,7 +134,8 @@ class EmphasisConverter implements ConverterInterface, ConfigurationAwareInterfa
 
     /**
      * With nothing but whitespace and breaks kept as HTML in it, there are no delimiters for those to be inside of,
-     * so they're turned back into line breaks, unless they're still inside of other emphasis
+     * so they're turned back into line breaks, unless they're still inside of other emphasis,
+     * or of a heading, which those would end
      */
     private function withoutKeptBreaks(ElementInterface $element, string $value): string
     {
@@ -127,7 +143,7 @@ class EmphasisConverter implements ConverterInterface, ConfigurationAwareInterfa
             return $value;
         }
 
-        if (! $element instanceof Element || $element->getLevelsInside($this->getSupportedTags()) > 0) {
+        if (! $element instanceof Element || $element->getLevelsInside($this->getSupportedTags()) > 0 || HeaderConverter::getHeadingAround($element) !== null) {
             return $value;
         }
 

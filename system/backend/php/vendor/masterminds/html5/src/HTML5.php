@@ -23,8 +23,17 @@ class HTML5
         // Whether the serializer should aggressively encode all characters as entities.
         'encode_entities' => false,
 
+        // Whether the serializer should write processing instructions unchanged. Only for trusted documents.
+        'raw_processing_instructions' => false,
+
         // Prevents the parser from automatically assigning the HTML5 namespace to the DOM document.
         'disable_html_ns' => false,
+
+        // How deeply the parser may nest elements. 0 for no limit.
+        'max_nesting_depth' => 512,
+
+        // Throw an \OverflowException instead, when the document is nested deeper than that.
+        'throw_on_max_nesting_depth' => false,
     );
 
     protected $errors = array();
@@ -196,6 +205,9 @@ class HTML5
      *                                 - encode_entities: Text written to the output is escaped by default and not all
      *                                 entities are encoded. If this is set to true all entities will be encoded.
      *                                 Defaults to false.
+     *                                 - raw_processing_instructions: By default ">" is written as "&gt;" in processing
+     *                                 instructions, as browsers would end them there. Set this to true to write them
+     *                                 unchanged, only for trusted documents. Defaults to false.
      */
     public function save($dom, $file, $options = array())
     {
@@ -228,6 +240,9 @@ class HTML5
      *                       - encode_entities: Text written to the output is escaped by default and not all
      *                       entities are encoded. If this is set to true all entities will be encoded.
      *                       Defaults to false.
+     *                       - raw_processing_instructions: By default ">" is written as "&gt;" in processing
+     *                       instructions, as browsers would end them there. Set this to true to write them
+     *                       unchanged, only for trusted documents. Defaults to false.
      *
      * @return string A HTML5 documented generated from the DOM.
      */
