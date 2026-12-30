@@ -646,6 +646,28 @@ class SiteImportPluginTest extends TestCase
         }
     }
 
+    /** haxtheweb/issues#3585: a zip of zips as an upload, its files copied out of the inner ones */
+    public function testANotionExportIsReadAsOneAndItsFilesCopiedOutOfTheZipsInIt(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/optional-plugins/importer-notion-export');
+        HAXCMSPluginSystem::reset();
+        $zip = (string) file_get_contents($this->spec . '/optional-plugins/importer-notion-export/tests/fixtures/garden.zip');
+        $this->upload('Export-0f0f0f0f.zip', $zip);
+        $count = $this->inspect('notion-export');
+        $this->assertSame(['pages' => 6, 'files' => 4], $count['data']['kinds'], json_encode($count));
+        $this->upload('Export-0f0f0f0f.zip', $zip);
+        $data = $this->import('notion-export', [])['data'];
+        $this->assertSame(['garden-handbook', 'watering', 'blocks-bits', 'plants', 'plants/bean', 'plants/sage'], array_column($data['items'], 'slug'), json_encode($data));
+        $names = array_keys($data['files']);
+        sort($names);
+        $this->assertSame(['50-25-plan.pdf', 'can.png', 'cover-photo.png', 'rain.mp3'], $names);
+        $this->assertSame('ID3 made up', file_get_contents($data['files']['rain.mp3']));
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
+        foreach ($data['files'] as $staged) {
+            unlink($staged);
+        }
+    }
+
     public function testTheSiteNameAnUploadGives(): void
     {
         $this->assertSame('field-notes', haxcmsImportNameFromUpload('field-notes.zip'));
