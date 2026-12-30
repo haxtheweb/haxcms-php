@@ -107,12 +107,12 @@ if (!function_exists('haxcmsInstallerStatusEscape')) {
 }
 if (!function_exists('haxcmsInstallerPasswordMeetsPolicy')) {
   // Policy mirrors the front-end checklist in <hax-app-installer> step 3:
-  // at least 8 characters, one uppercase letter, one lowercase letter, one
+  // at least 12 characters, one uppercase letter, one lowercase letter, one
   // number, and one symbol. Keeping front-end and back-end in sync prevents
   // the wizard enabling submit for a password the backend then rejects.
   function haxcmsInstallerPasswordMeetsPolicy($password)
   {
-    if (!is_string($password) || strlen($password) < 8) {
+    if (!is_string($password) || strlen($password) < 12) {
       return false;
     }
     if (!preg_match('/[a-z]/', $password)) {
@@ -844,14 +844,14 @@ if ($op === 'advance') {
       $pass = $password;
       if (!haxcmsInstallerPasswordMeetsPolicy($pass)) {
         $failed = true;
-        $failedMessages[] = 'POST-supplied password does not meet the minimum policy (8+ chars, at least one uppercase letter, one lowercase letter, one number, and one symbol).';
+        $failedMessages[] = 'POST-supplied password does not meet the minimum policy (12 or more characters, at least one uppercase letter, one lowercase letter, one number, and one symbol).';
       }
     } else if ($password !== '') {
       // Wizard-supplied optional password
       $pass = $password;
       if (!haxcmsInstallerPasswordMeetsPolicy($pass)) {
         $failed = true;
-        $failedMessages[] = 'Password does not meet the minimum policy (8+ chars, at least one uppercase letter, one lowercase letter, one number, and one symbol).';
+        $failedMessages[] = 'Password does not meet the minimum policy (12 or more characters, at least one uppercase letter, one lowercase letter, one number, and one symbol).';
       }
     } else {
       $pass = haxcmsInstallerGeneratePassword();

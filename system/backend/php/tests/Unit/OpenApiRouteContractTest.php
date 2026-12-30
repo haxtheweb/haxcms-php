@@ -276,6 +276,9 @@ class OpenApiRouteContractTest extends TestCase
             'post:v1/session/login',
             'post:v1/session/logout',
             'post:v1/session/magic-link',
+            // someone who is locked out asks for a link by email: always the
+            // same answer, and the link is only in the message (SEC-MAIL)
+            'post:v1/session/magic-link/request',
             'post:v1/session/refresh',
         );
         sort($expected);

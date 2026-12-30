@@ -18,6 +18,19 @@ class Element implements ElementInterface
     /** @var SiblingPositionCache|null */
     private $siblingPositions;
 
+    private const MAX_TEXTS = 200;
+
+    /**
+     * Text nodes looked at recently, and the ends of their values, as many elements can come after the same ones and
+     * getting a value copies all of it. They're grouped by parent, and only kept until that's converted as well.
+     *
+     * @var array<int, array{\DOMNode, array<int, array{\DOMNode, string}>}>
+     */
+    private static $texts = [];
+
+    /** @var int */
+    private static $textCount = 0;
+
     private const BLOCKS = [
         'blockquote' => true,
         'body' => true,
@@ -95,11 +108,155 @@ class Element implements ElementInterface
      */
     public function getPrecedingSiblingValues(): iterable
     {
+        $parent = $this->node->parentNode;
+        if ($parent === null) {
+            return;
+        }
+
         for ($sibling = $this->node->previousSibling; $sibling !== null; $sibling = $sibling->previousSibling) {
             // Anything else was never converted, such as the declarations before the root element
             if ($sibling->nodeType === XML_TEXT_NODE) {
-                yield $sibling->textContent;
+                yield self::getEndOfText($sibling, $parent);
             }
+        }
+    }
+
+    private static function getEndOfText(\DOMNode $node, \DOMNode $parent): string
+    {
+        // These can't be reused by other nodes while these are remembered
+        $parentId = \spl_object_id($parent);
+        $id       = \spl_object_id($node);
+        if (isset(self::$texts[$parentId][1][$id])) {
+            return self::$texts[$parentId][1][$id][1];
+        }
+
+        $text = $node->textContent;
+        if ($text === '') {
+            return '';
+        }
+
+        if (self::$textCount >= self::MAX_TEXTS) {
+            self::swapTexts();
+        }
+
+        $text = PrecedingMarkdown::shorten($text);
+        if (! isset(self::$texts[$parentId])) {
+            self::$texts[$parentId] = [$parent, []];
+        }
+
+        self::$texts[$parentId][1][$id] = [$node, $text];
+        self::$textCount++;
+
+        return $text;
+    }
+
+    /**
+     * Replaces what is remembered, so that a conversion inside of another one doesn't make that one start over
+     *
+     * @internal
+     *
+     * @param array{array<int, array{\DOMNode, array<int, array{\DOMNode, string}>}>, int} $state
+     *
+     * @return array{array<int, array{\DOMNode, array<int, array{\DOMNode, string}>}>, int} The previous state
+     */
+    public static function swapTexts(array $state = [[], 0]): array
+    {
+        $previous = [self::$texts, self::$textCount];
+
+        [self::$texts, self::$textCount] = $state;
+
+        return $previous;
+    }
+
+    private static function forgetTextsIn(\DOMNode $parent): void
+    {
+        $id = \spl_object_id($parent);
+        if (! isset(self::$texts[$id])) {
+            return;
+        }
+
+        self::$textCount -= \count(self::$texts[$id][1]);
+        unset(self::$texts[$id]);
+    }
+
+    /**
+     * Escapes a `!` at the end of what was output for the nearest earlier sibling with any output, unless it is escaped already
+     *
+     * @internal
+     *
+     * @param bool $mightNotBeParsed Whether this might be where Markdown isn't parsed, so that a backslash could show
+     *
+     * @return array{int, bool}|null Set where nothing but whitespace and then backslashes was output before the `!`, so that
+     *                               any before the parent may count as well: how many there are now, and whether one was added
+     */
+    public function escapePrecedingExclamationMark(bool $mightNotBeParsed): ?array
+    {
+        for ($sibling = $this->node->previousSibling; $sibling !== null && $sibling->nodeType === XML_TEXT_NODE; $sibling = $sibling->previousSibling) {
+            $markdown = $sibling->textContent;
+            if ($markdown === '') {
+                continue;
+            }
+
+            if (\substr($markdown, -1) !== '!') {
+                break;
+            }
+
+            $markdown                  = (string) \substr($markdown, 0, -1);
+            [$backslashes, $isAtStart] = self::countBackslashesBefore($sibling, $markdown);
+
+            $isAdded = $backslashes % 2 === 0;
+            if ($isAdded) {
+                $sibling->nodeValue = $markdown . ($mightNotBeParsed ? '&#33;' : '\\!');
+                if ($this->node->parentNode !== null) {
+                    self::forgetTextsIn($this->node->parentNode);
+                }
+            }
+
+            if ($mightNotBeParsed) {
+                return null;
+            }
+
+            return $isAtStart ? [$backslashes + (int) $isAdded, $isAdded] : null;
+        }
+
+        return null;
+    }
+
+    /**
+     * @internal
+     *
+     * @return array{int, bool} How many backslashes end what was output for the earlier siblings, and whether nothing but
+     *                          whitespace, which the parent might trim, was output before them
+     */
+    public function countPrecedingBackslashes(): array
+    {
+        return self::countBackslashesBefore($this->node, '');
+    }
+
+    /**
+     * Only a whole run of backslashes says whether the last one is itself escaped, and it can span several siblings
+     *
+     * @return array{int, bool}
+     */
+    private static function countBackslashesBefore(\DOMNode $node, string $markdown): array
+    {
+        $backslashes = 0;
+        $isCounting  = true;
+        while (true) {
+            if ($isCounting) {
+                $trimmed      = \rtrim($markdown, '\\');
+                $backslashes += \strlen($markdown) - \strlen($trimmed);
+                $markdown     = $trimmed;
+                $isCounting   = $markdown === '';
+            }
+
+            $isBlank = \trim($markdown) === '';
+            $node    = $node->previousSibling;
+            if (! $isBlank || $node === null || $node->nodeType !== XML_TEXT_NODE) {
+                return [$backslashes, $isBlank && $node === null];
+            }
+
+            $markdown = $node->textContent;
         }
     }
 
@@ -120,6 +277,16 @@ class Element implements ElementInterface
     }
 
     /**
+     * @internal
+     */
+    public function removeChildren(): void
+    {
+        while ($this->node->firstChild !== null) {
+            $this->node->removeChild($this->node->firstChild);
+        }
+    }
+
+    /**
      * Moves the children of the given element to the end of this one, and takes it out of the document
      *
      * @internal
@@ -131,6 +298,36 @@ class Element implements ElementInterface
         }
 
         $element->detach();
+    }
+
+    /**
+     * Replaces any elements with the given names inside of this one with their contents, other than those in a block or code
+     *
+     * @internal
+     *
+     * @param string[] $tagNames
+     */
+    public function unwrapDescendants(array $tagNames): void
+    {
+        $child = $this->node->firstChild;
+        while ($child !== null) {
+            if (\in_array($child->nodeName, $tagNames, true)) {
+                $next = $child->firstChild ?? $child->nextSibling;
+                while ($child->firstChild !== null) {
+                    $this->node->insertBefore($child->firstChild, $child);
+                }
+
+                (new self($child))->detach();
+                $child = $next;
+                continue;
+            }
+
+            if ($child->nodeName !== 'code' && ! RawHtml::isBlockTag($child->nodeName)) {
+                (new self($child))->unwrapDescendants($tagNames);
+            }
+
+            $child = $child->nextSibling;
+        }
     }
 
     public function hasChildren(): bool
@@ -249,6 +446,9 @@ class Element implements ElementInterface
 
         $markdownNode = $this->node->ownerDocument->createTextNode($markdown);
         $this->node->parentNode->insertBefore($markdownNode, $this->node);
+
+        // Nothing inside of it can be looked at from here on
+        self::forgetTextsIn($this->node);
 
         $this->detach();
     }

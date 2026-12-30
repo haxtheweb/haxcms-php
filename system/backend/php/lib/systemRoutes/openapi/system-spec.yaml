@@ -279,6 +279,41 @@ paths:
           description: One-time sign-in links are turned off on this deployment
         "429":
           description: Too many failed attempts from this client
+  /system/api/v1/session/magic-link/request:
+    post:
+      tags:
+        - session
+      operationId: sessionMagicLinkRequest
+      summary: Email a one-time sign-in link
+      description: >
+        Sends a link to the confirmed email address of the named account. The
+        answer is always the same 202, so it does not say whether there is such
+        an account. The link is only in the message, never in the answer. 404
+        where no link can be sent: mail is not set up, no account has a
+        confirmed address, or links are turned off.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username]
+              properties:
+                username:
+                  type: string
+                  description: The user name, or the confirmed email address
+      responses:
+        "202":
+          description: The request was taken
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: No sign-in link can be sent from this deployment
   /system/api/v1/session/assurance:
     get:
       tags:
@@ -676,6 +711,150 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           description: No such passkey, or the check is not offered
+  /system/api/v1/user/email:
+    get:
+      tags:
+        - session
+      operationId: userEmail
+      summary: The signed-in account's email address
+      description: >
+        `email` is the confirmed address, `pending` one still waiting for its
+        code. `mailReady` says whether HAXcms can send mail at all.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The address
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+    post:
+      tags:
+        - session
+      operationId: userEmailSet
+      summary: Send a code to a new email address
+      description: >
+        Asks for a nonce for the scope `user.email`. The address counts once
+        user/email/verify gets the code; until then the one before it stays.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `user.email`
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 254
+      responses:
+        "200":
+          description: A code was sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "429":
+          description: Too many messages were sent to this address or from this install
+        "502":
+          description: The mail server could not be reached or refused the message
+    delete:
+      tags:
+        - session
+      operationId: userEmailRemove
+      summary: Remove the account's email address
+      description: >
+        Asks for a nonce for the scope `user.email`. No sign-in link can be sent
+        to this account after that.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `user.email`
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+  /system/api/v1/user/email/verify:
+    post:
+      tags:
+        - session
+      operationId: userEmailVerify
+      summary: Confirm an email address with its code
+      description: >
+        A code lasts 15 minutes and takes five tries.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code:
+                  type: string
+                  pattern: "^[0-9 ]{6,12}$"
+      responses:
+        "200":
+          description: Confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
   /system/api/v1/session/refresh:
     get:
       tags:
@@ -2305,6 +2484,135 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /system/api/v1/configuration/mail:
+    get:
+      tags:
+        - settings
+      operationId: getMailSettings
+      summary: Return the mail server settings
+      description: >
+        Everything but the password; `hasPassword` says whether one is saved.
+        `testTo` is where a test message goes.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Mail settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailSettingsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+    patch:
+      tags:
+        - settings
+      operationId: saveMailSettings
+      summary: Set the mail server
+      description: >
+        Asks for a nonce for the scope `system.mail`. Changing the server, port
+        or user name forgets the saved password, so it has to be sent again.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `system.mail`
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mailSettings]
+              properties:
+                mailSettings:
+                  $ref: "#/components/schemas/MailSettings"
+      responses:
+        "200":
+          description: Mail settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailSettingsResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+    delete:
+      tags:
+        - settings
+      operationId: removeMailSettings
+      summary: Stop sending mail and forget the server
+      description: >
+        Asks for a nonce for the scope `system.mail`.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `system.mail`
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Mail settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailSettingsResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+  /system/api/v1/configuration/mail/test:
+    post:
+      tags:
+        - settings
+      operationId: testMailSettings
+      summary: Send a test message
+      description: >
+        Goes to the signed-in account's confirmed address, or to the From
+        address; the request can not name one.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: Sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "429":
+          description: Too many messages were sent to this address or from this install
+        "502":
+          description: The mail server could not be reached or refused the message
   /system/api/v1/configuration/schema-files/operations:
     post:
       tags:
@@ -5235,6 +5543,81 @@ components:
       in: header
       name: X-HAXCMS-Site-Token
   schemas:
+    MailSettings:
+      type: object
+      properties:
+        host:
+          type: string
+          maxLength: 253
+        port:
+          type: integer
+          minimum: 1
+          maximum: 65535
+        security:
+          type: string
+          enum: [starttls, tls, none]
+          description: With `none`, a user name is only accepted for a server on this same machine
+        username:
+          type: string
+          maxLength: 254
+        fromAddress:
+          type: string
+          format: email
+        fromName:
+          type: string
+          maxLength: 120
+        replyTo:
+          type: string
+        address:
+          type: string
+          format: uri
+          description: Where this HAXcms answers; every link in a message starts with it
+        password:
+          type: string
+          format: password
+          maxLength: 1024
+          writeOnly: true
+          description: Leave out to keep the saved one
+    MailSettingsResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+        data:
+          type: object
+          properties:
+            host:
+              type: string
+              maxLength: 253
+            port:
+              type: integer
+              minimum: 1
+              maximum: 65535
+            security:
+              type: string
+              enum: [starttls, tls, none]
+              description: With `none`, a user name is only accepted for a server on this same machine
+            username:
+              type: string
+              maxLength: 254
+            fromAddress:
+              type: string
+              format: email
+            fromName:
+              type: string
+              maxLength: 120
+            replyTo:
+              type: string
+            address:
+              type: string
+              format: uri
+              description: Where this HAXcms answers; every link in a message starts with it
+            hasPassword:
+              type: boolean
+            ready:
+              type: boolean
+            testTo:
+              type: string
     PasskeyRegistration:
       type: object
       required: [id, response]

@@ -165,8 +165,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 10 chars but no number, no uppercase, no symbol.
-        $this->assertFalse($this->callPolicy('abcdefghij'));
+        // long enough, but no number, no uppercase, no symbol.
+        $this->assertFalse($this->callPolicy('abcdefghijkl'));
     }
 
     public function testPolicyRejectsNumbersOnly(): void
@@ -174,8 +174,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 10 chars but no letter.
-        $this->assertFalse($this->callPolicy('1234567890'));
+        // long enough, but no letter.
+        $this->assertFalse($this->callPolicy('123456789012'));
     }
 
     public function testPolicyRejectsNoSymbol(): void
@@ -183,8 +183,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 9 chars, upper + lower + number, but no symbol.
-        $this->assertFalse($this->callPolicy('GoodPass1'));
+        // long enough, upper + lower + number, but no symbol.
+        $this->assertFalse($this->callPolicy('GoodPassword1'));
     }
 
     public function testPolicyRejectsNoUppercase(): void
@@ -192,8 +192,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 8 chars, lower + number + symbol, but no uppercase.
-        $this->assertFalse($this->callPolicy('goodpa1!'));
+        // long enough, lower + number + symbol, but no uppercase.
+        $this->assertFalse($this->callPolicy('goodpassword1!'));
     }
 
     public function testPolicyRejectsNoLowercase(): void
@@ -201,8 +201,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 8 chars, upper + number + symbol, but no lowercase.
-        $this->assertFalse($this->callPolicy('GOODPA1!'));
+        // long enough, upper + number + symbol, but no lowercase.
+        $this->assertFalse($this->callPolicy('GOODPASSWORD1!'));
     }
 
     public function testPolicyRejectsNoNumber(): void
@@ -210,8 +210,8 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 9 chars, upper + lower + symbol, but no number.
-        $this->assertFalse($this->callPolicy('GoodPass!'));
+        // long enough, upper + lower + symbol, but no number.
+        $this->assertFalse($this->callPolicy('GoodPassword!'));
     }
 
     public function testPolicyAcceptsCompliantPassword(): void
@@ -219,8 +219,10 @@ PHP;
         if ($this->isAlreadyInstalled()) {
             $this->markTestSkipped('Repo already installed; install.php guard redirects away before functions load.');
         }
-        // 8 chars (boundary), upper + lower + number + symbol.
-        $this->assertTrue($this->callPolicy('GoodPa1!'));
+        // 12 characters (boundary), upper + lower + number + symbol.
+        $this->assertTrue($this->callPolicy('GoodPasswo1!'));
+        // one short of it
+        $this->assertFalse($this->callPolicy('GoodPassw1!'));
     }
 
     public function testGeneratedPasswordMeetsPolicy(): void

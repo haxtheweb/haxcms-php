@@ -1602,10 +1602,8 @@ class SanitizeContent
      * On PHP 8.3 the tree comes from the parser this backend ships, or
      * from libxml's HTML4 parser when that library is missing. Reshape the
      * parts that HAX content meets so the tree is the one an HTML5 parser
-     * (browsers, haxcms-nodejs, PHP 8.4) builds: the newline an HTML5
-     * parser drops after <pre>/<listing>/<textarea>, HTML5 void elements
-     * libxml put content inside, and the <tbody> implied around a table's
-     * rows.
+     * (browsers, haxcms-nodejs, PHP 8.4) builds: HTML5 void elements libxml
+     * put content inside, and the <tbody> implied around a table's rows.
      */
     private static function reshapeLibxmlTree($rootNode)
     {
@@ -1650,7 +1648,6 @@ class SanitizeContent
                     }
                 }
             }
-            self::dropLeadingNewline($child);
             if (in_array($name, self::TABLE_PART_ELEMENTS, true) && !self::insideTableOrTemplate($child)) {
                 // an HTML5 parser ignores table tags outside a table
                 $next = $child->nextSibling;
@@ -1863,6 +1860,12 @@ class SanitizeContent
         libxml_use_internal_errors($originalUseInternalErrors);
         if (!$loaded) {
             return null;
+        }
+        // the newline right after <pre>, <listing> and <textarea>: every
+        // HTML5 parser above drops it while reading, libxml's does not
+        $body = self::getBodyElement($dom);
+        if ($body !== null) {
+            self::dropLeadingNewlines($body);
         }
         return $dom;
     }

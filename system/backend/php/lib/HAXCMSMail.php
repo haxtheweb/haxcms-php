@@ -1,0 +1,398 @@
+<?php
+/**
+ * Mail delivery (haxtheweb/issues#3579): one SMTP server for the install, set
+ * in system settings, and one way to send through it.
+ * Parity with haxcms-nodejs src/lib/mail.js.
+ *
+ * Security (SEC-MAIL): the rules this file keeps.
+ *   - Nothing is sent until someone has set it up, and nothing is set up on
+ *     HAXiam, where a deployment decides this for everyone.
+ *   - The SMTP password is kept in private system config, never sent back by
+ *     any route, and only ever given to the server it was entered for:
+ *     changing the server, port or user name forgets it.
+ *   - A user name and password never travel over a connection that is not
+ *     encrypted, except to this same machine.
+ *   - From is the install's own address. A line break in an address, name or
+ *     subject is refused, so no header can be added.
+ *   - Every link starts with the address saved here, never the request's Host.
+ *   - Sending is limited per recipient and for the whole install, and the log
+ *     that counts it holds no address, only a keyed hash.
+ */
+include_once dirname(__FILE__) . '/HAXCMSReauthentication.php';
+include_once dirname(__FILE__) . '/MagicLinkService.php';
+include_once dirname(__FILE__) . '/SystemConfigStore.php';
+include_once dirname(__FILE__) . '/../vendor/autoload.php';
+
+class HAXCMSMail
+{
+    const MAIL_KEY = 'mail';
+    const SECURITY = array('starttls', 'tls', 'none');
+    const TIMEOUT_SECONDS = 15;
+    const WINDOW_SECONDS = 900;
+    const PER_RECIPIENT = 3;
+    const PER_INSTALL = 60;
+    const EMAIL = '/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/D';
+    const HOST = '/^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/D';
+    // any control character, so also a line break
+    const CONTROL = '/[\x00-\x1f\x7f]|\xe2\x80[\xa8\xa9]/';
+
+    /** @var callable|null tests put one here, so no test sends real mail */
+    public static $capture = null;
+
+    public static function isEmail($value)
+    {
+        return is_string($value) && strlen($value) <= 254 && preg_match(self::EMAIL, $value) === 1;
+    }
+
+    /** Where mail can be set up at all. */
+    public static function isOffered($haxcms)
+    {
+        return is_object($haxcms) && !MagicLinkService::isHaxiamDeployment($haxcms);
+    }
+
+    public static function readSettings($haxcms)
+    {
+        $empty = array(
+            'host' => '',
+            'port' => 587,
+            'security' => 'starttls',
+            'username' => '',
+            'password' => '',
+            'fromAddress' => '',
+            'fromName' => '',
+            'replyTo' => '',
+            'address' => '',
+        );
+        try {
+            $saved = SystemConfigStore::storage($haxcms, 'secret-config')->read(self::MAIL_KEY);
+        }
+        catch (Exception $e) {
+            $saved = null;
+        }
+        $saved = is_object($saved) ? json_decode((string) json_encode($saved), true) : $saved;
+        return is_array($saved) ? array_merge($empty, $saved) : $empty;
+    }
+
+    private static function isSetUp($settings)
+    {
+        return $settings['host'] !== '' && $settings['fromAddress'] !== '' && $settings['address'] !== '';
+    }
+
+    /** Whether mail can be sent right now. */
+    public static function isAvailable($haxcms)
+    {
+        return self::isOffered($haxcms) && self::isSetUp(self::readSettings($haxcms));
+    }
+
+    /** The settings as a person sees them: everything but the password. */
+    public static function describe($haxcms)
+    {
+        $settings = self::readSettings($haxcms);
+        $hasPassword = $settings['password'] !== '';
+        unset($settings['password']);
+        $settings['hasPassword'] = $hasPassword;
+        $settings['ready'] = self::isOffered($haxcms) && self::isSetUp($settings);
+        return $settings;
+    }
+
+    /** The install's address as links start with it, or '' when it is not one. */
+    private static function cleanAddress($value)
+    {
+        $url = parse_url($value);
+        if (
+            !is_array($url) ||
+            !isset($url['scheme'], $url['host']) ||
+            !in_array(strtolower($url['scheme']), array('http', 'https'), true) ||
+            preg_match('/^[A-Za-z0-9.-]+$/D', $url['host']) !== 1 ||
+            isset($url['user']) || isset($url['pass']) || isset($url['query']) || isset($url['fragment']) ||
+            preg_match('/[\s"<>\\\\?#]/', $value) === 1
+        ) {
+            return '';
+        }
+        $scheme = strtolower($url['scheme']);
+        $port = isset($url['port']) && $url['port'] !== ($scheme === 'https' ? 443 : 80) ? ':' . $url['port'] : '';
+        return $scheme . '://' . strtolower($url['host']) . $port . rtrim(isset($url['path']) ? $url['path'] : '', '/') . '/';
+    }
+
+    /**
+     * Check what someone wants to save against what is saved.
+     * @return array 'settings', or 'field': the one that is wrong
+     */
+    public static function checkSettings($input, $current)
+    {
+        $given = is_array($input) ? $input : array();
+        $text = function ($name, $max) use ($given, $current) {
+            $value = array_key_exists($name, $given) ? $given[$name] : $current[$name];
+            return is_string($value) && preg_match('//u', $value) === 1 &&
+                strlen($value) <= $max && preg_match(self::CONTROL, $value) !== 1
+                ? trim($value)
+                : null;
+        };
+        $port = array_key_exists('port', $given) ? $given['port'] : $current['port'];
+        $next = array(
+            'host' => $text('host', 253),
+            'port' => is_int($port) || (is_string($port) && preg_match('/^[0-9]{1,5}$/D', $port) === 1) ? (int) $port : 0,
+            'security' => $text('security', 16),
+            'username' => $text('username', 254),
+            'fromAddress' => $text('fromAddress', 254),
+            'fromName' => $text('fromName', 120),
+            'replyTo' => $text('replyTo', 254),
+            'address' => $text('address', 500),
+        );
+        if ($next['host'] === null || preg_match(self::HOST, $next['host']) !== 1) {
+            return array('field' => 'host');
+        }
+        if ($next['port'] < 1 || $next['port'] > 65535) {
+            return array('field' => 'port');
+        }
+        if (!in_array($next['security'], self::SECURITY, true)) {
+            return array('field' => 'security');
+        }
+        if ($next['username'] === null) {
+            return array('field' => 'username');
+        }
+        if (!self::isEmail($next['fromAddress'])) {
+            return array('field' => 'fromAddress');
+        }
+        if ($next['fromName'] === null) {
+            return array('field' => 'fromName');
+        }
+        if ($next['replyTo'] !== '' && !self::isEmail($next['replyTo'])) {
+            return array('field' => 'replyTo');
+        }
+        $next['address'] = self::cleanAddress((string) $next['address']);
+        if ($next['address'] === '') {
+            return array('field' => 'address');
+        }
+        // the saved password only ever goes to the server it was entered for
+        $sameServer = $next['host'] === $current['host'] &&
+            $next['port'] === $current['port'] &&
+            $next['username'] === $current['username'];
+        $typed = isset($given['password']) && is_string($given['password']) ? $given['password'] : '';
+        if (strlen($typed) > 1024 || strpos($typed, "\0") !== false || preg_match('//u', $typed) !== 1) {
+            return array('field' => 'password');
+        }
+        $next['password'] = $typed !== '' ? $typed : ($sameServer ? $current['password'] : '');
+        if ($next['username'] === '') {
+            $next['password'] = '';
+        }
+        elseif ($next['password'] === '') {
+            return array('field' => 'password');
+        }
+        if (
+            $next['security'] === 'none' &&
+            $next['username'] !== '' &&
+            !in_array(strtolower($next['host']), array('localhost', '127.0.0.1'), true)
+        ) {
+            return array('field' => 'security');
+        }
+        return array('settings' => $next);
+    }
+
+    public static function saveSettings($haxcms, $settings)
+    {
+        SystemConfigStore::storage($haxcms, 'secret-config')->write(self::MAIL_KEY, $settings);
+    }
+
+    /** Stop sending mail and forget the server. */
+    public static function clearSettings($haxcms)
+    {
+        SystemConfigStore::storage($haxcms, 'secret-config')->write(self::MAIL_KEY, new stdClass());
+    }
+
+    public static function getLogPath($haxcms)
+    {
+        return dirname(HAXCMSReauthentication::getStorePath($haxcms)) . '/mailLog.json';
+    }
+
+    /**
+     * Count one message of a kind to a recipient, or say no.
+     * Security (SEC-MAIL, SEC-RATELIMIT): a log that can't be read or written
+     * says no.
+     */
+    private static function takeTurn($haxcms, $kind, $to)
+    {
+        $seconds = time();
+        $who = rtrim(strtr(base64_encode(hash_hmac(
+            'sha256',
+            "haxcms-mail-log\n" . $kind . "\n" . strtolower($to),
+            $haxcms->privateKey . $haxcms->salt,
+            true
+        )), '+/', '-_'), '=');
+        try {
+            return HAXCMSReauthentication::withStoreLock($haxcms, function () use ($haxcms, $seconds, $who) {
+                $path = self::getLogPath($haxcms);
+                $sent = array();
+                if (file_exists($path)) {
+                    $parsed = json_decode((string) @file_get_contents($path), true);
+                    if (!is_array($parsed) || !isset($parsed['sent']) || !is_array($parsed['sent'])) {
+                        return false;
+                    }
+                    $sent = $parsed['sent'];
+                }
+                $recent = array();
+                $mine = 0;
+                foreach ($sent as $one) {
+                    if (is_array($one) && isset($one['at'], $one['who']) && is_int($one['at']) && $one['at'] > $seconds - self::WINDOW_SECONDS) {
+                        $recent[] = $one;
+                        $mine += $one['who'] === $who ? 1 : 0;
+                    }
+                }
+                if (count($recent) >= self::PER_INSTALL || $mine >= self::PER_RECIPIENT) {
+                    return false;
+                }
+                $recent[] = array('at' => $seconds, 'who' => $who);
+                ConfigStorage::writeFileAtomic($path, json_encode(array('sent' => $recent)), 0600, 0700);
+                return true;
+            });
+        }
+        catch (Exception $e) {
+            return false;
+        }
+    }
+
+    private static function escape($value)
+    {
+        return htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    /** One of the messages in mail-messages.json, filled in. */
+    public static function compose($kind, $values)
+    {
+        $messages = json_decode((string) file_get_contents(dirname(__FILE__) . '/mail-messages.json'), true);
+        $replace = array();
+        foreach ($values as $name => $value) {
+            $replace['{' . $name . '}'] = (string) $value;
+        }
+        $text = array();
+        $html = array();
+        foreach ($messages[$kind]['lines'] as $line) {
+            $filled = strtr($line, $replace);
+            $escaped = self::escape($filled);
+            $text[] = $filled;
+            if ($line === '{link}') {
+                $html[] = '<p><a href="' . $escaped . '">' . $escaped . '</a></p>';
+            }
+            elseif ($line === '{code}') {
+                $html[] = '<p style="font-size:28px;font-weight:bold;letter-spacing:4px">' . $escaped . '</p>';
+            }
+            else {
+                $html[] = '<p>' . $escaped . '</p>';
+            }
+        }
+        $subject = strtr($messages[$kind]['subject'], $replace);
+        return array(
+            'subject' => $subject,
+            'text' => implode("\n\n", $text) . "\n",
+            'html' => '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' . self::escape($subject) .
+                '</title></head><body style="font-family:sans-serif;font-size:16px;line-height:1.5">' .
+                implode('', $html) . '</body></html>',
+        );
+    }
+
+    private static function deliver($settings, $message)
+    {
+        if (is_callable(self::$capture)) {
+            call_user_func(self::$capture, $message, $settings);
+            return;
+        }
+        $transport = new \Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport(
+            $settings['host'],
+            $settings['port'],
+            $settings['security'] === 'tls'
+        );
+        $transport->setAutoTls($settings['security'] === 'starttls');
+        $transport->setRequireTls($settings['security'] === 'starttls');
+        $stream = $transport->getStream();
+        if ($stream instanceof \Symfony\Component\Mailer\Transport\Smtp\Stream\SocketStream) {
+            $stream->setTimeout(self::TIMEOUT_SECONDS);
+        }
+        if ($settings['username'] !== '') {
+            $transport->setUsername($settings['username']);
+            $transport->setPassword($settings['password']);
+        }
+        $email = (new \Symfony\Component\Mime\Email())
+            ->from(new \Symfony\Component\Mime\Address($message['from']['address'], $message['from']['name']))
+            ->to(new \Symfony\Component\Mime\Address($message['to']))
+            ->subject($message['subject'])
+            ->text($message['text'])
+            ->html($message['html']);
+        if ($message['replyTo'] !== '') {
+            $email->replyTo(new \Symfony\Component\Mime\Address($message['replyTo']));
+        }
+        $email->getHeaders()->addTextHeader('Auto-Submitted', 'auto-generated');
+        try {
+            $transport->send($email);
+        }
+        finally {
+            $transport->stop();
+        }
+    }
+
+    // what went wrong, in one word, with nothing of the server's own answer
+    private static function reasonFor($error)
+    {
+        $text = $error->getMessage();
+        if (stripos($text, 'authenticat') !== false || in_array($error->getCode(), array(530, 534, 535, 538), true)) {
+            return 'auth';
+        }
+        if (preg_match('/TLS|SSL|certificate/i', $text) === 1) {
+            return 'tls';
+        }
+        if ($error instanceof \Symfony\Component\Mailer\Exception\UnexpectedResponseException && $error->getCode() >= 400) {
+            return 'refused';
+        }
+        return 'connect';
+    }
+
+    /** How the person's site is named in a message: its host and path. */
+    private static function siteLabel($address)
+    {
+        return rtrim(preg_replace('/^https?:\/\//', '', $address), '/');
+    }
+
+    /**
+     * Send one of the messages in mail-messages.json. Never throws.
+     * @param string $kind signIn | verify | test
+     * @param string $to one address, from saved config or an account
+     * @param array|callable $values what the message fills in; a function is
+     *   only called once the message may be sent
+     * @return array ok, and reason: '' | off | recipient | limit | auth | tls |
+     *   refused | connect
+     */
+    public static function send($haxcms, $kind, $to, $values = array())
+    {
+        $settings = self::readSettings($haxcms);
+        if (!self::isOffered($haxcms) || !self::isSetUp($settings)) {
+            return array('ok' => false, 'reason' => 'off');
+        }
+        if (!self::isEmail($to)) {
+            return array('ok' => false, 'reason' => 'recipient');
+        }
+        if (!self::takeTurn($haxcms, $kind, $to)) {
+            return array('ok' => false, 'reason' => 'limit');
+        }
+        $site = self::siteLabel($settings['address']);
+        try {
+            $filled = is_callable($values) ? call_user_func($values) : $values;
+            $message = self::compose($kind, array_merge(array('site' => $site), $filled));
+            if (preg_match(self::CONTROL, $message['subject']) === 1) {
+                return array('ok' => false, 'reason' => 'refused');
+            }
+            self::deliver($settings, array_merge($message, array(
+                'from' => array(
+                    'name' => $settings['fromName'] !== '' ? $settings['fromName'] : $site,
+                    'address' => $settings['fromAddress'],
+                ),
+                'to' => $to,
+                'replyTo' => $settings['replyTo'],
+            )));
+            return array('ok' => true, 'reason' => '');
+        }
+        catch (Throwable $e) {
+            $reason = self::reasonFor($e);
+            error_log('HAXCMS: a message could not be sent (' . $reason . ')');
+            return array('ok' => false, 'reason' => $reason);
+        }
+    }
+}

@@ -199,7 +199,7 @@ entities:
   secret-config:
     type: secret-config
     scope: system
-    description: A system setting document that holds secrets (third-party API keys), one JSON file per declared key under the system _config; written owner-only and never served by an entity route
+    description: A system setting document that holds secrets (third-party API keys, the mail server), one JSON file per declared key under the system _config; written owner-only and never served by an entity route
     primaryKey: key
     uniqueKeys: [key]
     requiredFields: [key]
@@ -211,12 +211,26 @@ entities:
       # keys have always lived; its own location, so it never shares one
       # with the config entity
       location: "settings/{key}Keys.json"
-      keys: [api]
+      # key "mail" is settings/mailKeys.json: the SMTP server and its password
+      keys: [api, mail]
       secret: true
       valueSchemas:
         api:
           type: object
           additionalProperties: { type: string, maxLength: 4096 }
+        mail:
+          type: object
+          additionalProperties: false
+          properties:
+            host: { type: string, maxLength: 253 }
+            port: { type: integer, minimum: 1, maximum: 65535 }
+            security: { type: string, enum: [starttls, tls, none] }
+            username: { type: string, maxLength: 254 }
+            password: { type: string, maxLength: 1024 }
+            fromAddress: { type: string, maxLength: 254 }
+            fromName: { type: string, maxLength: 120 }
+            replyTo: { type: string, maxLength: 254 }
+            address: { type: string, maxLength: 500 }
     supportedOperations: [load, save]
     formats: [json]
     auth: internal

@@ -43,6 +43,8 @@ class Tokenizer
     protected $textMode = 0; // TEXTMODE_NORMAL;
     protected $untilTag = null;
 
+    private $noCdataEnd = false;
+
     const CONFORMANT_XML = 'xml';
     const CONFORMANT_HTML = 'html';
     protected $mode = self::CONFORMANT_HTML;
@@ -126,26 +128,26 @@ class Tokenizer
 
         // Parse tag
         if ('<' === $tok) {
-            // Any buffered text data can go out now.
-            $this->flushBuffer();
-
             $tok = $this->scanner->next();
 
-            if (false === $tok) {
-                // end of string
-                $this->parseError('Illegal tag opening');
-            } elseif ('!' === $tok) {
+            if ('!' === $tok) {
+                $this->flushBuffer();
                 $this->markupDeclaration();
             } elseif ('/' === $tok) {
+                $this->flushBuffer();
                 $this->endTag();
             } elseif ('?' === $tok) {
+                $this->flushBuffer();
                 $this->processingInstruction();
             } elseif ($this->is_alpha($tok)) {
+                $this->flushBuffer();
                 $this->tagName();
             } else {
                 $this->parseError('Illegal tag opening');
-                // TODO is this necessary ?
-                $this->characterData();
+                $this->text('<');
+                $this->scanner->unconsume();
+
+                return;
             }
 
             $tok = $this->scanner->current();
@@ -252,8 +254,21 @@ class Tokenizer
             return $this->text($tok);
         }
 
-        $sequence = '</' . $this->untilTag . '>';
-        $txt = $this->readUntilSequence($sequence);
+        $txt = '';
+        while (false !== $this->scanner->current()) {
+            $txt .= $this->scanner->charsUntil('<');
+            if ($this->scanner->endTagMatches($this->untilTag, false)) {
+                $this->events->text($txt);
+                $this->setTextMode(0);
+
+                return $this->endTag();
+            }
+            $txt .= $this->scanner->current();
+            $this->scanner->consume();
+        }
+
+        // If we get here, we hit the EOF.
+        $this->parseError('Unexpected EOF during text read.');
         $this->events->text($txt);
         $this->setTextMode(0);
 
@@ -277,7 +292,7 @@ class Tokenizer
         $txt = '';
 
         $caseSensitive = !Elements::isHtml5Element($this->untilTag);
-        while (false !== $tok && !('<' == $tok && ($this->scanner->sequenceMatches($sequence, $caseSensitive)))) {
+        while (false !== $tok && !('<' == $tok && $this->scanner->endTagMatches($this->untilTag, $caseSensitive))) {
             if ('&' == $tok) {
                 $txt .= $this->decodeCharacterReference();
                 $tok = $this->scanner->current();
@@ -331,7 +346,7 @@ class Tokenizer
 
         // FINISH
         $this->parseError('Expected <!--, <![CDATA[, or <!DOCTYPE. Got <!%s', $tok);
-        $this->bogusComment('<!');
+        $this->bogusComment();
 
         return true;
     }
@@ -352,14 +367,28 @@ class Tokenizer
         // -> parse error
         if (!$this->is_alpha($tok)) {
             $this->parseError("Expected tag name, got '%s'", $tok);
-            if ("\0" == $tok || false === $tok) {
+            // "</" at the end of the input is text.
+            if (false === $tok) {
+                $this->buffer('</');
+
+                return true;
+            }
+            if ("\0" == $tok) {
                 return false;
             }
 
-            return $this->bogusComment('</');
+            // An end tag without a name, "</>", is ignored.
+            if ('>' == $tok) {
+                $this->scanner->consume();
+
+                return true;
+            }
+
+            return $this->bogusComment();
         }
 
-        $name = $this->scanner->charsUntil("\n\f \t>");
+        // A "/" ends the tag name, as in a start tag: "</br/>" closes "br".
+        $name = $this->scanner->charsUntil("\n\f \t/>");
         $name = self::CONFORMANT_XML === $this->mode ? $name : strtolower($name);
         // Trash whitespace.
         $this->scanner->whitespace();
@@ -383,21 +412,21 @@ class Tokenizer
     protected function tagName()
     {
         // We know this is at least one char.
-        $name = $this->scanner->charsWhile(':_-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz');
+        $name = $this->scanner->charsWhile(':_.-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz');
+        // A "<" does not end a tag name (8.2.4.10): "<a<script>" opens no script element.
+        if ('<' === $this->scanner->current()) {
+            $this->parseError("Unexpected '<' inside of tag name.");
+            $name .= $this->scanner->charsUntil("\n\f \t/>");
+        }
         $name = self::CONFORMANT_XML === $this->mode ? $name : strtolower($name);
         $attributes = array();
         $selfClose = false;
 
-        // Handle attribute parse exceptions here so that we can
-        // react by trying to build a sensible parse tree.
-        try {
-            do {
-                $this->scanner->whitespace();
-                $this->attribute($attributes);
-            } while (!$this->isTagEnd($selfClose));
-        } catch (ParseError $e) {
-            $selfClose = false;
-        }
+        do {
+            $this->scanner->whitespace();
+            $this->simpleAttributes($attributes);
+            $this->attribute($attributes);
+        } while (!$this->isTagEnd($selfClose));
 
         $mode = $this->events->startTag($name, $attributes, $selfClose);
 
@@ -408,6 +437,26 @@ class Tokenizer
         $this->scanner->consume();
 
         return true;
+    }
+
+    /**
+     * Consume the attributes written in the most common way: name="value", with an ASCII name
+     * and no character reference in the value.
+     *
+     * This is a shortcut to speed up parsing. It stops at the first attribute written in any
+     * other way, which is left to attribute().
+     *
+     * @param string[] $attributes
+     */
+    private function simpleAttributes(array &$attributes)
+    {
+        while (null !== $match = $this->scanner->matchPattern('/\G([a-zA-Z][a-zA-Z0-9_:-]*+)="([^"&\0]*+)"[ \n\t\f]*+/')) {
+            $name = strtolower($match[1]);
+            // The first one wins, also when it has no value.
+            if (!array_key_exists($name, $attributes)) {
+                $attributes[$name] = $match[2];
+            }
+        }
     }
 
     /**
@@ -456,22 +505,12 @@ class Tokenizer
      * @param string[] $attributes
      *
      * @return bool
-     *
-     * @throws ParseError
      */
     protected function attribute(&$attributes)
     {
         $tok = $this->scanner->current();
         if ('/' == $tok || '>' == $tok || false === $tok) {
             return false;
-        }
-
-        if ('<' == $tok) {
-            $this->parseError("Unexpected '<' inside of attributes list.");
-            // Push the < back onto the stack.
-            $this->scanner->unconsume();
-            // Let the caller figure out how to handle this.
-            throw new ParseError('Start tag inside of attribute.');
         }
 
         $name = strtolower($this->scanner->charsUntil("/>=\n\f\t "));
@@ -633,13 +672,12 @@ class Tokenizer
      * Consume malformed markup as if it were a comment.
      * 8.2.4.44.
      *
-     * The spec requires that the ENTIRE tag-like thing be enclosed inside of
-     * the comment. So this will generate comments like:
+     * The comment holds the text after the "<!", "</" or "<" up to the next
+     * ">", so "</+foo>" gives the comment "+foo", serialized as
+     * &lt;!--+foo--&gt;.
      *
-     * &lt;!--&lt/+foo&gt;--&gt;
-     *
-     * @param string $leading Prepend any leading characters. This essentially
-     *                        negates the need to backtrack, but it's sort of a hack.
+     * @param string $leading Characters already consumed after the "<!", "</" or "<".
+     *                        This essentially negates the need to backtrack, but it's sort of a hack.
      *
      * @return bool
      */
@@ -649,10 +687,6 @@ class Tokenizer
         $tokens = $this->scanner->charsUntil('>');
         if (false !== $tokens) {
             $comment .= $tokens;
-        }
-        $tok = $this->scanner->current();
-        if (false !== $tok) {
-            $comment .= $tok;
         }
 
         $this->flushBuffer();
@@ -683,6 +717,16 @@ class Tokenizer
             return true;
         }
 
+        // <!--->. Abruptly closed empty comment, handled like <!-->.
+        if ('-' == $tok && '>' == $this->scanner->peek()) {
+            // Parse error. Emit an empty comment token.
+            $this->parseError("Expected comment data, got '->'");
+            $this->events->comment('');
+            $this->scanner->consume(2);
+
+            return true;
+        }
+
         // Replace NULL with the replacement char.
         if ("\0" == $tok) {
             $tok = UTF8Utils::FFFD;
@@ -690,6 +734,11 @@ class Tokenizer
         while (!$this->isCommentEnd()) {
             $comment .= $tok;
             $tok = $this->scanner->next();
+        }
+
+        // At the end of the input, a "-", "--" or "--!" that could have started "-->" is not part of the comment.
+        if (false === $this->scanner->current()) {
+            $comment = preg_replace('/(--!|--?)\z/', '', $comment);
         }
 
         $this->events->comment($comment);
@@ -757,7 +806,7 @@ class Tokenizer
             $chars = $this->scanner->charsWhile('DOCTYPEdoctype');
             $this->parseError('Expected DOCTYPE, got %s', $chars);
 
-            return $this->bogusComment('<!' . $chars);
+            return $this->bogusComment($chars);
         }
 
         $this->scanner->whitespace();
@@ -894,30 +943,33 @@ class Tokenizer
      */
     protected function cdataSection()
     {
-        $cdata = '';
         $this->scanner->consume();
 
         $chars = $this->scanner->charsWhile('CDAT');
         if ('CDATA' != $chars || '[' != $this->scanner->current()) {
             $this->parseError('Expected [CDATA[, got %s', $chars);
 
-            return $this->bogusComment('<![' . $chars);
+            return $this->bogusComment('[' . $chars);
         }
 
-        $tok = $this->scanner->next();
-        do {
-            if (false === $tok) {
-                $this->parseError('Unexpected EOF inside CDATA.');
-                $this->bogusComment('<![CDATA[' . $cdata);
+        // Consume [
+        $this->scanner->consume();
 
-                return true;
-            }
-            $cdata .= $tok;
-            $tok = $this->scanner->next();
-        } while (!$this->scanner->sequenceMatches(']]>'));
+        $start = $this->scanner->position();
+        $end = $this->noCdataEnd ? false : $this->scanner->find(']]>');
+        if (false === $end) {
+            // Remember it, so repeated unclosed sections don't search again.
+            $this->noCdataEnd = true;
+            $this->parseError('Unexpected EOF inside CDATA.');
 
-        // Consume ]]>
-        $this->scanner->consume(3);
+            // Like other bogus comments, this one ends at the first ">".
+            return $this->bogusComment('[CDATA[');
+        }
+
+        $cdata = $this->scanner->slice($start, $end);
+
+        // Consume the data and ]]>
+        $this->scanner->consume($end - $start + 3);
 
         $this->events->cdata($cdata);
 
@@ -945,32 +997,34 @@ class Tokenizer
         }
 
         $tok = $this->scanner->next();
+        $start = $this->scanner->position();
         $procName = $this->scanner->getAsciiAlpha();
         $white = $this->scanner->whitespace();
 
         // If not a PI, send to bogusComment.
-        if (0 == strlen($procName) || 0 == $white || false == $this->scanner->current()) {
+        if (0 == strlen($procName) || 0 == $white || false === $this->scanner->current()) {
             $this->parseError("Expected processing instruction name, got $tok");
-            $this->bogusComment('<?' . $tok . $procName);
+            // $tok was not consumed, so slice what was actually read.
+            $this->bogusComment('?' . $this->scanner->slice($start, $this->scanner->position()));
 
             return true;
         }
 
-        $data = '';
-        // As long as it's not the case that the next two chars are ? and >.
-        while (!('?' == $this->scanner->current() && '>' == $this->scanner->peek())) {
-            $data .= $this->scanner->current();
+        $start = $this->scanner->position();
+        $end = $this->scanner->find('?>');
+        if (false === $end) {
+            // Read up to the end first, so the error points there.
+            $data = $this->scanner->remainingChars();
+            $this->parseError('Unexpected EOF in processing instruction.');
+            $this->events->processingInstruction($procName, $data);
 
-            $tok = $this->scanner->next();
-            if (false === $tok) {
-                $this->parseError('Unexpected EOF in processing instruction.');
-                $this->events->processingInstruction($procName, $data);
-
-                return true;
-            }
+            return true;
         }
 
-        $this->scanner->consume(2); // Consume the closing tag
+        $data = $this->scanner->slice($start, $end);
+
+        // Consume the data and the closing tag
+        $this->scanner->consume($end - $start + 2);
         $this->events->processingInstruction($procName, $data);
 
         return true;
@@ -1136,7 +1190,8 @@ class Tokenizer
 
                 // Convert from hex code to char.
                 $hex = $this->scanner->getHex();
-                if (empty($hex)) {
+                // Not empty(): "0" is a valid number.
+                if (false === $hex || '' === $hex) {
                     $this->parseError('Expected &#xHEX;, got &#x%s', $tok);
                     // We unconsume because we don't know what parser rules might
                     // be in effect for the remaining chars. For example. '&#>'
@@ -1152,51 +1207,99 @@ class Tokenizer
             else {
                 // Convert from decimal to char.
                 $numeric = $this->scanner->getNumeric();
-                if (false === $numeric) {
+                if (false === $numeric || '' === $numeric) {
                     $this->parseError('Expected &#DIGITS;, got &#%s', $tok);
-                    $this->scanner->unconsume(2);
+                    $this->scanner->unconsume(1);
 
                     return '&';
                 }
                 $entity = CharacterReference::lookupDecimal($numeric);
             }
+
+            // A missing semicolon after a numeric character reference is a
+            // parse error, but the reference is still consumed.
+            if (';' === $this->scanner->current()) {
+                $this->scanner->consume();
+            } else {
+                $this->parseError('Expected trailing ; after numeric character reference, got %s', $this->scanner->current());
+            }
+
+            return $entity;
         } elseif ('=' === $tok && $inAttribute) {
             return '&';
-        } else { // String entity.
-            // Attempt to consume a string up to a ';'.
-            // [a-zA-Z0-9]+;
-            $cname = $this->scanner->getAsciiAlphaNum();
-            $entity = CharacterReference::lookupName($cname);
+        }
 
-            // When no entity is found provide the name of the unmatched string
-            // and continue on as the & is not part of an entity. The & will
-            // be converted to &amp; elsewhere.
-            if (null === $entity) {
-                if (!$inAttribute || '' === $cname) {
-                    $this->parseError("No match in entity table for '%s'", $cname);
-                }
-                $this->scanner->unconsume($this->scanner->position() - $start);
+        // Named character reference.
+        //
+        // The longest possible match wins: a reference either ends at a
+        // semicolon or, for the legacy names the standard defines without
+        // one, anywhere in the input.
+        $cname = $this->scanner->getAsciiAlphaNum();
+        $cnameLen = strlen($cname);
+        $semiAfterRun = ';' === $this->scanner->current();
+        $entity = null;
+        $matchLen = 0;
+        $withSemi = false;
 
-                return '&';
+        // No name is longer than this, so don't try longer prefixes: that
+        // would take quadratic time on a long alphanumeric run.
+        for ($len = min($cnameLen, CharacterReference::MAX_NAME_LENGTH); $len > 0; --$len) {
+            $candidate = substr($cname, 0, $len);
+            $found = CharacterReference::lookupName($candidate);
+            if (null === $found) {
+                continue;
+            }
+
+            // The semicolon can only be part of the match when the candidate
+            // extends over the whole consumed name, since the characters in
+            // between are alphanumerics and never ';'.
+            $candidateWithSemi = $len === $cnameLen && $semiAfterRun;
+            if ($candidateWithSemi || CharacterReference::isLegacyName($candidate)) {
+                $entity = $found;
+                $matchLen = $len;
+                $withSemi = $candidateWithSemi;
+
+                break;
             }
         }
 
-        // The scanner has advanced the cursor for us.
-        $tok = $this->scanner->current();
+        // When no entity is found provide the name of the unmatched string
+        // and continue on as the & is not part of an entity. The & will
+        // be converted to &amp; elsewhere.
+        if (null === $entity) {
+            if (!$inAttribute || '' === $cname) {
+                $this->parseError("No match in entity table for '%s'", $cname);
+            }
+            $this->scanner->unconsume($this->scanner->position() - $start);
 
-        // We have an entity. We're done here.
-        if (';' === $tok) {
+            return '&';
+        }
+
+        // Put back the part of the consumed name that is not part of the match.
+        $this->scanner->unconsume($cnameLen - $matchLen);
+
+        if ($withSemi) {
             $this->scanner->consume();
 
             return $entity;
         }
 
-        // Failing to match ; means unconsume the entire string.
-        $this->scanner->unconsume($this->scanner->position() - $start);
+        if ($inAttribute) {
+            $next = $this->scanner->current();
 
-        $this->parseError('Expected &ENTITY;, got &ENTITY%s (no trailing ;) ', $tok);
+            // For historical reasons a named reference without a semicolon is
+            // not consumed in attribute values when an alphanumeric or '='
+            // follows it.
+            if ('=' === $next || (is_string($next) && ctype_alnum($next))) {
+                $this->scanner->unconsume($matchLen);
 
-        return '&';
+                return '&';
+            }
+        }
+
+        $this->parseError('Named character reference &%s is missing a trailing ;', substr($cname, 0, $matchLen));
+
+        return $entity;
     }
 
     /**

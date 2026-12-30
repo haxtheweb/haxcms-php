@@ -7,6 +7,10 @@
  *   POST   user/passkeys           { name, credential }
  *   PATCH  user/passkeys/:id       { name }
  *   DELETE user/passkeys/:id                                 user.passkeys
+ *   GET    user/email
+ *   POST   user/email              { email }: sends a code   user.email
+ *   POST   user/email/verify       { code }
+ *   DELETE user/email                                        user.email
  * The scope on the right is the fresh sign-in check the route asks for.
  * Keeping a new passkey asks for none of its own: it answers a challenge that
  * was only handed out after one, and the prompt can take longer than a nonce.
@@ -14,6 +18,7 @@
  */
 // the shared helpers; the route it returns is not used here
 include_once dirname(__FILE__) . '/reauthentication.php';
+include_once dirname(__FILE__) . '/../../HAXCMSAccountEmail.php';
 
 if (!function_exists('haxcmsAccountOk')) {
     function haxcmsAccountOk($data, $extra = array())
@@ -132,25 +137,94 @@ if (!function_exists('haxcmsAccountPasskeys')) {
     }
 }
 
+if (!function_exists('haxcmsAccountMailFailure')) {
+    function haxcmsAccountMailFailure($reason)
+    {
+        $failures = array(
+            'off' => array(409, 'Mail is not set up'),
+            'recipient' => array(400, 'That is not an email address'),
+            'limit' => array(429, 'Too many messages were sent. Try again later'),
+            'auth' => array(502, 'The mail server refused the user name or password'),
+            'tls' => array(502, 'The mail server could not be reached over a secure connection'),
+            'refused' => array(502, 'The mail server refused the message'),
+            'connect' => array(502, 'The mail server could not be reached'),
+        );
+        $failure = isset($failures[$reason]) ? $failures[$reason] : $failures['connect'];
+        return haxcmsReauthenticationFail($failure[0], $failure[1]);
+    }
+}
+if (!function_exists('haxcmsAccountEmail')) {
+    function haxcmsAccountEmail($route, $method, $name, $body)
+    {
+        $haxcms = $GLOBALS['HAXCMS'];
+        $answer = function () use ($haxcms, $name) {
+            return haxcmsAccountOk(array_merge(
+                HAXCMSAccountEmail::describe($haxcms, $name),
+                array('mailReady' => HAXCMSMail::isAvailable($haxcms))
+            ));
+        };
+        if ($method === 'GET') {
+            return $answer();
+        }
+        if ($route === 'v1/user/email/verify') {
+            $code = isset($body['code']) && is_string($body['code']) ? preg_replace('/\s+/', '', $body['code']) : '';
+            return HAXCMSAccountEmail::confirm($haxcms, $name, $code)
+                ? $answer()
+                : haxcmsReauthenticationFail(400, 'That code is not correct or has expired');
+        }
+        $email = '';
+        if ($method === 'POST') {
+            if (!HAXCMSMail::isAvailable($haxcms)) {
+                return haxcmsAccountMailFailure('off');
+            }
+            $email = isset($body['email']) && is_string($body['email']) ? trim($body['email']) : '';
+            if (!HAXCMSMail::isEmail($email)) {
+                return haxcmsAccountMailFailure('recipient');
+            }
+        }
+        if (!HAXCMSReauthentication::check($haxcms, 'user.email')) {
+            return haxcmsReauthenticationRespond(403, HAXCMSReauthentication::requiredResponse('user.email'));
+        }
+        if ($method === 'DELETE') {
+            HAXCMSAccountEmail::remove($haxcms, $name);
+            return $answer();
+        }
+        $sent = HAXCMSAccountEmail::start($haxcms, $name, $email);
+        return $sent['ok'] ? $answer() : haxcmsAccountMailFailure($sent['reason']);
+    }
+}
+if (!function_exists('haxcmsAccountForSignedIn')) {
+    /** Runs $fn($name, $body) for a real account, else answers why not. */
+    function haxcmsAccountForSignedIn($context, $fn)
+    {
+        if (!HAXCMSReauthentication::isAvailable($GLOBALS['HAXCMS'])) {
+            return haxcmsReauthenticationUnknownRoute($context);
+        }
+        $signedIn = haxcmsReauthenticationSignedInUser();
+        if (isset($signedIn['refused'])) {
+            return $signedIn['refused'];
+        }
+        $body = haxcmsReauthenticationBody($context->body);
+        try {
+            return $fn($signedIn['raw'], $body === null ? array() : $body);
+        }
+        catch (Exception $e) {
+            return haxcmsReauthenticationFail(500, 'Sign-in settings could not be read or saved');
+        }
+    }
+}
+
 return function ($context) {
-    if (!HAXCMSReauthentication::isAvailable($GLOBALS['HAXCMS'])) {
-        return haxcmsReauthenticationUnknownRoute($context);
-    }
-    $signedIn = haxcmsReauthenticationSignedInUser();
-    if (isset($signedIn['refused'])) {
-        return $signedIn['refused'];
-    }
-    $body = haxcmsReauthenticationBody($context->body);
-    $body = $body === null ? array() : $body;
-    $route = is_string($context->routeSuffix) ? trim($context->routeSuffix, '/') : '';
-    try {
+    return haxcmsAccountForSignedIn($context, function ($name, $body) use ($context) {
+        $route = is_string($context->routeSuffix) ? trim($context->routeSuffix, '/') : '';
+        $method = strtoupper((string) $context->method);
         if ($route === 'v1/user/password') {
-            return haxcmsAccountChangePassword($signedIn['raw'], $body);
+            return haxcmsAccountChangePassword($name, $body);
+        }
+        if (strpos($route, 'v1/user/email') === 0) {
+            return haxcmsAccountEmail($route, $method, $name, $body);
         }
         $id = (string) substr($route, strlen('v1/user/passkeys/'));
-        return haxcmsAccountPasskeys(strtoupper((string) $context->method), $id, $signedIn['raw'], $body);
-    }
-    catch (Exception $e) {
-        return haxcmsReauthenticationFail(500, 'Sign-in settings could not be read or saved');
-    }
+        return haxcmsAccountPasskeys($method, $id, $name, $body);
+    });
 };

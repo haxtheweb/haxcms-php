@@ -4311,6 +4311,12 @@ class HAXCMS
         if (SiteAddress::isRenameEnabled($this)) {
             $settings->siteRename = true;
         }
+        // haxtheweb/issues#3335: the sign-in screen offers "Email me a
+        // sign-in link" only where one can be sent. Same as haxcms-nodejs.
+        include_once dirname(__FILE__) . '/HAXCMSAccountEmail.php';
+        if (HAXCMSAccountEmail::canSendLinks($this)) {
+            $settings->emailSignIn = true;
+        }
         // allow for overrides in config.php
         if (isset($this->config->appJWTConnectionSettings)) {
             foreach ($this->config->appJWTConnectionSettings as $key => $value) {
