@@ -935,7 +935,8 @@ HTML;
                 'body' => self::requestBody($context),
                 'headers' => self::requestHeaders(),
             // an anonymous call is counted against the caller's address (spec/05)
-            ], $credentials, self::clientAddress(), $reauth['scope']);
+            // who is visiting is only worked out for an operation that asks (x-hax-visitor, spec/05)
+            ], $credentials, self::clientAddress(), $reauth['scope'], empty($p->ops[$match['operationId']]['visitor']) ? null : HAXCMSVisitor::of($GLOBALS['HAXCMS'] ?? null, $site, $context->method));
             // what the operation logged goes to the log sinks
             HAXCMSPluginSystem::settle($h);
             self::send($r['status'] ?? 200, array_key_exists('body', $r) ? $r['body'] : null, $r['headers'] ?? []);
