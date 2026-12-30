@@ -4,6 +4,7 @@ class FxArchivePlugin {
   public function importPlatformConvert($ctx, $input) {
     try {
       $file = $input['files'][0] ?? null;
+      if (isset($input['inside'])) { $file['inside'] = $input['inside']; }
       $options = $input['options'] ?? [];
       $out = [];
       foreach ($ctx->archive->list($file, $options) as $name => $size) { $out[] = "$name=$size"; }
