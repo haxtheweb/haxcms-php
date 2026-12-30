@@ -171,4 +171,20 @@ class RedirectsRequestsTest extends TestCase
         $again->save(false);
         $this->assertCount(1, SiteRedirects::redirectsOf($site));
     }
+
+    public function testASiteWithRecordingOffRecordsNoMoveAndKeepsWhatItHas(): void
+    {
+        $site = $this->siteWith(array(self::page('a', 'one')));
+        $site->manifest->items[0]->slug = 'uno';
+        $site->manifest->save(false);
+        $site->manifest->metadata->site = (object) array('settings' => (object) array('recordRedirects' => false));
+        $site->manifest->items[0]->slug = 'eins';
+        $site->manifest->save(false);
+        $this->assertSame(array('one'), array_column(SiteRedirects::redirectsOf($site), 'from'));
+        // on again: only moves from now on
+        $site->manifest->metadata->site->settings->recordRedirects = true;
+        $site->manifest->items[0]->slug = 'un';
+        $site->manifest->save(false);
+        $this->assertSame(array('one', 'eins'), array_column(SiteRedirects::redirectsOf($site), 'from'));
+    }
 }

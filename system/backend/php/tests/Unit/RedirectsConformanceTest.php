@@ -38,18 +38,25 @@ class RedirectsConformanceTest extends TestCase
         @rmdir($dir);
     }
 
-    // a list with this many automatic redirects and this many set by hand,
-    // then this many pages that move
-    private static function recordAtCap($site, $step)
+    // a list with this many redirects set by hand and this many automatic ones
+    private static function filledList($step)
     {
         $pad = str_repeat('a', $step['length'] ?? 0);
-        $list = $before = $after = array();
+        $list = array();
         for ($i = 1; $i <= $step['manual']; $i++) {
             $list[] = array('from' => 'by-hand-' . $i, 'item' => 'item-0', 'source' => 'manual');
         }
         for ($i = 1; $i <= $step['automatic']; $i++) {
             $list[] = array('from' => 'old-' . $i . $pad, 'item' => 'item-' . $i, 'source' => 'auto');
         }
+        return $list;
+    }
+
+    // that list, then this many pages that move
+    private static function recordAtCap($site, $step)
+    {
+        $list = self::filledList($step);
+        $before = $after = array();
         for ($i = 1; $i <= $step['moved']; $i++) {
             $before['page-' . $i] = array('slug' => 'moved-' . $i);
             $after['page-' . $i] = array('slug' => 'now-' . $i);
@@ -121,6 +128,28 @@ class RedirectsConformanceTest extends TestCase
                             break;
                         case 'recordAtCap':
                             $answer = self::recordAtCap($site, $step);
+                            break;
+                        case 'add':
+                            $items = json_decode(json_encode($step['items']));
+                            $answer = array('redirects' => SiteRedirects::add($step['redirects'], $items, $step['entry'], $step['domain']));
+                            break;
+                        case 'addAtCap':
+                            $list = SiteRedirects::add(self::filledList($step), array((object) array('id' => 'item-0', 'slug' => 'here')), array('from' => 'one-more', 'item' => 'item-0'));
+                            $answer = array(
+                                'count' => count($list),
+                                'automatic' => count(array_keys(array_column($list, 'source'), 'auto', true)),
+                                'last' => $list[count($list) - 1]['from'],
+                            );
+                            break;
+                        case 'remove':
+                            $answer = array('redirects' => SiteRedirects::remove($step['redirects'], $step['from']));
+                            break;
+                        case 'clearAutomatic':
+                            $answer = array('redirects' => SiteRedirects::clearAutomatic($step['redirects']));
+                            break;
+                        case 'recording':
+                            $manifest = array('metadata' => array('site' => array('settings' => (object) $step['settings'])));
+                            $answer = array('recording' => SiteRedirects::isRecording(json_decode(json_encode(array('manifest' => $manifest)))));
                             break;
                         default:
                             $this->fail('unknown op ' . $step['op']);

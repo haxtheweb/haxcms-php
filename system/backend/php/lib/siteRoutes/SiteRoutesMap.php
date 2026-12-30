@@ -22,6 +22,7 @@ class SiteRoutesMap
                 'v1/site/export/:format' => dirname(__FILE__) . '/v1/exports.php',
                 'v1/entities' => dirname(__FILE__) . '/v1/entities.php',
                 'v1/lineage' => dirname(__FILE__) . '/v1/lineage.php',
+                'v1/redirects' => dirname(__FILE__) . '/v1/redirects.php',
                 'v1/publishing' => dirname(__FILE__) . '/v1/publishing.php',
                 'v1/site/settings' => dirname(__FILE__) . '/v1/siteSettings.php',
                 'v1/site/insights' => dirname(__FILE__) . '/v1/siteInsights.php',
@@ -58,6 +59,7 @@ class SiteRoutesMap
                 'v1/trash' => dirname(__FILE__) . '/v1/trash.php',
             ),
             'POST' => array(
+                'v1/redirects' => dirname(__FILE__) . '/v1/redirects.php',
                 'v1/entities/:type' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/templates/:key/files' => dirname(__FILE__) . '/v1/templateFiles.php',
                 'v1/templates/:key/use' => dirname(__FILE__) . '/v1/templateFiles.php',
@@ -100,6 +102,7 @@ class SiteRoutesMap
                 'v1/files/:fileUuid' => dirname(__FILE__) . '/v1/filesMutation.php',
             ),
             'DELETE' => array(
+                'v1/redirects' => dirname(__FILE__) . '/v1/redirects.php',
                 'v1/entities/:type/:key' => dirname(__FILE__) . '/v1/entityRecords.php',
                 'v1/items/:idOrSlug' => dirname(__FILE__) . '/v1/itemsMutation.php',
                 'v1/folders' => dirname(__FILE__) . '/v1/folders.php',

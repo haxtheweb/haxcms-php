@@ -55,6 +55,8 @@ tags:
       served under `/x/api/v1/plugins/{plugin}/` and are documented by
       `/x/api/v1/plugins/openapi.json`, not in this document. With plugins switched off
       for the deployment every path here is 404.
+  - name: redirects
+    description: Old page addresses that still lead to a page.
   - name: trash
     description: Pages deleted from the site, kept outside the served site so they can be restored.
 security: []
@@ -4902,6 +4904,147 @@ paths:
           description: The part of the file a `Range` header asked for
         "404":
           $ref: "#/components/responses/NotFound"
+  /x/api/v1/redirects:
+    get:
+      tags:
+        - redirects
+      operationId: listRedirects
+      summary: List the site's old page addresses and where each leads
+      description: >-
+        Oldest first. HAXcms adds one when a published page's address changes
+        (source auto); others were imported or set by hand. recording is the
+        site setting recordRedirects, true when the site has no value.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      responses:
+        "200":
+          description: The site's redirects
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/RedirectList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags:
+        - redirects
+      operationId: addRedirect
+      summary: Send an old address to a page or to another website
+      description: >-
+        Give from and one target, item (a page's id) or url. A page always
+        wins over a redirect, so an address a page has now is refused, and so
+        is one that has a redirect already. A refusal says why in
+        data.reason.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - from
+              properties:
+                site:
+                  $ref: "#/components/schemas/SiteReference"
+                from:
+                  type: string
+                  maxLength: 514
+                  description: The old address, from the site's root
+                  example: old/lesson-one
+                item:
+                  type: string
+                  maxLength: 128
+                url:
+                  type: string
+                  maxLength: 2048
+                  description: An http or https address
+      responses:
+        "200":
+          description: The site's redirects after the change
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/RedirectList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: >-
+            A page has this address (page-has-address), it has a redirect
+            already (redirect-exists), or the site can hold no more
+            (too-many-redirects)
+        "503":
+          description: The site is busy with another change; try again
+    delete:
+      tags:
+        - redirects
+      operationId: deleteRedirects
+      summary: Delete one redirect, or every automatic one
+      description: >-
+        Name one with from, or send source=auto for every redirect HAXcms
+        added itself. Those set by hand or imported stay.
+      security:
+        - bearerAuth: []
+          siteTokenHeader: []
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 514
+        - name: source
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - auto
+      responses:
+        "200":
+          description: The site's redirects after the change
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ApiEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/RedirectList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          description: The site is busy with another change; try again
   /x/api/v1/trash:
     get:
       tags:
@@ -5444,6 +5587,35 @@ components:
           nullable: true
           format: date-time
       additionalProperties: false
+    RedirectList:
+      type: object
+      required:
+        - redirects
+        - recording
+      properties:
+        redirects:
+          type: array
+          items:
+            type: object
+            required:
+              - from
+              - source
+            properties:
+              from:
+                type: string
+              item:
+                type: string
+                description: The id of the page it leads to
+              url:
+                type: string
+              source:
+                type: string
+                enum:
+                  - auto
+                  - import
+                  - manual
+        recording:
+          type: boolean
     TrashEntry:
       type: object
       properties:
@@ -5730,6 +5902,9 @@ components:
           type: boolean
           nullable: true
         publishPagesOn:
+          type: boolean
+          nullable: true
+        recordRedirects:
           type: boolean
           nullable: true
         sw:
