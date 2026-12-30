@@ -1,4 +1,0 @@
-# Placed once per document by render.after.body; it explains the terms on each page the site's front end draws.
-tag: glossary-mount
-path: frontend/dist/glossary-mount.js
-role: injected

@@ -204,23 +204,6 @@ class GlossaryPlugin {
   }
 
   /**
-   * Implements hook render.after.body.
-   *
-   * Places glossary-mount, which explains the terms on each page as the site's front end draws it: what the server
-   * put in the content is replaced by then. Nothing is placed while the glossary is empty.
-   *
-   * @param object $ctx  subject: the render context (body).
-   * @return array|null  the context with the mount added.
-   */
-  public function renderAfterBody($ctx) {
-    $terms = array_map(function ($t) { return ['names' => self::namesOf($t), 'definition' => (string) ($t['definition'] ?? '')]; }, self::sorted($ctx->entities->list('glossaryTerm')));
-    if (!$terms) { return null; }
-    $out = $ctx->subject;
-    $out['body']['end'][] = '<glossary-mount hidden data-terms="' . self::esc(json_encode($terms, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '"></glossary-mount>';
-    return $out;
-  }
-
-  /**
    * Implements hook render.after.content.
    *
    * Wraps the first appearance of each term in the page text in core's <vocab-term> with its definition, never

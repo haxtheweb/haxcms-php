@@ -26,7 +26,6 @@ staticFallback: Published pages carry each definition inside the page; only edit
 capabilities: ["output:inject"]
 hooks:
   - name: render.after.content
-  - name: render.after.body
   - name: entity.before.create
     entities: [glossaryTerm]
   - name: entity.before.update

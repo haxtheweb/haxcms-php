@@ -38,7 +38,7 @@
   when: "a page renders"
   then: "markup characters dropped, link and its text dropped, brand style, no end date"
   run:
-    settings: { title: "<b>Hi</b>", text: "  click   <script>here</script> 5 < 6 ", link: "javascript:alert(1)", linkText: "Go", variant: loud, ends: "2026-02-30" }
+    settings: { title: "<b>Hi</b>", text: "  click   <scr<b>ipt>here</script> 5 < 6 ", link: "javascript:alert(1)", linkText: "Go", variant: loud, ends: "2026-02-30" }
     steps:
       - render: { page: { id: p1, content: "x" }, theme: clean-one }
         expect:

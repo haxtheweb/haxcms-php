@@ -98,7 +98,7 @@
         expect: { status: 200 }
       - call: { operation: glossaryList }
         expect: { status: 200, contains: ["授業", "学生"] }
-- id: glossary-009
+- id: glossary-008
   title: "adding a term never replaces another"
   operation: glossarySave
   given: "C++ in the glossary"
@@ -116,17 +116,3 @@
         expect: { status: 200 }
       - call: { operation: glossaryList }
         expect: { status: 200, body: [{ term: "C#", definition: "Another language" }, { term: "C++", definition: "First" }] }
-- id: glossary-008
-  title: "the terms travel with the page, for its front end to explain"
-  hook: render.after.body
-  given: "API with a definition that holds markup; then no terms"
-  when: "a page renders"
-  then: "glossary-mount carries the terms as text; with none there is no mount"
-  run:
-    records: { glossaryTerm: [{ uuid: t1, term: API, definition: "A way for <programs> to talk", aliases: [APIs] }] }
-    steps:
-      - render: { page: { id: p1, content: "<p>x</p>" } }
-        expect: { contains: ['<glossary-mount hidden data-terms="[{&quot;names&quot;:[&quot;API&quot;,&quot;APIs&quot;],&quot;definition&quot;:&quot;A way for &lt;programs&gt; to talk&quot;}]"></glossary-mount>'] }
-      - call: { operation: glossaryDelete, body: { ids: [t1] } }
-      - render: { page: { id: p1, content: "<p>x</p>" } }
-        expect: { notContains: ["glossary-mount hidden"] }

@@ -5,7 +5,13 @@ const VARIANTS = ["brand", "neutral", "success", "warning", "danger"];
 
 /** plain text: tags and control characters gone, single spaces, at most max code points. A lone < stays (5 < 6): the bar draws text, never markup */
 export function plain(value, max) {
-  const s = String(value ?? "").replace(/<\/?[a-z][^<>]*>/gi, "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/ +/g, " ").trim();
+  let text = String(value ?? "");
+  // again until nothing changes: taking a tag out can put the halves of another one together
+  for (let before = ""; before !== text; ) {
+    before = text;
+    text = text.replace(/<\/?[a-z][^<>]*>/gi, "");
+  }
+  const s = text.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/ +/g, " ").trim();
   return [...s].slice(0, max).join("").trim();
 }
 

@@ -181,21 +181,6 @@ export default {
       return taken ? ctx.veto(`"${taken}" is already in the glossary`, 409) : t;
     },
     /**
-     * Implements hook render.after.body.
-     *
-     * Places glossary-mount, which explains the terms on each page as the site's front end draws it: what the server
-     * put in the content is replaced by then. Nothing is placed while the glossary is empty.
-     *
-     * @param {object} ctx  ctx.subject: the render context (body).
-     * @returns {Promise<object|undefined>}  the context with the mount added.
-     */
-    "render.after.body": async (ctx) => {
-      const terms = (await ctx.entities.list("glossaryTerm")).sort(byName).map((t) => ({ names: namesOf(t), definition: t.definition }));
-      if (!terms.length) return;
-      ctx.subject.body.end.push(`<glossary-mount hidden data-terms="${esc(JSON.stringify(terms))}"></glossary-mount>`);
-      return ctx.subject;
-    },
-    /**
      * Implements hook render.after.content.
      *
      * Wraps the first appearance of each term in the page text in core's <vocab-term> with its definition, never
