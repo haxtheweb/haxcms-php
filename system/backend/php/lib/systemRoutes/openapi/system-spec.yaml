@@ -313,11 +313,21 @@ paths:
                         type: array
                         items:
                           type: string
-                          enum: [password]
+                          enum: [recovery, passkey, password]
+                        description: >
+                          Best first. `password` is left out once the account
+                          has a passkey; `recovery` is there for the first 15
+                          minutes after signing in with a one-time link.
                       passkeyCount:
                         type: integer
                       passkeysAvailable:
                         type: boolean
+                        description: Whether a passkey can be added at this address (a domain name, not an IP address)
+                      passwordChangeable:
+                        type: boolean
+                        description: False when the password is set by the host, outside of HAXcms
+                      passwordMinLength:
+                        type: integer
                       expiresInSeconds:
                         type: integer
         "401":
@@ -331,14 +341,17 @@ paths:
       tags:
         - session
       operationId: sessionReauthenticate
-      summary: Check the signed-in account's password again and issue a nonce for one action
+      summary: Check again that it is the signed-in account's owner and issue a nonce for one action
       description: >
         Answers a nonce for the named scope (for example `custom-code.save`).
         A protected route asks for it in the `X-HAXCMS-Reauthentication`
         header. The nonce belongs to this user and this scope, lasts 60
-        seconds and is accepted once. A wrong password counts against the same
-        limit as session/login and answers 429 with Retry-After once that
-        limit is reached. Returns 404 where the check is not offered (see
+        seconds and is accepted once. Send one proof: `password`; `assertion`,
+        a passkey's answer to session/reauthenticate/options; or `recovery`
+        in a session that started with a one-time link. An account with a
+        passkey can't use its password here. A wrong password counts against
+        the same limit as session/login and answers 429 with Retry-After once
+        that limit is reached. Returns 404 where the check is not offered (see
         session/assurance).
       security:
         - bearerAuth: []
@@ -349,7 +362,7 @@ paths:
           application/json:
             schema:
               type: object
-              required: [scope, password]
+              required: [scope]
               properties:
                 scope:
                   type: string
@@ -359,6 +372,10 @@ paths:
                   type: string
                   format: password
                   maxLength: 1024
+                assertion:
+                  $ref: "#/components/schemas/PasskeyAssertion"
+                recovery:
+                  type: boolean
       responses:
         "200":
           description: A nonce for the scope
@@ -391,6 +408,274 @@ paths:
           description: This deployment does not offer the fresh sign-in check
         "429":
           description: Too many failed attempts for this account or client
+  /system/api/v1/session/reauthenticate/options:
+    post:
+      tags:
+        - session
+      operationId: sessionReauthenticateOptions
+      summary: Start answering a fresh sign-in check with a passkey
+      description: >
+        Answers what `navigator.credentials.get` needs, in the JSON form of
+        WebAuthn. The challenge is for this user and this scope, lasts five
+        minutes and is accepted once.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scope]
+              properties:
+                scope:
+                  type: string
+                  maxLength: 96
+                  pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$"
+      responses:
+        "200":
+          description: Request options for one of the account's passkeys
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: No passkey for this address, or the check is not offered
+  /system/api/v1/user/password:
+    post:
+      tags:
+        - session
+      operationId: userPassword
+      summary: Change the signed-in account's password
+      description: >
+        Asks for a nonce for the scope `user.password`. A new password has at
+        least 12 characters; ones already in use keep working. Every other
+        session of the account ends, unused one-time links stop working, and
+        this browser gets a new session: the answer carries a new access token
+        and a new refresh cookie. 409 when the password is set by the host.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `user.password`
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newPassword]
+              properties:
+                newPassword:
+                  type: string
+                  format: password
+                  minLength: 12
+                  maxLength: 1024
+      responses:
+        "200":
+          description: Password changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /system/api/v1/user/passkeys:
+    get:
+      tags:
+        - session
+      operationId: userPasskeysList
+      summary: List the signed-in account's passkeys
+      description: >
+        Names and dates only; `worksHere` says whether one answers at this address.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The passkeys
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+    post:
+      tags:
+        - session
+      operationId: userPasskeysAdd
+      summary: Keep a new passkey
+      description: >
+        Takes what `navigator.credentials.create` answered to
+        user/passkeys/options. Its challenge was only handed out after a fresh
+        sign-in check, so this asks for no nonce of its own.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential]
+              properties:
+                name:
+                  type: string
+                  maxLength: 60
+                credential:
+                  $ref: "#/components/schemas/PasskeyRegistration"
+      responses:
+        "200":
+          description: The passkey that was added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /system/api/v1/user/passkeys/options:
+    post:
+      tags:
+        - session
+      operationId: userPasskeysOptions
+      summary: Start adding a passkey
+      description: >
+        Asks for a nonce for the scope `user.passkeys`. Answers what
+        `navigator.credentials.create` needs, in the JSON form of WebAuthn. 409
+        where passkeys can't work: an address that is an IP address.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `user.passkeys`
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Creation options
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: This deployment does not offer the fresh sign-in check
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /system/api/v1/user/passkeys/{passkeyId}:
+    parameters:
+      - name: passkeyId
+        in: path
+        required: true
+        description: The passkey's id, as GET user/passkeys gives it
+        schema:
+          type: string
+    patch:
+      tags:
+        - session
+      operationId: userPasskeysRename
+      summary: Rename a passkey
+      description: >
+        Changes the name shown in the list, nothing else.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  maxLength: 60
+      responses:
+        "200":
+          description: The renamed passkey
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: No such passkey, or the check is not offered
+    delete:
+      tags:
+        - session
+      operationId: userPasskeysRemove
+      summary: Remove a passkey
+      description: >
+        Asks for a nonce for the scope `user.passkeys`. Removing the last one
+        makes the password proof again.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      parameters:
+        - name: X-HAXCMS-Reauthentication
+          in: header
+          required: true
+          description: A nonce from session/reauthenticate for the scope `user.passkeys`
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The passkeys that are left
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiEnvelope"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: No such passkey, or the check is not offered
   /system/api/v1/session/refresh:
     get:
       tags:
@@ -4930,6 +5215,49 @@ components:
       in: header
       name: X-HAXCMS-Site-Token
   schemas:
+    PasskeyRegistration:
+      type: object
+      required: [id, response]
+      properties:
+        id:
+          type: string
+        response:
+          type: object
+          required:
+            [clientDataJSON, authenticatorData, publicKey, publicKeyAlgorithm]
+          description: Binary values are base64url
+          properties:
+            clientDataJSON:
+              type: string
+            authenticatorData:
+              type: string
+            publicKey:
+              type: string
+              description: The public key as SPKI, from getPublicKey()
+            publicKeyAlgorithm:
+              type: integer
+              enum: [-7, -257]
+            transports:
+              type: array
+              items:
+                type: string
+    PasskeyAssertion:
+      type: object
+      required: [id, response]
+      properties:
+        id:
+          type: string
+        response:
+          type: object
+          required: [clientDataJSON, authenticatorData, signature]
+          description: Binary values are base64url
+          properties:
+            clientDataJSON:
+              type: string
+            authenticatorData:
+              type: string
+            signature:
+              type: string
     ApiEnvelope:
       type: object
       properties:

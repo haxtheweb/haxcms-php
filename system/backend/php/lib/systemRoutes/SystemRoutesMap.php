@@ -125,6 +125,7 @@ class SystemRoutesMap
                 'v1/session' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session/refresh' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session/assurance' => dirname(__FILE__) . '/v1/reauthentication.php',
+                'v1/user/passkeys' => dirname(__FILE__) . '/v1/account.php',
                 'v1/session/magic-link' => dirname(__FILE__) . '/v1/magicLink.php',
                 'v1/session/connection-settings' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session/connection-test' => dirname(__FILE__) . '/v1/session.php',
@@ -162,7 +163,11 @@ class SystemRoutesMap
                 'v1/session/login' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session/logout' => dirname(__FILE__) . '/v1/session.php',
+                'v1/session/reauthenticate/options' => dirname(__FILE__) . '/v1/reauthentication.php',
                 'v1/session/reauthenticate' => dirname(__FILE__) . '/v1/reauthentication.php',
+                'v1/user/password' => dirname(__FILE__) . '/v1/account.php',
+                'v1/user/passkeys/options' => dirname(__FILE__) . '/v1/account.php',
+                'v1/user/passkeys' => dirname(__FILE__) . '/v1/account.php',
                 'v1/session/magic-link' => dirname(__FILE__) . '/v1/magicLink.php',
                 'v1/session/refresh' => dirname(__FILE__) . '/v1/session.php',
                 'v1/session/connection-test' => dirname(__FILE__) . '/v1/session.php',
@@ -225,6 +230,7 @@ class SystemRoutesMap
                 'v1/session/connection-settings' => dirname(__FILE__) . '/v1/session.php',
             ),
             'PATCH' => array(
+                'v1/user/passkeys/:passkeyId' => dirname(__FILE__) . '/v1/account.php',
                 'v1/configuration/api-keys' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/configuration/media' => dirname(__FILE__) . '/v1/settings.php',
                 'v1/configuration/localization' => dirname(__FILE__) . '/v1/settings.php',
@@ -238,6 +244,7 @@ class SystemRoutesMap
                 'v1/skeletons/:skeletonName' => dirname(__FILE__) . '/v1/settings.php',
             ),
             'DELETE' => array(
+                'v1/user/passkeys/:passkeyId' => dirname(__FILE__) . '/v1/account.php',
                 'v1/skeletons/:skeletonName' => dirname(__FILE__) . '/v1/settings.php',
             ),
         );

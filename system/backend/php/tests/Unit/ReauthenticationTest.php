@@ -315,7 +315,10 @@ class ReauthenticationTest extends TestCase
         $this->assertSame(array(
             'methods' => array('password'),
             'passkeyCount' => 0,
-            'passkeysAvailable' => false,
+            'passkeysAvailable' => true,
+            // this install has no config.php to write to
+            'passwordChangeable' => false,
+            'passwordMinLength' => 12,
             'expiresInSeconds' => 60,
         ), $res['body']['data']);
     }

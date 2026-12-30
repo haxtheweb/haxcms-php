@@ -3,8 +3,9 @@
  * A fresh sign-in check for sensitive actions (haxtheweb/issues#3505).
  * Parity with haxcms-nodejs src/lib/reauthentication.js.
  *
- * Someone already signed in proves again that it is them (today: their
- * password) and gets a nonce for ONE named action, a scope such as
+ * Someone already signed in proves again that it is them (their password, a
+ * passkey once they have one, or having just signed in with a one-time link)
+ * and gets a nonce for ONE named action, a scope such as
  * `custom-code.save`. The protected route asks for that nonce in the
  * X-HAXCMS-Reauthentication header and refuses without it.
  *
@@ -22,6 +23,9 @@
  *     system config, never in a site's folder.
  *   - The caller is identified by a real access token.
  *   - Wrong passwords count against the same limit as sign-in.
+ *   - Once an account has a passkey, its password is not proof any more.
+ *   - A session that started with a one-time sign-in link needs no other
+ *     proof for its first 15 minutes. That is the way back in.
  *   - HAXiam deployments have no such check: identity is handled upstream.
  *
  * Based on customCodeAuthorization.js from haxtheweb/haxcms-nodejs#404.
@@ -32,6 +36,11 @@ include_once dirname(__FILE__) . '/ConfigStorage.php';
 class HAXCMSReauthentication
 {
     const NONCE_TTL_SECONDS = 60;
+    // a passkey prompt waits for a person, so its challenge lasts longer
+    const CHALLENGE_TTL_SECONDS = 300;
+    const CHALLENGE_PREFIX = 'webauthn.';
+    // how long after a one-time sign-in link that session needs no other proof
+    const RECOVERY_SECONDS = 900;
     const HEADER = 'X-HAXCMS-Reauthentication';
     const PURPOSE = 'haxcms-reauthentication-v1';
     const MAX_PASSWORD_BYTES = 1024;
@@ -44,8 +53,25 @@ class HAXCMSReauthentication
     public static function isScope($scope)
     {
         return is_string($scope) &&
-            strlen($scope) <= self::MAX_SCOPE_LENGTH &&
+            // a challenge names the scope it is for after its own prefix
+            strlen($scope) <= self::MAX_SCOPE_LENGTH + (self::isChallenge($scope) ? 32 : 0) &&
             preg_match(self::SCOPE_PATTERN, $scope) === 1;
+    }
+
+    private static function isChallenge($scope)
+    {
+        return strpos($scope, self::CHALLENGE_PREFIX) === 0;
+    }
+
+    /** Scopes a client may name; challenges are only ever made here. */
+    public static function isClientScope($scope)
+    {
+        return self::isScope($scope) && !self::isChallenge($scope);
+    }
+
+    private static function ttlFor($scope)
+    {
+        return self::isChallenge($scope) ? self::CHALLENGE_TTL_SECONDS : self::NONCE_TTL_SECONDS;
     }
 
     public static function getStorePath($haxcms)
@@ -145,17 +171,17 @@ class HAXCMSReauthentication
         return array(
             'nonce' => implode('.', array('v1', $id, $issuedAt, self::macFor($haxcms, $id, $issuedAt, $scope, $user))),
             'scope' => $scope,
-            'expiresAt' => ($issuedAt + self::NONCE_TTL_SECONDS) * 1000,
-            'expiresInSeconds' => self::NONCE_TTL_SECONDS,
+            'expiresAt' => ($issuedAt + self::ttlFor($scope)) * 1000,
+            'expiresInSeconds' => self::ttlFor($scope),
         );
     }
 
     /**
-     * Security (SEC-REAUTH): run $fn($used) while holding an exclusive lock on
-     * the store, so two requests carrying the same nonce cannot both find it
-     * unused. $fn returns array('used' => ..., 'result' => ...).
+     * Security (SEC-REAUTH): run $fn() while holding an exclusive lock on the
+     * store, so two requests carrying the same nonce cannot both find it
+     * unused.
      */
-    private static function withLockedStore($haxcms, $fn)
+    public static function withStoreLock($haxcms, $fn)
     {
         $path = self::getStorePath($haxcms);
         $dir = dirname($path);
@@ -172,26 +198,53 @@ class HAXCMSReauthentication
         }
         @chmod($path . '.lock', 0600);
         try {
-            $used = array();
-            if (file_exists($path)) {
-                // an unreadable store throws: the caller refuses the nonce
-                $parsed = json_decode((string) @file_get_contents($path), true);
-                if (!is_array($parsed) || !isset($parsed['used']) || !is_array($parsed['used'])) {
-                    throw new RuntimeException('The reauthentication store is unreadable');
-                }
-                $used = $parsed['used'];
-            }
-            $outcome = call_user_func($fn, $used);
-            if (isset($outcome['used']) && is_array($outcome['used'])) {
-                $payload = '{"used":' . (empty($outcome['used']) ? '{}' : json_encode($outcome['used'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) . '}';
-                ConfigStorage::writeFileAtomic($path, $payload, 0600, 0700);
-            }
-            return isset($outcome['result']) ? $outcome['result'] : null;
+            return call_user_func($fn);
         }
         finally {
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+
+    private static function loadStore($haxcms)
+    {
+        $path = self::getStorePath($haxcms);
+        if (!file_exists($path)) {
+            return array('used' => array(), 'recovery' => array());
+        }
+        // an unreadable store throws: the caller refuses the nonce
+        $parsed = json_decode((string) @file_get_contents($path), true);
+        if (!is_array($parsed) || !isset($parsed['used']) || !is_array($parsed['used'])) {
+            throw new RuntimeException('The reauthentication store is unreadable');
+        }
+        return array(
+            'used' => $parsed['used'],
+            'recovery' => isset($parsed['recovery']) && is_array($parsed['recovery']) ? $parsed['recovery'] : array(),
+        );
+    }
+
+    private static function saveStore($haxcms, $store)
+    {
+        ConfigStorage::writeFileAtomic(
+            self::getStorePath($haxcms),
+            json_encode(
+                array('used' => (object) $store['used'], 'recovery' => (object) $store['recovery']),
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
+            ),
+            0600,
+            0700
+        );
+    }
+
+    private static function unexpired($entries, $seconds)
+    {
+        $kept = array();
+        foreach ($entries as $key => $expires) {
+            if (is_int($expires) && $expires > $seconds) {
+                $kept[(string) $key] = $expires;
+            }
+        }
+        return $kept;
     }
 
     /**
@@ -224,25 +277,23 @@ class HAXCMSReauthentication
         $issuedAt = (int) $parts[2];
         $seconds = self::nowSeconds($nowMs);
         $age = $seconds - $issuedAt;
-        if ($age < 0 || $age >= self::NONCE_TTL_SECONDS) {
+        if ($age < 0 || $age >= self::ttlFor($scope)) {
             return false;
         }
         if (!$haxcms->safeStringCompare(self::macFor($haxcms, $id, $issuedAt, $scope, $user), $parts[3])) {
             return false;
         }
         try {
-            return self::withLockedStore($haxcms, function ($used) use ($id, $issuedAt, $seconds) {
-                $kept = array();
-                foreach ($used as $key => $expires) {
-                    if (is_int($expires) && $expires > $seconds) {
-                        $kept[(string) $key] = $expires;
-                    }
-                }
+            return self::withStoreLock($haxcms, function () use ($haxcms, $id, $issuedAt, $seconds, $scope) {
+                $store = self::loadStore($haxcms);
+                $kept = self::unexpired($store['used'], $seconds);
                 if (array_key_exists($id, $kept)) {
-                    return array('result' => false);
+                    return false;
                 }
-                $kept[$id] = $issuedAt + HAXCMSReauthentication::NONCE_TTL_SECONDS;
-                return array('used' => $kept, 'result' => true);
+                $kept[$id] = $issuedAt + self::ttlFor($scope);
+                $store['used'] = $kept;
+                self::saveStore($haxcms, $store);
+                return true;
             }) === true;
         }
         catch (Exception $e) {
@@ -265,10 +316,73 @@ class HAXCMSReauthentication
     public static function check($haxcms, $scope, $nowMs = null)
     {
         $user = self::bearerUser($haxcms);
-        if ($user === '') {
+        // a passkey challenge is not a nonce: it is never accepted in the header
+        if ($user === '' || !self::isClientScope($scope)) {
             return false;
         }
         return self::consume($haxcms, $user, $scope, self::presented(), $nowMs);
+    }
+
+    // only a hash of the session is kept, as the refresh store keeps its ids
+    private static function sessionKey($family)
+    {
+        return hash('sha256', (string) $family);
+    }
+
+    /**
+     * Security (SEC-REAUTH): remember that this session started with a
+     * one-time sign-in link. For a while it needs no other proof, which is how
+     * someone gets back in without their password or away from their passkey:
+     * whoever can make or receive a link already controls the server or the
+     * account's inbox.
+     * @param string $refreshToken the token the link's sign-in was given
+     * @param int|null $until seconds; carries what is left over to a new session
+     */
+    public static function startRecovery($haxcms, $refreshToken, $nowMs = null, $until = null)
+    {
+        $decoded = $haxcms->decodeRefreshToken($refreshToken);
+        if (!self::isAvailable($haxcms) || !is_object($decoded) || empty($decoded->family) || empty($decoded->user)) {
+            return;
+        }
+        $seconds = self::nowSeconds($nowMs);
+        try {
+            self::withStoreLock($haxcms, function () use ($haxcms, $decoded, $seconds, $until) {
+                $store = self::loadStore($haxcms);
+                $store['recovery'] = self::unexpired($store['recovery'], $seconds);
+                $store['recovery'][self::sessionKey($decoded->family)] = is_int($until) ? $until : $seconds + self::RECOVERY_SECONDS;
+                self::saveStore($haxcms, $store);
+            });
+        }
+        catch (Exception $e) {
+            // signed in all the same; it just has to give the usual proof
+        }
+    }
+
+    /**
+     * Until when (seconds) this request's own live session needs no other
+     * proof because it started with a one-time link, or 0.
+     * @param string $user as written in the access token
+     */
+    public static function recoveryUntil($haxcms, $user, $nowMs = null)
+    {
+        $token = isset($_COOKIE['haxcms_refresh_token']) && is_string($_COOKIE['haxcms_refresh_token']) ? $_COOKIE['haxcms_refresh_token'] : '';
+        $decoded = $token === '' ? false : $haxcms->decodeRefreshToken($token);
+        if (!is_object($decoded) || empty($decoded->family) || !isset($decoded->user) || $decoded->user !== $user) {
+            return 0;
+        }
+        try {
+            $store = self::loadStore($haxcms);
+            $key = self::sessionKey($decoded->family);
+            $until = isset($store['recovery'][$key]) ? $store['recovery'][$key] : 0;
+            if (!is_int($until) || $until <= self::nowSeconds($nowMs)) {
+                return 0;
+            }
+            $session = $haxcms->checkRefreshSession($decoded);
+            return !empty($session['ok']) ? $until : 0;
+        }
+        catch (Exception $e) {
+            return 0;
+        }
     }
 
     /** The body a protected route answers with when check() is false. */
