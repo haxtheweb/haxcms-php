@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 trait OperationsRouteSaveEnabledBlocks {
   public function saveEnabledBlocks() {
     if (!isset($this->params['user_token']) || !$GLOBALS['HAXCMS']->validateRequestToken($this->params['user_token'], $GLOBALS['HAXCMS']->getActiveUserName())) {
@@ -46,7 +47,10 @@ trait OperationsRouteSaveEnabledBlocks {
     // (settings/enabledBlocks.json); null goes back to config.json's list
     include_once __DIR__ . '/../HAXCMSBlockSettings.php';
     try {
-      $saved = HAXCMSBlockSettings::saveEnabledBlocks($GLOBALS['HAXCMS'], $payload);
+      $saved = HAXCMSBlockSettings::saveEnabledBlocks($GLOBALS['HAXCMS'], $payload, HAXCMSPluginSaves::systemSetting('enabledBlocks'));
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (HAXCMSBlockSettingsException $e) {
       return array(

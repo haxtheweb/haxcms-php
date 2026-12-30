@@ -12,6 +12,7 @@ include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../ThemeSettingsForm.php';
 include_once dirname(__FILE__) . '/../../StorageResolver.php';
 include_once dirname(__FILE__) . '/../../SiteWriteLock.php';
+include_once dirname(__FILE__) . '/../../plugins/HAXCMSPluginSaves.php';
 return function ($context) {
     $site = isset($context->site) ? $context->site : null;
     $apiBasePath = isset($context->apiBasePath) ? $context->apiBasePath : '/x/api';
@@ -51,10 +52,13 @@ return function ($context) {
             $raw = $context->getRawBody();
             $body = $raw === '' ? null : json_decode($raw, false);
             $values = $body instanceof stdClass && property_exists($body, 'values') ? $body->values : null;
-            $data = ThemeSettingsForm::save($storage, $form, $values);
+            $data = ThemeSettingsForm::save($storage, $form, $values, HAXCMSPluginSaves::themeSettings($site, $form['element']));
         } else {
             $data = ThemeSettingsForm::readView($storage, $form);
         }
+    } catch (HAXCMSPluginRefusal $e) {
+        $send($e->status(), $e->data());
+        return;
     } catch (ConfigStorageException $e) {
         $send($e->status, array('message' => $e->getMessage(), 'reason' => $e->errorCode));
         return;

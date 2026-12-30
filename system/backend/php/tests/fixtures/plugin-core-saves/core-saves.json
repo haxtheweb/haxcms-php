@@ -1,0 +1,1154 @@
+{
+  "about": "What plugins hear when core saves a region, a template, a theme's settings or a system setting (spec/06). A backend turns the plugin on for the system, sends each request to its own API as a signed-in person, in order, and checks the status, the answer (data is a subset of it) and exactly what the plugin logged (heard). Then it does the same with no plugin on: nothing is heard, and each status is the same, or `off` where it depended on a veto.",
+  "setup": {
+    "plugin": "fx-core-saves",
+    "theme": {
+      "element": "fx-form-theme",
+      "form": {
+        "configure": [
+          {
+            "property": "tagline",
+            "title": "Tagline",
+            "inputMethod": "textfield"
+          }
+        ]
+      }
+    },
+    "blocks": [
+      "grid-plate",
+      "fx-forbidden"
+    ],
+    "note": "The theme's form is one the site's theme names. `blocks` can be chosen. A case's seed is stored before its steps, with no hook."
+  },
+  "cases": [
+    {
+      "id": "saves-region-create",
+      "title": "a new region is told before and after",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/region",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>One</p>",
+              "id": "r-one"
+            }
+          },
+          "status": 201,
+          "data": {
+            "id": "r-one",
+            "content": "<p>One</p>"
+          },
+          "heard": [
+            "entity.before.create region r-one",
+            "entity.after.create region r-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-region-update",
+      "title": "a region saved again is an update, with the stored one as previous",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>Two</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>Two</p>"
+          },
+          "heard": [
+            "entity.before.update region r-one was",
+            "entity.after.update region r-one was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-region-veto",
+      "title": "a veto answers 409 with the plugin's words and the region stays as it was",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>forbidden</p>"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update region r-one was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/region/r-one"
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>Two</p>"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/region",
+            "body": {
+              "title": "forbidden",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>One</p>",
+              "id": "r-one-no"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.create region r-one-no"
+          ],
+          "off": 201
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/region/r-one-no"
+          },
+          "status": 404,
+          "heard": [],
+          "off": 200
+        }
+      ]
+    },
+    {
+      "id": "saves-region-content",
+      "title": "of what a hook returns for a region, core takes the content only, sanitized; one that can't be stored is left out",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>please-mark</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "id": "r-one",
+            "title": "Footer",
+            "content": "<p>please-mark</p><p>marked</p>"
+          },
+          "heard": [
+            "entity.before.update region r-one was",
+            "entity.after.update region r-one was"
+          ]
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>please-break</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>please-break</p>"
+          },
+          "heard": [
+            "entity.before.update region r-one was",
+            "entity.after.update region r-one was"
+          ]
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>please-grow</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>please-grow</p>"
+          },
+          "heard": [
+            "entity.before.update region r-one was",
+            "entity.after.update region r-one was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-region-refused-first",
+      "title": "a region core refuses never reaches a plugin",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": ""
+            }
+          },
+          "status": 400,
+          "data": {
+            "reason": "invalid-document"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/region",
+            "body": {
+              "title": "Footer",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>One</p>",
+              "id": "r-one"
+            }
+          },
+          "status": 409,
+          "data": {
+            "reason": "key-exists"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/region/not-there"
+          },
+          "status": 200,
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-region-delete",
+      "title": "deleting a region: a veto keeps it; otherwise it is told before and after",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/region/r-one",
+            "body": {
+              "title": "forbidden",
+              "order": 0,
+              "metadata": {
+                "region": "footerPrimary",
+                "visibility": "everywhere",
+                "page": null
+              },
+              "content": "<p>One</p>"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update region r-one was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/region/r-one"
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.delete region r-one",
+            "entity.after.delete region r-one"
+          ]
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/region/r-one"
+          },
+          "status": 404,
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-template-create",
+      "title": "a new template is told before and after",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/template",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>",
+              "id": "t-one"
+            }
+          },
+          "status": 201,
+          "data": {
+            "id": "t-one",
+            "content": "<p>One</p>"
+          },
+          "heard": [
+            "entity.before.create template t-one",
+            "entity.after.create template t-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-template-update",
+      "title": "a template saved again is an update, with the stored one as previous",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>Two</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>Two</p>"
+          },
+          "heard": [
+            "entity.before.update template t-one was",
+            "entity.after.update template t-one was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-template-veto",
+      "title": "a veto answers 409 with the plugin's words and the template stays as it was",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>forbidden</p>"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update template t-one was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/template/t-one"
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>Two</p>"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/template",
+            "body": {
+              "title": "forbidden",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>",
+              "id": "t-one-no"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.create template t-one-no"
+          ],
+          "off": 201
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/template/t-one-no"
+          },
+          "status": 404,
+          "heard": [],
+          "off": 200
+        }
+      ]
+    },
+    {
+      "id": "saves-template-content",
+      "title": "of what a hook returns for a template, core takes the content only, sanitized; one that can't be stored is left out",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>please-mark</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "id": "t-one",
+            "title": "Hero",
+            "content": "<p>please-mark</p><p>marked</p>"
+          },
+          "heard": [
+            "entity.before.update template t-one was",
+            "entity.after.update template t-one was"
+          ]
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>please-break</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>please-break</p>"
+          },
+          "heard": [
+            "entity.before.update template t-one was",
+            "entity.after.update template t-one was"
+          ]
+        },
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>please-grow</p>"
+            }
+          },
+          "status": 200,
+          "data": {
+            "content": "<p>please-grow</p>"
+          },
+          "heard": [
+            "entity.before.update template t-one was",
+            "entity.after.update template t-one was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-template-refused-first",
+      "title": "a template core refuses never reaches a plugin",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": ""
+            }
+          },
+          "status": 400,
+          "data": {
+            "reason": "invalid-document"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/template",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>",
+              "id": "t-one"
+            }
+          },
+          "status": 409,
+          "data": {
+            "reason": "key-exists"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/template/not-there"
+          },
+          "status": 200,
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-template-delete",
+      "title": "deleting a template: a veto keeps it; otherwise it is told before and after",
+      "steps": [
+        {
+          "request": {
+            "method": "PUT",
+            "path": "/x/api/v1/entities/template/t-one",
+            "body": {
+              "title": "forbidden",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>"
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update template t-one was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/template/t-one"
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.delete template t-one",
+            "entity.after.delete template t-one"
+          ]
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/template/t-one"
+          },
+          "status": 404,
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-region-delete-veto",
+      "title": "a veto on a delete keeps the region",
+      "seed": [
+        {
+          "type": "region",
+          "record": {
+            "id": "r-kept",
+            "title": "forbidden",
+            "order": 0,
+            "metadata": {
+              "region": "footerPrimary",
+              "visibility": "everywhere",
+              "page": null
+            },
+            "content": ""
+          }
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/region/r-kept"
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.delete region r-kept"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "GET",
+            "path": "/x/api/v1/entities/region/r-kept"
+          },
+          "status": 200,
+          "data": {
+            "title": "forbidden"
+          },
+          "heard": [],
+          "off": 404
+        }
+      ]
+    },
+    {
+      "id": "saves-template-files",
+      "title": "carrying the files a template uses is an update of it",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/template",
+            "body": {
+              "title": "Hero",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>",
+              "id": "t-files"
+            }
+          },
+          "status": 201,
+          "heard": [
+            "entity.before.create template t-files",
+            "entity.after.create template t-files"
+          ]
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/templates/t-files/files",
+            "body": {}
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.update template t-files was",
+            "entity.after.update template t-files was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-template-files-veto",
+      "title": "a plugin can refuse the files a template would carry",
+      "seed": [
+        {
+          "type": "template",
+          "record": {
+            "id": "t-files-veto",
+            "title": "forbidden",
+            "order": 0,
+            "metadata": {},
+            "content": "<p>One</p>"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/templates/t-files-veto/files",
+            "body": {}
+          },
+          "status": 409,
+          "off": 200,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update template t-files-veto was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-template-user",
+      "title": "a template of the person's own is theirs: no plugin of the site hears about it",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/entities/template?scope=user",
+            "body": {
+              "title": "forbidden",
+              "order": 0,
+              "metadata": {},
+              "content": "<p>One</p>",
+              "id": "t-mine"
+            }
+          },
+          "status": 201,
+          "data": {
+            "title": "forbidden"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "DELETE",
+            "path": "/x/api/v1/entities/template/t-mine?scope=user"
+          },
+          "status": 200,
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-theme-settings",
+      "title": "a theme's settings: told before and after with the values that are stored; a veto and what a hook returns change nothing",
+      "steps": [
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/themes/fx-form-theme/settings",
+            "body": {
+              "values": {
+                "tagline": "One"
+              }
+            }
+          },
+          "status": 200,
+          "data": {
+            "values": {
+              "tagline": "One"
+            }
+          },
+          "heard": [
+            "entity.before.create theme-settings fx-form-theme [tagline]",
+            "entity.after.create theme-settings fx-form-theme [tagline]"
+          ]
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/themes/fx-form-theme/settings",
+            "body": {
+              "values": {
+                "tagline": "forbidden"
+              }
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update theme-settings fx-form-theme [tagline] was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/themes/fx-form-theme/settings",
+            "body": {
+              "values": {
+                "nope": 1
+              }
+            }
+          },
+          "status": 400,
+          "data": {
+            "reason": "unknown-setting"
+          },
+          "heard": []
+        },
+        {
+          "request": {
+            "method": "POST",
+            "path": "/x/api/v1/themes/fx-form-theme/settings",
+            "body": {
+              "values": {
+                "tagline": "please-mark"
+              }
+            }
+          },
+          "status": 200,
+          "data": {
+            "values": {
+              "tagline": "please-mark"
+            }
+          },
+          "heard": [
+            "entity.before.update theme-settings fx-form-theme [tagline] was",
+            "entity.after.update theme-settings fx-form-theme [tagline] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-performance",
+      "title": "the performance system setting: the first save is a create, the next an update",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/performance",
+            "body": {
+              "performanceSettings": {
+                "pageCache": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.create config performance [pageCache]",
+            "entity.after.create config performance [pageCache]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/performance",
+            "body": {
+              "performanceSettings": {
+                "pageCache": {
+                  "enabled": true
+                }
+              }
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.update config performance [pageCache] was",
+            "entity.after.update config performance [pageCache] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-localization",
+      "title": "the localization system setting: the first save is a create, the next an update",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/localization",
+            "body": {
+              "defaultLanguage": "fr"
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.create config localization [defaultLanguage]",
+            "entity.after.create config localization [defaultLanguage]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/localization",
+            "body": {
+              "defaultLanguage": "es"
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.update config localization [defaultLanguage] was",
+            "entity.after.update config localization [defaultLanguage] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-enabledThemes",
+      "title": "the enabledThemes system setting: the first save is a create, the next an update",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/themes",
+            "body": {
+              "enabledThemes": [
+                "clean-one"
+              ]
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.create config enabledThemes [enabledThemes]",
+            "entity.after.create config enabledThemes [enabledThemes]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/themes",
+            "body": {
+              "enabledThemes": [
+                "clean-one",
+                "clean-two"
+              ]
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.update config enabledThemes [enabledThemes] was",
+            "entity.after.update config enabledThemes [enabledThemes] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-enabledSkeletons",
+      "title": "the enabledSkeletons system setting: the first save is a create, the next an update",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/skeletons",
+            "body": {
+              "enabledSkeletons": [
+                "one"
+              ]
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.create config enabledSkeletons [enabledSkeletons]",
+            "entity.after.create config enabledSkeletons [enabledSkeletons]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/skeletons",
+            "body": {
+              "enabledSkeletons": [
+                "one",
+                "two"
+              ]
+            }
+          },
+          "status": 200,
+          "heard": [
+            "entity.before.update config enabledSkeletons [enabledSkeletons] was",
+            "entity.after.update config enabledSkeletons [enabledSkeletons] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-media",
+      "title": "the media system setting",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/media",
+            "body": {
+              "jpegQuality": 70
+            }
+          },
+          "status": 200,
+          "data": {
+            "jpegQuality": 70
+          },
+          "heard": [
+            "entity.before.create config media [acceptedFormats,jpegQuality,maxUploadSizeMb]",
+            "entity.after.create config media [acceptedFormats,jpegQuality,maxUploadSizeMb]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/media",
+            "body": {
+              "jpegQuality": 60
+            }
+          },
+          "status": 200,
+          "data": {
+            "jpegQuality": 60
+          },
+          "heard": [
+            "entity.before.update config media [acceptedFormats,jpegQuality,maxUploadSizeMb] was",
+            "entity.after.update config media [acceptedFormats,jpegQuality,maxUploadSizeMb] was"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saves-config-blocks",
+      "title": "the blocks an install offers: chosen, vetoed, and put back to the default",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/blocks",
+            "body": {
+              "enabledBlocks": [
+                "grid-plate"
+              ]
+            }
+          },
+          "status": 200,
+          "data": {
+            "enabledBlocks": [
+              "grid-plate"
+            ]
+          },
+          "heard": [
+            "entity.before.create config enabledBlocks [enabled]",
+            "entity.after.create config enabledBlocks [enabled]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/blocks",
+            "body": {
+              "enabledBlocks": [
+                "grid-plate",
+                "fx-forbidden"
+              ]
+            }
+          },
+          "status": 409,
+          "data": {
+            "message": "fx-core-saves: forbidden",
+            "plugin": "fx-core-saves"
+          },
+          "heard": [
+            "entity.before.update config enabledBlocks [enabled] was"
+          ],
+          "off": 200
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/blocks",
+            "body": {
+              "enabledBlocks": null
+            }
+          },
+          "status": 200,
+          "data": {
+            "enabledBlocks": null
+          },
+          "heard": [
+            "entity.before.delete config enabledBlocks [enabled]",
+            "entity.after.delete config enabledBlocks [enabled]"
+          ]
+        },
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/blocks",
+            "body": {
+              "enabledBlocks": null
+            }
+          },
+          "status": 200,
+          "data": {
+            "enabledBlocks": null
+          },
+          "heard": []
+        }
+      ]
+    },
+    {
+      "id": "saves-config-secrets",
+      "title": "a document that holds secrets is never handed to a hook",
+      "steps": [
+        {
+          "request": {
+            "method": "PATCH",
+            "path": "/system/api/v1/configuration/api-keys",
+            "body": {
+              "apiKeys": {
+                "youtube": "forbidden"
+              }
+            }
+          },
+          "status": 200,
+          "heard": []
+        }
+      ]
+    }
+  ]
+}

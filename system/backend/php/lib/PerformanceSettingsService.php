@@ -85,7 +85,7 @@ class HAXCMSPerformanceSettingsService
   }
 
   /** Writes the block into config.json, keeping every other key. Returns the stored block. */
-  public static function write($haxcms, array $payload)
+  public static function write($haxcms, array $payload, $hooks = null)
   {
     $file = self::getFilePath($haxcms);
     if (!is_file($file)) {
@@ -102,6 +102,9 @@ class HAXCMSPerformanceSettingsService
     if (array_key_exists('storage', $payload['pageCache'])) {
       $current['pageCache']['storage'] = $payload['pageCache']['storage'];
     }
+    if ($hooks !== null) {
+      $hooks->ask($current, isset($config['performance']) && is_array($config['performance']) ? self::normalize($config['performance']) : null);
+    }
     if (!isset($config['performance']) || !is_array($config['performance'])) {
       $config['performance'] = array();
     }
@@ -113,6 +116,9 @@ class HAXCMSPerformanceSettingsService
     // atomic: the page cache reads this file on every visitor's request
     ConfigStorage::writeFileAtomic($file, $json . PHP_EOL);
     HAXCMSPageCache::changed(dirname(dirname($file)));
+    if ($hooks !== null) {
+      $hooks->saved($current);
+    }
     return $current;
   }
 }

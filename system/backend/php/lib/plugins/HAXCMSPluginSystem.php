@@ -259,6 +259,8 @@ class HAXCMSPluginSystem
     // never page content, user names or absolute paths. haxcms-nodejs writes the same words (pluginSystem.activity).
     const ACTIVITY_PAST = ['create' => 'created', 'update' => 'saved', 'delete' => 'deleted'];
     const ACTIVITY_LABEL_MAX = 80;
+    // settings documents, named by the theme or the setting they are for
+    const SETTINGS_ACTIVITY = ['theme-settings' => 'Theme settings', 'config' => 'System setting'];
 
     public static function activityName($value)
     {
@@ -343,6 +345,10 @@ class HAXCMSPluginSystem
         $did = self::operationActivity($type, $op, $r, $operation);
         if ($did !== null) {
             return $did . ': ' . $label . self::onSite($site);
+        }
+        // settings have no create: the first save of one is a save like the next
+        if (isset(self::SETTINGS_ACTIVITY[$type])) {
+            return self::SETTINGS_ACTIVITY[$type] . ($op === 'delete' ? ' reset: ' : ' saved: ') . $label . self::onSite($site);
         }
         return ucfirst((string) $type) . ' ' . self::ACTIVITY_PAST[$op] . ': ' . $label . self::onSite($site);
     }
@@ -1000,19 +1006,34 @@ class HAXCMSPluginSystem
      */
     public static function pageSave($site, $record, $previous, array $opts = [])
     {
+        $save = self::recordSave($site, 'page', $record, $previous, $opts);
+        return ['veto' => $save['veto'], 'state' => $save['state']];
+    }
+
+    /**
+     * The before hooks for one record a route is about to write or delete ($opts['delete']), with $site null for a
+     * record of the system. Returns ['veto', 'record', 'state']: on a veto core must not write; otherwise it
+     * writes, taking from record (what the hooks left) only what spec/06 says core takes for that type, and then
+     * calls saved($site, $state, $stored).
+     *
+     * Only a route a person's save goes through calls this. What core writes on its own (detected themes added to
+     * the list, the move of page-based regions, a new site's records from a Kit or an import) fires nothing.
+     */
+    public static function recordSave($site, $type, $record, $previous, array $opts = [])
+    {
         if (!self::enabled() || !self::listening($site, $opts)) {
-            return ['veto' => null, 'state' => null];
+            return ['veto' => null, 'record' => $record, 'state' => null];
         }
         $record = HAXCMSPluginEngine::json($record);
         $previous = HAXCMSPluginEngine::json($previous);
-        $pre = self::before($site, 'page', $record, $previous, $opts);
+        $pre = self::before($site, $type, $record, $previous, $opts);
         if (!empty($pre['veto'])) {
-            return ['veto' => $pre['veto'], 'state' => null];
+            return ['veto' => $pre['veto'], 'record' => $record, 'state' => null];
         }
-        return ['veto' => null, 'state' => ['type' => 'page', 'record' => $record, 'previous' => $previous, 'opts' => $opts]];
+        return ['veto' => null, 'record' => $pre['record'], 'state' => ['type' => $type, 'record' => $record, 'previous' => $previous, 'opts' => $opts]];
     }
 
-    /** The after hooks for what siteSave or pageSave let through, once core has written. Never fails the operation. */
+    /** The after hooks for what siteSave, pageSave or recordSave let through, once core has written. Never fails the operation. */
     public static function saved($site, $state, $stored = null)
     {
         if (!$state) {

@@ -155,7 +155,7 @@ class HAXCMSLocalizationSettingsService
    * every other key. A config.json that does not parse is never written over
    * (haxtheweb/issues#2967); the save is refused instead.
    */
-  public static function writeLocalizationSettings($haxcms, $settings = array())
+  public static function writeLocalizationSettings($haxcms, $settings = array(), $hooks = null)
   {
     $filePath = self::getLocalizationSettingsFilePath($haxcms);
     if (!file_exists($filePath) || !is_file($filePath)) {
@@ -168,7 +168,7 @@ class HAXCMSLocalizationSettingsService
     else if (is_array($settings)) {
       $source = $settings;
     }
-    return SiteWriteLock::systemTransaction(function () use ($filePath, $source) {
+    $saved = SiteWriteLock::systemTransaction(function () use ($filePath, $source, $hooks) {
       // load the full config so we preserve sibling keys
       $raw = @file_get_contents($filePath);
       $config = json_decode($raw, true);
@@ -178,10 +178,14 @@ class HAXCMSLocalizationSettingsService
       if (!isset($config['localization']) || !is_array($config['localization'])) {
         $config['localization'] = array();
       }
+      $previous = count($config['localization']) > 0 ? self::normalizeLocalizationSettings($config['localization']) : null;
       if (array_key_exists('defaultLanguage', $source)) {
         $config['localization']['defaultLanguage'] = self::normalizeDefaultLanguageValue(
           $source['defaultLanguage']
         );
+      }
+      if ($hooks !== null) {
+        $hooks->ask(self::normalizeLocalizationSettings($config['localization']), $previous);
       }
       $json = json_encode($config, JSON_PRETTY_PRINT);
       if (!is_string($json)) {
@@ -190,6 +194,10 @@ class HAXCMSLocalizationSettingsService
       ConfigStorage::writeFileAtomic($filePath, $json . PHP_EOL);
       return self::normalizeLocalizationSettings($config['localization']);
     }, array('systemDirectory' => dirname($filePath)));
+    if ($hooks !== null) {
+      $hooks->saved($saved);
+    }
+    return $saved;
   }
 
 }

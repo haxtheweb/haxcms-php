@@ -1,0 +1,23 @@
+specVersion: "0.1.0"
+id: fx-core-saves
+uuid: 3c0f2b7e-6a1d-4e59-9b84-71d5e2a0c6f3
+title: fx-core-saves (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+hooks:
+  - name: entity.before.create
+    entities: [region, template, theme-settings, config]
+  - name: entity.before.update
+    entities: [region, template, theme-settings, config]
+  - name: entity.before.delete
+    entities: [region, template, theme-settings, config]
+  - name: entity.after.create
+    entities: [region, template, theme-settings, config]
+  - name: entity.after.update
+    entities: [region, template, theme-settings, config]
+  - name: entity.after.delete
+    entities: [region, template, theme-settings, config]

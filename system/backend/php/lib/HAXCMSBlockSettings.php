@@ -162,11 +162,17 @@ class HAXCMSBlockSettings
      * @throws HAXCMSBlockSettingsException invalid-blocks, unknown-block,
      *   no-blocks
      */
-    public static function saveEnabledBlocks($haxcms, $list)
+    public static function saveEnabledBlocks($haxcms, $list, $hooks = null)
     {
         $storage = self::storage($haxcms);
         if ($list === null) {
+            if ($hooks !== null) {
+                $hooks->ask(null, $storage->read(self::KEY));
+            }
             $storage->remove(self::KEY);
+            if ($hooks !== null) {
+                $hooks->saved(null);
+            }
             return null;
         }
         if (!is_array($list) || count($list) > self::MAX_BLOCKS || (count($list) > 0 && array_keys($list) !== range(0, count($list) - 1))) {
@@ -190,7 +196,16 @@ class HAXCMSBlockSettings
             throw new HAXCMSBlockSettingsException('no-blocks', 'Turn on at least one block');
         }
         sort($clean);
-        $storage->write(self::KEY, array('enabled' => $clean));
+        $next = array('enabled' => $clean);
+        $storage->update(self::KEY, function ($existing) use ($next, $hooks) {
+            if ($hooks !== null) {
+                $hooks->ask($next, $existing);
+            }
+            return $next;
+        });
+        if ($hooks !== null) {
+            $hooks->saved($next);
+        }
         return $clean;
     }
 

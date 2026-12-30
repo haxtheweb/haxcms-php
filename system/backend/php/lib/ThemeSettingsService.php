@@ -235,7 +235,7 @@ class HAXCMSThemeSettingsService
     }
   }
 
-  public static function writeEnabledThemeMap($haxcms, $enabledThemes = array())
+  public static function writeEnabledThemeMap($haxcms, $enabledThemes = array(), $hooks = null)
   {
     $normalized = self::normalizeEnabledThemeMap($haxcms, $enabledThemes);
     ksort($normalized);
@@ -246,9 +246,16 @@ class HAXCMSThemeSettingsService
     // the same file and shape as before, now an atomic write inside the
     // system write lock (haxtheweb/issues#3467); an empty map stays a JSON
     // object
-    SystemConfigStore::storage($haxcms)->write('enabledThemes', array(
-      'enabledThemes' => count($sorted) === 0 ? new stdClass() : $sorted,
-    ));
+    $next = array('enabledThemes' => count($sorted) === 0 ? new stdClass() : $sorted);
+    SystemConfigStore::storage($haxcms)->update('enabledThemes', function ($existing) use ($next, $hooks) {
+      if ($hooks !== null) {
+        $hooks->ask($next, $existing);
+      }
+      return $next;
+    });
+    if ($hooks !== null) {
+      $hooks->saved($next);
+    }
     return $sorted;
   }
 

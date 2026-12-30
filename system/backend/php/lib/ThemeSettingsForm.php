@@ -462,15 +462,22 @@ class ThemeSettingsForm
      * Save submitted values; the view of what was saved, or throws a
      * ConfigStorageException and writes nothing
      */
-    public static function save($storage, $form, $submitted)
+    public static function save($storage, $form, $submitted, $hooks = null)
     {
         $stored = $storage->update(
             $form['element'],
-            function ($current) use ($form, $submitted) {
-                return ThemeSettingsForm::nextDocument($form['fields'], $form['defaults'], $current, $submitted);
+            function ($current) use ($form, $submitted, $hooks) {
+                $next = ThemeSettingsForm::nextDocument($form['fields'], $form['defaults'], $current, $submitted);
+                if ($hooks !== null) {
+                    $hooks->ask($next['values'], isset($current['values']) ? $current['values'] : null);
+                }
+                return $next;
             },
             array('valueSchema' => self::valueSchema($form['fields']))
         );
+        if ($hooks !== null) {
+            $hooks->saved($stored['values']);
+        }
         return self::view($form, $stored);
     }
 }

@@ -598,7 +598,11 @@ return function ($context) {
     }
     if (is_array($response) && isset($response['__failed'])) {
         SiteRouteUtils::sendFormattedResponse(
-            array('message' => isset($response['__failed']['message']) ? $response['__failed']['message'] : 'Request failed'),
+            array_merge(
+                array('message' => isset($response['__failed']['message']) ? $response['__failed']['message'] : 'Request failed'),
+                // which plugin refused the change
+                isset($response['__failed']['data']['plugin']) ? array('plugin' => $response['__failed']['data']['plugin']) : array()
+            ),
             array('statusCode' => isset($response['__failed']['status']) ? $response['__failed']['status'] : 500, 'allowedFormats' => array('json'), 'defaultFormat' => 'json'),
             $context->routeSuffix,
             $apiBasePath

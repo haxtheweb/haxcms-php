@@ -13,6 +13,7 @@ include_once dirname(__FILE__) . '/../../JosIndexStorage.php';
 include_once dirname(__FILE__) . '/../../TemplateFiles.php';
 include_once dirname(__FILE__) . '/../../StorageResolver.php';
 include_once dirname(__FILE__) . '/../../SiteWriteLock.php';
+include_once dirname(__FILE__) . '/../../plugins/HAXCMSPluginSaves.php';
 return function ($context) {
     $site = isset($context->site) ? $context->site : null;
     $apiBasePath = isset($context->apiBasePath) ? $context->apiBasePath : '/x/api';
@@ -54,10 +55,23 @@ return function ($context) {
             $send(404, array('message' => 'template not found'));
             return;
         }
+        // carrying files changes the template (metadata.files), so for one of
+        // the site's own it is an update plugins hear about
+        // (haxtheweb/issues#3564)
+        $stored = !$use && $scope === 'site' ? $storage->get($key, array('scope' => $scope)) : null;
+        $save = $stored !== null ? call_user_func(HAXCMSPluginSaves::recordSaveFor($site), 'template', $stored, $stored) : null;
+        if ($save !== null && !empty($save['veto'])) {
+            throw new HAXCMSPluginRefusal($save['veto']);
+        }
         $answer = $use
             ? TemplateFiles::useIn($site, $storage, $scope, $key)
             : array('files' => TemplateFiles::carry($site, $storage, $scope, $key));
+        if ($save !== null) {
+            call_user_func($save['saved'], $storage->get($key, array('scope' => $scope)));
+        }
         $send(200, array_merge(array('type' => 'template', 'scope' => $scope, 'id' => $key), $answer));
+    } catch (HAXCMSPluginRefusal $e) {
+        $send($e->status(), $e->data());
     } catch (TemplateFilesException $e) {
         $send($e->status, $e->status === 404
             ? array('message' => $e->getMessage())

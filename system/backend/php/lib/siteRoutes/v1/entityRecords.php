@@ -15,6 +15,7 @@ include_once dirname(__FILE__) . '/../SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../EntityRegistry.php';
 include_once dirname(__FILE__) . '/../../EntityRecordsRequest.php';
 include_once dirname(__FILE__) . '/../../StorageResolver.php';
+include_once dirname(__FILE__) . '/../../plugins/HAXCMSPluginSaves.php';
 return function ($context) {
     $site = isset($context->site) ? $context->site : null;
     $apiBasePath = isset($context->apiBasePath) ? $context->apiBasePath : '/x/api';
@@ -66,6 +67,7 @@ return function ($context) {
         // per user (haxtheweb/issues#2479)
         array(
             'site' => $site,
+            'recordSave' => HAXCMSPluginSaves::recordSaveFor($site),
             'sharedUserScope' => isset($GLOBALS['HAXCMS']) && is_object($GLOBALS['HAXCMS']) &&
                 isset($GLOBALS['HAXCMS']->config->iam) && $GLOBALS['HAXCMS']->config->iam ? true : false,
         )

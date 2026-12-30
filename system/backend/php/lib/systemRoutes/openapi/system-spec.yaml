@@ -2123,6 +2123,8 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/configuration/localization:
     get:
       tags:
@@ -2208,6 +2210,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/configuration/performance:
     get:
       tags:
@@ -2295,6 +2299,8 @@ paths:
                   data:
                     $ref: "#/components/schemas/PerformanceSettingsData"
                 additionalProperties: true
+        "409":
+          $ref: "#/components/responses/PluginRefused"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
@@ -2457,6 +2463,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/skeletons:
     get:
       tags:
@@ -2540,6 +2548,8 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/skeletons/{skeletonName}:
     parameters:
       - $ref: "#/components/parameters/SkeletonName"
@@ -2884,6 +2894,8 @@ paths:
                 additionalProperties: true
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/actions/docx-to-html:
     post:
       tags:
@@ -5173,6 +5185,14 @@ components:
   responses:
     BadRequest:
       description: Malformed or invalid request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    PluginRefused:
+      description: >-
+        A plugin refused the change: data.message says why and data.plugin
+        names the plugin. Nothing was written
       content:
         application/json:
           schema:

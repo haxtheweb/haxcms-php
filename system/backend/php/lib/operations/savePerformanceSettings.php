@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 include_once dirname(__FILE__) . '/../PerformanceSettingsService.php';
 trait OperationsRouteSavePerformanceSettings {
   private function resolvePerformanceSettingsPayload() {
@@ -30,11 +31,14 @@ trait OperationsRouteSavePerformanceSettings {
       );
     }
     try {
-      HAXCMSPerformanceSettingsService::write($GLOBALS['HAXCMS'], $payload);
+      HAXCMSPerformanceSettingsService::write($GLOBALS['HAXCMS'], $payload, HAXCMSPluginSaves::systemSetting('performance'));
       return array(
         'status' => 200,
         'data' => HAXCMSPerformanceSettingsService::effective($GLOBALS['HAXCMS']),
       );
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (Exception $e) {
       return array(
