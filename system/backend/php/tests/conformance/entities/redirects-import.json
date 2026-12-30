@@ -1,0 +1,415 @@
+{
+  "title": "Redirects from an import (the redirects entity)",
+  "spec": "ENTITIES.md#redirects-the-redirects-entity",
+  "cases": [
+    {
+      "id": "RIM-01",
+      "title": "each old address leads to the page that came from it",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["/about-us/"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["people.html"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "about-us",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "people.html",
+                "item": "item-2",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-02",
+      "title": "every page's first address goes ahead of any page's second one",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["a1", "a2", "a3"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["b1", "b2"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "a1",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "b1",
+                "item": "item-2",
+                "source": "import"
+              },
+              {
+                "from": "a2",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "b2",
+                "item": "item-2",
+                "source": "import"
+              },
+              {
+                "from": "a3",
+                "item": "item-1",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-03",
+      "title": "an address a page has now leaves nothing, its own included",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["about", "team/people", "company"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["/team/people/"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "company",
+                "item": "item-1",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-04",
+      "title": "the first page to name an address keeps it, and a page names one once",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["old", "/old/", "old"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["old", "older"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "old",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "older",
+                "item": "item-2",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-05",
+      "title": "an address that can't be a page's is left out, and the next one takes its place",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": [
+                "/",
+                "files/a.pdf",
+                "a/../b",
+                "x/api",
+                "_config/a",
+                "//example.org/a",
+                "a?b=1",
+                "a#b",
+                "a\\b",
+                "ok"
+              ]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["", "also-ok"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "ok",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "also-ok",
+                "item": "item-2",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-06",
+      "title": "an unpublished page and a page that is not in the site leave nothing",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about",
+              "metadata": {
+                "published": false
+              }
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["draft"]
+            },
+            {
+              "item": "item-9",
+              "addresses": ["gone"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["people"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "people",
+                "item": "item-2",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-07",
+      "title": "whole numbers, letters outside ASCII and case are kept as given",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": ["2024", "Über-Uns"]
+            },
+            {
+              "item": "item-2",
+              "addresses": ["Node/42"]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "2024",
+                "item": "item-1",
+                "source": "import"
+              },
+              {
+                "from": "Node/42",
+                "item": "item-2",
+                "source": "import"
+              },
+              {
+                "from": "Über-Uns",
+                "item": "item-1",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-08",
+      "title": "what is not a list of text is left out",
+      "steps": [
+        {
+          "op": "import",
+          "items": [
+            {
+              "id": "item-1",
+              "slug": "about"
+            },
+            {
+              "id": "item-2",
+              "slug": "team/people"
+            }
+          ],
+          "pages": [
+            {
+              "item": "item-1",
+              "addresses": "about-us"
+            },
+            {
+              "item": "item-2",
+              "addresses": [
+                7,
+                null,
+                {
+                  "a": 1
+                },
+                ["b"],
+                "people"
+              ]
+            }
+          ],
+          "expect": {
+            "redirects": [
+              {
+                "from": "people",
+                "item": "item-2",
+                "source": "import"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-09",
+      "title": "at most 1000: second addresses are what is left out, and the list can be stored",
+      "steps": [
+        {
+          "op": "importAtCap",
+          "pages": 900,
+          "each": 2,
+          "length": 0,
+          "expect": {
+            "count": 1000,
+            "first": "old-1-1",
+            "last": "old-2-100",
+            "saved": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "RIM-10",
+      "title": "no more than fit in a config document",
+      "steps": [
+        {
+          "op": "importAtCap",
+          "pages": 900,
+          "each": 1,
+          "length": 480,
+          "expect": {
+            "fits": true,
+            "saved": true
+          }
+        }
+      ]
+    }
+  ]
+}

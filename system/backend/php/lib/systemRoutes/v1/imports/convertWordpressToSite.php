@@ -102,7 +102,7 @@ if (!function_exists('haxcmsImportConvertWordpressToSite')) {
             $uuid         = isset($wpIdToUuid[$wpId]) ? $wpIdToUuid[$wpId] : SiteRouteUtils::generateUUID();
             $parentUuid   = ($wpPid !== 0 && isset($wpIdToUuid[$wpPid])) ? $wpIdToUuid[$wpPid] : $parentId;
 
-            $items[] = array(
+            $items[] = haxcmsImportKeepOldAddresses(array(
                 'id'          => $uuid,
                 'title'       => $title,
                 'order'       => $order++,
@@ -111,7 +111,7 @@ if (!function_exists('haxcmsImportConvertWordpressToSite')) {
                 'contents'    => $content,
                 'description' => isset($wpPage['excerpt']['rendered']) ? (string) $wpPage['excerpt']['rendered'] : '',
                 'metadata'    => array(),
-            );
+            ), array(haxcmsImportPathOnSite($wpPage['link'] ?? '', $baseUrl)));
         }
 
         // Try to get site title

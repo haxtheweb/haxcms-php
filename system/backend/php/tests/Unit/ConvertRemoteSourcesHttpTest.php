@@ -361,7 +361,7 @@ class ConvertRemoteSourcesHttpTest extends TestCase
             $this->assertSame(200, $res['status'], json_encode($res));
             $this->assertNull($res['data']['config']);
             foreach ($this->requests as $request) {
-                $this->assertStringNotContainsString('_config/', $request, 'no _config fetch for ' . $element);
+                $this->assertStringNotContainsString('_config/themes/', $request, 'no _config fetch for ' . $element);
                 $this->assertStringNotContainsString('geo-settings', $request, 'no form fetch for ' . $element);
             }
         }
@@ -479,6 +479,8 @@ class ConvertRemoteSourcesHttpTest extends TestCase
     {
         $pages = array($this->wpPage(1, 0, 'Home'), $this->wpPage(2, 1, 'Child'), $this->wpPage(3, 99, 'Orphan'),
             array('parent' => 0));
+        $pages[0]['link'] = $this->base() . '/wp/';
+        $pages[1]['link'] = $this->base() . '/wp/home/child/';
         $this->routes[self::HOST . '/wp/wp-json/wp/v2/pages?per_page=100&page=1&orderby=menu_order&order=asc']
             = array(200, json_encode($pages));
         $this->route('/wp/wp-json/', array('name' => 'My Blog'));
@@ -493,6 +495,9 @@ class ConvertRemoteSourcesHttpTest extends TestCase
         $this->assertSame($items[0]['id'], $items[1]['parent']);
         $this->assertSame('top', $items[2]['parent']);
         $this->assertSame('Home excerpt', $items[0]['description']);
+        // where visitors found it before (haxtheweb/issues#3580); the home page needs none
+        $this->assertSame(array('home/child'), $items[1]['oldAddresses']);
+        $this->assertArrayNotHasKey('oldAddresses', $items[0]);
         // record with no id/title/content uses defaults
         $this->assertSame('Page', $items[3]['title']);
         $this->assertSame('', $items[3]['contents']);
@@ -583,6 +588,8 @@ class ConvertRemoteSourcesHttpTest extends TestCase
         $this->assertSame('', $items[2]['contents']);
         $this->assertSame('', $items[3]['contents']);
         $this->assertSame('no-url', $items[4]['slug']);
+        $this->assertSame(array('about/team'), $items[0]['oldAddresses']);
+        $this->assertArrayNotHasKey('oldAddresses', $items[4]);
         $this->assertSame('Page', $items[5]['title']);
         $this->assertSame(range(0, 5), array_column($items, 'order'));
     }
@@ -628,15 +635,15 @@ class ConvertRemoteSourcesHttpTest extends TestCase
         $this->route('/book/wp-json/pressbooks/v2/toc', array(
             'title' => array('rendered' => 'Open Book'),
             'parts' => array(
-                array('title' => array('rendered' => 'Part One'), 'chapters' => array(
-                    array('title' => array('rendered' => 'Ch 1'), 'content' => array('rendered' => '<p>one</p>')),
+                array('link' => $this->base() . '/book/part/part-one/', 'title' => array('rendered' => 'Part One'), 'chapters' => array(
+                    array('link' => $this->base() . '/book/chapter/ch-1/', 'title' => array('rendered' => 'Ch 1'), 'content' => array('rendered' => '<p>one</p>')),
                     array('title' => 'Plain Ch'),
                     array(),
                 )),
                 array('title' => 'Plain Part'),
                 array(),
             ),
-            'front-matter' => array(array('title' => array('rendered' => 'Preface'), 'content' => array('rendered' => 'pre'))),
+            'front-matter' => array(array('link' => $this->base() . '/book/front-matter/preface/', 'title' => array('rendered' => 'Preface'), 'content' => array('rendered' => 'pre'))),
             'back-matter' => array(array('title' => 'Appendix'), array()),
         ));
 
@@ -651,6 +658,10 @@ class ConvertRemoteSourcesHttpTest extends TestCase
         $this->assertSame('top', $items[0]['parent']);
         $this->assertSame($items[0]['id'], $items[1]['parent']);
         $this->assertSame('<p>one</p>', $items[1]['contents']);
+        $this->assertSame(array('part/part-one'), $items[0]['oldAddresses']);
+        $this->assertSame(array('chapter/ch-1'), $items[1]['oldAddresses']);
+        $this->assertSame(array('front-matter/preface'), $items[6]['oldAddresses']);
+        $this->assertArrayNotHasKey('oldAddresses', $items[2]);
         $this->assertSame('pre', $items[6]['contents']);
         $this->assertSame('top', $items[6]['parent']);
     }

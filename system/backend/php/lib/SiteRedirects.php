@@ -17,6 +17,9 @@
  * - a page always wins over a redirect at its address;
  * - a move is recorded after site.json is written, and a failure to record
  *   it is logged, never the save's failure;
+ * - an imported page's old addresses are kept once, when the site is made, on
+ *   a private site too: they were public where the page came from. The import
+ *   names paths only, never where they lead;
  * - a private site records no moves: its addresses are not for visitors, and
  *   this file is public. What it holds already stays;
  * - a redirect to a page that is unpublished or gone answers exactly as no
@@ -265,6 +268,111 @@ class SiteRedirects
             $out[] = $r;
         }
         return $out;
+    }
+
+    /**
+     * What pages brought in from another website leave: a redirect at each
+     * address they had there. Every page's first address goes ahead of any
+     * second one.
+     * @param array $items the new site's pages (objects)
+     * @param array $pages [['item' => id, 'addresses' => [path, ..]], ..], from
+     *   the root of the website each page came from
+     * @return array a list that can be stored
+     */
+    public static function imported($items, array $pages)
+    {
+        $slugs = array();
+        $published = array();
+        foreach ($items as $item) {
+            $slug = self::normalizePath($item->slug ?? null);
+            if ($slug !== null) {
+                $slugs['k' . $slug] = true;
+            }
+            if (self::isPublished($item)) {
+                $published['k' . $item->id] = true;
+            }
+        }
+        $left = array();
+        $rounds = 0;
+        foreach ($pages as $page) {
+            $id = $page['item'] ?? null;
+            $addresses = $page['addresses'] ?? null;
+            if (!self::isText($id) || mb_strlen($id) > 128 || !isset($published['k' . $id]) || !is_array($addresses)) {
+                continue;
+            }
+            $paths = array();
+            foreach ($addresses as $address) {
+                $path = self::normalizePath($address);
+                if ($path !== null && !isset($slugs['k' . $path])) {
+                    $paths[] = $path;
+                }
+            }
+            $left[] = array($id, $paths);
+            $rounds = max($rounds, count($paths));
+        }
+        $list = array();
+        $seen = array();
+        $size = 0;
+        for ($round = 0; $round < $rounds; $round++) {
+            foreach ($left as list($id, $paths)) {
+                $from = $paths[$round] ?? null;
+                if ($from === null || isset($seen['k' . $from])) {
+                    continue;
+                }
+                $entry = array('from' => $from, 'item' => $id, 'source' => 'import');
+                $size += self::bytesOf($entry);
+                if (count($list) === self::MAX_ENTRIES || $size > self::MAX_BYTES) {
+                    return $list;
+                }
+                $seen['k' . $from] = true;
+                $list[] = $entry;
+            }
+        }
+        return $list;
+    }
+
+    /**
+     * A HAX site that is imported brings the old addresses its pages have.
+     * @param array $items its pages, as an import answers them
+     * @param mixed $doc its redirects file, decoded
+     * @return array the pages
+     */
+    public static function carry(array $items, $doc)
+    {
+        $at = array();
+        foreach ($items as $i => $item) {
+            if (is_array($item)) {
+                // only what its redirects say
+                unset($items[$i]['oldAddresses']);
+                if (isset($item['id']) && is_scalar($item['id'])) {
+                    $at['k' . $item['id']] = $i;
+                }
+            }
+        }
+        foreach (self::entriesOf($doc) as $entry) {
+            if (isset($entry['item'], $at['k' . $entry['item']])) {
+                $items[$at['k' . $entry['item']]]['oldAddresses'][] = $entry['from'];
+            }
+        }
+        return $items;
+    }
+
+    /**
+     * Keep the addresses imported pages had. Never throws: the site is made,
+     * and redirects that could not be kept must not fail that.
+     * @param object $site a site that was just made
+     * @param array $pages as imported
+     */
+    public static function rememberImported($site, array $pages)
+    {
+        try {
+            $list = self::imported($site->manifest->items, $pages);
+            if (count($list) > 0) {
+                self::save($site, $list);
+            }
+        } catch (Throwable $e) {
+            HAXCMSCoreLog::writeFailed('keeping the old addresses of imported pages in', StorageResolver::siteDirectoryOf($site) . '/_config/settings/redirects.json', $e);
+        }
     }
 
     /**

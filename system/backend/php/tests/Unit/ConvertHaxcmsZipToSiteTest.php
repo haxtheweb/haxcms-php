@@ -138,6 +138,29 @@ class ConvertHaxcmsZipToSiteTest extends TestCase
         $this->assertSame(array(), $data['siteFiles']);
     }
 
+    public function testTheRedirectsTheSiteHadComeAsItsPagesOldAddresses(): void
+    {
+        $site = self::SITE_JSON;
+        // a page says nothing about this itself: only the site's redirects do
+        $site['items'][0]['oldAddresses'] = array('made-up');
+        $response = $this->importZip($this->makeZip('my-90s-page/', $site, function ($zip) {
+            $zip->addFromString('my-90s-page/_config/settings/redirects.json', json_encode(array('redirects' => array(
+                array('from' => '2019/welcome', 'item' => 'item-1', 'source' => 'auto'),
+                array('from' => '../out', 'item' => 'item-1', 'source' => 'auto'),
+                array('from' => 'chat', 'url' => 'https://example.org/', 'source' => 'manual'),
+                array('from' => 'gone', 'item' => 'item-9', 'source' => 'auto'),
+                array('from' => 'hello', 'item' => 'item-1', 'source' => 'import'),
+            ))));
+        }));
+        $this->assertSame(200, $response['status']);
+        $this->assertSame(array('2019/welcome', 'hello'), $response['data']['items'][0]['oldAddresses']);
+        $broken = $this->importZip($this->makeZip('', $site, function ($zip) {
+            $zip->addFromString('_config/settings/redirects.json', '{');
+        }));
+        $this->assertSame(200, $broken['status']);
+        $this->assertArrayNotHasKey('oldAddresses', $broken['data']['items'][0]);
+    }
+
     public function testTheCustomBuildComesBackStagedInSiteFiles(): void
     {
         $response = $this->importZip($this->makeZip('', null, function ($zip) {

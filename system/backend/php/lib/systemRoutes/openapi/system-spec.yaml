@@ -6064,6 +6064,16 @@ components:
           items:
             type: object
             additionalProperties: true
+            properties:
+              oldAddresses:
+                type: array
+                items:
+                  type: string
+                description: >-
+                  Where visitors found the page before: paths from the root of
+                  the site it came from, the one used most first. createSite
+                  keeps them as redirects to the page (build.structure
+                  "import"); send the items to it as they came
         filename:
           type: string
           description: >-

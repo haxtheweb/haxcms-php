@@ -637,6 +637,7 @@ class ConvertDrupalToSiteTest extends TestCase
         $this->assertNull($home['parent']);
         $this->assertSame('drupal-node', $home['metadata']['sourceType']);
         $this->assertSame('http://' . self::HOST . '/node/8', $home['metadata']['source']);
+        $this->assertSame(array('home', 'node/8'), $home['oldAddresses']);
         $this->assertSame(true, $home['metadata']['published']);
         $this->assertSame(8, $home['metadata']['drupal']['nid']);
         $this->assertSame('page-8-uuid', $home['metadata']['drupal']['uuid']);

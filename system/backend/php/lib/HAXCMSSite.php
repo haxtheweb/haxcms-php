@@ -245,6 +245,8 @@ class HAXCMSSite
                     "metadata" => isset($build->items[$i]['metadata']) ? $build->items[$i]['metadata'] : NULL,
                     // a Kit's pages can start with their description
                     "description" => isset($build->items[$i]['description']) ? $build->items[$i]['description'] : null,
+                    // where visitors found an imported page before
+                    "oldAddresses" => $build->structure === 'import' && isset($build->items[$i]['oldAddresses']) ? $build->items[$i]['oldAddresses'] : null,
                   ));
                 }
               }
@@ -1397,6 +1399,7 @@ class HAXCMSSite
     public function addPagesFromSchema($pageSchema) {
         $bulk = new stdClass();
         $bulk->createdFolders = array();
+        $brought = array();
         $added = 0;
         try {
             for ($i = 0; $i < count($pageSchema); $i++) {
@@ -1413,6 +1416,9 @@ class HAXCMSSite
                         $pageSchema[$i]['metadata'],
                         $bulk
                     );
+                    if ($addedPage && !empty($pageSchema[$i]['oldAddresses'])) {
+                        $brought[] = array('item' => (string) $addedPage->id, 'addresses' => $pageSchema[$i]['oldAddresses']);
+                    }
                     // a starting page's description, as plain text (the same
                     // rule as the setDescription page operation); haxcms-nodejs
                     // does the same
@@ -1460,6 +1466,10 @@ class HAXCMSSite
         }
         if ($added > 0) {
             $this->finishBulkAddPages($bulk);
+        }
+        // the old addresses keep working (haxtheweb/issues#3580)
+        if (count($brought) > 0) {
+            SiteRedirects::rememberImported($this, $brought);
         }
     }
     /**

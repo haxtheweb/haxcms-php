@@ -898,7 +898,7 @@ if (!function_exists('haxcmsImportConvertVitepressToSite')) {
             if ($sourceUrl !== null) {
                 $item['metadata']['source'] = $sourceUrl;
             }
-            $items[] = $item;
+            $items[] = haxcmsImportKeepOldAddresses($item, haxcmsImportBuiltPageAddresses($node['link']));
             $outline[$index]['itemIndex'] = count($items) - 1;
             if ($node['path'] !== null) {
                 $run['slugByPath'][$node['path']] = $slug;

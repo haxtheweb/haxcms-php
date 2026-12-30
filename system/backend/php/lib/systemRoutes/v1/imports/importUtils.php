@@ -48,6 +48,84 @@ if (!function_exists('haxcmsImportBuildItem')) {
     }
 }
 
+// The addresses an imported page had where it came from (haxtheweb/issues#3580),
+// as importers put them on a page's `oldAddresses`: paths from the root of the
+// old website, percent-decoded, the one visitors used most first. createSite
+// makes redirects of them; what can be one is decided there
+// (SiteRedirects::imported), so a path that can't be is harmless here.
+// Kept the same in haxcms-nodejs (imports/oldAddresses.js).
+
+if (!function_exists('haxcmsImportPathOnSite')) {
+    /**
+     * A page's web address as a path from the root of its website: '' for the
+     * home page and for another website.
+     */
+    function haxcmsImportPathOnSite($address, $root)
+    {
+        $base = is_string($root) ? parse_url($root) : false;
+        $url = is_string($address) && $address !== '' ? parse_url($address) : false;
+        if ($base === false || $url === false || !isset($base['host'])) {
+            return '';
+        }
+        $hostOf = function ($parts) use ($base) {
+            // an address with no host is on the same website
+            $of = isset($parts['host']) ? $parts : $base;
+            return preg_replace('/^www\./', '', strtolower($of['host'])) . ':' . ($of['port'] ?? '');
+        };
+        if ($hostOf($url) !== $hostOf($base)) {
+            return '';
+        }
+        $decode = function ($path) {
+            $decoded = rawurldecode($path);
+            return trim(mb_check_encoding($decoded, 'UTF-8') ? $decoded : $path, '/');
+        };
+        $path = $decode($url['path'] ?? '');
+        $folder = $decode($base['path'] ?? '');
+        if ($path === $folder) {
+            return '';
+        }
+        return $folder !== '' && strpos($path, $folder . '/') === 0
+            ? trim(substr($path, strlen($folder)), '/')
+            : $path;
+    }
+}
+
+if (!function_exists('haxcmsImportBuiltPageAddresses')) {
+    /**
+     * Where a site builder publishes the page it makes of a file.
+     * @param mixed $file guide/intro.md, or the link to it
+     * @param bool $clean whether guide/intro comes before guide/intro.html
+     * @return array
+     */
+    function haxcmsImportBuiltPageAddresses($file, $clean = false)
+    {
+        if (!is_string($file) || preg_match('~^(?:[a-z][a-z0-9+.-]*:|//)~i', $file) === 1) {
+            return array();
+        }
+        $path = preg_replace('~^(?:\.?/)+~', '', explode('?', explode('#', $file)[0])[0]);
+        $page = preg_replace('/\.(?:md|qmd|rmd|ipynb|html?)$/iD', '', $path);
+        if ($path === '' || substr($path, -1) === '/' || preg_match('~(?:^|/)(?:index|readme)$~iD', $page) === 1) {
+            // the page a folder shows
+            return array(trim(preg_replace('~(?:^|/)(?:index|readme)$~iD', '', $page), '/'));
+        }
+        return $clean ? array($page, $page . '.html') : array($page . '.html', $page);
+    }
+}
+
+if (!function_exists('haxcmsImportKeepOldAddresses')) {
+    /** The page with its old addresses on it; one without any gets nothing. */
+    function haxcmsImportKeepOldAddresses(array $item, array $addresses)
+    {
+        $list = array_values(array_unique(array_filter($addresses, function ($address) {
+            return is_string($address) && $address !== '';
+        }), SORT_STRING));
+        if (count($list) > 0) {
+            $item['oldAddresses'] = $list;
+        }
+        return $item;
+    }
+}
+
 // elements that sit inside a line of text, so text beside them belongs to the
 // same paragraph. Same list as haxcms-nodejs importUtils INLINE_TAGS.
 if (!defined('HAXCMS_IMPORT_INLINE_TAGS')) {

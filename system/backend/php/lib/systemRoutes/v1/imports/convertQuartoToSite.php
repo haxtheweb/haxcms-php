@@ -1312,7 +1312,7 @@ if (!function_exists('haxcmsImportConvertQuartoToSite')) {
             if ($sourceUrl !== null) {
                 $item['metadata']['source'] = $sourceUrl;
             }
-            $items[] = $item;
+            $items[] = haxcmsImportKeepOldAddresses($item, haxcmsImportBuiltPageAddresses($node['relative']));
             if ($node['path'] !== null) {
                 $run['slugByPath'][$node['path']] = $slug;
             }

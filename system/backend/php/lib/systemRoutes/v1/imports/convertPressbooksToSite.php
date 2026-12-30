@@ -109,7 +109,7 @@ if (!function_exists('haxcmsImportConvertPressbooksToSite')) {
                 'description' => '',
                 'metadata'    => array(),
             );
-            $items[] = $partItem;
+            $items[] = haxcmsImportKeepOldAddresses($partItem, array(haxcmsImportPathOnSite($part['link'] ?? '', $baseUrl)));
 
             $chapters = isset($part['chapters']) ? $part['chapters'] : array();
             foreach ($chapters as $chapter) {
@@ -125,7 +125,7 @@ if (!function_exists('haxcmsImportConvertPressbooksToSite')) {
                     'description' => '',
                     'metadata'    => array(),
                 );
-                $items[] = $chapItem;
+                $items[] = haxcmsImportKeepOldAddresses($chapItem, array(haxcmsImportPathOnSite($chapter['link'] ?? '', $baseUrl)));
             }
         }
 
@@ -135,7 +135,7 @@ if (!function_exists('haxcmsImportConvertPressbooksToSite')) {
                 foreach ($toc[$section] as $entry) {
                     $entTitle   = isset($entry['title']['rendered']) ? (string) $entry['title']['rendered'] : (isset($entry['title']) ? (string) $entry['title'] : $section);
                     $entContent = isset($entry['content']['rendered']) ? (string) $entry['content']['rendered'] : '';
-                    $items[]    = array(
+                    $items[]    = haxcmsImportKeepOldAddresses(array(
                         'id'          => SiteRouteUtils::generateUUID(),
                         'title'       => $entTitle,
                         'order'       => count($items),
@@ -144,7 +144,7 @@ if (!function_exists('haxcmsImportConvertPressbooksToSite')) {
                         'contents'    => $entContent,
                         'description' => '',
                         'metadata'    => array(),
-                    );
+                    ), array(haxcmsImportPathOnSite($entry['link'] ?? '', $baseUrl)));
                 }
             }
         }
