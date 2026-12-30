@@ -988,7 +988,6 @@ class HAXCMSPluginEngine
                 'dependencies' => array_map(function ($d) {
                     return explode('@', $d)[0];
                 }, $m['dependencies'] ?? []),
-                'dependents' => $dependents,
                 // works better with these (spec/02): a screen offers them, never turns them on
                 'suggests' => array_map(function ($d) {
                     return explode('@', $d)[0];
@@ -1007,6 +1006,8 @@ class HAXCMSPluginEngine
                 // what the workbench offers under Configure (spec/07 7.1a): a settings form, and admin.yaml's panel and screen
                 'settingsForm' => count($p->form ?: []) > 0,
                 'admin' => $p->admin,
+                // last, as in the reference engine: the parity run compares the answers as text
+                'dependents' => $dependents,
             ];
         }
         return $out;

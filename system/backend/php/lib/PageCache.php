@@ -116,7 +116,7 @@ final class HAXCMSPageCache
             'siteKnown' => $siteKnown,
         );
         ob_start();
-        register_shutdown_function(array('HAXCMSPageCache', 'finish'));
+        register_shutdown_function(array('HAXCMSPageCache', 'finishLast'));
     }
 
     // ------------------------------------------------- what may be cached
@@ -371,6 +371,18 @@ final class HAXCMSPageCache
     }
 
     // ------------------------------------------------------------ storing
+
+    /**
+     * Shutdown functions run in the order they were registered, and handle()
+     * registers before HAXcms loads. A page is not finished until the later
+     * ones have run: finishPluginRender() puts in what plugins add, stamps
+     * the script nonce, and may say the page must not be kept. So this puts
+     * finish() at the end of the line instead of storing the page now.
+     */
+    public static function finishLast()
+    {
+        register_shutdown_function(array('HAXCMSPageCache', 'finish'));
+    }
 
     /** Shutdown: keep this response if it is a clean 200 HTML page. */
     public static function finish()
