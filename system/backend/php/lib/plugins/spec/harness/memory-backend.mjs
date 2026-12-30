@@ -543,7 +543,7 @@ export function sitePages(site) {
 }
 
 export class MemoryBackend {
-  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false } = {}) {
+  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false, hasUrl = null } = {}) {
     // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
     // be active here and which run with a caveat
     if (!TARGETS.targets[target]) throw new Error(`unknown target "${target}"; known: ${Object.keys(TARGETS.targets).join(", ")}`);
@@ -562,6 +562,8 @@ export class MemoryBackend {
     this.user = user;
     // whether this site's visitors are people the deployment has signed in (ctx.site.knowsVisitors, spec/05)
     this.knowsVisitors = knowsVisitors === true;
+    // whether ctx.site.url is an address the public can reach: true or false when a test says, else worked out by a host
+    this.hasUrl = typeof hasUrl === "boolean" ? hasUrl : null;
     this.hookTimeout = hookTimeout;
     this.plugins = []; // in cascade order
     this.memory = new Map(); // store contents by key
@@ -971,7 +973,8 @@ export class MemoryBackend {
     const rec = (this.records.site || {})[this.site.id] || {};
     const domain = rec.metadata && rec.metadata.site && rec.metadata.site.domain;
     const url = String(domain || `https://haxcms.example.invalid/sites/${this.site.name}/`).replace(/\/?$/, "/");
-    return { ...this.site, url, knowsVisitors: this.knowsVisitors === true };
+    // the stand-in address above is for tests; a host that has no address to give says so (spec/13, site)
+    return { ...this.site, url, hasUrl: this.hasUrl !== false, knowsVisitors: this.knowsVisitors === true };
   }
   elements(p) {
     const d = join(p.dir, "registries/elements");
@@ -1837,7 +1840,7 @@ export class MemoryBackend {
       await this.reload();
       return this;
     }
-    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target, knowsVisitors: this.knowsVisitors });
+    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target, knowsVisitors: this.knowsVisitors, hasUrl: this.hasUrl });
     next.memory = this.memory;
     next.now = this.now;
     next.execFakes = this.execFakes;

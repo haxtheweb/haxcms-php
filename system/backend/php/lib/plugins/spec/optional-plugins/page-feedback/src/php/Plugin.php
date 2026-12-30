@@ -163,7 +163,7 @@ class PageFeedbackPlugin {
     return $on === 'negative' ? !$item['helpful'] : ($on === 'comments' ? $item['comment'] !== '' : true);
   }
   private static function pageUrl($ctx, $page) {
-    return isset($page['slug']) && is_string($page['slug']) && $page['slug'] !== '' ? $ctx->site['url'] . $page['slug'] : null;
+    return isset($page['slug']) && is_string($page['slug']) && $page['slug'] !== '' && $ctx->site['hasUrl'] ? $ctx->site['url'] . $page['slug'] : null;
   }
   private static function rolesOf($settings) {
     $v = $settings['notifyRoles'] ?? '';
@@ -179,7 +179,7 @@ class PageFeedbackPlugin {
     if (($s['webhookEnabled'] ?? false) !== true || $url === '') { return; }
     $body = json_encode([
       'event' => 'page-feedback.submitted',
-      'site' => ['id' => $ctx->site['id'], 'name' => $ctx->site['name'], 'url' => $ctx->site['url']],
+      'site' => ['id' => $ctx->site['id'], 'name' => $ctx->site['name'], 'url' => $ctx->site['hasUrl'] ? $ctx->site['url'] : null],
       'page' => ['id' => $summary['pageId'], 'title' => $summary['pageTitle'], 'url' => $summary['pageUrl']],
       'helpful' => $summary['helpful'],
       'reasons' => $summary['reasons'],

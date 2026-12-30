@@ -288,8 +288,10 @@ async function writeFiles(ctx) {
   }
   const all = [...feeds, ...before.filter((f) => !feeds.some((g) => g.file === f.file))];
   if (JSON.stringify(all) !== JSON.stringify(before)) await ctx.storage.write("feeds", all);
-  await ctx.files.writeManaged("events.ics", calendar(events, title, host, links));
-  for (const f of all) await ctx.files.writeManaged(f.file, calendar(events.filter((e) => e[f.kind] === f.name), `${title}: ${f.name}`, host, links));
+  // a calendar is read away from the site: a link in it is a whole address, or left out
+  const whole = ctx.site.hasUrl ? links : {};
+  await ctx.files.writeManaged("events.ics", calendar(events, title, host, whole));
+  for (const f of all) await ctx.files.writeManaged(f.file, calendar(events.filter((e) => e[f.kind] === f.name), `${title}: ${f.name}`, host, whole));
   const each = new Map();
   for (const e of events) { if (!each.has(e.uuid)) each.set(e.uuid, []); each.get(e.uuid).push(e); }
   const shown = written.map((e) => {
@@ -745,11 +747,11 @@ const plugin = {
       const links = await pageLinks(ctx);
       const status = { scheduled: "EventScheduled", cancelled: "EventCancelled", postponed: "EventPostponed" };
       for (const e of events) {
-        const node = { "@type": "Event", "@id": `${ctx.site.url}#event-${e.uuid}`, name: e.title, startDate: e.start, eventStatus: `https://schema.org/${status[e.status]}` };
+        const node = { "@type": "Event", ...(ctx.site.hasUrl ? { "@id": `${ctx.site.url}#event-${e.uuid}` } : {}), name: e.title, startDate: e.start, eventStatus: `https://schema.org/${status[e.status]}` };
         if (e.end) node.endDate = e.end;
         if (e.description) node.description = e.description;
         if (e.venue) node.location = { "@type": "Place", name: [e.venue.name, e.venue.room].filter(Boolean).join(", "), address: e.venue.address || e.venue.name };
-        if (links[e.page]) node.url = links[e.page];
+        if (ctx.site.hasUrl && links[e.page]) node.url = links[e.page];
         s.graph.push(node);
       }
       return s;

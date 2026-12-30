@@ -2,5 +2,7 @@
   "plugin.title": "Sõnastik",
   "plugin.description": "Peab saidi sõnastikku ja selgitab iga terminit seal, kus see lehel esimest korda esineb.",
   "plugin.staticFallback": "Avaldatud lehtedel on iga definitsioon lehe sees olemas; serverit on vaja ainult sõnastiku muutmiseks.",
+  "admin.panel.title": "Sõnastik",
+  "admin.panel.group": "Sisu",
   "cli.list.summary": "Loetle saidi sõnastik"
 }

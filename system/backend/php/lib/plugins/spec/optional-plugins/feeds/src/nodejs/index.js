@@ -30,12 +30,14 @@ export default {
     /**
      * Implements hook rebuild.after.
      *
-     * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25) with their tags as categories, so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes.
+     * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25) with their tags as categories, so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes. A site with no public address (no Domain) gets no feed.
      *
      * @param {object} ctx  ctx.subject: { scope, siteId?, reason, files }; ctx.settings: { limit, fullContent }.
      * @returns {Promise<void>}
      */
     "rebuild.after": async (ctx) => {
+      // a feed is read away from the site, so its links have to be whole addresses: with none known there is no feed
+      if (!ctx.site.hasUrl) return;
       const site = (await ctx.entities.get("site")) || {};
       const base = ctx.site.url;
       const updated = ms(site.metadata && site.metadata.site && site.metadata.site.updated, ctx.now());

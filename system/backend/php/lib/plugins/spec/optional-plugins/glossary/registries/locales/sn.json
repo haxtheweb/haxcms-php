@@ -2,5 +2,7 @@
   "plugin.title": "Duramazwi remazwi",
   "plugin.description": "Chinochengeta duramazwi resaiti uye chinotsanangura izwi rimwe nerimwe parinotanga kuoneka papeji.",
   "plugin.staticFallback": "Mapeji akaburitswa anotakura tsananguro imwe neimwe mukati mepeji; kugadzirisa duramazwi chete ndiko kunoda seva.",
+  "admin.panel.title": "Duramazwi remazwi",
+  "admin.panel.group": "Zvirimo",
   "cli.list.summary": "Nyora duramazwi resaiti"
 }

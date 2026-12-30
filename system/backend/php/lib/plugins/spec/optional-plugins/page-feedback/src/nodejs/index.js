@@ -136,7 +136,7 @@ function dayParam(v) {
 
 const percent = (yes, n) => (n > 0 ? Math.floor((yes * 200 + n) / (2 * n)) : 0);
 const matchesNotify = (settings, item) => (settings.notifyOn === "negative" ? !item.helpful : settings.notifyOn === "comments" ? item.comment !== "" : true);
-const pageUrl = (ctx, page) => (typeof page.slug === "string" && page.slug !== "" ? `${ctx.site.url}${page.slug}` : null);
+const pageUrl = (ctx, page) => (typeof page.slug === "string" && page.slug !== "" && ctx.site.hasUrl ? `${ctx.site.url}${page.slug}` : null);
 const rolesOf = (settings) => String(settings.notifyRoles || "").split(",").map((r) => trimAscii(r)).filter((r) => r !== "");
 
 /** Posts the summary to the site's webhook. The secret travels only in its header, only to that address. */
@@ -146,7 +146,7 @@ async function deliver(ctx, summary) {
   if (s.webhookEnabled !== true || url === "") return;
   const body = JSON.stringify({
     event: "page-feedback.submitted",
-    site: { id: ctx.site.id, name: ctx.site.name, url: ctx.site.url },
+    site: { id: ctx.site.id, name: ctx.site.name, url: ctx.site.hasUrl ? ctx.site.url : null },
     page: { id: summary.pageId, title: summary.pageTitle, url: summary.pageUrl },
     helpful: summary.helpful,
     reasons: summary.reasons,

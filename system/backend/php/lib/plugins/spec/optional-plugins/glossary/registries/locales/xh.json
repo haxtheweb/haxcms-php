@@ -2,5 +2,7 @@
   "plugin.title": "Isigama",
   "plugin.description": "Igcina isigama sesayithi kwaye icacise igama ngalinye apho liqala khona ukuvela ephepheni.",
   "plugin.staticFallback": "Amaphepha apapashiweyo aphatha inkcazelo nganye ngaphakathi ephepheni; kukuhlela isigama kuphela okufuna iseva.",
+  "admin.panel.title": "Isigama",
+  "admin.panel.group": "Umxholo",
   "cli.list.summary": "Dwelisa isigama sesayithi"
 }

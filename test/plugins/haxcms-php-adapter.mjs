@@ -142,6 +142,6 @@ class PhpBackend {
 
 export async function createBackend(opts = {}) {
   const b = new PhpBackend();
-  await b.rpc("create", { haxcmsVersion: opts.haxcmsVersion || "26.10.1", ...(opts.user !== undefined ? { user: opts.user } : {}), ...(opts.hookTimeout ? { hookTimeout: opts.hookTimeout } : {}), ...(opts.site === null ? { site: null } : {}), ...(opts.target ? { target: opts.target } : {}), ...(opts.knowsVisitors ? { knowsVisitors: true } : {}) });
+  await b.rpc("create", { haxcmsVersion: opts.haxcmsVersion || "26.10.1", ...(opts.user !== undefined ? { user: opts.user } : {}), ...(opts.hookTimeout ? { hookTimeout: opts.hookTimeout } : {}), ...(opts.site === null ? { site: null } : {}), ...(opts.target ? { target: opts.target } : {}), ...(opts.knowsVisitors ? { knowsVisitors: true } : {}), ...(opts.hasUrl === false ? { hasUrl: false } : {}) });
   return b;
 }

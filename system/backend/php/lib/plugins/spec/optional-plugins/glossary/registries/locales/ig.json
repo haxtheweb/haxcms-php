@@ -2,5 +2,7 @@
   "plugin.title": "Ndepụta nkọwa okwu",
   "plugin.description": "Na-edebe ndepụta nkọwa okwu nke saịtị ma na-akọwa okwu ọ bụla ebe o mbụ pụtara n'ibe.",
   "plugin.staticFallback": "Ibe ndị e bipụtara na-ebu nkọwa ọ bụla n'ime ibe ahụ; naanị idezi ndepụta nkọwa okwu chọrọ sava.",
+  "admin.panel.title": "Ndepụta nkọwa okwu",
+  "admin.panel.group": "Ọdịnaya",
   "cli.list.summary": "Depụta nkọwa okwu nke saịtị"
 }

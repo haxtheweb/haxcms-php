@@ -95,6 +95,15 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password>   # site fold
 - Place HAXcms files in the htdocs folder of MAMP.
 - Turn MAMP on and click "My website"
 - Copy the password it gives you, click to access HAX and then HAX YOUR WEB!
+## Public address
+
+- `HAXCMS_PUBLIC_URL` is the address people reach this install at, as an environment variable of the web server (e.g.
+  `https://hax.example.edu`). A site with no Domain of its own uses it, plus the
+  sites folder and the site's name, wherever a plugin has to write a full address:
+  RSS and Atom feeds, calendar files, webhooks. With neither set those leave the
+  address out or write nothing, since a made-up one would lead nowhere. Set
+  `HAXCMS_SITES_PATH` too when sites aren't served under `/sites/`.
+
 ## Upgrading
 
 The admin panel's **Status** page tells you when a newer release or a security fix is out, and shows the steps for your kind of install. HAXcms never updates itself from the web server. Upgrades run from a shell, as the user who owns the files:

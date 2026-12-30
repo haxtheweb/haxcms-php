@@ -1,5 +1,5 @@
 openapi: 3.1.0
-info: { title: Glossary, version: 0.1.0 }
+info: { title: Glossary, version: 0.2.0 }
 paths:
   /terms:
     get:
@@ -13,3 +13,26 @@ paths:
       security: [{ bearerAuth: [] }]
       requestBody: { content: { application/json: { schema: { type: object, required: [term, definition], properties: { term: { type: string }, definition: { type: string }, aliases: { type: array, items: { type: string } } } } } } }
       responses: { "200": { description: OK }, "409": { description: Duplicate term }, "422": { description: Invalid } }
+  /screen:
+    get:
+      operationId: glossaryScreen
+      summary: The plugin's screen, a form for a term and every term in the glossary
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: edit, in: query, schema: { type: string, maxLength: 400 } }
+      responses: { "200": { description: The screen document } }
+  /terms/save:
+    post:
+      operationId: glossarySave
+      summary: Add a term, or change the one whose uuid is given
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [term, definition], properties: { uuid: { type: string }, term: { type: string }, definition: { type: string }, aliases: { type: string } } } } } }
+      responses: { "200": { description: OK }, "404": { description: No such term }, "409": { description: Duplicate term }, "422": { description: Invalid } }
+  /terms/delete:
+    post:
+      operationId: glossaryDelete
+      summary: Delete the terms checked on the screen
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [ids], properties: { ids: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: OK } }

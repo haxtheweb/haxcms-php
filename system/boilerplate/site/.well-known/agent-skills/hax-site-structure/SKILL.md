@@ -126,7 +126,7 @@ basePath, so prefer reading those over reconstructing paths by hand.
 
 ## Reserved routes
 
-The `x/` route prefix is reserved for internal HAXcms paths (`x/search`, `x/tags`,
+The `x/` route prefix is reserved for internal HAXcms paths (`x/displays/search`, `x/displays/tags`,
 `x/manifest`). Do not author pages or routes under `x/`.
 
 ## Generated vs authored (short version)

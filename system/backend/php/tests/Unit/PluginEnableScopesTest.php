@@ -221,6 +221,8 @@ class PluginEnableScopesTest extends TestCase
         $second->title = 'Second';
         $second->order = 1;
         $manifest->items[] = $second;
+        // a feed is only written for a site with an address
+        $manifest->metadata->site->domain = 'https://example.org/feeds/';
         $manifest->save();
         $this->assertSame(200, HAXCMSPluginSystem::enable($s['site'], 'feeds', $s['o'])['status']);
         $rss = $s['o']['root'] . '/_sites/' . $manifest->metadata->site->name . '/rss.xml';

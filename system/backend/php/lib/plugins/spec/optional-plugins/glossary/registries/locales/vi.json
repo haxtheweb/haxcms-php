@@ -2,5 +2,7 @@
   "plugin.title": "Bảng thuật ngữ",
   "plugin.description": "Lưu bảng thuật ngữ của trang web và giải thích từng thuật ngữ ở nơi nó xuất hiện lần đầu trên trang.",
   "plugin.staticFallback": "Trang đã xuất bản chứa sẵn từng định nghĩa bên trong trang; chỉ việc chỉnh sửa bảng thuật ngữ mới cần máy chủ.",
+  "admin.panel.title": "Bảng thuật ngữ",
+  "admin.panel.group": "Nội dung",
   "cli.list.summary": "Liệt kê bảng thuật ngữ của trang web"
 }

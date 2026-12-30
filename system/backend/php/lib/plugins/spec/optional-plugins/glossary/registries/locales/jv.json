@@ -2,5 +2,7 @@
   "plugin.title": "Glosarium",
   "plugin.description": "Nyimpen glosarium situs lan nerangake saben istilah nalika pisanan muncul ing kaca.",
   "plugin.staticFallback": "Kaca sing diterbitake nggawa saben definisi ing njero kaca; mung nyunting glosarium sing butuh server.",
+  "admin.panel.title": "Glosarium",
+  "admin.panel.group": "Isi",
   "cli.list.summary": "Dhaptar glosarium situs"
 }

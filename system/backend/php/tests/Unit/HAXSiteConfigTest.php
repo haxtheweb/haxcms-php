@@ -114,6 +114,19 @@ class HAXSiteConfigTest extends TestCase
         $this->assertSame(404, http_response_code());
     }
 
+    public function testAnAddressTheFrontEndDrawsIsNotMissing(): void
+    {
+        $site = new class extends HAXSiteConfigTestSite {
+            public function isInternalRouteRequest() { return true; }
+        };
+        $site->lastPathLookupMiss = true;
+        $config = new HAXSiteConfig($site);
+        $this->assertFalse($config->isPageNotFound());
+        $this->assertNull($config->page);
+        $this->assertTrue($config->pageUnpublished, 'the shell carries no page and is noindex');
+        $this->assertSame(200, http_response_code());
+    }
+
     public function testUnpublishedPageIsKeptOutOfTheShell(): void
     {
         $site = new HAXSiteConfigTestSite();

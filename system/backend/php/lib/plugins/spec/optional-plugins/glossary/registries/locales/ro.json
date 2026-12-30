@@ -2,5 +2,7 @@
   "plugin.title": "Glosar",
   "plugin.description": "Păstrează un glosar al site-ului și explică fiecare termen acolo unde apare prima dată pe o pagină.",
   "plugin.staticFallback": "Paginile publicate conțin fiecare definiție în interiorul lor; doar editarea glosarului necesită serverul.",
+  "admin.panel.title": "Glosar",
+  "admin.panel.group": "Conținut",
   "cli.list.summary": "Listează glosarul site-ului"
 }

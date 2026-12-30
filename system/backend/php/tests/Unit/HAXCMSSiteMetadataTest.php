@@ -628,7 +628,7 @@ class HAXCMSSiteMetadataTest extends TestCase
         $this->assertSame('Meta Test Site', $webSite['name']);
         $this->assertSame('en', $webSite['inLanguage']);
         $this->assertSame(
-            'https://meta.example.com/x/search?search={search_term_string}',
+            'https://meta.example.com/x/displays/search?search={search_term_string}',
             $webSite['potentialAction']['target']['urlTemplate']
         );
         $this->assertSame('required name=search_term_string', $webSite['potentialAction']['query-input']);

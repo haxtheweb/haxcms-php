@@ -6,7 +6,7 @@ id: glossary
 uuid: 6a8c0e1f-3b5d-4f7a-8c0e-1f3b5d7a9c0e
 title: Glossary
 description: Keeps a site glossary and explains each term where it first appears on a page.
-version: 0.1.0
+version: 0.2.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 category: content
 icon: icons:book
@@ -20,11 +20,13 @@ entry:
 entities: config/entities.yaml
 datastores: config/datastores.yaml
 openapi: config/openapi.yaml
+admin: config/admin.yaml
 staticCapable: true
 staticFallback: Published pages carry each definition inside the page; only editing the glossary needs the server.
 capabilities: ["output:inject"]
 hooks:
   - name: render.after.content
+  - name: render.after.body
   - name: entity.before.create
     entities: [glossaryTerm]
   - name: entity.before.update

@@ -2,5 +2,7 @@
   "plugin.title": "Sanasto",
   "plugin.description": "Ylläpitää sivuston sanastoa ja selittää jokaisen termin siinä kohdassa, jossa se esiintyy sivulla ensimmäisen kerran.",
   "plugin.staticFallback": "Julkaistuilla sivuilla jokainen määritelmä on sivun sisällä; vain sanaston muokkaaminen vaatii palvelimen.",
+  "admin.panel.title": "Sanasto",
+  "admin.panel.group": "Sisältö",
   "cli.list.summary": "Luettele sivuston sanasto"
 }

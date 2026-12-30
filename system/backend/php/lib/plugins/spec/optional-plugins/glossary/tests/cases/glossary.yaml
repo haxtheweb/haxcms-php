@@ -54,3 +54,79 @@
     steps:
       - render: { page: { id: p1, content: '<p><img alt="see > HTML" src="a.png">HTML rocks</p>' } }
         expect: { contains: ['<img alt="see > HTML" src="a.png"><vocab-term term="HTML" information="The language of web pages" popover-mode>HTML</vocab-term> rocks</p>'], notContains: ["see > <vocab-term"] }
+- id: glossary-006
+  title: "the screen adds, changes and deletes terms"
+  operation: glossarySave
+  given: "an empty glossary"
+  when: "a term is added from the form with two other names, opened with Edit and changed, then deleted"
+  then: "the table and the form follow; a name in use, a missing definition and a term that is gone are refused with why"
+  run:
+    steps:
+      - call: { operation: glossaryScreen }
+        expect: { status: 200, body: { title: Glossary, blocks: [{ type: form, id: add, operation: glossarySave }, { type: table, rows: [] }] } }
+      - call: { operation: glossarySave, body: { term: " API ", definition: "How programs talk", aliases: "APIs, , interface" } }
+        expect: { status: 200, body: { message: Term added, term: { uuid: term-api, term: API, aliases: [APIs, interface] } } }
+      - call: { operation: glossarySave, body: { term: Interface, definition: x } }
+        expect: { status: 409, contains: ["already in the glossary"] }
+      - call: { operation: glossarySave, body: { term: HTML, definition: "" } }
+        expect: { status: 422, contains: ["a term needs a definition"] }
+      - call: { operation: glossarySave, body: { term: HTML, definition: "The language of web pages" } }
+        expect: { status: 200 }
+      - call: { operation: glossaryScreen, query: { edit: term-api } }
+        expect: { status: 200, body: { query: { edit: term-api }, blocks: [{ type: form, id: edit, param: edit, body: { uuid: term-api }, values: { term: API, aliases: "APIs, interface" } }] } }
+      - call: { operation: glossarySave, body: { uuid: term-api, term: API, definition: "How two programs talk", aliases: "APIs" } }
+        expect: { status: 200, body: { message: Term saved } }
+      - call: { operation: glossarySave, body: { uuid: term-api, term: html, definition: x } }
+        expect: { status: 409 }
+      - call: { operation: glossaryDelete, body: { ids: [term-api, nothing] } }
+        expect: { status: 200, body: { deleted: 1, message: "Deleted 1 term" } }
+      - call: { operation: glossarySave, body: { uuid: term-api, term: API, definition: x } }
+        expect: { status: 404 }
+      - call: { operation: glossaryList }
+        expect: { status: 200, body: [{ term: HTML }] }
+- id: glossary-007
+  title: "terms in another script each keep their own record"
+  operation: glossarySave
+  given: "an empty glossary"
+  when: "two Japanese terms are added"
+  then: "both are there: their ids differ"
+  run:
+    steps:
+      - call: { operation: glossarySave, body: { term: "授業", definition: "A lesson" } }
+        expect: { status: 200, body: { term: { uuid: term-u6388u696d } } }
+      - call: { operation: glossarySave, body: { term: "学生", definition: "A student" } }
+        expect: { status: 200 }
+      - call: { operation: glossaryList }
+        expect: { status: 200, contains: ["授業", "学生"] }
+- id: glossary-009
+  title: "adding a term never replaces another"
+  operation: glossarySave
+  given: "C++ in the glossary"
+  when: "it is added again, by the form and by the API, and then C# is added"
+  then: "the same name is refused and its definition stays; C# gets a record of its own, though both ids start alike"
+  run:
+    steps:
+      - call: { operation: glossarySave, body: { term: "C++", definition: "First" } }
+        expect: { status: 200 }
+      - call: { operation: glossarySave, body: { term: "c++", definition: "Second" } }
+        expect: { status: 409, contains: ["already in the glossary"] }
+      - call: { operation: glossaryCreate, body: { term: "C++", definition: "Third" } }
+        expect: { status: 409 }
+      - call: { operation: glossarySave, body: { term: "C#", definition: "Another language" } }
+        expect: { status: 200 }
+      - call: { operation: glossaryList }
+        expect: { status: 200, body: [{ term: "C#", definition: "Another language" }, { term: "C++", definition: "First" }] }
+- id: glossary-008
+  title: "the terms travel with the page, for its front end to explain"
+  hook: render.after.body
+  given: "API with a definition that holds markup; then no terms"
+  when: "a page renders"
+  then: "glossary-mount carries the terms as text; with none there is no mount"
+  run:
+    records: { glossaryTerm: [{ uuid: t1, term: API, definition: "A way for <programs> to talk", aliases: [APIs] }] }
+    steps:
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { contains: ['<glossary-mount hidden data-terms="[{&quot;names&quot;:[&quot;API&quot;,&quot;APIs&quot;],&quot;definition&quot;:&quot;A way for &lt;programs&gt; to talk&quot;}]"></glossary-mount>'] }
+      - call: { operation: glossaryDelete, body: { ids: [t1] } }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { notContains: ["glossary-mount hidden"] }

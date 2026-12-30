@@ -38,12 +38,14 @@ class FeedsPlugin {
   /**
    * Implements hook rebuild.after.
    *
-   * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25) with their tags as categories, so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes.
+   * Writes rss.xml and atom.xml from the newest public pages (limit setting, default 25) with their tags as categories, so feed readers only see what an anonymous visitor can open. Both runtimes write identical bytes. A site with no public address (no Domain) gets no feed.
    *
    * @param object $ctx  subject: [scope, siteId?, reason, files]; settings: [limit, fullContent].
    * @return void
    */
   public function rebuildAfter($ctx) {
+    // a feed is read away from the site, so its links have to be whole addresses: with none known there is no feed
+    if (!$ctx->site['hasUrl']) { return; }
     $site = $ctx->entities->get('site') ?: [];
     $base = $ctx->site['url'];
     $updated = $this->ms($site['metadata']['site']['updated'] ?? null, $ctx->now());

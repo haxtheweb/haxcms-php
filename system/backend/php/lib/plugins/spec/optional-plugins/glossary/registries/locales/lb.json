@@ -2,5 +2,7 @@
   "plugin.title": "Glossaire",
   "plugin.description": "Féiert e Glossaire fir de Site an erkläert all Begrëff do, wou en déi éischte Kéier op enger Säit virkënnt.",
   "plugin.staticFallback": "Publizéiert Säiten hunn all Definitioun an der Säit selwer; nëmme fir de Glossaire z'änneren brauch et de Server.",
+  "admin.panel.title": "Glossaire",
+  "admin.panel.group": "Inhalt",
   "cli.list.summary": "De Glossaire vum Site oplëschten"
 }

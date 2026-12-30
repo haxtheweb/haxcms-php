@@ -131,6 +131,8 @@ class HAXCMSPluginEngine
     public $target = 'server';
     /** @var bool whether the deployment signs this site's visitors in (spec/05, Who is visiting) */
     public $knowsVisitors = false;
+    /** whether ctx->site url is an address the public can reach: said by a test, else worked out by the host */
+    public $hasUrl = null;
     private static $specCache = [];
 
     /**
@@ -165,6 +167,7 @@ class HAXCMSPluginEngine
         $this->user = array_key_exists('user', $o) ? $o['user'] : ['id' => 'u1', 'name' => 'admin', 'displayName' => 'Admin', 'roles' => ['admin'], 'avatar' => null, 'email' => 'admin@example.invalid', 'passwordHash' => 'never-exposed'];
         // whether this site's visitors are people the deployment has signed in (ctx->site knowsVisitors, spec/05)
         $this->knowsVisitors = ($o['knowsVisitors'] ?? false) === true;
+        $this->hasUrl = is_bool($o['hasUrl'] ?? null) ? $o['hasUrl'] : null;
         $this->hookTimeout = $o['hookTimeout'] ?? 5000;
         $this->records = ['config' => ['core' => ['appStore' => ['apiKeys' => []]]], 'site' => $site !== null ? [$site['id'] => ['id' => $site['id'], 'title' => $site['name']] + self::NEW_SITE + ['metadata' => ['plugins' => []], 'items' => []]] : [], 'page' => [], 'file' => []];
     }
@@ -495,7 +498,7 @@ class HAXCMSPluginEngine
             $this->reload();
             return $this;
         }
-        $next = new self(['haxcmsVersion' => $this->haxcms['version'], 'site' => $this->site, 'user' => $this->user, 'hookTimeout' => $this->hookTimeout, 'target' => $this->target, 'knowsVisitors' => $this->knowsVisitors, 'now' => $this->frozenNow, 'specDir' => $this->specDir]);
+        $next = new self(['haxcmsVersion' => $this->haxcms['version'], 'site' => $this->site, 'user' => $this->user, 'hookTimeout' => $this->hookTimeout, 'target' => $this->target, 'knowsVisitors' => $this->knowsVisitors, 'hasUrl' => $this->hasUrl, 'now' => $this->frozenNow, 'specDir' => $this->specDir]);
         $this->carryInto($next);
         $next->load($this->loadedWith['dirs'], $this->loadedWith['options']);
         return $next;
@@ -1467,7 +1470,8 @@ class HAXCMSPluginEngine
         $rec = $this->records['site'][$this->site['id']] ?? [];
         $domain = $rec['metadata']['site']['domain'] ?? null;
         $url = rtrim((string) ($domain ?: "https://haxcms.example.invalid/sites/{$this->site['name']}/"), '/') . '/';
-        return $this->site + ['url' => $url, 'knowsVisitors' => $this->knowsVisitors === true];
+        // the stand-in address above is for tests; a host that has no address to give says so (spec/13, site)
+        return $this->site + ['url' => $url, 'hasUrl' => $this->hasUrl !== false, 'knowsVisitors' => $this->knowsVisitors === true];
     }
     public function elements($p)
     {

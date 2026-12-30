@@ -14,6 +14,16 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### A form on a plugin's screen (0.1.0 draft)
+- Change: `form` in `schema/admin-screen.schema.json` and spec/07 (7.1a). A screen drawn by the workbench can now add or change one record: fields with their values and one button that sends them to an operation. What is typed is kept when the answer is refused, and is never in the address. Glossary (`optional-plugins/glossary` 0.2.0) is the first to use it: its terms could only be added over the API (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: nothing for a plugin. One that wants a form adds a `form` block whose `operation` takes the fields' values in its body; to change a record, a table's `rowAction` sets a query value and the form names it in `param`. The workbench must know the block, so it ships in the same HAX release.
+- Fixture: `optional-plugins/glossary/tests/cases/glossary.yaml` (glossary-006).
+
+### A plugin can tell that the site has no public address (0.1.0 draft)
+- Change: spec/13 (`ctx.site.hasUrl`) and `run.hasUrl` in `schema/test-case.schema.json`. `ctx.site.url` always holds a URL, a placeholder when the site has no Domain, and plugins wrote that placeholder into feeds, calendars and webhook payloads. `hasUrl` is false then (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: a plugin that writes `ctx.site.url` where people or other sites will follow it checks `ctx.site.hasUrl` first and leaves the address out. A backend sets it from the site's Domain or its own configured public URL.
+- Fixture: `optional-plugins/feeds/tests/cases/feeds.yaml` (feeds-006).
+
 ### Quizzes the server grades, and views that download (0.1.0 draft)
 - Change: `optional-plugins/quiz` 0.1.0 (https://github.com/haxtheweb/issues/issues/3584), `optional-plugins/forms` 0.3.0, `optional-plugins/views` 0.3.0. Quiz is the first plugin whose elements extend another plugin's; spec/07 (Front-end assets) says how one loads the other's file, and the front-end check answers that address. A view has `download`, which lets people who can edit the site get everything it matches as CSV (`viewsDownload`). Forms keeps a signed-in person's submissions under `account`, which is now the key core's export and erase look for.
 - Upgrade recipe: nothing for a plugin. One that builds on forms lists `forms@>=0.3.0`, imports `../../forms/assets/forms-builder.js` or `forms-form.js` and overrides their statics. One that ships a view worth downloading adds `download: true`.
