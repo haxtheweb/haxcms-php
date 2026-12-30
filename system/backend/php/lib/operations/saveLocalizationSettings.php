@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 include_once dirname(__FILE__) . '/../LocalizationSettingsService.php';
 trait OperationsRouteSaveLocalizationSettings {
   private function resolveLocalizationSettingsPayload() {
@@ -58,7 +59,7 @@ trait OperationsRouteSaveLocalizationSettings {
       }
     }
     try {
-      $localizationSettings = HAXCMSLocalizationSettingsService::writeLocalizationSettings($GLOBALS['HAXCMS'], $payload);
+      $localizationSettings = HAXCMSLocalizationSettingsService::writeLocalizationSettings($GLOBALS['HAXCMS'], $payload, HAXCMSPluginSaves::systemSetting('localization'));
       // keep the in-memory config in sync so createSite and other runtime
       // consumers see the new default without a reload
       if (isset($GLOBALS['HAXCMS']->config)) {
@@ -71,6 +72,9 @@ trait OperationsRouteSaveLocalizationSettings {
         'status' => 200,
         'data' => $localizationSettings,
       );
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (Exception $e) {
       return array(

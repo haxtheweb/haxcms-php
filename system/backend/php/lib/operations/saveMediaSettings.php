@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 include_once dirname(__FILE__) . '/../MediaSettingsService.php';
 trait OperationsRouteSaveMediaSettings {
   private function resolveMediaSettingsPayload() {
@@ -91,7 +92,7 @@ trait OperationsRouteSaveMediaSettings {
       );
     }
     try {
-      $mediaSettings = HAXCMSMediaSettingsService::writeMediaSettings($GLOBALS['HAXCMS'], $payload);
+      $mediaSettings = HAXCMSMediaSettingsService::writeMediaSettings($GLOBALS['HAXCMS'], $payload, HAXCMSPluginSaves::systemSetting('media'));
       // acceptedFormatsChosen is storage bookkeeping (an images-only list
       // saved before uploads honored it reads as the default); the answer
       // keeps its documented shape, as haxcms-nodejs saveMediaSettings does
@@ -101,6 +102,9 @@ trait OperationsRouteSaveMediaSettings {
         'status' => 200,
         'data' => $mediaSettings,
       );
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (Exception $e) {
       return array(

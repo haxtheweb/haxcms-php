@@ -258,13 +258,25 @@ class FileRelocation
         throw new FileFolderException($failed['message'], $failed['status'], array('data' => $failed['data']));
     }
 
-    /** Each page a plan rewrites is a page save; a veto throws. */
+    /**
+     * Each page, region and theme's settings a plan rewrites is a save of
+     * it; a veto throws, before any file has moved. Returns what saved()
+     * takes for each: array('pages' => [], 'regions' => [], 'themeSettings'
+     * => []), the last two by the entry's place in the plan.
+     */
     private static function askPlugins($site, array $plan, $actor)
     {
-        $states = array();
-        if (count($plan['pages']) === 0 || !self::pluginsListen($site)) {
+        $states = array('pages' => array(), 'regions' => array(), 'themeSettings' => array());
+        if (count($plan['pages']) + count($plan['regions']) + count($plan['themeSettings']) === 0 || !self::pluginsListen($site)) {
             return $states;
         }
+        $ask = function ($type, $record, $previous) use ($site, $actor) {
+            $save = HAXCMSPluginSystem::recordSave($site, $type, $record, $previous, array('user' => $actor));
+            if (!empty($save['veto'])) {
+                self::refuseVeto($save['veto']);
+            }
+            return $save['state'];
+        };
         foreach ($plan['pages'] as $entry) {
             $page = json_decode(json_encode($entry['page']), true);
             if (!is_array($page)) {
@@ -279,7 +291,19 @@ class FileRelocation
             if (!empty($save['veto'])) {
                 self::refuseVeto($save['veto']);
             }
-            $states[] = $save['state'];
+            $states['pages'][] = $save['state'];
+        }
+        foreach ($plan['regions'] as $i => $region) {
+            $stored = self::regionStorage($site)->get($region['id'], array('scope' => 'site'));
+            $states['regions'][$i] = $ask('region', $region, $stored);
+        }
+        foreach ($plan['themeSettings'] as $i => $entry) {
+            $stored = ThemeSettingsForm::storageFor($site)->read($entry['theme']);
+            $states['themeSettings'][$i] = $ask(
+                'theme-settings',
+                array('id' => $entry['theme'], 'values' => $entry['doc']['values']),
+                array('id' => $entry['theme'], 'values' => $stored['values'])
+            );
         }
         return $states;
     }
@@ -289,7 +313,7 @@ class FileRelocation
      * files list ("used in"), its metadata and alternate formats, regions,
      * theme settings and decks, then site.json once. The caller commits.
      */
-    private static function applyReferences($site, array $plan)
+    private static function applyReferences($site, array $plan, array $states)
     {
         $now = time();
         foreach ($plan['pages'] as $entry) {
@@ -316,14 +340,20 @@ class FileRelocation
                 error_log("HAXcms moved files: $what was not updated: " . $e->getMessage());
             }
         };
-        foreach ($plan['regions'] as $region) {
-            $attempt('region ' . $region['id'], function () use ($site, $region) {
-                self::regionStorage($site)->put($region, array('scope' => 'site'));
+        $saved = function ($type, $i, $stored) use ($site, $states) {
+            if (isset($states[$type][$i])) {
+                HAXCMSPluginSystem::saved($site, $states[$type][$i], $stored);
+            }
+        };
+        foreach ($plan['regions'] as $i => $region) {
+            $attempt('region ' . $region['id'], function () use ($site, $region, $i, $saved) {
+                $saved('regions', $i, self::regionStorage($site)->put($region, array('scope' => 'site')));
             });
         }
-        foreach ($plan['themeSettings'] as $entry) {
-            $attempt('the ' . $entry['theme'] . ' settings', function () use ($site, $entry) {
+        foreach ($plan['themeSettings'] as $i => $entry) {
+            $attempt('the ' . $entry['theme'] . ' settings', function () use ($site, $entry, $i, $saved) {
                 ThemeSettingsForm::storageFor($site)->write($entry['theme'], $entry['doc']);
+                $saved('themeSettings', $i, null);
             });
         }
         foreach ($plan['decks'] as $entry) {
@@ -371,8 +401,8 @@ class FileRelocation
         self::refuseLocked($plan);
         $states = self::askPlugins($site, $plan, $opts['actor'] ?? null);
         $result['moved'] = call_user_func($opts['move']);
-        self::applyReferences($site, $plan);
-        foreach ($states as $state) {
+        self::applyReferences($site, $plan, $states);
+        foreach ($states['pages'] as $state) {
             HAXCMSPluginSystem::saved($site, $state);
         }
         return $result;

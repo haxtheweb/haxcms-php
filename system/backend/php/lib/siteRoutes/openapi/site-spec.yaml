@@ -1608,7 +1608,10 @@ paths:
               schema:
                 $ref: "#/components/schemas/ApiError"
         "409":
-          description: The id is already taken (data.reason key-exists); nothing was written
+          description: >-
+            The id is already taken (data.reason key-exists), or a plugin
+            refused the record (data.message says why, data.plugin names the
+            plugin). Nothing was written
           content:
             application/json:
               schema:
@@ -1710,6 +1713,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
         "503":
           description: The site or system is locked; Retry-After says when to try again
           content:
@@ -1964,6 +1969,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
         "500":
           $ref: "#/components/responses/ServerError"
     delete:
@@ -2040,6 +2047,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
         "500":
           $ref: "#/components/responses/ServerError"
   /x/api/v1/schemas:
@@ -4219,6 +4228,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/PluginRefused"
   /x/api/v1/reports:
     get:
       tags:
@@ -5473,6 +5484,14 @@ components:
   responses:
     BadRequest:
       description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+    PluginRefused:
+      description: >-
+        A plugin refused the change: data.message says why and data.plugin
+        names the plugin. Nothing was written
       content:
         application/json:
           schema:

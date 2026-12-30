@@ -425,7 +425,7 @@ class HAXCMSMediaSettingsService
     return self::normalizeMediaSettings($existing === null ? array() : $existing);
   }
 
-  public static function writeMediaSettings($haxcms, $settings = array())
+  public static function writeMediaSettings($haxcms, $settings = array(), $hooks = null)
   {
     $source = array();
     if (is_object($settings)) {
@@ -437,7 +437,7 @@ class HAXCMSMediaSettingsService
     // load, change and save in one step, so two saves never lose each
     // other's fields
     try {
-      return self::mediaConfigStorage($haxcms)->update('media', function ($existing) use ($source) {
+      $stored = self::mediaConfigStorage($haxcms)->update('media', function ($existing) use ($source, $hooks) {
         $normalized = self::normalizeMediaSettings($existing === null ? array() : $existing);
         if (array_key_exists('jpegQuality', $source)) {
           $normalized['jpegQuality'] = self::normalizeJpegQualityValue(
@@ -463,8 +463,15 @@ class HAXCMSMediaSettingsService
             $normalized['acceptedFormatsChosen'] = true;
           }
         }
+        if ($hooks !== null) {
+          $hooks->ask($normalized, $existing);
+        }
         return $normalized;
       });
+      if ($hooks !== null) {
+        $hooks->saved($stored);
+      }
+      return $stored;
     }
     catch (RuntimeException $e) {
       throw new Exception('Unable to write media settings');

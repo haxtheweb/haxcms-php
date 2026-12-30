@@ -230,7 +230,7 @@ class HAXCMSSkeletonSettingsService
     }
   }
 
-  public static function writeEnabledSkeletonMap($haxcms, $enabledSkeletons = array())
+  public static function writeEnabledSkeletonMap($haxcms, $enabledSkeletons = array(), $hooks = null)
   {
     $normalized = self::normalizeEnabledSkeletonMap($haxcms, $enabledSkeletons);
     ksort($normalized);
@@ -241,9 +241,16 @@ class HAXCMSSkeletonSettingsService
     // the same file and shape as before, now an atomic write inside the
     // system write lock (haxtheweb/issues#3467); an empty map stays a JSON
     // object
-    SystemConfigStore::storage($haxcms)->write('enabledSkeletons', array(
-      'enabledSkeletons' => count($sorted) === 0 ? new stdClass() : $sorted,
-    ));
+    $next = array('enabledSkeletons' => count($sorted) === 0 ? new stdClass() : $sorted);
+    SystemConfigStore::storage($haxcms)->update('enabledSkeletons', function ($existing) use ($next, $hooks) {
+      if ($hooks !== null) {
+        $hooks->ask($next, $existing);
+      }
+      return $next;
+    });
+    if ($hooks !== null) {
+      $hooks->saved($next);
+    }
     return $sorted;
   }
 

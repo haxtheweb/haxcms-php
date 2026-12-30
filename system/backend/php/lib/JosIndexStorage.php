@@ -305,7 +305,7 @@ class JosIndexStorage implements EntityStorage
     }
 
     // the record checked; throws the refusal. Nothing is written before this.
-    private function check($record)
+    public function check($record)
     {
         if (!is_array($record) || (count($record) > 0 && array_is_list($record))) {
             throw new JosIndexStorageException('invalid-document', 'a record is an object');

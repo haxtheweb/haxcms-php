@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 include_once dirname(__FILE__) . '/../ThemeSettingsService.php';
 trait OperationsRouteSaveEnabledThemes {
   private function resolveEnabledThemesPayload() {
@@ -103,7 +104,7 @@ trait OperationsRouteSaveEnabledThemes {
           $enabledMap[$key] = true;
         }
       }
-      $savedMap = HAXCMSThemeSettingsService::writeEnabledThemeMap($haxcms, $enabledMap);
+      $savedMap = HAXCMSThemeSettingsService::writeEnabledThemeMap($haxcms, $enabledMap, HAXCMSPluginSaves::systemSetting('enabledThemes'));
       $savedEnabled = array();
       foreach ($savedMap as $key => $value) {
         if ($value !== false) {
@@ -118,6 +119,9 @@ trait OperationsRouteSaveEnabledThemes {
           'settings' => $savedMap,
         ),
       );
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (Exception $e) {
       return array(

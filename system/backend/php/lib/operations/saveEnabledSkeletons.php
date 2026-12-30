@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../plugins/HAXCMSPluginSaves.php';
 include_once dirname(__FILE__) . '/../SkeletonSettingsService.php';
 trait OperationsRouteSaveEnabledSkeletons {
   private function resolveEnabledSkeletonsPayload() {
@@ -89,7 +90,7 @@ trait OperationsRouteSaveEnabledSkeletons {
           $enabledMap[$key] = true;
         }
       }
-      $savedMap = HAXCMSSkeletonSettingsService::writeEnabledSkeletonMap($haxcms, $enabledMap);
+      $savedMap = HAXCMSSkeletonSettingsService::writeEnabledSkeletonMap($haxcms, $enabledMap, HAXCMSPluginSaves::systemSetting('enabledSkeletons'));
       $savedEnabled = array();
       foreach ($savedMap as $key => $value) {
         if ($value !== false) {
@@ -104,6 +105,9 @@ trait OperationsRouteSaveEnabledSkeletons {
           'settings' => $savedMap,
         ),
       );
+    }
+    catch (HAXCMSPluginRefusal $e) {
+      return $e->failure();
     }
     catch (Exception $e) {
       return array(
