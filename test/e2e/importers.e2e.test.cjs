@@ -40,6 +40,13 @@ const IMPORTERS = [
     from: "fixture",
     file: "canvas-no-modules.imscc",
   },
+  {
+    id: "importer-wordpress",
+    from: "fixture",
+    file: "garden.xml",
+    // "wordpress" alone is core's own importer, which reads a live site
+    platform: "importer-wordpress",
+  },
 ];
 
 let runtime = null;
@@ -153,7 +160,8 @@ async function importSample(importer) {
   form.append("upload", new Blob([s.bytes]), s.name);
   return systemApi(
     "POST",
-    "site/import/" + importer.id.replace(/^importer-/, ""),
+    "site/import/" +
+      (importer.platform || importer.id.replace(/^importer-/, "")),
     form,
   );
 }

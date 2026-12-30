@@ -231,6 +231,25 @@ class HarnessArchive {
   }
 }
 
+// ctx->upload->text (spec/13): an uploaded file that is no archive, as text
+class HarnessUpload {
+  // the file entry from input.files, [name, data] or [name, upload], as UTF-8 text; the same rules as the engine's
+  public function text($source, $opts = []) {
+    if (!is_array($source) || (!is_string($source['upload'] ?? null) && !is_string($source['data'] ?? null))) { throw new Exception('upload.text takes a file from input.files'); }
+    $max = $opts['maxBytes'] ?? 100 * 1024 * 1024;
+    if (is_string($source['upload'] ?? null) && $source['upload'] !== '') {
+      $path = (string) harness_rpc('upload.path', [$source['upload']]);
+      if (@filesize($path) > $max) { throw new Exception("the uploaded file is larger than $max bytes"); }
+      $text = (string) file_get_contents($path);
+    } else {
+      $text = (string) base64_decode((string) ($source['data'] ?? ''));
+      if (strlen($text) > $max) { throw new Exception("the uploaded file is larger than $max bytes"); }
+    }
+    if (preg_match('//u', $text) !== 1) { throw new Exception('the uploaded file is not UTF-8 text'); }
+    return strncmp($text, "\xEF\xBB\xBF", 3) === 0 ? substr($text, 3) : $text;
+  }
+}
+
 // ctx->contracts->call: runs another active plugin's PHP implementation of a core contract in this process
 class HarnessContracts {
   // runs in the harness, so the callee gets its own ctx and capabilities (and may be a Node or PHP plugin)
@@ -251,7 +270,7 @@ class HarnessSites {
 
 class HarnessCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
-  public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
+  public $archive; public $upload; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
   public function __construct($in) {
     $c = $in['ctx'];
     $this->subject = $c['subject'] ?? null;
@@ -273,6 +292,7 @@ class HarnessCtx {
     $this->log = new HarnessLog();
     $this->hooks = new HarnessHooks();
     $this->archive = new HarnessArchive();
+    $this->upload = new HarnessUpload();
     $this->contracts = new HarnessContracts();
     $this->sites = new HarnessSites();
     $this->config = new HarnessConfig($this);

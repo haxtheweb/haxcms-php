@@ -1,0 +1,4 @@
+{
+  "plugin.title": "WordPress からインポート (.xml)",
+  "plugin.description": "WordPress のエクスポートファイルを、ページ、投稿、以前のアドレスとともに新しいサイトに変換します。"
+}

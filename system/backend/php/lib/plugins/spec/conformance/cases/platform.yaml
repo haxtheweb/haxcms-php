@@ -384,3 +384,27 @@
     steps:
       - call: { operation: fxSitesList }
         expect: { status: 500, log: { contains: ["needs the sites:read capability"] } }
+- id: plat-026
+  title: "an uploaded file that is no archive is read as text, whole or not at all"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-upload reads its upload with ctx.upload.text"
+  when: "it is given a saved upload, base64, a byte order mark, bytes that are not UTF-8, a file over maxBytes, a handle nobody registered and an entry naming a path"
+  then: "the text comes back the same either way and without the mark; each of the others is an error, and a path is never read"
+  run:
+    plugins: [fx-upload]
+    uploads: { up-text: "Y2Fmw6kgPGI+" }
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, upload: up-text, size: 9 }] } }
+        expect: { body: [{ result: { items: [{ content: "[café <b>]" }] } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, data: "Y2Fmw6kgPGI+" }] } }
+        expect: { body: [{ result: { items: [{ content: "[café <b>]" }] } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, data: "77u/aGk=" }] } }
+        expect: { body: [{ result: { items: [{ content: "[hi]" }] } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, data: "/v8A" }] } }
+        expect: { body: [{ result: { error: the uploaded file is not UTF-8 text } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { maxBytes: 8, files: [{ name: a.txt, upload: up-text, size: 9 }] } }
+        expect: { body: [{ result: { error: the uploaded file is larger than 8 bytes } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, upload: nobody }] } }
+        expect: { body: [{ result: { error: the uploaded file is no longer available } }] }
+      - contract: { name: import.platform, op: convert, plugin: fx-upload, input: { files: [{ name: a.txt, path: /etc/hostname }] } }
+        expect: { body: [{ result: { error: upload.text takes a file from input.files } }] }

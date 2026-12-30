@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import from WordPress (.xml)",
+  "plugin.description": "Turns a WordPress export file into a new site, with its pages, posts and old addresses."
+}
