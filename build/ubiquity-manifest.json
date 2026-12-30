@@ -1,7 +1,7 @@
 {
   "files": {
-    "THIRD_PARTY_LICENSES.md": ["44151e75c2d37220bd90d4fe6936a9be"],
-    "es6/build.js": ["64b2d1f9e413b76d23bd7dd9931efe8d", "49dbc9f1f6766fee32e4fc60634074bf"],
+    "THIRD_PARTY_LICENSES.md": ["70402caadd5cb6de5d20f0c3d7bd7cb7"],
+    "es6/build.js": ["13fc4d3d6e04175ecad6b32fe9ef9784", "0082b61458fd13ecf9af89d105c738ad"],
     "es6/dist/app.js": ["b61a3810b56a6ff9840e2b26615a24b6", "baa22b4f634b4b8e29868da831f2cd6f"],
     "es6/dist/build-cms.js": ["470999bd8e2768f575cb3cc17488cfb0", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-full.js": ["744b4a0cc1a20e72653f8c4fef576b0b", "ff7435e9fe31c7ec4c703b8cda207976"],
@@ -2259,12 +2259,12 @@
     },
     "@haxtheweb/app-hax": {
       "files": {
-        "app-hax.js": ["a596945057145c8247487819006b5ae5", "0b23f518eb741e1e5d2a458a045e7ef0"],
+        "app-hax.js": ["17fe24494344e7e44fc4383c0ed97992", "c4cc1928e3f01dae94af2b9705a4681c"],
         "lib/app-hax-theme.js": ["f7513e530d4d6341610162b272524c03", "b7aacda6e31f89656dd4a0e916b74eb4"],
         "lib/app-hax.create-site.motion.json": ["d83a10cd2657ad2b9cf7043bc2e8ae33", "d83a10cd2657ad2b9cf7043bc2e8ae33"],
         "lib/app-hax.docs.json": ["80dc487eeb1c6c8748153ea0680dd217", "80dc487eeb1c6c8748153ea0680dd217"],
         "lib/app-hax.motion.json": ["f9c385207f9d017f62dc301264ec099f", "f9c385207f9d017f62dc301264ec099f"],
-        "lib/app-hax.settings.motion.json": ["502220fa37b703632c80c71fc28181fc", "502220fa37b703632c80c71fc28181fc"],
+        "lib/app-hax.settings.motion.json": ["aa1f0049c848ab8586537abd0db89d6a", "aa1f0049c848ab8586537abd0db89d6a"],
         "lib/app-hax.site-actions.motion.json": ["e1202fd8736e6e7df25cc966cae6c2d6", "e1202fd8736e6e7df25cc966cae6c2d6"],
         "lib/assets/images/BlueStyle.svg": ["b1d01d2d4ddb763c66076b1177e0b6c7", "b1d01d2d4ddb763c66076b1177e0b6c7"],
         "lib/assets/images/DMGridBox.svg": ["a23748e56be116956eeb88e3866a631d", "a23748e56be116956eeb88e3866a631d"],
@@ -2292,7 +2292,7 @@
         "lib/v2/admin/haxcms-system-extend.js": ["e774bce90a01b234660ed08fd6c3c486", "2fe85c646dc4b40f104e7e39476a3042"],
         "lib/v2/admin/haxcms-system-mail.js": ["20f87badc563869fff69fd02655f5f75", "a0ffc5096a60dd6af8c35de0f61743bb"],
         "lib/v2/admin/haxcms-system-plugin-page.js": ["ce31e75541924a216e105a999ace593a", "044747aa0fc1a59d592f0e182ef27e2b"],
-        "lib/v2/admin/haxcms-system-settings.js": ["23619263b25d56b5abc45b188eb0b0ed", "6cbb5dfe0a5b568047ae110a6f15c83d"],
+        "lib/v2/admin/haxcms-system-settings.js": ["8325036eab783797a678d1e1d571acbd", "66a157305c41adaecb0f638661f279d4"],
         "lib/v2/app-hax-attention.js": ["996db62999773f152848e8d5b00d5808", "6584c8830db79f7fff2214f1e793c259"],
         "lib/v2/app-hax-confirmation-modal.js": ["a354b985186b1f8fb92d8329b006bde1", "af31eca4249c759ddeb8b31230d947af"],
         "lib/v2/app-hax-darkmode-toggle.js": ["b6fa2887221abc11fad054e2395838d0", "157f79a76736ccc7a4b6e5601f8c0b19"],
@@ -4001,7 +4001,7 @@
         "locales/app-hax.da.json": ["ffbefb7b6f72c3b0206941c244f1684f", "ffbefb7b6f72c3b0206941c244f1684f"],
         "locales/app-hax.de.json": ["83f1f518a143f60578bacc2611f6a599", "83f1f518a143f60578bacc2611f6a599"],
         "locales/app-hax.el.json": ["8aed85819e94994502843157653e5f31", "8aed85819e94994502843157653e5f31"],
-        "locales/app-hax.en.json": ["61e35e68e5827f0d18927450b2f50bc9", "61e35e68e5827f0d18927450b2f50bc9"],
+        "locales/app-hax.en.json": ["6bbb73eccbf4879f5ab8a0c7272801fc", "6bbb73eccbf4879f5ab8a0c7272801fc"],
         "locales/app-hax.eo.json": ["9c0213197c01a394f364f96fa911487c", "9c0213197c01a394f364f96fa911487c"],
         "locales/app-hax.es.json": ["1612bef6187e105c200e4d6847d3c07f", "1612bef6187e105c200e4d6847d3c07f"],
         "locales/app-hax.et.json": ["34b30a1e0e9d4c11926cb5ddea5fedc5", "34b30a1e0e9d4c11926cb5ddea5fedc5"],
@@ -4313,7 +4313,7 @@
         "locales/haxcms-system-settings.da.json": ["50e9d45fd97479b3119cd80853682f7c", "50e9d45fd97479b3119cd80853682f7c"],
         "locales/haxcms-system-settings.de.json": ["b85d016dd4843972fa303582561fdeb6", "b85d016dd4843972fa303582561fdeb6"],
         "locales/haxcms-system-settings.el.json": ["c9efd1bdd801ccff4b37a9be1322987d", "c9efd1bdd801ccff4b37a9be1322987d"],
-        "locales/haxcms-system-settings.en.json": ["a20491a3e996f8fefab044a66053a381", "a20491a3e996f8fefab044a66053a381"],
+        "locales/haxcms-system-settings.en.json": ["09767f23e46711109916372ec14431d3", "09767f23e46711109916372ec14431d3"],
         "locales/haxcms-system-settings.eo.json": ["95eb42112611de039ef8069c86d3e2ff", "95eb42112611de039ef8069c86d3e2ff"],
         "locales/haxcms-system-settings.es.json": ["ff5ab88be75f4d8d3f8b92651f0eb721", "ff5ab88be75f4d8d3f8b92651f0eb721"],
         "locales/haxcms-system-settings.et.json": ["a05b65a9cb0b0d22cba9a3b0d1209b2e", "a05b65a9cb0b0d22cba9a3b0d1209b2e"],
@@ -28415,8 +28415,8 @@
         "lib/designSystems.json": ["5b2d81205d8964b8787bf684f594225e", "ac21ba9da311b14a43ee2b5c7c1ae0db"],
         "lib/designSystems.schema.json": ["e641ee593c9a8c2499c91b4651720fc5", "e641ee593c9a8c2499c91b4651720fc5"],
         "lib/development/haxcms-dev-theme.js": ["3d6a7d69aa841ccda30dc1c69b22343b", "dc739463dbad68a2da8e53f319e5fb6d"],
-        "lib/hax-elements-categories.json": ["a348fbd9ddd6389c78cd18256fdb45ca", "a348fbd9ddd6389c78cd18256fdb45ca"],
-        "lib/hax-elements-registry.json": ["bc3a81db15dec5ad479eb786bebf8562", "bc3a81db15dec5ad479eb786bebf8562"],
+        "lib/hax-elements-categories.json": ["058091e397ee38286e12ee432a4ca334", "058091e397ee38286e12ee432a4ca334"],
+        "lib/hax-elements-registry.json": ["3265935246e2aeeda58bffb87817b33c", "3265935246e2aeeda58bffb87817b33c"],
         "lib/haxcms-api-codes.json": ["e7ac9c64fba76ed3a5372e8bb16bd16e", "e7ac9c64fba76ed3a5372e8bb16bd16e"],
         "lib/haxcms-elements.add-blocks.motion.json": ["79751ecae34f26fcf9f267ad5b8b43d6", "79751ecae34f26fcf9f267ad5b8b43d6"],
         "lib/haxcms-elements.configure.motion.json": ["867ffc25e4988b4e80402ab5ff1c23e2", "867ffc25e4988b4e80402ab5ff1c23e2"],
@@ -28607,13 +28607,15 @@
         "lib/theme-screenshots/theme-uswds-theme.jpg": ["fec926f963c555462780131b7dd2fd2f", "fec926f963c555462780131b7dd2fd2f"],
         "lib/theme-screenshots/theme-vhs-blog-theme-thumb.jpg": ["606d4469771ac652e0156da408e87486", "606d4469771ac652e0156da408e87486"],
         "lib/theme-screenshots/theme-vhs-blog-theme.jpg": ["a1e066737ca170bd4cd1615546d69da6", "a1e066737ca170bd4cd1615546d69da6"],
+        "lib/theme-screenshots/theme-waterline-theme-thumb.jpg": ["6fb7cc6e219004244b2a83f849cd3a4f", "6fb7cc6e219004244b2a83f849cd3a4f"],
+        "lib/theme-screenshots/theme-waterline-theme.jpg": ["a4426ad7ca370266eb564fe79cbe3c50", "a4426ad7ca370266eb564fe79cbe3c50"],
         "lib/theme-screenshots/theme-webawesome-theme-thumb.jpg": ["49b940c8612d1f75d9600876347f55a7", "49b940c8612d1f75d9600876347f55a7"],
         "lib/theme-screenshots/theme-webawesome-theme.jpg": ["76136abb72313614c56177a70016cfb4", "76136abb72313614c56177a70016cfb4"],
         "lib/theme-screenshots/theme-writing-theme-thumb.jpg": ["ec850cf46f79aad2a4be3d3b4fb45a58", "ec850cf46f79aad2a4be3d3b4fb45a58"],
         "lib/theme-screenshots/theme-writing-theme.jpg": ["b1837a4038faf9b9cc30335f25bb6d7f", "b1837a4038faf9b9cc30335f25bb6d7f"],
         "lib/theme-screenshots/theme-wysiwyg96-theme-thumb.jpg": ["53e0479ec867587b7a1ad5fc74500bec", "53e0479ec867587b7a1ad5fc74500bec"],
         "lib/theme-screenshots/theme-wysiwyg96-theme.jpg": ["d180116d7750d6c4cb2b659728f71df1", "d180116d7750d6c4cb2b659728f71df1"],
-        "lib/themes.json": ["ae9740ab2a4d20efffe812403fe759a8", "ae9740ab2a4d20efffe812403fe759a8"],
+        "lib/themes.json": ["61b5733cca3e3246fcf20c0664d8e7d0", "61b5733cca3e3246fcf20c0664d8e7d0"],
         "lib/ui-components/active-item/site-active-fields.js": ["fb660e3027396e5832fb0ee576440ed7", "1ee20b8004778af80a19b4d244c44814"],
         "lib/ui-components/active-item/site-active-media-banner.js": ["636e991bd1d890614e8d48e3f27a563a", "d7c5dbfa14290b4aedfa6e45b6a09f20"],
         "lib/ui-components/active-item/site-active-tags.js": ["6fc4381f0653df30a8972d76bca08ada", "52dbbc1cc467bc4cb6b6974d0a38e55c"],
@@ -39034,7 +39036,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["4b1534240cfe27de306df6c1ca93134f", "4b1534240cfe27de306df6c1ca93134f"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["ff26fea4b08a0edbf932efe46d8f4f5f", "c289dfea1a2b797b4e53e32d28340d86"]
+        "lib/translation-manifest.json": ["2028a8afa83c71245441fe8d6f545187", "6cbc19d000d0141b41d8d46f8e309595"]
       },
       "source": "elements/i18n-manager",
       "version": "26.12.2"
@@ -65470,10 +65472,35 @@
       "source": "elements/voice-recorder",
       "version": "26.12.2"
     },
+    "@haxtheweb/waterline-theme": {
+      "files": {
+        "lib/waterline-band.haxProperties.json": ["139cac55d0d234cdd5c31292e2cf1069", "139cac55d0d234cdd5c31292e2cf1069"],
+        "lib/waterline-band.js": ["5aa32bdcb869ca18107b1c8796d1ce9a", "87c60431a2e944ae30f804c7454d3e25"],
+        "lib/waterline-bars.haxProperties.json": ["8a135aab96f591aa928a74bb756eb244", "8a135aab96f591aa928a74bb756eb244"],
+        "lib/waterline-bars.js": ["f22d06c47ca283b199125ccbe4eca51e", "700148fe1755960bc3feb07174f8a27d"],
+        "lib/waterline-cell.haxProperties.json": ["76b4ccd4a7ee5688372e8995b0aa4f4c", "76b4ccd4a7ee5688372e8995b0aa4f4c"],
+        "lib/waterline-cell.js": ["fb36cfa5143687ffc9eb41a53461d6a2", "3ab9d8a9b17d14475f3ac3d109091970"],
+        "lib/waterline-cells.haxProperties.json": ["b222f50a96cc2382a62e5241000f2517", "b222f50a96cc2382a62e5241000f2517"],
+        "lib/waterline-cells.js": ["62e5e44becf1c78ae2dfa53354a1fb8e", "ed1cd8e6f14cf2ff37fc848a004e4962"],
+        "lib/waterline-colors.js": ["c566dc6d89a93eea01911dd28ece11da", "ee14372638d05b5a47b83211644dd2f2"],
+        "lib/waterline-opening.haxProperties.json": ["5b91970e7f04cf80097ce77691bde681", "5b91970e7f04cf80097ce77691bde681"],
+        "lib/waterline-opening.js": ["a9a67a0a382f9eb75f159a0b55cae23b", "60ae6d6fa44cb2f65a1611d5364a6fef"],
+        "lib/waterline-people.haxProperties.json": ["8b664bc89c549f0065e4a303d7eea50a", "8b664bc89c549f0065e4a303d7eea50a"],
+        "lib/waterline-people.js": ["3b79497bfd99e13318e34831488a97b6", "0eb2de3ef58d8b388cec19528b96baa7"],
+        "lib/waterline-person.haxProperties.json": ["3767839c9047d6bcc580892f7e9a3f2f", "3767839c9047d6bcc580892f7e9a3f2f"],
+        "lib/waterline-person.js": ["ae1f56aa615f4bb19c8bd3961849d732", "593d7b70d6de42e5c82026311ca068b3"],
+        "lib/waterline-scroll.js": ["a8e174a84880cf23e96eb4ccc24ae337", "56e49b59f125943f774a7d3398d0f81c"],
+        "lib/waterline-theme.docs.json": ["8ebe411441a1ba90a3cf71afc9fd11eb", "8ebe411441a1ba90a3cf71afc9fd11eb"],
+        "locales/waterline-theme.en.json": ["b79c4b653c98cadc4aae0a5f93b611e1", "b79c4b653c98cadc4aae0a5f93b611e1"],
+        "waterline-theme.js": ["0ee0bd311e42c5f1a0099f0e983ddfce", "b1c2f1447b420526173a0f768369d71a"]
+      },
+      "source": "elements/waterline-theme",
+      "version": "26.12.2"
+    },
     "@haxtheweb/wc-autoload": {
       "files": {
         "lib/wc-registry.docs.json": ["87b4374bdd729b9fa2f4492aaa76b3ad", "87b4374bdd729b9fa2f4492aaa76b3ad"],
-        "wc-autoload.js": ["8fef661cddc37bd6b3c802b7cd46bba8", "441d02955149e3844ba5e210ac26fa42"]
+        "wc-autoload.js": ["56bfa14e50770c797b317f32eaf0df88", "441d02955149e3844ba5e210ac26fa42"]
       },
       "source": "elements/wc-autoload",
       "version": "26.12.2"
@@ -67066,7 +67093,7 @@
     }
   },
   "source": {
-    "commit": "9a80b27a50107418b55cdc04c3ee59d6d54d8386",
+    "commit": "e4047686be980368c3644ea92c9feb9f1b4fe3e6",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.2"
   },
