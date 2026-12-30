@@ -358,20 +358,32 @@ class HAXCMSPluginCtxArchive
     // to disk and reads in place (spec/13, haxtheweb/issues#3493)
     public function read($source, $opts = [])
     {
-        return HAXCMSPluginEngine::readArchive($this->source($source), $opts);
+        return $this->open($source, $opts, function ($a) use ($opts) {
+            return HAXCMSPluginEngine::readArchive($a, $opts);
+        });
     }
 
     // names and expanded sizes only; a zip is not decompressed for it, a gzipped tar has to be
     public function list($source, $opts = [])
     {
-        return HAXCMSPluginEngine::listArchive($this->source($source), $opts);
+        return $this->open($source, $opts, function ($a) use ($opts) {
+            return HAXCMSPluginEngine::listArchive($a, $opts);
+        });
     }
 
     // entries written under opts['to'], a folder of the site's files/: ['files' => [path => bytes], 'skipped' =>
     // [[entry, reason]]]. Needs files:write (spec/13, archive.extract)
     public function extract($source, $opts = [])
     {
-        return $this->e->extractToSite($this->p, $this->source($source), $opts);
+        return $this->open($source, $opts, function ($a) use ($opts) {
+            return $this->e->extractToSite($this->p, $a, $opts);
+        });
+    }
+
+    // the archive, or the one kept in it that the source's 'inside' names (spec/13)
+    private function open($source, $opts, callable $run)
+    {
+        return HAXCMSPluginEngine::insideArchive($this->source($source), is_array($source) ? ($source['inside'] ?? null) : null, $opts, $run);
     }
 
     // ['file' => 'files/<path>']: a zip already in the site (an author's upload), read in place; needs files:read

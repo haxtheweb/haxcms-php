@@ -4328,7 +4328,6 @@ class HAXCMSPluginEngine
     public static function extractZipEntry($source, $name, $dest, array $o = [])
     {
         $r = self::zipReader($source);
-        $out = null;
         try {
             $e = null;
             foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $x) {
@@ -4337,6 +4336,16 @@ class HAXCMSPluginEngine
                     break;
                 }
             }
+            return self::writeZipEntry($r, $e, $name, $dest, $o);
+        } finally {
+            ($r['close'])();
+        }
+    }
+
+    private static function writeZipEntry(array $r, $e, $name, $dest, array $o)
+    {
+        $out = null;
+        try {
             if ($e === null) {
                 throw new RuntimeException("the archive has no entry $name");
             }
@@ -4383,7 +4392,6 @@ class HAXCMSPluginEngine
             if ($out) {
                 fclose($out);
             }
-            ($r['close'])();
         }
     }
 
@@ -4412,6 +4420,36 @@ class HAXCMSPluginEngine
         $max = $o['maxEntryBytes'] ?? self::ZIP_MAX_ENTRY_BYTES;
         if ($size > $max) {
             throw new RuntimeException("tar entry $name is larger than $max bytes");
+        }
+    }
+
+    /**
+     * An archive kept in another one (a Notion export is a zip of zips): $inside is the path of its entry in $source. It
+     * is copied to a temporary file under the same per-entry guards as any entry, given to $run, and removed. One level:
+     * what $run reads there is never opened as an archive in turn. Without $inside, $run gets the source as it is.
+     * Parity: the reference engine's insideArchive.
+     */
+    public static function insideArchive($source, $inside, array $o, callable $run)
+    {
+        if ($inside === null) {
+            return $run($source);
+        }
+        if (!is_string($inside) || $inside === '') {
+            throw new RuntimeException('inside is the path of an archive in the archive');
+        }
+        // created exclusively, with a name nobody can guess, readable by the server user only
+        $tmp = tempnam(sys_get_temp_dir(), 'hax-archive-');
+        if ($tmp === false) {
+            throw new RuntimeException('the archive could not be copied');
+        }
+        try {
+            $done = self::extractArchiveEntries($source, [['entry' => $inside, 'dest' => $tmp]], $o)[0];
+            if (isset($done['problem'])) {
+                throw new RuntimeException($done['problem']);
+            }
+            return $run(['path' => $tmp]);
+        } finally {
+            @unlink($tmp);
         }
     }
 
@@ -4485,21 +4523,56 @@ class HAXCMSPluginEngine
     }
 
     /**
-     * Several entries of an archive written to disk, $wanted being [[entry, dest]]: core's side of files: [[path, entry]]
-     * (import.platform) and of archive->extract. A zip is opened at each entry; a gzipped tar is read once for all of
-     * them. Returns one result per wanted entry, in order: [entry, bytes] or [entry, problem]. One that fails does not
+     * Several entries of an archive written to disk, $wanted being [[entry, dest, inside?]]: core's side of files:
+     * [[path, entry, inside?]] (import.platform) and of archive->extract. A zip's list of entries, or a gzipped tar, is
+     * read once for all of them, and an archive in the archive (inside) is copied out once for all of its entries. Returns one result per wanted entry, in order: [entry, bytes] or [entry, problem]. One that fails does not
      * stop the others; an archive that can't be read at all is thrown.
      */
     public static function extractArchiveEntries($source, array $wanted, array $o = [])
     {
+        $groups = [];
+        foreach ($wanted as $i => $w) {
+            $groups[isset($w['inside']) ? "i{$w['inside']}" : 'o'][] = $i;
+        }
+        if ($groups && array_keys($groups) !== ['o']) {
+            $out = [];
+            foreach ($groups as $key => $at) {
+                $mine = array_map(function ($i) use ($wanted) {
+                    return ['entry' => $wanted[$i]['entry'], 'dest' => $wanted[$i]['dest']];
+                }, $at);
+                try {
+                    $done = self::insideArchive($source, $key === 'o' ? null : substr($key, 1), $o, function ($inner) use ($mine, $o) {
+                        return self::extractArchiveEntries($inner, $mine, $o);
+                    });
+                } catch (\Throwable $e) {
+                    $done = array_map(function ($w) use ($e) {
+                        return ['entry' => $w['entry'], 'problem' => $e->getMessage()];
+                    }, $mine);
+                }
+                foreach ($at as $n => $i) {
+                    $out[$i] = $done[$n];
+                }
+            }
+            ksort($out);
+            return $out;
+        }
         return self::eitherArchive($source, $o, function () use ($source, $wanted, $o) {
             $out = [];
-            foreach ($wanted as $w) {
-                try {
-                    $out[] = ['entry' => $w['entry'], 'bytes' => self::extractZipEntry($source, $w['entry'], $w['dest'], $o)];
-                } catch (\Throwable $e) {
-                    $out[] = ['entry' => $w['entry'], 'problem' => $e->getMessage()];
+            $r = self::zipReader($source);
+            try {
+                $at = [];
+                foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $e) {
+                    $at["n{$e['name']}"] = $at["n{$e['name']}"] ?? $e;
                 }
+                foreach ($wanted as $w) {
+                    try {
+                        $out[] = ['entry' => $w['entry'], 'bytes' => self::writeZipEntry($r, $at["n{$w['entry']}"] ?? null, $w['entry'], $w['dest'], $o)];
+                    } catch (\Throwable $e) {
+                        $out[] = ['entry' => $w['entry'], 'problem' => $e->getMessage()];
+                    }
+                }
+            } finally {
+                ($r['close'])();
             }
             return $out;
         }, function ($r, $limits) use ($wanted, $o) {
