@@ -21,6 +21,7 @@
 require_once __DIR__ . '/HAXCMSPluginSchema.php';
 require_once __DIR__ . '/HAXCMSPluginCtx.php';
 require_once __DIR__ . '/HAXCMSPluginTrace.php';
+require_once __DIR__ . '/HAXCMSPluginTar.php';
 require_once dirname(__DIR__) . '/OpenApiSpecCache.php';
 // core's Markdown import, which answers import.file for the extensions the contract lists as core
 require_once dirname(__DIR__) . '/MarkdownImport.php';
@@ -2303,15 +2304,22 @@ class HAXCMSPluginEngine
         $to = rtrim(ltrim((string) ($opts['to'] ?? ''), '/'), '/');
         // the folder is held to what a site file's path is, before anything is read
         $this->sitePath($p, "$to/x");
-        $plan = self::planZipExtract($source, $to, $opts);
+        $plan = self::planArchiveExtract($source, $to, $opts);
         $files = [];
+        $wanted = [];
         foreach ($plan['write'] as $w) {
             $full = $this->sitePath($p, $w['path']);
             $this->rememberFile($full);
             if (!is_dir(dirname($full))) {
                 mkdir(dirname($full), 0775, true);
             }
-            $files[$w['path']] = self::extractZipEntry($source, $w['entry'], $full, $opts);
+            $wanted[] = ['entry' => $w['entry'], 'dest' => $full];
+        }
+        foreach (self::extractArchiveEntries($source, $wanted, $opts) as $i => $done) {
+            if (isset($done['problem'])) {
+                throw new RuntimeException($done['problem']);
+            }
+            $files[$plan['write'][$i]['path']] = $done['bytes'];
         }
         return ['files' => $files, 'skipped' => $plan['skipped']];
     }
@@ -3933,7 +3941,7 @@ class HAXCMSPluginEngine
         return $items;
     }
 
-    // ---- ctx->archive (spec/13): the bounded zip reader core owns. An archive is base64, a file entry from
+    // ---- ctx->archive (spec/13): the bounded reader of zips, and of gzipped tars (HAXCMSPluginTar), core owns. An archive is base64, a file entry from
     // input.files ([name, data] or [name, upload]), or [path] on disk; an upload is read from the file core saved, a
     // part at a time, never as a whole (haxtheweb/issues#3493). Same parsing and guards as the spec's reference
     // engine (harness/memory-backend.mjs): Node and PHP read every archive alike. ----
@@ -3944,6 +3952,9 @@ class HAXCMSPluginEngine
     const ZIP_RATIO_FLOOR = 1048576;
     // everything one archive->extract writes to a site's files/
     const ZIP_MAX_EXTRACT_BYTES = 1073741824;
+    // what core allows when it copies an importer's files out of an upload: the plugin has read the archive by then, and
+    // a large course backup is tens of thousands of small files
+    const ARCHIVE_IMPORT_ENTRIES = 50000;
 
     /** uploads core saved to disk, by the handle input.files carries */
     private static $uploads = [];
@@ -4244,30 +4255,35 @@ class HAXCMSPluginEngine
     {
         $r = self::zipReader($source);
         try {
-            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
-            $max = $o['maxTotalBytes'] ?? self::ZIP_MAX_EXTRACT_BYTES;
-            $write = [];
-            $skipped = [];
-            $total = 0;
-            foreach (self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES) as $e) {
-                if (!preg_match($re, $e['name'])) {
-                    continue;
-                }
-                $reason = self::extractRefusal($e['name']);
-                if ($reason !== null) {
-                    $skipped[] = ['entry' => $e['name'], 'reason' => $reason];
-                    continue;
-                }
-                $total += $e['usize'];
-                if ($total > $max) {
-                    throw new RuntimeException("zip archive expands beyond $max bytes");
-                }
-                $write[] = ['entry' => $e['name'], 'path' => "$to/{$e['name']}", 'size' => $e['usize']];
-            }
-            return ['write' => $write, 'skipped' => $skipped];
+            return self::planExtract(self::zipIndex($r, $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES), $to, $o, 'zip');
         } finally {
             ($r['close'])();
         }
+    }
+
+    private static function planExtract(array $entries, $to, array $o, $kind)
+    {
+        $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+        $max = $o['maxTotalBytes'] ?? self::ZIP_MAX_EXTRACT_BYTES;
+        $write = [];
+        $skipped = [];
+        $total = 0;
+        foreach ($entries as $e) {
+            if (!preg_match($re, $e['name'])) {
+                continue;
+            }
+            $reason = self::extractRefusal($e['name']);
+            if ($reason !== null) {
+                $skipped[] = ['entry' => $e['name'], 'reason' => $reason];
+                continue;
+            }
+            $total += $e['usize'];
+            if ($total > $max) {
+                throw new RuntimeException("$kind archive expands beyond $max bytes");
+            }
+            $write[] = ['entry' => $e['name'], 'path' => "$to/{$e['name']}", 'size' => $e['usize']];
+        }
+        return ['write' => $write, 'skipped' => $skipped];
     }
 
     /**
@@ -4369,5 +4385,175 @@ class HAXCMSPluginEngine
             }
             ($r['close'])();
         }
+    }
+
+    /**
+     * ctx->archive for either kind of archive: $zip() answers for a zip, $tar($reader, $limits) for a gzipped tar. Which
+     * one a file is comes from its first bytes, never its name. Parity: the reference engine's eitherArchive.
+     */
+    private static function eitherArchive($source, array $o, callable $zip, callable $tar)
+    {
+        $r = self::zipReader($source);
+        try {
+            if (!HAXCMSPluginTar::isGzip($r)) {
+                return $zip();
+            }
+            return $tar($r, [
+                'maxEntries' => $o['maxEntries'] ?? self::ZIP_MAX_ENTRIES,
+                'maxRatio' => $o['maxRatio'] ?? self::ZIP_MAX_RATIO,
+            ]);
+        } finally {
+            ($r['close'])();
+        }
+    }
+
+    private static function guardTarEntry($name, $size, array $o)
+    {
+        $max = $o['maxEntryBytes'] ?? self::ZIP_MAX_ENTRY_BYTES;
+        if ($size > $max) {
+            throw new RuntimeException("tar entry $name is larger than $max bytes");
+        }
+    }
+
+    /** ctx->archive->read: [path => utf8 text] (or base64 with binary) for entries whose path matches `match`. */
+    public static function readArchive($source, array $o = [])
+    {
+        return self::eitherArchive($source, $o, function () use ($source, $o) {
+            return self::readZip($source, $o);
+        }, function ($r, $limits) use ($o) {
+            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+            $maxBytes = $o['maxBytes'] ?? self::ZIP_MAX_BYTES;
+            $out = [];
+            $total = 0;
+            HAXCMSPluginTar::scan($r, function ($name, $size) use (&$out, &$total, $re, $maxBytes, $o) {
+                if (!preg_match($re, $name)) {
+                    return null;
+                }
+                self::guardTarEntry($name, $size, $o);
+                $total += $size;
+                if ($total > $maxBytes) {
+                    throw new RuntimeException("tar archive expands beyond $maxBytes bytes");
+                }
+                $data = '';
+                return function ($part) use (&$out, &$data, $name, $o) {
+                    if ($part !== null) {
+                        $data .= $part;
+                    } else {
+                        $out[$name] = !empty($o['binary']) ? base64_encode($data) : $data;
+                    }
+                };
+            }, $limits);
+            return $out;
+        });
+    }
+
+    private static function tarIndex($r, array $limits)
+    {
+        $out = [];
+        HAXCMSPluginTar::scan($r, function ($name, $size) use (&$out) {
+            $out[] = ['name' => $name, 'usize' => $size];
+            return null;
+        }, $limits);
+        return $out;
+    }
+
+    /** ctx->archive->list: [path => expanded size] for entries whose path matches `match`. */
+    public static function listArchive($source, array $o = [])
+    {
+        return self::eitherArchive($source, $o, function () use ($source, $o) {
+            return self::listZip($source, $o);
+        }, function ($r, $limits) use ($o) {
+            $re = '/' . str_replace('/', '\/', $o['match'] ?? '.*') . '/';
+            $out = [];
+            foreach (self::tarIndex($r, $limits) as $e) {
+                if (preg_match($re, $e['name'])) {
+                    $out[$e['name']] = $e['usize'];
+                }
+            }
+            return $out;
+        });
+    }
+
+    /** planZipExtract for either kind of archive. */
+    public static function planArchiveExtract($source, $to, array $o = [])
+    {
+        return self::eitherArchive($source, $o, function () use ($source, $to, $o) {
+            return self::planZipExtract($source, $to, $o);
+        }, function ($r, $limits) use ($to, $o) {
+            return self::planExtract(self::tarIndex($r, $limits), $to, $o, 'tar');
+        });
+    }
+
+    /**
+     * Several entries of an archive written to disk, $wanted being [[entry, dest]]: core's side of files: [[path, entry]]
+     * (import.platform) and of archive->extract. A zip is opened at each entry; a gzipped tar is read once for all of
+     * them. Returns one result per wanted entry, in order: [entry, bytes] or [entry, problem]. One that fails does not
+     * stop the others; an archive that can't be read at all is thrown.
+     */
+    public static function extractArchiveEntries($source, array $wanted, array $o = [])
+    {
+        return self::eitherArchive($source, $o, function () use ($source, $wanted, $o) {
+            $out = [];
+            foreach ($wanted as $w) {
+                try {
+                    $out[] = ['entry' => $w['entry'], 'bytes' => self::extractZipEntry($source, $w['entry'], $w['dest'], $o)];
+                } catch (\Throwable $e) {
+                    $out[] = ['entry' => $w['entry'], 'problem' => $e->getMessage()];
+                }
+            }
+            return $out;
+        }, function ($r, $limits) use ($wanted, $o) {
+            $results = [];
+            $at = [];
+            foreach ($wanted as $i => $w) {
+                $results[] = ['entry' => $w['entry'], 'problem' => "the archive has no entry {$w['entry']}"];
+                $at["n{$w['entry']}"][] = $i;
+            }
+            $open = [];
+            try {
+                HAXCMSPluginTar::scan($r, function ($name, $size) use (&$at, &$open, &$results, $wanted, $o) {
+                    if (!isset($at["n$name"])) {
+                        return null;
+                    }
+                    $mine = $at["n$name"];
+                    unset($at["n$name"]);
+                    try {
+                        self::guardTarEntry($name, $size, $o);
+                        foreach ($mine as $i) {
+                            $h = @fopen($wanted[$i]['dest'], 'wb');
+                            if (!$h) {
+                                throw new RuntimeException('the file could not be written');
+                            }
+                            $open[$i] = $h;
+                        }
+                    } catch (\Throwable $e) {
+                        foreach ($mine as $i) {
+                            $results[$i] = ['entry' => $name, 'problem' => $e->getMessage()];
+                        }
+                        return null;
+                    }
+                    return function ($part) use (&$open, &$results, $name, $size) {
+                        foreach ($open as $i => $h) {
+                            if ($part !== null) {
+                                if (fwrite($h, $part) !== strlen($part)) {
+                                    throw new RuntimeException('the file could not be written');
+                                }
+                                continue;
+                            }
+                            fclose($h);
+                            unset($open[$i]);
+                            $results[$i] = ['entry' => $name, 'bytes' => $size];
+                        }
+                    };
+                }, $limits, function () use (&$at) {
+                    return !$at;
+                });
+            } finally {
+                foreach ($open as $h) {
+                    fclose($h);
+                }
+            }
+            return $results;
+        });
     }
 }

@@ -84,35 +84,53 @@ if (!function_exists('haxcmsImportForgetUploads')) {
     }
 }
 
-if (!function_exists('haxcmsImportStageArchiveEntry')) {
+if (!function_exists('haxcmsImportStageArchiveEntries')) {
     /**
-     * Copy one entry of the uploaded zip into the bulk-import staging root, a part at a time, under ctx->archive's
-     * per-entry guards (haxtheweb/issues#3493). Returns [path] or [error]. Parity: haxcms-nodejs stageArchiveEntry.
+     * Copy entries of the uploaded archive into the bulk-import staging root, a part at a time, under ctx->archive's
+     * per-entry guards (haxtheweb/issues#3493). All of them in one call, so a gzipped tar is read once
+     * (haxtheweb/issues#3585). $wanted is [[entry, name]]; returns [path] or [problem] for each, in order.
+     * Parity: haxcms-nodejs stageArchiveEntries.
      */
-    function haxcmsImportStageArchiveEntry($archivePath, $entry, $relPath)
+    function haxcmsImportStageArchiveEntries($archivePath, $wanted)
     {
+        $results = array();
+        $copy = array();
         $root = haxcms_import_get_staging_root();
-        if ($root === false) {
-            return array('problem' => 'copy failed');
+        foreach ($wanted as $i => $w) {
+            $results[$i] = array('problem' => $archivePath ? 'copy failed' : 'no uploaded archive to copy it from');
+            if (!$archivePath || $root === false) {
+                continue;
+            }
+            // Security (SEC-SSRF, SEC-UPLOAD): an allowlisted extension, an unguessable name, created exclusively and
+            // readable by the server user only, as haxcms_import_stage_bytes does
+            $ext = haxcms_import_staged_extension($w['name']);
+            $staged = $root . '/haxbi_' . bin2hex(random_bytes(16)) . ($ext !== '' ? '.' . $ext : '');
+            $h = @fopen($staged, 'xb');
+            if ($h === false) {
+                continue;
+            }
+            fclose($h);
+            @chmod($staged, 0600);
+            $copy[$i] = array('entry' => $w['entry'], 'dest' => $staged);
         }
-        // Security (SEC-SSRF, SEC-UPLOAD): an allowlisted extension, an unguessable name, created exclusively and
-        // readable by the server user only, as haxcms_import_stage_bytes does
-        $ext = haxcms_import_staged_extension($relPath);
-        $staged = $root . '/haxbi_' . bin2hex(random_bytes(16)) . ($ext !== '' ? '.' . $ext : '');
-        $h = @fopen($staged, 'xb');
-        if ($h === false) {
-            return array('problem' => 'copy failed');
+        if (!$copy) {
+            return $results;
         }
-        fclose($h);
-        @chmod($staged, 0600);
         try {
-            HAXCMSPluginEngine::extractZipEntry(array('path' => $archivePath), (string) $entry, $staged);
-            return array('path' => $staged);
+            $done = HAXCMSPluginEngine::extractArchiveEntries(array('path' => $archivePath), array_values($copy), array('maxEntries' => HAXCMSPluginEngine::ARCHIVE_IMPORT_ENTRIES));
         } catch (\Throwable $e) {
-            @unlink($staged);
-            // Security (SEC-ROUTE): only the reader's own message (an entry name and a limit), never a path
-            return array('problem' => str_replace($root, '', $e->getMessage()));
+            $done = array_fill(0, count($copy), array('problem' => $e->getMessage()));
         }
+        foreach (array_keys($copy) as $n => $i) {
+            if (!isset($done[$n]['problem'])) {
+                $results[$i] = array('path' => $copy[$i]['dest']);
+                continue;
+            }
+            @unlink($copy[$i]['dest']);
+            // Security (SEC-ROUTE): only the reader's own message (an entry name and a limit), never a path
+            $results[$i] = array('problem' => str_replace($root, '', $done[$n]['problem']));
+        }
+        return $results;
     }
 }
 
@@ -125,6 +143,7 @@ if (!function_exists('haxcmsImportPluginFiles')) {
     {
         $files = array();
         $warnings = array();
+        $wanted = array();
         if (!is_array($list)) {
             return array($files, $warnings);
         }
@@ -144,12 +163,14 @@ if (!function_exists('haxcmsImportPluginFiles')) {
                     $warnings[] = array('file' => $name, 'reason' => 'File could not be staged');
                 }
             } elseif (isset($entry['entry']) && is_string($entry['entry']) && $entry['entry'] !== '') {
-                $staged = $archivePath ? haxcmsImportStageArchiveEntry($archivePath, $entry['entry'], $name) : array('problem' => 'no uploaded archive to copy it from');
-                if (isset($staged['path'])) {
-                    $files[$name] = $staged['path'];
-                } else {
-                    $warnings[] = array('file' => $name, 'reason' => 'File could not be copied from the upload: ' . ($staged['problem'] ?? 'unknown'));
-                }
+                $wanted[] = array('entry' => $entry['entry'], 'name' => $name);
+            }
+        }
+        foreach (haxcmsImportStageArchiveEntries($archivePath, $wanted) as $i => $staged) {
+            if (isset($staged['path'])) {
+                $files[$wanted[$i]['name']] = $staged['path'];
+            } else {
+                $warnings[] = array('file' => $wanted[$i]['name'], 'reason' => 'File could not be copied from the upload: ' . $staged['problem']);
             }
         }
         return array($files, $warnings);

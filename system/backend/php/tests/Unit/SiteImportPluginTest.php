@@ -368,6 +368,59 @@ class SiteImportPluginTest extends TestCase
         ]);
     }
 
+    /** A gzipped tar of [name => bytes], as Moodle and tar write one; a value of null is a link. */
+    private function tarGz(array $entries): string
+    {
+        $tar = '';
+        foreach ($entries as $name => $bytes) {
+            $h = str_pad((string) $name, 100, "\0") . "0000644\0" . "0000000\0" . "0000000\0" . sprintf("%011o\0", strlen((string) $bytes)) . "00000000000\0" . '        ' . ($bytes === null ? '2' : '0') . str_repeat("\0", 100) . "ustar\0" . '00';
+            $h = str_pad($h, 512, "\0");
+            $h = substr_replace($h, sprintf("%06o\0 ", array_sum(unpack('C*', $h))), 148, 8);
+            $tar .= $h . $bytes . str_repeat("\0", (512 - strlen((string) $bytes) % 512) % 512);
+        }
+        return gzencode($tar . str_repeat("\0", 1024));
+    }
+
+    /** haxtheweb/issues#3585: a Moodle backup is one of these, and core copies its files out in one pass */
+    public function testAGzippedTarIsReadListedAndCopiedOutOfLikeAZip(): void
+    {
+        $photo = random_bytes(700 * 1024);
+        $path = tempnam(sys_get_temp_dir(), 'hxt');
+        file_put_contents($path, $this->tarGz(['./course.xml' => '<course/>', 'files/photo.jpg' => $photo, 'files/link' => null, '../up.txt' => 'no', 'files/x.php' => 'no']));
+        $handle = HAXCMSPluginEngine::registerUpload($path);
+        try {
+            $this->assertSame(['course.xml' => '<course/>'], HAXCMSPluginEngine::readArchive(['name' => 'a.mbz', 'upload' => $handle], ['match' => '\.xml$']));
+            $this->assertSame(['course.xml' => 9, 'files/photo.jpg' => strlen($photo)], HAXCMSPluginEngine::listArchive(['upload' => $handle], ['match' => '(xml|jpg|link)$']));
+            $plan = HAXCMSPluginEngine::planArchiveExtract(['path' => $path], 'files/x');
+            $this->assertSame(['files/x/course.xml', 'files/x/files/photo.jpg'], array_column($plan['write'], 'path'));
+            $this->assertSame(['../up.txt', 'files/x.php'], array_column($plan['skipped'], 'entry'));
+            // what core does with an importer's files: every one of them staged, the missing one named
+            $staged = haxcmsImportStageArchiveEntries($path, [['entry' => 'files/photo.jpg', 'name' => 'a.jpg'], ['entry' => 'files/gone.jpg', 'name' => 'b.jpg'], ['entry' => 'files/photo.jpg', 'name' => 'c.jpg']]);
+            $this->assertSame($photo, file_get_contents($staged[0]['path']));
+            $this->assertSame($photo, file_get_contents($staged[2]['path']));
+            $this->assertNotSame($staged[0]['path'], $staged[2]['path']);
+            $this->assertSame(0600, fileperms($staged[0]['path']) & 0777);
+            $this->assertSame(['problem' => 'the archive has no entry files/gone.jpg'], $staged[1]);
+            unlink($staged[0]['path']);
+            unlink($staged[2]['path']);
+            $this->assertSame([['problem' => 'no uploaded archive to copy it from']], haxcmsImportStageArchiveEntries(null, [['entry' => 'a', 'name' => 'a.jpg']]));
+        } finally {
+            HAXCMSPluginEngine::forgetUpload($handle);
+            @unlink($path);
+        }
+        // the whole stream is held to the limits, whatever was asked for
+        $whole = $this->tarGz(['zeros' => str_repeat("\0", 8 * 1024 * 1024)]);
+        $small = $this->tarGz(['a' => 'one', 'b' => 'two']);
+        foreach ([[$whole, ['match' => '^none$'], 'zip bomb'], [substr($small, 0, 40), [], 'damaged or cut short'], [gzencode('no tar'), [], 'not a tar archive'], [$small, ['maxEntries' => 1], 'more than 1 entries'], [$small, ['maxBytes' => 4], 'beyond 4 bytes'], [$small, ['maxEntryBytes' => 2], 'larger than 2 bytes']] as [$bytes, $opts, $says]) {
+            try {
+                HAXCMSPluginEngine::readArchive(base64_encode($bytes), $opts);
+                $this->fail("read, not refused: $says");
+            } catch (RuntimeException $e) {
+                $this->assertStringContainsString($says, $e->getMessage());
+            }
+        }
+    }
+
     public function testAnUploadIsHandedOverByHandleAndMediaIsCopiedOutOfTheArchive(): void
     {
         $this->enableHugo();
