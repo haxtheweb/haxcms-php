@@ -1,0 +1,23 @@
+# Moodle course backup importer: turns a backup file (.mbz) made in Moodle 2 or later into a new site
+# (https://github.com/haxtheweb/issues/issues/3585). Implements import.platform; the file is read by ctx.archive, and core
+# copies the files its pages use out of it, so this plugin reaches no network. Nothing people did in the course is read.
+specVersion: "0.1.0"
+id: importer-moodle
+uuid: ff562ecd-0b1c-432c-a7ca-07e0002e798f
+title: Import from Moodle (.mbz)
+description: Turns a Moodle course backup into a new site, with its pages, quizzes and files.
+version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
+category: integration
+icon: icons:file-upload
+tags: [import, moodle, lms]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [upload], uploads: [.mbz] }
+staticCapable: false

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Import aus Moodle (.mbz)",
+  "plugin.description": "Macht aus einer Moodle-Kurssicherung eine neue Website mit ihren Seiten, Tests und Dateien."
+}

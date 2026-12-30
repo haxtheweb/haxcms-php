@@ -6,7 +6,7 @@ Every fixture with code ships both runtimes (`src/nodejs/index.js` and `src/php/
 
 Run: `node conformance/run.mjs` (also part of `npm test`).
 
-An upload that is no archive (plat-026): `fx-upload` reads it with `ctx.upload.text`.
+An upload that is no archive (plat-026): `fx-upload` reads it with `ctx.upload.text`. A gzipped tar (plat-027): `fx-archive` reads it with `ctx.archive`.
 
 Saves core makes (`conformance/core-saves.json`): `fx-core-saves` logs what it hears about regions, templates, a theme's settings and the system settings, vetoes a record that says "forbidden" and hands back a changed one for "please-...".
 

@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 Moodle 导入 (.mbz)",
+  "plugin.description": "将 Moodle 课程备份转换为新站点，包括其页面、测验和文件。"
+}

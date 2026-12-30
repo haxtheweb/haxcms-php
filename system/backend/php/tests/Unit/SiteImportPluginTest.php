@@ -574,6 +574,26 @@ class SiteImportPluginTest extends TestCase
         $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
     }
 
+    /** haxtheweb/issues#3585: a gzipped tar as an upload, its files copied out of it */
+    public function testAMoodleBackupIsReadFromTheSavedUploadAndItsFilesCopiedOutOfIt(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/optional-plugins/importer-moodle');
+        HAXCMSPluginSystem::reset();
+        $mbz = (string) file_get_contents($this->spec . '/optional-plugins/importer-moodle/tests/fixtures/water-and-rock.mbz');
+        $this->upload('backup-moodle2-course-3.mbz', $mbz);
+        $count = $this->inspect('moodle');
+        $this->assertSame(['page' => 5, 'assignment' => 1, 'discussion' => 1, 'quiz' => 1, 'link' => 2, 'files' => 7], $count['data']['kinds'], json_encode($count));
+        $this->upload('backup-moodle2-course-3.mbz', $mbz);
+        $data = $this->import('moodle', [])['data'];
+        $this->assertSame(['Water & Rock', 'Rivers', 'Draw a river'], array_slice(array_column($data['items'], 'title'), 0, 3), json_encode($data));
+        $this->assertCount(7, $data['files']);
+        $this->assertSame("day,level\n1,2\n", file_get_contents($data['files']['data/levels.csv']));
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
+        foreach ($data['files'] as $staged) {
+            unlink($staged);
+        }
+    }
+
     public function testTheSiteNameAnUploadGives(): void
     {
         $this->assertSame('field-notes', haxcmsImportNameFromUpload('field-notes.zip'));
