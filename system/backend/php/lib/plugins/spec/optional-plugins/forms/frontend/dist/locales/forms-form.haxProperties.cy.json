@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ffurflen",
+    "description": "Yn dangos ffurflen i'w llenwi. Crëwch ffurflenni yng Ngosodiadau'r wefan, Ffurflenni."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Ffurflen",
+        "description": "Yn dangos ffurflen i'w llenwi. Crëwch ffurflenni yng Ngosodiadau'r wefan, Ffurflenni.",
+        "options": {
+          "": "Dim"
+        }
+      }
+    ]
+  }
+}

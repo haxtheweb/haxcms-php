@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Tampilan iki teka bareng {title} lan mung bisa diwaca. Gawe salinan kanggo ngowahi.",
   "sourceOff": "Plugin sing diwaca tampilan iki lagi mati.",
+  "private": "Pribadi",
+  "onlyEditors": "Mung wong sing bisa nyunting situs iki sing weruh iki",
   "discardAsk": "Buwang owahan sing durung disimpen?",
   "discard": "Buang",
   "keepEditing": "Terusake nyunting",

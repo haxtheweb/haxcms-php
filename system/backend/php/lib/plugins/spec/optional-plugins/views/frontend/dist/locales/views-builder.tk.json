@@ -20,6 +20,8 @@
   "plugin": "Plagin",
   "readOnly": "Bu görnüş {title} bilen gelýär we diňe okalýar. Üýtgetmek üçin nusga dörediň.",
   "sourceOff": "Bu görnüşiň okaýan goşundysy öçük.",
+  "private": "Şahsy",
+  "onlyEditors": "Muny diňe şu saýty redaktirläp bilýänler görýär",
   "discardAsk": "Ýatda saklanmadyk üýtgeşmeleriňizi ýatyrmalymy?",
   "discard": "Ýatyr",
   "keepEditing": "Redaktirlemegi dowam et",

@@ -205,3 +205,20 @@
       notContains:
       - <p>
       - '"data"'
+# old.zip: user/config/site.yaml, user/config/system.yaml, user/pages/01.home/default.md, user/pages/02.about/default.md, user/pages/03.blog/default.md
+- id: importer-grav-006
+  title: "a header's routes and a slug of the old site are the page's old addresses"
+  given: "old.zip"
+  when: "convert with files: [old.zip]"
+  then: "each page that had another address carries it in oldAddresses, the published one first (haxtheweb/issues/3580)"
+  run:
+    with: [optional-plugins/import-frontmatter, optional-plugins/import-source]
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-grav, input: { files: [{ name: old.zip, data: "UEsDBBQAAAAIAAAAIVxvR7lkCwAAAAkAAAAXAAAAcy91c2VyL2NvbmZpZy9zaXRlLnlhbWwrySzJSbVSCOYCAFBLAwQUAAAACAAAACFcxSGszBcAAAAVAAAAGQAAAHMvdXNlci9jb25maWcvc3lzdGVtLnlhbWzLyM9NteJSUEjMyUwstlLQz8jPTeUCAFBLAwQUAAAACAAAACFc3dmkehkAAAAXAAAAHwAAAHMvdXNlci9wYWdlcy8wMS5ob21lL2RlZmF1bHQubWTT1dXlKsksyUm1UvDIz03l0tXV5fLI5AIAUEsDBBQAAAAIAAAAIVywPje2TwAAAFoAAAAgAAAAcy91c2VyL3BhZ2VzLzAyLmFib3V0L2RlZmF1bHQubWQVyTEKwDAIAMDdV7i5VNyz5R2lg6UWApaEqv8vvfWYGXKkW8N+zkp4Z6VFA8TLbi3PhiT6F1cQIKoPDYuGO0maPrQhybK53ETd6QBmhg4fUEsDBBQAAAAIAAAAIVyzEfaKGAAAABYAAAAfAAAAcy91c2VyL3BhZ2VzLzAzLmJsb2cvZGVmYXVsdC5tZNPV1eUqySzJSbVScMrJT+fS1dXlcuICAFBLAQIUAxQAAAAIAAAAIVxvR7lkCwAAAAkAAAAXAAAAAAAAAAAAAACAAQAAAABzL3VzZXIvY29uZmlnL3NpdGUueWFtbFBLAQIUAxQAAAAIAAAAIVzFIazMFwAAABUAAAAZAAAAAAAAAAAAAACAAUAAAABzL3VzZXIvY29uZmlnL3N5c3RlbS55YW1sUEsBAhQDFAAAAAgAAAAhXN3ZpHoZAAAAFwAAAB8AAAAAAAAAAAAAAIABjgAAAHMvdXNlci9wYWdlcy8wMS5ob21lL2RlZmF1bHQubWRQSwECFAMUAAAACAAAACFcsD43tk8AAABaAAAAIAAAAAAAAAAAAAAAgAHkAAAAcy91c2VyL3BhZ2VzLzAyLmFib3V0L2RlZmF1bHQubWRQSwECFAMUAAAACAAAACFcsxH2ihgAAAAWAAAAHwAAAAAAAAAAAAAAgAFxAQAAcy91c2VyL3BhZ2VzLzAzLmJsb2cvZGVmYXVsdC5tZFBLBQYAAAAABQAFAHQBAADGAQAAAAA=" }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Home }
+                  - { title: About, oldAddresses: [about-us, team, people/all] }
+                  - { title: Blog }

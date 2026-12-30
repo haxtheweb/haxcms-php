@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Формуляри",
+  "plugin.description": "Създава формуляри, които хората попълват на страница, и пази изпратеното за редакторите на сайта.",
+  "admin.panel.title": "Формуляри",
+  "admin.panel.group": "Съдържание",
+  "dashboard.forms-menu.label": "Формуляри"
+}

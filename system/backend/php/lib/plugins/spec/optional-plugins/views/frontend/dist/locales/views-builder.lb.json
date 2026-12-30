@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Dës Usiicht kënnt mat {title} an ass nëmme liesbar. Maacht eng Kopie, fir se z'änneren.",
   "sourceOff": "De Plugin, aus deem dës Usiicht liest, ass ausgeschalt.",
+  "private": "Privat",
+  "onlyEditors": "Nëmme Leit, déi dëse Site ännere kënnen, gesinn dëst",
   "discardAsk": "Är net gespäichert Ännerunge verwerfen?",
   "discard": "Verwerfen",
   "keepEditing": "Weider beaarbechten",

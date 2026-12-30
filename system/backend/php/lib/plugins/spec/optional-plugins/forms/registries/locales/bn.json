@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ফর্ম",
+  "plugin.description": "পাতায় পূরণ করার ফর্ম বানায়, আর যা পাঠানো হয় তা সাইটের সম্পাদকদের জন্য রাখে।",
+  "admin.panel.title": "ফর্ম",
+  "admin.panel.group": "কনটেন্ট",
+  "dashboard.forms-menu.label": "ফর্ম"
+}

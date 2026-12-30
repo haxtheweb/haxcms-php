@@ -275,6 +275,12 @@ async function readSite(ctx, input) {
   return { base, json, siteName };
 }
 
+/** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+function oldAddresses(list, slug) {
+  const bare = (a) => { let i = 0; let n = a.length; while (i < n && a[i] === "/") i++; while (n > i && a[n - 1] === "/") n--; return a.slice(i, n); };
+  return [...new Set(list.map(bare).filter((a) => a !== "" && a !== slug))];
+}
+
 /** The pages of the site.json, as items: ids item-N, parents mapped, slugs made safe and unique, in its own order. */
 function outlineItems(json) {
   const sources = json.items.filter(isObject).slice(0, MAX_PAGES);
@@ -299,6 +305,8 @@ function outlineItems(json) {
     const item = { id: `item-${i + 1}`, title, slug, parent, order: whole(s.order, i), indent: whole(s.indent, 0), content: "<p></p>", metadata };
     const description = text(s.description);
     if (description !== "") item.description = description;
+    const old = oldAddresses([text(s.slug)], slug);
+    if (old.length) item.oldAddresses = old;
     return item;
   });
 }

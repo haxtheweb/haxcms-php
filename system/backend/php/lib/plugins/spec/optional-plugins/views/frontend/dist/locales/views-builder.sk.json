@@ -20,6 +20,8 @@
   "plugin": "Doplnok",
   "readOnly": "Toto zobrazenie je súčasťou {title} a je len na čítanie. Ak ho chcete zmeniť, vytvorte kópiu.",
   "sourceOff": "Plugin, z ktorého toto zobrazenie číta, je vypnutý.",
+  "private": "Súkromné",
+  "onlyEditors": "Vidia to len ľudia, ktorí môžu tento web upravovať",
   "discardAsk": "Zahodiť neuložené zmeny?",
   "discard": "Zahodiť",
   "keepEditing": "Pokračovať v úpravách",

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularze",
+  "plugin.description": "Tworzy formularze do wypełniania na stronie i przechowuje zgłoszenia dla redaktorów witryny.",
+  "admin.panel.title": "Formularze",
+  "admin.panel.group": "Treść",
+  "dashboard.forms-menu.label": "Formularze"
+}

@@ -20,6 +20,8 @@
   "plugin": "Vtičnik",
   "readOnly": "Ta pogled je del {title} in je samo za branje. Če ga želite spremeniti, naredite kopijo.",
   "sourceOff": "Vtičnik, iz katerega bere ta pogled, je izklopljen.",
+  "private": "Zasebno",
+  "onlyEditors": "To vidijo samo ljudje, ki lahko urejajo to spletno mesto",
   "discardAsk": "Zavržem neshranjene spremembe?",
   "discard": "Zavrzi",
   "keepEditing": "Nadaljuj z urejanjem",

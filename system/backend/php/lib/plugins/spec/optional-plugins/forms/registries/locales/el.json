@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Φόρμες",
+  "plugin.description": "Δημιουργεί φόρμες που συμπληρώνονται σε μια σελίδα και κρατά ό,τι στέλνεται για τους συντάκτες του ιστότοπου.",
+  "admin.panel.title": "Φόρμες",
+  "admin.panel.group": "Περιεχόμενο",
+  "dashboard.forms-menu.label": "Φόρμες"
+}

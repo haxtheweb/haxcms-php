@@ -1,0 +1,20 @@
+entities:
+  form:
+    description: Questions people answer on a page, and what is done with the answers
+    primaryKey: uuid
+    scope: site
+    store: forms
+    shippable: true
+    requiredFields: [uuid, title]
+    fields:
+      uuid: { type: string }
+      title: { type: string }
+      description: { type: string }
+      fields: { type: array, note: "[{ name, type, label, help, required, options?, min?, max? }]; name is f1, f2… and never changes or comes back" }
+      from: { type: string, note: "contact: a name and an email address are asked for and required; anonymous: nothing about the person is kept" }
+      submitLabel: { type: string, note: "what the button says; empty for Send" }
+      confirmation: { type: string, note: "what people read after sending; empty for a thank you" }
+      open: { type: boolean, note: "false while it takes no answers" }
+      keepDays: { type: integer, note: "submissions older than this are deleted; 0 keeps them until an editor deletes them" }
+      next: { type: integer, note: "the number the next question gets" }
+      retired: { type: array, note: "[{ name, type, label }] of questions taken off, so what was answered still says what was asked" }

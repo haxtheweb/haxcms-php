@@ -11,7 +11,11 @@ Views as entities in a public site store, sources behind one contract, results f
 
 ## Rules
 - `checked()` is the one place that says what a view may be. It runs in the entity hooks and on every shipped view, so no writer gets around it. `misfit()` then holds a saved view to the fields its source has.
-- Results are only ever what any visitor may see, whoever asks. Never read `page` without `listed: true` for something that is sent. A source for private records needs a results route of its own that asks for a sign-in.
+- The results of a public view are only ever what any visitor may see, whoever asks. Never read `page` without `listed: true` for something that is sent.
+- A private view answers only someone who can edit the site, with `cache-control: private, no-store`. Everyone else gets the 404 of a view that isn't there, so nobody learns that it exists.
+- A private view is kept in the `private-views` store (`siteData`), never in the site's public folder: its title and filters can name people. Turning **private** on or off moves it, uuid and all.
+- A source marked `private: true` makes every view of it private. Ask the source each time; never trust what the view was saved with.
+- Private results are never written to a file. `writeFiles()` empties the file of a view that became private.
 - Only fields the source declares are sent (`run()`), whatever else a record carries.
 - `viewsResults` names no plugin when it has nothing: a visitor learns nothing from a 404. `viewsMissing` is where someone signed in is told.
 - A shipped view's `uuid` never changes: pages refer to it.
@@ -29,4 +33,6 @@ Views as entities in a public site store, sources behind one contract, results f
 - A static copy shows nothing: the page did not embed the view when the site's files were last written. Save the page or rebuild, then publish.
 
 ## Upgrade notes
-0.1.0 is the first version. Core's own `/x/api/v1/views` and `/displays` routes and its Views screen are still there; when they leave core, this plugin takes the addresses over through `legacy.routes`.
+0.2.0 adds private views and private sources. Nothing to do: a view saved before is public, as it was.
+
+0.1.0 is the first version. Core's own Views screen and its `/x/api/v1/views` and `/x/api/v1/displays` routes are gone. Nothing stored views there and the answers had another shape, so the old addresses are not kept: use `/x/api/v1/plugins/views/...`.

@@ -1,0 +1,36 @@
+# AGENTS.md (forms)
+
+## Purpose
+Forms as entities in a public site store, submissions in a private one, the screen that builds and reads them, and the block that shows a form. Node and PHP answer the same (parity run).
+
+## Layout
+- `src/nodejs/index.js`, `src/php/Plugin.php`: the same logic twice. Change both together.
+- `frontend/dist/forms-builder.js`: the screen (spec/07 7.1a, A screen of its own). It reaches the server only through `pluginHost` and previews with `forms-form`.
+- `frontend/dist/forms-form.js`: the block. `frontend/dist/check.js`: the browser's half of the quiet check.
+- `registries/records/form/`: the forms that come with the plugin. `registries/records/view/submissions.yaml`: the view over what was sent.
+- `config/hooks.yaml`: `forms.before.submit` and `forms.after.submit`.
+
+## Rules
+- `checked()` is the one place that says what a form may be. It runs in the entity hooks and on every shipped form, so no writer gets around it.
+- What people sent goes to the `submissions` store (`siteData`) and nowhere else: not the site's folder, not a managed file, not a log. `views.source` marks it `private: true`.
+- `formsShow` is what a visitor gets. Never add counts, settings or anything about submissions to it.
+- A question's `name` (`f1`, `f2`…) is never changed or given to another question. One taken off goes to `retired`, so old answers still say what was asked.
+- The server checks every answer again. The block's own checks only save people a trip.
+- `formsSubmit` keeps what the form asks for and nothing about the request. An anonymous form drops a name and email address even when they are sent.
+- The check is signed for one form, runs out, and is used once. The server says how much work it is (`BITS`, the same in Node and PHP).
+- An answer is text. The screen, the CSV and the view never treat it as markup, and the CSV keeps a spreadsheet from reading one as a formula.
+- When the store is full, refuse new submissions. Never drop old ones to make room.
+- Use `ctx.now()`, never the runtime clock.
+- Both elements read one list of words (`namespace: "forms"`), so a word means the same in both files.
+
+## Build, test, validate
+`hax plugin validate`; `node harness/run-cases.mjs optional-plugins/forms` (Node, PHP and parity); `node tests/check-locales.mjs --write` after changing any English, then translate what changed.
+
+## Diagnose
+- A 409 with `again`: the check ran out (two hours), was used already, or was for another form. The block asks for a new one and sends again by itself, once.
+- A visitor gets 403: the request came from another site's page.
+- The page shows nothing: the form was deleted or the plugin that ships it is off. Someone signed in sees a note.
+- Old submissions are still there: `keepDays` is applied when submissions are read, sent or deleted, and by the `prune` schedule where the backend runs schedules (https://github.com/haxtheweb/issues/issues/3581).
+
+## Upgrade notes
+0.1.0 is the first version.

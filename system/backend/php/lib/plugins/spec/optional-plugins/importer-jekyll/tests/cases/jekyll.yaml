@@ -164,3 +164,23 @@
       notContains:
       - <p>
       - '"data"'
+# old.zip: _config.yml, _posts/2020-01-02-hello.md, about.md, contact.md, docs/index.md, index.md
+- id: importer-jekyll-005
+  title: "permalink, redirect_from and Jekyll's own addresses are the page's old addresses"
+  given: "old.zip"
+  when: "convert with files: [old.zip]"
+  then: "each page that had another address carries it in oldAddresses, the published one first (haxtheweb/issues/3580)"
+  run:
+    with: [optional-plugins/import-frontmatter, optional-plugins/import-source]
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-jekyll, input: { files: [{ name: old.zip, data: "UEsDBBQAAAAIAAAAIVxvR7lkCwAAAAkAAAANAAAAcy9fY29uZmlnLnltbCvJLMlJtVII5gIAUEsDBBQAAAAIAAAAIVw7Lh+LGQAAABcAAAAcAAAAcy9fcG9zdHMvMjAyMC0wMS0wMi1oZWxsby5tZNPV1eUqySzJSbVS8EjNycnn0tXV5fLgAgBQSwMEFAAAAAgAAAAhXNncfSw/AAAAPwAAAAoAAABzL2Fib3V0Lm1k09XV5SrJLMlJtVJwTMovLeEqSk3JLEpNLolPK8rPtVKI1k8ECeuWFuvrKOiXpCbm6mWU5ObEcunq6nI5cgEAUEsDBBQAAAAIAAAAIVyafLjIMQAAAC8AAAAMAAAAcy9jb250YWN0Lm1k09XV5SrJLMlJtVJwzs8rSUwu4SpILcpNzMnMy7ZS0C9KTUzO0C0t1ufS1dXlcuYCAFBLAwQUAAAACAAAACFcsAvrwRgAAAAWAAAADwAAAHMvZG9jcy9pbmRleC5tZNPV1eUqySzJSbVScMlPLubS1dXlcuECAFBLAwQUAAAACAAAACFc3dmkehkAAAAXAAAACgAAAHMvaW5kZXgubWTT1dXlKsksyUm1UvDIz03l0tXV5fLI5AIAUEsBAhQDFAAAAAgAAAAhXG9HuWQLAAAACQAAAA0AAAAAAAAAAAAAAIABAAAAAHMvX2NvbmZpZy55bWxQSwECFAMUAAAACAAAACFcOy4fixkAAAAXAAAAHAAAAAAAAAAAAAAAgAE2AAAAcy9fcG9zdHMvMjAyMC0wMS0wMi1oZWxsby5tZFBLAQIUAxQAAAAIAAAAIVzZ3H0sPwAAAD8AAAAKAAAAAAAAAAAAAACAAYkAAABzL2Fib3V0Lm1kUEsBAhQDFAAAAAgAAAAhXJp8uMgxAAAALwAAAAwAAAAAAAAAAAAAAIAB8AAAAHMvY29udGFjdC5tZFBLAQIUAxQAAAAIAAAAIVywC+vBGAAAABYAAAAPAAAAAAAAAAAAAACAAUsBAABzL2RvY3MvaW5kZXgubWRQSwECFAMUAAAACAAAACFc3dmkehkAAAAXAAAACgAAAAAAAAAAAAAAgAGQAQAAcy9pbmRleC5tZFBLBQYAAAAABgAGAGwBAADRAQAAAAA=" }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Home }
+                  - { title: About, oldAddresses: [about.html, about-us, team.html] }
+                  - { title: Contact, oldAddresses: [reach-us] }
+                  - { title: Docs }
+                  - { title: Posts }
+                  - { title: Hello, oldAddresses: [2020/01/02/hello.html] }

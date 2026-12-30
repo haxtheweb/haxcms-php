@@ -20,6 +20,8 @@
   "plugin": "Shtojcë",
   "readOnly": "Kjo pamje vjen me {title} dhe është vetëm për lexim. Bëni një kopje për ta ndryshuar.",
   "sourceOff": "Shtojca nga lexon kjo pamje është e fikur.",
+  "private": "Privat",
+  "onlyEditors": "Këtë e shohin vetëm ata që mund ta redaktojnë këtë sajt",
   "discardAsk": "Të hidhen ndryshimet e paruajtura?",
   "discard": "Hidh poshtë",
   "keepEditing": "Vazhdo redaktimin",

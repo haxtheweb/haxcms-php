@@ -209,3 +209,47 @@
         expect: { status: 404, notContains: [feed-remix] }
       - call: { operation: viewsMissing, params: { id: aaaaaaaa-0000-4000-8000-000000000002 } }
         expect: { status: 200, body: { reason: plugin, plugin: { id: feed-remix, title: Feed remix } } }
+- id: views-009
+  title: "a private view answers only people who can edit the site, and nothing of it is public"
+  operation: viewsResults
+  given: "a view that names someone in a filter, on a page, first public and then private"
+  when: "a visitor, a signed-in reader and an editor ask, and the files are written"
+  then: "404 for the first two, as for a view that is not there; the results for the editor; its file is emptied and it leaves the site's public views"
+  run:
+    records:
+      site: { title: Course }
+      view: [{ uuid: aaaaaaaa-0000-4000-8000-000000000003, title: Ada, source: pages, filters: [{ field: title, op: contains, value: ada }], display: list }]
+      page: [{ id: p1, title: Ada one, slug: one, order: 0, content: '<site-view view="aaaaaaaa-0000-4000-8000-000000000003"></site-view>', metadata: { created: 1767225600 } }]
+    steps:
+      - rebuild: {}
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000003.json
+        expect: { contains: ["Ada one"] }
+      - call: { operation: viewsUpdate, params: { id: aaaaaaaa-0000-4000-8000-000000000003 }, body: { private: true } }
+        expect: { status: 200, body: { view: { title: Ada, private: true } } }
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000003.json
+        expect: { contains: ["{}"], notContains: [Ada] }
+      - record: { type: view, id: aaaaaaaa-0000-4000-8000-000000000003 }
+        expect: { notContains: [ada, Ada] }
+      - rebuild: {}
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000003.json
+        expect: { contains: ["{}"], notContains: [Ada] }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 404, message: Nothing to show, notContains: [Ada] }
+      - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
+      - call: { operation: viewsResults, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 404, notContains: [Ada] }
+      - asUser: { id: u1, name: admin, displayName: Admin, roles: [admin], avatar: null }
+      - call: { operation: viewsResults, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 200, body: { total: 1, view: { private: true }, records: [{ title: Ada one }] } }
+      - call: { operation: viewsList }
+        expect: { status: 200, contains: ['"title":"Ada"'] }
+      - call: { operation: viewsUpdate, params: { id: aaaaaaaa-0000-4000-8000-000000000003 }, body: { private: false } }
+        expect: { status: 200, absent: [private] }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 200, body: { total: 1 } }
+      - call: { operation: viewsUpdate, params: { id: aaaaaaaa-0000-4000-8000-000000000003 }, body: { private: true } }
+        expect: { status: 200 }
+      - call: { operation: viewsDelete, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 200 }
+      - call: { operation: viewsResults, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 404 }

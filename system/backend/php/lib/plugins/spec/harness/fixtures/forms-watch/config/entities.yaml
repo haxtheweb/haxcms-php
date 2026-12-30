@@ -1,0 +1,10 @@
+entities:
+  formsHeard:
+    description: What this fixture was told about one submission
+    primaryKey: id
+    scope: site
+    store: heard
+    requiredFields: [id]
+    fields:
+      id: { type: string }
+      said: { type: array }

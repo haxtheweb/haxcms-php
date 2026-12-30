@@ -29,6 +29,7 @@ Turns a [Grav](https://getgrav.org) site into a new site by reading its files as
 | A page with only `external_url` or `redirect` | A page holding that link. |
 | Images and documents a page uses: beside the page, in another page's folder (by folder or by route), `image://`, `user://`, `page://` | Listed in `files` and linked as `files/<name>`; images become `media-image`. From a repository they are listed by URL for core to fetch; from a zip they are named by their entry in the zip (`entry`), and core copies each one from the upload into the new site, so media never passes through the plugin. Image actions (`?cropZoom=600,300`) are dropped. |
 | Links between pages: by route (`/blog/post`), by folder (`../02.blog/post`), with or without numeric prefixes, or to the page file | The imported page's slug. |
+| Each page's route, `routes.default` and `routes.aliases` | Redirects to the page on the new site, so old links keep working. |
 | Notice lines (`! text`, the markdown-notices plugin) | A quote. |
 | The summary delimiter (`===`) and `{.class}` attribute blocks | Removed. |
 | Several languages (`default.en.md`, `default.fr.md`) | One: the file with no language, else the first of `languages.supported` in `system.yaml`, else the first by name. The rest are counted in `stats.languageFiles`. |

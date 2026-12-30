@@ -20,6 +20,8 @@
   "plugin": "Laajennus",
   "readOnly": "Tämä näkymä kuuluu lisäosaan {title} ja on vain luettavissa. Tee kopio muuttaaksesi sitä.",
   "sourceOff": "Lisäosa, josta tämä näkymä lukee, on pois päältä.",
+  "private": "Yksityinen",
+  "onlyEditors": "Vain tätä sivustoa muokkaavat näkevät tämän",
   "discardAsk": "Hylätäänkö tallentamattomat muutokset?",
   "discard": "Hylkää",
   "keepEditing": "Jatka muokkaamista",

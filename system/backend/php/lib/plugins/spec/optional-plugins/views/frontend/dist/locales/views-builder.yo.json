@@ -20,6 +20,8 @@
   "plugin": "Àfikún",
   "readOnly": "Ìwò yìí wá pẹ̀lú {title}, kíkà nìkan ló sì wà fún. Ṣe ẹ̀dà kan láti yí i padà.",
   "sourceOff": "Àfikún tí ìwò yìí ń kà láti inú rẹ̀ ti wà ní pípa.",
+  "private": "Ìkọ̀kọ̀",
+  "onlyEditors": "Àwọn tí ó lè ṣàtúnṣe ojúlé yìí nìkan ni ó ń rí èyí",
   "discardAsk": "Fagi lé àwọn àyípadà tí o kò tíì fi pamọ́?",
   "discard": "Jù ú nù",
   "keepEditing": "Máa ṣàtúnṣe lọ",

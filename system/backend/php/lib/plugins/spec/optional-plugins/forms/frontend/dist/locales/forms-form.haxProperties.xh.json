@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ifomu",
+    "description": "Ibonisa ifomu yokuzaliswa. Yenza iifomu kwiiSetingi zeSayithi, Iifomu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Ifomu",
+        "description": "Ibonisa ifomu yokuzaliswa. Yenza iifomu kwiiSetingi zeSayithi, Iifomu.",
+        "options": {
+          "": "Akukho"
+        }
+      }
+    ]
+  }
+}

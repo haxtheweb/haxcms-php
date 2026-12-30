@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "This view comes with {title} and is read-only. Make a copy to change it.",
   "sourceOff": "The plugin this view reads from is off.",
+  "private": "Private",
+  "onlyEditors": "Only people who can edit this site see this",
   "discardAsk": "Discard your unsaved changes?",
   "discard": "Discard",
   "keepEditing": "Keep editing",

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formuláře",
+  "plugin.description": "Vytváří formuláře, které lidé vyplňují na stránce, a uchovává odeslané odpovědi pro redaktory webu.",
+  "admin.panel.title": "Formuláře",
+  "admin.panel.group": "Obsah",
+  "dashboard.forms-menu.label": "Formuláře"
+}

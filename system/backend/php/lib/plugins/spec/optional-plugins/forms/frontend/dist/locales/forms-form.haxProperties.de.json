@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formular",
+    "description": "Zeigt ein Formular zum Ausfüllen. Formulare erstellen Sie unter Website-Einstellungen, Formulare."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formular",
+        "description": "Zeigt ein Formular zum Ausfüllen. Formulare erstellen Sie unter Website-Einstellungen, Formulare.",
+        "options": {
+          "": "Keine"
+        }
+      }
+    ]
+  }
+}

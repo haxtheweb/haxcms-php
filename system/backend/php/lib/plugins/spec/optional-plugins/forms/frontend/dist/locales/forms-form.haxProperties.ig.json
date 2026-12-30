@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fọm",
+    "description": "Na-egosi fọm a ga-ejupụta. Mee fọm na Ntọala Saịtị, Fọm."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fọm",
+        "description": "Na-egosi fọm a ga-ejupụta. Mee fọm na Ntọala Saịtị, Fọm.",
+        "options": {
+          "": "Ọ dịghị"
+        }
+      }
+    ]
+  }
+}

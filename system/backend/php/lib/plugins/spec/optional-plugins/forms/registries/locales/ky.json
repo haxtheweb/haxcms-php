@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Формалар",
+  "plugin.description": "Адамдар баракта толтура турган формаларды түзөт жана жөнөтүлгөндү сайттын редакторлору үчүн сактайт.",
+  "admin.panel.title": "Формалар",
+  "admin.panel.group": "Мазмун",
+  "dashboard.forms-menu.label": "Формалар"
+}

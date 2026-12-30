@@ -1,0 +1,7 @@
+{
+  "plugin.title": "양식",
+  "plugin.description": "사람들이 페이지에서 작성하는 양식을 만들고, 보낸 내용을 사이트 편집자를 위해 보관합니다.",
+  "admin.panel.title": "양식",
+  "admin.panel.group": "콘텐츠",
+  "dashboard.forms-menu.label": "양식"
+}

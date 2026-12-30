@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularoj",
+  "plugin.description": "Faras formularojn, kiujn homoj plenigas en paĝo, kaj konservas la senditaĵojn por la redaktantoj de la retejo.",
+  "admin.panel.title": "Formularoj",
+  "admin.panel.group": "Enhavo",
+  "dashboard.forms-menu.label": "Formularoj"
+}

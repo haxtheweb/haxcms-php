@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Questa vista è inclusa in {title} ed è di sola lettura. Crea una copia per modificarla.",
   "sourceOff": "Il plugin da cui legge questa vista è disattivato.",
+  "private": "Privato",
+  "onlyEditors": "Lo vede solo chi può modificare questo sito",
   "discardAsk": "Scartare le modifiche non salvate?",
   "discard": "Scarta",
   "keepEditing": "Continua a modificare",

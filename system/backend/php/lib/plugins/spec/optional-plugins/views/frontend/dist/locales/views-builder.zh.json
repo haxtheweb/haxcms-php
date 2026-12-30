@@ -20,6 +20,8 @@
   "plugin": "插件",
   "readOnly": "此视图随 {title} 提供,为只读。要更改它,请创建副本。",
   "sourceOff": "此视图读取数据的插件已关闭。",
+  "private": "私密",
+  "onlyEditors": "只有能编辑此网站的人才能看到",
   "discardAsk": "放弃未保存的更改？",
   "discard": "放弃",
   "keepEditing": "继续编辑",

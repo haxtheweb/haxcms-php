@@ -20,6 +20,8 @@
   "plugin": "Papildinys",
   "readOnly": "Šis rodinys pateikiamas su {title} ir yra tik skaitomas. Norėdami jį pakeisti, sukurkite kopiją.",
   "sourceOff": "Papildinys, iš kurio skaito šis rodinys, išjungtas.",
+  "private": "Privatu",
+  "onlyEditors": "Tai mato tik galintys redaguoti šią svetainę",
   "discardAsk": "Atmesti neišsaugotus pakeitimus?",
   "discard": "Atmesti",
   "keepEditing": "Tęsti redagavimą",

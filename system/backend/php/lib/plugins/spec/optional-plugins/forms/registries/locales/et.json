@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Vormid",
+  "plugin.description": "Teeb vorme, mida inimesed lehel täidavad, ja hoiab saadetut saidi toimetajate jaoks.",
+  "admin.panel.title": "Vormid",
+  "admin.panel.group": "Sisu",
+  "dashboard.forms-menu.label": "Vormid"
+}

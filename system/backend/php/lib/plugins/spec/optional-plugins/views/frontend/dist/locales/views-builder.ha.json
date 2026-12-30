@@ -20,6 +20,8 @@
   "plugin": "Ƙarin kayan aiki",
   "readOnly": "Wannan kallon ya zo tare da {title} kuma na karantawa ne kawai. Yi kwafi don canza shi.",
   "sourceOff": "Kayan haɗin da wannan kallon ke karantawa daga gare shi a kashe yake.",
+  "private": "Na sirri",
+  "onlyEditors": "Mutanen da za su iya gyara wannan shafin ne kawai ke ganin wannan",
   "discardAsk": "Watsar da canje-canjen da ba ka ajiye ba?",
   "discard": "Watsar",
   "keepEditing": "Ci gaba da gyarawa",

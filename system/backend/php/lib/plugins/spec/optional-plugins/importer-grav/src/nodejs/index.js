@@ -468,6 +468,12 @@ async function renderBody(ctx, body, heading, node, st) {
 
 // ---- the import ----
 
+/** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+function oldAddresses(list, slug) {
+  const bare = (a) => { let i = 0; let n = a.length; while (i < n && a[i] === "/") i++; while (n > i && a[n - 1] === "/") n--; return a.slice(i, n); };
+  return [...new Set(list.map(bare).filter((a) => a !== "" && a !== slug))];
+}
+
 async function importSite(ctx, src, inspecting = false) {
   const root = findRoot(src.list);
   if (root === null) return { error: `no Grav pages found in ${src.repo || src.name} (expected user/pages/ or pages/ with a folder per page)` };
@@ -527,6 +533,10 @@ async function importSite(ctx, src, inspecting = false) {
       languageFiles += n.others;
       // links reach a page by its folders (with or without prefixes) or by its route (header slugs)
       const here = `${route}/${stringOf(n.header.slug) || n.name}`;
+      // the route Grav answers at, and the ones its header adds
+      const routes = mapOf(n.header.routes);
+      const old = oldAddresses([stringOf(routes.default) || here, ...stringList(routes.aliases)], slug);
+      if (old.length) item.oldAddresses = old;
       st.slugByKey.set(prefixless(n.dir), slug);
       st.slugByKey.set(prefixless(normalizePath(here)), slug);
       st.dirByKey.set(prefixless(n.dir), n.dir);

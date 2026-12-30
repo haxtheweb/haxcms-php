@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulario",
+    "description": "Mostra un formulario para encher. Cree formularios en Configuración do sitio, Formularios."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulario",
+        "description": "Mostra un formulario para encher. Cree formularios en Configuración do sitio, Formularios.",
+        "options": {
+          "": "Ningunha"
+        }
+      }
+    ]
+  }
+}

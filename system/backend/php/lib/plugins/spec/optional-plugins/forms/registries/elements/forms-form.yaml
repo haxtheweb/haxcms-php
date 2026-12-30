@@ -1,0 +1,8 @@
+# A form on a page. What it sends is for the site's editors, not a record of learning.
+tag: forms-form
+path: frontend/dist/forms-form.js
+role: block
+haxProperties: frontend/dist/forms-form.haxProperties.json
+xapi:
+  tracks: false
+  reason: What someone sends to the site is not learner work, and an anonymous form must stay anonymous.

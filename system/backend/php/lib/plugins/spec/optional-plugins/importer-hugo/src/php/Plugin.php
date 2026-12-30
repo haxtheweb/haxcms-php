@@ -552,6 +552,13 @@ class ImporterHugoPlugin {
 
   // ---- the import ----
 
+  /** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+  private static function oldAddresses($list, $slug) {
+    $out = [];
+    foreach ($list as $a) { $a = trim((string) $a, '/'); if ($a !== '' && $a !== $slug && !in_array($a, $out, true)) { $out[] = $a; } }
+    return $out;
+  }
+
   private function importSite($ctx, $src, $inspecting = false) {
     $from = $src['repo'] ?: $src['name'];
     $found = self::findSite($src['list']);
@@ -644,7 +651,7 @@ class ImporterHugoPlugin {
     ];
     $items = []; $outline = []; $used = [];
     $languageFiles = $otherLanguageFiles;
-    $add = function ($key, $parentIndex, $order, $depth, $parentUrl) use (&$nodes, &$items, &$outline, &$used, &$st, &$languageFiles, $contentRoot) {
+    $add = function ($key, $parentIndex, $order, $depth, $parentUrl) use ($config, &$nodes, &$items, &$outline, &$used, &$st, &$languageFiles, $contentRoot) {
       $n = $nodes[$key];
       $seg = self::stringOf($n['data']['slug'] ?? null);
       if ($seg === '') { $seg = $n['name']; }
@@ -667,6 +674,16 @@ class ImporterHugoPlugin {
       $nodes[$key]['url'] = $url;
       $keys = array_merge([$key, $url, self::stringOf($n['data']['url'] ?? null)], self::stringList($n['data']['aliases'] ?? null));
       foreach ($keys as $k) { if ($k !== '' || $key === '') { $nk = self::normKey($k); if (!isset($st['slugByKey'][$nk])) { $st['slugByKey'][$nk] = $slug; } } }
+      // an address of its own in front matter; an alias with no leading slash is beside the page, or from the root in older sites
+      $address = self::stringOf($n['data']['url'] ?? null);
+      if ($address === '') { $address = $n['kind'] === 'page' && self::isTrue($config['uglyURLs'] ?? null) ? $url . '.html' : $url; }
+      $old = [$address];
+      foreach (self::stringList($n['data']['aliases'] ?? null) as $a) {
+        if ($a[0] !== '/') { $old[] = self::normalizePath($parentUrl . '/' . $a); }
+        $old[] = $a;
+      }
+      $old = self::oldAddresses($old, $slug);
+      if ($old) { $items[$index]['oldAddresses'] = $old; }
       if ($key !== '') { $nm = strtolower($n['name']); $st['slugByName'][$nm] = array_key_exists($nm, $st['slugByName']) ? null : $slug; }
       return $index;
     };

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Shakl",
+    "description": "Toʻldirish uchun shaklni koʻrsatadi. Shakllarni Sayt sozlamalari, Shakllar boʻlimida yarating."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Shakl",
+        "description": "Toʻldirish uchun shaklni koʻrsatadi. Shakllarni Sayt sozlamalari, Shakllar boʻlimida yarating.",
+        "options": {
+          "": "Yoʻq"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulir",
+    "description": "Nuduhaké formulir kanggo diisi. Gawé formulir ing Setèlan Situs, Formulir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulir",
+        "description": "Nuduhaké formulir kanggo diisi. Gawé formulir ing Setèlan Situs, Formulir.",
+        "options": {
+          "": "Ora ana"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ფორმები",
+  "plugin.description": "ქმნის ფორმებს, რომლებსაც ადამიანები გვერდზე ავსებენ, და ინახავს გაგზავნილს საიტის რედაქტორებისთვის.",
+  "admin.panel.title": "ფორმები",
+  "admin.panel.group": "შიგთავსი",
+  "dashboard.forms-menu.label": "ფორმები"
+}

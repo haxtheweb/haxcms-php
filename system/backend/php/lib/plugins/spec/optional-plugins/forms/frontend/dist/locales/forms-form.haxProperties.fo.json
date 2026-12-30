@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Oyðublað",
+    "description": "Vísir eitt oyðublað at fylla út. Ger oyðubløð í Síðustillingar, Oyðubløð."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Oyðublað",
+        "description": "Vísir eitt oyðublað at fylla út. Ger oyðubløð í Síðustillingar, Oyðubløð.",
+        "options": {
+          "": "Einki"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formular",
+    "description": "Afișează un formular de completat. Creați formulare în Setările site-ului, Formulare."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formular",
+        "description": "Afișează un formular de completat. Creați formulare în Setările site-ului, Formulare.",
+        "options": {
+          "": "Niciunul"
+        }
+      }
+    ]
+  }
+}

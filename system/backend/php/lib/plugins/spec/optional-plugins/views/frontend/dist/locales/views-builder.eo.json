@@ -20,6 +20,8 @@
   "plugin": "Kromprogramo",
   "readOnly": "Ĉi tiu vido venas kun {title} kaj estas nur legebla. Faru kopion por ŝanĝi ĝin.",
   "sourceOff": "La kromprogramo, el kiu ĉi tiu vido legas, estas malŝaltita.",
+  "private": "Privata",
+  "onlyEditors": "Nur homoj, kiuj povas redakti ĉi tiun retejon, vidas ĉi tion",
   "discardAsk": "Ĉu forĵeti viajn nekonservitajn ŝanĝojn?",
   "discard": "Forĵeti",
   "keepEditing": "Daŭrigi redakti",

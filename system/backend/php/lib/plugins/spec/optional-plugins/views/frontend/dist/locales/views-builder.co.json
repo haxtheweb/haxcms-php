@@ -20,6 +20,8 @@
   "plugin": "Estensione",
   "readOnly": "Sta vista vene cù {title} è hè solu in lettura. Fate una copia per cambialla.",
   "sourceOff": "U modulu d'induve leghje sta vista hè disattivatu.",
+  "private": "Privatu",
+  "onlyEditors": "Solu e persone chì ponu mudificà stu situ vedenu quessa",
   "discardAsk": "Abbandunà i vostri cambiamenti micca salvati?",
   "discard": "Scartà",
   "keepEditing": "Cuntinuà à mudificà",

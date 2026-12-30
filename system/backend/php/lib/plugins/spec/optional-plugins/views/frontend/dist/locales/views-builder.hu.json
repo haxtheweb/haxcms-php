@@ -20,6 +20,8 @@
   "plugin": "Bővítmény",
   "readOnly": "Ez a nézet a(z) {title} része, és csak olvasható. A módosításhoz készítsen másolatot.",
   "sourceOff": "A bővítmény, amelyből ez a nézet olvas, ki van kapcsolva.",
+  "private": "Privát",
+  "onlyEditors": "Ezt csak azok látják, akik szerkeszthetik ezt a webhelyet",
   "discardAsk": "Elveti a nem mentett módosításokat?",
   "discard": "Elvetés",
   "keepEditing": "Szerkesztés folytatása",

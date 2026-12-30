@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Cette vue est fournie avec {title} et est en lecture seule. Faites-en une copie pour la modifier.",
   "sourceOff": "L'extension dont cette vue lit les données est désactivée.",
+  "private": "Privé",
+  "onlyEditors": "Visible seulement par les personnes qui peuvent modifier ce site",
   "discardAsk": "Abandonner vos modifications non enregistrées ?",
   "discard": "Abandonner",
   "keepEditing": "Continuer la modification",

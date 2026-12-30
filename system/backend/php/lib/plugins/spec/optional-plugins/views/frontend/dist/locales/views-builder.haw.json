@@ -20,6 +20,8 @@
   "plugin": "Mea hoʻopili",
   "readOnly": "Hele pū mai kēia nānā me {title} a no ka heluhelu wale nō. Hana i kope e hoʻololi ai.",
   "sourceOff": "Ua pio ka mea hoʻohui a kēia nānā e heluhelu ai.",
+  "private": "Pilikino",
+  "onlyEditors": "ʻO ka poʻe hiki ke hoʻoponopono i kēia kahua wale nō ke ʻike i kēia",
   "discardAsk": "Hoʻokuʻu i kāu mau loli i mālama ʻole ʻia?",
   "discard": "Kāpae",
   "keepEditing": "Hoʻomau i ka hoʻoponopono",

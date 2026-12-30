@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulário",
+    "description": "Mostra um formulário para preencher. Crie formulários em Configurações do site, Formulários."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulário",
+        "description": "Mostra um formulário para preencher. Crie formulários em Configurações do site, Formulários.",
+        "options": {
+          "": "Nenhuma"
+        }
+      }
+    ]
+  }
+}

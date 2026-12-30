@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Пішіндер",
+  "plugin.description": "Адамдар бетте толтыратын пішіндер жасайды және жіберілгенді сайт редакторлары үшін сақтайды.",
+  "admin.panel.title": "Пішіндер",
+  "admin.panel.group": "Мазмұн",
+  "dashboard.forms-menu.label": "Пішіндер"
+}

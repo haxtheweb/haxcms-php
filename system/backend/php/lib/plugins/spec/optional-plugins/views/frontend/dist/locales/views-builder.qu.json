@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Kay qhaway {title}wan hamun, ñawinchanallapaqmi. Tikranaykipaq copiata ruway.",
   "sourceOff": "Kay qhawaypa ñawinchanan yapana wañusqa kachkan.",
+  "private": "Sapaq",
+  "onlyEditors": "Kay web tiyanata allinchay atiqkunallam kayta rikunku",
   "discardAsk": "¿Mana waqaychasqa tikraykunata wikch'unkichu?",
   "discard": "Wikch'uy",
   "keepEditing": "Allichaypi qatipay",

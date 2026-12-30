@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Obrazac",
+    "description": "Prikazuje obrazac za ispunjavanje. Obrasce izradite u Postavkama web-lokacije, Obrasci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Obrazac",
+        "description": "Prikazuje obrazac za ispunjavanje. Obrasce izradite u Postavkama web-lokacije, Obrasci.",
+        "options": {
+          "": "Ništa"
+        }
+      }
+    ]
+  }
+}

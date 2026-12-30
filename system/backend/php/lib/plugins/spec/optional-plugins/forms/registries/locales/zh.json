@@ -1,0 +1,7 @@
+{
+  "plugin.title": "表单",
+  "plugin.description": "制作供人们在页面上填写的表单，并为网站编辑者保存提交的内容。",
+  "admin.panel.title": "表单",
+  "admin.panel.group": "内容",
+  "dashboard.forms-menu.label": "表单"
+}

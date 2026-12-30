@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulir",
+  "plugin.description": "Nggawé formulir sing diisi wong ing kaca, lan nyimpen kirimané kanggo panyunting situs.",
+  "admin.panel.title": "Formulir",
+  "admin.panel.group": "Isi",
+  "dashboard.forms-menu.label": "Formulir"
+}

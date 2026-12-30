@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Shakllar",
+  "plugin.description": "Odamlar sahifada toʻldiradigan shakllar yaratadi va yuborilganini sayt muharrirlari uchun saqlaydi.",
+  "admin.panel.title": "Shakllar",
+  "admin.panel.group": "Kontent",
+  "dashboard.forms-menu.label": "Shakllar"
+}

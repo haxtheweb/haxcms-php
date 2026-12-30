@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Form",
+    "description": "Doldurulacak bir form gösterir. Formları Site Ayarları, Formlar bölümünde yapın."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Form",
+        "description": "Doldurulacak bir form gösterir. Formları Site Ayarları, Formlar bölümünde yapın.",
+        "options": {
+          "": "Yok"
+        }
+      }
+    ]
+  }
+}

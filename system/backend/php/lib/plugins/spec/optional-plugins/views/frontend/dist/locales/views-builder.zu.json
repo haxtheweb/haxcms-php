@@ -20,6 +20,8 @@
   "plugin": "I-plugin",
   "readOnly": "Lokhu kubuka kuza ne-{title} futhi okokufunda kuphela. Yenza ikhophi ukuze ukushintshe.",
   "sourceOff": "I-plugin lokhu kubuka okufunda kuyo ivaliwe.",
+  "private": "Okuyimfihlo",
+  "onlyEditors": "Abantu abakwazi ukuhlela le sayithi kuphela ababona lokhu",
   "discardAsk": "Lahla izinguquko zakho ezingalondoloziwe?",
   "discard": "Lahla",
   "keepEditing": "Qhubeka uhlela",

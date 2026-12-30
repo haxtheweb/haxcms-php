@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulir",
+    "description": "Menampilkan formulir untuk diisi. Buat formulir di Pengaturan Situs, Formulir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulir",
+        "description": "Menampilkan formulir untuk diisi. Buat formulir di Pengaturan Situs, Formulir.",
+        "options": {
+          "": "Tidak ada"
+        }
+      }
+    ]
+  }
+}

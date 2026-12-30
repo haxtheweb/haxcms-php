@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Forma",
+    "description": "Doldurmak üçin forma görkezýär. Formalary Saýt sazlamalary, Formalar bölüminde dörediň."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Forma",
+        "description": "Doldurmak üçin forma görkezýär. Formalary Saýt sazlamalary, Formalar bölüminde dörediň.",
+        "options": {
+          "": "Hiç biri"
+        }
+      }
+    ]
+  }
+}

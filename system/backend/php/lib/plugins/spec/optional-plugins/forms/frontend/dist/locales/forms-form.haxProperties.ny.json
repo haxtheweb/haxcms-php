@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fomu",
+    "description": "Amaonetsa fomu yoti mudzaze. Pangani mafomu mu Makonda a Tsamba, Mafomu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fomu",
+        "description": "Amaonetsa fomu yoti mudzaze. Pangani mafomu mu Makonda a Tsamba, Mafomu.",
+        "options": {
+          "": "Palibe"
+        }
+      }
+    ]
+  }
+}

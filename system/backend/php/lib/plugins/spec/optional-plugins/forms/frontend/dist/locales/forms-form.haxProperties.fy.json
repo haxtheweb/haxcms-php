@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulier",
+    "description": "Toant in formulier om yn te foljen. Meitsje formulieren yn Side-ynstellings, Formulieren."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulier",
+        "description": "Toant in formulier om yn te foljen. Meitsje formulieren yn Side-ynstellings, Formulieren.",
+        "options": {
+          "": "Gjin"
+        }
+      }
+    ]
+  }
+}

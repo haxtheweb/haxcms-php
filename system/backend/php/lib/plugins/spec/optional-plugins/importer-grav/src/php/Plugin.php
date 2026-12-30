@@ -501,6 +501,13 @@ class ImporterGravPlugin {
 
   // ---- the import ----
 
+  /** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+  private static function oldAddresses($list, $slug) {
+    $out = [];
+    foreach ($list as $a) { $a = trim((string) $a, '/'); if ($a !== '' && $a !== $slug && !in_array($a, $out, true)) { $out[] = $a; } }
+    return $out;
+  }
+
   private function importSite($ctx, $src, $inspecting = false) {
     $root = self::findRoot($src['list']);
     $none = ['error' => 'no Grav pages found in ' . ($src['repo'] ?: $src['name']) . ' (expected user/pages/ or pages/ with a folder per page)'];
@@ -568,6 +575,11 @@ class ImporterGravPlugin {
         $languageFiles += $n['others'];
         // links reach a page by its folders (with or without prefixes) or by its route (header slugs)
         $here = $route . '/' . ($ownSlug !== '' ? $ownSlug : $n['name']);
+        // the route Grav answers at, and the ones its header adds
+        $routes = self::mapOf($n['header']['routes'] ?? null);
+        $main = self::stringOf($routes['default'] ?? null);
+        $old = self::oldAddresses(array_merge([$main !== '' ? $main : $here], self::stringList($routes['aliases'] ?? null)), $slug);
+        if ($old) { $items[$index]['oldAddresses'] = $old; }
         $st['slugByKey'][self::prefixless($dir)] = $slug;
         $st['slugByKey'][self::prefixless(self::normalizePath($here))] = $slug;
         $st['dirByKey'][self::prefixless($dir)] = $dir;

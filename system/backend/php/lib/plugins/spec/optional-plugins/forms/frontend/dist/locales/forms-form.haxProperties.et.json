@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Vorm",
+    "description": "Näitab täidetavat vormi. Tee vorme jaotises Saidi seaded, Vormid."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Vorm",
+        "description": "Näitab täidetavat vormi. Tee vorme jaotises Saidi seaded, Vormid.",
+        "options": {
+          "": "Puudub"
+        }
+      }
+    ]
+  }
+}

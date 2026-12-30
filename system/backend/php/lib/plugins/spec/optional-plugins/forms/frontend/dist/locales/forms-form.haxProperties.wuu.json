@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "表单",
+    "description": "显示一张拨人填个表单。勒海“网站设置”个“表单”里做表单。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "表单",
+        "description": "显示一张拨人填个表单。勒海“网站设置”个“表单”里做表单。",
+        "options": {
+          "": "呒没"
+        }
+      }
+    ]
+  }
+}

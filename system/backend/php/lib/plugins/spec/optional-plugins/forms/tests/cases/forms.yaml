@@ -1,0 +1,303 @@
+- id: forms-001
+  title: "a starter form works the moment the plugin is on: it is drawn, sent and kept, and only editors read it"
+  operation: formsSubmit
+  given: "the Contact form that comes with the plugin, and a page"
+  when: "a visitor opens it and sends it; a visitor, a reader and an editor ask what was sent"
+  then: "the page gets the questions and nothing else; the answers are kept as text; 401, 403 and the submission"
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: { site: { title: Club }, page: [{ id: p1, title: Reach us, content: "" }] }
+    steps:
+      - call: { operation: formsShow, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 200, body: { form: { title: Contact, from: contact, open: true, fields: [{ name: f1, label: Subject }, { name: f2, type: textarea, required: true }] } }, absent: [keepDays, retired, next, shipped] }
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, headers: { origin: "https://elsewhere.example" }, body: { values: { f2: Hi }, name: Ada, email: ada@example.com, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
+        expect: { status: 403 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { page: p1, values: { f2: " Hi <b>there</b>\r\nBye ", f9: extra }, name: " Ada\nL ", email: ada@example.com, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
+        expect: { status: 200, body: { received: true }, notContains: [Ada] }
+      - call: { operation: formsSubmissions, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 401 }
+      - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
+      - call: { operation: formsSubmissions, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 403, notContains: [Ada] }
+      - call: { operation: formsExport, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 403, notContains: [Ada] }
+      - call: { operation: formsSubmissionsDelete, body: { ids: [s1] } }
+        expect: { status: 403 }
+      - asUser: { id: u1, name: admin, displayName: Admin, roles: [admin], avatar: null }
+      - call: { operation: formsSubmissions, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 200, body: { total: 1, items: [{ id: s1, at: "2026-01-01T00:00:00.000Z", page: p1, pageTitle: Reach us, name: Ada L, email: ada@example.com, values: { f2: "Hi <b>there</b>\nBye" } }] }, absent: [f9, userId, ip] }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 1 }, contains: ['"submissions":1', '"title":"RSVP"'] }
+- id: forms-002
+  title: "each answer is held to its question, and every one that is wrong is named at once"
+  operation: formsSubmit
+  given: "an anonymous form with one question of each type"
+  when: "it is sent empty, with wrong answers, and with good ones"
+  then: "422 with a word for each question and nothing kept; then it is kept with real numbers and yes or no"
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: &every
+      site: { title: Club }
+      form:
+        - uuid: aaaaaaaa-0000-4000-8000-00000000000a
+          title: Every type
+          from: anonymous
+          fields:
+            - { name: f1, type: text, label: Word, required: true }
+            - { name: f2, type: email, label: Address, required: true }
+            - { name: f3, type: textarea, label: Story }
+            - { name: f4, type: select, label: Pick, options: [Red, Blue], required: true }
+            - { name: f5, type: radio, label: One, options: ["1", "2"] }
+            - { name: f6, type: checkbox, label: I agree, required: true }
+            - { name: f7, type: number, label: How many, min: 1, max: 5, required: true }
+            - { name: f8, type: date, label: When, required: true }
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: {}, check: x } }
+        expect: { status: 422, body: { problems: { f1: required, f2: required, f4: required, f6: required, f7: required, f8: required } }, absent: [f3, f5, name, email] }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: [a], f2: "not an address", f3: ok, f4: Green, f5: 3, f6: "no", f7: 9, f8: "2026-02-30" }, check: x } }
+        expect: { status: 422, body: { problems: { f1: invalid, f2: email, f4: invalid, f5: invalid, f6: required, f7: range, f8: date } } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x, f2: a@b.co, f4: Red, f6: true, f7: "1e3", f8: "2026-02-28" }, check: x } }
+        expect: { status: 422, body: { problems: { f7: number } } }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 0 } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "=SUM(1)", f2: a@b.co, f4: Blue, f5: 2, f6: "true", f7: "3.0", f8: "2028-02-29" }, name: Ada, email: ada@example.com, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 1, items: [{ values: { f1: "=SUM(1)", f4: Blue, f5: "2", f6: true, f7: 3, f8: "2028-02-29" } }] }, notContains: [Ada, "ada@"] }
+      - call: { operation: formsExport, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { name: every-type.csv, type: text/csv, content: "Sent,Page,Word,Address,Story,Pick,One,I agree,How many,When\r\n2026-01-01T00:00:00.000Z,,'=SUM(1),a@b.co,,Blue,2,Yes,3,2028-02-29\r\n" } }
+      - call: { operation: formsExport, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, query: { format: json } }
+        expect: { status: 200, body: { name: every-type.json }, contains: ['How many'] }
+- id: forms-003
+  title: "the quiet check: made up, for another form, out of date or used once, it is asked for again"
+  operation: formsSubmit
+  given: "two forms and the site's key"
+  when: "submissions carry checks that are not good, then a good one twice"
+  then: "409 each time with word to try again, and one submission; the field people don't see has to be empty"
+  parityIgnore: [check]
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: &two
+      site: { title: Club }
+      form:
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: A, from: anonymous, fields: [{ name: f1, type: text, label: Word }] }
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000b, title: B, from: anonymous, open: false, fields: [{ name: f1, type: text, label: Word }] }
+    steps:
+      - call: { operation: formsCheck, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { bits: 16, lasts: 7200000 }, notContains: [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] }
+      - call: { operation: formsCheck, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000b } }
+        expect: { status: 404 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x } } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.27f915045bfdc99fa37a6138c98213d8e7099924a3786e7007cf30a0f6a4a08d:7615" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.b3b5248c0507a1ae4fbf7f53afb66293f5e88f6de144342de0d326f6813ca298:10035" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767225600000.00000000000000000000000000000001.90411647c1ba1e2d540cd3234b18d93e274a52b0ba1fd28847f8bd4061771b8c:111843" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1799999999999.00000000000000000000000000000001.de23f18da7d615b54c53fbe00bb2acec13d1da7e289440538a746610d4e00700:168909" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:1" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, website: "http://spam.example", check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 422, message: "This could not be sent" }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000b }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.27f915045bfdc99fa37a6138c98213d8e7099924a3786e7007cf30a0f6a4a08d:7615" } }
+        expect: { status: 409, message: "This form is closed" }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 409, body: { again: true } }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 1 } }
+- id: forms-004
+  title: "a form is made, changed, copied and deleted, and what was asked before still makes sense"
+  operation: formsUpdate
+  given: "a form on a page, with a submission"
+  when: "a question is reworded, one is taken off, a new one is added, and the form is copied and deleted"
+  then: "names never move or come back; old answers keep their question; the copy has no submissions; deleting takes them along"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/views]
+    stores:
+      submissions: [{ id: s1, form: aaaaaaaa-0000-4000-8000-00000000000a, at: "2025-12-01T00:00:00.000Z", page: "", pageTitle: "", values: { f1: Red, f2: Old answer } }, { id: s2, form: aaaaaaaa-0000-4000-8000-00000000000b, at: "2025-12-01T00:00:00.000Z", page: "", pageTitle: "", values: { f1: Stays } }]
+    records:
+      site: { title: Club }
+      form:
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: A, from: anonymous, fields: [{ name: f1, type: text, label: Colour }, { name: f2, type: text, label: Animal }], next: 3 }
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000b, title: B, from: anonymous, fields: [{ name: f1, type: text, label: Word }] }
+      page: [{ id: p1, title: Home, content: '<forms-form theme="x" form="AAAAAAAA-0000-4000-8000-00000000000A"></forms-form>' }]
+    steps:
+      - call: { operation: formsGet, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { pages: [{ id: p1, title: Home }] } }
+      - call: { operation: formsUpdate, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { uuid: other, shipped: { plugin: x }, fields: [{ name: f1, type: text, label: "Favourite colour" }, { type: number, label: Age, min: "0" }] } }
+        expect: { status: 200, body: { form: { uuid: aaaaaaaa-0000-4000-8000-00000000000a, fields: [{ name: f1, label: "Favourite colour" }, { name: f3, label: Age, min: 0 }], retired: [{ name: f2, label: Animal }], next: 4 } }, absent: [shipped] }
+      - call: { operation: formsUpdate, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { fields: [{ name: f1, type: text, label: "Favourite colour" }, { type: date, label: Born }] } }
+        expect: { status: 200, body: { form: { fields: [{ name: f1 }, { name: f4 }], retired: [{ name: f2 }, { name: f3 }], next: 5 } } }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, query: { q: "OLD red" } }
+        expect: { status: 200, body: { total: 1, questions: [{ name: f1, label: "Favourite colour" }, { name: f4 }, { name: f2, label: Animal }, { name: f3 }] } }
+      - call: { operation: formsCopy, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { form: { title: "A (copy)", retired: [], fields: [{ name: f1 }, { name: f4 }] } } }
+      - call: { operation: formsDelete, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200 }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 1 }, notContains: [Old answer] }
+      - call: { operation: formsUpdate, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { title: Mine } }
+        expect: { status: 409, message: "make a copy" }
+      - call: { operation: formsDelete, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 409 }
+      - call: { operation: formsCopy, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { title: Write to us } }
+        expect: { status: 200, body: { form: { title: Write to us, from: contact } }, absent: [shipped] }
+- id: forms-005
+  title: "what is not a whole form is refused, for every writer, and says what to do"
+  operation: formsCreate
+  given: "nothing"
+  when: "forms are sent with no title, no question, no choices, limits the wrong way round, or a name twice"
+  then: "422 each time"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/views]
+    records: { site: { title: Club } }
+    steps:
+      - call: { operation: formsCreate, body: {} }
+        expect: { status: 422, message: "A form needs a title" }
+      - call: { operation: formsCreate, body: { title: x, from: anonymous } }
+        expect: { status: 422, message: "Add a question first" }
+      - call: { operation: formsCreate, body: { title: x, from: everyone } }
+        expect: { status: 422, message: "Choose who submissions are from" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ type: file, label: y }] } }
+        expect: { status: 422, message: "Choose what kind of answer" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ type: text, label: " " }] } }
+        expect: { status: 422, message: "Every question needs its words" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ type: select, label: y, options: [" "] }] } }
+        expect: { status: 422, message: "needs at least one choice" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ type: number, label: y, min: 5, max: 1 }] } }
+        expect: { status: 422, message: "lowest number above its highest" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ type: number, label: y, min: abc }] } }
+        expect: { status: 422, message: "not a number" }
+      - call: { operation: formsCreate, body: { title: x, fields: [{ name: f1, type: text, label: y }, { name: f1, type: text, label: z }] } }
+        expect: { status: 422, message: "same name" }
+      - call: { operation: formsCreate, body: { title: x, keepDays: -1 } }
+        expect: { status: 422, message: "Days to keep" }
+      - call: { operation: formsCreate, credentials: none, body: { title: x } }
+        expect: { status: 401 }
+      - call: { operation: formsCreate, body: { title: " News ", fields: [{ type: radio, label: Which, options: [A, A, " B "] }] } }
+        expect: { status: 200, body: { form: { title: News, from: contact, open: true, keepDays: 0, fields: [{ name: f1, options: [A, B], required: false }] } } }
+      - save: { type: form, record: { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: "" } }
+        expect: { veto: true, message: "A form needs a title" }
+- id: forms-006
+  title: "submissions leave when their form says, or when an editor deletes them, one by one or everything from one person"
+  operation: formsSubmissionsDelete
+  given: "submissions from two people to two forms, one form keeping them 30 days"
+  when: "the list is read, the job runs, some are deleted by id and the rest of one person's by address"
+  then: "the old one is gone at once; only what was asked for is deleted, in every form"
+  run:
+    with: [optional-plugins/views]
+    stores:
+      submissions:
+        - { id: s1, form: aaaaaaaa-0000-4000-8000-00000000000a, at: "2025-11-01T00:00:00.000Z", page: "", pageTitle: "", name: Ada, email: ada@example.com, values: {} }
+        - { id: s2, form: aaaaaaaa-0000-4000-8000-00000000000a, at: "2025-12-20T00:00:00.000Z", page: "", pageTitle: "", name: Ada, email: ADA@example.com, values: {} }
+        - { id: s3, form: aaaaaaaa-0000-4000-8000-00000000000b, at: "2025-01-01T00:00:00.000Z", page: "", pageTitle: "", values: { f1: ada@example.com } }
+        - { id: s4, form: aaaaaaaa-0000-4000-8000-00000000000b, at: "2025-01-02T00:00:00.000Z", page: "", pageTitle: "", values: { f1: bo@example.com } }
+        - { id: s5, form: aaaaaaaa-0000-4000-8000-00000000000b, at: "2025-01-03T00:00:00.000Z", page: "", pageTitle: "", values: { f1: cy@example.com } }
+    records:
+      site: { title: Club }
+      form:
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: A, from: contact, keepDays: 30 }
+        - { uuid: aaaaaaaa-0000-4000-8000-00000000000b, title: B, from: anonymous, fields: [{ name: f1, type: email, label: Address }] }
+    steps:
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 1, items: [{ id: s2 }] } }
+      - schedule: { plugin: forms, id: prune }
+      - call: { operation: formsSubmissionsDelete, body: {} }
+        expect: { status: 422 }
+      - call: { operation: formsSubmissionsDelete, body: { ids: [s4, nope] } }
+        expect: { status: 200, body: { deleted: 1 } }
+      - call: { operation: formsSubmissionsDelete, body: { email: " Ada@Example.com " } }
+        expect: { status: 200, body: { deleted: 2 } }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 1 } }
+- id: forms-007
+  title: "views list submissions, privately: a visitor gets nothing and no file is written"
+  operation: formsSubmit
+  given: "a form with a number and a yes or no, and the Form submissions view on a page"
+  when: "it is sent; a view of it is made; a visitor and an editor ask, and the site's files are written"
+  then: "the view is private without anyone saying so; the editor gets rows with typed fields; the visitor gets a 404"
+  parityIgnore: [uuid]
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records:
+      site: { title: Club }
+      form: [{ uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Trip, from: anonymous, fields: [{ name: f1, type: textarea, label: Why }, { name: f2, type: number, label: Seats }, { name: f3, type: checkbox, label: Lunch }] }]
+      page: [{ id: p1, title: Home, slug: home, order: 0, content: '<site-view view="71f8d3a5-c264-4e0b-b9d7-3a5e6f1c8024"></site-view>', metadata: { created: 1767225600 } }]
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { page: p1, values: { f1: "Secret\nreason", f2: 4 }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f2: 2, f3: true }, check: "1767232800000.00000000000000000000000000000002.2fb103c362909a5e833c74f1d52ad9b276a64ca138d8d6890af2f9fae6af96da:40583" } }
+        expect: { status: 200 }
+      - contract: { name: views.source, op: describe, plugin: forms, input: {} }
+        expect: { contains: ['"private":true', '"id":"f-aaaaaaaa-0000-4000-8000-00000000000a"', '"title":"Form: Trip"', '"title":"Seats","type":"number"'] }
+      - contract: { name: views.source, op: records, plugin: forms, input: { source: f-aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { contains: ['"title":"Secret reason"', '"f2":4', '"f3":"No"', '"f3":"Yes"', '"title":"2"'] }
+      - rebuild: {}
+      - managed: views-71f8d3a5-c264-4e0b-b9d7-3a5e6f1c8024.json
+        expect: { notContains: [Secret] }
+- id: forms-008
+  title: "a site takes 500 submissions an hour"
+  operation: formsSubmit
+  given: "a full hour, then the next one"
+  when: "the 501st submission of an hour is sent, and again an hour later"
+  then: "429, then it is kept"
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, since: 1767225600000, count: 500, seq: 900 } }
+    records: *two
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 429 }
+      - clock: "2026-01-01T01:00:00Z"
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: x }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { items: [{ id: s901 }] } }
+- id: forms-009
+  title: "a private site's forms are for the people signed in"
+  operation: formsShow
+  given: "a private site"
+  when: "a visitor asks for a form, a check and sends one"
+  then: "404 each time; someone signed in gets the form"
+  parityIgnore: [check]
+  run:
+    with: [optional-plugins/views]
+    records: { site: { title: Club, metadata: { site: { settings: { private: true } } } } }
+    steps:
+      - call: { operation: formsShow, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 404, notContains: [Contact] }
+      - call: { operation: formsCheck, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 404 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { values: {} } }
+        expect: { status: 404 }
+      - call: { operation: formsShow, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 } }
+        expect: { status: 200, body: { form: { title: Contact } } }
+- id: forms-010
+  title: "another plugin can refuse a submission, and hears about the ones that were kept"
+  operation: formsSubmit
+  given: "a plugin that refuses answers with a link and counts the rest"
+  when: "two submissions are sent, one with a link"
+  then: "the first is refused in that plugin's words and not kept, and its check is still good; the second is kept and told"
+  run:
+    with: [optional-plugins/views, harness/fixtures/forms-watch]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: *two
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: "see http://spam.example" }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 422, message: "No links, please" }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: fine }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - record: { type: formsHeard, id: s1 }
+        expect: { contains: ['"Word: fine"'] }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 1 } }

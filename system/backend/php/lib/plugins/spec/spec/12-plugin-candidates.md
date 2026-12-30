@@ -49,6 +49,7 @@ Required core plugins load automatically and cannot be disabled; making them plu
 | `search` | site and system search indexes | new | `entity.after.*`, `page.after.save`, `site.after.archive`, `rebuild.after` |
 | `views` | saved lists a page embeds, and the files static copies read | built (`optional-plugins/views`) | a `shippable` entity, contracts `views.source` / `views.snapshots`, a screen of its own, `rebuild.after`, `plugin.after.*` |
 | `feed-remix` | posts from other sites' RSS and Atom feeds in one view | built (`optional-plugins/feed-remix`) | implements `views.source`, ships a view, guarded fetch to addresses from a setting |
+| `forms` | forms people fill in on a page, and a private list of what they sent | built (`optional-plugins/forms`) | a `shippable` entity, private `siteData`, a private `views.source`, defines `forms.*` hooks |
 | `comments` | threaded comments with moderation | new | entity in `siteData` with `personalData`, `entity.before.create` / `.read`, `entity.after.delete` cascade, `render.after.body` |
 | importers | one plugin per platform (implements `import.platform`) | extract (the existing site importers) | `register.before.contracts`, `site.before.create` |
 | exporters | PDF, EPUB, DOCX and other formats | extract (PDF export) / new | `site.after.export` |

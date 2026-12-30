@@ -20,6 +20,8 @@
   "plugin": "Complemento",
   "readOnly": "Esta vista viene con {title} y es de solo lectura. Haga una copia para cambiarla.",
   "sourceOff": "El complemento del que lee esta vista está desactivado.",
+  "private": "Privado",
+  "onlyEditors": "Solo lo ven quienes pueden editar este sitio",
   "discardAsk": "¿Descartar los cambios sin guardar?",
   "discard": "Descartar",
   "keepEditing": "Seguir editando",

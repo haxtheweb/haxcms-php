@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formular",
+    "description": "Shfaq një formular për t'u plotësuar. Krijo formularë te Cilësimet e sajtit, Formularët."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formular",
+        "description": "Shfaq një formular për t'u plotësuar. Krijo formularë te Cilësimet e sajtit, Formularët.",
+        "options": {
+          "": "Asnjë"
+        }
+      }
+    ]
+  }
+}

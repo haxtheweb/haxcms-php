@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularios",
+  "plugin.description": "Crea formularios que a xente enche nunha páxina e garda o que envían para quen edita o sitio.",
+  "admin.panel.title": "Formularios",
+  "admin.panel.group": "Contido",
+  "dashboard.forms-menu.label": "Formularios"
+}

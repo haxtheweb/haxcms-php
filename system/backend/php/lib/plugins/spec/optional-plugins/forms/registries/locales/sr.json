@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Обрасци",
+  "plugin.description": "Прави обрасце које људи попуњавају на страници и чува послато за уреднике сајта.",
+  "admin.panel.title": "Обрасци",
+  "admin.panel.group": "Садржај",
+  "dashboard.forms-menu.label": "Обрасци"
+}

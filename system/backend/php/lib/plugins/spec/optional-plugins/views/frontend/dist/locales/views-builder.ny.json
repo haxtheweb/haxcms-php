@@ -20,6 +20,8 @@
   "plugin": "Pulagini",
   "readOnly": "Mawonekedwe awa amabwera ndi {title} ndipo ndi owerenga okha. Pangani kope kuti musinthe.",
   "sourceOff": "Pulogalamu yowonjezera yomwe mawonekedwe awa amawerengako yazimitsidwa.",
+  "private": "Zachinsinsi",
+  "onlyEditors": "Anthu amene angasinthe tsambali okha ndi amene amaona izi",
   "discardAsk": "Tayani zosintha zomwe simunasunge?",
   "discard": "Tayani",
   "keepEditing": "Pitirizani kusintha",

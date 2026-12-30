@@ -20,6 +20,8 @@
   "plugin": "Plugina",
   "readOnly": "Ikuspegi hau {title}(r)ekin dator eta irakurtzeko soilik da. Egin kopia bat aldatzeko.",
   "sourceOff": "Ikuspegi honek irakurtzen duen plugina itzalita dago.",
+  "private": "Pribatua",
+  "onlyEditors": "Gune hau edita dezaketenek bakarrik ikusten dute hau",
   "discardAsk": "Gorde gabeko aldaketak baztertu?",
   "discard": "Baztertu",
   "keepEditing": "Jarraitu editatzen",

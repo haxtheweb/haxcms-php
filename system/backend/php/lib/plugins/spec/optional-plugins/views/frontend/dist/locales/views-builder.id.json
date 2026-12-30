@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Tampilan ini disertakan dengan {title} dan hanya dapat dibaca. Buat salinan untuk mengubahnya.",
   "sourceOff": "Plugin yang dibaca tampilan ini sedang nonaktif.",
+  "private": "Pribadi",
+  "onlyEditors": "Hanya orang yang dapat mengedit situs ini yang melihat ini",
   "discardAsk": "Buang perubahan yang belum disimpan?",
   "discard": "Buang",
   "keepEditing": "Lanjutkan mengedit",

@@ -20,6 +20,8 @@
   "plugin": "Connector",
   "readOnly": "Aquesta vista ve amb {title} i és només de lectura. Feu-ne una còpia per canviar-la.",
   "sourceOff": "El connector d'on llegeix aquesta vista està desactivat.",
+  "private": "Privat",
+  "onlyEditors": "Només ho veuen les persones que poden editar aquest lloc",
   "discardAsk": "Vols descartar els canvis no desats?",
   "discard": "Descarta",
   "keepEditing": "Continua editant",

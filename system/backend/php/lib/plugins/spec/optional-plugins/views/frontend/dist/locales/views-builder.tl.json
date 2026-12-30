@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Kasama ng {title} ang view na ito at nababasa lang. Gumawa ng kopya para baguhin ito.",
   "sourceOff": "Naka-off ang plugin na binabasahan ng view na ito.",
+  "private": "Pribado",
+  "onlyEditors": "Ang mga taong makakapag-edit ng site na ito lang ang nakakakita nito",
   "discardAsk": "Itapon ang iyong mga hindi na-save na pagbabago?",
   "discard": "Itapon",
   "keepEditing": "Ituloy ang pag-edit",

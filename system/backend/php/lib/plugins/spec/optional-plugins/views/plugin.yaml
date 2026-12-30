@@ -6,7 +6,7 @@ id: views
 uuid: 7b1e2c94-5a3d-4f86-9c20-8d4f6e1a3b57
 title: Views
 description: Saves lists of a site's pages, tags and other sources so any page can show them.
-version: 0.1.0
+version: 0.2.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 lifecycle: experimental
 category: content
@@ -31,9 +31,9 @@ capabilities: ["site:read", "items:read", "output:managedFiles"]
 managedFiles: ["views-*.json"]
 hooks:
   - name: entity.before.create     # every writer is held to the same rules
-    entities: [view]
+    entities: [view, privateView]
   - name: entity.before.update
-    entities: [view]
+    entities: [view, privateView]
   - name: entity.after.update      # the files a static copy reads follow every change
     entities: [view]
   - name: entity.after.delete

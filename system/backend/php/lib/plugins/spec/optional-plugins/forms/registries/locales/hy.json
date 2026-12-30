@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Ձևեր",
+  "plugin.description": "Ստեղծում է ձևեր, որոնք մարդիկ լրացնում են էջում, և պահում է ուղարկվածը կայքի խմբագիրների համար։",
+  "admin.panel.title": "Ձևեր",
+  "admin.panel.group": "Բովանդակություն",
+  "dashboard.forms-menu.label": "Ձևեր"
+}

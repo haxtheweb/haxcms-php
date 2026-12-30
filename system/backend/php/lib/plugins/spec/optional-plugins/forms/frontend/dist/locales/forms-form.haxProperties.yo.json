@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fọ́ọ̀mù",
+    "description": "Ó ń fi fọ́ọ̀mù hàn fún kíkún. Ṣe àwọn fọ́ọ̀mù ní Ààtò Ojúlé, Àwọn fọ́ọ̀mù."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fọ́ọ̀mù",
+        "description": "Ó ń fi fọ́ọ̀mù hàn fún kíkún. Ṣe àwọn fọ́ọ̀mù ní Ààtò Ojúlé, Àwọn fọ́ọ̀mù.",
+        "options": {
+          "": "Kò sí"
+        }
+      }
+    ]
+  }
+}

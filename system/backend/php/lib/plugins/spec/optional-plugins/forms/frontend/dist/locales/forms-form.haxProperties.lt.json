@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Forma",
+    "description": "Rodo pildomą formą. Formas kurkite skiltyje Svetainės nustatymai, Formos."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Forma",
+        "description": "Rodo pildomą formą. Formas kurkite skiltyje Svetainės nustatymai, Formos.",
+        "options": {
+          "": "Nėra"
+        }
+      }
+    ]
+  }
+}

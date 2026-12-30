@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Inprimakiak",
+  "plugin.description": "Jendeak orri batean betetzen dituen inprimakiak egiten ditu, eta bidalitakoa gordetzen du gunearen editoreentzat.",
+  "admin.panel.title": "Inprimakiak",
+  "admin.panel.group": "Edukia",
+  "dashboard.forms-menu.label": "Inprimakiak"
+}

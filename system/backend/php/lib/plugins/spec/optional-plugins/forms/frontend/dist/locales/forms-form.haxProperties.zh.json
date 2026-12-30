@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "表单",
+    "description": "显示一个供人填写的表单。请在“网站设置”的“表单”中制作表单。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "表单",
+        "description": "显示一个供人填写的表单。请在“网站设置”的“表单”中制作表单。",
+        "options": {
+          "": "无"
+        }
+      }
+    ]
+  }
+}

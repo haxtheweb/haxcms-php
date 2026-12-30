@@ -20,6 +20,8 @@
   "plugin": "Ategyn",
   "readOnly": "Daw'r wedd hon gyda {title} ac mae'n ddarllen yn unig. Gwnewch gopi i'w newid.",
   "sourceOff": "Mae'r ategyn y mae'r wedd hon yn darllen ohono wedi'i ddiffodd.",
+  "private": "Preifat",
+  "onlyEditors": "Dim ond pobl sy'n gallu golygu'r wefan hon sy'n gweld hyn",
   "discardAsk": "Taflu eich newidiadau heb eu cadw?",
   "discard": "Taflu",
   "keepEditing": "Parhau i olygu",

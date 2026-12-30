@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulir",
+  "plugin.description": "Membuat formulir yang diisi orang di halaman, dan menyimpan kirimannya untuk editor situs.",
+  "admin.panel.title": "Formulir",
+  "admin.panel.group": "Konten",
+  "dashboard.forms-menu.label": "Formulir"
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Borang",
+    "description": "Menunjukkan borang untuk diisi. Buat borang dalam Tetapan Tapak, Borang."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Borang",
+        "description": "Menunjukkan borang untuk diisi. Buat borang dalam Tetapan Tapak, Borang.",
+        "options": {
+          "": "Tiada"
+        }
+      }
+    ]
+  }
+}

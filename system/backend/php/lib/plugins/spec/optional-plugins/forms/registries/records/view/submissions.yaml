@@ -1,0 +1,8 @@
+uuid: 71f8d3a5-c264-4e0b-b9d7-3a5e6f1c8024
+title: Form submissions
+description: What people sent, from every form
+source: forms.submissions
+sort: "-created"
+limit: 50
+fields: [title, form, created, page]
+display: table

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulaire",
+    "description": "Weist e Formulaire fir auszefëllen. Maacht Formulairen an den Astellunge vum Site, Formulairen."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulaire",
+        "description": "Weist e Formulaire fir auszefëllen. Maacht Formulairen an den Astellunge vum Site, Formulairen.",
+        "options": {
+          "": "Keng"
+        }
+      }
+    ]
+  }
+}

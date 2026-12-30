@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Obrazac",
+    "description": "Prikazuje obrazac za popunjavanje. Obrasce napravite u Postavkama stranice, Obrasci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Obrazac",
+        "description": "Prikazuje obrazac za popunjavanje. Obrasce napravite u Postavkama stranice, Obrasci.",
+        "options": {
+          "": "Nijedna"
+        }
+      }
+    ]
+  }
+}

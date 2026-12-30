@@ -20,6 +20,8 @@
   "plugin": "Inprop",
   "readOnly": "Hierdie aansig kom saam met {title} en is leesalleen. Maak 'n kopie om dit te verander.",
   "sourceOff": "Die inprop waaruit hierdie aansig lees, is af.",
+  "private": "Privaat",
+  "onlyEditors": "Net mense wat hierdie werf kan wysig, sien dit",
   "discardAsk": "Gooi jou ongestoorde veranderinge weg?",
   "discard": "Gooi weg",
   "keepEditing": "Hou aan redigeer",

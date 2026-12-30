@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "ቅጽ",
+    "description": "የሚሞላ ቅጽ ያሳያል። ቅጾችን በጣቢያ ቅንብሮች፣ ቅጾች ውስጥ ይሥሩ።"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "ቅጽ",
+        "description": "የሚሞላ ቅጽ ያሳያል። ቅጾችን በጣቢያ ቅንብሮች፣ ቅጾች ውስጥ ይሥሩ።",
+        "options": {
+          "": "ምንም"
+        }
+      }
+    ]
+  }
+}

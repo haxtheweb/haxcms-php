@@ -1,0 +1,7 @@
+{
+  "plugin.title": "แบบฟอร์ม",
+  "plugin.description": "สร้างแบบฟอร์มให้ผู้คนกรอกในหน้า และเก็บสิ่งที่ส่งมาไว้ให้ผู้แก้ไขไซต์",
+  "admin.panel.title": "แบบฟอร์ม",
+  "admin.panel.group": "เนื้อหา",
+  "dashboard.forms-menu.label": "แบบฟอร์ม"
+}

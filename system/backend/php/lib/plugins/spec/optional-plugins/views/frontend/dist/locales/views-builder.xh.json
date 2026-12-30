@@ -20,6 +20,8 @@
   "plugin": "Iplagi",
   "readOnly": "Lo mbono uza ne-{title} kwaye ngowokufundwa kuphela. Yenza ikopi ukuze uwutshintshe.",
   "sourceOff": "Iplagi ofunda kuyo lo mbono icinyiwe.",
+  "private": "Yabucala",
+  "onlyEditors": "Ngabantu abanokuhlela le sayithi kuphela ababona oku",
   "discardAsk": "Lahla iinguqu zakho ezingagcinwanga?",
   "discard": "Lahla",
   "keepEditing": "Qhubeka uhlela",

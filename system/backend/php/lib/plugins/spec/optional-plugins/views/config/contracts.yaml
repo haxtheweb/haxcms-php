@@ -2,11 +2,13 @@
 contracts:
   views.source:
     description: Offers records a view can list
-    # describe(ctx, {}) -> { title, sources: [{ id, title, fields: [{ name, title, type, show? }] }] }
+    # describe(ctx, {}) -> { title, sources: [{ id, title, private?, fields: [{ name, title, type, show? }] }] }
     #   title is the plugin's own. A view names the source <plugin id>.<id>. type is text, tags, date (ISO 8601, UTC), number,
     #   page, link or image; show: false keeps a field for filters and sorting only.
+    #   private: true for records only people who can edit the site may see. Every view that reads them is then private: it
+    #   answers nobody else, it is never written to a file, and what it filters by stays out of the site folder.
     # records(ctx, { source, search, live }) -> { records: [{ id, title, <field>: value, search? }] }
-    #   every record the source has; views filters, sorts and cuts them. Only what any visitor may see: a view is public.
+    #   every record the source has; views filters, sorts and cuts them. Only what any visitor may see, unless the source is private.
     #   A key that is not one of the source's fields is never sent. search: more text to search in, never sent either, needed
     #   only when the input's search is true. live: false while files are being written: answer from what is kept, fetch nothing.
     operations: [describe, records]

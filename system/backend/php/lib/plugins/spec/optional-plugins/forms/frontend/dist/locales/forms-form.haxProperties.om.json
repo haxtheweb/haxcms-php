@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Unka",
+    "description": "Unka guutamu ni agarsiisa. Unkaalee Qindaaʼina Marsariitii, Unkaalee keessatti hojjedhu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Unka",
+        "description": "Unka guutamu ni agarsiisa. Unkaalee Qindaaʼina Marsariitii, Unkaalee keessatti hojjedhu.",
+        "options": {
+          "": "Homaa"
+        }
+      }
+    ]
+  }
+}

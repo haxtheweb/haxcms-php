@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Denne visning følger med {title} og er skrivebeskyttet. Lav en kopi for at ændre den.",
   "sourceOff": "Det plugin, som denne visning læser fra, er slået fra.",
+  "private": "Privat",
+  "onlyEditors": "Kun personer, der kan redigere dette websted, ser dette",
   "discardAsk": "Vil du kassere dine ikke-gemte ændringer?",
   "discard": "Kassér",
   "keepEditing": "Fortsæt redigering",

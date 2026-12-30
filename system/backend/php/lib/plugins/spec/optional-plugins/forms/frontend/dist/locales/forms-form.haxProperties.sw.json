@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fomu",
+    "description": "Huonyesha fomu ya kujaza. Tengeneza fomu katika Mipangilio ya Tovuti, Fomu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fomu",
+        "description": "Huonyesha fomu ya kujaza. Tengeneza fomu katika Mipangilio ya Tovuti, Fomu.",
+        "options": {
+          "": "Hakuna"
+        }
+      }
+    ]
+  }
+}

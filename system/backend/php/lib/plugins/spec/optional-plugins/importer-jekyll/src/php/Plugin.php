@@ -550,6 +550,13 @@ class ImporterJekyllPlugin {
     return $r;
   }
 
+  /** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+  private static function oldAddresses($list, $slug) {
+    $out = [];
+    foreach ($list as $a) { $a = trim((string) $a, '/'); if ($a !== '' && $a !== $slug && !in_array($a, $out, true)) { $out[] = $a; } }
+    return $out;
+  }
+
   private function importSite($ctx, $src, $inspecting = false) {
     $from = $src['repo'] ?: $src['name'];
     $found = self::findSite($src['list']);
@@ -637,6 +644,13 @@ class ImporterJekyllPlugin {
       }
       $keys = [$d['url'], $d['kind'] === 'post' ? '/_posts/' . self::stem(self::baseOf($d['rel'])) : '', '/' . self::stem($d['rel'])];
       $keys = array_merge($keys, self::stringList($d['data']['redirect_from'] ?? null));
+      // a file is published as .html unless the site says pretty; a folder's index at the folder
+      $style = self::stringOf($config['permalink'] ?? null);
+      $built = $permalink !== '' || $d['kind'] === 'post' || $style === 'pretty' || substr($style, -1) === '/' ? [$d['url']] : [$d['url'] . '.html', $d['url']];
+      $d['old'] = array_values(array_filter(
+        array_merge($permalink === '' && self::baseOf($d['url']) === 'index' ? [self::dirOf($d['url'])] : $built, self::stringList($d['data']['redirect_from'] ?? null)),
+        function ($a) { return strpos($a, '/:') === false; }
+      ));
       $d['keys'] = array_values(array_filter($keys, function ($k) { return $k !== ''; }));
       $kept[] = $d;
     }
@@ -717,6 +731,8 @@ class ImporterJekyllPlugin {
       $index = count($items);
       $items[] = ['id' => 'item-' . ($index + 1), 'title' => $d['title'], 'slug' => $slug, 'parent' => $parentIndex !== null ? $items[$parentIndex]['id'] : null, 'order' => $order, 'indent' => $depth, 'content' => '<p></p>', 'metadata' => $metadata];
       if ($synthetic === null) {
+        $old = self::oldAddresses($d['old'], $slug);
+        if ($old) { $items[$index]['oldAddresses'] = $old; }
         $outline[] = ['doc' => $k, 'index' => $index];
         foreach ($d['keys'] as $key) { $nk = self::normKey($key); if (!isset($st['slugByKey'][$nk])) { $st['slugByKey'][$nk] = $slug; } }
       }

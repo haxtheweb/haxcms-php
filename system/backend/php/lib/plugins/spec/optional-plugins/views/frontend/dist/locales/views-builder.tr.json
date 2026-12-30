@@ -20,6 +20,8 @@
   "plugin": "Eklenti",
   "readOnly": "Bu görünüm {title} ile gelir ve salt okunurdur. Değiştirmek için bir kopya oluşturun.",
   "sourceOff": "Bu görünümün okuduğu eklenti kapalı.",
+  "private": "Özel",
+  "onlyEditors": "Bunu yalnızca bu siteyi düzenleyebilenler görür",
   "discardAsk": "Kaydedilmemiş değişiklikleriniz atılsın mı?",
   "discard": "At",
   "keepEditing": "Düzenlemeye devam et",

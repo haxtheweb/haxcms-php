@@ -1,0 +1,7 @@
+{
+  "plugin.title": "טפסים",
+  "plugin.description": "יוצר טפסים שממלאים בדף, ושומר את מה שנשלח עבור עורכי האתר.",
+  "admin.panel.title": "טפסים",
+  "admin.panel.group": "תוכן",
+  "dashboard.forms-menu.label": "טפסים"
+}

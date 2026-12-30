@@ -1,0 +1,7 @@
+{
+  "plugin.title": "फ़ॉर्म",
+  "plugin.description": "ऐसे फ़ॉर्म बनाता है जिन्हें लोग पेज पर भरते हैं, और भेजी गई जानकारी साइट के संपादकों के लिए रखता है।",
+  "admin.panel.title": "फ़ॉर्म",
+  "admin.panel.group": "सामग्री",
+  "dashboard.forms-menu.label": "फ़ॉर्म"
+}

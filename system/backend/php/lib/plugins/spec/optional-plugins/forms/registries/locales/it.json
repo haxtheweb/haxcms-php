@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Moduli",
+  "plugin.description": "Crea moduli da compilare in una pagina e conserva ciò che viene inviato per chi modifica il sito.",
+  "admin.panel.title": "Moduli",
+  "admin.panel.group": "Contenuto",
+  "dashboard.forms-menu.label": "Moduli"
+}
