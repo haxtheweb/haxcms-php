@@ -1,0 +1,27 @@
+{
+  "$comment": "What HAXcms writes in the mail it sends itself (haxtheweb/issues#3579). Kept identical in haxcms-php (lib/mail-messages.json). {name} is filled in as plain text; a line that is only {link} becomes a link in the HTML part.",
+  "signIn": {
+    "subject": "Your sign-in link for {site}",
+    "lines": [
+      "Someone asked to sign in to {site} as {user}. If that was you, open this link:",
+      "{link}",
+      "It works once, and for {minutes} minutes. For a while after that you can set a new password or change your passkeys under My Settings.",
+      "If you did not ask for this, you can ignore this message. Nothing changes unless the link is opened."
+    ]
+  },
+  "verify": {
+    "subject": "{code} is your code for {site}",
+    "lines": [
+      "Enter this code in My Settings to confirm this email address for {user} on {site}:",
+      "{code}",
+      "It works for {minutes} minutes. Once confirmed, sign-in links can be sent here.",
+      "If you did not ask for this, you can ignore this message."
+    ]
+  },
+  "test": {
+    "subject": "Test message from {site}",
+    "lines": [
+      "This is a test message from {site}. If you are reading it, HAX can send email."
+    ]
+  }
+}
