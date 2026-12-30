@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importer depuis Notion (.zip)",
+  "plugin.description": "Transforme un export de Notion en un nouveau site, avec ses pages, ses bases de données et ses fichiers."
+}

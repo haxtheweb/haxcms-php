@@ -2,6 +2,32 @@
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const norm = (t) => String(t || "").trim().toLowerCase();
+const text = (v) => (typeof v === "string" ? v.trim() : "");
+const byName = (a, b) => (norm(a.term) < norm(b.term) ? -1 : norm(a.term) > norm(b.term) ? 1 : 0);
+const PAGE_SIZE = 25;
+// the most a term, its other names and its definition hold, in characters
+const MAX = { term: 200, aliases: 1000, definition: 2000 };
+
+/**
+ * An id no term has yet, so adding never replaces one: a name in use is then refused as a duplicate, and names that
+ * read the same in an id (C++ and C#) each get a record. Letters outside a-z are written as their code points.
+ */
+async function newId(ctx, term) {
+  const base = `term-${[...norm(term)].map((c) => (c.codePointAt(0) > 127 ? `u${c.codePointAt(0).toString(16)}` : c)).join("").replace(/[^a-z0-9]+/g, "-")}`;
+  const taken = new Set((await ctx.entities.list("glossaryTerm")).map((t) => t.uuid));
+  let id = base;
+  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+  return id;
+}
+
+/** the names of a term: itself, then its aliases */
+const namesOf = (t) => [t.term, ...(t.aliases || [])];
+
+/** the first name of `t` that another term already has, or "" */
+function takenName(t, all) {
+  const names = new Set(all.filter((x) => x.uuid !== t.uuid).flatMap((x) => namesOf(x).map(norm)));
+  return namesOf(t).map(norm).find((n) => names.has(n)) || "";
+}
 
 export default {
   operations: {
@@ -15,7 +41,7 @@ export default {
      */
     async glossaryList(ctx) {
       // plain string order, not the locale, so both runtimes list the same way
-      return (await ctx.entities.list("glossaryTerm")).sort((a, b) => (norm(a.term) < norm(b.term) ? -1 : norm(a.term) > norm(b.term) ? 1 : 0));
+      return (await ctx.entities.list("glossaryTerm")).sort(byName);
     },
     /**
      * Implements operation glossaryCreate.
@@ -28,9 +54,100 @@ export default {
      */
     async glossaryCreate(ctx, req) {
       const b = req.body || {};
-      const r = await ctx.entities.save("glossaryTerm", { uuid: `term-${norm(b.term).replace(/[^a-z0-9]+/g, "-")}`, term: String(b.term || "").trim(), definition: String(b.definition || "").trim(), aliases: (b.aliases || []).map(String) });
+      const r = await ctx.entities.save("glossaryTerm", { uuid: await newId(ctx, b.term), term: String(b.term || "").trim(), definition: String(b.definition || "").trim(), aliases: (b.aliases || []).map(String) });
       if (r.veto) return { status: r.veto.status || 409, body: { error: r.veto.message } };
       return r.record;
+    },
+    /**
+     * Implements operation glossaryScreen.
+     *
+     * The plugin's screen in Site Settings: a form that adds a term, or changes the one whose Edit was pressed, and
+     * every term in alphabetical order with its definition.
+     *
+     * @param {object} ctx
+     * @param {object} req  req.query { page, edit: a term's uuid }.
+     * @returns {Promise<object>}  the screen document (spec/07 7.1a).
+     */
+    async glossaryScreen(ctx, req) {
+      const q = req.query || {};
+      const all = (await ctx.entities.list("glossaryTerm")).sort(byName);
+      const editing = all.find((t) => t.uuid === String(q.edit || "")) || null;
+      const page = Math.min(Math.max(1, Math.trunc(Number(q.page)) || 1), Math.max(1, Math.ceil(all.length / PAGE_SIZE)));
+      return {
+        title: "Glossary",
+        description: "Each term is explained where it first appears on a page.",
+        query: { page, ...(editing ? { edit: editing.uuid } : {}) },
+        blocks: [
+          {
+            type: "form",
+            id: editing ? "edit" : "add",
+            title: editing ? `Edit ${editing.term}` : "Add a term",
+            fields: [
+              { property: "term", title: "Term", inputMethod: "textfield", required: true },
+              { property: "definition", title: "Definition", inputMethod: "textarea", required: true },
+              { property: "aliases", title: "Other names", description: "Separated by commas, such as APIs. Each one gets the same definition", inputMethod: "textfield" },
+            ],
+            values: editing ? { term: editing.term, definition: editing.definition, aliases: (editing.aliases || []).join(", ") } : { term: "", definition: "", aliases: "" },
+            body: editing ? { uuid: editing.uuid } : {},
+            operation: "glossarySave",
+            label: editing ? "Save term" : "Add term",
+            icon: editing ? "icons:check" : "icons:add",
+            ...(editing ? { param: "edit" } : {}),
+          },
+          {
+            type: "table",
+            caption: "Terms",
+            columns: [{ key: "term", label: "Term" }, { key: "definition", label: "Definition" }, { key: "aliases", label: "Other names" }],
+            rows: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((t) => ({ uuid: t.uuid, term: t.term, definition: t.definition, aliases: (t.aliases || []).join(", ") })),
+            rowKey: "uuid",
+            select: true,
+            rowAction: { label: "Edit", icon: "icons:create", param: "edit" },
+            empty: "No terms yet. Add the first one above.",
+            paging: { page, pageSize: PAGE_SIZE, total: all.length },
+          },
+          { type: "actions", items: [{ id: "delete", label: "Delete terms", icon: "icons:delete", variant: "danger", operation: "glossaryDelete", selection: "required", confirm: "Delete the checked terms? Pages stop explaining them." }] },
+        ],
+      };
+    },
+    /**
+     * Implements operation glossarySave.
+     *
+     * Adds a term from the screen's form, or changes the one whose uuid is given.
+     *
+     * @param {object} ctx
+     * @param {object} req  req.body { term, definition, aliases: names separated by commas, uuid? }.
+     * @returns {Promise<object>}  { term, message }, or a 404/409/422 response.
+     */
+    async glossarySave(ctx, req) {
+      const b = req.body || {};
+      const bad = (status, error) => ({ status, body: { error } });
+      const uuid = text(b.uuid);
+      const saved = uuid ? await ctx.entities.get("glossaryTerm", uuid) : null;
+      if (uuid && !saved) return bad(404, "That term is not in the glossary any more");
+      for (const [key, max] of Object.entries(MAX)) if ([...text(b[key])].length > max) return bad(422, `The ${key === "aliases" ? "other names are" : `${key} is`} longer than ${max} characters`);
+      const aliases = [...new Set(text(b.aliases).split(",").map((a) => a.trim()).filter((a) => a !== ""))];
+      const r = await ctx.entities.save("glossaryTerm", { ...(saved || {}), uuid: uuid || await newId(ctx, b.term), term: text(b.term), definition: text(b.definition), aliases });
+      if (r.veto) return bad(r.veto.status || 409, r.veto.message);
+      return { term: r.record, message: uuid ? "Term saved" : "Term added" };
+    },
+    /**
+     * Implements operation glossaryDelete.
+     *
+     * Deletes the terms checked on the screen.
+     *
+     * @param {object} ctx
+     * @param {object} req  req.body.ids: the uuids of the terms.
+     * @returns {Promise<object>}  { deleted, message }.
+     */
+    async glossaryDelete(ctx, req) {
+      const ids = Array.isArray(req.body && req.body.ids) ? req.body.ids.map(String) : [];
+      let deleted = 0;
+      for (const t of await ctx.entities.list("glossaryTerm")) {
+        if (!ids.includes(t.uuid)) continue;
+        const r = await ctx.entities.delete("glossaryTerm", t.uuid);
+        if (!r || !r.veto) deleted++;
+      }
+      return { deleted, message: `Deleted ${deleted} ${deleted === 1 ? "term" : "terms"}` };
     },
   },
   hooks: {
@@ -46,20 +163,23 @@ export default {
     "entity.before.create": async (ctx) => {
       const t = ctx.subject;
       if (!t.term || !t.definition) return ctx.veto("a term needs a definition", 422);
-      const all = await ctx.entities.list("glossaryTerm");
-      const names = new Set(all.flatMap((x) => [x.term, ...(x.aliases || [])].map(norm)));
-      for (const n of [t.term, ...(t.aliases || [])].map(norm)) if (names.has(n)) return ctx.veto(`"${n}" is already in the glossary`, 409);
-      return t;
+      const taken = takenName(t, await ctx.entities.list("glossaryTerm"));
+      return taken ? ctx.veto(`"${taken}" is already in the glossary`, 409) : t;
     },
     /**
      * Implements hook entity.before.update.
      *
-     * Refuses a glossary term update that leaves out the term or its definition, for every writer.
+     * Refuses a glossary term update that leaves out the term or its definition, or that takes a name another term has, for every writer.
      *
      * @param {object} ctx  ctx.subject: the glossaryTerm record as updated; ctx.previous: the stored record.
      * @returns {Promise<object>}  the term, or a veto.
      */
-    "entity.before.update": async (ctx) => (ctx.subject.term && ctx.subject.definition ? ctx.subject : ctx.veto("a term needs a definition", 422)),
+    "entity.before.update": async (ctx) => {
+      const t = ctx.subject;
+      if (!t.term || !t.definition) return ctx.veto("a term needs a definition", 422);
+      const taken = takenName(t, await ctx.entities.list("glossaryTerm"));
+      return taken ? ctx.veto(`"${taken}" is already in the glossary`, 409) : t;
+    },
     /**
      * Implements hook render.after.content.
      *

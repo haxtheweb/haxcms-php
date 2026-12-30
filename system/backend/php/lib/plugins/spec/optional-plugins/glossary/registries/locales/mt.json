@@ -2,5 +2,7 @@
   "plugin.title": "Glossarju",
   "plugin.description": "Iżomm glossarju tas-sit u jispjega kull terminu fejn jidher għall-ewwel darba f'paġna.",
   "plugin.staticFallback": "Il-paġni ppubblikati jġorru kull definizzjoni ġewwa l-paġna; biss biex teditja l-glossarju hemm bżonn is-server.",
+  "admin.panel.title": "Glossarju",
+  "admin.panel.group": "Kontenut",
   "cli.list.summary": "Elenka l-glossarju tas-sit"
 }

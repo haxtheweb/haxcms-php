@@ -5,9 +5,15 @@ class SiteAnnouncementPlugin {
 
   private function esc($s) { return htmlspecialchars((string) $s, ENT_COMPAT); }
 
-  // plain text: no markup characters or control characters, single spaces, at most $max code points
+  // plain text: tags and control characters gone, single spaces, at most $max code points. A lone < stays (5 < 6): the bar draws text, never markup
   private function plain($value, $max) {
-    $s = trim(preg_replace('/ +/', ' ', preg_replace('/[\x00-\x1f\x7f<>]/', ' ', (string) ($value ?? ''))));
+    $text = (string) ($value ?? '');
+    // again until nothing changes: taking a tag out can put the halves of another one together
+    do {
+      $before = $text;
+      $text = preg_replace('/<\/?[a-z][^<>]*>/i', '', $text);
+    } while ($before !== $text);
+    $s = trim(preg_replace('/ +/', ' ', preg_replace('/[\x00-\x1f\x7f]/', ' ', $text)));
     return trim(mb_substr($s, 0, $max, 'UTF-8'));
   }
 

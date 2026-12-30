@@ -16,10 +16,10 @@ contracts:
     dispatch: chosen
     # input { html?, xml?, url?, files?: [{ name, data (base64) } | { name, upload, size }], include?: [<kind>] } ->
     #   { title, items: [{ id, title, slug, parent, order, content, metadata?, oldAddresses? }],
-    #     files?: [{ path, url } | { path, data } | { path, entry }],
+    #     files?: [{ path, url } | { path, data } | { path, entry, inside? }],
     #     site?: { license?, description?, theme? }, truncated?: true, stats?: { ... } }
     # or { error }. `files` lists media for core to fetch (url), write (data) or copy out of the uploaded archive (entry:
-    # a path inside input.files[0], streamed by core under ctx.archive's per-entry guards, so media never passes through
+    # a path inside input.files[0], or inside the archive kept in it at the path `inside`, streamed by core under ctx.archive's per-entry guards, so media never passes through
     # the plugin; haxtheweb/issues/3493) into the new site's files/ folder. An upload core saved to disk arrives as
     # { name, upload, size } with no data: hand the file entry itself to ctx.archive.read / ctx.archive.list. Core
     # owns placement: where the new pages go (a new site, or under a parent page) is not the importer's concern.

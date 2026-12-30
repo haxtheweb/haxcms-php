@@ -299,6 +299,10 @@
             "type": "boolean",
             "description": "Run the case where the deployment signs this site's visitors in (spec/05, Who is visiting): ctx.site.knowsVisitors is true. Default false."
           },
+          "hasUrl": {
+            "type": "boolean",
+            "description": "false runs the case where the deployment knows no public address for the site: ctx.site.hasUrl is false (spec/13, site). Default true."
+          },
           "sites": {
             "type": "array",
             "description": "What ctx.sites reads (spec/13 section 4a), on the system engine: the sites of this HAXcms. `site` is a site.json; `content` the pages' stored HTML by page id; `access` the ids of the users who can open it (left out: everyone).",

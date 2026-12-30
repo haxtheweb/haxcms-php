@@ -37,7 +37,7 @@ class OraPlugin {
    * @return array  results: audit.ora: status, reason?, checkedAt, findings, summary?
    */
   public function insightsCheckCheck($ctx, $input) {
-    $url = (string) (($input['url'] ?? '') ?: ($ctx->site['url'] ?? ''));
+    $url = (string) (($input['url'] ?? '') ?: (($ctx->site['hasUrl'] ?? true) ? $ctx->site['url'] : ''));
     if (!preg_match(self::ADDRESS, $url, $parts)) { return self::answer(self::none('no-address')); }
     if ((($parts[2] ?? '') ?: '/') !== '/') { return self::answer(self::none('whole-host')); }
     if (($input['fresh'] ?? null) !== true) {

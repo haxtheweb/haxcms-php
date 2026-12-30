@@ -58,6 +58,38 @@ class HarnessTar
         return $out;
     }
 
+    /** The archive at $path, or the one kept in it at the entry $inside, copied to a temporary file: [path, temporary?]. */
+    public static function inside($path, $inside, array $opts)
+    {
+        if ($inside === null) { return [$path, false]; }
+        if (!is_string($inside) || $inside === '') { throw new \RuntimeException('inside is the path of an archive in the archive'); }
+        $r = self::reader($path);
+        try { $gzip = self::isGzip($r); } finally { ($r['close'])(); }
+        $maxEntry = $opts['maxEntryBytes'] ?? 1073741824;
+        $ratio = $opts['maxRatio'] ?? 200;
+        $tmp = tempnam(sys_get_temp_dir(), 'hxi');
+        try {
+            if ($gzip) {
+                $found = self::read($path, ['match' => '^' . preg_quote($inside) . '$', 'binary' => true, 'maxBytes' => PHP_INT_MAX] + $opts);
+                if (!isset($found[$inside])) { throw new \RuntimeException("the archive has no entry $inside"); }
+                file_put_contents($tmp, base64_decode($found[$inside]));
+                return [$tmp, true];
+            }
+            $z = new \ZipArchive();
+            if ($z->open($path) !== true) { throw new \RuntimeException('not a zip archive'); }
+            try {
+                $max = $opts['maxEntries'] ?? 5000;
+                if ($z->numFiles > $max) { throw new \RuntimeException("zip archive has {$z->numFiles} entries (limit $max)"); }
+                $st = $z->statName($inside);
+                if (!$st) { throw new \RuntimeException("the archive has no entry $inside"); }
+                if ($st['size'] > $maxEntry) { throw new \RuntimeException("zip entry $inside expands beyond $maxEntry bytes"); }
+                if ($st['size'] > 1048576 && $st['size'] > $st['comp_size'] * $ratio) { throw new \RuntimeException("zip entry $inside expands more than $ratio times; refused as a zip bomb"); }
+                file_put_contents($tmp, $z->getStream($inside));
+            } finally { $z->close(); }
+            return [$tmp, true];
+        } catch (\Throwable $e) { @unlink($tmp); throw $e; }
+    }
+
     /** Whether a file is gzip, by its first bytes. $r is [size, read(offset, length), close()]. */
     public static function isGzip($r)
     {

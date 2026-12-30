@@ -2,5 +2,7 @@
   "plugin.title": "Slovníček",
   "plugin.description": "Vede slovníček webu a každý pojem vysvětlí tam, kde se na stránce objeví poprvé.",
   "plugin.staticFallback": "Publikované stránky obsahují každou definici přímo v sobě; server vyžadují jen úpravy slovníčku.",
+  "admin.panel.title": "Slovníček",
+  "admin.panel.group": "Obsah",
   "cli.list.summary": "Vypsat slovníček webu"
 }

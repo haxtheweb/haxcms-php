@@ -2,5 +2,7 @@
   "plugin.title": "Kuputaka",
   "plugin.description": "Ka pupuri i te kuputaka o te pae, ka whakamārama i ia kupu i te wāhi tuatahi e puta ai i te whārangi.",
   "plugin.staticFallback": "Kei roto i ngā whārangi kua whakaputaina ia whakamāramatanga; ko te whakatika kuputaka anake e hiahia ana ki te tūmau.",
+  "admin.panel.title": "Kuputaka",
+  "admin.panel.group": "Ihirangi",
   "cli.list.summary": "Rārangitia te kuputaka o te pae"
 }

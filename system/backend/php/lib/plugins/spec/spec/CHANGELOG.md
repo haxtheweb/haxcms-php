@@ -14,6 +14,16 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### A form on a plugin's screen (0.1.0 draft)
+- Change: `form` in `schema/admin-screen.schema.json` and spec/07 (7.1a). A screen drawn by the workbench can now add or change one record: fields with their values and one button that sends them to an operation. What is typed is kept when the answer is refused, and is never in the address. Glossary (`optional-plugins/glossary` 0.2.0) is the first to use it: its terms could only be added over the API (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: nothing for a plugin. One that wants a form adds a `form` block whose `operation` takes the fields' values in its body; to change a record, a table's `rowAction` sets a query value and the form names it in `param`. The workbench must know the block, so it ships in the same HAX release.
+- Fixture: `optional-plugins/glossary/tests/cases/glossary.yaml` (glossary-006).
+
+### A plugin can tell that the site has no public address (0.1.0 draft)
+- Change: spec/13 (`ctx.site.hasUrl`) and `run.hasUrl` in `schema/test-case.schema.json`. `ctx.site.url` always holds a URL, a placeholder when the site has no Domain, and plugins wrote that placeholder into feeds, calendars and webhook payloads. `hasUrl` is false then (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: a plugin that writes `ctx.site.url` where people or other sites will follow it leaves the address out when `ctx.site.hasUrl === false`; a backend from before this says nothing, which means the address is good. A backend sets it from the site's Domain or its own configured public URL, and its test adapter exports `supports = ["hasUrl"]`.
+- Fixture: `optional-plugins/feeds/tests/cases/feeds.yaml` (feeds-006).
+
 ### Quizzes the server grades, and views that download (0.1.0 draft)
 - Change: `optional-plugins/quiz` 0.1.0 (https://github.com/haxtheweb/issues/issues/3584), `optional-plugins/forms` 0.3.0, `optional-plugins/views` 0.3.0. Quiz is the first plugin whose elements extend another plugin's; spec/07 (Front-end assets) says how one loads the other's file, and the front-end check answers that address. A view has `download`, which lets people who can edit the site get everything it matches as CSV (`viewsDownload`). Forms keeps a signed-in person's submissions under `account`, which is now the key core's export and erase look for.
 - Upgrade recipe: nothing for a plugin. One that builds on forms lists `forms@>=0.3.0`, imports `../../forms/assets/forms-builder.js` or `forms-form.js` and overrides their statics. One that ships a view worth downloading adds `download: true`.
@@ -28,6 +38,11 @@ Entry format:
 - Change: spec/06 (new section, Regions, templates and settings; two rows in What core takes from a before hook). Saving or deleting a region or a site's template, a theme's settings and the system settings now fires `entity.before.*` and `entity.after.*`, on types `region`, `template`, `theme-settings` and `config` (https://github.com/haxtheweb/issues/issues/3564). Core takes only `content` back, from regions and templates.
 - Upgrade recipe: nothing for a plugin that lists the types it wants in `entities`. One that subscribes to `entity.*` with no `entities` list now also hears these: check `ctx.entityType` before reading fields, since settings are `{ id, values }`. A backend calls the hooks where a route saves, never in its storage layer, which also writes the plugin system's own records.
 - Fixture: `conformance/fixtures/fx-core-saves` with `conformance/core-saves.json`, run by each backend against its own API.
+
+### Archives in archives, and Notion exports (0.1.0 draft)
+- Change: spec/13 (`ctx.archive`, `files: [{ path, entry, inside }]`). A source for `archive.read`, `archive.list` and `archive.extract` may name an archive kept in the archive with `inside`, and core copies an importer's files out of one too. `optional-plugins/importer-notion-export` is the first to need it: what Notion hands people is a zip with one or more zips in it (https://github.com/haxtheweb/issues/issues/3585).
+- Upgrade recipe: nothing for a plugin. A backend copies the inner archive to a temporary file under the per-entry limits, reads that, and removes it (`insideArchive` is the reference); `extractArchiveEntries` takes `inside` on each entry and copies each inner archive out once.
+- Fixture: `conformance/fixtures/fx-archive` with plat-028; `optional-plugins/importer-notion-export/tests/cases/notion.yaml`.
 
 ### Gzipped tars, and Moodle backups (0.1.0 draft)
 - Change: spec/13 (`ctx.archive`, `files: [{ path, entry }]`). `archive.read`, `archive.list` and `archive.extract` open a gzipped tar as well as a zip, told apart by the first bytes, and core copies an importer's files out of either. `optional-plugins/importer-moodle` is the first to need it: a Moodle course backup (`.mbz`) is a gzipped tar unless the Moodle site is set to make zips (https://github.com/haxtheweb/issues/issues/3585).

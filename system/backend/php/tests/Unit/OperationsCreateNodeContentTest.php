@@ -190,9 +190,9 @@ class OperationsCreateNodeContentTest extends TestCase
         return $byId;
     }
 
-    private function create(array $node): array
+    private function create(array $node, array $extra = array()): array
     {
-        $this->ops->params = array(
+        $this->ops->params = $extra + array(
             'site_token' => 'accepted-by-double',
             'site' => array('name' => $this->siteName),
             'node' => $node,
@@ -352,6 +352,35 @@ class OperationsCreateNodeContentTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase('onerror', $body);
         // the source is untouched
         $this->assertStringContainsString('<script>alert(2)</script>', $this->pageBody('item-a'));
+    }
+
+    /** haxtheweb/issues#3596 T2: a copy of a draft must not go live */
+    public function testDuplicateOfAnUnpublishedPageStaysUnpublished(): void
+    {
+        $source = $this->haxcms->loadedSite->loadNode('item-a');
+        $source->metadata->published = false;
+        $source->metadata->hideInMenu = true;
+        $result = $this->create(array('title' => 'Copy of draft', 'duplicate' => 'item-a'));
+        $this->assertSame(200, $result['status']);
+        $copy = $this->persistedById()[$result['data']->id];
+        $this->assertFalse($copy->metadata->published);
+        $this->assertTrue($copy->metadata->hideInMenu);
+        // the request can still say otherwise
+        $result = $this->create(
+            array('title' => 'Live copy', 'duplicate' => 'item-a'),
+            array('metadata' => array('published' => true))
+        );
+        $copy = $this->persistedById()[$result['data']->id];
+        $this->assertTrue($copy->metadata->published);
+        $this->assertTrue($copy->metadata->hideInMenu);
+    }
+
+    public function testDuplicateOfAPublishedPageIsPublished(): void
+    {
+        $result = $this->create(array('title' => 'Copy of A', 'duplicate' => 'item-a'));
+        $copy = $this->persistedById()[$result['data']->id];
+        $this->assertTrue($copy->metadata->published);
+        $this->assertFalse($copy->metadata->hideInMenu);
     }
 
     public function testDuplicateOfUnknownSourceStillCreatesPageFromBoilerplate(): void

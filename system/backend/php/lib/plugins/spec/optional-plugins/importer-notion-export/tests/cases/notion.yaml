@@ -1,0 +1,356 @@
+- id: importer-notion-export-001
+  title: "an HTML export, as Notion packs it: every kind of block, a database with its rows, pages in order"
+  given: "tests/fixtures/garden.zip: a zip with two zips in it, one workspace over both, with comments, scripts and handlers in its pages"
+  when: "core calls import.platform convert with the saved upload"
+  then: "one page holds the others and is the front page; blocks are HTML and HAX elements; links go to the new pages; the files say which inner zip they are in; no comment, script or style is anywhere"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/garden.zip, asUpload: true }] } }
+        expect:
+          body:
+            - result:
+                title: Garden handbook
+                site:
+                  description: How we keep it growing.
+                items:
+                  - id: item-1
+                    title: Garden handbook
+                    slug: garden-handbook
+                    parent: null
+                    order: 0
+                    content: |-
+                      <p>How we keep it growing.</p>
+                      <p>Everything we <strong>know</strong> about the garden. Start with <a href="watering">Watering</a>.</p>
+                      <stop-note status="note"><p>🌱 Boots on.</p><ul><li>Gloves too</li></ul></stop-note>
+                      <p><a href="watering">Watering</a></p>
+                      <p><a href="blocks-bits">Blocks</a></p>
+                      <p><strong>Plants</strong></p>
+                      <table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th></tr></thead><tbody><tr><td><a href="plants/bean">Bean</a></td><td>Climber, Annual</td></tr><tr><td><a href="plants/sage">Sage</a></td><td>Herb</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                      image: files/cover-photo.png
+                  - id: item-2
+                    title: Watering
+                    slug: watering
+                    parent: null
+                    order: 1
+                    content: |-
+                      <h2>When</h2>
+                      <ol><li>Morning</li><li>Evening<ul><li>never at noon</li></ul></li></ol>
+                      <h3>How much</h3>
+                      <p>About <lrn-math>a_1 &lt; b^2</lrn-math> litres.</p>
+                      <lrn-math mode="display">v = \frac{l}{t}</lrn-math>
+                      <media-image source="files/can.png" alt="Our old can" caption="Our old can"></media-image>
+                      <media-image source="files/can.png" alt=""></media-image>
+                      <audio-player source="files/rain.mp3"></audio-player>
+                      <p><a href="files/50-25-plan.pdf">50% plan.pdf</a></p>
+                      <p>pump.exe</p>
+                      <video-player source="https://www.youtube.com/watch?v=abcDEF12345"></video-player>
+                      <p>Gone: a lost page, <a href="https://www.notion.so/Else-091c5eca1b8b802a90d8d891c7e62cd5">one elsewhere</a>, <a href="blocks-bits">one that is here</a>.</p>
+                    metadata:
+                      sourceType: notion
+                  - id: item-3
+                    title: Blocks & bits
+                    slug: blocks-bits
+                    parent: null
+                    order: 2
+                    content: |-
+                      <h2>One</h2>
+                      <p>Line one<br>line two</p>
+                      <p>Set in.</p>
+                      <ul><li>☑ Dig</li><li>☐ Sow <strong>beans</strong><ul><li>☑ soak them</li></ul></li></ul>
+                      <a11y-collapse heading="Why &quot;soak&quot;?" heading-button><p>They wake up.</p></a11y-collapse>
+                      <h3>Two</h3>
+                      <p>Under two.</p>
+                      <grid-plate layout="2-1"><p slot="col-1">Wide.</p><p slot="col-1">Still wide.</p><p slot="col-2">Narrow.</p></grid-plate>
+                      <blockquote><p>Said once</p></blockquote>
+                      <hr>
+                      <table><thead><tr><th scope="col">Bed</th><th scope="col">Rows</th></tr></thead><tbody><tr><th scope="row">A</th><td>4</td></tr></tbody></table>
+                      <pre><code class="language-javascript">if (a &lt; b) {
+                        grow();
+                      }</code></pre>
+                      <p><a href="https://example.com/soil">Soil</a></p>
+                      <p>All about it.</p>
+                      <p>Read this</p>
+                      <p>Red, <mark>marked</mark>, <u>under</u>, <del>out</del>, <code>a &lt; b</code>, June 21, 2026 @Ada</p>
+                      <p>Plain</p>
+                      <p>run</p>
+                    metadata:
+                      sourceType: notion
+                  - id: item-4
+                    title: Plants
+                    slug: plants
+                    parent: null
+                    order: 3
+                    content: <table><thead><tr><th scope="col">Name</th><th scope="col">Kind</th></tr></thead><tbody><tr><th scope="row"><a href="plants/bean">Bean</a></th><td>Climber, Annual</td></tr><tr><th scope="row"><a href="plants/sage">Sage</a></th><td>Herb</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                  - id: item-5
+                    title: Bean
+                    slug: plants/bean
+                    parent: item-4
+                    order: 0
+                    content: |-
+                      <table><tbody><tr><th scope="row">Tags</th><td>tall, green</td></tr><tr><th scope="row">Kind</th><td>Climber</td></tr><tr><th scope="row">Edible</th><td>Yes</td></tr><tr><th scope="row">Sown</th><td>March 1, 2024</td></tr><tr><th scope="row">Goes with</th><td><a href="plants/sage">Sage</a>, <a href="plants/sage">Sage</a></td></tr></tbody></table>
+                      <p>Tall.</p>
+                    metadata:
+                      sourceType: notion
+                      tags:
+                        - tall
+                        - green
+                      created: 1704207840
+                      updated: 1706920200
+                  - id: item-6
+                    title: Sage
+                    slug: plants/sage
+                    parent: item-4
+                    order: 1
+                    content: <p></p>
+                    metadata:
+                      sourceType: notion
+                files:
+                  - path: files/cover-photo.png
+                    entry: Export-0f0f0f0f-1111-2222-3333-444444444444/Garden handbook 001c5eca1b8b802a90d8d891c7e62cd5/cover photo.png
+                    inside: Export-0f0f0f0f-1111-2222-3333-444444444444-Part-1.zip
+                  - path: files/can.png
+                    entry: Export-0f0f0f0f-1111-2222-3333-444444444444/Garden handbook 001c5eca1b8b802a90d8d891c7e62cd5/Watering 002c5eca1b8b802a90d8d891c7e62cd5/can.png
+                    inside: Export-0f0f0f0f-1111-2222-3333-444444444444-Part-1.zip
+                  - path: files/rain.mp3
+                    entry: Export-0f0f0f0f-1111-2222-3333-444444444444/Garden handbook 001c5eca1b8b802a90d8d891c7e62cd5/Watering 002c5eca1b8b802a90d8d891c7e62cd5/rain.mp3
+                    inside: Export-0f0f0f0f-1111-2222-3333-444444444444-Part-1.zip
+                  - path: files/50-25-plan.pdf
+                    entry: Export-0f0f0f0f-1111-2222-3333-444444444444/Garden handbook 001c5eca1b8b802a90d8d891c7e62cd5/Watering 002c5eca1b8b802a90d8d891c7e62cd5/50%25 plan.pdf
+                    inside: Export-0f0f0f0f-1111-2222-3333-444444444444-Part-1.zip
+                stats:
+                  pages: 6
+                  databases: 1
+                  files: 4
+                  links:
+                    pages: 8
+                    files: 2
+                    unresolved: 2
+                    missingFiles: 1
+                    notion: 1
+                  refused:
+                    exe: 1
+                  unused: 0
+                  withoutAlt: 1
+                  comments: 2
+          fetch: { count: 0 }
+          notContains: [Sam Student, students.example, still right, "alert(1)", onclick, onerror, border-radius, highlight-, notion.so/icons, page-title, cdn.example]
+- id: importer-notion-export-002
+  title: "the summary before an import counts what comes, and says what does not"
+  given: "the same export"
+  when: "core calls import.platform inspect"
+  then: "kinds, the outline of titles and warnings; no page content"
+  run:
+    steps:
+      - contract: { name: import.platform, op: inspect, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/garden.zip, asUpload: true }] } }
+        expect:
+          body:
+            - result:
+                title: Garden handbook
+                kinds:
+                  pages: 6
+                  files: 4
+                outline:
+                  - title: Garden handbook
+                  - title: Watering
+                  - title: Blocks & bits
+                  - title: Plants
+                    children:
+                      - title: Bean
+                      - title: Sage
+                warnings:
+                  - people's comments are left out (2)
+                  - "files of a type HAX does not take: .exe (1)"
+                  - files the pages use are not in the export (1)
+                  - "pictures with no description for people who can't see them: add one after the import (1)"
+                  - links to pages that are not in the export become text (2)
+                  - links that still go to Notion (1)
+          notContains: [Boots on, Sam Student]
+- id: importer-notion-export-003
+  title: "a Markdown & CSV export, unpacked and zipped again on a Mac"
+  given: "tests/fixtures/trip.zip: a folder around it, callouts, to-dos, formulas beside prices and code, a picture with its caption, a database with rows and one without, a page with no Latin letters in its name"
+  when: "convert"
+  then: "properties become a table, dates and tags; the database without rows stands in its page; every row comes though the view was sorted; formulas are lrn-math and prices are not"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/trip.zip }] } }
+        expect:
+          body:
+            - result:
+                title: Trip
+                items:
+                  - id: item-1
+                    title: Trip
+                    slug: trip
+                    parent: null
+                    order: 0
+                    content: |-
+                      <stop-note status="note"><p>🧭 <strong>Bring</strong> the <em>map</em>.</p><ul><li>and water</li></ul></stop-note>
+                      <h2>Route</h2>
+                      <p><a href="stops">Stops</a></p>
+                      <p><strong>Costs</strong></p>
+                      <table><thead><tr><th scope="col">What</th><th scope="col">Sum</th></tr></thead><tbody><tr><th scope="row">Train</th><td>20</td></tr></tbody></table>
+                      <ul><li>☑ Book train</li><li>☐ Pack<ul><li>☐ boots</li></ul></li></ul>
+                      <p>It costs $20 or $30, and <lrn-math>E_k = \frac{1}{2}mv^2</lrn-math> holds; <code>$a_b$</code> is code.</p>
+                      <lrn-math mode="display">\begin{cases}
+                      a_1 \\
+                      b_2
+                      \end{cases}</lrn-math>
+                      <media-image source="files/bay.png" alt="The bay at dawn" caption="The bay at dawn"></media-image>
+                      <media-image source="files/bay.png" alt=""></media-image>
+                      <video-player source="files/walk.mp4"></video-player>
+                      <video-player source="https://www.youtube.com/watch?v=abcDEF12345"></video-player>
+                      <pre><code class="language-python">price = &quot;$5_a$&quot;
+                      &lt;aside&gt;</code></pre>
+                      <table><thead><tr><th scope="col">Day</th><th scope="col">Km</th></tr></thead><tbody><tr><td>1</td><td>12</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                  - id: item-2
+                    title: Stops
+                    slug: stops
+                    parent: null
+                    order: 1
+                    content: <table><thead><tr><th scope="col">Stop</th><th scope="col">Night</th></tr></thead><tbody><tr><th scope="row"><a href="stops/hill-the-high-one">Hill, the high one</a></th><td>2</td></tr><tr><th scope="row"><a href="stops/harbour">Harbour</a></th><td>1</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                  - id: item-3
+                    title: Hill, the high one
+                    slug: stops/hill-the-high-one
+                    parent: item-2
+                    order: 0
+                    content: <table><tbody><tr><th scope="row">Night</th><td>2</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                  - id: item-4
+                    title: Harbour
+                    slug: stops/harbour
+                    parent: item-2
+                    order: 1
+                    content: |-
+                      <table><tbody><tr><th scope="row">Night</th><td>1</td></tr><tr><th scope="row">Next</th><td><a href="stops/hill-the-high-one">Hill, the high one</a></td></tr><tr><th scope="row">Files</th><td><a href="files/quay.png">quay.png</a></td></tr><tr><th scope="row">Site</th><td><a href="https://example.com/quay">https://example.com/quay</a></td></tr><tr><th scope="row">Tags</th><td>sea, old</td></tr><tr><th scope="row">Remark</th><td>Two<br>lines "quoted"</td></tr></tbody></table>
+                      <h2>Sleep</h2>
+                      <p>By the water.</p>
+                    metadata:
+                      sourceType: notion
+                      tags:
+                        - sea
+                        - old
+                      created: 1714813500
+                  - id: item-5
+                    title: 日本
+                    slug: page-026c5eca
+                    parent: null
+                    order: 2
+                    content: "<p>Note: this is text, not a property.</p>"
+                    metadata:
+                      sourceType: notion
+                files:
+                  - path: files/bay.png
+                    entry: Holidays/Trip 021c5eca1b8b802a90d8d891c7e62cd5/bay.png
+                  - path: files/walk.mp4
+                    entry: Holidays/Trip 021c5eca1b8b802a90d8d891c7e62cd5/walk.mp4
+                  - path: files/quay.png
+                    entry: Holidays/Trip 021c5eca1b8b802a90d8d891c7e62cd5/Stops 022c5eca1b8b802a90d8d891c7e62cd5/quay.png
+                stats:
+                  pages: 5
+                  databases: 1
+                  files: 3
+                  links:
+                    pages: 2
+                    files: 2
+                    unresolved: 0
+                    missingFiles: 0
+                    notion: 0
+                  refused: {}
+                  unused: 1
+                  withoutAlt: 1
+- id: importer-notion-export-004
+  title: "an export without folders for subpages"
+  given: "tests/fixtures/flat.zip: every file side by side; two pages each have the other as a block"
+  when: "convert"
+  then: "a page is under the one that has it as a block, a row under its database, and nothing is lost to the circle"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/flat.zip }] } }
+        expect:
+          body:
+            - result:
+                title: flat
+                items:
+                  - id: item-1
+                    title: Zoo
+                    slug: zoo
+                    parent: null
+                    order: 0
+                    content: |-
+                      <p><a href="zoo/apes">Apes</a></p>
+                      <p><a href="zoo/keepers">Keepers</a></p>
+                      <p>See <a href="other">Other</a>.</p>
+                    metadata:
+                      sourceType: notion
+                  - id: item-2
+                    title: Apes
+                    slug: zoo/apes
+                    parent: item-1
+                    order: 0
+                    content: |-
+                      <p>Back to the <a href="zoo">Zoo</a>.</p>
+                      <p><a href="zoo">Zoo</a></p>
+                    metadata:
+                      sourceType: notion
+                  - id: item-3
+                    title: Keepers
+                    slug: zoo/keepers
+                    parent: item-1
+                    order: 1
+                    content: <table><thead><tr><th scope="col">Name</th><th scope="col">Shift</th></tr></thead><tbody><tr><th scope="row"><a href="zoo/keepers/robin">Robin</a></th><td>Day</td></tr></tbody></table>
+                    metadata:
+                      sourceType: notion
+                  - id: item-4
+                    title: Robin
+                    slug: zoo/keepers/robin
+                    parent: item-3
+                    order: 0
+                    content: |-
+                      <table><tbody><tr><th scope="row">Shift</th><td>Day</td></tr></tbody></table>
+                      <p>Early.</p>
+                    metadata:
+                      sourceType: notion
+                  - id: item-5
+                    title: Other
+                    slug: other
+                    parent: null
+                    order: 1
+                    content: <p></p>
+                    metadata:
+                      sourceType: notion
+                stats:
+                  pages: 5
+                  databases: 1
+                  files: 0
+                  links:
+                    pages: 5
+                    files: 0
+                    unresolved: 0
+                    missingFiles: 0
+                    notion: 0
+                  refused: {}
+                  unused: 0
+- id: importer-notion-export-005
+  title: "a file that is no Notion export is refused with the reason"
+  given: "a zip of other files, an export as PDF, a file that is no archive, and no file"
+  when: "convert"
+  then: "{ error } each time"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/not-notion.zip }] } }
+        expect: { body: [{ result: { error: "the file is not a Notion export (in Notion, choose Export, then HTML or Markdown & CSV)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ file: tests/fixtures/pdf-only.zip, asUpload: true }] } }
+        expect: { body: [{ result: { error: "the file is not a Notion export (in Notion, choose Export, then HTML or Markdown & CSV)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [{ name: a.zip, data: "aGVsbG8=" }] } }
+        expect: { body: [{ result: { error: "the file could not be read: not a zip archive" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-notion-export, input: { files: [] } }
+        expect: { body: [{ result: { error: "a Notion export (.zip) is required" } }] }

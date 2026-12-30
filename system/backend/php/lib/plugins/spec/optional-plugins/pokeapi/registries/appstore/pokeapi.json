@@ -3,7 +3,7 @@
     {
       "details": {
         "title": "PokeAPI",
-        "icon": "icons:style",
+        "icon": "image:style",
         "color": "red",
         "author": "PokeAPI",
         "description": "Pokémon as interactive cards: stats, abilities and cries.",

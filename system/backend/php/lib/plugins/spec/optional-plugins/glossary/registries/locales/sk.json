@@ -2,5 +2,7 @@
   "plugin.title": "Slovník pojmov",
   "plugin.description": "Vedie slovník pojmov webu a každý pojem vysvetlí tam, kde sa na stránke objaví prvýkrát.",
   "plugin.staticFallback": "Zverejnené stránky obsahujú každú definíciu priamo v sebe; server vyžadujú len úpravy slovníka pojmov.",
+  "admin.panel.title": "Slovník pojmov",
+  "admin.panel.group": "Obsah",
   "cli.list.summary": "Vypísať slovník pojmov webu"
 }

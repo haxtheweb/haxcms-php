@@ -11,4 +11,4 @@ Glossary entity, duplicate guard and in-page definitions through core's `vocab-t
 `hax plugin validate`; `node harness/run-cases.mjs optional-plugins/glossary`.
 
 ## Diagnose
-- A term is not explained: it only appears inside a link, heading or code, or an earlier alias already used that definition.
+- A term is not explained: you are signed in (only visitors see plugin content), or it only appears inside a link, heading or code, or an earlier alias already used that definition.

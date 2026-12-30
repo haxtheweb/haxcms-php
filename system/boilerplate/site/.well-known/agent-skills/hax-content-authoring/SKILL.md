@@ -116,7 +116,7 @@ names that are not in the registry. When a page needs something the registry lac
 ## Reserved routes
 
 Do not author pages or routes under the `x/` prefix — it is reserved for internal HAXcms paths
-(`x/search`, `x/tags`, `x/manifest`).
+(`x/displays/search`, `x/displays/tags`, `x/manifest`).
 
 ## OER Schema for educational content
 

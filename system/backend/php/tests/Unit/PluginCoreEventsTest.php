@@ -362,6 +362,15 @@ class PluginCoreEventsTest extends TestCase
             array('level' => 'warn', 'plugin' => 'core', 'message' => 'site moved lists the plugin off, which is disabled here'),
             array('level' => 'warn', 'plugin' => 'core', 'message' => 'site moved lists the plugin part, which is limited here'),
         ), $h->log);
+        // every request loads an engine: with a file to remember them, the same warnings are written once
+        $seen = tempnam(sys_get_temp_dir(), 'site-list');
+        $h->log = array();
+        HAXCMSPluginSystem::siteListWarnings($h, 'moved', array('off'), $seen);
+        HAXCMSPluginSystem::siteListWarnings($h, 'moved', array('off'), $seen);
+        $this->assertCount(1, $h->log);
+        HAXCMSPluginSystem::siteListWarnings($h, 'moved', array('off', 'gone'), $seen);
+        $this->assertCount(3, $h->log, 'a changed list is written again');
+        unlink($seen);
     }
 
     public function testCoreLogNamesFilesInsideTheRootNeverByAbsolutePath(): void

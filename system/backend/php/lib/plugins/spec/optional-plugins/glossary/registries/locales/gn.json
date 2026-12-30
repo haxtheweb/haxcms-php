@@ -2,5 +2,7 @@
   "plugin.title": "Ñe'ẽryru'i",
   "plugin.description": "Oñongatu tenda ñe'ẽryru'i ha omyesakã peteĩteĩ ñe'ẽ ojekuaa'ypy jave kuatiaroguépe.",
   "plugin.staticFallback": "Kuatiarogue oñemosarambíva ogueraha peteĩteĩ myesakã ipype; ñe'ẽryru'i ñembosako'i añoite oikotevẽ servidor.",
+  "admin.panel.title": "Ñe'ẽryru'i",
+  "admin.panel.group": "Tetepy",
   "cli.list.summary": "Embotysýi tenda ñe'ẽryru'i"
 }

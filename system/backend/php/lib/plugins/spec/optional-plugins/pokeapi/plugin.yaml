@@ -11,7 +11,7 @@ description: Search Pokémon from the editor and insert them as interactive card
 version: 0.1.0
 enableScopes: [site, system]   # on for everyone, or site by site (spec/03)
 category: media
-icon: icons:style
+icon: image:style
 tags: [appstore, games, education]
 siteTypes: [course, portfolio]
 docs: { readme: README.md, agents: AGENTS.md }
