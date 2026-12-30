@@ -461,6 +461,47 @@ class CreateSiteBuildFilesTest extends TestCase
         $this->assertSame('File format turned off in Media settings', $w['reason']);
     }
 
+    /** haxtheweb/issues#3585: a website that is gone is given up on, not waited for once per image */
+    public function testAHostThatStoppedAnsweringIsLeftAloneAndAnAnswerStartsItsCountAgain(): void
+    {
+        $request = new \GuzzleHttp\Psr7\Request('GET', self::REMOTE);
+        $gone = function () use ($request) {
+            return new \GuzzleHttp\Exception\ConnectException('timed out', $request);
+        };
+        $client = $this->mockClient(array($gone(), $gone(), new \GuzzleHttp\Psr7\Response(404), $gone(), $gone(), $gone(), new \GuzzleHttp\Psr7\Response(404)), $mock);
+        $offline = new HAXCMSOfflineHosts();
+        $warnings = array();
+        $ref = new ReflectionMethod($this->ops, 'importBuildFile');
+        $ref->setAccessible(true);
+        foreach (range(1, 8) as $n) {
+            $this->assertTrue($ref->invokeArgs($this->ops, array($this->site, "files/$n.png", self::REMOTE . "/$n.png", $client, &$warnings, $offline)));
+        }
+        // another website is still asked
+        $this->assertTrue($ref->invokeArgs($this->ops, array($this->site, 'files/other.png', 'http://93.184.215.15/o.png', $client, &$warnings, $offline)));
+        $this->assertSame(0, $mock->count(), 'six files of the first host were asked for, and one of the second');
+        $reasons = array_column($warnings, 'reason', 'file');
+        foreach (range(1, 6) as $n) {
+            $this->assertSame('Remote file could not be downloaded', $reasons["files/$n.png"]);
+        }
+        $this->assertSame('Not downloaded: its website stopped answering', $reasons['files/7.png']);
+        $this->assertSame('Not downloaded: its website stopped answering', $reasons['files/8.png']);
+        $this->assertSame('Remote file could not be downloaded', $reasons['files/other.png']);
+    }
+
+    /** an address the SSRF guard refuses says nothing about whether a host is there */
+    public function testARefusalOfOurOwnIsNotCountedAsNoAnswer(): void
+    {
+        $offline = new HAXCMSOfflineHosts();
+        for ($i = 0; $i < 5; $i++) {
+            $offline->failed('http://10.0.0.1/a.png', new SsrfGuardException('private', 'SSRF_PRIVATE'));
+        }
+        $this->assertFalse($offline->gaveUpOn('http://10.0.0.1/b.png'));
+        for ($i = 0; $i < 3; $i++) {
+            $offline->failed('http://gone.example/a.png', new SsrfGuardException('dns', 'SSRF_DNS'));
+        }
+        $this->assertTrue($offline->gaveUpOn('http://GONE.example/b.png'));
+    }
+
     public function testNonHttpUnsafeSourceRecordsWarningAndStillReturnsFalse(): void
     {
         $client = $this->mockClient(array(new Response(200, array(), $this->png)), $mock);

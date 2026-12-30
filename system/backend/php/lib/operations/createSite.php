@@ -522,8 +522,9 @@ trait OperationsRouteCreateSite {
       if (is_array($filesToDownload)) {
         // one client for any remote files, configured as the importers do
         $client = new \GuzzleHttp\Client(['timeout' => 30, 'connect_timeout' => 10]);
+        $offline = new HAXCMSOfflineHosts();
         foreach ($filesToDownload as $locationName => $downloadLocation) {
-          $this->importBuildFile($site, $locationName, $downloadLocation, $client, $buildFileWarnings);
+          $this->importBuildFile($site, $locationName, $downloadLocation, $client, $buildFileWarnings, $offline);
         }
         if (count($filesToDownload) > 0) {
           $this->linkImportedPageFiles($site);
@@ -753,7 +754,7 @@ trait OperationsRouteCreateSite {
    * intentionally optional so the boolean-only call path used by tests behaves
    * exactly as before. Mirrors importBuildFile in haxcms-nodejs createSite.js.
    */
-  private function importBuildFile($site, $locationName, $downloadLocation, $client, &$warnings = null) {
+  private function importBuildFile($site, $locationName, $downloadLocation, $client, &$warnings = null, $offline = null) {
     $normalizedImportName = $this->normalizeBulkImportName($locationName);
     if ($normalizedImportName === false) {
       if (is_array($warnings)) {
@@ -780,10 +781,11 @@ trait OperationsRouteCreateSite {
     }
     $downloaded = false;
     if (is_string($downloadLocation) && preg_match('/^https?:\/\//i', $downloadLocation) === 1) {
-      $downloaded = haxcms_import_stage_remote_file($client, $downloadLocation, $normalizedImportName);
+      $skipped = $offline !== null && $offline->gaveUpOn($downloadLocation);
+      $downloaded = haxcms_import_stage_remote_file($client, $downloadLocation, $normalizedImportName, $offline);
       if ($downloaded === false) {
         if (is_array($warnings)) {
-          $warnings[] = array('file' => $locationName, 'reason' => 'Remote file could not be downloaded');
+          $warnings[] = array('file' => $locationName, 'reason' => $skipped ? 'Not downloaded: its website stopped answering' : 'Remote file could not be downloaded');
         }
         return true;
       }

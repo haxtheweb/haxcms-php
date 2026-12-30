@@ -91,13 +91,63 @@ if (!function_exists('haxcms_import_unlink_staged_files')) {
     }
 }
 
+// Which hosts have stopped answering during one import. Any answer, a 404 too,
+// says a host is there and starts its count again; a refusal of our own (an
+// address the SSRF guard blocks, a file over the size limit) says nothing
+// about it. Kept the same in haxcms-nodejs (createOfflineHosts).
+if (!class_exists('HAXCMSOfflineHosts', false)) {
+    class HAXCMSOfflineHosts
+    {
+        // how many files in a row a host may leave unanswered before the rest are skipped
+        const OFFLINE_AFTER = 3;
+        private $misses = array();
+
+        private static function hostOf($url)
+        {
+            $parts = parse_url((string) $url);
+            return is_array($parts) && isset($parts['host']) ? strtolower($parts['host']) . (isset($parts['port']) ? ':' . $parts['port'] : '') : '';
+        }
+
+        public function gaveUpOn($url)
+        {
+            $host = self::hostOf($url);
+            return isset($this->misses[$host]) && $this->misses[$host] >= self::OFFLINE_AFTER;
+        }
+
+        public function answered($url)
+        {
+            unset($this->misses[self::hostOf($url)]);
+        }
+
+        public function failed($url, $error)
+        {
+            if ($error instanceof \GuzzleHttp\Exception\RequestException && $error->getResponse() !== null) {
+                $this->answered($url);
+                return;
+            }
+            if ($error instanceof SsrfGuardException && $error->ssrfCode !== 'SSRF_DNS') {
+                return;
+            }
+            $host = self::hostOf($url);
+            $this->misses[$host] = (isset($this->misses[$host]) ? $this->misses[$host] : 0) + 1;
+        }
+    }
+}
+
 // Fetch a remote file via SsrfGuard::safeGuzzleRequest (SSRF-guarded,
 // redirects re-validated per hop, IP pinned, byte-capped) and stage it under
 // the bulk-import root. Reuses the caller's Guzzle $client. Returns the
 // absolute staged path, or false on any fetch/write failure, an over-cap
 // body, or an empty body (the file is simply skipped).
+// $offline (HAXCMSOfflineHosts) is shared by the files of one import: once its
+// host has not answered several times in a row, the rest of that host's files
+// are skipped at once, so a website that is gone does not hold the import for
+// a timeout per image (haxtheweb/issues#3585).
 if (!function_exists('haxcms_import_stage_remote_file')) {
-    function haxcms_import_stage_remote_file($client, $url, $relPath) {
+    function haxcms_import_stage_remote_file($client, $url, $relPath, $offline = null) {
+        if ($offline !== null && $offline->gaveUpOn($url)) {
+            return false;
+        }
         $root = haxcms_import_get_staging_root();
         if ($root === false) {
             return false;
@@ -125,7 +175,13 @@ if (!function_exists('haxcms_import_stage_remote_file')) {
             $resp  = SsrfGuard::safeGuzzleRequest($client, 'GET', $url, array('max_bytes' => $maxBytes));
             $body  = (string) $resp->getBody();
         } catch (\Exception $e) {
+            if ($offline !== null) {
+                $offline->failed($url, $e);
+            }
             return false;
+        }
+        if ($offline !== null) {
+            $offline->answered($url);
         }
         return haxcms_import_stage_bytes($body, $relPath);
     }
