@@ -33,6 +33,7 @@ require_once __DIR__ . '/HAXCMSPluginRecords.php';
 require_once __DIR__ . '/HAXCMSSitePluginList.php';
 require_once __DIR__ . '/HAXCMSPluginFiles.php';
 require_once __DIR__ . '/HAXCMSPluginLocales.php';
+require_once __DIR__ . '/../HAXCMSVisitor.php';
 
 class HAXCMSPluginSystem
 {
@@ -585,6 +586,7 @@ class HAXCMSPluginSystem
         if (array_key_exists('user', $opts)) {
             $h->user = $opts['user'];
         }
+        $h->knowsVisitors = HAXCMSVisitor::known($GLOBALS['HAXCMS'] ?? null, $site);
         return $h;
     }
 
