@@ -29,6 +29,11 @@ Entry format:
 - Upgrade recipe: nothing for a plugin that lists the types it wants in `entities`. One that subscribes to `entity.*` with no `entities` list now also hears these: check `ctx.entityType` before reading fields, since settings are `{ id, values }`. A backend calls the hooks where a route saves, never in its storage layer, which also writes the plugin system's own records.
 - Fixture: `conformance/fixtures/fx-core-saves` with `conformance/core-saves.json`, run by each backend against its own API.
 
+### Gzipped tars, and Moodle backups (0.1.0 draft)
+- Change: spec/13 (`ctx.archive`, `files: [{ path, entry }]`). `archive.read`, `archive.list` and `archive.extract` open a gzipped tar as well as a zip, told apart by the first bytes, and core copies an importer's files out of either. `optional-plugins/importer-moodle` is the first to need it: a Moodle course backup (`.mbz`) is a gzipped tar unless the Moodle site is set to make zips (https://github.com/haxtheweb/issues/issues/3585).
+- Upgrade recipe: nothing for a plugin; one that takes `.zip` uploads may add `.tgz` to `uploads`. A backend reads gzipped tars in `ctx.archive` under the limits in spec/13 (`harness/tar.mjs` is the reference), and copies all of an importer's `entry` files in one pass (`extractArchiveEntries`), since each pass reads a tar from its start.
+- Fixture: `conformance/fixtures/fx-archive` with plat-027; `optional-plugins/importer-moodle/tests/cases/moodle.yaml`.
+
 ### Uploads that are no archive, and WordPress exports (0.1.0 draft)
 - Change: spec/13 (`ctx.upload.text`). A plugin could read an upload core saved to disk only when it was a zip. `upload.text` gives it one file from `input.files` as UTF-8 text. `optional-plugins/importer-wordpress` is the first to use it: a WordPress export file becomes a site, with the old site offline or not (https://github.com/haxtheweb/issues/issues/3585).
 - Upgrade recipe: nothing for a plugin. A backend adds `upload.text(source, { maxBytes })` to the context: `source` is a file entry, `{ name, upload }` or `{ name, data }`, never a path; over the limit or not UTF-8 is an error.

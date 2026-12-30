@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/Tar.php';
 // PHP side of the reference harness (harness/memory-backend.mjs). Reads one call as a JSON line on stdin, runs the
 // plugin's PHP method with a ctx that follows spec/13, and prints the result plus any state the call changed.
 // Calls whose effects other plugins must see at once go back to the harness as RPC lines while the method runs
@@ -159,7 +160,7 @@ class HarnessAssets {
   }
 }
 
-// ctx->archive->read: the same bounded zip reader in PHP (ZipArchive)
+// ctx->archive->read: the same bounded archive reader in PHP (ZipArchive)
 class HarnessArchive {
   const MAX_ENTRY_BYTES = 1073741824;
   const MAX_RATIO = 200;
@@ -177,13 +178,14 @@ class HarnessArchive {
       $path = $source['path'];
     } else {
       $bin = base64_decode((string) (is_array($source) ? ($source['data'] ?? '') : $source), true);
-      if ($bin === false || substr($bin, 0, 4) !== "PK\x03\x04") { throw new Exception('not a zip archive'); }
+      if ($bin === false) { throw new Exception('not a zip archive'); }
       $tmp = tempnam(sys_get_temp_dir(), 'hxz'); file_put_contents($tmp, $bin);
       $path = $tmp;
     }
     $h = @fopen($path, 'rb');
     $sig = $h ? fread($h, 4) : '';
     if ($h) { fclose($h); }
+    if (strncmp((string) $sig, "\x1f\x8b", 2) === 0) { return [null, $tmp, $path]; }
     if ($sig !== "PK\x03\x04") { if ($tmp) { @unlink($tmp); } throw new Exception('not a zip archive'); }
     $z = new ZipArchive();
     if ($z->open($path) !== true) { if ($tmp) { @unlink($tmp); } throw new Exception('zip archive has no central directory'); }
@@ -197,7 +199,8 @@ class HarnessArchive {
     if ($st['size'] > self::RATIO_FLOOR && $st['size'] > $st['comp_size'] * $ratio) { throw new Exception("zip entry {$st['name']} expands more than $ratio times; refused as a zip bomb"); }
   }
   public function read($source, $opts = []) {
-    list($z, $tmp) = $this->open($source, $opts);
+    list($z, $tmp, $path) = $this->open($source, $opts) + [2 => null];
+    if ($z === null) { try { return HarnessTar::read($path, $opts); } finally { if ($tmp) { @unlink($tmp); } } }
     $maxBytes = $opts['maxBytes'] ?? 100 * 1024 * 1024; $match = '/' . str_replace('/', '\/', $opts['match'] ?? '.*') . '/';
     try {
       $out = []; $total = 0;
@@ -217,7 +220,8 @@ class HarnessArchive {
   public function extract($source, $opts = []) { return harness_rpc('archive.extract', [$source, $opts]); }
   // names and expanded sizes only; nothing is decompressed
   public function list($source, $opts = []) {
-    list($z, $tmp) = $this->open($source, $opts);
+    list($z, $tmp, $path) = $this->open($source, $opts) + [2 => null];
+    if ($z === null) { try { return HarnessTar::read($path, $opts, true); } finally { if ($tmp) { @unlink($tmp); } } }
     $match = '/' . str_replace('/', '\/', $opts['match'] ?? '.*') . '/';
     try {
       $out = [];

@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-archive
+uuid: 5c1f3f5e-4a4b-4f0d-8f0e-7d2b6f9a1c58
+title: fx-archive (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [upload], uploads: [.tgz] }
