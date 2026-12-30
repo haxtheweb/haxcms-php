@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Adding to a page is not overwriting it (0.1.0 draft)
+- Change: spec/13 (Calling). The log says when a later plugin overwrites a field an earlier one set. In a `render.*` hook it no longer says so for `content`, which every plugin changes in turn, or for `head` and `body` when what was there is still there: with Glossary and Page feedback both on, it was two lines for every page view (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: nothing for a plugin. A backend with an engine of its own applies the same rule (`buildsOn` in `harness/memory-backend.mjs`).
+- Fixture: `optional-plugins/page-feedback/tests/cases/page-feedback.yaml` (page-feedback-015); hooks-016 still holds.
+
 ### A form on a plugin's screen (0.1.0 draft)
 - Change: `form` in `schema/admin-screen.schema.json` and spec/07 (7.1a). A screen drawn by the workbench can now add or change one record: fields with their values and one button that sends them to an operation. What is typed is kept when the answer is refused, and is never in the address. Glossary (`optional-plugins/glossary` 0.2.0) is the first to use it: its terms could only be added over the API (https://github.com/haxtheweb/issues/issues/3596).
 - Upgrade recipe: nothing for a plugin. One that wants a form adds a `form` block whose `operation` takes the fields' values in its body; to change a record, a table's `rowAction` sets a query value and the form names it in `param`. The workbench must know the block, so it ships in the same HAX release.

@@ -397,3 +397,16 @@
         expect: { status: 200, body: { changed: 1, message: "1 marked as handled" } }
       - call: { operation: pageFeedbackScreen }
         expect: { status: 200, notContains: ["a typo"] }
+- id: page-feedback-015
+  title: "adding to a page another plugin also adds to is not called overwriting"
+  hook: render.after.content
+  given: "Glossary marks a term, then the prompt is added after the content"
+  when: "a page renders"
+  then: "both are there, and the log has no warning: there would be one for every page view"
+  run:
+    with: [optional-plugins/glossary]
+    settings: { showOnEveryPage: true }
+    records: { page: [{ id: p1, title: One, content: "<p>API</p>" }], glossaryTerm: [{ uuid: t1, term: API, definition: "How programs talk", aliases: [] }] }
+    steps:
+      - render: { page: { id: p1, content: "<p>API</p>" } }
+        expect: { contains: ["<vocab-term", "<page-feedback "], log: { notContains: ["overwrote"] } }
