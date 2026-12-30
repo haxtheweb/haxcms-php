@@ -252,4 +252,33 @@ class BoundedZipTest extends TestCase
         $this->assertSame(400, $result['code']);
         $this->assertMatchesRegularExpression(self::BUDGET_MESSAGE, (string) json_encode($result['data']));
     }
+
+    /** ctx->upload->text (haxtheweb/issues#3585): an uploaded file that is no archive, whole or not at all */
+    public function testAnUploadIsReadAsTextAndAPathNever(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'hxu');
+        file_put_contents($file, "\xEF\xBB\xBFcaf\u{e9}");
+        $id = HAXCMSPluginEngine::registerUpload($file);
+        $this->assertSame("caf\u{e9}", HAXCMSPluginEngine::readUploadText(['name' => 'a.xml', 'upload' => $id]));
+        $this->assertSame('hi', HAXCMSPluginEngine::readUploadText(['name' => 'a.xml', 'data' => base64_encode('hi')]));
+        $refused = [
+            [['upload' => $id], ['maxBytes' => 7], 'the uploaded file is larger than 7 bytes'],
+            [['data' => base64_encode("\xFF\xFE")], [], 'the uploaded file is not UTF-8 text'],
+            [['path' => $file], [], 'upload.text takes a file from input.files'],
+            [$file, [], 'upload.text takes a file from input.files'],
+        ];
+        // a path beside a handle is not read either
+        $this->assertSame('hi', HAXCMSPluginEngine::readUploadText(['path' => $file, 'data' => base64_encode('hi')]));
+        $refused[] = [['upload' => 'nobody'], [], 'the uploaded file is no longer available'];
+        foreach ($refused as list($source, $opts, $why)) {
+            try {
+                HAXCMSPluginEngine::readUploadText($source, $opts);
+                $this->fail("read: $why");
+            } catch (RuntimeException $e) {
+                $this->assertSame($why, $e->getMessage());
+            }
+        }
+        HAXCMSPluginEngine::forgetUpload($id);
+        unlink($file);
+    }
 }

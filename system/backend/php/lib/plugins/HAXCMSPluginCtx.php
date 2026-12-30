@@ -335,6 +335,16 @@ class HAXCMSPluginCtxSites
     }
 }
 
+class HAXCMSPluginCtxUpload
+{
+    // an uploaded file that is no archive, as text: the file entry from input.files, [name, data] or [name, upload]
+    // (spec/13, upload.text)
+    public function text($source, $opts = [])
+    {
+        return HAXCMSPluginEngine::readUploadText($source, $opts);
+    }
+}
+
 class HAXCMSPluginCtxArchive
 {
     private $e;
@@ -444,6 +454,7 @@ class HAXCMSPluginCtx
     /** @var array|null who is using the site (id, displayName), for an operation that asks (spec/05); null elsewhere */
     public $visitor = null;
     public $archive;
+    public $upload;
     public $contracts;
     /** @var HAXCMSPluginTransaction */
     public $transaction;
@@ -482,6 +493,7 @@ class HAXCMSPluginCtx
         $this->log = new HAXCMSPluginCtxLog($e, $p->id);
         $this->hooks = new HAXCMSPluginCtxHooks($e, $p, $this->transaction);
         $this->archive = new HAXCMSPluginCtxArchive($e, $p);
+        $this->upload = new HAXCMSPluginCtxUpload();
         $this->contracts = new HAXCMSPluginCtxContracts($e);
         $this->config = new HAXCMSPluginCtxConfig($e, $this);
         $this->plugins = new HAXCMSPluginCtxPlugins($e);

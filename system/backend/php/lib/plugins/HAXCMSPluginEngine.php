@@ -3987,6 +3987,35 @@ class HAXCMSPluginEngine
         return ['bytes' => (string) base64_decode((string) $source)];
     }
 
+    /**
+     * ctx->upload->text (spec/13): an uploaded file as text, for one that is no archive (a WordPress export). $source
+     * is a file entry from input.files, [name, data] or [name, upload]. A file over maxBytes, or one that is not
+     * UTF-8, is refused, so both backends hand a plugin the same text or none; a byte order mark is left out.
+     */
+    public static function readUploadText($source, $opts = [])
+    {
+        $upload = is_array($source) ? ($source['upload'] ?? null) : null;
+        $data = is_array($source) ? ($source['data'] ?? null) : null;
+        if (!is_string($upload) && !is_string($data)) {
+            throw new RuntimeException('upload.text takes a file from input.files');
+        }
+        $maxBytes = $opts['maxBytes'] ?? self::ZIP_MAX_BYTES;
+        // Security (SEC-ROUTE): only the handle or the bytes go on, so a path a plugin writes into the entry is never read
+        $r = self::zipReader(is_string($upload) && $upload !== '' ? ['upload' => $upload] : ['data' => (string) $data]);
+        try {
+            if ($r['size'] > $maxBytes) {
+                throw new RuntimeException("the uploaded file is larger than $maxBytes bytes");
+            }
+            $text = (string) $r['read'](0, $r['size']);
+        } finally {
+            $r['close']();
+        }
+        if (preg_match('//u', $text) !== 1) {
+            throw new RuntimeException('the uploaded file is not UTF-8 text');
+        }
+        return strncmp($text, "\xEF\xBB\xBF", 3) === 0 ? substr($text, 3) : $text;
+    }
+
     /** Random access to an archive: [size, read(offset, length), close()]. */
     private static function zipReader($source)
     {
