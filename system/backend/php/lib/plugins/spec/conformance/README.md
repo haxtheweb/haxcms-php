@@ -21,6 +21,8 @@ Run them against the reference engine with the fixtures' Node code (`node confor
 
 Steps: `call` (operation, params, query, body, credentials), `fire` (hook, subject, previous, entity, transaction), `render` (page), `enable`, `disable`, `config` (plugin, values), `transaction` (nested steps). A case may instead `validate` a fixture folder and expect validator `errors`. `expect` keys are shared with plugin test cases (`harness/expect.mjs`): `status`, `body`, `subject`, `absent`, `contains`, `notContains`, `veto`, `message`, `marks`, `cached`, `status_of`, and `log` (`contains`, `notContains`, `order`, `count`).
 
+`core-saves.json` is for backends only: requests to core's own API that save a region, a template or a setting, with the status, the answer and exactly what the fixture `fx-core-saves` hears. The reference engine has no core API, so `run.mjs` does not run it; haxcms-nodejs (`test/unit/plugin-core-saves.test.cjs`) and haxcms-php (`tests/Unit/PluginCoreSavesTest.php`) do, with the plugin on and off.
+
 Run: `node conformance/run.mjs` (part of `npm test`). It runs against the in-memory reference harness (`harness/`); a backend runs the same cases through its own adapter (spec/13 section 9). Every executable case was checked by breaking the matching rule in the harness and watching it fail.
 
 Rule: a new hook or extension point adds cases here and an implementation in `conformance/reference/example` in the same change. Every spec change that alters behavior adds a case that fails before and passes after, and an entry in `spec/CHANGELOG.md`.

@@ -6,4 +6,6 @@ Every fixture with code ships both runtimes (`src/nodejs/index.js` and `src/php/
 
 Run: `node conformance/run.mjs` (also part of `npm test`).
 
+Saves core makes (`conformance/core-saves.json`): `fx-core-saves` logs what it hears about regions, templates, a theme's settings and the system settings, vetoes a record that says "forbidden" and hands back a changed one for "please-...".
+
 Shipped records and screens (entities-014 to entities-016, plat-022, and `tests/check-shipped-records.mjs`): `fx-records` defines an entity other plugins may ship records of, and `fx-ships` (depends on it, with three records that must be left out), `fx-ships-soft` (suggests it) and `fx-ships-unrelated` (names no plugin) ship them; `fx-screen` has a screen it draws itself.
