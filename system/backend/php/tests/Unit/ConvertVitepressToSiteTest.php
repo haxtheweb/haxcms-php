@@ -464,6 +464,7 @@ CONFIG;
         $this->assertSame('docs/chapter-1/lesson-one.md', $lesson['metadata']['vitepress']['path']);
         $this->assertSame('DMD 100 Book', $lesson['metadata']['vitepress']['workTitle']);
         $this->assertSame('https://example.edu/dmd-100-book/chapter-1/lesson-one', $lesson['metadata']['source']);
+        $this->assertSame(array('chapter-1/lesson-one.html', 'chapter-1/lesson-one'), $lesson['oldAddresses']);
         $this->assertNotSame('', $lesson['metadata']['vitepress']['accessed']);
     }
 

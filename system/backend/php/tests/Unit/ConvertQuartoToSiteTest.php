@@ -513,6 +513,7 @@ CONFIG;
         $this->assertSame('Ada Example', $setup['metadata']['quarto']['author']);
         $this->assertSame('Hands-On Widgets', $setup['metadata']['quarto']['workTitle']);
         $this->assertSame('https://example.org/widgets/setup.html', $setup['metadata']['source']);
+        $this->assertSame(array('setup.html', 'setup'), $setup['oldAddresses']);
         $this->assertArrayNotHasKey('source', $this->itemBySlug($items, 'going-further')['metadata']);
     }
 

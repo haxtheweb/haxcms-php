@@ -110,7 +110,7 @@ if (!function_exists('haxcmsImportConvertPloneToSite')) {
                 $slug = SiteRouteUtils::cleanSlug($title);
             }
 
-            $items[] = array(
+            $items[] = haxcmsImportKeepOldAddresses(array(
                 'id'          => SiteRouteUtils::generateUUID(),
                 'title'       => $title,
                 'order'       => $order++,
@@ -119,7 +119,7 @@ if (!function_exists('haxcmsImportConvertPloneToSite')) {
                 'contents'    => $content,
                 'description' => isset($result['description']) ? (string) $result['description'] : '',
                 'metadata'    => array(),
-            );
+            ), array(haxcmsImportPathOnSite($itemUrl, $baseUrl)));
         }
 
         SiteRouteUtils::sendFormattedResponse(

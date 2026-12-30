@@ -181,6 +181,14 @@ if (!function_exists('haxcmsImportConvertHaxcmsToSite')) {
                 $config = array('themeSettings' => array($element => $doc));
             }
 
+            // old addresses the site published redirects for
+            // (haxtheweb/issues#3580); a live HAXcms server doesn't serve the
+            // file, so there are none from there
+            $siteJson['items'] = SiteRedirects::carry(
+                $siteJson['items'],
+                haxcmsImportFetchJson($client, $base . '/_config/settings/redirects.json')
+            );
+
             $filename = (isset($siteJson['metadata']['site']['name']) && $siteJson['metadata']['site']['name'] !== '')
                 ? $siteJson['metadata']['site']['name']
                 : basename($path);

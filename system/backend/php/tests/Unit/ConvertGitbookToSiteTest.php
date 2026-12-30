@@ -227,6 +227,7 @@ class ConvertGitbookToSiteTest extends TestCase
         $this->assertSame(0, $chapter1['indent']);
         $this->assertSame('chapter1.md', $chapter1['slug']);
         $this->assertSame('content/chapter1.md', $chapter1['location']);
+        $this->assertSame(array('chapter1', 'chapter1.html'), $chapter1['oldAddresses']);
         // leading-slash image reference rewritten to files/assets/image.png
         $this->assertStringContainsString('src="files/assets/image.png"', $chapter1['contents']);
         $this->assertStringNotContainsString('src="/assets/image.png"', $chapter1['contents']);

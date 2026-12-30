@@ -345,6 +345,14 @@ if (!function_exists('haxcmsImportConvertDrupalToSite')) {
         return $candidate;
     }
 
+    // a node answers at its alias and at node/N (haxtheweb/issues#3580)
+    function haxcmsImportDrupalGetNodeAddresses($record)
+    {
+        $alias = $record['attributes']['path']['alias'] ?? '';
+        $nid = haxcmsImportDrupalGetNodeNid($record);
+        return array(is_string($alias) ? ltrim($alias, '/') : '', $nid > 0 ? 'node/' . $nid : '');
+    }
+
     function haxcmsImportDrupalFormatNodeMetadata($record, $sourceType, $base, $extra = array())
     {
         $attrs = is_array($record) && isset($record['attributes']) ? $record['attributes'] : array();
@@ -1477,6 +1485,7 @@ if (!function_exists('haxcmsImportConvertDrupalToSite')) {
             $item['metadata'] = haxcmsImportDrupalFormatNodeMetadata($record, 'drupal-node', $state['base'], array(
                 'inOutline' => true,
             ));
+            $item = haxcmsImportKeepOldAddresses($item, haxcmsImportDrupalGetNodeAddresses($record));
             $state['items'][] = $item;
             $state['consumed'][$nid] = true;
             $order += 1;
@@ -1683,7 +1692,7 @@ if (!function_exists('haxcmsImportConvertDrupalToSite')) {
                 $item['metadata'] = haxcmsImportDrupalFormatNodeMetadata($record, 'drupal-node', $discovered['base'], array(
                     'inOutline' => false,
                 ));
-                $items[] = $item;
+                $items[] = haxcmsImportKeepOldAddresses($item, haxcmsImportDrupalGetNodeAddresses($record));
                 $consumed[$nid] = true;
             }
         }

@@ -116,6 +116,34 @@ class HAXCMSSiteNewSiteTest extends TestCase
         $this->assertFileExists($this->siteDir() . '/files/.htaccess');
     }
 
+    // ---- the addresses imported pages had (haxtheweb/issues#3580) ----
+
+    public function testAnImportKeepsOldAddressesAndAKitBringsNone(): void
+    {
+        $item = array('title' => 'One', 'parent' => null, 'order' => 0, 'indent' => 0, 'content' => '<p>1</p>');
+        foreach (array('import' => 1, 'from-skeleton' => 0) as $structure => $count) {
+            $build = new stdClass();
+            $build->structure = $structure;
+            $build->type = 'test';
+            $build->items = array(
+                array('id' => 'one', 'slug' => 'one', 'oldAddresses' => array('2020/first.html', 'two')) + $item,
+                array('id' => 'two', 'slug' => 'two', 'oldAddresses' => 'not a list') + $item,
+            );
+            $name = 'moved-' . $structure;
+            $this->createSite($name, null, null, $build);
+            $file = $this->siteDir($name) . '/_config/settings/redirects.json';
+            $this->assertSame($count === 1, is_file($file), $structure);
+            if ($count === 1) {
+                $doc = json_decode(file_get_contents($file), true);
+                $this->assertSame('2020/first.html', $doc['redirects'][0]['from']);
+                $this->assertSame('one', $doc['redirects'][0]['item']);
+                $this->assertSame('import', $doc['redirects'][0]['source']);
+                $this->assertCount(1, $doc['redirects']);
+            }
+            $this->assertStringNotContainsString('oldAddresses', file_get_contents($this->siteDir($name) . '/site.json'));
+        }
+    }
+
     // ---- manifest core metadata scaffolding ----
 
     public function testNewSiteScaffoldsManifestCoreMetadata(): void

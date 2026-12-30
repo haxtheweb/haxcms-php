@@ -21,6 +21,7 @@ include_once dirname(__FILE__) . '/BoundedZip.php';
 include_once dirname(__FILE__) . '/stageRemoteFile.php';
 include_once dirname(__FILE__) . '/FileContentScanner.php';
 include_once dirname(__FILE__) . '/ThemeSettingsForm.php';
+include_once dirname(__FILE__) . '/SiteRedirects.php';
 
 class HAXCMSSiteZipException extends \Exception
 {
@@ -558,6 +559,11 @@ class HAXCMSSiteZip
                     $siteFiles[$formPath] = $staged;
                 }
             }
+            $redirects = $zip->getFromName($root . '_config/settings/redirects.json');
+            $siteJson['items'] = SiteRedirects::carry(
+                $siteJson['items'],
+                is_string($redirects) ? json_decode($redirects, true) : null
+            );
             $carried = self::readSiteConfig($zip, $root, $siteJson);
             if (count($formPaths) > 0 && isset($siteFiles[$formPaths[0]])) {
                 // which file is the form: the new site's theme names it once

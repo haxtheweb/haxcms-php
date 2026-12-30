@@ -166,7 +166,7 @@ if (!function_exists('haxcmsGitbookWalkUl')) {
                     'description' => '',
                     'metadata'    => array(),
                 );
-                $items[] = $item;
+                $items[] = haxcmsImportKeepOldAddresses($item, haxcmsImportBuiltPageAddresses($href, true));
             }
             $nestedUl = $node->getElementsByTagName('ul')->item(0);
             if ($nestedUl) {
