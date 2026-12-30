@@ -2299,12 +2299,12 @@ paths:
                   data:
                     $ref: "#/components/schemas/PerformanceSettingsData"
                 additionalProperties: true
+        "409":
+          $ref: "#/components/responses/PluginRefused"
         "400":
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
-        "409":
-          $ref: "#/components/responses/PluginRefused"
   /system/api/v1/configuration/schema-files/operations:
     post:
       tags:
