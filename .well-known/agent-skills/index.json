@@ -6,14 +6,14 @@
       "type": "skill-md",
       "description": "Read and navigate an existing HAXcms site from its portable files: site.json, pages/, files/, theme, basePath, wc-registry.json. Load FIRST when an agent lands on any HAXsite or deployment.",
       "url": "hax-site-structure/SKILL.md",
-      "digest": "sha256:60de8c1c930d28558d2463ef4a77386414ff3489f52712b89ead5f48b95dee89"
+      "digest": "sha256:82ed5d2e8223becccf0cd59b739cbfe5d0f352987b364d7a98fb8ee0c1ac66e3"
     },
     {
       "name": "hax-content-authoring",
       "type": "skill-md",
       "description": "Author HAX page HTML with valid HAX-capable web components and DDD attributes. Use when writing or editing pages/, choosing input, icon, button or media components, or creating pages via the hax CLI. Keeps content portable and editable in the HAX editor.",
       "url": "hax-content-authoring/SKILL.md",
-      "digest": "sha256:55094fdcc2abddf99e19c7aea31fafc169e4f51c279cb10a642d7f100cef886a"
+      "digest": "sha256:ab1be026c82ccb855d55ba234524e8c3db5ccb2efbdeec78a01bf186bd82f097"
     },
     {
       "name": "hax-managed-files",
