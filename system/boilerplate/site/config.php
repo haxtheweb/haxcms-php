@@ -1039,7 +1039,7 @@ HAXCMS_VIEW_TRANSITIONS;
             '@type' => 'SearchAction',
             'target' => array(
               '@type' => 'EntryPoint',
-              'urlTemplate' => rtrim((string) $siteUrlForStructuredData, '/') . '/x/search?search={search_term_string}',
+              'urlTemplate' => rtrim((string) $siteUrlForStructuredData, '/') . '/x/displays/search?search={search_term_string}',
             ),
             'query-input' => 'required name=search_term_string',
           ),
@@ -1301,7 +1301,9 @@ HAXCMS_VIEW_TRANSITIONS;
             return $item;
           }
         }
-        $this->pageNotFound = TRUE;
+        // search, tags and the other addresses under x/ that the front end draws
+        // itself are not missing (lib/HAXCMSInternalRoutes.php has the same list)
+        $this->pageNotFound = !in_array($path, array('x/displays/search', 'x/displays/tags', 'x/random', 'x/home', 'x/print'), TRUE);
         $blank = new stdClass();
         $blank->id = '';
         $blank->indent = 0;

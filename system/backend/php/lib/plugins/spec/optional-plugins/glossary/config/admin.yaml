@@ -1,0 +1,6 @@
+# Configure (Site Settings, Plugins) opens this screen: add, change and delete the site's terms.
+panel:
+  title: Glossary
+  group: Content
+screen:
+  operation: glossaryScreen

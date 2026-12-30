@@ -2,5 +2,7 @@
   "plugin.title": "የቃላት መፍቻ",
   "plugin.description": "የድረ-ገጹን የቃላት መፍቻ ይይዛል፣ እያንዳንዱንም ቃል በገጽ ላይ መጀመሪያ በሚታይበት ቦታ ያብራራል።",
   "plugin.staticFallback": "የታተሙ ገጾች እያንዳንዱን ትርጓሜ በገጹ ውስጥ ይይዛሉ፤ አገልጋይ የሚያስፈልገው የቃላት መፍቻውን ለማርትዕ ብቻ ነው።",
+  "admin.panel.title": "የቃላት መፍቻ",
+  "admin.panel.group": "ይዘት",
   "cli.list.summary": "የድረ-ገጹን የቃላት መፍቻ ዘርዝር"
 }

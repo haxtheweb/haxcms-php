@@ -109,7 +109,7 @@ class CustomCodePlugin {
    */
   public function customCodeGet($ctx) {
     $code = $this->saved($ctx);
-    return ['css' => $code['css'], 'js' => $code['js'], 'updated' => $code['updated'], 'maxBytes' => self::MAX_BYTES, 'off' => $ctx->site['url'] . '?custom-code=off'];
+    return ['css' => $code['css'], 'js' => $code['js'], 'updated' => $code['updated'], 'maxBytes' => self::MAX_BYTES, 'off' => '?custom-code=off'];
   }
 
   /**

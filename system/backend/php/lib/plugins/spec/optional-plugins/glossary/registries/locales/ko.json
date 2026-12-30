@@ -2,5 +2,7 @@
   "plugin.title": "용어집",
   "plugin.description": "사이트 용어집을 관리하고, 각 용어가 페이지에 처음 나오는 곳에서 뜻을 설명합니다.",
   "plugin.staticFallback": "게시된 페이지에는 각 정의가 페이지 안에 담깁니다. 용어집을 편집할 때만 서버가 필요합니다.",
+  "admin.panel.title": "용어집",
+  "admin.panel.group": "콘텐츠",
   "cli.list.summary": "사이트 용어집 나열"
 }

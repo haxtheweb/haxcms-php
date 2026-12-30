@@ -1,6 +1,6 @@
 id: custom-code-menu
 surface: site
 placement: siteMenu
-icon: hax:admin-code
+icon: hax:html-code
 label: Custom CSS and JavaScript
 action: { kind: screen }

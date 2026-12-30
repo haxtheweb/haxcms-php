@@ -2,5 +2,7 @@
   "plugin.title": "Glosarioa",
   "plugin.description": "Gunearen glosario bat gordetzen du eta termino bakoitza orri batean lehen aldiz agertzen den lekuan azaltzen du.",
   "plugin.staticFallback": "Argitaratutako orriek definizio bakoitza orriaren barruan daramate; glosarioa editatzeko bakarrik behar da zerbitzaria.",
+  "admin.panel.title": "Glosarioa",
+  "admin.panel.group": "Edukia",
   "cli.list.summary": "Zerrendatu gunearen glosarioa"
 }

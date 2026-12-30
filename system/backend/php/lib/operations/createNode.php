@@ -248,6 +248,18 @@ trait OperationsRouteCreateNode {
         ), $run);
       }
       else {
+        // a copy of a page visitors can't open, or can't find in the menu,
+        // starts out the same way unless the request says otherwise. Same
+        // rule in haxcms-nodejs (haxtheweb/issues#3596)
+        if (isset($nodeParams['node']['duplicate']) && ($source = $site->loadNode($nodeParams['node']['duplicate']))) {
+          $asked = isset($nodeParams['metadata']) ? (array) $nodeParams['metadata'] : array();
+          foreach (array('published' => false, 'hideInMenu' => true) as $flag => $kept) {
+            if (!array_key_exists($flag, $asked) && isset($source->metadata->{$flag}) && $source->metadata->{$flag} === $kept) {
+              $asked[$flag] = $kept;
+              $nodeParams['metadata'] = $asked;
+            }
+          }
+        }
         // generate a new item based on the site
         $item = $site->itemFromParams($nodeParams);
         // the outline is never deeper than MAX_MENU_DEPTH levels; a page under

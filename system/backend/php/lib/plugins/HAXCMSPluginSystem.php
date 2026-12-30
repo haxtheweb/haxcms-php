@@ -412,10 +412,13 @@ class HAXCMSPluginSystem
     /**
      * A site that lists a plugin missing or not running here (a site moved between a server and the browser, or a
      * plugin removed since): one warning per plugin in the log (spec/13 section 7a, spec/14), once per engine load.
-     * haxcms-nodejs writes the same words (pluginSystem.siteListWarnings).
+     * haxcms-nodejs writes the same words (pluginSystem.siteListWarnings). There the engine lives as long as the
+     * process; here every request loads one, so $seen, a file, remembers what was written: the same warnings are
+     * written again when they change, or on another day.
      */
-    public static function siteListWarnings($h, $name, array $own)
+    public static function siteListWarnings($h, $name, array $own, $seen = null)
     {
+        $lines = [];
         $ids = array_values(array_unique(array_map('strval', $own)));
         sort($ids, SORT_STRING);
         foreach ($ids as $id) {
@@ -429,9 +432,30 @@ class HAXCMSPluginSystem
                 $state = 'limited';
             }
             if ($state !== null) {
-                $h->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => 'site ' . $name . ' lists the plugin ' . $id . ', which is ' . $state . ' here'];
+                $lines[] = 'site ' . $name . ' lists the plugin ' . $id . ', which is ' . $state . ' here';
             }
         }
+        if (!$lines) {
+            return;
+        }
+        if ($seen !== null) {
+            $now = gmdate('Y-m-d') . ' ' . sha1(implode("\n", $lines));
+            if (is_file($seen) && @file_get_contents($seen) === $now) {
+                return;
+            }
+            // not writable: the warnings are written each time, as if nothing remembered them
+            @file_put_contents($seen, $now, LOCK_EX);
+        }
+        foreach ($lines as $line) {
+            $h->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => $line];
+        }
+    }
+
+    /** Where siteListWarnings remembers what it wrote for the site in $dir; null without a cache directory. */
+    private static function siteListSeen($dir)
+    {
+        $config = isset($GLOBALS['HAXCMS']) ? (string) ($GLOBALS['HAXCMS']->configDirectory ?? '') : '';
+        return $config !== '' && is_dir($config . '/cache') ? $config . '/cache/site-list-' . sha1((string) $dir) . '.txt' : null;
     }
 
     private static function rootOf(array $opts)
@@ -576,7 +600,7 @@ class HAXCMSPluginSystem
                 // HAXiam, so a plugin that needs one cannot be turned on here
                 'lacks' => self::deploymentLacks(),
             ]);
-            self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own']);
+            self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own'], self::siteListSeen($dir));
             foreach ($carried['warnings'] as $text) {
                 // a log entry, not an API message: it is never sent to a client
                 $h->log[] = ['level' => 'warn', 'plugin' => 'core', 'message' => $text];

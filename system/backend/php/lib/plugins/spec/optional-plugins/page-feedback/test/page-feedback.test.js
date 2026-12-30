@@ -187,3 +187,37 @@ describe("page-feedback", () => {
     await aTimeout(0);
   });
 });
+
+describe("page-feedback-mount", () => {
+  let theme;
+  let mount;
+  const prompts = () => Array.from(theme.querySelectorAll("page-feedback"));
+
+  beforeEach(async () => {
+    await import("../frontend/dist/page-feedback-mount.js");
+    theme = await fixture(html`<div><p>The page.</p></div>`);
+    const item = { id: "p1", metadata: {} };
+    globalThis.HAXCMS = { instance: { store: { themeElement: theme, activeId: "p1", activeItem: item, editMode: false } } };
+    mount = document.createElement("page-feedback-mount");
+    mount.setAttribute("data-config", JSON.stringify({ ...JSON.parse(CONFIG), everywhere: true }));
+    document.body.append(mount);
+    await waitUntil(() => prompts().length === 1, "the prompt is added to a page without one");
+  });
+  afterEach(() => {
+    mount.remove();
+    delete globalThis.HAXCMS;
+  });
+
+  it("takes its own prompt away when the page's content arrives with one", async () => {
+    const own = document.createElement("page-feedback");
+    theme.prepend(own);
+    await waitUntil(() => prompts().length === 1);
+    expect(prompts()[0]).to.equal(own);
+    expect(own.hasAttribute("data-config")).to.be.true;
+  });
+
+  it("adds the prompt again on a page whose content has none", async () => {
+    theme.replaceChildren(document.createElement("p"));
+    await waitUntil(() => prompts().length === 1);
+  });
+});

@@ -8,7 +8,7 @@
   "gizmo": {
     "title": "Pokémon card",
     "description": "A Pokémon as an interactive card that flips to show its stats, from PokeAPI",
-    "icon": "icons:style",
+    "icon": "image:style",
     "color": "red",
     "tags": [
       "Content",

@@ -2,5 +2,7 @@
   "plugin.title": "Fjalorth",
   "plugin.description": "Mban një fjalorth të sajtit dhe shpjegon çdo term aty ku shfaqet për herë të parë në një faqe.",
   "plugin.staticFallback": "Faqet e publikuara e mbajnë çdo përkufizim brenda faqes; vetëm redaktimi i fjalorthit kërkon serverin.",
+  "admin.panel.title": "Fjalorth",
+  "admin.panel.group": "Përmbajtja",
   "cli.list.summary": "Listo fjalorthin e sajtit"
 }

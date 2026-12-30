@@ -232,6 +232,14 @@ class HAXCMSSiteMutationsTest extends TestCase
         $item = $this->site->loadNodeByLocation('no-such-page');
         $this->assertInstanceOf(JSONOutlineSchemaItem::class, $item);
         $this->assertTrue($this->site->lastPathLookupMiss);
+        $this->assertFalse($this->site->isInternalRouteRequest());
+        // the front end's own routes (haxcms-site-store.js internalRoutes); any other x/ address is missing
+        foreach (array('x/displays/search', 'x/displays/tags', '/x/print/') as $route) {
+            $this->site->loadNodeByLocation($route);
+            $this->assertTrue($this->site->isInternalRouteRequest(), $route);
+        }
+        $this->site->loadNodeByLocation('x/nope');
+        $this->assertFalse($this->site->isInternalRouteRequest());
     }
 
     public function testLoadNodeByLocationNullReturnsFirstItemForRootRequest(): void

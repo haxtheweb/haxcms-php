@@ -2,5 +2,7 @@
   "plugin.title": "Glosari",
   "plugin.description": "Menyimpan glosari laman dan menerangkan setiap istilah di tempat ia mula-mula muncul pada halaman.",
   "plugin.staticFallback": "Halaman terbitan membawa setiap takrifan di dalam halaman itu; hanya penyuntingan glosari memerlukan pelayan.",
+  "admin.panel.title": "Glosari",
+  "admin.panel.group": "Kandungan",
   "cli.list.summary": "Senaraikan glosari laman"
 }

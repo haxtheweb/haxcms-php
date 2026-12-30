@@ -2,5 +2,7 @@
   "plugin.title": "术语表",
   "plugin.description": "维护网站个术语表，每个术语辣页面上头一趟出现个辰光解释伊。",
   "plugin.staticFallback": "发布个页面里自家带每条解释；只有编辑术语表个辰光要用服务器。",
+  "admin.panel.title": "术语表",
+  "admin.panel.group": "内容",
   "cli.list.summary": "列出网站个术语表"
 }

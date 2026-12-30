@@ -1349,8 +1349,8 @@ export class QuickPoll extends DDDSuper(I18NMixin(LitElement)) {
                 : nothing
             }</span
           ><span class="num"
-            >${percent}% <span aria-hidden="true">·</span> ${counts[i]}
-            <span class="sr-only">${this.t.votes}</span></span
+            >${percent}% <span aria-hidden="true">·</span>
+            <span class="sr-only">${this.t.votes}:</span> ${counts[i]}</span
           >
         </li>`;
       })}

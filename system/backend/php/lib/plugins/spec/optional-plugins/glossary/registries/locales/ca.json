@@ -2,5 +2,7 @@
   "plugin.title": "Glossari",
   "plugin.description": "Manté un glossari del lloc i explica cada terme la primera vegada que apareix en una pàgina.",
   "plugin.staticFallback": "Les pàgines publicades porten cada definició dins de la mateixa pàgina; només per editar el glossari cal el servidor.",
+  "admin.panel.title": "Glossari",
+  "admin.panel.group": "Contingut",
   "cli.list.summary": "Llista el glossari del lloc"
 }

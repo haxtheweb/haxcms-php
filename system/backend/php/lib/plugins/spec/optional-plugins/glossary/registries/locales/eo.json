@@ -2,5 +2,7 @@
   "plugin.title": "Glosaro",
   "plugin.description": "Tenas glosaron de la retejo kaj klarigas ĉiun terminon tie, kie ĝi unue aperas sur paĝo.",
   "plugin.staticFallback": "Publikigitaj paĝoj enhavas ĉiun difinon ene de la paĝo; nur por redakti la glosaron necesas la servilo.",
+  "admin.panel.title": "Glosaro",
+  "admin.panel.group": "Enhavo",
   "cli.list.summary": "Listigi la glosaron de la retejo"
 }

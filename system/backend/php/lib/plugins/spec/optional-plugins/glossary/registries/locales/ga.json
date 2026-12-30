@@ -2,5 +2,7 @@
   "plugin.title": "Gluais",
   "plugin.description": "Coinníonn sé gluais don suíomh agus míníonn sé gach téarma san áit a bhfeictear den chéad uair é ar leathanach.",
   "plugin.staticFallback": "Tá gach sainmhíniú laistigh den leathanach foilsithe; ní theastaíonn an freastalaí ach chun an ghluais a chur in eagar.",
+  "admin.panel.title": "Gluais",
+  "admin.panel.group": "Ábhar",
   "cli.list.summary": "Liostaigh gluais an tsuímh"
 }

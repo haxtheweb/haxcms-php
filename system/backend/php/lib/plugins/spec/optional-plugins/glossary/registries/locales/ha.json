@@ -2,5 +2,7 @@
   "plugin.title": "Ƙamus na kalmomi",
   "plugin.description": "Yana adana ƙamus na kalmomin gidan yanar gizon kuma yana bayyana kowace kalma inda ta fara fitowa a shafi.",
   "plugin.staticFallback": "Shafukan da aka wallafa suna ɗauke da kowace ma'ana a cikin shafin; gyara ƙamus ɗin ne kaɗai ke buƙatar sabar.",
+  "admin.panel.title": "Ƙamus na kalmomi",
+  "admin.panel.group": "Abun ciki",
   "cli.list.summary": "Jera ƙamus ɗin gidan yanar gizon"
 }

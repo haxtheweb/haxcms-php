@@ -2,5 +2,7 @@
   "plugin.title": "Ordliste",
   "plugin.description": "Holder en ordliste for nettstedet og forklarer hvert begrep der det først dukker opp på en side.",
   "plugin.staticFallback": "Publiserte sider har hver definisjon innebygd i siden; bare redigering av ordlisten krever serveren.",
+  "admin.panel.title": "Ordliste",
+  "admin.panel.group": "Innhold",
   "cli.list.summary": "Vis nettstedets ordliste"
 }

@@ -2,5 +2,7 @@
   "plugin.title": "Uhlu lwamagama nezincazelo",
   "plugin.description": "Igcina uhlu lwamagama nezincazelo lwesayithi futhi ichaza igama ngalinye lapho liqala ukuvela khona ekhasini.",
   "plugin.staticFallback": "Amakhasi ashicilelwe aphatha incazelo ngayinye ngaphakathi ekhasini; ukuhlela uhlu lwamagama kuphela okudinga iseva.",
+  "admin.panel.title": "Uhlu lwamagama nezincazelo",
+  "admin.panel.group": "Okuqukethwe",
   "cli.list.summary": "Bhala uhlu lwamagama nezincazelo lwesayithi"
 }

@@ -76,3 +76,15 @@
         expect: { contains: ["<generator>HAXcms</generator>\n    <category>club</category>\n    <category>news</category>\n    <atom:link", "<description>x</description>\n      <category>R&amp;D</category>\n      <category>maps</category>\n      <guid>", "<description>y</description>\n      <category>art</category>\n      <category>history</category>\n      <guid>", "<description>z</description>\n      <guid>"], notContains: ["<category></category>", "art, history"] }
       - managed: atom.xml
         expect: { contains: ['<category term="R&amp;D" label="R&amp;D"/>', '<category term="maps" label="maps"/>', '<category term="art" label="art"/>', '<category term="history" label="history"/>'], notContains: ['term=""', "art, history"] }
+- id: feeds-006
+  title: "a site with no public address gets no feed"
+  hook: rebuild.after
+  given: "no Domain in site.json and no address for the deployment (ctx.site.hasUrl false)"
+  when: "rebuild"
+  then: "neither file is written, and llms.txt lists neither: every link in them would lead nowhere"
+  run:
+    hasUrl: false
+    records: { page: [{ id: a, title: A, slug: a, content: "x" }] }
+    steps:
+      - rebuild: {}
+        expect: { notContains: ["RSS feed", "Atom feed"] }
