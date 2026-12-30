@@ -355,7 +355,7 @@ class HAXCMSPasskeys
         if (!HAXCMSReauthentication::consume($haxcms, $user, self::CHALLENGE_REGISTER, $client['challenge'], $nowMs)) {
             return $invalid;
         }
-        return self::update($haxcms, function ($passkeys) use ($haxcms, $user, $party, $credential, $name, $nowMs, $der, $algorithm, $auth, $response) {
+        return self::update($haxcms, function ($passkeys) use ($user, $party, $credential, $name, $nowMs, $der, $algorithm, $auth, $response) {
             $mine = 0;
             foreach ($passkeys as $p) {
                 if ($p['id'] === $credential['id']) {
