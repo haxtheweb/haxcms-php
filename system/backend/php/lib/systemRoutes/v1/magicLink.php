@@ -10,6 +10,7 @@
  * returns {status, jwt} for JSON clients). Every failure is one generic 401.
  */
 include_once dirname(__FILE__) . '/../../MagicLinkService.php';
+include_once dirname(__FILE__) . '/../../HAXCMSReauthentication.php';
 include_once dirname(__FILE__) . '/../../HAXCMSApiMessageCodes.php';
 
 if (!function_exists('haxcmsMagicLinkEscape')) {
@@ -277,7 +278,11 @@ return function ($context) {
     if ($throttleBackend !== 'none') {
         $GLOBALS['HAXCMS']->loginThrottleDelete($rateKey);
     }
-    $GLOBALS['HAXCMS']->setRefreshTokenCookie($GLOBALS['HAXCMS']->getRefreshToken($result['user']));
+    $refreshToken = $GLOBALS['HAXCMS']->getRefreshToken($result['user']);
+    $GLOBALS['HAXCMS']->setRefreshTokenCookie($refreshToken);
+    // Security (SEC-REAUTH): this session may set a new password or change its
+    // passkeys for a while without the old ones (haxtheweb/issues#3505)
+    HAXCMSReauthentication::startRecovery($GLOBALS['HAXCMS'], $refreshToken, $nowMs);
     if (haxcmsMagicLinkWantsJson()) {
         // same response shape as session/login: JWT plus request tokens
         $body = is_array($context->body) ? $context->body : array();
