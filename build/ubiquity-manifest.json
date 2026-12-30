@@ -1,7 +1,7 @@
 {
   "files": {
     "THIRD_PARTY_LICENSES.md": ["44151e75c2d37220bd90d4fe6936a9be"],
-    "es6/build.js": ["345fe0dfe8ec629ac75360c77ac3a5f5", "d86d38bc70417ffc9944f010216e9c76"],
+    "es6/build.js": ["1f58b24742bf5a39bb98f12ef3e231b8", "35b1ee72ea1926332d3bb1cf56085d0f"],
     "es6/dist/app.js": ["b61a3810b56a6ff9840e2b26615a24b6", "baa22b4f634b4b8e29868da831f2cd6f"],
     "es6/dist/build-cms.js": ["470999bd8e2768f575cb3cc17488cfb0", "9fc289757372d237c6955dae3dba9f59"],
     "es6/dist/build-full.js": ["744b4a0cc1a20e72653f8c4fef576b0b", "ff7435e9fe31c7ec4c703b8cda207976"],
@@ -381,7 +381,7 @@
     "@haxtheweb/a11y-details": {
       "files": {
         "a11y-details.js": ["1539c91badc20c0162750a708f806620", "92c75a8b2d1ecb8f344d64d533b64d13"],
-        "lib/a11y-details.docs.json": ["5fa7bf611e59738a8b471b46a713e8e3", "5fa7bf611e59738a8b471b46a713e8e3"],
+        "lib/a11y-details.docs.json": ["3147354556750f933c6ed671361737ce", "3147354556750f933c6ed671361737ce"],
         "lib/a11y-details.haxProperties.json": ["0affa1037099ea18381c6a462e67c823", "0affa1037099ea18381c6a462e67c823"],
         "lib/a11y-details.motion.json": ["43ca4df0511035fb61cace09c4f8f7f3", "43ca4df0511035fb61cace09c4f8f7f3"],
         "locales/a11y-details.af.json": ["c41a1c806ea08d4e94ddbfc710b25472", "c41a1c806ea08d4e94ddbfc710b25472"],
@@ -596,7 +596,7 @@
     "@haxtheweb/a11y-figure": {
       "files": {
         "a11y-figure.js": ["d509aa73c3cbdcc91a9d2b1ebe5c62a4", "290c165b7f2651ae7ec1694aec02ad8f"],
-        "lib/a11y-figure.docs.json": ["420bcf23f808eef2969e77ceec992421", "420bcf23f808eef2969e77ceec992421"],
+        "lib/a11y-figure.docs.json": ["46c9e0d40432fccded7f3b2ce2917224", "46c9e0d40432fccded7f3b2ce2917224"],
         "lib/a11y-figure.haxProperties.json": ["afe7012e81bfbe886d49e213f0b00402", "afe7012e81bfbe886d49e213f0b00402"],
         "lib/a11y-figure.motion.json": ["cbf45493116d1d5c449ce0becdeec51b", "cbf45493116d1d5c449ce0becdeec51b"],
         "locales/a11y-figure.haxProperties.af.json": ["f331500148dfe1e98cb519bb43f831ae", "f331500148dfe1e98cb519bb43f831ae"],
@@ -1026,7 +1026,7 @@
     "@haxtheweb/a11y-gif-player": {
       "files": {
         "a11y-gif-player.js": ["23a0ca008670d65aad4ff5adc06659cd", "39d0b5fb961ec6724688df49116c5801"],
-        "lib/a11y-gif-player.docs.json": ["9e51ea70cd925bb3223aed17b7506dd1", "9e51ea70cd925bb3223aed17b7506dd1"],
+        "lib/a11y-gif-player.docs.json": ["41ab812b98edde4e2a164daf47c2389b", "41ab812b98edde4e2a164daf47c2389b"],
         "lib/a11y-gif-player.haxProperties.json": ["840cf9be060978d782423c5b4f5c9a0a", "840cf9be060978d782423c5b4f5c9a0a"],
         "lib/a11y-gif-player.motion.json": ["2b31a394a5d19b84b116ec07da439383", "2b31a394a5d19b84b116ec07da439383"],
         "lib/hax-logo-spin.gif": ["402277bea803927d082cc0ac24080a5c", "402277bea803927d082cc0ac24080a5c"],
@@ -1246,7 +1246,7 @@
         "lib/a11y-media-button.js": ["38c85b473b166005bffd081245a30007", "3a8e088c130d0c9aec654fee0f67fcad"],
         "lib/a11y-media-fallback.js": ["51d2c3f5e5481fa4a13df42f7dab70f4", "ae10b1bf084ea27b315aabc5dd129644"],
         "lib/a11y-media-play-button.js": ["dbc8c039bea8dd04f4139c210d3fd756", "973d8fabecaf5586fd55fe6e645824c4"],
-        "lib/a11y-media-player.docs.json": ["f9ec47349b831c3fcc3c62276d09b48e", "f9ec47349b831c3fcc3c62276d09b48e"],
+        "lib/a11y-media-player.docs.json": ["ac05c40b469b7b1afd6ea550c88a855d", "ac05c40b469b7b1afd6ea550c88a855d"],
         "lib/a11y-media-player.motion.json": ["18245a63fce695b418d1eb5f5f38f7a9", "18245a63fce695b418d1eb5f5f38f7a9"],
         "lib/a11y-media-state-manager.js": ["84b24103312aad380fac2fedc4c7604f", "8504491524fcad57d740cbcd5d908127"],
         "lib/a11y-media-transcript-cue.js": ["9a368188f4fd169a163645bd7846c9ed", "829fad50d44c0f438879f9bc9848f963"],
@@ -1699,7 +1699,7 @@
     "@haxtheweb/accent-card": {
       "files": {
         "accent-card.js": ["bcbcc67739699838c53f09b13f939c1f", "6290b6c5a4e359e0a795e15f33e67893"],
-        "lib/accent-card.docs.json": ["8b326f9a9322cad82d416a45af36c75f", "8b326f9a9322cad82d416a45af36c75f"],
+        "lib/accent-card.docs.json": ["684d2c747d133289a9f83a44e89b041a", "684d2c747d133289a9f83a44e89b041a"],
         "lib/accent-card.haxProperties.json": ["36a069e9b9f47f0b838cfd8f2525574b", "36a069e9b9f47f0b838cfd8f2525574b"],
         "lib/accent-card.motion.json": ["251d68dc97d1b19a15f05475d7252bda", "251d68dc97d1b19a15f05475d7252bda"],
         "locales/accent-card.af.json": ["758e6fbd08223152fdd12c791af3b2a0", "758e6fbd08223152fdd12c791af3b2a0"],
@@ -1914,7 +1914,7 @@
     "@haxtheweb/aframe-player": {
       "files": {
         "aframe-player.js": ["0e2c4d1c512b5533b8a2c8fda3100331", "15c64ed8171cc0e3bdf7503eb7be3e99"],
-        "lib/aframe-player.docs.json": ["f608886e27007e63bbf8e94bc0190072", "f608886e27007e63bbf8e94bc0190072"],
+        "lib/aframe-player.docs.json": ["8f7d87eec3e8789eaf3619ecfdc1fb35", "8f7d87eec3e8789eaf3619ecfdc1fb35"],
         "lib/aframe-player.haxProperties.json": ["26f71ad43452271a925cb0c17c3bc747", "26f71ad43452271a925cb0c17c3bc747"],
         "lib/aframe-player.motion.json": ["e2e403201beb71db7b1711e3246b00fc", "e2e403201beb71db7b1711e3246b00fc"],
         "locales/aframe-player.haxProperties.af.json": ["bdd216f5fbe00a472659f96d38132d8d", "bdd216f5fbe00a472659f96d38132d8d"],
@@ -2262,7 +2262,7 @@
         "app-hax.js": ["0d3a5ec03e8f96853d5329eceec3d0a9", "cc02fba7336147207887b8a3b407873f"],
         "lib/app-hax-theme.js": ["f7513e530d4d6341610162b272524c03", "b7aacda6e31f89656dd4a0e916b74eb4"],
         "lib/app-hax.create-site.motion.json": ["d83a10cd2657ad2b9cf7043bc2e8ae33", "d83a10cd2657ad2b9cf7043bc2e8ae33"],
-        "lib/app-hax.docs.json": ["0212c63c0e5bde21cb2adcca8c0e80cd", "0212c63c0e5bde21cb2adcca8c0e80cd"],
+        "lib/app-hax.docs.json": ["80dc487eeb1c6c8748153ea0680dd217", "80dc487eeb1c6c8748153ea0680dd217"],
         "lib/app-hax.motion.json": ["f9c385207f9d017f62dc301264ec099f", "f9c385207f9d017f62dc301264ec099f"],
         "lib/app-hax.settings.motion.json": ["502220fa37b703632c80c71fc28181fc", "502220fa37b703632c80c71fc28181fc"],
         "lib/app-hax.site-actions.motion.json": ["e1202fd8736e6e7df25cc966cae6c2d6", "e1202fd8736e6e7df25cc966cae6c2d6"],
@@ -2282,7 +2282,7 @@
         "lib/assets/images/scroll-button-DM.png": ["e4440db53e07d5302a2513643f98fa43", "e4440db53e07d5302a2513643f98fa43"],
         "lib/assets/images/scroll-button-LM.png": ["483c5ab8f638a48002c7b43892943522", "483c5ab8f638a48002c7b43892943522"],
         "lib/assets/images/world-of-tomorrow.webp": ["8ab8b800d61e0f81bc8e62c63c8ef930", "8ab8b800d61e0f81bc8e62c63c8ef930"],
-        "lib/v2/AppHaxBackendAPI.js": ["0362fe315a773aad4232ae5006d423f0", "859f6719a771e1fd5c0419fc2f9ae203"],
+        "lib/v2/AppHaxBackendAPI.js": ["b468d5942398d8b955a0768afcc24aa7", "a49490b11e2c4afc5e77daad05827598"],
         "lib/v2/AppHaxRouter.js": ["0955fb7aee12da19d2ee4d7f22a831c4", "8b7dc9d40daf5e9e8eebb89ca54e2db4"],
         "lib/v2/AppHaxStore.js": ["ddca6d4d751f1e14b59de6e8d79f7536", "ef32ebfad3242de47b6b30aee378b6df"],
         "lib/v2/HAXIAM_API_SPEC.md": ["381451d6e1c58f8f71cfe6dd85f29a23", "381451d6e1c58f8f71cfe6dd85f29a23"],
@@ -2314,7 +2314,7 @@
         "lib/v2/app-hax-site-details.js": ["05f608cb30bfbdd144dad4e9ef84b340", "4637333aa72616a20ab7270e00f46996"],
         "lib/v2/app-hax-site-download.js": ["4adacec7f909060080372d12d149cdf2", "cb7091bb062019d207b8662f7911efc2"],
         "lib/v2/app-hax-site-login.js": ["6aa9da29d7ef0de2389b6674de888c23", "10e514fe4eb24af7ba69a0d107bb86e4"],
-        "lib/v2/app-hax-system-api-registry.js": ["f9225c3ba27982d0e2cacef025ac886a", "d75f2a7f806e656f239bc6ee178a479b"],
+        "lib/v2/app-hax-system-api-registry.js": ["886547fb75cb97917baf93b02ada1e2f", "3eaa066519689e6070f76cc55db071cb"],
         "lib/v2/app-hax-toast.js": ["598c956035b2b4da6108e0c0a14d86a5", "96c14f6447e4f7b549ab432a9456acad"],
         "lib/v2/app-hax-use-case-filter.js": ["d74112d6c6b17f4d2d495be013bfb45c", "f09d93fc231d8988781dce740f7ecc70"],
         "lib/v2/app-hax-use-case.js": ["3168c774fee6ca4bf4102624c6fa3c68", "a14cfafd0f4e86d58f331e6468d260e8"],
@@ -4621,7 +4621,7 @@
     "@haxtheweb/audio-player": {
       "files": {
         "audio-player.js": ["bc1ca4b8d67ba6c5e2dd4e895486f80c", "c9ef1030c001c23bcf25e1301c092a3d"],
-        "lib/audio-player.docs.json": ["a379bbe8f18c7b009cdd78746a05d6e3", "a379bbe8f18c7b009cdd78746a05d6e3"],
+        "lib/audio-player.docs.json": ["f470cae24cb74470a490e596e8ab7ebd", "f470cae24cb74470a490e596e8ab7ebd"],
         "lib/audio-player.haxProperties.json": ["280e12034254b7f049632a7713256734", "280e12034254b7f049632a7713256734"],
         "lib/audio-player.motion.json": ["e1838101e0888940248180d8eecce0e6", "e1838101e0888940248180d8eecce0e6"],
         "lib/humans-plus-agents.mp3": ["fcdb994d7f1062072f20b4ff505d309d", "fcdb994d7f1062072f20b4ff505d309d"],
@@ -4734,7 +4734,7 @@
     "@haxtheweb/author-card": {
       "files": {
         "author-card.js": ["2bd1cbcf23b01d5bd29a89938ee3cecb", "6aadda48887aa9a5ee7e31f83b57baf1"],
-        "lib/author-card.docs.json": ["467fff36a3b76a2966082cd64fa23dc1", "467fff36a3b76a2966082cd64fa23dc1"],
+        "lib/author-card.docs.json": ["1c1feadcba9d6240e31849402a0c15df", "1c1feadcba9d6240e31849402a0c15df"],
         "lib/author-card.haxProperties.json": ["c8e662f93168845b61079e6fdd7e3cb7", "c8e662f93168845b61079e6fdd7e3cb7"],
         "lib/author-card.motion.json": ["ad7d0064cdb71c1f56282bd45d1dfcfa", "ad7d0064cdb71c1f56282bd45d1dfcfa"],
         "locales/author-card.af.json": ["a8c0e0e94dffc96cca2ed279ff0c2dc8", "a8c0e0e94dffc96cca2ed279ff0c2dc8"],
@@ -11560,7 +11560,7 @@
     "@haxtheweb/course-model": {
       "files": {
         "course-model.js": ["0fb1af447a4624d28e76f8cbcbb9ea1d", "2d89600094c141cd3711b4272c78ddc6"],
-        "lib/course-model.docs.json": ["d80066917e3b7df0c875dbea8a48bf71", "d80066917e3b7df0c875dbea8a48bf71"],
+        "lib/course-model.docs.json": ["f1dcd6d72f690cd219c3ecfd342ba004", "f1dcd6d72f690cd219c3ecfd342ba004"],
         "lib/course-model.haxProperties.json": ["4b9fa0f20d343f7f8e8e0b99c58c0f7a", "4b9fa0f20d343f7f8e8e0b99c58c0f7a"],
         "lib/course-model.motion.json": ["f1bc338e1a75e1a3b35e49bd3cdd5390", "f1bc338e1a75e1a3b35e49bd3cdd5390"],
         "lib/model-info.js": ["c9fad07e6a66c7519a4d7705f197df81", "0a238436a2e559d97ecbc8a5d29a08f3"],
@@ -13931,7 +13931,7 @@
     "@haxtheweb/date-card": {
       "files": {
         "date-card.js": ["b15670affdcacc71b40fbeb34ce72558", "9e046ea62c99550390762c545cfd5fe8"],
-        "lib/date-card.docs.json": ["65375d56bf9f2771b8dea3e96c267bdb", "65375d56bf9f2771b8dea3e96c267bdb"],
+        "lib/date-card.docs.json": ["e8efbd441f1abeccaeb1c8d467caa594", "e8efbd441f1abeccaeb1c8d467caa594"],
         "lib/date-card.haxProperties.json": ["5544ff06a16bf5cb6c2887cf596a7fa0", "5544ff06a16bf5cb6c2887cf596a7fa0"],
         "lib/date-card.motion.json": ["a57b813b65b80447a2c31517a12d235e", "a57b813b65b80447a2c31517a12d235e"],
         "lib/date-chip.js": ["36de5d9e40fbd76e048624ef204b1f24", "ee3c9be82ebeac3ade3bfcc5725f9c8f"],
@@ -15478,7 +15478,7 @@
         "lib/editable-table-filter.js": ["6e72c2c16230d584408f9ba85bcb30f3", "b2c0137b4d8c49844cad717e9b46cf77"],
         "lib/editable-table-sort.js": ["64adfb58667ce05d58331d0fe5be0070", "65d7449be8ecf9c363691d1f7e560934"],
         "lib/editable-table-styles.js": ["c29c8a2cc1b52b81b3628a745aabc453", "c9b1a02e1a6f545ebea270f80b7bbe13"],
-        "lib/editable-table.docs.json": ["1159aef0224e9d0138da2325ecf30995", "1159aef0224e9d0138da2325ecf30995"],
+        "lib/editable-table.docs.json": ["0c14df730e829e43386cc339fad84919", "0c14df730e829e43386cc339fad84919"],
         "lib/editable-table.haxProperties.json": ["c7e1a274d417a82b48f7f4334927f94d", "c7e1a274d417a82b48f7f4334927f94d"],
         "lib/editable-table.motion.json": ["5ff61a6a131406a0d68aa7dc1fe35176", "5ff61a6a131406a0d68aa7dc1fe35176"],
         "locales/editable-table-display.af.json": ["1f338bc58d483e483b40957d2923678a", "1f338bc58d483e483b40957d2923678a"],
@@ -16018,7 +16018,7 @@
     "@haxtheweb/event-badge": {
       "files": {
         "event-badge.js": ["40e56ec2a6127515759842abf6e274e3", "a0ad5958c9eb8a01351a57751c6409ad"],
-        "lib/event-badge.docs.json": ["708026f50da5dc17a3a8063126cac1ab", "708026f50da5dc17a3a8063126cac1ab"],
+        "lib/event-badge.docs.json": ["0a93d38dbc3514832d4c2f03bcb09c01", "0a93d38dbc3514832d4c2f03bcb09c01"],
         "lib/event-badge.haxProperties.json": ["ec65f8a72aa222a599e151a75b9a1dea", "ec65f8a72aa222a599e151a75b9a1dea"],
         "lib/event-badge.motion.json": ["5850fbeb3aa56ab77be9a5f79f46bdb5", "5850fbeb3aa56ab77be9a5f79f46bdb5"],
         "locales/event-badge.haxProperties.af.json": ["b2be59baac518201215e5e258ca447f2", "b2be59baac518201215e5e258ca447f2"],
@@ -16701,7 +16701,7 @@
         "lib/flash-card-prompt-img.js": ["2e337e0a6df6b0c12d878bf57fddd6ba", "90d065e18e5bcf86f1c1f20cfa0f6ff5"],
         "lib/flash-card-set.haxProperties.json": ["d3020d5dc1949104ebb196b8dafdbec6", "d3020d5dc1949104ebb196b8dafdbec6"],
         "lib/flash-card-set.js": ["2c23df3453473fe7e9f62dcb0667c59e", "7ca56a13ba7f88e7a67d2395f649c5f4"],
-        "lib/flash-card.docs.json": ["8242b757724a5b334f5f0e856ce3d4d3", "8242b757724a5b334f5f0e856ce3d4d3"],
+        "lib/flash-card.docs.json": ["191c4ce7af09a0fc07a74045d2e28952", "191c4ce7af09a0fc07a74045d2e28952"],
         "lib/flash-card.haxProperties.json": ["e2eb456bedbcb8731923f6c4987c70f9", "e2eb456bedbcb8731923f6c4987c70f9"],
         "lib/flash-card.motion.json": ["27e6167fa51ee57b5cd60179f1837e70", "27e6167fa51ee57b5cd60179f1837e70"],
         "locales/flash-card-answer-box.af.json": ["b2e38b97f4d8631e819b412d3a004686", "b2e38b97f4d8631e819b412d3a004686"],
@@ -19758,7 +19758,7 @@
     "@haxtheweb/h5p-element": {
       "files": {
         "h5p-element.js": ["12163fecda8273998136c197cf15fd6e", "e207ca3b74f9f0f388edbe6cbb37bdd5"],
-        "lib/h5p-element.docs.json": ["794ba4a693c40fb9da3d7e007e9250de", "794ba4a693c40fb9da3d7e007e9250de"],
+        "lib/h5p-element.docs.json": ["3418d2e87e3a278909a5112edeb5df66", "3418d2e87e3a278909a5112edeb5df66"],
         "lib/h5p-element.haxProperties.json": ["7d95348957857f57ba54a674786cb353", "7d95348957857f57ba54a674786cb353"],
         "lib/h5p-element.motion.json": ["9025d954c4bed8c1ab43f5f2fa96a83c", "9025d954c4bed8c1ab43f5f2fa96a83c"],
         "lib/h5p-l10n.js": ["b4f21a168178b15f10d39d2d0d9516f4", "fbbbfb05fcd16d8fbdd6b1985a7f81ec"],
@@ -28198,9 +28198,10 @@
         "lib/core/admin/haxcms-admin-add-area.js": ["cd0c079d330d949e429c4801a61cb974", "94b6283a99e745cae4c6e550dd638fcd"],
         "lib/core/admin/haxcms-admin-confirm.js": ["9242153630413b61aec271dc832aa3b0", "eb15739c5f99e86623041145cda71e0e"],
         "lib/core/admin/haxcms-admin-move-files.js": ["fe4b7e228c078eae3d3a1e3d6a995217", "d62aee0e1dcfa13a2cb8e9c3ac16193b"],
+        "lib/core/admin/haxcms-admin-reauthenticate.js": ["4776adf1bf95d77ea1c44d50299ec79b", "990c4901e04cacda58465051cf659e2b"],
         "lib/core/admin/haxcms-admin-schema-field.js": ["c597e02425d46017ec5f7147f500e78f", "2f2dd4226ab93f67bddd8d30001c2e0a"],
-        "lib/core/admin/haxcms-site-admin.js": ["e7e71d1772cb03b1c7f943c14df05798", "d7951510227e65ce5ad7251f51d26f83"],
-        "lib/core/admin/site-admin-sections.js": ["6ea9c8b4954cf1380cc39e33190bbef0", "37b7f68b98b0ae02db5f15a755e46db4"],
+        "lib/core/admin/haxcms-site-admin.js": ["e4f824e115c3fdd6449bc0a4f48eaa08", "3aa6bf364266cccc3c72860bf465d6fd"],
+        "lib/core/admin/site-admin-sections.js": ["5b79c58a61521aa0ef8408b7b1c6c88a", "03d17d7dccd399d0567e9310e213a971"],
         "lib/core/backends/haxcms-backend-beaker.js": ["0ad8b6c72bbd363d8499686cd434cf5e", "bac661b232ae2f39d24b5c2f9bdb1f92"],
         "lib/core/backends/haxcms-backend-demo.js": ["927434f15538f9e5aa18b0cba083f8af", "ad5f9661c2f2fd06e0b17baf5f676885"],
         "lib/core/backends/haxcms-backend-nodejs.js": ["6c85a2db21e87fe5a1111f8a0e816367", "097228195193f74e0849179c174c07e1"],
@@ -28220,22 +28221,23 @@
         "lib/core/haxcms-outline-import-dialog.js": ["49a5062621907f2b55ecc71f1971c45e", "f25cd757b68b23d97789d58bd51b820c"],
         "lib/core/haxcms-page-revisions-dialog.js": ["025ed3004cad40f6a2c2797d420a08e0", "de9eef66de126a22851a67f2156f4a64"],
         "lib/core/haxcms-reading-progress.js": ["d12b901f418f47ce509c5f3a2ce7ce86", "1f4bcf8dea5524ba5e46c66abd3259a9"],
-        "lib/core/haxcms-regions-admin.js": ["8147f1bec7b2518461914812138a71fb", "f82794433e77e0a43aaffebdc6a27756"],
+        "lib/core/haxcms-redirects-admin.js": ["f7084625bbf9d44b5816c0a2b0762984", "91d40b12b27989f0aa8be3e0b858eba6"],
+        "lib/core/haxcms-regions-admin.js": ["4f269acdb496be782f52b731875e173f", "c8e4a0386cef89c35a2aa3c2b3308f59"],
         "lib/core/haxcms-seo-admin-dialog.js": ["223e531788566725cd8873d0342b5012", "23a1e974ee386083a65718fc3b0a2f13"],
         "lib/core/haxcms-site-audits.js": ["3d2f586096a6589b38a18490c027149c", "c25659c7dc5b8d6c0a581c5b9ce48ac8"],
         "lib/core/haxcms-site-builder.js": ["c8070a2a097cf67483fe92aaa47818f5", "67986b8d9b95dcf095a96178c771ba07"],
         "lib/core/haxcms-site-dashboard.js": ["d22a5a8bba095428975bb65be523023f", "3e41e44ff756e1a8f6460330b2e9576a"],
         "lib/core/haxcms-site-details-dialog.js": ["e58f098d700a5e0106fa828da5ef37b2", "c3a0a03a05cc837aab41f2cb19962130"],
-        "lib/core/haxcms-site-editor-ui.js": ["116357608978ad1b935a0cf9c3e31b99", "99667b632aa015b2b5da87d6f88fca1b"],
-        "lib/core/haxcms-site-editor.js": ["d2a02afc24a1c207ad6d248bca6809c5", "7cda7ceb0f6ef3d6816385aa596e01db"],
+        "lib/core/haxcms-site-editor-ui.js": ["8b30035842f4a267bf2ca648f73e42e0", "ca3e19139d4ce018239c768a4d2ff0b5"],
+        "lib/core/haxcms-site-editor.js": ["9a237538d9ddc0821dbf7274a7167024", "799db4b67d2ede9b5c372f256e5f4786"],
         "lib/core/haxcms-site-import-export-dashboard.js": ["d1df9eb211b930e392cc3c12d1157522", "dc66a5f869f5f76d6a0d736bb00cf237"],
-        "lib/core/haxcms-site-router.js": ["36857b6f2773584fe5f8b103e05fe115", "d0c426e7b39413108f556595619de466"],
+        "lib/core/haxcms-site-router.js": ["8c193da9c1dcaa7ecc863819f40568fb", "9d9a1e9b0d6cc27a121e002e46c2c0b5"],
         "lib/core/haxcms-site-settings-dashboard.js": ["ba5aae16a260510c353e3506ede1ff3d", "3f86c8f858f88ab1c2be411028bbf89d"],
         "lib/core/haxcms-site-store.js": ["194d822a3ab452cc87d12a751b132993", "095efce40049c7df219b427bc744cea6"],
         "lib/core/haxcms-theme-browser.js": ["79c5fe84934ba97af89452a4c6f3e149", "6a85d65da560c9af526cd7732af02bbb"],
         "lib/core/haxcms-theme-picker.js": ["f9d58b4a5abd2411d92abd72ed1a1d86", "86c8d5b02e99f031e957f2f6372507bd"],
         "lib/core/haxcms-toast.js": ["df3ceec251b47983498f5fd27580a45f", "ae0efbdc66a0fb76eec4cdb952a3cbd6"],
-        "lib/core/haxcms-trash-dialog.js": ["7d4248736154c9cd60756aeac902bda1", "6ad968438635573e1ca59e167661ea04"],
+        "lib/core/haxcms-trash-dialog.js": ["8f37ae58a6362637ee80e2d08c6bbf95", "4a4dd6699121f0d7c082501121c9c116"],
         "lib/core/insights/haxcms-site-reports.js": ["f7835af8acd947c631bae699c57aee17", "ea3e06892d70d211820ec6caab9285e0"],
         "lib/core/insights/insights-analyzer.js": ["7e3bb5c4b3d2707f73dfec1b30f3d053", "4f19fd977ef659f53d72fd99f5d808e6"],
         "lib/core/insights/insights-block-editor.js": ["b4acc3df06459bfd6c50df0d9f7d3a1d", "0f0b20b7dbc299e615c0d2e93844dfeb"],
@@ -28310,8 +28312,9 @@
         "lib/core/ui/haxcms-goggles-translate.js": ["411669f8684ca157e05b3bc488f4f809", "483c501086606900624475aa9d00b98c"],
         "lib/core/ui/haxcms-goggles-voice.js": ["5f2ca2c9e29e187e1990d0756f18454a", "679da6d2409b962dc65d4e6b74639b38"],
         "lib/core/ui/haxcms-goggles.js": ["7f5f4c1f90beb4d86b7fc4dd5a3c8196", "274ccc66dd67f0d019d1ff2786574574"],
-        "lib/core/ui/haxcms-my-settings.js": ["c6b222fd4ceb5285e587dc1f47d0849e", "af327de2bff017dae9e3b468fb7cbe23"],
+        "lib/core/ui/haxcms-my-settings.js": ["f0abe422e72be7b14e6a861577f1ae0e", "69170b98f757b15341c4a3b8238e05cf"],
         "lib/core/ui/haxcms-read-aloud-bar.js": ["8830ad225e1494af7813e341b16d0695", "a4695174306c10d12f0bd4bb46bf25f8"],
+        "lib/core/ui/haxcms-sign-in-settings.js": ["7d820f2dc061017595363fd7bee16e14", "c38155a8148dfd36afa2a71b35731365"],
         "lib/core/ui/haxcms-site-platform-ui.js": ["ed992cc6ceab2788b2b97ac9489fa02f", "1c40957c8ede0f49278e20803473b437"],
         "lib/core/ui/haxcms-site-plugins-ui.js": ["33571f2bbfccf93fbbc4a269d24efb37", "acc6f1c95b8c82cc286ecdee229e67d7"],
         "lib/core/ui/haxcms-theme-preview-panel.js": ["309dd5106aa7fb2cecb782f26c26c6ba", "a810f1072cd5471b11933b96695ed607"],
@@ -28334,7 +28337,7 @@
         "lib/core/utils/ExportPageProgram.js": ["6c59a67cbc9df73bb7befb2c331bd154", "6745b1c800104341e929eaadc6de3778"],
         "lib/core/utils/ExportSiteProgram.js": ["3162a7cb0d259f5f6579b9ffa74c5c7c", "4e09a1344c00cdc371374cb2d39b78a9"],
         "lib/core/utils/FocusNotObscured.js": ["271cb3a9348d92dde6a82f17f1e33847", "f909add85539d2cdcd44c96f0c4289fe"],
-        "lib/core/utils/HAXCMSApiMessages.js": ["1638c4fdf86edf24bcf28c9fbea13155", "e942956195dfd1f6f77568cbd4cbe6b5"],
+        "lib/core/utils/HAXCMSApiMessages.js": ["ea6d3ad13e5eb25c01f6378bf6ee47e7", "974adc9d2a74005773e77f35f6fa21f6"],
         "lib/core/utils/HAXCMSButton.js": ["37e93b54fd38e42b43336d6cebfe3a06", "1bc43a2931bc3b981337d84e394e7eea"],
         "lib/core/utils/HAXCMSDesignSystems.js": ["23cb2457eeb7653cc698acd7e00ff93c", "090f614c3fa5fa4b6fb91e3305731915"],
         "lib/core/utils/HAXCMSEditModeContentStyles.js": ["6f91fdf154734ccc39a52559a653c115", "dbef81455308e4a3a03dc344ef42085e"],
@@ -28372,17 +28375,19 @@
         "lib/core/utils/editor-artifacts.js": ["ea4ca3d720ddc1150a4bce6417de5314", "d717f17f60a40ce1fb8febe33e4068d6"],
         "lib/core/utils/example-restricted-skeleton.json": ["aae29dca5479c62cb69cc5cc44479aef", "aae29dca5479c62cb69cc5cc44479aef"],
         "lib/core/utils/export-file-name.js": ["a9cb5e8359c55b141c5d0068e08a6c12", "25a7f71040afbe86eb88cb98f8471420"],
+        "lib/core/utils/haxcms-account.js": ["8e33e350c20e8da63cc76447aef7e9a4", "30b0554099407fbb69ca02b7e25af8cd"],
         "lib/core/utils/haxcms-admin-helpers.js": ["a7425e5920db253ede0bc59fcd8bb070", "3e57dc09a14b79b8b2dabbd198be0b1a"],
         "lib/core/utils/haxcms-demo-files.js": ["d2713f3d67a2eb6b5527fcd0d2a0d5b9", "ca0ab842b517a7afa4796ea622bb8980"],
-        "lib/core/utils/haxcms-demo-site-api-registry.js": ["3252ca6b68c66fa39319458e1ea16669", "b655b97f1a0e4f7e26b2290573f89e6f"],
+        "lib/core/utils/haxcms-demo-site-api-registry.js": ["169ae0aa6128d413fe09da19c9d0d55f", "0ef2ad5fecfadc08172a9dbc65941472"],
         "lib/core/utils/haxcms-demo-site-plugins.js": ["e7eb54b347c4e917c1d42e4ed2932181", "c7c31d537b7f8c2b320cdfc15fb5b9e9"],
         "lib/core/utils/haxcms-page-audit.js": ["1e62ee6055138ae712087af1fc75741d", "20e6218516f8930e8da4b53f2ecb4edb"],
         "lib/core/utils/haxcms-page-check-report.js": ["64cd3af351ed6ef3a85bf0b0a077422e", "64352f8bf528da4cde34a4f041f84c1c"],
         "lib/core/utils/haxcms-plugin-front-end.js": ["774530564c91e9411a12173c2177c5d8", "9a8409cb23265b4fe3bbb360e547d1d7"],
         "lib/core/utils/haxcms-plugin-language.js": ["7ef91824dee5ac695198d911db877997", "ebbdb592942942add319cce4398a2b4e"],
         "lib/core/utils/haxcms-plugin-xapi.js": ["7932e253149d8d4f158641ed32c95d2b", "020d1066f12a4f1b88e8590f59d01b77"],
+        "lib/core/utils/haxcms-reauthentication.js": ["3042d8a607019f9d02d30c3f848eb937", "dd4edc628fd0b2e5299fa7a8941ba0fa"],
         "lib/core/utils/haxcms-site-api-registry.js": ["dd4f4f96dfb56b442ceabd8f350fe42f", "d2b06244c9cc54e5d56a5b8d8f747251"],
-        "lib/core/utils/haxcms-site-plugins-api.js": ["f68867c73afd601bd348de0fefd7ba86", "b7cc8eed69b2986b36949e05a1a375a4"],
+        "lib/core/utils/haxcms-site-plugins-api.js": ["3747c09d0a203a20e19dd0a888370d41", "b8921cac57270a9f5f2d7e3bafeb705e"],
         "lib/core/utils/haxcms-views-render-utility.js": ["acc220f79dbd7291677df5acf6022068", "945d5f4859369b52046080baaeba77fc"],
         "lib/core/utils/haxcms-views-spec-utility.js": ["ce234a355e5dd6fdfb299eafa33954ff", "bad22bf1d223b0982bc43f7cb8263367"],
         "lib/core/utils/import-addresses.js": ["75cd054296656a71226750ba75008fb1", "6c837fd1d486d60c2fbb66fe12a73191"],
@@ -28394,10 +28399,11 @@
         "lib/core/utils/reading-aids.js": ["edcc16d35bf8230534670422a4e40225", "9bfba66517ac08e96c8e89b945f7ea93"],
         "lib/core/utils/registry-module-url.js": ["7b8de60d726d8a3985f1081025d1ab4c", "1e71a9516b5d1f4b020b92dbdf927d65"],
         "lib/core/utils/session-request-tokens.js": ["2ab07501d6eb479fd73d46590c5619f2", "d8ba71dae29601d3fc60b9ae021e3a98"],
-        "lib/core/utils/site-api-auth-fetch.js": ["3e73116a73805d9d28b516563414def4", "2452d56da97adff73149dc3785370e2c"],
+        "lib/core/utils/site-api-auth-fetch.js": ["e0a5388f8efc0eb517fd4f5460e3c3ba", "43abf56dc1ed64b72a9fae9b1cb2602e"],
         "lib/core/utils/site-audits.js": ["9290b2988747aaed9b44f2b3e553e5eb", "72687c0a9fdf5e02b07cb0bfc6ea3716"],
         "lib/core/utils/site-export-job.js": ["a5f021b44ed3c6be93af2b31b5f11e5c", "f9f84a93da02ad7714c0bb06a0ce9e11"],
         "lib/core/utils/site-lineage.js": ["9fae3f0dee85b3306c172433787c3575", "05b9c7335cca7cae55f0b1c588691d8e"],
+        "lib/core/utils/site-redirects.js": ["622b008dbb639277f4f88e7c8d8267d7", "6765a2cb1e3879b3e81a79f44db575d8"],
         "lib/core/utils/site-regions.js": ["328b7f011f2862ff5ddbde77579f9f2e", "217ecdd068c00ae734b3fc514458b794"],
         "lib/core/utils/site-skeleton-generator.js": ["921db7725156100927d495c5e3a1ae8e", "69c09f35b4deaed23560b61179ac1fb8"],
         "lib/core/utils/site-template-provider.js": ["eb840bdbfb2f47797de917fa3b817c67", "5e939a0e8f355a3f5ce496646117db9b"],
@@ -28409,7 +28415,7 @@
         "lib/development/haxcms-dev-theme.js": ["3d6a7d69aa841ccda30dc1c69b22343b", "dc739463dbad68a2da8e53f319e5fb6d"],
         "lib/hax-elements-categories.json": ["a348fbd9ddd6389c78cd18256fdb45ca", "a348fbd9ddd6389c78cd18256fdb45ca"],
         "lib/hax-elements-registry.json": ["bc3a81db15dec5ad479eb786bebf8562", "bc3a81db15dec5ad479eb786bebf8562"],
-        "lib/haxcms-api-codes.json": ["bacf2bc24214e979d75b92559eac0d3a", "bacf2bc24214e979d75b92559eac0d3a"],
+        "lib/haxcms-api-codes.json": ["9057826b788a963ae698d881f04372a2", "9057826b788a963ae698d881f04372a2"],
         "lib/haxcms-elements.add-blocks.motion.json": ["79751ecae34f26fcf9f267ad5b8b43d6", "79751ecae34f26fcf9f267ad5b8b43d6"],
         "lib/haxcms-elements.configure.motion.json": ["867ffc25e4988b4e80402ab5ff1c23e2", "867ffc25e4988b4e80402ab5ff1c23e2"],
         "lib/haxcms-elements.docs.json": ["fdecce848fea25d0ddf4ca7aff8faef7", "fdecce848fea25d0ddf4ca7aff8faef7"],
@@ -28631,7 +28637,7 @@
         "lib/ui-components/magic/site-collection-list.haxProperties.json": ["1eea5a074d196af63a81451a89f1b248", "1eea5a074d196af63a81451a89f1b248"],
         "lib/ui-components/magic/site-collection-list.js": ["d4830b39b950c0b5a4a5bbb7d07f05ca", "d438526607a6fa528852c7bb71ca7a29"],
         "lib/ui-components/magic/site-view.haxProperties.json": ["ffed73451102a1f68f78d3d28b1b2054", "ffed73451102a1f68f78d3d28b1b2054"],
-        "lib/ui-components/magic/site-view.js": ["611714b955d2b5760dba8c431f4bfac6", "4e06527651a79b3e4478a9e573d45c3f"],
+        "lib/ui-components/magic/site-view.js": ["079faf654cc126b0072c89e3a8d0caf6", "0a5b34cd7688c3f446ff7605303f6603"],
         "lib/ui-components/navigation/site-breadcrumb.js": ["66753e1bcd8f10e24283c3d83c8d6451", "8ef8f427c872907df1d81fa2b3816d11"],
         "lib/ui-components/navigation/site-dot-indicator.js": ["bc795dc4f1e1ed65c2fca3ef31cb128d", "362b46c73af955d21b1a1fbba54bb309"],
         "lib/ui-components/navigation/site-menu-button.js": ["fe08762bd064077739d6026e2eb1677b", "bfa7ea93443d61a3441b8a00adc3e5b0"],
@@ -29186,6 +29192,7 @@
         "locales/haxcms-admin-move-files.yo.json": ["604ac4895bca54265ea77bff1cc8e5c1", "604ac4895bca54265ea77bff1cc8e5c1"],
         "locales/haxcms-admin-move-files.zh.json": ["d9ff69b9fc5e5d82fb6fdb0fa4ef74d0", "d9ff69b9fc5e5d82fb6fdb0fa4ef74d0"],
         "locales/haxcms-admin-move-files.zu.json": ["9ba50cc71fe89d0ede678df8113b001e", "9ba50cc71fe89d0ede678df8113b001e"],
+        "locales/haxcms-admin-reauthenticate.en.json": ["2c98d776c097db2a60184ec43bfd5352", "2c98d776c097db2a60184ec43bfd5352"],
         "locales/haxcms-allowed-blocks-ui.af.json": ["43866a3fd30216e950f8b6bd56c87b0a", "43866a3fd30216e950f8b6bd56c87b0a"],
         "locales/haxcms-allowed-blocks-ui.am.json": ["7ac7f7103e0d13468c7d3ea0a41c221d", "7ac7f7103e0d13468c7d3ea0a41c221d"],
         "locales/haxcms-allowed-blocks-ui.ar.json": ["c4574ff33b7b1953607e36481e515bbd", "c4574ff33b7b1953607e36481e515bbd"],
@@ -29304,7 +29311,7 @@
         "locales/haxcms-api.da.json": ["920f193ce344e99ed5dc3b2ab03416d1", "920f193ce344e99ed5dc3b2ab03416d1"],
         "locales/haxcms-api.de.json": ["64f4ba674f8895559d41c8dda5006a98", "64f4ba674f8895559d41c8dda5006a98"],
         "locales/haxcms-api.el.json": ["3737f7079540224a5d86bb0ae1cbd624", "3737f7079540224a5d86bb0ae1cbd624"],
-        "locales/haxcms-api.en.json": ["5e20abc6b1b7b4d9df5489936194d9e8", "5e20abc6b1b7b4d9df5489936194d9e8"],
+        "locales/haxcms-api.en.json": ["409a19cffd12d9a7c1ca787f716f80bc", "409a19cffd12d9a7c1ca787f716f80bc"],
         "locales/haxcms-api.eo.json": ["32867d7cfd7b8b1b995c20a111025dce", "32867d7cfd7b8b1b995c20a111025dce"],
         "locales/haxcms-api.es.json": ["74c6c4ec73e69b98e23a69dc6d5f12b2", "74c6c4ec73e69b98e23a69dc6d5f12b2"],
         "locales/haxcms-api.et.json": ["037863e791115e5766b25f81d61a1850", "037863e791115e5766b25f81d61a1850"],
@@ -30849,7 +30856,7 @@
         "locales/haxcms-my-settings.da.json": ["490d92d36f983d5f53e4c06b60596d73", "490d92d36f983d5f53e4c06b60596d73"],
         "locales/haxcms-my-settings.de.json": ["f26b49cac4d4036c531b8394fade3219", "f26b49cac4d4036c531b8394fade3219"],
         "locales/haxcms-my-settings.el.json": ["a78258f108b1b5b06e1815e433f54e50", "a78258f108b1b5b06e1815e433f54e50"],
-        "locales/haxcms-my-settings.en.json": ["e0822e84ba4b1af5ff701317d5c788ae", "e0822e84ba4b1af5ff701317d5c788ae"],
+        "locales/haxcms-my-settings.en.json": ["6e7711fcf5d0b1fd5fe18419a94b789f", "6e7711fcf5d0b1fd5fe18419a94b789f"],
         "locales/haxcms-my-settings.eo.json": ["6ece6d83f0ede9fe4a1b5979b496ebcb", "6ece6d83f0ede9fe4a1b5979b496ebcb"],
         "locales/haxcms-my-settings.es.json": ["c777addef32ddc82c85005fc685018db", "c777addef32ddc82c85005fc685018db"],
         "locales/haxcms-my-settings.et.json": ["1b37b4628d4ec1c871b950e0d8b0256a", "1b37b4628d4ec1c871b950e0d8b0256a"],
@@ -31349,6 +31356,7 @@
         "locales/haxcms-seo-admin-dialog.yo.json": ["bfe99d3ae13586e2fe3b116710b96e08", "bfe99d3ae13586e2fe3b116710b96e08"],
         "locales/haxcms-seo-admin-dialog.zh.json": ["eb1c48773ea6392691a208bb80a23347", "eb1c48773ea6392691a208bb80a23347"],
         "locales/haxcms-seo-admin-dialog.zu.json": ["9f821ee10adef9b9d4633e94653642be", "9f821ee10adef9b9d4633e94653642be"],
+        "locales/haxcms-sign-in-settings.en.json": ["b8274aadfa6cc7913defd2b779255504", "b8274aadfa6cc7913defd2b779255504"],
         "locales/haxcms-site-admin.af.json": ["3e184e00adea7d616ec9930183827af4", "3e184e00adea7d616ec9930183827af4"],
         "locales/haxcms-site-admin.am.json": ["3e81761d85f4daaf52b9864798555925", "3e81761d85f4daaf52b9864798555925"],
         "locales/haxcms-site-admin.ar.json": ["c144aed125036fe8a120aad8cc85504b", "c144aed125036fe8a120aad8cc85504b"],
@@ -31364,7 +31372,7 @@
         "locales/haxcms-site-admin.da.json": ["df82dbbb0b37b27c00fe1efb3e398d00", "df82dbbb0b37b27c00fe1efb3e398d00"],
         "locales/haxcms-site-admin.de.json": ["abc57f1c83da2f1b9c6899cd279dc3f4", "abc57f1c83da2f1b9c6899cd279dc3f4"],
         "locales/haxcms-site-admin.el.json": ["4eb0ea4a1f303b62766b00eccc848b7b", "4eb0ea4a1f303b62766b00eccc848b7b"],
-        "locales/haxcms-site-admin.en.json": ["5a0fbae252befc67fbd092edc51ae4cf", "5a0fbae252befc67fbd092edc51ae4cf"],
+        "locales/haxcms-site-admin.en.json": ["f3f43f84196b0846c6daddde8bfec16c", "f3f43f84196b0846c6daddde8bfec16c"],
         "locales/haxcms-site-admin.eo.json": ["876fe517a53d8760d471a63f90ae2b10", "876fe517a53d8760d471a63f90ae2b10"],
         "locales/haxcms-site-admin.es.json": ["45cdd261dbcc9f6c1a5da3dc2ec3de63", "45cdd261dbcc9f6c1a5da3dc2ec3de63"],
         "locales/haxcms-site-admin.et.json": ["dc7658bc6a2c4eaa2c81615815c48cec", "dc7658bc6a2c4eaa2c81615815c48cec"],
@@ -31776,7 +31784,7 @@
         "locales/haxcms-site-editor.da.json": ["7a57a000c1a32718714a547af271be73", "7a57a000c1a32718714a547af271be73"],
         "locales/haxcms-site-editor.de.json": ["065e7037f34c74eecb06d303c06b3be0", "065e7037f34c74eecb06d303c06b3be0"],
         "locales/haxcms-site-editor.el.json": ["dbba0892afc2fdb394a6a8ad5be97c36", "dbba0892afc2fdb394a6a8ad5be97c36"],
-        "locales/haxcms-site-editor.en.json": ["5f1676a77d2d9fbc321ece2d61c91b05", "5f1676a77d2d9fbc321ece2d61c91b05"],
+        "locales/haxcms-site-editor.en.json": ["be19a02b13b2a8bdf67715575129069a", "be19a02b13b2a8bdf67715575129069a"],
         "locales/haxcms-site-editor.eo.json": ["151f69e6768dafbae5f46c0ed29a9d95", "151f69e6768dafbae5f46c0ed29a9d95"],
         "locales/haxcms-site-editor.es.json": ["46429b15c1046f623d95fdbe7a19bbf9", "46429b15c1046f623d95fdbe7a19bbf9"],
         "locales/haxcms-site-editor.et.json": ["eb8ae246836705e9794548449235ff59", "eb8ae246836705e9794548449235ff59"],
@@ -33114,7 +33122,7 @@
         "locales/haxcms.da.json": ["ae19e68983aa1cdfe9f31b6af38d7fdd", "ae19e68983aa1cdfe9f31b6af38d7fdd"],
         "locales/haxcms.de.json": ["1cbf18a9953ed3316e1bcf3686324909", "1cbf18a9953ed3316e1bcf3686324909"],
         "locales/haxcms.el.json": ["b23435ac5924e5a939baf935c4837e45", "b23435ac5924e5a939baf935c4837e45"],
-        "locales/haxcms.en.json": ["7e503602f15a31911549f842412b0f87", "7e503602f15a31911549f842412b0f87"],
+        "locales/haxcms.en.json": ["9ff66a70248ed403f006c04cbcb8135f", "9ff66a70248ed403f006c04cbcb8135f"],
         "locales/haxcms.eo.json": ["c5fa825d1b05f5e9cc25bce11d421f30", "c5fa825d1b05f5e9cc25bce11d421f30"],
         "locales/haxcms.es.json": ["922126150fa8a53e29c746ec49d158b7", "922126150fa8a53e29c746ec49d158b7"],
         "locales/haxcms.et.json": ["fb198a54ead25bcd3d282287394973bb", "fb198a54ead25bcd3d282287394973bb"],
@@ -38150,7 +38158,7 @@
         "locales/site-view.da.json": ["598bddf7495c4d513d105be2e7b43317", "598bddf7495c4d513d105be2e7b43317"],
         "locales/site-view.de.json": ["05fdd80434ba35270685635cebcd8be3", "05fdd80434ba35270685635cebcd8be3"],
         "locales/site-view.el.json": ["3ff435b26fa3031acce404a09504d315", "3ff435b26fa3031acce404a09504d315"],
-        "locales/site-view.en.json": ["c7191053a3ac98f2703152f6aed989f1", "c7191053a3ac98f2703152f6aed989f1"],
+        "locales/site-view.en.json": ["8ba06497f4a02ea366f83e28deba4b9a", "8ba06497f4a02ea366f83e28deba4b9a"],
         "locales/site-view.eo.json": ["474b0e67c4cd740e0cd993b986ce4d74", "474b0e67c4cd740e0cd993b986ce4d74"],
         "locales/site-view.es.json": ["34942e3ec05f5f04ae324bf206f5c3d8", "34942e3ec05f5f04ae324bf206f5c3d8"],
         "locales/site-view.et.json": ["39355c83d01fed4561b522728e372298", "39355c83d01fed4561b522728e372298"],
@@ -38343,7 +38351,7 @@
         "package.json": ["5f7659ffc82c5987822c8a1a2a095327", "5f7659ffc82c5987822c8a1a2a095327"]
       },
       "source": "elements/haxcms-elements",
-      "unshipped": ["KEYBOARD_SHORTCUTS.md", "LICENSE", "README.md", "automation/README.md", "automation/check-status.js", "automation/console-capture.js", "automation/package-lock.json", "automation/package.json", "automation/puppeteer-theme-automation.js", "custom-elements.json", "demo/404.html", "demo/CNAME", "demo/LICENSE.md", "demo/README.md", "demo/_config/entities/regions.json", "demo/_config/entities/templates.json", "demo/_config/regions/demo-footer-contact.html", "demo/_config/regions/demo-legal.html", "demo/_config/regions/demo-orphan.html", "demo/_config/regions/demo-site-footer.html", "demo/_config/regions/demo-welcome-next.html", "demo/_config/regions/demo-what-is-hax-banner.html", "demo/_config/templates/demo-call-to-action.html", "demo/_config/templates/demo-check-understanding.html", "demo/_config/templates/demo-faq.html", "demo/_config/templates/demo-field-trip.html", "demo/_config/templates/demo-guest-speaker.html", "demo/_config/templates/demo-key-term.html", "demo/_config/templates/demo-lab-safety.html", "demo/_config/templates/demo-lesson-page.html", "demo/_config/templates/demo-project-brief.html", "demo/_config/templates/demo-quote.html", "demo/_config/templates/demo-reflection.html", "demo/_config/templates/demo-syllabus-section.html", "demo/_config/templates/demo-two-columns.html", "demo/assets/android-icon-144x144.png", "demo/assets/android-icon-192x192.png", "demo/assets/android-icon-36x36.png", "demo/assets/android-icon-48x48.png", "demo/assets/android-icon-72x72.png", "demo/assets/android-icon-96x96.png", "demo/assets/apple-icon-114x114.png", "demo/assets/apple-icon-120x120.png", "demo/assets/apple-icon-144x144.png", "demo/assets/apple-icon-152x152.png", "demo/assets/apple-icon-180x180.png", "demo/assets/apple-icon-57x57.png", "demo/assets/apple-icon-60x60.png", "demo/assets/apple-icon-72x72.png", "demo/assets/apple-icon-76x76.png", "demo/assets/apple-icon-precomposed.png", "demo/assets/apple-icon.png", "demo/assets/banner.jpg", "demo/assets/favicon-16x16.png", "demo/assets/favicon-32x32.png", "demo/assets/favicon-96x96.png", "demo/assets/favicon.ico", "demo/assets/favicon.png", "demo/assets/icon-144x144.png", "demo/assets/icon-192x192.png", "demo/assets/icon-256x256.png", "demo/assets/icon-310x310.png", "demo/assets/icon-48x48.png", "demo/assets/icon-512x512.png", "demo/assets/icon-72x72.png", "demo/assets/icon-96x96.png", "demo/assets/legacy-outline.css", "demo/assets/ms-icon-144x144.png", "demo/assets/ms-icon-150x150.png", "demo/assets/ms-icon-310x310.png", "demo/assets/ms-icon-70x70.png", "demo/assets/placeholders/README.md", "demo/assets/placeholders/animation.gif", "demo/assets/placeholders/badge.svg", "demo/assets/placeholders/chart-1.svg", "demo/assets/placeholders/chart-2.svg", "demo/assets/placeholders/chart-3.svg", "demo/assets/placeholders/person-1.svg", "demo/assets/placeholders/person-2.svg", "demo/assets/placeholders/person-3.svg", "demo/assets/placeholders/sample-audio.mp3", "demo/assets/placeholders/sample-captions.vtt", "demo/assets/placeholders/sample-data.csv", "demo/assets/placeholders/sample-document.pdf", "demo/assets/placeholders/sample-video.mp4", "demo/assets/placeholders/scene-1.svg", "demo/assets/placeholders/scene-2.svg", "demo/assets/placeholders/scene-3.svg", "demo/assets/placeholders/screen-1.svg", "demo/assets/placeholders/screen-2.svg", "demo/assets/placeholders/screen-3.svg", "demo/assets/placeholders/space-1.svg", "demo/assets/placeholders/space-2.svg", "demo/assets/placeholders/space-3.svg", "demo/assets/placeholders/space-4.svg", "demo/assets/pwa-icon.png", "demo/assets/upgrade-browser.html", "demo/atom.xml", "demo/beaker.html", "demo/browserconfig.xml", "demo/build-haxcms.js", "demo/build.js", "demo/create-cli.recipe", "demo/custom/Dockerfile", "demo/custom/README.md", "demo/custom/custom-elements.json", "demo/custom/package-lock.json", "demo/custom/package.json", "demo/custom/rollup.config.js", "demo/custom/src/custom-journey-theme.js", "demo/custom/src/custom.js", "demo/dat.json", "demo/dist/build.html", "demo/dist/dev.html", "demo/dist/dev/appstore.json", "demo/dist/dev/connectionSettings.json", "demo/dist/dev/contentBrowserPath.json", "demo/dist/dev/contentSearchPath.json", "demo/dist/dev/createNodePath.json", "demo/dist/dev/getConfigPath.json", "demo/dist/dev/getNodeFieldsPath.json", "demo/dist/dev/getNodeRevisionPath.json", "demo/dist/dev/getNodeRevisionsPath.json", "demo/dist/dev/getSiteFieldsPath.json", "demo/dist/dev/insightsPath.json", "demo/dist/dev/linkCheckerPath.json", "demo/dist/dev/listFiles.json", "demo/dist/dev/login.json", "demo/dist/dev/logout.json", "demo/dist/dev/mediaBrowserPath.json", "demo/dist/dev/restoreNodeRevisionPath.json", "demo/dist/dev/saveAllowedBlocksPath.json", "demo/dist/dev/saveAppearanceSettingsPath.json", "demo/dist/dev/saveEditorSettingsPath.json", "demo/dist/dev/saveManifestPath.json", "demo/dist/dev/saveNode.json", "demo/dist/dev/savePage.json", "demo/dist/dev/savePlatformSettingsPath.json", "demo/dist/dev/saveSeoSettingsPath.json", "demo/dist/dev/site-api/analytics.json", "demo/dist/dev/site-api/compareItemRevisions.json", "demo/dist/dev/site-api/createFile.json", "demo/dist/dev/site-api/emptyTrash.json", "demo/dist/dev/site-api/entities.json", "demo/dist/dev/site-api/fileDelete.json", "demo/dist/dev/site-api/fileReplaceContent.json", "demo/dist/dev/site-api/fileUpdate.json", "demo/dist/dev/site-api/listBlocks.json", "demo/dist/dev/site-api/listContent.json", "demo/dist/dev/site-api/listCustomElements.json", "demo/dist/dev/site-api/listFiles.json", "demo/dist/dev/site-api/listItemRevisions.json", "demo/dist/dev/site-api/listItems.json", "demo/dist/dev/site-api/listReports.json", "demo/dist/dev/site-api/listTags.json", "demo/dist/dev/site-api/listThemes.json", "demo/dist/dev/site-api/listTrash.json", "demo/dist/dev/site-api/openapi.json", "demo/dist/dev/site-api/plugins.json", "demo/dist/dev/site-api/purgeTrashItem.json", "demo/dist/dev/site-api/restoreTrashItem.json", "demo/dist/dev/site-api/siteInsights.json", "demo/dist/dev/userData.json", "demo/dist/sites.json", "demo/fake/dev/appstore.json", "demo/fake/dev/contentSearchPath.json", "demo/fake/dev/getConfigPath.json", "demo/fake/dev/getNodeFieldsPath.json", "demo/fake/dev/getSiteFieldsPath.json", "demo/fake/dev/login.json", "demo/fake/dev/logout.json", "demo/fake/dev/saveManifestPath.json", "demo/fake/dev/saveNode.json", "demo/fake/dev/savePage.json", "demo/fake/dev/saveSeoSettingsPath.json", "demo/favicon.ico", "demo/files/field-trip-map.svg", "demo/files/guest-speaker.svg", "demo/files/lab-setup.svg", "demo/goggles-soundboard.html", "demo/index.html", "demo/index.php", "demo/legacy-outline.html", "demo/lunrSearchIndex.json", "demo/manifest.json", "demo/package.json", "demo/pages/item-012ec894-f7a5-4d12-b0e5-f8e131d7c2b8/index.html", "demo/pages/item-0265920d-6055-404d-a0e6-1ae71c4ce258/index.html", "demo/pages/item-06108b56-48b5-4c50-b262-81659edc750e/index.html", "demo/pages/item-0714dbb2-8908-463c-9945-05be546b4c11/index.html", "demo/pages/item-0842ac8e-9e65-4715-be25-e3ef4c0baf8b/index.html", "demo/pages/item-0ae1c6fb-3f57-4917-8caa-91853eda4982/index.html", "demo/pages/item-0af79ce5-d4ef-4602-8207-b67c711d8cc7/index.html", "demo/pages/item-0d0372ea-0057-45bb-8625-0f921921701e/index.html", "demo/pages/item-0d30bca9-c852-4b30-ae4e-abc519262d31/index.html", "demo/pages/item-0e12b64d-2eb5-4cea-8a85-829ec279cfc7/index.html", "demo/pages/item-104df0b1-7f96-4c26-96f4-d445fff8a868/index.html", "demo/pages/item-12563166-de6a-42ed-baa6-9d9f694e8312/index.html", "demo/pages/item-13056366-d039-4d51-b3ae-a3fcd12cd107/index.html", "demo/pages/item-13bfe233-f320-41ef-94c0-855fe639e778/index.html", "demo/pages/item-14b2032a-5465-43dc-b1b3-122e9f09d5e4/index.html", "demo/pages/item-14ee9de9-51d1-4a0d-9944-3ba6856ac053/index.html", "demo/pages/item-15525242-f6e9-4201-bbb1-cdd8f29176f6/index.html", "demo/pages/item-178875ba-a955-48b5-855a-9e1435d5d840/index.html", "demo/pages/item-1d680323-87f4-4f28-bbd2-7268c9d4e172/index.html", "demo/pages/item-1fa59985-6bf9-4ac7-802b-bc52035f9323/index.html", "demo/pages/item-20addb32-74be-47bb-ab21-a8237d545b07/index.html", "demo/pages/item-22596832-8320-4c7f-b7ae-f403d1d9ca31/index.html", "demo/pages/item-225b6f65-9b18-4960-9ae8-7dd9face20a7/index.html", "demo/pages/item-23eb212e-a523-4d7b-862a-0a00cb786321/index.html", "demo/pages/item-2a102879-1110-4db4-a6b8-3b687f0fd2b1/index.html", "demo/pages/item-2b292b5e-6eb5-4031-9c82-7f3b7f87b236/index.html", "demo/pages/item-2ba3a0b9-8b5b-4e3f-bfed-a19c1a5edff3/index.html", "demo/pages/item-2bb2159d-c18b-4819-9760-988f227e2c3b/index.html", "demo/pages/item-2eccc2a9-90b2-4dab-a4cb-f36bc45bc0ff/index.html", "demo/pages/item-2fdd27a1-190a-47c8-8192-910bc1afe0f5/index.html", "demo/pages/item-348f69b5-8bbb-4cf8-8eda-26b4141fffa6/index.html", "demo/pages/item-3577db8a-6017-4df6-a2bb-8ecad1a2bbe7/index.html", "demo/pages/item-3938a1cf-d097-473e-8e27-47d34c2e8e4b/index.html", "demo/pages/item-39d2b3f7-0ebc-43a6-88a3-5c1efd876b25/index.html", "demo/pages/item-39f2e47c-f0fb-4d87-9180-f0f8dedfbe44/index.html", "demo/pages/item-3af50499-d450-4068-b2d2-5893283d0e27/index.html", "demo/pages/item-3be9e67a-53cb-4b3a-9f5b-dc0b40cda743/index.html", "demo/pages/item-3c1bf773-d9e2-4658-84f8-6ab5e3f42ab2/index.html", "demo/pages/item-3c4f0dbd-ef6a-4c8d-acaa-27b295243948/index.html", "demo/pages/item-3e882dd4-4f71-4035-9ea0-26d840853c29/index.html", "demo/pages/item-3f3cc6fc-18c9-47cb-95bf-0295b6a9e82d/index.html", "demo/pages/item-40583b55-32bf-40c7-8e81-99c054b9a764/index.html", "demo/pages/item-41d063cb-b6b6-4c42-8a0e-6208a4f98a89/index.html", "demo/pages/item-4277ed25-a0ca-414c-a4ca-62e7d093d2f8/index.html", "demo/pages/item-42b47c5a-8ad2-4507-bef1-0488c65cc54a/index.html", "demo/pages/item-4550bc1f-bef7-4891-85f0-58647624a26b/index.html", "demo/pages/item-4622057f-76f3-40dd-962b-0b6e640e4058/index.html", "demo/pages/item-4b504f9b-4efd-46a1-81a6-ec67c349c835/index.html", "demo/pages/item-4b62f800-7fb9-4a42-b28a-eacefa7bb53c/index.html", "demo/pages/item-4b788e81-94f5-4699-b885-37b664eb8d7f/index.html", "demo/pages/item-4bb1088a-8d44-4c7c-bf7c-89abe3787458/index.html", "demo/pages/item-4c29eaf9-75db-4e33-8cd3-de1f4d64d6ca/index.html", "demo/pages/item-4d1a84b2-ddcb-4dbc-9b37-2d135442c32d/index.html", "demo/pages/item-50802aa4-f49e-4207-98d2-7ef3745568fc/index.html", "demo/pages/item-51b1acee-9e5c-4756-998e-d6f3ba97882c/index.html", "demo/pages/item-52613cf2-1d34-47ed-9a53-dcc1d84dd5f4/index.html", "demo/pages/item-526ae84e-2f82-4007-a443-7dbe1115571c/index.html", "demo/pages/item-54584e9b-9350-45aa-8b4f-cf92272cb53d/index.html", "demo/pages/item-56f0a907-0dad-40eb-8302-c18aa6bbc374/index.html", "demo/pages/item-585825f8-7d6a-4cf3-80cd-8fbed78053e6/index.html", "demo/pages/item-58846489-4cbe-496e-8330-444fa9c69252/index.html", "demo/pages/item-5931cf01-9b8d-4bdd-990b-6f4465174dcf/index.html", "demo/pages/item-59855d23-c026-4b44-9c9f-d5414cc80e55/index.html", "demo/pages/item-5bcfc9da-de7b-4e0c-858d-1f7adde911a9/index.html", "demo/pages/item-5d3a6d3d-fd0d-4075-b9da-4116eefdca0b/index.html", "demo/pages/item-5e315843-9d4e-4b67-b046-faa245b67716/index.html", "demo/pages/item-62df18a5-fe1c-416e-9429-8d3288e7afa7/index.html", "demo/pages/item-635fe9b5-9bda-4658-a1af-3a366d123657/index.html", "demo/pages/item-63badd6e-1fda-4773-a747-5ac79dbaeb45/index.html", "demo/pages/item-642b98a6-d2f7-4e66-9278-9f7a59ed44f8/index.html", "demo/pages/item-6516e05a-35ca-4e30-94c9-da8f32ed7ac8/index.html", "demo/pages/item-6527bda6-5e79-4530-a7b2-1c8885bcd89e/index.html", "demo/pages/item-680a9a59-5691-424e-8f84-ee9019e39849/index.html", "demo/pages/item-68ecb822-ae89-466a-bce2-20b33332451a/index.html", "demo/pages/item-6cf36319-fe20-4a72-9cb3-97e44e80f8b9/index.html", "demo/pages/item-6dd95e13-27ae-449b-9c6f-816636d849f5/index.html", "demo/pages/item-6ecf99f9-5623-4892-a651-9472ec0c74a5/index.html", "demo/pages/item-73d866cd-ebd0-4124-ad99-b1b18455327d/index.html", "demo/pages/item-73fd1ab6-ba79-472d-9cc2-7828277a8e27/index.html", "demo/pages/item-7607700d-d318-4479-a588-837ea13ecd8b/index.html", "demo/pages/item-76c7ae2d-0520-48f6-957c-f4ec9f623736/index.html", "demo/pages/item-76e43829-027c-481b-8b39-5d215b2b9670/index.html", "demo/pages/item-778bd19b-566a-422b-99d1-20f564f12489/index.html", "demo/pages/item-7a54e617-a1cf-456d-866c-442b200d9e53/index.html", "demo/pages/item-7b57c34b-d8b4-4401-baed-01e39cc0cd77/index.html", "demo/pages/item-7c0ed8c2-f65d-41a6-93df-ccdc3fc43c9b/index.html", "demo/pages/item-7c4e5edc-892b-4272-8513-248dd4d4efe5/index.html", "demo/pages/item-7d7e9a33-1d6a-4b29-a442-35cef09ee666/index.html", "demo/pages/item-7ee4ecbe-f90d-4745-a164-9bbd11ddd763/index.html", "demo/pages/item-80c5b6c1-cbe0-4955-b80e-b2acccf7a3fe/index.html", "demo/pages/item-82db2727-136d-4ee0-b965-9d847d8631c6/index.html", "demo/pages/item-846f3fba-27bb-4e82-ba0e-fc1b381f7d17/index.html", "demo/pages/item-8477c368-ebc7-403d-b576-5d1c450a629c/index.html", "demo/pages/item-861b84da-33c7-49e8-bf25-7aa8d9206d3b/index.html", "demo/pages/item-86b505f8-dc95-4b86-8fdd-5104ecc4f02b/index.html", "demo/pages/item-873f7ad0-8fdd-4c51-81e0-e8f55ea612a5/index.html", "demo/pages/item-8991f223-d78f-42c3-a5f4-da79658ad80e/index.html", "demo/pages/item-8a5bf844-d498-4f75-bf96-110eaedb42d9/index.html", "demo/pages/item-8c122112-a265-4ef1-8968-1f12423da119/index.html", "demo/pages/item-8dfd19ae-77ec-4737-9981-72e4d5880cb9/index.html", "demo/pages/item-8ec9cf78-ab0c-42ec-abee-7c906be0a487/index.html", "demo/pages/item-8f14a636-3409-4174-890d-560ac20ad8d7/index.html", "demo/pages/item-903151c6-bd94-4bbb-9335-4649de2f9445/index.html", "demo/pages/item-90f04b0e-75f3-424d-9e6f-4841af66ab6c/index.html", "demo/pages/item-9622913f-bd24-4595-bbc7-23cf38e2d668/index.html", "demo/pages/item-96fcae63-7aa1-4bd5-a847-e8b2a49de877/index.html", "demo/pages/item-99c45cf5-0c3b-4911-83de-70886b9d0c0d/index.html", "demo/pages/item-9cdc0d02-056e-4171-ac0a-207fb3dd6678/index.html", "demo/pages/item-9e33c86c-9065-4313-b384-853d8fa2e97f/index.html", "demo/pages/item-9ffa23ac-c130-4a0c-92ee-481698e444a0/index.html", "demo/pages/item-a13f6fde-9c55-4a1c-bd64-cf8498be649d/index.html", "demo/pages/item-a1b1587a-b40a-463f-ad4a-e5a05a98fd8c/index.html", "demo/pages/item-a54cdc47-2f1c-4d82-8baf-fce180194a81/index.html", "demo/pages/item-a806cf22-5f68-4b66-b255-150adf678ea4/index.html", "demo/pages/item-a9108086-6b38-43b0-84b0-0447cab9c123/index.html", "demo/pages/item-a92e0dfc-e26f-4a7c-aa1d-f0d977b27d8f/index.html", "demo/pages/item-a9fbc83f-b923-4af7-b998-5da6864a527a/index.html", "demo/pages/item-aae73811-4bb1-44ba-9215-05c90b9f9007/index.html", "demo/pages/item-ac8baab4-f493-4fd9-9826-5f79e2e44c03/index.html", "demo/pages/item-ad0933f8-c4c7-4e67-94dc-879abe4d1a12/index.html", "demo/pages/item-ad71d26c-8288-4a47-9b38-7e93baa49c53/index.html", "demo/pages/item-adb4f6d7-5f7a-4620-ad3a-b0ff14343e60/index.html", "demo/pages/item-af1b0cec-dcf5-4974-9b3b-8d82e8ce1dab/index.html", "demo/pages/item-af5ebc9a-83b4-48e6-9465-7f2e94f305b5/index.html", "demo/pages/item-af6cc6b8-3436-48fd-89c5-987cf0fa1e0b/index.html", "demo/pages/item-author-card-test/index.html", "demo/pages/item-b1a951b6-6989-4c62-aca2-e446bdc17bc9/index.html", "demo/pages/item-b1cf2586-d6a6-44b7-ba16-82fdfee99f01/index.html", "demo/pages/item-b29033b8-b3a4-4025-8f6a-f869e044a1be/index.html", "demo/pages/item-b2b17986-f13e-4d6e-93a6-6bd21c930c3c/index.html", "demo/pages/item-b88f694c-46ef-4b3c-91aa-a5d1e8a0cf1b/index.html", "demo/pages/item-b8f8fb5d-b05d-448d-814d-fac40fac14f6/index.html", "demo/pages/item-ba8ad453-896b-4890-b536-f769981e1d67/index.html", "demo/pages/item-bcbf0a5d-9a15-43c7-809a-cd079036197c/index.html", "demo/pages/item-bfaeda43-323f-4da7-b441-a9fe170deb19/index.html", "demo/pages/item-bfe943ba-4746-494a-b184-932c63b60909/index.html", "demo/pages/item-c1713fc0-f797-405a-b293-46a1d755bf57/index.html", "demo/pages/item-c47bf439-54fa-4c41-8f39-a72dc0d40b60/index.html", "demo/pages/item-c7a62f87-28f5-4049-95ce-10b1ddb94201/index.html", "demo/pages/item-c835c36d-38f5-43ac-9296-0b1be7851ce6/index.html", "demo/pages/item-c8edb5fb-6fa9-4d47-b07f-e030d26c2a9f/index.html", "demo/pages/item-ca6807b1-e87c-4cb5-989c-cb4331b5d031/index.html", "demo/pages/item-ca708b68-1af2-47b5-83d9-7cb94b42da91/index.html", "demo/pages/item-cb3070a2-9525-41df-a6bb-91c2844c5ed5/index.html", "demo/pages/item-cd65aa07-4bab-4f8f-8ffc-c2184f49ce9a/index.html", "demo/pages/item-ce9cfcf5-e94f-4fc7-bdce-bda88e477a7f/index.html", "demo/pages/item-d090faf0-5374-4039-8aee-c6dad760c5e1/index.html", "demo/pages/item-d0e6ac0b-fc44-4be3-8e32-3647ddaeddd7/index.html", "demo/pages/item-d131e688-d93c-4cbc-b32d-f0d052aeb8d0/index.html", "demo/pages/item-d161c1a3-d246-44fd-ad22-f321e355d0e9/index.html", "demo/pages/item-d345a07f-c3ee-4d20-909f-ec7293bd83b3/index.html", "demo/pages/item-d4b650a4-47af-4734-b891-7a6db766ca3e/index.html", "demo/pages/item-d57321c6-4106-45ec-89a4-8ebdf0af67f2/index.html", "demo/pages/item-d597021d-28f9-402d-9d2c-8edff8c96e59/index.html", "demo/pages/item-d64f8a31-bd4c-499d-a0e0-e97ad1c9d1cb/index.html", "demo/pages/item-d673110e-8d91-4294-b80f-74a38cf51533/index.html", "demo/pages/item-d7a7736b-3262-4d0e-8df7-a9af7823a2b7/index.html", "demo/pages/item-d8ea3243-d6e0-43e6-894a-1f595f952d7e/index.html", "demo/pages/item-da269799-25d5-4389-9e02-12ba64c14845/index.html", "demo/pages/item-db474841-bf84-4cbd-a2dc-a337b38b5991/index.html", "demo/pages/item-dd03f4e6-1fa8-47e8-8c32-b7f36856e6db/index.html", "demo/pages/item-de9dbbb5-949b-49c0-95ad-dbbc84835db0/index.html", "demo/pages/item-dec72ecf-71ad-480d-bb4b-105c4c83b676/index.html", "demo/pages/item-e0580363-6b05-4092-8711-7413ae36a221/index.html", "demo/pages/item-e115dd47-3a78-4e40-963e-46466a268290/index.html", "demo/pages/item-e1c254e5-af7b-47ed-a25b-ced6ce8c0f77/index.html", "demo/pages/item-e26fa70d-3b7b-4523-9779-909bc83b073d/index.html", "demo/pages/item-e56349a0-bcf9-427b-8b68-e092ae15061f/index.html", "demo/pages/item-e5e58d0e-aa0b-4749-a9cb-e791b08d4105/index.html", "demo/pages/item-e6b422fc-8920-45b1-9068-173399ca50b2/index.html", "demo/pages/item-e730662d-1e5e-4519-b2cc-6689657eeced/index.html", "demo/pages/item-ec1d856c-fc63-49c5-a405-6391feb4b1ea/index.html", "demo/pages/item-ecd1ac41-cf5f-412c-9a1b-a4fe62e4167d/index.html", "demo/pages/item-ed0d786a-105e-46ac-b848-49073917809b/index.html", "demo/pages/item-ed31d08a-a26c-4357-a2a5-249705a63b81/index.html", "demo/pages/item-edcd6f86-05b5-43a9-8766-8a56709451c8/index.html", "demo/pages/item-eddf89ce-60f6-417b-8295-c0525219c230/index.html", "demo/pages/item-f37eeda2-e9b9-4039-84d5-f983ece1a6e5/index.html", "demo/pages/item-f3c9734c-89d9-41a9-b886-55d782c63114/index.html", "demo/pages/item-f424af2a-f6a2-46fb-b052-ef69836a1e2e/index.html", "demo/pages/item-f44c0f01-32e2-4e61-b965-3b24778abba0/index.html", "demo/pages/item-f5fc4e19-d3a6-48c3-bab5-a272ab4b288d/index.html", "demo/pages/item-f74ecc94-2b62-44c7-bb23-820e3d0cf9f3/index.html", "demo/pages/item-f826380c-963c-49ff-a558-9337edbc6245/index.html", "demo/pages/item-fbb47697-aa83-4b41-a3b4-ed8f9b2709c7/index.html", "demo/pages/item-fcf11a73-7e2a-4034-8fbd-545893c621dd/index.html", "demo/pages/item-fd8d0496-8026-4f47-bd7f-8182e32cda98/index.html", "demo/pages/item-learning-lab-cards/index.html", "demo/pages/item-learning-lab-checklist/index.html", "demo/pages/item-learning-lab-choice/index.html", "demo/pages/item-learning-lab-games/index.html", "demo/pages/item-learning-lab-media/index.html", "demo/pages/item-learning-lab-my-learning/index.html", "demo/pages/item-learning-lab-ordering/index.html", "demo/pages/item-learning-lab-stack/index.html", "demo/pages/item-learning-lab-text/index.html", "demo/pages/item-learning-lab/index.html", "demo/pages/item-link-github-repo/index.html", "demo/pages/item-link-haxtheweb-homepage/index.html", "demo/pages/mlid-1483/index.html", "demo/push-manifest.json", "demo/robots.txt", "demo/rss.xml", "demo/service-worker.js", "demo/site-random-content-test.html", "demo/site.json", "demo/sitemap.xml", "demo/sitemap.xml.gz", "demo/system/listFiles", "demo/theme/theme.css", "demo/theme/theme.html", "demo/upgrade-browser.html", "demo/ux-study-viewer.html", "demo/wc-registry-graph.json", "demo/wc-registry.json", "full-theme-automation.js", "gulpfile.cjs", "index.html", "test/fixtures/admin-dialog-answers.js", "test/fixtures/connection-settings/sets-nothing.js", "test/fixtures/connection-settings/sets-settings.js", "test/fixtures/insights/export-sample.html", "test/fixtures/insights/llms.txt", "test/fixtures/insights/nojs-shell.html", "test/fixtures/insights/pages/algebra.html", "test/fixtures/insights/pages/bohr.html", "test/fixtures/insights/pages/draft.html", "test/fixtures/insights/pages/enthalpy.html", "test/fixtures/insights/pages/hdr.html", "test/fixtures/insights/pages/home.html", "test/fixtures/insights/pages/l1.html", "test/fixtures/insights/pages/mole.html", "test/fixtures/insights/pages/percent.html", "test/fixtures/insights/pages/prereq.html", "test/fixtures/insights/pages/review.html", "test/fixtures/insights/pages/syllabus.html", "test/fixtures/insights/pages/tryit1.html", "test/fixtures/insights/pages/tryit2.html", "test/fixtures/insights/pages/w12.html", "test/fixtures/insights/pages/w4.html", "test/fixtures/insights/pages/w8.html", "test/fixtures/insights/pages/week5.html", "test/fixtures/insights/robots.txt", "test/fixtures/insights/site.json", "test/fixtures/manifest-string-ids-snapshot.js", "test/fixtures/regions-conformance.json", "test/fixtures/site-json-revalidate.json", "theme-screenshot-automation.js"],
+      "unshipped": ["KEYBOARD_SHORTCUTS.md", "LICENSE", "README.md", "automation/README.md", "automation/check-status.js", "automation/console-capture.js", "automation/package-lock.json", "automation/package.json", "automation/puppeteer-theme-automation.js", "custom-elements.json", "demo/404.html", "demo/CNAME", "demo/LICENSE.md", "demo/README.md", "demo/_config/entities/regions.json", "demo/_config/entities/templates.json", "demo/_config/regions/demo-footer-contact.html", "demo/_config/regions/demo-legal.html", "demo/_config/regions/demo-orphan.html", "demo/_config/regions/demo-site-footer.html", "demo/_config/regions/demo-welcome-next.html", "demo/_config/regions/demo-what-is-hax-banner.html", "demo/_config/templates/demo-call-to-action.html", "demo/_config/templates/demo-check-understanding.html", "demo/_config/templates/demo-faq.html", "demo/_config/templates/demo-field-trip.html", "demo/_config/templates/demo-guest-speaker.html", "demo/_config/templates/demo-key-term.html", "demo/_config/templates/demo-lab-safety.html", "demo/_config/templates/demo-lesson-page.html", "demo/_config/templates/demo-project-brief.html", "demo/_config/templates/demo-quote.html", "demo/_config/templates/demo-reflection.html", "demo/_config/templates/demo-syllabus-section.html", "demo/_config/templates/demo-two-columns.html", "demo/assets/android-icon-144x144.png", "demo/assets/android-icon-192x192.png", "demo/assets/android-icon-36x36.png", "demo/assets/android-icon-48x48.png", "demo/assets/android-icon-72x72.png", "demo/assets/android-icon-96x96.png", "demo/assets/apple-icon-114x114.png", "demo/assets/apple-icon-120x120.png", "demo/assets/apple-icon-144x144.png", "demo/assets/apple-icon-152x152.png", "demo/assets/apple-icon-180x180.png", "demo/assets/apple-icon-57x57.png", "demo/assets/apple-icon-60x60.png", "demo/assets/apple-icon-72x72.png", "demo/assets/apple-icon-76x76.png", "demo/assets/apple-icon-precomposed.png", "demo/assets/apple-icon.png", "demo/assets/banner.jpg", "demo/assets/favicon-16x16.png", "demo/assets/favicon-32x32.png", "demo/assets/favicon-96x96.png", "demo/assets/favicon.ico", "demo/assets/favicon.png", "demo/assets/icon-144x144.png", "demo/assets/icon-192x192.png", "demo/assets/icon-256x256.png", "demo/assets/icon-310x310.png", "demo/assets/icon-48x48.png", "demo/assets/icon-512x512.png", "demo/assets/icon-72x72.png", "demo/assets/icon-96x96.png", "demo/assets/legacy-outline.css", "demo/assets/ms-icon-144x144.png", "demo/assets/ms-icon-150x150.png", "demo/assets/ms-icon-310x310.png", "demo/assets/ms-icon-70x70.png", "demo/assets/placeholders/README.md", "demo/assets/placeholders/animation.gif", "demo/assets/placeholders/badge.svg", "demo/assets/placeholders/chart-1.svg", "demo/assets/placeholders/chart-2.svg", "demo/assets/placeholders/chart-3.svg", "demo/assets/placeholders/person-1.svg", "demo/assets/placeholders/person-2.svg", "demo/assets/placeholders/person-3.svg", "demo/assets/placeholders/sample-audio.mp3", "demo/assets/placeholders/sample-captions.vtt", "demo/assets/placeholders/sample-data.csv", "demo/assets/placeholders/sample-document.pdf", "demo/assets/placeholders/sample-video.mp4", "demo/assets/placeholders/scene-1.svg", "demo/assets/placeholders/scene-2.svg", "demo/assets/placeholders/scene-3.svg", "demo/assets/placeholders/screen-1.svg", "demo/assets/placeholders/screen-2.svg", "demo/assets/placeholders/screen-3.svg", "demo/assets/placeholders/space-1.svg", "demo/assets/placeholders/space-2.svg", "demo/assets/placeholders/space-3.svg", "demo/assets/placeholders/space-4.svg", "demo/assets/pwa-icon.png", "demo/assets/upgrade-browser.html", "demo/atom.xml", "demo/beaker.html", "demo/browserconfig.xml", "demo/build-haxcms.js", "demo/build.js", "demo/create-cli.recipe", "demo/custom/Dockerfile", "demo/custom/README.md", "demo/custom/custom-elements.json", "demo/custom/package-lock.json", "demo/custom/package.json", "demo/custom/rollup.config.js", "demo/custom/src/custom-journey-theme.js", "demo/custom/src/custom.js", "demo/dat.json", "demo/dist/build.html", "demo/dist/dev.html", "demo/dist/dev/appstore.json", "demo/dist/dev/connectionSettings.json", "demo/dist/dev/contentBrowserPath.json", "demo/dist/dev/contentSearchPath.json", "demo/dist/dev/createNodePath.json", "demo/dist/dev/getConfigPath.json", "demo/dist/dev/getNodeFieldsPath.json", "demo/dist/dev/getNodeRevisionPath.json", "demo/dist/dev/getNodeRevisionsPath.json", "demo/dist/dev/getSiteFieldsPath.json", "demo/dist/dev/insightsPath.json", "demo/dist/dev/linkCheckerPath.json", "demo/dist/dev/listFiles.json", "demo/dist/dev/login.json", "demo/dist/dev/logout.json", "demo/dist/dev/mediaBrowserPath.json", "demo/dist/dev/restoreNodeRevisionPath.json", "demo/dist/dev/saveAllowedBlocksPath.json", "demo/dist/dev/saveAppearanceSettingsPath.json", "demo/dist/dev/saveEditorSettingsPath.json", "demo/dist/dev/saveManifestPath.json", "demo/dist/dev/saveNode.json", "demo/dist/dev/savePage.json", "demo/dist/dev/savePlatformSettingsPath.json", "demo/dist/dev/saveSeoSettingsPath.json", "demo/dist/dev/site-api/addRedirect.json", "demo/dist/dev/site-api/analytics.json", "demo/dist/dev/site-api/compareItemRevisions.json", "demo/dist/dev/site-api/createFile.json", "demo/dist/dev/site-api/deleteRedirects.json", "demo/dist/dev/site-api/emptyTrash.json", "demo/dist/dev/site-api/entities.json", "demo/dist/dev/site-api/fileDelete.json", "demo/dist/dev/site-api/fileReplaceContent.json", "demo/dist/dev/site-api/fileUpdate.json", "demo/dist/dev/site-api/listBlocks.json", "demo/dist/dev/site-api/listContent.json", "demo/dist/dev/site-api/listCustomElements.json", "demo/dist/dev/site-api/listFiles.json", "demo/dist/dev/site-api/listItemRevisions.json", "demo/dist/dev/site-api/listItems.json", "demo/dist/dev/site-api/listRedirects.json", "demo/dist/dev/site-api/listReports.json", "demo/dist/dev/site-api/listTags.json", "demo/dist/dev/site-api/listThemes.json", "demo/dist/dev/site-api/listTrash.json", "demo/dist/dev/site-api/openapi.json", "demo/dist/dev/site-api/plugins.json", "demo/dist/dev/site-api/purgeTrashItem.json", "demo/dist/dev/site-api/restoreTrashItem.json", "demo/dist/dev/site-api/siteInsights.json", "demo/dist/dev/site-api/updateSiteSettings.json", "demo/dist/dev/userData.json", "demo/dist/sites.json", "demo/fake/dev/appstore.json", "demo/fake/dev/contentSearchPath.json", "demo/fake/dev/getConfigPath.json", "demo/fake/dev/getNodeFieldsPath.json", "demo/fake/dev/getSiteFieldsPath.json", "demo/fake/dev/login.json", "demo/fake/dev/logout.json", "demo/fake/dev/saveManifestPath.json", "demo/fake/dev/saveNode.json", "demo/fake/dev/savePage.json", "demo/fake/dev/saveSeoSettingsPath.json", "demo/favicon.ico", "demo/files/field-trip-map.svg", "demo/files/guest-speaker.svg", "demo/files/lab-setup.svg", "demo/goggles-soundboard.html", "demo/index.html", "demo/index.php", "demo/legacy-outline.html", "demo/lunrSearchIndex.json", "demo/manifest.json", "demo/package.json", "demo/pages/item-012ec894-f7a5-4d12-b0e5-f8e131d7c2b8/index.html", "demo/pages/item-0265920d-6055-404d-a0e6-1ae71c4ce258/index.html", "demo/pages/item-06108b56-48b5-4c50-b262-81659edc750e/index.html", "demo/pages/item-0714dbb2-8908-463c-9945-05be546b4c11/index.html", "demo/pages/item-0842ac8e-9e65-4715-be25-e3ef4c0baf8b/index.html", "demo/pages/item-0ae1c6fb-3f57-4917-8caa-91853eda4982/index.html", "demo/pages/item-0af79ce5-d4ef-4602-8207-b67c711d8cc7/index.html", "demo/pages/item-0d0372ea-0057-45bb-8625-0f921921701e/index.html", "demo/pages/item-0d30bca9-c852-4b30-ae4e-abc519262d31/index.html", "demo/pages/item-0e12b64d-2eb5-4cea-8a85-829ec279cfc7/index.html", "demo/pages/item-104df0b1-7f96-4c26-96f4-d445fff8a868/index.html", "demo/pages/item-12563166-de6a-42ed-baa6-9d9f694e8312/index.html", "demo/pages/item-13056366-d039-4d51-b3ae-a3fcd12cd107/index.html", "demo/pages/item-13bfe233-f320-41ef-94c0-855fe639e778/index.html", "demo/pages/item-14b2032a-5465-43dc-b1b3-122e9f09d5e4/index.html", "demo/pages/item-14ee9de9-51d1-4a0d-9944-3ba6856ac053/index.html", "demo/pages/item-15525242-f6e9-4201-bbb1-cdd8f29176f6/index.html", "demo/pages/item-178875ba-a955-48b5-855a-9e1435d5d840/index.html", "demo/pages/item-1d680323-87f4-4f28-bbd2-7268c9d4e172/index.html", "demo/pages/item-1fa59985-6bf9-4ac7-802b-bc52035f9323/index.html", "demo/pages/item-20addb32-74be-47bb-ab21-a8237d545b07/index.html", "demo/pages/item-22596832-8320-4c7f-b7ae-f403d1d9ca31/index.html", "demo/pages/item-225b6f65-9b18-4960-9ae8-7dd9face20a7/index.html", "demo/pages/item-23eb212e-a523-4d7b-862a-0a00cb786321/index.html", "demo/pages/item-2a102879-1110-4db4-a6b8-3b687f0fd2b1/index.html", "demo/pages/item-2b292b5e-6eb5-4031-9c82-7f3b7f87b236/index.html", "demo/pages/item-2ba3a0b9-8b5b-4e3f-bfed-a19c1a5edff3/index.html", "demo/pages/item-2bb2159d-c18b-4819-9760-988f227e2c3b/index.html", "demo/pages/item-2eccc2a9-90b2-4dab-a4cb-f36bc45bc0ff/index.html", "demo/pages/item-2fdd27a1-190a-47c8-8192-910bc1afe0f5/index.html", "demo/pages/item-348f69b5-8bbb-4cf8-8eda-26b4141fffa6/index.html", "demo/pages/item-3577db8a-6017-4df6-a2bb-8ecad1a2bbe7/index.html", "demo/pages/item-3938a1cf-d097-473e-8e27-47d34c2e8e4b/index.html", "demo/pages/item-39d2b3f7-0ebc-43a6-88a3-5c1efd876b25/index.html", "demo/pages/item-39f2e47c-f0fb-4d87-9180-f0f8dedfbe44/index.html", "demo/pages/item-3af50499-d450-4068-b2d2-5893283d0e27/index.html", "demo/pages/item-3be9e67a-53cb-4b3a-9f5b-dc0b40cda743/index.html", "demo/pages/item-3c1bf773-d9e2-4658-84f8-6ab5e3f42ab2/index.html", "demo/pages/item-3c4f0dbd-ef6a-4c8d-acaa-27b295243948/index.html", "demo/pages/item-3e882dd4-4f71-4035-9ea0-26d840853c29/index.html", "demo/pages/item-3f3cc6fc-18c9-47cb-95bf-0295b6a9e82d/index.html", "demo/pages/item-40583b55-32bf-40c7-8e81-99c054b9a764/index.html", "demo/pages/item-41d063cb-b6b6-4c42-8a0e-6208a4f98a89/index.html", "demo/pages/item-4277ed25-a0ca-414c-a4ca-62e7d093d2f8/index.html", "demo/pages/item-42b47c5a-8ad2-4507-bef1-0488c65cc54a/index.html", "demo/pages/item-4550bc1f-bef7-4891-85f0-58647624a26b/index.html", "demo/pages/item-4622057f-76f3-40dd-962b-0b6e640e4058/index.html", "demo/pages/item-4b504f9b-4efd-46a1-81a6-ec67c349c835/index.html", "demo/pages/item-4b62f800-7fb9-4a42-b28a-eacefa7bb53c/index.html", "demo/pages/item-4b788e81-94f5-4699-b885-37b664eb8d7f/index.html", "demo/pages/item-4bb1088a-8d44-4c7c-bf7c-89abe3787458/index.html", "demo/pages/item-4c29eaf9-75db-4e33-8cd3-de1f4d64d6ca/index.html", "demo/pages/item-4d1a84b2-ddcb-4dbc-9b37-2d135442c32d/index.html", "demo/pages/item-50802aa4-f49e-4207-98d2-7ef3745568fc/index.html", "demo/pages/item-51b1acee-9e5c-4756-998e-d6f3ba97882c/index.html", "demo/pages/item-52613cf2-1d34-47ed-9a53-dcc1d84dd5f4/index.html", "demo/pages/item-526ae84e-2f82-4007-a443-7dbe1115571c/index.html", "demo/pages/item-54584e9b-9350-45aa-8b4f-cf92272cb53d/index.html", "demo/pages/item-56f0a907-0dad-40eb-8302-c18aa6bbc374/index.html", "demo/pages/item-585825f8-7d6a-4cf3-80cd-8fbed78053e6/index.html", "demo/pages/item-58846489-4cbe-496e-8330-444fa9c69252/index.html", "demo/pages/item-5931cf01-9b8d-4bdd-990b-6f4465174dcf/index.html", "demo/pages/item-59855d23-c026-4b44-9c9f-d5414cc80e55/index.html", "demo/pages/item-5bcfc9da-de7b-4e0c-858d-1f7adde911a9/index.html", "demo/pages/item-5d3a6d3d-fd0d-4075-b9da-4116eefdca0b/index.html", "demo/pages/item-5e315843-9d4e-4b67-b046-faa245b67716/index.html", "demo/pages/item-62df18a5-fe1c-416e-9429-8d3288e7afa7/index.html", "demo/pages/item-635fe9b5-9bda-4658-a1af-3a366d123657/index.html", "demo/pages/item-63badd6e-1fda-4773-a747-5ac79dbaeb45/index.html", "demo/pages/item-642b98a6-d2f7-4e66-9278-9f7a59ed44f8/index.html", "demo/pages/item-6516e05a-35ca-4e30-94c9-da8f32ed7ac8/index.html", "demo/pages/item-6527bda6-5e79-4530-a7b2-1c8885bcd89e/index.html", "demo/pages/item-680a9a59-5691-424e-8f84-ee9019e39849/index.html", "demo/pages/item-68ecb822-ae89-466a-bce2-20b33332451a/index.html", "demo/pages/item-6cf36319-fe20-4a72-9cb3-97e44e80f8b9/index.html", "demo/pages/item-6dd95e13-27ae-449b-9c6f-816636d849f5/index.html", "demo/pages/item-6ecf99f9-5623-4892-a651-9472ec0c74a5/index.html", "demo/pages/item-73d866cd-ebd0-4124-ad99-b1b18455327d/index.html", "demo/pages/item-73fd1ab6-ba79-472d-9cc2-7828277a8e27/index.html", "demo/pages/item-7607700d-d318-4479-a588-837ea13ecd8b/index.html", "demo/pages/item-76c7ae2d-0520-48f6-957c-f4ec9f623736/index.html", "demo/pages/item-76e43829-027c-481b-8b39-5d215b2b9670/index.html", "demo/pages/item-778bd19b-566a-422b-99d1-20f564f12489/index.html", "demo/pages/item-7a54e617-a1cf-456d-866c-442b200d9e53/index.html", "demo/pages/item-7b57c34b-d8b4-4401-baed-01e39cc0cd77/index.html", "demo/pages/item-7c0ed8c2-f65d-41a6-93df-ccdc3fc43c9b/index.html", "demo/pages/item-7c4e5edc-892b-4272-8513-248dd4d4efe5/index.html", "demo/pages/item-7d7e9a33-1d6a-4b29-a442-35cef09ee666/index.html", "demo/pages/item-7ee4ecbe-f90d-4745-a164-9bbd11ddd763/index.html", "demo/pages/item-80c5b6c1-cbe0-4955-b80e-b2acccf7a3fe/index.html", "demo/pages/item-82db2727-136d-4ee0-b965-9d847d8631c6/index.html", "demo/pages/item-846f3fba-27bb-4e82-ba0e-fc1b381f7d17/index.html", "demo/pages/item-8477c368-ebc7-403d-b576-5d1c450a629c/index.html", "demo/pages/item-861b84da-33c7-49e8-bf25-7aa8d9206d3b/index.html", "demo/pages/item-86b505f8-dc95-4b86-8fdd-5104ecc4f02b/index.html", "demo/pages/item-873f7ad0-8fdd-4c51-81e0-e8f55ea612a5/index.html", "demo/pages/item-8991f223-d78f-42c3-a5f4-da79658ad80e/index.html", "demo/pages/item-8a5bf844-d498-4f75-bf96-110eaedb42d9/index.html", "demo/pages/item-8c122112-a265-4ef1-8968-1f12423da119/index.html", "demo/pages/item-8dfd19ae-77ec-4737-9981-72e4d5880cb9/index.html", "demo/pages/item-8ec9cf78-ab0c-42ec-abee-7c906be0a487/index.html", "demo/pages/item-8f14a636-3409-4174-890d-560ac20ad8d7/index.html", "demo/pages/item-903151c6-bd94-4bbb-9335-4649de2f9445/index.html", "demo/pages/item-90f04b0e-75f3-424d-9e6f-4841af66ab6c/index.html", "demo/pages/item-9622913f-bd24-4595-bbc7-23cf38e2d668/index.html", "demo/pages/item-96fcae63-7aa1-4bd5-a847-e8b2a49de877/index.html", "demo/pages/item-99c45cf5-0c3b-4911-83de-70886b9d0c0d/index.html", "demo/pages/item-9cdc0d02-056e-4171-ac0a-207fb3dd6678/index.html", "demo/pages/item-9e33c86c-9065-4313-b384-853d8fa2e97f/index.html", "demo/pages/item-9ffa23ac-c130-4a0c-92ee-481698e444a0/index.html", "demo/pages/item-a13f6fde-9c55-4a1c-bd64-cf8498be649d/index.html", "demo/pages/item-a1b1587a-b40a-463f-ad4a-e5a05a98fd8c/index.html", "demo/pages/item-a54cdc47-2f1c-4d82-8baf-fce180194a81/index.html", "demo/pages/item-a806cf22-5f68-4b66-b255-150adf678ea4/index.html", "demo/pages/item-a9108086-6b38-43b0-84b0-0447cab9c123/index.html", "demo/pages/item-a92e0dfc-e26f-4a7c-aa1d-f0d977b27d8f/index.html", "demo/pages/item-a9fbc83f-b923-4af7-b998-5da6864a527a/index.html", "demo/pages/item-aae73811-4bb1-44ba-9215-05c90b9f9007/index.html", "demo/pages/item-ac8baab4-f493-4fd9-9826-5f79e2e44c03/index.html", "demo/pages/item-ad0933f8-c4c7-4e67-94dc-879abe4d1a12/index.html", "demo/pages/item-ad71d26c-8288-4a47-9b38-7e93baa49c53/index.html", "demo/pages/item-adb4f6d7-5f7a-4620-ad3a-b0ff14343e60/index.html", "demo/pages/item-af1b0cec-dcf5-4974-9b3b-8d82e8ce1dab/index.html", "demo/pages/item-af5ebc9a-83b4-48e6-9465-7f2e94f305b5/index.html", "demo/pages/item-af6cc6b8-3436-48fd-89c5-987cf0fa1e0b/index.html", "demo/pages/item-author-card-test/index.html", "demo/pages/item-b1a951b6-6989-4c62-aca2-e446bdc17bc9/index.html", "demo/pages/item-b1cf2586-d6a6-44b7-ba16-82fdfee99f01/index.html", "demo/pages/item-b29033b8-b3a4-4025-8f6a-f869e044a1be/index.html", "demo/pages/item-b2b17986-f13e-4d6e-93a6-6bd21c930c3c/index.html", "demo/pages/item-b88f694c-46ef-4b3c-91aa-a5d1e8a0cf1b/index.html", "demo/pages/item-b8f8fb5d-b05d-448d-814d-fac40fac14f6/index.html", "demo/pages/item-ba8ad453-896b-4890-b536-f769981e1d67/index.html", "demo/pages/item-bcbf0a5d-9a15-43c7-809a-cd079036197c/index.html", "demo/pages/item-bfaeda43-323f-4da7-b441-a9fe170deb19/index.html", "demo/pages/item-bfe943ba-4746-494a-b184-932c63b60909/index.html", "demo/pages/item-c1713fc0-f797-405a-b293-46a1d755bf57/index.html", "demo/pages/item-c47bf439-54fa-4c41-8f39-a72dc0d40b60/index.html", "demo/pages/item-c7a62f87-28f5-4049-95ce-10b1ddb94201/index.html", "demo/pages/item-c835c36d-38f5-43ac-9296-0b1be7851ce6/index.html", "demo/pages/item-c8edb5fb-6fa9-4d47-b07f-e030d26c2a9f/index.html", "demo/pages/item-ca6807b1-e87c-4cb5-989c-cb4331b5d031/index.html", "demo/pages/item-ca708b68-1af2-47b5-83d9-7cb94b42da91/index.html", "demo/pages/item-cb3070a2-9525-41df-a6bb-91c2844c5ed5/index.html", "demo/pages/item-cd65aa07-4bab-4f8f-8ffc-c2184f49ce9a/index.html", "demo/pages/item-ce9cfcf5-e94f-4fc7-bdce-bda88e477a7f/index.html", "demo/pages/item-d090faf0-5374-4039-8aee-c6dad760c5e1/index.html", "demo/pages/item-d0e6ac0b-fc44-4be3-8e32-3647ddaeddd7/index.html", "demo/pages/item-d131e688-d93c-4cbc-b32d-f0d052aeb8d0/index.html", "demo/pages/item-d161c1a3-d246-44fd-ad22-f321e355d0e9/index.html", "demo/pages/item-d345a07f-c3ee-4d20-909f-ec7293bd83b3/index.html", "demo/pages/item-d4b650a4-47af-4734-b891-7a6db766ca3e/index.html", "demo/pages/item-d57321c6-4106-45ec-89a4-8ebdf0af67f2/index.html", "demo/pages/item-d597021d-28f9-402d-9d2c-8edff8c96e59/index.html", "demo/pages/item-d64f8a31-bd4c-499d-a0e0-e97ad1c9d1cb/index.html", "demo/pages/item-d673110e-8d91-4294-b80f-74a38cf51533/index.html", "demo/pages/item-d7a7736b-3262-4d0e-8df7-a9af7823a2b7/index.html", "demo/pages/item-d8ea3243-d6e0-43e6-894a-1f595f952d7e/index.html", "demo/pages/item-da269799-25d5-4389-9e02-12ba64c14845/index.html", "demo/pages/item-db474841-bf84-4cbd-a2dc-a337b38b5991/index.html", "demo/pages/item-dd03f4e6-1fa8-47e8-8c32-b7f36856e6db/index.html", "demo/pages/item-de9dbbb5-949b-49c0-95ad-dbbc84835db0/index.html", "demo/pages/item-dec72ecf-71ad-480d-bb4b-105c4c83b676/index.html", "demo/pages/item-e0580363-6b05-4092-8711-7413ae36a221/index.html", "demo/pages/item-e115dd47-3a78-4e40-963e-46466a268290/index.html", "demo/pages/item-e1c254e5-af7b-47ed-a25b-ced6ce8c0f77/index.html", "demo/pages/item-e26fa70d-3b7b-4523-9779-909bc83b073d/index.html", "demo/pages/item-e56349a0-bcf9-427b-8b68-e092ae15061f/index.html", "demo/pages/item-e5e58d0e-aa0b-4749-a9cb-e791b08d4105/index.html", "demo/pages/item-e6b422fc-8920-45b1-9068-173399ca50b2/index.html", "demo/pages/item-e730662d-1e5e-4519-b2cc-6689657eeced/index.html", "demo/pages/item-ec1d856c-fc63-49c5-a405-6391feb4b1ea/index.html", "demo/pages/item-ecd1ac41-cf5f-412c-9a1b-a4fe62e4167d/index.html", "demo/pages/item-ed0d786a-105e-46ac-b848-49073917809b/index.html", "demo/pages/item-ed31d08a-a26c-4357-a2a5-249705a63b81/index.html", "demo/pages/item-edcd6f86-05b5-43a9-8766-8a56709451c8/index.html", "demo/pages/item-eddf89ce-60f6-417b-8295-c0525219c230/index.html", "demo/pages/item-f37eeda2-e9b9-4039-84d5-f983ece1a6e5/index.html", "demo/pages/item-f3c9734c-89d9-41a9-b886-55d782c63114/index.html", "demo/pages/item-f424af2a-f6a2-46fb-b052-ef69836a1e2e/index.html", "demo/pages/item-f44c0f01-32e2-4e61-b965-3b24778abba0/index.html", "demo/pages/item-f5fc4e19-d3a6-48c3-bab5-a272ab4b288d/index.html", "demo/pages/item-f74ecc94-2b62-44c7-bb23-820e3d0cf9f3/index.html", "demo/pages/item-f826380c-963c-49ff-a558-9337edbc6245/index.html", "demo/pages/item-fbb47697-aa83-4b41-a3b4-ed8f9b2709c7/index.html", "demo/pages/item-fcf11a73-7e2a-4034-8fbd-545893c621dd/index.html", "demo/pages/item-fd8d0496-8026-4f47-bd7f-8182e32cda98/index.html", "demo/pages/item-learning-lab-cards/index.html", "demo/pages/item-learning-lab-checklist/index.html", "demo/pages/item-learning-lab-choice/index.html", "demo/pages/item-learning-lab-games/index.html", "demo/pages/item-learning-lab-media/index.html", "demo/pages/item-learning-lab-my-learning/index.html", "demo/pages/item-learning-lab-ordering/index.html", "demo/pages/item-learning-lab-stack/index.html", "demo/pages/item-learning-lab-text/index.html", "demo/pages/item-learning-lab/index.html", "demo/pages/item-link-github-repo/index.html", "demo/pages/item-link-haxtheweb-homepage/index.html", "demo/pages/mlid-1483/index.html", "demo/push-manifest.json", "demo/robots.txt", "demo/rss.xml", "demo/service-worker.js", "demo/site-random-content-test.html", "demo/site.json", "demo/sitemap.xml", "demo/sitemap.xml.gz", "demo/system/listFiles", "demo/theme/theme.css", "demo/theme/theme.html", "demo/upgrade-browser.html", "demo/ux-study-viewer.html", "demo/wc-registry-graph.json", "demo/wc-registry.json", "full-theme-automation.js", "gulpfile.cjs", "index.html", "test/fixtures/admin-dialog-answers.js", "test/fixtures/connection-settings/sets-nothing.js", "test/fixtures/connection-settings/sets-settings.js", "test/fixtures/insights/export-sample.html", "test/fixtures/insights/llms.txt", "test/fixtures/insights/nojs-shell.html", "test/fixtures/insights/pages/algebra.html", "test/fixtures/insights/pages/bohr.html", "test/fixtures/insights/pages/draft.html", "test/fixtures/insights/pages/enthalpy.html", "test/fixtures/insights/pages/hdr.html", "test/fixtures/insights/pages/home.html", "test/fixtures/insights/pages/l1.html", "test/fixtures/insights/pages/mole.html", "test/fixtures/insights/pages/percent.html", "test/fixtures/insights/pages/prereq.html", "test/fixtures/insights/pages/review.html", "test/fixtures/insights/pages/syllabus.html", "test/fixtures/insights/pages/tryit1.html", "test/fixtures/insights/pages/tryit2.html", "test/fixtures/insights/pages/w12.html", "test/fixtures/insights/pages/w4.html", "test/fixtures/insights/pages/w8.html", "test/fixtures/insights/pages/week5.html", "test/fixtures/insights/robots.txt", "test/fixtures/insights/site.json", "test/fixtures/manifest-string-ids-snapshot.js", "test/fixtures/regions-conformance.json", "test/fixtures/site-json-revalidate.json", "theme-screenshot-automation.js"],
       "version": "26.12.2"
     },
     "@haxtheweb/haxcms-trace-player": {
@@ -39024,7 +39032,7 @@
         "lib/LanguageRegistry.js": ["70302adecd00378a779d3eae1df53b37", "4e57be5c0cc885060fca139af50a6087"],
         "lib/i18n-manager.docs.json": ["4b1534240cfe27de306df6c1ca93134f", "4b1534240cfe27de306df6c1ca93134f"],
         "lib/languages.json": ["a822d83983b7338a83dcd23c42cf350c", "a822d83983b7338a83dcd23c42cf350c"],
-        "lib/translation-manifest.json": ["87432b4b19f896a0fe268d7ff8ce4e4a", "de009349eb8e29cc4b835bd768b40c48"]
+        "lib/translation-manifest.json": ["16bb0acca73246e099a8c26303b385ff", "96a723ef110d0860f86075be61b1f42c"]
       },
       "source": "elements/i18n-manager",
       "version": "26.12.2"
@@ -39249,7 +39257,7 @@
       "files": {
         "identify-hotspots.js": ["eb0a932a57da0039ac574b36d05575ec", "783a2a92634659c159e6af9f3f123a9d"],
         "lib/hotspot-regions.js": ["7767be7747fd1e2d56e73ee2fa1a6641", "34a8838fb3bbfb7b840ddb372540766c"],
-        "lib/identify-hotspots.docs.json": ["10d5865eb5e333d62d31f27e6e8be4e1", "10d5865eb5e333d62d31f27e6e8be4e1"],
+        "lib/identify-hotspots.docs.json": ["4c2e3c35d4789fb0090f1acf4cf20920", "4c2e3c35d4789fb0090f1acf4cf20920"],
         "lib/identify-hotspots.haxProperties.json": ["52ab1993257d874b2b30e986605b405f", "52ab1993257d874b2b30e986605b405f"],
         "lib/workshop-scene.svg": ["9cd1f3a8eb20fdfa6129ebdf6caa591b", "9cd1f3a8eb20fdfa6129ebdf6caa591b"],
         "locales/identify-hotspots.af.json": ["0354655f3ffca089ee5c0073f6205667", "0354655f3ffca089ee5c0073f6205667"],
@@ -39465,7 +39473,7 @@
       "files": {
         "iframe-loader.js": ["623fe5974326d98707422e6372b76d06", "5ddba78cd1ff83bae62e2b9c3832b544"],
         "lib/iframe-loader-lab.js": ["022131651e9f79e8ce52c6cc73cef04f", "daf0522eab2c3f3505bfa55b53bc68b7"],
-        "lib/iframe-loader.docs.json": ["2dacc92bb3badf89f73a439c8199de75", "2dacc92bb3badf89f73a439c8199de75"],
+        "lib/iframe-loader.docs.json": ["0cc4964af4ed9543e5c285ad9cbf772d", "0cc4964af4ed9543e5c285ad9cbf772d"],
         "lib/iframe-loader.haxProperties.json": ["ebca2a059227de26589c295d0f927259", "ebca2a059227de26589c295d0f927259"],
         "lib/iframe-loader.motion.json": ["9218bb9dabaaa9dd15839cc5d6fcb520", "9218bb9dabaaa9dd15839cc5d6fcb520"],
         "lib/lab/lab-protocol.js": ["c3d1bad73ba2231709793970f2979cec", "c88d67797ca012a611d3e33e591f08c9"],
@@ -39684,7 +39692,7 @@
     "@haxtheweb/image-compare-slider": {
       "files": {
         "image-compare-slider.js": ["d4b7a9c28386c558b18af31fbb884718", "ce99793b47bfdfc083f9f6eba7330082"],
-        "lib/image-compare-slider.docs.json": ["ea479eb45009d71db0d63d25a2fde90d", "ea479eb45009d71db0d63d25a2fde90d"],
+        "lib/image-compare-slider.docs.json": ["2c257d3a8d231f684bb0519630556baa", "2c257d3a8d231f684bb0519630556baa"],
         "lib/image-compare-slider.haxProperties.json": ["6443c6c874fcd9e4d5a05b3d62825eb6", "6443c6c874fcd9e4d5a05b3d62825eb6"],
         "lib/image-compare-slider.motion.json": ["cc3b86bd14a6fca59a38004749368655", "cc3b86bd14a6fca59a38004749368655"],
         "locales/image-compare-slider.af.json": ["b384ecf54c9dfa160a74cfeaff0a3278", "b384ecf54c9dfa160a74cfeaff0a3278"],
@@ -39899,7 +39907,7 @@
     "@haxtheweb/image-dropzone": {
       "files": {
         "image-dropzone.js": ["8d98fbca389bdf0123f663932e705ea4", "b66566257d2eedddd39188151cf23abd"],
-        "lib/image-dropzone.docs.json": ["1f28df3d5736ad2c439afaf9a9899cb7", "1f28df3d5736ad2c439afaf9a9899cb7"],
+        "lib/image-dropzone.docs.json": ["4e840a0967b401236f81e5882dbcd04d", "4e840a0967b401236f81e5882dbcd04d"],
         "lib/image-dropzone.haxProperties.json": ["b0f98078a62908e87b09b6ef3e1ca2c9", "b0f98078a62908e87b09b6ef3e1ca2c9"],
         "lib/page-wireframe.svg": ["888b12a09aa0cc8aa048f1dab87d6369", "888b12a09aa0cc8aa048f1dab87d6369"],
         "locales/image-dropzone.af.json": ["378ccb2a93f57389c854b7b3cb7ac841", "378ccb2a93f57389c854b7b3cb7ac841"],
@@ -40443,7 +40451,7 @@
       "files": {
         "img-pan-zoom.js": ["721039400b6b154a78faa5bc25c99a4e", "8e9864aa3345c0e82c6f1d9fc8072dd0"],
         "lib/img-loader.js": ["21303d4ec884cf5560d0421075108144", "9e3a037936dfb1ebcf6ba6aa3a7dd177"],
-        "lib/img-pan-zoom.docs.json": ["adcf3f19877c76a062303aabec2d96ec", "adcf3f19877c76a062303aabec2d96ec"],
+        "lib/img-pan-zoom.docs.json": ["9eb2ee715cf2dc081b52e7929743326c", "9eb2ee715cf2dc081b52e7929743326c"],
         "lib/img-pan-zoom.motion.json": ["4b77140763c25ba7a3872c4f07cc7861", "4b77140763c25ba7a3872c4f07cc7861"],
         "lib/openseadragon/LICENSE.txt": ["13d14b13c9c2f47ca44cabd3ff7bb4af", "13d14b13c9c2f47ca44cabd3ff7bb4af"],
         "lib/openseadragon/openseadragon.min.js": ["948a77a528fa95587212cf86ffa3d077", "3c9b45305d13434b8c9dbfa44ae1187e"]
@@ -42006,7 +42014,7 @@
     },
     "@haxtheweb/linkedin-embed": {
       "files": {
-        "lib/linkedin-embed.docs.json": ["d4aa02eaae0d6544758aca0123b9b69c", "d4aa02eaae0d6544758aca0123b9b69c"],
+        "lib/linkedin-embed.docs.json": ["b0c64d7e7716b6420fb282c3727968f6", "b0c64d7e7716b6420fb282c3727968f6"],
         "lib/linkedin-embed.haxProperties.json": ["75d52c89f3e0300ed00be94423c039b6", "75d52c89f3e0300ed00be94423c039b6"],
         "lib/linkedin-embed.js": ["f471726152e7c705c8635f71dc93132e", "06c536e53ec5c048a7f4cf86c90dfc8f"],
         "lib/linkedin-embed.motion.json": ["217b41b2b6bbe58820ac4c1955d484db", "217b41b2b6bbe58820ac4c1955d484db"],
@@ -44115,7 +44123,7 @@
     },
     "@haxtheweb/mark-the-words": {
       "files": {
-        "lib/mark-the-words.docs.json": ["1e39fd45e271cb3afc8141511e4eb591", "1e39fd45e271cb3afc8141511e4eb591"],
+        "lib/mark-the-words.docs.json": ["102c2e9d6273998398e7ef37dd179b73", "102c2e9d6273998398e7ef37dd179b73"],
         "lib/mark-the-words.haxProperties.json": ["c8fe37b08ad715da6d51f7d5af1b9a1c", "c8fe37b08ad715da6d51f7d5af1b9a1c"],
         "lib/mark-the-words.motion.json": ["cba489a3d9c52e9d7c534609b60e56f2", "cba489a3d9c52e9d7c534609b60e56f2"],
         "locales/fill-in-the-blanks.af.json": ["06f7b786850e54bb7511c49a5df60bfe", "06f7b786850e54bb7511c49a5df60bfe"],
@@ -44433,7 +44441,7 @@
     },
     "@haxtheweb/matching-question": {
       "files": {
-        "lib/matching-question.docs.json": ["0ae2d614c3ee0ada062329a7b4a0cb5f", "0ae2d614c3ee0ada062329a7b4a0cb5f"],
+        "lib/matching-question.docs.json": ["13099f843ecfc54213aed9a6c6c6dc05", "13099f843ecfc54213aed9a6c6c6dc05"],
         "lib/matching-question.haxProperties.json": ["1ffd13c7e399186de42ed5aee955a5d8", "1ffd13c7e399186de42ed5aee955a5d8"],
         "lib/matching-question.motion.json": ["7acd0ad796769a7decb3bfabc0b73ac0", "7acd0ad796769a7decb3bfabc0b73ac0"],
         "locales/matching-question.af.json": ["0e810b7cbbb66d2bc40fcfb5832be9de", "0e810b7cbbb66d2bc40fcfb5832be9de"],
@@ -45101,7 +45109,7 @@
     },
     "@haxtheweb/media-image": {
       "files": {
-        "lib/media-image.docs.json": ["43499d12ff759968529104ff4811fda3", "43499d12ff759968529104ff4811fda3"],
+        "lib/media-image.docs.json": ["b6bc689c5266122e06f3837e57735932", "b6bc689c5266122e06f3837e57735932"],
         "lib/media-image.haxProperties.json": ["9b89b86706ab90c9c7d89395c9c6ae47", "9b89b86706ab90c9c7d89395c9c6ae47"],
         "lib/media-image.motion.json": ["bf9c68b08112982a08beac228952f7dc", "bf9c68b08112982a08beac228952f7dc"],
         "locales/media-image.af.json": ["df0b5c717f94f8a57826126039e54be3", "df0b5c717f94f8a57826126039e54be3"],
@@ -45316,7 +45324,7 @@
     },
     "@haxtheweb/media-playlist": {
       "files": {
-        "lib/media-playlist.docs.json": ["6831c86f0d1065bda0cf5e9324b0b07b", "6831c86f0d1065bda0cf5e9324b0b07b"],
+        "lib/media-playlist.docs.json": ["618163285e209b0409af7b0c503ac230", "618163285e209b0409af7b0c503ac230"],
         "lib/media-playlist.haxProperties.json": ["9f28fd3c91e4d63b2dcbbc7a7d3737da", "9f28fd3c91e4d63b2dcbbc7a7d3737da"],
         "lib/media-playlist.motion.json": ["fde02a4de9f000a5cc2dd1b8b9672bda", "fde02a4de9f000a5cc2dd1b8b9672bda"],
         "locales/media-playlist.af.json": ["64cec6282c4ff1e28a9bacfb4cd3de56", "64cec6282c4ff1e28a9bacfb4cd3de56"],
@@ -45746,7 +45754,7 @@
     },
     "@haxtheweb/meme-maker": {
       "files": {
-        "lib/meme-maker.docs.json": ["2116c38e0e967999db796e88ebe80c6e", "2116c38e0e967999db796e88ebe80c6e"],
+        "lib/meme-maker.docs.json": ["70dae5ff7acf42580a48c406c1dda445", "70dae5ff7acf42580a48c406c1dda445"],
         "lib/meme-maker.haxProperties.json": ["a2e874bc6b73257abc8dce81acdaacfe", "a2e874bc6b73257abc8dce81acdaacfe"],
         "lib/meme-maker.motion.json": ["af979a189e8cb1c058088b19678a002d", "af979a189e8cb1c058088b19678a002d"],
         "locales/meme-maker.haxProperties.af.json": ["8423e70c8be9c008e1a749b1c5636756", "8423e70c8be9c008e1a749b1c5636756"],
@@ -48217,7 +48225,7 @@
         "lib/licenses/html-midi-player-LICENSE": ["928d4ee777c0fea1c4dca95816fc8099", "928d4ee777c0fea1c4dca95816fc8099"],
         "lib/licenses/magenta-music-LICENSE": ["b7337023c93eaf4d9f761a450a77670a", "b7337023c93eaf4d9f761a450a77670a"],
         "lib/licenses/tone-LICENSE.md": ["f6bfc3d3e1981009fe7d1760c73341c8", "f6bfc3d3e1981009fe7d1760c73341c8"],
-        "lib/music-player.docs.json": ["e1d5ed0374fae357f02f6d0934197f9b", "e1d5ed0374fae357f02f6d0934197f9b"],
+        "lib/music-player.docs.json": ["a605406b25cda9ddecc1eda9297c5174", "a605406b25cda9ddecc1eda9297c5174"],
         "lib/music-player.haxProperties.json": ["ebbc1b5f1fe660593ba7725a7c5ae7de", "ebbc1b5f1fe660593ba7725a7c5ae7de"],
         "lib/music-player.motion.json": ["79df26f0b7cf050b3d4ae5a28cd407ab", "79df26f0b7cf050b3d4ae5a28cd407ab"],
         "lib/soundfont/bass/instrument.json": ["82b2ddca07ee00853bc3d95e6eccc8ee", "82b2ddca07ee00853bc3d95e6eccc8ee"],
@@ -49862,7 +49870,7 @@
     "@haxtheweb/numeric-question": {
       "files": {
         "lib/numeric-formula.js": ["b3b9cca116a28190442d0cfd249961fc", "f9d9e869d7fb277c906ff83f14788df5"],
-        "lib/numeric-question.docs.json": ["0c4b619d4313d05c0374d330af4cd96f", "0c4b619d4313d05c0374d330af4cd96f"],
+        "lib/numeric-question.docs.json": ["7fcda1eb13d2ed9d90db5229a73510dc", "7fcda1eb13d2ed9d90db5229a73510dc"],
         "lib/numeric-question.haxProperties.json": ["c9f9f3d78fb3d7ae44070ceb31793c5a", "c9f9f3d78fb3d7ae44070ceb31793c5a"],
         "locales/numeric-question.af.json": ["42d4f7d96437cbaa99033960cba161a9", "42d4f7d96437cbaa99033960cba161a9"],
         "locales/numeric-question.am.json": ["6670e7aa42536ccf32e3fbf60af3d6cf", "6670e7aa42536ccf32e3fbf60af3d6cf"],
@@ -50961,7 +50969,7 @@
       "files": {
         "lib/assets/geo-bkg.png": ["f348bbe17e0bb9d1c5c3134878aae564", "f348bbe17e0bb9d1c5c3134878aae564"],
         "lib/assets/texture-lines.svg": ["eb7dfb3f44485c69ae7137206810bfa1", "eb7dfb3f44485c69ae7137206810bfa1"],
-        "lib/page-section.docs.json": ["ee6a60558a83adda7ba69562029ebac4", "ee6a60558a83adda7ba69562029ebac4"],
+        "lib/page-section.docs.json": ["9cb4b80b0a6ce8c501c7c9628652ed9d", "9cb4b80b0a6ce8c501c7c9628652ed9d"],
         "lib/page-section.haxProperties.json": ["d1b4942c50e25b5a05a80ca3a514e025", "d1b4942c50e25b5a05a80ca3a514e025"],
         "lib/page-section.motion.json": ["f92700b844985442c5b71315f710251b", "f92700b844985442c5b71315f710251b"],
         "locales/page-section.af.json": ["dfe1a0d24baffbceb42d9588284930e3", "dfe1a0d24baffbceb42d9588284930e3"],
@@ -51765,7 +51773,7 @@
     },
     "@haxtheweb/person-testimonial": {
       "files": {
-        "lib/person-testimonial.docs.json": ["cedfe8208323ad49675356a68f7850de", "cedfe8208323ad49675356a68f7850de"],
+        "lib/person-testimonial.docs.json": ["59895831d21fc39e4e02d94937e5fee2", "59895831d21fc39e4e02d94937e5fee2"],
         "lib/person-testimonial.haxProperties.json": ["f97dedea0d6da8866f74e8cfd257cc11", "f97dedea0d6da8866f74e8cfd257cc11"],
         "lib/person-testimonial.motion.json": ["7aa3a254e24b56c30eee87d1c08f602d", "7aa3a254e24b56c30eee87d1c08f602d"],
         "locales/person-testimonial.haxProperties.af.json": ["9bab191b26b7417f9dd4dd37b4a43e92", "9bab191b26b7417f9dd4dd37b4a43e92"],
@@ -53827,7 +53835,7 @@
     },
     "@haxtheweb/product-glance": {
       "files": {
-        "lib/product-glance.docs.json": ["f1353edde083ce5587f9182983dbba61", "f1353edde083ce5587f9182983dbba61"],
+        "lib/product-glance.docs.json": ["af6df86db32e754d4e2f7c7ed0e5f70c", "af6df86db32e754d4e2f7c7ed0e5f70c"],
         "lib/product-glance.haxProperties.json": ["efd728e5e56f82d1f5f13a2826494139", "efd728e5e56f82d1f5f13a2826494139"],
         "lib/product-glance.motion.json": ["8e1af846467ca30ebacfebb605e299be", "8e1af846467ca30ebacfebb605e299be"],
         "locales/product-glance.haxProperties.af.json": ["bfffa7c42b47171dc5dfe26b97ef7849", "bfffa7c42b47171dc5dfe26b97ef7849"],
@@ -54730,7 +54738,7 @@
       "files": {
         "lib/relative-heading-lite.js": ["5c173c4c41c32429df08c4ec82f1bf14", "1800df2d1b893335511adc04866fbe8d"],
         "lib/relative-heading-state-manager.js": ["9cb6a624e174c4a16b2e8c5c2815475a", "00d6bc0b5f3d3d96f0330cacd3669cc9"],
-        "lib/relative-heading.docs.json": ["7d2e3467638e54b48e9c21445a0ec813", "7d2e3467638e54b48e9c21445a0ec813"],
+        "lib/relative-heading.docs.json": ["8a9b65dcef91b326d66f028fcc166496", "8a9b65dcef91b326d66f028fcc166496"],
         "lib/relative-heading.haxProperties.json": ["dd58c259194c5f113967547083af0c4e", "dd58c259194c5f113967547083af0c4e"],
         "lib/relative-heading.motion.json": ["a78d6c53c78d8c6403f634d44c27a4cb", "a78d6c53c78d8c6403f634d44c27a4cb"],
         "locales/relative-heading.af.json": ["29bba0ab082ef307120a17387b5fe059", "29bba0ab082ef307120a17387b5fe059"],
@@ -55087,7 +55095,7 @@
     },
     "@haxtheweb/retro-card": {
       "files": {
-        "lib/retro-card.docs.json": ["8be6557efed1a4fc3c6312921c9e98f5", "8be6557efed1a4fc3c6312921c9e98f5"],
+        "lib/retro-card.docs.json": ["75e2b87135faf3dc969a6c47334aecf6", "75e2b87135faf3dc969a6c47334aecf6"],
         "lib/retro-card.haxProperties.json": ["544fae39ec53dba14d3a569a81935b8b", "544fae39ec53dba14d3a569a81935b8b"],
         "lib/retro-card.motion.json": ["7bffbb784928caf0a30dfd0e1d70fdcf", "7bffbb784928caf0a30dfd0e1d70fdcf"],
         "locales/retro-card.haxProperties.af.json": ["f372584ff8817d78981b6d4dad16befe", "f372584ff8817d78981b6d4dad16befe"],
@@ -55779,7 +55787,7 @@
         "lib/rpg-character-code.js": ["fc898fc0e4980c98066891fa308a88f5", "01419b021c6e1642828802143aa4ba04"],
         "lib/rpg-character-overlays.js": ["05931005d0fb24e4ec210dcf686bbec2", "1dd81919b48d302aa8b8d71cdb9136ed"],
         "lib/rpg-character-seasons.js": ["2c034423fa671938d59858b61bb447eb", "25fc812a5dcf2d293a2295d68e1742d2"],
-        "lib/rpg-character.docs.json": ["ed9baf9a95c6082804a67f85b33c4f4c", "ed9baf9a95c6082804a67f85b33c4f4c"],
+        "lib/rpg-character.docs.json": ["eb027f485cebbb62be00aa5883e38652", "eb027f485cebbb62be00aa5883e38652"],
         "lib/rpg-character.haxProperties.json": ["544c6b04dbac6df4ef4b7d503f8ec2a2", "544c6b04dbac6df4ef4b7d503f8ec2a2"],
         "lib/rpg-character.motion.json": ["50166f5180a2172cfc6c23f10fdf026e", "50166f5180a2172cfc6c23f10fdf026e"],
         "lib/scalp/0.svg": ["6455de98aeebad1feec12a959b55ca1a", "6455de98aeebad1feec12a959b55ca1a"],
@@ -56332,7 +56340,7 @@
     },
     "@haxtheweb/self-check": {
       "files": {
-        "lib/self-check.docs.json": ["bee7c33eaf061eba450cdfbe354f8509", "bee7c33eaf061eba450cdfbe354f8509"],
+        "lib/self-check.docs.json": ["98d43815b2208d058c2a7d46af993b0f", "98d43815b2208d058c2a7d46af993b0f"],
         "lib/self-check.haxProperties.json": ["5e6b844d29769f3e8895efb6694b14e4", "5e6b844d29769f3e8895efb6694b14e4"],
         "lib/self-check.motion.json": ["bd6067f00bd3338e89ff6fdc6733d508", "bd6067f00bd3338e89ff6fdc6733d508"],
         "locales/self-check.af.json": ["b63cd495adfbfc6bd600bec7daf810c2", "b63cd495adfbfc6bd600bec7daf810c2"],
@@ -56547,7 +56555,7 @@
     },
     "@haxtheweb/self-reflective-nudge": {
       "files": {
-        "lib/self-reflective-nudge.docs.json": ["5e98213afe9685a6ca9c25e27ceeab7c", "5e98213afe9685a6ca9c25e27ceeab7c"],
+        "lib/self-reflective-nudge.docs.json": ["91327c6ad1d36d54f41455eb6075faeb", "91327c6ad1d36d54f41455eb6075faeb"],
         "lib/self-reflective-nudge.haxProperties.json": ["4989e6edddfc96f18c8d75e66cf7c1ef", "4989e6edddfc96f18c8d75e66cf7c1ef"],
         "lib/self-reflective-nudge.motion.json": ["d1508e81915437ca8eaf2937159f1980", "d1508e81915437ca8eaf2937159f1980"],
         "locales/self-reflective-nudge.af.json": ["7bc10c8c75c73b890c92a9ce1176bfa2", "7bc10c8c75c73b890c92a9ce1176bfa2"],
@@ -57570,7 +57578,7 @@
     },
     "@haxtheweb/simple-colors-shared-styles": {
       "files": {
-        "lib/simple-colors-shared-styles.docs.json": ["84aa1510eefae705579e392b8e596344", "84aa1510eefae705579e392b8e596344"],
+        "lib/simple-colors-shared-styles.docs.json": ["7d686270fa5153f1785d6ccadf5de94f", "7d686270fa5153f1785d6ccadf5de94f"],
         "simple-colors-shared-styles.js": ["d7e0c24e220c2105c01a591e4f1b0f79", "14f29953f67acc52e6925f7cc7436784"]
       },
       "source": "elements/simple-colors-shared-styles",
@@ -57579,7 +57587,7 @@
     "@haxtheweb/simple-cta": {
       "files": {
         "lib/lrnsys-button.js": ["243fc069144a08e82a5b99df1bc77061", "eb8784e988d941c444ab69382ef6c312"],
-        "lib/simple-cta.docs.json": ["589a57b419b16d9f58cb47d102affeda", "589a57b419b16d9f58cb47d102affeda"],
+        "lib/simple-cta.docs.json": ["220f195a7ccdeb515018348dfe2f32e4", "220f195a7ccdeb515018348dfe2f32e4"],
         "lib/simple-cta.haxProperties.json": ["cd1ccb6db9a479b33bed7f8afdd44b61", "cd1ccb6db9a479b33bed7f8afdd44b61"],
         "lib/simple-cta.motion.json": ["8439a64f41d42fe026eddad432a52590", "8439a64f41d42fe026eddad432a52590"],
         "locales/simple-cta.haxProperties.af.json": ["cbc583b2abbfa38993f73f0d6adc2743", "cbc583b2abbfa38993f73f0d6adc2743"],
@@ -59570,7 +59578,7 @@
     "@haxtheweb/simple-img": {
       "files": {
         "lib/SimpleImgVariants.js": ["18ffd85a034fb11a2e8b75d118091f5e", "7d9cfd344e308e95df64393769d496ff"],
-        "lib/simple-img.docs.json": ["a1c666e87891b21fd5c90881f6d5b821", "a1c666e87891b21fd5c90881f6d5b821"],
+        "lib/simple-img.docs.json": ["4aeee0dd07de2e0515a660cc9b10c6f0", "4aeee0dd07de2e0515a660cc9b10c6f0"],
         "lib/simple-img.haxProperties.json": ["686700dc6fa2e45a399e991bea00ff6b", "686700dc6fa2e45a399e991bea00ff6b"],
         "lib/simple-img.motion.json": ["8b09f820bf779aec8b7132ab1711eb08", "8b09f820bf779aec8b7132ab1711eb08"],
         "locales/simple-img.haxProperties.af.json": ["0cb6658a4ad147167cf7ddb055dd85c4", "0cb6658a4ad147167cf7ddb055dd85c4"],
@@ -60127,7 +60135,7 @@
         "lib/licenses/pptx-renderer-LICENSE": ["c71d239df91726fc519c6eb72d318ec6", "c71d239df91726fc519c6eb72d318ec6"],
         "lib/pptx-rendered.js": ["d7c655d74d939a091a5c9bd5abec8f3e", "4d6ea2a9a86bd7f42faac0f1654fb41a"],
         "lib/slide-deck-renderer.js": ["2f4591cc29f06ff3b4c9d50696ace24c", "59e50ab4293b78e33bf49d2d115db338"],
-        "lib/slide-deck.docs.json": ["bd4cd29ed70b54922fb345fbf3b5eaba", "bd4cd29ed70b54922fb345fbf3b5eaba"],
+        "lib/slide-deck.docs.json": ["9c8eee7b4e08099fd671456bb13543a9", "9c8eee7b4e08099fd671456bb13543a9"],
         "lib/slide-deck.haxProperties.json": ["d550cb23a2fbf673089fa6d431d55acf", "d550cb23a2fbf673089fa6d431d55acf"],
         "lib/slide-deck.motion.json": ["79ae40f727c76276dbe65cf13f1317f5", "79ae40f727c76276dbe65cf13f1317f5"],
         "locales/slide-deck.af.json": ["de355ff5f31c00df98abde404459f14c", "de355ff5f31c00df98abde404459f14c"],
@@ -62410,7 +62418,7 @@
     },
     "@haxtheweb/tagging-question": {
       "files": {
-        "lib/tagging-question.docs.json": ["6386cd9d499dabfc6063257817c25e61", "6386cd9d499dabfc6063257817c25e61"],
+        "lib/tagging-question.docs.json": ["8eb7ec01b924a7087ed24c3dc5489314", "8eb7ec01b924a7087ed24c3dc5489314"],
         "lib/tagging-question.haxProperties.json": ["adbef2afbe4bb5ccab24d662a65c849b", "adbef2afbe4bb5ccab24d662a65c849b"],
         "lib/tagging-question.motion.json": ["f71156a35b5ab52ab672f1ac461057e3", "f71156a35b5ab52ab672f1ac461057e3"],
         "locales/tagging-question.af.json": ["170d26a6575b5fb052ca8a7aee013e04", "170d26a6575b5fb052ca8a7aee013e04"],
@@ -64600,7 +64608,7 @@
       "files": {
         "lib/lecture-anchor.js": ["cc9f43d57202d85254a65f197ffb5397", "cf8ac73e0bb85fcbb1a81e4f7ca76d4c"],
         "lib/lecture-player.js": ["4e3d116a7b58069215379c0e604751f3", "da722f2b744f41faeeebf9f8c2c5d51d"],
-        "lib/video-player.docs.json": ["dc009ade0cea279bceb89d450768e068", "dc009ade0cea279bceb89d450768e068"],
+        "lib/video-player.docs.json": ["7b191e4e1900259234d2be43ebd274c2", "7b191e4e1900259234d2be43ebd274c2"],
         "lib/video-player.haxProperties.json": ["d9128d43776d7c33d94064bef1ecf838", "d9128d43776d7c33d94064bef1ecf838"],
         "lib/video-player.motion.json": ["dc62183881ec8f64fa71576214434936", "dc62183881ec8f64fa71576214434936"],
         "locales/audio-player.af.json": ["8768eceb43b52e666a0e0079c27bed6a", "8768eceb43b52e666a0e0079c27bed6a"],
@@ -65350,7 +65358,7 @@
       "files": {
         "lib/vmsg-fork.js": ["bdab29f18897e5fb453ac3b5b14510bf", "04f55546ed72f919c5c0207baecfce7c"],
         "lib/vmsg.wasm": ["e5106c7caf8c335f11990746ad8a732a", "e5106c7caf8c335f11990746ad8a732a"],
-        "lib/voice-recorder.docs.json": ["7bbe2b74147a1314d29429c5b15f6162", "7bbe2b74147a1314d29429c5b15f6162"],
+        "lib/voice-recorder.docs.json": ["975b5aea23796cb3d2edd49a8943243f", "975b5aea23796cb3d2edd49a8943243f"],
         "lib/voice-recorder.motion.json": ["a8b7c2416f2cb6c98c362ce8db54df1e", "a8b7c2416f2cb6c98c362ce8db54df1e"],
         "locales/voice-recorder.af.json": ["fe8f60a8716d9259f5e43e3bcd41726b", "fe8f60a8716d9259f5e43e3bcd41726b"],
         "locales/voice-recorder.am.json": ["51812e00b49723621d7dd751e269bd72", "51812e00b49723621d7dd751e269bd72"],
@@ -65463,7 +65471,7 @@
     "@haxtheweb/wc-autoload": {
       "files": {
         "lib/wc-registry.docs.json": ["87b4374bdd729b9fa2f4492aaa76b3ad", "87b4374bdd729b9fa2f4492aaa76b3ad"],
-        "wc-autoload.js": ["b28246d32c4f2da14963e93f6aa52fda", "441d02955149e3844ba5e210ac26fa42"]
+        "wc-autoload.js": ["4d703c7f5f7b884883d26da5a3c3fd2d", "441d02955149e3844ba5e210ac26fa42"]
       },
       "source": "elements/wc-autoload",
       "version": "26.12.2"
@@ -67056,7 +67064,7 @@
     }
   },
   "source": {
-    "commit": "4ddcc13559a1f4b13ff46183b7ccb396bf9de0b4",
+    "commit": "3a7f5b3107b9ea8df61de6af08d858691faf0915",
     "repository": "haxtheweb/webcomponents",
     "version": "26.12.2"
   },

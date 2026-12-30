@@ -649,6 +649,7 @@
     "PasswordField",
     "PerformanceDetectManager",
     "PointerEvent",
+    "PublicKeyCredential",
     "PushButton",
     "QRCode",
     "RadioButton",
