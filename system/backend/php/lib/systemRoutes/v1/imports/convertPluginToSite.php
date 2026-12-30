@@ -88,7 +88,8 @@ if (!function_exists('haxcmsImportStageArchiveEntries')) {
     /**
      * Copy entries of the uploaded archive into the bulk-import staging root, a part at a time, under ctx->archive's
      * per-entry guards (haxtheweb/issues#3493). All of them in one call, so a gzipped tar is read once
-     * (haxtheweb/issues#3585). $wanted is [[entry, name]]; returns [path] or [problem] for each, in order.
+     * (haxtheweb/issues#3585). $wanted is [[entry, name, inside?]], inside naming the archive in the archive that holds
+     * the entry; returns [path] or [problem] for each, in order.
      * Parity: haxcms-nodejs stageArchiveEntries.
      */
     function haxcmsImportStageArchiveEntries($archivePath, $wanted)
@@ -111,7 +112,7 @@ if (!function_exists('haxcmsImportStageArchiveEntries')) {
             }
             fclose($h);
             @chmod($staged, 0600);
-            $copy[$i] = array('entry' => $w['entry'], 'dest' => $staged);
+            $copy[$i] = array('entry' => $w['entry'], 'dest' => $staged, 'inside' => $w['inside'] ?? null);
         }
         if (!$copy) {
             return $results;
@@ -163,7 +164,7 @@ if (!function_exists('haxcmsImportPluginFiles')) {
                     $warnings[] = array('file' => $name, 'reason' => 'File could not be staged');
                 }
             } elseif (isset($entry['entry']) && is_string($entry['entry']) && $entry['entry'] !== '') {
-                $wanted[] = array('entry' => $entry['entry'], 'name' => $name);
+                $wanted[] = array('entry' => $entry['entry'], 'name' => $name, 'inside' => isset($entry['inside']) && is_string($entry['inside']) ? $entry['inside'] : null);
             }
         }
         foreach (haxcmsImportStageArchiveEntries($archivePath, $wanted) as $i => $staged) {
