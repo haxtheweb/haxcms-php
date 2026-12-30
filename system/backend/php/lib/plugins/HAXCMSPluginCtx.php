@@ -358,13 +358,13 @@ class HAXCMSPluginCtxArchive
     // to disk and reads in place (spec/13, haxtheweb/issues#3493)
     public function read($source, $opts = [])
     {
-        return HAXCMSPluginEngine::readZip($this->source($source), $opts);
+        return HAXCMSPluginEngine::readArchive($this->source($source), $opts);
     }
 
-    // names and expanded sizes only; nothing is decompressed
+    // names and expanded sizes only; a zip is not decompressed for it, a gzipped tar has to be
     public function list($source, $opts = [])
     {
-        return HAXCMSPluginEngine::listZip($this->source($source), $opts);
+        return HAXCMSPluginEngine::listArchive($this->source($source), $opts);
     }
 
     // entries written under opts['to'], a folder of the site's files/: ['files' => [path => bytes], 'skipped' =>
