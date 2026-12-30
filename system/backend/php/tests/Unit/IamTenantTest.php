@@ -34,6 +34,12 @@ class IamTenantTest extends TestCase
     public function testDocumentRootTenantIsValidated(): void
     {
         $this->assertSame('bto108', IamTenant::fromDocumentRoot('/var/www/haxiam/users/bto108/sites/flourish/x'));
+        // the site's folder, with a slash at the end and without
+        foreach (array('users/bto108/sites', 'users_sites/bto108/_sites') as $sites) {
+            $this->assertSame('bto108', IamTenant::fromDocumentRoot("/var/www/iam/$sites/flourish/"));
+            $this->assertSame('bto108', IamTenant::fromDocumentRoot("/var/www/iam/$sites/flourish"));
+        }
+        $this->assertNull(IamTenant::fromDocumentRoot('/var/www/iam/users_sites/../_sites/flourish'));
         $this->assertNull(IamTenant::fromDocumentRoot('/var/www/haxiam/users/../sites/flourish/x'));
         $this->assertNull(IamTenant::fromDocumentRoot('/a/b'));
         $this->assertNull(IamTenant::fromDocumentRoot(''));
