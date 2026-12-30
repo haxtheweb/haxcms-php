@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Lomake",
+    "description": "Näyttää täytettävän lomakkeen. Tee lomakkeita kohdassa Sivuston asetukset, Lomakkeet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Lomake",
+        "description": "Näyttää täytettävän lomakkeen. Tee lomakkeita kohdassa Sivuston asetukset, Lomakkeet.",
+        "options": {
+          "": "Ei mitään"
+        }
+      }
+    ]
+  }
+}

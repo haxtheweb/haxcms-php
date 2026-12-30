@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Skjema",
+    "description": "Viser et skjema til utfylling. Lag skjemaer i Nettstedsinnstillinger, Skjemaer."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Skjema",
+        "description": "Viser et skjema til utfylling. Lag skjemaer i Nettstedsinnstillinger, Skjemaer.",
+        "options": {
+          "": "Ingen"
+        }
+      }
+    ]
+  }
+}

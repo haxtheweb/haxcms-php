@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Inprimakia",
+    "description": "Betetzeko inprimaki bat erakusten du. Egin inprimakiak Gunearen ezarpenak, Inprimakiak atalean."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Inprimakia",
+        "description": "Betetzeko inprimaki bat erakusten du. Egin inprimakiak Gunearen ezarpenak, Inprimakiak atalean.",
+        "options": {
+          "": "Bat ere ez"
+        }
+      }
+    ]
+  }
+}

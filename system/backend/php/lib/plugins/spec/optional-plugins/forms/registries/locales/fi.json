@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Lomakkeet",
+  "plugin.description": "Tekee lomakkeita, joita ihmiset täyttävät sivulla, ja säilyttää lähetetyt vastaukset sivuston muokkaajille.",
+  "admin.panel.title": "Lomakkeet",
+  "admin.panel.group": "Sisältö",
+  "dashboard.forms-menu.label": "Lomakkeet"
+}

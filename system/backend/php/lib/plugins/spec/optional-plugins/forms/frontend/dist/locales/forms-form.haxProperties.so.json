@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Foom",
+    "description": "Waxay muujisaa foom la buuxiyo. Foomamka ka samee Dejinta Bogga, Foomam."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Foom",
+        "description": "Waxay muujisaa foom la buuxiyo. Foomamka ka samee Dejinta Bogga, Foomam.",
+        "options": {
+          "": "Midna"
+        }
+      }
+    ]
+  }
+}

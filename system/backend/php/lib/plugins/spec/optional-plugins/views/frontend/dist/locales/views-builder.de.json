@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Diese Ansicht gehört zu {title} und ist schreibgeschützt. Erstellen Sie eine Kopie, um sie zu ändern.",
   "sourceOff": "Das Plugin, aus dem diese Ansicht liest, ist ausgeschaltet.",
+  "private": "Privat",
+  "onlyEditors": "Nur Personen, die diese Website bearbeiten können, sehen dies",
   "discardAsk": "Ungespeicherte Änderungen verwerfen?",
   "discard": "Verwerfen",
   "keepEditing": "Weiter bearbeiten",

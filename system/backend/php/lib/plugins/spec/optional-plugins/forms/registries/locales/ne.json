@@ -1,0 +1,7 @@
+{
+  "plugin.title": "फारमहरू",
+  "plugin.description": "मानिसहरूले पृष्ठमा भर्ने फारम बनाउँछ, र पठाइएको कुरा साइटका सम्पादकका लागि राख्छ।",
+  "admin.panel.title": "फारमहरू",
+  "admin.panel.group": "सामग्री",
+  "dashboard.forms-menu.label": "फारमहरू"
+}

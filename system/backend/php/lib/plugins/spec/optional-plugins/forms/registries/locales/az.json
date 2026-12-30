@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formalar",
+  "plugin.description": "İnsanların səhifədə doldurduğu formalar yaradır və göndərilənləri saytın redaktorları üçün saxlayır.",
+  "admin.panel.title": "Formalar",
+  "admin.panel.group": "Məzmun",
+  "dashboard.forms-menu.label": "Formalar"
+}

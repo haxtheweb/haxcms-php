@@ -20,6 +20,8 @@
   "plugin": "Programu-jalizi",
   "readOnly": "Mwonekano huu huja na {title} na ni wa kusoma tu. Tengeneza nakala ili kuubadilisha.",
   "sourceOff": "Programu-jalizi ambayo mwonekano huu husoma imezimwa.",
+  "private": "Faragha",
+  "onlyEditors": "Watu wanaoweza kuhariri tovuti hii pekee ndio wanaoona hii",
   "discardAsk": "Tupa mabadiliko yako ambayo hayajahifadhiwa?",
   "discard": "Tupa",
   "keepEditing": "Endelea kuhariri",

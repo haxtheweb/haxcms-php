@@ -1,0 +1,24 @@
+# Test fixture: subscribes to the hooks forms defines. Refuses answers with a link, and keeps what it was told about the rest.
+# Used by optional-plugins/forms/tests/cases.
+specVersion: "0.1.0"
+id: forms-watch
+uuid: 2f7c9e14-6a3b-4d58-91c0-8e5b7d2a4f36
+title: Forms watch (test fixture)
+description: Refuses submissions with links and keeps word of the others. Exists only for the harness tests.
+version: 0.1.0
+category: developer
+icon: icons:visibility
+hidden: true
+untested: true
+docs: { readme: README.md, agents: AGENTS.md }
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+dependencies: [forms]
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+capabilities: ["userData:read", "userData:write"]
+hooks:
+  - name: forms.before.submit
+  - name: forms.after.submit

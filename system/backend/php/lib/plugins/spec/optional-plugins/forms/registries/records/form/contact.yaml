@@ -1,0 +1,7 @@
+uuid: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60
+title: Contact
+description: ""
+from: contact
+fields:
+  - { name: f1, type: text, label: Subject, required: false }
+  - { name: f2, type: textarea, label: Message, required: true }

@@ -20,6 +20,8 @@
   "plugin": "Mono",
   "readOnly": "Ka tae mai tēnei tirohanga me {title}, ā, he pānui anake. Hanga tāruatia hei huri.",
   "sourceOff": "Kua weto te mono e pānuitia ana e tēnei tirohanga.",
+  "private": "Tūmataiti",
+  "onlyEditors": "Ko te hunga anake ka taea te whakatika i tēnei pae ka kite i tēnei",
   "discardAsk": "Whakarērea ō panoni kāore anō kia tiakina?",
   "discard": "Whakarere",
   "keepEditing": "Whakatika tonu",

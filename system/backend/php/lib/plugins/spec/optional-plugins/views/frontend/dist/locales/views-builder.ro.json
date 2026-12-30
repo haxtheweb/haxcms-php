@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Această vizualizare vine cu {title} și este doar pentru citire. Fă o copie pentru a o modifica.",
   "sourceOff": "Pluginul din care citește această vizualizare este oprit.",
+  "private": "Privat",
+  "onlyEditors": "Văd acest lucru doar cei care pot edita site-ul",
   "discardAsk": "Renunțați la modificările nesalvate?",
   "discard": "Renunță",
   "keepEditing": "Continuați editarea",

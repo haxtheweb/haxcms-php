@@ -307,3 +307,31 @@
             kinds:
               pages: 9
               files: 3
+# ugly.zip: a site with uglyURLs on: pages are at posts/a.html, sections stay at their folder
+# old.zip: content/_index.md, content/posts/_index.md, content/posts/a.md, content/posts/b.md, hugo.toml
+- id: importer-hugo-008
+  title: "front matter url and aliases, and an address of another slug, are the page's old addresses"
+  given: "old.zip"
+  when: "convert with files: [old.zip]"
+  then: "each page that had another address carries it in oldAddresses, the published one first (haxtheweb/issues/3580)"
+  run:
+    with: [optional-plugins/import-frontmatter, optional-plugins/import-source]
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-hugo, input: { files: [{ name: old.zip, data: "UEsDBBQAAAAIAAAAIVxvjg4aLAAAACoAAAATAAAAcy9jb250ZW50L19pbmRleC5tZNPV1eUqySzJSbVS8MjPTeVKzMlMLE4ttlKI1i8uSSwq0Y/l0tXV5fLI5AIAUEsDBBQAAAAIAAAAIVyjPO2BGwAAABkAAAAZAAAAcy9jb250ZW50L3Bvc3RzL19pbmRleC5tZNPV1eUqySzJSbVSCMgvLinm0tXV5XLMyeECAFBLAwQUAAAACAAAACFcUy1G20QAAABDAAAAFAAAAHMvY29udGVudC9wb3N0cy9hLm1kBcHBDYAwCAXQO1MwgF/Um9w6h/FAKolNMBqL+/seAMqW4cqFvjeUpT9em4XYeOYVZNGse1feZJnmVUwGvuOA7QSACv1QSwMEFAAAAAgAAAAhXGFwB7gVAAAAEwAAABQAAABzL2NvbnRlbnQvcG9zdHMvYi5tZNPV1eUqySzJSbVScOLS1dXlcuICAFBLAwQUAAAACAAAACFczbrrqyYAAAAnAAAACwAAAHMvaHVnby50b21sK8ksyUlVsFVQClbiSkosTg0N8gHxMkpKCoqt9PVT9fKL0vWVuABQSwECFAMUAAAACAAAACFcb44OGiwAAAAqAAAAEwAAAAAAAAAAAAAAgAEAAAAAcy9jb250ZW50L19pbmRleC5tZFBLAQIUAxQAAAAIAAAAIVyjPO2BGwAAABkAAAAZAAAAAAAAAAAAAACAAV0AAABzL2NvbnRlbnQvcG9zdHMvX2luZGV4Lm1kUEsBAhQDFAAAAAgAAAAhXFMtRttEAAAAQwAAABQAAAAAAAAAAAAAAIABrwAAAHMvY29udGVudC9wb3N0cy9hLm1kUEsBAhQDFAAAAAgAAAAhXGFwB7gVAAAAEwAAABQAAAAAAAAAAAAAAIABJQEAAHMvY29udGVudC9wb3N0cy9iLm1kUEsBAhQDFAAAAAgAAAAhXM2666smAAAAJwAAAAsAAAAAAAAAAAAAAIABbAEAAHMvaHVnby50b21sUEsFBgAAAAAFAAUARQEAALsBAAAAAA==" }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Home, oldAddresses: [start] }
+                  - { title: Posts }
+                  - { title: A, oldAddresses: [special/a.html, 2019/a, posts/old-a, old-a] }
+                  - { title: B }
+      - contract: { name: import.platform, op: convert, plugin: importer-hugo, input: { files: [{ name: ugly.zip, data: "UEsDBBQAAAAIAAAAIVzd2aR6GQAAABcAAAATAAAAdS9jb250ZW50L19pbmRleC5tZNPV1eUqySzJSbVS8MjPTeXS1dXl8sjkAgBQSwMEFAAAAAgAAAAhXKM87YEbAAAAGQAAABkAAAB1L2NvbnRlbnQvcG9zdHMvX2luZGV4Lm1k09XV5SrJLMlJtVIIyC8uKebS1dXlcszJ4QIAUEsDBBQAAAAIAAAAIVxBJKUdFQAAABMAAAAUAAAAdS9jb250ZW50L3Bvc3RzL2EubWTT1dXlKsksyUm1UnDk0tXV5XLkAgBQSwMEFAAAAAgAAAAhXDBzbrEeAAAAHAAAAAsAAAB1L2h1Z28udG9tbCvJLMlJVbBVUApV4ipNz6kMDfIpVrBVKCkqTeUCAFBLAQIUAxQAAAAIAAAAIVzd2aR6GQAAABcAAAATAAAAAAAAAAAAAACAAQAAAAB1L2NvbnRlbnQvX2luZGV4Lm1kUEsBAhQDFAAAAAgAAAAhXKM87YEbAAAAGQAAABkAAAAAAAAAAAAAAIABSgAAAHUvY29udGVudC9wb3N0cy9faW5kZXgubWRQSwECFAMUAAAACAAAACFcQSSlHRUAAAATAAAAFAAAAAAAAAAAAAAAgAGcAAAAdS9jb250ZW50L3Bvc3RzL2EubWRQSwECFAMUAAAACAAAACFcMHNusR4AAAAcAAAACwAAAAAAAAAAAAAAgAHjAAAAdS9odWdvLnRvbWxQSwUGAAAAAAQABAADAQAAKgEAAAAA" }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Home }
+                  - { title: Posts }
+                  - { title: A, oldAddresses: [posts/a.html] }
+          notContains: [posts.html, index.html]

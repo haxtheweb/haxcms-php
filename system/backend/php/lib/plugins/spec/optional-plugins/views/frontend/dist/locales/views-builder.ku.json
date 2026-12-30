@@ -20,6 +20,8 @@
   "plugin": "Pêvek",
   "readOnly": "Ev dîmen bi {title} re tê û tenê tê xwendin. Ji bo guhertinê kopiyekê çêke.",
   "sourceOff": "Pêveka ku ev dîmen jê dixwîne girtî ye.",
+  "private": "Taybet",
+  "onlyEditors": "Tenê kesên ku dikarin vê malperê biguherînin vê dibînin",
   "discardAsk": "Guhertinên netomarkirî bavêjî?",
   "discard": "Biavêje",
   "keepEditing": "Sererastkirinê bidomîne",

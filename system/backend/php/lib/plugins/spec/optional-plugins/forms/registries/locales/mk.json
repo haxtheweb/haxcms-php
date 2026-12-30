@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Формулари",
+  "plugin.description": "Прави формулари што луѓето ги пополнуваат на страница и го чува испратеното за уредниците на сајтот.",
+  "admin.panel.title": "Формулари",
+  "admin.panel.group": "Содржина",
+  "dashboard.forms-menu.label": "Формулари"
+}

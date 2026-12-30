@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularer",
+  "plugin.description": "Laver formularer, som folk udfylder på en side, og gemmer det, de sender, til webstedets redaktører.",
+  "admin.panel.title": "Formularer",
+  "admin.panel.group": "Indhold",
+  "dashboard.forms-menu.label": "Formularer"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Veidlapas",
+  "plugin.description": "Veido veidlapas, ko cilvēki aizpilda lapā, un glabā nosūtīto vietnes redaktoriem.",
+  "admin.panel.title": "Veidlapas",
+  "admin.panel.group": "Saturs",
+  "dashboard.forms-menu.label": "Veidlapas"
+}

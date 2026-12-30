@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Form",
+    "description": "Nagpapakita ng form na sasagutan. Gumawa ng mga form sa Mga Setting ng Site, Mga form."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Form",
+        "description": "Nagpapakita ng form na sasagutan. Gumawa ng mga form sa Mga Setting ng Site, Mga form.",
+        "options": {
+          "": "Wala"
+        }
+      }
+    ]
+  }
+}

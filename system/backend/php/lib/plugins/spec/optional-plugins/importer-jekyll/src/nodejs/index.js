@@ -517,6 +517,12 @@ async function frontMatterCall(ctx, op, input) {
   return r;
 }
 
+/** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+function oldAddresses(list, slug) {
+  const bare = (a) => { let i = 0; let n = a.length; while (i < n && a[i] === "/") i++; while (n > i && a[n - 1] === "/") n--; return a.slice(i, n); };
+  return [...new Set(list.map(bare).filter((a) => a !== "" && a !== slug))];
+}
+
 async function importSite(ctx, src, inspecting = false) {
   const found = findSite(src.list);
   if (found === null) return { error: `no Jekyll site found in ${src.repo || src.name} (expected a _config.yml)` };
@@ -581,6 +587,10 @@ async function importSite(ctx, src, inspecting = false) {
       d.created = parseDate(stringOf(d.data.date));
       d.url = permalink || (d.kind === "doc" ? `/${d.collection}/${stem(d.path)}` : d.readmeHome ? "/" : `/${stem(d.rel)}`);
     }
+    // a file is published as .html unless the site says pretty; a folder's index at the folder
+    const pretty = stringOf(config.permalink) === "pretty" || stringOf(config.permalink).endsWith("/");
+    const built = permalink || d.kind === "post" || pretty ? [d.url] : [`${d.url}.html`, d.url];
+    d.old = [...(!permalink && baseOf(d.url) === "index" ? [dirOf(d.url)] : built), ...stringList(d.data.redirect_from)].filter((a) => !a.includes("/:"));
     d.keys = [d.url, d.kind === "post" ? `/_posts/${stem(baseOf(d.rel))}` : "", `/${stem(d.rel)}`, ...stringList(d.data.redirect_from)].filter((k) => k !== "");
     kept.push(d);
   });
@@ -639,6 +649,8 @@ async function importSite(ctx, src, inspecting = false) {
     const item = { id: `item-${items.length + 1}`, title: d.title, slug, parent: parentItem ? parentItem.id : null, order, indent: depth, content: "<p></p>", metadata };
     items.push(item);
     if (!synthetic) {
+      const old = oldAddresses(d.old, slug);
+      if (old.length) item.oldAddresses = old;
       outline.push({ doc: d, item });
       for (const k of d.keys) { const nk = normKey(k); if (!st.slugByKey.has(nk)) st.slugByKey.set(nk, slug); }
     }

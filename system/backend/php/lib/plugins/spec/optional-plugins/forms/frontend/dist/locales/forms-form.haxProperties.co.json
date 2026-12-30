@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Furmulariu",
+    "description": "Mostra un furmulariu da empie. Create furmularii in Parametri di u situ, Furmularii."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Furmulariu",
+        "description": "Mostra un furmulariu da empie. Create furmularii in Parametri di u situ, Furmularii.",
+        "options": {
+          "": "Nisunu"
+        }
+      }
+    ]
+  }
+}

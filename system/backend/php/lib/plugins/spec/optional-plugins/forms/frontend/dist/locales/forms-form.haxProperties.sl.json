@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Obrazec",
+    "description": "Prikaže obrazec za izpolnjevanje. Obrazce ustvarite v Nastavitvah spletnega mesta, Obrazci."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Obrazec",
+        "description": "Prikaže obrazec za izpolnjevanje. Obrazce ustvarite v Nastavitvah spletnega mesta, Obrazci.",
+        "options": {
+          "": "Brez"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulare",
+  "plugin.description": "Creează formulare pe care oamenii le completează într-o pagină și păstrează ce trimit pentru editorii site-ului.",
+  "admin.panel.title": "Formulare",
+  "admin.panel.group": "Conținut",
+  "dashboard.forms-menu.label": "Formulare"
+}

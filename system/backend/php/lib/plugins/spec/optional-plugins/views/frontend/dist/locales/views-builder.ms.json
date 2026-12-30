@@ -20,6 +20,8 @@
   "plugin": "Pemalam",
   "readOnly": "Paparan ini disertakan dengan {title} dan baca sahaja. Buat salinan untuk mengubahnya.",
   "sourceOff": "Pemalam yang dibaca oleh paparan ini dimatikan.",
+  "private": "Peribadi",
+  "onlyEditors": "Hanya orang yang boleh menyunting tapak ini melihat ini",
   "discardAsk": "Buang perubahan yang belum disimpan?",
   "discard": "Buang",
   "keepEditing": "Teruskan menyunting",

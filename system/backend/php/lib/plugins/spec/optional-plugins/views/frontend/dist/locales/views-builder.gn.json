@@ -20,6 +20,8 @@
   "plugin": "Tembipuru'i",
   "readOnly": "Ko jehecha ou {title} ndive ha oñemoñe'ẽnte. Ejapo peteĩ kopia emoambue hag̃ua.",
   "sourceOff": "Pe mba'e jejoapy oñemoñe'ẽhágui ko jehecha oñembogue.",
+  "private": "Ñemigua",
+  "onlyEditors": "Umi ombosakoʼikuaávante ko tenda ohecha kóva",
   "discardAsk": "Emboykepa umi moambue oñeñongatu'ỹva?",
   "discard": "Emboyke",
   "keepEditing": "Ehai jey",

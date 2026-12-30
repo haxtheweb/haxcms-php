@@ -20,6 +20,8 @@
   "plugin": "Tillegg",
   "readOnly": "Denne visningen følger med {title} og er skrivebeskyttet. Lag en kopi for å endre den.",
   "sourceOff": "Utvidelsen denne visningen leser fra, er slått av.",
+  "private": "Privat",
+  "onlyEditors": "Bare de som kan redigere dette nettstedet, ser dette",
   "discardAsk": "Forkaste endringene du ikke har lagret?",
   "discard": "Forkast",
   "keepEditing": "Fortsett å redigere",

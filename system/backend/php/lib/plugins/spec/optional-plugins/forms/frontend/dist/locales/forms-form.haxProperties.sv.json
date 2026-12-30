@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulär",
+    "description": "Visar ett formulär att fylla i. Gör formulär i Webbplatsinställningar, Formulär."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulär",
+        "description": "Visar ett formulär att fylla i. Gör formulär i Webbplatsinställningar, Formulär.",
+        "options": {
+          "": "Ingen"
+        }
+      }
+    ]
+  }
+}

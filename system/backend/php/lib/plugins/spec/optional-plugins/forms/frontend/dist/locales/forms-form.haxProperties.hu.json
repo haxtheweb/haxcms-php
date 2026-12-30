@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Űrlap",
+    "description": "Kitölthető űrlapot jelenít meg. Űrlapokat a Webhely beállításai, Űrlapok részben készíthet."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Űrlap",
+        "description": "Kitölthető űrlapot jelenít meg. Űrlapokat a Webhely beállításai, Űrlapok részben készíthet.",
+        "options": {
+          "": "Nincs"
+        }
+      }
+    ]
+  }
+}

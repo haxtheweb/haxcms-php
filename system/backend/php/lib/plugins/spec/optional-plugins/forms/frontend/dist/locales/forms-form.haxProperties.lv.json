@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Veidlapa",
+    "description": "Rāda aizpildāmu veidlapu. Veidojiet veidlapas sadaļā Vietnes iestatījumi, Veidlapas."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Veidlapa",
+        "description": "Rāda aizpildāmu veidlapu. Veidojiet veidlapas sadaļā Vietnes iestatījumi, Veidlapas.",
+        "options": {
+          "": "Nav"
+        }
+      }
+    ]
+  }
+}

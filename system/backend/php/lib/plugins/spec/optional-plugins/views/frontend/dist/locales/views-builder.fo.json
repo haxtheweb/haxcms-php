@@ -20,6 +20,8 @@
   "plugin": "Íbót",
   "readOnly": "Hendan vísingin kemur við {title} og kann bara lesast. Ger eitt avrit fyri at broyta hana.",
   "sourceOff": "Ískoytisforritið, sum hendan vísingin lesur úr, er sløkt.",
+  "private": "Privat",
+  "onlyEditors": "Bert tey, sum kunnu rætta hesa síðuna, síggja hetta",
   "discardAsk": "Kasta tínar ikki goymdu broytingar?",
   "discard": "Vraka",
   "keepEditing": "Halt fram at rætta",

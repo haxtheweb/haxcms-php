@@ -750,6 +750,13 @@ class ImporterAstroPlugin {
 
   // ---- the import ----
 
+  /** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+  private static function oldAddresses($list, $slug) {
+    $out = [];
+    foreach ($list as $a) { $a = trim((string) $a, '/'); if ($a !== '' && $a !== $slug && !in_array($a, $out, true)) { $out[] = $a; } }
+    return $out;
+  }
+
   private function importSite($ctx, $src, $inspecting = false) {
     $from = $src['repo'] ?: $src['name'];
     $found = self::findSite($src['list']);
@@ -790,6 +797,8 @@ class ImporterAstroPlugin {
       $index = count($items);
       $items[] = ['id' => 'item-' . ($index + 1), 'title' => $d['title'], 'slug' => $slug, 'parent' => $parentIndex !== null ? $items[$parentIndex]['id'] : null, 'order' => $order, 'indent' => $depth, 'content' => '<p></p>', 'metadata' => $metadata];
       if ($group === null) {
+        $old = self::oldAddresses([$d['url']], $slug);
+        if ($old) { $items[$index]['oldAddresses'] = $old; }
         $outline[] = ['doc' => $k, 'index' => $index];
         foreach ($d['keys'] as $key) { $nk = self::normKey($key); if (!isset($st['slugByKey'][$nk])) { $st['slugByKey'][$nk] = $slug; } }
       } elseif (isset($d['link'])) { $items[$index]['content'] = '<p><a href="' . self::escAttr($d['link']) . '">' . self::escHtml($d['title']) . '</a></p>'; }

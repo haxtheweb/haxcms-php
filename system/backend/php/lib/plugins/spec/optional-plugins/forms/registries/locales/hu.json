@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Űrlapok",
+  "plugin.description": "Űrlapokat készít, amelyeket az emberek egy oldalon töltenek ki, és megőrzi a beküldötteket a webhely szerkesztőinek.",
+  "admin.panel.title": "Űrlapok",
+  "admin.panel.group": "Tartalom",
+  "dashboard.forms-menu.label": "Űrlapok"
+}

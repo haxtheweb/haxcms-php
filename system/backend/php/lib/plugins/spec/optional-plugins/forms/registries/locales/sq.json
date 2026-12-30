@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularët",
+  "plugin.description": "Krijon formularë që njerëzit i plotësojnë në një faqe dhe ruan çfarë dërgojnë për redaktorët e sajtit.",
+  "admin.panel.title": "Formularët",
+  "admin.panel.group": "Përmbajtja",
+  "dashboard.forms-menu.label": "Formularët"
+}

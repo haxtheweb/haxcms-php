@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Dizze werjefte heart by {title} en is allinnich-lêze. Meitsje in kopy om him te feroarjen.",
   "sourceOff": "De plugin dêr't dizze werjefte út lêst, stiet út.",
+  "private": "Privee",
+  "onlyEditors": "Allinnich minsken dy't dizze side bewurkje kinne sjogge dit",
   "discardAsk": "Jo net-bewarre wizigingen ferwerpe?",
   "discard": "Ferwerpe",
   "keepEditing": "Fierder bewurkje",

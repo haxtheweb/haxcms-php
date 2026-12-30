@@ -20,6 +20,8 @@
   "plugin": "Ngwa mgbakwunye",
   "readOnly": "Nlele a so {title} bịa, a na-agụkwa ya naanị. Mee oyiri iji gbanwee ya.",
   "sourceOff": "Agbanyụrụ ngwa mgbakwunye nlele a si na ya agụ.",
+  "private": "Nkeonwe",
+  "onlyEditors": "Naanị ndị nwere ike idezi saịtị a na-ahụ nke a",
   "discardAsk": "Tufuo mgbanwe gị achekwaghị?",
   "discard": "Tufuo",
   "keepEditing": "Gaa n'ihu na-edezi",

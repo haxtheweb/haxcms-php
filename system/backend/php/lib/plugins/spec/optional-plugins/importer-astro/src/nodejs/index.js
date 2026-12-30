@@ -718,6 +718,12 @@ async function readDocs(ctx, src, st, docs) {
 
 // ---- the import ----
 
+/** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+function oldAddresses(list, slug) {
+  const bare = (a) => { let i = 0; let n = a.length; while (i < n && a[i] === "/") i++; while (n > i && a[n - 1] === "/") n--; return a.slice(i, n); };
+  return [...new Set(list.map(bare).filter((a) => a !== "" && a !== slug))];
+}
+
 async function importSite(ctx, src, inspecting = false) {
   const found = findSite(src.list);
   if (found === null) return { error: `no Astro site found in ${src.repo || src.name} (expected an astro.config.mjs, .js or .ts)` };
@@ -752,6 +758,8 @@ async function importSite(ctx, src, inspecting = false) {
     const item = { id: `item-${items.length + 1}`, title: d.title, slug, parent: parentItem ? parentItem.id : null, order, indent: depth, content: "<p></p>", metadata };
     items.push(item);
     if (!group) {
+      const old = oldAddresses([d.url], slug);
+      if (old.length) item.oldAddresses = old;
       outline.push({ doc: d, item });
       for (const k of d.keys) { const nk = normKey(k); if (!st.slugByKey.has(nk)) st.slugByKey.set(nk, slug); }
     } else if (d.link) item.content = `<p><a href="${escAttr(d.link)}">${escHtml(d.title)}</a></p>`;

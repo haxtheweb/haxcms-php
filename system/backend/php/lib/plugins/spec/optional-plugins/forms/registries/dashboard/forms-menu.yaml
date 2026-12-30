@@ -1,0 +1,6 @@
+id: forms-menu
+surface: site
+placement: siteMenu
+icon: icons:assignment
+label: Forms
+action: { kind: screen }

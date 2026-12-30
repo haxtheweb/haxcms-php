@@ -20,6 +20,8 @@
   "plugin": "Spraudnis",
   "readOnly": "Šis skats nāk kopā ar {title} un ir tikai lasāms. Lai to mainītu, izveidojiet kopiju.",
   "sourceOff": "Spraudnis, no kura lasa šis skats, ir izslēgts.",
+  "private": "Privāts",
+  "onlyEditors": "To redz tikai tie, kas var rediģēt šo vietni",
   "discardAsk": "Atmest nesaglabātās izmaiņas?",
   "discard": "Atmest",
   "keepEditing": "Turpināt rediģēt",

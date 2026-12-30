@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fom",
+    "description": "Yana nuna fom don cikewa. Yi fom a Saitunan Shafi, Fom-fom."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fom",
+        "description": "Yana nuna fom don cikewa. Yi fom a Saitunan Shafi, Fom-fom.",
+        "options": {
+          "": "Babu"
+        }
+      }
+    ]
+  }
+}

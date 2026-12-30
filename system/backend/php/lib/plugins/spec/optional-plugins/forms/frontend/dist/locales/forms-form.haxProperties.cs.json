@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulář",
+    "description": "Zobrazí formulář k vyplnění. Formuláře vytvoříte v Nastavení webu, Formuláře."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulář",
+        "description": "Zobrazí formulář k vyplnění. Formuláře vytvoříte v Nastavení webu, Formuláře.",
+        "options": {
+          "": "Žádné"
+        }
+      }
+    ]
+  }
+}

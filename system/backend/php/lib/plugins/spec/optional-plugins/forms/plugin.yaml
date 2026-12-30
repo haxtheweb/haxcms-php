@@ -1,0 +1,46 @@
+# Forms (https://github.com/haxtheweb/issues/issues/3556). A form is a public record: its questions and what it says. What people
+# send is private: kept on the server only, read by people who can edit the site, on the plugin's screen or through views.
+specVersion: "0.1.0"
+id: forms
+uuid: 0d5b7c3e-9a41-4f2d-8e67-b1c3f5a7092e
+title: Forms
+description: Makes forms people fill in on a page, and keeps what they send for the site's editors.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03)
+lifecycle: experimental
+category: content
+icon: icons:assignment
+tags: [forms, contact, surveys]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+dependencies: ["views@>=0.2.0"]   # the first version that keeps private sources private
+implements: [views.source]
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+hookDefinitions: config/hooks.yaml   # forms.before.submit / forms.after.submit for other plugins
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+tagPrefix: forms-
+staticCapable: false   # there is nobody to send to
+capabilities: ["site:read", "items:read", "userData:read", "userData:write"]
+privacy:
+  tracking: false
+  categories: [functional]
+  requiresConsent: []
+  cookies: []
+  recipients: []
+schedules:
+  - id: prune                      # deletes what is older than its form keeps
+    cron: "41 3 * * *"
+    handler: prune
+hooks:
+  - name: entity.before.create     # every writer is held to the same rules
+    entities: [form]
+  - name: entity.before.update
+    entities: [form]
+  - name: entity.after.delete      # a deleted form's submissions go with it
+    entities: [form]

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulario",
+    "description": "Ohechauka formulario emyenyhẽ hag̃ua. Ejapo formulario Tenda ñembohekópe, Formulario-kuéra."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulario",
+        "description": "Ohechauka formulario emyenyhẽ hag̃ua. Ejapo formulario Tenda ñembohekópe, Formulario-kuéra.",
+        "options": {
+          "": "Mba'eve"
+        }
+      }
+    ]
+  }
+}

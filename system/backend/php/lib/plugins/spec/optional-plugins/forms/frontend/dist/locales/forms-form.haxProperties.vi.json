@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Biểu mẫu",
+    "description": "Hiển thị một biểu mẫu để điền. Tạo biểu mẫu trong Cài đặt trang, Biểu mẫu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Biểu mẫu",
+        "description": "Hiển thị một biểu mẫu để điền. Tạo biểu mẫu trong Cài đặt trang, Biểu mẫu.",
+        "options": {
+          "": "Không có"
+        }
+      }
+    ]
+  }
+}

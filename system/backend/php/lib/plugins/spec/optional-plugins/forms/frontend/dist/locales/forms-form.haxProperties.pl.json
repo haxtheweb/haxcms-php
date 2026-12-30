@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formularz",
+    "description": "Pokazuje formularz do wypełnienia. Twórz formularze w Ustawieniach witryny, Formularze."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formularz",
+        "description": "Pokazuje formularz do wypełnienia. Twórz formularze w Ustawieniach witryny, Formularze.",
+        "options": {
+          "": "Brak"
+        }
+      }
+    ]
+  }
+}

@@ -20,6 +20,8 @@
   "plugin": "Plagin",
   "readOnly": "Bu koʻrinish {title} bilan birga keladi va faqat oʻqish uchun. Oʻzgartirish uchun nusxa yarating.",
   "sourceOff": "Bu koʻrinish oʻqiydigan plagin oʻchirilgan.",
+  "private": "Shaxsiy",
+  "onlyEditors": "Buni faqat ushbu saytni tahrirlay oladiganlar koʻradi",
   "discardAsk": "Saqlanmagan o‘zgarishlar bekor qilinsinmi?",
   "discard": "Tashlab yuborish",
   "keepEditing": "Tahrirlashni davom ettirish",

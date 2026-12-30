@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Foirm",
+    "description": "Taispeánann sé foirm le líonadh. Déan foirmeacha i Socruithe an tsuímh, Foirmeacha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Foirm",
+        "description": "Taispeánann sé foirm le líonadh. Déan foirmeacha i Socruithe an tsuímh, Foirmeacha.",
+        "options": {
+          "": "Dada"
+        }
+      }
+    ]
+  }
+}

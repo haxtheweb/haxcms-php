@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Form",
+    "description": "Shows a form that people fill in. Make forms in Site Settings, Forms."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Form",
+        "description": "Shows a form that people fill in. Make forms in Site Settings, Forms.",
+        "options": {
+          "": "None"
+        }
+      }
+    ]
+  }
+}

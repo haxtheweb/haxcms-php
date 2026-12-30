@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulari",
+    "description": "Mostra un formulari per omplir. Creeu formularis a Configuració del lloc, Formularis."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulari",
+        "description": "Mostra un formulari per omplir. Creeu formularis a Configuració del lloc, Formularis.",
+        "options": {
+          "": "Cap"
+        }
+      }
+    ]
+  }
+}

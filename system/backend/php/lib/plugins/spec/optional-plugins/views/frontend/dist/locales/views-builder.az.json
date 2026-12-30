@@ -20,6 +20,8 @@
   "plugin": "Plagin",
   "readOnly": "Bu görünüş {title} ilə gəlir və yalnız oxunandır. Dəyişmək üçün surətini çıxarın.",
   "sourceOff": "Bu görünüşün oxuduğu qoşma söndürülüb.",
+  "private": "Şəxsi",
+  "onlyEditors": "Bunu yalnız bu saytı redaktə edə bilənlər görür",
   "discardAsk": "Saxlanmamış dəyişikliklər ləğv edilsin?",
   "discard": "Ləğv et",
   "keepEditing": "Redaktəyə davam et",

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formular",
+    "description": "Viser en formular til udfyldning. Lav formularer i Webstedsindstillinger, Formularer."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formular",
+        "description": "Viser en formular til udfyldning. Lav formularer i Webstedsindstillinger, Formularer.",
+        "options": {
+          "": "Ingen"
+        }
+      }
+    ]
+  }
+}

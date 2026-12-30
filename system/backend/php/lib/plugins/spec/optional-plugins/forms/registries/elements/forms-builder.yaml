@@ -1,0 +1,4 @@
+# The screen in Site Settings: the forms, a builder with a live preview, and what people sent.
+tag: forms-builder
+path: frontend/dist/forms-builder.js
+role: admin

@@ -20,6 +20,8 @@
   "plugin": "Viðbót",
   "readOnly": "Þessi sýn fylgir {title} og er skrifvarin. Gerðu afrit til að breyta henni.",
   "sourceOff": "Slökkt er á viðbótinni sem þessi sýn les úr.",
+  "private": "Einka",
+  "onlyEditors": "Aðeins þau sem geta breytt þessum vef sjá þetta",
   "discardAsk": "Henda óvistuðum breytingum?",
   "discard": "Henda",
   "keepEditing": "Halda áfram að breyta",

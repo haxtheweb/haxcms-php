@@ -1,0 +1,7 @@
+{
+  "plugin.title": "النماذج",
+  "plugin.description": "ينشئ نماذج يملؤها الناس في صفحة، ويحتفظ بما يرسلونه لمحرري الموقع.",
+  "admin.panel.title": "النماذج",
+  "admin.panel.group": "المحتوى",
+  "dashboard.forms-menu.label": "النماذج"
+}

@@ -20,6 +20,8 @@
   "plugin": "Dodatak",
   "readOnly": "Ovaj prikaz dolazi uz {title} i može se samo čitati. Napravite kopiju da biste ga promijenili.",
   "sourceOff": "Dodatak iz kojeg ovaj prikaz čita isključen je.",
+  "private": "Privatno",
+  "onlyEditors": "Ovo vide samo osobe koje mogu uređivati ovu web-lokaciju",
   "discardAsk": "Odbaciti nespremljene promjene?",
   "discard": "Odbaci",
   "keepEditing": "Nastavi uređivati",

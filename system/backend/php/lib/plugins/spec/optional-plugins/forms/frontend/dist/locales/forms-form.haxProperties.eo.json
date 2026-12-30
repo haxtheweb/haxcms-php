@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formularo",
+    "description": "Montras formularon por plenigi. Faru formularojn en Agordoj de la retejo, Formularoj."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formularo",
+        "description": "Montras formularon por plenigi. Faru formularojn en Agordoj de la retejo, Formularoj.",
+        "options": {
+          "": "Neniu"
+        }
+      }
+    ]
+  }
+}

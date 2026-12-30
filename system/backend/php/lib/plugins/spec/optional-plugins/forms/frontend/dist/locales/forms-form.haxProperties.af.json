@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Vorm",
+    "description": "Wys 'n vorm om in te vul. Maak vorms in Werfinstellings, Vorms."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Vorm",
+        "description": "Wys 'n vorm om in te vul. Maak vorms in Werfinstellings, Vorms.",
+        "options": {
+          "": "Geen"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulaires",
+  "plugin.description": "Crée des formulaires à remplir sur une page et garde les envois pour les personnes qui modifient le site.",
+  "admin.panel.title": "Formulaires",
+  "admin.panel.group": "Contenu",
+  "dashboard.forms-menu.label": "Formulaires"
+}

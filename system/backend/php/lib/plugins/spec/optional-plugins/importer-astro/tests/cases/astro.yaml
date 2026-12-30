@@ -164,3 +164,20 @@
       notContains:
       - <p>
       - '"data"'
+# old.zip: astro.config.mjs, package.json, src/content/docs/guides/one.md, src/content/docs/index.md
+- id: importer-astro-005
+  title: "an address that is another one on the new site is the page's old address"
+  given: "old.zip"
+  when: "convert with files: [old.zip]"
+  then: "each page that had another address carries it in oldAddresses, the published one first (haxtheweb/issues/3580)"
+  run:
+    with: [optional-plugins/import-frontmatter, optional-plugins/import-source]
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-astro, input: { files: [{ name: old.zip, data: "UEsDBBQAAAAIAAAAIVzGr6mLmgAAAOAAAAASAAAAcy9hc3Ryby5jb25maWcubWpzVYzBCoMwEETvfsXe1oLgXS+FfkKP4iE2m7glJmWzQiH470VbhB7m8ubN8PJKolDAkuNItxQde9jASVoATVZJ7eOA2Ff8lbMaCexn/VnXQ3vm9iywr+h9uJacWYP+3dcFOCp5Mcop5g6Gc1gXUNZAHeAdG8hsaTLSwVAgmInCztWIwkxC2AArLfsB+pUt5TZFwhG2EbbLnr76AFBLAwQUAAAACAAAACFccUq+byQAAAAiAAAADgAAAHMvcGFja2FnZS5qc29uq1ZKSS1IzUtJzUvOTC1WsqpWSiwuKcpXslIy1TPQM1CqrQUAUEsDBBQAAAAIAAAAIVyd/gVfFwAAABUAAAAgAAAAcy9zcmMvY29udGVudC9kb2NzL2d1aWRlcy9vbmUubWTT1dXlKsksyUm1UvDPS+XS1dXlMuQCAFBLAwQUAAAACAAAACFc3dmkehkAAAAXAAAAGwAAAHMvc3JjL2NvbnRlbnQvZG9jcy9pbmRleC5tZNPV1eUqySzJSbVS8MjPTeXS1dXl8sjkAgBQSwECFAMUAAAACAAAACFcxq+pi5oAAADgAAAAEgAAAAAAAAAAAAAAgAEAAAAAcy9hc3Ryby5jb25maWcubWpzUEsBAhQDFAAAAAgAAAAhXHFKvm8kAAAAIgAAAA4AAAAAAAAAAAAAAIABygAAAHMvcGFja2FnZS5qc29uUEsBAhQDFAAAAAgAAAAhXJ3+BV8XAAAAFQAAACAAAAAAAAAAAAAAAIABGgEAAHMvc3JjL2NvbnRlbnQvZG9jcy9ndWlkZXMvb25lLm1kUEsBAhQDFAAAAAgAAAAhXN3ZpHoZAAAAFwAAABsAAAAAAAAAAAAAAIABbwEAAHMvc3JjL2NvbnRlbnQvZG9jcy9pbmRleC5tZFBLBQYAAAAABAAEABMBAADBAQAAAAA=" }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Home }
+                  - { title: Start here }
+                  - { title: One, oldAddresses: [guides/one] }

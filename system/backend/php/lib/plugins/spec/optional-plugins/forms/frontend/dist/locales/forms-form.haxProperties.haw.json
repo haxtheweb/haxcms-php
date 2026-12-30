@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Palapala hoʻopiha",
+    "description": "Hōʻike i ka palapala e hoʻopiha ai. Hana i nā palapala ma Hoʻonohonoho Kahua, Nā palapala hoʻopiha."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Palapala hoʻopiha",
+        "description": "Hōʻike i ka palapala e hoʻopiha ai. Hana i nā palapala ma Hoʻonohonoho Kahua, Nā palapala hoʻopiha.",
+        "options": {
+          "": "ʻAʻohe"
+        }
+      }
+    ]
+  }
+}

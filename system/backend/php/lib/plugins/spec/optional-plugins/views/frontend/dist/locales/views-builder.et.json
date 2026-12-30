@@ -20,6 +20,8 @@
   "plugin": "Pistikprogramm",
   "readOnly": "See vaade tuleb koos pluginaga {title} ja on kirjutuskaitstud. Muutmiseks tee koopia.",
   "sourceOff": "Plugin, millest see vaade loeb, on välja lülitatud.",
+  "private": "Privaatne",
+  "onlyEditors": "Seda näevad ainult need, kes saavad seda saiti muuta",
   "discardAsk": "Kas loobuda salvestamata muudatustest?",
   "discard": "Loobu",
   "keepEditing": "Jätka muutmist",

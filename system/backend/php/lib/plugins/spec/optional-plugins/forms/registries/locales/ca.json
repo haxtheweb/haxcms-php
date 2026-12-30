@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formularis",
+  "plugin.description": "Crea formularis que la gent omple en una pàgina i desa el que envien per a qui edita el lloc.",
+  "admin.panel.title": "Formularis",
+  "admin.panel.group": "Contingut",
+  "dashboard.forms-menu.label": "Formularis"
+}

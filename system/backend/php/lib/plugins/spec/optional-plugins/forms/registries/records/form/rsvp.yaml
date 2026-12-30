@@ -1,0 +1,8 @@
+uuid: e2749bc8-5f06-4d1a-83be-90a4c6d7f125
+title: RSVP
+description: ""
+from: contact
+fields:
+  - { name: f1, type: radio, label: Will you be there?, required: true, options: ["Yes", "No"] }
+  - { name: f2, type: number, label: How many people?, required: false, min: 1, max: 20 }
+  - { name: f3, type: textarea, label: Comment, required: false }

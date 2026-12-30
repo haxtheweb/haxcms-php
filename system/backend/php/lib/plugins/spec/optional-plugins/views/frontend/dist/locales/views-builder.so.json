@@ -20,6 +20,8 @@
   "plugin": "Kaab",
   "readOnly": "Muuqaalkani wuxuu la yimaadaa {title} waana akhris keliya. Samee koobi si aad u beddesho.",
   "sourceOff": "Kordhinta uu muuqaalkani wax ka akhriyo way dansan tahay.",
+  "private": "Gaar ah",
+  "onlyEditors": "Dadka bogga wax ka beddeli kara oo keliya ayaa arka tan",
   "discardAsk": "Ma iska tuuraysaa isbeddelladaada aan la kaydin?",
   "discard": "Tuur",
   "keepEditing": "Sii wad tafatirka",

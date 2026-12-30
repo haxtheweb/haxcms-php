@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Puka",
+    "description": "Ka whakaatu i tētahi puka hei whakakī. Hangaia he puka i Ngā Tautuhinga Pae, Ngā puka."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Puka",
+        "description": "Ka whakaatu i tētahi puka hei whakakī. Hangaia he puka i Ngā Tautuhinga Pae, Ngā puka.",
+        "options": {
+          "": "Kore"
+        }
+      }
+    ]
+  }
+}

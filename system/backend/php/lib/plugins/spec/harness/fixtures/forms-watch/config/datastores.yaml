@@ -1,0 +1,4 @@
+stores:
+  - id: heard
+    scope: siteData
+    file: heard.json

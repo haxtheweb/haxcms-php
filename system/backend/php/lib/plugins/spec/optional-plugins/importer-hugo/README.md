@@ -37,6 +37,7 @@ Turns a [Hugo](https://gohugo.io) site into a new site by reading its files as d
 | An escaped shortcode (`{{</* name */>}}`, shown on a page about shortcodes) | Printed as the shortcode it shows (`{{< name >}}`), as Hugo prints it, in code too. |
 | Images and documents a page uses: beside the page (a bundle's resources), under `static/` or `assets/` | Listed in `files` and linked as `files/<name>`; images become `media-image`. From a repository they are listed by URL for core to fetch; from a zip they are named by their entry in the zip (`entry`), and core copies each one from the upload into the new site, so media never passes through the plugin. |
 | Links between pages: by address (`/posts/first/`, `../second/`), to a content file (`second.md`), with the site's own `baseURL`, or through `url` and `aliases` in front matter | The imported page's slug. |
+| Each page's address, `url` and `aliases` | Redirects to the page on the new site, so old links keep working. Addresses made by `permalinks` in the config are not worked out. |
 | The summary divider (`<!--more-->`) and attribute blocks at the end of a line (`{#id .class}`, `{anchor=false}`) | Removed. |
 | Several languages (`about.fr.md`, or a `contentDir` per language) | One: `defaultContentLanguage` (default `en`). Files in other languages are counted in `stats.languageFiles`. |
 

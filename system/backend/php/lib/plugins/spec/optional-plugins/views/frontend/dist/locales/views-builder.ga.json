@@ -20,6 +20,8 @@
   "plugin": "Breiseán",
   "readOnly": "Tagann an t-amharc seo le {title} agus tá sé inléite amháin. Déan cóip chun é a athrú.",
   "sourceOff": "Tá an breiseán óna léann an t-amharc seo múchta.",
+  "private": "Príobháideach",
+  "onlyEditors": "Ní fheiceann ach daoine atá in ann an suíomh seo a chur in eagar é seo",
   "discardAsk": "Do chuid athruithe gan sábháil a chuileáil?",
   "discard": "Caith uait",
   "keepEditing": "Lean ag eagarthóireacht",

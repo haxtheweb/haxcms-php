@@ -1,0 +1,6 @@
+# The forms, their builder and what people sent: a screen the plugin draws itself (spec/07 7.1a).
+panel:
+  title: Forms
+  group: Content
+screen:
+  element: forms-builder

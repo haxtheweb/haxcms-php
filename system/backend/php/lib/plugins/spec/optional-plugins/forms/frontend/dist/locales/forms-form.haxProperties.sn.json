@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Fomu",
+    "description": "Inoratidza fomu yekuzadza. Gadzira mafomu muZvirongwa zveSaiti, Mafomu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Fomu",
+        "description": "Inoratidza fomu yekuzadza. Gadzira mafomu muZvirongwa zveSaiti, Mafomu.",
+        "options": {
+          "": "Hapana"
+        }
+      }
+    ]
+  }
+}

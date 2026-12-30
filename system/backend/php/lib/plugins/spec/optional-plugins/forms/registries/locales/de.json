@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulare",
+  "plugin.description": "Erstellt Formulare, die Besucher auf einer Seite ausfüllen, und bewahrt die Einsendungen für die Redaktion der Website auf.",
+  "admin.panel.title": "Formulare",
+  "admin.panel.group": "Inhalt",
+  "dashboard.forms-menu.label": "Formulare"
+}

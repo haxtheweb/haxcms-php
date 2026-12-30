@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Huntana",
+    "description": "Huntanapaq huntanata rikuchin. Huntanakunata Web tiyana churanakunapi, Huntanakunapi ruway."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Huntana",
+        "description": "Huntanapaq huntanata rikuchin. Huntanakunata Web tiyana churanakunapi, Huntanakunapi ruway.",
+        "options": {
+          "": "Mana ima"
+        }
+      }
+    ]
+  }
+}

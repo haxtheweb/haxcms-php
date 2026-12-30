@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulieren",
+  "plugin.description": "Maakt formulieren die mensen op een pagina invullen en bewaart wat ze sturen voor de redactie van de site.",
+  "admin.panel.title": "Formulieren",
+  "admin.panel.group": "Inhoud",
+  "dashboard.forms-menu.label": "Formulieren"
+}

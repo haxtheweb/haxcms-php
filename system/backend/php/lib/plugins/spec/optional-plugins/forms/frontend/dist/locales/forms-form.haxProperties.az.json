@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Forma",
+    "description": "Doldurulacaq forma göstərir. Formaları Sayt ayarları, Formalar bölməsində yaradın."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Forma",
+        "description": "Doldurulacaq forma göstərir. Formaları Sayt ayarları, Formalar bölməsində yaradın.",
+        "options": {
+          "": "Heç biri"
+        }
+      }
+    ]
+  }
+}

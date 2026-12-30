@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Modulo",
+    "description": "Mostra un modulo da compilare. Crea i moduli in Impostazioni del sito, Moduli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Modulo",
+        "description": "Mostra un modulo da compilare. Crea i moduli in Impostazioni del sito, Moduli.",
+        "options": {
+          "": "Nessuno"
+        }
+      }
+    ]
+  }
+}

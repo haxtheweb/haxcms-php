@@ -1,0 +1,18 @@
+# Hooks forms defines and fires. Other plugins subscribe to them like core hooks (a spam filter, a mailer).
+- name: forms.before.submit
+  phase: before
+  when: "a submission is valid and is about to be kept"
+  subject: "`{ form: { uuid, title }, page, name, email, answers: [{ name, label, type, value }] }`"
+  returns: "nothing it can change; the answers are kept as they were sent"
+  veto: true
+  comment: "refuse a submission"
+  example: "a spam filter refuses answers made of links"
+- name: forms.after.submit
+  phase: after
+  when: "a submission was kept"
+  subject: "`{ id, at, form: { uuid, title }, page, name, email, answers: [{ name, label, type, value }] }`; private: pass it only to people who may read the site's submissions"
+  returns: "nothing"
+  veto: false
+  detachable: true
+  comment: "tell the site's editors about a submission"
+  example: "a mail plugin writes to the address in its settings"

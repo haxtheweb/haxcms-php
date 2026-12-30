@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Форми",
+  "plugin.description": "Створює форми, які люди заповнюють на сторінці, і зберігає надіслане для редакторів сайту.",
+  "admin.panel.title": "Форми",
+  "admin.panel.group": "Вміст",
+  "dashboard.forms-menu.label": "Форми"
+}

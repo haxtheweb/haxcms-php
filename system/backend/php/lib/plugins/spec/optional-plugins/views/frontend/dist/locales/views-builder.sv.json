@@ -20,6 +20,8 @@
   "plugin": "Tillägg",
   "readOnly": "Den här vyn följer med {title} och är skrivskyddad. Skapa en kopia för att ändra den.",
   "sourceOff": "Tillägget som den här vyn läser från är avstängt.",
+  "private": "Privat",
+  "onlyEditors": "Bara de som kan redigera webbplatsen ser detta",
   "discardAsk": "Ignorera dina osparade ändringar?",
   "discard": "Ignorera",
   "keepEditing": "Fortsätt redigera",

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "フォーム",
+  "plugin.description": "ページ上で記入するフォームを作成し、送信された回答をサイトの編集者のために保存します。",
+  "admin.panel.title": "フォーム",
+  "admin.panel.group": "コンテンツ",
+  "dashboard.forms-menu.label": "フォーム"
+}

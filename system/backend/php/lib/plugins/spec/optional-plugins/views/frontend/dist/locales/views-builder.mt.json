@@ -20,6 +20,8 @@
   "plugin": "Estensjoni",
   "readOnly": "Din il-veduta tiġi ma' {title} u tinqara biss. Agħmel kopja biex tibdilha.",
   "sourceOff": "Il-plugin li minnu taqra din il-veduta huwa mitfi.",
+  "private": "Privat",
+  "onlyEditors": "Dan jarawh biss in-nies li jistgħu jeditjaw dan is-sit",
   "discardAsk": "Tarmi l-bidliet mhux salvati tiegħek?",
   "discard": "Armi",
   "keepEditing": "Kompli editja",

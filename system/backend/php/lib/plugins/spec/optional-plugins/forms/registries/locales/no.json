@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Skjemaer",
+  "plugin.description": "Lager skjemaer som folk fyller ut på en side, og lagrer det de sender, for nettstedets redaktører.",
+  "admin.panel.title": "Skjemaer",
+  "admin.panel.group": "Innhold",
+  "dashboard.forms-menu.label": "Skjemaer"
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "양식",
+    "description": "작성할 양식을 표시합니다. 양식은 사이트 설정, 양식에서 만드세요."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "양식",
+        "description": "작성할 양식을 표시합니다. 양식은 사이트 설정, 양식에서 만드세요.",
+        "options": {
+          "": "없음"
+        }
+      }
+    ]
+  }
+}

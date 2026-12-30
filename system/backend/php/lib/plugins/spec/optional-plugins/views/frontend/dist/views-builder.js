@@ -24,7 +24,7 @@ const OP_WORDS = { is: "opIs", isNot: "opIsNot", contains: "opContains", after: 
 const DISPLAY_WORDS = { collection: "rendererCollection", table: "rendererTable", grid: "rendererGrid", carousel: "rendererCarousel", "image-gallery": "rendererImageGallery", "media-playlist": "rendererMediaPlaylist", list: "rendererList", content: "rendererContent", accordion: "rendererAccordion", tabs: "rendererTabs", timeline: "rendererTimeline", chart: "rendererChart", tree: "rendererTree" };
 // the fields most sources have; a field with another name keeps the words its source gave it
 const FIELD_WORDS = { title: "fieldTitle", description: "description", tags: "fieldTags", created: "fieldCreated", updated: "fieldUpdated", image: "fieldImage", count: "fieldCount", parent: "fieldParent", author: "fieldAuthor" };
-const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search"];
+const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private"];
 
 /**
  * `views-builder`
@@ -95,6 +95,8 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
       plugin: "Plugin",
       readOnly: "This view comes with {title} and is read-only. Make a copy to change it.",
       sourceOff: "The plugin this view reads from is off.",
+      private: "Private",
+      onlyEditors: "Only people who can edit this site see this",
       discardAsk: "Discard your unsaved changes?",
       discard: "Discard",
       keepEditing: "Keep editing",
@@ -442,7 +444,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   }
 
   _new() {
-    this._open({ title: "", description: "", source: "pages", filters: [], sort: "", limit: 25, fields: [], display: "list", search: false });
+    this._open({ title: "", description: "", source: "pages", filters: [], sort: "", limit: 25, fields: [], display: "list", search: false, private: false });
   }
 
   _close() {
@@ -623,6 +625,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
         <strong>${view.title}</strong>
         <span class="muted">${source ? `${source.title} · ` : ""}${this._word(DISPLAY_WORDS, view.display)}${view.available ? "" : html` · ${this.t.sourceOff}`}</span>
       </div>
+      ${view.private ? html`<span class="hax-ui-pill" data-tone="muted"><simple-icon-lite icon="icons:lock" aria-hidden="true"></simple-icon-lite>${this.t.private}</span>` : nothing}
       ${view.shipped ? html`<span class="hax-ui-pill" data-tone="muted">${this.t.plugin}: ${view.shipped.title}</span>` : nothing}
       <div class="actions">
         ${view.shipped
@@ -713,6 +716,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
             ${this._field("select", this.t.displayAs, view.display, (display) => display && this._set({ display }), { options: this._displays.map((d) => ({ value: d, text: this._word(DISPLAY_WORDS, d) })) })}
             ${this._field("number", this.t.howMany, view.limit, (limit) => limit && this._set({ limit: Number(limit) }), { min: 1, max: 200 })}
             ${this._field("checkbox", this.t.letSearch, view.search, (search) => this._set({ search: search === true }))}
+            ${source && source.private ? html`<p class="muted">${this.t.onlyEditors}</p>` : this._field("checkbox", this.t.onlyEditors, view.private === true, (on) => this._set({ private: on === true }))}
             <div role="group" aria-label="${this.t.fields}">
               <p class="muted">${this.t.fields}</p>
               <div class="checks">

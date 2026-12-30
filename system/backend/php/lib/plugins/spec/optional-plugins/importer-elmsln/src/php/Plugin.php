@@ -291,6 +291,13 @@ class ImporterElmslnPlugin {
     return array_values(array_filter($json['items'], [self::class, 'isObject']));
   }
 
+  /** The addresses a page had on the old site, the one visitors used most first, without the one it keeps: core redirects them (haxtheweb/issues/3580). */
+  private static function oldAddresses($list, $slug) {
+    $out = [];
+    foreach ($list as $a) { $a = trim((string) $a, '/'); if ($a !== '' && $a !== $slug && !in_array($a, $out, true)) { $out[] = $a; } }
+    return $out;
+  }
+
   /** The pages of the site.json, as items: ids item-N, parents mapped, slugs made safe and unique, in its own order. */
   private static function outlineItems($json) {
     $sources = array_slice(self::sources($json), 0, self::MAX_PAGES);
@@ -317,6 +324,8 @@ class ImporterElmslnPlugin {
       $item = ['id' => 'item-' . ($i + 1), 'title' => $title, 'slug' => $slug, 'parent' => $parent, 'order' => self::whole($s['order'] ?? null, $i), 'indent' => self::whole($s['indent'] ?? null, 0), 'content' => '<p></p>', 'metadata' => $metadata];
       $description = self::text($s['description'] ?? null);
       if ($description !== '') { $item['description'] = $description; }
+      $old = self::oldAddresses([self::text($s['slug'] ?? null)], $slug);
+      if ($old) { $item['oldAddresses'] = $old; }
       $items[] = $item;
     }
     return $items;

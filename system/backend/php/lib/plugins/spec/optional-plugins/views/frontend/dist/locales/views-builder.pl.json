@@ -20,6 +20,8 @@
   "plugin": "Wtyczka",
   "readOnly": "Ten widok jest częścią {title} i jest tylko do odczytu. Aby go zmienić, utwórz kopię.",
   "sourceOff": "Wtyczka, z której czyta ten widok, jest wyłączona.",
+  "private": "Prywatne",
+  "onlyEditors": "Widzą to tylko osoby, które mogą edytować tę witrynę",
   "discardAsk": "Odrzucić niezapisane zmiany?",
   "discard": "Odrzuć",
   "keepEditing": "Kontynuuj edycję",

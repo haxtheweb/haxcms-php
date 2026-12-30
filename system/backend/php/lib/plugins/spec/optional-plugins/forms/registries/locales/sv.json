@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formulär",
+  "plugin.description": "Gör formulär som folk fyller i på en sida och sparar det de skickar för webbplatsens redaktörer.",
+  "admin.panel.title": "Formulär",
+  "admin.panel.group": "Innehåll",
+  "dashboard.forms-menu.label": "Formulär"
+}

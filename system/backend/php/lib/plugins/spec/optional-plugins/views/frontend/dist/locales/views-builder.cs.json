@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Tento pohled je součástí {title} a je jen pro čtení. Chcete-li ho změnit, vytvořte kopii.",
   "sourceOff": "Plugin, ze kterého tento pohled čte, je vypnutý.",
+  "private": "Soukromé",
+  "onlyEditors": "Vidí to jen lidé, kteří mohou tento web upravovat",
   "discardAsk": "Zahodit neuložené změny?",
   "discard": "Zahodit",
   "keepEditing": "Pokračovat v úpravách",

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formola",
+    "description": "Juri formola biex timtela. Agħmel formoli f'Settings tas-sit, Formoli."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formola",
+        "description": "Juri formola biex timtela. Agħmel formoli f'Settings tas-sit, Formoli.",
+        "options": {
+          "": "Xejn"
+        }
+      }
+    ]
+  }
+}

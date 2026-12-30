@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Formulier",
+    "description": "Toont een formulier om in te vullen. Maak formulieren in Site-instellingen, Formulieren."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Formulier",
+        "description": "Toont een formulier om in te vullen. Maak formulieren in Site-instellingen, Formulieren.",
+        "options": {
+          "": "Geen"
+        }
+      }
+    ]
+  }
+}

@@ -16,6 +16,8 @@ const MAX_SEARCHABLE = 500;
 const MAX_VIEWS = 500;
 
 const bad = (status, error) => ({ status, body: { error } });
+const EDITORS = ["admin", "editor"];
+const isEditor = (user) => !!user && (user.roles || []).some((r) => EDITORS.includes(r));
 const isObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const text = (v) => (typeof v === "string" || typeof v === "number" ? String(v).trim() : "");
 const lower = (v) => String(v).toLowerCase();
@@ -65,7 +67,7 @@ function checked(record) {
   const display = text(r.display) || "collection";
   if (!DISPLAYS.includes(display)) return { message: `"${cut(display, 40)}" is not a way to show a view` };
   const from = isObject(r.sourcePlugin) ? r.sourcePlugin : {};
-  const view = { uuid: text(r.uuid), title, description: cut(text(r.description), 500), source, filters: kept, sort, limit, fields: [...new Set(fields)], display, search: r.search === true };
+  const view = { uuid: text(r.uuid), title, description: cut(text(r.description), 500), source, filters: kept, sort, limit, fields: [...new Set(fields)], display, search: r.search === true, ...(r.private === true ? { private: true } : {}) };
   if (text(from.id) !== "") view.sourcePlugin = { id: cut(text(from.id), 80), title: cut(text(from.title), 200) || cut(text(from.id), 80) };
   return { view };
 }
@@ -142,7 +144,7 @@ async function sourcesOf(ctx) {
     for (const s of isObject(said) && Array.isArray(said.sources) ? said.sources : []) {
       const id = `${p.id}.${text(s && s.id)}`;
       const fields = (isObject(s) && Array.isArray(s.fields) ? s.fields : []).filter((f) => isObject(f) && NAME.test(text(f.name)) && OPS[text(f.type)] && !["id", "search"].includes(f.name)).map((f) => ({ name: f.name, title: text(f.title) || f.name, type: f.type, ...(f.show === false ? { show: false } : {}) }));
-      if (SOURCE.test(id) && id.includes(".") && fields.some((f) => f.name === "title")) out.push({ id, title: text(s.title) || id, fields, plugin: { id: p.id, title: text(said.title) || p.id } });
+      if (SOURCE.test(id) && id.includes(".") && fields.some((f) => f.name === "title")) out.push({ id, title: text(s.title) || id, fields, ...(s.private === true ? { private: true } : {}), plugin: { id: p.id, title: text(said.title) || p.id } });
       else ctx.log.warn(`${p.id} offers a source views can't read: it needs an id and fields with a title`);
     }
   }
@@ -173,6 +175,8 @@ function passes(record, filter, type, now) {
   if (op === "lastDays") return Date.parse(record[filter.field]) >= now - Number(value) * DAY;
   return op === "more" ? Number(have[0]) > Number(value) : Number(have[0]) < Number(value);
 }
+/** Whether only people who can edit the site may see what a view shows: it says so, or what it reads is private. */
+const isHidden = (view, source) => view.private === true || source.private === true;
 /** What a view shows: everything a page needs to draw it, and nothing a visitor may not see. */
 async function run(ctx, view, source, { q = "", live = true, most = 0 } = {}) {
   const words = view.search ? cut(lower(q), 200).split(/\s+/).filter(Boolean) : [];
@@ -206,7 +210,7 @@ async function run(ctx, view, source, { q = "", live = true, most = 0 } = {}) {
     return out;
   };
   return {
-    view: { uuid: view.uuid, title: view.title, description: view.description, display: view.display, search: view.search, limit: view.limit },
+    view: { uuid: view.uuid, title: view.title, description: view.description, display: view.display, search: view.search, limit: view.limit, ...(isHidden(view, source) ? { private: true } : {}) },
     fields: shown.map(({ name, title, type }) => ({ name, title, type })),
     total: records.length,
     records: records.slice(0, most || view.limit).map(send),
@@ -214,10 +218,19 @@ async function run(ctx, view, source, { q = "", live = true, most = 0 } = {}) {
 }
 
 // ---- views by uuid ----
+// Security (private views): a site's own files are public, and a private view's title and filters can name people, so it is
+// an entity of its own kept outside the site folder
+const kindOf = (view) => (view.private ? "privateView" : "view");
+/** Every view there is, stored and shipped, each once: one being moved is in both places for a moment. */
+async function allViews(ctx) {
+  const hidden = await ctx.entities.list("privateView");
+  const moved = new Set(hidden.map((v) => v.uuid));
+  return [...hidden, ...(await ctx.entities.list("view")).filter((v) => !moved.has(v.uuid))];
+}
 /** The view with this uuid, stored or shipped, or null. A shipped one that is not valid is as good as missing. */
 async function find(ctx, id) {
   const uuid = lower(text(id));
-  const record = UUID.test(uuid) ? await ctx.entities.get("view", uuid) : null;
+  const record = UUID.test(uuid) ? (await ctx.entities.get("privateView", uuid)) || (await ctx.entities.get("view", uuid)) : null;
   if (!record) return null;
   const { view, message } = checked(record);
   if (!view) { ctx.log.warn(`view ${uuid} is left out: ${message}`); return null; }
@@ -229,7 +242,7 @@ const answer = (r) => (r.veto ? bad(r.veto.status || 409, r.veto.message) : r.co
 async function save(ctx, base, body) {
   const sent = isObject(body) ? body : {};
   const next = { ...base };
-  for (const k of ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search"]) if (sent[k] !== undefined) next[k] = sent[k];
+  for (const k of ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private"]) if (sent[k] !== undefined) next[k] = sent[k];
   const { view, message } = checked(next);
   if (!view) return bad(422, message);
   const source = (await sourcesOf(ctx)).find((s) => s.id === view.source);
@@ -238,7 +251,13 @@ async function save(ctx, base, body) {
   if (wrong) return bad(422, wrong);
   delete view.sourcePlugin;
   if (source.plugin) view.sourcePlugin = source.plugin;
-  return answer(await ctx.entities.save("view", view));
+  if (source.private) view.private = true;
+  const said = answer(await ctx.entities.save(kindOf(view), view));
+  // it changed sides: the copy where it was goes, and with it the file a static copy reads
+  const other = kindOf({ private: !view.private });
+  const left = said.view ? await ctx.entities.get(other, view.uuid) : null;
+  if (left && !left.shipped) await ctx.entities.delete(other, view.uuid);
+  return said;
 }
 /** The uuids a page's or region's content embeds. */
 const embedded = (content) => (String(content || "").includes("<site-view") ? [...String(content).matchAll(/\sview=["']?([0-9a-fA-F]{8}-[0-9a-fA-F-]{27})/g)].map((m) => lower(m[1])) : []);
@@ -261,7 +280,7 @@ async function writeFiles(ctx, gone = "") {
     for (const uuid of used) {
       const view = await find(ctx, uuid);
       const source = view && sources.find((s) => s.id === view.source);
-      if (!source || (gone !== "" && [view.shipped && view.shipped.plugin, source.plugin && source.plugin.id].includes(gone))) continue;
+      if (!source || isHidden(view, source) || (gone !== "" && [view.shipped && view.shipped.plugin, source.plugin && source.plugin.id].includes(gone))) continue;
       await put(ctx, uuid, await run(ctx, view, source, { live: false, most: view.search ? MAX_SEARCHABLE : 0 }));
       now.push(uuid);
     }
@@ -291,9 +310,11 @@ export default {
     async viewsList(ctx) {
       const sources = await sourcesOf(ctx);
       const views = [];
-      for (const r of await ctx.entities.list("view")) {
+      for (const r of await allViews(ctx)) {
         const { view } = checked(r);
-        if (view) views.push({ ...view, ...(r.shipped ? { shipped: r.shipped } : {}), available: sources.some((s) => s.id === view.source) });
+        if (!view) continue;
+        const source = sources.find((s) => s.id === view.source);
+        views.push({ ...view, ...(source && isHidden(view, source) ? { private: true } : {}), ...(r.shipped ? { shipped: r.shipped } : {}), available: !!source });
       }
       const key = (v) => lower(v.title);
       views.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : a.uuid < b.uuid ? -1 : 1));
@@ -324,7 +345,7 @@ export default {
      * @returns {Promise<object>}  { view }, or a 422 saying what is wrong
      */
     async viewsCreate(ctx, req) {
-      if ((await ctx.entities.list("view")).length >= MAX_VIEWS) return bad(422, `A site keeps at most ${MAX_VIEWS} views`);
+      if ((await allViews(ctx)).length >= MAX_VIEWS) return bad(422, `A site keeps at most ${MAX_VIEWS} views`);
       return save(ctx, { uuid: randomUUID() }, req.body);
     },
     /**
@@ -355,7 +376,7 @@ export default {
       const view = await find(ctx, req.params.id);
       if (!view) return bad(404, "No such view");
       if (view.shipped) return bad(409, `This view comes with ${view.shipped.title} and is read-only`);
-      const r = await ctx.entities.delete("view", view.uuid);
+      const r = await ctx.entities.delete(kindOf(view), view.uuid);
       return r && r.veto ? bad(r.veto.status || 409, r.veto.message) : { deleted: view.uuid };
     },
     /**
@@ -377,7 +398,7 @@ export default {
     /**
      * Implements operation viewsResults.
      *
-     * What a page shows for a view. Whoever asks gets what a visitor may see, so a page looks the same to its author. A private site answers only someone signed in; a view or source that is not there is a 404 that names no plugin.
+     * What a page shows for a view. Whoever asks gets what a visitor may see, so a page looks the same to its author. A private view answers only people who can edit the site, a private site only someone signed in; to anyone else both are the same 404 as a view that is not there, which names no plugin.
      *
      * @param {object} ctx
      * @param {object} req  req.params.id; req.query.q: words to search for, when the view has a search box
@@ -386,8 +407,10 @@ export default {
     async viewsResults(ctx, req) {
       const view = !ctx.user && (await isPrivate(ctx)) ? null : await find(ctx, req.params.id);
       const source = view && (await sourcesOf(ctx)).find((s) => s.id === view.source);
-      if (!source) return bad(404, "Nothing to show");
-      return run(ctx, view, source, { q: text(req.query && req.query.q) });
+      if (!source || (isHidden(view, source) && !isEditor(ctx.user))) return bad(404, "Nothing to show");
+      const results = await run(ctx, view, source, { q: text(req.query && req.query.q) });
+      // Security (private views): a browser, or anything in between, keeps no copy
+      return isHidden(view, source) ? { status: 200, headers: { "cache-control": "private, no-store" }, body: results } : results;
     },
     /**
      * Implements operation viewsMissing.

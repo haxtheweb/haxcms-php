@@ -20,6 +20,8 @@
   "plugin": "Plugin",
   "readOnly": "Chế độ xem này đi kèm {title} và chỉ đọc. Tạo bản sao để thay đổi.",
   "sourceOff": "Plugin mà chế độ xem này đọc dữ liệu đang tắt.",
+  "private": "Riêng tư",
+  "onlyEditors": "Chỉ những người có thể sửa trang này mới thấy mục này",
   "discardAsk": "Hủy các thay đổi chưa lưu?",
   "discard": "Hủy bỏ",
   "keepEditing": "Tiếp tục chỉnh sửa",

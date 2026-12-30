@@ -20,6 +20,8 @@
   "plugin": "Chiwedzerwa",
   "readOnly": "Kuona uku kunouya ne{title} uye kunongoverengwa chete. Gadzira kopi kuti uchinje.",
   "sourceOff": "Pulagini inoverengwa nekuona uku yakadzimwa.",
+  "private": "Zvakavanzika",
+  "onlyEditors": "Vanhu vanogona kugadzirisa saiti iyi chete ndivo vanoona izvi",
   "discardAsk": "Rasa shanduko dzako dzisina kuchengetedzwa?",
   "discard": "Rasa",
   "keepEditing": "Enderera kugadzirisa",

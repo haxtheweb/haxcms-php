@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ifomu",
+    "description": "Ibonisa ifomu elizogcwaliswa. Yenza amafomu Kuzilungiselelo Zesayithi, Amafomu."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Ifomu",
+        "description": "Ibonisa ifomu elizogcwaliswa. Yenza amafomu Kuzilungiselelo Zesayithi, Amafomu.",
+        "options": {
+          "": "Lutho"
+        }
+      }
+    ]
+  }
+}

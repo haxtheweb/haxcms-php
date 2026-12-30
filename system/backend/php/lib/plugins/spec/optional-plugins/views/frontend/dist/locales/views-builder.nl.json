@@ -20,6 +20,8 @@
   "plugin": "Plug-in",
   "readOnly": "Deze weergave hoort bij {title} en is alleen-lezen. Maak een kopie om deze te wijzigen.",
   "sourceOff": "De plug-in waaruit deze weergave leest, staat uit.",
+  "private": "Privé",
+  "onlyEditors": "Alleen mensen die deze site kunnen bewerken zien dit",
   "discardAsk": "Je niet-opgeslagen wijzigingen negeren?",
   "discard": "Verwerpen",
   "keepEditing": "Blijven bewerken",

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Form",
+    "description": "Formekê ji bo dagirtinê nîşan dide. Forman di Mîhengên malperê, Form de çêbike."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Form",
+        "description": "Formekê ji bo dagirtinê nîşan dide. Forman di Mîhengên malperê, Form de çêbike.",
+        "options": {
+          "": "Tune"
+        }
+      }
+    ]
+  }
+}

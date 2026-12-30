@@ -2,6 +2,9 @@
 
 Found while writing the examples, validator and conformance cases. Each is a decision or a hole, not a bug report. Resolved items are kept so the reasoning is visible.
 
+## Open: `legacy.routes` is written down and not served
+The manifest accepts `legacy.routes` (old core path to one of the plugin's operations, spec/02) and the validator checks it, but neither the reference engine, haxcms-nodejs nor haxcms-php answers an old address. No plugin uses it. Found when views left core (https://github.com/haxtheweb/issues/issues/2958), which didn't need it. A plugin that takes over routes people do call needs this built first, or the key should go.
+
 ## Resolved in this PR
 2b. **Found by building import-source and moving importer-vitepress onto it** (https://github.com/haxtheweb/issues/issues/3364). Three site importers (vitepress, quarto, notion) each carried their own GitHub reader and two their own zip handling; importers for Grav, Hugo, Jekyll and Astro would have added four more copies in two languages. `import-source` (core, hidden) now defines and implements `import-source.tree` (`list`, `read`): a repository URL or an uploaded zip of the same folder gives the same list of paths, and an importer reads the ones it needs. A plugin calling down through a contract the lower plugin defines (spec/06, Stacks of plugins) was enough; no platform change. importer-vitepress passes its cases with their expected results untouched, and no longer has `network:egress`. Not covered:
    - *Listing an archive.* `ctx.archive.read` is the only way to see what a zip holds and it opens every entry it lists. `list` passes a `match` through so an importer can leave media closed, but an importer that needs the media paths (Grav keeps images beside each page) pays for opening them. Option: `ctx.archive.list(data)` returning paths and sizes only. Related: 28 (media goes through the plugin twice).

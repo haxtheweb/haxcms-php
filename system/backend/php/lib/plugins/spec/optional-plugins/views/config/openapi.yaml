@@ -1,5 +1,5 @@
 openapi: 3.1.0
-info: { title: Views, version: 0.1.0 }
+info: { title: Views, version: 0.2.0 }
 components:
   schemas:
     viewsView:
@@ -14,6 +14,7 @@ components:
         fields: { type: array, items: { type: string } }
         display: { type: string }
         search: { type: boolean }
+        private: { type: boolean, description: Only people who can edit the site see its results. Always true when its source is private }
 paths:
   /views:
     get:
@@ -63,8 +64,8 @@ paths:
   /views/{id}/results:
     get:
       operationId: viewsResults
-      summary: What a view shows, as any visitor sees it
-      security: [{}, { bearerAuth: [] }]     # pages ask for it; the records are only ever what a visitor may see
+      summary: What a view shows, as any visitor sees it; a private view answers only people who can edit the site
+      security: [{}, { bearerAuth: [] }]     # pages ask for it; who may see a private view is checked in the handler
       x-hax-rate-limit: { requests: 600, per: minute }     # a class behind one address opens a page with several views at once
       parameters:
         - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }

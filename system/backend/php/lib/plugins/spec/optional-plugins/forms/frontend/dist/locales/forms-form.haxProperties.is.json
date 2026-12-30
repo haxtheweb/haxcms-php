@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Eyðublað",
+    "description": "Sýnir eyðublað til að fylla út. Búðu til eyðublöð í Stillingum vefs, Eyðublöð."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "form",
+        "title": "Eyðublað",
+        "description": "Sýnir eyðublað til að fylla út. Búðu til eyðublöð í Stillingum vefs, Eyðublöð.",
+        "options": {
+          "": "Ekkert"
+        }
+      }
+    ]
+  }
+}

@@ -20,6 +20,8 @@
   "plugin": "Pilagiinii",
   "readOnly": "Mul'anni kun {title} waliin dhufa, dubbisuuf qofa. Jijjiiruuf garagalcha uumi.",
   "sourceOff": "Dabalataan mul'anni kun irraa dubbisu dhaamaa dha.",
+  "private": "Dhuunfaa",
+  "onlyEditors": "Namoota marsariitii kana gulaaluu dandaʼan qofatu kana arga",
   "discardAsk": "Jijjiiramoota hin olkaa'amne gatuu?",
   "discard": "Gatii",
   "keepEditing": "Gulaaluu itti fufi",

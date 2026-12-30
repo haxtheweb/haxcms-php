@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Formalar",
+  "plugin.description": "Adamlaryň sahypada doldurýan formalaryny döredýär we iberilenleri saýtyň redaktorlary üçin saklaýar.",
+  "admin.panel.title": "Formalar",
+  "admin.panel.group": "Mazmun",
+  "dashboard.forms-menu.label": "Formalar"
+}

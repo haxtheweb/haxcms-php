@@ -15,6 +15,7 @@ class ViewsPlugin {
   const MAX_SEARCHABLE = 500;
   const MAX_VIEWS = 500;
 
+  private function isEditor($user) { return is_array($user) && (bool) array_intersect(['admin', 'editor'], $user['roles'] ?? []); }
   private function bad($status, $error) { return ['status' => $status, 'body' => ['error' => $error]]; }
   private function text($v) { return is_string($v) || is_int($v) || is_float($v) ? trim((string) $v) : ''; }
   private function lower($v) { return mb_strtolower((string) $v, 'UTF-8'); }
@@ -78,7 +79,7 @@ class ViewsPlugin {
     $display = $display === '' ? 'collection' : $display;
     if (!in_array($display, self::DISPLAYS, true)) { return $no('"' . $this->cut($display, 40) . '" is not a way to show a view'); }
     $from = is_array($r['sourcePlugin'] ?? null) ? $r['sourcePlugin'] : [];
-    $view = ['uuid' => $this->text($r['uuid'] ?? null), 'title' => $title, 'description' => $this->cut($this->text($r['description'] ?? null), 500), 'source' => $source, 'filters' => $kept, 'sort' => $sort, 'limit' => (int) $limit, 'fields' => array_values(array_unique($fields)), 'display' => $display, 'search' => ($r['search'] ?? false) === true];
+    $view = ['uuid' => $this->text($r['uuid'] ?? null), 'title' => $title, 'description' => $this->cut($this->text($r['description'] ?? null), 500), 'source' => $source, 'filters' => $kept, 'sort' => $sort, 'limit' => (int) $limit, 'fields' => array_values(array_unique($fields)), 'display' => $display, 'search' => ($r['search'] ?? false) === true] + (($r['private'] ?? null) === true ? ['private' => true] : []);
     $id = $this->cut($this->text($from['id'] ?? null), 80);
     if ($id !== '') { $view['sourcePlugin'] = ['id' => $id, 'title' => $this->cut($this->text($from['title'] ?? null), 200) ?: $id]; }
     return ['view' => $view, 'message' => null];
@@ -172,7 +173,7 @@ class ViewsPlugin {
         if (preg_match(self::SOURCE, $id) && in_array('title', array_column($fields, 'name'), true)) {
           $title = $this->text($s['title'] ?? null);
           $by = $this->text($said['title'] ?? null);
-          $out[] = ['id' => $id, 'title' => $title !== '' ? $title : $id, 'fields' => $fields, 'plugin' => ['id' => $p['id'], 'title' => $by !== '' ? $by : $p['id']]];
+          $out[] = ['id' => $id, 'title' => $title !== '' ? $title : $id, 'fields' => $fields] + (($s['private'] ?? null) === true ? ['private' => true] : []) + ['plugin' => ['id' => $p['id'], 'title' => $by !== '' ? $by : $p['id']]];
         } else { $ctx->log->warn("{$p['id']} offers a source views can't read: it needs an id and fields with a title"); }
       }
     }
@@ -218,6 +219,8 @@ class ViewsPlugin {
     if ($this->number($have[0]) === null) { return false; }
     return $op === 'more' ? $this->number($have[0]) > $this->number($value) : $this->number($have[0]) < $this->number($value);
   }
+  /** Whether only people who can edit the site may see what a view shows: it says so, or what it reads is private. */
+  private function isHidden($view, $source) { return ($view['private'] ?? false) === true || ($source['private'] ?? false) === true; }
   /** What a view shows: everything a page needs to draw it, and nothing a visitor may not see. */
   private function run($ctx, $view, $source, $q = '', $live = true, $most = 0) {
     $words = $view['search'] ? preg_split('/\s+/u', $this->cut($this->lower($q), 200), -1, PREG_SPLIT_NO_EMPTY) : [];
@@ -268,7 +271,7 @@ class ViewsPlugin {
       return $out;
     };
     return [
-      'view' => ['uuid' => $view['uuid'], 'title' => $view['title'], 'description' => $view['description'], 'display' => $view['display'], 'search' => $view['search'], 'limit' => $view['limit']],
+      'view' => ['uuid' => $view['uuid'], 'title' => $view['title'], 'description' => $view['description'], 'display' => $view['display'], 'search' => $view['search'], 'limit' => $view['limit']] + ($this->isHidden($view, $source) ? ['private' => true] : []),
       'fields' => array_map(function ($f) { return ['name' => $f['name'], 'title' => $f['title'], 'type' => $f['type']]; }, $shown),
       'total' => count($records),
       'records' => array_map($send, array_slice($records, 0, $most ?: $view['limit'])),
@@ -276,10 +279,19 @@ class ViewsPlugin {
   }
 
   // ---- views by uuid ----
+  // Security (private views): a site's own files are public, and a private view's title and filters can name people, so it
+  // is an entity of its own kept outside the site folder
+  private function kindOf($private) { return $private ? 'privateView' : 'view'; }
+  /** Every view there is, stored and shipped, each once: one being moved is in both places for a moment. */
+  private function allViews($ctx) {
+    $hidden = array_values($ctx->entities->list('privateView'));
+    $moved = array_column($hidden, 'uuid');
+    return array_merge($hidden, array_values(array_filter($ctx->entities->list('view'), function ($v) use ($moved) { return !in_array($v['uuid'] ?? null, $moved, true); })));
+  }
   /** The view with this uuid, stored or shipped, or null. A shipped one that is not valid is as good as missing. */
   private function find($ctx, $id) {
     $uuid = $this->lower($this->text($id));
-    $record = preg_match(self::UUID, $uuid) ? $ctx->entities->get('view', $uuid) : null;
+    $record = preg_match(self::UUID, $uuid) ? ($ctx->entities->get('privateView', $uuid) ?: $ctx->entities->get('view', $uuid)) : null;
     if (!$record) { return null; }
     $c = $this->checked($record);
     if (!$c['view']) { $ctx->log->warn("view $uuid is left out: {$c['message']}"); return null; }
@@ -294,7 +306,7 @@ class ViewsPlugin {
   private function save($ctx, $base, $body) {
     $sent = is_array($body) ? $body : [];
     $next = $base;
-    foreach (['title', 'description', 'source', 'filters', 'sort', 'limit', 'fields', 'display', 'search'] as $k) { if (array_key_exists($k, $sent)) { $next[$k] = $sent[$k]; } }
+    foreach (['title', 'description', 'source', 'filters', 'sort', 'limit', 'fields', 'display', 'search', 'private'] as $k) { if (array_key_exists($k, $sent)) { $next[$k] = $sent[$k]; } }
     $c = $this->checked($next);
     if (!$c['view']) { return $this->bad(422, $c['message']); }
     $view = $c['view'];
@@ -304,7 +316,13 @@ class ViewsPlugin {
     if ($wrong !== '') { return $this->bad(422, $wrong); }
     unset($view['sourcePlugin']);
     if ($source['plugin']) { $view['sourcePlugin'] = $source['plugin']; }
-    return $this->answer($ctx->entities->save('view', $view));
+    if (!empty($source['private'])) { $view['private'] = true; }
+    $said = $this->answer($ctx->entities->save($this->kindOf(!empty($view['private'])), $view));
+    // it changed sides: the copy where it was goes, and with it the file a static copy reads
+    $other = $this->kindOf(empty($view['private']));
+    $left = isset($said['view']) ? $ctx->entities->get($other, $view['uuid']) : null;
+    if ($left && empty($left['shipped'])) { $ctx->entities->delete($other, $view['uuid']); }
+    return $said;
   }
   /** The uuids a page's or region's content embeds. */
   private function embedded($content) {
@@ -337,7 +355,7 @@ class ViewsPlugin {
       foreach ($used as $uuid) {
         $view = $this->find($ctx, $uuid);
         $source = $view ? ($sources[$view['source']] ?? null) : null;
-        if (!$source || ($gone !== '' && in_array($gone, [$view['shipped']['plugin'] ?? null, $source['plugin']['id'] ?? null], true))) { continue; }
+        if (!$source || $this->isHidden($view, $source) || ($gone !== '' && in_array($gone, [$view['shipped']['plugin'] ?? null, $source['plugin']['id'] ?? null], true))) { continue; }
         $this->put($ctx, $uuid, $this->run($ctx, $view, $source, '', false, $view['search'] ? self::MAX_SEARCHABLE : 0));
         $now[] = $uuid;
       }
@@ -369,11 +387,13 @@ class ViewsPlugin {
    */
   public function viewsList($ctx) {
     $sources = $this->sourcesOf($ctx);
-    $ids = array_column($sources, 'id');
+    $byId = array_column($sources, null, 'id');
     $views = [];
-    foreach ($ctx->entities->list('view') as $r) {
+    foreach ($this->allViews($ctx) as $r) {
       $view = $this->checked($r)['view'];
-      if ($view) { $views[] = $view + (!empty($r['shipped']) ? ['shipped' => $r['shipped']] : []) + ['available' => in_array($view['source'], $ids, true)]; }
+      if (!$view) { continue; }
+      $source = $byId[$view['source']] ?? null;
+      $views[] = $view + ($source && $this->isHidden($view, $source) ? ['private' => true] : []) + (!empty($r['shipped']) ? ['shipped' => $r['shipped']] : []) + ['available' => (bool) $source];
     }
     usort($views, function ($a, $b) { return strcmp($this->lower($a['title']), $this->lower($b['title'])) ?: strcmp($a['uuid'], $b['uuid']); });
     return ['views' => $views, 'sources' => $sources, 'displays' => self::DISPLAYS];
@@ -406,7 +426,7 @@ class ViewsPlugin {
    * @return array  { view }, or a 422 saying what is wrong
    */
   public function viewsCreate($ctx, $req) {
-    if (count($ctx->entities->list('view')) >= self::MAX_VIEWS) { return $this->bad(422, 'A site keeps at most ' . self::MAX_VIEWS . ' views'); }
+    if (count($this->allViews($ctx)) >= self::MAX_VIEWS) { return $this->bad(422, 'A site keeps at most ' . self::MAX_VIEWS . ' views'); }
     return $this->save($ctx, ['uuid' => $this->uuid()], $req['body'] ?? []);
   }
   /**
@@ -437,7 +457,7 @@ class ViewsPlugin {
     $view = $this->find($ctx, $req['params']['id'] ?? '');
     if (!$view) { return $this->bad(404, 'No such view'); }
     if (!empty($view['shipped'])) { return $this->bad(409, "This view comes with {$view['shipped']['title']} and is read-only"); }
-    $r = $ctx->entities->delete('view', $view['uuid']);
+    $r = $ctx->entities->delete($this->kindOf(!empty($view['private'])), $view['uuid']);
     return is_array($r) && !empty($r['veto']) ? $this->bad($r['veto']['status'] ?? 409, $r['veto']['message']) : ['deleted' => $view['uuid']];
   }
   /**
@@ -459,7 +479,7 @@ class ViewsPlugin {
   /**
    * Implements operation viewsResults.
    *
-   * What a page shows for a view. Whoever asks gets what a visitor may see, so a page looks the same to its author. A private site answers only someone signed in; a view or source that is not there is a 404 that names no plugin.
+   * What a page shows for a view. Whoever asks gets what a visitor may see, so a page looks the same to its author. A private view answers only people who can edit the site, a private site only someone signed in; to anyone else both are the same 404 as a view that is not there, which names no plugin.
    *
    * @param object $ctx
    * @param array $req  params.id; query.q: words to search for, when the view has a search box
@@ -468,7 +488,10 @@ class ViewsPlugin {
   public function viewsResults($ctx, $req) {
     $view = !$ctx->user && $this->isPrivate($ctx) ? null : $this->find($ctx, $req['params']['id'] ?? '');
     $source = $view ? $this->sourceOf($ctx, $view['source']) : null;
-    return $source ? $this->run($ctx, $view, $source, $this->text($req['query']['q'] ?? null)) : $this->bad(404, 'Nothing to show');
+    if (!$source || ($this->isHidden($view, $source) && !$this->isEditor($ctx->user))) { return $this->bad(404, 'Nothing to show'); }
+    $results = $this->run($ctx, $view, $source, $this->text($req['query']['q'] ?? null));
+    // Security (private views): a browser, or anything in between, keeps no copy
+    return $this->isHidden($view, $source) ? ['status' => 200, 'headers' => ['cache-control' => 'private, no-store'], 'body' => $results] : $results;
   }
   /**
    * Implements operation viewsMissing.

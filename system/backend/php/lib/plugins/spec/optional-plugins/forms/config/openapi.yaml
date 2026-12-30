@@ -1,0 +1,119 @@
+openapi: 3.1.0
+info: { title: Forms, version: 0.1.0 }
+components:
+  schemas:
+    formsForm:
+      type: object
+      properties:
+        title: { type: string }
+        description: { type: string }
+        fields: { type: array, maxItems: 60, items: { type: object, required: [type, label], properties: { name: { type: string, description: "f1, f2…; leave it out for a new question" }, type: { type: string, enum: [text, email, textarea, select, radio, checkbox, number, date] }, label: { type: string }, help: { type: string }, required: { type: boolean }, options: { type: array, items: { type: string } }, min: { type: number }, max: { type: number } } } }
+        from: { type: string, enum: [contact, anonymous], description: "contact asks for a name and an email address and requires them; anonymous keeps nothing about the person" }
+        submitLabel: { type: string }
+        confirmation: { type: string }
+        open: { type: boolean }
+        keepDays: { type: integer, minimum: 0, maximum: 3650, description: 0 keeps submissions until an editor deletes them }
+paths:
+  /forms:
+    get:
+      operationId: formsList
+      x-hax-mcp: true
+      summary: Every form the site can show, its own and those plugins ship, and how many submissions each has
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+    post:
+      operationId: formsCreate
+      summary: Save a new form
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/formsForm" } } } }
+      responses: { "200": { description: OK }, "422": { description: Not valid } }
+  /forms/{id}:
+    get:
+      operationId: formsGet
+      summary: One form and the pages that show it
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+    put:
+      operationId: formsUpdate
+      summary: Change a form; what is left out stays as it is
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/formsForm" } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: It comes with a plugin and is read-only }, "422": { description: Not valid } }
+    delete:
+      operationId: formsDelete
+      summary: Delete a form and everything people sent with it
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Not found }, "409": { description: It comes with a plugin and is read-only } }
+  /forms/{id}/copy:
+    post:
+      operationId: formsCopy
+      summary: Make a copy the site can edit, of its own form or one a plugin ships
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody: { required: false, content: { application/json: { schema: { type: object, properties: { title: { type: string } } } } } }
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /forms/{id}/show:
+    get:
+      operationId: formsShow
+      summary: What a page needs to draw a form
+      security: [{}, { bearerAuth: [] }]     # pages ask for it
+      x-hax-rate-limit: { requests: 600, per: minute }     # a class behind one address opens the page at once
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Nothing to show } }
+  /forms/{id}/check:
+    get:
+      operationId: formsCheck
+      summary: The quiet check for one submission, which the browser works out and sends back
+      security: [{}, { bearerAuth: [] }]
+      x-hax-rate-limit: { requests: 300, per: minute }
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Nothing to show } }
+  /forms/{id}/submissions:
+    post:
+      operationId: formsSubmit
+      summary: Send a form. Open to visitors; nothing about who sent it is read from the request
+      security: [{}, { bearerAuth: [] }]     # a private site's pages are for people who are signed in
+      x-hax-rate-limit: { requests: 60, per: minute }     # a class behind one address signs up at once; the quiet check slows a bot
+      parameters: [{ name: id, in: path, required: true, description: Its uuid, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [values, check]
+              properties:
+                values: { type: object, description: "The answers by question name" }
+                name: { type: string }
+                email: { type: string }
+                page: { type: string, description: The id of the page it was sent from }
+                check: { type: string, description: "What /check answered, a colon and the number that solves it" }
+                website: { type: string, description: Always empty; people don't see it }
+      responses: { "200": { description: Kept }, "403": { description: From another site }, "404": { description: No such form }, "409": { description: "Closed, or the check is used up: ask for another and send again" }, "422": { description: "Some answers need another look; problems says which" }, "429": { description: Too many at once }, "503": { description: The site keeps no more } }
+    get:
+      operationId: formsSubmissions
+      summary: What people sent with a form, for people who can edit the site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+        - { name: q, in: query, description: Words to look for, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /forms/{id}/export:
+    get:
+      operationId: formsExport
+      summary: Everything sent with a form, as a spreadsheet or JSON
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+        - { name: format, in: query, schema: { type: string, enum: [csv, json] } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /submissions/delete:
+    post:
+      operationId: formsSubmissionsDelete
+      summary: Delete submissions for good, or everything one email address sent
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { ids: { type: array, items: { type: string } }, email: { type: string } } } } } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "422": { description: Nothing was named } }
