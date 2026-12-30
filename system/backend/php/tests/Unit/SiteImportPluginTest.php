@@ -502,6 +502,25 @@ class SiteImportPluginTest extends TestCase
         $this->assertArrayNotHasKey('selectable', $data);
     }
 
+    /** haxtheweb/issues#3585: an upload that is no archive, by the plugin's full id ("wordpress" is core's own importer) */
+    public function testAWordpressExportIsReadFromTheSavedUpload(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/optional-plugins/importer-wordpress');
+        HAXCMSPluginSystem::reset();
+        $xml = (string) file_get_contents($this->spec . '/optional-plugins/importer-wordpress/tests/fixtures/garden.xml');
+        $this->upload('garden.xml', $xml);
+        $count = $this->inspect('importer-wordpress');
+        $this->assertSame(['pages' => 8, 'posts' => 4, 'files' => 5], $count['data']['kinds'], json_encode($count));
+        $this->assertSame(['pages', 'posts'], $count['data']['selectable']);
+        $this->upload('garden.xml', $xml);
+        $data = $this->import('importer-wordpress', ['include' => 'pages'])['data'];
+        $this->assertSame('garden', $data['filename']);
+        $this->assertSame(['Welcome', 'Visit', 'Contact', 'About us', 'The team', 'Members only', 'Next year', 'Blog'], array_column($data['items'], 'title'));
+        // images are left as addresses for createSite to fetch
+        $this->assertSame('https://www.garden.example/wp-content/uploads/2024/05/gate.jpg', $data['files']['2024/05/gate.jpg']);
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
+    }
+
     public function testTheSiteNameAnUploadGives(): void
     {
         $this->assertSame('field-notes', haxcmsImportNameFromUpload('field-notes.zip'));

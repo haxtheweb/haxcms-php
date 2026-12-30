@@ -1,0 +1,154 @@
+- id: importer-wordpress-001
+  title: "an export becomes a site: pages under their parents in the menu's order, posts under the blog page, newest first"
+  given: "tests/fixtures/garden.xml: nine pages (one in the trash, one draft, one behind a password), four posts (one private, one with no title), a menu of three pages and a shorter one, images, a product"
+  when: "core calls import.platform convert on importer-wordpress"
+  then: "the front page first, then the menu's order; what was not public is unpublished; dates, tags, featured image and old addresses are kept; the trashed page and the product are left out and nothing of a person is anywhere"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/garden.xml, asUpload: true }] } }
+        expect:
+          status: 200
+          fetch: { count: 0 }
+          body:
+            - plugin: importer-wordpress
+              result:
+                title: "Rosa & Friends’ Garden"
+                site: { description: Growing things together }
+                items:
+                  - { id: item-1, title: Welcome, slug: home, parent: null, order: 0, content: "<p>Hello</p>" }
+                  - { id: item-2, title: Visit, slug: visit, parent: null, order: 1, metadata: { created: 1714558830, updated: 1717228800 } }
+                  - { id: item-3, title: Contact, slug: contact, parent: null, order: 2 }
+                  - { id: item-4, title: About us, slug: about, parent: null, order: 3 }
+                  - { id: item-5, title: The team, slug: about/team, parent: item-4, order: 0, indent: 1, content: "<p>Rosa &amp; Sam</p>" }
+                  - { id: item-6, title: Members only, parent: null, metadata: { published: false } }
+                  - { id: item-7, title: Next year, slug: next-year, parent: null, metadata: { published: false } }
+                  - { id: item-8, title: Blog, slug: blog, parent: null, content: "<p></p>" }
+                  - { id: item-9, title: Summer, slug: blog/summer, parent: item-8, order: 0, oldAddresses: [2024/07/summer] }
+                  - { id: item-10, title: A private note, parent: item-8, metadata: { published: false } }
+                  - { id: item-11, title: "Spring – at last", slug: blog/spring, parent: item-8, oldAddresses: [2024/05/spring, 2024/05/old-name], metadata: { tags: ["News & views", Roses], image: files/2024/05/rose-scaled.jpg } }
+                  - { id: item-12, title: 庭, slug: blog/post-23, oldAddresses: [2024/04/庭], content: "<p>No title</p>" }
+                files:
+                  - { path: files/2024/05/gate.jpg, url: "https://www.garden.example/wp-content/uploads/2024/05/gate.jpg" }
+                  - { path: files/2023/01/gate.jpg, url: "https://www.garden.example/wp-content/uploads/2023/01/gate.jpg" }
+                  - { path: files/2024/05/rose-scaled.jpg }
+                  - { path: files/2024/05/birds.mp3 }
+                  - { path: files/2024/05/plan.pdf }
+                stats: { pages: 8, posts: 4, media: 5, unpublished: 3, links: { pages: 4, files: 8, oldSite: 1 }, skipped: { comments: 2, product: 1 }, unmapped: { "block:latest-posts": 1, "shortcode:contact-form-7": 1, "shortcode:notice": 1 }, hosts: [www.garden.example] }
+          notContains: [rosa.secret, "rosa@garden.example", Vera, visitor.example, 203.0.113, Lovely, Old plans, A spade, unused.jpg, Uncategorized, Aside, item-13]
+- id: importer-wordpress-002
+  title: "blocks: HTML without the theme, links to the new pages, one copy of an image, players for videos"
+  given: "the Visit page of the garden export: columns, an image in a smaller size with a caption, a YouTube embed, latest posts, a synced pattern, a gallery, a social icon, a code sample holding a shortcode"
+  when: "convert"
+  then: "links go to the imported pages by path, by ?p= and without www; a link to the shop, which has no page, keeps its full address; the shortcode in code is text"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { include: [pages, posts], files: [{ file: tests/fixtures/garden.xml }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Welcome }
+                  - title: Visit
+                    content: "<h2>Find us</h2>\n<p>By <a href=\"about/team#rosa\">Rosa</a>, or <a href=\"contact\">write</a>. See <a href=\"blog/spring\">spring</a>, <a href=\"https://www.garden.example/shop/\">the shop</a> and <a href=\"https://maps.example/x\">a map</a>.</p>\n<media-image source=\"files/2024/05/gate.jpg\" alt=\"The &quot;old&quot; gate\" caption=\"Our gate\"></media-image>\n<video-player source=\"https://www.youtube.com/watch?v=abcDEF12345\"></video-player>\n<p>Open <strong>daily</strong></p>\n<media-image source=\"files/2024/05/gate.jpg\" alt=\"\"></media-image>\n<media-image source=\"files/2023/01/gate.jpg\" alt=\"Snow\"></media-image>\n<ul><li><a href=\"https://social.example/garden\">mastodon</a></li></ul>\n<pre><code>[gallery ids=\"1\"] &lt;b&gt;</code></pre>"
+          notContains: [steal, wp-block, srcset, flex-basis, "<!--", 300x200]
+- id: importer-wordpress-003
+  title: "the classic editor: paragraphs, line breaks and shortcodes; words in brackets stay"
+  given: "the Spring post: line breaks, a video's address on its own line, caption, gallery, audio, a form, an unknown wrapping shortcode, an escaped one, a script, a quote"
+  when: "convert"
+  then: "as WordPress shows it, with HAX elements for what has one; the script is gone"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { include: [posts], files: [{ file: tests/fixtures/garden.xml }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { id: item-1, title: Posts, slug: posts, parent: null, order: 0, content: "<p></p>" }
+                  - { title: Summer, parent: item-1 }
+                  - { title: A private note, metadata: { published: false } }
+                  - title: "Spring – at last"
+                    slug: posts/spring
+                    content: "<p>First line,<br>\nsecond line. We grow [sic] roses [note 3].</p>\n<video-player source=\"https://www.youtube.com/watch?v=abcDEF12345\"></video-player>\n<media-image source=\"files/2024/05/gate.jpg\" alt=\"Gate\" caption=\"The gate in May\"></media-image>\n<media-image source=\"files/2024/05/rose-scaled.jpg\" alt=\"A &quot;red&quot; rose\"></media-image>\n<media-image source=\"files/2024/05/gate.jpg\" alt=\"The gate\"></media-image>\n<audio-player source=\"files/2024/05/birds.mp3\"></audio-player>\n<p>Keep <i>off</i> the grass [gallery]</p>\n<blockquote>\n<p>Said Rosa</p>\n</blockquote>\n<p><a href=\"files/2024/05/plan.pdf\">The plan</a> and <a href=\"posts/spring\">itself</a></p>\n<p>The rest</p>"
+                  - { title: 庭 }
+                stats: { pages: 8, posts: 4 }
+          notContains: [alert, Contact us, Members only, item-6]
+- id: importer-wordpress-004
+  title: "inspect counts what would come over, with nothing of a page"
+  given: "the garden export"
+  when: "inspect"
+  then: "pages, posts and files counted, both kinds selectable, the outline, and in words what comes in unpublished, where files come from and what is left out"
+  run:
+    steps:
+      - contract: { name: import.platform, op: inspect, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/garden.xml, asUpload: true }] } }
+        expect:
+          fetch: { count: 0 }
+          body:
+            - plugin: importer-wordpress
+              result:
+                title: "Rosa & Friends’ Garden"
+                kinds: { pages: 8, posts: 4, files: 5 }
+                selectable: [pages, posts]
+                outline: [{ title: Welcome }, { title: Visit }, { title: Contact }, { title: About us, children: [{ title: The team }] }, { title: Members only }, { title: Next year }, { title: Blog, children: [{ title: Summer }, { title: A private note }, { title: "Spring – at last" }, { title: 庭 }] }]
+                warnings:
+                  - "drafts, private, scheduled and password protected pages come in unpublished: hidden from visitors, but still in the site's files, so delete what must stay secret (3)"
+                  - "images and files are fetched from www.garden.example when the site is made; any that are gone will be missing (5)"
+                  - "not imported: comments (2)"
+                  - "not imported: product (1)"
+                  - "not converted: block:latest-posts (1)"
+                  - "not converted: shortcode:contact-form-7 (1)"
+                  - "not converted: shortcode:notice (1)"
+                  - "links that still go to the old site (1)"
+          notContains: ["<p>", Lovely, Vera]
+- id: importer-wordpress-005
+  title: "an export in parts is read as one, and one that ends early keeps what is whole"
+  given: "a zip of two parts that share a page, and an export cut off inside a post"
+  when: "convert the first, inspect the second"
+  then: "the shared page is there once; the cut post is left out and the summary says to export again"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/garden-parts.zip, asUpload: true }] } }
+        expect:
+          body: [{ result: { items: [{ id: item-1, title: About us }, { id: item-2, title: Posts, order: 1 }, { id: item-3, title: Spring, slug: posts/spring }], stats: { pages: 1, posts: 1 } } }]
+          notContains: [item-4]
+      - contract: { name: import.platform, op: inspect, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/cut-short.xml }] } }
+        expect:
+          body: [{ result: { kinds: { posts: 1 }, warnings: ["the export file ends early, so what WordPress had not written yet is missing; export again to get all of it"] } }]
+          notContains: [Summer]
+- id: importer-wordpress-006
+  title: "what is not an export is an error, never an exception"
+  given: "no file, a feed, a file with a document type, bytes that are not text, a zip that is none, an include that names nothing"
+  when: "convert each"
+  then: "each answers { error } saying why"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: {} }
+        expect: { body: [{ result: { error: "a WordPress export file (.xml) is required" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/feed.xml }] } }
+        expect: { body: [{ result: { error: "the file is not a WordPress export (Tools > Export in WordPress makes one)" } }] }
+      # <!DOCTYPE x [<!ENTITY a SYSTEM "file:///etc/hostname">]><rss><channel><wp:wxr_version>1.2</wp:wxr_version><title>&a;</title></channel></rss>
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ name: x.xml, data: "PCFET0NUWVBFIHggWzwhRU5USVRZIGEgU1lTVEVNICJmaWxlOi8vL2V0Yy9ob3N0bmFtZSI+XT48cnNzPjxjaGFubmVsPjx3cDp3eHJfdmVyc2lvbj4xLjI8L3dwOnd4cl92ZXJzaW9uPjx0aXRsZT4mYTs8L3RpdGxlPjwvY2hhbm5lbD48L3Jzcz4=" }] } }
+        expect: { body: [{ result: { error: "the file is not a WordPress export (Tools > Export in WordPress makes one)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ name: x.xml, data: "/v8A" }] } }
+        expect: { body: [{ result: { error: "the file could not be read: the uploaded file is not UTF-8 text" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ name: x.zip, data: "aGVsbG8=" }] } }
+        expect: { body: [{ result: { error: "the file could not be read: not a zip archive" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { include: [comments], files: [{ file: tests/fixtures/garden.xml }] } }
+        expect: { body: [{ result: { error: "include names no kind an export has (pages, posts)" } }] }
+- id: importer-wordpress-007
+  title: "pages that name each other as parents are all kept, and names that mean something to JavaScript mean nothing"
+  given: "two pages each the other's parent, a page called constructor, a post called __proto__ with a [constructor] shortcode"
+  when: "convert"
+  then: "the loop is opened at the top level; links and counts by those names are right"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-wordpress, input: { files: [{ file: tests/fixtures/loop.xml }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - { title: Three, slug: constructor, parent: null, order: 0 }
+                  - { id: item-2, title: One, slug: one, parent: null, order: 1 }
+                  - { title: Two, slug: one/two, parent: item-2, order: 0 }
+                  - { id: item-4, title: Posts, order: 2 }
+                  - { title: P, slug: posts/__proto__, parent: item-4, content: "<p>x <a href=\"constructor\">c</a></p>" }
+                stats: { unmapped: { "shortcode:constructor": 1 } }

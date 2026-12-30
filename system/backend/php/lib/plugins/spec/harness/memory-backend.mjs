@@ -194,6 +194,21 @@ export function zipSource(source, uploads = null) {
   return source;
 }
 
+/**
+ * ctx.upload.text (spec/13): an uploaded file as text, for one that is no archive (a WordPress export). `source` is a
+ * file entry from input.files, { name, data } or { name, upload }. A file over maxBytes, or one that is not UTF-8, is
+ * refused, so both runtimes hand a plugin the same text or none; a byte order mark is left out.
+ */
+export function readUploadText(source, uploads = null, { maxBytes = ZIP_LIMITS.maxBytes } = {}) {
+  if (!source || typeof source !== "object" || (typeof source.upload !== "string" && typeof source.data !== "string")) throw new Error("upload.text takes a file from input.files");
+  const { upload, data } = source;
+  const r = zipReader(zipSource(typeof upload === "string" && upload !== "" ? { upload } : { data }, uploads));
+  try {
+    if (r.size > maxBytes) throw new Error(`the uploaded file is larger than ${maxBytes} bytes`);
+    try { return new TextDecoder("utf-8", { fatal: true }).decode(r.read(0, r.size)); } catch { throw new Error("the uploaded file is not UTF-8 text"); }
+  } finally { r.close(); }
+}
+
 /** ctx.archive.read: { path: utf8 text } (or base64 with binary) for entries whose path matches `match`. */
 export function readZip(source, { match = ".*", maxEntries = ZIP_LIMITS.maxEntries, maxBytes = ZIP_LIMITS.maxBytes, maxEntryBytes, maxRatio, binary = false } = {}) {
   const r = zipReader(source);
@@ -1357,6 +1372,8 @@ export class MemoryBackend {
         // { to: "files/<folder>", match? } -> { files: { path: bytes }, skipped: [{ entry, reason }] }; needs files:write
         extract: async (source, opts = {}) => backend.extractToSite(p, backend.archiveSource(p, source), opts),
       },
+      // an uploaded file that is no archive, as text (spec/13): the file entry from input.files, { data } or { upload }
+      upload: { text: async (source, opts = {}) => readUploadText(source, backend.uploads, opts) },
       // call a core contract another plugin implements (a site importer hands markdown to import.file); the callee
       // runs with its own ctx and capabilities. Returns the implementer's result (or { error }).
       contracts: {

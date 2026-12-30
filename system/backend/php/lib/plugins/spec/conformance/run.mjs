@@ -3,7 +3,8 @@
 // reference harness. A real backend runs the same cases through its own adapter (spec/13 section 9).
 // Usage: node conformance/run.mjs [--json] [--case <id>] [--runtime nodejs|php] [--backend <adapter module>]
 //        [--traces <file> [--trace-label <engine>]]   every case's transactions as spec/06 trace lines, labelled <engine>-<runtime>
-import { readFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -51,6 +52,12 @@ async function runCase(c) {
   backend.fetchFakes = r.fetch || {};
   backend.otherSites = r.sites || [];
   backend.urlAliases = r.urlAliases || [];
+  // run.uploads: { <handle>: <base64> } saved to files the way core saves an upload (as harness/run-cases.mjs does)
+  for (const [id, b64] of Object.entries(r.uploads || {})) {
+    const file = join(mkdtempSync(join(tmpdir(), "hax-upload-")), "upload.bin");
+    writeFileSync(file, Buffer.from(String(b64), "base64"));
+    backend.registerUpload(file, id);
+  }
   if (r.now) backend.now = Date.parse(r.now);
   const errors = [];
   if (r.expect) errors.push(...check({ statusOf: Object.fromEntries(backend.status().map((x) => [x.id, x.status])), log: backend.log }, r.expect));

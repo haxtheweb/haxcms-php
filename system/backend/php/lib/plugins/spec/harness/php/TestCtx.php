@@ -132,6 +132,25 @@ class PluginTestAssets {
   }
 }
 
+// ctx->upload->text; a unit test hands the file over as [name, data]
+class PluginTestUpload {
+  // the file entry from input.files, [name, data] or [name, upload], as UTF-8 text; the same rules as the engine's
+  public function text($source, $opts = []) {
+    if (!is_array($source) || (!is_string($source['upload'] ?? null) && !is_string($source['data'] ?? null))) { throw new Exception('upload.text takes a file from input.files'); }
+    $max = $opts['maxBytes'] ?? 100 * 1024 * 1024;
+    if (is_string($source['upload'] ?? null) && $source['upload'] !== '') {
+      $path = (function () { throw new Exception('the uploaded file is no longer available'); })();
+      if (@filesize($path) > $max) { throw new Exception("the uploaded file is larger than $max bytes"); }
+      $text = (string) file_get_contents($path);
+    } else {
+      $text = (string) base64_decode((string) ($source['data'] ?? ''));
+      if (strlen($text) > $max) { throw new Exception("the uploaded file is larger than $max bytes"); }
+    }
+    if (preg_match('//u', $text) !== 1) { throw new Exception('the uploaded file is not UTF-8 text'); }
+    return strncmp($text, "\xEF\xBB\xBF", 3) === 0 ? substr($text, 3) : $text;
+  }
+}
+
 class PluginTestArchive {
   public $siteDir = null;
   const MAX_ENTRY_BYTES = 1073741824;
@@ -249,7 +268,7 @@ class PluginTestContracts {
 
 class PluginTestCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
-  public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
+  public $archive; public $upload; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
   public $fetchCalls = []; public $execCalls = [];
   private $enabled; private $nowMs; private $egress; private $fetchFakes; private $execAllowed; private $execFakes;
 
@@ -286,6 +305,7 @@ class PluginTestCtx {
     $this->contracts = new PluginTestContracts($o['contracts'] ?? []);
     $this->sites = new PluginTestSites($o['sites'] ?? [], $o['siteContent'] ?? []);
     $this->archive = new PluginTestArchive();
+    $this->upload = new PluginTestUpload();
     $this->config = new PluginTestConfig($this);
     $this->plugins = new PluginTestPlugins($o['activePlugins'] ?? [], $o['skillsByAudience'] ?? [], $o['operations'] ?? [], $o['prompts'] ?? []);
     $this->files = new PluginTestFiles($o['managedFiles'] ?? []);

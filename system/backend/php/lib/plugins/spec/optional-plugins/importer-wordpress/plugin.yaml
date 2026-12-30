@@ -1,0 +1,25 @@
+# WordPress export importer: turns the file WordPress makes under Tools > Export (WXR, an .xml file, or the .zip of them
+# WordPress.com gives) into a new site (https://github.com/haxtheweb/issues/issues/3585). It works with the old site
+# offline, private or gone: pages, posts, their order, dates and old addresses are all in the file. Implements
+# import.platform; the file is read by ctx.upload.text or ctx.archive.read, so this plugin reaches no network. The file
+# only names images by their address; core fetches those.
+specVersion: "0.1.0"
+id: importer-wordpress
+uuid: 5b0f6d1e-8c37-4a92-b6e4-2f9d7c08a135
+title: Import from WordPress (.xml)
+description: Turns a WordPress export file into a new site, with its pages, posts and old addresses.
+version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
+category: integration
+icon: icons:file-upload
+tags: [import, wordpress, blog]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [upload], uploads: [.xml, .zip] }
+staticCapable: false

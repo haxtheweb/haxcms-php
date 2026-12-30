@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-upload
+uuid: 1f6a9c1c-6d0b-4b7e-9f57-0c4b7a2d9e31
+title: fx-upload (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [upload], uploads: [.txt] }

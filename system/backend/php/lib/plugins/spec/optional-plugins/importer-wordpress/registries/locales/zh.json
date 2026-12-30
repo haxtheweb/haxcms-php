@@ -1,0 +1,4 @@
+{
+  "plugin.title": "从 WordPress 导入 (.xml)",
+  "plugin.description": "将 WordPress 导出文件转换为新站点，包括其页面、文章和旧地址。"
+}
