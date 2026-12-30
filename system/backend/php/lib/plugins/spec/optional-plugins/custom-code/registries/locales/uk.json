@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Власні CSS і JavaScript",
+  "plugin.description": "Додає власні CSS і JavaScript сайту на кожну сторінку. Увімкнення та збереження вимагають підтвердити, що це ви.",
+  "plugin.staticFallback": "Статичні копії показують те, що було під час останньої публікації.",
+  "admin.panel.title": "Власні CSS і JavaScript",
+  "admin.panel.group": "Зовнішній вигляд",
+  "dashboard.custom-code-menu.label": "Власні CSS і JavaScript"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Հատուկ CSS և JavaScript",
+  "plugin.description": "Կայքի սեփական CSS-ը և JavaScript-ը ավելացնում է յուրաքանչյուր էջի։ Միացնելիս և պահպանելիս պետք է հաստատեք, որ դա դուք եք։",
+  "plugin.staticFallback": "Ստատիկ պատճենները ցույց են տալիս այն, ինչ կար վերջին հրապարակման պահին։",
+  "admin.panel.title": "Հատուկ CSS և JavaScript",
+  "admin.panel.group": "Արտաքին տեսք",
+  "dashboard.custom-code-menu.label": "Հատուկ CSS և JavaScript"
+}

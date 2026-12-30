@@ -1,0 +1,8 @@
+{
+  "plugin.title": "কাস্টম CSS ও JavaScript",
+  "plugin.description": "সাইটের নিজস্ব CSS ও JavaScript প্রতিটি পৃষ্ঠায় যোগ করে। এটি চালু করা ও সংরক্ষণ করা উভয় ক্ষেত্রেই আপনিই যে করছেন তা নিশ্চিত করতে হয়।",
+  "plugin.staticFallback": "স্থির অনুলিপি শেষ প্রকাশের সময় যা ছিল তা দেখায়।",
+  "admin.panel.title": "কাস্টম CSS ও JavaScript",
+  "admin.panel.group": "চেহারা",
+  "dashboard.custom-code-menu.label": "কাস্টম CSS ও JavaScript"
+}

@@ -349,6 +349,18 @@
         }
       }
     },
+    "reauthentication": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "maxLength": 32
+      },
+      "additionalProperties": {
+        "enum": ["password-or-passkey"]
+      },
+      "description": "Actions of this plugin that need a fresh sign-in check (spec/05, A fresh sign-in check): each key is an action, each value the proof it accepts. The scope of an action is <plugin id>.<action> (custom-code.save). An operation names its action with x-hax-reauth and then runs only for a caller who has just proved again that it is them; core checks that before any plugin code runs, so a plugin never handles the proof. The action `enable` is reserved: with it, turning the plugin on needs the check too, and no operation may name it. A plugin with this field needs a deployment that has the check (spec/14): it cannot be turned on on HAXiam, in the browser or from the command line."
+    },
     "enableScopes": {
       "type": "array",
       "minItems": 1,

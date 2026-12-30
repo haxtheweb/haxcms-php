@@ -1,0 +1,6 @@
+# The editor with its sandboxed preview: a screen the plugin draws itself (spec/07 7.1a).
+panel:
+  title: Custom CSS and JavaScript
+  group: Appearance
+screen:
+  element: custom-code-editor

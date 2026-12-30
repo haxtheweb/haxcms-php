@@ -1,0 +1,8 @@
+{
+  "plugin.title": "कस्टम CSS और JavaScript",
+  "plugin.description": "साइट का अपना CSS और JavaScript हर पेज पर जोड़ता है। इसे चालू करने और सहेजने, दोनों में आपसे पुष्टि माँगी जाती है कि यह आप ही हैं।",
+  "plugin.staticFallback": "स्थिर प्रतियाँ वही दिखाती हैं जो पिछले प्रकाशन के समय था।",
+  "admin.panel.title": "कस्टम CSS और JavaScript",
+  "admin.panel.group": "रूप-रंग",
+  "dashboard.custom-code-menu.label": "कस्टम CSS और JavaScript"
+}

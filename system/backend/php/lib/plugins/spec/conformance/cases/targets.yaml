@@ -208,3 +208,36 @@
         expect: { status: 200, status_of: { fx-exec: active } }
       - enable: fx-server-only
         expect: { status: 200, status_of: { fx-server-only: active } }
+- id: target-010
+  title: "a plugin that needs a fresh sign-in check cannot be turned on where the deployment has none"
+  spec: spec/14-deployment-targets.md
+  given: "fx-reauth (reauthentication) on a server whose deployment lacks the check (load.lacks: a HAXiam deployment, or one that runs without sign-in)"
+  when: "read the registry, turn it on with the check its manifest asks for"
+  then: "unfit names backend.reauthentication and says this deployment does not have it; the enable is refused 409 before anything is asked"
+  run:
+    plugins: [fx-reauth, fx-routes]
+    load: { enabled: [fx-routes], lacks: [reauthentication] }
+    steps:
+      - registry: true
+        expect:
+          body:
+            fx-reauth: { enabled: false, unfit: [{ key: backend.reauthentication }], targets: { server: full, desktop: full, cli: "no", browser: "no" } }
+            fx-routes: { status: active, unfit: [] }
+          contains: ["Needs a fresh sign-in check, which this deployment does not have"]
+      - enable: { id: fx-reauth, reauth: fx-reauth.enable }
+        expect: { status: 409, message: "this plugin cannot run here", status_of: { fx-reauth: available } }
+- id: target-011
+  title: "in the browser a plugin that needs a fresh sign-in check is unfit: nothing there can check proof"
+  spec: spec/14-deployment-targets.md
+  given: "fx-reauth on the browser target"
+  when: "read the registry"
+  then: "unfit names backend.reauthentication and the browser"
+  run:
+    target: browser
+    plugins: [fx-reauth]
+    load: { enabled: [] }
+    steps:
+      - registry: true
+        expect:
+          body: { fx-reauth: { unfit: [{ key: backend.reauthentication }] } }
+          contains: ["Needs a fresh sign-in check, which the browser does not have"]

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS dan JavaScript Kustom",
+  "plugin.description": "Menambahkan CSS dan JavaScript milik situs ke setiap halaman. Mengaktifkan dan menyimpan sama-sama meminta Anda mengonfirmasi bahwa ini memang Anda.",
+  "plugin.staticFallback": "Salinan statis menampilkan apa yang ada saat publikasi terakhir.",
+  "admin.panel.title": "CSS dan JavaScript Kustom",
+  "admin.panel.group": "Tampilan",
+  "dashboard.custom-code-menu.label": "CSS dan JavaScript Kustom"
+}

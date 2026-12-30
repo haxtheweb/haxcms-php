@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS ва JavaScript-и худӣ",
+  "plugin.description": "CSS ва JavaScript-и худи сайтро ба ҳар саҳифа илова мекунад. Ҳам фаъол кардан ва ҳам захира кардан тасдиқи онро мехоҳад, ки ин шумоед.",
+  "plugin.staticFallback": "Нусхаҳои статикӣ он чиро, ки ҳангоми нашри охирин буд, нишон медиҳанд.",
+  "admin.panel.title": "CSS ва JavaScript-и худӣ",
+  "admin.panel.group": "Намуди зоҳирӣ",
+  "dashboard.custom-code-menu.label": "CSS ва JavaScript-и худӣ"
+}

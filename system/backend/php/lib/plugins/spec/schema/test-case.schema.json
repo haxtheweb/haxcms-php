@@ -102,6 +102,17 @@
                 ],
                 "default": "both",
                 "description": "none, JWT only, or JWT plus X-HAXCMS-User-Token."
+              },
+              "reauth": {
+                "type": "string",
+                "description": "The scope of the fresh sign-in check the caller has just passed (spec/05), as a backend's route layer tells the engine: <plugin id>.<action>. Left out, the caller has passed none."
+              },
+              "visitor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": { "id": { "type": "string" }, "displayName": { "type": "string" } },
+                "description": "Who the deployment's own sign-in says is using the site (spec/05, Who is visiting), as a backend's route layer tells the engine. Left out, nobody."
               }
             }
           },
@@ -149,6 +160,13 @@
                   "type": "string"
                 },
                 "description": "Keys that must not appear anywhere in the body or returned subject."
+              },
+              "headers": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Response headers that must have exactly these values. Names in lower case."
               },
               "contains": {
                 "type": "array",
@@ -276,6 +294,10 @@
               "browser"
             ],
             "description": "The deployment target the backend runs as for this case (spec/14); default server."
+          },
+          "knowsVisitors": {
+            "type": "boolean",
+            "description": "Run the case where the deployment signs this site's visitors in (spec/05, Who is visiting): ctx.site.knowsVisitors is true. Default false."
           },
           "sites": {
             "type": "array",

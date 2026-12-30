@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS agus JavaScript saincheaptha",
+  "plugin.description": "Cuireann sé CSS agus JavaScript an tsuímh féin le gach leathanach. Iarrtar ort a dhearbhú gur tusa atá ann agus é á chur ar siúl agus agus tú ag sábháil.",
+  "plugin.staticFallback": "Taispeánann cóipeanna statacha an méid a bhí ann ag an bhfoilsiú deireanach.",
+  "admin.panel.title": "CSS agus JavaScript saincheaptha",
+  "admin.panel.group": "Cuma",
+  "dashboard.custom-code-menu.label": "CSS agus JavaScript saincheaptha"
+}

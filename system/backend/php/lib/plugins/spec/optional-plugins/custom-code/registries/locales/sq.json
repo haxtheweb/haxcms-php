@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS dhe JavaScript i personalizuar",
+  "plugin.description": "Shton CSS-në dhe JavaScript-in e vetë sajtit në çdo faqe. Si aktivizimi ashtu edhe ruajtja kërkojnë të konfirmoni se jeni ju.",
+  "plugin.staticFallback": "Kopjet statike tregojnë atë që ishte në publikimin e fundit.",
+  "admin.panel.title": "CSS dhe JavaScript i personalizuar",
+  "admin.panel.group": "Pamja",
+  "dashboard.custom-code-menu.label": "CSS dhe JavaScript i personalizuar"
+}

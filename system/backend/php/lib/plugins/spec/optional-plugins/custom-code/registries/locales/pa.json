@@ -1,0 +1,8 @@
+{
+  "plugin.title": "ਕਸਟਮ CSS ਅਤੇ JavaScript",
+  "plugin.description": "ਸਾਈਟ ਦਾ ਆਪਣਾ CSS ਅਤੇ JavaScript ਹਰ ਪੰਨੇ ਵਿੱਚ ਜੋੜਦਾ ਹੈ। ਇਸਨੂੰ ਚਾਲੂ ਕਰਨ ਅਤੇ ਸੰਭਾਲਣ, ਦੋਵਾਂ ਵੇਲੇ ਤੁਹਾਨੂੰ ਪੁਸ਼ਟੀ ਕਰਨੀ ਪੈਂਦੀ ਹੈ ਕਿ ਇਹ ਤੁਸੀਂ ਹੀ ਹੋ।",
+  "plugin.staticFallback": "ਸਥਿਰ ਕਾਪੀਆਂ ਉਹ ਦਿਖਾਉਂਦੀਆਂ ਹਨ ਜੋ ਆਖਰੀ ਪ੍ਰਕਾਸ਼ਨ ਵੇਲੇ ਸੀ।",
+  "admin.panel.title": "ਕਸਟਮ CSS ਅਤੇ JavaScript",
+  "admin.panel.group": "ਦਿੱਖ",
+  "dashboard.custom-code-menu.label": "ਕਸਟਮ CSS ਅਤੇ JavaScript"
+}

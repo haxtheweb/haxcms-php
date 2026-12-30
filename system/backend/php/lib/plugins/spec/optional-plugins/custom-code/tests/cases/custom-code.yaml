@@ -1,0 +1,129 @@
+- id: custom-code-001
+  title: "a save needs a fresh sign-in check; saved code becomes two files and one loader"
+  operation: customCodeSave
+  given: "a site with the plugin on and nothing saved"
+  when: "code is saved without the check, then with it, and a page renders"
+  then: "the first save is refused with the scope to ask for and changes nothing; the second writes custom-code/site.css and custom-code/site.js as typed, and the head gets a loader for both that holds none of the code"
+  run:
+    steps:
+      - call: { operation: customCodeGet }
+        expect: { status: 200, body: { css: { enabled: false, code: "" }, js: { enabled: false, code: "" }, updated: 0, maxBytes: 262144 } }
+      - call: { operation: customCodeSave, body: &both { css: { enabled: true, code: "body{color:rebeccapurple}" }, js: { enabled: true, code: "document.title='</script><b>hi'" } } }
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: custom-code.save } }
+      - managed: custom-code/site.css
+        expect: { status: 404 }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: *both }
+        expect: { status: 200, body: { css: { enabled: true, code: "body{color:rebeccapurple}" }, js: { enabled: true } } }
+      - managed: custom-code/site.css
+        expect: { status: 200, body: "body{color:rebeccapurple}" }
+      - managed: custom-code/site.js
+        expect: { status: 200, body: "document.title='</script><b>hi'" }
+      - call: { operation: customCodeGet }
+        expect: { status: 200, body: { css: { enabled: true, code: "body{color:rebeccapurple}" }, js: { enabled: true, code: "document.title='</script><b>hi'" } }, contains: ["?custom-code=off"] }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect:
+          contains:
+            - '<script data-custom-code>(function(){var k="hax-custom-code-off"'
+            - 'l.href=u("site.css")'
+            - 's.src=u("site.js")'
+            - 'get("custom-code"),off=q==="off"'
+            - "})();</script></head>"
+          notContains: [rebeccapurple, "<b>hi"]
+- id: custom-code-002
+  title: "a part that is off, or holds nothing, is not loaded and its file is empty"
+  operation: customCodeSave
+  given: "a site with the plugin on"
+  when: "CSS is saved on and JavaScript off; then CSS is saved as blank lines only"
+  then: "the loader loads the CSS file only and the JavaScript file is empty; with nothing left to load the head gets no loader at all"
+  run:
+    steps:
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "a{}" }, js: { enabled: false, code: "alert(1)" } } }
+        expect: { status: 200 }
+      - managed: custom-code/site.js
+        expect: { status: 200, body: "" }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { contains: ['l.href=u("site.css")'], notContains: ['u("site.js")', alert] }
+      - call: { operation: customCodeGet }
+        expect: { status: 200, body: { js: { enabled: false, code: "alert(1)" } } }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: " \n\t\n" }, js: { enabled: false, code: "alert(1)" } } }
+        expect: { status: 200 }
+      - managed: custom-code/site.css
+        expect: { status: 200, body: "" }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { notContains: [data-custom-code] }
+- id: custom-code-003
+  title: "a save that is not text, or is missing a part, changes nothing"
+  operation: customCodeSave
+  given: "a site with code saved"
+  when: "saves arrive with a part missing, a switch that is not true or false, code that is not text, and a control character"
+  then: "each is refused with 422 and why, and what was saved before is still there"
+  run:
+    steps:
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "a{}" }, js: { enabled: false, code: "" } } }
+        expect: { status: 200 }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "b{}" } } }
+        expect: { status: 422, message: "js is missing" }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: "yes", code: "b{}" }, js: { enabled: false, code: "" } } }
+        expect: { status: 422, message: "css.enabled is true or false" }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: 5 }, js: { enabled: false, code: "" } } }
+        expect: { status: 422, message: "css.code is text" }
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "b{}" }, js: { enabled: true, code: "a\u0000b" } } }
+        expect: { status: 422, message: "js.code holds characters that are not text" }
+      - managed: custom-code/site.css
+        expect: { status: 200, body: "a{}" }
+- id: custom-code-004
+  title: "line ends are kept as one kind, and a published page carries the same loader"
+  hook: render.before.head
+  given: "a site with the plugin on"
+  when: "code typed with Windows line ends is saved, and a page renders live and for static publish"
+  then: "the file holds \\n line ends, and both pages carry the same loader"
+  run:
+    steps:
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "a{}\r\nb{}\rc{}" }, js: { enabled: false, code: "" } } }
+        expect: { status: 200 }
+      - managed: custom-code/site.css
+        expect: { status: 200, body: "a{}\nb{}\nc{}" }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { contains: ['l.href=u("site.css")', 'if(off){d.documentElement.setAttribute("data-custom-code","off");return;}'] }
+      - render: { page: { id: p1, content: "<p>x</p>" }, mode: publish }
+        expect: { contains: ['l.href=u("site.css")', 'if(off){d.documentElement.setAttribute("data-custom-code","off");return;}'] }
+- id: custom-code-005
+  title: "turning the plugin on asks for a fresh sign-in check"
+  hook: plugin.after.enable
+  given: "the plugin installed, turned off"
+  when: "it is turned on with no check, with the check for saving, and with the check for turning it on"
+  then: "refused twice with the scope custom-code.enable and still off; then on. The registry names the scope, so a screen asks first"
+  run:
+    steps:
+      - disable: custom-code
+        expect: { status: 200 }
+      - registry: true
+        expect: { body: { custom-code: { enabled: false, enableReauth: custom-code.enable } } }
+      - enable: custom-code
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: custom-code.enable }, status_of: { custom-code: disabled } }
+      - enable: { id: custom-code, reauth: custom-code.save }
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: custom-code.enable }, status_of: { custom-code: disabled } }
+      - enable: { id: custom-code, reauth: custom-code.enable }
+        expect: { status: 200, status_of: { custom-code: active } }
+- id: custom-code-006
+  title: "turned off, pages carry nothing; turned back on, what was saved is served again"
+  hook: plugin.after.enable
+  given: "a site with code saved"
+  when: "the plugin is turned off, a page renders, and it is turned on again"
+  then: "no loader while it is off (the backend removes a turned-off plugin's files, spec/03); the same files and loader once it is back on"
+  run:
+    steps:
+      - call: { operation: customCodeSave, reauth: custom-code.save, body: { css: { enabled: true, code: "a{}" }, js: { enabled: true, code: "1" } } }
+        expect: { status: 200 }
+      - disable: custom-code
+        expect: { status: 200 }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { notContains: [data-custom-code] }
+      - enable: { id: custom-code, reauth: custom-code.enable }
+        expect: { status: 200 }
+      - managed: custom-code/site.css
+        expect: { status: 200, body: "a{}" }
+      - managed: custom-code/site.js
+        expect: { status: 200, body: "1" }
+      - render: { page: { id: p1, content: "<p>x</p>" } }
+        expect: { contains: ['l.href=u("site.css")', 's.src=u("site.js")'] }

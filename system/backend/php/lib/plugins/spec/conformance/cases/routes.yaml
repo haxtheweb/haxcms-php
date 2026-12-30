@@ -159,3 +159,92 @@
         expect: { status: 401, message: "X-HAXCMS-User-Token header is required" }
       - call: { operation: fxNoSecurityOpen, credentials: both }
         expect: { status: 200 }
+- id: routes-013
+  title: "an operation that names a fresh sign-in check runs only for a caller who has just passed it for that scope"
+  spec: spec/05-routes-and-security.md
+  given: "fx-reauth: fxReauthRead asks for both credentials; fxReauthSave also names x-hax-reauth: save, so its scope is fx-reauth.save"
+  when: "both are called signed in; the save is called with no check, with the check for another scope, with its own, and with no credentials"
+  then: "the read answers; the save answers 403 REAUTH_REQUIRED with its scope until the caller has passed the check for fx-reauth.save; who is calling is asked first"
+  run:
+    plugins: [fx-reauth]
+    steps:
+      - call: { operation: fxReauthRead }
+        expect: { status: 200, body: { ok: true } }
+      - call: { operation: fxReauthSave }
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: fx-reauth.save } }
+      - call: { operation: fxReauthSave, reauth: fx-reauth.enable }
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: fx-reauth.save } }
+      - call: { operation: fxReauthSave, reauth: fx-reauth.save }
+        expect: { status: 200, body: { saved: true } }
+      - call: { operation: fxReauthSave, credentials: none, reauth: fx-reauth.save }
+        expect: { status: 401 }
+- id: routes-014
+  title: "a plugin that asks for a fresh sign-in check before it is turned on stays off for a caller without one"
+  spec: spec/03-tiers-and-enablement.md
+  given: "fx-reauth (reauthentication.enable) installed and off"
+  when: "it is turned on with no check, with the check for one of its operations, and with the check for fx-reauth.enable"
+  then: "403 REAUTH_REQUIRED with the scope fx-reauth.enable twice, and it stays off; then it is on. The registry names the scope, so a screen asks first"
+  run:
+    plugins: [fx-reauth]
+    load: { enabled: [] }
+    steps:
+      - registry: true
+        expect: { body: { fx-reauth: { enabled: false, enableReauth: fx-reauth.enable, needs: [backend, reauthentication], unfit: [] } } }
+      - enable: fx-reauth
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: fx-reauth.enable }, status_of: { fx-reauth: available } }
+      - enable: { id: fx-reauth, reauth: fx-reauth.save }
+        expect: { status: 403, body: { code: REAUTH_REQUIRED, scope: fx-reauth.enable }, status_of: { fx-reauth: available } }
+      - enable: { id: fx-reauth, reauth: fx-reauth.enable }
+        expect: { status: 200, status_of: { fx-reauth: active } }
+      - disable: fx-reauth
+        expect: { status: 200 }
+- id: routes-015
+  title: "an operation that asks is told who is visiting, and a visitor is never the user"
+  spec: spec/05-routes-and-security.md
+  given: "fx-visitor (visitors:identity): one operation requires a visitor, one takes one, one does not ask"
+  when: "each is called with nobody signed in, with a visitor the deployment names, with a name in the request, and by the person who edits the site"
+  then: "without a visitor the required one answers 401 SIGN_IN_REQUIRED and runs nothing; with one ctx.visitor has the id and name and ctx.user stays null; a name in the request is ignored; the editor is the visitor too; one that does not ask gets null; no answer that depends on a visitor may be cached"
+  run:
+    plugins: [fx-visitor]
+    steps:
+      - call: { operation: fxVisitorMine, credentials: none }
+        expect: { status: 401, body: { code: SIGN_IN_REQUIRED }, headers: { cache-control: "private, no-store" } }
+      - call: { operation: fxVisitorMaybe, credentials: none }
+        expect: { status: 200, body: { visitor: null, user: null, knows: false } }
+      - call: { operation: fxVisitorMine, credentials: none, visitor: { id: abc123, displayName: "Ada Lovelace" } }
+        expect: { status: 200, body: { visitor: { id: abc123, displayName: "Ada Lovelace" }, user: null }, headers: { cache-control: "private, no-store" } }
+      - call: { operation: fxVisitorMaybe, credentials: none, visitor: { id: abc123 } }
+        expect: { status: 200, body: { visitor: { id: abc123, displayName: abc123 }, user: null }, headers: { cache-control: "private, no-store" } }
+      - call: { operation: fxVisitorMine, credentials: none, headers: { remote-user: abc123, x-remote-user: abc123 }, query: { visitor: abc123 }, body: { visitor: { id: abc123 } } }
+        expect: { status: 401 }
+      - call: { operation: fxVisitorMine, credentials: none, visitor: { id: " " } }
+        expect: { status: 401 }
+      - call: { operation: fxVisitorMine }
+        expect: { status: 200, body: { visitor: { id: u1, displayName: Admin }, user: u1 } }
+      - call: { operation: fxVisitorPlain, credentials: none, visitor: { id: abc123 } }
+        expect: { status: 200, body: { visitor: null, user: null } }
+- id: routes-016
+  title: "a plugin that does not declare visitors:identity is never told who is visiting"
+  spec: spec/05-routes-and-security.md
+  given: "fx-visitor-undeclared: x-hax-visitor on its operations, and no visitors:identity capability"
+  when: "they are called with a visitor"
+  then: "the one that requires a visitor is refused, the other gets null"
+  run:
+    plugins: [fx-visitor-undeclared]
+    steps:
+      - call: { operation: fxVisitorUndeclaredMine, credentials: none, visitor: { id: abc123 } }
+        expect: { status: 401, body: { code: SIGN_IN_REQUIRED } }
+      - call: { operation: fxVisitorUndeclaredMaybe, credentials: none, visitor: { id: abc123 } }
+        expect: { status: 200, body: { visitor: null } }
+- id: routes-017
+  title: "a plugin can tell whether this site knows its visitors"
+  spec: spec/05-routes-and-security.md
+  given: "fx-visitor on a deployment that signs this site's visitors in"
+  when: "an operation reads ctx.site.knowsVisitors with nobody signed in"
+  then: "true, so a screen offers what needs a visitor only where it can work"
+  run:
+    plugins: [fx-visitor]
+    knowsVisitors: true
+    steps:
+      - call: { operation: fxVisitorMaybe, credentials: none }
+        expect: { status: 200, body: { visitor: null, knows: true } }

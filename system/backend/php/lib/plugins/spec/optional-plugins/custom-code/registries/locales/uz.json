@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Maxsus CSS va JavaScript",
+  "plugin.description": "Saytning o‘z CSS va JavaScript kodini har bir sahifaga qo‘shadi. Yoqish ham, saqlash ham bu sizligingizni tasdiqlashni so‘raydi.",
+  "plugin.staticFallback": "Statik nusxalar oxirgi nashrda boʻlgan narsani koʻrsatadi.",
+  "admin.panel.title": "Maxsus CSS va JavaScript",
+  "admin.panel.group": "Tashqi koʻrinish",
+  "dashboard.custom-code-menu.label": "Maxsus CSS va JavaScript"
+}

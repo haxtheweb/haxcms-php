@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Özel CSS ve JavaScript",
+  "plugin.description": "Sitenin kendi CSS ve JavaScript kodunu her sayfaya ekler. Hem açarken hem de kaydederken bunun siz olduğunuzu onaylamanız istenir.",
+  "plugin.staticFallback": "Statik kopyalar son yayındaki içeriği gösterir.",
+  "admin.panel.title": "Özel CSS ve JavaScript",
+  "admin.panel.group": "Görünüm",
+  "dashboard.custom-code-menu.label": "Özel CSS ve JavaScript"
+}

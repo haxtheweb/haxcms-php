@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Tillagað CSS og JavaScript",
+  "plugin.description": "Leggur egið CSS og JavaScript hjá heimasíðuni afturat hvørji síðu. Bæði at tendra tað og at goyma biðja teg vátta, at tað ert tú.",
+  "plugin.staticFallback": "Statisk avrit vísa tað, sum var har við seinastu útgávu.",
+  "admin.panel.title": "Tillagað CSS og JavaScript",
+  "admin.panel.group": "Útsjónd",
+  "dashboard.custom-code-menu.label": "Tillagað CSS og JavaScript"
+}

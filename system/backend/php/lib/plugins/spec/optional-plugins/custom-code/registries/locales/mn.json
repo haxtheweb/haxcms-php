@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Өөрийн CSS ба JavaScript",
+  "plugin.description": "Сайтын өөрийн CSS ба JavaScript-ийг хуудас бүрд нэмнэ. Асаах, хадгалах аль алинд нь та мөн гэдгээ баталгаажуулна.",
+  "plugin.staticFallback": "Статик хуулбар нь сүүлд нийтлэх үед байсныг харуулна.",
+  "admin.panel.title": "Өөрийн CSS ба JavaScript",
+  "admin.panel.group": "Гадаад төрх",
+  "dashboard.custom-code-menu.label": "Өөрийн CSS ба JavaScript"
+}

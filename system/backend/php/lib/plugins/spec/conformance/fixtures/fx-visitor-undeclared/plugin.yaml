@@ -1,0 +1,12 @@
+specVersion: "0.1.0"
+id: fx-visitor-undeclared
+uuid: 6e0b9d34-17c5-4a82-9f6e-2d8c5a3b7e10
+title: fx-visitor-undeclared (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+# asks who is visiting without the capability its admin would be shown: it is never told

@@ -11,8 +11,8 @@ A **target** is where a HAXcms backend runs. Every backend says which one it is 
 | Target | What it is | Runtime | Provides | With a caveat | Does not have |
 |---|---|---|---|---|---|
 | `server` | haxcms-nodejs or haxcms-php on a host people reach over the web | nodejs, php | everything | | |
-| `desktop` | haxcms-nodejs inside https://github.com/haxtheweb/haxcms-desktop, on one person's computer | nodejs | backend, commands, outbound requests, secrets | scheduled jobs run only while the app is open | a backend visitors can reach |
-| `cli` | haxcms-nodejs loaded in-process by the `hax` CLI for one command, with no server listening | nodejs | backend, commands, outbound requests, secrets | a scheduled job runs only when a command runs it | a backend visitors can reach |
+| `desktop` | haxcms-nodejs inside https://github.com/haxtheweb/haxcms-desktop, on one person's computer | nodejs | backend, commands, outbound requests, secrets, a fresh sign-in check | scheduled jobs run only while the app is open | a backend visitors can reach |
+| `cli` | haxcms-nodejs loaded in-process by the `hax` CLI for one command, with no server listening | nodejs | backend, commands, outbound requests, secrets | a scheduled job runs only when a command runs it | a backend visitors can reach, a fresh sign-in check |
 | `browser` | haxcms-nodejs bundled into a Worker by https://github.com/haxtheweb/haxcms-browser, in one person's browser tab | nodejs | backend | outbound requests reach only hosts that allow cross-origin requests; secrets are kept in the browser's storage, where the person using it can read them | commands, scheduled jobs, a backend visitors can reach |
 
 **Static** is not a target: a statically published site has no backend at all. `staticCapable` and `staticFallback` (spec/02) already say what a plugin does there, and the registry reports it next to the targets.
@@ -31,6 +31,9 @@ Authors do not declare needs. Core derives them from the manifest, the same way 
 | `schedule` | `schedules` | the plugin runs, **limited** |
 | `network` | the `network:egress` capability | the plugin runs, **limited** |
 | `secrets` | the `settings:secret` capability | the plugin runs, **limited** |
+| `reauthentication` | `reauthentication` in the manifest (spec/05, A fresh sign-in check) | the plugin cannot run |
+
+A deployment can lack something its target has. A backend says so when it loads plugins (`lacks`, spec/13), and the registry then reads `which this deployment does not have`. Today that is `reauthentication` on a HAXiam deployment, where sign-in happens somewhere else, and on a server that runs without sign-in.
 
 Two outcomes, on purpose:
 

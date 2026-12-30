@@ -12,6 +12,7 @@
   "not-stable": "lifecycle is experimental, deprecated or obsolete",
   "untested": "untested is true",
   "full-user-records": "users:full capability (email and profile fields)",
+  "knows-visitors": "visitors:identity capability (who is using the site, where the deployment signs visitors in)",
   "reaches-any-host": "egress lists { any: true } (destinations cannot be listed in advance)",
   "admin-chosen-hosts": "egress or privacy.recipients name a setting (admins choose where data goes)",
   "reaches-given-url": "egress lists { input: url } (only the host of the URL a person gives, during that call)",

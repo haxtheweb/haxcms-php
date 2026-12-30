@@ -1,0 +1,8 @@
+{
+  "plugin.title": "사용자 지정 CSS 및 JavaScript",
+  "plugin.description": "사이트의 자체 CSS와 JavaScript를 모든 페이지에 추가합니다. 켤 때와 저장할 때 모두 본인 확인을 요청합니다.",
+  "plugin.staticFallback": "정적 사본에는 마지막 게시 시점의 내용이 표시됩니다.",
+  "admin.panel.title": "사용자 지정 CSS 및 JavaScript",
+  "admin.panel.group": "모양",
+  "dashboard.custom-code-menu.label": "사용자 지정 CSS 및 JavaScript"
+}

@@ -122,6 +122,7 @@ A plugin is enabled for a site when its system record or that site's record says
 | `everySite` | the manifest's `everySite`: its work is per site, so the system screen offers to turn it on for every site (Every site, above) |
 | `enableScopes` | the manifest's `enableScopes` (both scopes when it says nothing): where it can be turned on (Where a plugin can be turned on, above) |
 | `offered` | whether site owners are offered it: `enableScopes` includes `site` and the `sitePlugins` list offers it (Plugins offered to sites, above); always true in a `single-site` deployment |
+| `enableReauth` | the scope of the fresh sign-in check turning it on asks for (`<id>.enable`, from the manifest's `reauthentication.enable`; spec/05), or null. A screen asks for the check before it sends the enable; an enable without it answers `403` with `code: REAUTH_REQUIRED` and the `scope`, and the plugin stays off. A Kit, an import or anything else that turns plugins on for someone carries no check, so such a plugin is left off for the person to turn on |
 | `admin` | its `config/admin.yaml` (spec/07 7.1a): `panel` (`title`, `group`) and `screen` (`operation`, or `element` for one the plugin draws itself), only those keys, or null when it has none; with `settingsForm` it tells the workbench where to offer Configure |
 | `sites` | system scope only: the sites that enabled it themselves |
 

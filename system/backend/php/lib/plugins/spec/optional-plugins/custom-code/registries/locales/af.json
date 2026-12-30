@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pasgemaakte CSS en JavaScript",
+  "plugin.description": "Voeg 'n werf se eie CSS en JavaScript by elke bladsy. Om dit aan te skakel en om te stoor vra albei dat jy bevestig dis jy.",
+  "plugin.staticFallback": "Statiese kopieë wys wat by die laaste publikasie daar was.",
+  "admin.panel.title": "Pasgemaakte CSS en JavaScript",
+  "admin.panel.group": "Voorkoms",
+  "dashboard.custom-code-menu.label": "Pasgemaakte CSS en JavaScript"
+}

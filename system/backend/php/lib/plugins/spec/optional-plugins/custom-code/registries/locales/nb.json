@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Egendefinert CSS og JavaScript",
+  "plugin.description": "Legger til nettstedets egen CSS og JavaScript på hver side. Både når du slår det på og når du lagrer, må du bekrefte at det er deg.",
+  "plugin.staticFallback": "Statiske kopier viser det som var der ved siste publisering.",
+  "admin.panel.title": "Egendefinert CSS og JavaScript",
+  "admin.panel.group": "Utseende",
+  "dashboard.custom-code-menu.label": "Egendefinert CSS og JavaScript"
+}

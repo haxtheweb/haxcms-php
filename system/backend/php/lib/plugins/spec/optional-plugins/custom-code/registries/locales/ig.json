@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS na JavaScript ahaziri ahazi",
+  "plugin.description": "Na-agbakwunye CSS na JavaScript nke saịtị n'onwe ya na peeji ọ bụla. Ịgbanye ya na ịchekwa na-arịọ gị ka ị kwado na ọ bụ gị.",
+  "plugin.staticFallback": "Oyiri na-agbanweghị agbanwe na-egosi ihe dị ebe ahụ na mbipụta ikpeazụ.",
+  "admin.panel.title": "CSS na JavaScript ahaziri ahazi",
+  "admin.panel.group": "Ọdịdị",
+  "dashboard.custom-code-menu.label": "CSS na JavaScript ahaziri ahazi"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "စိတ်ကြိုက် CSS နှင့် JavaScript",
+  "plugin.description": "ဆိုက်၏ ကိုယ်ပိုင် CSS နှင့် JavaScript ကို စာမျက်နှာတိုင်းတွင် ထည့်သည်။ ဖွင့်ခြင်းနှင့် သိမ်းခြင်း နှစ်ခုစလုံးတွင် သင်ကိုယ်တိုင်ဖြစ်ကြောင်း အတည်ပြုရန် တောင်းဆိုသည်။",
+  "plugin.staticFallback": "တည်ငြိမ်မိတ္တူများသည် နောက်ဆုံးထုတ်ဝေချိန်က ရှိခဲ့သည်များကို ပြသည်။",
+  "admin.panel.title": "စိတ်ကြိုက် CSS နှင့် JavaScript",
+  "admin.panel.group": "အသွင်အပြင်",
+  "dashboard.custom-code-menu.label": "စိတ်ကြိုက် CSS နှင့် JavaScript"
+}

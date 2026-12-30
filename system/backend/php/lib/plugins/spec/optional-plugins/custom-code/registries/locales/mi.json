@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS me JavaScript ritenga",
+  "plugin.description": "Ka tāpiri i te CSS me te JavaScript ake o te pae ki ia whārangi. Me whakaū koe ko koe tonu ina whakakā, ina tiaki hoki.",
+  "plugin.staticFallback": "Ka whakaatu ngā tārua pateko i ngā mea i reira i te whakaputanga whakamutunga.",
+  "admin.panel.title": "CSS me JavaScript ritenga",
+  "admin.panel.group": "Āhua",
+  "dashboard.custom-code-menu.label": "CSS me JavaScript ritenga"
+}

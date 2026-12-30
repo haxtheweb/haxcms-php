@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS ndi JavaScript zapadera",
+  "plugin.description": "Imawonjezera CSS ndi JavaScript za tsambalo pa tsamba lililonse. Kuyatsa ndi kusunga zonse zimafuna kuti mutsimikizire kuti ndinu.",
+  "plugin.staticFallback": "Makope osasintha amaonetsa zomwe zinalipo pa kusindikiza komaliza.",
+  "admin.panel.title": "CSS ndi JavaScript zapadera",
+  "admin.panel.group": "Maonekedwe",
+  "dashboard.custom-code-menu.label": "CSS ndi JavaScript zapadera"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS a me JavaScript pilikino",
+  "plugin.description": "Hoʻohui i ka CSS a me ka JavaScript ponoʻī o ka pūnaewele i kēlā me kēia ʻaoʻao. Pono ʻoe e hōʻoia ʻo ʻoe nō ke hoʻā a ke mālama.",
+  "plugin.staticFallback": "Hōʻike nā kope paʻa i ka mea i laila i ka hoʻolaha hope loa.",
+  "admin.panel.title": "CSS a me JavaScript pilikino",
+  "admin.panel.group": "Helehelena",
+  "dashboard.custom-code-menu.label": "CSS a me JavaScript pilikino"
+}

@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info: { title: Custom CSS and JavaScript, version: 0.1.0 }
+components:
+  schemas:
+    customCodePart:
+      type: object
+      required: [enabled, code]
+      properties:
+        enabled: { type: boolean, description: Whether pages load it }
+        code: { type: string, description: "The code, at most 262144 bytes" }
+    customCodeSaved:
+      type: object
+      required: [css, js]
+      properties:
+        css: { $ref: "#/components/schemas/customCodePart" }
+        js: { $ref: "#/components/schemas/customCodePart" }
+paths:
+  /code:
+    get:
+      operationId: customCodeGet
+      summary: The site's saved CSS and JavaScript, whether each is on, and the limits a save is held to
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      responses: { "200": { description: OK } }
+    post:
+      operationId: customCodeSave
+      summary: Save the site's CSS and JavaScript; pages load what is saved from the next request on
+      x-hax-reauth: save
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/customCodeSaved" } } } }
+      responses: { "200": { description: OK }, "403": { description: A fresh sign-in check is required }, "422": { description: Not valid } }

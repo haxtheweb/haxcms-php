@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS และ JavaScript แบบกำหนดเอง",
+  "plugin.description": "เพิ่ม CSS และ JavaScript ของเว็บไซต์เองลงในทุกหน้า ทั้งการเปิดใช้และการบันทึกจะขอให้คุณยืนยันว่าเป็นคุณ",
+  "plugin.staticFallback": "สำเนาแบบคงที่แสดงสิ่งที่มีอยู่ ณ การเผยแพร่ครั้งล่าสุด",
+  "admin.panel.title": "CSS และ JavaScript แบบกำหนดเอง",
+  "admin.panel.group": "รูปลักษณ์",
+  "dashboard.custom-code-menu.label": "CSS และ JavaScript แบบกำหนดเอง"
+}

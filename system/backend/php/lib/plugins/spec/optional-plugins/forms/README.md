@@ -4,10 +4,11 @@ Forms people fill in on a page. Build one in **Site Settings, Forms**, put it on
 
 - **Comes with three forms:** Contact, Sign up and RSVP. They are read-only; **Make a copy** gives the site one of its own to change.
 - **Questions:** short and long answers, email, number, date, dropdown, multiple choice and checkbox, in any order, each with a hint and each required or not.
-- **Who is it from?** Each form either asks for a name and an email address, or is anonymous. An anonymous form keeps nothing about the person, and says so.
+- **Who is it from?** Each form asks for a name and an email address, or is anonymous, or is from the person signed in. An anonymous form keeps nothing about the person, and says so.
+- **The person signed in:** offered on private sites whose sign-in tells HAX who is visiting. Nobody types a name: the form says "Sent as" with the name the sign-in gives, and that name and account are what is kept.
 - **On a page:** the **Form** block, or **Embed in page** and **Create as new page** on the screen. The page keeps only the form's uuid.
 - **Submissions are private.** Only people who can edit the site see them. They are kept outside the site's folder, so they are never published, exported with the site or put in a static copy.
-- **Reading them:** search, delete some, delete everything one email address sent, or download them as CSV or JSON. The **Form submissions** view lists them too, and is private like what it reads.
+- **Reading them:** search, delete some, delete everything one person sent, or download them as CSV or JSON. The **Form submissions** view lists them too, and is private like what it reads.
 - **How long they are kept:** until someone deletes them. **Delete submissions after (days)** does it for you, one form at a time.
 - **It needs a live site.** A static copy has nothing to send answers to, so it shows a note in the form's place, and publishing names the pages affected.
 - **It sends no email.** A plugin that does can use the hook `forms.after.submit`.
@@ -48,7 +49,7 @@ A site keeps up to 5,000 submissions. When it is full, forms stop taking answers
 | operation | `formsSubmit` | `POST /x/api/v1/plugins/<id>/forms/{id}/submissions` (anonymous or bearerAuth) | Takes what someone filled in: from this site only, held to the form's questions, with the quiet check done and the field people don't see left empty. |
 | operation | `formsSubmissions` | `GET /x/api/v1/plugins/<id>/forms/{id}/submissions` (bearerAuth + siteTokenHeader) | What people sent with one form, newest first, a page at a time, with the questions they answered. |
 | operation | `formsExport` | `GET /x/api/v1/plugins/<id>/forms/{id}/export` (bearerAuth + siteTokenHeader) | Everything sent with one form, oldest first, as a spreadsheet (CSV) or as JSON. |
-| operation | `formsSubmissionsDelete` | `POST /x/api/v1/plugins/<id>/submissions/delete` (bearerAuth + siteTokenHeader) | Deletes submissions for good: the ones named, or with email everything that address sent with any form. |
+| operation | `formsSubmissionsDelete` | `POST /x/api/v1/plugins/<id>/submissions/delete` (bearerAuth + siteTokenHeader) | Deletes submissions for good: the ones named, or with email or account everything that person sent with any form. |
 | schedule | `prune` | `41 3 * * *` | Deletes submissions older than their form keeps them. |
 | element | `forms-builder` | admin |  |
 | element | `forms-form` | block |  |

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Oma CSS ja JavaScript",
+  "plugin.description": "Lisää sivuston oman CSS:n ja JavaScriptin jokaiselle sivulle. Sekä käyttöönotto että tallennus pyytävät vahvistamaan, että se olet sinä.",
+  "plugin.staticFallback": "Staattiset kopiot näyttävät sen, mitä oli viimeisimmässä julkaisussa.",
+  "admin.panel.title": "Oma CSS ja JavaScript",
+  "admin.panel.group": "Ulkoasu",
+  "dashboard.custom-code-menu.label": "Oma CSS ja JavaScript"
+}

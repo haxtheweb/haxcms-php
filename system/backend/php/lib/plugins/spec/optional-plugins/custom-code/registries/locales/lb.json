@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Eegene CSS a JavaScript",
+  "plugin.description": "Setzt den eegene CSS a JavaScript vum Site op all Säit dobäi. Beim Aschalten a beim Späichere musst Dir confirméieren, datt Dir et sidd.",
+  "plugin.staticFallback": "Statesch Kopië weisen dat, wat bei der leschter Verëffentlechung do war.",
+  "admin.panel.title": "Eegene CSS a JavaScript",
+  "admin.panel.group": "Ausgesinn",
+  "dashboard.custom-code-menu.label": "Eegene CSS a JavaScript"
+}

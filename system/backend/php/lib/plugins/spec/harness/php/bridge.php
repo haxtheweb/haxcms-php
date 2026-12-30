@@ -250,7 +250,7 @@ class HarnessSites {
 }
 
 class HarnessCtx {
-  public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user;
+  public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
   public $archive; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
   public function __construct($in) {
     $c = $in['ctx'];
@@ -263,6 +263,7 @@ class HarnessCtx {
     $this->plugin = $c['plugin'];
     $this->site = $c['site'];
     $this->user = $c['user'];
+    $this->visitor = $c['visitor'] ?? null;
     $this->transaction = $c['transaction'] ?? ['marks' => []];
     if (!isset($this->transaction['marks']) || !is_array($this->transaction['marks'])) { $this->transaction['marks'] = []; }
     $this->enabled = $c['enabled'] ?? [];

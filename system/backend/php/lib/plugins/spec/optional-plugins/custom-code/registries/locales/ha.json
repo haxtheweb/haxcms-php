@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS da JavaScript na musamman",
+  "plugin.description": "Yana ƙara CSS da JavaScript na shafin kansa a kowane shafi. Kunna shi da adanawa duka suna buƙatar ka tabbatar kai ne.",
+  "plugin.staticFallback": "Kwafin da ba ya canzawa yana nuna abin da yake wurin a wallafar ƙarshe.",
+  "admin.panel.title": "CSS da JavaScript na musamman",
+  "admin.panel.group": "Kamanni",
+  "dashboard.custom-code-menu.label": "CSS da JavaScript na musamman"
+}

@@ -1,0 +1,8 @@
+{
+  "plugin.title": "I-CSS ne-JavaScript ngokwezifiso",
+  "plugin.description": "Yengeza i-CSS ne-JavaScript yesayithi ekhasini ngalinye. Ukuyivula nokulondoloza kokubili kukucela ukuthi uqinisekise ukuthi nguwe.",
+  "plugin.staticFallback": "Amakhophi angaguquki abonisa lokho obekukhona ekushicilelweni kokugcina.",
+  "admin.panel.title": "I-CSS ne-JavaScript ngokwezifiso",
+  "admin.panel.group": "Ukubukeka",
+  "dashboard.custom-code-menu.label": "I-CSS ne-JavaScript ngokwezifiso"
+}

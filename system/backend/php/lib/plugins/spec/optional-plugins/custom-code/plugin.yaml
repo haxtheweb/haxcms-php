@@ -1,0 +1,37 @@
+# Custom CSS and JavaScript (https://github.com/haxtheweb/issues/issues/2845). A site owner writes the site's own CSS and
+# JavaScript in a screen with a sandboxed preview, and every page of the site loads it. It is code that runs for every
+# visitor, so the plugin asks for a fresh sign-in check (spec/05) before it is turned on and before every save, and a
+# deployment that cannot run that check (HAXiam) cannot run this plugin. Built from the prototype by Brandon Park and
+# cjh6976-prog (haxtheweb/haxcms-nodejs#404, haxtheweb/webcomponents#1705).
+specVersion: "0.1.0"
+id: custom-code
+uuid: 7b820db3-ddbb-45f3-8483-eac6d75f6222
+title: Custom CSS and JavaScript
+description: Adds a site's own CSS and JavaScript to every page. Turning it on and saving both ask you to confirm it's you.
+version: 0.1.0
+enableScopes: [site]   # turned on site by site only (spec/03): one site's code never reaches another
+lifecycle: experimental
+category: developer
+icon: hax:admin-code
+tags: [css, javascript, code]
+docs: { readme: README.md, agents: AGENTS.md }
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+admin: config/admin.yaml
+tagPrefix: custom-code-
+staticCapable: true                # the two files and the loader are in a published copy
+staticFallback: Static copies show what was there at the last publish.
+capabilities: ["output:inject", "output:managedFiles"]
+managedFiles: ["custom-code/*"]   # the site's code as two files; gone when the plugin is turned off
+reauthentication:                  # a fresh sign-in check (spec/05): this is code that runs for every visitor
+  enable: password-or-passkey
+  save: password-or-passkey
+hooks:
+  - name: render.before.head       # the loader, with the switch that leaves the code off (?custom-code=off)
+  - name: rebuild.after            # the two files follow what is saved
+  - name: plugin.after.enable      # turning it back on writes them again

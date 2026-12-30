@@ -1,6 +1,7 @@
 // Forms (Node). Mirrored in src/php/Plugin.php; both must answer the same.
-// Security (anonymous): no account, address or browser is read from a request anywhere in this file. What is kept is what
-// the person typed, when, and on which page.
+// Security (anonymous): no address or browser is read from a request anywhere in this file. What is kept is what the person
+// typed, when, and on which page. Who is visiting (ctx.visitor) opens a private site's forms, and is kept only by a form
+// that is from the person signed in, which says so on the page.
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 
 const HOUR = 3600000;
@@ -13,7 +14,7 @@ const CHECK = /^(\d{13,15})\.([0-9a-f]{32})\.([0-9a-f]{64}):(\d{1,12})$/;
 // how long an answer to each type can be
 const LONGEST = { text: 1000, email: 254, textarea: 10000, select: 200, radio: 200, checkbox: 5, number: 20, date: 10 };
 const TYPES = Object.keys(LONGEST);
-const FROM = ["contact", "anonymous"];
+const FROM = ["contact", "anonymous", "signed-in"];
 const EDITED = ["title", "description", "fields", "from", "submitLabel", "confirmation", "open", "keepDays"];
 const MAX_FORMS = 200;
 const MAX_FIELDS = 60;
@@ -47,7 +48,7 @@ function checked(record) {
   if (title === "") return { message: "A form needs a title" };
   if (size(title) > 200) return { message: "A title is at most 200 characters" };
   const from = text(r.from) || "contact";
-  if (!FROM.includes(from)) return { message: "Choose who submissions are from: contact or anonymous" };
+  if (!FROM.includes(from)) return { message: "Choose who submissions are from: contact, anonymous or signed-in" };
   const given = r.fields === undefined || r.fields === null ? [] : r.fields;
   if (!Array.isArray(given) || given.length > MAX_FIELDS) return { message: `A form has at most ${MAX_FIELDS} questions` };
   let next = Number.isInteger(r.next) && r.next > 0 && r.next < 10000 ? r.next : 1;
@@ -117,8 +118,8 @@ async function save(ctx, base, body) {
   return form ? answer(await ctx.entities.save("form", form)) : bad(422, message);
 }
 const isPrivate = async (ctx) => { const site = (await ctx.entities.get("site")) || {}; const v = site.metadata && site.metadata.site && site.metadata.site.settings && site.metadata.site.settings.private; return v === true || v === "true"; };
-/** The form a page may show: none on a private site to someone who is not signed in. */
-const forPage = async (ctx, id) => (!ctx.user && (await isPrivate(ctx)) ? null : find(ctx, id));
+/** The form a page may show: none on a private site to someone nobody has signed in. */
+const forPage = async (ctx, id) => (!ctx.user && !ctx.visitor && (await isPrivate(ctx)) ? null : find(ctx, id));
 /** The uuids a page's content embeds. */
 const embedded = (content) => (String(content || "").includes("<forms-form") ? [...String(content).matchAll(/<forms-form\b[^>]*?\sform=["']?([0-9a-fA-F]{8}-[0-9a-fA-F-]{27})/g)].map((m) => lower(m[1])) : []);
 
@@ -222,14 +223,14 @@ export default {
      * Every form by title, the site's own and those plugins ship, with how many submissions each has.
      *
      * @param {object} ctx
-     * @returns {Promise<object>}  { forms, kept, most }
+     * @returns {Promise<object>}  { forms, kept, most, knowsVisitors }
      */
     async formsList(ctx) {
       const forms = await allForms(ctx);
       const list = isEditor(ctx.user) ? await kept(ctx, forms) : [];
       const counts = new Map();
       for (const s of list) counts.set(s.form, (counts.get(s.form) || 0) + 1);
-      return { forms: forms.map((f) => ({ ...f, submissions: counts.get(f.uuid) || 0 })), kept: list.length, most: MAX_KEPT };
+      return { forms: forms.map((f) => ({ ...f, submissions: counts.get(f.uuid) || 0 })), kept: list.length, most: MAX_KEPT, knowsVisitors: ctx.site.knowsVisitors === true };
     },
     /**
      * Implements operation formsGet.
@@ -307,7 +308,7 @@ export default {
     /**
      * Implements operation formsShow.
      *
-     * What a page needs to draw a form. A private site answers only someone signed in; a form that is not there is a 404 that names no plugin.
+     * What a page needs to draw a form. A private site answers only someone signed in; a form that is not there is a 404 that names no plugin. A form from the person signed in tells them the name it will keep, or that they have to sign in.
      *
      * @param {object} ctx
      * @param {object} req  req.params.id
@@ -317,7 +318,8 @@ export default {
       const form = await forPage(ctx, req.params.id);
       if (!form) return bad(404, "Nothing to show");
       const { uuid, title, description, fields, from, submitLabel, confirmation, open } = form;
-      return { form: { uuid, title, description, fields: open ? fields : [], from, submitLabel, confirmation, open } };
+      const signIn = from === "signed-in" && !ctx.visitor;
+      return { form: { uuid, title, description, fields: open && !signIn ? fields : [], from, submitLabel, confirmation, open, ...(from !== "signed-in" ? {} : signIn ? { signIn } : { sentAs: ctx.visitor.displayName }) } };
     },
     /**
      * Implements operation formsCheck.
@@ -353,12 +355,14 @@ export default {
       const form = await forPage(ctx, req.params.id);
       if (!form) return bad(404, "This form is no longer here");
       if (!form.open) return bad(409, "This form is closed");
+      // Security (signed in): the name comes from the site's sign-in, never from what was sent
+      if (form.from === "signed-in" && !ctx.visitor) return bad(401, "unauthorized", { code: "SIGN_IN_REQUIRED" });
       // said out loud: a person whose browser filled it in must not think it was sent
       if (text(b.website) !== "") return bad(422, "This could not be sent. Reload the page and try again.");
       const given = isObject(b.values) ? b.values : {};
       const problems = {};
       const values = {};
-      const contact = {};
+      const contact = form.from === "signed-in" ? { name: ctx.visitor.displayName, account: ctx.visitor.id } : {};
       if (form.from === "contact") {
         for (const f of [{ name: "name", type: "text", required: true }, { name: "email", type: "email", required: true }]) {
           const { value, problem } = valueOf(f, b[f.name]);
@@ -380,7 +384,7 @@ export default {
       const full = bad(503, "This form can't take any more right now. Please try again later.");
       if ((await kept(ctx, forms)).length >= MAX_KEPT) return full;
       const page = typeof b.page === "string" && b.page.length <= 200 ? await ctx.entities.get("page", b.page) : null;
-      const subject = { form: { uuid: form.uuid, title: form.title }, page: page ? { id: page.id, title: text(page.title) || page.id } : null, name: contact.name || "", email: contact.email || "", answers: form.fields.filter((f) => values[f.name] !== undefined).map((f) => ({ name: f.name, label: f.label, type: f.type, value: values[f.name] })) };
+      const subject = { form: { uuid: form.uuid, title: form.title }, page: page ? { id: page.id, title: text(page.title) || page.id } : null, name: contact.name || "", email: contact.email || "", account: contact.account || "", answers: form.fields.filter((f) => values[f.name] !== undefined).map((f) => ({ name: f.name, label: f.label, type: f.type, value: values[f.name] })) };
       const before = await ctx.hooks.fire("forms.before.submit", structuredClone(subject));
       if (before.veto) return bad(before.veto.status || 422, before.veto.message);
       const took = await take(ctx, nonce, Number(b.check.split(".")[0]));
@@ -412,7 +416,7 @@ export default {
       const asked = questions(form);
       const found = newest((await kept(ctx, await allForms(ctx))).filter((s) => {
         if (s.form !== form.uuid) return false;
-        const hay = lower([s.name, s.email, s.pageTitle, ...asked.map((f) => shown((s.values || {})[f.name]))].map(text).join(" "));
+        const hay = lower([s.name, s.email, s.account, s.pageTitle, ...asked.map((f) => shown((s.values || {})[f.name]))].map(text).join(" "));
         return words.every((w) => hay.includes(w));
       }));
       return fresh200({ form: { uuid: form.uuid, title: form.title, from: form.from }, questions: asked, items: found.slice((page - 1) * PAGE, page * PAGE), total: found.length, page, pageSize: PAGE });
@@ -420,7 +424,7 @@ export default {
     /**
      * Implements operation formsSubmissionsDelete.
      *
-     * Deletes submissions for good: the ones named, or with email everything that address sent with any form.
+     * Deletes submissions for good: the ones named, or with email or account everything that person sent with any form.
      *
      * @param {object} ctx
      * @param {object} req  req.body: { ids } or { email }
@@ -431,10 +435,11 @@ export default {
       const b = isObject(req.body) ? req.body : {};
       const ids = new Set((Array.isArray(b.ids) ? b.ids : []).map(text));
       const email = lower(text(b.email));
-      if (!ids.size && email === "") return bad(422, "Say which submissions to delete");
+      const account = text(b.account);
+      if (!ids.size && email === "" && account === "") return bad(422, "Say which submissions to delete");
       const forms = await allForms(ctx);
       const addresses = new Map(forms.map((f) => [f.uuid, questions(f).filter((q) => q.type === "email").map((q) => q.name)]));
-      const theirs = (s) => email !== "" && [s.email, ...(addresses.get(s.form) || []).map((n) => (s.values || {})[n])].some((v) => lower(text(v)) === email);
+      const theirs = (s) => (account !== "" && s.account === account) || email !== "" && [s.email, ...(addresses.get(s.form) || []).map((n) => (s.values || {})[n])].some((v) => lower(text(v)) === email);
       let deleted = 0;
       await change(ctx, forms, (list) => {
         const left = list.filter((s) => !ids.has(s.id) && !theirs(s));
@@ -460,11 +465,14 @@ export default {
       const items = newest((await kept(ctx, await allForms(ctx))).filter((s) => s.form === form.uuid)).reverse();
       const file = lower(form.title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "form";
       if (text(req.query && req.query.format) === "json") {
-        const all = items.map((s) => ({ id: s.id, sent: s.at, page: s.pageTitle || "", ...(form.from === "contact" || s.email ? { name: s.name || "", email: s.email || "" } : {}), answers: asked.filter((f) => (s.values || {})[f.name] !== undefined).map((f) => ({ question: f.label, answer: s.values[f.name] })) }));
+        const all = items.map((s) => ({ id: s.id, sent: s.at, page: s.pageTitle || "", ...(form.from === "contact" || s.email ? { name: s.name || "", email: s.email || "" } : {}), ...(s.account ? { name: s.name || "", account: s.account } : {}), answers: asked.filter((f) => (s.values || {})[f.name] !== undefined).map((f) => ({ question: f.label, answer: s.values[f.name] })) }));
         return fresh200({ name: `${file}.json`, type: "application/json", content: `${JSON.stringify({ form: form.title, submissions: all })}\n` });
       }
-      const who = form.from === "contact" || items.some((s) => s.email);
-      return fresh200({ name: `${file}.csv`, type: "text/csv", content: row(["Sent", "Page", ...(who ? ["Name", "Email"] : []), ...asked.map((f) => f.label)]) + items.map((s) => row([s.at, s.pageTitle || "", ...(who ? [s.name || "", s.email || ""] : []), ...asked.map((f) => (s.values || {})[f.name])])).join("") });
+      const mail = form.from === "contact" || items.some((s) => s.email);
+      const accounts = form.from === "signed-in" || items.some((s) => s.account);
+      const heads = [...(mail || accounts ? ["Name"] : []), ...(mail ? ["Email"] : []), ...(accounts ? ["Account"] : [])];
+      const whose = (s) => [...(mail || accounts ? [s.name || ""] : []), ...(mail ? [s.email || ""] : []), ...(accounts ? [s.account || ""] : [])];
+      return fresh200({ name: `${file}.csv`, type: "text/csv", content: row(["Sent", "Page", ...heads, ...asked.map((f) => f.label)]) + items.map((s) => row([s.at, s.pageTitle || "", ...whose(s), ...asked.map((f) => (s.values || {})[f.name])])).join("") });
     },
   },
   contracts: {
@@ -484,8 +492,8 @@ export default {
         return {
           title: "Forms",
           sources: [
-            { id: "submissions", title: "Form submissions", private: true, fields: [...start, { name: "form", title: "Form", type: "text" }, ...end, { name: "email", title: "Email", type: "text" }] },
-            ...(await allForms(ctx)).map((f) => ({ id: `f-${f.uuid}`, title: `Form: ${cut(f.title, 100)}`, private: true, fields: [...start, ...end, ...(f.from === "contact" ? [{ name: "email", title: "Email", type: "text" }] : []), ...questions(f).map((q) => ({ name: q.name, title: cut(q.label, 80), type: types[q.type] || "text" }))] })),
+            { id: "submissions", title: "Form submissions", private: true, fields: [...start, { name: "form", title: "Form", type: "text" }, ...end, { name: "email", title: "Email", type: "text" }, { name: "account", title: "Account", type: "text" }] },
+            ...(await allForms(ctx)).map((f) => ({ id: `f-${f.uuid}`, title: `Form: ${cut(f.title, 100)}`, private: true, fields: [...start, ...end, ...(f.from === "contact" ? [{ name: "email", title: "Email", type: "text" }] : []), ...(f.from === "signed-in" ? [{ name: "account", title: "Account", type: "text" }] : []), ...questions(f).map((q) => ({ name: q.name, title: cut(q.label, 80), type: types[q.type] || "text" }))] })),
           ],
         };
       },
@@ -505,7 +513,7 @@ export default {
         const list = newest(await kept(ctx, forms)).filter((s) => byId.has(s.form) && (source === "submissions" || source === `f-${s.form}`));
         return { records: list.map((s) => {
           const form = byId.get(s.form);
-          return { id: s.id, title: nameOf(s, form), form: form.title, created: s.at, page: s.pageTitle || "", email: s.email || "", ...Object.fromEntries(questions(form).map((q) => [q.name, q.type === "number" ? (s.values || {})[q.name] : shown((s.values || {})[q.name])])) };
+          return { id: s.id, title: nameOf(s, form), form: form.title, created: s.at, page: s.pageTitle || "", email: s.email || "", account: s.account || "", ...Object.fromEntries(questions(form).map((q) => [q.name, q.type === "number" ? (s.values || {})[q.name] : shown((s.values || {})[q.name])])) };
         }) };
       },
     },

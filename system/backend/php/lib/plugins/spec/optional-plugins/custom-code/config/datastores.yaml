@@ -1,0 +1,4 @@
+stores:
+  - id: code           # what was saved: travels with the site and is published, as the two files it becomes are
+    scope: site
+    file: code.json

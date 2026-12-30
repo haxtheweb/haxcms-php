@@ -10,6 +10,7 @@
   "sites:read",
   "users:read",
   "users:full",
+  "visitors:identity",
   "userData:read",
   "userData:write",
   "network:egress",

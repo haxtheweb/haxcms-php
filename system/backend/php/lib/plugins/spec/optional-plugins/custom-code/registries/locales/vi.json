@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS và JavaScript tùy chỉnh",
+  "plugin.description": "Thêm CSS và JavaScript riêng của trang web vào mọi trang. Cả khi bật và khi lưu đều yêu cầu bạn xác nhận đó là bạn.",
+  "plugin.staticFallback": "Bản sao tĩnh hiển thị những gì có ở lần xuất bản cuối.",
+  "admin.panel.title": "CSS và JavaScript tùy chỉnh",
+  "admin.panel.group": "Diện mạo",
+  "dashboard.custom-code-menu.label": "CSS và JavaScript tùy chỉnh"
+}

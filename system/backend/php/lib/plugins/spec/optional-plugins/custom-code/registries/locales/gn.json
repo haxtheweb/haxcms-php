@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS ha JavaScript nemba'éva",
+  "plugin.description": "Ombojoapy pe tenda CSS ha JavaScript imba'etéva opaite kuatiaroguére. Remyandy ha reñongatu jave ojerure remoañete haguã ndeha.",
+  "plugin.staticFallback": "Umi kopia oku'e'ỹva ohechauka mba'épa oĩ ypahague ñemoherakuãme.",
+  "admin.panel.title": "CSS ha JavaScript nemba'éva",
+  "admin.panel.group": "Jehechapy",
+  "dashboard.custom-code-menu.label": "CSS ha JavaScript nemba'éva"
+}

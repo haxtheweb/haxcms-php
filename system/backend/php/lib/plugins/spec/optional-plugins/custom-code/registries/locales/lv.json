@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Pielāgots CSS un JavaScript",
+  "plugin.description": "Pievieno vietnes CSS un JavaScript katrai lapai. Gan ieslēdzot, gan saglabājot, jums jāapstiprina, ka tas esat jūs.",
+  "plugin.staticFallback": "Statiskās kopijas rāda to, kas bija pēdējā publicēšanas reizē.",
+  "admin.panel.title": "Pielāgots CSS un JavaScript",
+  "admin.panel.group": "Izskats",
+  "dashboard.custom-code-menu.label": "Pielāgots CSS un JavaScript"
+}

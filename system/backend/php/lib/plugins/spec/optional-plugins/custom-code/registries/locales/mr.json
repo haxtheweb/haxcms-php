@@ -1,0 +1,8 @@
+{
+  "plugin.title": "सानुकूल CSS आणि JavaScript",
+  "plugin.description": "साइटचे स्वतःचे CSS आणि JavaScript प्रत्येक पृष्ठावर जोडते. ते सुरू करताना आणि जतन करताना, दोन्ही वेळी तुम्हीच आहात याची पुष्टी करावी लागते.",
+  "plugin.staticFallback": "स्थिर प्रती शेवटच्या प्रकाशनाच्या वेळी जे होते ते दाखवतात.",
+  "admin.panel.title": "सानुकूल CSS आणि JavaScript",
+  "admin.panel.group": "स्वरूप",
+  "dashboard.custom-code-menu.label": "सानुकूल CSS आणि JavaScript"
+}

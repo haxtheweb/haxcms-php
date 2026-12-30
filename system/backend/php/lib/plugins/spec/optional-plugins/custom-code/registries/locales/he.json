@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS ו-JavaScript מותאמים אישית",
+  "plugin.description": "מוסיף את ה-CSS וה-JavaScript של האתר לכל דף. גם ההפעלה וגם השמירה מבקשות ממך לאשר שזה אכן אתה.",
+  "plugin.staticFallback": "עותקים סטטיים מציגים את מה שהיה בפרסום האחרון.",
+  "admin.panel.title": "CSS ו-JavaScript מותאמים אישית",
+  "admin.panel.group": "מראה",
+  "dashboard.custom-code-menu.label": "CSS ו-JavaScript מותאמים אישית"
+}

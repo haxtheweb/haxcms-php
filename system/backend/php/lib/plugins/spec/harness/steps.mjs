@@ -8,7 +8,7 @@ export async function step(backend, raw, vars = {}) {
   const out = {};
   const execFrom = (backend.execCalls || []).length;
   const fetchFrom = (backend.fetchCalls || []).length;
-  if (s.call) Object.assign(out, await backend.call(s.call.operation, { params: s.call.params || {}, query: s.call.query || {}, body: s.call.body || {}, headers: s.call.headers || {} }, { credentials: s.call.credentials || "both", client: s.call.client || null }));
+  if (s.call) Object.assign(out, await backend.call(s.call.operation, { params: s.call.params || {}, query: s.call.query || {}, body: s.call.body || {}, headers: s.call.headers || {} }, { credentials: s.call.credentials || "both", client: s.call.client || null, reauth: s.call.reauth || null, visitor: s.call.visitor || null }));
   // asset: what GET .../plugins/<id>/assets/<path> would answer (spec/07)
   else if (s.asset) { const r = await backend.asset(s.asset.plugin, s.asset.path); Object.assign(out, { status: r.status, body: r.status === 200 ? { type: r.type } : null }); }
   else if (s.fire) {
@@ -16,8 +16,9 @@ export async function step(backend, raw, vars = {}) {
     const r = await backend.fire(s.fire.hook, s.fire.subject ?? null, { previous: s.fire.previous, entity: s.fire.entity, transaction: tx });
     Object.assign(out, { subject: r.subject, veto: r.veto || null, warnings: r.warnings || [], marks: tx ? tx.marks : backend.currentTx ? backend.currentTx.marks : undefined });
   } else if (s.render) Object.assign(out, await backend.render(s.render.page, s.render));
-  // enable / disable: a plugin id, or { id, options } for its enable choices (spec/03)
-  else if (s.enable) Object.assign(out, typeof s.enable === "string" ? await backend.enable(s.enable) : await backend.enable(s.enable.id, { options: s.enable.options }));
+  // enable / disable: a plugin id, or { id, options } for its enable choices (spec/03); call.reauth and enable.reauth
+  // name the scope of the fresh sign-in check the caller has just passed (spec/05), as a backend's route layer would
+  else if (s.enable) Object.assign(out, typeof s.enable === "string" ? await backend.enable(s.enable) : await backend.enable(s.enable.id, { options: s.enable.options, reauth: s.enable.reauth || null }));
   else if (s.disable) Object.assign(out, typeof s.disable === "string" ? await backend.disable(s.disable) : await backend.disable(s.disable.id, { options: s.disable.options }));
   else if (s.config) Object.assign(out, await backend.saveConfig(s.config.plugin, s.config.values));
   else if (s.upgrade) Object.assign(out, await backend.upgrade(s.upgrade.plugin, s.upgrade.from));

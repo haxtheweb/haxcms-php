@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Anpassad CSS och JavaScript",
+  "plugin.description": "Lägger till webbplatsens egen CSS och JavaScript på varje sida. Både när du slår på det och när du sparar måste du bekräfta att det är du.",
+  "plugin.staticFallback": "Statiska kopior visar det som fanns vid den senaste publiceringen.",
+  "admin.panel.title": "Anpassad CSS och JavaScript",
+  "admin.panel.group": "Utseende",
+  "dashboard.custom-code-menu.label": "Anpassad CSS och JavaScript"
+}

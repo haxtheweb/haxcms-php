@@ -1,0 +1,8 @@
+{
+  "plugin.title": "CSS وJavaScript مخصصان",
+  "plugin.description": "يضيف CSS وJavaScript الخاصين بالموقع إلى كل صفحة. يطلب منك كل من التشغيل والحفظ تأكيد هويتك.",
+  "plugin.staticFallback": "تعرض النسخ الثابتة ما كان موجودًا عند آخر نشر.",
+  "admin.panel.title": "CSS وJavaScript مخصصان",
+  "admin.panel.group": "المظهر",
+  "dashboard.custom-code-menu.label": "CSS وJavaScript مخصصان"
+}

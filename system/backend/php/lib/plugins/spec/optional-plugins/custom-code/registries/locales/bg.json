@@ -1,0 +1,8 @@
+{
+  "plugin.title": "Собствен CSS и JavaScript",
+  "plugin.description": "Добавя собствените CSS и JavaScript на сайта към всяка страница. И включването, и записването изискват да потвърдите, че сте вие.",
+  "plugin.staticFallback": "Статичните копия показват каквото е имало при последното публикуване.",
+  "admin.panel.title": "Собствен CSS и JavaScript",
+  "admin.panel.group": "Външен вид",
+  "dashboard.custom-code-menu.label": "Собствен CSS и JavaScript"
+}

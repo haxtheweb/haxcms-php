@@ -46,6 +46,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       _find: { state: true },
       _picked: { state: true },
       _full: { state: true },
+      _knowsVisitors: { state: true },
       _error: { state: true },
       _busy: { state: true },
       _loading: { state: true },
@@ -63,6 +64,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     this._find = "";
     this._picked = [];
     this._full = false;
+    // whether this site's visitors are signed in, so a form can be from them
+    this._knowsVisitors = false;
     this._error = "";
     this._busy = false;
     this._loading = false;
@@ -123,6 +126,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       from: "Who is it from?",
       fromContact: "Name and email required",
       fromAnonymous: "Anonymous",
+      fromSignedIn: "The person signed in",
       submitLabel: "Button text",
       confirmation: "Message after sending",
       keepDays: "Delete submissions after (days)",
@@ -435,9 +439,10 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   async _load() {
     this._loading = true;
     try {
-      const { forms, kept, most } = await this.pluginHost.call("formsList");
+      const { forms, kept, most, knowsVisitors } = await this.pluginHost.call("formsList");
       this._forms = forms;
       this._full = kept >= most;
+      this._knowsVisitors = knowsVisitors === true;
     } catch (e) {
       this._error = e.message;
     }
@@ -784,7 +789,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         <div class="form">
           ${this._field("text", this.t.title, form.title, (title) => this._set({ title: title || "" }), { required: true })}
           ${this._field("textarea", this.t.description, form.description, (description) => this._set({ description: description || "" }))}
-          ${this._field("select", this.t.from, form.from, (from) => from && this._set({ from }), { options: [{ value: "contact", text: this.t.fromContact }, { value: "anonymous", text: this.t.fromAnonymous }] })}
+          ${this._field("select", this.t.from, form.from, (from) => from && this._set({ from }), { options: [{ value: "contact", text: this.t.fromContact }, { value: "anonymous", text: this.t.fromAnonymous }, ...(this._knowsVisitors || form.from === "signed-in" ? [{ value: "signed-in", text: this.t.fromSignedIn }] : [])] })}
           <div class="group" role="group" aria-labelledby="questions">
             <h5 id="questions">${this.t.questions}</h5>
             ${form.fields.map((q, at) => this._renderQuestion(q, at))}
@@ -822,11 +827,12 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       <div class="what">
         ${s.name ? html`<strong>${s.name}</strong>` : nothing}
         ${s.email ? html`<a href="mailto:${s.email.split("@").map(encodeURIComponent).join("@")}">${s.email}</a>` : nothing}
+        ${s.account && s.account !== s.name ? html`<span>${s.account}</span>` : nothing}
         <div class="muted"><time datetime="${s.at}">${this._when(s.at)}</time>${s.pageTitle ? ` · ${s.pageTitle}` : ""}</div>
         <dl>${answered.map((q) => html`<dt>${q.label}</dt><dd>${said(s.values[q.name])}</dd>`)}</dl>
       </div>
-      ${s.email ? html`<div class="actions">${this._button(HaxUiAdminIcons.delete, this.t.deletePerson, () => { this._confirm = `person ${s.id}`; }, { kind: "danger", name: s.name })}</div>` : nothing}
-      ${this._confirm === `person ${s.id}` ? this._ask(fill(this.t.confirmPerson, { email: s.email }), this.t.delete, () => this._deleteSent({ email: s.email })) : nothing}
+      ${s.email || s.account ? html`<div class="actions">${this._button(HaxUiAdminIcons.delete, this.t.deletePerson, () => { this._confirm = `person ${s.id}`; }, { kind: "danger", name: s.name })}</div>` : nothing}
+      ${this._confirm === `person ${s.id}` ? this._ask(fill(this.t.confirmPerson, { email: s.email || s.name }), this.t.delete, () => this._deleteSent(s.email ? { email: s.email } : { account: s.account })) : nothing}
     </li>`;
   }
 

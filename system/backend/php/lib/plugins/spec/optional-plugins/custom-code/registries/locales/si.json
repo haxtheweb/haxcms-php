@@ -1,0 +1,8 @@
+{
+  "plugin.title": "අභිරුචි CSS සහ JavaScript",
+  "plugin.description": "අඩවියේම CSS සහ JavaScript සෑම පිටුවකටම එක් කරයි. සක්‍රිය කිරීම සහ සුරැකීම යන දෙකම මේ ඔබ බව තහවුරු කරන ලෙස ඉල්ලයි.",
+  "plugin.staticFallback": "ස්ථිතික පිටපත් අවසන් ප්‍රකාශනයේදී තිබූ දේ පෙන්වයි.",
+  "admin.panel.title": "අභිරුචි CSS සහ JavaScript",
+  "admin.panel.group": "පෙනුම",
+  "dashboard.custom-code-menu.label": "අභිරුචි CSS සහ JavaScript"
+}
