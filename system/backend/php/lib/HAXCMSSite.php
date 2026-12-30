@@ -44,6 +44,7 @@ class HAXCMSSite
     // haxtheweb/issues#3116: when true, the next gitCommit() supplies a placeholder git identity if none is configured
     public $basePath = '/';
     public $lastPathLookupMiss = false;
+    private $lastPathLookup = ''; // the path loadNodeByLocation last looked for, inside the site
     // haxtheweb/issues#3293: saveOutline's OutlineIndex while it runs
     public $outlineIndex = null;
     /**
@@ -4831,7 +4832,7 @@ class HAXCMSSite
           $webSiteNode['keywords'] = implode(', ', $webSiteKeywords);
         }
         $searchTargetUrl = SanitizeContent::sanitizeURLValue(
-          rtrim((string) $siteUrlForStructuredData, '/') . '/x/search?search={search_term_string}',
+          rtrim((string) $siteUrlForStructuredData, '/') . '/x/displays/search?search={search_term_string}',
           ''
         );
         if ($searchTargetUrl != '') {
@@ -4985,6 +4986,11 @@ class HAXCMSSite
       $GLOBALS['HAXCMS']->dispatchEvent('haxcms-site-metadata', $metadata);
       return $metadata;
     }
+    /** Was the last path looked up one the front end draws itself (x/displays/search)? */
+    public function isInternalRouteRequest() {
+      include_once __DIR__ . '/HAXCMSInternalRoutes.php';
+      return HAXCMSInternalRoutes::has($this->lastPathLookup);
+    }
     /**
      * Load a node based on a path
      * @var $path the path to try loading based on or search for the active from address
@@ -5008,6 +5014,7 @@ class HAXCMSSite
         } else {
           $opPath = trim($path, '/');
         }
+        $this->lastPathLookup = $opPath;
         $path .= "/index.html";
         // failsafe in case someone had closing /
         $path = 'pages/' . ltrim(str_replace('//', '/', $path), '/');

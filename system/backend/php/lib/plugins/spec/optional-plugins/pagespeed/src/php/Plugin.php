@@ -33,7 +33,7 @@ class PagespeedPlugin {
    * @return array  results: audit.pagespeed: status, reason?, checkedAt, findings, summary?
    */
   public function insightsCheckCheck($ctx, $input) {
-    $url = (string) (($input['url'] ?? '') ?: ($ctx->site['url'] ?? ''));
+    $url = (string) (($input['url'] ?? '') ?: (($ctx->site['hasUrl'] ?? true) ? $ctx->site['url'] : ''));
     if (!preg_match(self::ADDRESS, $url)) { return self::answer(self::none('no-address')); }
     if (($input['fresh'] ?? null) !== true) {
       $saved = $ctx->storage->read('last');

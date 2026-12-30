@@ -2,5 +2,7 @@
   "plugin.title": "Glossário",
   "plugin.description": "Mantém um glossário do site e explica cada termo na primeira vez em que ele aparece em uma página.",
   "plugin.staticFallback": "As páginas publicadas levam cada definição dentro da própria página; só a edição do glossário exige o servidor.",
+  "admin.panel.title": "Glossário",
+  "admin.panel.group": "Conteúdo",
   "cli.list.summary": "Listar o glossário do site"
 }

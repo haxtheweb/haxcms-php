@@ -381,6 +381,58 @@ class SiteImportPluginTest extends TestCase
         return gzencode($tar . str_repeat("\0", 1024));
     }
 
+    /** @param array<string, string> $entries */
+    private function zipOf(array $entries): string
+    {
+        $path = tempnam(sys_get_temp_dir(), 'hxz');
+        $zip = new ZipArchive();
+        $zip->open($path, ZipArchive::OVERWRITE);
+        foreach ($entries as $name => $bytes) {
+            $zip->addFromString($name, $bytes);
+        }
+        $zip->close();
+        $bytes = (string) file_get_contents($path);
+        unlink($path);
+        return $bytes;
+    }
+
+    /** haxtheweb/issues#3585: a Notion export is a zip of zips, and core copies files out of the inner ones */
+    public function testAnArchiveInTheArchiveIsReadAndCopiedOutOfLikeOne(): void
+    {
+        $left = function () {
+            return count((array) glob(sys_get_temp_dir() . '/hax-archive-*'));
+        };
+        $before = $left();
+        $photo = random_bytes(300 * 1024);
+        $path = tempnam(sys_get_temp_dir(), 'hxz');
+        file_put_contents($path, $this->zipOf(['Part-1.zip' => $this->zipOf(['a.md' => '# A', 'a.jpg' => $photo]), 'in.tgz' => $this->tarGz(['b.jpg' => 'two']), 'top.jpg' => 'top', 'bad.zip' => 'no']));
+        $handle = HAXCMSPluginEngine::registerUpload($path);
+        try {
+            $ctx = new HAXCMSPluginCtxArchive();
+            $file = ['name' => 'a.zip', 'upload' => $handle];
+            $this->assertSame(['a.md' => '# A'], $ctx->read($file + ['inside' => 'Part-1.zip'], ['match' => '\.md$']));
+            $this->assertSame(['b.jpg' => 3], $ctx->list($file + ['inside' => 'in.tgz']));
+            $this->assertCount(4, $ctx->list($file));
+            $staged = haxcmsImportStageArchiveEntries($path, [['entry' => 'b.jpg', 'inside' => 'in.tgz', 'name' => 'b.jpg'], ['entry' => 'top.jpg', 'name' => 't.jpg'], ['entry' => 'a.jpg', 'inside' => 'Part-1.zip', 'name' => 'a.jpg'], ['entry' => 'gone.jpg', 'inside' => 'Part-1.zip', 'name' => 'g.jpg'], ['entry' => 'x.jpg', 'inside' => 'bad.zip', 'name' => 'x.jpg'], ['entry' => 'x.jpg', 'inside' => 'none.zip', 'name' => 'y.jpg']]);
+            $this->assertSame(['two', 'top', $photo], array_map(function ($i) use ($staged) {
+                return file_get_contents($staged[$i]['path']);
+            }, [0, 1, 2]));
+            $this->assertSame([['problem' => 'the archive has no entry gone.jpg'], ['problem' => 'not a zip archive'], ['problem' => 'the archive has no entry none.zip']], array_slice($staged, 3));
+            foreach ([0, 1, 2] as $i) {
+                unlink($staged[$i]['path']);
+            }
+            // an importer's answer as core takes it
+            [$files, $warnings] = haxcmsImportPluginFiles([['path' => 'files/a.jpg', 'entry' => 'a.jpg', 'inside' => 'Part-1.zip'], ['path' => 'files/n.jpg', 'entry' => 'a.jpg']], $path);
+            $this->assertSame(['a.jpg'], array_keys($files));
+            $this->assertSame('n.jpg', $warnings[0]['file']);
+            unlink($files['a.jpg']);
+        } finally {
+            HAXCMSPluginEngine::forgetUpload($handle);
+            @unlink($path);
+        }
+        $this->assertSame($before, $left(), 'no temporary copy is left behind');
+    }
+
     /** haxtheweb/issues#3585: a Moodle backup is one of these, and core copies its files out in one pass */
     public function testAGzippedTarIsReadListedAndCopiedOutOfLikeAZip(): void
     {
@@ -572,6 +624,26 @@ class SiteImportPluginTest extends TestCase
         // images are left as addresses for createSite to fetch
         $this->assertSame('https://www.garden.example/wp-content/uploads/2024/05/gate.jpg', $data['files']['2024/05/gate.jpg']);
         $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
+    }
+
+    /** haxtheweb/issues#3585: a gzipped tar as an upload, its files copied out of it */
+    public function testAMoodleBackupIsReadFromTheSavedUploadAndItsFilesCopiedOutOfIt(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->spec . '/optional-plugins/importer-moodle');
+        HAXCMSPluginSystem::reset();
+        $mbz = (string) file_get_contents($this->spec . '/optional-plugins/importer-moodle/tests/fixtures/water-and-rock.mbz');
+        $this->upload('backup-moodle2-course-3.mbz', $mbz);
+        $count = $this->inspect('moodle');
+        $this->assertSame(['page' => 5, 'assignment' => 1, 'discussion' => 1, 'quiz' => 1, 'link' => 2, 'files' => 7], $count['data']['kinds'], json_encode($count));
+        $this->upload('backup-moodle2-course-3.mbz', $mbz);
+        $data = $this->import('moodle', [])['data'];
+        $this->assertSame(['Water & Rock', 'Rivers', 'Draw a river'], array_slice(array_column($data['items'], 'title'), 0, 3), json_encode($data));
+        $this->assertCount(7, $data['files']);
+        $this->assertSame("day,level\n1,2\n", file_get_contents($data['files']['data/levels.csv']));
+        $this->assertSame(0, HAXCMSPluginEngine::uploadCount(), 'the upload handles are forgotten');
+        foreach ($data['files'] as $staged) {
+            unlink($staged);
+        }
     }
 
     public function testTheSiteNameAnUploadGives(): void

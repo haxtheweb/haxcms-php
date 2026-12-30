@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Importa da Moodle (.mbz)",
+  "plugin.description": "Trasforma il backup di un corso Moodle in un nuovo sito, con le sue pagine, i quiz e i file."
+}

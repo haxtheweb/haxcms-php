@@ -2,5 +2,7 @@
   "plugin.title": "Woordelys",
   "plugin.description": "Hou 'n woordelys vir die webwerf by en verduidelik elke term waar dit die eerste keer op 'n bladsy verskyn.",
   "plugin.staticFallback": "Gepubliseerde bladsye bevat elke definisie binne die bladsy; slegs om die woordelys te redigeer is die bediener nodig.",
+  "admin.panel.title": "Woordelys",
+  "admin.panel.group": "Inhoud",
   "cli.list.summary": "Lys die webwerf se woordelys"
 }

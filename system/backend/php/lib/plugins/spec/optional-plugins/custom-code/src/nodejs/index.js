@@ -102,14 +102,15 @@ export default {
      * Implements operation customCodeGet.
      *
      * What the editor opens with: both parts as saved, when they were saved, the size a part is held to, and the
-     * address that opens the site with the code left off.
+     * address that opens the site with the code left off. It is relative to the site the editor is open on: a site
+     * needs no Domain for it, and one that has a Domain is opened where the person is signed in.
      *
      * @param {object} ctx
      * @returns {Promise<object>}  { css, js, updated, maxBytes, off }
      */
     async customCodeGet(ctx) {
       const code = await saved(ctx);
-      return { css: code.css, js: code.js, updated: code.updated, maxBytes: MAX_BYTES, off: `${ctx.site.url}?custom-code=off` };
+      return { css: code.css, js: code.js, updated: code.updated, maxBytes: MAX_BYTES, off: "?custom-code=off" };
     },
 
     /**

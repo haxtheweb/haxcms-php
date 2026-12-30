@@ -1,0 +1,460 @@
+- id: importer-moodle-001
+  title: "a course becomes a site: sections, what is in them, and what they lead to, in the course's order"
+  given: "tests/fixtures/water-and-rock.mbz: a weekly course of seven sections (one hidden, one with a date on it, one inside another, one empty), every kind of activity, a hidden link, and what a real backup also holds about people"
+  when: "core calls import.platform convert on importer-moodle with the saved upload"
+  then: "a page per section and activity with its content, links to the new pages and files; what was hidden or had a condition is unpublished; nothing of a person is anywhere"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [{ file: tests/fixtures/water-and-rock.mbz, asUpload: true }] } }
+        expect:
+          body:
+            - result:
+                title: Water & Rock
+                site:
+                  description: How the land was made.
+                items:
+                  - id: item-1
+                    title: Water & Rock
+                    slug: water-rock
+                    parent: null
+                    order: 0
+                    content: |-
+                      <p>Welcome! Read <a href="rivers/what-a-river-does">What a river does</a> first.</p>
+                      <video-player source="https://www.youtube.com/watch?v=abcDEF12345"></video-player>
+                      <p>A film.</p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-2
+                    title: Rivers
+                    slug: rivers
+                    parent: null
+                    order: 1
+                    content: |-
+                      <p>Start with <media-image source="files/map.png" alt="A map"></media-image></p>
+                      <p><a href="files/sheet.pdf">Work sheet</a></p>
+                      <p>Print it.</p>
+                      <h2>Photos and data</h2>
+                      <ul><li><a href="files/data/levels.csv">data/levels.csv</a></li><li><a href="files/map-2.png">map.png</a></li></ul>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-3
+                    title: Draw a river
+                    slug: rivers/draw-a-river
+                    parent: item-2
+                    order: 0
+                    content: |-
+                      <p>Draw one.</p>
+                      <p>Use a pencil.</p>
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 5
+                        type: assign
+                  - id: item-4
+                    title: What a river does
+                    slug: rivers/what-a-river-does
+                    parent: item-2
+                    order: 1
+                    content: |-
+                      <h3>It carries</h3>
+                      <p>See <a href="rivers/river-book/sources/silt">silt</a>, <a href="files/sheet.pdf">the sheet</a>, the game, <a href="week-2">week two</a>, <a href="https://moodle.school.example/user/profile.php?id=7">the author</a> and a lost file.</p>
+                      <media-image source="files/big-river.png" alt="A &quot;big&quot; river"></media-image>
+                      <video-player source="files/flow.mp4"></video-player>
+                      <p>End</p>
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 4
+                        type: page
+                      created: 1700000000
+                      updated: 1700005000
+                      tags:
+                        - Rivers
+                        - Erosion
+                  - id: item-5
+                    title: River book
+                    slug: rivers/river-book
+                    parent: item-2
+                    order: 2
+                    content: <p></p>
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 6
+                        type: book
+                  - id: item-6
+                    title: Sources
+                    slug: rivers/river-book/sources
+                    parent: item-5
+                    order: 0
+                    content: <p>Where it <a href="#top">starts</a>.</p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-7
+                    title: Silt
+                    slug: rivers/river-book/sources/silt
+                    parent: item-6
+                    order: 0
+                    content: |-
+                      <p>Fine<br>
+                      mud</p>
+                      <p>and sand</p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-8
+                    title: Teacher's notes
+                    slug: rivers/river-book/teacher-s-notes
+                    parent: item-5
+                    order: 1
+                    content: <p>Not yet.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-9
+                    title: Extra reading
+                    slug: rivers/extra-reading
+                    parent: item-2
+                    order: 3
+                    content: <p></p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-10
+                    title: 庭
+                    slug: rivers/extra-reading/page-17
+                    parent: item-9
+                    order: 0
+                    content: <p># Typed *plain*</p>
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 17
+                        type: page
+                  - id: item-11
+                    title: "Hidden: Rivers"
+                    slug: rivers/hidden-rivers
+                    parent: item-2
+                    order: 4
+                    content: <p><a href="https://answers.example/?a=1&amp;b=2">The answers</a></p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-12
+                    title: Week 2
+                    slug: week-2
+                    parent: null
+                    order: 2
+                    content: <p></p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-13
+                    title: Down the river
+                    slug: week-2/down-the-river
+                    parent: item-12
+                    order: 0
+                    content: <p>A walk.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                      moodle:
+                        id: 11
+                        type: lesson
+                  - id: item-14
+                    title: The spring
+                    slug: week-2/down-the-river/the-spring
+                    parent: item-13
+                    order: 0
+                    content: <p>It starts small.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-15
+                    title: Check
+                    slug: week-2/down-the-river/check
+                    parent: item-13
+                    order: 1
+                    content: <multiple-choice question="What did you see?" single-option><input type="checkbox" value="A camel"><input type="checkbox" value="A heron" data-correct="true"></multiple-choice>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-16
+                    title: Write
+                    slug: week-2/down-the-river/write
+                    parent: item-13
+                    order: 2
+                    content: <p>Write about it.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                  - id: item-17
+                    title: Words
+                    slug: week-2/words
+                    parent: item-12
+                    order: 1
+                    content: |-
+                      <h2>Delta</h2>
+                      <p>Where it ends.</p>
+                      <h2>Silt</h2>
+                      <p>Fine mud.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                      moodle:
+                        id: 12
+                        type: glossary
+                  - id: item-18
+                    title: Week 3
+                    slug: week-3
+                    parent: null
+                    order: 3
+                    content: <p></p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-19
+                    title: Rock quiz
+                    slug: week-3/rock-quiz
+                    parent: item-18
+                    order: 0
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 13
+                        type: quiz
+                      hideInMenu: true
+                  - id: item-20
+                    title: Ask about rocks
+                    slug: week-3/ask-about-rocks
+                    parent: item-18
+                    order: 1
+                    content: <p>Ask here.</p>
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 14
+                        type: forum
+                  - id: item-21
+                    title: After the exam
+                    slug: after-the-exam
+                    parent: null
+                    order: 4
+                    content: <p>The answers.</p>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                files:
+                  - path: files/sheet.pdf
+                    entry: files/86/86584a3e311e4ebf50eb7118b3ec61e867853b52
+                  - path: files/map.png
+                    entry: files/4a/4a5eb7171b58e08a6881721e3b43d5a44419a2be
+                  - path: files/data/levels.csv
+                    entry: files/68/684912b0a51cd702b33bfa87d520e09bc747bff2
+                  - path: files/map-2.png
+                    entry: files/3a/3ae98bac6f11b5361e688c5ddc06f7806f76a366
+                  - path: files/big-river.png
+                    entry: files/4f/4f7229db2b4c322b1d1f203759f1158092e5558a
+                  - path: files/flow.mp4
+                    entry: files/8a/8a437895456bb31fdb798cc1b85af4b4c4b98433
+                  - path: files/rock.png
+                    entry: files/ec/eccc3d9120069a991ea93a73448ce4a6ace939f4
+                stats:
+                  release: "4.5"
+                  kinds:
+                    page: 5
+                    assignment: 1
+                    discussion: 1
+                    quiz: 1
+                    link: 2
+                  files: 7
+                  unpublished: 9
+                  links:
+                    pages: 4
+                    files: 4
+                    unresolved: 1
+                    missingFiles: 1
+                    oldSite: 1
+                  questions:
+                    converted: 12
+                    unconverted:
+                      essay: 2
+                      random: 1
+                    random: 2
+                    missing: 1
+                    unused: 2
+                  skipped:
+                    announcement: 1
+                    h5pactivity: 1
+                    wiki: 1
+                  refused:
+                    exe: 1
+                  markdown: 1
+                  people: true
+          fetch: { count: 0 }
+          notContains: [Sam Student, sam.student, students.example, ada.teacher, Ada Teacher, sam-river, sam-diary, Key for graders, alert(1), onclick, yui_, no-overflow, img-fluid, PLUGINFILE, "$@"]
+- id: importer-moodle-002
+  title: "quiz questions become question elements; what has none keeps its prompt"
+  given: "the Rock quiz: fifteen slots with eleven kinds of question, two drawn at random, one asking for a tag no question has, one naming a question that is not in the backup"
+  when: "convert, asked for quizzes only"
+  then: "one element each, in order, with feedback; a random slot gets a question the quiz does not use yet; sections stay and other activities do not come"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { include: [quiz], files: [{ file: tests/fixtures/water-and-rock.mbz }] } }
+        expect:
+          body:
+            - result:
+                items:
+                  - title: Water & Rock
+                  - title: Rivers
+                  - title: Extra reading
+                  - title: Week 3
+                  - title: Rock quiz
+                    parent: item-4
+                    metadata:
+                      sourceType: moodle
+                      moodle:
+                        id: 13
+                        type: quiz
+                      hideInMenu: true
+                    content: |-
+                      <p>Good luck.</p>
+                      <multiple-choice question="Which rock floats?" single-option><div slot="content"><p>Which rock <em>floats</em>?</p>
+                      <media-image source="files/rock.png" alt="A rock"></media-image></div><div slot="feedbackCorrect"><p>Yes.</p>
+                      <p>Pumice is full of holes.</p></div><div slot="feedbackIncorrect"><p>No.</p>
+                      <p>Pumice is full of holes.</p></div><input type="checkbox" value="Granite"><input type="checkbox" value="Pumice" data-correct="true"><input type="checkbox" value="Slate &amp; shale"></multiple-choice>
+                      <multiple-choice question="Which are igneous?"><input type="checkbox" value="Basalt" data-correct="true"><input type="checkbox" value="Chalk"><input type="checkbox" value="Granite" data-correct="true"></multiple-choice>
+                      <true-false-question question="Chalk is a rock."><div slot="feedbackCorrect"><p>Right.</p></div><div slot="feedbackIncorrect"><p>It is.</p></div><input type="checkbox" value="True" data-correct="true"><input type="checkbox" value="False"></true-false-question>
+                      <short-answer-question question="Frozen water?"><div slot="feedbackIncorrect"><p>Think cold.</p></div><input type="checkbox" value="ice" data-correct="true"><input type="checkbox" value="Ice" data-correct="true"></short-answer-question>
+                      <numeric-question question="At what °C does water boil?" tolerance="0.5" tolerance-type="absolute"><input type="checkbox" value="100" data-correct="true"></numeric-question>
+                      <matching-question question="Match them."><input value="Sand" data-correct="true"><input value="Sandstone"><input value="Mud" data-correct="true"><input value="Shale"></matching-question>
+                      <fill-in-the-blanks question="Choose the right words" statement="Water [flows|burns] and [freezes]."></fill-in-the-blanks>
+                      <fill-in-the-blanks question="Fill in the blanks" statement="Ice melts at [0] degrees and becomes [water|steam]."></fill-in-the-blanks>
+                      <sorting-question question="From soft to hard."><input value="Talc"><input value="Gypsum"><input value="Quartz"></sorting-question>
+                      <p>Tell the story of a pebble.</p>
+                      <h2>Rivers</h2>
+                      <p>Now think about rivers.</p>
+                      <short-answer-question question="Spare one, tagged."><input type="checkbox" value="river" data-correct="true"></short-answer-question>
+                      <short-answer-question question="Spare two."><input type="checkbox" value="lake" data-correct="true"></short-answer-question>
+                  - title: After the exam
+          notContains: [River book, Draw a river, Rock cycle]
+- id: importer-moodle-003
+  title: "the summary before an import counts what comes, and says what does not"
+  given: "the same course"
+  when: "core calls import.platform inspect on importer-moodle"
+  then: "kinds, the outline of titles and warnings; no page content"
+  run:
+    steps:
+      - contract: { name: import.platform, op: inspect, plugin: importer-moodle, input: { files: [{ file: tests/fixtures/water-and-rock.mbz, asUpload: true }] } }
+        expect:
+          body:
+            - result:
+                title: Water & Rock
+                kinds:
+                  page: 5
+                  assignment: 1
+                  discussion: 1
+                  quiz: 1
+                  link: 2
+                  files: 7
+                selectable:
+                  - page
+                  - assignment
+                  - discussion
+                  - quiz
+                  - link
+                outline:
+                  - title: Water & Rock
+                  - title: Rivers
+                    children:
+                      - title: Draw a river
+                      - title: What a river does
+                      - title: River book
+                        children:
+                          - title: Sources
+                            children:
+                              - title: Silt
+                          - title: Teacher's notes
+                      - title: Extra reading
+                        children:
+                          - title: 庭
+                      - title: "Hidden: Rivers"
+                  - title: Week 2
+                    children:
+                      - title: Down the river
+                        children:
+                          - title: The spring
+                          - title: Check
+                          - title: Write
+                      - title: Words
+                  - title: Week 3
+                    children:
+                      - title: Rock quiz
+                      - title: Ask about rocks
+                  - title: After the exam
+                warnings:
+                  - the backup holds details of people (names, submissions, posts, grades); none of them are imported
+                  - "what was hidden from students, or open only to some of them or at some time, comes in unpublished: hidden from visitors, but still in the site's files, so delete what must stay secret (9)"
+                  - "not imported: announcement (1)"
+                  - "not imported: h5pactivity (1)"
+                  - "not imported: wiki (1)"
+                  - questions a quiz drew at random are now the same for everyone, the first ones of their category (2)
+                  - "not converted: question type essay (2)"
+                  - "not converted: question type random (1)"
+                  - questions a quiz names are not in the backup (1)
+                  - questions in the question bank that no quiz uses are left out (2)
+                  - "files of a type HAX does not take: .exe (1)"
+                  - files the course links to are missing (1)
+                  - links with nowhere to go become text (1)
+                  - links that still go to the old site (1)
+                  - text written in Markdown stays as it was typed (1)
+          notContains: [Pumice, data-correct, Sam Student]
+- id: importer-moodle-004
+  title: "a backup of one activity from Moodle 2.6"
+  given: "tests/fixtures/old-quiz.mbz: no sections, questions straight in their category, their order a list of ids, a random question and a date as fields"
+  when: "convert"
+  then: "one page holds the quiz, unpublished for its date, with the drawn question first"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [{ file: tests/fixtures/old-quiz.mbz }] } }
+        expect:
+          body:
+            - result:
+                title: Old course
+                items:
+                  - id: item-1
+                    title: Old course
+                    slug: old-course
+                    parent: null
+                    order: 0
+                    content: <p></p>
+                    metadata:
+                      sourceType: moodle
+                  - id: item-2
+                    title: Old quiz
+                    slug: old-course/old-quiz
+                    parent: item-1
+                    order: 0
+                    content: |-
+                      <short-answer-question question="Drawn?"><input type="checkbox" value="yes" data-correct="true"></short-answer-question>
+                      <true-false-question question="Old one?"><input type="checkbox" value="True" data-correct="true"><input type="checkbox" value="False"></true-false-question>
+                    metadata:
+                      sourceType: moodle
+                      published: false
+                      moodle:
+                        id: 5
+                        type: quiz
+- id: importer-moodle-005
+  title: "a file that is no Moodle backup is refused with the reason"
+  given: "a gzipped tar of something else, a Moodle 1 backup, a file that is no archive, an unknown kind, and no file"
+  when: "convert"
+  then: "{ error } each time"
+  run:
+    steps:
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [{ file: tests/fixtures/not-moodle.mbz }] } }
+        expect: { body: [{ result: { error: "the file is not a Moodle backup (no moodle_backup.xml)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [{ file: tests/fixtures/moodle-1.mbz }] } }
+        expect: { body: [{ result: { error: "the file is a backup from Moodle 1, which this importer does not read; restore it in a newer Moodle and back it up again" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [{ name: a.mbz, data: "aGVsbG8=" }] } }
+        expect: { body: [{ result: { error: "the file could not be read: not a zip archive" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { include: [people], files: [{ file: tests/fixtures/old-quiz.mbz }] } }
+        expect: { body: [{ result: { error: "include names no kind a backup has (page, assignment, discussion, quiz, link)" } }] }
+      - contract: { name: import.platform, op: convert, plugin: importer-moodle, input: { files: [] } }
+        expect: { body: [{ result: { error: "a Moodle backup (.mbz) is required" } }] }

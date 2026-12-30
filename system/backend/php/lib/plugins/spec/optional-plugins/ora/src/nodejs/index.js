@@ -37,7 +37,7 @@ export default {
        */
       async check(ctx, input) {
         const answer = (result) => ({ results: { [NAME]: result } });
-        const url = String((input && input.url) || (ctx.site && ctx.site.url) || "");
+        const url = String((input && input.url) || (ctx.site && ctx.site.hasUrl !== false && ctx.site.url) || "");
         const parts = ADDRESS.exec(url);
         if (!parts) return answer(none("no-address"));
         if ((parts[2] || "/") !== "/") return answer(none("whole-host"));

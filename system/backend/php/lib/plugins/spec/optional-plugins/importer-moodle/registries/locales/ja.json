@@ -1,0 +1,4 @@
+{
+  "plugin.title": "Moodle からインポート (.mbz)",
+  "plugin.description": "Moodle コースのバックアップを、ページ、小テスト、ファイルとともに新しいサイトに変換します。"
+}

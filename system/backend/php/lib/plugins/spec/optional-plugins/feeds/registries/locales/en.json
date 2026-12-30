@@ -1,6 +1,6 @@
 {
   "plugin.title": "RSS and Atom feeds",
-  "plugin.description": "Publishes rss.xml and atom.xml with the newest pages, so readers can follow the site.",
+  "plugin.description": "Publishes rss.xml and atom.xml with the newest pages, so readers can follow the site. Needs the site's Domain (Site Settings).",
   "settings.limit.title": "Pages in the feed",
   "settings.limit.description": "The newest pages by creation date",
   "settings.fullContent.title": "Full page content in Atom",

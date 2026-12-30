@@ -1,0 +1,23 @@
+# Notion export importer: turns the zip Notion makes (HTML, or Markdown & CSV) into a new site
+# (https://github.com/haxtheweb/issues/issues/3585). Implements import.platform; the zip is read by ctx.archive, and core
+# copies the files its pages use out of it, so this plugin reaches no network. People's comments are left out.
+specVersion: "0.1.0"
+id: importer-notion-export   # not importer-notion: core's own Notion import, from a GitHub repository, answers to "notion"
+uuid: e4ebb137-0e1e-4f2b-82b4-1daa6a6a2be4
+title: Import from Notion (.zip)
+description: Turns a Notion export into a new site, with its pages, databases and files.
+version: 0.1.0
+enableScopes: [system]   # turned on for the whole deployment only: it adds to the workbench, where sites are made (spec/03)
+category: integration
+icon: icons:file-upload
+tags: [import, notion, migration]
+docs: { readme: README.md, agents: AGENTS.md }
+core: true
+license: Apache-2.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+implements:
+  - { name: import.platform, input: [upload], uploads: [.zip] }
+staticCapable: false

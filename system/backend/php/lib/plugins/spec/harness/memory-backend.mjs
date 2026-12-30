@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync, spawn } from "node:child_process";
 import { inflateRawSync } from "node:zlib";
 import { createHash } from "node:crypto";
+import { isGzip, scanTarGz } from "./tar.mjs";
 import { parse } from "yaml";
 import { validateManifest } from "../scripts/manifest-schema.mjs";
 import { backendNeeds, targetFit, targetSummary, TARGETS } from "../scripts/backend-needs.mjs";
@@ -79,7 +80,7 @@ export function outlineFromHtml(html, { method = "site", parentId = null, titleV
   }
   return items;
 }
-// ctx.archive (spec/13): a bounded zip reader core owns, so importers of docx, pptx, xlsx and site exports do not each
+// ctx.archive (spec/13): a bounded reader of zips, and of gzipped tars (tar.mjs), core owns, so importers of docx, pptx, xlsx and site exports do not each
 // ship their own (and their own zip-bomb mistakes). An archive is a base64 string, a file entry from input.files
 // ({ name, data } or { name, upload }), or a path on disk (core's own use). An upload is read from the file core
 // saved it to, a part at a time, so the archive is never held in memory as a whole (haxtheweb/issues/3493).
@@ -246,22 +247,23 @@ export function listZip(source, { match = ".*", maxEntries = ZIP_LIMITS.maxEntri
  * renamed, when its relative path climbs out of `to`, is absolute, uses a backslash, has a part starting with a dot,
  * carries an extension a server may run, or uses a character a site file may not (spec/13, archive.extract).
  */
-export function planZipExtract(source, to, { match = ".*", maxEntries = ZIP_LIMITS.maxEntries, maxTotalBytes = ZIP_LIMITS.maxExtractBytes } = {}) {
+export function planZipExtract(source, to, opts = {}) {
   const r = zipReader(source);
-  try {
-    const re = new RegExp(match);
-    const write = [], skipped = [];
-    let total = 0;
-    for (const e of zipIndex(r, maxEntries)) {
-      if (!re.test(e.name)) continue;
-      const reason = extractRefusal(e.name);
-      if (reason) { skipped.push({ entry: e.name, reason }); continue; }
-      total += e.usize;
-      if (total > maxTotalBytes) throw new Error(`zip archive expands beyond ${maxTotalBytes} bytes`);
-      write.push({ entry: e.name, path: `${to}/${e.name}`, size: e.usize });
-    }
-    return { write, skipped };
-  } finally { r.close(); }
+  try { return planExtract(zipIndex(r, opts.maxEntries ?? ZIP_LIMITS.maxEntries), to, opts); } finally { r.close(); }
+}
+function planExtract(entries, to, { match = ".*", maxTotalBytes = ZIP_LIMITS.maxExtractBytes } = {}, kind = "zip") {
+  const re = new RegExp(match);
+  const write = [], skipped = [];
+  let total = 0;
+  for (const e of entries) {
+    if (!re.test(e.name)) continue;
+    const reason = extractRefusal(e.name);
+    if (reason) { skipped.push({ entry: e.name, reason }); continue; }
+    total += e.usize;
+    if (total > maxTotalBytes) throw new Error(`${kind} archive expands beyond ${maxTotalBytes} bytes`);
+    write.push({ entry: e.name, path: `${to}/${e.name}`, size: e.usize });
+  }
+  return { write, skipped };
 }
 
 /** Why an entry may not become a site file (null when it may). */
@@ -281,11 +283,13 @@ function extractRefusal(name) {
  * inflated a part at a time, so a large file never sits in memory. The same guards as archive.read, and the bytes
  * written are counted against the entry's stated size. Resolves to the number of bytes written.
  */
-export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIMITS.maxEntries, maxEntryBytes, maxRatio } = {}) {
+export async function extractZipEntry(source, name, dest, opts = {}) {
   const r = zipReader(source);
+  try { return await writeZipEntry(r, zipIndex(r, opts.maxEntries ?? ZIP_LIMITS.maxEntries).find((x) => x.name === name), name, dest, opts); } finally { r.close(); }
+}
+async function writeZipEntry(r, e, name, dest, { maxEntryBytes, maxRatio } = {}) {
   let fd = null;
   try {
-    const e = zipIndex(r, maxEntries).find((x) => x.name === name);
     if (!e) throw new Error(`the archive has no entry ${name}`);
     guardEntry(e, { maxEntryBytes, maxRatio });
     const { openSync: open, writeSync: write } = await import("node:fs");
@@ -324,9 +328,125 @@ export async function extractZipEntry(source, name, dest, { maxEntries = ZIP_LIM
     return written;
   } finally {
     if (fd !== null) { const { closeSync: close } = await import("node:fs"); try { close(fd); } catch { /* closed already */ } }
-    r.close();
   }
 }
+/**
+ * ctx.archive for either kind of archive: `zip(source)` answers for a zip, `tar(reader, opts)` for a gzipped tar. Which
+ * one a file is comes from its first bytes, never its name.
+ */
+async function eitherArchive(source, opts, zip, tar) {
+  const r = zipReader(source);
+  try {
+    if (!isGzip(r)) return await zip();
+    return await tar(r, { maxEntries: opts.maxEntries ?? ZIP_LIMITS.maxEntries, maxRatio: opts.maxRatio ?? ZIP_LIMITS.maxRatio });
+  } finally { r.close(); }
+}
+const guardTarEntry = (e, opts) => { const max = opts.maxEntryBytes ?? ZIP_LIMITS.maxEntryBytes; if (e.size > max) throw new Error(`tar entry ${e.name} is larger than ${max} bytes`); };
+
+/**
+ * An archive kept in another one (a Notion export is a zip of zips): `inside` is the path of its entry in `source`. It is
+ * copied to a temporary file under the same per-entry guards as any entry, given to `run`, and removed. One level: what
+ * `run` reads there is never opened as an archive in turn. Without `inside`, `run` gets the source as it is.
+ */
+export async function insideArchive(source, inside, opts, run) {
+  if (inside === undefined || inside === null) return run(source);
+  if (typeof inside !== "string" || inside === "") throw new Error("inside is the path of an archive in the archive");
+  // a browser's file system starts without a folder for temporary files
+  mkdirSync(tmpdir(), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), "hax-archive-"));
+  try {
+    const dest = join(dir, "inner");
+    const [done] = await extractArchiveEntries(source, [{ entry: inside, dest }], opts);
+    if (done.problem !== undefined) throw new Error(done.problem);
+    return await run({ path: dest });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+/** ctx.archive.read: { path: utf8 text } (or base64 with binary) for entries whose path matches `match`. */
+export function readArchive(source, opts = {}) {
+  return eitherArchive(source, opts, () => readZip(source, opts), async (r, limits) => {
+    const re = new RegExp(opts.match ?? ".*");
+    const maxBytes = opts.maxBytes ?? ZIP_LIMITS.maxBytes;
+    const out = {};
+    let total = 0;
+    await scanTarGz(r, (e) => {
+      if (!re.test(e.name)) return null;
+      guardTarEntry(e, opts);
+      total += e.size;
+      if (total > maxBytes) throw new Error(`tar archive expands beyond ${maxBytes} bytes`);
+      const parts = [];
+      return (part) => { if (part) parts.push(Buffer.from(part)); else out[e.name] = Buffer.concat(parts).toString(opts.binary ? "base64" : "utf8"); };
+    }, limits);
+    return out;
+  });
+}
+
+const tarIndex = async (r, limits) => { const out = []; await scanTarGz(r, (e) => { out.push({ name: e.name, usize: e.size }); return null; }, limits); return out; };
+
+/** ctx.archive.list: { path: expanded size } for entries whose path matches `match`. */
+export function listArchive(source, opts = {}) {
+  return eitherArchive(source, opts, () => listZip(source, opts), async (r, limits) => {
+    const re = new RegExp(opts.match ?? ".*");
+    return Object.fromEntries((await tarIndex(r, limits)).filter((e) => re.test(e.name)).map((e) => [e.name, e.usize]));
+  });
+}
+
+/** planZipExtract for either kind of archive. */
+export function planArchiveExtract(source, to, opts = {}) {
+  return eitherArchive(source, opts, () => planZipExtract(source, to, opts), async (r, limits) => planExtract(await tarIndex(r, limits), to, opts, "tar"));
+}
+
+/**
+ * Several entries of an archive written to disk, `wanted` being [{ entry, dest, inside? }]: core's side of files:
+ * [{ path, entry, inside? }] (import.platform) and of archive.extract. A zip's list of entries, or a gzipped tar, is
+ * read once for all of them, and an archive in the archive (`inside`) is copied out once for all of its entries.
+ * Resolves to one result per wanted entry, in order: { entry, bytes } or { entry, problem }. One that fails does not stop
+ * the others; an archive that can't be read at all is thrown.
+ */
+export async function extractArchiveEntries(source, wanted, opts = {}) {
+  if (wanted.some((w) => w.inside !== undefined && w.inside !== null)) {
+    const out = [];
+    const groups = new Map();
+    wanted.forEach((w, i) => { const key = w.inside ?? null; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(i); });
+    for (const [inside, at] of groups) {
+      let done;
+      try { done = await insideArchive(source, inside, opts, (inner) => extractArchiveEntries(inner, at.map((i) => ({ entry: wanted[i].entry, dest: wanted[i].dest })), opts)); } catch (e) { done = at.map((i) => ({ entry: wanted[i].entry, problem: e.message })); }
+      at.forEach((i, n) => { out[i] = done[n]; });
+    }
+    return out;
+  }
+  return eitherArchive(source, opts, async () => {
+    const out = [];
+    const r = zipReader(source);
+    try {
+      const at = new Map();
+      for (const e of zipIndex(r, opts.maxEntries ?? ZIP_LIMITS.maxEntries)) if (!at.has(e.name)) at.set(e.name, e);
+      for (const { entry, dest } of wanted) { try { out.push({ entry, bytes: await writeZipEntry(r, at.get(entry), entry, dest, opts) }); } catch (e) { out.push({ entry, problem: e.message }); } }
+    } finally { r.close(); }
+    return out;
+  }, async (r, limits) => {
+    const { writeSync: write } = await import("node:fs");
+    const results = wanted.map(({ entry }) => ({ entry, problem: `the archive has no entry ${entry}` }));
+    const at = new Map();
+    wanted.forEach(({ entry }, i) => { if (!at.has(entry)) at.set(entry, []); at.get(entry).push(i); });
+    let open = [];
+    try {
+      await scanTarGz(r, (e) => {
+        const mine = at.get(e.name);
+        if (!mine) return null;
+        at.delete(e.name);
+        try { guardTarEntry(e, opts); open = mine.map((i) => ({ i, fd: openSync(wanted[i].dest, "w") })); } catch (err) { for (const i of mine) results[i] = { entry: e.name, problem: err.message }; return null; }
+        return (part) => {
+          if (part) { for (const o of open) write(o.fd, part); return; }
+          for (const o of open) { closeSync(o.fd); results[o.i] = { entry: e.name, bytes: e.size }; }
+          open = [];
+        };
+      }, { ...limits, stop: () => at.size === 0 });
+    } finally { for (const o of open) { try { closeSync(o.fd); } catch { /* closed already */ } } }
+    return results;
+  });
+}
+
 // implements entries are a name or { name, accepts }
 // a region record (spec/13, region records; the same rules core's region storage keeps): an id core accepts, the
 // fields a region has, a title, which region it goes in and who sees it. Returns what is wrong, or null.
@@ -460,7 +580,7 @@ export function sitePages(site) {
 }
 
 export class MemoryBackend {
-  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false } = {}) {
+  constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false, hasUrl = null } = {}) {
     // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
     // be active here and which run with a caveat
     if (!TARGETS.targets[target]) throw new Error(`unknown target "${target}"; known: ${Object.keys(TARGETS.targets).join(", ")}`);
@@ -479,6 +599,8 @@ export class MemoryBackend {
     this.user = user;
     // whether this site's visitors are people the deployment has signed in (ctx.site.knowsVisitors, spec/05)
     this.knowsVisitors = knowsVisitors === true;
+    // whether ctx.site.url is an address the public can reach: true or false when a test says, else worked out by a host
+    this.hasUrl = typeof hasUrl === "boolean" ? hasUrl : null;
     this.hookTimeout = hookTimeout;
     this.plugins = []; // in cascade order
     this.memory = new Map(); // store contents by key
@@ -888,7 +1010,8 @@ export class MemoryBackend {
     const rec = (this.records.site || {})[this.site.id] || {};
     const domain = rec.metadata && rec.metadata.site && rec.metadata.site.domain;
     const url = String(domain || `https://haxcms.example.invalid/sites/${this.site.name}/`).replace(/\/?$/, "/");
-    return { ...this.site, url, knowsVisitors: this.knowsVisitors === true };
+    // the stand-in address above is for tests; a host that has no address to give says so (spec/13, site)
+    return { ...this.site, url, hasUrl: this.hasUrl !== false, knowsVisitors: this.knowsVisitors === true };
   }
   elements(p) {
     const d = join(p.dir, "registries/elements");
@@ -1367,10 +1490,10 @@ export class MemoryBackend {
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
       // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
       archive: {
-        read: async (source, opts = {}) => readZip(backend.archiveSource(p, source), opts),
-        list: async (source, opts = {}) => listZip(backend.archiveSource(p, source), opts),
+        read: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => readArchive(a, opts)),
+        list: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => listArchive(a, opts)),
         // { to: "files/<folder>", match? } -> { files: { path: bytes }, skipped: [{ entry, reason }] }; needs files:write
-        extract: async (source, opts = {}) => backend.extractToSite(p, backend.archiveSource(p, source), opts),
+        extract: async (source, opts = {}) => insideArchive(backend.archiveSource(p, source), source?.inside, opts, (a) => backend.extractToSite(p, a, opts)),
       },
       // an uploaded file that is no archive, as text (spec/13): the file entry from input.files, { data } or { upload }
       upload: { text: async (source, opts = {}) => readUploadText(source, backend.uploads, opts) },
@@ -1503,14 +1626,18 @@ export class MemoryBackend {
     const to = String(opts.to || "").replace(/^\/+/, "").replace(/\/+$/, "");
     // the folder is held to what a site file's path is (sitePath refuses it otherwise), before anything is read
     this.sitePath(p, `${to}/x`);
-    const plan = planZipExtract(source, to, opts);
+    const plan = await planArchiveExtract(source, to, opts);
     const files = {};
-    for (const w of plan.write) {
+    const wanted = plan.write.map((w) => {
       const full = this.sitePath(p, w.path);
       this.rememberFile(full);
       mkdirSync(dirname(full), { recursive: true });
-      files[w.path] = await extractZipEntry(source, w.entry, full, opts);
-    }
+      return { entry: w.entry, dest: full };
+    });
+    (await extractArchiveEntries(source, wanted, opts)).forEach((done, i) => {
+      if (done.problem !== undefined) throw new Error(done.problem);
+      files[plan.write[i].path] = done.bytes;
+    });
     return { files, skipped: plan.skipped };
   }
   rememberFile(full) {
@@ -1750,7 +1877,7 @@ export class MemoryBackend {
       await this.reload();
       return this;
     }
-    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target, knowsVisitors: this.knowsVisitors });
+    const next = new MemoryBackend({ haxcmsVersion: this.haxcms.version, runtime: this.runtime, site: this.site, user: this.user, hookTimeout: this.hookTimeout, target: this.target, knowsVisitors: this.knowsVisitors, hasUrl: this.hasUrl });
     next.memory = this.memory;
     next.now = this.now;
     next.execFakes = this.execFakes;

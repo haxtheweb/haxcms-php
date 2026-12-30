@@ -21,6 +21,7 @@
           { "$ref": "#/$defs/notice" },
           { "$ref": "#/$defs/stats" },
           { "$ref": "#/$defs/filters" },
+          { "$ref": "#/$defs/form" },
           { "$ref": "#/$defs/table" },
           { "$ref": "#/$defs/actions" },
           { "$ref": "#/$defs/trace" },
@@ -71,7 +72,8 @@
         "property": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
         "title": { "type": "string" },
         "description": { "type": "string" },
-        "inputMethod": { "enum": ["textfield", "select", "number", "boolean"] },
+        "inputMethod": { "enum": ["textfield", "textarea", "select", "number", "boolean"] },
+        "required": { "type": "boolean", "default": false, "description": "form only: the form is not sent while this is empty." },
         "options": { "type": "object", "additionalProperties": { "type": "string" } },
         "multiple": { "type": "boolean", "default": false, "description": "select only: several options can be chosen. The value, in values and in the query, is the chosen option keys joined with commas, so an option key never holds a comma." }
       },
@@ -87,6 +89,68 @@
         "type": { "const": "filters" },
         "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
         "values": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "fields",
+        "operation",
+        "label"
+      ],
+      "description": "Fields and one button that sends them to an operation, to add or change one record. What is typed stays in the browser until then: it is never in the address. After an answer that is not refused the fields go back to values and the screen operation is called again; a refused one keeps what was typed and shows why.",
+      "properties": {
+        "type": {
+          "const": "form"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Tells the screen's forms apart, and a form that changes a record from the one that adds one."
+        },
+        "title": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "body": {
+          "type": "object",
+          "description": "Sent with the fields' values, such as the id of the record being changed."
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+          "description": "Called with the values, by property, in the request body."
+        },
+        "label": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "param": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+          "description": "The query value that opened this form (a table's rowAction). It is cleared once the form is sent, and by the Cancel button the workbench adds."
+        }
       }
     },
     "table": {

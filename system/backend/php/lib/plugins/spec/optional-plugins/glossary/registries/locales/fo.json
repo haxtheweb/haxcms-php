@@ -2,5 +2,7 @@
   "plugin.title": "Orðalisti",
   "plugin.description": "Heldur ein orðalista fyri heimasíðuna og greiðir frá hvørjum heiti, har tað fyrstu ferð sæst á einari síðu.",
   "plugin.staticFallback": "Útgivnar síður hava hvørja frágreiðing inni í síðuni; bert at rætta orðalistan krevur ambætaran.",
+  "admin.panel.title": "Orðalisti",
+  "admin.panel.group": "Innihald",
   "cli.list.summary": "Vís orðalistan hjá heimasíðuni"
 }

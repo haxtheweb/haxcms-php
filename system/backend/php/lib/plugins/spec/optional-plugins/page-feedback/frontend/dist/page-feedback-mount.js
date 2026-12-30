@@ -8,11 +8,18 @@ class PageFeedbackMount extends HTMLElement {
     try { site = JSON.parse(this.getAttribute("data-config")) || {}; } catch (e) { site = {}; }
     this._stop = watchPages(({ id, item, theme }) => {
       const config = JSON.stringify({ ...site, pageId: id });
-      const blocks = Array.from(theme.querySelectorAll("page-feedback"));
+      let blocks = Array.from(theme.querySelectorAll("page-feedback"));
+      // the page's own content, with the server's prompt or the author's block in it, can land after this one was
+      // added: the added one goes, so nobody is asked twice (https://github.com/haxtheweb/issues/issues/3596)
+      const added = blocks.filter((el) => el.hasAttribute("data-added"));
+      const extra = blocks.length > added.length ? added : added.slice(1);
+      extra.forEach((el) => el.remove());
+      blocks = blocks.filter((el) => !extra.includes(el));
       const own = (item.metadata && item.metadata.plugins && item.metadata.plugins["page-feedback"]) || {};
       if (!blocks.length && site.everywhere && own.hide !== true) {
         const el = document.createElement("page-feedback");
         el.setAttribute("data-config", config);
+        el.setAttribute("data-added", "");
         theme.appendChild(el);
         return;
       }

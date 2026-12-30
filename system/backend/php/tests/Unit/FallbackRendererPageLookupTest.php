@@ -158,6 +158,15 @@ class FallbackRendererPageLookupTest extends TestCase
         $this->assertStringNotContainsString('rel="next"', $html);
     }
 
+    public function testAnAddressTheFrontEndDrawsIsNotMissing(): void
+    {
+        $html = $this->render('/site/x/displays/search?search=a', '/site/index.php');
+        $this->assertStringNotContainsString('[STATUS:404]', $html);
+        $this->assertStringNotContainsString('haxcms-page-miss', $html);
+        $this->assertStringContainsString('<title>Lookup test</title>', $html);
+        $this->assertStringContainsString('[STATUS:404]', $this->render('/site/x/nope', '/site/index.php'));
+    }
+
     public function testKnownPageIsNot404(): void
     {
         $html = $this->render('/site/two', '/site/index.php');

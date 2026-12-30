@@ -12,7 +12,7 @@ version: 0.1.0
 enableScopes: [site]   # turned on site by site only (spec/03): one site's code never reaches another
 lifecycle: experimental
 category: developer
-icon: hax:admin-code
+icon: hax:html-code
 tags: [css, javascript, code]
 docs: { readme: README.md, agents: AGENTS.md }
 license: Apache-2.0

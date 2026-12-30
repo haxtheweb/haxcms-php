@@ -2,5 +2,7 @@
   "plugin.title": "Glosārijs",
   "plugin.description": "Uztur vietnes glosāriju un izskaidro katru terminu tur, kur tas lapā parādās pirmo reizi.",
   "plugin.staticFallback": "Publicētajās lapās katra definīcija ir iekļauta pašā lapā; serveris vajadzīgs tikai glosārija rediģēšanai.",
+  "admin.panel.title": "Glosārijs",
+  "admin.panel.group": "Saturs",
   "cli.list.summary": "Parādīt vietnes glosāriju"
 }

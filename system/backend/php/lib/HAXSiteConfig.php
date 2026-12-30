@@ -11,7 +11,7 @@ class HAXSiteConfig {
   public $color;    // color, leveraged for a primary site color to use in loading / accents
   public $name;     // name of the site
   public $pageNotFound = false; // request resolved to shell but not a known page
-  public $pageUnpublished = false; // request resolved to a page that is not published
+  public $pageUnpublished = false; // the shell answers without a page: it is not published, or the front end draws the address itself
   public $scriptNonce = ''; // per-request CSP nonce once startScriptPolicy() ran
   private $pluginRender = null; // the plugins' render stages for this page, when any plugin is on (startPluginRender)
   private $pluginBufferLevel = 0;
@@ -46,6 +46,17 @@ class HAXSiteConfig {
     if (
       isset($this->site) &&
       isset($this->site->lastPathLookupMiss) &&
+      $this->site->lastPathLookupMiss &&
+      method_exists($this->site, 'isInternalRouteRequest') &&
+      $this->site->isInternalRouteRequest()
+    ) {
+      // search, tags and the other addresses the front end draws itself: the
+      // shell with no page, answered 200 and kept out of search results
+      $this->pageUnpublished = true;
+      $this->page = null;
+    } elseif (
+      isset($this->site) &&
+      isset($this->site->lastPathLookupMiss) &&
       $this->site->lastPathLookupMiss
     ) {
       $this->pageNotFound = true;
@@ -59,6 +70,7 @@ class HAXSiteConfig {
     // Mirrors haxcms-nodejs tryServePageVariantRequest.
     if (
       !$this->pageNotFound &&
+      !$this->pageUnpublished &&
       isset($this->site) &&
       method_exists($this->site, 'isPagePublished') &&
       !$this->site->isPagePublished($this->page)
