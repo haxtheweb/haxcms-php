@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Qüestionari",
+  "plugin.description": "Crea qüestionaris que corregeix el servidor i desa qui ha aprovat.",
+  "admin.panel.title": "Qüestionaris",
+  "admin.panel.group": "Contingut",
+  "dashboard.quiz-menu.label": "Qüestionaris"
+}

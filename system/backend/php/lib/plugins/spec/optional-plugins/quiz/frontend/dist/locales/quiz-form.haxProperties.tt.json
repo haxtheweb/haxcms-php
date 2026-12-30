@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Викторина",
+    "description": "Сайт бәяләгән тестны күрсәтә."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Викторина",
+        "description": "Сайт бәяләгән тестны күрсәтә.",
+        "options": {
+          "": "Юк"
+        }
+      }
+    ]
+  }
+}

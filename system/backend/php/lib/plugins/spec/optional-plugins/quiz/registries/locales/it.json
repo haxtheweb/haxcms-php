@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Crea quiz valutati dal server e conserva chi li ha superati.",
+  "admin.panel.title": "Quiz",
+  "admin.panel.group": "Contenuto",
+  "dashboard.quiz-menu.label": "Quiz"
+}

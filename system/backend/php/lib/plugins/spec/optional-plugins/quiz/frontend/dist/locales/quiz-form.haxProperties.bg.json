@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Тест",
+    "description": "Показва тест, който сайтът оценява."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Тест",
+        "description": "Показва тест, който сайтът оценява.",
+        "options": {
+          "": "Няма"
+        }
+      }
+    ]
+  }
+}

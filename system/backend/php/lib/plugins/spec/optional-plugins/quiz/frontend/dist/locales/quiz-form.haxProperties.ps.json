@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "کوېز",
+    "description": "هغه ازموینه ښيي چې وېبپاڼه یې ارزوي."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "کوېز",
+        "description": "هغه ازموینه ښيي چې وېبپاڼه یې ارزوي.",
+        "options": {
+          "": "هیڅ"
+        }
+      }
+    ]
+  }
+}

@@ -32,6 +32,7 @@
   "displayAs": "Exibir como",
   "howMany": "Quantos",
   "letSearch": "Permitir que os visitantes pesquisem",
+  "exportCsv": "Exportar CSV",
   "fields": "Campos que cada registro mostra",
   "filter": "Filtrar",
   "add": "Adicionar",

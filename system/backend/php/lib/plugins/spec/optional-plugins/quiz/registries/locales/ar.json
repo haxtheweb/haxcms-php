@@ -1,0 +1,7 @@
+{
+  "plugin.title": "اختبار قصير",
+  "plugin.description": "ينشئ اختبارات يصححها الخادم ويحتفظ بمن نجح.",
+  "admin.panel.title": "الاختبارات القصيرة",
+  "admin.panel.group": "المحتوى",
+  "dashboard.quiz-menu.label": "الاختبارات القصيرة"
+}

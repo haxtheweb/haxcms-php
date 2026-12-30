@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Cuestionario",
+  "plugin.description": "Crea cuestionarios que cualifica o servidor e garda quen aprobou.",
+  "admin.panel.title": "Cuestionarios",
+  "admin.panel.group": "Contido",
+  "dashboard.quiz-menu.label": "Cuestionarios"
+}

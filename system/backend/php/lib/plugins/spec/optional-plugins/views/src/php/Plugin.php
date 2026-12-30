@@ -79,7 +79,7 @@ class ViewsPlugin {
     $display = $display === '' ? 'collection' : $display;
     if (!in_array($display, self::DISPLAYS, true)) { return $no('"' . $this->cut($display, 40) . '" is not a way to show a view'); }
     $from = is_array($r['sourcePlugin'] ?? null) ? $r['sourcePlugin'] : [];
-    $view = ['uuid' => $this->text($r['uuid'] ?? null), 'title' => $title, 'description' => $this->cut($this->text($r['description'] ?? null), 500), 'source' => $source, 'filters' => $kept, 'sort' => $sort, 'limit' => (int) $limit, 'fields' => array_values(array_unique($fields)), 'display' => $display, 'search' => ($r['search'] ?? false) === true] + (($r['private'] ?? null) === true ? ['private' => true] : []);
+    $view = ['uuid' => $this->text($r['uuid'] ?? null), 'title' => $title, 'description' => $this->cut($this->text($r['description'] ?? null), 500), 'source' => $source, 'filters' => $kept, 'sort' => $sort, 'limit' => (int) $limit, 'fields' => array_values(array_unique($fields)), 'display' => $display, 'search' => ($r['search'] ?? false) === true] + (($r['private'] ?? null) === true ? ['private' => true] : []) + (($r['download'] ?? null) === true ? ['download' => true] : []);
     $id = $this->cut($this->text($from['id'] ?? null), 80);
     if ($id !== '') { $view['sourcePlugin'] = ['id' => $id, 'title' => $this->cut($this->text($from['title'] ?? null), 200) ?: $id]; }
     return ['view' => $view, 'message' => null];
@@ -306,7 +306,7 @@ class ViewsPlugin {
   private function save($ctx, $base, $body) {
     $sent = is_array($body) ? $body : [];
     $next = $base;
-    foreach (['title', 'description', 'source', 'filters', 'sort', 'limit', 'fields', 'display', 'search', 'private'] as $k) { if (array_key_exists($k, $sent)) { $next[$k] = $sent[$k]; } }
+    foreach (['title', 'description', 'source', 'filters', 'sort', 'limit', 'fields', 'display', 'search', 'private', 'download'] as $k) { if (array_key_exists($k, $sent)) { $next[$k] = $sent[$k]; } }
     $c = $this->checked($next);
     if (!$c['view']) { return $this->bad(422, $c['message']); }
     $view = $c['view'];
@@ -372,6 +372,14 @@ class ViewsPlugin {
     if ($ctx->files->readManaged($file) !== $content) { $ctx->files->writeManaged($file, $content); }
   }
   /** entity.before.*: any writer's view is held to the same rules. */
+  /** One row of a spreadsheet. A cell that starts like a formula is kept from being one. */
+  private function row($cells) {
+    return implode(',', array_map(function ($c) {
+      $v = is_array($c) ? implode(', ', $c) : (is_float($c) ? json_encode($c) : (string) $c);
+      if (preg_match('/^[=+\-@\t\r]/', $v) && !preg_match('/^-?\d{1,15}(\.\d{1,6})?$/D', $v)) { $v = "'$v"; }
+      return preg_match('/[",\r\n]/', $v) ? '"' . str_replace('"', '""', $v) . '"' : $v;
+    }, $cells)) . "\r\n";
+  }
   private function guard($ctx) {
     $c = $this->checked($ctx->subject);
     return $c['view'] ? array_merge($ctx->subject, $c['view']) : $ctx->veto($c['message'], 422);
@@ -492,6 +500,28 @@ class ViewsPlugin {
     $results = $this->run($ctx, $view, $source, $this->text($req['query']['q'] ?? null));
     // Security (private views): a browser, or anything in between, keeps no copy
     return $this->isHidden($view, $source) ? ['status' => 200, 'headers' => ['cache-control' => 'private, no-store'], 'body' => $results] : $results;
+  }
+  /**
+   * Implements operation viewsDownload.
+   *
+   * Everything a view matches as a spreadsheet (CSV), however many it shows on a page, when the view allows it. For people who can edit the site.
+   *
+   * @param object $ctx
+   * @param array $req  params.id
+   * @return array  { name, type, content }, a 403, a 404, or a 409 when the view does not allow it
+   */
+  public function viewsDownload($ctx, $req) {
+    if (!$this->isEditor($ctx->user)) { return $this->bad(403, 'Only site editors can download a view'); }
+    $view = $this->find($ctx, $req['params']['id'] ?? '');
+    $source = $view ? $this->sourceOf($ctx, $view['source']) : null;
+    if (!$source) { return $this->bad(404, 'Nothing to show'); }
+    if (empty($view['download'])) { return $this->bad(409, 'This view is not set to be downloaded'); }
+    $results = $this->run($ctx, $view, $source, '', true, PHP_INT_MAX);
+    $names = array_column($results['fields'], 'name');
+    $content = $this->row(array_column($results['fields'], 'title'));
+    foreach ($results['records'] as $r) { $content .= $this->row(array_map(function ($n) use ($r) { return $r[$n]; }, $names)); }
+    $name = trim(preg_replace('/[^a-z0-9]+/', '-', $this->lower($view['title'])), '-') ?: 'view';
+    return ['status' => 200, 'headers' => ['cache-control' => 'private, no-store'], 'body' => ['name' => "$name.csv", 'type' => 'text/csv', 'content' => $content]];
   }
   /**
    * Implements operation viewsMissing.

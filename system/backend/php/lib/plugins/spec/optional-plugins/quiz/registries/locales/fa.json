@@ -1,0 +1,7 @@
+{
+  "plugin.title": "پرسش‌نامه",
+  "plugin.description": "آزمون‌هایی می‌سازد که سرور نمره می‌دهد و نگه می‌دارد چه کسی قبول شده است.",
+  "admin.panel.title": "آزمونک‌ها",
+  "admin.panel.group": "محتوا",
+  "dashboard.quiz-menu.label": "آزمونک‌ها"
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kvíz",
+  "plugin.description": "Kvízeket készít, amelyeket a szerver értékel, és megőrzi, ki teljesítette.",
+  "admin.panel.title": "Kvízek",
+  "admin.panel.group": "Tartalom",
+  "dashboard.quiz-menu.label": "Kvízek"
+}

@@ -1,0 +1,14 @@
+stores:
+  - id: quizzes        # travels with the site and is published: the questions, never which answer is right
+    scope: site
+    file: quizzes.json
+  # which answers are right and the note for each question, by quiz: on the server only, never in the site folder
+  - id: keys
+    scope: siteData
+    file: keys.json
+  # one record for each person and quiz: how it went, not what they answered. On the server only; never travels with the site
+  - id: records
+    scope: siteData
+    file: records.json
+    personalData: true
+    userKey: account

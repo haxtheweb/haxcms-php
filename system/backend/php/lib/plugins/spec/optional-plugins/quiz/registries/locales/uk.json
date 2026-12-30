@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Вікторина",
+  "plugin.description": "Створює тести, які перевіряє сервер, і зберігає, хто склав.",
+  "admin.panel.title": "Тести",
+  "admin.panel.group": "Вміст",
+  "dashboard.quiz-menu.label": "Тести"
+}

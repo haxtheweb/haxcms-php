@@ -32,6 +32,7 @@
   "displayAs": "Visa som",
   "howMany": "Antal",
   "letSearch": "Låt besökare söka",
+  "exportCsv": "Exportera CSV",
   "fields": "Fält som varje post visar",
   "filter": "Filtrera",
   "add": "Lägg till",

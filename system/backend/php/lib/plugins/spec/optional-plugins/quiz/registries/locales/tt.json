@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Викторина",
+  "plugin.description": "Сервер бәяләгән тестлар ясый һәм кем үткәнен саклый.",
+  "admin.panel.title": "Тестлар",
+  "admin.panel.group": "Эчтәлек",
+  "dashboard.quiz-menu.label": "Тестлар"
+}

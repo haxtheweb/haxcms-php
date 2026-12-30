@@ -32,6 +32,7 @@
   "displayAs": "Vis som",
   "howMany": "Hvor mange",
   "letSearch": "Lad besøgende søge",
+  "exportCsv": "Eksportér CSV",
   "fields": "Felter, som hver post viser",
   "filter": "Filtrér",
   "add": "Tilføj",

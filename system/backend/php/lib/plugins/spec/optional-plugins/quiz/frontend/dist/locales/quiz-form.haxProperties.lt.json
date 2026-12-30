@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Viktorina",
+    "description": "Rodo viktoriną, kurią vertina svetainė."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Viktorina",
+        "description": "Rodo viktoriną, kurią vertina svetainė.",
+        "options": {
+          "": "Nėra"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Porandu",
+    "description": "Ohechauka porandupy pe tenda ohepyme'ẽva."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Porandu",
+        "description": "Ohechauka porandupy pe tenda ohepyme'ẽva.",
+        "options": {
+          "": "Mba'eve"
+        }
+      }
+    ]
+  }
+}

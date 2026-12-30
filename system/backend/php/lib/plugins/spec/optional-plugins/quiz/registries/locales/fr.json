@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Crée des quiz notés par le serveur et garde la liste des réussites.",
+  "admin.panel.title": "Quiz",
+  "admin.panel.group": "Contenu",
+  "dashboard.quiz-menu.label": "Quiz"
+}

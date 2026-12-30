@@ -67,7 +67,7 @@ function checked(record) {
   const display = text(r.display) || "collection";
   if (!DISPLAYS.includes(display)) return { message: `"${cut(display, 40)}" is not a way to show a view` };
   const from = isObject(r.sourcePlugin) ? r.sourcePlugin : {};
-  const view = { uuid: text(r.uuid), title, description: cut(text(r.description), 500), source, filters: kept, sort, limit, fields: [...new Set(fields)], display, search: r.search === true, ...(r.private === true ? { private: true } : {}) };
+  const view = { uuid: text(r.uuid), title, description: cut(text(r.description), 500), source, filters: kept, sort, limit, fields: [...new Set(fields)], display, search: r.search === true, ...(r.private === true ? { private: true } : {}), ...(r.download === true ? { download: true } : {}) };
   if (text(from.id) !== "") view.sourcePlugin = { id: cut(text(from.id), 80), title: cut(text(from.title), 200) || cut(text(from.id), 80) };
   return { view };
 }
@@ -242,7 +242,7 @@ const answer = (r) => (r.veto ? bad(r.veto.status || 409, r.veto.message) : r.co
 async function save(ctx, base, body) {
   const sent = isObject(body) ? body : {};
   const next = { ...base };
-  for (const k of ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private"]) if (sent[k] !== undefined) next[k] = sent[k];
+  for (const k of ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private", "download"]) if (sent[k] !== undefined) next[k] = sent[k];
   const { view, message } = checked(next);
   if (!view) return bad(422, message);
   const source = (await sourcesOf(ctx)).find((s) => s.id === view.source);
@@ -294,6 +294,8 @@ async function put(ctx, uuid, results) {
   const content = `${JSON.stringify(results)}\n`;
   if ((await ctx.files.readManaged(fileOf(uuid))) !== content) await ctx.files.writeManaged(fileOf(uuid), content);
 }
+/** One row of a spreadsheet. A cell that starts like a formula is kept from being one. */
+const row = (cells) => `${cells.map((c) => { let v = Array.isArray(c) ? c.join(", ") : c === null || c === undefined ? "" : String(c); if (/^[=+\-@\t\r]/.test(v) && !/^-?\d{1,15}(\.\d{1,6})?$/.test(v)) v = `'${v}`; return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(",")}\r\n`;
 /** entity.before.*: any writer's view is held to the same rules. */
 const guard = (ctx) => { const { view, message } = checked(ctx.subject); return view ? { ...ctx.subject, ...view } : ctx.veto(message, 422); };
 
@@ -411,6 +413,25 @@ export default {
       const results = await run(ctx, view, source, { q: text(req.query && req.query.q) });
       // Security (private views): a browser, or anything in between, keeps no copy
       return isHidden(view, source) ? { status: 200, headers: { "cache-control": "private, no-store" }, body: results } : results;
+    },
+    /**
+     * Implements operation viewsDownload.
+     *
+     * Everything a view matches as a spreadsheet (CSV), however many it shows on a page, when the view allows it. For people who can edit the site.
+     *
+     * @param {object} ctx
+     * @param {object} req  req.params.id
+     * @returns {Promise<object>}  { name, type, content }, a 403, a 404, or a 409 when the view does not allow it
+     */
+    async viewsDownload(ctx, req) {
+      if (!isEditor(ctx.user)) return bad(403, "Only site editors can download a view");
+      const view = await find(ctx, req.params.id);
+      const source = view && (await sourcesOf(ctx)).find((s) => s.id === view.source);
+      if (!source) return bad(404, "Nothing to show");
+      if (!view.download) return bad(409, "This view is not set to be downloaded");
+      const { fields, records } = await run(ctx, view, source, { most: Infinity });
+      const name = lower(view.title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "view";
+      return { status: 200, headers: { "cache-control": "private, no-store" }, body: { name: `${name}.csv`, type: "text/csv", content: row(fields.map((f) => f.title)) + records.map((r) => row(fields.map((f) => r[f.name]))).join("") } };
     },
     /**
      * Implements operation viewsMissing.

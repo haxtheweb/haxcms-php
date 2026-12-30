@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kuis",
+    "description": "Menampilkan kuis yang dinilai situs."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kuis",
+        "description": "Menampilkan kuis yang dinilai situs.",
+        "options": {
+          "": "Tidak ada"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Cwis",
+    "description": "Yn dangos cwis y mae'r wefan yn ei farcio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Cwis",
+        "description": "Yn dangos cwis y mae'r wefan yn ei farcio.",
+        "options": {
+          "": "Dim"
+        }
+      }
+    ]
+  }
+}

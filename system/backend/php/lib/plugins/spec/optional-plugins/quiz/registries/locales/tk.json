@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Wiktorina",
+  "plugin.description": "Serweriň bahalandyrýan testlerini döredýär we kimiň geçendigini saklaýar.",
+  "admin.panel.title": "Testler",
+  "admin.panel.group": "Mazmun",
+  "dashboard.quiz-menu.label": "Testler"
+}

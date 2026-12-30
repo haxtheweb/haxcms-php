@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Vasvra",
+    "description": "Wys 'n vasvra wat die webwerf nasien."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Vasvra",
+        "description": "Wys 'n vasvra wat die webwerf nasien.",
+        "options": {
+          "": "Geen"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Mini sınav",
+    "description": "Sitenin notladığı bir sınavı gösterir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Mini sınav",
+        "description": "Sitenin notladığı bir sınavı gösterir.",
+        "options": {
+          "": "Yok"
+        }
+      }
+    ]
+  }
+}

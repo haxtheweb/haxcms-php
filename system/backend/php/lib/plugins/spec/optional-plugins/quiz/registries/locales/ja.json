@@ -1,0 +1,7 @@
+{
+  "plugin.title": "クイズ",
+  "plugin.description": "サーバーが採点するクイズを作り、合格者を記録します。",
+  "admin.panel.title": "クイズ",
+  "admin.panel.group": "コンテンツ",
+  "dashboard.quiz-menu.label": "クイズ"
+}

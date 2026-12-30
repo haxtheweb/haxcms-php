@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ക്വിസ്",
+  "plugin.description": "സെർവർ മാർക്കിടുന്ന ക്വിസുകൾ ഉണ്ടാക്കുകയും ആരു വിജയിച്ചുവെന്ന് സൂക്ഷിക്കുകയും ചെയ്യുന്നു.",
+  "admin.panel.title": "ക്വിസുകൾ",
+  "admin.panel.group": "ഉള്ളടക്കം",
+  "dashboard.quiz-menu.label": "ക്വിസുകൾ"
+}

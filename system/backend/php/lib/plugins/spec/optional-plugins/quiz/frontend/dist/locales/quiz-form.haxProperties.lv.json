@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Tests",
+    "description": "Rāda viktorīnu, ko vērtē vietne."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Tests",
+        "description": "Rāda viktorīnu, ko vērtē vietne.",
+        "options": {
+          "": "Nav"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Galdetegia",
+  "plugin.description": "Zerbitzariak zuzentzen dituen galdetegiak egiten ditu, eta nork gainditu duen gordetzen du.",
+  "admin.panel.title": "Galdetegiak",
+  "admin.panel.group": "Edukia",
+  "dashboard.quiz-menu.label": "Galdetegiak"
+}

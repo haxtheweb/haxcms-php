@@ -2,10 +2,11 @@
 
 A view is a saved list: where records come from, which ones, in what order and how they are shown. Build it once in **Site Settings, Views**, and put it on any page. Changing the view changes every page that shows it.
 
-- **Sources:** the site's pages and its tags, and whatever other plugins offer (Feed remix offers posts from other sites' feeds, Forms what people sent).
+- **Sources:** the site's pages and its tags, and whatever other plugins offer (Feed remix offers posts from other sites' feeds, Forms what people sent, Quiz who passed).
 - **Comes with three views:** Recent pages, Tags and Search. Views that come with a plugin are read-only; **Make a copy** gives the site one of its own to change.
 - **On a page:** the core **Site View** block with its **Saved view** setting, or **Embed in page** and **Create as new page** in the builder. The page keeps only the view's uuid.
 - **Private views** are only for people who can edit the site: turn on **Only people who can edit this site see this**. Everyone else sees nothing in its place, and it is never in a static copy. A view of something private, such as what people sent with a form, is always private.
+- **Export CSV:** a view with this on can be downloaded by people who can edit the site, on this screen. The file has everything the view matches, however many a page shows. Visitors never get it.
 - **What visitors see** of any other view is what anyone may see: published pages that are in the menu. The author sees the same, so nothing surprises anyone later. A private site shows its views to people who are signed in.
 - **When something is off or deleted,** visitors see nothing in its place. Someone signed in sees a note naming the plugin to turn back on, or saying that the view was deleted.
 - **Static copies** show each view as it was at the last publish. A search box works there too, over titles, descriptions and tags of up to 500 records.
@@ -37,6 +38,7 @@ A view is a saved list: where records come from, which ones, in what order and h
 | operation | `viewsDelete` | `DELETE /x/api/v1/plugins/<id>/views/{id}` (bearerAuth + siteTokenHeader) | Deletes one of the site's own views. |
 | operation | `viewsCopy` | `POST /x/api/v1/plugins/<id>/views/{id}/copy` (bearerAuth + siteTokenHeader) | Saves a view's settings under a new uuid as the site's own, which is how a shipped view is changed. |
 | operation | `viewsResults` | `GET /x/api/v1/plugins/<id>/views/{id}/results` (anonymous or bearerAuth) | What a page shows for a view. |
+| operation | `viewsDownload` | `GET /x/api/v1/plugins/<id>/views/{id}/download` (bearerAuth + siteTokenHeader) | Everything a view matches as a spreadsheet (CSV), however many it shows on a page, when the view allows it. |
 | operation | `viewsMissing` | `GET /x/api/v1/plugins/<id>/views/{id}/missing` (bearerAuth + siteTokenHeader) | Why a page shows nothing for a view, so someone editing it can be told: the plugin that ships it or its source is off, or it was deleted. |
 | operation | `viewsPreview` | `POST /x/api/v1/plugins/<id>/preview` (bearerAuth + siteTokenHeader) | Runs a view that is not saved, for the builder's live preview. |
 | element | `views-builder` | admin |  |

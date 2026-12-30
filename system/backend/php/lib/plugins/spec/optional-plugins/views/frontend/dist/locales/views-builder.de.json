@@ -32,6 +32,7 @@
   "displayAs": "Anzeigen als",
   "howMany": "Anzahl",
   "letSearch": "Besucher suchen lassen",
+  "exportCsv": "CSV exportieren",
   "fields": "Felder, die jeder Datensatz zeigt",
   "filter": "Filtern",
   "add": "Hinzufügen",

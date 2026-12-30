@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Qüestionari",
+    "description": "Mostra un qüestionari que corregeix el lloc."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Qüestionari",
+        "description": "Mostra un qüestionari que corregeix el lloc.",
+        "options": {
+          "": "Cap"
+        }
+      }
+    ]
+  }
+}

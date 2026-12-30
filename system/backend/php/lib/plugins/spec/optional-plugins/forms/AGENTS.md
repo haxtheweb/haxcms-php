@@ -34,5 +34,6 @@ Forms as entities in a public site store, submissions in a private one, the scre
 - Old submissions are still there: `keepDays` is applied when submissions are read, sent or deleted, and by the `prune` schedule where the backend runs schedules (https://github.com/haxtheweb/issues/issues/3581).
 
 ## Upgrade notes
+0.3.0: `FormsBuilder` and `FormsForm` can be extended by a plugin that depends on this one (quiz does); their statics say what differs. Core's export and erase of one person find signed-in submissions by `account`.
 0.2.0: a form can be from the person signed in (`from: signed-in`), a private site's forms open for its visitors, and a submission may have `account`. Nothing stored changes.
 0.1.0 is the first version.

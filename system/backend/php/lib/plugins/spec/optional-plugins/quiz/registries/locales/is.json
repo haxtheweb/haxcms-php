@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Spurningakeppni",
+  "plugin.description": "Býr til próf sem þjónninn metur og geymir hverjir stóðust.",
+  "admin.panel.title": "Krossapróf",
+  "admin.panel.group": "Efni",
+  "dashboard.quiz-menu.label": "Krossapróf"
+}

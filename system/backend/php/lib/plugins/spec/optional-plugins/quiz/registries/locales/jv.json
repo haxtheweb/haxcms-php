@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kuis",
+  "plugin.description": "Nggawe kuis sing dibiji server lan nyimpen sapa sing lulus.",
+  "admin.panel.title": "Kuis",
+  "admin.panel.group": "Isi",
+  "dashboard.quiz-menu.label": "Kuis"
+}

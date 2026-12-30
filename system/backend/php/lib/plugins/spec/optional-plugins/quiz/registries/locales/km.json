@@ -1,0 +1,7 @@
+{
+  "plugin.title": "សំណួរសាកល្បង",
+  "plugin.description": "បង្កើតកម្រងសំណួរដែលម៉ាស៊ីនមេដាក់ពិន្ទុ និងរក្សាទុកអ្នកដែលជាប់។",
+  "admin.panel.title": "កម្រងសំណួរ",
+  "admin.panel.group": "ខ្លឹមសារ",
+  "dashboard.quiz-menu.label": "កម្រងសំណួរ"
+}

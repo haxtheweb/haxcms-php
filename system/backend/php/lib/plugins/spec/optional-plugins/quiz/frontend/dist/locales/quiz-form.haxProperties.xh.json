@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Uvavanyo olufutshane",
+    "description": "Ibonisa imibuzo ephawulwa yisayithi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Uvavanyo olufutshane",
+        "description": "Ibonisa imibuzo ephawulwa yisayithi.",
+        "options": {
+          "": "Akukho"
+        }
+      }
+    ]
+  }
+}

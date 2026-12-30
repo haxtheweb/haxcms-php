@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Imtixaan kooban",
+    "description": "Waxay muujisaa imtixaan uu bogga saxo."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Imtixaan kooban",
+        "description": "Waxay muujisaa imtixaan uu bogga saxo.",
+        "options": {
+          "": "Midna"
+        }
+      }
+    ]
+  }
+}

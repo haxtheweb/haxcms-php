@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "اختبار قصير",
+    "description": "يعرض اختبارًا يصححه الموقع."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "اختبار قصير",
+        "description": "يعرض اختبارًا يصححه الموقع.",
+        "options": {
+          "": "لا شيء"
+        }
+      }
+    ]
+  }
+}

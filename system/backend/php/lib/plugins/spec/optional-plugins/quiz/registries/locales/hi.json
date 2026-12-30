@@ -1,0 +1,7 @@
+{
+  "plugin.title": "प्रश्नोत्तरी",
+  "plugin.description": "ऐसी क्विज़ बनाता है जिन्हें सर्वर जाँचता है और रखता है कि कौन उत्तीर्ण हुआ।",
+  "admin.panel.title": "क्विज़",
+  "admin.panel.group": "सामग्री",
+  "dashboard.quiz-menu.label": "क्विज़"
+}

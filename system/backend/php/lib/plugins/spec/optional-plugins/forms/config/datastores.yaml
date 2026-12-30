@@ -2,12 +2,13 @@ stores:
   - id: forms          # travels with the site and is published: the questions, never an answer
     scope: site
     file: forms.json
-  # what people sent, on the server only; never travels with the site folder. No account and no address is ever in it
+  # what people sent, on the server only; never travels with the site folder. No address is ever in it, and an
+  # account only when the form is from the person signed in
   - id: submissions
     scope: siteData
     file: submissions.json
     personalData: true
-    userKey: userId
+    userKey: account
   # the key the quiet check is signed with, which checks were used, the last number given out and the hourly count
   - id: guard
     scope: siteData

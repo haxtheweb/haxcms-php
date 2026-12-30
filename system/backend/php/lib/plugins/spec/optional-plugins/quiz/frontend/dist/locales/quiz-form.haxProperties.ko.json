@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "퀴즈",
+    "description": "사이트가 채점하는 퀴즈를 보여 줍니다."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "퀴즈",
+        "description": "사이트가 채점하는 퀴즈를 보여 줍니다.",
+        "options": {
+          "": "없음"
+        }
+      }
+    ]
+  }
+}

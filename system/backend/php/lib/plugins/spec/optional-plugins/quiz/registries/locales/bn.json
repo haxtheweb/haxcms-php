@@ -1,0 +1,7 @@
+{
+  "plugin.title": "কুইজ",
+  "plugin.description": "সার্ভার যে কুইজ যাচাই করে তা তৈরি করে এবং কে পাস করেছে তা রাখে।",
+  "admin.panel.title": "কুইজ",
+  "admin.panel.group": "কনটেন্ট",
+  "dashboard.quiz-menu.label": "কুইজ"
+}

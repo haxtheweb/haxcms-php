@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Vasvra",
+  "plugin.description": "Maak vasvrae wat die bediener nasien, en hou by wie geslaag het.",
+  "admin.panel.title": "Vasvrae",
+  "admin.panel.group": "Inhoud",
+  "dashboard.quiz-menu.label": "Vasvrae"
+}

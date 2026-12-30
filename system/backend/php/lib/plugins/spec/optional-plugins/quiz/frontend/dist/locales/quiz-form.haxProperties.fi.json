@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Tietovisa",
+    "description": "Näyttää visan, jonka sivusto arvostelee."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Tietovisa",
+        "description": "Näyttää visan, jonka sivusto arvostelee.",
+        "options": {
+          "": "Ei mitään"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kvíz",
+    "description": "Zobrazí kvíz, ktorý hodnotí web."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kvíz",
+        "description": "Zobrazí kvíz, ktorý hodnotí web.",
+        "options": {
+          "": "Žiadne"
+        }
+      }
+    ]
+  }
+}

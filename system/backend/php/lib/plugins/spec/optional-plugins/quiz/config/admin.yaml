@@ -1,0 +1,6 @@
+# The quizzes, their builder and who took them: a screen the plugin draws itself (spec/07 7.1a).
+panel:
+  title: Quizzes
+  group: Content
+screen:
+  element: quiz-builder

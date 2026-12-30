@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Viktorina",
+  "plugin.description": "Server baholaydigan testlar yaratadi va kim oʻtganini saqlaydi.",
+  "admin.panel.title": "Testlar",
+  "admin.panel.group": "Kontent",
+  "dashboard.quiz-menu.label": "Testlar"
+}

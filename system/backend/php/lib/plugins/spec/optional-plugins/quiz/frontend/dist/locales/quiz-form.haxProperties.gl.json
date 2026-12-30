@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Cuestionario",
+    "description": "Mostra un cuestionario que cualifica o sitio."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Cuestionario",
+        "description": "Mostra un cuestionario que cualifica o sitio.",
+        "options": {
+          "": "Ningunha"
+        }
+      }
+    ]
+  }
+}

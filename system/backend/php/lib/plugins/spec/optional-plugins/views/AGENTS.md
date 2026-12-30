@@ -33,6 +33,8 @@ Views as entities in a public site store, sources behind one contract, results f
 - A static copy shows nothing: the page did not embed the view when the site's files were last written. Save the page or rebuild, then publish.
 
 ## Upgrade notes
+0.3.0 adds `download` to a view, and `viewsDownload`. A view saved before has it off.
+
 0.2.0 adds private views and private sources. Nothing to do: a view saved before is public, as it was.
 
 0.1.0 is the first version. Core's own Views screen and its `/x/api/v1/views` and `/x/api/v1/displays` routes are gone. Nothing stored views there and the answers had another shape, so the old addresses are not kept: use `/x/api/v1/plugins/views/...`.

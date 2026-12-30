@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "ક્વિઝ",
+    "description": "સાઇટ તપાસે એવી ક્વિઝ બતાવે છે."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "ક્વિઝ",
+        "description": "સાઇટ તપાસે એવી ક્વિઝ બતાવે છે.",
+        "options": {
+          "": "કોઈ નહીં"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Jaribio",
+    "description": "Huonyesha jaribio linalosahihishwa na tovuti."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Jaribio",
+        "description": "Huonyesha jaribio linalosahihishwa na tovuti.",
+        "options": {
+          "": "Hakuna"
+        }
+      }
+    ]
+  }
+}

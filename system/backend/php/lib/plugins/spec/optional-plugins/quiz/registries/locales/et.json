@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Viktoriin",
+  "plugin.description": "Teeb viktoriine, mida server hindab, ja säilitab, kes läbisid.",
+  "admin.panel.title": "Testid",
+  "admin.panel.group": "Sisu",
+  "dashboard.quiz-menu.label": "Testid"
+}

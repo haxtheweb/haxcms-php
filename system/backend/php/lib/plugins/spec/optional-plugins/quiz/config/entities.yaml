@@ -1,0 +1,31 @@
+entities:
+  quiz:
+    description: Questions the server grades, and how someone passes. Which answers are right is not in it
+    primaryKey: uuid
+    scope: site
+    store: quizzes
+    requiredFields: [uuid, title]
+    fields:
+      uuid: { type: string }
+      title: { type: string }
+      description: { type: string }
+      fields: { type: array, note: "[{ name, type, label, help, points, options? }]; name is f1, f2… and never changes" }
+      from: { type: string, note: "signed-in: the result is kept for the person signed in; anonymous: practice, nothing is kept" }
+      passMark: { type: integer, note: "percent needed to pass, 0 to 100" }
+      tries: { type: integer, note: "attempts allowed; 0 for no limit" }
+      showTries: { type: boolean, note: "say which attempt this is, when there is a limit" }
+      validDays: { type: integer, note: "how long a pass lasts; 0 for always" }
+      shuffle: { type: boolean, note: "questions come in a new order each time" }
+      opens: { type: string, note: "when it opens (ISO 8601, UTC); empty for already" }
+      closes: { type: string, note: "when it closes; empty for never" }
+      open: { type: boolean, note: "false while it takes no answers" }
+      showOwn: { type: boolean, note: "afterwards, people see what they answered" }
+      showRight: { type: boolean, note: "afterwards, people see which of their answers were right" }
+      showNotes: { type: boolean, note: "afterwards, people see each question's note" }
+      showCorrect: { type: boolean, note: "afterwards, people see the correct answers" }
+      showPassed: { type: boolean, note: "someone who passed is told so when they come back" }
+      submitLabel: { type: string, note: "what the button says; empty for Send" }
+      passText: { type: string, note: "what people read after passing" }
+      failText: { type: string, note: "what people read after not passing" }
+      version: { type: integer, note: "goes up when the questions, the answers or the pass mark change; a result says which one it was" }
+      next: { type: integer, note: "the number the next question gets" }

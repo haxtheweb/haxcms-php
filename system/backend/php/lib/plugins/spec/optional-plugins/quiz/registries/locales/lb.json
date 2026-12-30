@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Mécht Quizzen, déi de Server bewäert, an hält, wien gepackt huet.",
+  "admin.panel.title": "Quizzen",
+  "admin.panel.group": "Inhalt",
+  "dashboard.quiz-menu.label": "Quizzen"
+}

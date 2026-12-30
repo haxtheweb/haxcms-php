@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "测验",
+    "description": "显示由网站评分的测验。"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "测验",
+        "description": "显示由网站评分的测验。",
+        "options": {
+          "": "无"
+        }
+      }
+    ]
+  }
+}

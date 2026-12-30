@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Spurningakeppni",
+    "description": "Sýnir próf sem vefurinn metur."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Spurningakeppni",
+        "description": "Sýnir próf sem vefurinn metur.",
+        "options": {
+          "": "Ekkert"
+        }
+      }
+    ]
+  }
+}

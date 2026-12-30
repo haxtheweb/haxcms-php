@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Kwiz",
+  "plugin.description": "Jagħmel kwiżżijiet li s-server jikkoreġi, u jżomm min għadda.",
+  "admin.panel.title": "Kwizzijiet",
+  "admin.panel.group": "Kontenut",
+  "dashboard.quiz-menu.label": "Kwizzijiet"
+}

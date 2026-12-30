@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Tietovisa",
+  "plugin.description": "Tekee visoja, jotka palvelin arvostelee, ja säilyttää läpäisseet.",
+  "admin.panel.title": "Tietovisat",
+  "admin.panel.group": "Sisältö",
+  "dashboard.quiz-menu.label": "Tietovisat"
+}

@@ -1,0 +1,25 @@
+{
+  "api": "1",
+  "canScale": false,
+  "canEditSource": true,
+  "type": "element",
+  "designSystem": { "accent": true, "primary": false },
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Shows a quiz that the site grades.",
+    "icon": "icons:assignment-turned-in",
+    "color": "green",
+    "tags": ["Instructional", "quiz", "test", "questions", "assessment", "certification"],
+    "handles": [],
+    "meta": { "author": "HAXTheWeb core team", "lifecycle": "experimental" }
+  },
+  "settings": {
+    "configure": [
+      { "property": "quiz", "title": "Quiz", "description": "Shows a quiz that the site grades.", "inputMethod": "select", "options": { "": "None" } }
+    ],
+    "advanced": [],
+    "developer": []
+  },
+  "saveOptions": { "wipeSlot": true, "unsetAttributes": ["t", "preview", "form"] },
+  "demoSchema": [{ "tag": "quiz-form", "properties": { "quiz": "5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60" }, "content": "" }]
+}

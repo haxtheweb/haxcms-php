@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kuis",
+    "description": "Nuduhake kuis sing dibiji situs."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kuis",
+        "description": "Nuduhake kuis sing dibiji situs.",
+        "options": {
+          "": "Ora ana"
+        }
+      }
+    ]
+  }
+}

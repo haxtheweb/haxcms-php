@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Viktoriin",
+    "description": "Näitab viktoriini, mida sait hindab."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Viktoriin",
+        "description": "Näitab viktoriini, mida sait hindab.",
+        "options": {
+          "": "Puudub"
+        }
+      }
+    ]
+  }
+}

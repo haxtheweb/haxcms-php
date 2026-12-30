@@ -1,0 +1,7 @@
+{
+  "plugin.title": "کوئز",
+  "plugin.description": "ایسے کوئز بناتا ہے جنہیں سرور جانچتا ہے، اور رکھتا ہے کہ کون پاس ہوا۔",
+  "admin.panel.title": "کوئز",
+  "admin.panel.group": "مواد",
+  "dashboard.quiz-menu.label": "کوئز"
+}

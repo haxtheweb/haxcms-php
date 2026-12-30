@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Viktorina",
+    "description": "Sayt baholaydigan testni koʻrsatadi."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Viktorina",
+        "description": "Sayt baholaydigan testni koʻrsatadi.",
+        "options": {
+          "": "Yoʻq"
+        }
+      }
+    ]
+  }
+}

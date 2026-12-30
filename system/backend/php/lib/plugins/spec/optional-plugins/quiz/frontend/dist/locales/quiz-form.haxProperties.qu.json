@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Tapukuy",
+    "description": "Llika kitip chaninchasqan tapukuyta rikuchin."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Tapukuy",
+        "description": "Llika kitip chaninchasqan tapukuyta rikuchin.",
+        "options": {
+          "": "Mana ima"
+        }
+      }
+    ]
+  }
+}

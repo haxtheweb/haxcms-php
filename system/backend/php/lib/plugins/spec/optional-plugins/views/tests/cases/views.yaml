@@ -253,3 +253,23 @@
         expect: { status: 200 }
       - call: { operation: viewsResults, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
         expect: { status: 404 }
+- id: views-010
+  title: "a view that allows it is downloaded whole, by people who can edit the site"
+  operation: viewsDownload
+  given: "a view of pages that shows one, and allows a download, and one that does not"
+  when: "an editor, a visitor and someone who can't edit ask for the files"
+  then: "the editor gets every record, with no cell that is a formula; the others get nothing; the other view says no"
+  run:
+    records:
+      page: [{ id: p1, title: "=SUM(A1)", metadata: { published: true, tags: "a, b" } }, { id: p2, title: 'Say "hi"', metadata: { published: true } }]
+      view: [{ uuid: aaaaaaaa-0000-4000-8000-000000000003, title: "All pages!", source: pages, limit: 1, fields: [title, tags], download: true }, { uuid: aaaaaaaa-0000-4000-8000-000000000004, title: Other, source: pages }]
+    steps:
+      - call: { operation: viewsDownload, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 200, headers: { cache-control: "private, no-store" }, body: { name: all-pages.csv, type: text/csv }, contains: ["'=SUM(A1)", '\"Say \"\"hi\"\"\"'] }
+      - call: { operation: viewsDownload, params: { id: aaaaaaaa-0000-4000-8000-000000000004 } }
+        expect: { status: 409 }
+      - call: { operation: viewsDownload, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 401 }
+      - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
+      - call: { operation: viewsDownload, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
+        expect: { status: 403 }

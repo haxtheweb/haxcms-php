@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "কুইজ",
+    "description": "সাইট যে কুইজ যাচাই করে তা দেখায়।"
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "কুইজ",
+        "description": "সাইট যে কুইজ যাচাই করে তা দেখায়।",
+        "options": {
+          "": "কোনোটি নয়"
+        }
+      }
+    ]
+  }
+}

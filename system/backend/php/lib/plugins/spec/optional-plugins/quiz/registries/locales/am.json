@@ -1,0 +1,7 @@
+{
+  "plugin.title": "ጥያቄ",
+  "plugin.description": "አገልጋዩ የሚያርማቸውን ፈተናዎች ይሠራል፣ ማን እንዳለፈም ይይዛል።",
+  "admin.panel.title": "ፈተናዎች",
+  "admin.panel.group": "ይዘት",
+  "dashboard.quiz-menu.label": "ፈተናዎች"
+}

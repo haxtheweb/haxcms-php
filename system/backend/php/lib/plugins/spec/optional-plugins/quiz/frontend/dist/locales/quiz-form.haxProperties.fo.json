@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Spurnarleikur",
+    "description": "Vísir eitt kviss, sum heimasíðan metir."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Spurnarleikur",
+        "description": "Vísir eitt kviss, sum heimasíðan metir.",
+        "options": {
+          "": "Einki"
+        }
+      }
+    ]
+  }
+}

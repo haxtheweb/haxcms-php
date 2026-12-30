@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Cwis",
+  "plugin.description": "Yn gwneud cwisiau y mae'r gweinydd yn eu marcio, ac yn cadw pwy basiodd.",
+  "admin.panel.title": "Cwisiau",
+  "admin.panel.group": "Cynnwys",
+  "dashboard.quiz-menu.label": "Cwisiau"
+}

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Mayeso aafupi",
+    "description": "Imaonetsa mafunso amene tsamba limakonza."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Mayeso aafupi",
+        "description": "Imaonetsa mafunso amene tsamba limakonza.",
+        "options": {
+          "": "Palibe"
+        }
+      }
+    ]
+  }
+}

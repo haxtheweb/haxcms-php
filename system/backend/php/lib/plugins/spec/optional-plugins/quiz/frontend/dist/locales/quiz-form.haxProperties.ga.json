@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Tráth na gCeist",
+    "description": "Taispeánann sé tráth na gceist a mharcálann an suíomh."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Tráth na gCeist",
+        "description": "Taispeánann sé tráth na gceist a mharcálann an suíomh.",
+        "options": {
+          "": "Dada"
+        }
+      }
+    ]
+  }
+}

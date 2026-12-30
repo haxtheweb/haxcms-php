@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Quiz",
+  "plugin.description": "Lager quizer som serveren retter, og lagrer hvem som besto.",
+  "admin.panel.title": "Quizer",
+  "admin.panel.group": "Innhold",
+  "dashboard.quiz-menu.label": "Quizer"
+}

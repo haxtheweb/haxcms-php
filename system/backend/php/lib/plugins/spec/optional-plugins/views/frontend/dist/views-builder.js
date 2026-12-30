@@ -24,7 +24,7 @@ const OP_WORDS = { is: "opIs", isNot: "opIsNot", contains: "opContains", after: 
 const DISPLAY_WORDS = { collection: "rendererCollection", table: "rendererTable", grid: "rendererGrid", carousel: "rendererCarousel", "image-gallery": "rendererImageGallery", "media-playlist": "rendererMediaPlaylist", list: "rendererList", content: "rendererContent", accordion: "rendererAccordion", tabs: "rendererTabs", timeline: "rendererTimeline", chart: "rendererChart", tree: "rendererTree" };
 // the fields most sources have; a field with another name keeps the words its source gave it
 const FIELD_WORDS = { title: "fieldTitle", description: "description", tags: "fieldTags", created: "fieldCreated", updated: "fieldUpdated", image: "fieldImage", count: "fieldCount", parent: "fieldParent", author: "fieldAuthor" };
-const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private"];
+const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private", "download"];
 
 /**
  * `views-builder`
@@ -107,6 +107,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
       displayAs: "Display as",
       howMany: "How many",
       letSearch: "Let visitors search",
+      exportCsv: "Export CSV",
       fields: "Fields each record shows",
       filter: "Filter",
       add: "Add",
@@ -610,8 +611,21 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
     </div>`;
   }
 
+  /** Everything the view matches, as a file. */
+  _download(view) {
+    return this._do(async () => {
+      const { name, type, content } = await this.pluginHost.call("viewsDownload", { params: { id: view.uuid } });
+      // the mark a spreadsheet needs to read accents
+      const url = URL.createObjectURL(new Blob(["\ufeff", content], { type }));
+      const link = Object.assign(globalThis.document.createElement("a"), { href: url, download: name });
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+  }
+
   _actions(view) {
     return html`
+      ${view.download && view.available !== false ? this._button("icons:file-download", this.t.exportCsv, () => this._download(view), { name: view.title }) : nothing}
       ${this._button("hax:embed", this.t.embed, () => this._embed(view), { name: view.title })}
       ${this._button(HaxUiAdminIcons.add, this.t.createPage, () => this._createPage(view), { name: view.title })}
       ${this._button(HaxUiAdminIcons.copy, this.t.makeCopy, () => this._copy(view), { name: view.title })}
@@ -716,6 +730,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
             ${this._field("select", this.t.displayAs, view.display, (display) => display && this._set({ display }), { options: this._displays.map((d) => ({ value: d, text: this._word(DISPLAY_WORDS, d) })) })}
             ${this._field("number", this.t.howMany, view.limit, (limit) => limit && this._set({ limit: Number(limit) }), { min: 1, max: 200 })}
             ${this._field("checkbox", this.t.letSearch, view.search, (search) => this._set({ search: search === true }))}
+            ${this._field("checkbox", this.t.exportCsv, view.download === true, (on) => this._set({ download: on === true }))}
             ${source && source.private ? html`<p class="muted">${this.t.onlyEditors}</p>` : this._field("checkbox", this.t.onlyEditors, view.private === true, (on) => this._set({ private: on === true }))}
             <div role="group" aria-label="${this.t.fields}">
               <p class="muted">${this.t.fields}</p>

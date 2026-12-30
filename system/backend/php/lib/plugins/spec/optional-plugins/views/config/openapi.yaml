@@ -15,6 +15,7 @@ components:
         display: { type: string }
         search: { type: boolean }
         private: { type: boolean, description: Only people who can edit the site see its results. Always true when its source is private }
+        download: { type: boolean, description: People who can edit the site can download everything it matches as CSV }
 paths:
   /views:
     get:
@@ -71,6 +72,14 @@ paths:
         - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
         - { name: q, in: query, description: "Words to search for, when the view has a search box", schema: { type: string } }
       responses: { "200": { description: OK }, "404": { description: Nothing to show } }
+  /views/{id}/download:
+    get:
+      operationId: viewsDownload
+      summary: Everything a view matches as CSV, for people who can edit the site
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
+      responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Nothing to show }, "409": { description: The view is not set to be downloaded } }
   /views/{id}/missing:
     get:
       operationId: viewsMissing

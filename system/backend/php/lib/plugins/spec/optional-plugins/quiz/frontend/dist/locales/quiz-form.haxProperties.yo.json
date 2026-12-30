@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Ìdánwò kékeré",
+    "description": "Ó ń fi ìdánwò tí ojúlé ń máàkì hàn."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Ìdánwò kékeré",
+        "description": "Ó ń fi ìdánwò tí ojúlé ń máàkì hàn.",
+        "options": {
+          "": "Kò sí"
+        }
+      }
+    ]
+  }
+}

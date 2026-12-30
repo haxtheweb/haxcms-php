@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Weist e Quiz, deen de Site bewäert."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Quiz",
+        "description": "Weist e Quiz, deen de Site bewäert.",
+        "options": {
+          "": "Keng"
+        }
+      }
+    ]
+  }
+}

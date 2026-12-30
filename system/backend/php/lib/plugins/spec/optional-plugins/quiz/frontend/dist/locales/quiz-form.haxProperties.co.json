@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Quiz",
+    "description": "Mostra un quiz currigiutu da u situ."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Quiz",
+        "description": "Mostra un quiz currigiutu da u situ.",
+        "options": {
+          "": "Nisunu"
+        }
+      }
+    ]
+  }
+}

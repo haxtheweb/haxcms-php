@@ -4,6 +4,9 @@
  */
 import { LOCALES, fill } from "./words.js";
 
+// for a plugin whose screen extends this one
+export { fill };
+
 // The site's own copies of these modules (spec/07, Authoring): one Lit and the admin's own styles. The preview is the block
 // itself, so it looks as it will on a page.
 const MODULES = globalThis.WCGlobalBasePath || (globalThis.__appCDN ? `${globalThis.__appCDN}build/es6/node_modules/` : "/node_modules/");
@@ -13,6 +16,7 @@ const [{ LitElement, html, css, nothing }, { HaxUiAdminStyles, HaxUiAdminIcons }
   lib("@haxtheweb/d-d-d/lib/HaxUiAdminStyles.js"),
   lib("@haxtheweb/i18n-manager/lib/I18NMixin.js"),
 ]);
+export { html, css, nothing, HaxUiAdminIcons };
 // what the screen is built from: each upgrades in place when it arrives, so the list is there without waiting for them
 for (const path of ["simple-icon/lib/simple-icon-lite.js", "hax-iconset/lib/simple-hax-iconset.js", "simple-fields/lib/simple-fields-field.js"]) {
   lib(`@haxtheweb/${path}`).catch((e) => console.warn(`forms-builder: ${path} did not load`, e));
@@ -20,7 +24,6 @@ for (const path of ["simple-icon/lib/simple-icon-lite.js", "hax-iconset/lib/simp
 import("./forms-form.js").catch((e) => console.warn("forms-builder: the preview did not load", e));
 
 const TYPE_WORDS = { text: "typeText", textarea: "typeTextarea", email: "typeEmail", number: "typeNumber", date: "typeDate", select: "typeSelect", radio: "typeRadio", checkbox: "typeCheckbox" };
-const EDITED = ["title", "description", "fields", "submitLabel", "confirmation", "open", "keepDays", "from"];
 const CHOICES = ["select", "radio"];
 
 /**
@@ -28,11 +31,45 @@ const CHOICES = ["select", "radio"];
  * The forms plugin's screen (spec/07 7.1a): every form the site can show, a builder with a live preview, and what people
  * sent. Forms that come with a plugin open read-only and are copied to change them. It reaches the server only through
  * `pluginHost`.
+ *
+ * A plugin whose records are forms of another kind extends it (quiz does): the statics below say what differs.
  * @element forms-builder
  */
 export class FormsBuilder extends I18NMixin(LitElement) {
   static get tag() {
     return "forms-builder";
+  }
+
+  /** The block a page shows one with, and the attribute that names which. */
+  static get block() {
+    return { tag: "forms-form", attribute: "form" };
+  }
+
+  /** What is saved. */
+  static get edited() {
+    return ["title", "description", "fields", "submitLabel", "confirmation", "open", "keepDays", "from"];
+  }
+
+  static get types() {
+    return TYPE_WORDS;
+  }
+
+  /** What each request is called on the server. */
+  static get operations() {
+    return { list: "formsList", get: "formsGet", create: "formsCreate", update: "formsUpdate", copy: "formsCopy", delete: "formsDelete", sent: "formsSubmissions", deleteSent: "formsSubmissionsDelete", export: "formsExport" };
+  }
+
+  /** For an element that extends this one: its own words in English, where they are translated, and which of them stand in for a word here. */
+  static get words() {
+    return {};
+  }
+
+  static get wordFiles() {
+    return null;
+  }
+
+  static get instead() {
+    return {};
   }
 
   static get properties() {
@@ -152,6 +189,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       pageOf: "Page {page} of {pages}",
       yes: "Yes",
       no: "No",
+      ...this.constructor.words,
     };
     this.registerLocalization({
       context: this,
@@ -160,6 +198,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       localesPath: new URL("./locales", import.meta.url).href,
       locales: LOCALES,
     });
+    if (this.constructor.wordFiles) this.registerLocalization({ context: this, ...this.constructor.wordFiles, keys: Object.keys(this.constructor.words) });
   }
 
   static get styles() {
@@ -295,7 +334,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         simple-fields-field {
           margin: 0;
         }
-        simple-fields-field::part(label) {
+        simple-fields-field::part(label),
+        simple-fields-field::part(fieldset-legend) {
           position: absolute;
           width: 1px;
           height: 1px;
@@ -425,7 +465,16 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     if (el) el.focus();
   }
 
+  /** A word, or the one that stands in for it. */
+  _w(key) {
+    return this.t[this.constructor.instead[key] || key];
+  }
+
   // ---- the server ----
+  _call(what, asking) {
+    return this.pluginHost.call(this.constructor.operations[what], asking);
+  }
+
   async _start() {
     await this._load();
     const { form, sent } = this.pluginHost.query || {};
@@ -439,7 +488,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   async _load() {
     this._loading = true;
     try {
-      const { forms, kept, most, knowsVisitors } = await this.pluginHost.call("formsList");
+      const { forms, kept, most, knowsVisitors } = await this._call("list");
       this._forms = forms;
       this._full = kept >= most;
       this._knowsVisitors = knowsVisitors === true;
@@ -474,14 +523,22 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   async _usedOn(uuid) {
     try {
-      return (await this.pluginHost.call("formsGet", { params: { id: uuid } })).pages;
+      return (await this._call("get", { params: { id: uuid } })).pages;
     } catch {
       return [];
     }
   }
 
+  _blank() {
+    return { title: "", description: "", from: "contact", fields: [], submitLabel: "", confirmation: "", open: true, keepDays: 0 };
+  }
+
+  _blankQuestion() {
+    return { type: "text", label: "", help: "", required: false };
+  }
+
   _new() {
-    this._open({ title: "", description: "", from: "contact", fields: [], submitLabel: "", confirmation: "", open: true, keepDays: 0 });
+    this._open(this._blank());
   }
 
   _close() {
@@ -507,7 +564,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   /** What would be saved, to tell whether anything changed. */
   _shape() {
-    return JSON.stringify(EDITED.map((k) => this._form[k]));
+    return JSON.stringify(this.constructor.edited.map((k) => this._form[k]));
   }
 
   // ---- changing a form ----
@@ -522,7 +579,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   }
 
   async _addQuestion() {
-    this._set({ fields: [...this._form.fields, { type: "text", label: "", help: "", required: false }] });
+    this._set({ fields: [...this._form.fields, this._blankQuestion()] });
     await this.updateComplete;
     const cards = this.renderRoot.querySelectorAll(".rule");
     const field = cards[cards.length - 1].querySelector("simple-fields-field");
@@ -545,8 +602,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   _save() {
     return this._do(async () => {
       const id = this._form.uuid;
-      const body = Object.fromEntries(EDITED.map((k) => [k, this._form[k]]));
-      const { form } = id ? await this.pluginHost.call("formsUpdate", { params: { id }, body }) : await this.pluginHost.call("formsCreate", { body });
+      const body = Object.fromEntries(this.constructor.edited.map((k) => [k, this._form[k]]));
+      const { form } = id ? await this._call("update", { params: { id }, body }) : await this._call("create", { body });
       this._form = form;
       this._saved = this._shape();
       this.pluginHost.setUnsaved(false);
@@ -558,7 +615,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   _copy(form) {
     return this._do(async () => {
-      const made = await this.pluginHost.call("formsCopy", { params: { id: form.uuid }, body: { title: fill(this.t.copyTitle, { title: form.title }) } });
+      const made = await this._call("copy", { params: { id: form.uuid }, body: { title: fill(this.t.copyTitle, { title: form.title }) } });
       await this._load();
       this._open(made.form);
     });
@@ -571,7 +628,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   _delete(form) {
     return this._do(async () => {
-      await this.pluginHost.call("formsDelete", { params: { id: form.uuid } });
+      await this._call("delete", { params: { id: form.uuid } });
       this._confirm = "";
       this.pluginHost.notify(fill(this.t.deleted, { title: form.title }), "success");
       await this._load();
@@ -595,7 +652,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   async _read(page) {
     const asked = ++this._asked;
     try {
-      const answer = await this.pluginHost.call("formsSubmissions", { params: { id: this._sent.form.uuid }, query: { page, ...(this._find.trim() ? { q: this._find.trim() } : {}) } });
+      const answer = await this._call("sent", { params: { id: this._sent.form.uuid }, query: { page, ...(this._find.trim() ? { q: this._find.trim() } : {}) } });
       if (asked !== this._asked || !this._sent) return;
       // the last one on a page was deleted
       if (!answer.items.length && page > 1) return this._read(page - 1);
@@ -620,7 +677,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   _deleteSent(body) {
     return this._do(async () => {
-      const { deleted } = await this.pluginHost.call("formsSubmissionsDelete", { body });
+      const { deleted } = await this._call("deleteSent", { body });
       this._confirm = "";
       this._picked = [];
       this.pluginHost.notify(deleted === 1 ? this.t.deletedOne : fill(this.t.deletedCount, { count: deleted }), "success");
@@ -632,7 +689,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   _export(format) {
     return this._do(async () => {
-      const { name, type, content } = await this.pluginHost.call("formsExport", { params: { id: this._sent.form.uuid }, query: { format } });
+      const { name, type, content } = await this._call("export", { params: { id: this._sent.form.uuid }, query: { format } });
       // the mark a spreadsheet needs to read accents
       const url = URL.createObjectURL(new Blob([format === "csv" ? "\ufeff" : "", content], { type }));
       const link = Object.assign(globalThis.document.createElement("a"), { href: url, download: name });
@@ -655,7 +712,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     cms.store.editMode = true;
     // the page's editor is ready once it holds the page
     for (let i = 0; i < 50 && !(hax.editMode && hax.activeHaxBody && hax.activeHaxBody.children.length); i++) await new Promise((r) => { setTimeout(r, 100); });
-    if (hax.activeHaxBody) hax.activeHaxBody.haxInsert("forms-form", "", { form: form.uuid }, null);
+    if (hax.activeHaxBody) hax.activeHaxBody.haxInsert(this.constructor.block.tag, "", { [this.constructor.block.attribute]: form.uuid }, null);
   }
 
   /** Ask for a title the way every new page does, then make the page with the form on it. */
@@ -664,7 +721,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     if (!merlin) return;
     globalThis.removeEventListener("haxcms-create-node", this._leave);
     globalThis.addEventListener("haxcms-create-node", this._leave, { once: true });
-    merlin.waveWand([null, "CMS", { type: "sibling", templateContent: `<forms-form form="${form.uuid}"></forms-form>` }, "create-page", "create-page", "", this.t.typePageTitle], null, null);
+    const { tag, attribute } = this.constructor.block;
+    merlin.waveWand([null, "CMS", { type: "sibling", templateContent: `<${tag} ${attribute}="${form.uuid}"></${tag}>` }, "create-page", "create-page", "", this.t.typePageTitle], null, null);
   }
 
   // ---- drawing ----
@@ -674,7 +732,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   /** One field with its label above it, or beside a checkbox. The field's own label is what assistive tech reads. */
   _field(type, label, value, change, more = {}) {
-    const check = type === "checkbox";
+    // a box to tick; with choices, it is a list of them
+    const check = type === "checkbox" && !more.options;
     const off = !!(this._form && this._form.shipped);
     const spoken = more.name ? `${label}: ${more.name}` : label;
     return html`<div class="field ${check ? "check" : ""} ${more.wide ? "wide" : ""}">
@@ -714,11 +773,11 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     return html`<li>
       <div class="what">
         <strong>${form.title}</strong>
-        <span class="muted">${this.t.submissions}: ${form.submissions}${form.open ? "" : ` · ${this.t.closed}`}</span>
+        <span class="muted">${this._w("submissions")}: ${form.submissions}${form.open ? "" : ` · ${this.t.closed}`}</span>
       </div>
       ${form.shipped ? html`<span class="hax-ui-pill" data-tone="muted">${this.t.plugin}: ${form.shipped.title}</span>` : nothing}
       <div class="actions">
-        ${this._button("icons:inbox", this.t.submissions, () => this._openSent(form), { name: form.title })}
+        ${this._button("icons:inbox", this._w("submissions"), () => this._openSent(form), { name: form.title })}
         ${form.shipped
           ? this._button(HaxUiAdminIcons.preview, this.t.open, () => this._open(form), { name: form.title })
           : this._button(HaxUiAdminIcons.edit, this.t.edit, () => this._open(form), { name: form.title })}
@@ -726,7 +785,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         ${form.shipped ? nothing : this._button(HaxUiAdminIcons.delete, this.t.delete, () => this._askDelete(form), { kind: "danger", name: form.title })}
       </div>
       ${this._confirm === form.uuid
-        ? this._ask([fill(this.t.confirmDelete, { label: form.title }), form.submissions ? fill(this.t.takesAlong, { count: form.submissions }) : "", this._pages.length ? fill(this.t.usedOn, { pages: this._pages.map((p) => p.title).join(", ") }) : ""].filter(Boolean).join(" "), this.t.delete, () => this._delete(form))
+        ? this._ask([fill(this.t.confirmDelete, { label: form.title }), form.submissions ? fill(this._w("takesAlong"), { count: form.submissions }) : "", this._pages.length ? fill(this.t.usedOn, { pages: this._pages.map((p) => p.title).join(", ") }) : ""].filter(Boolean).join(" "), this.t.delete, () => this._delete(form))
         : nothing}
     </li>`;
   }
@@ -734,26 +793,32 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   _renderList() {
     return html`
       <div class="bar">${this._button(HaxUiAdminIcons.add, this.t.newForm, () => this._new(), { kind: "primary" })}</div>
-      ${this._full ? html`<p class="notice error">${this.t.full}</p>` : nothing}
+      ${this._full ? html`<p class="notice error">${this._w("full")}</p>` : nothing}
       ${this._loading && !this._forms.length ? html`<p role="status">${this.t.loading}</p>` : html`<ul>${this._forms.map((f) => this._renderRow(f))}</ul>`}
     `;
+  }
+
+  /** Set a number a question may have, or take it off. */
+  _setNumber(at, key, value) {
+    const { [key]: _old, ...left } = this._form.fields[at];
+    this._set({ fields: this._form.fields.map((f, i) => (i !== at ? f : value === "" || value === null || value === undefined ? left : { ...left, [key]: Number(value) })) });
+  }
+
+  /** What there is to say about a question besides its words and type. */
+  _renderDetails(q, at, name) {
+    return html`${CHOICES.includes(q.type) ? this._field("textarea", this.t.choices, (q.options || []).join("\n"), (value) => this._changeQuestion(at, { options: String(value || "").split("\n") }), { wide: true, required: true, name }) : nothing}
+      ${q.type === "number" ? html`${this._field("number", this.t.lowest, q.min ?? "", (v) => this._setNumber(at, "min", v), { name })}${this._field("number", this.t.highest, q.max ?? "", (v) => this._setNumber(at, "max", v), { name })}` : nothing}
+      ${this._field("text", this.t.help, q.help || "", (help) => this._changeQuestion(at, { help: help || "" }), { wide: true, name })}
+      ${this._field("checkbox", this.t.required, q.required === true, (required) => this._changeQuestion(at, { required: required === true }), { wide: true, name })}`;
   }
 
   _renderQuestion(q, at) {
     const name = `${this.t.question} ${at + 1}`;
     const last = this._form.fields.length - 1;
-    const limit = (key) => (value) => {
-      const { [key]: _old, ...left } = q;
-      const fields = this._form.fields.map((f, i) => (i !== at ? f : value === "" || value === null || value === undefined ? left : { ...left, [key]: Number(value) }));
-      this._set({ fields });
-    };
     return html`<div class="rule" role="group" aria-label="${name}">
       ${this._field("text", this.t.question, q.label, (label) => this._changeQuestion(at, { label: label || "" }), { wide: true, required: true, name: String(at + 1) })}
-      ${this._field("select", this.t.type, q.type, (type) => type && type !== q.type && this._changeQuestion(at, { type }), { wide: true, name, options: Object.entries(TYPE_WORDS).map(([value, key]) => ({ value, text: this.t[key] })) })}
-      ${CHOICES.includes(q.type) ? this._field("textarea", this.t.choices, (q.options || []).join("\n"), (value) => this._changeQuestion(at, { options: String(value || "").split("\n") }), { wide: true, required: true, name }) : nothing}
-      ${q.type === "number" ? html`${this._field("number", this.t.lowest, q.min ?? "", limit("min"), { name })}${this._field("number", this.t.highest, q.max ?? "", limit("max"), { name })}` : nothing}
-      ${this._field("text", this.t.help, q.help || "", (help) => this._changeQuestion(at, { help: help || "" }), { wide: true, name })}
-      ${this._field("checkbox", this.t.required, q.required === true, (required) => this._changeQuestion(at, { required: required === true }), { wide: true, name })}
+      ${this._field("select", this.t.type, q.type, (type) => type && type !== q.type && this._changeQuestion(at, { type }), { wide: true, name, options: Object.entries(this.constructor.types).map(([value, key]) => ({ value, text: this.t[key] })) })}
+      ${this._renderDetails(q, at, name)}
       ${this._form.shipped
         ? nothing
         : html`<div class="actions wide">
@@ -769,6 +834,22 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     const form = this._form;
     const tidy = (q, i) => ({ ...q, name: q.name || `new${i}`, ...(CHOICES.includes(q.type) ? { options: [...new Set((q.options || []).map((o) => o.trim()).filter(Boolean))] } : { options: undefined }) });
     return { ...form, title: form.title || this.t.untitled, fields: form.fields.map(tidy).filter((q) => q.label.trim() !== "") };
+  }
+
+  _renderFrom(form) {
+    return html`${this._field("select", this.t.from, form.from, (from) => from && this._set({ from }), { options: [{ value: "contact", text: this.t.fromContact }, { value: "anonymous", text: this.t.fromAnonymous }, ...(this._knowsVisitors || form.from === "signed-in" ? [{ value: "signed-in", text: this.t.fromSignedIn }] : [])] })}`;
+  }
+
+  _renderSettings(form) {
+    return html`${this._field("text", this.t.submitLabel, form.submitLabel, (submitLabel) => this._set({ submitLabel: submitLabel || "" }))}
+            ${this._field("textarea", this.t.confirmation, form.confirmation, (confirmation) => this._set({ confirmation: confirmation || "" }))}
+            ${this._field("checkbox", this.t.closed, form.open === false, (closed) => this._set({ open: closed !== true }))}
+            ${this._field("number", this.t.keepDays, form.keepDays || "", (days) => this._set({ keepDays: Number(days) || 0 }), { min: 1, max: 3650 })}
+            <p class="muted">${this.t.keepHint}</p>`;
+  }
+
+  _renderPreview() {
+    return html`<forms-form .preview="${this._draft}"></forms-form>`;
   }
 
   _renderForm() {
@@ -789,7 +870,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         <div class="form">
           ${this._field("text", this.t.title, form.title, (title) => this._set({ title: title || "" }), { required: true })}
           ${this._field("textarea", this.t.description, form.description, (description) => this._set({ description: description || "" }))}
-          ${this._field("select", this.t.from, form.from, (from) => from && this._set({ from }), { options: [{ value: "contact", text: this.t.fromContact }, { value: "anonymous", text: this.t.fromAnonymous }, ...(this._knowsVisitors || form.from === "signed-in" ? [{ value: "signed-in", text: this.t.fromSignedIn }] : [])] })}
+          ${this._renderFrom(form)}
           <div class="group" role="group" aria-labelledby="questions">
             <h5 id="questions">${this.t.questions}</h5>
             ${form.fields.map((q, at) => this._renderQuestion(q, at))}
@@ -797,16 +878,12 @@ export class FormsBuilder extends I18NMixin(LitElement) {
           </div>
           <div class="group" role="group" aria-labelledby="settings">
             <h5 id="settings">${this.t.settings}</h5>
-            ${this._field("text", this.t.submitLabel, form.submitLabel, (submitLabel) => this._set({ submitLabel: submitLabel || "" }))}
-            ${this._field("textarea", this.t.confirmation, form.confirmation, (confirmation) => this._set({ confirmation: confirmation || "" }))}
-            ${this._field("checkbox", this.t.closed, form.open === false, (closed) => this._set({ open: closed !== true }))}
-            ${this._field("number", this.t.keepDays, form.keepDays || "", (days) => this._set({ keepDays: Number(days) || 0 }), { min: 1, max: 3650 })}
-            <p class="muted">${this.t.keepHint}</p>
+            ${this._renderSettings(form)}
           </div>
         </div>
         <section class="preview" aria-labelledby="preview">
           <h5 id="preview">${this.t.preview}</h5>
-          <forms-form .preview="${this._draft}"></forms-form>
+          ${this._renderPreview()}
         </section>
       </div>
     `;
@@ -832,29 +909,37 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         <dl>${answered.map((q) => html`<dt>${q.label}</dt><dd>${said(s.values[q.name])}</dd>`)}</dl>
       </div>
       ${s.email || s.account ? html`<div class="actions">${this._button(HaxUiAdminIcons.delete, this.t.deletePerson, () => { this._confirm = `person ${s.id}`; }, { kind: "danger", name: s.name })}</div>` : nothing}
-      ${this._confirm === `person ${s.id}` ? this._ask(fill(this.t.confirmPerson, { email: s.email || s.name }), this.t.delete, () => this._deleteSent(s.email ? { email: s.email } : { account: s.account })) : nothing}
+      ${this._confirm === `person ${s.id}` ? this._ask(fill(this._w("confirmPerson"), { email: s.email || s.name }), this.t.delete, () => this._deleteSent(s.email ? { email: s.email } : { account: s.account })) : nothing}
     </li>`;
+  }
+
+  get _sentNote() {
+    return this.t.privateNote;
+  }
+
+  _renderSentTools() {
+    const none = !this._sent.total && this._find.trim() === "";
+    return html`${this._button("icons:file-download", this.t.exportCsv, () => this._export("csv"), { disabled: none })}
+          ${this._button("icons:code", this.t.exportJson, () => this._export("json"), { disabled: none })}`;
   }
 
   _renderSent() {
     const { form, items, total, page, pageSize, loading } = this._sent;
     const pages = Math.max(1, Math.ceil(total / pageSize));
-    const finding = this._find.trim() !== "";
     return html`
       <div class="bar">
         ${this._button(HaxUiAdminIcons.back, this.t.back, () => this._back())}
-        <h4 tabindex="-1">${form.title}: ${this.t.submissions}</h4>
+        <h4 tabindex="-1">${form.title}: ${this._w("submissions")}</h4>
         <div class="actions">
-          ${this._button("icons:file-download", this.t.exportCsv, () => this._export("csv"), { disabled: !total && !finding })}
-          ${this._button("icons:code", this.t.exportJson, () => this._export("json"), { disabled: !total && !finding })}
+          ${this._renderSentTools()}
         </div>
       </div>
-      <p class="notice">${this.t.privateNote}</p>
+      <p class="notice">${this._sentNote}</p>
       <div class="bar">
         <div class="find">${this._field("text", this.t.search, this._find, (words) => this._look(words))}</div>
         ${this._button(HaxUiAdminIcons.delete, fill(this.t.deletePicked, { count: this._picked.length }), () => { this._confirm = "picked"; }, { kind: "danger", disabled: !this._picked.length })}
       </div>
-      ${this._confirm === "picked" ? this._ask(this.t.confirmPicked, this.t.delete, () => this._deleteSent({ ids: this._picked })) : nothing}
+      ${this._confirm === "picked" ? this._ask(this._w("confirmPicked"), this.t.delete, () => this._deleteSent({ ids: this._picked })) : nothing}
       ${loading
         ? html`<p role="status">${this.t.loading}</p>`
         : items.length
@@ -878,4 +963,5 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   }
 }
 
-globalThis.customElements.define(FormsBuilder.tag, FormsBuilder);
+// a plugin that extends it may have loaded this file by another address
+if (!globalThis.customElements.get(FormsBuilder.tag)) globalThis.customElements.define(FormsBuilder.tag, FormsBuilder);

@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Test",
+    "description": "Arată un test corectat de site."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Test",
+        "description": "Arată un test corectat de site.",
+        "options": {
+          "": "Niciunul"
+        }
+      }
+    ]
+  }
+}

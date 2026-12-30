@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Шалгалт",
+  "plugin.description": "Сервер дүгнэдэг шалгалт үүсгэж, хэн тэнцсэнийг хадгална.",
+  "admin.panel.title": "Сорилууд",
+  "admin.panel.group": "Агуулга",
+  "dashboard.quiz-menu.label": "Сорилууд"
+}

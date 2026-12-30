@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Kwis",
+    "description": "Lit in kwis sjen dy't de side neisjocht."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Kwis",
+        "description": "Lit in kwis sjen dy't de side neisjocht.",
+        "options": {
+          "": "Gjin"
+        }
+      }
+    ]
+  }
+}

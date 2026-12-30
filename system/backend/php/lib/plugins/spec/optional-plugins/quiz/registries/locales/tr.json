@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Mini sınav",
+  "plugin.description": "Sunucunun notladığı sınavlar yapar ve kimin geçtiğini saklar.",
+  "admin.panel.title": "Sınavlar",
+  "admin.panel.group": "İçerik",
+  "dashboard.quiz-menu.label": "Sınavlar"
+}

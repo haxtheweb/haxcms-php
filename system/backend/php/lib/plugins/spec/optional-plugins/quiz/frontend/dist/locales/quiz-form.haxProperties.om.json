@@ -1,0 +1,18 @@
+{
+  "gizmo": {
+    "title": "Qormaata gabaabaa",
+    "description": "Qormaata marsariitiin sirreessu agarsiisa."
+  },
+  "settings": {
+    "configure": [
+      {
+        "property": "quiz",
+        "title": "Qormaata gabaabaa",
+        "description": "Qormaata marsariitiin sirreessu agarsiisa.",
+        "options": {
+          "": "Homaa"
+        }
+      }
+    ]
+  }
+}

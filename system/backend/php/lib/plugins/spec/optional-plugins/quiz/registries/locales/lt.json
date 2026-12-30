@@ -1,0 +1,7 @@
+{
+  "plugin.title": "Viktorina",
+  "plugin.description": "Kuria viktorinas, kurias vertina serveris, ir saugo, kas išlaikė.",
+  "admin.panel.title": "Testai",
+  "admin.panel.group": "Turinys",
+  "dashboard.quiz-menu.label": "Testai"
+}
