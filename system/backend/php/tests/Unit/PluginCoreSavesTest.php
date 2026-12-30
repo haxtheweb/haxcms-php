@@ -45,15 +45,9 @@ class PluginCoreSavesTest extends TestCase
     private $dirName;
     private $site;
 
-    /**
-     * The cases and their fixture plugin come from haxtheweb/haxcms-plugins.
-     * The spec copy is used once it carries them; until then, the same files
-     * kept in tests/fixtures/plugin-core-saves.
-     */
     private static function conformanceDir()
     {
-        $carried = HAXCMSPluginEngine::defaultSpecDir() . '/conformance';
-        return is_file($carried . '/core-saves.json') ? $carried : dirname(__DIR__) . '/fixtures/plugin-core-saves';
+        return HAXCMSPluginEngine::defaultSpecDir() . '/conformance';
     }
 
     private static function shared()

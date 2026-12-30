@@ -52,11 +52,30 @@ A before hook on a record core owns may return a changed subject, but core appli
 | --- | --- |
 | a page save (`page.before.save`, `entity.before.*` on page) | `content` (sanitized again, as an author's would be) and `metadata.plugins` |
 | a site save (`manifest.before.save`, `entity.before.update` on site), including the settings screens | `metadata.plugins` only |
+| a region or a template saved on a site (`entity.before.create` and `entity.before.update` on `region` or `template`) | `content` only, checked and sanitized again as an author's would be; content that can't be stored is left out and the submitted one is saved |
+| a theme's settings or a system setting (`entity.before.*` on `theme-settings` or `config`) | nothing: only a veto |
 | an event that is not a record save (`site.*`, `user.*`, `file.*`, `git.*`, spec/06 hook table) | nothing: only a veto |
 
 Anything else a hook changes (a page's title, parent, order or slug; the site's title, theme or outline) is ignored. A plugin that needs to change those does it through core's own operations, which fire their own hooks, never by editing the subject in passing. Inside `metadata.plugins`, fields the owning plugin did not declare in `entities.yaml` are dropped with a warning (spec/04). The engine does not yet keep one plugin out of another plugin's declared fields, and content changes need no capability; both are open (GAPS 32).
 
 A plugin's own entities are not bounded this way: their before hooks may change any field the entity's schema allows.
+
+### Regions, templates and settings
+Core's other stored records fire the same `entity.*` hooks as pages. A plugin subscribes with `entities: [region]`, `[template]`, `[theme-settings]` or `[config]`; there are no aliases for them.
+
+| Entity type | `ctx.subject` and `ctx.previous` | Fires when |
+| --- | --- | --- |
+| `region` | `{ id, title, order, metadata, content }` (no `id` yet in the before hook when core will choose it) | a region is created, saved or deleted; a moved file's address is rewritten in it |
+| `template` | the same | a template of the site is created, saved or deleted; the files it uses are copied into it (an update) |
+| `theme-settings` | `{ id, values }`: the theme's element, and the settings as they will be stored, defaults included | a site's settings for a theme are saved; a moved file's address is rewritten in them |
+| `config` | `{ id, values }`: `media`, `enabledBlocks`, `enabledThemes`, `enabledSkeletons`, `localization` or `performance` | a system setting is saved. It belongs to no site, so only plugins that are on for the whole install hear it |
+
+- The first save of a setting is a create and later ones are updates. Putting the blocks choice back to its default removes it, which is a delete; nothing fires when nothing was stored.
+- A record core refuses (invalid, too large, an id that is taken) never reaches a plugin, and neither does the delete of a record that isn't there.
+- A veto answers the request with its status and message and the plugin's id, and nothing is written. For a file move, every region and theme setting it would rewrite is asked about before any file moves.
+- `config` here is a system setting. A plugin's own configuration has its own hooks, `config.before.save` and `config.after.save`.
+
+These fire nothing, on purpose: a document that holds secrets (API keys), so no plugin is ever handed one; a template a person keeps for themselves, which is not the site's; the records a new site starts with, from a Kit or an import (`site.after.create` covers them); what core writes on its own, such as a newly found theme added to the list or old page-based regions moved to their new place; and core's bookkeeping (jobs, plugin records, redirects, lineage, publishing). Conformance: `conformance/core-saves.json`, which each backend sends to its own API.
 
 ### Render pipeline
 The render context carries `mode`: `dynamic` (served by the server per request), `preview` (the editor's preview, never cached or published) or `publish` (static output). A plugin that only helps authors (an accessibility overlay) acts in `preview` only; one that must not leak into static copies checks for `publish`. It also carries `cacheable` (starts `true`): a plugin whose output differs per visitor (a greeting with the reader's name) sets it to `false` in its hook, and page caches skip that page. Stages run in order for a dynamic page and again at static publish: `render.before` (render context; may return `ctx.respond(html)` for a cached document), `render.before.head` / `render.after.head` (head tags, slim CSS variables), `render.before.content` / `render.after.content` (the content before and after it is placed in the shell: a server-side rendering plugin renders custom elements to HTML in the before hook), `render.before.body` (markup right after the opening body tag), `render.after.body` (scripts and injected singletons at the end of the body; the hook writes the singleton with values from its own settings baked into the output, so the client never reads server settings), `render.after` (the final document: a caching plugin stores it here to serve on the next request or for publishing; it invalidates on the `page.*` and `manifest.*` save hooks or by expiry). Secrets must never be baked into output; audit warns when a plugin has both `settings:secret` and `output:inject`.
