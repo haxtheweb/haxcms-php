@@ -176,6 +176,11 @@ class HAXCMSPluginCtxEntities
     {
         return $this->e->entityViews();
     }
+    /** The fields active plugins add to a core record that a view can use (spec/04, What a view can use). */
+    public function viewFields($type)
+    {
+        return $this->e->entityViewFields($type);
+    }
     public function delete($type, $id)
     {
         $this->e->requireCap($this->p, $type, 'write');

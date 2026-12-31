@@ -185,14 +185,39 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $this->fileIndex = ['stamp' => $stamp, 'records' => $records];
         return $records;
     }
-    // core never seeds file records; a test case may, and the index wins
+    /**
+     * Template records (haxcms-plugins spec/13, entities.list): the index of the templates saved with this site, never a
+     * person's own. Read only, and without their content. Mirrors haxcms-nodejs HaxcmsPluginHost.templateRecords.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function templateRecords()
+    {
+        if (!$this->manifest) {
+            return [];
+        }
+        $site = ['siteDirectory' => $this->siteDirectory, 'id' => $this->site['id']];
+        $definition = (new EntityRegistry($site))->getDefinition('template');
+        if (!$definition) {
+            return [];
+        }
+        $records = [];
+        foreach ((new JosIndexStorage($definition, ['site' => $site]))->readIndex('site') as $item) {
+            $records[$item['id']] = ['id' => $item['id'], 'title' => $item['title'], 'metadata' => self::json($item['metadata']) ?: []];
+        }
+        return $records;
+    }
+    // core never seeds file or template records; a test case may, and the site's own win
     public function recordsOf($type)
     {
+        if ($type === 'template') {
+            return $this->templateRecords() + ($this->records['template'] ?? []);
+        }
         return $type === 'file' ? $this->fileRecords() + ($this->records['file'] ?? []) : parent::recordsOf($type);
     }
     public function recordOf($type, $id)
     {
-        return $type === 'file' ? $this->recordsOf($type)[$id] ?? null : parent::recordOf($type, $id);
+        return in_array($type, ['file', 'template'], true) ? $this->recordsOf($type)[$id] ?? null : parent::recordOf($type, $id);
     }
     /**
      * Plugin entity records (spec/04, Plugin entity storage) are what their declared store holds, not what an earlier
