@@ -40,6 +40,11 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     private $sitesSource = null;
     /** @var array{ready: callable, base: callable, send: callable}|null what ctx->mail sends through; null: messages are only recorded (tests) */
     private $mailService = null;
+    /**
+     * @var array<string, string[]>|null on HAXiam, the settings the instance set for each plugin (HAXCMSPluginInstance):
+     * used, never shown, saved or changed here. Null everywhere else.
+     */
+    private $instanceSettings = null;
 
     /**
      * @param array $o manifest (a loaded JSONOutlineSchema, or null for the system engine: HAXcms-wide work with no
@@ -85,6 +90,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $this->liveExec = !empty($o['liveExec']);
         $this->sitesSource = $o['sites'] ?? null;
         $this->mailService = $o['mail'] ?? null;
+        $this->instanceSettings = $o['instanceSettings'] ?? null;
         // HAXcms reads the site's records only once a plugin is active (HAXCMSPluginSystem::host); test hosts read now
         if (!array_key_exists('hydrate', $o) || $o['hydrate']) {
             $this->hydrate();
@@ -589,6 +595,19 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     // scope; secret fields (x-secret) never go in a record: they are kept in their own file
     // (HAXCMSPluginRecords::secretsFile), outside every site folder and its git history, readable by the server's
     // user only.
+    /** Whether the instance set this setting, so nobody here can see or change it. */
+    public function setByInstance($p, $key)
+    {
+        return in_array((string) $key, $this->instanceSettings[$p->id] ?? [], true);
+    }
+    /**
+     * Security (SEC-PLUGIN): on HAXiam core's config.json is one file every person's space links to. A plugin's old
+     * setting there is not read, and so never moved out of it when one person turns the plugin on.
+     */
+    public function legacyValue($path)
+    {
+        return $this->instanceSettings !== null && strpos($path, 'config:') === 0 ? null : parent::legacyValue($path);
+    }
     /** The site whose record a plugin's settings are saved in, or null for the system record. */
     public function settingsSite($p)
     {
@@ -617,6 +636,10 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $plain = [];
         $hidden = [];
         foreach (array_keys($p->explicit) as $k) {
+            // Security (SEC-PLUGIN): what the instance set is never written into a person's own config
+            if ($this->setByInstance($p, $k)) {
+                continue;
+            }
             if (isset($secret[$k])) {
                 $hidden[$k] = $p->settings[$k] ?? null;
             } else {
@@ -655,7 +678,15 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
                 $values[$k] = ['secret' => true, 'set' => false];
             }
         }
-        return ['id' => $p->id, 'scope' => $p->manifest['settingsScope'] ?? 'system', 'fields' => $p->form, 'values' => (object) $values, 'status' => $p->status, 'unmet' => $p->unmet ?: []];
+        $fields = [];
+        foreach ($p->form as $f) {
+            if ($this->setByInstance($p, $f['property'] ?? '')) {
+                unset($values[$f['property']]);
+            } else {
+                $fields[] = $f;
+            }
+        }
+        return ['id' => $p->id, 'scope' => $p->manifest['settingsScope'] ?? 'system', 'fields' => $fields, 'values' => (object) $values, 'status' => $p->status, 'unmet' => $p->unmet ?: []];
     }
 
     // ---- plugin stores at the spec/04 locations ----
