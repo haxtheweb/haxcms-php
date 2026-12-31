@@ -133,6 +133,10 @@ class HAXCMSPluginEngine
     public $knowsVisitors = false;
     /** whether ctx->site url is an address the public can reach: said by a test, else worked out by the host */
     public $hasUrl = null;
+    /** @var bool whether mail can be sent (ctx->mail); a host with a mail service answers for itself */
+    public $mailReady = false;
+    /** @var array<int, array> messages handed over where there is no mail service: { plugin, to, subject, text, replyTo } */
+    public $mailSent = [];
     private static $specCache = [];
 
     /**
@@ -2074,6 +2078,106 @@ class HAXCMSPluginEngine
         return ['status' => 200, 'body' => ['id' => $id, 'status' => 'disabled'] + ($inUse ? ['inUse' => $inUse] : [])];
     }
 
+    // ---- ctx->mail (spec/13 section 4b): core sends; a plugin says what, and which setting holds the addresses ----
+    const MAIL_ADDRESS = '/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/D';
+    const MAIL_RECIPIENTS = 10;
+    const MAIL_SUBJECT = 300;
+    const MAIL_TEXT = 50000;
+    private static function isMailAddress($v)
+    {
+        return is_string($v) && strlen($v) <= 254 && preg_match(self::MAIL_ADDRESS, $v) === 1;
+    }
+    /** The addresses in a settings value, each once, and the first that is none. Mirrors the reference engine. */
+    public static function mailAddresses($value)
+    {
+        $list = array_values(array_unique(preg_split('/[ \t\r\n,;]+/', is_string($value) ? $value : '', -1, PREG_SPLIT_NO_EMPTY)));
+        $wrong = null;
+        foreach ($list as $one) {
+            if (!self::isMailAddress($one)) {
+                $wrong = $one;
+                break;
+            }
+        }
+        return ['list' => $list, 'wrong' => $wrong, 'many' => count($list) > self::MAIL_RECIPIENTS];
+    }
+    /** Whether mail can go out here at all. A host answers for its own mail service. */
+    public function mailIsReady()
+    {
+        return $this->mailReady === true;
+    }
+    /** This site's address on the install that sends (never the request's), with a trailing slash. A host answers. */
+    public function mailBase()
+    {
+        return 'https://haxcms.example.invalid/' . ($this->site ? "sites/{$this->site['name']}/" : '');
+    }
+    /** One message handed over. It is sent after the response, never during it. */
+    public function deliverMail($message)
+    {
+        $this->mailSent[] = $message;
+    }
+    public function mailAvailableTo($p)
+    {
+        return in_array('mail:send', $p->manifest['capabilities'] ?? [], true) && $this->mailIsReady();
+    }
+    public function mailLinkFor($p, $path)
+    {
+        if (!$this->mailAvailableTo($p)) {
+            return '';
+        }
+        $rest = ltrim(is_scalar($path) ? (string) $path : '', '/');
+        return $this->mailBase() . (preg_match('/^[A-Za-z0-9\/_-]*$/D', $rest) === 1 ? $rest : '');
+    }
+    /**
+     * Security: recipients are named by a setting an admin saved (a field with x-mail-recipients), never given as
+     * addresses, so nothing a visitor sends can choose where the install's mail goes. From belongs to the install.
+     * Answers queued and, when nothing was, a reason: off | recipient | refused.
+     */
+    public function sendMailFor($p, $message)
+    {
+        if (!in_array('mail:send', $p->manifest['capabilities'] ?? [], true)) {
+            throw new RuntimeException("{$p->id} needs the mail:send capability to send mail");
+        }
+        $m = is_object($message) ? (array) $message : (is_array($message) ? $message : []);
+        $to = is_object($m['to'] ?? null) ? (array) $m['to'] : ($m['to'] ?? null);
+        $setting = is_array($to) && is_string($to['setting'] ?? null) ? $to['setting'] : null;
+        $marked = false;
+        foreach ($p->form as $f) {
+            $marked = $marked || ($setting !== null && ($f['property'] ?? null) === $setting && ($f['x-mail-recipients'] ?? null) === true);
+        }
+        if (!$marked) {
+            throw new RuntimeException("{$p->id}: mail goes to { setting }, a settings field with x-mail-recipients");
+        }
+        if (!$this->mailIsReady()) {
+            return ['queued' => 0, 'reason' => 'off'];
+        }
+        $given = self::mailAddresses($this->effectiveSettings($p)[$setting] ?? '');
+        if (!$given['list'] || $given['wrong'] !== null || $given['many']) {
+            return ['queued' => 0, 'reason' => 'recipient'];
+        }
+        $subject = is_string($m['subject'] ?? null) ? $m['subject'] : '';
+        $text = is_string($m['text'] ?? null) ? str_replace("\r", "\n", str_replace("\r\n", "\n", $m['text'])) : '';
+        $replyTo = $m['replyTo'] ?? '';
+        // a line break in a subject or address could add a header, so it is refused, never cleaned
+        if (
+            preg_match('//u', $subject) !== 1 || preg_match('//u', $text) !== 1 ||
+            preg_match('/[^ ]/', $subject) !== 1 || preg_match('/[\x00-\x1f\x7f]|\xe2\x80[\xa8\xa9]/', $subject) === 1 || strlen($subject) > self::MAIL_SUBJECT ||
+            preg_match('/[^ \t\n]/', $text) !== 1 || preg_match('/[\x00-\x08\x0b-\x1f\x7f]/', $text) === 1 || strlen($text) > self::MAIL_TEXT ||
+            ($replyTo !== '' && !self::isMailAddress($replyTo))
+        ) {
+            return ['queued' => 0, 'reason' => 'refused'];
+        }
+        foreach ($given['list'] as $address) {
+            $one = ['plugin' => $p->id, 'to' => $address, 'subject' => $subject, 'text' => $text, 'replyTo' => $replyTo];
+            // what an atomic operation says is only true once it is kept
+            if ($this->currentTx && !empty($this->currentTx['atomic'])) {
+                $this->currentTx->mail[] = $one;
+            } else {
+                $this->deliverMail($one);
+            }
+        }
+        return ['queued' => count($given['list'])];
+    }
+
     // ---- settings (spec/13 section 7) ----
     /**
      * Where a backend writes a plugin's saved settings (its record, and any secrets); this engine keeps them in memory
@@ -2090,6 +2194,20 @@ class HAXCMSPluginEngine
     {
         $p = $this->get($id);
         $values = (array) $values;
+        // an address with a typo would only show as mail that never comes
+        foreach ($p->form as $f) {
+            if (($f['x-mail-recipients'] ?? null) !== true || !array_key_exists($f['property'], $values)) {
+                continue;
+            }
+            $given = self::mailAddresses($values[$f['property']]);
+            $wrong = mb_substr((string) $given['wrong'], 0, 60, 'UTF-8');
+            if ($given['wrong'] !== null) {
+                return ['status' => 422, 'body' => ['error' => "$wrong is not an email address"]];
+            }
+            if ($given['many']) {
+                return ['status' => 422, 'body' => ['error' => 'Use at most ' . self::MAIL_RECIPIENTS . ' email addresses']];
+            }
+        }
         $subject = ['plugin' => $id, 'scope' => 'system', 'values' => array_merge($p->settings, $values)];
         $before = $this->fire('config.before.save', $subject, ['previous' => $p->settings, 'configOf' => $id]);
         if (!empty($before['veto'])) {
@@ -3287,6 +3405,9 @@ class HAXCMSPluginEngine
             $tx['ok'] = empty($end['veto']);
             // statusOf: a backend whose operation answers the request inside the transaction names the status it sent
             $sent = $tx->statusOf ? (int) call_user_func($tx->statusOf, $result) : 0;
+            foreach (empty($end['veto']) ? $tx->mail : [] as $one) {
+                $this->deliverMail($one);
+            }
             $this->finishTrace($tx, $sent ?: (!empty($end['veto']) ? (($end['veto']['status'] ?? 0) ?: 409) : 200));
             $traced = $tx->trace;
             $this->fire('transaction.after.end', $tx->toArray(), ['transaction' => $tx, 'trace' => $tx->trace, 'traceInfo' => $tx->traceInfo]);

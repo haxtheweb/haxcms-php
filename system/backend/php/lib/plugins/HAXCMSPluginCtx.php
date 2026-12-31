@@ -23,6 +23,8 @@ class HAXCMSPluginTransaction extends ArrayObject
     public $op = null;
     /** @var callable|null the status the request was answered with, for the trace's response */
     public $statusOf = null;
+    /** @var array<int, array> mail an atomic transaction hands over once it is kept (ctx->mail) */
+    public $mail = [];
     public function toArray()
     {
         return $this->getArrayCopy();
@@ -438,6 +440,30 @@ class HAXCMSPluginCtxHooks
     }
 }
 
+/** ctx->mail (spec/13 section 4b): the rules are the engine's */
+class HAXCMSPluginCtxMail
+{
+    private $e;
+    private $p;
+    public function __construct($e, $p)
+    {
+        $this->e = $e;
+        $this->p = $p;
+    }
+    public function available()
+    {
+        return $this->e->mailAvailableTo($this->p);
+    }
+    public function link($path = '')
+    {
+        return $this->e->mailLinkFor($this->p, $path);
+    }
+    public function send($message)
+    {
+        return $this->e->sendMailFor($this->p, $message);
+    }
+}
+
 class HAXCMSPluginCtxRegistries
 {
     private $e;
@@ -481,6 +507,7 @@ class HAXCMSPluginCtx
     public $files;
     public $registries;
     public $sites;
+    public $mail;
     /** @var array<int, array> warnings added with warn() */
     public $warnings = [];
     private $e;
@@ -514,6 +541,7 @@ class HAXCMSPluginCtx
         $this->entities = new HAXCMSPluginCtxEntities($e, $p);
         $this->registries = new HAXCMSPluginCtxRegistries($e);
         $this->sites = new HAXCMSPluginCtxSites($e, $p);
+        $this->mail = new HAXCMSPluginCtxMail($e, $p);
     }
 
     public function veto($message, $status = 409)
