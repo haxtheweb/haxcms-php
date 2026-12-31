@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . "/../vendor/autoload.php";
+include_once dirname(__FILE__) . "/ImageOrientation.php";
 use \Gumlet\ImageResize;
 use \Gumlet\ImageResizeException;
 
@@ -30,6 +31,15 @@ final class HAXCMSImageResize extends ImageResize
             throw new ImageResizeException('image_data must not be empty');
         }
         return new self('data://application/octet-stream;base64,' . base64_encode($image_data));
+    }
+
+    /** gumlet needs PHP's exif extension to turn a JPEG upright; this doesn't */
+    public function imageCreateJpegfromExif(string $filename): \GdImage|false
+    {
+        $image = imagecreatefromjpeg($filename);
+        return $image === false
+            ? false
+            : ImageOrientation::upright($image, ImageOrientation::ofFile($filename));
     }
 
     /**
