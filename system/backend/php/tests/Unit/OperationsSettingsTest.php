@@ -272,6 +272,38 @@ class OperationsSettingsTest extends TestCase
         $this->assertSame(array('a', 'p'), $result->metadata->platform->allowedBlocks);
     }
 
+    // a block that a plugin of the site adds is on the Blocks screen like any
+    // other, so saving that screen sends its tag; same cases in haxcms-nodejs
+    // save-settings-routes.test.cjs
+    public function testSaveAllowedBlocksKeepsBlocksOfTheSitesPluginsAndRefusesOthers(): void
+    {
+        include_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php';
+        $root = $this->tmpRoot . '/_plugins';
+        $config = $root . '/_config';
+        $record = $config . '/plugins/pokeapi.json';
+        mkdir(dirname($record), 0777, true);
+        file_put_contents($record, json_encode(array('enabled' => true)));
+        HAXCMSPluginSystem::configure(array('root' => $root, 'configDirectory' => $config));
+        $this->haxcms->validRequestToken = true;
+        $this->ops->params = array('site_token' => 'good', 'site' => array('name' => $this->siteName));
+        $save = function ($blocks) {
+            $this->ops->rawParams = array('platform' => array('allowedBlocks' => $blocks));
+            return $this->ops->saveAllowedBlocks();
+        };
+        $result = $save(array('p', 'pokeapi-card'));
+        $this->assertIsObject($result, json_encode($result));
+        $this->assertSame(array('p', 'pokeapi-card'), $result->metadata->platform->allowedBlocks);
+        $result = $save(array('pokeapi-card', 'other-card'));
+        $this->assertSame(400, $result['__failed']['status']);
+        $this->assertSame('invalid tag name in allowedBlocks at index 1: other-card', $result['__failed']['message']);
+        // the plugin is gone; the screen still sends the tag the site has stored
+        unlink($record);
+        HAXCMSPluginSystem::configure(array('root' => $root, 'configDirectory' => $config));
+        $result = $save(array('a', 'pokeapi-card'));
+        $this->assertIsObject($result, json_encode($result));
+        $this->assertSame(array('a', 'pokeapi-card'), $result->metadata->platform->allowedBlocks);
+    }
+
     // ===== refused site settings saves write nothing =====
     // The plugin platform wraps these saves in manifest hooks; a refused save
     // must answer its status and leave site.json exactly as it was, so the

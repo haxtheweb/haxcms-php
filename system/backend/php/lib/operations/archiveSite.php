@@ -1,4 +1,5 @@
 <?php
+include_once __DIR__ . '/../MoveFolder.php';
 trait OperationsRouteArchiveSite {
   public function archiveSite() {
     if (isset($this->params['user_token']) && $GLOBALS['HAXCMS']->validateRequestToken($this->params['user_token'], $GLOBALS['HAXCMS']->getActiveUserName())) {
@@ -46,8 +47,7 @@ trait OperationsRouteArchiveSite {
           }
           $destinationPath = $candidatePath;
         }
-        $renameResult = rename($sourcePath, $destinationPath);
-        if ($renameResult === false) {
+        if (!MoveFolder::move($sourcePath, $destinationPath)) {
           return array(
             '__failed' => array(
               'status' => 500,

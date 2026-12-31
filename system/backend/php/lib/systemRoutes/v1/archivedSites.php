@@ -3,6 +3,7 @@ include_once dirname(__FILE__) . '/../../siteRoutes/SiteRouteUtils.php';
 include_once dirname(__FILE__) . '/../../PageCheckStatus.php';
 include_once dirname(__FILE__) . '/../../JSONOutlineSchemaItem.php';
 include_once dirname(__FILE__) . '/../../SiteExport.php';
+include_once dirname(__FILE__) . '/../../MoveFolder.php';
 /**
  * Archived sites for the workbench (haxtheweb/issues#3455):
  * GET v1/archived-sites lists what archiveSite moved into <root>/_archived,
@@ -194,7 +195,7 @@ if (!class_exists('ArchivedSites')) {
                     ),
                 );
             }
-            if (@rename($source, $destination) === false) {
+            if (!MoveFolder::move($source, $destination)) {
                 return array(500, array('message' => 'Unable to restore site'));
             }
             // the folder has moved: the system engine hears that the site is back

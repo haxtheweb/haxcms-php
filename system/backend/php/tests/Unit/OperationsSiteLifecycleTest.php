@@ -605,6 +605,51 @@ class OperationsSiteLifecycleTest extends TestCase
         $this->assertTrue(file_exists(HAXCMS_ROOT . '/_archived/' . $this->siteName . '/site.json'));
     }
 
+    // _sites and _archived are volumes of their own in the Docker image, where
+    // rename() refuses to take the folder across (lib/MoveFolder.php)
+    public function testArchiveSiteWorksWhenTheArchiveIsOnAnotherFilesystem(): void
+    {
+        require_once __DIR__ . '/FaultInjectionFileWrapper.php';
+        $this->buildMinimalSiteFixture($this->siteName);
+        $this->haxcms->validRequestToken = true;
+        $this->haxcms->canAccessSite = true;
+        $this->ops->params = array('user_token' => 'good', 'site' => array('name' => $this->siteName));
+        $calls = 0;
+        FaultInjectionFileWrapper::install(array(array(
+            'op' => 'rename',
+            'errno' => 'EXDEV',
+            'match' => function () use (&$calls) {
+                return $calls++ === 0;
+            },
+        )));
+        try {
+            $result = $this->ops->archiveSite();
+        }
+        finally {
+            FaultInjectionFileWrapper::uninstall();
+        }
+        clearstatcache();
+        $this->assertSame(200, $result['status'] ?? null, json_encode($result));
+        $this->assertDirectoryDoesNotExist(HAXCMS_ROOT . '/_sites/' . $this->siteName);
+        $this->assertFileExists(HAXCMS_ROOT . '/_archived/' . $this->siteName . '/site.json');
+    }
+
+    public function testASiteOnItsWayInOrOutIsNotListed(): void
+    {
+        $this->buildMinimalSiteFixture($this->siteName);
+        $this->assertNotNull($this->ops->siteEntityRecord($this->siteName));
+        $hidden = HAXCMS_ROOT . '/_sites/.moving-0123';
+        mkdir($hidden);
+        copy(HAXCMS_ROOT . '/_sites/' . $this->siteName . '/site.json', $hidden . '/site.json');
+        try {
+            $this->assertNull($this->ops->siteEntityRecord('.moving-0123'));
+        }
+        finally {
+            unlink($hidden . '/site.json');
+            rmdir($hidden);
+        }
+    }
+
     public function testArchiveSiteCollisionSuffixesArchiveName(): void
     {
         $this->buildMinimalSiteFixture($this->siteName);
