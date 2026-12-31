@@ -1540,6 +1540,35 @@ class HAXCMSPluginEngine
         }
         return $out;
     }
+    /**
+     * The fields active plugins keep on a core record (`metadata.<type>.fields`) that say what a view can use of them
+     * (spec/04, What a view can use), in load order. Each is named after its plugin, so two never clash. Mirrors the
+     * reference engine's entityViewFields.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function entityViewFields($type)
+    {
+        $out = [];
+        foreach ($this->activePlugins() as $p) {
+            foreach ($p->entityMeta[$type]['fields'] ?? [] as $field => $def) {
+                if (empty($def['view'])) {
+                    continue;
+                }
+                $out[] = [
+                    'name' => preg_replace_callback('/-([A-Za-z0-9])/', function ($m) {
+                        return strtoupper($m[1]);
+                    }, "{$p->id}-$field"),
+                    'title' => $def['view']['title'],
+                    'type' => $def['view']['type'],
+                    'plugin' => ['id' => $p->id, 'title' => $p->manifest['title'] ?? $p->id],
+                    'field' => $field,
+                    'private' => ($def['view']['private'] ?? null) === true,
+                ];
+            }
+        }
+        return $out;
+    }
     private function shippedVeto($type, $id)
     {
         $r = $this->shippedRecords($type)[$id] ?? null;
@@ -2897,8 +2926,11 @@ class HAXCMSPluginEngine
     }
     public function requireCap($p, $type, $action)
     {
-        // regions are the site's own config (spec/13, region records), read and written with the site capabilities
-        $area = ['site' => 'site', 'region' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
+        // regions and templates are the site's own config (spec/13, region records), under the site capabilities
+        if ($type === 'template' && $action !== 'read') {
+            throw new RuntimeException('template records are read only');
+        }
+        $area = ['site' => 'site', 'region' => 'site', 'template' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
         if (!$area) {
             return;
         }
@@ -2937,7 +2969,7 @@ class HAXCMSPluginEngine
     }
     public function saveEntity($type, $record)
     {
-        if (in_array($type, ['site', 'region', 'page', 'file'], true)) {
+        if (in_array($type, ['site', 'region', 'template', 'page', 'file'], true)) {
             $this->requireSite("$type records");
         }
         $record = self::json($record);

@@ -2,6 +2,7 @@
 /**
  * What a plugin reads as `file` records (haxcms-plugins spec/13, entities.list; haxtheweb/issues#3595) is the site's own
  * file index: only the fields the spec names, followed when the index changes, and never written.
+ * The same for `template` records: the index of the templates saved with the site.
  * Mirrors haxcms-nodejs test/unit/plugin-file-records.test.cjs.
  */
 
@@ -51,5 +52,22 @@ class PluginFileRecordsTest extends TestCase
         file_put_contents($index, '{ not json');
         $this->assertSame([], $host->listRecords('file'));
         $this->assertSame('{ not json', file_get_contents($index));
+    }
+
+    public function testTemplateRecordsAreTheSitesOwnReadOnlyAndWithoutContent(): void
+    {
+        $host = haxcms_plugin_test_host([]);
+        $this->assertSame([], $host->listRecords('template'));
+        $index = $host->siteDirectory . '/_config/entities/templates.json';
+        if (!is_dir(dirname($index))) {
+            mkdir(dirname($index), 0775, true);
+        }
+        $id = 'a0000000-0000-4000-8000-000000000001';
+        $metadata = ['templateType' => 'page', 'tags' => ['Lab']];
+        file_put_contents($index, json_encode(['items' => [['id' => $id, 'title' => 'Lesson', 'metadata' => $metadata, 'content' => 'x']]]));
+        $this->assertEquals([['id' => $id, 'title' => 'Lesson', 'metadata' => $metadata]], $host->listRecords('template'));
+        $this->assertSame('Lesson', $host->recordOf('template', $id)['title']);
+        $this->expectExceptionMessage('read only');
+        $host->requireCap((object) ['id' => 'x', 'manifest' => ['capabilities' => ['site:write']]], 'template', 'write');
     }
 }
