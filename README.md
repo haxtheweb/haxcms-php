@@ -120,6 +120,19 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password>   # site fold
 ## Email
 Sign-in links, and plugins that write to a site's owner, need a mail server. [EMAIL.md](EMAIL.md) says how to set one up, and which DNS records (SPF, DKIM and DMARC) keep messages out of spam.
 
+## Scheduled jobs
+Plugins can have jobs that run on a schedule, such as deleting old form submissions. They run on their own after page requests, once the person has their page, so there is nothing to set up. A page answered from the page cache never starts one.
+
+A site with few visitors, or PHP running inside Apache rather than PHP-FPM, is better off with cron. Run the script as the user the web server runs as (often `www-data`), never as root:
+
+```
+*/5 * * * * www-data php /path/to/haxcms/system/backend/php/scripts/run-schedules.php
+```
+
+Once cron does it, you can turn the other way off in `_config/config.json` with `"scheduler": { "automatic": false }`. To see every job and when it is next due, run the script with `--list`. Times are in the time zone PHP is set to (`date.timezone`).
+
+On HAXiam jobs don't run yet.
+
 ## Upgrading
 
 The admin panel's **Status** page tells you when a newer release or a security fix is out, and shows the steps for your kind of install. HAXcms never updates itself from the web server. Upgrades run from a shell, as the user who owns the files:

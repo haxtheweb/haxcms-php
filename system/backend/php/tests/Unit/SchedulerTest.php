@@ -1,0 +1,389 @@
+<?php
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+require_once __DIR__ . '/../../lib/HAXCMSSite.php';
+require_once __DIR__ . '/../../lib/HAXCMSScheduler.php';
+require_once __DIR__ . '/../../lib/plugins/HAXCMSPluginSystem.php';
+
+/**
+ * The scheduler (haxtheweb/issues#3581), with a clock of our own and real plugins on real site folders. Scenario ids
+ * match haxcms-nodejs test/unit/scheduler.test.cjs.
+ */
+class SchedulerTest extends TestCase
+{
+    const MINUTE = 60000;
+    const HOUR = 3600000;
+    /** @var string[] what the jobs of the test's plugins did */
+    public static $runs = [];
+    public static $fixed = false;
+    private $root;
+    private $haxcms;
+    private $before;
+    private $timezone;
+    private $now;
+    private $noon;
+
+    protected function setUp(): void
+    {
+        $this->timezone = date_default_timezone_get();
+        date_default_timezone_set('America/New_York');
+        $this->noon = $this->now = strtotime('2026-06-01T12:00:00-04:00') * 1000;
+        HAXCMSScheduler::$clock = function () {
+            return $this->now;
+        };
+        HAXCMSScheduler::$coreJobs = [];
+        self::$runs = [];
+        self::$fixed = false;
+        $this->root = realpath(HAXCMSPluginEngine::tempDir('haxcms-scheduler-'));
+        mkdir($this->root . '/_sites');
+        mkdir($this->root . '/_config');
+        mkdir($this->root . '/dev-plugins');
+        putenv('HAXCMS_PLUGIN_DIRS=' . $this->root . '/dev-plugins');
+        putenv('HAXCMS_PLUGINS');
+        $this->before = $GLOBALS['HAXCMS'] ?? null;
+        $this->haxcms = $GLOBALS['HAXCMS'] = new class($this->root) {
+            public $config;
+            public $configDirectory;
+            public $sitesDirectory = '_sites';
+            public $basePath = '/';
+            private $root;
+            public function __construct($root)
+            {
+                $this->root = $root;
+                $this->configDirectory = "$root/_config";
+                $this->config = (object) [];
+            }
+            public function getDeploymentProfile()
+            {
+                return 'self-hosted-multi-site';
+            }
+            public function cleanTitle($value)
+            {
+                return $value;
+            }
+            public function loadSite($name)
+            {
+                $site = new HAXCMSSite();
+                $site->load($this->root . '/_sites', '/_sites/', $name);
+                return $site;
+            }
+            public function loadSiteFromConfig($dir)
+            {
+                $site = new HAXCMSSite();
+                $site->load(dirname($dir), '/', basename($dir));
+                return $site;
+            }
+        };
+        HAXCMSPluginSystem::configure(['root' => $this->root]);
+    }
+
+    protected function tearDown(): void
+    {
+        $GLOBALS['HAXCMS'] = $this->before;
+        HAXCMSScheduler::$clock = null;
+        HAXCMSScheduler::$coreJobs = [];
+        date_default_timezone_set($this->timezone);
+        putenv('HAXCMS_PLUGIN_DIRS');
+        HAXCMSPluginSystem::configure([]);
+        self::removeTree($this->root);
+    }
+
+    private static function removeTree($dir)
+    {
+        if (!is_dir($dir) || is_link($dir)) {
+            @unlink($dir);
+            return;
+        }
+        foreach (array_diff(scandir($dir), ['.', '..']) as $e) {
+            self::removeTree("$dir/$e");
+        }
+        @rmdir($dir);
+    }
+
+    private function site($name, $root = null)
+    {
+        $dir = $root ?? $this->root . "/_sites/$name";
+        mkdir("$dir/pages/p1", 0775, true);
+        file_put_contents("$dir/pages/p1/index.html", '<p>Hi</p>');
+        file_put_contents("$dir/site.json", json_encode([
+            'id' => "id-$name", 'title' => $name, 'metadata' => ['site' => ['name' => basename($dir)], 'theme' => ['element' => 'clean-one']],
+            'items' => [['id' => 'p1', 'title' => 'Home', 'slug' => 'home', 'location' => 'pages/p1/index.html', 'order' => 0, 'parent' => null, 'indent' => 0, 'metadata' => (object) []]],
+        ]));
+        return $dir;
+    }
+
+    private function plugin($id, array $schedules, $body)
+    {
+        $dir = $this->root . "/dev-plugins/$id";
+        mkdir("$dir/src/php", 0775, true);
+        $uuid = '8d0f2b3c-5e7a-4c9d-8f2b-3c5e7a9d1f' . str_pad(dechex(strlen($id)), 2, '0', STR_PAD_LEFT);
+        file_put_contents("$dir/plugin.yaml", "specVersion: \"0.1.0\"\nid: $id\nuuid: $uuid\ntitle: $id\ndescription: A plugin for the scheduler test.\nversion: 0.1.0\nruntimes: [php]\nentry: { php: src/php/Plugin.php }\nschedules:\n  - " . implode("\n  - ", $schedules) . "\n");
+        $class = str_replace(' ', '', ucwords(str_replace('-', ' ', $id))) . 'Plugin';
+        file_put_contents("$dir/src/php/Plugin.php", "<?php\nclass $class {\n  private function note(\$name, \$ctx) { SchedulerTest::\$runs[] = \$name . '@' . (\$ctx->site ? \$ctx->site['id'] : 'system'); }\n  $body\n}\n");
+    }
+
+    private function run_(array $opts = [])
+    {
+        // each run is a request of its own
+        HAXCMSPluginSystem::reset();
+        return HAXCMSScheduler::runDue($this->haxcms, $opts);
+    }
+
+    private function kept($file)
+    {
+        return json_decode(file_get_contents($this->root . "/_config/schedules/$file"), true);
+    }
+
+    private function job($key)
+    {
+        return $this->kept('state.json')['jobs'][$key];
+    }
+
+    public static function vectors()
+    {
+        $out = [];
+        foreach (json_decode(file_get_contents(__DIR__ . '/../fixtures/scheduler/cron-vectors.json'), true)['cases'] as $c) {
+            $out[$c['name']] = [$c];
+        }
+        return $out;
+    }
+
+    #[DataProvider('vectors')]
+    public function testCronTimes($c)
+    {
+        $this->assertSame($c['next'] === null ? null : strtotime($c['next']) * 1000, HAXCMSCron::next($c['cron'], strtotime($c['after']) * 1000));
+    }
+
+    /** SCH-01 */
+    public function testANewJobWaitsForItsTimeThenRunsInEachSite()
+    {
+        $this->site('one');
+        $this->site('two');
+        $this->plugin('sch-quarter', ['{ id: tick, cron: "*/15 * * * *", handler: tick }'], 'public function tick($ctx) { $this->note("tick", $ctx); }');
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms), 'nothing is planned yet');
+        $r = $this->run_();
+        $this->assertSame([[], false], [$r['ran'], $r['busy']]);
+        $this->assertSame($this->noon + 15 * self::MINUTE, $this->kept('due.json')['at']);
+        $this->assertFalse(HAXCMSScheduler::isDue($this->haxcms));
+        $this->now = $this->noon + 15 * self::MINUTE;
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+        $r = $this->run_();
+        $this->assertEqualsCanonicalizing(['site/one:sch-quarter:tick', 'site/two:sch-quarter:tick'], $r['ran'], (string) json_encode($this->kept('state.json')));
+        $this->assertEqualsCanonicalizing(['tick@id-one', 'tick@id-two'], self::$runs);
+        $one = $this->job('site/one:sch-quarter:tick');
+        $this->assertSame([true, $this->now, $this->noon + 30 * self::MINUTE], [$one['ok'], $one['last'], $one['next']]);
+        // nothing about it is in the site's folder
+        $this->assertSame([], preg_grep('/sched/i', scandir($this->root . '/_sites/one')));
+        $this->assertSame(0600, fileperms($this->root . '/_config/schedules/state.json') & 0777);
+    }
+
+    /** SCH-02 */
+    public function testAJobThatMissedManyTimesRunsOnce()
+    {
+        $this->site('one');
+        $this->plugin('sch-missed', ['{ id: tick, cron: "*/15 * * * *", handler: tick }'], 'public function tick($ctx) { $this->note("tick", $ctx); }');
+        $this->run_();
+        $this->now = $this->noon + 30 * self::HOUR + 2 * self::MINUTE;
+        $this->run_();
+        $this->now += self::MINUTE;
+        $this->run_();
+        $this->assertCount(1, self::$runs);
+        $this->assertSame($this->noon + 30 * self::HOUR + 15 * self::MINUTE, $this->job('site/one:sch-missed:tick')['next']);
+    }
+
+    /** SCH-03 */
+    public function testAFailingJobIsTriedAgainLaterEachTimeAndStopsNothing()
+    {
+        $this->site('one');
+        $this->plugin('sch-mixed', ['{ id: broken, cron: "0 * * * *", handler: broken }', '{ id: fine, cron: "0 * * * *", handler: fine }'],
+            'public function broken($ctx) { if (!SchedulerTest::$fixed) { throw new RuntimeException("job exploded"); } } public function fine($ctx) { $this->note("fine", $ctx); }');
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $r = $this->run_();
+        $this->assertSame([['site/one:sch-mixed:broken'], ['site/one:sch-mixed:fine']], [$r['failed'], $r['ran']]);
+        $broken = $this->job('site/one:sch-mixed:broken');
+        $this->assertSame([false, 'job exploded', 1, 5 * self::MINUTE], [$broken['ok'], $broken['error'], $broken['fails'], $broken['next'] - $this->now]);
+        foreach ([15, 45, 135] as $wait) {
+            $this->now = $broken['next'];
+            $this->run_();
+            $broken = $this->job('site/one:sch-mixed:broken');
+            $this->assertSame($wait * self::MINUTE, $broken['next'] - $this->now);
+        }
+        self::$fixed = true;
+        $this->now = $broken['next'];
+        $this->run_();
+        $broken = $this->job('site/one:sch-mixed:broken');
+        $this->assertTrue($broken['ok']);
+        $this->assertArrayNotHasKey('error', $broken);
+        $this->assertArrayNotHasKey('fails', $broken);
+    }
+
+    /** SCH-04 */
+    public function testASecondRunLeavesWhileOneIsGoing()
+    {
+        $second = null;
+        HAXCMSScheduler::registerJob('slow', '0 * * * *', function () use (&$second) {
+            $second = HAXCMSScheduler::runDue($this->haxcms);
+        });
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $this->assertSame(['core:slow'], $this->run_()['ran']);
+        $this->assertTrue($second['busy']);
+        $this->assertFalse($this->run_()['busy']);
+    }
+
+    /** SCH-05 */
+    public function testARunThatDiedCountsAsAFailureAndIsNotStartedAtOnce()
+    {
+        $runs = 0;
+        HAXCMSScheduler::registerJob('fatal', '0 * * * *', function () use (&$runs) {
+            $runs++;
+        });
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $state = $this->kept('state.json');
+        $state['jobs']['core:fatal']['started'] = $this->now - self::MINUTE;
+        file_put_contents($this->root . '/_config/schedules/state.json', json_encode($state));
+        $this->run_();
+        $this->assertSame(0, $runs);
+        $this->assertSame('stopped before it finished', $this->job('core:fatal')['error']);
+        $this->now += 5 * self::MINUTE;
+        $this->run_();
+        $this->assertSame(1, $runs);
+    }
+
+    /** SCH-06 */
+    public function testNoJobStartsAfterTheRunsTimeIsUp()
+    {
+        $order = [];
+        foreach (['a', 'b', 'c'] as $id) {
+            HAXCMSScheduler::registerJob($id, '0 * * * *', function () use ($id, &$order) {
+                $order[] = $id;
+                $this->now += 30000;
+            });
+        }
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $r = $this->run_(['budget' => 45000]);
+        $this->assertSame([['a', 'b'], 1], [$order, $r['left']]);
+        $this->assertSame($this->noon + self::HOUR + self::MINUTE, $this->kept('due.json')['at']);
+        $this->now = $this->noon + self::HOUR + self::MINUTE;
+        $this->run_(['most' => 1]);
+        $this->assertSame(['a', 'b', 'c'], $order);
+    }
+
+    /** SCH-08 */
+    public function testAJobWaitsWhileSomeoneIsSavingTheSite()
+    {
+        $dir = $this->site('one');
+        $this->plugin('sch-busy', ['{ id: tick, cron: "*/15 * * * *", handler: tick }'], 'public function tick($ctx) { $this->note("tick", $ctx); }');
+        $this->run_();
+        $this->now = $this->noon + 15 * self::MINUTE;
+        $saving = SiteWriteLock::acquire($this->haxcms->loadSite('one'));
+        $this->assertIsResource($saving);
+        $r = $this->run_();
+        $this->assertSame([[], [], 1], [$r['ran'], $r['failed'], $r['left']]);
+        $this->assertArrayNotHasKey('fails', $this->job('site/one:sch-busy:tick'));
+        SiteWriteLock::release($saving);
+        $this->now += self::MINUTE;
+        $this->assertCount(1, $this->run_()['ran']);
+    }
+
+    /** SCH-09 */
+    public function testWhichJobsExistIsReadAfterAPluginIsTurnedOnOrOff()
+    {
+        $this->site('one');
+        $this->site('two');
+        putenv('HAXCMS_PLUGIN_DIRS');
+        $this->run_();
+        $this->assertSame([], $this->kept('state.json')['jobs']);
+        $this->assertSame($this->noon + self::HOUR, $this->kept('due.json')['at'], 'read again every hour');
+        $on = HAXCMSPluginSystem::enable($this->haxcms->loadSite('one'), 'page-feedback');
+        $this->assertSame(200, $on['status'], json_encode($on['body']));
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+        $this->run_();
+        $at = strtotime('2026-06-02T03:17:00-04:00') * 1000;
+        $this->assertSame(['site/one:page-feedback:prune'], array_keys($this->kept('state.json')['jobs']));
+        $this->assertSame($at, $this->job('site/one:page-feedback:prune')['next']);
+        // shipped jobs really run
+        $this->now = $at;
+        $this->assertSame(['site/one:page-feedback:prune'], $this->run_()['ran']);
+        HAXCMSPluginSystem::disable($this->haxcms->loadSite('one'), 'page-feedback');
+        $this->run_();
+        $this->assertSame([], $this->kept('state.json')['jobs']);
+    }
+
+    /** SCH-10 */
+    public function testASystemJobRunsOnceNotInEachSite()
+    {
+        $this->site('one');
+        $this->site('two');
+        $this->plugin('sch-wide', ['{ id: all, cron: "0 * * * *", handler: all, scope: system }'], 'public function all($ctx) { $this->note("all", $ctx); }');
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $this->assertSame(['system:sch-wide:all'], $this->run_()['ran']);
+        $this->assertSame(['all@system'], self::$runs);
+    }
+
+    /** SCH-11 */
+    public function testAutomaticRunsCanBeLeftToCronAndAreOnHAXiam()
+    {
+        $at = function (array $config) {
+            return HAXCMSScheduler::isAutomatic((object) ['config' => json_decode(json_encode((object) $config))]);
+        };
+        $this->assertTrue($at([]));
+        $this->assertFalse($at(['scheduler' => ['automatic' => false]]));
+        $this->assertFalse($at(['iam' => true]));
+        $this->assertTrue($at(['iam' => true, 'scheduler' => ['automatic' => true]]));
+    }
+
+    /** SCH-12 */
+    public function testJobsThatFallOverAnHourBehindAreSaidToBe()
+    {
+        HAXCMSScheduler::registerJob('late', '0 * * * *', function () {});
+        $this->run_();
+        $this->assertFalse(HAXCMSScheduler::status($this->haxcms)['behind']);
+        $this->now = $this->noon + 3 * self::HOUR;
+        $this->assertTrue(HAXCMSScheduler::status($this->haxcms)['behind']);
+    }
+
+    /** SCH-13: one site that is its own HAXcms */
+    public function testASingleSiteRunsItsOwnJobs()
+    {
+        rmdir($this->root . '/_sites');
+        $this->site('alone', $this->root);
+        $this->plugin('sch-alone', ['{ id: tick, cron: "0 * * * *", handler: tick }'], 'public function tick($ctx) { $this->note("tick", $ctx); }');
+        $this->run_();
+        $this->now = $this->noon + self::HOUR;
+        $this->assertSame(['site:sch-alone:tick'], $this->run_()['ran']);
+        $this->assertSame(['tick@id-alone'], self::$runs);
+    }
+
+    /** SCH-14: on HAXiam someone else's site is a link, and runs in their space */
+    public function testAHAXiamSpaceLeavesSharedSitesToTheirOwner()
+    {
+        $this->haxcms->config->iam = true;
+        $this->site('mine');
+        $theirs = $this->site('theirs', $this->root . '/elsewhere');
+        symlink($theirs, $this->root . '/_sites/shared');
+        $this->plugin('sch-iam', ['{ id: tick, cron: "0 * * * *", handler: tick }'], 'public function tick($ctx) { $this->note("tick", $ctx); }');
+        $this->run_();
+        $this->assertSame(['site/mine:sch-iam:tick'], array_keys($this->kept('state.json')['jobs']));
+    }
+
+    /** SCH-15: with a plan that is still good nothing has loaded the plugins yet; the run does */
+    public function testARunWithAGoodPlanLoadsThePlugins()
+    {
+        $folder = $this->root . '/_config/schedules';
+        mkdir($folder);
+        $now = (int) (microtime(true) * 1000);
+        file_put_contents("$folder/due.json", '{"at":1}');
+        file_put_contents("$folder/state.json", json_encode(['plannedAt' => $now, 'jobs' => ['site:x:y' => ['scope' => 'site', 'site' => '', 'plugin' => 'x', 'job' => 'y', 'cron' => '0 * * * *', 'next' => 1]]]));
+        $code = 'define("HAXCMS_ROOT", ' . var_export($this->root, true) . '); require ' . var_export(dirname(__DIR__, 2) . '/vendor/autoload.php', true) . '; require ' . var_export(dirname(__DIR__, 2) . '/lib/HAXCMSScheduler.php', true) . ';'
+            . '$h = new class { public $configDirectory = HAXCMS_ROOT . "/_config"; public $config; public function loadSiteFromConfig($d) { throw new RuntimeException("asked for " . $d); } };'
+            . 'HAXCMSScheduler::runDue($h);';
+        exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $out);
+        $this->assertSame('asked for ' . $this->root, $this->job('site:x:y')['error'], implode("\n", $out));
+    }
+}

@@ -25,6 +25,7 @@
  *   - A plugin's message goes to addresses from its saved settings: its engine
  *     (ctx->mail) checks that, and only hands over plain text.
  */
+include_once dirname(__FILE__) . '/AnswerFirst.php';
 include_once dirname(__FILE__) . '/HAXCMSReauthentication.php';
 include_once dirname(__FILE__) . '/MagicLinkService.php';
 include_once dirname(__FILE__) . '/SystemConfigStore.php';
@@ -577,7 +578,7 @@ class HAXCMSMail
         $later = self::$later;
         self::$later = array();
         if (count($later) > 0 && self::$capture === null) {
-            self::answerFirst();
+            HAXCMSAnswerFirst::finish();
         }
         foreach ($later as $one) {
             list($haxcms, $message) = $one;
@@ -589,29 +590,6 @@ class HAXCMSMail
                 break;
             }
         }
-    }
-
-    /**
-     * End the response while this process goes on. PHP-FPM and LiteSpeed have a
-     * call for it. Elsewhere (PHP inside Apache) the browser is told how long
-     * the answer is, so it does not wait for the connection to close; an answer
-     * that has already started, or is compressed, ends when this process does.
-     */
-    private static function answerFirst()
-    {
-        foreach (array('fastcgi_finish_request', 'litespeed_finish_request') as $finish) {
-            if (function_exists($finish)) {
-                $finish();
-                return;
-            }
-        }
-        if (PHP_SAPI === 'cli' || headers_sent() || ob_get_level() !== 1 || ini_get('zlib.output_compression')) {
-            return;
-        }
-        header('Content-Length: ' . ob_get_length());
-        header('Connection: close');
-        ob_end_flush();
-        flush();
     }
 
     /** One message of a plugin's, now. Never throws. Answers as send() does. */
