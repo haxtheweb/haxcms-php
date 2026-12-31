@@ -1503,6 +1503,43 @@ class HAXCMSPluginEngine
         }
         return null;
     }
+    /**
+     * What active plugins say a view can use of their entities (spec/04, What a view can use), in load order. An
+     * entity is private unless its records are in the site's public folder and it holds no personal data, whatever it
+     * says. Mirrors the reference engine's entityViews.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function entityViews()
+    {
+        $out = [];
+        foreach ($this->activePlugins() as $p) {
+            foreach ($p->entities as $type => $def) {
+                if (empty($def['views']['fields'])) {
+                    continue;
+                }
+                $store = $p->stores[$def['store'] ?? ''] ?? null;
+                $open = $store !== null && in_array($store['scope'], ['site', 'manifest'], true)
+                    && ($store['personalData'] ?? false) !== true && ($def['personalData'] ?? false) !== true
+                    && ($def['views']['private'] ?? false) !== true;
+                $fields = [];
+                foreach ($def['views']['fields'] as $name => $f) {
+                    $fields[] = ['name' => $name, 'title' => $f['title'], 'type' => $f['type'], 'from' => $f['from'] ?? $name]
+                        + (($f['show'] ?? null) === false ? ['show' => false] : [])
+                        + (($f['private'] ?? null) === true ? ['private' => true] : []);
+                }
+                $out[] = [
+                    'type' => $type,
+                    'plugin' => ['id' => $p->id, 'title' => $p->manifest['title'] ?? $p->id],
+                    'primaryKey' => $def['primaryKey'] ?? 'uuid',
+                    'title' => $def['views']['title'],
+                    'private' => !$open,
+                    'fields' => $fields,
+                ];
+            }
+        }
+        return $out;
+    }
     private function shippedVeto($type, $id)
     {
         $r = $this->shippedRecords($type)[$id] ?? null;

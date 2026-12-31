@@ -34,6 +34,10 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public $root;
     /** HAXcms's system config folder: plugin records, secrets, siteData and system stores */
     public $configDir;
+    /** what a plugin is told about a file (spec/13, entities.list) */
+    private const FILE_FIELDS = ['uuid', 'path', 'name', 'mimetype', 'size', 'dateCreated', 'width', 'height'];
+    /** @var array{stamp: string, records: array<string, array<string, mixed>>}|null the file index as last read */
+    private $fileIndex = null;
     public $liveNetwork = false;
     public $liveExec = false;
     /** @var array{0: callable, 1: callable}|null what ctx->sites reads (HAXCMSPluginSites): the sites a user can open, and one page's HTML */
@@ -139,6 +143,56 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
             }
         }
         $this->hydratePluginRecords();
+    }
+    /**
+     * File records (haxcms-plugins spec/13, entities.list): the site's file index as it is, by uuid. Only read: the
+     * folder is not looked through and a missing or broken index is an empty one, so listing files never writes.
+     * Security (file fields): only what the spec names is handed over, not the addresses and server paths the index
+     * may also hold. Mirrors haxcms-nodejs HaxcmsPluginHost.fileRecords.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function fileRecords()
+    {
+        if (!$this->manifest) {
+            return [];
+        }
+        $index = $this->site['path'] . '/files/files.json';
+        clearstatcache(true, $index);
+        $s = @stat($index);
+        if ($s === false) {
+            return [];
+        }
+        $stamp = $s['mtime'] . '-' . $s['size'] . '-' . $s['ino'];
+        if ($this->fileIndex !== null && $this->fileIndex['stamp'] === $stamp) {
+            return $this->fileIndex['records'];
+        }
+        $records = [];
+        $doc = json_decode((string) @file_get_contents($index), true);
+        $files = is_array($doc) ? ($doc['data']['files'] ?? null) : null;
+        foreach (is_array($files) ? $files : [] as $f) {
+            if (!is_array($f) || !is_string($f['uuid'] ?? null) || $f['uuid'] === '') {
+                continue;
+            }
+            $record = [];
+            foreach (self::FILE_FIELDS as $k) {
+                if (isset($f[$k])) {
+                    $record[$k] = $f[$k];
+                }
+            }
+            $records[$f['uuid']] = $record;
+        }
+        $this->fileIndex = ['stamp' => $stamp, 'records' => $records];
+        return $records;
+    }
+    // core never seeds file records; a test case may, and the index wins
+    public function recordsOf($type)
+    {
+        return $type === 'file' ? $this->fileRecords() + ($this->records['file'] ?? []) : parent::recordsOf($type);
+    }
+    public function recordOf($type, $id)
+    {
+        return $type === 'file' ? $this->recordsOf($type)[$id] ?? null : parent::recordOf($type, $id);
     }
     /**
      * Plugin entity records (spec/04, Plugin entity storage) are what their declared store holds, not what an earlier

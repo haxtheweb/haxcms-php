@@ -171,6 +171,11 @@ class HAXCMSPluginCtxEntities
     {
         return $this->e->shippedBy($type, $id);
     }
+    /** What active plugins' entities declare a view can use (spec/04, What a view can use). */
+    public function views()
+    {
+        return $this->e->entityViews();
+    }
     public function delete($type, $id)
     {
         $this->e->requireCap($this->p, $type, 'write');
