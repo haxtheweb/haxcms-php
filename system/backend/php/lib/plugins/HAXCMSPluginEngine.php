@@ -135,7 +135,7 @@ class HAXCMSPluginEngine
     public $hasUrl = null;
     /** @var bool whether mail can be sent (ctx->mail); a host with a mail service answers for itself */
     public $mailReady = false;
-    /** @var array<int, array> messages handed over where there is no mail service: { plugin, to, subject, text, replyTo, language } */
+    /** @var array<int, array> messages handed over where there is no mail service: { plugin, to, subject, text, replyTo, language? } */
     public $mailSent = [];
     private static $specCache = [];
 
@@ -2248,7 +2248,7 @@ class HAXCMSPluginEngine
         }
         $language = $this->mailWords($p)['language'];
         foreach ($given['list'] as $address) {
-            $one = ['plugin' => $p->id, 'to' => $address, 'subject' => $subject, 'text' => $text, 'replyTo' => $replyTo, 'language' => $language];
+            $one = ['plugin' => $p->id, 'to' => $address, 'subject' => $subject, 'text' => $text, 'replyTo' => $replyTo] + ($language === 'en' ? [] : ['language' => $language]);
             // what an atomic operation says is only true once it is kept
             if ($this->currentTx && !empty($this->currentTx['atomic'])) {
                 $this->currentTx->mail[] = $one;
