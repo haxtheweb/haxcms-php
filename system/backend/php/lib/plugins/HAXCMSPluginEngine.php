@@ -1295,11 +1295,17 @@ class HAXCMSPluginEngine
         return ['status' => 200, 'body' => $body];
     }
 
+    /** How core calls a contract of its own (spec/06), or null for another. */
+    public function contractDispatch($name)
+    {
+        return $this->coreContracts[$name]['dispatch'] ?? null;
+    }
+
     // what an import screen (or any chooser) lists for a contract. $opts['surface'] (admin, cli, mcp) keeps the
     // implementers offered there; a hidden plugin is never offered for a contract the caller chooses (spec/07, Choices)
     public function contractImplementers($name, $opts = [])
     {
-        $chosen = ($this->coreContracts[$name]['dispatch'] ?? null) === 'chosen';
+        $chosen = in_array($this->contractDispatch($name), ['chosen', 'picked'], true);
         $surface = is_array($opts) ? ($opts['surface'] ?? null) : null;
         $out = [];
         foreach ($this->activePlugins() as $x) {
@@ -3638,7 +3644,7 @@ class HAXCMSPluginEngine
         $results = [];
         $def = $this->coreContracts[$name] ?? [];
         $dispatch = $def['dispatch'] ?? null;
-        if ($dispatch === 'chosen' && !$only) {
+        if (in_array($dispatch, ['chosen', 'picked'], true) && !$only) {
             $ids = array_map(function ($x) {
                 return $x['id'];
             }, $this->contractImplementers($name));

@@ -532,7 +532,8 @@ class MailAndEmailSignInTest extends TestCase
         $this->assertFalse(HAXCMSMail::isAvailableToPlugins($this->haxcms));
         $this->haxcms->config->mail = self::instance();
         $this->assertTrue(HAXCMSMail::isAvailableToPlugins($this->haxcms));
-        $this->assertSame(array('ok' => true, 'reason' => ''), HAXCMSMail::sendForPlugin($this->haxcms, self::note()));
+        $note = self::note();
+        $this->assertSame(array('ok' => true, 'reason' => ''), HAXCMSMail::sendForPlugin($this->haxcms, $note));
         $this->assertSame('hax@campus.example', $this->sent[0]['from']['address']);
         // HAXcms's own mail, its settings and sign-in links stay off
         $this->assertFalse(HAXCMSMail::isAvailable($this->haxcms));
@@ -782,5 +783,190 @@ class MailAndEmailSignInTest extends TestCase
             $this->assertTrue($this->call($route[0], $route[1])['unknownRoute'], $route[0]);
         }
         $this->assertSame('off', HAXCMSMail::send($this->haxcms, 'test', 'a@b.test')['reason']);
+    }
+
+    // ---------- through a plugin (mail.transport) ----------
+
+    /** @var array what the transport plugin was handed, what it answers, what the hooks heard and do */
+    public static $service = array();
+
+    /** Two plugins on for the whole HAXcms: one that sends, one that listens. */
+    private static $pluginDir = '';
+
+    private function withPlugins(): void
+    {
+        require_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php';
+        self::$service = array('got' => array(), 'answer' => array('ok' => true), 'heard' => array(), 'before' => null);
+        // one folder for all tests: a process loads a plugin's class from one file only
+        $isNew = self::$pluginDir === '';
+        self::$pluginDir = $isNew ? sys_get_temp_dir() . '/haxcms_mail_plugins_' . uniqid() : self::$pluginDir;
+        $make = function ($id, $uuid, $more, $class, $body) use ($isNew) {
+            $dir = self::$pluginDir . "/$id";
+            if (!$isNew) {
+                return;
+            }
+            mkdir("$dir/src/php", 0777, true);
+            file_put_contents("$dir/plugin.yaml", "specVersion: \"0.1.0\"\nid: $id\nuuid: $uuid\ntitle: The $id\ndescription: Test.\nversion: 0.1.0\nruntimes: [php]\nentry: { php: src/php/Plugin.php }\n$more");
+            file_put_contents("$dir/src/php/Plugin.php", "<?php class $class { $body }");
+        };
+        $make('fx-service', '2c0a3b52-52d5-4d8f-9a53-0a3f1a4c7d21', "implements: [mail.transport]\n", 'FxServicePlugin', 'public function mailTransportSend($ctx, $m) {
+            MailAndEmailSignInTest::$service["got"][] = $m;
+            if (MailAndEmailSignInTest::$service["answer"] === "throws") { throw new RuntimeException("no"); }
+            return MailAndEmailSignInTest::$service["answer"];
+        }');
+        $make('fx-ears', '2c0a3b52-52d5-4d8f-9a53-0a3f1a4c7d22', "hooks:\n  - { name: mail.before.send }\n  - { name: mail.after.send }\n", 'FxEarsPlugin', 'public function mailBeforeSend($ctx) {
+            MailAndEmailSignInTest::$service["heard"][] = array("before", $ctx->subject);
+            $do = MailAndEmailSignInTest::$service["before"];
+            return $do === "veto" ? $ctx->veto("no") : ($do ? $do + $ctx->subject : null);
+        }
+        public function mailAfterSend($ctx) { MailAndEmailSignInTest::$service["heard"][] = array("after", $ctx->subject); }');
+        putenv('HAXCMS_PLUGIN_DIRS=' . self::$pluginDir);
+        HAXCMSPluginSystem::configure(array('root' => $this->tmp . '/root', 'configDirectory' => $this->tmp));
+        HAXCMSPluginSystem::reset();
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        foreach (array('fx-service', 'fx-ears') as $id) {
+            $dir = self::$pluginDir . "/$id";
+            if (self::$pluginDir !== '' && is_dir($dir)) {
+                array_map('unlink', array("$dir/src/php/Plugin.php", "$dir/plugin.yaml"));
+                array_map('rmdir', array("$dir/src/php", "$dir/src", $dir));
+            }
+        }
+        self::$pluginDir === '' || rmdir(self::$pluginDir);
+    }
+
+    private function heard($which): array
+    {
+        return array_values(array_column(array_filter(self::$service['heard'], function ($one) use ($which) {
+            return $one[0] === $which;
+        }), 1));
+    }
+
+    private function withoutPlugins(): void
+    {
+        putenv('HAXCMS_PLUGIN_DIRS');
+        HAXCMSPluginSystem::configure(array());
+        HAXCMSPluginSystem::reset();
+    }
+
+    public function testAnAdministratorPicksThePluginThatSends(): void
+    {
+        $this->withPlugins();
+        try {
+            $this->save();
+            $data = $this->call('v1/configuration/mail', 'GET')['body']['data'];
+            $this->assertSame('', $data['transport']);
+            $this->assertSame(array(array('id' => 'fx-service', 'title' => 'The fx-service')), $data['transports']);
+            // only one that is offered, and only with a fresh sign-in check
+            foreach (array('fx-ears', 'nobody', '../x', 7) as $wrong) {
+                $no = $this->save(array('transport' => $wrong));
+                $this->assertSame(array(400, 'transport'), array($no['status'], $no['body']['data']['field']));
+            }
+            $this->assertSame(403, $this->call('v1/configuration/mail', 'PATCH', array('mailSettings' => array('transport' => 'fx-service')))['status']);
+            // the server's fields are not looked at, and stay
+            $yes = $this->save(array('transport' => 'fx-service', 'host' => '', 'port' => 0, 'password' => ''));
+            $this->assertSame(200, $yes['status'], (string) json_encode($yes['body']));
+            $this->assertSame(array('fx-service', 'smtp.example.test', true, true), array($yes['body']['data']['transport'], $yes['body']['data']['host'], $yes['body']['data']['hasPassword'], $yes['body']['data']['ready']));
+
+            // core's own message goes through it, and no hook hears of it
+            $this->assertSame(200, $this->call('v1/configuration/mail/test', 'POST')['status']);
+            $this->assertSame(array(), $this->sent);
+            $got = self::$service['got'][0];
+            ksort($got);
+            $this->assertSame(array('from', 'headers', 'html', 'id', 'replyTo', 'subject', 'text', 'to'), array_keys($got));
+            $this->assertSame(array('hax@example.test', array('name' => 'Our HAX', 'address' => 'hax@example.test'), '', array('Auto-Submitted' => 'auto-generated')), array($got['to'], $got['from'], $got['replyTo'], $got['headers']));
+            $this->assertStringNotContainsString(self::SECRET, (string) json_encode($got));
+            $this->assertSame(array(), self::$service['heard']);
+            self::$service['answer'] = array('error' => 'auth');
+            $this->assertSame('The plugin that sends mail could not send it', $this->call('v1/configuration/mail/test', 'POST')['body']['data']['message']);
+
+            // with the plugin off nothing is sent, not even over the server saved before
+            putenv('HAXCMS_PLUGIN_DIRS');
+            HAXCMSPluginSystem::reset();
+            $this->assertFalse($this->call('v1/configuration/mail', 'GET')['body']['data']['ready']);
+            $this->assertSame('off', HAXCMSMail::send($this->haxcms, 'test', 'ada@example.test')['reason']);
+            $this->assertSame(array(), $this->sent);
+            // back to the server
+            $back = $this->save(array('transport' => '', 'password' => ''));
+            $this->assertSame(array(200, true), array($back['status'], $back['body']['data']['ready']));
+        } finally {
+            $this->withoutPlugins();
+        }
+    }
+
+    public function testAMessageThatWaitsIsHandedOverAgainWithTheSameId(): void
+    {
+        $this->withPlugins();
+        try {
+            $this->save();
+            $this->save(array('transport' => 'fx-service'));
+            self::$service['before'] = array('text' => 'Hi from the hook');
+            foreach (array('throws', array('error' => 'connect'), null, array('error' => 'what')) as $answer) {
+                self::$service['answer'] = $answer;
+                HAXCMSMail::sendLater($this->haxcms, self::note());
+                HAXCMSMail::sendWaiting();
+            }
+            $this->assertCount(4, self::$service['got']);
+            $this->assertCount(4, glob($this->tmp . '/settings/mailQueue/*.json'));
+            $this->assertSame(array(), $this->heard('after'), 'it still waits');
+            self::$service['answer'] = array('ok' => true);
+            HAXCMSMail::sendQueued($this->haxcms);
+            $this->assertCount(8, self::$service['got']);
+            $ids = array_column(self::$service['got'], 'id');
+            $this->assertSame(array_slice($ids, 0, 4), array_slice($ids, 4));
+            $this->assertCount(4, array_unique($ids));
+            $this->assertCount(4, $this->heard('before'), 'heard once, before the first try');
+            $this->assertSame("Hi from the hook\n", self::$service['got'][7]['text']);
+            $this->assertSame(array(true, true, true, true), array_column($this->heard('after'), 'sent'));
+            $this->assertFalse(HAXCMSMail::hasQueued($this->haxcms));
+        } finally {
+            $this->withoutPlugins();
+        }
+    }
+
+    public function testPluginsCanChangeOrStopAPluginsMessageButNotWhoGetsIt(): void
+    {
+        $this->withPlugins();
+        try {
+            $this->save();
+            $note = self::note();
+            $send = function ($before) use ($note) {
+                self::$service['before'] = $before;
+                $this->sent = array();
+                HAXCMSMail::sendLater($this->haxcms, $note);
+                HAXCMSMail::sendWaiting();
+                return $this->sent;
+            };
+            $sent = $send(array('subject' => 'New words', 'to' => 'eve@example.test', 'plugin' => 'other', 'replyTo' => 'bo@example.test'));
+            $this->assertSame(array('New words', $note['to'], 'bo@example.test'), array($sent[0]['subject'], $sent[0]['to'], $sent[0]['replyTo']));
+            $this->assertStringNotContainsString($note['to'], (string) json_encode(self::$service['heard']));
+            $this->assertSame(array('plugin' => $note['plugin'], 'subject' => 'New words', 'sent' => true, 'reason' => ''), $this->heard('after')[0]);
+            // what can't be sent changes nothing
+            foreach (array(array('subject' => "a\nBcc: eve@example.test"), array('subject' => ' '), array('text' => array('x')), array('replyTo' => 'nobody'), array('text' => str_repeat('x', 50001))) as $wrong) {
+                $this->assertSame($note['subject'], $send($wrong)[0]['subject']);
+            }
+            self::$service['heard'] = array();
+            $this->assertSame(array(), $send('veto'));
+            $this->assertSame(array(false, 'vetoed'), array($this->heard('after')[0]['sent'], $this->heard('after')[0]['reason']));
+            $this->assertFalse(HAXCMSMail::hasQueued($this->haxcms));
+        } finally {
+            $this->withoutPlugins();
+        }
+    }
+
+    public function testOnHaxiamNoPluginTakesTheInstancesMailOver(): void
+    {
+        $this->withPlugins();
+        try {
+            $this->haxcms->config->iam = true;
+            $this->haxcms->config->mail = self::instance(array('transport' => 'fx-service'));
+            $note = self::note();
+            $this->assertTrue(HAXCMSMail::sendForPlugin($this->haxcms, $note)['ok']);
+            $this->assertSame(array(1, 0), array(count($this->sent), count(self::$service['got'])));
+        } finally {
+            $this->withoutPlugins();
+        }
     }
 }

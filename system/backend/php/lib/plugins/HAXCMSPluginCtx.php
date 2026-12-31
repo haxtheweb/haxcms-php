@@ -419,6 +419,10 @@ class HAXCMSPluginCtxContracts
     public function call($name, $op, $input, $opts = [])
     {
         try {
+            // Security: a contract an administrator picks an implementer for is core's to call, so no plugin mails whom it likes
+            if ($this->e->contractDispatch($name) === 'picked') {
+                throw new \RuntimeException("$name is called by core only");
+            }
             $r = $this->e->callContract($name, $op, $input, ['only' => $opts['plugin'] ?? null]);
             return count($r) ? $r[0]['result'] : ['error' => "no active implementer of $name"];
         } catch (\Throwable $ex) {

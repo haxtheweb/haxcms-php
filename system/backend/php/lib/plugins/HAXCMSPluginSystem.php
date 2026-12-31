@@ -1592,6 +1592,75 @@ class HAXCMSPluginSystem
      * What ctx->mail sends through (spec/13 section 4b): the install's mail settings and this site's address on the
      * install (HAXCMSMail). It is read when a plugin asks, so mail set up later works at once.
      */
+    /**
+     * The plugins on for the whole HAXcms that implement a core contract, from their manifests: no engine is built.
+     * For a contract an administrator picks one for (mail.transport, spec/13 section 4c).
+     * @return array [id, title] each
+     */
+    public static function systemImplementers($contract, array $opts = [])
+    {
+        if (!self::enabled()) {
+            return [];
+        }
+        $found = self::pluginDirsFor(null, self::haxRoot($opts));
+        $dirs = [];
+        foreach ($found['dirs'] as $d) {
+            $dirs[basename($d['path'])] = $d['path'];
+        }
+        $out = [];
+        foreach (self::enabledFor(null, self::configDirOf($opts), $found['dev'])['enabled'] as $id) {
+            if (!isset($dirs[$id])) {
+                continue;
+            }
+            try {
+                $m = \Symfony\Component\Yaml\Yaml::parseFile($dirs[$id] . '/plugin.yaml');
+            } catch (\Throwable $e) {
+                continue;
+            }
+            foreach (is_array($m) && is_array($m['implements'] ?? null) ? $m['implements'] : [] as $e) {
+                if ((is_array($e) ? ($e['name'] ?? null) : $e) === $contract) {
+                    $out[] = ['id' => (string) $id, 'title' => (string) ($m['title'] ?? $id)];
+                    break;
+                }
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Send one message through the plugin an administrator picked. Answers what the plugin did, or null when it is not
+     * active or failed.
+     */
+    public static function sendMailThrough($id, array $message)
+    {
+        $h = self::systemHost();
+        if (!$h) {
+            return null;
+        }
+        try {
+            $answers = $h->callContract('mail.transport', 'send', $message, ['only' => $id]);
+            return $answers ? $answers[0]['result'] : null;
+        } finally {
+            self::settle($h);
+        }
+    }
+
+    /**
+     * Let plugins hear about a plugin's message (spec/13 section 4c). Answers the subject they leave, or null when one
+     * vetoed it.
+     * @param string $name mail.before.send | mail.after.send
+     */
+    public static function fireMail($name, array $subject)
+    {
+        $h = self::hookHost(null);
+        if (!$h) {
+            return $subject;
+        }
+        $r = $h->fire($name, $subject);
+        self::settle($h);
+        return !empty($r['veto']) ? null : (is_array($r['subject'] ?? null) ? $r['subject'] : $subject);
+    }
+
     private static function mailService()
     {
         // loaded by the first call, before the line that names the class: PHP looks a class up before its arguments

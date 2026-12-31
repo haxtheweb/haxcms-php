@@ -98,7 +98,8 @@ if (!function_exists('haxcmsMailSettings')) {
         if ($method === 'PATCH') {
             $checked = HAXCMSMail::checkSettings(
                 isset($body['mailSettings']) ? $body['mailSettings'] : null,
-                HAXCMSMail::readSettings($haxcms)
+                HAXCMSMail::readSettings($haxcms),
+                array_column(HAXCMSMail::transports(), 'id')
             );
             // said before the nonce is used up, so it can be corrected and
             // sent again

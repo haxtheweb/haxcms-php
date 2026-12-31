@@ -414,6 +414,50 @@ class FxPostPlugin {
         $this->assertArrayNotHasKey('core:mail', $this->jobs($at['config']));
     }
 
+    /** On HAXiam the instance's server sends, whatever is on in a space. */
+    #[DataProvider('kinds')]
+    public function testMailGoesOutThroughThePluginAnAdministratorPicked(string $kind, array $links): void
+    {
+        $at = $this->installed($kind);
+        // a plugin that sends: it writes what it is given to a file
+        $dir = $this->workDir . '/plugins/fx-service';
+        mkdir("$dir/src/php", 0777, true);
+        file_put_contents("$dir/plugin.yaml", 'specVersion: "0.1.0"
+id: fx-service
+uuid: 2c0a3b52-52d5-4d8f-9a53-0a3f1a4c7d21
+title: fx-service
+description: Sends mail in the deployment tests.
+version: 0.1.0
+runtimes: [php]
+entry: { php: src/php/Plugin.php }
+implements: [mail.transport]
+');
+        file_put_contents("$dir/src/php/Plugin.php", '<?php
+class FxServicePlugin {
+  public function mailTransportSend($ctx, $message) {
+    file_put_contents(getenv("HAX_TEST_SENT"), json_encode($message) . "\n", FILE_APPEND);
+    return ["ok" => true];
+  }
+}
+');
+        $this->serverEnv['HAX_TEST_SENT'] = $this->workDir . '/sent';
+        $haxcms = (object) array('configDirectory' => $at['config']);
+        HAXCMSMail::saveSettings($haxcms, array_merge(HAXCMSMail::readSettings($haxcms), array('transport' => 'fx-service')));
+        $this->cron($at['core']);
+        $this->makeDue($at['config'], array($at['job'] . 'post'));
+        $this->assertSame(array($at['space'] . $at['job'] . 'post'), $this->cron($at['core'])[1]['ran']);
+        if ($kind === 'HAXiam') {
+            $this->assertMail(array($links[0]));
+            $this->assertFileDoesNotExist($this->workDir . '/sent');
+            return;
+        }
+        $sent = file($this->workDir . '/sent', FILE_IGNORE_NEW_LINES);
+        $this->assertCount(1, $sent);
+        $message = json_decode($sent[0], true);
+        $this->assertSame(array('ada@example.edu', $links[0]), array($message['to'], trim($message['text'])));
+        $this->assertSame(array(), $this->mail());
+    }
+
     #[DataProvider('kinds')]
     public function testARunLeavesWhileAnotherIsGoing(string $kind): void
     {
