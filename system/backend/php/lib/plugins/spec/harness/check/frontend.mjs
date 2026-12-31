@@ -327,6 +327,10 @@ async function checkElement(dir, el) {
         errors.push(`[${scheme}] customElements has no ${el.tag} after loading ${el.path}`);
         continue;
       }
+      // a property and a method of one name: Lit's development build throws, its production build drops the method quietly
+      const source = readFileSync(join(dir, el.path), "utf8");
+      const names = await page.evaluate((tag) => [...(customElements.get(tag).elementProperties || new Map()).keys()].filter((k) => typeof k === "string"), el.tag);
+      if (scheme === "light") for (const name of names) if (new RegExp(`^ {2}(?:async )?${name}\\([^)]*\\) \\{$`, "m").test(source)) errors.push(`"${name}" is both a property and a method; rename one`);
       // axe, scoped to the element
       await page.evaluate(axeSource);
       const violations = await page.evaluate(

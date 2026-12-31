@@ -266,8 +266,8 @@ async function pageLinks(ctx) {
 
 /** Write events.json and every calendar. Called after each change and on a rebuild, so they never lag behind. */
 async function writeFiles(ctx) {
-  // an import writes them once, after everything it adds
-  if (importing.has(String(ctx.site.id))) return;
+  // an import writes them once, after everything it adds. The transaction says so too, for a hook run in another process
+  if (importing.has(String(ctx.site.id)) || ctx.transaction.origin === "eventsImport") return;
   const since = ctx.now() - KEEP_PAST_DAYS * DAY;
   const written = await views(ctx);
   const events = between(written, since, 0, ctx.now());
@@ -628,9 +628,58 @@ async function acceptImport(ctx, draft, f, ids) {
   const given = [done.new ? `Added ${count(done.new, "event")}` : "", done.update ? `updated ${done.update}` : "", done.venues ? `added ${count(done.venues, "venue")}` : ""].filter(Boolean).join(", ");
   return { message: `${given.charAt(0).toUpperCase()}${given.slice(1) || "Nothing was added"}${failed.length ? `. ${failed.length} could not be: ${pad(failed, 3).join("; ")}` : ""}` };
 }
+// ---- the views plugin ----
+const VIEW_FIELDS = [
+  { name: "title", title: "Title", type: "text" }, { name: "start", title: "Starts", type: "date" }, { name: "end", title: "Ends", type: "date" },
+  { name: "venue", title: "Venue", type: "text" }, { name: "status", title: "Status", type: "text" }, { name: "group", title: "Group", type: "text" }, { name: "category", title: "Category", type: "text" },
+  { name: "description", title: "Description", type: "text" }, { name: "timeZone", title: "Time zone", type: "text" }, { name: "url", title: "Link", type: "link" }, { name: "page", title: "Page about it", type: "page", show: false },
+];
+/** Every event for a view, and each time of one that repeats, as far back and ahead as the calendars go. */
+async function viewRecords(ctx) {
+  const since = ctx.now() - KEEP_PAST_DAYS * DAY;
+  const links = await pageLinks(ctx);
+  const all = (await views(ctx)).flatMap((e) => (e.repeats ? between([e], since, 0, ctx.now()) : [e])).sort(byTime);
+  return all.map((e) => ({
+    id: e.occurrence ? `${e.uuid}-${e.occurrence}` : e.uuid, title: e.title, start: e.start, end: e.end, venue: e.venue ? [e.venue.name, e.venue.room].filter(Boolean).join(", ") : "", status: e.status,
+    group: e.group, category: e.category, description: e.description, timeZone: e.timeZone, url: links[e.page] ? links[e.page].slice(ctx.site.url.length) : "", page: links[e.page] ? e.page : "",
+  }));
+}
 const draftOf = async (ctx) => { const d = await ctx.storage.read("import"); return d && typeof d.text === "string" ? d : null; };
 
 const plugin = {
+  contracts: {
+    "views.source": {
+      /**
+       * Implements contract views.source, operation describe.
+       *
+       * Offers the site's events to views, in place of what the entity's own fields would say.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { title, sources }
+       */
+      describe: async () => ({ title: "Events", sources: [{ id: "event", title: "Events", fields: VIEW_FIELDS }] }),
+      /**
+       * Implements contract views.source, operation records.
+       *
+       * Every event with its venue's name, each time of a repeating one on its own, in time order.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { records }
+       */
+      records: async (ctx) => ({ records: await viewRecords(ctx) }),
+    },
+    "views.display": {
+      /**
+       * Implements contract views.display, operation describe.
+       *
+       * Offers the month and the agenda of the event-schedule block to any view with a date.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { title, displays }
+       */
+      describe: async () => ({ title: "Events", displays: [["month", "Month calendar"], ["agenda", "Agenda by day"]].map(([id, title]) => ({ id, title, element: "event-schedule", attributes: { layout: id }, needs: ["date"], whole: true })) }),
+    },
+  },
   hooks: {
     /**
      * Implements hook config.before.save.
@@ -1046,7 +1095,9 @@ const plugin = {
     async eventsImportAccept(ctx, req) {
       const draft = await draftOf(ctx);
       const b = req.body || {};
-      return draft ? acceptImport(ctx, draft, b.filters && typeof b.filters === "object" ? b.filters : {}, Array.isArray(b.ids) ? b.ids : null) : bad(404, "There is no import to add");
+      if (!draft) return bad(404, "There is no import to add");
+      // one change, however many events: what follows a saved event (a view's files, a commit) follows once
+      return ctx.transaction.run(() => acceptImport(ctx, draft, b.filters && typeof b.filters === "object" ? b.filters : {}, Array.isArray(b.ids) ? b.ids : null), { bulk: true, origin: "eventsImport" });
     },
     /**
      * Implements operation eventsImportDiscard.

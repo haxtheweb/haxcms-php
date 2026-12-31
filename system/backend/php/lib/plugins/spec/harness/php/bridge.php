@@ -141,11 +141,12 @@ class HarnessPlugins {
   public function list() { return $this->list; }
   public function skills($audience) { return $this->skills[$audience] ?? []; }
 }
-// Managed-file writes are checked and applied by the harness after the call.
+// Files a plugin writes: the harness checks the path and capability, as for a Node plugin.
 class HarnessFiles {
-  public $writes = []; private $existing;
+  private $existing;
   public function __construct($existing) { $this->existing = $existing; }
-  public function writeManaged($path, $content) { $this->writes[$path] = (string) $content; $this->existing[$path] = (string) $content; return ['path' => $path]; }
+  // written during the call, as for a Node plugin, so a trace has it in its place
+  public function writeManaged($path, $content) { $done = harness_rpc('files.writeManaged', [$path, (string) $content]); $this->existing[$path] = (string) $content; return $done; }
   public function readManaged($path) { return $this->existing[$path] ?? null; }
   public $puts = []; public $removes = [];
   // site files (base64 strings); the harness checks the path and capability when it applies them
@@ -389,7 +390,6 @@ echo json_encode([
   'warnings' => $ctx->warnings,
   'transaction' => ['marks' => (object) $ctx->transaction['marks']],
   'configSaves' => $ctx->config->saves,
-  'managedWrites' => (object) $ctx->files->writes,
   'sitePuts' => (object) $ctx->files->puts,
   'siteRemoves' => $ctx->files->removes,
   'execCalls' => $ctx->execCalls,

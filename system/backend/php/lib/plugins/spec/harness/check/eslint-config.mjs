@@ -6,15 +6,8 @@ import js from "@eslint/js";
 import n from "eslint-plugin-n";
 import globals from "globals";
 
-const noOptionalChaining = {
-  "no-restricted-syntax": [
-    "error",
-    { selector: "ChainExpression", message: "Optional chaining (?.) is not allowed in HAX code (haxcms-nodejs and webcomponents rule)." },
-  ],
-};
 const shared = {
   ...js.configs.recommended.rules,
-  ...noOptionalChaining,
   "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
   // importers and minifiers use \x00-style sentinels on purpose (mirrored byte for byte in src/php)
   "no-control-regex": "off",

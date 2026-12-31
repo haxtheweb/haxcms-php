@@ -2,6 +2,8 @@
 // Publish scheduler (PHP). Mirrors src/nodejs/index.js.
 class PublishSchedulerPlugin {
   const NS = 'publish-scheduler';
+  // how long a page cache may keep a page (spec/06): a page rendered this close to a change is not kept
+  const CACHED_MS = 600000;
   private static function mine($p) { return $p['metadata']['plugins'][self::NS] ?? []; }
   private static function parse($v) {
     try { return new \DateTimeImmutable((string) $v, new \DateTimeZone('UTC')); } catch (\Throwable $e) { return null; }
@@ -60,10 +62,11 @@ class PublishSchedulerPlugin {
    * Implements hook render.before.
    *
    * When someone opens a page after a time has passed, publishes and unpublishes what is due before the page is
-   * answered. While anything is scheduled, pages are kept out of the page cache, so the next visit gets here.
+   * answered. In the last ten minutes before the next time, pages are kept out of the page cache, so no visitor gets
+   * one that was kept from before the change.
    *
    * @param object $ctx  subject: the render context (mode, cacheable).
-   * @return array|null  the context, not cacheable while something is scheduled.
+   * @return array|null  the context, not cacheable when a change is near.
    */
   public function renderBefore($ctx) {
     $c = $ctx->subject;
@@ -72,6 +75,7 @@ class PublishSchedulerPlugin {
     $at = is_array($next) ? ($next['at'] ?? null) : null;
     if (!$at) { return null; }
     if ($at <= $ctx->now()) { $this->publishDue($ctx); }
+    elseif ($at - $ctx->now() > self::CACHED_MS) { return null; }
     $c['cacheable'] = false;
     return $c;
   }
@@ -114,7 +118,7 @@ class PublishSchedulerPlugin {
     }
     return [
       'title' => 'Publish scheduler',
-      'description' => "Times are in {$zone->getName()}. A page changes when someone next opens the site after its time.",
+      'description' => "Times are in {$zone->getName()}. A page changes when someone opens the site after its time, or within 15 minutes when nobody does.",
       'query' => $values,
       'blocks' => [
         ['type' => 'filters', 'fields' => [
@@ -215,8 +219,8 @@ class PublishSchedulerPlugin {
   /**
    * Implements schedule publish.
    *
-   * Publishes and unpublishes the pages whose times have passed. A deployment that runs plugin schedules calls it every
-   * 15 minutes; everywhere, render.before calls it when someone opens a page after a time has passed.
+   * Publishes and unpublishes the pages whose times have passed. Core calls it every 15 minutes, and render.before when
+   * someone opens a page after a time has passed.
    *
    * @param object $ctx
    * @return array  { published, unpublished } counts.

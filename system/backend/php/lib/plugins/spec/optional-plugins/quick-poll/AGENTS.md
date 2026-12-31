@@ -16,7 +16,7 @@ The `quick-poll` block plus the server side it needs: votes counted on the serve
 - Identity comes from `ctx.user` only. A visitor is `v:` + the first 32 hex of sha256(pageId, poll key, browser key); the browser key is never stored or returned. Never read an IP address or user agent.
 - Results: editors always; `never` editors only; `closed` once `closes` has passed (a time with no zone counts as passed 12 hours after it passed in UTC, when it has passed everywhere); otherwise everyone. A caller who may not see counts gets `{ counts: {}, hidden: true }`.
 - The block must keep working with no server: no endpoint means no request.
-- Front-end code: no optional chaining or nullish coalescing, `globalThis` not `window`, colors only from `--ddd-*` tokens, explicit `.js` paths for `@haxtheweb` imports.
+- Front-end code: `globalThis` not `window`, colors only from `--ddd-*` tokens, explicit `.js` paths for `@haxtheweb` imports.
 - Use `ctx.now()`, never the runtime clock. Regular expressions stay linear. Output must match between runtimes: integer percentages, the same key order, the same messages.
 
 ## Build, test, validate

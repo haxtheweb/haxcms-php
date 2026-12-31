@@ -68,6 +68,7 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
     this.event = "";
     this.limit = 5;
     this.hideSubscribe = false;
+    this.results = null;
     this._data = null;
     this._failed = false;
     this._month = "";
@@ -112,6 +113,8 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
       event: { type: String },
       limit: { type: Number },
       hideSubscribe: { type: Boolean, reflect: true, attribute: "hide-subscribe" },
+      /** what a view answers ({ view, fields, records }), drawn in place of the site's events: set by site-view */
+      results: { type: Object, attribute: false },
       _data: { state: true },
       _failed: { state: true },
       /** the month shown, YYYY-MM */
@@ -124,7 +127,42 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
     this._load();
   }
 
+  willUpdate(changed) {
+    if (super.willUpdate) super.willUpdate(changed);
+    if (changed.has("results") && this.results) {
+      this._data = this._fromView(this.results);
+      this._failed = false;
+      this._month = this._nearestMonth();
+    }
+  }
+
+  /**
+   * A view's records as events: the first date is when each starts, and one called end is when it is over. A record that
+   * is no event has no zone or status of its own, so its day is the reader's.
+   */
+  _fromView({ fields, records }) {
+    const date = (fields.find((f) => f.type === "date") || {}).name;
+    const link = (fields.find((f) => f.type === "link") || {}).name;
+    const here = new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    const zone = (z) => { try { return z && new Intl.DateTimeFormat("en", { timeZone: z }) ? z : here; } catch { return here; } };
+    const events = records.filter((r) => date && !Number.isNaN(Date.parse(r[date]))).map((r) => ({
+      uuid: r.id, title: r.title, start: r[date], end: date !== "end" && !Number.isNaN(Date.parse(r.end)) ? r.end : "", allDay: isDate(r[date]), timeZone: zone(r.timeZone),
+      status: ["cancelled", "tentative", "postponed"].includes(r.status) ? r.status : "scheduled", venue: typeof r.venue === "string" && r.venue ? { name: r.venue } : null, link: (link && r[link]) || "", group: "", category: "",
+    }));
+    return { timeZone: here, events, feeds: [] };
+  }
+
+  /** This month when a view has something in it, else the next month that does, else the last. */
+  _nearestMonth() {
+    const now = this._today.slice(0, 7);
+    const months = this._events.map((e) => [e.first.slice(0, 7), e.last.slice(0, 7)]);
+    if (!months.length || months.some(([from, to]) => from <= now && to >= now)) return now;
+    const next = months.map(([from]) => from).filter((m) => m > now).sort()[0];
+    return next || months.map(([, to]) => to).sort().pop();
+  }
+
   async _load() {
+    if (this.results) return;
     this._failed = false;
     try {
       this._data = await siteEvents();
@@ -506,7 +544,7 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
         <h4 aria-live="polite">${this._format(first, { month: "long", year: "numeric" })}</h4>
         <div class="turn">
           <button type="button" aria-label="${this.t.previousMonth}" title="${this.t.previousMonth}" @click="${() => this._turn(-1)}"><simple-icon-lite icon="icons:chevron-left" aria-hidden="true"></simple-icon-lite></button>
-          <button type="button" @click="${() => { this._month = ""; }}"><simple-icon-lite icon="icons:today" aria-hidden="true"></simple-icon-lite>${this.t.today}</button>
+          <button type="button" @click="${() => { this._month = this._today.slice(0, 7); }}"><simple-icon-lite icon="icons:today" aria-hidden="true"></simple-icon-lite>${this.t.today}</button>
           <button type="button" aria-label="${this.t.nextMonth}" title="${this.t.nextMonth}" @click="${() => this._turn(1)}"><simple-icon-lite icon="icons:chevron-right" aria-hidden="true"></simple-icon-lite></button>
         </div>
       </div>
@@ -586,6 +624,8 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
       const e = this._coming(own)[0] || own[own.length - 1];
       return e ? html`<ul>${this._item(e, true)}</ul>${this._renderAfter(e, events)}` : html`<p>${this.event ? this.t.noEvent : this.t.none}</p>`;
     }
+    // a view has chosen its records already, past ones too
+    if (this.results) return events.length ? html`${this._renderDays(this._days(events, "0000-01-01", "9999-12-31"))}` : html`<p>${this.t.none}</p>`;
     const coming = this._coming(events);
     const limit = Math.max(1, Math.trunc(Number(this.limit)) || 5);
     const listed = coming.slice(0, limit);
@@ -598,7 +638,7 @@ export class EventSchedule extends DDDSuper(I18NMixin(LitElement)) {
 
   render() {
     return html`<div class="ddd-block" role="group" aria-labelledby="hdr">
-      ${renderDDDBlockHeader({ id: "hdr", icon: "icons:event", label: [this.t.events, this.group, this.category].filter(Boolean).join(" · "), title: this.heading, titleTag: "h3" })}
+      ${renderDDDBlockHeader({ id: "hdr", icon: "icons:event", label: this.results ? this.results.view.title : [this.t.events, this.group, this.category].filter(Boolean).join(" · "), title: this.heading, titleTag: "h3" })}
       <div class="ddd-block-body">${this._renderBody()}${this._data ? this._renderSubscribe() : nothing}</div>
     </div>`;
   }

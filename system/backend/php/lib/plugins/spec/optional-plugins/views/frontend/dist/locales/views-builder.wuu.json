@@ -33,6 +33,7 @@
   "howMany": "显示几个",
   "letSearch": "允许访客搜索",
   "exportCsv": "导出 CSV",
+  "feed": "公开订阅源",
   "fields": "每条记录显示个字段",
   "filter": "筛选",
   "add": "添加",

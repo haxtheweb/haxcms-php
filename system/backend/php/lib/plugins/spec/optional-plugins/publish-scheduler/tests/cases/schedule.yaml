@@ -62,6 +62,32 @@
         expect: { subject: { metadata: { published: true } }, notContains: ['"publishAt"'] }
       - call: { operation: publishSchedulerClear, body: { ids: [d] } }
         expect: { status: 200, body: { message: "Cleared 1 page" } }
+- id: publish-scheduler-006
+  title: "pages stay in the page cache until a change is near"
+  hook: render.before
+  given: "a draft due at noon"
+  when: "someone opens another page an hour before, nine minutes before, after, and once nothing is scheduled"
+  then: "only the pages rendered in the last ten minutes before the change, and the one that made it, are kept out of the cache"
+  run:
+    now: "2027-01-15T11:00:00Z"
+    records: { page: [{ id: home, title: Home, content: "h" }, { id: d, title: Draft, content: "d", metadata: { published: false } }] }
+    steps:
+      - call: { operation: publishSchedulerSet, params: { pageId: d }, body: { publishAt: "2027-01-15T12:00:00Z" } }
+        expect: { status: 200 }
+      - fire: { hook: render.before, subject: { mode: dynamic, cacheable: true } }
+        expect: { subject: { cacheable: true } }
+      - clock: "2027-01-15T11:51:00Z"
+      - fire: { hook: render.before, subject: { mode: dynamic, cacheable: true } }
+        expect: { subject: { cacheable: false } }
+      - record: { type: page, id: d }
+        expect: { subject: { metadata: { published: false } } }
+      - clock: "2027-01-15T12:00:00Z"
+      - fire: { hook: render.before, subject: { mode: dynamic, cacheable: true } }
+        expect: { subject: { cacheable: false } }
+      - record: { type: page, id: d }
+        expect: { subject: { metadata: { published: true } } }
+      - fire: { hook: render.before, subject: { mode: dynamic, cacheable: true } }
+        expect: { subject: { cacheable: true } }
 - id: publish-scheduler-005
   title: "something that is not a time, and a zone nobody knows, are refused"
   hook: config.before.save

@@ -16,6 +16,7 @@ components:
         search: { type: boolean }
         private: { type: boolean, description: Only people who can edit the site see its results. Always true when its source is private }
         download: { type: boolean, description: People who can edit the site can download everything it matches as CSV }
+        feed: { type: boolean, description: "Anyone can read its records as RSS, CSV and JSON, at views-<uuid>.xml, .csv and .json in the site. Never on a private view" }
 paths:
   /views:
     get:
