@@ -56,6 +56,20 @@ const knownCategories = new Set(readJson(join(root, "schema/categories.json")));
 const derivedTagNames = Object.keys(readJson(join(root, "schema/derived-tags.json")));
 
 // Derived tags: computed from the manifest so authors cannot hide security or longevity implications.
+// the cron fields every backend reads (haxcms-nodejs cron.js, haxcms-php HAXCMSCron.php)
+const CRON_NAMES = [[], [], [], "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), "sun mon tue wed thu fri sat".split(" ")];
+const CRON_ENDS = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 7]];
+function isCron(expression) {
+  const fields = expression.trim().split(/\s+/);
+  return fields.length === 5 && fields.every((field, i) => field.split(",").every((part) => {
+    const m = /^(?:\*|([a-z]{3}|\d{1,2})(?:-([a-z]{3}|\d{1,2}))?)(?:\/[1-9]\d?)?$/i.exec(part);
+    if (!m) return false;
+    const [min, max] = CRON_ENDS[i];
+    const value = (t) => (/^\d/.test(t) ? Number(t) : CRON_NAMES[i].includes(t.toLowerCase()) ? CRON_NAMES[i].indexOf(t.toLowerCase()) + min : -1);
+    const from = m[1] ? value(m[1]) : min, to = m[2] ? value(m[2]) : from;
+    return from >= min && to <= max && from <= to;
+  }));
+}
 function derivedTags(m, dir) {
   let api = null;
   try { if (dir && m.openapi && existsSync(join(dir, m.openapi))) api = readAny(join(dir, m.openapi)); } catch { api = null; }
@@ -663,6 +677,7 @@ function validatePlugin(manifestPath) {
   // ctx.mail (spec/13) sends to a settings field marked x-mail-recipients and nowhere else
   const mailFields = (m.settings && existsSync(join(dir, m.settings)) ? readJson(join(dir, m.settings)).configure || [] : []).filter((f) => f["x-mail-recipients"] !== undefined);
   if ((m.capabilities || []).includes("mail:send") && !mailFields.length) err("/capabilities", "mail:send needs a settings field with x-mail-recipients: true; it says who gets the mail (spec/13, ctx.mail)");
+  for (const s of m.schedules || []) if (typeof s.cron === "string" && !isCron(s.cron)) err(`/schedules/${s.id}`, `"${s.cron}" is not a five-field cron expression (spec/06, Scheduled jobs)`);
   if (m.mailText && !(m.capabilities || []).includes("mail:send")) err("/mailText", "mailText is what a plugin writes in mail, which needs the mail:send capability");
   for (const f of mailFields) {
     if (f["x-mail-recipients"] !== true || !["textfield", "textarea"].includes(f.inputMethod)) err(m.settings, `x-mail-recipients on "${f.property}" must be true, on a textfield or textarea`);

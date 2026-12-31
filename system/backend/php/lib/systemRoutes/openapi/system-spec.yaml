@@ -2615,6 +2615,71 @@ paths:
           description: Too many messages were sent to this address or from this install
         "502":
           description: The mail server could not be reached or refused the message
+  /system/api/v1/configuration/schedules:
+    get:
+      tags:
+        - settings
+      operationId: getSchedules
+      summary: List the scheduled jobs
+      description: >
+        Every job core and plugins run on a schedule, in every site here: when
+        it last ran, how that went and when it is next due. Plugins and their
+        jobs are named in the first language of Accept-Language, else English.
+        No job is run.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      responses:
+        "200":
+          description: The scheduled jobs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchedulesResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: Not offered on this deployment
+  /system/api/v1/configuration/schedules/run:
+    post:
+      tags:
+        - settings
+      operationId: runSchedule
+      summary: Run a scheduled job now
+      description: >
+        Runs one job, due or not, and answers when it has ended. `outcome` says
+        how it went; `skipped` when its plugin is off or held it back.
+      security:
+        - bearerAuth: []
+          userTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [job]
+              properties:
+                job:
+                  type: string
+                  description: A `key` from configuration/schedules
+      responses:
+        "200":
+          description: The scheduled jobs after it ran
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchedulesResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          description: No such job, or not offered on this deployment
+        "409":
+          $ref: "#/components/responses/Conflict"
   /system/api/v1/configuration/schema-files/operations:
     post:
       tags:
@@ -5620,6 +5685,80 @@ components:
               type: boolean
             testTo:
               type: string
+    SchedulesResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+        data:
+          type: object
+          properties:
+            start:
+              type: string
+              enum: [timer, request, signed-in, cron]
+              description: >
+                What starts the jobs: a timer in this server, any request once
+                it is answered, only requests from someone signed in, or only
+                cron
+            behind:
+              type: boolean
+              description: A job is over an hour late
+            timeZone:
+              type: string
+              description: The time zone the schedules are read in
+            cronLine:
+              type: string
+              description: The crontab line that runs the jobs, with /path/to/haxcms for the folder; empty where there is no cron
+            outcome:
+              type: string
+              enum: [ran, failed, skipped]
+              description: Only after running one
+            jobs:
+              type: array
+              items:
+                type: object
+                properties:
+                  key:
+                    type: string
+                  scope:
+                    type: string
+                    enum: [core, system, site]
+                  site:
+                    type: string
+                    description: The site's machine name; empty for the whole HAXcms and for a single site
+                  siteTitle:
+                    type: string
+                  plugin:
+                    type: string
+                  pluginTitle:
+                    type: string
+                  job:
+                    type: string
+                  title:
+                    type: string
+                    description: What the job is called, else its id
+                  cron:
+                    type: string
+                  next:
+                    type: integer
+                    format: int64
+                    description: Milliseconds since 1970, as are the other times
+                  last:
+                    type: integer
+                    nullable: true
+                    format: int64
+                  ok:
+                    type: boolean
+                    nullable: true
+                    description: How the last run went; null before the first
+                  ms:
+                    type: integer
+                    nullable: true
+                  error:
+                    type: string
+                  fails:
+                    type: integer
+                    description: How many times in a row it failed
     PasskeyRegistration:
       type: object
       required: [id, response]

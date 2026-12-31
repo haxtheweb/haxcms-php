@@ -18,4 +18,4 @@ The deployment's log: receives every entry core and plugins write (through `log.
 ## Diagnose
 - Entries missing: check the plugin is enabled at system scope, the level setting (warnings and errors by default), and that core calls the log (spec/13 section 7a).
 - Traces missing: check the `traces` setting is on; the subscription names it (`traceSetting: traces`), so with it off core records nothing. A site-tier copy gets no trace (`hook.trace` under `limited`).
-- Log grows without bound: check maxEntries, then run due schedules once (`hax plugin schedule run`).
+- Log grows without bound: check maxEntries, then wait for the monthly `rotate` job, which trims what was kept before (spec/06, Scheduled jobs).

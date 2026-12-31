@@ -747,12 +747,40 @@ class HAXCMSPluginSystem
             foreach ($ids as $id) {
                 foreach (isset($dirs[$id]) ? $schedulesAt($dirs[$id]) : [] as $s) {
                     if ((($s['scope'] ?? 'site') === 'system') === !$site) {
-                        $out[] = ['plugin' => $id, 'id' => $s['id'], 'cron' => $s['cron'], 'timeout' => $s['timeout'] ?? null];
+                        $out[] = ['plugin' => $id, 'id' => $s['id'], 'cron' => $s['cron'], 'timeout' => $s['timeout'] ?? null, 'dir' => $dirs[$id]];
                     }
                 }
             }
             return $out;
         };
+    }
+
+    /**
+     * What a plugin and its scheduled jobs are called, in a language. A job goes by its title, else by its id.
+     * @param string $dir the plugin's folder
+     * @return array title, and jobs (id => title)
+     */
+    public static function scheduleTitles($dir, $lang)
+    {
+        try {
+            $manifest = \Symfony\Component\Yaml\Yaml::parseFile("$dir/plugin.yaml");
+        } catch (\Throwable $e) {
+            // gone since the jobs were read
+            $manifest = null;
+        }
+        $out = ['title' => '', 'jobs' => []];
+        if (!is_array($manifest)) {
+            return $out;
+        }
+        $said = HAXCMSPluginLocales::localize($manifest, 'plugin', HAXCMSPluginLocales::wordsOf($dir, $lang));
+        $text = function ($value) {
+            return is_string($value) ? $value : '';
+        };
+        $out['title'] = $text($said['title'] ?? '');
+        foreach (is_array($said['schedules'] ?? null) ? $said['schedules'] : [] as $s) {
+            $out['jobs'][$s['id']] = $text($s['title'] ?? '');
+        }
+        return $out;
     }
 
     /**

@@ -45,6 +45,8 @@ class SystemRoutesMap
             'v1/configuration/performance',
             'v1/configuration/mail',
             'v1/configuration/mail/test',
+            'v1/configuration/schedules',
+            'v1/configuration/schedules/run',
             'v1/configuration/schema-files/operations',
             'v1/blocks',
             'v1/skeletons',
@@ -89,6 +91,8 @@ class SystemRoutesMap
             'v1/configuration/media',
             'v1/configuration/localization',
             'v1/configuration/performance',
+            'v1/configuration/schedules',
+            'v1/configuration/schedules/run',
             'v1/configuration/schema-files/operations',
             'v1/blocks',
             'v1/skeletons',
@@ -114,6 +118,8 @@ class SystemRoutesMap
     {
         return array(
             'v1/configuration/api-keys',
+            // names every site here and says why its jobs failed
+            'v1/configuration/schedules',
         );
     }
     public static function getRoutesMap()
@@ -141,6 +147,7 @@ class SystemRoutesMap
                 'v1/notifications' => dirname(__FILE__) . '/v1/notifications.php',
                 'v1/notifications/whats-new' => dirname(__FILE__) . '/v1/notifications.php',
                 'v1/notifications/tips' => dirname(__FILE__) . '/v1/notifications.php',
+                'v1/configuration/schedules' => dirname(__FILE__) . '/v1/schedules.php',
                 'v1/jobs' => dirname(__FILE__) . '/v1/jobs.php',
                 'v1/jobs/:jobId' => dirname(__FILE__) . '/v1/jobs.php',
                 'v1/status' => dirname(__FILE__) . '/v1/settings.php',
@@ -174,6 +181,7 @@ class SystemRoutesMap
                 'v1/user/email/verify' => dirname(__FILE__) . '/v1/account.php',
                 'v1/user/email' => dirname(__FILE__) . '/v1/account.php',
                 'v1/configuration/mail/test' => dirname(__FILE__) . '/v1/mail.php',
+                'v1/configuration/schedules/run' => dirname(__FILE__) . '/v1/schedules.php',
                 'v1/session/magic-link/request' => dirname(__FILE__) . '/v1/mail.php',
                 'v1/user/passkeys' => dirname(__FILE__) . '/v1/account.php',
                 'v1/session/magic-link' => dirname(__FILE__) . '/v1/magicLink.php',

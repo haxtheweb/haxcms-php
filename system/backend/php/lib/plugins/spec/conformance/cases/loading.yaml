@@ -141,8 +141,8 @@
   title: "overlapping scheduled runs skip"
   spec: spec/06-hooks-and-contracts.md
   given: "schedule run in progress holding the lock"
-  when: "second hax plugin schedule run"
-  then: "second run exits without running jobs and logs that it skipped"
+  when: "a second run starts"
+  then: "second run exits without running jobs"
 - id: load-111
   title: "a hand-placed plugin needs confirmation to enable"
   spec: spec/03-tiers-and-enablement.md

@@ -12,10 +12,16 @@ class HAXCMSAnswerFirst
 {
     private static $done = false;
 
+    /** Whether this server can finish any answer first. */
+    public static function always()
+    {
+        return function_exists('fastcgi_finish_request') || function_exists('litespeed_finish_request');
+    }
+
     /** Whether the answer has been finished, or can be. */
     public static function possible()
     {
-        if (self::$done || function_exists('fastcgi_finish_request') || function_exists('litespeed_finish_request')) {
+        if (self::$done || self::always()) {
             return true;
         }
         return PHP_SAPI !== 'cli' && !headers_sent() && ob_get_level() === 1 && !ini_get('zlib.output_compression');

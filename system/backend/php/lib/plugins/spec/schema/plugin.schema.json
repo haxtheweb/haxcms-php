@@ -824,7 +824,7 @@
     },
     "schedules": {
       "type": "array",
-      "description": "Recurring jobs. Each runs the named handler exported by the plugin's backend entry, wrapped by schedule.before.run / schedule.after.run.",
+      "description": "Recurring jobs. Core runs the named handler exported by the plugin's backend entry when it is due, wrapped by schedule.before.run / schedule.after.run.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -840,7 +840,7 @@
           },
           "cron": {
             "type": "string",
-            "description": "Five-field cron expression, evaluated in the system time zone."
+            "description": "Five-field cron expression, read in the server's time zone: *, numbers, ranges, steps, lists, and month and day names (spec/06, Scheduled jobs)."
           },
           "handler": {
             "type": "string",
@@ -852,13 +852,15 @@
               "system",
               "site"
             ],
-            "default": "system",
-            "description": "site runs once per site where the plugin is enabled."
+            "default": "site",
+            "description": "site runs once in each site where the plugin is on; system runs once for the whole HAXcms."
           },
           "timeout": {
             "type": "integer",
             "minimum": 1000,
-            "maximum": 600000
+            "maximum": 600000,
+            "default": 60000,
+            "description": "How long the job may take, in ms."
           }
         }
       }

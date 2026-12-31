@@ -19,6 +19,11 @@ Entry format:
 - Upgrade recipe: nothing for a plugin that answers with a finished page. One that stands in for the real page for a while passes 503. A backend sends the status and `Retry-After` from what `render.before` answers.
 - Fixture: `optional-plugins/maintenance-mode/tests/cases/` (maintenance-mode-001).
 
+### Core runs scheduled jobs (0.1.0 draft)
+- Change: spec/06 (Scheduled jobs). Core runs the jobs in `schedules` when they are due, with no command to install and no plugin to turn on; `hax plugin schedule run` and the `scheduler-timer` candidate are gone. The section now says which time zone, what happens to missed and failed runs, and the time limit. `scope` defaults to `site`, which is what both engines already did; the schema said `system` (https://github.com/haxtheweb/issues/issues/3581).
+- Upgrade recipe: nothing for a plugin with a working job, except that it now really runs. Check that the handler is safe to run twice, that `cron` is five plain fields, and add `scope: system` if the job is for the whole HAXcms.
+- Fixture: haxcms-nodejs `test/unit/scheduler.test.cjs` and haxcms-php `SchedulerTest.php`, held to one list of cron times.
+
 ### Render hooks on search and tags (0.1.0 draft)
 - Change: spec/06 (An address with no page). The render hooks now run on `x/displays/search`, `x/displays/tags` and the other addresses the front end draws itself, with `page: null` and empty `content`. An announcement or the site's own CSS was missing when one was opened by its address (https://github.com/haxtheweb/issues/issues/3596).
 - Upgrade recipe: a render hook that reads `ctx.subject.page` returns early when it is null. Every plugin here already did.
