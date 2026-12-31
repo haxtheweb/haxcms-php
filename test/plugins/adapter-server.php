@@ -48,6 +48,7 @@ function adapter_state($e)
         'log' => $e->log,
         'execCalls' => $e->execCalls,
         'fetchCalls' => $e->fetchCalls,
+        'mailSent' => $e->mailSent,
         'status' => $e->status(),
         'managed' => (object) $managed,
         // shipped records too, as a plugin reads them (spec/04, Shipped records)
@@ -74,6 +75,7 @@ while (($line = fgets(STDIN)) !== false) {
             if (array_key_exists('fetchFakes', $env)) { $engine->fetchFakes = $env['fetchFakes'] ?: []; }
             foreach (($env['uploads'] ?? []) as $handle => $path) { HAXCMSPluginEngine::registerUpload($path, $handle); }
             if (array_key_exists('urlAliases', $env)) { $engine->urlAliases = $env['urlAliases'] ?: []; }
+            if (array_key_exists('mailReady', $env)) { $engine->mailReady = (bool) $env['mailReady']; }
             if (array_key_exists('otherSites', $env)) { $engine->otherSites = $env['otherSites'] ?: []; }
             if (array_key_exists('traceAll', $env)) { $engine->traceAll = (bool) $env['traceAll']; }
         }

@@ -38,12 +38,15 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public $liveExec = false;
     /** @var array{0: callable, 1: callable}|null what ctx->sites reads (HAXCMSPluginSites): the sites a user can open, and one page's HTML */
     private $sitesSource = null;
+    /** @var array{ready: callable, base: callable, send: callable}|null what ctx->mail sends through; null: messages are only recorded (tests) */
+    private $mailService = null;
 
     /**
      * @param array $o manifest (a loaded JSONOutlineSchema, or null for the system engine: HAXcms-wide work with no
      *   site, spec/13 section 8b), siteDirectory, root (HAXcms root), configDir (HAXcms's system config folder for
      *   plugin records, secrets, siteData and system stores; default <root>/_config), version, user (omitted: the engine's default admin), hookTimeout, liveNetwork, liveExec, specDir, sites (what
-     *   ctx->sites reads, for the system engine: [openable(user, name), content(site, item)]), now (null:
+     *   ctx->sites reads, for the system engine: [openable(user, name), content(site, item)]), mail (what ctx->mail
+     *   sends through: ready(), base(site name), send(message)), now (null:
      *   the real clock)
      */
     public function __construct(array $o)
@@ -81,6 +84,7 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $this->liveNetwork = !empty($o['liveNetwork']);
         $this->liveExec = !empty($o['liveExec']);
         $this->sitesSource = $o['sites'] ?? null;
+        $this->mailService = $o['mail'] ?? null;
         // HAXcms reads the site's records only once a plugin is active (HAXCMSPluginSystem::host); test hosts read now
         if (!array_key_exists('hydrate', $o) || $o['hydrate']) {
             $this->hydrate();
@@ -540,6 +544,24 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     public function siteContent(array $site, array $item)
     {
         return $this->sitesSource ? ($this->sitesSource[1])($site, $item) : parent::siteContent($site, $item);
+    }
+
+    // ---- ctx->mail (spec/13 section 4b): the install's mail service, when this engine was given one ----
+    public function mailIsReady()
+    {
+        return $this->mailService ? (bool) call_user_func($this->mailService['ready']) : parent::mailIsReady();
+    }
+    public function mailBase()
+    {
+        return $this->mailService ? (string) call_user_func($this->mailService['base'], $this->site['name'] ?? null) : parent::mailBase();
+    }
+    public function deliverMail($message)
+    {
+        if ($this->mailService) {
+            call_user_func($this->mailService['send'], $message);
+        } else {
+            parent::deliverMail($message);
+        }
     }
 
     // ---- the site's public URL: its domain, else HAXCMS_PUBLIC_URL + the sites path ----

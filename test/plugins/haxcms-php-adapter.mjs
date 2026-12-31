@@ -40,6 +40,7 @@ class PhpBackend {
     this.log = [];
     this.execCalls = [];
     this.fetchCalls = [];
+    this.mailSent = [];
     this.statuses = [];
     this.records = {};
     this.site = {};
@@ -52,6 +53,7 @@ class PhpBackend {
   set user(v) { this.env.user = v; }
   set execFakes(v) { this.env.execFakes = v; }
   set fetchFakes(v) { this.env.fetchFakes = v; }
+  set mailReady(v) { this.env.mailReady = v; }
   set otherSites(v) { this.env.otherSites = v; }
   set urlAliases(v) { this.env.urlAliases = v; }
   // a runner's --traces (spec/06, Comparing engines in CI): record every transaction, then read the lines back
@@ -79,6 +81,7 @@ class PhpBackend {
         this.log = s.log;
         this.execCalls = s.execCalls;
         this.fetchCalls = s.fetchCalls;
+        this.mailSent = s.mailSent;
         this.statuses = s.status;
         this.records = s.records;
         this.site = s.site;
@@ -141,7 +144,7 @@ class PhpBackend {
 }
 
 // options of a case this adapter can set up (haxcms-plugins harness/run-cases.mjs)
-export const supports = ["hasUrl"];
+export const supports = ["hasUrl", "mail"];
 
 export async function createBackend(opts = {}) {
   const b = new PhpBackend();

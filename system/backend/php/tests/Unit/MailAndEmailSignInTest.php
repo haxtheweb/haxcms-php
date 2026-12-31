@@ -13,6 +13,8 @@ use PHPUnit\Framework\TestCase;
  *  - an address counts only once its code came back, within five tries
  *  - asking for a link always gets the same answer, never the link, and is
  *    limited; the link signs in and lets a new password be set
+ *  - what plugins send goes out after the answer, is limited apart from
+ *    HAXcms's own mail, and links to the site on this install
  *  - none of it exists on HAXiam
  */
 class MailAndEmailSignInTest extends TestCase
@@ -227,6 +229,131 @@ class MailAndEmailSignInTest extends TestCase
             $pipes
         );
         return (int) fgets($pipes[1]);
+    }
+
+    private static function note($change = array())
+    {
+        return array_merge(array(
+            'plugin' => 'forms',
+            'to' => 'ada@example.test',
+            'subject' => 'New submission: <Contact>',
+            'text' => "Someone sent \"Contact\".\nhttps://hax.example.test/a?b=1&c=2\n\nTo read it:\n\nSee https://hax.example.test",
+            'replyTo' => '',
+        ), $change);
+    }
+
+    public function testAPluginsMessageGoesOutAfterTheAnswerAsTextAndAsEscapedHtml(): void
+    {
+        $this->save();
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('replyTo' => 'ann@example.test')));
+        $this->assertCount(0, $this->sent);
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(2, $this->sent);
+        $this->assertSame(array('name' => 'Our HAX', 'address' => 'hax@example.test'), $this->sent[0]['from']);
+        $this->assertSame('ada@example.test', $this->sent[0]['to']);
+        $this->assertSame('', $this->sent[0]['replyTo']);
+        $this->assertSame('ann@example.test', $this->sent[1]['replyTo']);
+        $this->assertSame(self::note()['text'] . "\n", $this->sent[0]['text']);
+        $this->assertStringContainsString('<title>New submission: &lt;Contact&gt;<', $this->sent[0]['html']);
+        $this->assertStringContainsString(
+            '<p>Someone sent &quot;Contact&quot;.<br><a href="https://hax.example.test/a?b=1&amp;c=2">https://hax.example.test/a?b=1&amp;c=2</a></p><p>To read it:</p><p>See https://hax.example.test</p>',
+            $this->sent[0]['html']
+        );
+    }
+
+    public function testPluginMailIsCountedApart(): void
+    {
+        $this->save();
+        for ($i = 0; $i < 11; $i++) {
+            HAXCMSMail::sendLater($this->haxcms, self::note());
+        }
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(10, $this->sent);
+        for ($i = 0; $i < 51; $i++) {
+            HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => "p$i@example.test")));
+        }
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(60, $this->sent);
+        $this->assertSame(array('ok' => true, 'reason' => ''), HAXCMSMail::send($this->haxcms, 'test', 'ada@example.test'));
+        $this->assertStringNotContainsString('example', file_get_contents(HAXCMSMail::getLogPath($this->haxcms)));
+    }
+
+    public function testAServerThatIsNotThereIsTriedOnceForWhatIsWaiting(): void
+    {
+        $this->save();
+        $tries = 0;
+        HAXCMSMail::$capture = function () use (&$tries) {
+            $tries++;
+            throw new RuntimeException('no');
+        };
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => 'b@example.test')));
+        HAXCMSMail::sendWaiting();
+        $this->assertSame(1, $tries);
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendWaiting();
+        $this->assertSame(2, $tries);
+    }
+
+    public function testAPluginsWrongAddressOrLineBreakIsNeverSent(): void
+    {
+        $this->save();
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => "ada@example.test\nBcc: e@e.test")));
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('replyTo' => "a@b.test\r\nBcc: e@e.test")));
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('subject' => "Hi\r\nBcc: e@e.test")));
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(0, $this->sent);
+    }
+
+    public function testLinksStartWithTheSavedAddressAndTheSitesFolder(): void
+    {
+        $this->haxcms->sitesDirectory = 'sites';
+        $this->assertSame('', HAXCMSMail::siteAddress($this->haxcms, 'club'));
+        $this->save();
+        $this->assertSame('https://hax.example.test/web/sites/club/', HAXCMSMail::siteAddress($this->haxcms, 'club'));
+        $this->assertSame('https://hax.example.test/web/', HAXCMSMail::siteAddress($this->haxcms));
+        // one site at the web root
+        $GLOBALS['HAXcmsInDocker'] = true;
+        try {
+            $this->assertSame('https://hax.example.test/web/', HAXCMSMail::siteAddress($this->haxcms, 'club'));
+        } finally {
+            unset($GLOBALS['HAXcmsInDocker']);
+        }
+    }
+
+    public function testAPluginSendsThroughTheInstallsServerAndNotOnHaxiam(): void
+    {
+        require_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php';
+        $this->save();
+        $dir = $this->tmp . '/fx-mail';
+        mkdir($dir . '/config', 0777, true);
+        mkdir($dir . '/src/php', 0777, true);
+        file_put_contents($dir . '/plugin.yaml', "specVersion: \"0.1.0\"\nid: fx-mail\nuuid: 2c0a3b52-52d5-4d8f-9a53-0a3f1a4c7d11\ntitle: fx-mail\ndescription: Test.\nversion: 0.1.0\nruntimes: [php]\nentry:\n  php: src/php/Plugin.php\nsettings: config/settings.schema.json\ncapabilities: [\"mail:send\"]\n");
+        file_put_contents($dir . '/config/settings.schema.json', '{"configure":[{"property":"notify","title":"Who","inputMethod":"textfield","x-mail-recipients":true}]}');
+        file_put_contents($dir . '/src/php/Plugin.php', '<?php if (!class_exists("FxMailPlugin")) { class FxMailPlugin {} }');
+        $service = (new ReflectionMethod(HAXCMSPluginSystem::class, 'mailService'))->invoke(null);
+        $host = new HAXCMSPluginHost(array('manifest' => null, 'root' => $this->tmp, 'configDir' => $this->tmp, 'version' => '26.10.1', 'mail' => $service));
+        $host->load(array($dir), array('settings' => array('fx-mail' => array('notify' => 'ada@example.test'))));
+        $message = array('to' => array('setting' => 'notify'), 'subject' => 'Hi', 'text' => 'Hi');
+        $this->assertSame(array('queued' => 1), $host->sendMailFor($host->get('fx-mail'), $message));
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(1, $this->sent);
+        $this->haxcms->config->iam = true;
+        $this->assertSame(array('queued' => 0, 'reason' => 'off'), $host->sendMailFor($host->get('fx-mail'), $message));
+    }
+
+    /** In a process of its own: here the mail class is loaded already, on a server the plugin system loads it. */
+    public function testThePluginSystemLoadsTheMailServiceItself(): void
+    {
+        $code = 'define("HAXCMS_ROOT", ' . var_export($this->tmp, true) . ');'
+            . 'require ' . var_export(dirname(__DIR__, 2) . '/vendor/autoload.php', true) . ';'
+            . 'require ' . var_export(dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php', true) . ';'
+            . '$m = (new ReflectionMethod("HAXCMSPluginSystem", "mailService"))->invoke(null);'
+            . 'echo json_encode([$m["ready"](), $m["base"]("club")]);';
+        exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $out, $status);
+        $this->assertSame('[false,""]', implode("\n", $out));
+        $this->assertSame(0, $status);
     }
 
     public function testAMessageArrivesWithBothParts(): void

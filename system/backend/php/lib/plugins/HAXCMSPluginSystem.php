@@ -581,6 +581,7 @@ class HAXCMSPluginSystem
                 'user' => $opts['user'] ?? null,
                 'liveNetwork' => true,
                 'liveExec' => true,
+                'mail' => self::mailService(),
                 'hydrate' => false,
             ]);
             $found = self::pluginDirsFor($dir, $root);
@@ -647,6 +648,7 @@ class HAXCMSPluginSystem
                 'user' => $opts['user'] ?? null,
                 'liveNetwork' => true,
                 'liveExec' => true,
+                'mail' => self::mailService(),
                 // ctx->sites (spec/13 section 4a): this HAXcms's sites, as the user can open them
                 'sites' => [
                     function ($user, $name) use ($root) {
@@ -1447,6 +1449,33 @@ class HAXCMSPluginSystem
             return $scope !== 'site';
         }
         return $scope !== 'system' || self::siteIsSystem($site, $opts);
+    }
+
+    /**
+     * What ctx->mail sends through (spec/13 section 4b): the install's mail settings and this site's address on the
+     * install (HAXCMSMail). It is read when a plugin asks, so mail set up later works at once.
+     */
+    private static function mailService()
+    {
+        // loaded by the first call, before the line that names the class: PHP looks a class up before its arguments
+        $haxcms = function () {
+            require_once __DIR__ . '/../HAXCMSMail.php';
+            return $GLOBALS['HAXCMS'] ?? null;
+        };
+        return [
+            'ready' => function () use ($haxcms) {
+                $h = $haxcms();
+                return HAXCMSMail::isAvailable($h);
+            },
+            'base' => function ($name) use ($haxcms) {
+                $h = $haxcms();
+                return HAXCMSMail::siteAddress($h, $name);
+            },
+            'send' => function ($message) use ($haxcms) {
+                $h = $haxcms();
+                HAXCMSMail::sendLater($h, $message);
+            },
+        ];
     }
 
     /** A plugin's settings form and values for the system ($site null) or one site; secrets come back as set or not. */

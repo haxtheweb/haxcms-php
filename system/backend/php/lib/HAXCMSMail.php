@@ -16,7 +16,10 @@
  *     subject is refused, so no header can be added.
  *   - Every link starts with the address saved here, never the request's Host.
  *   - Sending is limited per recipient and for the whole install, and the log
- *     that counts it holds no address, only a keyed hash.
+ *     that counts it holds no address, only a keyed hash. What plugins send is
+ *     counted apart, so they can never use up the room sign-in links need.
+ *   - A plugin's message goes to addresses from its saved settings: its engine
+ *     (ctx->mail) checks that, and only hands over plain text.
  */
 include_once dirname(__FILE__) . '/HAXCMSReauthentication.php';
 include_once dirname(__FILE__) . '/MagicLinkService.php';
@@ -31,6 +34,9 @@ class HAXCMSMail
     const WINDOW_SECONDS = 900;
     const PER_RECIPIENT = 3;
     const PER_INSTALL = 60;
+    // what plugins send, counted apart from HAXcms's own messages
+    const PLUGIN_PER_RECIPIENT = 10;
+    const PLUGIN_PER_INSTALL = 60;
     const EMAIL = '/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/D';
     const HOST = '/^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/D';
     // any control character, so also a line break
@@ -212,6 +218,7 @@ class HAXCMSMail
      */
     private static function takeTurn($haxcms, $kind, $to)
     {
+        $plugin = $kind === 'plugin';
         $seconds = time();
         $who = rtrim(strtr(base64_encode(hash_hmac(
             'sha256',
@@ -220,7 +227,7 @@ class HAXCMSMail
             true
         )), '+/', '-_'), '=');
         try {
-            return HAXCMSReauthentication::withStoreLock($haxcms, function () use ($haxcms, $seconds, $who) {
+            return HAXCMSReauthentication::withStoreLock($haxcms, function () use ($haxcms, $seconds, $who, $plugin) {
                 $path = self::getLogPath($haxcms);
                 $sent = array();
                 if (file_exists($path)) {
@@ -231,17 +238,22 @@ class HAXCMSMail
                     $sent = $parsed['sent'];
                 }
                 $recent = array();
+                $alike = 0;
                 $mine = 0;
                 foreach ($sent as $one) {
                     if (is_array($one) && isset($one['at'], $one['who']) && is_int($one['at']) && $one['at'] > $seconds - self::WINDOW_SECONDS) {
                         $recent[] = $one;
+                        $alike += !empty($one['plugin']) === $plugin ? 1 : 0;
                         $mine += $one['who'] === $who ? 1 : 0;
                     }
                 }
-                if (count($recent) >= self::PER_INSTALL || $mine >= self::PER_RECIPIENT) {
+                if (
+                    $alike >= ($plugin ? self::PLUGIN_PER_INSTALL : self::PER_INSTALL) ||
+                    $mine >= ($plugin ? self::PLUGIN_PER_RECIPIENT : self::PER_RECIPIENT)
+                ) {
                     return false;
                 }
-                $recent[] = array('at' => $seconds, 'who' => $who);
+                $recent[] = array('at' => $seconds, 'who' => $who) + ($plugin ? array('plugin' => true) : array());
                 ConfigStorage::writeFileAtomic($path, json_encode(array('sent' => $recent)), 0600, 0700);
                 return true;
             });
@@ -284,10 +296,32 @@ class HAXCMSMail
         return array(
             'subject' => $subject,
             'text' => implode("\n\n", $text) . "\n",
-            'html' => '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' . self::escape($subject) .
-                '</title></head><body style="font-family:sans-serif;font-size:16px;line-height:1.5">' .
-                implode('', $html) . '</body></html>',
+            'html' => self::page($subject, implode('', $html)),
         );
+    }
+
+    private static function page($subject, $body)
+    {
+        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' . self::escape($subject) .
+            '</title></head><body style="font-family:sans-serif;font-size:16px;line-height:1.5">' . $body . '</body></html>';
+    }
+
+    /**
+     * A plugin's message: its text as it is, and an HTML part made from it. An
+     * empty line starts a paragraph; a line that is only a web address is a link.
+     */
+    public static function composeText($subject, $text)
+    {
+        $html = '';
+        foreach (preg_split('/\n{2,}/', trim($text, "\n")) as $paragraph) {
+            $lines = array();
+            foreach (explode("\n", $paragraph) as $line) {
+                $escaped = self::escape($line);
+                $lines[] = preg_match('/^https?:\/\/[\x21-\x7e]+$/D', $line) === 1 ? '<a href="' . $escaped . '">' . $escaped . '</a>' : $escaped;
+            }
+            $html .= '<p>' . implode('<br>', $lines) . '</p>';
+        }
+        return array('subject' => $subject, 'text' => trim($text, "\n") . "\n", 'html' => self::page($subject, $html));
     }
 
     private static function deliver($settings, $message)
@@ -372,10 +406,18 @@ class HAXCMSMail
         if (!self::takeTurn($haxcms, $kind, $to)) {
             return array('ok' => false, 'reason' => 'limit');
         }
+        return self::hand($settings, function ($site) use ($kind, $values) {
+            $filled = is_callable($values) ? call_user_func($values) : $values;
+            return self::compose($kind, array_merge(array('site' => $site), $filled));
+        }, $to);
+    }
+
+    /** Give one message to the server. Never throws. */
+    private static function hand($settings, $compose, $to, $replyTo = '')
+    {
         $site = self::siteLabel($settings['address']);
         try {
-            $filled = is_callable($values) ? call_user_func($values) : $values;
-            $message = self::compose($kind, array_merge(array('site' => $site), $filled));
+            $message = call_user_func($compose, $site);
             if (preg_match(self::CONTROL, $message['subject']) === 1) {
                 return array('ok' => false, 'reason' => 'refused');
             }
@@ -385,7 +427,7 @@ class HAXCMSMail
                     'address' => $settings['fromAddress'],
                 ),
                 'to' => $to,
-                'replyTo' => $settings['replyTo'],
+                'replyTo' => $replyTo !== '' ? $replyTo : $settings['replyTo'],
             )));
             return array('ok' => true, 'reason' => '');
         }
@@ -394,5 +436,103 @@ class HAXCMSMail
             error_log('HAXCMS: a message could not be sent (' . $reason . ')');
             return array('ok' => false, 'reason' => $reason);
         }
+    }
+
+    /**
+     * A site's address on this install, or the install's own ($name null): from
+     * the mail settings, never the request. '' when mail is not set up. One
+     * site at the web root (Docker, or a site.json beside HAXcms) has no
+     * folder in its address.
+     */
+    public static function siteAddress($haxcms, $name = null)
+    {
+        $address = self::isAvailable($haxcms) ? self::readSettings($haxcms)['address'] : '';
+        return $address === '' || $name === null || $name === '' ||
+            isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')
+            ? $address
+            : $address . (isset($haxcms->sitesDirectory) ? $haxcms->sitesDirectory : '_sites') . '/' . rawurlencode($name) . '/';
+    }
+
+    /** @var array messages plugins handed over in this request */
+    private static $later = array();
+    private static $waiting = false;
+
+    /**
+     * Send a plugin's message once this request has been answered.
+     * @param array $message plugin, to, subject, text, replyTo; checked by the
+     *   plugin engine (spec/13 section 4b), checked again here
+     */
+    public static function sendLater($haxcms, $message)
+    {
+        self::$later[] = array($haxcms, $message);
+        if (!self::$waiting) {
+            self::$waiting = true;
+            register_shutdown_function(array(self::class, 'sendWaiting'));
+        }
+    }
+
+    /**
+     * Send what is waiting. The person is answered first; a server that can't
+     * be reached is tried once, not once for each message.
+     */
+    public static function sendWaiting()
+    {
+        self::$waiting = false;
+        $later = self::$later;
+        self::$later = array();
+        if (count($later) > 0 && self::$capture === null) {
+            self::answerFirst();
+        }
+        foreach ($later as $one) {
+            list($haxcms, $message) = $one;
+            $r = self::sendForPlugin($haxcms, $message);
+            if (!$r['ok']) {
+                error_log('HAXCMS: a message from the plugin ' . preg_replace('/[^a-z0-9-]/', '', (string) $message['plugin']) . ' was not sent (' . $r['reason'] . ')');
+            }
+            if (in_array($r['reason'], array('connect', 'tls', 'auth'), true)) {
+                break;
+            }
+        }
+    }
+
+    /**
+     * End the response while this process goes on. PHP-FPM and LiteSpeed have a
+     * call for it. Elsewhere (PHP inside Apache) the browser is told how long
+     * the answer is, so it does not wait for the connection to close; an answer
+     * that has already started, or is compressed, ends when this process does.
+     */
+    private static function answerFirst()
+    {
+        foreach (array('fastcgi_finish_request', 'litespeed_finish_request') as $finish) {
+            if (function_exists($finish)) {
+                $finish();
+                return;
+            }
+        }
+        if (PHP_SAPI === 'cli' || headers_sent() || ob_get_level() !== 1 || ini_get('zlib.output_compression')) {
+            return;
+        }
+        header('Content-Length: ' . ob_get_length());
+        header('Connection: close');
+        ob_end_flush();
+        flush();
+    }
+
+    /** One message of a plugin's, now. Never throws. Answers as send() does. */
+    public static function sendForPlugin($haxcms, $message)
+    {
+        $settings = self::readSettings($haxcms);
+        if (!self::isOffered($haxcms) || !self::isSetUp($settings)) {
+            return array('ok' => false, 'reason' => 'off');
+        }
+        if (!self::isEmail($message['to']) || ($message['replyTo'] !== '' && !self::isEmail($message['replyTo']))) {
+            return array('ok' => false, 'reason' => 'recipient');
+        }
+        if (!self::takeTurn($haxcms, 'plugin', $message['to'])) {
+            return array('ok' => false, 'reason' => 'limit');
+        }
+        return self::hand($settings, function () use ($message) {
+            return self::composeText($message['subject'], $message['text']);
+        }, $message['to'], $message['replyTo']);
     }
 }
