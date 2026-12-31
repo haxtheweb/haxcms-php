@@ -540,7 +540,8 @@ class HAXCMSScheduler
         }
         if (HAXCMSAnswerFirst::possible()) {
             self::runDue($haxcms, array('answer' => array('HAXCMSAnswerFirst', 'finish')));
-        } elseif (isset($_SERVER['HTTP_AUTHORIZATION']) || isset($_COOKIE['haxcms_refresh_token'])) {
+        } elseif (!empty($_SERVER['HTTP_AUTHORIZATION']) || !empty($_COOKIE['haxcms_refresh_token'])) {
+            // the .htaccess HAXcms ships sets the header for everyone, empty for a visitor
             // an editor's request, which can carry a moment more
             self::runDue($haxcms, array('most' => 1, 'budget' => 1000));
         }
