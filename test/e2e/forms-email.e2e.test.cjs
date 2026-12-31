@@ -9,6 +9,8 @@
 //   - the visitor is answered as if there were no mail
 //   - the note names the form and links to this site on this install, and has
 //     nothing of what the visitor sent
+//   - while the mail server is away the note waits, the scheduled job says
+//     why, and running it once the server is back sends the note
 //   - with the address taken out, the next submission sends nothing
 // The same file runs on haxcms-php (helpers/flows.cjs).
 
@@ -112,6 +114,22 @@ async function siteApi(method, suffix, data, visitor) {
   );
 }
 
+// the scheduled job that sends what waits; only there while something does
+async function schedules(method, suffix, data) {
+  return request(
+    method,
+    runtime.baseUrl + "/system/api/v1/configuration/schedules" + suffix,
+    data,
+    await systemHeaders(),
+  );
+}
+async function mailJob() {
+  const res = await schedules("GET", "");
+  assert.strictEqual(res.status, 200, JSON.stringify(res.data));
+  return res.data.data.jobs.find((one) => one.key === "core:mail");
+}
+const runMailJob = () => schedules("POST", "/run", { job: "core:mail" });
+
 // what the block does in the browser: the quiet check, then the answers
 async function sendContact(words) {
   const asked = await siteApi(
@@ -186,6 +204,27 @@ test(
     assert.match(raw, /^Subject: New submission: Contact/m);
     assert.ok(raw.includes(siteUrl(runtime, SITE)), raw);
     assert.ok(!/Private|Grace|visitor\.example/.test(raw), raw);
+
+    const port = smtp.port;
+    await smtp.close();
+    smtp = null;
+    const later = await sendContact("Later words");
+    assert.strictEqual(later.status, 200, JSON.stringify(later.data));
+    let job = null;
+    await waitFor(async () => {
+      job = await mailJob();
+      return job !== undefined;
+    }, 20000);
+    assert.strictEqual(job.title, "Send email that is waiting");
+    const failed = await runMailJob();
+    assert.strictEqual(failed.data.data.outcome, "failed");
+    assert.match((await mailJob()).error, /could not be reached/);
+    smtp = await startSmtpServer({ host: TEST_MAIL.listen, port });
+    const ran = await runMailJob();
+    assert.strictEqual(ran.data.data.outcome, "ran", JSON.stringify(ran.data));
+    assert.strictEqual(smtp.messages.length, 1);
+    assert.deepEqual(smtp.messages[0].to, ["ada@editor.example"]);
+    assert.strictEqual(await mailJob(), undefined);
 
     const off = await siteApi("POST", "plugins/forms/settings", { notify: "" });
     assert.strictEqual(off.status, 200, JSON.stringify(off.data));

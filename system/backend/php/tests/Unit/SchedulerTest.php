@@ -22,6 +22,7 @@ class SchedulerTest extends TestCase
     private $haxcms;
     private $before;
     private $timezone;
+    private $coreJobs;
     private $now;
     private $noon;
 
@@ -33,6 +34,7 @@ class SchedulerTest extends TestCase
         HAXCMSScheduler::$clock = function () {
             return $this->now;
         };
+        $this->coreJobs = HAXCMSScheduler::$coreJobs;
         HAXCMSScheduler::$coreJobs = [];
         self::$runs = [];
         self::$fixed = false;
@@ -83,7 +85,7 @@ class SchedulerTest extends TestCase
     {
         $GLOBALS['HAXCMS'] = $this->before;
         HAXCMSScheduler::$clock = null;
-        HAXCMSScheduler::$coreJobs = [];
+        HAXCMSScheduler::$coreJobs = $this->coreJobs;
         date_default_timezone_set($this->timezone);
         putenv('HAXCMS_PLUGIN_DIRS');
         HAXCMSPluginSystem::configure([]);
@@ -578,5 +580,43 @@ class SchedulerTest extends TestCase
         file_put_contents($script, '<?php echo "Warning: something\n", $argv[1] === "--iamUser=ok" ? json_encode(["ran" => [$argv[2]]]) : "no", "\n";');
         $this->assertSame(['ran' => ['--json']], HAXCMSSchedulerSpaces::runSpace($script, 'ok'));
         $this->assertNull(HAXCMSSchedulerSpaces::runSpace($script, 'other'));
+    }
+
+    /** SCH-24 */
+    public function testACoreJobIsThereOnlyWhileItHasSomethingToDoAndAChangeDuringARunIsNotLost()
+    {
+        $work = false;
+        $ran = 0;
+        HAXCMSScheduler::registerJob('sweep', '*/5 * * * *', function () use (&$work, &$ran) {
+            $ran++;
+            $work = false;
+            if ($ran === 1) {
+                // more to do turns up while the run is going
+                $work = true;
+                HAXCMSScheduler::changed($this->haxcms->configDirectory);
+            }
+        }, ['title' => 'Sweep up', 'when' => function () use (&$work) {
+            return $work;
+        }]);
+        $this->run_();
+        $this->assertSame([], $this->kept('state.json')['jobs']);
+        $this->now += 6 * self::MINUTE;
+        $this->assertFalse(HAXCMSScheduler::isDue($this->haxcms), 'it wakes nobody up');
+        $work = true;
+        HAXCMSScheduler::changed($this->haxcms->configDirectory);
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+        $this->run_();
+        $this->assertSame(0, $ran, 'it waits for its time');
+        $this->now = $this->job('core:sweep')['next'];
+        $this->assertSame('Sweep up', HAXCMSScheduler::describe($this->haxcms)['jobs'][0]['title']);
+        $this->run_();
+        $this->assertSame(1, $ran);
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms), 'the change was seen');
+        $this->run_();
+        $this->now = $this->job('core:sweep')['next'];
+        $this->run_();
+        $this->assertSame([2, []], [$ran, $this->kept('state.json')['jobs']]);
+        // asked for although nothing is left to do
+        $this->assertTrue($this->run_(['only' => 'core:sweep'])['unknown']);
     }
 }
