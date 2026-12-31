@@ -1,6 +1,6 @@
 {
   "description": "outline-designer getData() output for real editing sessions, captured from haxtheweb/webcomponents",
-  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/19d89032873bf53c3bd72a48a31f675a1ad90928/elements/outline-designer/outline-designer.js",
+  "capturedFrom": "https://github.com/haxtheweb/webcomponents/blob/3446992601ea5fe2f45fb895b72bc898d4dcacf0/elements/outline-designer/outline-designer.js",
   "initial": [
     {
       "id": "item-welcome",
@@ -1235,7 +1235,7 @@
         },
         {
           "id": "item-new-1",
-          "title": "Copy of Lesson 2",
+          "title": "Lesson 2 (copy)",
           "location": "",
           "slug": "",
           "description": "",
@@ -1283,7 +1283,7 @@
         "Lessons<root",
         "Lesson 1<Lessons",
         "Lesson 2<Lessons",
-        "Copy of Lesson 2<Lessons",
+        "Lesson 2 (copy)<Lessons",
         "Lesson 3<Lessons",
         "Glossary<root"
       ]
