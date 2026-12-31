@@ -4,6 +4,7 @@ include_once dirname(__FILE__) . "/MediaSettingsService.php";
 include_once dirname(__FILE__) . "/FilesDataStore.php";
 include_once dirname(__FILE__) . "/HAXCMSCoreLog.php";
 include_once dirname(__FILE__) . "/HAXCMSImageResize.php";
+include_once dirname(__FILE__) . "/ImageOrientation.php";
 
 // a site object
 class HAXCMSFile
@@ -631,8 +632,27 @@ class HAXCMSFile
         if (!$sourceImage) {
             return false;
         }
-        $saved = @imagejpeg($sourceImage, $fullpath, $jpegQuality);
-        return ($saved === true);
+        $orientation = ImageOrientation::ofFile($fullpath);
+        // saving drops the EXIF data that says which way up a phone photo is
+        $sourceImage = ImageOrientation::upright($sourceImage, $orientation);
+        // Security (SEC-UPLOAD): temp file names come from a CSPRNG, never uniqid()
+        $temporaryPath = $fullpath . '.jpeg-quality-' . bin2hex(random_bytes(8));
+        $saved = @imagejpeg($sourceImage, $temporaryPath, $jpegQuality);
+        clearstatcache(true, $fullpath);
+        // a photo already saved harder than the setting would only grow; one
+        // with metadata is still rewritten, so its location isn't published
+        if (
+            $saved !== true ||
+            ($orientation === 1 &&
+                !ImageOrientation::hasMetadata($fullpath) &&
+                filesize($temporaryPath) >= filesize($fullpath)) ||
+            !@rename($temporaryPath, $fullpath)
+        ) {
+            @unlink($temporaryPath);
+            return false;
+        }
+        clearstatcache(true, $fullpath);
+        return true;
     }
     public static function getBulkImportStagingRootPath()
     {

@@ -3,6 +3,7 @@ include_once "JSONOutlineSchemaItem.php";
 include_once "SanitizeContent.php";
 include_once dirname(__FILE__) . "/ClientErrorMessage.php";
 include_once dirname(__FILE__) . "/MediaSettingsService.php";
+include_once dirname(__FILE__) . "/ImageOrientation.php";
 include_once dirname(__FILE__) . '/operations/OperationsMethodMap.php';
 foreach (OperationsMethodMap::getMethodsMap() as $operationsRouteFile) {
   include_once $operationsRouteFile;
@@ -1333,7 +1334,10 @@ class Operations {
     if ($contents === false) {
       return false;
     }
-    return @imagecreatefromstring($contents);
+    $image = @imagecreatefromstring($contents);
+    // a phone photo lies on its side until its orientation is applied, and
+    // every caller saves without the EXIF data that says so
+    return $image ? ImageOrientation::upright($image, ImageOrientation::ofBytes($contents)) : false;
   }
   private function normalizeJpegQualityValue($value) {
     if (is_null($value) || $value === '') {

@@ -107,11 +107,8 @@ class PageImageInfo
         }
         list($width, $height) = $size;
         // a turned photo swaps sides once its orientation is applied
-        if (($ext === 'jpg' || $ext === 'jpeg') && function_exists('exif_read_data')) {
-            $exif = @exif_read_data($file);
-            if (is_array($exif) && isset($exif['Orientation']) && (int) $exif['Orientation'] >= 5) {
-                return array($height, $width);
-            }
+        if (($ext === 'jpg' || $ext === 'jpeg') && ImageOrientation::ofFile($file) >= 5) {
+            return array($height, $width);
         }
         return array($width, $height);
     }
