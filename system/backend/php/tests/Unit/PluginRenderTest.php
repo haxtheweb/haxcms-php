@@ -293,6 +293,43 @@ print "<!doctype html><html><head><title>x</title></head><body><haxcms-site-buil
         $this->assertSame(1, substr_count($html, '</html>'), 'the page is printed once');
     }
 
+    /** Search and tags have no page behind them; the site's plugins are there anyway, a missing page has none. */
+    public function testAnAddressTheFrontEndDrawsRunsTheHooksWithNoPage(): void
+    {
+        $s = $this->site();
+        $this->enableGaAndGlossary($s);
+        $view = function ($internal) use ($s) {
+            $lib = realpath(__DIR__ . '/../../lib');
+            $script = $s['root'] . '/view-' . ($internal ? 'route' : 'missing') . '.php';
+            file_put_contents($script, '<?php
+require ' . var_export(realpath(__DIR__ . '/../phpunit-bootstrap.php'), true) . ';
+require_once ' . var_export("$lib/HAXSiteConfig.php", true) . ';
+HAXCMSPluginSystem::configure(["root" => ' . var_export($s['root'], true) . ']);
+class ViewSite {
+  public $directory; public $manifest; public $name = "demo"; public $lastPathLookupMiss = true;
+  public function isInternalRouteRequest() { return ' . var_export($internal, true) . '; }
+  public function loadNodeByLocation() { return new JSONOutlineSchemaItem(); }
+  public function getPageContent($page) { return $page ? "a page" : ""; }
+}
+$site = new ViewSite();
+$site->directory = ' . var_export($s['root'] . '/_sites', true) . ';
+$site->manifest = new JSONOutlineSchema();
+$site->manifest->load(' . var_export($s['dir'] . '/site.json', true) . ');
+$c = new HAXSiteConfig($site);
+print "<!doctype html><html><head><title>x</title></head><body><haxcms-site-builder>" . $c->getPageContent($c->page) . "</haxcms-site-builder></body></html>";
+');
+            $out = [];
+            exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script) . ' 2>&1', $out, $code);
+            $html = implode("\n", $out);
+            $this->assertSame(0, $code, $html);
+            return $html;
+        };
+        $route = $view(true);
+        $this->assertPluginOutput($route, false);
+        $this->assertStringContainsString('<haxcms-site-builder></haxcms-site-builder>', $route, 'no page content');
+        $this->assertStringNotContainsString('hax-consent-gate', $view(false), 'a missing page runs no plugin');
+    }
+
     /** A page view tells plugins who is looking only when core's own session check does. */
     public function testPageViewUserIsTheSessionCoreAccepts()
     {

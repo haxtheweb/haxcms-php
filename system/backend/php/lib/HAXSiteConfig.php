@@ -13,6 +13,7 @@ class HAXSiteConfig {
   public $pageNotFound = false; // request resolved to shell but not a known page
   public $pageUnpublished = false; // the shell answers without a page: it is not published, or the front end draws the address itself
   public $scriptNonce = ''; // per-request CSP nonce once startScriptPolicy() ran
+  private $frontEndRoute = false; // search, tags: an address the front end draws itself, with no page behind it
   private $pluginRender = null; // the plugins' render stages for this page, when any plugin is on (startPluginRender)
   private $pluginBufferLevel = 0;
 
@@ -53,6 +54,7 @@ class HAXSiteConfig {
       // search, tags and the other addresses the front end draws itself: the
       // shell with no page, answered 200 and kept out of search results
       $this->pageUnpublished = true;
+      $this->frontEndRoute = true;
       $this->page = null;
     } elseif (
       isset($this->site) &&
@@ -97,20 +99,23 @@ class HAXSiteConfig {
    * plugin enabled nothing runs and the page is printed exactly as before. Otherwise render.before runs now (a
    * plugin may answer with a finished document), the head, content and body stages run on the page content
    * getPageContent() prints, and once index.php has printed the shell the plugins' head and body additions are put
-   * in and render.after runs. A page miss or an unpublished page gets no plugin output. Mirrors haxcms-nodejs
+   * in and render.after runs. A page miss or an unpublished page gets no plugin output. On an address the front end
+   * draws itself (search, tags) the hooks run with no page (subject page null), so an announcement or the site's own
+   * CSS is there too. Mirrors haxcms-nodejs
    * renderDynamicSiteIndexResponse.
    */
   private function startPluginRender() {
-    if ($this->pageNotFound || $this->pageUnpublished || !$this->page || !class_exists('HAXCMSPluginRender')) {
+    $drawn = !$this->pageNotFound && (($this->page && !$this->pageUnpublished) || $this->frontEndRoute);
+    if (!$drawn || !class_exists('HAXCMSPluginRender')) {
       return;
     }
     // the page is read here only when a plugin is on; otherwise getPageContent() reads it once, as before
     $site = $this->site;
     $page = $this->page;
     $content = function () use ($site, $page) {
-      return ConsentFrames::holdBack($site->getPageContent($page));
+      return $page ? ConsentFrames::holdBack($site->getPageContent($page)) : '';
     };
-    $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic', HAXCMSPluginRender::pageViewUser());
+    $started = HAXCMSPluginRender::start($this->site, $this->page, $content, 'dynamic', HAXCMSPluginRender::pageViewUser(), $this->frontEndRoute);
     if (!$started) {
       return;
     }

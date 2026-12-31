@@ -270,10 +270,10 @@ class HAXCMSPluginRender
      * @return array|null null when no plugin runs (use core's output as it is); ['respond' => html] when a plugin
      *   answered with a finished document; otherwise ['content' => ..., 'context' => ..., 'host' => ...] for finish().
      */
-    public static function start($site, $item, $content, $mode, $user = null)
+    public static function start($site, $item, $content, $mode, $user = null, $noPage = false)
     {
         // a site with no folder of its own is not one plugins can be loaded for (HAXCMSPluginSystem::host)
-        if (!$site || !$item || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name) || !self::mayRun($site)) {
+        if (!$site || (!$item && !$noPage) || !isset($site->manifest, $site->directory, $site->manifest->metadata->site->name) || !self::mayRun($site)) {
             return null;
         }
         try {
