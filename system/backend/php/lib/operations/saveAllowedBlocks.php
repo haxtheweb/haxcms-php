@@ -46,6 +46,13 @@ trait OperationsRouteSaveAllowedBlocks {
       $cleanAllowedBlocks = null;
       if (is_array($platform->allowedBlocks)) {
         $wcMap = $GLOBALS['HAXCMS']->getWCRegistryJson($site);
+        // what the site has stored already: the Blocks screen sends it back, also
+        // when the plugin a block came from is gone since
+        $storedTags = isset($site->manifest->metadata->platform->allowedBlocks) && is_array($site->manifest->metadata->platform->allowedBlocks)
+          ? $site->manifest->metadata->platform->allowedBlocks : array();
+        // the blocks of the site's plugins, read once and only when a tag is not
+        // one of core's
+        $pluginTags = null;
         $cleanAllowedBlocks = array();
         foreach ($platform->allowedBlocks as $index => $tag) {
           if (!is_string($tag)) {
@@ -67,7 +74,8 @@ trait OperationsRouteSaveAllowedBlocks {
             );
           }
 
-          // Allow basic HTML primitives (no dash) OR web components found in wc-registry
+          // Allow basic HTML primitives (no dash), web components found in
+          // wc-registry, blocks the site already has, OR blocks its plugins add
           $isHtmlTag = false;
           if (preg_match('/^[a-z][a-z0-9]*$/', $cleanTag) && strpos($cleanTag, '-') === false) {
             $isHtmlTag = true;
@@ -76,6 +84,17 @@ trait OperationsRouteSaveAllowedBlocks {
           $isRegisteredWc = false;
           if (!$isHtmlTag && $wcMap && isset($wcMap->{$cleanTag})) {
             $isRegisteredWc = true;
+          }
+          else if (!$isHtmlTag && in_array($cleanTag, $storedTags, true)) {
+            $isRegisteredWc = true;
+          }
+          else if (!$isHtmlTag) {
+            if ($pluginTags === null) {
+              include_once __DIR__ . '/../plugins/HAXCMSPluginFrontEnd.php';
+              $fe = HAXCMSPluginFrontEnd::frontEndFor($GLOBALS['HAXCMS'], $site);
+              $pluginTags = isset($fe['registry']) ? (array) $fe['registry'] : array();
+            }
+            $isRegisteredWc = isset($pluginTags[$cleanTag]);
           }
 
           if (!$isHtmlTag && !$isRegisteredWc) {

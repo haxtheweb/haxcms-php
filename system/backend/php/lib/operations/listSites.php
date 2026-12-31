@@ -11,7 +11,8 @@ trait OperationsRouteListSites {
    */
   public function siteEntityRecord($item) {
     $sitesRoot = HAXCMS_ROOT . '/' . $GLOBALS['HAXCMS']->sitesDirectory;
-    if ($item === '.' || $item === '..' || !is_dir($sitesRoot . '/' . $item) || !file_exists($sitesRoot . '/' . $item . '/site.json')) {
+    // hidden folders are not sites: one can be a site on its way in or out (MoveFolder.php)
+    if ($item === '' || $item[0] === '.' || !is_dir($sitesRoot . '/' . $item) || !file_exists($sitesRoot . '/' . $item . '/site.json')) {
       return null;
     }
     $json = file_get_contents($sitesRoot . '/' . $item . '/site.json');
