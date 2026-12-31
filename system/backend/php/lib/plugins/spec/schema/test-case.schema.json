@@ -301,7 +301,7 @@
           },
           "mail": {
             "type": "boolean",
-            "description": "true runs the case where the deployment can send mail: ctx.mail (spec/13) hands messages over, recorded ({ plugin, to, subject, text, replyTo }) for the `mail` expectation. Default false."
+            "description": "true runs the case where the deployment can send mail: ctx.mail (spec/13) hands messages over, recorded ({ plugin, to, subject, text, replyTo, language? }) for the `mail` expectation. Default false."
           },
           "hasUrl": {
             "type": "boolean",

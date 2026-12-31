@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formos",
   "plugin.description": "Kuria formas, kurias žmonės pildo puslapyje, ir saugo atsiųstus atsakymus svetainės redaktoriams.",
+  "mail.subject": "Naujas atsakymas: {form}",
+  "mail.onPage": "Kažkas išsiuntė formą „{form}“ puslapyje „{page}“.",
+  "mail.noPage": "Kažkas išsiuntė formą „{form}“.",
+  "mail.read": "Norėdami perskaityti, atidarykite savo svetainę, tada Svetainės nustatymai, Formos:",
+  "mail.answers": "Atsakymų šiame laiške nėra. Jie lieka jūsų svetainėje.",
+  "mail.why": "Gavote šį laišką, nes jūsų adresas yra šios svetainės „Formos“ nustatymuose.",
   "settings.notify.title": "Pranešti apie naujus atsakymus el. paštu",
   "settings.notify.description": "Adresai, atskirti kableliais. Kiekvienas gauna trumpą pranešimą su nuoroda, niekada pačių atsakymų. Veikia, kai šiam HAX nustatytas el. paštas",
   "admin.panel.title": "Formos",

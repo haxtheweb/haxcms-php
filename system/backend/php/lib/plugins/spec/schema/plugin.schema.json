@@ -908,6 +908,18 @@
       },
       "description": "Command names the plugin may run as child processes. Requires the exec:run capability; audited by static scan."
     },
+    "mailText": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "What the plugin writes in the mail it sends, in English: { name: text }, with {placeholders}. ctx.mail.text(name, values) answers it in the site's language, from the mail.<name> keys of registries/locales (spec/13 section 4b). Needs mail:send."
+    },
     "staticFallback": {
       "type": "string",
       "minLength": 10,

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Skjemaer",
   "plugin.description": "Lager skjemaer som folk fyller ut på en side, og lagrer det de sender, for nettstedets redaktører.",
+  "mail.subject": "Nytt svar: {form}",
+  "mail.onPage": "Noen sendte skjemaet «{form}» på siden «{page}».",
+  "mail.noPage": "Noen sendte skjemaet «{form}».",
+  "mail.read": "For å lese det åpner du nettstedet ditt og deretter Nettstedsinnstillinger, Skjemaer:",
+  "mail.answers": "Svarene er ikke i denne meldingen. De blir på nettstedet ditt.",
+  "mail.why": "Du får dette fordi adressen din står i innstillingene for Skjemaer på dette nettstedet.",
   "settings.notify.title": "Send e-post om nye svar til",
   "settings.notify.description": "Adresser, atskilt med komma. Hver får en kort melding med en lenke, aldri svarene. Virker når e-post er satt opp for denne HAX-en",
   "admin.panel.title": "Skjemaer",

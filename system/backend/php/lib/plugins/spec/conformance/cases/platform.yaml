@@ -547,3 +547,33 @@
         expect: { status: 200, body: { available: false, home: "", page: "" } }
       - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: Hi } } }
         expect: { status: 200, body: { queued: 0, reason: "off" }, mail: { count: 0 } }
+- id: plat-mail-5
+  title: "what a plugin writes in mail is in the site's language, and in English where it has no words"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail, whose mailText has one of its two texts in French, on a site in Canadian French"
+  when: "it asks for each, with a value that looks like a placeholder, and for one it does not have"
+  then: "French, then English; values are filled in once; the message says its language; an unknown name throws"
+  run:
+    plugins: [fx-mail]
+    mail: true
+    load: { settings: { fx-mail: { notify: ada@example.com } }, records: { site: { title: Club, metadata: { plugins: {}, site: { settings: { lang: fr-CA } } } } } }
+    steps:
+      - call: { operation: fxMailText, body: { name: hello, values: { name: "{place}", place: Lyon } } }
+        expect: { status: 200, body: { text: "Bonjour {place}, de Lyon", queued: 1 }, mail: { count: 1, contains: ['"language":"fr"'] } }
+      - call: { operation: fxMailText, body: { name: onlyEnglish, values: { name: 7 } } }
+        expect: { status: 200, body: { text: Bye 7 } }
+      - call: { operation: fxMailText, body: { name: nothing } }
+        expect: { status: 200, absent: [queued], contains: [mailText], mail: { count: 0 } }
+- id: plat-mail-6
+  title: "a language the plugin has no words for reads English"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail on a site whose language setting names no file, with a path in it"
+  when: "it asks for a text and sends it"
+  then: "English, and the message names no other language"
+  run:
+    plugins: [fx-mail]
+    mail: true
+    load: { settings: { fx-mail: { notify: ada@example.com } }, records: { site: { title: Club, metadata: { plugins: {}, site: { settings: { lang: "../fr" } } } } } }
+    steps:
+      - call: { operation: fxMailText, body: { name: hello, values: { name: Ada } } }
+        expect: { status: 200, body: { text: "Hello Ada, from {place}" }, mail: { count: 1, contains: ['Hello Ada'], notContains: ['"language"'] } }

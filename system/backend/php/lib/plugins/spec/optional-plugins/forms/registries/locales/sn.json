@@ -1,6 +1,12 @@
 {
   "plugin.title": "Mafomu",
   "plugin.description": "Inogadzira mafomu anozadzwa nevanhu papeji, uye inochengetera vapepeti vesaiti zvavanotumira.",
+  "mail.subject": "Mhinduro itsva: {form}",
+  "mail.onPage": "Mumwe munhu atumira fomu \"{form}\" papeji \"{page}\".",
+  "mail.noPage": "Mumwe munhu atumira fomu \"{form}\".",
+  "mail.read": "Kuti uiverenge, vhura saiti yako, wozoenda kuZvigadziriso zvesaiti, Mafomu:",
+  "mail.answers": "Mhinduro hadzisi mumeseji iyi. Dzinogara pasaiti yako.",
+  "mail.why": "Wagamuchira izvi nekuti kero yako iri muzvirongwa zveMafomu pasaiti ino.",
   "settings.notify.title": "Tumira email yemhinduro itsva ku",
   "settings.notify.description": "Makero, akaparadzaniswa nemakoma. Imwe neimwe inowana tsamba pfupi rine link, kwete mhinduro. Inoshanda kana email yagadzirirwa HAX iyi",
   "admin.panel.title": "Mafomu",

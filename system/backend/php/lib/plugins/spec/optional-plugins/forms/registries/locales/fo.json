@@ -1,6 +1,12 @@
 {
   "plugin.title": "Oyðubløð",
   "plugin.description": "Ger oyðubløð, sum fólk fylla út á eini síðu, og goymir tað, tey senda, til ritstjórarnar á síðuni.",
+  "mail.subject": "Nýtt svar: {form}",
+  "mail.onPage": "Onkur sendi oyðublaðið \"{form}\" á síðuni \"{page}\".",
+  "mail.noPage": "Onkur sendi oyðublaðið \"{form}\".",
+  "mail.read": "Fyri at lesa tað, lat heimasíðu tína upp og síðan Heimasíðustillingar, Oyðubløð:",
+  "mail.answers": "Svarini eru ikki í hesum boðum. Tey verða verandi á heimasíðu tíni.",
+  "mail.why": "Tú fært hetta, tí adressa tín er í stillingunum hjá Oyðubløð á hesi heimasíðuni.",
   "settings.notify.title": "Send teldupost um nýggj svar til",
   "settings.notify.description": "Bústaðir, skildir við komma. Hvør fær eina stutta fráboðan við leinkju, ongantíð svarini. Riggar tá teldupostur er settur upp til hetta HAX",
   "admin.panel.title": "Oyðubløð",

@@ -393,3 +393,18 @@
     steps:
       - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { page: p1, values: { f2: Hi }, name: Grace, email: grace@example.net, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
         expect: { status: 200, body: { received: true }, mail: { count: 0 }, log: { contains: ["nobody was emailed about a submission (off)"] } }
+- id: forms-015
+  title: "the note about a submission is in the site's language"
+  operation: formsSubmit
+  given: "the Contact form on a site in Spanish, an address in the settings and mail that works"
+  when: "a visitor sends the form"
+  then: "the note is in Spanish, with the form's own name"
+  run:
+    with: [optional-plugins/views]
+    mail: true
+    settings: { notify: ada@example.com }
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: { site: { title: Club, metadata: { plugins: {}, site: { settings: { lang: es-MX } } } } }
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { values: { f2: Hola }, name: Grace, email: grace@example.net, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
+        expect: { status: 200, body: { received: true }, mail: { count: 1, contains: ['"subject":"Nuevo envío: Contact"', 'Alguien ha enviado el formulario «Contact».', '"language":"es"'], notContains: [Hola, Someone] } }

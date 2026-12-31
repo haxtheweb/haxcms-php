@@ -1,6 +1,12 @@
 {
   "plugin.title": "表单",
   "plugin.description": "制作供人们在页面上填写的表单，并为网站编辑者保存提交的内容。",
+  "mail.subject": "新提交：{form}",
+  "mail.onPage": "有人在页面“{page}”上提交了表单“{form}”。",
+  "mail.noPage": "有人提交了表单“{form}”。",
+  "mail.read": "要查看内容，请打开你的网站，然后进入站点设置、表单：",
+  "mail.answers": "回答不在此邮件中，仍保留在你的网站上。",
+  "mail.why": "你收到此邮件，是因为你的地址在此网站的“表单”设置中。",
   "settings.notify.title": "将新提交通过邮件通知",
   "settings.notify.description": "地址用逗号分隔。每个地址会收到一条带链接的简短通知，绝不包含回答内容。为此 HAX 设置好邮件后即可使用",
   "admin.panel.title": "表单",

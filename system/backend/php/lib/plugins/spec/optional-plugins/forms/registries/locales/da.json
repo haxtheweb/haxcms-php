@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formularer",
   "plugin.description": "Laver formularer, som folk udfylder på en side, og gemmer det, de sender, til webstedets redaktører.",
+  "mail.subject": "Nyt svar: {form}",
+  "mail.onPage": "Nogen har sendt formularen \"{form}\" på siden \"{page}\".",
+  "mail.noPage": "Nogen har sendt formularen \"{form}\".",
+  "mail.read": "For at læse det skal du åbne dit websted og derefter Webstedsindstillinger, Formularer:",
+  "mail.answers": "Svarene står ikke i denne besked. De bliver på dit websted.",
+  "mail.why": "Du får dette, fordi din adresse står i indstillingerne for Formularer på dette websted.",
   "settings.notify.title": "Send e-mail om nye svar til",
   "settings.notify.description": "Adresser adskilt med komma. Hver får en kort besked med et link, aldrig svarene. Virker, når e-mail er sat op for denne HAX",
   "admin.panel.title": "Formularer",

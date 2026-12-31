@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulieren",
   "plugin.description": "Makket formulieren dy't minsken op in side ynfolje, en bewarret wat se stjoere foar de bewurkers fan de side.",
+  "mail.subject": "Nije ynstjoering: {form}",
+  "mail.onPage": "Immen hat it formulier \"{form}\" op de side \"{page}\" ynstjoerd.",
+  "mail.noPage": "Immen hat it formulier \"{form}\" ynstjoerd.",
+  "mail.read": "Om it te lêzen, iepenje jo side en dan Webstekynstellings, Formulieren:",
+  "mail.answers": "De antwurden steane net yn dit berjocht. Se bliuwe op jo side.",
+  "mail.why": "Jo krije dit om't jo adres yn de ynstellingen fan Formulieren op dizze side stiet.",
   "settings.notify.title": "Nije ynstjoeringen e-maile nei",
   "settings.notify.description": "Adressen, skieden troch komma's. Elk krijt in koart berjocht mei in keppeling, nea de antwurden. Wurket as e-mail foar dizze HAX ynsteld is",
   "admin.panel.title": "Formulieren",

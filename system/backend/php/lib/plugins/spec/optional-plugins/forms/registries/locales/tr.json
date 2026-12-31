@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formlar",
   "plugin.description": "İnsanların bir sayfada doldurduğu formlar yapar ve gönderilenleri site editörleri için saklar.",
+  "mail.subject": "Yeni yanıt: {form}",
+  "mail.onPage": "Biri \"{page}\" sayfasındaki \"{form}\" formunu gönderdi.",
+  "mail.noPage": "Biri \"{form}\" formunu gönderdi.",
+  "mail.read": "Okumak için sitenizi, ardından Site ayarları, Formlar bölümünü açın:",
+  "mail.answers": "Yanıtlar bu iletide yok. Sitenizde kalırlar.",
+  "mail.why": "Adresiniz bu sitenin Formlar ayarlarında olduğu için bunu aldınız.",
   "settings.notify.title": "Yeni yanıtları e-postayla bildir",
   "settings.notify.description": "Virgülle ayrılmış adresler. Her birine bağlantı içeren kısa bir not gider, yanıtlar asla gönderilmez. Bu HAX için e-posta ayarlandığında çalışır",
   "admin.panel.title": "Formlar",

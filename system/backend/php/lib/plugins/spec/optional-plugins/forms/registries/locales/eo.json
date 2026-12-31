@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formularoj",
   "plugin.description": "Faras formularojn, kiujn homoj plenigas en paĝo, kaj konservas la senditaĵojn por la redaktantoj de la retejo.",
+  "mail.subject": "Nova respondo: {form}",
+  "mail.onPage": "Iu sendis la formularon \"{form}\" ĉe la paĝo \"{page}\".",
+  "mail.noPage": "Iu sendis la formularon \"{form}\".",
+  "mail.read": "Por legi ĝin, malfermu vian retejon, poste Retejaj agordoj, Formularoj:",
+  "mail.answers": "La respondoj ne estas en ĉi tiu mesaĝo. Ili restas en via retejo.",
+  "mail.why": "Vi ricevas ĉi tion, ĉar via adreso estas en la agordoj de Formularoj en ĉi tiu retejo.",
   "settings.notify.title": "Sendi retpoŝton pri novaj respondoj al",
   "settings.notify.description": "Adresoj, disigitaj per komoj. Ĉiu ricevas mallongan noton kun ligilo, neniam la respondojn. Funkcias post kiam retpoŝto estas agordita por ĉi tiu HAX",
   "admin.panel.title": "Formularoj",

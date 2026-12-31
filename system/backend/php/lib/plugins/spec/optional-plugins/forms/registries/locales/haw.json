@@ -1,6 +1,12 @@
 {
   "plugin.title": "Nā palapala hoʻopiha",
   "plugin.description": "Hana i nā palapala na ka poʻe e hoʻopiha ma ka ʻaoʻao, a mālama i nā mea i hoʻouna ʻia no nā luna hoʻoponopono o ke kahua.",
+  "mail.subject": "Pane hou: {form}",
+  "mail.onPage": "Ua hoʻouna kekahi i ka palapala \"{form}\" ma ka ʻaoʻao \"{page}\".",
+  "mail.noPage": "Ua hoʻouna kekahi i ka palapala \"{form}\".",
+  "mail.read": "No ka heluhelu ʻana, e wehe i kāu kahua, a laila Nā hoʻonohonoho pūnaewele, Nā palapala hoʻopiha:",
+  "mail.answers": "ʻAʻole i loko o kēia leka nā pane. Noho lākou ma kāu kahua.",
+  "mail.why": "Loaʻa kēia iā ʻoe no ka mea aia kāu helu wahi ma nā hoʻonohonoho o Nā palapala hoʻopiha ma kēia kahua.",
   "settings.notify.title": "Leka uila i nā pane hou iā",
   "settings.notify.description": "Nā helu wahi, i hoʻokaʻawale ʻia me nā koma. Loaʻa i kēlā me kēia kahi memo pōkole me ka loulou, ʻaʻole loa nā pane. Hana ma hope o ka hoʻonohonoho ʻana i ka leka uila no kēia HAX",
   "admin.panel.title": "Nā palapala hoʻopiha",

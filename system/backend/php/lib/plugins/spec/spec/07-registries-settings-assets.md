@@ -312,6 +312,7 @@ What a plugin says about itself (its name and description, its enable choices, i
 | Key | Text in |
 |---|---|
 | `plugin.title`, `plugin.description`, `plugin.staticFallback`, `plugin.enableOptions.region.title` | `plugin.yaml` |
+| `mail.subject` | `mailText` in `plugin.yaml`, read by `ctx.mail.text` in the site's language (spec/13 section 4b), not by `?lang=` |
 | `settings.maxPerHour.title`, `settings.level.options.warn` | the settings form (`configure`) |
 | `admin.panel.title`, `admin.panel.group` | `config/admin.yaml` |
 | `dashboard.<entry id>.action.steps.0.title` | `registries/dashboard/` |

@@ -155,9 +155,16 @@ class PluginTestUpload {
 // ctx->mail: records what was sent; the rules for addresses and text are the engine's, run in the plugin's cases
 class PluginTestMail {
   public $sent = [];
+  /** @var array<string, string> the plugin's mailText, for text() */
+  public $texts = [];
   private $ready;
   public function __construct($ready) { $this->ready = $ready; }
   public function available() { return $this->ready; }
+  public function text($key, $values = []) {
+    $fill = [];
+    foreach ((array) $values as $name => $value) { $fill['{' . $name . '}'] = (string) $value; }
+    return strtr($this->texts[$key] ?? $key, $fill);
+  }
   public function link($path = '') { return $this->ready ? 'https://example.org/' . ltrim((string) $path, '/') : ''; }
   public function send($message) { if (!$this->ready) { return ['queued' => 0, 'reason' => 'off']; } $this->sent[] = $message; return ['queued' => 1]; }
 }

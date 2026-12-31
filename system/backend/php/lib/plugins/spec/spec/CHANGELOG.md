@@ -24,6 +24,10 @@ Entry format:
 - Upgrade recipe: a render hook that reads `ctx.subject.page` returns early when it is null. Every plugin here already did.
 - Fixture: each backend's own page view test (haxcms-nodejs `plugin-render-live.test.cjs`, haxcms-php `PluginRenderTest.php`).
 
+### A plugin's mail in the site's language (0.1.0 draft)
+- Change: spec/13 (section 4b) adds `ctx.mail.text(name, values)`. A plugin's English for the mail it sends is `mailText` in `plugin.yaml`, and `mail.<name>` keys in `registries/locales/` translate it. A message that is not in English carries its `language`, and core marks the HTML part with it. Forms 0.5.0 uses it (https://github.com/haxtheweb/issues/issues/3579).
+- Upgrade recipe: move the text a plugin passes to `ctx.mail.send` into `mailText`, ask for it with `ctx.mail.text`, run `node scripts/plugin-text.mjs <folder> --write` and translate the new keys. A plugin that keeps its own text works as before, marked as English.
+
 ### A HAXiam instance sets plugins up for everyone (0.1.0 draft)
 - Change: spec/03 (Plugins offered to sites). On HAXiam the instance's own config holds the `sitePlugins` list and plugin settings, and a plugin waiting for a setting only the instance can make is not offered (https://github.com/haxtheweb/issues/issues/3561). Nothing changes on other deployments.
 - Upgrade recipe: nothing for a plugin. One that needs a key for the whole system already marks it `required`. A backend that runs HAXiam (haxcms-php) reads `pluginOverrides`; one that does not has nothing to do.

@@ -1,6 +1,12 @@
 {
   "plugin.title": "表单",
   "plugin.description": "做拨人家勒海页面浪填个表单，拿交来个内容留拨网站编辑。",
+  "mail.subject": "新提交：{form}",
+  "mail.onPage": "有人勒页面“{page}”浪提交了表单“{form}”。",
+  "mail.noPage": "有人提交了表单“{form}”。",
+  "mail.read": "要看内容，请打开侬个网站，再到网站设置、表单：",
+  "mail.answers": "回答勿勒迭封信里，还是留勒侬个网站浪。",
+  "mail.why": "侬收到迭封信，是因为侬个地址勒迭个网站个“表单”设置里。",
   "settings.notify.title": "新提交用邮件通知",
   "settings.notify.description": "地址用逗号隔开。每个地址会收到一封带链接个短信息，勿会包含回答。迭个 HAX 设置好邮件之后就好用",
   "admin.panel.title": "表单",

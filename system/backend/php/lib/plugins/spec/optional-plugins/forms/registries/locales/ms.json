@@ -1,6 +1,12 @@
 {
   "plugin.title": "Borang",
   "plugin.description": "Membuat borang yang diisi orang pada halaman, dan menyimpan hantaran untuk penyunting tapak.",
+  "mail.subject": "Penyerahan baharu: {form}",
+  "mail.onPage": "Seseorang menghantar borang \"{form}\" pada halaman \"{page}\".",
+  "mail.noPage": "Seseorang menghantar borang \"{form}\".",
+  "mail.read": "Untuk membacanya, buka laman anda, kemudian Tetapan laman, Borang:",
+  "mail.answers": "Jawapannya tiada dalam mesej ini. Ia kekal di laman anda.",
+  "mail.why": "Anda menerima ini kerana alamat anda ada dalam tetapan Borang di laman ini.",
   "settings.notify.title": "E-mel penyerahan baharu kepada",
   "settings.notify.description": "Alamat, dipisahkan dengan koma. Setiap satu menerima nota ringkas dengan pautan, bukan jawapannya. Berfungsi setelah e-mel disediakan untuk HAX ini",
   "admin.panel.title": "Borang",
