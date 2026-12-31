@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "Adamlaryň sahypada doldurýan formalaryny döredýär we iberilenleri saýtyň redaktorlary üçin saklaýar.",
+  "plugin.schedules.0.title": "Köne jogaplary poz",
   "mail.subject": "Täze jogap: {form}",
   "mail.onPage": "Kimdir biri \"{page}\" sahypasynda \"{form}\" formasyny iberdi.",
   "mail.noPage": "Kimdir biri \"{form}\" formasyny iberdi.",

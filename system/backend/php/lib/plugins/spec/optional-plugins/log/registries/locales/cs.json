@@ -1,6 +1,7 @@
 {
   "plugin.title": "Protokol",
   "plugin.description": "Uchovává historii serverových varování a chyb z HAXcms a jeho pluginů, s obrazovkou pro procházení, mazání a export.",
+  "plugin.schedules.0.title": "Smazat staré záznamy protokolu",
   "settings.maxEntries.title": "Počet uchovávaných záznamů",
   "settings.maxEntries.description": "Nejstarší záznamy nad tento počet se zahazují",
   "settings.level.title": "Nejnižší uchovávaná úroveň",

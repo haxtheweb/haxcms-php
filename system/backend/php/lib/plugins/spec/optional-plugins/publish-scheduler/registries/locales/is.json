@@ -1,6 +1,7 @@
 {
   "plugin.title": "Birtingaráætlun",
   "plugin.description": "Birtir síður og tekur þær úr birtingu á þeim tímum sem höfundar velja.",
+  "plugin.schedules.0.title": "Birta síður og taka þær úr birtingu",
   "settings.timeZone.title": "Tímabelti",
   "settings.timeZone.description": "Tímabeltið sem tímarnir sem þú slærð inn eru í, t.d. America/New_York",
   "admin.panel.title": "Birtingaráætlun",

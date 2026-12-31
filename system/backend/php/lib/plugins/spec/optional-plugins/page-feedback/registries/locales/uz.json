@@ -2,6 +2,7 @@
   "plugin.title": "Sahifa boʻyicha fikr",
   "plugin.description": "Oʻquvchilardan sahifa yordam bergan-bermaganini soʻraydi hamda baho, sabablar va ixtiyoriy izohni sayt jamoasiga yuboradi.",
   "plugin.staticFallback": "Statik nusxalar savolni baribir koʻrsatadi, oʻquvchiga rahmat aytadi va uni joylagan sahifa uchun oʻz hodisalarini ishga tushiradi; fikrni sayt jamoasiga yuborish uchun server kerak.",
+  "plugin.schedules.0.title": "Eski fikrlarni oʻchirish",
   "settings.question.title": "Savol",
   "settings.question.description": "Ikki tugma ustida koʻrsatiladi",
   "settings.yesLabel.title": "«Ha» tugmasi",

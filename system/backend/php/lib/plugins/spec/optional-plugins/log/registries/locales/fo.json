@@ -1,6 +1,7 @@
 {
   "plugin.title": "Loggur",
   "plugin.description": "Goymir eina søgu av ávaringum og feilum á ambætarasíðuni frá HAXcms og íbótum tess, við einum skíggja til at blaða í, strika og útflyta hana.",
+  "plugin.schedules.0.title": "Strika gamlar loggpostar",
   "settings.maxEntries.title": "Tal av innførslum at goyma",
   "settings.maxEntries.description": "Elstu innførslurnar verða strikaðar, tá ið talið fer upp um hetta",
   "settings.level.title": "Lægsta stig, sum verður goymt",

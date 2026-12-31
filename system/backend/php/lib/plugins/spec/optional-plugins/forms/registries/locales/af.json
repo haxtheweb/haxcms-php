@@ -1,6 +1,7 @@
 {
   "plugin.title": "Vorms",
   "plugin.description": "Maak vorms wat mense op 'n bladsy invul, en hou wat hulle stuur vir die werf se redakteurs.",
+  "plugin.schedules.0.title": "Vee ou antwoorde uit",
   "mail.subject": "Nuwe inskrywing: {form}",
   "mail.onPage": "Iemand het die vorm \"{form}\" op die bladsy \"{page}\" gestuur.",
   "mail.noPage": "Iemand het die vorm \"{form}\" gestuur.",

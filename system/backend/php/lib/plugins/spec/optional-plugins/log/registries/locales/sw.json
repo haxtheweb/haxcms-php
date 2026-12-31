@@ -1,6 +1,7 @@
 {
   "plugin.title": "Kumbukumbu",
   "plugin.description": "Huweka historia ya maonyo na hitilafu za upande wa seva kutoka HAXcms na programu-jalizi zake, pamoja na skrini ya kuzipitia kurasa, kuzifuta na kuzihamisha.",
+  "plugin.schedules.0.title": "Futa kumbukumbu za zamani",
   "settings.maxEntries.title": "Idadi ya rekodi za kuhifadhi",
   "settings.maxEntries.description": "Rekodi za zamani zaidi zinazopita idadi hii huondolewa",
   "settings.level.title": "Kiwango cha chini kinachohifadhiwa",

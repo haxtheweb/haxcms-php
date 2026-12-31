@@ -1,6 +1,7 @@
 {
   "plugin.title": "Harmonogram publikacji",
   "plugin.description": "Publikuje strony i cofa ich publikację w terminach ustawionych przez autorów.",
+  "plugin.schedules.0.title": "Publikuj strony i cofaj ich publikację",
   "settings.timeZone.title": "Strefa czasowa",
   "settings.timeZone.description": "Strefa, w której podane są wpisywane godziny, np. America/New_York",
   "admin.panel.title": "Harmonogram publikacji",

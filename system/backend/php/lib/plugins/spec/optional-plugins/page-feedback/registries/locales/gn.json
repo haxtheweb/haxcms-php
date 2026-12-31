@@ -2,6 +2,7 @@
   "plugin.title": "Kuatiarogue rehegua remiandu",
   "plugin.description": "Oporandu moñe'ẽhárape peteĩ kuatiarogue oipytyvõpa ha omondo ñemboguata, mba'érepa ha peteĩ je'epy natekotevẽiva tenda atýpe.",
   "plugin.staticFallback": "Kópia estática ohechauka gueteri porandu, oaguyje moñe'ẽhárape ha omomýi imba'e ojehúva kuatiarogue anfitrión-pe g̃uarã; remiandu ñemondo tenda atýpe oikotevẽ servidor.",
+  "plugin.schedules.0.title": "Embogue remiandu tuja",
   "settings.question.title": "Porandu",
   "settings.question.description": "Ojehechauka mokõi votõ ári",
   "settings.yesLabel.title": "Héẽ votõ",

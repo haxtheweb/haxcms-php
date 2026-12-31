@@ -1,6 +1,7 @@
 {
   "plugin.title": "Ghjurnale",
   "plugin.description": "Cunserva a storia di l'avertimenti è di l'errori da a parte di u servitore di HAXcms è di e so estensioni, cù un screnu per sfuglialla, sguassalla è espurtalla.",
+  "plugin.schedules.0.title": "Sguassà e vechje voci di u ghjurnale",
   "settings.maxEntries.title": "Entrate da cunservà",
   "settings.maxEntries.description": "Al di là di stu numeru, e più vechje sò sguassate",
   "settings.level.title": "Livellu minimu cunservatu",

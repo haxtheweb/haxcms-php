@@ -1,6 +1,7 @@
 {
   "plugin.title": "로그",
   "plugin.description": "HAXcms와 플러그인에서 발생한 서버 측 경고 및 오류 기록을 보관하며, 페이지를 넘겨 보고 삭제하고 내보낼 수 있는 화면을 제공합니다.",
+  "plugin.schedules.0.title": "오래된 로그 항목 삭제",
   "settings.maxEntries.title": "보관할 항목 수",
   "settings.maxEntries.description": "이 수를 넘으면 가장 오래된 항목부터 삭제됩니다",
   "settings.level.title": "기록할 최저 수준",

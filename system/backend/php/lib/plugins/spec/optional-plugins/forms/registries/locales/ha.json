@@ -1,6 +1,7 @@
 {
   "plugin.title": "Fom-fom",
   "plugin.description": "Yana yin fom da mutane ke cikewa a shafi, yana kuma adana abin da suka aiko don editocin shafin.",
+  "plugin.schedules.0.title": "Goge tsoffin amsoshi",
   "mail.subject": "Sabon amsa: {form}",
   "mail.onPage": "Wani ya aika fom ɗin \"{form}\" a shafin \"{page}\".",
   "mail.noPage": "Wani ya aika fom ɗin \"{form}\".",

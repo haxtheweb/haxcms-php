@@ -1,6 +1,7 @@
 {
   "plugin.title": "Umcwangcisi wokupapasha",
   "plugin.description": "Ipapasha kwaye irhoxise ukupapashwa kwamaphepha ngamaxesha amiselwe ngababhali.",
+  "plugin.schedules.0.title": "Papasha kwaye urhoxise amaphepha",
   "settings.timeZone.title": "Indawo yexesha",
   "settings.timeZone.description": "Indawo amaxesha owabhalayo akuyo, njenge-America/New_York",
   "admin.panel.title": "Umcwangcisi wokupapasha",

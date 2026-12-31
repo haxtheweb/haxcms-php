@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formuláre",
   "plugin.description": "Vytvára formuláre, ktoré ľudia vypĺňajú na stránke, a uchováva odoslané odpovede pre redaktorov webu.",
+  "plugin.schedules.0.title": "Vymazať staré odpovede",
   "mail.subject": "Nová odpoveď: {form}",
   "mail.onPage": "Niekto odoslal formulár „{form}“ na stránke „{page}“.",
   "mail.noPage": "Niekto odoslal formulár „{form}“.",

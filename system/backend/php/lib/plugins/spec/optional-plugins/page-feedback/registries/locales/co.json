@@ -2,6 +2,7 @@
   "plugin.title": "Parè nant'à a pagina",
   "plugin.description": "Dumanda à i lettori s'è una pagina l'hà aiutati è manda a nota, i mutivi è un cummentu facultativu à a squadra di u situ.",
   "plugin.staticFallback": "E copie statiche mostranu sempre a dumanda, ringrazianu u lettore è lancianu i so eventi per a pagina ospite; per mandà i pareri à a squadra di u situ ci vole u servitore.",
+  "plugin.schedules.0.title": "Sguassà i vechji pareri",
   "settings.question.title": "Dumanda",
   "settings.question.description": "Mostrata sopra à i dui buttoni",
   "settings.yesLabel.title": "Buttone « Iè »",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Cofnod",
   "plugin.description": "Yn cadw hanes o rybuddion a gwallau ochr y gweinydd gan HAXcms a'i ategion, gyda sgrin i fynd drwyddo fesul tudalen, ei ddileu a'i allforio.",
+  "plugin.schedules.0.title": "Dileu hen gofnodion",
   "settings.maxEntries.title": "Nifer y cofnodion i'w cadw",
   "settings.maxEntries.description": "Mae'r cofnodion hynaf yn cael eu gollwng y tu hwnt i hyn",
   "settings.level.title": "Y lefel isaf a gedwir",

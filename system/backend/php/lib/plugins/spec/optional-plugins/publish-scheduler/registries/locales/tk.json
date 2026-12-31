@@ -1,6 +1,7 @@
 {
   "plugin.title": "Çap etmegi meýilleşdiriji",
   "plugin.description": "Sahypalary awtorlaryň bellän wagtlarynda çap edýär we çapdan aýyrýar.",
+  "plugin.schedules.0.title": "Sahypalary çap et we çapdan aýyr",
   "settings.timeZone.title": "Sagat guşaklygy",
   "settings.timeZone.description": "Girizýän wagtlaryňyzyň degişli bolan sagat guşaklygy, meselem America/New_York",
   "admin.panel.title": "Çap etmegi meýilleşdiriji",

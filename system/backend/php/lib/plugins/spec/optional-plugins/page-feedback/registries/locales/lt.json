@@ -2,6 +2,7 @@
   "plugin.title": "Atsiliepimas apie puslapį",
   "plugin.description": "Klausia skaitytojų, ar puslapis padėjo, ir siunčia įvertinimą, priežastis bei neprivalomą komentarą svetainės komandai.",
   "plugin.staticFallback": "Statinėse kopijose klausimas vis tiek rodomas, skaitytojui padėkojama ir priimančiajam puslapiui perduodami įvykiai; norint išsiųsti atsiliepimą svetainės komandai, reikia serverio.",
+  "plugin.schedules.0.title": "Ištrinti senus atsiliepimus",
   "settings.question.title": "Klausimas",
   "settings.question.description": "Rodomas virš dviejų mygtukų",
   "settings.yesLabel.title": "Mygtukas „Taip“",

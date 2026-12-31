@@ -1,6 +1,7 @@
 {
   "plugin.title": "Galmee taateewwanii",
   "plugin.description": "Seenaa akeekkachiisotaa fi dogoggorawwan gama sarvaraa HAXcms fi pilagiinota isaa irraa dhufanii ni qabata; fuula fuulaan ilaaluuf, haquu fi alergiif fuula qaba.",
+  "plugin.schedules.0.title": "Galmeewwan moofaa haqi",
   "settings.maxEntries.title": "Galmeewwan turfaman",
   "settings.maxEntries.description": "Galmeewwan moofaa kana ol ta'an ni haqamu",
   "settings.level.title": "Sadarkaa gadi aanaa turfamu",

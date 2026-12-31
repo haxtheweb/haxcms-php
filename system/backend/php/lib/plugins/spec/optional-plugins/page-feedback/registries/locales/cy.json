@@ -2,6 +2,7 @@
   "plugin.title": "Adborth ar y dudalen",
   "plugin.description": "Yn gofyn i ddarllenwyr a oedd tudalen o gymorth ac yn anfon y sgôr, y rhesymau a sylw dewisol at dîm y wefan.",
   "plugin.staticFallback": "Mae copïau statig yn dal i ddangos yr anogwr, yn diolch i'r darllenydd ac yn tanio ei ddigwyddiadau ar gyfer y dudalen letyol; mae anfon adborth at dîm y wefan angen y gweinydd.",
+  "plugin.schedules.0.title": "Dileu hen adborth",
   "settings.question.title": "Cwestiwn",
   "settings.question.description": "Yn cael ei ddangos uwchben y ddau fotwm",
   "settings.yesLabel.title": "Botwm Ie",

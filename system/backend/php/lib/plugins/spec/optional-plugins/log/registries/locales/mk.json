@@ -1,6 +1,7 @@
 {
   "plugin.title": "Дневник",
   "plugin.description": "Чува историја на серверските предупредувања и грешки од HAXcms и неговите приклучоци, со екран за прелистување по страници, бришење и извоз.",
+  "plugin.schedules.0.title": "Избриши стари записи од дневникот",
   "settings.maxEntries.title": "Записи за чување",
   "settings.maxEntries.description": "Најстарите записи над овој број се отстрануваат",
   "settings.level.title": "Најниско ниво што се чува",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Diiwaanka dhacdooyinka",
   "plugin.description": "Wuxuu hayaa taariikhda digniinaha iyo khaladaadka dhinaca server-ka ee HAXcms iyo kaabayaashiisa, oo leh shaashad lagu bog-bogo, lagu tirtiro laguna dhoofiyo.",
+  "plugin.schedules.0.title": "Tirtir diiwaannada hore",
   "settings.maxEntries.title": "Qoraallada diiwaanka ee la hayo",
   "settings.maxEntries.description": "Qoraallada ugu da'da weyn ee intaas ka badan waa la tuuraa",
   "settings.level.title": "Heerka ugu hooseeya ee la hayo",

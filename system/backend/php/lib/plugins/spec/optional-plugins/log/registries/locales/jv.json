@@ -1,6 +1,7 @@
 {
   "plugin.title": "Log",
   "plugin.description": "Nyimpen riwayat pepeling lan kasalahan sisih server saka HAXcms lan plugine, kanthi layar kanggo mbukak kaca-kacane, mbusak lan ngekspor.",
+  "plugin.schedules.0.title": "Busak entri log lawas",
   "settings.maxEntries.title": "Entri sing disimpen",
   "settings.maxEntries.description": "Entri paling lawas dibuwang yen ngluwihi iki",
   "settings.level.title": "Tingkat paling endhek sing disimpen",

@@ -2,6 +2,7 @@
   "plugin.title": "Səhifə haqqında rəy",
   "plugin.description": "Oxuculardan səhifənin kömək edib-etmədiyini soruşur və qiyməti, səbəbləri və istəyə bağlı şərhi sayt komandasına göndərir.",
   "plugin.staticFallback": "Statik nüsxələr sualı yenə göstərir, oxucuya təşəkkür edir və onu yerləşdirən səhifə üçün hadisələrini işə salır; rəyi sayt komandasına göndərmək üçün server lazımdır.",
+  "plugin.schedules.0.title": "Köhnə rəyləri sil",
   "settings.question.title": "Sual",
   "settings.question.description": "İki düymənin üstündə göstərilir",
   "settings.yesLabel.title": "Bəli düyməsi",

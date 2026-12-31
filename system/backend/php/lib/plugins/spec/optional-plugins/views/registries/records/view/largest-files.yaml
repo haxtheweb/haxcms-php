@@ -1,0 +1,10 @@
+uuid: 6b2e9d57-0a4c-4f18-93c7-d8f1e5a7b620
+title: Largest files
+description: The files that take the most space, and the pages that use them
+source: all-files
+sort: "-size"
+limit: 25
+fields: [title, kind, size, pages, uses]
+display: table
+download: true
+private: true

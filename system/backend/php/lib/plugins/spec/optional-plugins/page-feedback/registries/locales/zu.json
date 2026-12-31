@@ -2,6 +2,7 @@
   "plugin.title": "Impendulo ngekhasi",
   "plugin.description": "Ibuza abafundi ukuthi ikhasi libasizile yini bese ithumela isilinganiso, izizathu namazwana angaphoqelekile ethimbeni lesayithi.",
   "plugin.staticFallback": "Amakhophi angaguquki asawubonisa umbuzo, abonge umfundi futhi aqalise imicimbi yawo yekhasi eliwasingathile; ukuthumela impendulo ethimbeni lesayithi kudinga iseva.",
+  "plugin.schedules.0.title": "Susa impendulo endala yabafundi",
   "settings.question.title": "Umbuzo",
   "settings.question.description": "Uboniswa ngenhla kwezinkinobho ezimbili",
   "settings.yesLabel.title": "Inkinobho ethi Yebo",

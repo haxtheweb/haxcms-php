@@ -1,6 +1,7 @@
 {
   "plugin.title": "የኅትመት መርሐግብር አውጪ",
   "plugin.description": "ገጾችን ደራሲዎች ባስቀመጧቸው ሰዓቶች ያትማል፣ ከኅትመትም ያስወግዳል።",
+  "plugin.schedules.0.title": "ገጾችን አትም እና ከኅትመት አስወግድ",
   "settings.timeZone.title": "የሰዓት ሰቅ",
   "settings.timeZone.description": "እርስዎ የሚጽፏቸው ሰዓቶች ያሉበት ሰቅ፣ ለምሳሌ America/New_York",
   "admin.panel.title": "የኅትመት መርሐግብር አውጪ",

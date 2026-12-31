@@ -157,3 +157,31 @@
   given: "a page showing a record that fx-ships ships, and fx-ships turned off"
   when: "a visitor opens the page, an editor opens it, and the site is built static"
   then: "the visitor and the static copy show nothing in its place; the editor sees a note naming fx-ships"
+- id: entities-018
+  title: "an entity says what a view can use, and stays private when its records are"
+  spec: spec/04-entities-data-upgrades.md
+  given: "fx-records: fxCard in a public site store, fxKeptCard in a siteData store although it says it is not private, and fxPrivateCard, which says nothing about views"
+  when: "ask what views can use"
+  then: "fxCard and fxKeptCard answer their fields, each with the entity field it comes from; fxKeptCard is private; fxPrivateCard is not there"
+  run:
+    plugins: [fx-records]
+    steps:
+      - call: { operation: fxRecordsViews }
+        expect:
+          status: 200
+          body:
+            views:
+              - type: fxCard
+                plugin: { id: fx-records, title: "fx-records (conformance fixture)" }
+                primaryKey: uuid
+                title: Cards
+                private: false
+                fields:
+                  - { name: title, title: Title, type: text, from: title }
+                  - { name: date, title: Made, type: date, from: made }
+                  - { name: by, title: Made by, type: text, from: by, private: true }
+              - type: fxKeptCard
+                title: Kept cards
+                private: true
+                fields: [{ name: title, title: Title, type: text, from: title, show: false }]
+          notContains: [fxPrivateCard]

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Registro",
   "plugin.description": "Mantém um histórico de avisos e erros do servidor do HAXcms e dos plugins, com uma tela para navegar, excluir e exportar.",
+  "plugin.schedules.0.title": "Excluir entradas antigas do registro",
   "settings.maxEntries.title": "Entradas a manter",
   "settings.maxEntries.description": "Acima desse número, as entradas mais antigas são descartadas",
   "settings.level.title": "Nível mínimo mantido",

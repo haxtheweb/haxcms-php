@@ -2,6 +2,7 @@
   "plugin.title": "ページへのフィードバック",
   "plugin.description": "ページが役に立ったかを読者に尋ね、評価、理由、任意のコメントをサイトの運営チームに送ります。",
   "plugin.staticFallback": "静的コピーでも質問は表示され、読者にお礼を伝え、ホストページ向けのイベントも発行します。サイトの運営チームへのフィードバック送信にはサーバーが必要です。",
+  "plugin.schedules.0.title": "古いフィードバックを削除",
   "settings.question.title": "質問",
   "settings.question.description": "2 つのボタンの上に表示されます",
   "settings.yesLabel.title": "「はい」ボタン",

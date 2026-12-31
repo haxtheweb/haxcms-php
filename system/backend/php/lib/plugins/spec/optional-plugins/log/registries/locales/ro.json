@@ -1,6 +1,7 @@
 {
   "plugin.title": "Jurnal",
   "plugin.description": "Păstrează un istoric al avertismentelor și erorilor de pe server ale HAXcms și ale pluginurilor sale, cu un ecran pentru răsfoire, ștergere și export.",
+  "plugin.schedules.0.title": "Șterge intrările vechi din jurnal",
   "settings.maxEntries.title": "Intrări de păstrat",
   "settings.maxEntries.description": "Peste acest număr, cele mai vechi intrări sunt eliminate",
   "settings.level.title": "Cel mai mic nivel păstrat",

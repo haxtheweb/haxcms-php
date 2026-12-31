@@ -1,6 +1,7 @@
 {
   "plugin.title": "Sagantaa maxxansaa",
   "plugin.description": "Fuulota yeroo barreessitoonni kaa'anitti maxxansa, maxxansa irraas buusa.",
+  "plugin.schedules.0.title": "Fuulota maxxansi, maxxansa irraas buusi",
   "settings.timeZone.title": "Godina sa'aatii",
   "settings.timeZone.description": "Godina yeroowwan ati barreessitu itti argaman, fakkeenyaaf America/New_York",
   "admin.panel.title": "Sagantaa maxxansaa",

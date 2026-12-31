@@ -2,6 +2,7 @@
   "plugin.title": "Përshtypje për faqen",
   "plugin.description": "I pyet lexuesit nëse një faqe u ndihmoi dhe ia dërgon ekipit të sajtit vlerësimin, arsyet dhe një koment opsional.",
   "plugin.staticFallback": "Kopjet statike e shfaqin ende pyetjen, falënderojnë lexuesin dhe lëshojnë ngjarjet e saj për faqen pritëse; dërgimi i përshtypjeve te ekipi i sajtit kërkon serverin.",
+  "plugin.schedules.0.title": "Fshi përshtypjet e vjetra",
   "settings.question.title": "Pyetja",
   "settings.question.description": "Shfaqet mbi dy butonat",
   "settings.yesLabel.title": "Butoni Po",

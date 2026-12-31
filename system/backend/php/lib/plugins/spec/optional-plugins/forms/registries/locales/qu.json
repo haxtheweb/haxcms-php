@@ -1,6 +1,7 @@
 {
   "plugin.title": "Huntanakuna",
   "plugin.description": "Runakuna p'anqapi huntanankupaq huntanakunata ruwan, apachisqankutapas web tiyana allinchaqkunapaq waqaychan.",
+  "plugin.schedules.0.title": "Mawk'a kutichiykunata pichay",
   "mail.subject": "Musuq kutichiy: {form}",
   "mail.onPage": "Pipas \"{form}\" formulariota \"{page}\" p'anqapi apachimun.",
   "mail.noPage": "Pipas \"{form}\" formulariota apachimun.",

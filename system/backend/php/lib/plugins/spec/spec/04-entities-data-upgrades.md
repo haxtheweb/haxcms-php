@@ -25,6 +25,24 @@ Part of the HAXcms plugin specification (decision source: https://github.com/hax
 - **No entity hooks fire** for shipped records: nothing was created or deleted. A defining plugin that writes files from its records subscribes to `plugin.after.enable`, `plugin.after.disable` and `plugin.after.upgrade` and writes them again.
 - **Conflicts.** A stored record with the same `uuid` is used instead of the shipped one; between two plugins, the first in load order is used. A record without a valid `uuid`, or missing one of the entity's `requiredFields`, is left out. Each of these is a warning in the log.
 
+**What a view can use.** An entity can say which of its fields a view may list, and becomes a source of the views plugin (`optional-plugins/views`) with no code:
+
+```yaml
+glossaryTerm:
+  store: terms
+  views:
+    title: Glossary terms
+    fields:
+      title: { title: Term, type: text, from: term }
+      description: { title: Definition, type: text, from: definition }
+```
+
+- **Nothing is offered unless it is declared.** An entity without `views` stays out, and so does a field that is not listed.
+- **Fields.** Each has a `title` for people and a `type`: `text`, `tags`, `date` (ISO 8601 or a unix time), `number`, `page` (a page's id), `link` or `image`. One is named `title`. `from` names the entity's field when it is another one. `show: false` keeps a field for filters and sorting. `id` and `search` are taken.
+- **Private fields.** `private: true` on a field keeps it to private views. A public view can't show it, filter by it or sort by it.
+- **Private entities.** `private: true` makes every view of the entity private, for people who can edit the site. An entity whose store is not in the site's public folder (`site` or `manifest` scope), or that is marked `personalData`, is private whatever it says. The engine decides this, so a wrong declaration can't publish records.
+- **`ctx.entities.views()`** answers what the entities of active plugins declare: `{ type, plugin: { id, title }, primaryKey, title, private, fields: [{ name, title, type, from, show?, private? }] }`, in load order. It gives no records.
+
 ### 4.2 Data stores
 A store is declared in `config/datastores.yaml` and reuses the existing `datastore` storage type with a location template. `<systemConfig>` is HAXcms's system config folder (spec/13, Where things live). The loader accepts only locations inside the plugin's own folder under these roots. Plugins never build paths; they call a storage helper (`storage.site(...)`, `storage.siteData(...)`, `storage.system(...)`).
 

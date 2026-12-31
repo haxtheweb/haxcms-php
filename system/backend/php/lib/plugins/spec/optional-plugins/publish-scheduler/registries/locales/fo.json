@@ -1,6 +1,7 @@
 {
   "plugin.title": "Útgávuætlan",
   "plugin.description": "Gevur síður út og tekur tær aftur á teimum tíðum, sum høvundar áseta.",
+  "plugin.schedules.0.title": "Gev síður út og tak tær aftur",
   "settings.timeZone.title": "Tíðarøki",
   "settings.timeZone.description": "Tíðarøkið hjá klokkutíðunum, sum tú skrivar, t.d. America/New_York",
   "admin.panel.title": "Útgávuætlan",

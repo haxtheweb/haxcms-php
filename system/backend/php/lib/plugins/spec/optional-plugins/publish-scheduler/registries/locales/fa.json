@@ -1,6 +1,7 @@
 {
   "plugin.title": "زمان‌بندی انتشار",
   "plugin.description": "صفحه‌ها را در زمان‌هایی که نویسندگان تعیین می‌کنند منتشر و از انتشار خارج می‌کند.",
+  "plugin.schedules.0.title": "انتشار صفحه‌ها و خارج کردن آن‌ها از انتشار",
   "settings.timeZone.title": "منطقهٔ زمانی",
   "settings.timeZone.description": "منطقهٔ زمانیِ زمان‌هایی که وارد می‌کنید، مانند America/New_York",
   "admin.panel.title": "زمان‌بندی انتشار",

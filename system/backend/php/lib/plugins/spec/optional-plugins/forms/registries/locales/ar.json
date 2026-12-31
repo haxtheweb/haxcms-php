@@ -1,6 +1,7 @@
 {
   "plugin.title": "النماذج",
   "plugin.description": "ينشئ نماذج يملؤها الناس في صفحة، ويحتفظ بما يرسلونه لمحرري الموقع.",
+  "plugin.schedules.0.title": "حذف الإجابات القديمة",
   "mail.subject": "إجابة جديدة: {form}",
   "mail.onPage": "أرسل شخص ما النموذج «{form}» من الصفحة «{page}».",
   "mail.noPage": "أرسل شخص ما النموذج «{form}».",

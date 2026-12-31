@@ -1,6 +1,7 @@
 {
   "plugin.title": "Udgivelsesplanlægger",
   "plugin.description": "Udgiver og afpublicerer sider på de tidspunkter, forfatterne angiver.",
+  "plugin.schedules.0.title": "Udgiv og afpublicer sider",
   "settings.timeZone.title": "Tidszone",
   "settings.timeZone.description": "Den tidszone, de tidspunkter, du indtaster, er i, f.eks. America/New_York",
   "admin.panel.title": "Udgivelsesplanlægger",

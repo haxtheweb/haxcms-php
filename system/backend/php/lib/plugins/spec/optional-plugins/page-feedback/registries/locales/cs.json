@@ -2,6 +2,7 @@
   "plugin.title": "Zpětná vazba ke stránce",
   "plugin.description": "Ptá se čtenářů, zda jim stránka pomohla, a posílá hodnocení, důvody a nepovinný komentář týmu webu.",
   "plugin.staticFallback": "Statické kopie stále zobrazují výzvu, poděkují čtenáři a vyvolají její události pro hostitelskou stránku; odeslání zpětné vazby týmu webu vyžaduje server.",
+  "plugin.schedules.0.title": "Smazat starou zpětnou vazbu",
   "settings.question.title": "Otázka",
   "settings.question.description": "Zobrazuje se nad dvěma tlačítky",
   "settings.yesLabel.title": "Tlačítko Ano",

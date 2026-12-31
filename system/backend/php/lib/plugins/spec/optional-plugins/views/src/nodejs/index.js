@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 const DAY = 86400000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const NAME = /^[a-z][A-Za-z0-9]{0,39}$/;
-// pages, tags, or <plugin id>.<source>
+// one of the site's own (OWN), or <plugin id>.<source>
 const SOURCE = /^([a-z][a-z0-9]*(-[a-z0-9]+)*\.)?[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 // what each type of field can be asked; link and image fields are only shown
 const OPS = { text: ["is", "isNot", "contains"], tags: ["is", "isNot"], page: ["is", "isNot"], date: ["after", "before", "lastDays"], number: ["is", "more", "less"], link: [], image: [] };
@@ -74,6 +74,9 @@ function checked(record) {
 /** What does not fit the source a view reads from, as a message, or "". */
 function misfit(view, source) {
   const types = Object.fromEntries(source.fields.map((f) => [f.name, f.type]));
+  // Security (private fields): a public view can't show, filter or sort by one, so nothing it answers hints at the value
+  const kept = isHidden(view, source) ? null : source.fields.find((f) => f.private && [...view.filters.map((x) => x.field), view.sort.replace(/^-/, ""), ...view.fields].includes(f.name));
+  if (kept) return `"${kept.name}" is only for private views`;
   for (const f of view.filters) {
     if (!types[f.field]) return `${source.title} has no field "${f.field}"`;
     if (!OPS[types[f.field]].includes(f.op)) return `"${f.field}" can't be compared that way`;
@@ -85,6 +88,19 @@ function misfit(view, source) {
 }
 
 // ---- where records come from ----
+const FILE_FIELDS = [
+  { name: "title", title: "Name", type: "text" },
+  { name: "kind", title: "Kind", type: "text" },
+  { name: "size", title: "Size (KB)", type: "number" },
+  { name: "created", title: "Added", type: "date" },
+  { name: "folder", title: "Folder", type: "text" },
+  { name: "width", title: "Width", type: "number" },
+  { name: "height", title: "Height", type: "number" },
+  { name: "pages", title: "Pages that use it", type: "tags" },
+  { name: "image", title: "Image", type: "image" },
+  { name: "url", title: "Link", type: "link" },
+  { name: "page", title: "On the page", type: "page", show: false },
+];
 const OWN = [
   {
     id: "pages",
@@ -103,9 +119,15 @@ const OWN = [
     ],
   },
   { id: "tags", title: "Tags", fields: [{ name: "title", title: "Tag", type: "text" }, { name: "count", title: "Count", type: "number" }] },
+  { id: "files", title: "Files", fields: FILE_FIELDS },
 ];
-/** Only the pages any visitor can open, in the order of the site's menu. */
-async function pageRecords(ctx, searching) {
+// what only people who can edit the site may list
+OWN.push(
+  { id: "all-pages", title: "All pages", private: true, fields: [...OWN[0].fields, { name: "status", title: "Status", type: "text" }] },
+  { id: "all-files", title: "All files", private: true, fields: [...FILE_FIELDS, { name: "uses", title: "Places that use it", type: "number" }] },
+);
+/** The pages any visitor can open, or every page with its status, in the order of the site's menu. */
+async function pageRecords(ctx, searching, everyone = true) {
   const all = await ctx.entities.list("page");
   const open = new Set((await ctx.entities.list("page", { listed: true })).map((p) => p.id));
   const byId = new Map(all.map((p) => [p.id, p]));
@@ -118,9 +140,10 @@ async function pageRecords(ctx, searching) {
     for (const { p } of (under.get(parent) || []).sort((a, b) => a.order - b.order || a.at - b.at)) {
       if (seen.has(p.id)) continue;
       seen.add(p.id);
-      if (open.has(p.id)) {
+      if (open.has(p.id) || !everyone) {
         const m = isObject(p.metadata) ? p.metadata : {};
         const record = { id: p.id, title: text(p.title), description: strip(p.description), tags: tagsOf(p), created: iso(m.created), updated: iso(m.updated) || iso(m.created), image: text(m.image), slug: text(p.slug) || p.id, order: out.length + 1, parent: parentOf(p) || "", within };
+        if (!everyone) record.status = open.has(p.id) ? "published" : isOff(m.published) ? "unpublished" : "hidden";
         if (searching) record.search = strip(p.content);
         out.push(record);
       }
@@ -135,7 +158,66 @@ async function tagRecords(ctx) {
   for (const p of await ctx.entities.list("page", { listed: true })) for (const t of tagsOf(p)) counts.set(t, (counts.get(t) || 0) + 1);
   return [...counts].map(([tag, count]) => ({ id: tag, title: tag, count }));
 }
-/** Every source a view can read now: the site's own, and what active plugins offer (views.source). */
+// ---- files ----
+const isOff = (v) => v === false || v === 0 || ["false", "0", "no", "off"].includes(lower(v));
+const DOCUMENTS = /^(text\/|application\/(pdf|rtf|msword|epub\+zip|vnd\.(ms-|openxmlformats-|oasis\.)))/;
+const kindOfFile = (type) => (/^(image|video|audio)\//.exec(type) || [])[1] || (DOCUMENTS.test(type) ? "document" : "other");
+/** An address below files/ as it is written in a page, each part encoded the same way in both languages. */
+const addressOf = (path) => path.split("/").map((x) => encodeURIComponent(x).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)).join("/");
+const decoded = (v) => { try { return decodeURIComponent(v); } catch { return v; } };
+/** Every file some content or metadata names: by its address, however it is encoded, or by its uuid. */
+function namedIn(value, found = new Set()) {
+  if (Array.isArray(value) || isObject(value)) for (const v of Object.values(value)) namedIn(v, found);
+  if (typeof value !== "string") return found;
+  if (UUID.test(lower(value))) found.add(lower(value));
+  if (!value.includes("files/")) return found;
+  const said = value.replace(/&amp;/g, "&");
+  // to the first space (one of several in a srcset), and to the end of the attribute (a name with spaces in it)
+  for (const pattern of [/files\/[^"'<>\\?#\s]+/g, /files\/[^"'<>\\?#\n]+/g]) {
+    for (const [at] of said.matchAll(pattern)) for (const v of [at, at.replace(/[),;.\s]+$/, "")]) { found.add(v); found.add(decoded(v)); }
+  }
+  return found;
+}
+/**
+ * The site's files. For everyone, only those a page they can open uses, and only those pages are named: never what is in
+ * the folder. For editors, all of them, with how many pages, regions and site settings use each.
+ */
+async function fileRecords(ctx, everyone) {
+  const files = (await ctx.entities.list("file")).filter((f) => text(f.path).startsWith("files/") && text(f.uuid) !== "");
+  if (!files.length) return [];
+  const pages = (await ctx.entities.list("page", everyone ? { listed: true } : {})).map((p) => ({ id: p.id, title: text(p.title) || p.id, names: namedIn([p.content, p.metadata]) }));
+  const site = everyone ? {} : (await ctx.entities.get("site")) || {};
+  const others = everyone ? [] : [...(await ctx.entities.list("region")).map((r) => namedIn([r.content, r.metadata])), namedIn([site.description, site.metadata])];
+  const out = [];
+  for (const f of files) {
+    const path = text(f.path);
+    const uses = (names) => names.has(path) || names.has(lower(text(f.uuid)));
+    const on = pages.filter((p) => uses(p.names));
+    if (everyone && !on.length) continue;
+    const kind = kindOfFile(lower(text(f.mimetype)));
+    const url = addressOf(path);
+    const bytes = Number(f.size);
+    out.push({
+      id: text(f.uuid), title: text(f.name) || path.split("/").pop(), kind, size: Number.isFinite(bytes) ? Math.floor(bytes / 102.4 + 0.5) / 10 : null, created: iso(f.dateCreated),
+      folder: path.split("/").slice(1, -1).join("/"), width: Number(f.width) > 0 ? Number(f.width) : null, height: Number(f.height) > 0 ? Number(f.height) : null,
+      pages: [...new Set(on.map((p) => p.title))], image: kind === "image" ? url : "", url, page: on.map((p) => p.id), uses: on.length + others.filter(uses).length, path,
+    });
+  }
+  return out.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+}
+
+// ---- what plugins offer ----
+/** glossaryTerm as part of a source's name: glossary-term. */
+const kebab = (type) => type.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+/** The records of an entity that says what a view can use (spec/04). A date kept as a unix time is read as one. */
+async function entityRecords(ctx, { type, primaryKey, from }) {
+  return (await ctx.entities.list(type)).map((r) => {
+    const out = { id: text(r[primaryKey]) };
+    for (const f of from) out[f.name] = f.type === "date" && typeof r[f.from] === "number" ? iso(r[f.from]) : r[f.from];
+    return out;
+  }).filter((r) => r.id !== "");
+}
+/** Every source a view can read now: the site's own, what active plugins offer (views.source), and their entities that say what a view can use. */
 async function sourcesOf(ctx) {
   const out = OWN.map((s) => ({ ...s, plugin: null }));
   for (const p of await ctx.plugins.list()) {
@@ -148,11 +230,20 @@ async function sourcesOf(ctx) {
       else ctx.log.warn(`${p.id} offers a source views can't read: it needs an id and fields with a title`);
     }
   }
+  for (const e of await ctx.entities.views()) {
+    const id = `${e.plugin.id}.${kebab(e.type)}`;
+    // a plugin that answers for its records itself knows better than their fields do
+    if (e.plugin.id === "views" || out.some((s) => s.id === id)) continue;
+    out.push({ id, title: e.title, fields: e.fields.map(({ from, ...f }) => f), ...(e.private ? { private: true } : {}), plugin: e.plugin, entity: { type: e.type, primaryKey: e.primaryKey, from: e.fields } });
+  }
   return out;
 }
 async function recordsOf(ctx, source, { searching, live }) {
   if (source.id === "pages") return pageRecords(ctx, searching);
+  if (source.id === "all-pages") return pageRecords(ctx, searching, false);
   if (source.id === "tags") return tagRecords(ctx);
+  if (source.id === "files" || source.id === "all-files") return fileRecords(ctx, source.id === "files");
+  if (source.entity) return entityRecords(ctx, source.entity);
   const said = await ctx.contracts.call("views.source", "records", { source: source.id.slice(source.plugin.id.length + 1), search: searching, live }, { plugin: source.plugin.id });
   return isObject(said) && Array.isArray(said.records) ? said.records.filter((r) => isObject(r) && text(r.id) !== "") : [];
 }
@@ -180,12 +271,14 @@ const isHidden = (view, source) => view.private === true || source.private === t
 /** What a view shows: everything a page needs to draw it, and nothing a visitor may not see. */
 async function run(ctx, view, source, { q = "", live = true, most = 0 } = {}) {
   const words = view.search ? cut(lower(q), 200).split(/\s+/).filter(Boolean) : [];
-  const types = Object.fromEntries(source.fields.map((f) => [f.name, f.type]));
+  // Security (private fields): in a public view they are as good as missing, so a filter on one matches nothing
+  const usable = source.fields.filter((f) => !f.private || isHidden(view, source));
+  const types = Object.fromEntries(usable.map((f) => [f.name, f.type]));
   let records = await recordsOf(ctx, source, { searching: words.length > 0, live });
   const now = ctx.now();
   records = records.filter((r) => view.filters.every((f) => types[f.field] && passes(r, f, types[f.field], now)));
   if (words.length) {
-    const searched = source.fields.filter((f) => f.show !== false && ["text", "tags"].includes(f.type)).map((f) => f.name);
+    const searched = usable.filter((f) => f.show !== false && ["text", "tags"].includes(f.type)).map((f) => f.name);
     records = records.filter((r) => { const hay = lower([...searched.flatMap((f) => valuesOf(r[f])), text(r.search)].join(" ")); return words.every((w) => hay.includes(w)); });
   }
   const by = view.sort.replace(/^-/, "");
@@ -196,7 +289,7 @@ async function run(ctx, view, source, { q = "", live = true, most = 0 } = {}) {
     records = records.map((r) => ({ r, k: key(r) })).sort((a, b) => (a.k === null || b.k === null ? (a.k === null) - (b.k === null) : a.k < b.k ? -down : a.k > b.k ? down : 0)).map((x) => x.r);
   }
   // Security (fields): only what the source says it shows is sent, whatever else its records carry
-  const shown = source.fields.filter((f) => (view.display === "tree" && ["parent", "order"].includes(f.name)) || (f.show !== false && (f.name === "title" || f.type === "link" || !view.fields.length || view.fields.includes(f.name))));
+  const shown = usable.filter((f) => (view.display === "tree" && ["parent", "order"].includes(f.name)) || (f.show !== false && (f.name === "title" || f.type === "link" || !view.fields.length || view.fields.includes(f.name))));
   const send = (r) => {
     const out = { id: text(r.id) };
     for (const f of shown) {
@@ -296,6 +389,16 @@ async function put(ctx, uuid, results) {
 }
 /** One row of a spreadsheet. A cell that starts like a formula is kept from being one. */
 const row = (cells) => `${cells.map((c) => { let v = Array.isArray(c) ? c.join(", ") : c === null || c === undefined ? "" : String(c); if (/^[=+\-@\t\r]/.test(v) && !/^-?\d{1,15}(\.\d{1,6})?$/.test(v)) v = `'${v}`; return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(",")}\r\n`;
+/**
+ * entity.after.*: the files follow a change to a view, or to a record of an entity views can use. Records saved
+ * together in a bulk transaction only leave a mark, so a hundred of them write the files once, when the work is done.
+ */
+async function follow(ctx) {
+  if (ctx.transaction.marks.viewsFiles) return;
+  if (ctx.entityType !== "view" && !(await ctx.entities.views()).some((e) => e.type === ctx.entityType)) return;
+  if (ctx.transaction.bulk) ctx.transaction.marks.viewsFiles = true;
+  else await writeFiles(ctx);
+}
 /** entity.before.*: any writer's view is held to the same rules. */
 const guard = (ctx) => { const { view, message } = checked(ctx.subject); return view ? { ...ctx.subject, ...view } : ctx.veto(message, 422); };
 
@@ -320,7 +423,8 @@ export default {
       }
       const key = (v) => lower(v.title);
       views.sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : a.uuid < b.uuid ? -1 : 1));
-      return { views, sources, displays: DISPLAYS };
+      // how an entity's records are read is the server's business
+      return { views, sources: sources.map(({ entity, ...s }) => s), displays: DISPLAYS };
     },
     /**
      * Implements operation viewsGet.
@@ -504,23 +608,41 @@ export default {
      */
     "entity.before.update": async (ctx) => guard(ctx),
     /**
-     * Implements hook entity.after.update.
+     * Implements hook entity.after.create.
      *
-     * Writes the files static copies read, so they show the view as it is now.
+     * Notes that a record views can use was added, so the files static copies read are written again.
      *
      * @param {object} ctx
      * @returns {Promise<void>}
      */
-    "entity.after.update": async (ctx) => { await writeFiles(ctx); },
+    "entity.after.create": async (ctx) => { await follow(ctx); },
+    /**
+     * Implements hook entity.after.update.
+     *
+     * Writes the files static copies read, so they show the view, or the records it lists, as they are now.
+     *
+     * @param {object} ctx
+     * @returns {Promise<void>}
+     */
+    "entity.after.update": async (ctx) => { await follow(ctx); },
     /**
      * Implements hook entity.after.delete.
      *
-     * Empties the deleted view's file, so a static copy shows nothing in its place.
+     * Empties a deleted view's file, so a static copy shows nothing in its place, and takes a deleted record out of the others.
      *
      * @param {object} ctx
      * @returns {Promise<void>}
      */
-    "entity.after.delete": async (ctx) => { await writeFiles(ctx); },
+    "entity.after.delete": async (ctx) => { await follow(ctx); },
+    /**
+     * Implements hook transaction.before.end.
+     *
+     * Writes the files static copies read once, however many records views can use were saved together.
+     *
+     * @param {object} ctx  ctx.subject: the transaction
+     * @returns {Promise<void>}
+     */
+    "transaction.before.end": async (ctx) => { if (ctx.subject.marks.viewsFiles) await writeFiles(ctx); },
     /**
      * Implements hook rebuild.after.
      *

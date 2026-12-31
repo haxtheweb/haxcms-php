@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formoli",
   "plugin.description": "Jagħmel formoli li n-nies jimlew f'paġna, u jżomm dak li jibagħtu għall-edituri tas-sit.",
+  "plugin.schedules.0.title": "Ħassar ir-risposti antiki",
   "mail.subject": "Risposta ġdida: {form}",
   "mail.onPage": "Xi ħadd bagħat il-formola \"{form}\" fil-paġna \"{page}\".",
   "mail.noPage": "Xi ħadd bagħat il-formola \"{form}\".",

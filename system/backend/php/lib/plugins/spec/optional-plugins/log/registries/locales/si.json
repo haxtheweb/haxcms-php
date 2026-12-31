@@ -1,6 +1,7 @@
 {
   "plugin.title": "ලොගය",
   "plugin.description": "HAXcms සහ එහි ප්ලගිනවල සේවාදායක පාර්ශ්වයේ අනතුරු ඇඟවීම් හා දෝෂවල ඉතිහාසයක් තබා ගනී; එය පිටුවෙන් පිටුව බැලීමට, මැකීමට සහ අපනයනය කිරීමට තිරයක් ඇත.",
+  "plugin.schedules.0.title": "පැරණි ලොග සටහන් මකන්න",
   "settings.maxEntries.title": "තබා ගත යුතු සටහන්",
   "settings.maxEntries.description": "මෙම සීමාව ඉක්මවූ විට පැරණිතම සටහන් ඉවත් කෙරේ",
   "settings.level.title": "තබා ගන්නා අවම මට්ටම",

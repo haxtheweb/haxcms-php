@@ -1,6 +1,7 @@
 {
   "plugin.title": "Trefnydd cyhoeddi",
   "plugin.description": "Yn cyhoeddi ac yn dadgyhoeddi tudalennau ar yr adegau y mae awduron yn eu pennu.",
+  "plugin.schedules.0.title": "Cyhoeddi a dadgyhoeddi tudalennau",
   "settings.timeZone.title": "Cylchfa amser",
   "settings.timeZone.description": "Y gylchfa y mae'r amseroedd a deipiwch ynddi, fel America/New_York",
   "admin.panel.title": "Trefnydd cyhoeddi",

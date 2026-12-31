@@ -1,6 +1,7 @@
 {
   "plugin.title": "Planer objavljivanja",
   "plugin.description": "Objavljuje i povlači stranice iz objave u vrijeme koje odrede autori.",
+  "plugin.schedules.0.title": "Objavi stranice i povuci ih iz objave",
   "settings.timeZone.title": "Vremenska zona",
   "settings.timeZone.description": "Zona u kojoj su vremena koja upisujete, npr. America/New_York",
   "admin.panel.title": "Planer objavljivanja",

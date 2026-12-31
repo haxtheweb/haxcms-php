@@ -1,6 +1,7 @@
 {
   "plugin.title": "Loki",
   "plugin.description": "Säilyttää historian HAXcms:n ja sen laajennusten palvelinpuolen varoituksista ja virheistä sekä tarjoaa näkymän sen selaamiseen, poistamiseen ja viemiseen.",
+  "plugin.schedules.0.title": "Poista vanhat lokimerkinnät",
   "settings.maxEntries.title": "Säilytettävien merkintöjen määrä",
   "settings.maxEntries.description": "Vanhimmat merkinnät poistetaan, kun määrä ylittyy",
   "settings.level.title": "Alin säilytettävä taso",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Obrazci",
   "plugin.description": "Ustvarja obrazce, ki jih ljudje izpolnijo na strani, in hrani poslano za urednike spletnega mesta.",
+  "plugin.schedules.0.title": "Izbriši stare odgovore",
   "mail.subject": "Nov odgovor: {form}",
   "mail.onPage": "Nekdo je poslal obrazec »{form}« na strani »{page}«.",
   "mail.noPage": "Nekdo je poslal obrazec »{form}«.",

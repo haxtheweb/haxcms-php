@@ -1,6 +1,7 @@
 {
   "plugin.title": "Планиране на публикуването",
   "plugin.description": "Публикува страници и отменя публикуването им в часовете, зададени от авторите.",
+  "plugin.schedules.0.title": "Публикуване на страници и отмяна на публикуването",
   "settings.timeZone.title": "Часова зона",
   "settings.timeZone.description": "Зоната, в която са въвежданите от вас часове, например America/New_York",
   "admin.panel.title": "Планиране на публикуването",

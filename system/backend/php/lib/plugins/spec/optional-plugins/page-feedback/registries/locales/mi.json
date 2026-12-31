@@ -2,6 +2,7 @@
   "plugin.title": "Urupare whārangi",
   "plugin.description": "Ka pātai ki ngā kaipānui mēnā i āwhina tētahi whārangi, ka tuku i te whakatauranga, i ngā take me tētahi tākupu kōwhiringa ki te tīma pae.",
   "plugin.staticFallback": "Ka whakaatu tonu ngā kape pateko i te pātai, ka mihi ki te kaipānui, ka whakaoho i āna takahanga mō te whārangi manaaki; me whai tūmau te tuku urupare ki te tīma pae.",
+  "plugin.schedules.0.title": "Muku urupare tawhito",
   "settings.question.title": "Pātai",
   "settings.question.description": "Ka whakaatuhia ki runga ake i ngā pātene e rua",
   "settings.yesLabel.title": "Pātene Āe",

@@ -2,6 +2,7 @@
   "plugin.title": "Povratne informacije o stranici",
   "plugin.description": "Pita čitatelje je li im stranica pomogla i šalje ocjenu, razloge i neobavezni komentar timu web-mjesta.",
   "plugin.staticFallback": "Statičke kopije i dalje prikazuju upit, zahvaljuju čitatelju i pokreću njegove događaje za stranicu domaćina; za slanje povratnih informacija timu web-mjesta potreban je poslužitelj.",
+  "plugin.schedules.0.title": "Izbriši stare povratne informacije",
   "settings.question.title": "Pitanje",
   "settings.question.description": "Prikazuje se iznad dva gumba",
   "settings.yesLabel.title": "Gumb Da",

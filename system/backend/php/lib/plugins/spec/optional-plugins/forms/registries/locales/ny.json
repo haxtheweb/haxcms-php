@@ -1,6 +1,7 @@
 {
   "plugin.title": "Mafomu",
   "plugin.description": "Amapanga mafomu amene anthu amadzaza patsamba, ndipo amasungira okonza tsamba zimene atumiza.",
+  "plugin.schedules.0.title": "Fufutani mayankho akale",
   "mail.subject": "Yankho latsopano: {form}",
   "mail.onPage": "Wina watumiza fomu \"{form}\" patsamba \"{page}\".",
   "mail.noPage": "Wina watumiza fomu \"{form}\".",

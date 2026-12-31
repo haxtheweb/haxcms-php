@@ -1,6 +1,7 @@
 {
   "plugin.title": "Qillqasqa registro",
   "plugin.description": "HAXcms nisqapa pluginninkunapapas servidor ladopi paqtataq willaykunata pantaykunatapas waqaychan, huk pantallawan p'anqan p'anqan qhawanapaq, pichanapaq, lluqsichinapaq.",
+  "plugin.schedules.0.title": "Mawk'a qillqasqakunata pichay",
   "settings.maxEntries.title": "Waqaychanapaq qillqasqakuna",
   "settings.maxEntries.description": "Kay yupaymanta aswan kaptinqa ñawpaq qillqasqakuna wikch'usqa",
   "settings.level.title": "Aswan uray waqaychasqa nivel",

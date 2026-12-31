@@ -1,6 +1,7 @@
 {
   "plugin.title": "Kaiwhakarite whakaputanga",
   "plugin.description": "Ka whakaputa, ka tango hoki i te whakaputanga o ngā whārangi i ngā wā kua tautuhia e ngā kaituhi.",
+  "plugin.schedules.0.title": "Whakaputa, tango whārangi i te whakaputanga",
   "settings.timeZone.title": "Rohe wā",
   "settings.timeZone.description": "Te rohe o ngā wā e patohia ana e koe, pērā i a America/New_York",
   "admin.panel.title": "Kaiwhakarite whakaputanga",

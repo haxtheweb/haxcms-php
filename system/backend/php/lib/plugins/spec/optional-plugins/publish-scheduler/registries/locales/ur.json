@@ -1,6 +1,7 @@
 {
   "plugin.title": "اشاعت کا شیڈولر",
   "plugin.description": "مصنفین کے مقرر کردہ اوقات پر صفحات شائع اور غیر شائع کرتا ہے۔",
+  "plugin.schedules.0.title": "صفحات شائع اور غیر شائع کریں",
   "settings.timeZone.title": "ٹائم زون",
   "settings.timeZone.description": "وہ زون جس میں آپ کے لکھے ہوئے اوقات ہیں، جیسے America/New_York",
   "admin.panel.title": "اشاعت کا شیڈولر",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Skelbimo planuoklis",
   "plugin.description": "Paskelbia puslapius ir atšaukia jų paskelbimą autorių nustatytu laiku.",
+  "plugin.schedules.0.title": "Paskelbti puslapius ir atšaukti jų paskelbimą",
   "settings.timeZone.title": "Laiko juosta",
   "settings.timeZone.description": "Juosta, pagal kurią įvedate laikus, pvz., America/New_York",
   "admin.panel.title": "Skelbimo planuoklis",

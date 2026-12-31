@@ -1,6 +1,7 @@
 {
   "plugin.title": "Logboek",
   "plugin.description": "Hou 'n geskiedenis van bedienerkant-waarskuwings en -foute van HAXcms en sy inproppe, met 'n skerm om daardeur te blaai, dit uit te vee en dit uit te voer.",
+  "plugin.schedules.0.title": "Vee ou loginskrywings uit",
   "settings.maxEntries.title": "Inskrywings om te hou",
   "settings.maxEntries.description": "Die oudste inskrywings word bo hierdie getal verwyder",
   "settings.level.title": "Laagste vlak wat gehou word",

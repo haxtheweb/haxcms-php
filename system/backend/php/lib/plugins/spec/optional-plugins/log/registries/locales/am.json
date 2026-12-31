@@ -1,6 +1,7 @@
 {
   "plugin.title": "ምዝግብ ማስታወሻ",
   "plugin.description": "ከHAXcms እና ከተሰኪዎቹ የሚመጡ የአገልጋይ ወገን ማስጠንቀቂያዎችንና ስህተቶችን ታሪክ ያቆያል፤ በገጽ በገጽ ለማየት፣ ለመሰረዝና ለመላክ የሚያስችል ማያ ገጽ አለው።",
+  "plugin.schedules.0.title": "የቆዩ የምዝግብ ማስታወሻዎችን ሰርዝ",
   "settings.maxEntries.title": "የሚቀመጡ ግቤቶች ብዛት",
   "settings.maxEntries.description": "ከዚህ በላይ ሲሆን አሮጌዎቹ ግቤቶች ይወገዳሉ",
   "settings.level.title": "የሚቀመጥ ዝቅተኛው ደረጃ",

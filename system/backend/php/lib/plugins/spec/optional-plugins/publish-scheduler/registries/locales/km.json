@@ -1,6 +1,7 @@
 {
   "plugin.title": "កម្មវិធីកំណត់ពេលបោះពុម្ពផ្សាយ",
   "plugin.description": "បោះពុម្ពផ្សាយ និងដកការផ្សាយទំព័រ តាមពេលដែលអ្នកនិពន្ធកំណត់។",
+  "plugin.schedules.0.title": "បោះពុម្ពផ្សាយ និងដកការផ្សាយទំព័រ",
   "settings.timeZone.title": "ល្វែងម៉ោង",
   "settings.timeZone.description": "ល្វែងម៉ោងនៃម៉ោងដែលអ្នកវាយ ដូចជា America/New_York",
   "admin.panel.title": "កម្មវិធីកំណត់ពេលបោះពុម្ពផ្សាយ",

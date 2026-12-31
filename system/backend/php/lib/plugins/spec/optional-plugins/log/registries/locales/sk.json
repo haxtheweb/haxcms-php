@@ -1,6 +1,7 @@
 {
   "plugin.title": "Denník",
   "plugin.description": "Uchováva históriu serverových upozornení a chýb z HAXcms a jeho doplnkov, s obrazovkou na prechádzanie, mazanie a export.",
+  "plugin.schedules.0.title": "Vymazať staré záznamy denníka",
   "settings.maxEntries.title": "Počet uchovávaných záznamov",
   "settings.maxEntries.description": "Najstaršie záznamy nad tento počet sa zahadzujú",
   "settings.level.title": "Najnižšia uchovávaná úroveň",

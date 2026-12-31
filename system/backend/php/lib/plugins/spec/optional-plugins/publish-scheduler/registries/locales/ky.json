@@ -1,6 +1,7 @@
 {
   "plugin.title": "Жарыялоо пландагычы",
   "plugin.description": "Барактарды авторлор белгилеген убакта жарыялайт жана жарыядан алып салат.",
+  "plugin.schedules.0.title": "Барактарды жарыялоо жана жарыядан алуу",
   "settings.timeZone.title": "Убакыт алкагы",
   "settings.timeZone.description": "Сиз киргизген убакыттар таандык алкак, мисалы America/New_York",
   "admin.panel.title": "Жарыялоо пландагычы",

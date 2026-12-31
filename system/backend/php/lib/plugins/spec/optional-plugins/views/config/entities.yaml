@@ -10,7 +10,7 @@ entities:
       uuid: { type: string }
       title: { type: string }
       description: { type: string }
-      source: { type: string, note: "pages, tags, or <plugin id>.<source> for one another plugin offers (views.source)" }
+      source: { type: string, note: "pages, tags, files, all-pages, all-files, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
       sourcePlugin: { type: object, note: "{ id, title } of the plugin that offers the source, so an editor can be told what to turn back on" }
       filters: { type: array, note: "[{ field, op, value }], all of which must match" }
       sort: { type: string, note: "a field, with - in front for descending; empty keeps the source's order" }
@@ -30,7 +30,7 @@ entities:
       uuid: { type: string }
       title: { type: string }
       description: { type: string }
-      source: { type: string, note: "pages, tags, or <plugin id>.<source> for one another plugin offers (views.source)" }
+      source: { type: string, note: "pages, tags, files, all-pages, all-files, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
       sourcePlugin: { type: object, note: "{ id, title } of the plugin that offers the source, so an editor can be told what to turn back on" }
       filters: { type: array, note: "[{ field, op, value }], all of which must match" }
       sort: { type: string, note: "a field, with - in front for descending; empty keeps the source's order" }

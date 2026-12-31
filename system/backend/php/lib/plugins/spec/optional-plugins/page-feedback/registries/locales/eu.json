@@ -2,6 +2,7 @@
   "plugin.title": "Orriari buruzko iritzia",
   "plugin.description": "Irakurleei orri bat lagungarria izan den galdetzen die, eta balorazioa, arrazoiak eta aukerako iruzkin bat bidaltzen dizkio gunearen taldeari.",
   "plugin.staticFallback": "Kopia estatikoek galdera erakusten jarraitzen dute, irakurleari eskerrak ematen dizkiote eta haren gertaerak abiarazten dituzte orri ostalarirako; iritzia gunearen taldeari bidaltzeko zerbitzaria behar da.",
+  "plugin.schedules.0.title": "Ezabatu iritzi zaharrak",
   "settings.question.title": "Galdera",
   "settings.question.description": "Bi botoien gainean erakusten da",
   "settings.yesLabel.title": "Bai botoia",

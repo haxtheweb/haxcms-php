@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formularis",
   "plugin.description": "Crea formularis que la gent omple en una pàgina i desa el que envien per a qui edita el lloc.",
+  "plugin.schedules.0.title": "Suprimeix les respostes antigues",
   "mail.subject": "Enviament nou: {form}",
   "mail.onPage": "Algú ha enviat el formulari «{form}» a la pàgina «{page}».",
   "mail.noPage": "Algú ha enviat el formulari «{form}».",

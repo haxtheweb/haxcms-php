@@ -1,6 +1,7 @@
 {
   "plugin.title": "ප්‍රකාශන කාලසටහන්කරු",
   "plugin.description": "කර්තෘවරුන් නියම කරන වේලාවල පිටු ප්‍රකාශයට පත් කර, ප්‍රකාශනයෙන් ඉවත් කරයි.",
+  "plugin.schedules.0.title": "පිටු ප්‍රකාශයට පත් කර ඉවත් කරන්න",
   "settings.timeZone.title": "වේලා කලාපය",
   "settings.timeZone.description": "ඔබ ටයිප් කරන වේලාවන් අයත් කලාපය, උදාහරණයක් ලෙස America/New_York",
   "admin.panel.title": "ප්‍රකාශන කාලසටහන්කරු",

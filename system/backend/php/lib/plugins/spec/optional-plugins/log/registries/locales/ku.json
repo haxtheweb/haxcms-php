@@ -1,6 +1,7 @@
 {
   "plugin.title": "Qeyd",
   "plugin.description": "Dîroka hişyarî û çewtiyên aliyê serverê yên ji HAXcms û pêvekên wê digire, bi ekraneke ji bo rûpel bi rûpel nihêrtin, jêbirin û derxistinê.",
+  "plugin.schedules.0.title": "Qeydên kevn jê bibe",
   "settings.maxEntries.title": "Hejmara qeydên ku werin parastin",
   "settings.maxEntries.description": "Qeydên herî kevn ên ji vê zêdetir têne jêbirin",
   "settings.level.title": "Asta herî nizm a ku tê parastin",

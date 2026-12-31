@@ -1,6 +1,7 @@
 {
   "plugin.title": "Irekhodi lezehlakalo",
   "plugin.description": "Igcina umlando wezexwayiso namaphutha ohlangothi lweseva avela ku-HAXcms nama-plugin ayo, nesikrini sokudlula emakhasini, ukuwasusa nokuwakhipha.",
+  "plugin.schedules.0.title": "Susa amarekhodi amadala",
   "settings.maxEntries.title": "Okufakiwe okuzogcinwa",
   "settings.maxEntries.description": "Okufakiwe okudala kakhulu kuyasuswa uma kudlula lapha",
   "settings.level.title": "Izinga eliphansi kakhulu eligcinwayo",

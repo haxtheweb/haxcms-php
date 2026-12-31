@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formos",
   "plugin.description": "Kuria formas, kurias žmonės pildo puslapyje, ir saugo atsiųstus atsakymus svetainės redaktoriams.",
+  "plugin.schedules.0.title": "Ištrinti senus atsakymus",
   "mail.subject": "Naujas atsakymas: {form}",
   "mail.onPage": "Kažkas išsiuntė formą „{form}“ puslapyje „{page}“.",
   "mail.noPage": "Kažkas išsiuntė formą „{form}“.",

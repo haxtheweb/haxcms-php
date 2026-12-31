@@ -1,6 +1,7 @@
 {
   "plugin.title": "ಪ್ರಕಟಣಾ ವೇಳಾಪಟ್ಟಿ",
   "plugin.description": "ಲೇಖಕರು ನಿಗದಿಪಡಿಸಿದ ಸಮಯಗಳಲ್ಲಿ ಪುಟಗಳನ್ನು ಪ್ರಕಟಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರಕಟಣೆಯಿಂದ ತೆಗೆಯುತ್ತದೆ.",
+  "plugin.schedules.0.title": "ಪುಟಗಳನ್ನು ಪ್ರಕಟಿಸಿ ಮತ್ತು ಪ್ರಕಟಣೆಯಿಂದ ತೆಗೆಯಿರಿ",
   "settings.timeZone.title": "ಸಮಯ ವಲಯ",
   "settings.timeZone.description": "ನೀವು ಟೈಪ್ ಮಾಡುವ ಸಮಯಗಳು ಸೇರಿರುವ ವಲಯ, ಉದಾಹರಣೆಗೆ America/New_York",
   "admin.panel.title": "ಪ್ರಕಟಣಾ ವೇಳಾಪಟ್ಟಿ",

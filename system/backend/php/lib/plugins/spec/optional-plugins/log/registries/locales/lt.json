@@ -1,6 +1,7 @@
 {
   "plugin.title": "Žurnalas",
   "plugin.description": "Saugo HAXcms ir jo papildinių serverio įspėjimų bei klaidų istoriją, su ekranu jai peržiūrėti puslapiais, ištrinti ir eksportuoti.",
+  "plugin.schedules.0.title": "Ištrinti senus žurnalo įrašus",
   "settings.maxEntries.title": "Saugomų įrašų skaičius",
   "settings.maxEntries.description": "Viršijus šį skaičių seniausi įrašai pašalinami",
   "settings.level.title": "Žemiausias saugomas lygis",

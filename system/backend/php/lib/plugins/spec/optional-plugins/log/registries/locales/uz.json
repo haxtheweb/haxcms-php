@@ -1,6 +1,7 @@
 {
   "plugin.title": "Jurnal",
   "plugin.description": "HAXcms va uning plaginlaridan kelgan server tomonidagi ogohlantirish va xatolar tarixini saqlaydi; uni sahifalab koʻrish, oʻchirish va eksport qilish uchun ekran beradi.",
+  "plugin.schedules.0.title": "Eski jurnal yozuvlarini oʻchirish",
   "settings.maxEntries.title": "Saqlanadigan yozuvlar soni",
   "settings.maxEntries.description": "Bundan oshsa, eng eski yozuvlar oʻchiriladi",
   "settings.level.title": "Saqlanadigan eng past daraja",

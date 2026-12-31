@@ -1,6 +1,7 @@
 {
   "plugin.title": "Yayımlama zamanlayıcısı",
   "plugin.description": "Sayfaları yazarların belirlediği zamanlarda yayımlar ve yayımdan kaldırır.",
+  "plugin.schedules.0.title": "Sayfaları yayımla ve yayımdan kaldır",
   "settings.timeZone.title": "Saat dilimi",
   "settings.timeZone.description": "Girdiğiniz saatlerin ait olduğu saat dilimi, örneğin America/New_York",
   "admin.panel.title": "Yayımlama zamanlayıcısı",

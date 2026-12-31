@@ -1,6 +1,7 @@
 {
   "plugin.title": "Publiceringsschema",
   "plugin.description": "Publicerar och avpublicerar sidor vid de tider som författarna anger.",
+  "plugin.schedules.0.title": "Publicera och avpublicera sidor",
   "settings.timeZone.title": "Tidszon",
   "settings.timeZone.description": "Tidszonen för de tider du skriver in, till exempel America/New_York",
   "admin.panel.title": "Publiceringsschema",

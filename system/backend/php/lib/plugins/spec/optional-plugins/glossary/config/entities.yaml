@@ -10,3 +10,9 @@ entities:
       term: { type: string }
       definition: { type: string }
       aliases: { type: array, note: "other spellings that link to the same definition" }
+    views:
+      title: Glossary terms
+      fields:
+        title: { title: Term, type: text, from: term }
+        description: { title: Definition, type: text, from: definition }
+        aliases: { title: Other spellings, type: tags }

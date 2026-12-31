@@ -1,6 +1,7 @@
 {
   "plugin.title": "Rikuchiy programaq",
   "plugin.description": "Qillqaqkuna churasqan pachapi p'anqakunata rikuchin, rikuchisqamantapas qichun.",
+  "plugin.schedules.0.title": "P'anqakunata rikuchiy, rikuchisqamanta qichuy",
   "settings.timeZone.title": "Pacha suyu",
   "settings.timeZone.description": "Qillqasqayki horakunapa suyun, kayhina America/New_York",
   "admin.panel.title": "Rikuchiy programaq",

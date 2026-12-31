@@ -1,6 +1,7 @@
 {
   "plugin.title": "لاگ",
   "plugin.description": "HAXcms ۽ ان جي پلگ انز جي سرور پاسي وارين خبردارين ۽ غلطين جي تاريخ رکي ٿو، هڪ اسڪرين سان جتي ان کي صفحو صفحو ڏسي، ڊاهي ۽ برآمد ڪري سگهجي ٿو.",
+  "plugin.schedules.0.title": "لاگ جون پراڻيون داخلائون ڊاهيو",
   "settings.maxEntries.title": "رکڻ لاءِ اندراج",
   "settings.maxEntries.description": "ان کان وڌيڪ ٿيڻ تي سڀ کان پراڻا اندراج هٽايا وڃن ٿا",
   "settings.level.title": "رکيل گهٽ ۾ گهٽ سطح",

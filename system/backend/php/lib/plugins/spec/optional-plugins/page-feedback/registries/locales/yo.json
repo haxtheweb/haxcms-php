@@ -2,6 +2,7 @@
   "plugin.title": "Èsì nípa ojú-ìwé",
   "plugin.description": "Ó ń béèrè lọ́wọ́ àwọn òǹkàwé bóyá ojú-ìwé kan ràn wọ́n lọ́wọ́, ó sì ń fi ìdíyelé, ìdí àti àsọyé àṣàyàn ránṣẹ́ sí ẹgbẹ́ ojú-òpó.",
   "plugin.staticFallback": "Àwọn ẹ̀dà aláìyípadà ṣì ń fi ìbéèrè náà hàn, wọ́n ń dúpẹ́ lọ́wọ́ òǹkàwé, wọ́n sì ń ta àwọn ìṣẹ̀lẹ̀ rẹ̀ fún ojú-ìwé agbàlejò; fífi èsì ránṣẹ́ sí ẹgbẹ́ ojú-òpó nílò olùpèsè.",
+  "plugin.schedules.0.title": "Pa èsì àtijọ́ rẹ́",
   "settings.question.title": "Ìbéèrè",
   "settings.question.description": "A ń fi hàn lókè àwọn bọ́tìnì méjèèjì",
   "settings.yesLabel.title": "Bọ́tìnì Bẹ́ẹ̀ni",

@@ -2,6 +2,7 @@
   "plugin.title": "Sayfa geri bildirimi",
   "plugin.description": "Okurlara sayfanın yardımcı olup olmadığını sorar; değerlendirmeyi, nedenleri ve isteğe bağlı yorumu site ekibine gönderir.",
   "plugin.staticFallback": "Statik kopyalar soruyu yine gösterir, okura teşekkür eder ve barındıran sayfa için olaylarını tetikler; geri bildirimi site ekibine göndermek için sunucu gerekir.",
+  "plugin.schedules.0.title": "Eski geri bildirimleri sil",
   "settings.question.title": "Soru",
   "settings.question.description": "İki düğmenin üstünde gösterilir",
   "settings.yesLabel.title": "Evet düğmesi",

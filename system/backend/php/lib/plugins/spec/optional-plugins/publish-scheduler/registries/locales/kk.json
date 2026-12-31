@@ -1,6 +1,7 @@
 {
   "plugin.title": "Жариялау жоспарлағышы",
   "plugin.description": "Беттерді авторлар белгілеген уақытта жариялайды және жарияланымнан алып тастайды.",
+  "plugin.schedules.0.title": "Беттерді жариялау және жарияланымнан алу",
   "settings.timeZone.title": "Уақыт белдеуі",
   "settings.timeZone.description": "Сіз енгізетін уақыттар жататын белдеу, мысалы America/New_York",
   "admin.panel.title": "Жариялау жоспарлағышы",

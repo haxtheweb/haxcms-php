@@ -2,6 +2,7 @@
   "plugin.title": "Atsauksmes par lapu",
   "plugin.description": "Jautā lasītājiem, vai lapa palīdzēja, un nosūta vērtējumu, iemeslus un neobligātu komentāru vietnes komandai.",
   "plugin.staticFallback": "Statiskajās kopijās jautājums joprojām tiek rādīts, lasītājam pateicas un mitinātājlapai tiek nodoti notikumi; lai nosūtītu atsauksmi vietnes komandai, vajadzīgs serveris.",
+  "plugin.schedules.0.title": "Dzēst vecās atsauksmes",
   "settings.question.title": "Jautājums",
   "settings.question.description": "Rādīts virs abām pogām",
   "settings.yesLabel.title": "Poga „Jā”",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Protokolo",
   "plugin.description": "Konservas historion de servilflankaj avertoj kaj eraroj de HAXcms kaj ĝiaj kromprogramoj, kun ekrano por foliumi, forigi kaj eksporti ĝin.",
+  "plugin.schedules.0.title": "Forigi malnovajn protokolerojn",
   "settings.maxEntries.title": "Konservotaj eroj",
   "settings.maxEntries.description": "La plej malnovaj eroj estas forigataj preter ĉi tiu nombro",
   "settings.level.title": "Plej malalta konservata nivelo",

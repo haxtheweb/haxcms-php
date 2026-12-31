@@ -1,6 +1,7 @@
 {
   "plugin.title": "Veidlapas",
   "plugin.description": "Veido veidlapas, ko cilvēki aizpilda lapā, un glabā nosūtīto vietnes redaktoriem.",
+  "plugin.schedules.0.title": "Dzēst vecās atbildes",
   "mail.subject": "Jauna atbilde: {form}",
   "mail.onPage": "Kāds nosūtīja veidlapu “{form}” lapā “{page}”.",
   "mail.noPage": "Kāds nosūtīja veidlapu “{form}”.",

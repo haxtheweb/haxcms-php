@@ -1,6 +1,7 @@
 {
   "plugin.title": "فارم",
   "plugin.description": "اهڙا فارم ٺاهي ٿو جيڪي ماڻهو صفحي تي ڀرين ٿا، ۽ موڪليل شيون سائيٽ جي ايڊيٽرن لاءِ رکي ٿو.",
+  "plugin.schedules.0.title": "پراڻا جواب ڊاهيو",
   "mail.subject": "نئون جواب: {form}",
   "mail.onPage": "ڪنهن \"{page}\" صفحي تي \"{form}\" فارم موڪليو.",
   "mail.noPage": "ڪنهن \"{form}\" فارم موڪليو.",

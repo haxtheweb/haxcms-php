@@ -2,6 +2,7 @@
   "plugin.title": "Maoni kuhusu ukurasa",
   "plugin.description": "Huwauliza wasomaji ikiwa ukurasa ulisaidia na kutuma ukadiriaji, sababu na maoni ya hiari kwa timu ya tovuti.",
   "plugin.staticFallback": "Nakala tuli bado huonyesha swali, humshukuru msomaji na kutuma matukio yake kwa ukurasa mwenyeji; kutuma maoni kwa timu ya tovuti kunahitaji seva.",
+  "plugin.schedules.0.title": "Futa maoni ya zamani",
   "settings.question.title": "Swali",
   "settings.question.description": "Huonyeshwa juu ya vitufe viwili",
   "settings.yesLabel.title": "Kitufe cha \"Ndiyo\"",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Oyðubløð",
   "plugin.description": "Ger oyðubløð, sum fólk fylla út á eini síðu, og goymir tað, tey senda, til ritstjórarnar á síðuni.",
+  "plugin.schedules.0.title": "Strika gomul svar",
   "mail.subject": "Nýtt svar: {form}",
   "mail.onPage": "Onkur sendi oyðublaðið \"{form}\" á síðuni \"{page}\".",
   "mail.noPage": "Onkur sendi oyðublaðið \"{form}\".",

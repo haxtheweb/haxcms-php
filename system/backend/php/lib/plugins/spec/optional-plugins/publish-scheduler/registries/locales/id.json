@@ -1,6 +1,7 @@
 {
   "plugin.title": "Penjadwal terbit",
   "plugin.description": "Menerbitkan dan membatalkan terbitan halaman pada waktu yang ditetapkan penulis.",
+  "plugin.schedules.0.title": "Terbitkan dan batalkan terbitan halaman",
   "settings.timeZone.title": "Zona waktu",
   "settings.timeZone.description": "Zona waktu untuk waktu yang Anda ketik, misalnya America/New_York",
   "admin.panel.title": "Penjadwal terbit",

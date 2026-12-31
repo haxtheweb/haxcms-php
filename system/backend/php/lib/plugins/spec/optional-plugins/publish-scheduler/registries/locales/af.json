@@ -1,6 +1,7 @@
 {
   "plugin.title": "Publikasieskeduleerder",
   "plugin.description": "Publiseer bladsye en onttrek hulle op die tye wat outeurs instel.",
+  "plugin.schedules.0.title": "Publiseer bladsye en onttrek hulle",
   "settings.timeZone.title": "Tydsone",
   "settings.timeZone.description": "Die sone waarin die tye is wat jy intik, soos America/New_York",
   "admin.panel.title": "Publikasieskeduleerder",

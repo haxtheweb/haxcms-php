@@ -1,6 +1,7 @@
 {
   "plugin.title": "Skjemaer",
   "plugin.description": "Lager skjemaer som folk fyller ut på en side, og lagrer det de sender, for nettstedets redaktører.",
+  "plugin.schedules.0.title": "Slett gamle svar",
   "mail.subject": "Nytt svar: {form}",
   "mail.onPage": "Noen sendte skjemaet «{form}» på siden «{page}».",
   "mail.noPage": "Noen sendte skjemaet «{form}».",

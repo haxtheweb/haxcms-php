@@ -1,6 +1,7 @@
 {
   "plugin.title": "日志",
   "plugin.description": "保存 HAXcms 搭伊个插件辣服务器端出个警告搭错误记录，还有一个界面好翻页看、删脱、导出。",
+  "plugin.schedules.0.title": "删脱旧日志",
   "settings.maxEntries.title": "保留几条",
   "settings.maxEntries.description": "超过搿个数就删脱顶老个",
   "settings.level.title": "记录个最低级别",

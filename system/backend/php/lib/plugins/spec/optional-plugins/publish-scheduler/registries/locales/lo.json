@@ -1,6 +1,7 @@
 {
   "plugin.title": "ຕົວຕັ້ງເວລາເຜີຍແຜ່",
   "plugin.description": "ເຜີຍແຜ່ ແລະ ຍົກເລີກການເຜີຍແຜ່ໜ້າຕາມເວລາທີ່ຜູ້ຂຽນກຳນົດ.",
+  "plugin.schedules.0.title": "ເຜີຍແຜ່ ແລະ ຍົກເລີກການເຜີຍແຜ່ໜ້າ",
   "settings.timeZone.title": "ເຂດເວລາ",
   "settings.timeZone.description": "ເຂດເວລາຂອງເວລາທີ່ທ່ານພິມ, ເຊັ່ນ America/New_York",
   "admin.panel.title": "ຕົວຕັ້ງເວລາເຜີຍແຜ່",

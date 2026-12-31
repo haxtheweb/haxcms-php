@@ -1,6 +1,7 @@
 {
   "plugin.title": "Közzétételi ütemező",
   "plugin.description": "A szerzők által megadott időpontokban teszi közzé és vonja vissza az oldalakat.",
+  "plugin.schedules.0.title": "Oldalak közzététele és visszavonása",
   "settings.timeZone.title": "Időzóna",
   "settings.timeZone.description": "Az a zóna, amelyben a beírt időpontok értendők, például America/New_York",
   "admin.panel.title": "Közzétételi ütemező",

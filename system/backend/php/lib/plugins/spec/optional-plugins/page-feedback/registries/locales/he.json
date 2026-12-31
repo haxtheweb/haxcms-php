@@ -2,6 +2,7 @@
   "plugin.title": "משוב על הדף",
   "plugin.description": "שואל את הקוראים אם דף עזר להם ושולח לצוות האתר את הדירוג, הסיבות ותגובה שאינה חובה.",
   "plugin.staticFallback": "עותקים סטטיים עדיין מציגים את השאלה, מודים לקורא ומפעילים את האירועים שלה עבור הדף המארח; שליחת משוב לצוות האתר דורשת את השרת.",
+  "plugin.schedules.0.title": "מחיקת משוב ישן",
   "settings.question.title": "שאלה",
   "settings.question.description": "מוצגת מעל שני הכפתורים",
   "settings.yesLabel.title": "כפתור ״כן״",

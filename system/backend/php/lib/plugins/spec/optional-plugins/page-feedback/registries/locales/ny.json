@@ -2,6 +2,7 @@
   "plugin.title": "Maganizo pa tsambali",
   "plugin.description": "Imafunsa owerenga ngati tsamba lawathandiza ndipo imatumiza mavoti awo, zifukwa ndi ndemanga yosakakamiza kwa gulu la webusayiti.",
   "plugin.staticFallback": "Makope osasintha amaonetsabe funso, amathokoza owerenga ndipo amayambitsa zochitika zake za tsamba losunga; kutumiza maganizo kwa gulu la webusayiti kumafuna seva.",
+  "plugin.schedules.0.title": "Fufutani maganizo akale",
   "settings.question.title": "Funso",
   "settings.question.description": "Likuonetsedwa pamwamba pa mabatani awiriwo",
   "settings.yesLabel.title": "Batani la Inde",

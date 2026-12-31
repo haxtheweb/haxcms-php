@@ -1,6 +1,7 @@
 {
   "plugin.title": "Kaundula",
   "plugin.description": "Imasunga mbiri ya machenjezo ndi zolakwika za pa seva zochokera ku HAXcms ndi mapulagini ake, ndi sikirini yowerengera masamba, kuzichotsa ndi kuzitulutsa.",
+  "plugin.schedules.0.title": "Fufutani zolembedwa zakale za kaundula",
   "settings.maxEntries.title": "Zolembedwa zoti zisungidwe",
   "settings.maxEntries.description": "Zolembedwa zakale kwambiri zimachotsedwa zikapitirira apa",
   "settings.level.title": "Mulingo wotsikitsitsa wosungidwa",

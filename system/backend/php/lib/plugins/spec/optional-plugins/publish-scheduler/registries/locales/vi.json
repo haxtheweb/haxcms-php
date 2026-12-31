@@ -1,6 +1,7 @@
 {
   "plugin.title": "Lên lịch xuất bản",
   "plugin.description": "Xuất bản và gỡ xuất bản trang vào thời điểm tác giả đặt.",
+  "plugin.schedules.0.title": "Xuất bản và gỡ xuất bản trang",
   "settings.timeZone.title": "Múi giờ",
   "settings.timeZone.description": "Múi giờ của thời gian bạn nhập, ví dụ America/New_York",
   "admin.panel.title": "Lên lịch xuất bản",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Inprimakiak",
   "plugin.description": "Jendeak orri batean betetzen dituen inprimakiak egiten ditu, eta bidalitakoa gordetzen du gunearen editoreentzat.",
+  "plugin.schedules.0.title": "Ezabatu erantzun zaharrak",
   "mail.subject": "Bidalketa berria: {form}",
   "mail.onPage": "Norbaitek \"{form}\" formularioa bidali du \"{page}\" orrian.",
   "mail.noPage": "Norbaitek \"{form}\" formularioa bidali du.",

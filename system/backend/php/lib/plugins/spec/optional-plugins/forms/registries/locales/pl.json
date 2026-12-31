@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formularze",
   "plugin.description": "Tworzy formularze do wypełniania na stronie i przechowuje zgłoszenia dla redaktorów witryny.",
+  "plugin.schedules.0.title": "Usuń stare odpowiedzi",
   "mail.subject": "Nowa odpowiedź: {form}",
   "mail.onPage": "Ktoś przesłał formularz „{form}” na stronie „{page}”.",
   "mail.noPage": "Ktoś przesłał formularz „{form}”.",
