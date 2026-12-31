@@ -15,7 +15,7 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
  *
  * What is kept, in <systemConfig>/schedules/ (never in a site folder, so a
  * clone, an export or a published copy does not carry it):
- * - due.json   { at }: when there is next something to do. The only file a
+ * - due.json   { at, sites }: when there is next something to do. The only file a
  *   check reads. Without it the plan is made again.
  * - state.json { plannedAt, jobs }: for each job when it is next due, when it
  *   last ran and how that went.
@@ -35,7 +35,9 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
  * - a job in a site holds that site's write lock, so it never collides with
  *   someone saving. A site that is busy is tried again at the next run;
  * - which jobs exist is read at least once an hour, and right after a plugin
- *   is turned on or off;
+ *   is turned on or off. In a HAXiam space it is once a day and when a site
+ *   came, went or was renamed, so a run does not open every site there is
+ *   (HAXCMSSchedulerSpaces.php);
  * - a visitor never waits for a job. Where the answer can't be finished first,
  *   a visitor's request runs nothing, and a signed-in one starts one job.
  */
@@ -43,6 +45,7 @@ class HAXCMSScheduler
 {
     const MINUTE_MS = 60000;
     const PLAN_MS = 3600000;
+    const PLAN_SPACE_MS = 86400000;
     const RUN_MS = 45000;
     const JOB_MS = 60000;
     const RETRY_MS = 300000;
@@ -100,7 +103,28 @@ class HAXCMSScheduler
     public static function isDue($haxcms)
     {
         $due = self::readJson(self::folderOf($haxcms) . '/due.json');
-        return !isset($due['at']) || !is_numeric($due['at']) || $due['at'] <= self::now();
+        return !isset($due['at']) || !is_numeric($due['at']) || $due['at'] <= self::now() || self::sitesChanged($haxcms, $due);
+    }
+
+    /** When a site last came, went or was renamed in a HAXiam space; null elsewhere, where the hourly plan sees to it. */
+    private static function sitesAt($haxcms)
+    {
+        if (empty($haxcms->config->iam)) {
+            return null;
+        }
+        clearstatcache();
+        $at = @filemtime(dirname((string) $haxcms->configDirectory) . '/' . $haxcms->sitesDirectory);
+        return $at === false ? 0 : $at;
+    }
+
+    private static function sitesChanged($haxcms, array $due)
+    {
+        return self::sitesAt($haxcms) !== (isset($due['sites']) ? $due['sites'] : null);
+    }
+
+    private static function planFor($haxcms)
+    {
+        return empty($haxcms->config->iam) ? self::PLAN_MS : self::PLAN_SPACE_MS;
     }
 
     /** Read again which jobs there are at the next check: a plugin was turned on or off. */
@@ -282,10 +306,16 @@ class HAXCMSScheduler
         if (!isset($state['jobs']) || !is_array($state['jobs'])) {
             $state['jobs'] = array();
         }
-        $fresh = empty($opts['plan']) && self::readJson("$folder/due.json") !== null && isset($state['plannedAt'])
-            && $started - $state['plannedAt'] < self::PLAN_MS;
+        $due = self::readJson("$folder/due.json");
+        $fresh = empty($opts['plan']) && $due !== null && isset($state['plannedAt'])
+            && $started - $state['plannedAt'] < self::planFor($haxcms) && !self::sitesChanged($haxcms, $due);
+        // read before the sites are, so one that comes meanwhile is seen next time
+        $sites = self::sitesAt($haxcms);
+        $dueAt = function ($at) use ($sites) {
+            return array('at' => $at) + ($sites === null ? array() : array('sites' => $sites));
+        };
         // a run that dies is not started again within the minute
-        self::writeJson("$folder/due.json", array('at' => $started + self::MINUTE_MS));
+        self::writeJson("$folder/due.json", $dueAt($started + self::MINUTE_MS));
         if (isset($opts['answer'])) {
             call_user_func($opts['answer']);
         }
@@ -352,8 +382,8 @@ class HAXCMSScheduler
         $result['left'] = count($waiting) + $again;
         self::writeJson("$folder/state.json", $state);
         // at most one run a minute, and a new plan within the hour
-        $soonest = min(array_merge(array($state['plannedAt'] + self::PLAN_MS), array_values(array_column($state['jobs'], 'next'))));
-        self::writeJson("$folder/due.json", array('at' => max($soonest, $started + self::MINUTE_MS)));
+        $soonest = min(array_merge(array($state['plannedAt'] + self::planFor($haxcms)), array_values(array_column($state['jobs'], 'next'))));
+        self::writeJson("$folder/due.json", $dueAt(max($soonest, $started + self::MINUTE_MS)));
     }
 
     /**

@@ -131,7 +131,7 @@ A site with few visitors, or PHP running inside Apache rather than PHP-FPM, is b
 
 Once cron does it, you can turn the other way off in `_config/config.json` with `"scheduler": { "automatic": false }`. **System Settings, Scheduled jobs** lists every job, how it last went and when it is next due, and runs one when you ask. The script does the listing with `--list`. Times are in the time zone PHP is set to (`date.timezone`).
 
-On HAXiam jobs don't run yet.
+On HAXiam only cron starts jobs: one line runs them for everyone, and HAXiam's installer adds it (see its README, Scheduled jobs).
 
 ## Upgrading
 
