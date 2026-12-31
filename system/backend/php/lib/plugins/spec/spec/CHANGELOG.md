@@ -24,6 +24,11 @@ Entry format:
 - Upgrade recipe: a render hook that reads `ctx.subject.page` returns early when it is null. Every plugin here already did.
 - Fixture: each backend's own page view test (haxcms-nodejs `plugin-render-live.test.cjs`, haxcms-php `PluginRenderTest.php`).
 
+### A HAXiam instance sets plugins up for everyone (0.1.0 draft)
+- Change: spec/03 (Plugins offered to sites). On HAXiam the instance's own config holds the `sitePlugins` list and plugin settings, and a plugin waiting for a setting only the instance can make is not offered (https://github.com/haxtheweb/issues/issues/3561). Nothing changes on other deployments.
+- Upgrade recipe: nothing for a plugin. One that needs a key for the whole system already marks it `required`. A backend that runs HAXiam (haxcms-php) reads `pluginOverrides`; one that does not has nothing to do.
+- Fixture: haxcms-php `PluginInstanceTest.php`, and the `plugins` group of the haxiam nightly.
+
 ### Plugins can send mail (0.1.0 draft)
 - Change: `ctx.mail` in spec/13 (section 4b), the `mail:send` capability and derived tag `sends-mail` (spec/08), `x-mail-recipients` on a settings field (spec/07), `run.mail` in `schema/test-case.schema.json` (https://github.com/haxtheweb/issues/issues/3579). Core sends through the install's one mail server; a plugin names the setting that holds the addresses and never an address. Forms (`optional-plugins/forms` 0.4.0) is the first to use it.
 - Upgrade recipe: nothing for a plugin. One that sends lists `mail:send`, marks a settings field with `x-mail-recipients: true`, calls `ctx.mail.send` and works when `available()` is false. On a backend from before this `ctx.mail` is not there, so check for it. A backend overrides `mailIsReady()`, `mailBase()` and `deliverMail(message)`, and its test adapter exports `supports = ["mail"]`.

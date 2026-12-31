@@ -30,6 +30,7 @@
  */
 require_once __DIR__ . '/HAXCMSPluginHost.php';
 require_once __DIR__ . '/HAXCMSPluginRecords.php';
+require_once __DIR__ . '/HAXCMSPluginInstance.php';
 require_once __DIR__ . '/HAXCMSSitePluginList.php';
 require_once __DIR__ . '/HAXCMSPluginFiles.php';
 require_once __DIR__ . '/HAXCMSPluginLocales.php';
@@ -170,9 +171,14 @@ class HAXCMSPluginSystem
         if (HAXCMSSitePluginList::readsSiteLists()) {
             return null;
         }
+        // a HAXiam instance decides it for everyone, and offers little until it does
+        $instance = HAXCMSPluginInstance::sitePlugins();
+        if ($instance !== null) {
+            return $instance;
+        }
         $file = rtrim($configDir, '/') . '/settings/sitePlugins.json';
         if (!is_file($file)) {
-            return null;
+            return HAXCMSPluginInstance::isInstance() ? HAXCMSPluginInstance::OFFERED : null;
         }
         // objects stay objects, so an empty map ({}) is told apart from an empty allow list ([])
         $doc = json_decode((string) @file_get_contents($file));
@@ -466,7 +472,8 @@ class HAXCMSPluginSystem
     /**
      * Saved settings (spec/13 section 7): the system record's settings, then the site record's (site wins), then the
      * secret fields from their own files (HAXCMSPluginRecords::secretsFile). Records and secrets are all at the system
-     * level: nothing is read from a site folder.
+     * level: nothing is read from a site folder. On HAXiam the system level is the instance's (HAXCMSPluginInstance),
+     * not the person's own _config, and wins over the site.
      */
     public static function pluginSettings(array $dirs, $site, $configDir)
     {
@@ -476,12 +483,13 @@ class HAXCMSPluginSystem
             if (!preg_match(self::ID, $id)) {
                 continue;
             }
-            $system = HAXCMSPluginRecords::settingsOf($configDir, null, $id);
+            $instance = HAXCMSPluginInstance::isInstance();
+            $system = $instance ? [] : HAXCMSPluginRecords::settingsOf($configDir, null, $id);
             $local = $site ? HAXCMSPluginRecords::settingsOf($configDir, $site, $id) : [];
-            $secrets = self::readJson((string) HAXCMSPluginRecords::secretsFile($configDir, null, $id), []);
+            $secrets = $instance ? [] : self::readJson((string) HAXCMSPluginRecords::secretsFile($configDir, null, $id), []);
             $siteSecretsFile = $site ? HAXCMSPluginRecords::secretsFile($configDir, $site, $id) : null;
             $siteSecrets = $siteSecretsFile ? self::readJson($siteSecretsFile, []) : [];
-            $all = array_merge($system, $local, $secrets, $siteSecrets);
+            $all = array_merge($system, $local, $secrets, $siteSecrets, HAXCMSPluginInstance::settingsOf($id));
             if ($all) {
                 $out[$id] = $all;
             }
@@ -572,6 +580,7 @@ class HAXCMSPluginSystem
             if (isset($GLOBALS['HAXCMS']) && method_exists($GLOBALS['HAXCMS'], 'getHAXCMSVersion')) {
                 $version = (string) $GLOBALS['HAXCMS']->getHAXCMSVersion();
             }
+            $found = self::pluginDirsFor($dir, $root);
             $h = new HAXCMSPluginHost([
                 'manifest' => $site->manifest,
                 'siteDirectory' => $dir,
@@ -582,9 +591,9 @@ class HAXCMSPluginSystem
                 'liveNetwork' => true,
                 'liveExec' => true,
                 'mail' => self::mailService(),
+                'instanceSettings' => HAXCMSPluginInstance::settingNames($found['dirs']),
                 'hydrate' => false,
             ]);
-            $found = self::pluginDirsFor($dir, $root);
             $siteRef = ['siteDirectory' => $dir, 'id' => (string) ($site->manifest->id ?? '')];
             $on = self::enabledFor($siteRef, $config, $found['dev']);
             // a single-site deployment also runs what the site's own list names (spec/03, "A site's own plugin
@@ -601,6 +610,7 @@ class HAXCMSPluginSystem
                 // HAXiam, so a plugin that needs one cannot be turned on here
                 'lacks' => self::deploymentLacks(),
             ]);
+            HAXCMSPluginInstance::withhold($h);
             self::siteListWarnings($h, (string) $site->manifest->metadata->site->name, $on['own'], self::siteListSeen($dir));
             foreach ($carried['warnings'] as $text) {
                 // a log entry, not an API message: it is never sent to a client
@@ -640,6 +650,8 @@ class HAXCMSPluginSystem
             if (isset($GLOBALS['HAXCMS']) && method_exists($GLOBALS['HAXCMS'], 'getHAXCMSVersion')) {
                 $version = (string) $GLOBALS['HAXCMS']->getHAXCMSVersion();
             }
+            $found = self::pluginDirsFor(null, $root);
+            $on = self::enabledFor(null, $config, $found['dev']);
             $h = new HAXCMSPluginHost([
                 'manifest' => null,
                 'root' => $root,
@@ -649,6 +661,7 @@ class HAXCMSPluginSystem
                 'liveNetwork' => true,
                 'liveExec' => true,
                 'mail' => self::mailService(),
+                'instanceSettings' => HAXCMSPluginInstance::settingNames($found['dirs']),
                 // ctx->sites (spec/13 section 4a): this HAXcms's sites, as the user can open them
                 'sites' => [
                     function ($user, $name) use ($root) {
@@ -661,8 +674,6 @@ class HAXCMSPluginSystem
                     },
                 ],
             ]);
-            $found = self::pluginDirsFor(null, $root);
-            $on = self::enabledFor(null, $config, $found['dev']);
             $h->load($found['dirs'], [
                 'enabled' => $on['enabled'],
                 'blocked' => $on['blocked'],
@@ -672,6 +683,7 @@ class HAXCMSPluginSystem
                 'sitePlugins' => self::readSitePlugins($config),
                 'lacks' => self::deploymentLacks(),
             ]);
+            HAXCMSPluginInstance::withhold($h);
             self::$hosts[$key] = $h;
         }
         if (array_key_exists('user', $opts)) {
@@ -1224,6 +1236,11 @@ class HAXCMSPluginSystem
         $using = $site ? [] : self::sitesUsing($root, $config, $opts['sitesDirectory'] ?? '_sites');
         $out = [];
         foreach ($h->registry() as $e) {
+            // one that waits for the instance's setting is not shown to someone who can't make it, on or off; its
+            // record stays, so it works again when the setting is back
+            if ($site && HAXCMSPluginInstance::waits($h->get($e['id']))) {
+                continue;
+            }
             $e['locked'] = in_array($e['id'], $system['locked'], true);
             $e['blocked'] = in_array($e['id'], $system['blocked'], true);
             $e['scope'] = in_array($e['id'], $system['enabled'], true) ? 'system' : (in_array($e['id'], $own, true) ? 'site' : null);
@@ -1465,7 +1482,7 @@ class HAXCMSPluginSystem
         return [
             'ready' => function () use ($haxcms) {
                 $h = $haxcms();
-                return HAXCMSMail::isAvailable($h);
+                return HAXCMSMail::isAvailableToPlugins($h);
             },
             'base' => function ($name) use ($haxcms) {
                 $h = $haxcms();
@@ -1505,6 +1522,10 @@ class HAXCMSPluginSystem
         $clean = [];
         foreach (is_array($values) ? $values : [] as $k => $v) {
             if (isset($secret[$k]) && ($v === '' || $v === null)) {
+                continue;
+            }
+            // Security (SEC-PLUGIN): what the instance set is not anyone's to change here
+            if ($h->setByInstance($p, $k)) {
                 continue;
             }
             $clean[$k] = $v;

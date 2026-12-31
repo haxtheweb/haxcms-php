@@ -46,6 +46,19 @@ New to the HAX ecosystem? **[Start here](https://github.com/haxtheweb/issues/blo
 # HAXiam
 - HAX can also be installed in a "[HAXiam](https://github.com/haxtheweb/haxiam)" configuration where institutional users automatically get their own HAX spaces to work in by logging in.
 - Contact via issue queue if interested in this solution and collaborating to improve it's deployment methodology
+- To let plugins send mail (Forms telling a site's owner about a submission), set one mail server for the whole instance in `_iamConfig/iamConfig.php` or `/var/IAMCONFIG.php`, where `$HAXCMS` is available. Nobody can see or change it from their own space, and HAXcms's own Email settings and sign-in links stay off. `port` is 587 and `security` is `starttls` unless you set them (`tls` and `none` are the others). `address` is the address people edit at; leave it out and it comes from `IAM_PROTOCOL`, `IAM_EMPOWERED` and `IAM_BASE_DOMAIN`. A setting that is not right turns mail off and is named in the PHP error log.
+
+```php
+if ($HAXCMS) {
+  $HAXCMS->config->mail = array(
+    'host' => 'smtp.example.edu',
+    'username' => 'hax',
+    'password' => 'PASSWORD',
+    'fromAddress' => 'hax@example.edu',
+    'fromName' => 'HAX',
+  );
+}
+```
 
 # Requirements (PHP)
 - Supports PHP 8.3+

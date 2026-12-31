@@ -322,7 +322,7 @@ class MailAndEmailSignInTest extends TestCase
         }
     }
 
-    public function testAPluginSendsThroughTheInstallsServerAndNotOnHaxiam(): void
+    public function testAPluginSendsThroughTheInstallsServerAndOnHaxiamTheInstances(): void
     {
         require_once dirname(__DIR__, 2) . '/lib/plugins/HAXCMSPluginSystem.php';
         $this->save();
@@ -341,6 +341,88 @@ class MailAndEmailSignInTest extends TestCase
         $this->assertCount(1, $this->sent);
         $this->haxcms->config->iam = true;
         $this->assertSame(array('queued' => 0, 'reason' => 'off'), $host->sendMailFor($host->get('fx-mail'), $message));
+        // the instance's own config is what turns it on
+        $this->haxcms->config->mail = self::instance();
+        $this->assertSame(array('queued' => 1), $host->sendMailFor($host->get('fx-mail'), $message));
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(2, $this->sent);
+        $this->assertSame(array('name' => 'Campus HAX', 'address' => 'hax@campus.example'), $this->sent[1]['from']);
+    }
+
+    private static function instance($change = array())
+    {
+        return array_merge(array(
+            'host' => 'smtp.campus.example',
+            'username' => 'hax',
+            'password' => 'instance-secret',
+            'fromAddress' => 'hax@campus.example',
+            'fromName' => 'Campus HAX',
+            'address' => 'https://iam.campus.example/',
+        ), $change);
+    }
+
+    public function testOnHaxiamOnlyTheInstanceSetsMailAndOnlyForPlugins(): void
+    {
+        // a server someone saved in their own _config is never used there
+        $this->save();
+        $this->haxcms->config->iam = true;
+        $this->assertFalse(HAXCMSMail::isAvailableToPlugins($this->haxcms));
+        $this->haxcms->config->mail = self::instance();
+        $this->assertTrue(HAXCMSMail::isAvailableToPlugins($this->haxcms));
+        $this->assertSame(array('ok' => true, 'reason' => ''), HAXCMSMail::sendForPlugin($this->haxcms, self::note()));
+        $this->assertSame('hax@campus.example', $this->sent[0]['from']['address']);
+        // HAXcms's own mail, its settings and sign-in links stay off
+        $this->assertFalse(HAXCMSMail::isAvailable($this->haxcms));
+        $this->assertSame('off', HAXCMSMail::send($this->haxcms, 'test', 'ada@example.test')['reason']);
+        $this->assertFalse(HAXCMSAccountEmail::canSendLinks($this->haxcms));
+        $this->assertStringNotContainsString('campus', (string) json_encode(HAXCMSMail::describe($this->haxcms)));
+        // and nothing of the instance's is written into a person's _config
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($this->haxcms->configDirectory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $this->assertDoesNotMatchRegularExpression('/campus|instance-secret/', (string) file_get_contents($file->getPathname()));
+        }
+    }
+
+    public function testAWrongInstanceSettingTurnsMailOff(): void
+    {
+        $this->haxcms->config->iam = true;
+        $log = ini_set('error_log', $this->tmp . '/php.log');
+        try {
+            foreach (array(
+                array('host' => ''),
+                array('password' => ''),
+                array('security' => 'none'),
+                array('fromAddress' => "hax@campus.example\nBcc: e@e.test"),
+                array('address' => 'iam.campus.example'),
+            ) as $change) {
+                $this->haxcms->config->mail = (object) self::instance($change);
+                $this->assertFalse(HAXCMSMail::isAvailableToPlugins($this->haxcms), (string) json_encode($change));
+            }
+            $this->haxcms->config->mail = (object) self::instance();
+            $this->assertTrue(HAXCMSMail::isAvailableToPlugins($this->haxcms));
+        } finally {
+            ini_set('error_log', (string) $log);
+        }
+        $this->assertStringNotContainsString('instance-secret', (string) @file_get_contents($this->tmp . '/php.log'));
+    }
+
+    public function testTheInstancesMailIsNotReadOutsideHaxiam(): void
+    {
+        $this->haxcms->config->mail = self::instance();
+        $this->assertFalse(HAXCMSMail::isAvailableToPlugins($this->haxcms));
+    }
+
+    /** In a process of its own, as a person's space is known by the folder HAXcms runs in. */
+    public function testOnHaxiamALinkHasThePersonsNameAndTheEditingHost(): void
+    {
+        $config = self::instance();
+        unset($config['address']);
+        $code = 'define("HAXCMS_ROOT", "/srv/haxiam/users/ada@campus.example");'
+            . 'define("IAM_PROTOCOL", "https://"); define("IAM_EMPOWERED", "iam"); define("IAM_BASE_DOMAIN", "hax.campus.example");'
+            . 'require ' . var_export(dirname(__DIR__, 2) . '/lib/HAXCMSMail.php', true) . ';'
+            . '$h = (object) array("sitesDirectory" => "sites", "configDirectory" => "/none", "config" => (object) array("iam" => true, "mail" => ' . var_export($config, true) . '));'
+            . 'echo HAXCMSMail::siteAddress($h, "club");';
+        exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $out);
+        $this->assertSame('https://iam.hax.campus.example/ada%40campus.example/sites/club/', implode("\n", $out));
     }
 
     /** In a process of its own: here the mail class is loaded already, on a server the plugin system loads it. */

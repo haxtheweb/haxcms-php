@@ -5,8 +5,12 @@
  * Parity with haxcms-nodejs src/lib/mail.js.
  *
  * Security (SEC-MAIL): the rules this file keeps.
- *   - Nothing is sent until someone has set it up, and nothing is set up on
- *     HAXiam, where a deployment decides this for everyone.
+ *   - Nothing is sent until someone has set it up.
+ *   - On HAXiam only the instance sets it, for everyone, in _iamConfig
+ *     ($HAXCMS->config->mail). Nobody there can see, change or override it:
+ *     what is in a person's own _config is never read, and no route answers.
+ *     It sends what plugins send; HAXcms's own sign-in mail stays off, since
+ *     people sign in somewhere else.
  *   - The SMTP password is kept in private system config, never sent back by
  *     any route, and only ever given to the server it was entered for:
  *     changing the server, port or user name forgets it.
@@ -42,6 +46,18 @@ class HAXCMSMail
     // any control character, so also a line break
     const CONTROL = '/[\x00-\x1f\x7f]|\xe2\x80[\xa8\xa9]/';
 
+    const EMPTY_SETTINGS = array(
+        'host' => '',
+        'port' => 587,
+        'security' => 'starttls',
+        'username' => '',
+        'password' => '',
+        'fromAddress' => '',
+        'fromName' => '',
+        'replyTo' => '',
+        'address' => '',
+    );
+
     /** @var callable|null tests put one here, so no test sends real mail */
     public static $capture = null;
 
@@ -50,7 +66,7 @@ class HAXCMSMail
         return is_string($value) && strlen($value) <= 254 && preg_match(self::EMAIL, $value) === 1;
     }
 
-    /** Where mail can be set up at all. */
+    /** Where a person can set mail up, and HAXcms sends mail of its own. */
     public static function isOffered($haxcms)
     {
         return is_object($haxcms) && !MagicLinkService::isHaxiamDeployment($haxcms);
@@ -58,17 +74,6 @@ class HAXCMSMail
 
     public static function readSettings($haxcms)
     {
-        $empty = array(
-            'host' => '',
-            'port' => 587,
-            'security' => 'starttls',
-            'username' => '',
-            'password' => '',
-            'fromAddress' => '',
-            'fromName' => '',
-            'replyTo' => '',
-            'address' => '',
-        );
         try {
             $saved = SystemConfigStore::storage($haxcms, 'secret-config')->read(self::MAIL_KEY);
         }
@@ -76,7 +81,45 @@ class HAXCMSMail
             $saved = null;
         }
         $saved = is_object($saved) ? json_decode((string) json_encode($saved), true) : $saved;
-        return is_array($saved) ? array_merge($empty, $saved) : $empty;
+        return is_array($saved) ? array_merge(self::EMPTY_SETTINGS, $saved) : self::EMPTY_SETTINGS;
+    }
+
+    /**
+     * The settings plugins send with: the saved ones, or on HAXiam the
+     * instance's. Null where there are none, or the instance's are not right.
+     */
+    private static function pluginSettings($haxcms)
+    {
+        if (self::isOffered($haxcms)) {
+            $settings = self::readSettings($haxcms);
+            return self::isSetUp($settings) ? $settings : null;
+        }
+        if (!is_object($haxcms) || empty($haxcms->config->iam) || empty($haxcms->config->mail)) {
+            return null;
+        }
+        $given = json_decode((string) json_encode($haxcms->config->mail), true);
+        // the address people edit at, which HAXiam's own config already names
+        if (is_array($given) && !isset($given['address']) && defined('IAM_PROTOCOL') && defined('IAM_EMPOWERED') && defined('IAM_BASE_DOMAIN')) {
+            $given['address'] = IAM_PROTOCOL . IAM_EMPOWERED . '.' . IAM_BASE_DOMAIN . '/';
+        }
+        $checked = self::checkSettings($given, self::EMPTY_SETTINGS);
+        if (isset($checked['field'])) {
+            if (!self::$told) {
+                self::$told = true;
+                error_log('HAXCMS: the mail setting ' . $checked['field'] . ' in the HAXiam config is not right, so no mail is sent');
+            }
+            return null;
+        }
+        return $checked['settings'];
+    }
+
+    /** @var bool one line in the log for each request is enough */
+    private static $told = false;
+
+    /** Whether a plugin's mail can be sent right now. */
+    public static function isAvailableToPlugins($haxcms)
+    {
+        return self::pluginSettings($haxcms) !== null;
     }
 
     private static function isSetUp($settings)
@@ -442,11 +485,16 @@ class HAXCMSMail
      * A site's address on this install, or the install's own ($name null): from
      * the mail settings, never the request. '' when mail is not set up. One
      * site at the web root (Docker, or a site.json beside HAXcms) has no
-     * folder in its address.
+     * folder in its address. On HAXiam a person's name comes first.
      */
     public static function siteAddress($haxcms, $name = null)
     {
-        $address = self::isAvailable($haxcms) ? self::readSettings($haxcms)['address'] : '';
+        $settings = self::pluginSettings($haxcms);
+        $address = $settings === null ? '' : $settings['address'];
+        if ($address !== '' && !self::isOffered($haxcms)) {
+            // users/<name>: true at any address, also a site's own domain
+            $address .= basename(dirname(HAXCMS_ROOT)) === 'users' ? rawurlencode(basename(HAXCMS_ROOT)) . '/' : '';
+        }
         return $address === '' || $name === null || $name === '' ||
             isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')
             ? $address
@@ -521,8 +569,8 @@ class HAXCMSMail
     /** One message of a plugin's, now. Never throws. Answers as send() does. */
     public static function sendForPlugin($haxcms, $message)
     {
-        $settings = self::readSettings($haxcms);
-        if (!self::isOffered($haxcms) || !self::isSetUp($settings)) {
+        $settings = self::pluginSettings($haxcms);
+        if ($settings === null) {
             return array('ok' => false, 'reason' => 'off');
         }
         if (!self::isEmail($message['to']) || ($message['replyTo'] !== '' && !self::isEmail($message['replyTo']))) {

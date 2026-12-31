@@ -9,8 +9,9 @@
  *
  * Invariants:
  * - a source is offered by core or by its plugin, never both: core offers one
- *   only where its plugin cannot (HAXiam, plugins switched off, a target the
- *   plugin cannot run on) or while moving its key failed;
+ *   only where its plugin cannot (plugins switched off, a target the plugin
+ *   cannot run on), on HAXiam until the instance sets the plugin up, or while
+ *   moving its key failed;
  * - what an administrator decided stands: a plugin turned off or blocked is
  *   not turned on because an old key is there, and a key the plugin already
  *   has is not replaced by an old one;
@@ -27,9 +28,9 @@ class HAXCMSMediaSourcePlugins
     const SOURCES = array('youtube', 'vimeo', 'giphy', 'unsplash', 'flickr');
 
     /**
-     * Whether plugins offer the media sources on this deployment. Not on
-     * HAXiam, where plugins wait on haxtheweb/issues#3561, or with plugins
-     * switched off.
+     * Whether keys saved in core move to the plugins here. Not on HAXiam, where
+     * the instance sets a plugin's key in its own config (HAXCMSPluginInstance),
+     * or with plugins switched off.
      */
     public static function pluginsOfferSources($haxcms)
     {
@@ -117,7 +118,11 @@ class HAXCMSMediaSourcePlugins
     public static function moveSavedKeys($haxcms)
     {
         if (!self::pluginsOfferSources($haxcms)) {
-            return self::SOURCES;
+            // on HAXiam a source the instance gave its plugin a key for, and offers, is the plugin's
+            return HAXCMSPluginSystem::enabled() ? array_values(array_filter(self::SOURCES, function ($id) {
+                return !HAXCMSPluginInstance::isInstance() || HAXCMSPluginInstance::settingsOf($id) === array() ||
+                    !HAXCMSPluginEngine::offeredBySitePlugins(HAXCMSPluginSystem::readSitePlugins(HAXCMSPluginSystem::configDirOf()), $id);
+            })) : self::SOURCES;
         }
         $keys = HAXCMSAPIKeysService::readEffectiveAPIKeys($haxcms);
         $core = array();

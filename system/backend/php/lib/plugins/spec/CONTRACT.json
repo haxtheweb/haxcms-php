@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "f6d65b2ad434a0700b2da3e113cc5f28bf47911e",
+  "commit": "1d06ff028d08f07f79253df9813dabb4e14abae7",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -7939,7 +7939,7 @@
     "skills/hax-plugin-upgrade/SKILL.md": "6bf3266a356cbab967c8a384ae17caec0fc0deb17e8b0420adba606e4524b2b1",
     "spec/01-principles.md": "9220d7861570393eb44432c7b7431f95f380727bd5a5eb87b6e4c8a717a06a3f",
     "spec/02-anatomy-and-manifest.md": "0ca05394ae0d8988b4e1a65e560e49c2ca54e58b0da9f2446019cc613faf0ecb",
-    "spec/03-tiers-and-enablement.md": "9a80fb922ef00c2cc6ab1f25e0d3e6efd695ef84bb4ddc078b0f0cee9da2521d",
+    "spec/03-tiers-and-enablement.md": "ce338a99ebd0937820d61ca729bc0753664c87d1fc8f8512e6dcec31c654d854",
     "spec/04-entities-data-upgrades.md": "9f7503114d78cfc0e9129b5fb65c5133ec9d4609b8b8d6a3f4adda0b694ba959",
     "spec/05-routes-and-security.md": "7b454768bd37e7f9f7bd5208ae92cc04f22e6443200af98bd4aaa4213c573700",
     "spec/06-hooks-and-contracts.md": "226353311bc1f166bb60968a9649f36f86bd6aa8bee33be9663fd76d1d8679f5",
@@ -7952,7 +7952,7 @@
     "spec/13-backend-platform-contract.md": "c8e0d587c52aedb8ba08b460d01eba3d0ab511b4175d3c243184f73b9aa3e2ff",
     "spec/14-deployment-targets.md": "e5502403a7f18e7c6b262e6958357140ef9277a701df5060566067668dbcbf3e",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "bbc4cd2a1d338b77477ba272960e39df39481e212da1f0159e4af0cb00b57f0c",
+    "spec/CHANGELOG.md": "9e27970bd80c72d61611abe1d7780ad6a90ee28d8b124293cb2a351571ae4568",
     "spec/GAPS.md": "44f227576abb1b8a690e738be6e23286e2c0d4446117637128c9acb9104f797d",
     "spec/README.md": "b35fb593f4e6af79eb42c2cb0e63a05c873343c13d12dfd17815e02b3bdc15eb"
   }
