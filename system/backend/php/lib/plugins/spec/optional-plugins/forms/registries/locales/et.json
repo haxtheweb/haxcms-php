@@ -1,6 +1,8 @@
 {
   "plugin.title": "Vormid",
   "plugin.description": "Teeb vorme, mida inimesed lehel täidavad, ja hoiab saadetut saidi toimetajate jaoks.",
+  "settings.notify.title": "Saada uutest vastustest e-kiri aadressile",
+  "settings.notify.description": "Aadressid komadega eraldatult. Igaüks saab lühikese teate lingiga, mitte kunagi vastuseid. Töötab, kui selle HAX-i jaoks on e-post seadistatud",
   "admin.panel.title": "Vormid",
   "admin.panel.group": "Sisu",
   "dashboard.forms-menu.label": "Vormid"

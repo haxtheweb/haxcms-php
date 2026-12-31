@@ -40,6 +40,12 @@ export function check(out, e = {}) {
     for (const s of e.exec.contains || []) if (!calls.includes(s)) errors.push(`exec calls should contain ${JSON.stringify(s)}`);
     for (const s of e.exec.notContains || []) if (calls.includes(s)) errors.push(`exec calls should not contain ${JSON.stringify(s)}`);
   }
+  if (e.mail) {
+    const mail = JSON.stringify(out.mail || []);
+    if (e.mail.count !== undefined && (out.mail || []).length !== e.mail.count) errors.push(`${(out.mail || []).length} messages were sent, expected ${e.mail.count}`);
+    for (const s of e.mail.contains || []) if (!mail.includes(s)) errors.push(`mail should contain ${JSON.stringify(s)}`);
+    for (const s of e.mail.notContains || []) if (mail.includes(s)) errors.push(`mail should not contain ${JSON.stringify(s)}`);
+  }
   if (e.fetch) {
     const calls = JSON.stringify(out.fetch || []);
     if (e.fetch.count !== undefined && (out.fetch || []).length !== e.fetch.count) errors.push(`fetch ran ${(out.fetch || []).length} times, expected ${e.fetch.count}`);

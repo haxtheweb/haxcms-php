@@ -1,6 +1,8 @@
 {
   "plugin.title": "Oyðubløð",
   "plugin.description": "Ger oyðubløð, sum fólk fylla út á eini síðu, og goymir tað, tey senda, til ritstjórarnar á síðuni.",
+  "settings.notify.title": "Send teldupost um nýggj svar til",
+  "settings.notify.description": "Bústaðir, skildir við komma. Hvør fær eina stutta fráboðan við leinkju, ongantíð svarini. Riggar tá teldupostur er settur upp til hetta HAX",
   "admin.panel.title": "Oyðubløð",
   "admin.panel.group": "Innihald",
   "dashboard.forms-menu.label": "Oyðubløð"

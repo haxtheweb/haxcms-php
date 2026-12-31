@@ -1,6 +1,8 @@
 {
   "plugin.title": "ແບບຟອມ",
   "plugin.description": "ສ້າງແບບຟອມໃຫ້ຄົນຕື່ມໃນໜ້າ ແລະ ເກັບສິ່ງທີ່ສົ່ງມາໄວ້ໃຫ້ຜູ້ແກ້ໄຂເວັບໄຊ",
+  "settings.notify.title": "ສົ່ງອີເມວກ່ຽວກັບຄຳຕອບໃໝ່ຫາ",
+  "settings.notify.description": "ທີ່ຢູ່ ຂັ້ນດ້ວຍເຄື່ອງໝາຍຈຸດ. ແຕ່ລະທີ່ຢູ່ໄດ້ຮັບຂໍ້ຄວາມສັ້ນພ້ອມລິ້ງ ບໍ່ມີຄຳຕອບ. ໃຊ້ໄດ້ເມື່ອຕັ້ງຄ່າອີເມວສຳລັບ HAX ນີ້ແລ້ວ",
   "admin.panel.title": "ແບບຟອມ",
   "admin.panel.group": "ເນື້ອຫາ",
   "dashboard.forms-menu.label": "ແບບຟອມ"

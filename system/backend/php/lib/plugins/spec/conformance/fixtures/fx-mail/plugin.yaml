@@ -1,0 +1,13 @@
+specVersion: "0.1.0"
+id: fx-mail
+uuid: 55fc5ba2-51ea-4ffe-939e-7c365f5c73a9
+title: fx-mail (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+openapi: config/openapi.yaml
+settings: config/settings.schema.json
+capabilities: ["mail:send"]

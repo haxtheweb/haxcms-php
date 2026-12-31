@@ -1,6 +1,8 @@
 {
   "plugin.title": "Mafomu",
   "plugin.description": "Amapanga mafomu amene anthu amadzaza patsamba, ndipo amasungira okonza tsamba zimene atumiza.",
+  "settings.notify.title": "Tumizani imelo ya mayankho atsopano kwa",
+  "settings.notify.description": "Maadiresi, olekanitsidwa ndi makoma. Iliyonse imalandira uthenga waufupi wokhala ndi ulalo, osati mayankho. Imagwira ntchito imelo ikakonzedwa pa HAX iyi",
   "admin.panel.title": "Mafomu",
   "admin.panel.group": "Zomwe zili mkati",
   "dashboard.forms-menu.label": "Mafomu"

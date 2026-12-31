@@ -1,6 +1,8 @@
 {
   "plugin.title": "Obrasci",
   "plugin.description": "Izrađuje obrasce koje ljudi ispunjavaju na stranici i čuva poslano za urednike web-lokacije.",
+  "settings.notify.title": "Pošalji e-poštu o novim odgovorima na",
+  "settings.notify.description": "Adrese odvojene zarezima. Svaka dobiva kratku poruku s poveznicom, nikad odgovore. Radi nakon što se e-pošta postavi za ovaj HAX",
   "admin.panel.title": "Obrasci",
   "admin.panel.group": "Sadržaj",
   "dashboard.forms-menu.label": "Obrasci"

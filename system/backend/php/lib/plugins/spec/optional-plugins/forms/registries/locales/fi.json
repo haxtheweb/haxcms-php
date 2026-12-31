@@ -1,6 +1,8 @@
 {
   "plugin.title": "Lomakkeet",
   "plugin.description": "Tekee lomakkeita, joita ihmiset täyttävät sivulla, ja säilyttää lähetetyt vastaukset sivuston muokkaajille.",
+  "settings.notify.title": "Lähetä sähköposti uusista vastauksista",
+  "settings.notify.description": "Osoitteet pilkuilla erotettuina. Kukin saa lyhyen viestin, jossa on linkki, ei koskaan vastauksia. Toimii, kun sähköposti on määritetty tälle HAXille",
   "admin.panel.title": "Lomakkeet",
   "admin.panel.group": "Sisältö",
   "dashboard.forms-menu.label": "Lomakkeet"

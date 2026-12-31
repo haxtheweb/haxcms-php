@@ -464,3 +464,86 @@
         expect: { body: [{ result: { error: zip archive has 4 entries (limit 3) } }] }
       - contract: { name: import.platform, op: convert, plugin: fx-archive, input: { inside: "", files: [{ name: a.zip, upload: up-zip, size: 200 }] } }
         expect: { body: [{ result: { error: inside is the path of an archive in the archive } }] }
+- id: plat-mail-1
+  title: "mail goes to the addresses saved in the plugin's own settings, and nowhere a request says"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail with two addresses in the setting marked x-mail-recipients, one of them twice"
+  when: "it sends to that setting, then to an address, to a setting without the mark, and to nothing"
+  then: "each address gets one message; everything else throws and nothing is sent"
+  run:
+    plugins: [fx-mail]
+    mail: true
+    load: { settings: { fx-mail: { notify: "ada@example.com, club@example.org;\nada@example.com", other: eve@example.net } } }
+    steps:
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: "Zoë wrote", text: "One\r\nTwo <b>", replyTo: ann@example.com } } }
+        expect: { status: 200, body: { queued: 2 }, absent: [reason], mail: { count: 2, contains: ['"plugin":"fx-mail","to":"ada@example.com","subject":"Zoë wrote","text":"One\nTwo <b>","replyTo":"ann@example.com"', '"to":"club@example.org"'] } }
+      - call: { operation: fxMailSend, body: { message: { to: eve@example.net, subject: Hi, text: Hi } } }
+        expect: { status: 200, absent: [queued], contains: [x-mail-recipients], mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: other }, subject: Hi, text: Hi } } }
+        expect: { status: 200, absent: [queued], contains: [x-mail-recipients], mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: { message: { to: [eve@example.net], subject: Hi, text: Hi } } }
+        expect: { status: 200, absent: [queued], mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: {} }
+        expect: { status: 200, absent: [queued], mail: { count: 0 } }
+- id: plat-mail-2
+  title: "a message that could add a header is refused, and a wrong address is not saved"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail with one address saved"
+  when: "it sends a subject with a line break, no subject, no text, a replyTo that is not an address; then settings are saved with a typo, with eleven addresses, empty and right"
+  then: "refused with nothing sent; 422 for the typo and for eleven, and the saved address stays; empty is saved and sends nothing"
+  run:
+    plugins: [fx-mail]
+    mail: true
+    load: { settings: { fx-mail: { notify: ada@example.com } } }
+    steps:
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: "Hi\r\nBcc: eve@example.net", text: Hi } } }
+        expect: { status: 200, body: { queued: 0, reason: refused }, mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: " ", text: Hi } } }
+        expect: { status: 200, body: { queued: 0, reason: refused }, mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: "\n \n" } } }
+        expect: { status: 200, body: { queued: 0, reason: refused }, mail: { count: 0 } }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: Hi, replyTo: "ann@example.com\nBcc: eve@example.net" } } }
+        expect: { status: 200, body: { queued: 0, reason: refused }, mail: { count: 0 } }
+      - config: { plugin: fx-mail, values: { notify: "ada@example.com, ann@example" } }
+        expect: { status: 422, contains: ["ann@example is not an email address"] }
+      - config: { plugin: fx-mail, values: { notify: "a1@b.co a2@b.co a3@b.co a4@b.co a5@b.co a6@b.co a7@b.co a8@b.co a9@b.co a10@b.co a11@b.co" } }
+        expect: { status: 422, contains: ["Use at most 10 email addresses"] }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: Hi } } }
+        expect: { status: 200, body: { queued: 1 }, mail: { count: 1, contains: [ada@example.com], notContains: [replyTo":"a] } }
+      - config: { plugin: fx-mail, values: { notify: "" } }
+        expect: { status: 200 }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: Hi } } }
+        expect: { status: 200, body: { queued: 0, reason: recipient }, mail: { count: 0 } }
+- id: plat-mail-3
+  title: "mail from an atomic operation is sent when it is kept and dropped when it fails; links are the install's"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail with one address, where mail can be sent"
+  when: "an atomic operation sends and then throws, then sends and finishes; links are asked for"
+  then: "nothing, then one message; a slug is added to the site's address and anything else is not"
+  run:
+    plugins: [fx-mail]
+    mail: true
+    load: { settings: { fx-mail: { notify: ada@example.com } } }
+    steps:
+      - call: { operation: fxMailAtomic, body: { fail: true, message: { to: { setting: notify }, subject: Hi, text: Hi } } }
+        expect: { status: 500, body: { rolledBack: true }, mail: { count: 0 } }
+      - call: { operation: fxMailAtomic, body: { message: { to: { setting: notify }, subject: Hi, text: Hi } } }
+        expect: { status: 200, body: { queued: 1 }, mail: { count: 1 } }
+      - call: { operation: fxMailLink, body: { path: /about/us-2 } }
+        expect: { status: 200, body: { available: true }, contains: ['/about/us-2"', '"home":"https://'] }
+      - call: { operation: fxMailLink, body: { path: "../../evil?x=1" } }
+        expect: { status: 200, body: { available: true }, notContains: [evil] }
+- id: plat-mail-4
+  title: "where mail is not set up a plugin is told so and nothing is sent"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail with one address, on an install with no mail server"
+  when: "it asks, and sends anyway"
+  then: "available is false, links are empty, and the answer is off"
+  run:
+    plugins: [fx-mail]
+    load: { settings: { fx-mail: { notify: ada@example.com } } }
+    steps:
+      - call: { operation: fxMailLink, body: { path: about } }
+        expect: { status: 200, body: { available: false, home: "", page: "" } }
+      - call: { operation: fxMailSend, body: { message: { to: { setting: notify }, subject: Hi, text: Hi } } }
+        expect: { status: 200, body: { queued: 0, reason: "off" }, mail: { count: 0 } }

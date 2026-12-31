@@ -1,6 +1,8 @@
 {
   "plugin.title": "Huntanakuna",
   "plugin.description": "Runakuna p'anqapi huntanankupaq huntanakunata ruwan, apachisqankutapas web tiyana allinchaqkunapaq waqaychan.",
+  "settings.notify.title": "Musuq kutichiykunamanta e-chaskita apachiy",
+  "settings.notify.description": "Direccionkuna, comawan rakisqa. Sapa huk huch'uy willayta t'inkiyuqta chaskin, manan kutichiykunatachu. Kay HAXpaq e-chaski churasqa kaptin llamk'an",
   "admin.panel.title": "Huntanakuna",
   "admin.panel.group": "Ukhunpi kaq",
   "dashboard.forms-menu.label": "Huntanakuna"

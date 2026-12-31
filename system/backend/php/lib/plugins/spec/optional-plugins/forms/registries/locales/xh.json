@@ -1,6 +1,8 @@
 {
   "plugin.title": "Iifomu",
   "plugin.description": "Yenza iifomu ezizaliswa ngabantu ephepheni, kwaye igcinela abahleli besayithi oko bakuthumelayo.",
+  "settings.notify.title": "Thumela i-imeyile yeempendulo ezintsha ku",
+  "settings.notify.description": "Iidilesi, ezahlulwe ngeekoma. Nganye ifumana inqaku elifutshane elinekhonkco, hayi iimpendulo. Isebenza xa i-imeyile isetelwe le HAX",
   "admin.panel.title": "Iifomu",
   "admin.panel.group": "Umxholo",
   "dashboard.forms-menu.label": "Iifomu"

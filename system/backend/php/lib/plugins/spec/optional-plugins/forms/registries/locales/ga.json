@@ -1,6 +1,8 @@
 {
   "plugin.title": "Foirmeacha",
   "plugin.description": "Déanann sé foirmeacha a líonann daoine ar leathanach, agus coinníonn sé a seoltar d'eagarthóirí an tsuímh.",
+  "settings.notify.title": "Seol ríomhphost faoi fhreagraí nua chuig",
+  "settings.notify.description": "Seoltaí, scartha le camóga. Faigheann gach ceann nóta gearr le nasc, ní na freagraí riamh. Oibríonn sé nuair atá ríomhphost socraithe don HAX seo",
   "admin.panel.title": "Foirmeacha",
   "admin.panel.group": "Ábhar",
   "dashboard.forms-menu.label": "Foirmeacha"

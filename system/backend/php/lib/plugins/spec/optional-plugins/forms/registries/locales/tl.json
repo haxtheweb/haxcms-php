@@ -1,6 +1,8 @@
 {
   "plugin.title": "Mga form",
   "plugin.description": "Gumagawa ng mga form na sinasagutan ng mga tao sa isang pahina, at itinatago ang ipinadala nila para sa mga editor ng site.",
+  "settings.notify.title": "I-email ang mga bagong sagot kay",
+  "settings.notify.description": "Mga address, pinaghihiwalay ng kuwit. Tumatanggap ang bawat isa ng maikling paalala na may link, hindi kailanman ang mga sagot. Gumagana kapag naka-set up na ang email para sa HAX na ito",
   "admin.panel.title": "Mga form",
   "admin.panel.group": "Nilalaman",
   "dashboard.forms-menu.label": "Mga form"

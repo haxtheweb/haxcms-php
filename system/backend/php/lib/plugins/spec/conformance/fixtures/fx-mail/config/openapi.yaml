@@ -1,0 +1,10 @@
+openapi: 3.1.0
+info: { title: fx-mail, version: 0.1.0 }
+security: [{ bearerAuth: [] }]
+paths:
+  /send:
+    post: { operationId: fxMailSend, responses: { "200": { description: OK } } }
+  /atomic:
+    post: { operationId: fxMailAtomic, x-hax-transaction: atomic, responses: { "200": { description: OK } } }
+  /link:
+    post: { operationId: fxMailLink, responses: { "200": { description: OK } } }

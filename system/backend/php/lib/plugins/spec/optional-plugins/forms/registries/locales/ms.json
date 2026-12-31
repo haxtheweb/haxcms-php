@@ -1,6 +1,8 @@
 {
   "plugin.title": "Borang",
   "plugin.description": "Membuat borang yang diisi orang pada halaman, dan menyimpan hantaran untuk penyunting tapak.",
+  "settings.notify.title": "E-mel penyerahan baharu kepada",
+  "settings.notify.description": "Alamat, dipisahkan dengan koma. Setiap satu menerima nota ringkas dengan pautan, bukan jawapannya. Berfungsi setelah e-mel disediakan untuk HAX ini",
   "admin.panel.title": "Borang",
   "admin.panel.group": "Kandungan",
   "dashboard.forms-menu.label": "Borang"

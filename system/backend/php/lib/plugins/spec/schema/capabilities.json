@@ -13,6 +13,7 @@
   "visitors:identity",
   "userData:read",
   "userData:write",
+  "mail:send",
   "network:egress",
   "settings:read",
   "settings:write",

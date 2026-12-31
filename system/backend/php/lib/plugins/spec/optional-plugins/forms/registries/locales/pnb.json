@@ -1,6 +1,8 @@
 {
   "plugin.title": "فارم",
   "plugin.description": "اوہ فارم بناؤندا اے جیہڑے لوک صفحے تے بھردے نیں، تے گھلیا ہویا سائٹ دے ایڈیٹراں لئی رکھدا اے۔",
+  "settings.notify.title": "نویں جواباں دی ای میل بھیجو",
+  "settings.notify.description": "پتے، کوماں نال وکھرے۔ ہر اک نوں لنک والا نکا جیہا سنیہا ملدا اے، جواب کدے نہیں۔ ایس HAX لئی ای میل سیٹ ہون مگروں کم کردا اے",
   "admin.panel.title": "فارم",
   "admin.panel.group": "مواد",
   "dashboard.forms-menu.label": "فارم"

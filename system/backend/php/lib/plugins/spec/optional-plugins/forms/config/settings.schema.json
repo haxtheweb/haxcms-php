@@ -1,0 +1,11 @@
+{
+  "configure": [
+    {
+      "property": "notify",
+      "title": "Email new submissions to",
+      "description": "Addresses, separated by commas. Each gets a short note with a link, never the answers. Works once email is set up for this HAX",
+      "inputMethod": "textfield",
+      "x-mail-recipients": true
+    }
+  ]
+}

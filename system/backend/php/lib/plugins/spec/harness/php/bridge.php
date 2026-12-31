@@ -280,9 +280,16 @@ class HarnessSites {
   public function content($name, $pageId) { return harness_rpc('sites.content', [$name, $pageId]); }
 }
 
+// ctx->mail (spec/13): answered by the engine, which checks the capability and reads the addresses from the settings
+class HarnessMail {
+  public function available() { return harness_rpc('mail.available', []); }
+  public function link($path = '') { return harness_rpc('mail.link', [$path]); }
+  public function send($message) { return harness_rpc('mail.send', [$message]); }
+}
+
 class HarnessCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
-  public $archive; public $upload; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
+  public $archive; public $upload; public $contracts; public $sites; public $mail; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = []; private $enabled;
   public function __construct($in) {
     $c = $in['ctx'];
     $this->subject = $c['subject'] ?? null;
@@ -307,6 +314,7 @@ class HarnessCtx {
     $this->upload = new HarnessUpload();
     $this->contracts = new HarnessContracts();
     $this->sites = new HarnessSites();
+    $this->mail = new HarnessMail();
     $this->config = new HarnessConfig($this);
     $this->plugins = new HarnessPlugins($in['activePlugins'] ?? [], $in['skillsByAudience'] ?? [], $in['operations'] ?? [], $in['prompts'] ?? []);
     $this->files = new HarnessFiles($in['managedFiles'] ?? []);

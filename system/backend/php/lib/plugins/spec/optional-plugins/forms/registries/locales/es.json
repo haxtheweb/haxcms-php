@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularios",
   "plugin.description": "Crea formularios que la gente rellena en una página y guarda lo que envían para quienes editan el sitio.",
+  "settings.notify.title": "Avisar por correo de los nuevos envíos a",
+  "settings.notify.description": "Direcciones separadas por comas. Cada una recibe una nota breve con un enlace, nunca las respuestas. Funciona cuando el correo está configurado para este HAX",
   "admin.panel.title": "Formularios",
   "admin.panel.group": "Contenido",
   "dashboard.forms-menu.label": "Formularios"

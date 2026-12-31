@@ -1,6 +1,8 @@
 {
   "plugin.title": "Fọm",
   "plugin.description": "Na-eme fọm ndị mmadụ na-ejupụta na peeji, ma na-edebe ihe ha zitere maka ndị ndezi saịtị.",
+  "settings.notify.title": "Zipu email maka nzaghachi ọhụrụ na",
+  "settings.notify.description": "Adreesị, ejiri rịkọm kewaa. Nke ọ bụla na-enweta obere ozi nwere njikọ, ọ bụghị azịza. Ọ na-arụ ọrụ mgbe edobere email maka HAX a",
   "admin.panel.title": "Fọm",
   "admin.panel.group": "Ọdịnaya",
   "dashboard.forms-menu.label": "Fọm"

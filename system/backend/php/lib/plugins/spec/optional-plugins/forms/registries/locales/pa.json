@@ -1,6 +1,8 @@
 {
   "plugin.title": "ਫਾਰਮ",
   "plugin.description": "ਉਹ ਫਾਰਮ ਬਣਾਉਂਦਾ ਹੈ ਜੋ ਲੋਕ ਪੰਨੇ 'ਤੇ ਭਰਦੇ ਹਨ, ਅਤੇ ਭੇਜਿਆ ਸਾਈਟ ਦੇ ਸੰਪਾਦਕਾਂ ਲਈ ਰੱਖਦਾ ਹੈ।",
+  "settings.notify.title": "ਨਵੇਂ ਜਵਾਬਾਂ ਦੀ ਈਮੇਲ ਭੇਜੋ",
+  "settings.notify.description": "ਕੌਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੇ ਪਤੇ। ਹਰੇਕ ਨੂੰ ਲਿੰਕ ਵਾਲਾ ਛੋਟਾ ਨੋਟ ਮਿਲਦਾ ਹੈ, ਜਵਾਬ ਕਦੇ ਨਹੀਂ। ਇਸ HAX ਲਈ ਈਮੇਲ ਸੈੱਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਕੰਮ ਕਰਦਾ ਹੈ",
   "admin.panel.title": "ਫਾਰਮ",
   "admin.panel.group": "ਸਮੱਗਰੀ",
   "dashboard.forms-menu.label": "ਫਾਰਮ"

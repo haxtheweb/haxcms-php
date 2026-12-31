@@ -1,6 +1,8 @@
 {
   "plugin.title": "Ffurflenni",
   "plugin.description": "Yn creu ffurflenni i bobl eu llenwi ar dudalen, ac yn cadw'r hyn a anfonant i olygyddion y wefan.",
+  "settings.notify.title": "E-bostio cyflwyniadau newydd at",
+  "settings.notify.description": "Cyfeiriadau, wedi'u gwahanu â chomas. Mae pob un yn cael nodyn byr gyda dolen, byth yr atebion. Yn gweithio unwaith y bydd e-bost wedi'i osod ar gyfer yr HAX hwn",
   "admin.panel.title": "Ffurflenni",
   "admin.panel.group": "Cynnwys",
   "dashboard.forms-menu.label": "Ffurflenni"

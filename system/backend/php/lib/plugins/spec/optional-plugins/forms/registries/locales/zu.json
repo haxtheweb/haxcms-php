@@ -1,6 +1,8 @@
 {
   "plugin.title": "Amafomu",
   "plugin.description": "Yenza amafomu agcwaliswa abantu ekhasini, futhi igcinele abahleli besayithi abakuthumelayo.",
+  "settings.notify.title": "Thumela i-imeyili yezimpendulo ezintsha ku",
+  "settings.notify.description": "Amakheli, ahlukaniswe ngokhefana. Ngalinye lithola inothi elifushane elinesixhumanisi, hhayi izimpendulo. Isebenza uma i-imeyili isethelwe le HAX",
   "admin.panel.title": "Amafomu",
   "admin.panel.group": "Okuqukethwe",
   "dashboard.forms-menu.label": "Amafomu"

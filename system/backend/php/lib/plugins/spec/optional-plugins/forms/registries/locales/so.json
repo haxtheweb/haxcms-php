@@ -1,6 +1,8 @@
 {
   "plugin.title": "Foomam",
   "plugin.description": "Waxay samaysaa foomam dadku ku buuxiyaan bog, waxayna u haysaa waxa la soo diro tafatirayaasha bogga.",
+  "settings.notify.title": "U dir iimayl jawaabaha cusub",
+  "settings.notify.description": "Cinwaanno, ku kala saar hakad. Mid kastaa wuxuu helaa qoraal gaaban oo leh xiriiriye, weligiis jawaabaha. Wuxuu shaqeeyaa marka iimaylka loo dejiyo HAX-kan",
   "admin.panel.title": "Foomam",
   "admin.panel.group": "Nuxur",
   "dashboard.forms-menu.label": "Foomam"

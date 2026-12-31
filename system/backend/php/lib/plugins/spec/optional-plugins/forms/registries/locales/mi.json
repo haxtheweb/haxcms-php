@@ -1,6 +1,8 @@
 {
   "plugin.title": "Ngā puka",
   "plugin.description": "Ka hanga puka hei whakakī mā te tangata i tētahi whārangi, ka pupuri i ngā mea ka tukuna mō ngā ētita o te pae.",
+  "settings.notify.title": "Īmēratia ngā whakautu hou ki",
+  "settings.notify.description": "Ngā wāhitau, wehea ki te piko. Ka whiwhi ia wāhitau i tētahi karere poto me te hononga, kāore rawa ngā whakautu. Ka mahi ina whakaritea te īmēra mō tēnei HAX",
   "admin.panel.title": "Ngā puka",
   "admin.panel.group": "Ihirangi",
   "dashboard.forms-menu.label": "Ngā puka"

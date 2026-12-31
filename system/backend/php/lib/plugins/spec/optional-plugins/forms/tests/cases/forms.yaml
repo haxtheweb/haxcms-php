@@ -358,3 +358,38 @@
         expect: { status: 200, body: { form: { signIn: true } }, notContains: [Tool] }
       - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: Lathe }, name: Ada } }
         expect: { status: 401, body: { code: SIGN_IN_REQUIRED } }
+- id: forms-013
+  title: "people in the settings are emailed about a submission, without what it says"
+  operation: formsSubmit
+  given: "the Contact form, a page, two addresses in the settings and mail that works"
+  when: "a visitor sends the form; then the address is taken out and someone sends another"
+  then: "each address gets one note with the form, the page and links, and no answer, name or address of the sender; then nobody gets one"
+  run:
+    with: [optional-plugins/views]
+    mail: true
+    settings: { notify: "ada@example.com, club@example.org" }
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: { site: { title: Club }, page: [{ id: p1, title: "Reach\nus", slug: about/reach-us, content: "" }] }
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { page: p1, values: { f2: Private words }, name: Grace, email: grace@example.net, notify: eve@example.net, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
+        expect: { status: 200, body: { received: true }, mail: { count: 2, contains: ['"to":"ada@example.com","subject":"New submission: Contact"', '"to":"club@example.org"', 'Someone sent the form \"Contact\" on the page \"Reach us\".\nhttps://', '/about/reach-us\n\nTo read it'], notContains: [Private, Grace, grace@example.net, eve@example.net] } }
+      - config: { plugin: forms, values: { notify: "not an address" } }
+        expect: { status: 422 }
+      - config: { plugin: forms, values: { notify: "" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { page: p1, values: { f2: Again }, name: Grace, email: grace@example.net, check: "1767232800000.00000000000000000000000000000002.52f604977d77cad61351326962dd11e1516a7dc4d2249fd8e00a554dd1c5bd2f:15967" } }
+        expect: { status: 200, body: { received: true }, mail: { count: 0 } }
+- id: forms-014
+  title: "a submission is kept when mail is not set up"
+  operation: formsSubmit
+  given: "an address in the settings and no mail server"
+  when: "a visitor sends the Contact form"
+  then: "it is received and kept, nothing is sent, and the log says why"
+  run:
+    with: [optional-plugins/views]
+    settings: { notify: ada@example.com }
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records: { site: { title: Club }, page: [{ id: p1, title: Reach us, content: "" }] }
+    steps:
+      - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { page: p1, values: { f2: Hi }, name: Grace, email: grace@example.net, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
+        expect: { status: 200, body: { received: true }, mail: { count: 0 }, log: { contains: ["nobody was emailed about a submission (off)"] } }
