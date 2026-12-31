@@ -5,7 +5,11 @@
 // arrived; `accept` decides which user name and password get in.
 const net = require("node:net");
 
-function startSmtpServer({ accept = () => true, auth = false } = {}) {
+function startSmtpServer({
+  accept = () => true,
+  auth = false,
+  host = "127.0.0.1",
+} = {}) {
   const messages = [];
   const server = net.createServer((socket) => {
     let buffer = "";
@@ -57,7 +61,7 @@ function startSmtpServer({ accept = () => true, auth = false } = {}) {
     });
   });
   return new Promise((resolve) => {
-    server.listen(0, "127.0.0.1", () =>
+    server.listen(0, host, () =>
       resolve({
         port: server.address().port,
         messages: messages,

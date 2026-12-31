@@ -30,7 +30,7 @@ A plugin defines a contract in `config/contracts.yaml` (name, required operation
 - `ctx.settings`, `ctx.storage`, `ctx.log`: the plugin's own settings (CMI), data stores and log
 - `ctx.pluginEnabled(id)`: whether another plugin is enabled and active in this scope; how a plugin uses an optional companion (listed in `suggests`) and skips the feature quietly when it is absent
 - `ctx.fetch`: guarded outbound request (needs `network:egress` and a declared host)
-- `ctx.respond(html)`: `render.before` only; short-circuit the render with a ready document (cache hit)
+- `ctx.respond(html, status)`: `render.before` only; short-circuit the render with a ready document (cache hit). `status` is 200 unless it is 503, for a page that stands in for the real one for a while (maintenance): core then sends a 503 with `Retry-After`, so search engines keep the pages they know and look again later. Any other status is sent as 200
 
 ### Return contract
 A hook **returns the updated subject**. Returning nothing leaves the subject unchanged, and an in-place change is tolerated where the language allows it, but returning is the contract because PHP arrays are copied on assignment and would otherwise lose the change. The loader validates a returned subject against the concrete schema; an invalid one is discarded and logged. Side-effect-only hooks return nothing.

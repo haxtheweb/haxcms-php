@@ -16,7 +16,7 @@ class SpamGuardPlugin {
     $body = (string) ($c['body'] ?? '');
     $max = (int) ($ctx->settings['maxLinks'] ?? 0);
     $links = preg_match_all('/https?:\/\/|www\./i', $body);
-    if ($links > $max) { return $ctx->veto("comments may contain at most $max link(s)", 422); }
+    if ($links > $max) { return $ctx->veto($max === 0 ? "Comments can't have links." : "Comments can have at most $max " . ($max === 1 ? 'link' : 'links') . '.', 422); }
     $lower = mb_strtolower($body, 'UTF-8');
     foreach (explode("\n", (string) ($ctx->settings['blockedWords'] ?? '')) as $w) {
       $w = mb_strtolower(trim($w), 'UTF-8');

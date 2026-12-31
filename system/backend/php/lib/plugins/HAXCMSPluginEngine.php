@@ -3922,7 +3922,7 @@ class HAXCMSPluginEngine
                 }
                 if (is_array($v) && array_key_exists('__respond', $v)) {
                     $traceEnd(false, $ran, $warnings, $current);
-                    return ['subject' => $current, 'respond' => $v['__respond'], 'warnings' => $warnings];
+                    return ['subject' => $current, 'respond' => $v['__respond'], 'warnings' => $warnings] + (($v['__status'] ?? null) === 503 ? ['status' => 503] : []);
                 }
                 if ($fullTrace !== null && is_array($v) && (array_key_exists('trace', $v) || array_key_exists('traceInfo', $v))) {
                     unset($v['trace'], $v['traceInfo']);
@@ -3980,7 +3980,7 @@ class HAXCMSPluginEngine
         $ctx0 = ['site' => ['id' => $this->site['id'], 'name' => $this->site['name']], 'page' => $page, 'theme' => $theme, 'mode' => $mode, 'cacheable' => true, 'head' => [], 'content' => $page['content'] ?? '', 'body' => ['start' => [], 'end' => []], 'html' => null];
         $before = $this->fire('render.before', $ctx0);
         if (array_key_exists('respond', $before)) {
-            return ['html' => $before['respond'], 'cached' => true];
+            return ['html' => $before['respond'], 'cached' => true] + (isset($before['status']) ? ['status' => $before['status']] : []);
         }
         $c = $before['subject'];
         $c['head'][] = $this->describe($page, $mode);

@@ -2,8 +2,8 @@
 
 One switch for the whole deployment (`settingsScope: system`). While it is on:
 
-- visitors and non-admins get a maintenance page (`render.before` answers with `ctx.respond`, marked `noindex`)
-- plugin operations answer 503 for non-admins (`rest.before.request`)
+- visitors and non-admins get a maintenance page with a 503 (`render.before` answers with `ctx.respond`), so search engines keep the site's pages and look again later
+- plugin operations answer 503 for non-admins (`rest.before.request`); core's own read routes, `site.json` and files a web server hands out still answer
 - scheduled jobs are skipped when **Pause scheduled jobs** is on (`schedule.before.run`)
 
 Admins keep seeing and doing everything.
@@ -14,7 +14,7 @@ Admins keep seeing and doing everything.
 | Kind | Name | Runs when | What this plugin does |
 |---|---|---|---|
 | hook | `rest.before.request` | a request to a plugin or core route is about to reach its handler | Refuses API requests from everyone but admins with a 503 while maintenance mode is on, so admins keep working and everyone else waits. |
-| hook | `render.before` | a page is about to be rendered (live request or static publish) | Answers dynamic page views from non-admins with a short noindex maintenance page showing the message setting, while maintenance mode is on. |
+| hook | `render.before` | a page is about to be rendered (live request or static publish) | Answers dynamic page views from non-admins with a 503 and a short page showing the message setting, while maintenance mode is on. |
 | hook | `schedule.before.run` | a scheduled job is about to run (from `hax plugin schedule run` or the timer plugin) | Holds back every scheduled job while maintenance mode is on and pauseJobs is set. |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.

@@ -1,5 +1,5 @@
-# Maintenance mode: one system-wide switch. While it is on, everyone but admins gets a 503 from the API and a short
-# noindex page instead of dynamic pages, and scheduled jobs can be paused, so admins can work undisturbed.
+# Maintenance mode: one system-wide switch. While it is on, everyone but admins gets a 503 from plugin routes and a short
+# page (also a 503) instead of dynamic pages, and scheduled jobs can be paused, so admins can work undisturbed.
 specVersion: "0.1.0"
 id: maintenance-mode
 uuid: 2c4e6a7b-9d1f-4b3c-8e6a-7b9d1f3c5e6a

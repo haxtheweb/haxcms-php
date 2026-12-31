@@ -183,6 +183,21 @@ class PluginRenderTest extends TestCase
         $this->assertPluginOutput($html);
     }
 
+    /** haxtheweb/issues#3596: a page that stands in for the real one is a 503, so search engines keep the page. */
+    public function testMaintenanceAnswersWithA503(): void
+    {
+        $s = $this->site();
+        $o = ['root' => $s['root'], 'user' => HAXCMSPluginSystem::userRecord('admin')];
+        $r = HAXCMSPluginSystem::enable(null, 'maintenance-mode', $o);
+        $this->assertSame(200, $r['status'], json_encode($r));
+        $r = HAXCMSPluginSystem::saveSettings(null, 'maintenance-mode', ['on' => true, 'message' => 'Back at five'], $o);
+        $this->assertSame(200, $r['status'], json_encode($r));
+        $started = HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML</p>', 'dynamic');
+        $this->assertSame(503, $started['status']);
+        $this->assertStringContainsString('Back at five', $started['respond']);
+        $this->assertNull(HAXCMSPluginRender::start($s['site'], $s['item'], '<p>HTML</p>', 'publish')['respond'] ?? null, 'a static build is the real page');
+    }
+
     /** haxtheweb/issues#3518: the front end draws a page's content itself on every page change. */
     public function testWhatAPluginDoesToContentIsWhereTheFrontEndReadsIt(): void
     {

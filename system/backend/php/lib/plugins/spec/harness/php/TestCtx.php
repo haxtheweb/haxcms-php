@@ -340,7 +340,7 @@ class PluginTestCtx {
   public function runTransaction($fn, $opts = []) { return $fn($this->transaction); }
   public function veto($message, $status = 409) { return ['__veto' => true, 'message' => $message, 'status' => $status]; }
   public function warn($message, $severity = 'warning') { $this->warnings[] = ['message' => $message, 'severity' => $severity]; }
-  public function respond($html) { return ['__respond' => $html]; }
+  public function respond($html, $status = 200) { return ['__respond' => $html] + ($status === 503 ? ['__status' => 503] : []); }
   public function now() { return $this->nowMs; }
   public function pluginEnabled($id) { return in_array($id, $this->enabled, true); }
 

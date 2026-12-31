@@ -770,8 +770,8 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
             array('Managed files updated', 'SEO settings updated'),
             $site->gitCommits
         );
-        // this save rebuilds only managed files, so it tells plugins itself (haxtheweb/issues#3565)
-        $this->assertSame(array('save'), $site->pluginRebuilds);
+        // the feeds and the sitemap carry the Domain (haxtheweb/issues#3596); writing them tells the plugins too
+        $this->assertSame(1, $site->alternateFormats);
         $this->assertSame('Round trip description', $this->persisted()->description);
     }
 }
@@ -817,8 +817,11 @@ class AppearanceSeoTestSite extends HAXCMSSite
         return null;
     }
 
+    public $alternateFormats = 0;
+
     public function updateAlternateFormats($format = null)
     {
+        $this->alternateFormats++;
         return null;
     }
 }

@@ -20,15 +20,15 @@ export default {
     /**
      * Implements hook render.before.
      *
-     * Answers dynamic page views from non-admins with a short noindex maintenance page showing the message setting,
-     * while maintenance mode is on.
+     * Answers dynamic page views from non-admins with a 503 and a short page showing the message setting, while
+     * maintenance mode is on. A 503 keeps the pages in search results.
      *
      * @param {object} ctx  ctx.subject: the render request (mode, page).
      * @returns {Promise<object|undefined>}  a ctx.respond() response, or nothing to render normally.
      */
     "render.before": async (ctx) => {
       if (!ctx.settings.on || isAdmin(ctx.user) || ctx.subject.mode !== "dynamic") return;
-      return ctx.respond(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Maintenance</title></head><body><main><h1>Back soon</h1><p>${esc(ctx.settings.message)}</p></main></body></html>`);
+      return ctx.respond(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maintenance</title></head><body><main><h1>Back soon</h1><p>${esc(ctx.settings.message)}</p></main></body></html>`, 503);
     },
     /**
      * Implements hook schedule.before.run.

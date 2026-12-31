@@ -1529,7 +1529,8 @@ export class MemoryBackend {
       request: extras.request,
       veto: (message, status = 409) => ({ __veto: true, message, status }),
       warn: (message, severity = "warning") => { warnings.push({ message, severity }); },
-      respond: (html) => ({ __respond: html }),
+      // status 503 says "come back later" (maintenance); a finished page is 200 otherwise (spec/06)
+      respond: (html, status = 200) => ({ __respond: html, ...(status === 503 ? { __status: 503 } : {}) }),
       settings: Object.freeze(backend.effectiveSettings(p)),
       // a plugin's own read is traced here, not in readStore, which core also uses to hand state to other runtimes
       storage: { read: async (id) => { if (backend.currentTx && backend.currentTx.__trace && p.stores[id]) backend.trace("read", backend.storePlace(p, id)); return backend.readStore(p, id); }, write: async (id, v) => backend.writeStore(p, id, v), update: async (id, fn) => backend.updateStore(p, id, fn) },
@@ -2580,7 +2581,7 @@ export class MemoryBackend {
           traceEnd();
           return { subject: current, veto: { message: v.message, status: v.status || 409, plugin: p.id }, warnings, transaction: opts.transaction };
         }
-        if (v && v.__respond !== undefined) { traceEnd(); return { subject: current, respond: v.__respond, warnings }; }
+        if (v && v.__respond !== undefined) { traceEnd(); return { subject: current, respond: v.__respond, ...(v.__status === 503 ? { status: 503 } : {}), warnings }; }
         if (fullTrace && v && typeof v === "object" && ("trace" in v || "traceInfo" in v)) { v = { ...v }; delete v.trace; delete v.traceInfo; }
         if (v !== undefined && v !== null) {
           const req = opts.entity && name.startsWith("entity.") ? this.requiredFieldsFor(opts.entity) : null;
@@ -2619,7 +2620,7 @@ export class MemoryBackend {
     // cacheable: a plugin whose output differs per visitor sets it to false, so caches skip the page (spec/06)
     const ctx0 = { site: { id: this.site.id, name: this.site.name }, page, theme, mode, cacheable: true, head: [], content: page.content || "", body: { start: [], end: [] }, html: null };
     const before = await this.fire("render.before", ctx0);
-    if (before.respond !== undefined) return { html: before.respond, cached: true };
+    if (before.respond !== undefined) return { html: before.respond, cached: true, ...(before.status ? { status: before.status } : {}) };
     let c = before.subject;
     c.head.push(await this.describe(page, mode));
     for (const stage of ["render.before.head", "render.after.head", "render.before.content", "render.after.content", "render.before.body", "render.after.body"]) c = (await this.fire(stage, c)).subject;

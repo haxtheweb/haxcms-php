@@ -9,7 +9,7 @@
     steps:
       - asUser: null
       - render: { page: { id: p1, content: "<p>real</p>" } }
-        expect: { contains: ["Upgrading &lt;b&gt;now&lt;/b&gt;", "noindex"], notContains: ["<p>real</p>"] }
+        expect: { status: 503, contains: ["Upgrading &lt;b&gt;now&lt;/b&gt;"], notContains: ["<p>real</p>", noindex] }
       - asUser: { id: u1, name: admin, displayName: Admin, roles: [admin], avatar: null }
       - render: { page: { id: p1, content: "<p>real</p>" } }
         expect: { contains: ["<p>real</p>"] }

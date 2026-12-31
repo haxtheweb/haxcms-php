@@ -52,6 +52,13 @@ const SITE_URL_DIR = process.env.HAXCMS_E2E_SITE_URL_DIR || "sites";
 // PHP runs under Apache/DDEV, outside this process
 const IN_PROCESS_SERVER = false;
 
+// how the server reaches a test's own mail server, and where that listens
+// PHP: DDEV runs PHP in a container, which knows this machine by another name
+const TEST_MAIL =
+  process.env.HAXCMS_E2E_NO_DDEV === "1"
+    ? { host: "127.0.0.1", listen: "127.0.0.1" }
+    : { host: "host.docker.internal", listen: "0.0.0.0" };
+
 // this backend's copy of the plugin spec (haxcms-plugins), for specs that
 // use its sample files: system/backend/php/lib/plugins/spec
 const PLUGIN_SPEC_DIR = path.join(
@@ -1519,6 +1526,7 @@ async function waitForViewTransitions(page, timeoutMs) {
 
 module.exports = {
   PLUGIN_SPEC_DIR,
+  TEST_MAIL,
   waitForViewTransitions,
   createSiteViaApi,
   IN_PROCESS_SERVER,

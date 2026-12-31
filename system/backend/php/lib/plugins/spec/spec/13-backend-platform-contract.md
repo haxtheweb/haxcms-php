@@ -82,7 +82,7 @@ Passed to every hook, operation and scheduled job. Node uses properties and meth
 | `target`, `format`, `upload` | `site.*.duplicate`, `site.*.export`, `file.before.save` | extra operation details |
 | `veto(message, status = 409)` | before hooks | fail the whole operation with an error to the caller; returns a value the hook should return |
 | `warn(message, severity = "warning")` | hooks, operations | collect a warning the UI can show; the operation continues |
-| `respond(html)` | `render.before` | short-circuit the render with a finished document |
+| `respond(html, status = 200)` | `render.before` | short-circuit the render with a finished document; with 503 core answers 503 and `Retry-After` (spec/06), and any other status is 200 |
 | `settings` | everywhere | the plugin's settings for the current scope, read-only; secret values are present server-side and never serialized to clients |
 | `config.save(values, { scope })` | everywhere | write the plugin's own settings (an install migration moving a value out of `site.json`, for example); validated against its settings schema and run through `config.before.save` / `config.after.save` like any other save; `scope` follows `settingsScope` |
 | `plugins.list()` / `plugins.skills(audience)` | everywhere | read-only list of active plugins (`{ id, version, privacy, capabilities, skills, implements }`; how cookie consent knows whether any tracker is enabled, and how a contract's definer finds its implementers: `implements` holds contract names), and the skills of active plugins for one audience with their files, read by core (how agent-skills publishes them) |

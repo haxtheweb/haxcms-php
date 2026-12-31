@@ -54,6 +54,11 @@ for (const tier of ["optional-plugins", "core-plugins", "contrib-plugins", "conf
     for (const r of native.results || []) {
       if (!r.ok) { bad++; console.log(`FAIL ${name} ${r.id} [haxcms-php]\n      ${r.errors.join("\n      ")}`); }
     }
+    // A case this backend's adapter can't set up is a failure here, not a skip: the spec gained something haxcms-nodejs
+    // or the reference engine has and this backend doesn't (PRAW rule "Plugins Work on Both Backends").
+    for (const n of native.notRun || []) {
+      if (/this backend's adapter cannot/.test(n.reason)) { bad++; console.log(`FAIL ${name} ${n.id}: not built in this backend yet: ${n.reason}`); }
+    }
     for (const r of engine.results || []) {
       const other = ref.get(r.id);
       // parityIgnore keys (values that legitimately differ per run) are already left out by run-cases
@@ -62,7 +67,7 @@ for (const tier of ["optional-plugins", "core-plugins", "contrib-plugins", "conf
         console.log(`DIFF ${name} ${r.id}: haxcms-php and the reference engine disagree\n      haxcms-php ${canon(r.out).slice(0, 400)}\n      reference  ${canon(other.out).slice(0, 400)}`);
       }
     }
-    const total = (native.results || []).length;
+    const total = (native.results || []).length + (native.notRun || []).length;
     console.log(`${bad ? "FAIL" : "ok  "} ${name}: ${total - bad}/${total} cases pass on haxcms-php`);
     if (bad) failed.push(name);
   }

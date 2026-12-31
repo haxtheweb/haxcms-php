@@ -21,15 +21,15 @@ class MaintenanceModePlugin {
   /**
    * Implements hook render.before.
    *
-   * Answers dynamic page views from non-admins with a short noindex maintenance page showing the message setting,
-   * while maintenance mode is on.
+   * Answers dynamic page views from non-admins with a 503 and a short page showing the message setting, while
+   * maintenance mode is on. A 503 keeps the pages in search results.
    *
    * @param object $ctx  subject: the render request (mode, page).
    * @return array|null  a respond() response, or null to render normally.
    */
   public function renderBefore($ctx) {
     if (empty($ctx->settings['on']) || self::isAdmin($ctx->user) || ($ctx->subject['mode'] ?? null) !== 'dynamic') { return null; }
-    return $ctx->respond('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Maintenance</title></head><body><main><h1>Back soon</h1><p>' . self::esc($ctx->settings['message'] ?? '') . '</p></main></body></html>');
+    return $ctx->respond('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maintenance</title></head><body><main><h1>Back soon</h1><p>' . self::esc($ctx->settings['message'] ?? '') . '</p></main></body></html>', 503);
   }
 
   /**
