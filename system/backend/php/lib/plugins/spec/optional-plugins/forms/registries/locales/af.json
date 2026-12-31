@@ -1,6 +1,8 @@
 {
   "plugin.title": "Vorms",
   "plugin.description": "Maak vorms wat mense op 'n bladsy invul, en hou wat hulle stuur vir die werf se redakteurs.",
+  "settings.notify.title": "E-pos nuwe inskrywings aan",
+  "settings.notify.description": "Adresse, geskei deur kommas. Elkeen kry 'n kort nota met 'n skakel, nooit die antwoorde nie. Werk sodra e-pos vir hierdie HAX opgestel is",
   "admin.panel.title": "Vorms",
   "admin.panel.group": "Inhoud",
   "dashboard.forms-menu.label": "Vorms"

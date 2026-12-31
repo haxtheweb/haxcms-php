@@ -552,9 +552,10 @@ class HAXCMSPluginCtx
     {
         $this->warnings[] = ['message' => $message, 'severity' => $severity];
     }
-    public function respond($html)
+    /** @param int $status 503 for a page that stands in for the real one for a while; anything else is 200 (spec/06) */
+    public function respond($html, $status = 200)
     {
-        return ['__respond' => $html];
+        return ['__respond' => $html] + ($status === 503 ? ['__status' => 503] : []);
     }
     public function now()
     {

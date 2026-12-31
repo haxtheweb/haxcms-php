@@ -1,6 +1,8 @@
 {
   "plugin.title": "Fom-fom",
   "plugin.description": "Yana yin fom da mutane ke cikewa a shafi, yana kuma adana abin da suka aiko don editocin shafin.",
+  "settings.notify.title": "Aika imel game da sabbin amsoshi zuwa",
+  "settings.notify.description": "Adireshi, a raba da waƙafi. Kowanne yana samun gajeren saƙo da hanyar haɗi, ba amsoshin ba. Yana aiki da zarar an saita imel don wannan HAX",
   "admin.panel.title": "Fom-fom",
   "admin.panel.group": "Abun ciki",
   "dashboard.forms-menu.label": "Fom-fom"

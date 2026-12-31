@@ -1,6 +1,8 @@
 {
   "plugin.title": "양식",
   "plugin.description": "사람들이 페이지에서 작성하는 양식을 만들고, 보낸 내용을 사이트 편집자를 위해 보관합니다.",
+  "settings.notify.title": "새 응답을 이메일로 알릴 주소",
+  "settings.notify.description": "쉼표로 구분한 주소입니다. 각 주소로 링크가 담긴 짧은 알림이 가며 응답 내용은 보내지 않습니다. 이 HAX에 이메일이 설정되면 작동합니다",
   "admin.panel.title": "양식",
   "admin.panel.group": "콘텐츠",
   "dashboard.forms-menu.label": "양식"

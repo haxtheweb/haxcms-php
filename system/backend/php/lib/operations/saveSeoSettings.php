@@ -143,7 +143,9 @@ trait OperationsRouteSaveSeoSettings {
       HAXCMSPluginSystem::saved($site, $pluginSave['state']);
       // rebuild managed files after manifest changes that may affect generated output
       $site->rebuildManagedFiles();
-      $site->rebuildPluginFiles();
+      // the feeds and the sitemap carry the Domain and title set here
+      // (haxtheweb/issues#3596); this writes the plugins' own files too
+      $site->updateAlternateFormats();
       $site->gitCommit('Managed files updated');
       $site->gitCommit('SEO settings updated');
       return $site->manifest;

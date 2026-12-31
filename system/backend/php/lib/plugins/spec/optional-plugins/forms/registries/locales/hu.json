@@ -1,6 +1,8 @@
 {
   "plugin.title": "Űrlapok",
   "plugin.description": "Űrlapokat készít, amelyeket az emberek egy oldalon töltenek ki, és megőrzi a beküldötteket a webhely szerkesztőinek.",
+  "settings.notify.title": "E-mail az új beküldésekről ide",
+  "settings.notify.description": "Címek vesszővel elválasztva. Mindegyik rövid értesítést kap egy hivatkozással, a válaszokat soha. Akkor működik, ha ehhez a HAX-hoz be van állítva az e-mail",
   "admin.panel.title": "Űrlapok",
   "admin.panel.group": "Tartalom",
   "dashboard.forms-menu.label": "Űrlapok"

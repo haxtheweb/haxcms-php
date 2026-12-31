@@ -1,6 +1,8 @@
 {
   "plugin.title": "Обрасци",
   "plugin.description": "Прави обрасце које људи попуњавају на страници и чува послато за уреднике сајта.",
+  "settings.notify.title": "Пошаљи е-пошту о новим одговорима на",
+  "settings.notify.description": "Адресе одвојене зарезима. Свака добија кратку поруку са везом, никад одговоре. Ради када се е-пошта подеси за овај HAX",
   "admin.panel.title": "Обрасци",
   "admin.panel.group": "Садржај",
   "dashboard.forms-menu.label": "Обрасци"

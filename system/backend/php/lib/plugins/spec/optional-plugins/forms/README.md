@@ -11,7 +11,7 @@ Forms people fill in on a page. Build one in **Site Settings, Forms**, put it on
 - **Reading them:** search, delete some, delete everything one person sent, or download them as CSV or JSON. The **Form submissions** view lists them too, and is private like what it reads.
 - **How long they are kept:** until someone deletes them. **Delete submissions after (days)** does it for you, one form at a time.
 - **It needs a live site.** A static copy has nothing to send answers to, so it shows a note in the form's place, and publishing names the pages affected.
-- **It sends no email.** A plugin that does can use the hook `forms.after.submit`.
+- **Hear about new ones by email:** put addresses in **Email new submissions to** in the plugin's settings. Each gets a short note with the form's name, the page and a link to your site. The answers are not in it: they stay on the site. It is the same for every form on the site, and works once an administrator has set up email for this HAX. Up to 10 notes reach one address in 15 minutes; the submissions past that are kept all the same.
 
 ## Spam
 

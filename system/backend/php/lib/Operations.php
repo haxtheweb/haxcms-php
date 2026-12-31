@@ -1639,6 +1639,16 @@ class Operations {
         'message' => 'Unable to save compressed image',
       );
     }
+    // an image that is already small can come out larger: it is then left as
+    // it is and reported as skipped (same in haxcms-nodejs)
+    clearstatcache(true, $sourcePath);
+    if (filesize($temporaryPath) >= filesize($sourcePath)) {
+      @unlink($temporaryPath);
+      return array(
+        'success' => true,
+        'compressed' => false,
+      );
+    }
     if (!@rename($temporaryPath, $sourcePath)) {
       if (@copy($temporaryPath, $sourcePath)) {
         @unlink($temporaryPath);
@@ -1655,6 +1665,7 @@ class Operations {
     @touch($sourcePath);
     return array(
       'success' => true,
+      'compressed' => true,
     );
   }
   private function transformImageInPlaceFile($sourcePath, $transformMode = 'none', $jpgQuality = null) {

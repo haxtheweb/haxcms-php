@@ -27,7 +27,7 @@ Those three are `conformance/reference/` in this repository. They are reference 
 
 **Implement now:** manifest schema and reserved keys; five tiers, rescan, status and lock config; dependencies with ranges and `suggests`; unified contract with scoping, `x-hax-public: true`, `optional` auth, `x-hax-rate-limit`; the full hook list with before/after pairs; entity `extends` and annotations; the five store kinds, storage helper and upgrade steps; `schedules` run from the CLI; `legacy` settings, tags and routes; deployment targets and the plugin registry (spec/14, spec/03); registry merging for themes, skeletons, elements, locales and forms; assets (route, caching, publish copy, redistribution); declared and shown capabilities and privacy; dashboard plugin list; `hax plugin` commands and pillar report; conformance suite and examples; announcements.
 
-**Reserve only (keys and docs, no behavior):** a scheduler that runs by itself (jobs run when `hax plugin schedule run` is called); importer progress; signing and integrity verification; mail transport; the search, consent and spam contracts (the contract mechanism and the import, log, privacy and insights contracts ship; these follow).
+**Reserve only (keys and docs, no behavior):** a scheduler that runs by itself (jobs run when `hax plugin schedule run` is called); importer progress; signing and integrity verification; mail through another service (`ctx.mail` sends through the install's one mail server, spec/13; plugins that replace it follow); the search, consent and spam contracts (the contract mechanism and the import, log, privacy and insights contracts ship; these follow).
 
 ## Landing order: engine, then browser, then logging
 

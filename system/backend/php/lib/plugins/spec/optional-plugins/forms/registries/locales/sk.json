@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formuláre",
   "plugin.description": "Vytvára formuláre, ktoré ľudia vypĺňajú na stránke, a uchováva odoslané odpovede pre redaktorov webu.",
+  "settings.notify.title": "Posielať e-mail o nových odpovediach na",
+  "settings.notify.description": "Adresy oddelené čiarkami. Na každú príde krátka správa s odkazom, nikdy samotné odpovede. Funguje, keď je pre tento HAX nastavený e-mail",
   "admin.panel.title": "Formuláre",
   "admin.panel.group": "Obsah",
   "dashboard.forms-menu.label": "Formuláre"

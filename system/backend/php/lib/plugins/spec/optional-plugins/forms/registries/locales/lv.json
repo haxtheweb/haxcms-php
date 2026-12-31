@@ -1,6 +1,8 @@
 {
   "plugin.title": "Veidlapas",
   "plugin.description": "Veido veidlapas, ko cilvēki aizpilda lapā, un glabā nosūtīto vietnes redaktoriem.",
+  "settings.notify.title": "Sūtīt e-pastu par jaunām atbildēm uz",
+  "settings.notify.description": "Adreses, atdalītas ar komatiem. Katra saņem īsu ziņu ar saiti, nekad pašas atbildes. Darbojas, kad šim HAX ir iestatīts e-pasts",
   "admin.panel.title": "Veidlapas",
   "admin.panel.group": "Saturs",
   "dashboard.forms-menu.label": "Veidlapas"

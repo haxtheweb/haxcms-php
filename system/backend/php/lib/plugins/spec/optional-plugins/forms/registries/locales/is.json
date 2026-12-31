@@ -1,6 +1,8 @@
 {
   "plugin.title": "Eyðublöð",
   "plugin.description": "Býr til eyðublöð sem fólk fyllir út á síðu og geymir það sem er sent fyrir ritstjóra vefsins.",
+  "settings.notify.title": "Senda tölvupóst um ný svör til",
+  "settings.notify.description": "Netföng, aðskilin með kommum. Hvert þeirra fær stutta tilkynningu með tengli, aldrei svörin. Virkar þegar tölvupóstur hefur verið settur upp fyrir þetta HAX",
   "admin.panel.title": "Eyðublöð",
   "admin.panel.group": "Efni",
   "dashboard.forms-menu.label": "Eyðublöð"

@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "İnsanların səhifədə doldurduğu formalar yaradır və göndərilənləri saytın redaktorları üçün saxlayır.",
+  "settings.notify.title": "Yeni cavabları e-poçtla göndər",
+  "settings.notify.description": "Vergüllə ayrılmış ünvanlar. Hər birinə keçidli qısa bildiriş gəlir, cavablar heç vaxt göndərilmir. Bu HAX üçün e-poçt qurulduqdan sonra işləyir",
   "admin.panel.title": "Formalar",
   "admin.panel.group": "Məzmun",
   "dashboard.forms-menu.label": "Formalar"

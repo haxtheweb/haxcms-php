@@ -1,6 +1,8 @@
 {
   "plugin.title": "Unkaalee",
   "plugin.description": "Unkaalee namoonni fuula irratti guutan ni hojjeta, waan ergan immoo gulaaltota marsariitiitiif ni kaaʼa.",
+  "settings.notify.title": "Deebii haaraa imeeliin gara",
+  "settings.notify.description": "Teessoowwan, qooduun kan addaan ba'an. Tokkoon tokkoon isaanii yaadannoo gabaabaa geessituu qabu argatu, deebii gonkumaa hin argatan. Erga imeeliin HAX kanaaf qindaa'ee hojjeta",
   "admin.panel.title": "Unkaalee",
   "admin.panel.group": "Qabiyyee",
   "dashboard.forms-menu.label": "Unkaalee"

@@ -113,7 +113,8 @@ class OperationsFileOperationTest extends TestCase
         $img = imagecreatetruecolor(20, 15);
         $red = imagecolorallocate($img, 255, 0, 0);
         imagefill($img, 0, 0, $red);
-        imagepng($img, $this->siteRoot . '/files/test.png');
+        // not packed, so there is room to compress it
+        imagepng($img, $this->siteRoot . '/files/test.png', 0);
 
         $manifest = (object)array(
             'id' => 'site-fileops-uuid',
@@ -740,6 +741,30 @@ class OperationsFileOperationTest extends TestCase
 
         $site = $this->haxcms->loadedSite;
         $this->assertStringContainsString('File compressed (medium)', $site->gitCommits[0]);
+    }
+
+    /** haxtheweb/issues#3596: it used to be written back larger */
+    public function testFileOperationCompressLeavesAnImageThatWouldNotShrink(): void
+    {
+        $this->haxcms->validRequestToken = true;
+        $path = $this->siteRoot . '/files/test.png';
+        imagepng(imagecreatefrompng($path), $path, 9);
+        $before = file_get_contents($path);
+        $this->ops->params = array(
+            'site_token' => 'good',
+            'site' => array('name' => $this->siteName),
+            'operation' => 'compress',
+            'path' => 'files/test.png',
+            'level' => 'light',
+        );
+        $result = $this->ops->fileOperation();
+        $this->assertSame(200, $result['status']);
+        $this->assertSame(0, $result['data']['compressed']);
+        $this->assertSame(1, $result['data']['skipped']);
+        $this->assertSame('already-smaller', $result['data']['skippedReason']);
+        $this->assertSame($before, file_get_contents($path));
+        $this->assertSame(array(), $this->haxcms->loadedSite->gitCommits);
+        $this->assertSame(array(), glob($path . '.compress-*'));
     }
 
     public function testFileOperationCompressNonImageFileReturns400(): void

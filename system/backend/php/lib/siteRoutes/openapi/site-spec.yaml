@@ -3730,13 +3730,19 @@ paths:
                               scale only; files scaled (1, or 0 when the image
                               already fits inside the size: scaling never
                               enlarges, and nothing is changed or committed)
+                          compressed:
+                            type: integer
+                            description: >-
+                              compress only; files compressed (1, or 0 when the
+                              result would not be smaller: nothing is changed
+                              or committed)
                           skipped:
                             type: integer
-                            description: scale only; files left as they were (1 or 0)
+                            description: scale and compress; files left as they were (1 or 0)
                           skippedReason:
                             type: string
                             enum: ["already-smaller"]
-                            description: scale only; why the file was skipped, when it was
+                            description: scale and compress; why the file was skipped, when it was
                           size:
                             type: string
                             description: scale only; the size key used (xs, sm, md, lg or xl)

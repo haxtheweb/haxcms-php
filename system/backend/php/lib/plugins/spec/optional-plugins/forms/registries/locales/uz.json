@@ -1,6 +1,8 @@
 {
   "plugin.title": "Shakllar",
   "plugin.description": "Odamlar sahifada toʻldiradigan shakllar yaratadi va yuborilganini sayt muharrirlari uchun saqlaydi.",
+  "settings.notify.title": "Yangi javoblar haqida xat yuborish",
+  "settings.notify.description": "Vergul bilan ajratilgan manzillar. Har biriga havolali qisqa xabar boradi, javoblar hech qachon yuborilmaydi. Bu HAX uchun pochta sozlangach ishlaydi",
   "admin.panel.title": "Shakllar",
   "admin.panel.group": "Kontent",
   "dashboard.forms-menu.label": "Shakllar"

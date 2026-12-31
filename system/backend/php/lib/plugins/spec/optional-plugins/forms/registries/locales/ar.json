@@ -1,6 +1,8 @@
 {
   "plugin.title": "النماذج",
   "plugin.description": "ينشئ نماذج يملؤها الناس في صفحة، ويحتفظ بما يرسلونه لمحرري الموقع.",
+  "settings.notify.title": "إرسال الإجابات الجديدة بالبريد إلى",
+  "settings.notify.description": "عناوين تفصل بينها فواصل. يتلقى كل عنوان إشعارًا قصيرًا مع رابط، دون الإجابات أبدًا. يعمل بعد إعداد البريد الإلكتروني لنظام HAX هذا",
   "admin.panel.title": "النماذج",
   "admin.panel.group": "المحتوى",
   "dashboard.forms-menu.label": "النماذج"

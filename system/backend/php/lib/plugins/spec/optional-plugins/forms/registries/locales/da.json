@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularer",
   "plugin.description": "Laver formularer, som folk udfylder på en side, og gemmer det, de sender, til webstedets redaktører.",
+  "settings.notify.title": "Send e-mail om nye svar til",
+  "settings.notify.description": "Adresser adskilt med komma. Hver får en kort besked med et link, aldrig svarene. Virker, når e-mail er sat op for denne HAX",
   "admin.panel.title": "Formularer",
   "admin.panel.group": "Indhold",
   "dashboard.forms-menu.label": "Formularer"

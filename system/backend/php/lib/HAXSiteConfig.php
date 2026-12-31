@@ -120,6 +120,11 @@ class HAXSiteConfig {
       return;
     }
     if (isset($started['respond'])) {
+      // a page standing in for the real one for a while (haxcms-plugins spec/06)
+      if (($started['status'] ?? 200) === 503 && !headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 3600');
+      }
       print $started['respond'];
       exit;
     }

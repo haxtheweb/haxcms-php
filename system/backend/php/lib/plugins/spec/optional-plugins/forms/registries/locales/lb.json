@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulairen",
   "plugin.description": "Mécht Formulairen, déi d'Leit op enger Säit ausfëllen, an hält dat, wat se schécken, fir d'Redaktere vum Site.",
+  "settings.notify.title": "Nei Äntwerten per E-Mail mellen un",
+  "settings.notify.description": "Adressen, duerch Kommaen getrennt. All Adress kritt eng kuerz Noriicht mat engem Link, ni d'Äntwerten. Fonctionéiert, soubal E-Mail fir dësen HAX ageriicht ass",
   "admin.panel.title": "Formulairen",
   "admin.panel.group": "Inhalt",
   "dashboard.forms-menu.label": "Formulairen"

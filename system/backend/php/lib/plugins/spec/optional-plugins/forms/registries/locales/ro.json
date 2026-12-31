@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulare",
   "plugin.description": "Creează formulare pe care oamenii le completează într-o pagină și păstrează ce trimit pentru editorii site-ului.",
+  "settings.notify.title": "Anunță răspunsurile noi prin e-mail la",
+  "settings.notify.description": "Adrese separate prin virgule. Fiecare primește o notă scurtă cu un link, niciodată răspunsurile. Funcționează după ce e-mailul este configurat pentru acest HAX",
   "admin.panel.title": "Formulare",
   "admin.panel.group": "Conținut",
   "dashboard.forms-menu.label": "Formulare"

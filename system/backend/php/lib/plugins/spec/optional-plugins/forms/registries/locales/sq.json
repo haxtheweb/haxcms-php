@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularët",
   "plugin.description": "Krijon formularë që njerëzit i plotësojnë në një faqe dhe ruan çfarë dërgojnë për redaktorët e sajtit.",
+  "settings.notify.title": "Dërgo email për përgjigjet e reja te",
+  "settings.notify.description": "Adresa, të ndara me presje. Secila merr një shënim të shkurtër me një lidhje, kurrë përgjigjet. Funksionon pasi të jetë konfiguruar email-i për këtë HAX",
   "admin.panel.title": "Formularët",
   "admin.panel.group": "Përmbajtja",
   "dashboard.forms-menu.label": "Formularët"

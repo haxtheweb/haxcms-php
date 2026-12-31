@@ -1,6 +1,8 @@
 {
   "plugin.title": "فارم",
   "plugin.description": "ایسے فارم بناتا ہے جو لوگ صفحے پر بھرتے ہیں، اور جو وہ بھیجیں اسے سائٹ کے ایڈیٹروں کے لیے رکھتا ہے۔",
+  "settings.notify.title": "نئے جوابات کی ای میل بھیجیں",
+  "settings.notify.description": "پتے، کوما سے الگ کیے ہوئے۔ ہر ایک کو لنک کے ساتھ مختصر پیغام ملتا ہے، جوابات کبھی نہیں۔ اس HAX کے لیے ای میل سیٹ ہونے کے بعد کام کرتا ہے",
   "admin.panel.title": "فارم",
   "admin.panel.group": "مواد",
   "dashboard.forms-menu.label": "فارم"

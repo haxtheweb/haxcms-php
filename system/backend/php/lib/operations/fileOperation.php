@@ -819,6 +819,22 @@ trait OperationsRouteFileOperation {
         $pathResult['resolvedPath'],
         $pathResult['normalizedPath']
       );
+      // nothing changed, nothing to commit; said the way scaling says it
+      if (!$compressResult['compressed']) {
+        $dataStore = new FilesDataStore($site);
+        $this->syncResponseUuid($fileRecord, $dataStore->getByPath($pathResult['normalizedPath']));
+        return array(
+          'status' => 200,
+          'data' => array(
+            'operation' => $operation,
+            'path' => $pathResult['normalizedPath'],
+            'file' => $fileRecord,
+            'compressed' => 0,
+            'skipped' => 1,
+            'skippedReason' => 'already-smaller',
+          )
+        );
+      }
       $site->gitCommit(
         'File compressed (' .
         $compressLevel['key'] .
@@ -834,6 +850,8 @@ trait OperationsRouteFileOperation {
           'operation' => $operation,
           'path' => $pathResult['normalizedPath'],
           'file' => $fileRecord,
+          'compressed' => 1,
+          'skipped' => 0,
         )
       );
     }

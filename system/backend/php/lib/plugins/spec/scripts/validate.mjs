@@ -70,6 +70,7 @@ function derivedTags(m, dir) {
   if (fits.desktop === "no") t.push("not-on-desktop");
   if (has("exec")) t.push("runs-commands");
   if (has("network")) t.push("sends-data-out");
+  if (has("mail:send")) t.push("sends-mail");
   if (has("settings:secret")) t.push("stores-secrets");
   if (has("output:inject")) t.push("injects-output");
   if (has("output:managedFiles")) t.push("writes-files");
@@ -658,6 +659,14 @@ function validatePlugin(manifestPath) {
     const f = m.settings && existsSync(join(dir, m.settings)) ? (readJson(join(dir, m.settings)).configure || []).find((x) => x.property === e.setting) : null;
     if (!f) err(`/egress/${i}`, `egress setting "${e.setting}" is not a field in the settings form`);
     else note(`/egress/${i}`, `destinations come from the "${e.setting}" setting: admins choose where data goes, and deployments may forbid that`);
+  }
+  // ctx.mail (spec/13) sends to a settings field marked x-mail-recipients and nowhere else
+  const mailFields = (m.settings && existsSync(join(dir, m.settings)) ? readJson(join(dir, m.settings)).configure || [] : []).filter((f) => f["x-mail-recipients"] !== undefined);
+  if ((m.capabilities || []).includes("mail:send") && !mailFields.length) err("/capabilities", "mail:send needs a settings field with x-mail-recipients: true; it says who gets the mail (spec/13, ctx.mail)");
+  for (const f of mailFields) {
+    if (f["x-mail-recipients"] !== true || !["textfield", "textarea"].includes(f.inputMethod)) err(m.settings, `x-mail-recipients on "${f.property}" must be true, on a textfield or textarea`);
+    if (!(m.capabilities || []).includes("mail:send")) err(m.settings, `"${f.property}" has x-mail-recipients, which needs the mail:send capability`);
+    note(m.settings, `sends mail to the addresses in "${f.property}"`);
   }
   // x-secret-egress (spec/07): which egress hosts a secret field's value may travel to
   if (m.settings && existsSync(join(dir, m.settings))) {

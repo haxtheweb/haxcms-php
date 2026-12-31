@@ -267,8 +267,8 @@ class HAXCMSPluginRender
      * @param string|\Closure $content the page content core would place, or a function that reads it: a page view
      *   with no plugin enabled then never reads it here
      * @param string $mode dynamic, preview or publish
-     * @return array|null null when no plugin runs (use core's output as it is); ['respond' => html] when a plugin
-     *   answered with a finished document; otherwise ['content' => ..., 'context' => ..., 'host' => ...] for finish().
+     * @return array|null null when no plugin runs (use core's output as it is); ['respond' => html, 'status' => int] when
+     *   a plugin answered with a finished document; otherwise ['content' => ..., 'context' => ..., 'host' => ...] for finish().
      */
     public static function start($site, $item, $content, $mode, $user = null, $noPage = false)
     {
@@ -294,7 +294,7 @@ class HAXCMSPluginRender
                 // a plugin answered with its own document: the page cache never keeps it
                 self::uncacheable();
                 HAXCMSPluginSystem::settle($h);
-                return ['respond' => $before['respond']];
+                return ['respond' => $before['respond'], 'status' => $before['status'] ?? 200];
             }
             if (is_array($before) && isset($before['subject']) && self::wellFormed($before['subject'])) {
                 $c = $before['subject'];

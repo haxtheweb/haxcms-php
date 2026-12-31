@@ -1,0 +1,6 @@
+{
+  "configure": [
+    { "property": "notify", "title": "Who gets mail", "inputMethod": "textfield", "x-mail-recipients": true },
+    { "property": "other", "title": "Something else", "inputMethod": "textfield" }
+  ]
+}

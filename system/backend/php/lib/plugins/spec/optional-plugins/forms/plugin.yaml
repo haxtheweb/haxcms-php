@@ -5,7 +5,7 @@ id: forms
 uuid: 0d5b7c3e-9a41-4f2d-8e67-b1c3f5a7092e
 title: Forms
 description: Makes forms people fill in on a page, and keeps what they send for the site's editors.
-version: 0.3.0
+version: 0.4.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 lifecycle: experimental
 category: content
@@ -24,9 +24,11 @@ datastores: config/datastores.yaml
 hookDefinitions: config/hooks.yaml   # forms.before.submit / forms.after.submit for other plugins
 openapi: config/openapi.yaml
 admin: config/admin.yaml
+settings: config/settings.schema.json
+settingsScope: site                 # each site says who hears about its forms
 tagPrefix: forms-
 staticCapable: false   # there is nobody to send to
-capabilities: ["site:read", "items:read", "userData:read", "userData:write", "visitors:identity"]
+capabilities: ["site:read", "items:read", "userData:read", "userData:write", "visitors:identity", "mail:send"]
 privacy:
   tracking: false
   categories: [functional]
