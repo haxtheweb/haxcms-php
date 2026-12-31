@@ -41,7 +41,6 @@ privacy:
   recipients: [{ setting: webhookUrl }]
 schedules:
   - id: prune                       # deletes feedback older than retentionDays
-    title: Delete old feedback
     cron: "17 3 * * *"
     handler: prune
 hooks:

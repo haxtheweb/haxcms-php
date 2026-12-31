@@ -107,7 +107,6 @@ class HarnessEntities {
     }));
   }
   public function shippedBy($type, $id) { return harness_rpc('entities.shippedBy', [$type, $id]); }
-  public function views() { return harness_rpc('entities.views', []); }
   public $deletes = [];
   // deletes and saves run in the harness right away (entity hooks, vetoes, stale checks) and report back
   public function delete($type, $id) {

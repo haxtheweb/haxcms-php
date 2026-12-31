@@ -31,6 +31,5 @@ hooks:
   - name: plugin.after.enable     # finds times already on the pages
 schedules:
   - id: publish
-    title: Publish and unpublish pages
     cron: "*/15 * * * *"
     handler: publishDue
