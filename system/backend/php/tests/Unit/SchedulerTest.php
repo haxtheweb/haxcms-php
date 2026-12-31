@@ -386,4 +386,93 @@ class SchedulerTest extends TestCase
         exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>&1', $out);
         $this->assertSame('asked for ' . $this->root, $this->job('site:x:y')['error'], implode("\n", $out));
     }
+
+    private function ask($method, $body = [], $lang = 'de')
+    {
+        HAXCMSPluginSystem::reset();
+        $_SERVER['HTTP_ACCEPT_LANGUAGE'] = $lang;
+        $before = $GLOBALS['HAXCMS_REAUTHENTICATION_TEST_CAPTURE'] ?? null;
+        $GLOBALS['HAXCMS_REAUTHENTICATION_TEST_CAPTURE'] = true;
+        try {
+            $handler = include dirname(__DIR__, 2) . '/lib/systemRoutes/v1/schedules.php';
+            $context = (object) ['method' => $method, 'body' => $body, 'routeSuffix' => 'v1/configuration/schedules', 'apiBasePath' => '/system/api/v1'];
+            $res = $handler($context);
+        } finally {
+            $GLOBALS['HAXCMS_REAUTHENTICATION_TEST_CAPTURE'] = $before;
+            unset($_SERVER['HTTP_ACCEPT_LANGUAGE']);
+        }
+        return [$res['status'], $res['body']['data'] ?? null];
+    }
+
+    private function named($id, $title = '')
+    {
+        $this->plugin($id, ['{ id: tidy, cron: "0 4 * * *", handler: tidy' . $title . ' }', '{ id: breaks, cron: "0 5 * * *", handler: breaks }'],
+            'public function tidy($ctx) { $this->note("tidy", $ctx); } public function breaks($ctx) { throw new RuntimeException("no luck"); }');
+        mkdir($this->root . "/dev-plugins/$id/registries/locales", 0775, true);
+        file_put_contents($this->root . "/dev-plugins/$id/registries/locales/de.json", json_encode(['plugin.title' => 'Benannt', 'plugin.schedules.0.title' => 'Altes löschen']));
+    }
+
+    /** SCH-16 */
+    public function testTheListPlansRunsNothingAndNamesJobsInTheReadersLanguage()
+    {
+        $this->site('one');
+        $this->named('sch-named', ', title: Delete old things');
+        [$status, $data] = $this->ask('GET');
+        $this->assertSame(200, $status);
+        // no way to finish an answer first on the command line
+        $this->assertSame(['signed-in', false, 'America/New_York'], [$data['start'], $data['behind'], $data['timeZone']]);
+        $this->assertMatchesRegularExpression('#^\*/5 \* \* \* \* php .+/scripts/run-schedules\.php\'?$#', $data['cronLine']);
+        $this->assertSame([], self::$runs);
+        [$tidy, $breaks] = $data['jobs'];
+        $this->assertSame(['site/one:sch-named:tidy', 'one', 'Benannt', 'Altes löschen'], [$tidy['key'], $tidy['siteTitle'], $tidy['pluginTitle'], $tidy['title']]);
+        $this->assertSame([null, null, 0], [$tidy['last'], $tidy['ok'], $tidy['fails']]);
+        $this->assertSame('breaks', $breaks['title']);
+        $this->assertStringNotContainsString('dev-plugins', json_encode($data));
+        $this->assertSame('Delete old things', $this->ask('GET', [], 'en')[1]['jobs'][0]['title']);
+        $this->assertSame('Delete old things', $this->ask('GET', [], '../../x')[1]['jobs'][0]['title']);
+    }
+
+    /** SCH-17 */
+    public function testOneJobRunsWhenAskedDueOrNotAndNoOther()
+    {
+        $this->site('one');
+        $this->named('sch-asked');
+        [$status, $data] = $this->ask('POST', ['job' => 'site/one:sch-asked:tidy']);
+        $this->assertSame([200, 'ran'], [$status, $data['outcome']]);
+        $this->assertSame(['tidy@id-one'], self::$runs);
+        $this->assertTrue($data['jobs'][0]['ok']);
+        $this->assertGreaterThan($data['jobs'][0]['last'], $data['jobs'][0]['next']);
+        $this->assertNull($data['jobs'][1]['last']);
+        [$status, $data] = $this->ask('POST', ['job' => 'site/one:sch-asked:breaks']);
+        $this->assertSame([200, 'failed', 'no luck', 1], [$status, $data['outcome'], $data['jobs'][1]['error'], $data['jobs'][1]['fails']]);
+        foreach (['site/one:sch-asked:other', '', 7, null] as $job) {
+            $this->assertSame(404, $this->ask('POST', ['job' => $job])[0]);
+        }
+        // someone is saving the site
+        $lock = SiteWriteLock::acquire($this->haxcms->loadSite('one'), 1);
+        $this->assertSame(409, $this->ask('POST', ['job' => 'site/one:sch-asked:tidy'])[0]);
+        SiteWriteLock::release($lock);
+    }
+
+    /** SCH-18 */
+    public function testARunThatIsGoingAnswersBusyAndHAXiamHasNoSuchRoutes()
+    {
+        $inside = null;
+        HAXCMSScheduler::registerJob('slow', '0 * * * *', function () use (&$inside) {
+            $inside = $this->ask('POST', ['job' => 'core:slow'])[0];
+        });
+        $this->assertSame('ran', $this->ask('POST', ['job' => 'core:slow'])[1]['outcome']);
+        $this->assertSame(409, $inside);
+        $this->haxcms->config->iam = true;
+        $this->assertSame(404, $this->ask('GET')[0]);
+        $this->assertSame(404, $this->ask('POST', ['job' => 'core:slow'])[0]);
+    }
+
+    /** SCH-19: only the superUser reads or runs them */
+    public function testTheRoutesAreForTheSuperUser()
+    {
+        require_once dirname(__DIR__, 2) . '/lib/systemRoutes/SystemRoutesMap.php';
+        $this->assertContains('v1/configuration/schedules', SystemRoutesMap::getSystemV1SuperUserReadRoutes());
+        $this->assertContains('v1/configuration/schedules/run', SystemRoutesMap::getSystemV1SuperUserRoutes());
+    }
 }

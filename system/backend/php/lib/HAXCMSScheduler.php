@@ -8,9 +8,9 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
  * registers, when they are due. Mirrors haxcms-nodejs src/lib/scheduler.js.
  *
  * Started after a request has been answered (afterRequest), or by system cron
- * through scripts/run-schedules.php. Nothing a visitor sends can start, choose
- * or see a job, and a page from the page cache never gets here
- * (bootstrapHAX.php).
+ * through scripts/run-schedules.php. Whoever runs this HAXcms can see the jobs
+ * and run one (systemRoutes/v1/schedules.php); nothing a visitor sends can, and
+ * a page from the page cache never gets here (bootstrapHAX.php).
  *
  * What is kept, in <systemConfig>/schedules/ (never in a site folder, so a
  * clone, an export or a published copy does not carry it):
@@ -152,8 +152,8 @@ class HAXCMSScheduler
         $add = function ($prefix, $site, array $schedules) use (&$out) {
             foreach ($schedules as $s) {
                 $out[$prefix . ':' . $s['plugin'] . ':' . $s['id']] = array('scope' => $site ? 'site' : 'system')
-                    + ($site ? array('site' => $site['name']) : array())
-                    + array('plugin' => $s['plugin'], 'job' => $s['id'], 'cron' => $s['cron'])
+                    + ($site ? array('site' => $site['name'], 'siteTitle' => $site['title']) : array())
+                    + array('plugin' => $s['plugin'], 'dir' => $s['dir'], 'job' => $s['id'], 'cron' => $s['cron'])
                     + (!empty($s['timeout']) ? array('timeout' => $s['timeout']) : array());
             }
         };
@@ -162,6 +162,7 @@ class HAXCMSScheduler
         foreach (self::sitesOf($haxcms, $root) as $site) {
             $manifest = self::readJson($site['directory'] . '/site.json');
             if (isset($manifest['id']) && is_scalar($manifest['id'])) {
+                $site['title'] = isset($manifest['title']) && is_scalar($manifest['title']) && (string) $manifest['title'] !== '' ? (string) $manifest['title'] : $site['name'];
                 $add($site['key'], $site, $schedules(array('siteDirectory' => $site['directory'], 'id' => (string) $manifest['id'])));
             }
         }
@@ -239,9 +240,10 @@ class HAXCMSScheduler
     /**
      * Run what is due. Never throws.
      * @param array $opts budget (ms after which no more jobs are started), most (jobs to start at most),
-     *   plan (read again which jobs there are), answer (called once this run has the lock)
+     *   plan (read again which jobs there are), answer (called once this run has the lock), only (run this job
+     *   and no other, due or not)
      * @return array ran and failed (job keys), left (how many wait for the next run), busy (another run was
-     *   going, or the state could not be kept)
+     *   going, or the state could not be kept), unknown (there is no job `only`)
      */
     public static function runDue($haxcms, array $opts = array())
     {
@@ -288,6 +290,7 @@ class HAXCMSScheduler
         }
         foreach ($state['jobs'] as &$job) {
             if (isset($job['started'])) {
+                $job['last'] = $job['started'];
                 unset($job['started']);
                 self::failed($job, $started, 'stopped before it finished');
             }
@@ -296,9 +299,15 @@ class HAXCMSScheduler
         if (!$fresh) {
             self::plan($haxcms, $state, $started);
         }
-        $waiting = array_keys(array_filter($state['jobs'], function ($job) use ($started) {
-            return $job['next'] <= $started;
-        }));
+        $only = isset($opts['only']) ? (string) $opts['only'] : null;
+        $waiting = $only !== null
+            ? (isset($state['jobs'][$only]) ? array($only) : array())
+            : array_keys(array_filter($state['jobs'], function ($job) use ($started) {
+                return $job['next'] <= $started;
+            }));
+        if ($only !== null && count($waiting) === 0) {
+            $result['unknown'] = true;
+        }
         usort($waiting, function ($a, $b) use ($state) {
             return $state['jobs'][$a]['next'] <=> $state['jobs'][$b]['next'];
         });
@@ -360,6 +369,71 @@ class HAXCMSScheduler
             $behind = $behind || self::now() - $job['next'] > self::LATE_MS;
         }
         return array('jobs' => $jobs, 'behind' => $behind);
+    }
+
+    /** The crontab line that runs the jobs here, or '' where there is no cron. */
+    private static function cronLine()
+    {
+        if (DIRECTORY_SEPARATOR === '\\') {
+            return '';
+        }
+        $script = dirname(__DIR__) . '/scripts/run-schedules.php';
+        $quoted = preg_match('#^[\w@+=:,./-]+$#D', $script) === 1 ? $script : "'" . str_replace(array("'", '%'), array("'\\''", '\%'), $script) . "'";
+        return '*/5 * * * * php ' . $quoted;
+    }
+
+    /**
+     * The jobs as the Scheduled jobs screen shows them. A plan that is out of
+     * date is made again first; no job is run.
+     * @param string $lang what plugins and their jobs are called in
+     */
+    public static function describe($haxcms, $lang = 'en')
+    {
+        $folder = self::folderOf($haxcms);
+        $kept = self::readJson("$folder/state.json");
+        if (self::readJson("$folder/due.json") === null || !isset($kept['plannedAt']) || self::now() - $kept['plannedAt'] >= self::PLAN_MS) {
+            self::runDue($haxcms, array('budget' => 0));
+        }
+        require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+        $start = self::isAutomatic($haxcms) ? (HAXCMSAnswerFirst::always() ? 'request' : 'signed-in') : 'cron';
+        $status = self::status($haxcms);
+        $titles = array();
+        $jobs = array();
+        foreach ($status['jobs'] as $job) {
+            $said = array('title' => '', 'jobs' => array());
+            if (isset($job['dir'])) {
+                if (!isset($titles[$job['dir']])) {
+                    $titles[$job['dir']] = HAXCMSPluginSystem::scheduleTitles($job['dir'], $lang);
+                }
+                $said = $titles[$job['dir']];
+            }
+            $jobs[] = array(
+                'key' => $job['key'],
+                'scope' => $job['scope'],
+                'site' => isset($job['site']) ? $job['site'] : '',
+                'siteTitle' => isset($job['siteTitle']) ? $job['siteTitle'] : '',
+                'plugin' => isset($job['plugin']) ? $job['plugin'] : '',
+                'pluginTitle' => $said['title'] !== '' ? $said['title'] : (isset($job['plugin']) ? $job['plugin'] : ''),
+                'job' => $job['job'],
+                'title' => !empty($said['jobs'][$job['job']]) ? $said['jobs'][$job['job']] : $job['job'],
+                'cron' => $job['cron'],
+                'next' => $job['next'],
+                'last' => isset($job['last']) ? $job['last'] : null,
+                'ok' => isset($job['ok']) ? $job['ok'] : null,
+                'ms' => isset($job['ms']) ? $job['ms'] : null,
+                'error' => isset($job['error']) ? $job['error'] : '',
+                'fails' => isset($job['fails']) ? $job['fails'] : 0,
+            );
+        }
+        return array(
+            // what starts them: any request once it is answered, only one from
+            // someone signed in, or only cron
+            'start' => $start,
+            'behind' => $status['behind'],
+            'timeZone' => date_default_timezone_get(),
+            'cronLine' => self::cronLine(),
+            'jobs' => $jobs,
+        );
     }
 
     /** Check once this request has been answered. Called for every request HAXcms handles itself. */
