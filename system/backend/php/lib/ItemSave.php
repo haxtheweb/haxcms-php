@@ -137,6 +137,46 @@ class ItemSave
             : self::asText($stored) === (string) $value;
     }
 
+    /**
+     * Refuse a parent the page can't have: one that is not in the site, the
+     * page itself or a page below it. The parent it already has is not checked.
+     */
+    public static function checkParent($items, $page, $parent)
+    {
+        if ($parent === null || $parent === OutlineUpkeep::parentOf($page)) {
+            return;
+        }
+        $byId = array();
+        foreach ($items as $item) {
+            $byId[$item->id] = $item;
+        }
+        if (!is_string($parent) || !isset($byId[$parent])) {
+            throw new ItemSaveException(400, 'parent must be a page in this site', 'parent');
+        }
+        $seen = array();
+        $id = $parent;
+        while ($id !== null && !isset($seen[$id])) {
+            if ($id === $page->id) {
+                throw new ItemSaveException(400, "A page can't be placed under itself or a page below it", 'parent');
+            }
+            $seen[$id] = true;
+            $id = isset($byId[$id]) ? OutlineUpkeep::parentOf($byId[$id]) : null;
+        }
+    }
+
+    /** Refuse an address another page has. The one the page has is not checked. */
+    public static function checkSlug($items, $page, $slug)
+    {
+        if (isset($page->slug) && $page->slug === $slug) {
+            return;
+        }
+        foreach ($items as $item) {
+            if ($item->id !== $page->id && isset($item->slug) && $item->slug === $slug) {
+                throw new ItemSaveException(409, 'Another page already has this address', 'slug');
+            }
+        }
+    }
+
     // the move, or null when the page stays where it is
     private static function planMove($items, $page, $changes)
     {
@@ -148,25 +188,8 @@ class ItemSave
             }
             $parent = $changes['parent'] === '' ? null : $changes['parent'];
         }
-        $byId = array();
-        foreach ($items as $item) {
-            $byId[$item->id] = $item;
-        }
         $moved = $parent !== $current;
-        if ($moved && $parent !== null) {
-            if (!isset($byId[$parent])) {
-                throw new ItemSaveException(400, 'parent must be a page in this site', 'parent');
-            }
-            $seen = array();
-            $id = $parent;
-            while ($id !== null && !isset($seen[$id])) {
-                if ($id === $page->id) {
-                    throw new ItemSaveException(400, "A page can't be placed under itself or a page below it", 'parent');
-                }
-                $seen[$id] = true;
-                $id = isset($byId[$id]) ? OutlineUpkeep::parentOf($byId[$id]) : null;
-            }
-        }
+        self::checkParent($items, $page, $parent);
         if ($moved && OutlineUpkeep::moveTooDeep($items, $page, $parent)) {
             throw new ItemSaveException(400, 'Pages can be nested at most 10 levels deep', 'parent', 'tooDeep');
         }
@@ -246,11 +269,7 @@ class ItemSave
                 if ($slug === '') {
                     throw new ItemSaveException(400, "slug can't be blank", $name);
                 }
-                foreach ($items as $item) {
-                    if ($item->id !== $page->id && isset($item->slug) && $item->slug === $slug) {
-                        throw new ItemSaveException(409, 'Another page already has this address', $name);
-                    }
-                }
+                self::checkSlug($items, $page, $slug);
             }
             $details[] = array('operation' => $field['operation'], $name => $value === null ? '' : $value);
         }
