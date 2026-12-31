@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "64062004116451a65e7ddc87362b1a734c8346cf",
+  "commit": "7991a4dd57f9d7142ac1b97fea30fe6b68e9502e",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -7935,7 +7935,7 @@
     "spec/03-tiers-and-enablement.md": "9a80fb922ef00c2cc6ab1f25e0d3e6efd695ef84bb4ddc078b0f0cee9da2521d",
     "spec/04-entities-data-upgrades.md": "9f7503114d78cfc0e9129b5fb65c5133ec9d4609b8b8d6a3f4adda0b694ba959",
     "spec/05-routes-and-security.md": "7b454768bd37e7f9f7bd5208ae92cc04f22e6443200af98bd4aaa4213c573700",
-    "spec/06-hooks-and-contracts.md": "a3c751d148594753d5b46a989a4d0e1a3184a90a70a84db12623c6794c3196a3",
+    "spec/06-hooks-and-contracts.md": "bdcc5ca20f920955abb989db1da6d0fe3ef7365116e26a7650e338f106dc5d9e",
     "spec/07-registries-settings-assets.md": "3affa33599fe9e0f73f53613b01e27a3decbf8d2007ade3731a7e967bd48ae45",
     "spec/08-capabilities-privacy.md": "106863e30ddc042df65fbbb60a52744fd1446e8938db584df9d082c639eb4b9b",
     "spec/09-packaging-tooling.md": "a6dd6e4679c83accfdd91cea3cff1755bee957e50bede95a556991e357a58ac4",
@@ -7945,7 +7945,7 @@
     "spec/13-backend-platform-contract.md": "28682530e5a2b149873c053160b4623d992afc7b2a5e3c6e38e2b07325b773a2",
     "spec/14-deployment-targets.md": "e5502403a7f18e7c6b262e6958357140ef9277a701df5060566067668dbcbf3e",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "48bf2ac694771b5facc8b1e95d949fb7e30a47192c23df202a851b5f3ce674dd",
+    "spec/CHANGELOG.md": "b51ea7ea1b73e4f22bc59c7dd3f9f62cd5ae88a75bb77b3cdc6cd1271aa3906e",
     "spec/GAPS.md": "44f227576abb1b8a690e738be6e23286e2c0d4446117637128c9acb9104f797d",
     "spec/README.md": "b35fb593f4e6af79eb42c2cb0e63a05c873343c13d12dfd17815e02b3bdc15eb"
   }

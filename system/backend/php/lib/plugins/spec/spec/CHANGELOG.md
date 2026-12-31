@@ -14,6 +14,11 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Render hooks on search and tags (0.1.0 draft)
+- Change: spec/06 (An address with no page). The render hooks now run on `x/displays/search`, `x/displays/tags` and the other addresses the front end draws itself, with `page: null` and empty `content`. An announcement or the site's own CSS was missing when one was opened by its address (https://github.com/haxtheweb/issues/issues/3596).
+- Upgrade recipe: a render hook that reads `ctx.subject.page` returns early when it is null. Every plugin here already did.
+- Fixture: each backend's own page view test (haxcms-nodejs `plugin-render-live.test.cjs`, haxcms-php `PluginRenderTest.php`).
+
 ### Adding to a page is not overwriting it (0.1.0 draft)
 - Change: spec/13 (Calling). The log says when a later plugin overwrites a field an earlier one set. In a `render.*` hook it no longer says so for `content`, which every plugin changes in turn, or for `head` and `body` when what was there is still there: with Glossary and Page feedback both on, it was two lines for every page view (https://github.com/haxtheweb/issues/issues/3596).
 - Upgrade recipe: nothing for a plugin. A backend with an engine of its own applies the same rule (`buildsOn` in `harness/memory-backend.mjs`).
