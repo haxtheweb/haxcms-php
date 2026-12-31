@@ -407,7 +407,7 @@ class SchedulerTest extends TestCase
     private function named($id, $title = '')
     {
         $this->plugin($id, ['{ id: tidy, cron: "0 4 * * *", handler: tidy' . $title . ' }', '{ id: breaks, cron: "0 5 * * *", handler: breaks }'],
-            'public function tidy($ctx) { $this->note("tidy", $ctx); } public function breaks($ctx) { throw new RuntimeException("no luck"); }');
+            'public function tidy($ctx) { $this->note("tidy", $ctx); } public function breaks($ctx) { throw new RuntimeException("no luck in /srv/hax/x.json"); }');
         mkdir($this->root . "/dev-plugins/$id/registries/locales", 0775, true);
         file_put_contents($this->root . "/dev-plugins/$id/registries/locales/de.json", json_encode(['plugin.title' => 'Benannt', 'plugin.schedules.0.title' => 'Altes löschen']));
     }
@@ -421,7 +421,8 @@ class SchedulerTest extends TestCase
         $this->assertSame(200, $status);
         // no way to finish an answer first on the command line
         $this->assertSame(['signed-in', false, 'America/New_York'], [$data['start'], $data['behind'], $data['timeZone']]);
-        $this->assertMatchesRegularExpression('#^\*/5 \* \* \* \* php .+/scripts/run-schedules\.php\'?$#', $data['cronLine']);
+        $this->assertStringStartsWith('*/5 * * * * php /path/to/haxcms/', $data['cronLine']);
+        $this->assertStringNotContainsString($this->root, json_encode($data, JSON_UNESCAPED_SLASHES));
         $this->assertSame([], self::$runs);
         [$tidy, $breaks] = $data['jobs'];
         $this->assertSame(['site/one:sch-named:tidy', 'one', 'Benannt', 'Altes löschen'], [$tidy['key'], $tidy['siteTitle'], $tidy['pluginTitle'], $tidy['title']]);
@@ -444,7 +445,7 @@ class SchedulerTest extends TestCase
         $this->assertGreaterThan($data['jobs'][0]['last'], $data['jobs'][0]['next']);
         $this->assertNull($data['jobs'][1]['last']);
         [$status, $data] = $this->ask('POST', ['job' => 'site/one:sch-asked:breaks']);
-        $this->assertSame([200, 'failed', 'no luck', 1], [$status, $data['outcome'], $data['jobs'][1]['error'], $data['jobs'][1]['fails']]);
+        $this->assertSame([200, 'failed', 'no luck in [path]', 1], [$status, $data['outcome'], $data['jobs'][1]['error'], $data['jobs'][1]['fails']]);
         foreach (['site/one:sch-asked:other', '', 7, null] as $job) {
             $this->assertSame(404, $this->ask('POST', ['job' => $job])[0]);
         }

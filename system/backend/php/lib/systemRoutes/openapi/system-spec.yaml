@@ -5708,7 +5708,7 @@ components:
               description: The time zone the schedules are read in
             cronLine:
               type: string
-              description: The crontab line that runs the jobs here; empty where there is no cron
+              description: The crontab line that runs the jobs, with /path/to/haxcms for the folder; empty where there is no cron
             outcome:
               type: string
               enum: [ran, failed, skipped]

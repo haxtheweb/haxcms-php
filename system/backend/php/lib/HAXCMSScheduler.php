@@ -1,6 +1,7 @@
 <?php
 include_once dirname(__FILE__) . '/HAXCMSCron.php';
 include_once dirname(__FILE__) . '/AnswerFirst.php';
+include_once dirname(__FILE__) . '/ClientErrorMessage.php';
 include_once dirname(__FILE__) . '/SiteWriteLock.php';
 /**
  * The scheduler (haxtheweb/issues#3581): runs the jobs plugins declare in
@@ -371,15 +372,14 @@ class HAXCMSScheduler
         return array('jobs' => $jobs, 'behind' => $behind);
     }
 
-    /** The crontab line that runs the jobs here, or '' where there is no cron. */
+    /**
+     * The crontab line that runs the jobs here, or '' where there is no cron.
+     * Security (SEC-ROUTE): no answer names the server's folders, so whoever
+     * adds the line puts theirs in.
+     */
     private static function cronLine()
     {
-        if (DIRECTORY_SEPARATOR === '\\') {
-            return '';
-        }
-        $script = dirname(__DIR__) . '/scripts/run-schedules.php';
-        $quoted = preg_match('#^[\w@+=:,./-]+$#D', $script) === 1 ? $script : "'" . str_replace(array("'", '%'), array("'\\''", '\%'), $script) . "'";
-        return '*/5 * * * * php ' . $quoted;
+        return DIRECTORY_SEPARATOR === '\\' ? '' : '*/5 * * * * php /path/to/haxcms/system/backend/php/scripts/run-schedules.php';
     }
 
     /**
@@ -421,7 +421,7 @@ class HAXCMSScheduler
                 'last' => isset($job['last']) ? $job['last'] : null,
                 'ok' => isset($job['ok']) ? $job['ok'] : null,
                 'ms' => isset($job['ms']) ? $job['ms'] : null,
-                'error' => isset($job['error']) ? $job['error'] : '',
+                'error' => isset($job['error']) ? HAXCMSClientErrorMessage::detail($job['error']) : '',
                 'fails' => isset($job['fails']) ? $job['fails'] : 0,
             );
         }
