@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "Adamlaryň sahypada doldurýan formalaryny döredýär we iberilenleri saýtyň redaktorlary üçin saklaýar.",
+  "settings.notify.title": "Täze jogaplar barada e-poçta iber",
+  "settings.notify.description": "Otur bilen bölünen salgylar. Hersi baglanyşykly gysga habar alýar, jogaplary hiç haçan almaýar. Bu HAX üçin e-poçta sazlanandan soň işleýär",
   "admin.panel.title": "Formalar",
   "admin.panel.group": "Mazmun",
   "dashboard.forms-menu.label": "Formalar"

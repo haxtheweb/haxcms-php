@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularis",
   "plugin.description": "Crea formularis que la gent omple en una pàgina i desa el que envien per a qui edita el lloc.",
+  "settings.notify.title": "Avisa dels nous enviaments per correu a",
+  "settings.notify.description": "Adreces separades per comes. Cadascuna rep una nota breu amb un enllaç, mai les respostes. Funciona quan el correu està configurat per a aquest HAX",
   "admin.panel.title": "Formularis",
   "admin.panel.group": "Contingut",
   "dashboard.forms-menu.label": "Formularis"

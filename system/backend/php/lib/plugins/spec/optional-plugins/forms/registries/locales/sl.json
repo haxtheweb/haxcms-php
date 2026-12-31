@@ -1,6 +1,8 @@
 {
   "plugin.title": "Obrazci",
   "plugin.description": "Ustvarja obrazce, ki jih ljudje izpolnijo na strani, in hrani poslano za urednike spletnega mesta.",
+  "settings.notify.title": "Pošlji e-pošto o novih odgovorih na",
+  "settings.notify.description": "Naslovi, ločeni z vejicami. Vsak prejme kratko sporočilo s povezavo, nikoli odgovorov. Deluje, ko je e-pošta nastavljena za ta HAX",
   "admin.panel.title": "Obrazci",
   "admin.panel.group": "Vsebina",
   "dashboard.forms-menu.label": "Obrazci"

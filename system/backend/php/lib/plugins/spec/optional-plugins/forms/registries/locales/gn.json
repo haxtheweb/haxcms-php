@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulario-kuéra",
   "plugin.description": "Ojapo formulario tapichakuéra omyenyhẽva kuatiaroguépe, ha oñongatu omondóva tenda moheñoihára-kuérape.",
+  "settings.notify.title": "Emondo ñanduti vevére mbohovái pyahu",
+  "settings.notify.description": "Kundaharape, koma rupive ojeheja. Peteĩteĩ ohupyty mbykymi marandu joaju ndive, araka'eve mbohovái. Omba'apo oñemboheko rire ñanduti veve ko HAX-pe g̃uarã",
   "admin.panel.title": "Formulario-kuéra",
   "admin.panel.group": "Tetepy",
   "dashboard.forms-menu.label": "Formulario-kuéra"

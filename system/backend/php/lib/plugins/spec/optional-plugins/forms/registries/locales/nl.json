@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulieren",
   "plugin.description": "Maakt formulieren die mensen op een pagina invullen en bewaart wat ze sturen voor de redactie van de site.",
+  "settings.notify.title": "Nieuwe inzendingen e-mailen naar",
+  "settings.notify.description": "Adressen, gescheiden door komma's. Elk adres krijgt een kort bericht met een link, nooit de antwoorden. Werkt zodra e-mail is ingesteld voor deze HAX",
   "admin.panel.title": "Formulieren",
   "admin.panel.group": "Inhoud",
   "dashboard.forms-menu.label": "Formulieren"

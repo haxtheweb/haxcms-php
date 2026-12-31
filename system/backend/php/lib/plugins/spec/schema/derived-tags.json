@@ -2,6 +2,7 @@
   "needs-server": "staticCapable is false or the plugin has routes",
   "runs-commands": "exec:run capability",
   "sends-data-out": "network:egress capability",
+  "sends-mail": "mail:send capability (to addresses an admin saves in its settings)",
   "stores-secrets": "settings:secret capability",
   "injects-output": "output:inject capability",
   "writes-files": "output:managedFiles capability",

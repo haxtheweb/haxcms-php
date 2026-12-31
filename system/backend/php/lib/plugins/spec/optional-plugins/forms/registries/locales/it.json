@@ -1,6 +1,8 @@
 {
   "plugin.title": "Moduli",
   "plugin.description": "Crea moduli da compilare in una pagina e conserva ciò che viene inviato per chi modifica il sito.",
+  "settings.notify.title": "Avvisa dei nuovi invii via email",
+  "settings.notify.description": "Indirizzi separati da virgole. Ognuno riceve una breve nota con un link, mai le risposte. Funziona quando l'email è configurata per questo HAX",
   "admin.panel.title": "Moduli",
   "admin.panel.group": "Contenuto",
   "dashboard.forms-menu.label": "Moduli"

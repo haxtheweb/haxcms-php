@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularoj",
   "plugin.description": "Faras formularojn, kiujn homoj plenigas en paĝo, kaj konservas la senditaĵojn por la redaktantoj de la retejo.",
+  "settings.notify.title": "Sendi retpoŝton pri novaj respondoj al",
+  "settings.notify.description": "Adresoj, disigitaj per komoj. Ĉiu ricevas mallongan noton kun ligilo, neniam la respondojn. Funkcias post kiam retpoŝto estas agordita por ĉi tiu HAX",
   "admin.panel.title": "Formularoj",
   "admin.panel.group": "Enhavo",
   "dashboard.forms-menu.label": "Formularoj"

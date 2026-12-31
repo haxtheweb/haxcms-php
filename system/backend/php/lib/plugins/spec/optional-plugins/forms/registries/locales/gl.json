@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularios",
   "plugin.description": "Crea formularios que a xente enche nunha páxina e garda o que envían para quen edita o sitio.",
+  "settings.notify.title": "Avisar por correo dos novos envíos a",
+  "settings.notify.description": "Enderezos separados por comas. Cada un recibe unha nota breve cunha ligazón, nunca as respostas. Funciona cando o correo está configurado para este HAX",
   "admin.panel.title": "Formularios",
   "admin.panel.group": "Contido",
   "dashboard.forms-menu.label": "Formularios"

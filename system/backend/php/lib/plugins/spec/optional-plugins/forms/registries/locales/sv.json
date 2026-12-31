@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulär",
   "plugin.description": "Gör formulär som folk fyller i på en sida och sparar det de skickar för webbplatsens redaktörer.",
+  "settings.notify.title": "Skicka e-post om nya svar till",
+  "settings.notify.description": "Adresser, åtskilda med kommatecken. Var och en får ett kort meddelande med en länk, aldrig svaren. Fungerar när e-post är inställd för denna HAX",
   "admin.panel.title": "Formulär",
   "admin.panel.group": "Innehåll",
   "dashboard.forms-menu.label": "Formulär"

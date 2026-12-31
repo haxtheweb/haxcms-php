@@ -1,6 +1,8 @@
 {
   "plugin.title": "Mafomu",
   "plugin.description": "Inogadzira mafomu anozadzwa nevanhu papeji, uye inochengetera vapepeti vesaiti zvavanotumira.",
+  "settings.notify.title": "Tumira email yemhinduro itsva ku",
+  "settings.notify.description": "Makero, akaparadzaniswa nemakoma. Imwe neimwe inowana tsamba pfupi rine link, kwete mhinduro. Inoshanda kana email yagadzirirwa HAX iyi",
   "admin.panel.title": "Mafomu",
   "admin.panel.group": "Zvirimo",
   "dashboard.forms-menu.label": "Mafomu"

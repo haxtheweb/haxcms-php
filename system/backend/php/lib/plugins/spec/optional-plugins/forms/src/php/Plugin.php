@@ -37,8 +37,28 @@ class FormsPlugin {
   private function size($v) { return mb_strlen($v, 'UTF-8'); }
   private function cut($v, $most) { return mb_substr($v, 0, $most, 'UTF-8'); }
   private function isEditor($user) { return is_array($user) && (bool) array_intersect(['admin', 'editor'], $user['roles'] ?? []); }
+  /**
+   * Email the addresses in the settings that something was sent (ctx->mail, spec/13 section 4b).
+   * Security (private): the message says which form and page, never who sent it or what they said; that stays on the site.
+   */
+  private function tell($ctx, $form, $page) {
+    if ($this->text($ctx->settings['notify'] ?? '') === '' || !isset($ctx->mail)) { return; }
+    try {
+      $at = $page && is_string($page['slug'] ?? null) && $page['slug'] !== '' ? $ctx->mail->link($page['slug']) : '';
+      $lines = ['Someone sent the form "' . $this->inLine($form['title']) . '"' . ($page ? ' on the page "' . $this->inLine($this->text($page['title'] ?? null) ?: $page['id']) . '"' : '') . '.'];
+      if ($at !== '') { $lines[] = $at; }
+      array_push($lines, '', 'To read it, open your site, then Site Settings, Forms:', $ctx->mail->link(), '', 'The answers are not in this message. They stay on your site.', '', 'You get this because your address is in the settings of Forms on this site.');
+      $r = $ctx->mail->send(['to' => ['setting' => 'notify'], 'subject' => 'New submission: ' . $this->inLine($form['title']), 'text' => implode("\n", $lines)]);
+      if (!empty($r['reason'])) { $ctx->log->warn("nobody was emailed about a submission ({$r['reason']})"); }
+    } catch (\Throwable $e) {
+      // it is kept by now: the person who sent it is never told it failed
+      $ctx->log->warn('nobody was emailed about a submission: ' . $e->getMessage());
+    }
+  }
   /** Plain text: one kind of line break, no control characters. Markup is kept as the text it is. */
   private function clean($v) { return $this->text(is_string($v) ? preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', preg_replace('/\r\n?/', "\n", $v)) : $v); }
+  /** Someone else's words on one line of a message, and not too many of them. */
+  private function inLine($v) { return $this->cut(preg_replace('/(?:[\x00-\x20\x7F]|\x{2028}|\x{2029})+/u', ' ', $v), 60); }
   private function isDay($v) { return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $v, $m) === 1 && (int) $m[1] > 0 && checkdate((int) $m[2], (int) $m[3], (int) $m[1]); }
   private function isoOf($ms) { return gmdate('Y-m-d\TH:i:s', intdiv($ms, 1000)) . sprintf('.%03dZ', $ms % 1000); }
   private function msOf($iso) { $at = strtotime((string) $iso); return $at === false ? 0 : $at * 1000 + (int) substr((string) $iso, 20, 3); }
@@ -444,6 +464,7 @@ class FormsPlugin {
     $this->change($ctx, $forms, function ($list) use (&$stored, $item) { $stored = count($list) < self::MAX_KEPT; return $stored ? array_merge($list, [$item]) : $list; });
     if (!$stored) { return $full; }
     $ctx->hooks->fire('forms.after.submit', ['id' => $item['id'], 'at' => $item['at']] + $subject);
+    $this->tell($ctx, $form, $page);
     return ['received' => true];
   }
   /**

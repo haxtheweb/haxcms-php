@@ -1,6 +1,8 @@
 {
   "plugin.title": "טפסים",
   "plugin.description": "יוצר טפסים שממלאים בדף, ושומר את מה שנשלח עבור עורכי האתר.",
+  "settings.notify.title": "שליחת אימייל על תשובות חדשות אל",
+  "settings.notify.description": "כתובות מופרדות בפסיקים. כל אחת מקבלת הודעה קצרה עם קישור, לעולם לא את התשובות. פועל לאחר שהאימייל הוגדר עבור HAX זה",
   "admin.panel.title": "טפסים",
   "admin.panel.group": "תוכן",
   "dashboard.forms-menu.label": "טפסים"

@@ -447,6 +447,16 @@ export async function extractArchiveEntries(source, wanted, opts = {}) {
   });
 }
 
+// ---- mail (spec/13, ctx.mail) ----
+const MAIL_ADDRESS = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+const isMailAddress = (v) => typeof v === "string" && v.length <= 254 && MAIL_ADDRESS.test(v);
+const MAIL_MAX = { recipients: 10, subject: 300, text: 50000 };
+/** The addresses in a settings value (separated by commas, semicolons, spaces or lines), each once, and the first that is none. */
+export function mailAddresses(value) {
+  const list = [...new Set((typeof value === "string" ? value : "").split(/[ \t\r\n,;]+/).filter((x) => x !== ""))];
+  return { list, wrong: list.find((x) => !isMailAddress(x)) ?? null, many: list.length > MAIL_MAX.recipients };
+}
+
 // implements entries are a name or { name, accepts }
 // a region record (spec/13, region records; the same rules core's region storage keeps): an id core accepts, the
 // fields a region has, a title, which region it goes in and who sees it. Returns what is wrong, or null.
@@ -631,6 +641,9 @@ export class MemoryBackend {
     this.rate = new Map(); // "<operation>|<client>" -> { start, count } for anonymous calls (spec/05)
     this.execCalls = [];
     this.fetchCalls = [];
+    // ctx.mail: whether this deployment can send (a case's run.mail), and what was handed over to be sent
+    this.mailReady = false;
+    this.mailSent = [];
     this.fetchFakes = {};
     this.execFakes = {};
     // the sites of this HAXcms, for ctx.sites (a case's run.sites)
@@ -1301,12 +1314,55 @@ export class MemoryBackend {
   // ---- settings (spec/13 section 7) ----
   // where a backend writes a plugin's saved settings (its record, and any secrets); the reference keeps them in memory
   // and names the file. Called between config.before.save and config.after.save.
+  // ---- ctx.mail (spec/13): core sends; a plugin says what, and which of its settings holds the addresses ----
+  /** Whether mail can go out here at all. A host answers for its own mail service. */
+  mailIsReady() { return this.mailReady === true; }
+  /** This site's address on the install that sends (never the request's), with a trailing slash. A host answers. */
+  mailBase() { return `https://haxcms.example.invalid/${this.site ? `sites/${this.site.name}/` : ""}`; }
+  /** One message handed over: { plugin, to, subject, text, replyTo }. It is sent after the response, never during it. */
+  deliverMail(message) { this.mailSent.push(message); }
+  mailAvailableTo(p) { return (p.manifest.capabilities || []).includes("mail:send") && this.mailIsReady(); }
+  mailLinkFor(p, path) {
+    if (!this.mailAvailableTo(p)) return "";
+    const rest = String(path ?? "").replace(/^\/+/, "");
+    return this.mailBase() + (/^[A-Za-z0-9/_-]*$/.test(rest) ? rest : "");
+  }
+  /**
+   * Security: recipients are named by a setting an admin saved (a field with x-mail-recipients), never given as
+   * addresses, so nothing a visitor sends can choose where the install's mail goes. From belongs to the install.
+   * Answers { queued } and, when nothing was, a reason: off | recipient | refused.
+   */
+  sendMailFor(p, message) {
+    if (!(p.manifest.capabilities || []).includes("mail:send")) throw new Error(`${p.id} needs the mail:send capability to send mail`);
+    const m = message && typeof message === "object" ? message : {};
+    const setting = m.to && typeof m.to === "object" ? m.to.setting : undefined;
+    if (!p.form.some((f) => f.property === setting && f["x-mail-recipients"] === true)) throw new Error(`${p.id}: mail goes to { setting }, a settings field with x-mail-recipients`);
+    if (!this.mailIsReady()) return { queued: 0, reason: "off" };
+    const { list, wrong, many } = mailAddresses(this.effectiveSettings(p)[setting]);
+    if (!list.length || wrong !== null || many) return { queued: 0, reason: "recipient" };
+    const subject = typeof m.subject === "string" ? m.subject : "";
+    const text = typeof m.text === "string" ? m.text.replace(/\r\n?/g, "\n") : "";
+    const replyTo = m.replyTo === undefined || m.replyTo === null || m.replyTo === "" ? "" : m.replyTo;
+    // a line break in a subject or address could add a header, so it is refused, never cleaned
+    if (!/[^ ]/.test(subject) || /[\u0000-\u001f\u007f\u2028\u2029]/.test(subject) || Buffer.byteLength(subject) > MAIL_MAX.subject || !/[^ \t\n]/.test(text) || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(text) || Buffer.byteLength(text) > MAIL_MAX.text || (replyTo !== "" && !isMailAddress(replyTo))) return { queued: 0, reason: "refused" };
+    const mail = list.map((to) => ({ plugin: p.id, to, subject, text, replyTo }));
+    // what an atomic operation says is only true once it is kept
+    if (this.currentTx && this.currentTx.atomic) this.currentTx.__mail.push(...mail); else for (const one of mail) this.deliverMail(one);
+    return { queued: mail.length };
+  }
   async persistConfig(p) {
     // the plugin's record (spec/03): one JSON document per plugin in the system config folder
     if (!this.tracesFiles) this.trace("write", { scope: "system", path: `plugins/${p.id}.json` });
   }
   async saveConfig(id, values) {
     const p = this.get(id);
+    // an address with a typo would only show as mail that never comes
+    for (const f of p.form) {
+      if (f["x-mail-recipients"] !== true || !Object.hasOwn(values, f.property)) continue;
+      const { wrong, many } = mailAddresses(values[f.property]);
+      if (wrong !== null) return { status: 422, body: { error: `${[...wrong].slice(0, 60).join("")} is not an email address` } };
+      if (many) return { status: 422, body: { error: `Use at most ${MAIL_MAX.recipients} email addresses` } };
+    }
     const subject = { plugin: id, scope: "system", values: { ...p.settings, ...values } };
     const before = await this.fire("config.before.save", subject, { previous: { ...p.settings }, configOf: id });
     if (before.veto) return { status: before.veto.status || 409, body: { error: before.veto.message } };
@@ -1502,6 +1558,8 @@ export class MemoryBackend {
       log: Object.fromEntries(["info", "warn", "error"].map((level) => [level, (message, data) => backend.log.push({ level, plugin: p.id, message, data })])),
       fetch: async (url, init = {}) => backend.fetchFor(p, url, init, call),
       config: { save: async (values) => backend.saveConfig(p.id, values) },
+      // mail through core (spec/13), to addresses an admin saved in the plugin's own settings and no others
+      mail: { available: async () => backend.mailAvailableTo(p), link: async (path = "") => backend.mailLinkFor(p, path), send: async (message) => backend.sendMailFor(p, message) },
       // the only sanctioned way to run a process (spec/13): commands outside the exec list are refused
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
       // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
@@ -2124,6 +2182,7 @@ export class MemoryBackend {
     const op = opName || (String(origin).startsWith("operation:") ? String(origin).slice("operation:".length) : undefined);
     const snap = atomic ? { records: structuredClone(this.records), memory: new Map([...this.memory].map(([k, v]) => [k, structuredClone(v)])), revs: new Map(this.revs), managed: new Map(this.managed), files: new Map() } : null;
     Object.defineProperty(tx, "__snap", { value: snap, enumerable: false });
+    Object.defineProperty(tx, "__mail", { value: [], enumerable: false });
     this.currentTx = tx;
     const rollBack = async (message, status) => {
       // restored in place: ctx objects made earlier hold references to these
@@ -2156,6 +2215,7 @@ export class MemoryBackend {
       const sent = typeof statusOf === "function" ? Number(statusOf(result)) || undefined : undefined;
       this.trace("response", { op, status: sent || (tx.ok ? 200 : (end.veto && end.veto.status) || 409) });
       const traced = tx.__trace ? tx.__trace.length : 0;
+      for (const one of tx.__mail) this.deliverMail(one);
       await this.fire("transaction.after.end", tx, { transaction: tx });
       this.exportTrace(tx, traced);
       return result;
@@ -2245,6 +2305,9 @@ export class MemoryBackend {
             return true;
           }
           case "hooks.fire": return ctx.hooks.fire(a, b, c || {});
+          case "mail.available": return ctx.mail.available();
+          case "mail.link": return ctx.mail.link(a);
+          case "mail.send": return ctx.mail.send(a);
           case "sites.list": return ctx.sites.list();
           case "sites.get": return ctx.sites.get(a);
           case "sites.content": return ctx.sites.content(a, b);

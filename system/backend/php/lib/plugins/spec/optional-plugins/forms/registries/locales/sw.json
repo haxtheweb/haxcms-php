@@ -1,6 +1,8 @@
 {
   "plugin.title": "Fomu",
   "plugin.description": "Hutengeneza fomu ambazo watu hujaza kwenye ukurasa, na huhifadhi wanachotuma kwa wahariri wa tovuti.",
+  "settings.notify.title": "Tuma barua pepe ya majibu mapya kwa",
+  "settings.notify.description": "Anwani, zikitenganishwa kwa koma. Kila moja hupokea ujumbe mfupi wenye kiungo, kamwe si majibu. Hufanya kazi barua pepe ikishawekwa kwa HAX hii",
   "admin.panel.title": "Fomu",
   "admin.panel.group": "Maudhui",
   "dashboard.forms-menu.label": "Fomu"

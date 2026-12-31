@@ -1,6 +1,8 @@
 {
   "plugin.title": "ফর্ম",
   "plugin.description": "পাতায় পূরণ করার ফর্ম বানায়, আর যা পাঠানো হয় তা সাইটের সম্পাদকদের জন্য রাখে।",
+  "settings.notify.title": "নতুন জমার খবর ইমেইলে পাঠান",
+  "settings.notify.description": "কমা দিয়ে আলাদা করা ঠিকানা। প্রত্যেকে একটি লিংকসহ ছোট বার্তা পায়, উত্তরগুলো কখনও নয়। এই HAX-এর জন্য ইমেইল সেট আপ হলে কাজ করে",
   "admin.panel.title": "ফর্ম",
   "admin.panel.group": "কনটেন্ট",
   "dashboard.forms-menu.label": "ফর্ম"

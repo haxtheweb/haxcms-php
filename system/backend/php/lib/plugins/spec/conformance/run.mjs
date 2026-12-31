@@ -51,6 +51,7 @@ async function runCase(c) {
   backend.execFakes = r.exec || {};
   backend.fetchFakes = r.fetch || {};
   backend.otherSites = r.sites || [];
+  backend.mailReady = r.mail === true;
   backend.urlAliases = r.urlAliases || [];
   // run.uploads: { <handle>: <base64> } saved to files the way core saves an upload (as harness/run-cases.mjs does)
   for (const [id, b64] of Object.entries(r.uploads || {})) {

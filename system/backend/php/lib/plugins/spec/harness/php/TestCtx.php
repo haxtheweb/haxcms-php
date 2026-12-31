@@ -152,6 +152,16 @@ class PluginTestUpload {
   }
 }
 
+// ctx->mail: records what was sent; the rules for addresses and text are the engine's, run in the plugin's cases
+class PluginTestMail {
+  public $sent = [];
+  private $ready;
+  public function __construct($ready) { $this->ready = $ready; }
+  public function available() { return $this->ready; }
+  public function link($path = '') { return $this->ready ? 'https://example.org/' . ltrim((string) $path, '/') : ''; }
+  public function send($message) { if (!$this->ready) { return ['queued' => 0, 'reason' => 'off']; } $this->sent[] = $message; return ['queued' => 1]; }
+}
+
 class PluginTestArchive {
   public $siteDir = null;
   const MAX_ENTRY_BYTES = 1073741824;
@@ -280,7 +290,7 @@ class PluginTestContracts {
 
 class PluginTestCtx {
   public $entityType = null; public $subject; public $previous; public $request; public $settings; public $haxcms; public $plugin; public $site; public $user; public $visitor = null;
-  public $archive; public $upload; public $contracts; public $sites; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
+  public $archive; public $upload; public $contracts; public $sites; public $mail; public $transaction; public $storage; public $package; public $log; public $hooks; public $entities; public $config; public $plugins; public $assets; public $files; public $warnings = [];
   public $fetchCalls = []; public $execCalls = [];
   private $enabled; private $nowMs; private $egress; private $fetchFakes; private $execAllowed; private $execFakes;
 
@@ -288,7 +298,7 @@ class PluginTestCtx {
    * @param array $o  pluginDir, pluginId, capabilities, egress, exec (allowed commands); and for the call:
    *   settings, subject, previous, entityType, stores, packageStores, records, listedPages, managedFiles,
    *   hooks (handlers), contracts (handlers), fetch (fakes by URL, URL without query, or host),
-   *   execFakes (by command), now (ms), site, user, enabled (active plugin ids), haxcmsVersion
+   *   mail (true: mail can be sent; $ctx->mail->sent has what was), execFakes (by command), now (ms), site, user, enabled (active plugin ids), haxcmsVersion
    */
   public function __construct($o = []) {
     $pluginId = $o['pluginId'] ?? 'plugin';
@@ -316,6 +326,7 @@ class PluginTestCtx {
     $this->hooks = new PluginTestHooks($o['hooks'] ?? []);
     $this->contracts = new PluginTestContracts($o['contracts'] ?? []);
     $this->sites = new PluginTestSites($o['sites'] ?? [], $o['siteContent'] ?? []);
+    $this->mail = new PluginTestMail(!empty($o['mail']));
     $this->archive = new PluginTestArchive();
     $this->upload = new PluginTestUpload();
     $this->config = new PluginTestConfig($this);

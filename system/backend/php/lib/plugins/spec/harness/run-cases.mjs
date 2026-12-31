@@ -66,6 +66,7 @@ async function runCase(c, runtime) {
   backend.caseDir = dir;
   backend.fetchFakes = r.fetch || {};
   backend.otherSites = r.sites || [];
+  backend.mailReady = r.mail === true;
   // run.uploads: { <handle>: <base64> } saved to files the way core saves an upload, so input.files can carry
   // { name, upload: <handle> } as a real backend hands it (haxtheweb/issues/3493)
   for (const [id, b64] of Object.entries(r.uploads || {})) {
@@ -101,6 +102,10 @@ for (const f of files) {
     if (targetArg && c.run.target && c.run.target !== targetArg) continue;
     // a backend's adapter lists the newer options it can set up (export const supports); a case that needs another
     // one is reported as not run, so a backend released before the option doesn't fail for it
+    if (c.run.mail !== undefined && backendFactory && !(backendFactory.supports || []).includes("mail")) {
+      notRun.push({ id: c.id, reason: "this backend's adapter cannot set up mail (ctx.mail)" });
+      continue;
+    }
     if (c.run.hasUrl === false && backendFactory && !(backendFactory.supports || []).includes("hasUrl")) {
       notRun.push({ id: c.id, reason: "this backend's adapter cannot set up a site with no address (hasUrl)" });
       continue;

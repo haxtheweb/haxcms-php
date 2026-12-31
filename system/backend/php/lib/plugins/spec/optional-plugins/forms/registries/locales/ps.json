@@ -1,6 +1,8 @@
 {
   "plugin.title": "فورمې",
   "plugin.description": "هغه فورمې جوړوي چې خلک یې په پاڼه کې ډکوي، او لېږل شوي د سایټ سمونګرو ته ساتي.",
+  "settings.notify.title": "د نویو ځوابونو برېښنالیک ولېږئ",
+  "settings.notify.description": "پتې، په کامو سره بېلې. هره یوه د لېنک سره لنډ یادښت ترلاسه کوي، ځوابونه هېڅکله نه. کله چې د دې HAX لپاره برېښنالیک تنظیم شي کار کوي",
   "admin.panel.title": "فورمې",
   "admin.panel.group": "منځپانګه",
   "dashboard.forms-menu.label": "فورمې"

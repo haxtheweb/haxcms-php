@@ -1,6 +1,8 @@
 {
   "plugin.title": "表单",
   "plugin.description": "做拨人家勒海页面浪填个表单，拿交来个内容留拨网站编辑。",
+  "settings.notify.title": "新提交用邮件通知",
+  "settings.notify.description": "地址用逗号隔开。每个地址会收到一封带链接个短信息，勿会包含回答。迭个 HAX 设置好邮件之后就好用",
   "admin.panel.title": "表单",
   "admin.panel.group": "内容",
   "dashboard.forms-menu.label": "表单"

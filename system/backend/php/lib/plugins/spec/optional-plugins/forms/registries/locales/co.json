@@ -1,6 +1,8 @@
 {
   "plugin.title": "Furmularii",
   "plugin.description": "Crea furmularii chì a ghjente empie nant'à una pagina, è tene ciò ch'elli mandanu per i redattori di u situ.",
+  "settings.notify.title": "Mandà i novi invii per e-mail à",
+  "settings.notify.description": "Indirizzi separati da virgule. Ognunu riceve una nota corta cù un ligame, mai e risposte. Funziona quandu l'e-mail hè cunfigurata per questu HAX",
   "admin.panel.title": "Furmularii",
   "admin.panel.group": "Cuntenutu",
   "dashboard.forms-menu.label": "Furmularii"

@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formulir",
   "plugin.description": "Nggawé formulir sing diisi wong ing kaca, lan nyimpen kirimané kanggo panyunting situs.",
+  "settings.notify.title": "Kirim email bab kiriman anyar menyang",
+  "settings.notify.description": "Alamat, dipisah nganggo koma. Saben alamat nampa cathetan cekak mawa pranala, ora tau jawabane. Mlaku sawise email disetel kanggo HAX iki",
   "admin.panel.title": "Formulir",
   "admin.panel.group": "Isi",
   "dashboard.forms-menu.label": "Formulir"

@@ -1,6 +1,8 @@
 {
   "plugin.title": "පෝරම",
   "plugin.description": "පිටුවක මිනිසුන් පුරවන පෝරම සාදා, යවන දේ අඩවියේ සංස්කාරකවරුන් සඳහා තබා ගනී.",
+  "settings.notify.title": "නව පිළිතුරු ගැන ඊමේල් යවන්න",
+  "settings.notify.description": "කොමා මගින් වෙන් කළ ලිපින. එක් එක් ලිපිනයට සබැඳියක් සහිත කෙටි සටහනක් ලැබේ, පිළිතුරු කිසිවිටෙක නොලැබේ. මෙම HAX සඳහා ඊමේල් සැකසූ පසු ක්‍රියා කරයි",
   "admin.panel.title": "පෝරම",
   "admin.panel.group": "අන්තර්ගතය",
   "dashboard.forms-menu.label": "පෝරම"

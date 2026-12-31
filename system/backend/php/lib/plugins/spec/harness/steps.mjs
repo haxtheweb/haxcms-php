@@ -8,6 +8,7 @@ export async function step(backend, raw, vars = {}) {
   const out = {};
   const execFrom = (backend.execCalls || []).length;
   const fetchFrom = (backend.fetchCalls || []).length;
+  const mailFrom = (backend.mailSent || []).length;
   if (s.call) Object.assign(out, await backend.call(s.call.operation, { params: s.call.params || {}, query: s.call.query || {}, body: s.call.body || {}, headers: s.call.headers || {} }, { credentials: s.call.credentials || "both", client: s.call.client || null, reauth: s.call.reauth || null, visitor: s.call.visitor || null }));
   // asset: what GET .../plugins/<id>/assets/<path> would answer (spec/07)
   else if (s.asset) { const r = await backend.asset(s.asset.plugin, s.asset.path); Object.assign(out, { status: r.status, body: r.status === 200 ? { type: r.type } : null }); }
@@ -99,6 +100,7 @@ export async function step(backend, raw, vars = {}) {
   out.statusOf = Object.fromEntries(backend.status().map((x) => [x.id, x.status]));
   out.log = backend.log;
   if (backend.execCalls && backend.execCalls.length > execFrom) out.exec = backend.execCalls.slice(execFrom);
+  if (backend.mailSent && backend.mailSent.length > mailFrom) out.mail = backend.mailSent.slice(mailFrom);
   if (backend.fetchCalls && backend.fetchCalls.length > fetchFrom) out.fetch = backend.fetchCalls.slice(fetchFrom);
   // `capture: { code: "body.redirect ~ code=([^&]+)" }` keeps the first group of a regular expression over the value
   for (const [name, spec] of Object.entries(s.capture || {})) {

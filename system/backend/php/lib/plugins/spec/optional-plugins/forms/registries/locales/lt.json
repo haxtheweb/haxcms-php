@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formos",
   "plugin.description": "Kuria formas, kurias žmonės pildo puslapyje, ir saugo atsiųstus atsakymus svetainės redaktoriams.",
+  "settings.notify.title": "Pranešti apie naujus atsakymus el. paštu",
+  "settings.notify.description": "Adresai, atskirti kableliais. Kiekvienas gauna trumpą pranešimą su nuoroda, niekada pačių atsakymų. Veikia, kai šiam HAX nustatytas el. paštas",
   "admin.panel.title": "Formos",
   "admin.panel.group": "Turinys",
   "dashboard.forms-menu.label": "Formos"

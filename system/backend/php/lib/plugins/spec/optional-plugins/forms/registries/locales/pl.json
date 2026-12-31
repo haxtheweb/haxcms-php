@@ -1,6 +1,8 @@
 {
   "plugin.title": "Formularze",
   "plugin.description": "Tworzy formularze do wypełniania na stronie i przechowuje zgłoszenia dla redaktorów witryny.",
+  "settings.notify.title": "Powiadamiaj e-mailem o nowych odpowiedziach",
+  "settings.notify.description": "Adresy oddzielone przecinkami. Każdy dostaje krótką wiadomość z linkiem, nigdy same odpowiedzi. Działa po skonfigurowaniu poczty dla tego HAX",
   "admin.panel.title": "Formularze",
   "admin.panel.group": "Treść",
   "dashboard.forms-menu.label": "Formularze"

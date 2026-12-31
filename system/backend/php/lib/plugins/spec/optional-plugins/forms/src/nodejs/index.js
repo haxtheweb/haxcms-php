@@ -37,8 +37,30 @@ const cut = (v, most) => [...v].slice(0, most).join("");
 const isEditor = (user) => !!user && (user.roles || []).some((r) => ["admin", "editor"].includes(r));
 /** Plain text: one kind of line break, no control characters. Markup is kept as the text it is. */
 const clean = (v) => text(typeof v === "string" ? v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "") : v);
+/** Someone else's words on one line of a message, and not too many of them. */
+const inLine = (v) => cut(v.replace(/[\u0000-\u0020\u007F\u2028\u2029]+/g, " "), 60);
 const isDay = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 const isoOf = (ms) => new Date(ms).toISOString();
+
+// ---- telling people ----
+/**
+ * Email the addresses in the settings that something was sent (ctx.mail, spec/13 section 4b).
+ * Security (private): the message says which form and page, never who sent it or what they said; that stays on the site.
+ */
+async function tell(ctx, form, page) {
+  if (text(ctx.settings.notify) === "" || !ctx.mail) return;
+  try {
+    const at = page && typeof page.slug === "string" && page.slug !== "" ? await ctx.mail.link(page.slug) : "";
+    const lines = [`Someone sent the form "${inLine(form.title)}"${page ? ` on the page "${inLine(text(page.title) || page.id)}"` : ""}.`];
+    if (at !== "") lines.push(at);
+    lines.push("", "To read it, open your site, then Site Settings, Forms:", await ctx.mail.link(), "", "The answers are not in this message. They stay on your site.", "", "You get this because your address is in the settings of Forms on this site.");
+    const { reason } = await ctx.mail.send({ to: { setting: "notify" }, subject: `New submission: ${inLine(form.title)}`, text: lines.join("\n") });
+    if (reason) ctx.log.warn(`nobody was emailed about a submission (${reason})`);
+  } catch (e) {
+    // it is kept by now: the person who sent it is never told it failed
+    ctx.log.warn(`nobody was emailed about a submission: ${e.message}`);
+  }
+}
 
 // ---- a form as it is kept ----
 /** The form, cleaned, or a message saying what is wrong with it. Every writer and every shipped form goes through here. */
@@ -395,6 +417,7 @@ export default {
       await change(ctx, forms, (list) => { stored = list.length < MAX_KEPT; return stored ? [...list, item] : list; });
       if (!stored) return full;
       await ctx.hooks.fire("forms.after.submit", { id: item.id, at: item.at, ...subject });
+      await tell(ctx, form, page);
       return { received: true };
     },
     /**

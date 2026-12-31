@@ -1465,7 +1465,7 @@ class HAXCMSPluginSystem
         return [
             'ready' => function () use ($haxcms) {
                 $h = $haxcms();
-                return HAXCMSMail::isAvailable($h);
+                return HAXCMSMail::isAvailableToPlugins($h);
             },
             'base' => function ($name) use ($haxcms) {
                 $h = $haxcms();

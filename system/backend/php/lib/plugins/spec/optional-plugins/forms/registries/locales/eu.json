@@ -1,6 +1,8 @@
 {
   "plugin.title": "Inprimakiak",
   "plugin.description": "Jendeak orri batean betetzen dituen inprimakiak egiten ditu, eta bidalitakoa gordetzen du gunearen editoreentzat.",
+  "settings.notify.title": "Bidali bidalketa berrien berri hona",
+  "settings.notify.description": "Helbideak, komaz bereizita. Bakoitzak ohar labur bat jasotzen du esteka batekin, inoiz ez erantzunak. HAX honetarako posta elektronikoa konfiguratuta dagoenean dabil",
   "admin.panel.title": "Inprimakiak",
   "admin.panel.group": "Edukia",
   "dashboard.forms-menu.label": "Inprimakiak"
