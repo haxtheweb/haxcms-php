@@ -91,3 +91,6 @@ if (file_exists($here . '/../../_iamConfig/HAXcmsConfig.php')) {
         include_once $here . '/../../_iamConfig/HAXcmsConfig.php';
     }
 }
+// scheduled jobs that are due run once this request is answered (haxtheweb/issues#3581)
+include_once __DIR__ . '/lib/HAXCMSScheduler.php';
+HAXCMSScheduler::watch($HAXCMS);

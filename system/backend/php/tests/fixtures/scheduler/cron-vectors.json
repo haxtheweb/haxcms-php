@@ -1,0 +1,209 @@
+{
+  "timezone": "America/New_York",
+  "cases": [
+    {
+      "name": "every 15 minutes",
+      "cron": "*/15 * * * *",
+      "after": "2026-12-31T13:07:20-05:00",
+      "next": "2026-12-31T13:15:00-05:00"
+    },
+    {
+      "name": "exactly on the time waits for the next one",
+      "cron": "*/15 * * * *",
+      "after": "2026-12-31T13:15:00-05:00",
+      "next": "2026-12-31T13:30:00-05:00"
+    },
+    {
+      "name": "daily, later today",
+      "cron": "17 3 * * *",
+      "after": "2026-12-31T01:00:00-05:00",
+      "next": "2026-12-31T03:17:00-05:00"
+    },
+    {
+      "name": "daily, over a new year",
+      "cron": "17 3 * * *",
+      "after": "2026-12-31T04:00:00-05:00",
+      "next": "2027-01-01T03:17:00-05:00"
+    },
+    {
+      "name": "monthly",
+      "cron": "0 0 1 * *",
+      "after": "2026-01-31T12:00:00-05:00",
+      "next": "2026-02-01T00:00:00-05:00"
+    },
+    {
+      "name": "the 31st skips short months",
+      "cron": "0 6 31 * *",
+      "after": "2026-04-01T00:00:00-04:00",
+      "next": "2026-05-31T06:00:00-04:00"
+    },
+    {
+      "name": "Feb 29",
+      "cron": "0 0 29 2 *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": "2028-02-29T00:00:00-05:00"
+    },
+    {
+      "name": "a range, a step and a list",
+      "cron": "0,30 8-16/4 * * *",
+      "after": "2026-06-01T08:30:00-04:00",
+      "next": "2026-06-01T12:00:00-04:00"
+    },
+    {
+      "name": "a number with a step runs to the end",
+      "cron": "5/20 9 * * *",
+      "after": "2026-06-01T09:06:00-04:00",
+      "next": "2026-06-01T09:25:00-04:00"
+    },
+    {
+      "name": "weekdays by name",
+      "cron": "0 9 * * mon-fri",
+      "after": "2026-06-05T10:00:00-04:00",
+      "next": "2026-06-08T09:00:00-04:00"
+    },
+    {
+      "name": "Sunday as 7",
+      "cron": "0 9 * * 7",
+      "after": "2026-06-05T10:00:00-04:00",
+      "next": "2026-06-07T09:00:00-04:00"
+    },
+    {
+      "name": "a month by name",
+      "cron": "0 0 1 JUL *",
+      "after": "2026-06-05T10:00:00-04:00",
+      "next": "2026-07-01T00:00:00-04:00"
+    },
+    {
+      "name": "both day fields: either one counts",
+      "cron": "0 0 13 * 5",
+      "after": "2026-06-06T10:00:00-04:00",
+      "next": "2026-06-12T00:00:00-04:00"
+    },
+    {
+      "name": "both day fields, the date first",
+      "cron": "0 0 13 * 5",
+      "after": "2026-06-12T10:00:00-04:00",
+      "next": "2026-06-13T00:00:00-04:00"
+    },
+    {
+      "name": "a time the clock skips runs after the jump",
+      "cron": "30 2 * * *",
+      "after": "2026-03-08T00:00:00-05:00",
+      "next": "2026-03-08T03:30:00-04:00"
+    },
+    {
+      "name": "a time the clock repeats runs once",
+      "cron": "30 1 * * *",
+      "after": "2026-11-01T01:30:00-04:00",
+      "next": "2026-11-02T01:30:00-05:00"
+    },
+    {
+      "name": "every 15 minutes through the repeated hour",
+      "cron": "*/15 * * * *",
+      "after": "2026-11-01T01:45:00-04:00",
+      "next": "2026-11-01T01:00:00-05:00"
+    },
+    {
+      "name": "hourly over the jump",
+      "cron": "0 * * * *",
+      "after": "2026-03-08T01:30:00-05:00",
+      "next": "2026-03-08T03:00:00-04:00"
+    },
+    {
+      "name": "hourly on one day of the month",
+      "cron": "0 * 15 * *",
+      "after": "2026-06-16T00:00:00-04:00",
+      "next": "2026-07-15T00:00:00-04:00"
+    },
+    {
+      "name": "a day that never comes",
+      "cron": "0 0 30 2 *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"\"",
+      "cron": "",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* * * *\"",
+      "cron": "* * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* * * * * *\"",
+      "cron": "* * * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"60 * * * *\"",
+      "cron": "60 * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* 24 * * *\"",
+      "cron": "* 24 * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* * 0 * *\"",
+      "cron": "* * 0 * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* * * 13 *\"",
+      "cron": "* * * 13 *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"* * * * 8\"",
+      "cron": "* * * * 8",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"*/0 * * * *\"",
+      "cron": "*/0 * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"5-1 * * * *\"",
+      "cron": "5-1 * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"a * * * *\"",
+      "cron": "a * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"@daily\"",
+      "cron": "@daily",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"1,,2 * * * *\"",
+      "cron": "1,,2 * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    },
+    {
+      "name": "not an expression: \"-5 * * * *\"",
+      "cron": "-5 * * * *",
+      "after": "2026-01-01T00:00:00-05:00",
+      "next": null
+    }
+  ]
+}

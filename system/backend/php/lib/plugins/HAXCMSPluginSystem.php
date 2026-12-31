@@ -692,6 +692,96 @@ class HAXCMSPluginSystem
         return $h;
     }
 
+    /** The HAXcms folder plugins are looked for in. */
+    public static function haxRoot(array $opts = [])
+    {
+        return rtrim((string) self::rootOf($opts), '/');
+    }
+
+    /**
+     * Reads which scheduled jobs are on (spec/06, Scheduled jobs), for the scheduler (HAXCMSScheduler), without
+     * building an engine for each site: the enabled ids and those plugins' manifests. What it returns is called with
+     * a site ([siteDirectory, id]) for its site-scope jobs, or null for the system-scope ones. A manifest is read once.
+     * @return callable
+     */
+    public static function scheduleReader(array $opts = [])
+    {
+        if (!self::enabled()) {
+            return function () {
+                return [];
+            };
+        }
+        $root = self::haxRoot($opts);
+        $config = self::configDirOf($opts);
+        $manifests = [];
+        $schedulesAt = function ($dir) use (&$manifests) {
+            if (!isset($manifests[$dir])) {
+                try {
+                    $m = \Symfony\Component\Yaml\Yaml::parseFile("$dir/plugin.yaml");
+                } catch (\Throwable $e) {
+                    $m = null;
+                }
+                $manifests[$dir] = is_array($m) && isset($m['schedules']) && is_array($m['schedules']) ? $m['schedules'] : [];
+            }
+            return $manifests[$dir];
+        };
+        $system = self::pluginDirsFor(null, $root);
+        return function ($site) use ($root, $config, $system, $schedulesAt) {
+            $found = $site ? self::pluginDirsFor($site['siteDirectory'], $root) : $system;
+            $on = self::enabledFor($site, $config, $found['dev']);
+            $ids = $on['enabled'];
+            if ($site) {
+                // the site's own list needs its id and folder the way a loaded site has them
+                $as = (object) [
+                    'directory' => dirname($site['siteDirectory']),
+                    'manifest' => (object) ['id' => $site['id'], 'metadata' => (object) ['site' => (object) ['name' => basename($site['siteDirectory'])]]],
+                ];
+                $ids = array_unique(array_merge($ids, HAXCMSSitePluginList::carried($as, $found['dirs'], $on['blocked'])['enabled']));
+            }
+            // the last folder is the one that runs: a site's copy wins over the system's
+            $dirs = [];
+            foreach ($found['dirs'] as $d) {
+                $dirs[basename($d['path'])] = $d['path'];
+            }
+            $out = [];
+            foreach ($ids as $id) {
+                foreach (isset($dirs[$id]) ? $schedulesAt($dirs[$id]) : [] as $s) {
+                    if ((($s['scope'] ?? 'site') === 'system') === !$site) {
+                        $out[] = ['plugin' => $id, 'id' => $s['id'], 'cron' => $s['cron'], 'timeout' => $s['timeout'] ?? null];
+                    }
+                }
+            }
+            return $out;
+        };
+    }
+
+    /**
+     * Run one scheduled job now, in a site or ($site null) the system, with no user (spec/13). $lastRun is what the
+     * hooks are told about the time before.
+     * @return array|null what the engine answers (status, body), or null when no plugin is on
+     */
+    public static function runSchedule($site, $pluginId, $jobId, $lastRun = null, array $opts = [])
+    {
+        $opts['user'] = null;
+        $h = $site ? self::host($site, $opts) : self::systemHost($opts);
+        if (!$h) {
+            return null;
+        }
+        $h->lastRuns = ["$pluginId:$jobId" => $lastRun];
+        try {
+            return $h->runSchedule($pluginId, $jobId);
+        } finally {
+            self::settle($h);
+        }
+    }
+
+    /** A plugin was turned on or off: the scheduler reads again which jobs there are. */
+    private static function schedulesChanged(array $opts)
+    {
+        include_once __DIR__ . '/../HAXCMSScheduler.php';
+        HAXCMSScheduler::changed(self::configDirOf($opts));
+    }
+
     /** Forget cached engines (after plugins are installed, enabled or disabled; between tests). */
     public static function reset()
     {
@@ -1388,6 +1478,7 @@ class HAXCMSPluginSystem
             // every site's engine has to see the new system list
             self::reset();
         }
+        self::schedulesChanged($opts);
         $entry = self::entryOf($site, $id, $opts);
         return ['status' => 200, 'body' => $options && is_array($entry) ? $entry + ['options' => $options] : $entry];
     }
@@ -1422,6 +1513,7 @@ class HAXCMSPluginSystem
             HAXCMSPluginFiles::remove(self::siteDirectory($site), $p, $h->plugins);
         }
         self::reset();
+        self::schedulesChanged($opts);
         $entry = self::entryOf($site, $id, $opts);
         if (!empty($r['body']['inUse']) && is_array($entry)) {
             $entry['inUse'] = $r['body']['inUse'];
