@@ -1,6 +1,7 @@
 {
   "plugin.title": "Murongi wenguva yekuburitsa",
   "plugin.description": "Chinoburitsa nekubvisa mapeji panguva dzinoiswa nevanyori.",
+  "plugin.schedules.0.title": "Buritsa nekubvisa mapeji",
   "settings.timeZone.title": "Nzvimbo yenguva",
   "settings.timeZone.description": "Nzvimbo yenguva dzaunonyora, seAmerica/New_York",
   "admin.panel.title": "Murongi wenguva yekuburitsa",

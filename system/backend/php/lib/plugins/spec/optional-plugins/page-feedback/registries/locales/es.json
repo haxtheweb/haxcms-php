@@ -2,6 +2,7 @@
   "plugin.title": "Opinión sobre la página",
   "plugin.description": "Pregunta a los lectores si una página les ha servido y envía la valoración, los motivos y un comentario opcional al equipo del sitio.",
   "plugin.staticFallback": "Las copias estáticas siguen mostrando la pregunta, dan las gracias al lector y lanzan sus eventos para la página anfitriona; para enviar opiniones al equipo del sitio se necesita el servidor.",
+  "plugin.schedules.0.title": "Eliminar opiniones antiguas",
   "settings.question.title": "Pregunta",
   "settings.question.description": "Se muestra encima de los dos botones",
   "settings.yesLabel.title": "Botón «Sí»",

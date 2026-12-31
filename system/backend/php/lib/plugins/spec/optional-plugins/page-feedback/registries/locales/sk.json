@@ -2,6 +2,7 @@
   "plugin.title": "Spätná väzba k stránke",
   "plugin.description": "Pýta sa čitateľov, či im stránka pomohla, a posiela hodnotenie, dôvody a nepovinný komentár tímu webu.",
   "plugin.staticFallback": "Statické kópie stále zobrazujú výzvu, poďakujú čitateľovi a vyvolajú jej udalosti pre hostiteľskú stránku; odoslanie spätnej väzby tímu webu vyžaduje server.",
+  "plugin.schedules.0.title": "Vymazať starú spätnú väzbu",
   "settings.question.title": "Otázka",
   "settings.question.description": "Zobrazuje sa nad dvoma tlačidlami",
   "settings.yesLabel.title": "Tlačidlo Áno",

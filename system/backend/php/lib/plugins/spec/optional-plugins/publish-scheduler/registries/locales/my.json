@@ -1,6 +1,7 @@
 {
   "plugin.title": "ထုတ်ဝေရေး အချိန်ဇယား",
   "plugin.description": "စာရေးသူများ သတ်မှတ်သော အချိန်များတွင် စာမျက်နှာများကို ထုတ်ဝေပြီး ပြန်ရုပ်သိမ်းသည်။",
+  "plugin.schedules.0.title": "စာမျက်နှာများကို ထုတ်ဝေ၊ ပြန်ရုပ်သိမ်းရန်",
   "settings.timeZone.title": "အချိန်ဇုန်",
   "settings.timeZone.description": "သင် ရိုက်ထည့်သော အချိန်များ၏ ဇုန်၊ ဥပမာ America/New_York",
   "admin.panel.title": "ထုတ်ဝေရေး အချိန်ဇယား",

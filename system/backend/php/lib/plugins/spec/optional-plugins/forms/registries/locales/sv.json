@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulär",
   "plugin.description": "Gör formulär som folk fyller i på en sida och sparar det de skickar för webbplatsens redaktörer.",
+  "plugin.schedules.0.title": "Radera gamla svar",
   "mail.subject": "Nytt svar: {form}",
   "mail.onPage": "Någon skickade formuläret ”{form}” på sidan ”{page}”.",
   "mail.noPage": "Någon skickade formuläret ”{form}”.",

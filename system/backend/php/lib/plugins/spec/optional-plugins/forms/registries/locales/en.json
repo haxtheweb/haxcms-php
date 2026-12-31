@@ -1,6 +1,7 @@
 {
   "plugin.title": "Forms",
   "plugin.description": "Makes forms people fill in on a page, and keeps what they send for the site's editors.",
+  "plugin.schedules.0.title": "Delete old answers",
   "mail.subject": "New submission: {form}",
   "mail.onPage": "Someone sent the form \"{form}\" on the page \"{page}\".",
   "mail.noPage": "Someone sent the form \"{form}\".",

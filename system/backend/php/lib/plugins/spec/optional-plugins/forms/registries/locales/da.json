@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formularer",
   "plugin.description": "Laver formularer, som folk udfylder på en side, og gemmer det, de sender, til webstedets redaktører.",
+  "plugin.schedules.0.title": "Slet gamle svar",
   "mail.subject": "Nyt svar: {form}",
   "mail.onPage": "Nogen har sendt formularen \"{form}\" på siden \"{page}\".",
   "mail.noPage": "Nogen har sendt formularen \"{form}\".",

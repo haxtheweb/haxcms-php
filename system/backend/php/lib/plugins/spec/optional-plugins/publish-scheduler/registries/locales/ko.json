@@ -1,6 +1,7 @@
 {
   "plugin.title": "게시 예약",
   "plugin.description": "저자가 정한 시각에 페이지를 게시하고 게시를 취소합니다.",
+  "plugin.schedules.0.title": "페이지 게시 및 게시 취소",
   "settings.timeZone.title": "시간대",
   "settings.timeZone.description": "입력하는 시각의 기준 시간대입니다(예: America/New_York)",
   "admin.panel.title": "게시 예약",

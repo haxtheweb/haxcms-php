@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulários",
   "plugin.description": "Cria formulários para preencher em uma página e guarda o que é enviado para quem edita o site.",
+  "plugin.schedules.0.title": "Excluir respostas antigas",
   "mail.subject": "Novo envio: {form}",
   "mail.onPage": "Alguém enviou o formulário \"{form}\" na página \"{page}\".",
   "mail.noPage": "Alguém enviou o formulário \"{form}\".",

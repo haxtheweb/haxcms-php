@@ -1,6 +1,7 @@
 {
   "plugin.title": "Unkaalee",
   "plugin.description": "Unkaalee namoonni fuula irratti guutan ni hojjeta, waan ergan immoo gulaaltota marsariitiitiif ni kaaʼa.",
+  "plugin.schedules.0.title": "Deebiiwwan moofaa haqi",
   "mail.subject": "Deebii haaraa: {form}",
   "mail.onPage": "Namni tokko unka \"{form}\" fuula \"{page}\" irratti ergeera.",
   "mail.noPage": "Namni tokko unka \"{form}\" ergeera.",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "লগ",
   "plugin.description": "HAXcms ও তার প্লাগইনগুলোর সার্ভার-দিকের সতর্কতা ও ত্রুটির ইতিহাস রাখে, সঙ্গে সেটি পাতা ধরে দেখা, মোছা ও এক্সপোর্ট করার একটি স্ক্রিন দেয়।",
+  "plugin.schedules.0.title": "পুরনো লগ এন্ট্রি মুছুন",
   "settings.maxEntries.title": "যতগুলো এন্ট্রি রাখা হবে",
   "settings.maxEntries.description": "এর বেশি হলে সবচেয়ে পুরোনো এন্ট্রি বাদ দেওয়া হয়",
   "settings.level.title": "সর্বনিম্ন যে স্তর রাখা হবে",

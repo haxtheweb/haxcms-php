@@ -15,6 +15,10 @@ Views as entities in a public site store, sources behind one contract, results f
 - A private view answers only someone who can edit the site, with `cache-control: private, no-store`. Everyone else gets the 404 of a view that isn't there, so nobody learns that it exists.
 - A private view is kept in the `private-views` store (`siteData`), never in the site's public folder: its title and filters can name people. Turning **private** on or off moves it, uuid and all.
 - A source marked `private: true` makes every view of it private. Ask the source each time; never trust what the view was saved with.
+- `entities.views()` decides which entities are private, not this plugin and not the entity's own word: one kept outside the site's public folder always is.
+- A field marked `private` is as good as missing in a public view: `misfit()` refuses it when saving and `run()` drops it when reading, filters included, so the number of results says nothing about it either.
+- **Files** names only files and pages a visitor can already open. `fileRecords()` never sends `fullUrl` or anything else the file index holds.
+- "Unused" must be true: a new place a file can be used from (a setting, a stored record) belongs in `fileRecords()`.
 - Private results are never written to a file. `writeFiles()` empties the file of a view that became private.
 - Only fields the source declares are sent (`run()`), whatever else a record carries.
 - `viewsResults` names no plugin when it has nothing: a visitor learns nothing from a 404. `viewsMissing` is where someone signed in is told.
@@ -33,6 +37,8 @@ Views as entities in a public site store, sources behind one contract, results f
 - A static copy shows nothing: the page did not embed the view when the site's files were last written. Save the page or rebuild, then publish.
 
 ## Upgrade notes
+0.4.0 adds the sources Files, All files and All pages, entities as sources, and fields for private views only. It needs `ctx.entities.views()`, and file records from the backend. Nothing to do: a view saved before answers the same.
+
 0.3.0 adds `download` to a view, and `viewsDownload`. A view saved before has it off.
 
 0.2.0 adds private views and private sources. Nothing to do: a view saved before is public, as it was.

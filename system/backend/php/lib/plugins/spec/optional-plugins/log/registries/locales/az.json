@@ -1,6 +1,7 @@
 {
   "plugin.title": "Jurnal",
   "plugin.description": "HAXcms və onun plaginlərindən gələn server tərəfi xəbərdarlıq və xətaların tarixçəsini saxlayır; onu səhifə-səhifə nəzərdən keçirmək, silmək və ixrac etmək üçün ekran təqdim edir.",
+  "plugin.schedules.0.title": "Köhnə jurnal qeydlərini sil",
   "settings.maxEntries.title": "Saxlanılacaq qeydlərin sayı",
   "settings.maxEntries.description": "Bu saydan artıq olduqda ən köhnə qeydlər silinir",
   "settings.level.title": "Saxlanılan ən aşağı səviyyə",

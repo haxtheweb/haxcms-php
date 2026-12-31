@@ -2,6 +2,7 @@
   "plugin.title": "Feedback dwar il-paġna",
   "plugin.description": "Jistaqsi lill-qarrejja jekk paġna għenitx u jibgħat il-klassifikazzjoni, ir-raġunijiet u kumment mhux obbligatorju lit-tim tas-sit.",
   "plugin.staticFallback": "Il-kopji statiċi xorta juru l-mistoqsija, jirringrazzjaw lill-qarrej u jqanqlu l-avvenimenti tagħha għall-paġna ospitanti; biex il-feedback jintbagħat lit-tim tas-sit hemm bżonn is-server.",
+  "plugin.schedules.0.title": "Ħassar il-feedback antik",
   "settings.question.title": "Mistoqsija",
   "settings.question.description": "Tidher fuq iż-żewġ buttuni",
   "settings.yesLabel.title": "Buttuna Iva",

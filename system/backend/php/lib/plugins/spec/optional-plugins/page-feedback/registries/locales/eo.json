@@ -2,6 +2,7 @@
   "plugin.title": "Prikomentoj pri la paĝo",
   "plugin.description": "Demandas legantojn, ĉu paĝo helpis, kaj sendas la takson, la kialojn kaj nedevigan komenton al la teamo de la retejo.",
   "plugin.staticFallback": "Statikaj kopioj ankoraŭ montras la demandon, dankas la leganton kaj eligas ĝiajn eventojn por la gastiga paĝo; por sendi prikomentojn al la teamo de la retejo necesas la servilo.",
+  "plugin.schedules.0.title": "Forigi malnovajn prikomentojn",
   "settings.question.title": "Demando",
   "settings.question.description": "Montrata super la du butonoj",
   "settings.yesLabel.title": "Butono Jes",

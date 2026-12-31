@@ -2,6 +2,7 @@
   "plugin.title": "Afturmelding um síðuna",
   "plugin.description": "Spyr lesarar, um ein síða hjálpti, og sendir metingina, orsøkirnar og eina valfría viðmerking til toymið aftan fyri heimasíðuna.",
   "plugin.staticFallback": "Statisk avrit vísa framvegis spurningin, takka lesaranum og senda hendingar hansara til vertssíðuna; at senda afturmelding til toymið aftan fyri heimasíðuna krevur ambætaran.",
+  "plugin.schedules.0.title": "Strika gamlar afturmeldingar",
   "settings.question.title": "Spurningur",
   "settings.question.description": "Verður víst omanfyri teir báðar knøttarnar",
   "settings.yesLabel.title": "Ja-knøttur",

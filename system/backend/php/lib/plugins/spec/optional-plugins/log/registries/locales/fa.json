@@ -1,6 +1,7 @@
 {
   "plugin.title": "گزارش رویدادهای سیستم",
   "plugin.description": "سابقهٔ هشدارها و خطاهای سمت سرور از HAXcms و افزونه‌هایش را نگه می‌دارد، با صفحه‌ای برای مرور، حذف و برون‌بری آن.",
+  "plugin.schedules.0.title": "حذف ورودی‌های قدیمی گزارش",
   "settings.maxEntries.title": "تعداد مدخل‌های نگه‌داری‌شده",
   "settings.maxEntries.description": "با گذشتن از این تعداد، قدیمی‌ترین مدخل‌ها حذف می‌شوند",
   "settings.level.title": "پایین‌ترین سطح نگه‌داری‌شده",

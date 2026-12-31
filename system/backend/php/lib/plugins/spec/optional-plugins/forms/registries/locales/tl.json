@@ -1,6 +1,7 @@
 {
   "plugin.title": "Mga form",
   "plugin.description": "Gumagawa ng mga form na sinasagutan ng mga tao sa isang pahina, at itinatago ang ipinadala nila para sa mga editor ng site.",
+  "plugin.schedules.0.title": "Burahin ang mga lumang sagot",
   "mail.subject": "Bagong sagot: {form}",
   "mail.onPage": "May nagpadala ng form na \"{form}\" sa pahinang \"{page}\".",
   "mail.noPage": "May nagpadala ng form na \"{form}\".",

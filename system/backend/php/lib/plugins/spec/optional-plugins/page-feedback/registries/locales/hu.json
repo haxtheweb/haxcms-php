@@ -2,6 +2,7 @@
   "plugin.title": "Visszajelzés az oldalról",
   "plugin.description": "Megkérdezi az olvasókat, hogy segített-e az oldal, és elküldi az értékelést, az okokat és egy nem kötelező megjegyzést a webhely csapatának.",
   "plugin.staticFallback": "A statikus másolatok továbbra is megjelenítik a kérdést, megköszönik az olvasó válaszát, és kiváltják az eseményeit a befogadó oldal számára; a visszajelzésnek a webhely csapatához való elküldéséhez kiszolgáló kell.",
+  "plugin.schedules.0.title": "Régi visszajelzések törlése",
   "settings.question.title": "Kérdés",
   "settings.question.description": "A két gomb fölött jelenik meg",
   "settings.yesLabel.title": "Igen gomb",

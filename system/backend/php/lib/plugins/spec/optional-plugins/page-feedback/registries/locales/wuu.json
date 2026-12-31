@@ -2,6 +2,7 @@
   "plugin.title": "页面反馈",
   "plugin.description": "问读者页面有呒没帮助，拿评分、原因搭可以勿填个评论发拨网站团队。",
   "plugin.staticFallback": "静态副本照样显示提问、谢谢读者、为宿主页面触发事件；拿反馈发拨网站团队要用服务器。",
+  "plugin.schedules.0.title": "删脱旧反馈",
   "settings.question.title": "问题",
   "settings.question.description": "显示辣两个按钮上头",
   "settings.yesLabel.title": "“是”按钮",

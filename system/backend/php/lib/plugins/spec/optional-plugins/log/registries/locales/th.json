@@ -1,6 +1,7 @@
 {
   "plugin.title": "บันทึกระบบ",
   "plugin.description": "เก็บประวัติคำเตือนและข้อผิดพลาดฝั่งเซิร์ฟเวอร์จาก HAXcms และปลั๊กอิน พร้อมหน้าจอสำหรับเปิดดูทีละหน้า ลบ และส่งออก",
+  "plugin.schedules.0.title": "ลบบันทึกเก่า",
   "settings.maxEntries.title": "จำนวนรายการที่เก็บไว้",
   "settings.maxEntries.description": "รายการเก่าที่สุดที่เกินจำนวนนี้จะถูกลบทิ้ง",
   "settings.level.title": "ระดับต่ำสุดที่เก็บ",

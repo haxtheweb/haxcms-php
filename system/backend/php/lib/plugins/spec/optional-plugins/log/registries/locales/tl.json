@@ -1,6 +1,7 @@
 {
   "plugin.title": "Log",
   "plugin.description": "Nag-iingat ng kasaysayan ng mga babala at error sa panig ng server mula sa HAXcms at mga plugin nito, na may screen para isa-isang tingnan ang mga pahina, burahin at i-export ito.",
+  "plugin.schedules.0.title": "Burahin ang mga lumang entry sa log",
   "settings.maxEntries.title": "Mga entry na itatabi",
   "settings.maxEntries.description": "Inaalis ang mga pinakalumang entry kapag lumampas dito",
   "settings.level.title": "Pinakamababang antas na itatabi",

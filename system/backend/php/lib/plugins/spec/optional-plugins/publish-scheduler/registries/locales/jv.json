@@ -1,6 +1,7 @@
 {
   "plugin.title": "Panjadwal terbitan",
   "plugin.description": "Nerbitake lan mbatalake terbitan kaca ing wektu sing disetel panganggit.",
+  "plugin.schedules.0.title": "Terbitake lan batalake terbitan kaca",
   "settings.timeZone.title": "Zona wektu",
   "settings.timeZone.description": "Zona wektu saka wektu sing sampeyan ketik, contone America/New_York",
   "admin.panel.title": "Panjadwal terbitan",

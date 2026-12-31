@@ -44,6 +44,7 @@ privacy:
   recipients: []
 schedules:
   - id: prune                      # deletes what is older than its form keeps
+    title: Delete old answers
     cron: "41 3 * * *"
     handler: prune
 hooks:

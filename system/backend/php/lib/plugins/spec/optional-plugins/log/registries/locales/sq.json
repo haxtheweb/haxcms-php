@@ -1,6 +1,7 @@
 {
   "plugin.title": "Regjistri",
   "plugin.description": "Mban një histori të paralajmërimeve dhe gabimeve në anën e serverit nga HAXcms dhe shtojcat e tij, me një ekran për t'i shfletuar, fshirë dhe eksportuar.",
+  "plugin.schedules.0.title": "Fshi zërat e vjetër të regjistrit",
   "settings.maxEntries.title": "Zëra që mbahen",
   "settings.maxEntries.description": "Zërat më të vjetër hiqen përtej këtij numri",
   "settings.level.title": "Niveli më i ulët që mbahet",

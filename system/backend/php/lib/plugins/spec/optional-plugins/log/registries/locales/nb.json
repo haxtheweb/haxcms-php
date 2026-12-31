@@ -1,6 +1,7 @@
 {
   "plugin.title": "Logg",
   "plugin.description": "Lagrer en historikk over advarsler og feil på serversiden fra HAXcms og tilleggene, med en skjerm der du kan bla i, slette og eksportere den.",
+  "plugin.schedules.0.title": "Slett gamle loggoppføringer",
   "settings.maxEntries.title": "Antall oppføringer som beholdes",
   "settings.maxEntries.description": "De eldste oppføringene fjernes når grensen overskrides",
   "settings.level.title": "Laveste nivå som lagres",

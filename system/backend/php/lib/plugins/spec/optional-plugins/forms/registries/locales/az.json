@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "İnsanların səhifədə doldurduğu formalar yaradır və göndərilənləri saytın redaktorları üçün saxlayır.",
+  "plugin.schedules.0.title": "Köhnə cavabları sil",
   "mail.subject": "Yeni cavab: {form}",
   "mail.onPage": "Kimsə \"{page}\" səhifəsində \"{form}\" formasını göndərdi.",
   "mail.noPage": "Kimsə \"{form}\" formasını göndərdi.",

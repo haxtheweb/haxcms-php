@@ -2,6 +2,7 @@
   "plugin.title": "Feedback om siden",
   "plugin.description": "Spørger læsere, om en side hjalp, og sender vurderingen, begrundelserne og en valgfri kommentar til webstedets team.",
   "plugin.staticFallback": "Statiske kopier viser stadig spørgsmålet, takker læseren og udløser dets hændelser til værtssiden; det kræver serveren at sende feedback til webstedets team.",
+  "plugin.schedules.0.title": "Slet gammel feedback",
   "settings.question.title": "Spørgsmål",
   "settings.question.description": "Vises over de to knapper",
   "settings.yesLabel.title": "Ja-knappen",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "定时发布",
   "plugin.description": "按作者设定的时间发布和取消发布页面。",
+  "plugin.schedules.0.title": "发布和取消发布页面",
   "settings.timeZone.title": "时区",
   "settings.timeZone.description": "你输入的时间所在的时区，例如 America/New_York",
   "admin.panel.title": "定时发布",

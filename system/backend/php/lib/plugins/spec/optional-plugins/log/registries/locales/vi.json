@@ -1,6 +1,7 @@
 {
   "plugin.title": "Nhật ký",
   "plugin.description": "Lưu lịch sử cảnh báo và lỗi phía máy chủ từ HAXcms và các plugin, có màn hình để xem từng trang, xóa và xuất.",
+  "plugin.schedules.0.title": "Xóa mục nhật ký cũ",
   "settings.maxEntries.title": "Số mục được giữ",
   "settings.maxEntries.description": "Các mục cũ nhất vượt quá số này sẽ bị xóa",
   "settings.level.title": "Mức thấp nhất được giữ",

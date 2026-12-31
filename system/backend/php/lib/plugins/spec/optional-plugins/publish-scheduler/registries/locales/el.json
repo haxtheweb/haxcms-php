@@ -1,6 +1,7 @@
 {
   "plugin.title": "Προγραμματισμός δημοσίευσης",
   "plugin.description": "Δημοσιεύει και αποσύρει σελίδες τις ώρες που ορίζουν οι συγγραφείς.",
+  "plugin.schedules.0.title": "Δημοσίευση και απόσυρση σελίδων",
   "settings.timeZone.title": "Ζώνη ώρας",
   "settings.timeZone.description": "Η ζώνη των ωρών που πληκτρολογείτε, όπως America/New_York",
   "admin.panel.title": "Προγραμματισμός δημοσίευσης",

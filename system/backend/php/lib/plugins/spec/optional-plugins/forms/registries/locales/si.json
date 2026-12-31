@@ -1,6 +1,7 @@
 {
   "plugin.title": "පෝරම",
   "plugin.description": "පිටුවක මිනිසුන් පුරවන පෝරම සාදා, යවන දේ අඩවියේ සංස්කාරකවරුන් සඳහා තබා ගනී.",
+  "plugin.schedules.0.title": "පැරණි පිළිතුරු මකන්න",
   "mail.subject": "නව පිළිතුර: {form}",
   "mail.onPage": "කවුරුන් හෝ \"{page}\" පිටුවේ \"{form}\" පෝරමය යවා ඇත.",
   "mail.noPage": "කවුරුන් හෝ \"{form}\" පෝරමය යවා ඇත.",

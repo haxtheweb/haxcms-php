@@ -1,6 +1,7 @@
 {
   "plugin.title": "Log",
   "plugin.description": "Menyimpan sejarah amaran dan ralat di bahagian pelayan daripada HAXcms dan pemalamnya, dengan skrin untuk menyelak, memadam dan mengeksportnya.",
+  "plugin.schedules.0.title": "Padam entri log lama",
   "settings.maxEntries.title": "Entri untuk disimpan",
   "settings.maxEntries.description": "Entri paling lama yang melebihi jumlah ini digugurkan",
   "settings.level.title": "Tahap terendah yang disimpan",

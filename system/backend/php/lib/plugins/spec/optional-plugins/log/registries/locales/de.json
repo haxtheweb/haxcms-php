@@ -1,6 +1,7 @@
 {
   "plugin.title": "Protokoll",
   "plugin.description": "Führt einen Verlauf der serverseitigen Warnungen und Fehler von HAXcms und seinen Plugins, mit einer Ansicht zum Durchblättern, Löschen und Exportieren.",
+  "plugin.schedules.0.title": "Alte Protokolleinträge löschen",
   "settings.maxEntries.title": "Aufzubewahrende Einträge",
   "settings.maxEntries.description": "Darüber hinaus werden die ältesten Einträge verworfen",
   "settings.level.title": "Niedrigste aufbewahrte Stufe",

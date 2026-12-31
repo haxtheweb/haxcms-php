@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formularët",
   "plugin.description": "Krijon formularë që njerëzit i plotësojnë në një faqe dhe ruan çfarë dërgojnë për redaktorët e sajtit.",
+  "plugin.schedules.0.title": "Fshi përgjigjet e vjetra",
   "mail.subject": "Përgjigje e re: {form}",
   "mail.onPage": "Dikush dërgoi formularin \"{form}\" në faqen \"{page}\".",
   "mail.noPage": "Dikush dërgoi formularin \"{form}\".",

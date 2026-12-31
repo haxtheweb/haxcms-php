@@ -1,6 +1,7 @@
 {
   "plugin.title": "Plánovač publikování",
   "plugin.description": "Publikuje stránky a ruší jejich publikování v časech, které nastaví autoři.",
+  "plugin.schedules.0.title": "Publikovat stránky a rušit jejich publikování",
   "settings.timeZone.title": "Časové pásmo",
   "settings.timeZone.description": "Pásmo, ve kterém jsou časy, které zadáváte, například America/New_York",
   "admin.panel.title": "Plánovač publikování",

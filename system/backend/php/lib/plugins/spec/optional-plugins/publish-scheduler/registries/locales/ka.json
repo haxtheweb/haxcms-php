@@ -1,6 +1,7 @@
 {
   "plugin.title": "გამოქვეყნების დამგეგმავი",
   "plugin.description": "აქვეყნებს გვერდებს და ხსნის გამოქვეყნებიდან ავტორების მიერ მითითებულ დროს.",
+  "plugin.schedules.0.title": "გვერდების გამოქვეყნება და გამოქვეყნებიდან მოხსნა",
   "settings.timeZone.title": "დროის სარტყელი",
   "settings.timeZone.description": "სარტყელი, რომელშიც თქვენ მიერ აკრეფილი დროა, მაგალითად America/New_York",
   "admin.panel.title": "გამოქვეყნების დამგეგმავი",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "ਫਾਰਮ",
   "plugin.description": "ਉਹ ਫਾਰਮ ਬਣਾਉਂਦਾ ਹੈ ਜੋ ਲੋਕ ਪੰਨੇ 'ਤੇ ਭਰਦੇ ਹਨ, ਅਤੇ ਭੇਜਿਆ ਸਾਈਟ ਦੇ ਸੰਪਾਦਕਾਂ ਲਈ ਰੱਖਦਾ ਹੈ।",
+  "plugin.schedules.0.title": "ਪੁਰਾਣੇ ਜਵਾਬ ਮਿਟਾਓ",
   "mail.subject": "ਨਵਾਂ ਜਵਾਬ: {form}",
   "mail.onPage": "ਕਿਸੇ ਨੇ \"{page}\" ਪੰਨੇ ਉੱਤੇ \"{form}\" ਫਾਰਮ ਭੇਜਿਆ।",
   "mail.noPage": "ਕਿਸੇ ਨੇ \"{form}\" ਫਾਰਮ ਭੇਜਿਆ।",

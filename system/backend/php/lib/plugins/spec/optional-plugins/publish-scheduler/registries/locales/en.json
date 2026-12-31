@@ -1,6 +1,7 @@
 {
   "plugin.title": "Publish scheduler",
   "plugin.description": "Publishes and unpublishes pages at the times authors set.",
+  "plugin.schedules.0.title": "Publish and unpublish pages",
   "settings.timeZone.title": "Time zone",
   "settings.timeZone.description": "The zone the times you type are in, such as America/New_York",
   "admin.panel.title": "Publish scheduler",

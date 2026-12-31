@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulieren",
   "plugin.description": "Maakt formulieren die mensen op een pagina invullen en bewaart wat ze sturen voor de redactie van de site.",
+  "plugin.schedules.0.title": "Oude antwoorden verwijderen",
   "mail.subject": "Nieuwe inzending: {form}",
   "mail.onPage": "Iemand heeft het formulier \"{form}\" op de pagina \"{page}\" ingestuurd.",
   "mail.noPage": "Iemand heeft het formulier \"{form}\" ingestuurd.",

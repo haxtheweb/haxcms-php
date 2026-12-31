@@ -2,6 +2,7 @@
   "plugin.title": "Maklum balas halaman",
   "plugin.description": "Bertanya kepada pembaca sama ada halaman itu membantu, lalu menghantar penilaian, sebab dan komen pilihan kepada pasukan laman.",
   "plugin.staticFallback": "Salinan statik masih memaparkan soalan, berterima kasih kepada pembaca dan mencetuskan peristiwanya untuk halaman hos; menghantar maklum balas kepada pasukan laman memerlukan pelayan.",
+  "plugin.schedules.0.title": "Padam maklum balas lama",
   "settings.question.title": "Soalan",
   "settings.question.description": "Dipaparkan di atas kedua-dua butang",
   "settings.yesLabel.title": "Butang “Ya”",

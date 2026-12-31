@@ -838,6 +838,11 @@
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           },
+          "title": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "What the job does, for the Scheduled jobs screen: a few words that start with a verb. Without it the screen shows the id."
+          },
           "cron": {
             "type": "string",
             "description": "Five-field cron expression, read in the server's time zone: *, numbers, ranges, steps, lists, and month and day names (spec/06, Scheduled jobs)."

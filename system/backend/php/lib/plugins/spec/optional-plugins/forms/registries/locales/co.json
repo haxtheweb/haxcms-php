@@ -1,6 +1,7 @@
 {
   "plugin.title": "Furmularii",
   "plugin.description": "Crea furmularii chì a ghjente empie nant'à una pagina, è tene ciò ch'elli mandanu per i redattori di u situ.",
+  "plugin.schedules.0.title": "Sguassà e vechje risposte",
   "mail.subject": "Novu inviu: {form}",
   "mail.onPage": "Qualchissia hà mandatu u furmulariu «{form}» nant'à a pagina «{page}».",
   "mail.noPage": "Qualchissia hà mandatu u furmulariu «{form}».",

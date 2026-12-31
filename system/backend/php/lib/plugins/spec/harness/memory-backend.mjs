@@ -1030,6 +1030,24 @@ export class MemoryBackend {
     for (const p of this.plugins) if (this.shippedFiles(p, type).some((r) => r.uuid === id)) return { plugin: p.id, title: p.manifest.title || p.id, status: p.status };
     return null;
   }
+  /**
+   * What active plugins say a view can use of their entities (spec/04, What a view can use), in load order. An entity
+   * is private unless its records are in the site's public folder and it holds no personal data, whatever it says.
+   */
+  entityViews() {
+    const out = [];
+    for (const p of this.plugins) {
+      if (p.status !== "active") continue;
+      for (const [type, def] of Object.entries(p.entities || {})) {
+        if (!def.views || !def.views.fields) continue;
+        const store = p.stores[def.store];
+        const open = !!store && ["site", "manifest"].includes(store.scope) && store.personalData !== true && def.personalData !== true && def.views.private !== true;
+        const fields = Object.entries(def.views.fields).map(([name, f]) => ({ name, title: f.title, type: f.type, from: f.from || name, ...(f.show === false ? { show: false } : {}), ...(f.private === true ? { private: true } : {}) }));
+        out.push({ type, plugin: { id: p.id, title: p.manifest.title || p.id }, primaryKey: def.primaryKey || "uuid", title: def.views.title, private: !open, fields });
+      }
+    }
+    return out;
+  }
   shippedVeto(type, id) {
     const r = this.shippedRecords(type)[id];
     return r ? { status: 409, message: `${type} ${id} comes with ${r.shipped.title} and is read-only; make a copy to change it` } : null;
@@ -1627,6 +1645,8 @@ export class MemoryBackend {
         delete: async (type, id) => { backend.requireCap(p, type, "write"); if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`); return backend.deleteEntity(type, id); },
         // the installed plugin that ships a record, whether or not it is on (spec/04, Shipped records)
         shippedBy: async (type, id) => backend.shippedBy(type, id),
+        // what active plugins' entities declare a view can use (spec/04, What a view can use)
+        views: async () => backend.entityViews(),
         save: async (type, record) => {
           backend.requireCap(p, type, "write");
           if (["site", "region", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
@@ -1684,6 +1704,7 @@ export class MemoryBackend {
     const owner = this.managed.get(path);
     if (owner && owner.plugin !== p.id) throw new Error(`${path} is managed by ${owner.plugin}`);
     this.managed.set(path, { plugin: p.id, content: String(content) });
+    if (!this.tracesFiles) this.trace("write", { scope: "site", path });
     return { path };
   }
   sitePath(p, path) {
@@ -2005,8 +2026,8 @@ export class MemoryBackend {
     // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
     this.persistPluginEntities(type);
     // the reference keeps records in memory and names where they would go; a host with real files
-    // (tracesFiles) records each file it writes instead
-    if (this.currentTx && this.currentTx.__trace && !this.tracesFiles) this.trace("write", { entity: type, id: String(id), ...this.entityPlace(type, store[id]) });
+    // (tracesFiles) records each file it writes instead, and a plugin's own entity is only in the store above
+    if (this.currentTx && this.currentTx.__trace && !this.tracesFiles && !this.pluginEntityStore(type)) this.trace("write", { entity: type, id: String(id), ...this.entityPlace(type, store[id]) });
     const after = await this.fire(`entity.after.${op}`, structuredClone(store[id]), { entity: type, previous });
     // before-hook warnings travel back to whoever saved (the editor shows them; spec/06)
     return { record: after.subject, warnings: [...(before.warnings || []), ...metaWarnings] };
@@ -2023,7 +2044,7 @@ export class MemoryBackend {
     delete store[id];
     this.bump(type, id);
     this.persistPluginEntities(type);
-    if (this.currentTx && this.currentTx.__trace && !this.tracesFiles) this.trace("delete", { entity: type, id: String(id), ...this.entityPlace(type, previous) });
+    if (this.currentTx && this.currentTx.__trace && !this.tracesFiles && !this.pluginEntityStore(type)) this.trace("delete", { entity: type, id: String(id), ...this.entityPlace(type, previous) });
     await this.fire("entity.after.delete", structuredClone(previous), { entity: type });
     return { deleted: true };
   }
@@ -2308,6 +2329,7 @@ export class MemoryBackend {
           case "entities.save": return ctx.entities.save(a, b);
           case "entities.delete": return ctx.entities.delete(a, b);
           case "entities.shippedBy": return ctx.entities.shippedBy(a, b);
+          case "entities.views": return ctx.entities.views();
           case "storage.write": await ctx.storage.write(a, b); return true;
           // a PHP plugin reads its stores from the state it was handed; this only records the read on the trace
           case "storage.read": if (this.currentTx && this.currentTx.__trace && p.stores[a]) this.trace("read", this.storePlace(p, a)); return true;

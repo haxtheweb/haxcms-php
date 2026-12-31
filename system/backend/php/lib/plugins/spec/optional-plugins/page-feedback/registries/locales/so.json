@@ -2,6 +2,7 @@
   "plugin.title": "Jawaab-celinta bogga",
   "plugin.description": "Wuxuu akhristayaasha weydiiyaa in bog caawiyay, wuxuuna kooxda goobta u diraa qiimeynta, sababaha iyo faallo ikhtiyaari ah.",
   "plugin.staticFallback": "Nuqullada aan isbeddelin weli waxay muujiyaan su'aasha, akhristaha way u mahadceliyaan, dhacdooyinkeedana waxay u diraan bogga martigeliyaha; jawaab-celin u dirista kooxda goobtu waxay u baahan tahay server-ka.",
+  "plugin.schedules.0.title": "Tirtir jawaab-celinta hore",
   "settings.question.title": "Su'aal",
   "settings.question.description": "Waxaa lagu muujiyaa labada batoon korkooda",
   "settings.yesLabel.title": "Batoonka \"Haa\"",

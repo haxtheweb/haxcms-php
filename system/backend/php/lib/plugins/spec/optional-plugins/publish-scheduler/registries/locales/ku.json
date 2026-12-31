@@ -1,6 +1,7 @@
 {
   "plugin.title": "Plansazkerê weşandinê",
   "plugin.description": "Rûpelan di demên ku nivîskar danîne de diweşîne û ji weşanê radike.",
+  "plugin.schedules.0.title": "Rûpelan biweşîne û ji weşanê rake",
   "settings.timeZone.title": "Herêma demê",
   "settings.timeZone.description": "Herêma demên ku tu dinivîsî, mînak America/New_York",
   "admin.panel.title": "Plansazkerê weşandinê",

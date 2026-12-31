@@ -2,8 +2,9 @@
 
 A view is a saved list: where records come from, which ones, in what order and how they are shown. Build it once in **Site Settings, Views**, and put it on any page. Changing the view changes every page that shows it.
 
-- **Sources:** the site's pages and its tags, and whatever other plugins offer (Feed remix offers posts from other sites' feeds, Forms what people sent, Quiz who passed).
-- **Comes with three views:** Recent pages, Tags and Search. Views that come with a plugin are read-only; **Make a copy** gives the site one of its own to change.
+- **Sources:** the site's pages, tags and files, and whatever other plugins offer (Events its events and venues, Glossary its terms, Feed remix posts from other sites' feeds, Forms what people sent, Quiz who passed).
+- **Files** lists the files published pages use, with those pages. It never lists what is only in the folder. **All files** is private: every file, with how many pages, regions and site settings use it. **All pages** is private too: every page, with whether it is published, unpublished or hidden from the menu.
+- **Comes with five views:** Recent pages, Tags and Search, and for people who can edit the site, Largest files and Unused files. Views that come with a plugin are read-only; **Make a copy** gives the site one of its own to change.
 - **On a page:** the core **Site View** block with its **Saved view** setting, or **Embed in page** and **Create as new page** in the builder. The page keeps only the view's uuid.
 - **Private views** are only for people who can edit the site: turn on **Only people who can edit this site see this**. Everyone else sees nothing in its place, and it is never in a static copy. A view of something private, such as what people sent with a form, is always private.
 - **Export CSV:** a view with this on can be downloaded by people who can edit the site, on this screen. The file has everything the view matches, however many a page shows. Visitors never get it.
@@ -14,7 +15,8 @@ A view is a saved list: where records come from, which ones, in what order and h
 ## For other plugins
 
 - **Ship a view:** put one file per view in `registries/records/view/`, with a fixed `uuid`, and list `views` in `dependencies` (or `suggests`). No code is needed. `optional-plugins/feed-remix/registries/records/view/feed-remix.yaml` is an example.
-- **Offer a source:** implement `views.source` (`config/contracts.yaml` says what each operation answers). Give every record you have; views filters, searches, sorts and cuts them.
+- **Your entity is a source with no code:** say what a view can use of it with `views` in `config/entities.yaml` (spec/04, What a view can use). `optional-plugins/glossary/config/entities.yaml` is an example. The source is named `<plugin id>.<entity type>`, such as `glossary.glossary-term`.
+- **Offer any other source:** implement `views.source` (`config/contracts.yaml` says what each operation answers). Give every record you have; views filters, searches, sorts and cuts them.
 - **Your records are private?** Say so where the source describes itself (`private: true`). Every view of it is then private, whatever its author chose.
 - **Your records changed on their own?** Call `views.snapshots` `write`, so static copies get them at the next publish.
 
@@ -25,8 +27,10 @@ A view is a saved list: where records come from, which ones, in what order and h
 |---|---|---|---|
 | hook | `entity.before.create` | an entity is about to be created (any entity type the subscription lists) | Holds every new view to the same rules, whoever writes it: a title, a source, whole filters, a known display. |
 | hook | `entity.before.update` | an entity is about to be updated | Holds a changed view to the same rules as a new one. |
-| hook | `entity.after.update` | the update was stored | Writes the files static copies read, so they show the view as it is now. |
-| hook | `entity.after.delete` | the entity was deleted | Empties the deleted view's file, so a static copy shows nothing in its place. |
+| hook | `entity.after.create` | the entity was created and stored | Notes that a record views can use was added, so the files static copies read are written again. |
+| hook | `entity.after.update` | the update was stored | Writes the files static copies read, so they show the view, or the records it lists, as they are now. |
+| hook | `entity.after.delete` | the entity was deleted | Empties a deleted view's file, so a static copy shows nothing in its place, and takes a deleted record out of the others. |
+| hook | `transaction.before.end` | the work is done and the transaction is about to close | Writes the files static copies read once, however many records views can use were saved together. |
 | hook | `rebuild.after` | managed files were regenerated | Writes the results of every view a page or region shows, for copies of the site with no server. |
 | hook | `plugin.after.enable` | enable finished | A plugin that ships views or offers a source is on: the files are written again with what it brought. |
 | hook | `plugin.after.disable` | disable finished | A plugin's views and sources are gone: the files of views that needed them are emptied. |
@@ -43,9 +47,11 @@ A view is a saved list: where records come from, which ones, in what order and h
 | operation | `viewsPreview` | `POST /x/api/v1/plugins/<id>/preview` (bearerAuth + siteTokenHeader) | Runs a view that is not saved, for the builder's live preview. |
 | element | `views-builder` | admin |  |
 | dashboard | `views-menu` |  | Views |
+| shipped record | `Largest files` |  | The files that take the most space, and the pages that use them |
 | shipped record | `Recent pages` |  | The pages changed last |
 | shipped record | `Search` |  | Every page, with a search box |
 | shipped record | `Tags` |  | Every tag, the most used first |
+| shipped record | `Unused files` |  | Files that no page, region or site setting uses. A theme or custom code can still use one, so look before deleting |
 
 Each code row matches a docblock (`Implements hook ...`, `Implements operation ...`) directly above the implementation in `src/nodejs` and `src/php`.
 <!-- implements:end -->

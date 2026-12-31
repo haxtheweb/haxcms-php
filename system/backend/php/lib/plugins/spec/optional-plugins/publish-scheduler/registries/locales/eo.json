@@ -1,6 +1,7 @@
 {
   "plugin.title": "Planilo de publikigado",
   "plugin.description": "Publikigas kaj malpublikigas paĝojn je la tempoj, kiujn aŭtoroj agordas.",
+  "plugin.schedules.0.title": "Publikigi kaj malpublikigi paĝojn",
   "settings.timeZone.title": "Horzono",
   "settings.timeZone.description": "La horzono de la tempoj, kiujn vi tajpas, ekzemple America/New_York",
   "admin.panel.title": "Planilo de publikigado",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulairen",
   "plugin.description": "Mécht Formulairen, déi d'Leit op enger Säit ausfëllen, an hält dat, wat se schécken, fir d'Redaktere vum Site.",
+  "plugin.schedules.0.title": "Al Äntwerte läschen",
   "mail.subject": "Nei Äntwert: {form}",
   "mail.onPage": "Iergendeen huet de Formulaire „{form}“ op der Säit „{page}“ geschéckt.",
   "mail.noPage": "Iergendeen huet de Formulaire „{form}“ geschéckt.",

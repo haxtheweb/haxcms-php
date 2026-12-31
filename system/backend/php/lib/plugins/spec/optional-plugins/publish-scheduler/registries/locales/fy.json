@@ -1,6 +1,7 @@
 {
   "plugin.title": "Publikaasjeplanner",
   "plugin.description": "Publisearret siden en hellet se offline op de tiden dy't auteurs ynstelle.",
+  "plugin.schedules.0.title": "Siden publisearje en offline helje",
   "settings.timeZone.title": "Tiidsône",
   "settings.timeZone.description": "De sône fan de tiden dy't jo ynfiere, lykas America/New_York",
   "admin.panel.title": "Publikaasjeplanner",

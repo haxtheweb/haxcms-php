@@ -1,6 +1,7 @@
 {
   "plugin.title": "Fọm",
   "plugin.description": "Na-eme fọm ndị mmadụ na-ejupụta na peeji, ma na-edebe ihe ha zitere maka ndị ndezi saịtị.",
+  "plugin.schedules.0.title": "Hichapụ azịza ochie",
   "mail.subject": "Nzaghachi ọhụrụ: {form}",
   "mail.onPage": "Onye zipụrụ fọm \"{form}\" na peeji \"{page}\".",
   "mail.noPage": "Onye zipụrụ fọm \"{form}\".",

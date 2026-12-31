@@ -6,7 +6,7 @@ id: views
 uuid: 7b1e2c94-5a3d-4f86-9c20-8d4f6e1a3b57
 title: Views
 description: Saves lists of a site's pages, tags and other sources so any page can show them.
-version: 0.3.0
+version: 0.4.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 lifecycle: experimental
 category: content
@@ -27,17 +27,19 @@ admin: config/admin.yaml
 tagPrefix: views-
 staticCapable: true
 staticFallback: Static copies show what was there at the last publish.
-capabilities: ["site:read", "items:read", "output:managedFiles"]
+capabilities: ["site:read", "items:read", "files:read", "output:managedFiles"]
 managedFiles: ["views-*.json"]
 hooks:
   - name: entity.before.create     # every writer is held to the same rules
     entities: [view, privateView]
   - name: entity.before.update
     entities: [view, privateView]
-  - name: entity.after.update      # the files a static copy reads follow every change
-    entities: [view]
+  # the files a static copy reads follow every change to a view, and to the records of any entity views can use. Which
+  # those are is known only when it runs, so these name no entities
+  - name: entity.after.create
+  - name: entity.after.update
   - name: entity.after.delete
-    entities: [view]
+  - name: transaction.before.end   # once for all the records saved together
   - name: rebuild.after
   - name: plugin.after.enable      # a plugin that ships views or a source comes and goes
   - name: plugin.after.disable

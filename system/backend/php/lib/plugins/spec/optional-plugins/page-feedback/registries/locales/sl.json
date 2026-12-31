@@ -2,6 +2,7 @@
   "plugin.title": "Povratne informacije o strani",
   "plugin.description": "Bralce vpraša, ali jim je stran pomagala, in ekipi spletnega mesta pošlje oceno, razloge in neobvezen komentar.",
   "plugin.staticFallback": "Statične kopije še vedno prikažejo poziv, se bralcu zahvalijo in sprožijo njegove dogodke za gostiteljsko stran; za pošiljanje povratnih informacij ekipi spletnega mesta je potreben strežnik.",
+  "plugin.schedules.0.title": "Izbriši stare povratne informacije",
   "settings.question.title": "Vprašanje",
   "settings.question.description": "Prikazano nad gumboma",
   "settings.yesLabel.title": "Gumb Da",

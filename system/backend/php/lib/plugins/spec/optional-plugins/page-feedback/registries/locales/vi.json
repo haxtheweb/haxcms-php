@@ -2,6 +2,7 @@
   "plugin.title": "Phản hồi về trang",
   "plugin.description": "Hỏi người đọc trang có giúp ích không rồi gửi đánh giá, lý do và bình luận tùy chọn đến nhóm phụ trách trang web.",
   "plugin.staticFallback": "Bản sao tĩnh vẫn hiện câu hỏi, cảm ơn người đọc và phát các sự kiện cho trang chủ quản; việc gửi phản hồi đến nhóm phụ trách trang web cần có máy chủ.",
+  "plugin.schedules.0.title": "Xóa phản hồi cũ",
   "settings.question.title": "Câu hỏi",
   "settings.question.description": "Hiện phía trên hai nút",
   "settings.yesLabel.title": "Nút “Có”",

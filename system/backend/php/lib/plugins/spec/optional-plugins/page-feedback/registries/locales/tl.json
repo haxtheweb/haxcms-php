@@ -2,6 +2,7 @@
   "plugin.title": "Feedback sa pahina",
   "plugin.description": "Tinatanong ang mga mambabasa kung nakatulong ang pahina at ipinapadala ang rating, mga dahilan at opsyonal na komento sa team ng site.",
   "plugin.staticFallback": "Ipinapakita pa rin ng mga static na kopya ang tanong, pinasasalamatan ang mambabasa at pinapagana ang mga event nito para sa host na pahina; kailangan ng server para maipadala ang feedback sa team ng site.",
+  "plugin.schedules.0.title": "Burahin ang lumang feedback",
   "settings.question.title": "Tanong",
   "settings.question.description": "Ipinapakita sa itaas ng dalawang button",
   "settings.yesLabel.title": "Button na Oo",

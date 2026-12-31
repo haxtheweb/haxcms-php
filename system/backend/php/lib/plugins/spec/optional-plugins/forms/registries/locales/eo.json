@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formularoj",
   "plugin.description": "Faras formularojn, kiujn homoj plenigas en paĝo, kaj konservas la senditaĵojn por la redaktantoj de la retejo.",
+  "plugin.schedules.0.title": "Forigi malnovajn respondojn",
   "mail.subject": "Nova respondo: {form}",
   "mail.onPage": "Iu sendis la formularon \"{form}\" ĉe la paĝo \"{page}\".",
   "mail.noPage": "Iu sendis la formularon \"{form}\".",

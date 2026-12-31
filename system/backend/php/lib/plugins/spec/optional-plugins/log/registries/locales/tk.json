@@ -1,6 +1,7 @@
 {
   "plugin.title": "Žurnal",
   "plugin.description": "HAXcms we onuň pluginlerinden gelýän serwer tarapyndaky duýduryşlaryň we ýalňyşlyklaryň taryhyny saklaýar; ony sahypama-sahypa görmek, pozmak we eksport etmek üçin ekran berýär.",
+  "plugin.schedules.0.title": "Köne žurnal ýazgylaryny poz",
   "settings.maxEntries.title": "Saklanjak ýazgylaryň sany",
   "settings.maxEntries.description": "Mundan köp bolsa, iň köne ýazgylar pozulýar",
   "settings.level.title": "Saklanýan iň pes dereje",

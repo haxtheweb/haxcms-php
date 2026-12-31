@@ -1,6 +1,7 @@
 {
   "plugin.title": "แบบฟอร์ม",
   "plugin.description": "สร้างแบบฟอร์มให้ผู้คนกรอกในหน้า และเก็บสิ่งที่ส่งมาไว้ให้ผู้แก้ไขไซต์",
+  "plugin.schedules.0.title": "ลบคำตอบเก่า",
   "mail.subject": "คำตอบใหม่: {form}",
   "mail.onPage": "มีคนส่งแบบฟอร์ม \"{form}\" ในหน้า \"{page}\"",
   "mail.noPage": "มีคนส่งแบบฟอร์ม \"{form}\"",

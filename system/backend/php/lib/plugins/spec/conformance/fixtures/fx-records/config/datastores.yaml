@@ -1,2 +1,3 @@
 stores:
   - { id: cards, scope: site, file: cards.json }
+  - { id: kept, scope: siteData, file: kept.json }

@@ -2,6 +2,7 @@
   "plugin.title": "Nêrîna li ser rûpelê",
   "plugin.description": "Ji xwîneran dipirse gelo rûpelekê alîkarî kir û nirxandin, sedem û şîroveyeke ne mecbûrî ji tîma malperê re dişîne.",
   "plugin.staticFallback": "Kopiyên statîk hîn jî pirsê nîşan didin, spasiya xwîner dikin û bûyerên wê ji bo rûpela mêvandar dişînin; ji bo şandina nêrînan ji tîma malperê re server pêwîst e.",
+  "plugin.schedules.0.title": "Nêrînên kevn jê bibe",
   "settings.question.title": "Pirs",
   "settings.question.description": "Li jora her du bişkokan tê nîşandan",
   "settings.yesLabel.title": "Bişkoka “Erê”",

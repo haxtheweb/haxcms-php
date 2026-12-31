@@ -2,6 +2,7 @@
   "plugin.title": "የገጽ ግብረመልስ",
   "plugin.description": "ገጹ እንደረዳቸው አንባቢዎችን ይጠይቃል፣ ደረጃውን፣ ምክንያቶቹንና አማራጭ አስተያየቱን ለድረ-ገጹ ቡድን ይልካል።",
   "plugin.staticFallback": "ቋሚ ቅጂዎች አሁንም ጥያቄውን ያሳያሉ፣ አንባቢውን ያመሰግናሉ፣ ለአስተናጋጁ ገጽም ክስተቶቹን ያስነሳሉ፤ ግብረመልስ ለድረ-ገጹ ቡድን መላክ አገልጋይ ያስፈልገዋል።",
+  "plugin.schedules.0.title": "የቆየ ግብረመልስን ሰርዝ",
   "settings.question.title": "ጥያቄ",
   "settings.question.description": "ከሁለቱ አዝራሮች በላይ ይታያል",
   "settings.yesLabel.title": "የ«አዎ» አዝራር",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Mea hoʻonohonoho paʻi",
   "plugin.description": "Paʻi a wehe i ka paʻi ʻana o nā ʻaoʻao i nā manawa a nā mea kākau e kau ai.",
+  "plugin.schedules.0.title": "Paʻi a wehe i ka paʻi ʻana o nā ʻaoʻao",
   "settings.timeZone.title": "Kāʻei hola",
   "settings.timeZone.description": "Ke kāʻei o nā manawa āu e kikokiko ai, e like me America/New_York",
   "admin.panel.title": "Mea hoʻonohonoho paʻi",

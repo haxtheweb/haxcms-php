@@ -1,6 +1,7 @@
 {
   "plugin.title": "Biểu mẫu",
   "plugin.description": "Tạo biểu mẫu để mọi người điền trên trang và giữ những gì họ gửi cho người biên tập trang.",
+  "plugin.schedules.0.title": "Xóa câu trả lời cũ",
   "mail.subject": "Câu trả lời mới: {form}",
   "mail.onPage": "Có người đã gửi biểu mẫu \"{form}\" trên trang \"{page}\".",
   "mail.noPage": "Có người đã gửi biểu mẫu \"{form}\".",

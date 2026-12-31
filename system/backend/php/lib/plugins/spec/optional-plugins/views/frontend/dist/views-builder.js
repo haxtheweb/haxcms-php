@@ -503,9 +503,23 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
     this._set({ fields: next.length === all.length ? [] : next.length ? next : ["title"] });
   }
 
-  _shownFields() {
+  /** The source's fields this view can use: some are only for private views. */
+  _fields() {
     const source = this._source();
-    return source ? source.fields.filter((f) => f.show !== false && f.type !== "link") : [];
+    return source ? source.fields.filter((f) => !f.private || source.private || this._view.private) : [];
+  }
+
+  _shownFields() {
+    return this._fields().filter((f) => f.show !== false && f.type !== "link");
+  }
+
+  /** Turned public, a view lets go of what only a private one may use. */
+  _setPrivate(on) {
+    if (on) return this._set({ private: true });
+    const kept = this._source() ? this._source().fields.filter((f) => f.private).map((f) => f.name) : [];
+    const { filters, fields, sort } = this._view;
+    const next = fields.filter((f) => !kept.includes(f));
+    this._set({ private: false, filters: filters.filter((f) => !kept.includes(f.field)), fields: fields.length && !next.length ? ["title"] : next, sort: kept.includes(sort.replace(/^-/, "")) ? "" : sort });
   }
 
   _changeRule(at, values) {
@@ -513,7 +527,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   }
 
   _addRule() {
-    const field = this._source().fields.find((f) => OPS[f.type]);
+    const field = this._fields().find((f) => OPS[f.type]);
     this._set({ filters: [...this._view.filters, { field: field.name, op: OPS[field.type][0], value: "" }] });
   }
 
@@ -696,7 +710,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   _renderView() {
     const view = this._view;
     const source = this._source();
-    const fields = source ? source.fields : [];
+    const fields = this._fields();
     const sort = view.sort.replace(/^-/, "");
     const down = view.sort.startsWith("-");
     const unsaved = !view.uuid || this._shape() !== this._saved;
@@ -731,7 +745,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
             ${this._field("number", this.t.howMany, view.limit, (limit) => limit && this._set({ limit: Number(limit) }), { min: 1, max: 200 })}
             ${this._field("checkbox", this.t.letSearch, view.search, (search) => this._set({ search: search === true }))}
             ${this._field("checkbox", this.t.exportCsv, view.download === true, (on) => this._set({ download: on === true }))}
-            ${source && source.private ? html`<p class="muted">${this.t.onlyEditors}</p>` : this._field("checkbox", this.t.onlyEditors, view.private === true, (on) => this._set({ private: on === true }))}
+            ${source && source.private ? html`<p class="muted">${this.t.onlyEditors}</p>` : this._field("checkbox", this.t.onlyEditors, view.private === true, (on) => this._setPrivate(on === true))}
             <div role="group" aria-label="${this.t.fields}">
               <p class="muted">${this.t.fields}</p>
               <div class="checks">

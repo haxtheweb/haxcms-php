@@ -2,6 +2,7 @@
   "plugin.title": "Sivupalaute",
   "plugin.description": "Kysyy lukijoilta, oliko sivusta apua, ja lähettää arvion, syyt ja valinnaisen kommentin sivuston tiimille.",
   "plugin.staticFallback": "Staattiset kopiot näyttävät edelleen kysymyksen, kiittävät lukijaa ja laukaisevat sen tapahtumat isäntäsivulle; palautteen lähettäminen sivuston tiimille vaatii palvelimen.",
+  "plugin.schedules.0.title": "Poista vanha palaute",
   "settings.question.title": "Kysymys",
   "settings.question.description": "Näytetään kahden painikkeen yläpuolella",
   "settings.yesLabel.title": "Kyllä-painike",

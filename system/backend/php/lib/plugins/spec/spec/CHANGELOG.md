@@ -14,10 +14,20 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Views of files and of any entity (0.1.0 draft)
+- Change: spec/04 (What a view can use) and spec/13. An entity in `config/entities.yaml` may declare `views`: a title and the fields a view can use. The new `ctx.entities.views()` answers what active plugins declare and whether each entity is private, which the engine decides from where its records are kept. spec/13 now says what a `file` record is; neither backend supplied any. `optional-plugins/views` 0.4.0 reads both: sources Files, All files and All pages, and every declared entity. `events` and `glossary` declare theirs (https://github.com/haxtheweb/issues/issues/3595).
+- Upgrade recipe: a plugin with records worth listing adds `views` to the entity; one that implements `views.source` only to list an entity can drop that code. A backend adds `entities.views()` and answers `entities.get` and `entities.list` for `file` from its file index.
+- Fixture: `conformance/cases/entities.yaml` (entities-018), `optional-plugins/views/tests/cases/views.yaml` (views-011 to views-014).
+
 ### A finished page can say "come back later" (0.1.0 draft)
 - Change: spec/06 and spec/13. `ctx.respond(html, 503)` answers a page view with a 503 and `Retry-After`. The maintenance page used to be a 200 marked `noindex`, which tells a search engine to drop the page; a 503 tells it to keep the page and look again (https://github.com/haxtheweb/issues/issues/3596).
 - Upgrade recipe: nothing for a plugin that answers with a finished page. One that stands in for the real page for a while passes 503. A backend sends the status and `Retry-After` from what `render.before` answers.
 - Fixture: `optional-plugins/maintenance-mode/tests/cases/` (maintenance-mode-001).
+
+### A scheduled job has a name people read (0.1.0 draft)
+- Change: spec/02, 06 and 07. A job in `schedules` can have a `title`, translated like the plugin's other text (`plugin.schedules.0.title`). System Settings lists every job by it, and an administrator can run one there. Without a title it goes by its id (https://github.com/haxtheweb/issues/issues/3581).
+- Upgrade recipe: give each job a `title` of a few words that start with a verb, run `node tests/check-locales.mjs --write` and translate the new key.
+- Fixture: haxcms-nodejs `test/unit/scheduler.test.cjs` and haxcms-php `SchedulerTest.php` (SCH-16).
 
 ### Core runs scheduled jobs (0.1.0 draft)
 - Change: spec/06 (Scheduled jobs). Core runs the jobs in `schedules` when they are due, with no command to install and no plugin to turn on; `hax plugin schedule run` and the `scheduler-timer` candidate are gone. The section now says which time zone, what happens to missed and failed runs, and the time limit. `scope` defaults to `site`, which is what both engines already did; the schema said `system` (https://github.com/haxtheweb/issues/issues/3581).

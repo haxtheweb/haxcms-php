@@ -11,3 +11,5 @@ paths:
     post: { operationId: fxRecordsCopy, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
   /who:
     post: { operationId: fxRecordsWho, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /views:
+    get: { operationId: fxRecordsViews, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }

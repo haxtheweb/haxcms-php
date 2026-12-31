@@ -1,6 +1,7 @@
 {
   "plugin.title": "Moduli",
   "plugin.description": "Crea moduli da compilare in una pagina e conserva ciò che viene inviato per chi modifica il sito.",
+  "plugin.schedules.0.title": "Elimina le risposte vecchie",
   "mail.subject": "Nuovo invio: {form}",
   "mail.onPage": "Qualcuno ha inviato il modulo «{form}» nella pagina «{page}».",
   "mail.noPage": "Qualcuno ha inviato il modulo «{form}».",

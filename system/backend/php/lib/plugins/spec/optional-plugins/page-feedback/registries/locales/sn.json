@@ -2,6 +2,7 @@
   "plugin.title": "Mhinduro yepeji",
   "plugin.description": "Chinobvunza vaverengi kana peji rakabatsira chotumira chiyero, zvikonzero nekomendi isingamanikidzwi kuchikwata chesaiti.",
   "plugin.staticFallback": "Makopi asingachinji anoramba achiratidza mubvunzo, achitenda muverengi uye achiita zviitiko zvawo zvepeji rinoachengeta; kutumira mhinduro kuchikwata chesaiti kunoda seva.",
+  "plugin.schedules.0.title": "Dzima mhinduro dzekare dzevaverengi",
   "settings.question.title": "Mubvunzo",
   "settings.question.description": "Unoratidzwa pamusoro pemabhatani maviri",
   "settings.yesLabel.title": "Bhatani raHongu",

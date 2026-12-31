@@ -1,6 +1,7 @@
 {
   "plugin.title": "Registre",
   "plugin.description": "Manté un historial dels advertiments i errors del servidor de HAXcms i dels seus connectors, amb una pantalla per recórrer-lo, suprimir-lo i exportar-lo.",
+  "plugin.schedules.0.title": "Suprimeix les entrades antigues del registre",
   "settings.maxEntries.title": "Entrades a conservar",
   "settings.maxEntries.description": "Més enllà d'aquest nombre, s'eliminen les entrades més antigues",
   "settings.level.title": "Nivell mínim que es conserva",

@@ -2,6 +2,7 @@
   "plugin.title": "Ra'ayi kan shafi",
   "plugin.description": "Yana tambayar masu karatu ko shafi ya taimaka kuma yana aika kimantawa, dalilai da sharhi na zaɓi zuwa ga tawagar gidan yanar gizon.",
   "plugin.staticFallback": "Kwafin da ba sa canzawa har yanzu suna nuna tambayar, suna yi wa mai karatu godiya kuma suna aika abubuwan da ke faruwa zuwa shafin mai masauki; aika ra'ayi ga tawagar gidan yanar gizon yana buƙatar sabar.",
+  "plugin.schedules.0.title": "Goge tsoffin ra'ayoyi",
   "settings.question.title": "Tambaya",
   "settings.question.description": "Ana nuna shi a saman maɓallan biyu",
   "settings.yesLabel.title": "Maɓallin \"Eh\"",

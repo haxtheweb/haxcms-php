@@ -2,6 +2,7 @@
   "plugin.title": "Feedback oer de side",
   "plugin.description": "Freget lêzers oft in side holpen hat en stjoert de beoardieling, redenen en in opsjonele reaksje nei it webstekteam.",
   "plugin.staticFallback": "Statyske kopyen toane de fraach noch altyd, betankje de lêzer en jouwe de barrens troch oan de hostside; foar it stjoeren fan feedback nei it webstekteam is de server nedich.",
+  "plugin.schedules.0.title": "Alde feedback wiskje",
   "settings.question.title": "Fraach",
   "settings.question.description": "Wurdt boppe de twa knoppen toand",
   "settings.yesLabel.title": "Ja-knop",

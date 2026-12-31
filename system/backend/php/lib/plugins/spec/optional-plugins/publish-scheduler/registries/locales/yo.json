@@ -1,6 +1,7 @@
 {
   "plugin.title": "Olùṣètò àtẹ̀jáde",
   "plugin.description": "Ó ń ṣàtẹ̀jáde àwọn ojú-ìwé, ó sì ń yọ wọ́n kúrò ní àtẹ̀jáde ní àwọn àkókò tí àwọn òǹkọ̀wé ṣètò.",
+  "plugin.schedules.0.title": "Ṣàtẹ̀jáde àwọn ojú-ìwé, kí o sì yọ wọ́n kúrò",
   "settings.timeZone.title": "Agbègbè àkókò",
   "settings.timeZone.description": "Agbègbè tí àwọn àkókò tí o tẹ̀ wà, bíi America/New_York",
   "admin.panel.title": "Olùṣètò àtẹ̀jáde",

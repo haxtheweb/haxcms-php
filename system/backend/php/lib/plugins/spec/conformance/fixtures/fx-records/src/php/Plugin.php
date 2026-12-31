@@ -11,5 +11,6 @@ class FxRecordsPlugin {
     if (!$from) { return ['status' => 404, 'body' => ['error' => 'no such card']]; }
     return $this->answer($ctx->entities->save('fxCard', array_merge($from, ['uuid' => $req['body']['as'], 'title' => $from['title'] . ' (copy)'])));
   }
+  public function fxRecordsViews($ctx) { return ['views' => $ctx->entities->views()]; }
   public function fxRecordsWho($ctx, $req) { return ['by' => $ctx->entities->shippedBy('fxCard', $req['body']['uuid'])]; }
 }

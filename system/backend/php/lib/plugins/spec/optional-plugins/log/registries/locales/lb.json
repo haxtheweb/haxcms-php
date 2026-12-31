@@ -1,6 +1,7 @@
 {
   "plugin.title": "Protokoll",
   "plugin.description": "Féiert eng Geschicht vun de Warnungen a Feeler um Server vun HAXcms a senge Pluginen, mat engem Schierm fir duerchzebliederen, ze läschen an ze exportéieren.",
+  "plugin.schedules.0.title": "Al Protokollanträg läschen",
   "settings.maxEntries.title": "Anträg, déi behale ginn",
   "settings.maxEntries.description": "Doriwwer eraus ginn déi eelst Anträg ewechgehäit",
   "settings.level.title": "Niddregsten Niveau, dee behale gëtt",

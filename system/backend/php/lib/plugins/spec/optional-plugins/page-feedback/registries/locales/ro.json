@@ -2,6 +2,7 @@
   "plugin.title": "Feedback despre pagină",
   "plugin.description": "Întreabă cititorii dacă o pagină i-a ajutat și trimite echipei site-ului evaluarea, motivele și un comentariu opțional.",
   "plugin.staticFallback": "Copiile statice afișează în continuare întrebarea, îi mulțumesc cititorului și declanșează evenimentele ei pentru pagina gazdă; pentru trimiterea feedbackului la echipa site-ului este nevoie de server.",
+  "plugin.schedules.0.title": "Șterge feedbackul vechi",
   "settings.question.title": "Întrebare",
   "settings.question.description": "Afișată deasupra celor două butoane",
   "settings.yesLabel.title": "Butonul Da",

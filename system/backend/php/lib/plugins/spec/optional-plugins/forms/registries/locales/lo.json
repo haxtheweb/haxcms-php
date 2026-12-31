@@ -1,6 +1,7 @@
 {
   "plugin.title": "ແບບຟອມ",
   "plugin.description": "ສ້າງແບບຟອມໃຫ້ຄົນຕື່ມໃນໜ້າ ແລະ ເກັບສິ່ງທີ່ສົ່ງມາໄວ້ໃຫ້ຜູ້ແກ້ໄຂເວັບໄຊ",
+  "plugin.schedules.0.title": "ລຶບຄຳຕອບເກົ່າ",
   "mail.subject": "ຄຳຕອບໃໝ່: {form}",
   "mail.onPage": "ມີຄົນສົ່ງແບບຟອມ \"{form}\" ໃນໜ້າ \"{page}\".",
   "mail.noPage": "ມີຄົນສົ່ງແບບຟອມ \"{form}\".",

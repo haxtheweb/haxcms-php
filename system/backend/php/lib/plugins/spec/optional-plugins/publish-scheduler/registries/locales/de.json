@@ -1,6 +1,7 @@
 {
   "plugin.title": "Veröffentlichungsplaner",
   "plugin.description": "Veröffentlicht Seiten und nimmt sie zurück, zu den Zeiten, die Autoren festlegen.",
+  "plugin.schedules.0.title": "Seiten veröffentlichen und zurücknehmen",
   "settings.timeZone.title": "Zeitzone",
   "settings.timeZone.description": "Die Zeitzone, in der die eingegebenen Zeiten gelten, etwa America/New_York",
   "admin.panel.title": "Veröffentlichungsplaner",

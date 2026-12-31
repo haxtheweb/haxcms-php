@@ -10,5 +10,6 @@ export default { operations: {
     if (!from) return { status: 404, body: { error: "no such card" } };
     return answer(await ctx.entities.save("fxCard", { ...from, uuid: req.body.as, title: `${from.title} (copy)` }));
   },
+  async fxRecordsViews(ctx) { return { views: await ctx.entities.views() }; },
   async fxRecordsWho(ctx, req) { return { by: await ctx.entities.shippedBy("fxCard", req.body.uuid) }; },
 } };

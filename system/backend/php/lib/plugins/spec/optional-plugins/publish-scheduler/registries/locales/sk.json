@@ -1,6 +1,7 @@
 {
   "plugin.title": "Plánovač zverejňovania",
   "plugin.description": "Zverejňuje stránky a ruší ich zverejnenie v časoch, ktoré nastavia autori.",
+  "plugin.schedules.0.title": "Zverejniť stránky a zrušiť ich zverejnenie",
   "settings.timeZone.title": "Časové pásmo",
   "settings.timeZone.description": "Pásmo, v ktorom sú časy, ktoré zadávate, napríklad America/New_York",
   "admin.panel.title": "Plánovač zverejňovania",

@@ -77,6 +77,73 @@
           "shippable": {
             "type": "boolean",
             "description": "Other plugins may ship read-only records of this entity in registries/records/<entity>/ (spec/04, Shipped records). Needs a store and the uuid primary key."
+          },
+          "views": {
+            "type": "object",
+            "description": "What a view can use of this entity (spec/04, What a view can use). An entity without it stays out of views.",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "fields"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the records are called together, such as Events."
+              },
+              "private": {
+                "type": "boolean",
+                "description": "Only people who can edit the site may see a view of it. An entity kept outside the site's public folder, or with personal data, is private whatever this says."
+              },
+              "fields": {
+                "type": "object",
+                "description": "Fields a view can show, filter and sort by. One of them is title.",
+                "required": [
+                  "title"
+                ],
+                "propertyNames": {
+                  "pattern": "^(?!(id|search)$)[a-z][A-Za-z0-9]{0,39}$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "type"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "enum": [
+                        "text",
+                        "tags",
+                        "date",
+                        "number",
+                        "page",
+                        "link",
+                        "image"
+                      ]
+                    },
+                    "from": {
+                      "type": "string",
+                      "description": "The entity's field the value comes from, when its name is another one."
+                    },
+                    "show": {
+                      "type": "boolean",
+                      "description": "false keeps the field for filters and sorting only."
+                    },
+                    "private": {
+                      "type": "boolean",
+                      "description": "true keeps the field to private views; a public view can't show, filter or sort by it."
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "allOf": [

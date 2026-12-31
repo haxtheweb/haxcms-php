@@ -2,6 +2,7 @@
   "plugin.title": "Endurgjöf um síðuna",
   "plugin.description": "Spyr lesendur hvort síða hafi hjálpað og sendir einkunnina, ástæðurnar og valfrjálsa athugasemd til teymis vefsins.",
   "plugin.staticFallback": "Kyrrstæð afrit sýna spurninguna áfram, þakka lesandanum og senda atburði hennar til hýsisíðunnar; til að senda endurgjöf til teymis vefsins þarf þjóninn.",
+  "plugin.schedules.0.title": "Eyða gamalli endurgjöf",
   "settings.question.title": "Spurning",
   "settings.question.description": "Birtist fyrir ofan hnappana tvo",
   "settings.yesLabel.title": "Já-hnappur",

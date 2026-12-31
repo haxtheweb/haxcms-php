@@ -1,6 +1,7 @@
 {
   "plugin.title": "ログ",
   "plugin.description": "HAXcms とそのプラグインから出るサーバー側の警告とエラーの履歴を保存します。ページ送りでの閲覧、削除、書き出しができる画面があります。",
+  "plugin.schedules.0.title": "古いログを削除",
   "settings.maxEntries.title": "保持するエントリ数",
   "settings.maxEntries.description": "この数を超えると古いエントリから削除されます",
   "settings.level.title": "記録する最低レベル",

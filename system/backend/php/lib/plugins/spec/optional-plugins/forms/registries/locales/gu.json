@@ -1,6 +1,7 @@
 {
   "plugin.title": "ફોર્મ",
   "plugin.description": "લોકો પેજ પર ભરે તેવાં ફોર્મ બનાવે છે, અને મોકલેલું સાઇટના સંપાદકો માટે રાખે છે.",
+  "plugin.schedules.0.title": "જૂના જવાબો કાઢી નાખો",
   "mail.subject": "નવો જવાબ: {form}",
   "mail.onPage": "કોઈએ \"{page}\" પૃષ્ઠ પર \"{form}\" ફોર્મ મોકલ્યું.",
   "mail.noPage": "કોઈએ \"{form}\" ફોર્મ મોકલ્યું.",

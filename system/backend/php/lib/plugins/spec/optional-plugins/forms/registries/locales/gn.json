@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulario-kuéra",
   "plugin.description": "Ojapo formulario tapichakuéra omyenyhẽva kuatiaroguépe, ha oñongatu omondóva tenda moheñoihára-kuérape.",
+  "plugin.schedules.0.title": "Embogue mbohovái tuja",
   "mail.subject": "Mbohovái pyahu: {form}",
   "mail.onPage": "Oĩ omondóva formulario \"{form}\" kuatiarogue \"{page}\"-pe.",
   "mail.noPage": "Oĩ omondóva formulario \"{form}\".",

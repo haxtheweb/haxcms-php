@@ -1,6 +1,7 @@
 {
   "plugin.title": "Journal",
   "plugin.description": "Conserve un historique des avertissements et des erreurs côté serveur de HAXcms et de ses plugins, avec un écran pour le parcourir, le supprimer et l’exporter.",
+  "plugin.schedules.0.title": "Supprimer les anciennes entrées du journal",
   "settings.maxEntries.title": "Entrées à conserver",
   "settings.maxEntries.description": "Au-delà de ce nombre, les entrées les plus anciennes sont supprimées",
   "settings.level.title": "Niveau minimal conservé",

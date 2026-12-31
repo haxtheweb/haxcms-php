@@ -1,6 +1,7 @@
 {
   "plugin.title": "ตัวตั้งเวลาเผยแพร่",
   "plugin.description": "เผยแพร่และยกเลิกการเผยแพร่หน้าตามเวลาที่ผู้เขียนกำหนด",
+  "plugin.schedules.0.title": "เผยแพร่และยกเลิกการเผยแพร่หน้า",
   "settings.timeZone.title": "เขตเวลา",
   "settings.timeZone.description": "เขตเวลาของเวลาที่คุณพิมพ์ เช่น America/New_York",
   "admin.panel.title": "ตัวตั้งเวลาเผยแพร่",

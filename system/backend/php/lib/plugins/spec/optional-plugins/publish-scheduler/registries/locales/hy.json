@@ -1,6 +1,7 @@
 {
   "plugin.title": "Հրապարակման պլանավորիչ",
   "plugin.description": "Հրապարակում է էջերը և հանում հրապարակումից հեղինակների սահմանած ժամերին։",
+  "plugin.schedules.0.title": "Հրապարակել էջերը և հանել հրապարակումից",
   "settings.timeZone.title": "Ժամային գոտի",
   "settings.timeZone.description": "Գոտին, որով ձեր մուտքագրած ժամերն են, օրինակ՝ America/New_York",
   "admin.panel.title": "Հրապարակման պլանավորիչ",

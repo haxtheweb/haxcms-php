@@ -1,6 +1,7 @@
 {
   "plugin.title": "Eyðublöð",
   "plugin.description": "Býr til eyðublöð sem fólk fyllir út á síðu og geymir það sem er sent fyrir ritstjóra vefsins.",
+  "plugin.schedules.0.title": "Eyða gömlum svörum",
   "mail.subject": "Nýtt svar: {form}",
   "mail.onPage": "Einhver sendi eyðublaðið „{form}“ á síðunni „{page}“.",
   "mail.noPage": "Einhver sendi eyðublaðið „{form}“.",

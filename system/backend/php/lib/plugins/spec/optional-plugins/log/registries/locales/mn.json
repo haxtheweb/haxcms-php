@@ -1,6 +1,7 @@
 {
   "plugin.title": "Лог",
   "plugin.description": "HAXcms болон түүний залгаасуудын серверийн анхааруулга, алдааны түүхийг хадгалж, хуудаслан үзэх, устгах, экспортлох дэлгэцтэй.",
+  "plugin.schedules.0.title": "Хуучин логийн бичлэгийг устгах",
   "settings.maxEntries.title": "Хадгалах бичлэгийн тоо",
   "settings.maxEntries.description": "Үүнээс хэтэрвэл хамгийн хуучин бичлэгүүдийг хасна",
   "settings.level.title": "Хадгалах хамгийн доод түвшин",

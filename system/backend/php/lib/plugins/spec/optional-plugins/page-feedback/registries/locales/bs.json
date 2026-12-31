@@ -2,6 +2,7 @@
   "plugin.title": "Povratne informacije o stranici",
   "plugin.description": "Pita čitaoce je li im stranica pomogla i šalje ocjenu, razloge i neobavezni komentar timu sajta.",
   "plugin.staticFallback": "Statičke kopije i dalje prikazuju upit, zahvaljuju čitaocu i pokreću njegove događaje za stranicu domaćina; za slanje povratnih informacija timu sajta potreban je server.",
+  "plugin.schedules.0.title": "Izbriši stare povratne informacije",
   "settings.question.title": "Pitanje",
   "settings.question.description": "Prikazuje se iznad dva dugmeta",
   "settings.yesLabel.title": "Dugme Da",

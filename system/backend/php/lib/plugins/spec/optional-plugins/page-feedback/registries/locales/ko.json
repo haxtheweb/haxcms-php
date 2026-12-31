@@ -2,6 +2,7 @@
   "plugin.title": "페이지 의견",
   "plugin.description": "페이지가 도움이 되었는지 독자에게 묻고 평가, 이유, 선택 댓글을 사이트 팀에 보냅니다.",
   "plugin.staticFallback": "정적 사본에서도 질문을 표시하고 독자에게 감사 인사를 하며 호스트 페이지용 이벤트를 발생시킵니다. 사이트 팀에 의견을 보내려면 서버가 필요합니다.",
+  "plugin.schedules.0.title": "오래된 의견 삭제",
   "settings.question.title": "질문",
   "settings.question.description": "두 버튼 위에 표시됩니다",
   "settings.yesLabel.title": "‘예’ 버튼",

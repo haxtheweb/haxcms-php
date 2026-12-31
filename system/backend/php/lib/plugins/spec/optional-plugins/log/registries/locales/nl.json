@@ -1,6 +1,7 @@
 {
   "plugin.title": "Logboek",
   "plugin.description": "Houdt een geschiedenis bij van waarschuwingen en fouten aan de serverkant van HAXcms en de plug-ins, met een scherm om erdoorheen te bladeren, ze te verwijderen en te exporteren.",
+  "plugin.schedules.0.title": "Oude logboekregels verwijderen",
   "settings.maxEntries.title": "Aantal te bewaren vermeldingen",
   "settings.maxEntries.description": "Boven dit aantal worden de oudste vermeldingen verwijderd",
   "settings.level.title": "Laagste niveau dat wordt bewaard",

@@ -32,5 +32,6 @@ hooks:
 staticCapable: false
 schedules:
   - id: rotate
+    title: Delete old log entries
     cron: "0 0 1 * *"      # monthly; writes already cap the size, this trims a backlog after maxEntries or maxTraces is lowered
     handler: rotate

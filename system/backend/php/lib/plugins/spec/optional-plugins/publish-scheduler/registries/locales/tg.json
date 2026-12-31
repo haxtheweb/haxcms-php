@@ -1,6 +1,7 @@
 {
   "plugin.title": "Банақшагири нашр",
   "plugin.description": "Саҳифаҳоро дар вақтҳои муқаррарнамудаи муаллифон нашр мекунад ва аз нашр мегирад.",
+  "plugin.schedules.0.title": "Нашр кардан ва аз нашр гирифтани саҳифаҳо",
   "settings.timeZone.title": "Минтақаи вақт",
   "settings.timeZone.description": "Минтақаи вақтҳое, ки шумо ворид мекунед, масалан America/New_York",
   "admin.panel.title": "Банақшагири нашр",
