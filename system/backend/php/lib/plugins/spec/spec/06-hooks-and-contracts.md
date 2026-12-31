@@ -175,7 +175,7 @@ A hook receives a context whose `subject` is the thing the hook is about, at tha
 | `describe.after` | core | the site's machine-readable description was written into the page | `{ siteId, page, mode, private, graph: [nodes] }` with the final graph | none | nothing | no | yes | **seo-report** records which published pages say what they cost |
 | `rebuild.before` | core | managed files are about to be regenerated (registries, page shells, static output) | `{ scope, siteId?, reason, fragments: [itemIds] }` (fragments: pages that are content pieces rendered inside other pages, such as region content, so they are left out of llms.txt, the sitemap and search) | none | the subject (add item ids to `fragments`) | yes | n/a | **static-publish** clears its output folder |
 | `rebuild.after` (common) | core | managed files were regenerated | `{ scope, siteId?, reason, files: [paths] }` | none | nothing | no | yes | **sitemap / llms.txt**, **views** snapshots and feeds, **search** index file |
-| `schedule.before.run` | core | a scheduled job is about to run (from `hax plugin schedule run` or the timer plugin) | `{ job, plugin, scope, siteId?, lastRun }` | none | nothing | yes | n/a | **maintenance-mode** skips jobs during a maintenance window |
+| `schedule.before.run` | core | a scheduled job is about to run (spec/06, Scheduled jobs) | `{ job, plugin, scope, siteId?, lastRun }` | none | nothing | yes | n/a | **maintenance-mode** skips jobs during a maintenance window |
 | `schedule.after.run` | core | the scheduled job finished | `{ job, plugin, scope, siteId?, ok, durationMs, error? }` | none | nothing | no | yes | **log** records the result; **notifications** alerts on a failed job |
 | `notifications.before.read` | core | the workbench bell's list is about to be gathered (`GET notifications`) | `{ sources: [ids] }`: the core sources that will be asked for items (`core.page-check`, `core.release`, `core.tips`) | none | the subject (may drop a core source) | no | n/a | **haxiam-policy** drops `core.page-check` where an institution runs its own checks |
 | `notifications.after.read` | core | the bell's items are gathered, before they are sent | `{ items: [item] }`: every item, worst first (`{ id, kind, severity, title, description, icon, fingerprint, dismiss, counts, toast, action, i18n, job }`) | none | the subject with items added or removed; core checks every item again and drops what it refuses | no | no | **log** adds "12 errors in the last 24 hours" linking to its screen; **waypoint** adds a publishing job with its progress |
@@ -217,7 +217,19 @@ On disable, core clears render caches and rebuilds managed outputs (registries, 
 
 ## Scheduled jobs
 
-The preferred runner is the CLI from system cron: `hax plugin schedule run [--site]` runs the due jobs declared in each plugin's `schedules` (id, cron, handler, scope) once, each wrapped by `schedule.before.run` and `schedule.after.run`, and exits, with a lock so overlapping runs skip. For hosts without cron, an optional plugin can drive the same runner from page requests and a timer (like Drupal's automated cron). Jobs are idempotent, time-bounded and logged. A statically published site runs no schedules.
+A plugin lists its jobs in `schedules` (id, cron, handler, scope, timeout), and core runs each one when it is due, wrapped by `schedule.before.run` and `schedule.after.run`. There is nothing to set up and no command to install. A backend starts its runner on its own where it can: haxcms-nodejs on a timer while it runs, haxcms-php after a request has been answered. System cron can start it too, with a script each backend ships, and an administrator can leave it all to cron. A statically published site and the `browser` target run no jobs.
+
+What a job can count on, and what it has to allow for:
+
+- **Time.** `cron` is five fields (minute, hour, day of month, month, day of week) with `*`, numbers, ranges, steps, lists and English month and day names, read in the server's own time zone. With both day fields limited, a day that matches either counts. A time the clock skips runs right after the jump, and one it repeats runs once.
+- **Not to the minute.** The time is the earliest a job runs. On a quiet haxcms-php site with no cron it waits for the next request that is not answered from the page cache.
+- **Missed runs happen once.** However many times it missed, it runs one time and then waits for its next one. A job on a plugin that was just turned on waits for its next time.
+- **Scope.** A `site` job (the default) runs once in each site where the plugin is on, in that site's engine and holding its write lock. A `system` job runs once, in the system engine (spec/13 section 8b). Neither has a user or a visitor.
+- **Failure.** A job that throws is logged and tried again after 5 minutes, then 15, 45 and so on up to a day, until it works. The other jobs go on. So a job must be safe to run twice.
+- **Time limit.** `timeout` (ms, 60 seconds when it is not given). A job over it counts as failed; it may already have done part of its work. A long one does some each time and returns.
+- **One at a time.** There is one run at a time for a HAXcms, and jobs in it run one after another.
+
+Visitors cannot start, choose or see a job, and what is kept about them is private to the system config, never in a site.
 
 ## User records
 

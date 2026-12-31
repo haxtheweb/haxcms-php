@@ -55,7 +55,6 @@ Required core plugins load automatically and cannot be disabled; making them plu
 | importers | one plugin per platform (implements `import.platform`) | extract (the existing site importers) | `register.before.contracts`, `site.before.create` |
 | exporters | PDF, EPUB, DOCX and other formats | extract (PDF export) / new | `site.after.export` |
 | `seo-plus` | advanced SEO and AI/LLM tuning beyond the core baseline | new | `render.before.head`, `rebuild.after` |
-| `scheduler-timer` | runs schedules from page requests and a timer where cron is unavailable | new | `rebuild.*`, its own timer; calls the schedule runner |
 | `config-backup` | copies every config change elsewhere | new | `config.after.save` with `config: ["*"]` |
 | `rsync-deploy` | pushes a site after each commit | new | `git.after.commit` (`detached`), `exec: [rsync]` |
 
@@ -79,7 +78,7 @@ Element packs enabled per site and chosen by skeletons (spec/07): instructional 
 
 1. **Vehicle:** haxcms-browser's `browser-notifications` on the core announcements and notifications hooks, then `log`, shipped with both backends and enabled afterwards, so health, requirements and tests are exercised from the start. The required core plugins (`outline`, `git`, `files`, `agent-skills`) are carved out as the refactor reaches each area.
 2. **Prove settings migration and output injection on small extractions:** `cookie-consent` + `google-analytics`, `author-profile`, one appstore provider.
-3. **Platform features that test the hard hooks:** `page-cache`, `ssr`, `search`, `views`, `comments`, `agent-skills`, `mcp`, `scheduler-timer`.
+3. **Platform features that test the hard hooks:** `page-cache`, `ssr`, `search`, `views`, `comments`, `agent-skills`, `mcp`.
 4. **Bulk extractions and contrib:** importers, exporters, remaining appstore providers, `pwa`, `seo-plus`, deploy targets, contrib ideas.
 
 Every hook in spec/06 has at least one candidate here; a hook no candidate needs would be a reason to drop it.

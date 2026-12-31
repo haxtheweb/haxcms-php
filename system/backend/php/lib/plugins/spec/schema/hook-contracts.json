@@ -1238,7 +1238,7 @@
     "name": "schedule.before.run",
     "phase": "before",
     "definedBy": "core",
-    "when": "a scheduled job is about to run (from `hax plugin schedule run` or the timer plugin)",
+    "when": "a scheduled job is about to run (spec/06, Scheduled jobs)",
     "subject": "`{ job, plugin, scope, siteId?, lastRun }`",
     "previous": "none",
     "returns": "nothing",

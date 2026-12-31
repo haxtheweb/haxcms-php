@@ -121,7 +121,7 @@ The hook sections of `plugin.yaml` and both entries are generated from `schema/h
 | hook | `describe.after` | the site's machine-readable description was written into the page | Logs the call so tests can see it, and shows the signature. |
 | hook | `rebuild.before` | managed files are about to be regenerated (registries, page shells, static output) | Logs the call so tests can see it, and shows the signature. |
 | hook | `rebuild.after` | managed files were regenerated | Logs the call so tests can see it, and shows the signature. |
-| hook | `schedule.before.run` | a scheduled job is about to run (from `hax plugin schedule run` or the timer plugin) | Logs the call so tests can see it, and shows the signature. |
+| hook | `schedule.before.run` | a scheduled job is about to run (spec/06, Scheduled jobs) | Logs the call so tests can see it, and shows the signature. |
 | hook | `schedule.after.run` | the scheduled job finished | Logs the call so tests can see it, and shows the signature. |
 | hook | `notifications.before.read` | the workbench bell's list is about to be gathered (`GET notifications`) | Logs the call so tests can see it, and shows the signature. |
 | hook | `notifications.after.read` | the bell's items are gathered, before they are sent | Logs the call so tests can see it, and shows the signature. |
