@@ -10,6 +10,10 @@ Keeps a site's events and venues in one place. Pages show them with a block, peo
 
 Write times like `2027-01-15 18:00`, or just `2027-01-15` for an all-day event. An event can have its own time zone.
 
+### With the Views plugin
+
+When **Views** is on, events are a source with each time of a repeating one on its own, and any view with a date, such as pages by when they were made, can be shown as a **Month calendar** or an **Agenda by day**.
+
 ### Events that repeat
 
 The start and end you type are the first time. Under **Repeats** choose every day, week, month (same date, same weekday or the last such weekday) or year. **Repeat every** 2 makes it every other one, **Days of the week** takes a list such as `Mon, Wed`, and **Last date** ends it.

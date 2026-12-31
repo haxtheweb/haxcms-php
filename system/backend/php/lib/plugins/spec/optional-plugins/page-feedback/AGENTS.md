@@ -18,7 +18,7 @@
 - `user-engagement` carries `xapi: false` and never the comment. Feedback is not a learner record.
 - The block must keep working with no server: no endpoint means no request, the events and the thank-you.
 - Keep the block's front-end API stable once content uses it: `question`, `yes-label`, `no-label`, `reasons`, `no-comments`, `comment-max-length`, `endpoint`, `page-id`, `named`, `repeat`, `data-config`.
-- Front-end code: no optional chaining or nullish coalescing, `globalThis` not `window`, no native dialogs, colors only from `--ddd-*` tokens. Use `--ddd-border-size-*` for widths: `--ddd-border-xs` and its siblings already contain a color.
+- Front-end code: `globalThis` not `window`, no native dialogs, colors only from `--ddd-*` tokens. Use `--ddd-border-size-*` for widths: `--ddd-border-xs` and its siblings already contain a color.
 - Use `ctx.now()`, never the runtime clock. Keep regular expressions linear; trimming is done without one.
 - Output must match between runtimes: whole-number percentages by integer arithmetic, the same key order, the same messages.
 

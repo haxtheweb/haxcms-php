@@ -6,7 +6,7 @@ id: views
 uuid: 7b1e2c94-5a3d-4f86-9c20-8d4f6e1a3b57
 title: Views
 description: Saves lists of a site's pages, tags and other sources so any page can show them.
-version: 0.4.0
+version: 0.6.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 lifecycle: experimental
 category: content
@@ -28,7 +28,7 @@ tagPrefix: views-
 staticCapable: true
 staticFallback: Static copies show what was there at the last publish.
 capabilities: ["site:read", "items:read", "files:read", "output:managedFiles"]
-managedFiles: ["views-*.json"]
+managedFiles: ["views-*.json", "views-*.csv", "views-*.xml"]   # .csv and .xml only for a view that is a feed
 hooks:
   - name: entity.before.create     # every writer is held to the same rules
     entities: [view, privateView]

@@ -6,7 +6,7 @@ id: publish-scheduler
 uuid: 0a2c4e5f-7b9d-4f1a-8c4e-5f7b9d1f3a4c
 title: Publish scheduler
 description: Publishes and unpublishes pages at the times authors set.
-version: 0.1.0
+version: 0.2.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 category: authoring
 icon: icons:schedule
@@ -27,7 +27,7 @@ staticCapable: false            # needs the server to run on time; static copies
 capabilities: ["items:read", "items:write"]
 hooks:
   - name: config.before.save      # refuses a time zone nobody knows
-  - name: render.before           # applies what is due when anyone opens a page: HAXcms has no clock of its own
+  - name: render.before           # applies what is due when anyone opens a page, so a page is never seen late
   - name: plugin.after.enable     # finds times already on the pages
 schedules:
   - id: publish

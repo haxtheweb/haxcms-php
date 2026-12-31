@@ -12,6 +12,16 @@ contracts:
     #   A key that is not one of the source's fields is never sent. search: more text to search in, never sent either, needed
     #   only when the input's search is true. live: false while files are being written: answer from what is kept, fetch nothing.
     operations: [describe, records]
+  views.display:
+    description: Offers a way to show a view, drawn by one of the plugin's own elements
+    # describe(ctx, {}) -> { title, displays: [{ id, title, element, attributes?, needs?, whole? }] }
+    #   A view names the display <plugin id>.<id>. element is a tag in the plugin's registries/elements; site-view adds it with
+    #   attributes (name: text) and sets its property `results` to what a view answers: { view, fields, records }.
+    #   needs: types of field it can't do without, such as [date]. It is offered only for sources that have them, and the
+    #   first field of each type is always sent. whole: true for one that is no list, such as a calendar: it gets up to 500
+    #   records whatever the view's own number is, those nearest today by its date when there are more.
+    # With the plugin off, or an element that can't load, the view is shown as a list.
+    operations: [describe]
   views.snapshots:
     description: Writes the files static copies read again, for a source whose records changed on their own
     # write(ctx, {}) -> { written }

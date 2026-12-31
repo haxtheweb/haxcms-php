@@ -2303,7 +2303,6 @@ export class MemoryBackend {
     for (const [path, b64] of Object.entries(out.sitePuts || {})) this.putSiteFile(p, path, b64);
     for (const path of out.siteRemoves || []) this.removeSiteFile(p, path);
     for (const values of out.configSaves || []) await this.saveConfig(p.id, values);
-    for (const [path, content] of Object.entries(out.managedWrites || {})) this.writeManaged(p, path, content);
 
     for (const call of out.execCalls || []) this.execCalls.push({ plugin: p.id, ...call });
     for (const call of out.fetchCalls || []) this.fetchCalls.push({ plugin: p.id, ...call });
@@ -2357,6 +2356,7 @@ export class MemoryBackend {
           case "sites.get": return ctx.sites.get(a);
           case "sites.content": return ctx.sites.content(a, b);
           case "contracts.call": return ctx.contracts.call(a, b, c, msg.args[3] || {});
+          case "files.writeManaged": return this.writeManaged(p, a, b);
           // an upload handle from input.files, resolved to the file core saved (PHP reads it with ZipArchive in place)
           case "upload.path": { const path = this.uploads.get(String(a || "")); if (!path) throw new Error("the uploaded file is no longer available"); return path; }
           // ctx->archive->extract: the engine writes the site files, as it does for a Node plugin

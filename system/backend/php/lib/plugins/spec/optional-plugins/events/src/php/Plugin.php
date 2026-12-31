@@ -339,8 +339,8 @@ class EventsPlugin {
 
   /** Write events.json and every calendar. Called after each change and on a rebuild, so they never lag behind. */
   private function writeFiles($ctx) {
-    // an import writes them once, after everything it adds
-    if (isset(self::$importing[(string) $ctx->site['id']])) { return; }
+    // an import writes them once, after everything it adds. The transaction says so too, for a hook run in another process
+    if (isset(self::$importing[(string) $ctx->site['id']]) || ($ctx->transaction['origin'] ?? '') === 'eventsImport') { return; }
     $since = self::now($ctx) - self::KEEP_PAST_DAYS * self::DAY;
     $written = $this->views($ctx);
     $events = self::between($written, $since, 0, self::now($ctx));
@@ -769,6 +769,55 @@ class EventsPlugin {
     return $list;
   }
   private static function whole($v, $default) { return is_numeric($v) && (int) $v !== 0 ? (int) $v : $default; }
+
+  // ---- the views plugin ----
+  const VIEW_FIELDS = [
+    ['name' => 'title', 'title' => 'Title', 'type' => 'text'], ['name' => 'start', 'title' => 'Starts', 'type' => 'date'], ['name' => 'end', 'title' => 'Ends', 'type' => 'date'],
+    ['name' => 'venue', 'title' => 'Venue', 'type' => 'text'], ['name' => 'status', 'title' => 'Status', 'type' => 'text'], ['name' => 'group', 'title' => 'Group', 'type' => 'text'], ['name' => 'category', 'title' => 'Category', 'type' => 'text'],
+    ['name' => 'description', 'title' => 'Description', 'type' => 'text'], ['name' => 'timeZone', 'title' => 'Time zone', 'type' => 'text'], ['name' => 'url', 'title' => 'Link', 'type' => 'link'], ['name' => 'page', 'title' => 'Page about it', 'type' => 'page', 'show' => false],
+  ];
+  /**
+   * Implements contract views.source, operation describe.
+   *
+   * Offers the site's events to views, in place of what the entity's own fields would say.
+   *
+   * @param object $ctx
+   * @return array  { title, sources }
+   */
+  public function viewsSourceDescribe($ctx) { return ['title' => 'Events', 'sources' => [['id' => 'event', 'title' => 'Events', 'fields' => self::VIEW_FIELDS]]]; }
+  /**
+   * Implements contract views.source, operation records.
+   *
+   * Every event with its venue's name, each time of a repeating one on its own, in time order.
+   *
+   * @param object $ctx
+   * @return array  { records }
+   */
+  public function viewsSourceRecords($ctx) {
+    $since = self::now($ctx) - self::KEEP_PAST_DAYS * self::DAY;
+    $links = $this->pageLinks($ctx);
+    $all = [];
+    foreach ($this->views($ctx) as $e) { array_push($all, ...($e['repeats'] !== '' ? self::between([$e], $since, 0, self::now($ctx)) : [$e])); }
+    usort($all, [self::class, 'byTime']);
+    return ['records' => array_map(function ($e) use ($ctx, $links) {
+      $link = $links[$e['page']] ?? null;
+      return [
+        'id' => $e['occurrence'] !== '' ? "{$e['uuid']}-{$e['occurrence']}" : $e['uuid'], 'title' => $e['title'], 'start' => $e['start'], 'end' => $e['end'], 'venue' => $e['venue'] ? self::venueName($e['venue']) : '', 'status' => $e['status'],
+        'group' => $e['group'], 'category' => $e['category'], 'description' => $e['description'], 'timeZone' => $e['timeZone'], 'url' => $link !== null ? substr($link, strlen($ctx->site['url'])) : '', 'page' => $link !== null ? $e['page'] : '',
+      ];
+    }, $all)];
+  }
+  /**
+   * Implements contract views.display, operation describe.
+   *
+   * Offers the month and the agenda of the event-schedule block to any view with a date.
+   *
+   * @param object $ctx
+   * @return array  { title, displays }
+   */
+  public function viewsDisplayDescribe($ctx) {
+    return ['title' => 'Events', 'displays' => array_map(function ($d) { return ['id' => $d[0], 'title' => $d[1], 'element' => 'event-schedule', 'attributes' => ['layout' => $d[0]], 'needs' => ['date'], 'whole' => true]; }, [['month', 'Month calendar'], ['agenda', 'Agenda by day']])];
+  }
 
   /**
    * Implements hook config.before.save.
@@ -1235,7 +1284,9 @@ class EventsPlugin {
   public function eventsImportAccept($ctx, $req) {
     $draft = self::draftOf($ctx);
     $b = json_decode(json_encode($req['body'] ?? []), true) ?: [];
-    return $draft ? $this->acceptImport($ctx, $draft, is_array($b['filters'] ?? null) ? $b['filters'] : [], is_array($b['ids'] ?? null) ? $b['ids'] : null) : self::bad(404, 'There is no import to add');
+    if (!$draft) { return self::bad(404, 'There is no import to add'); }
+    // one change, however many events: what follows a saved event (a view's files, a commit) follows once
+    return $ctx->runTransaction(function () use ($ctx, $draft, $b) { return $this->acceptImport($ctx, $draft, is_array($b['filters'] ?? null) ? $b['filters'] : [], is_array($b['ids'] ?? null) ? $b['ids'] : null); }, ['bulk' => true, 'origin' => 'eventsImport']);
   }
   /**
    * Implements operation eventsImportDiscard.

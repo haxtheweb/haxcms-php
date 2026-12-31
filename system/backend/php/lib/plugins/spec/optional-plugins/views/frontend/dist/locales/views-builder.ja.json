@@ -33,6 +33,7 @@
   "howMany": "表示件数",
   "letSearch": "訪問者に検索を許可",
   "exportCsv": "CSV をエクスポート",
+  "feed": "公開フィード",
   "fields": "各レコードに表示するフィールド",
   "filter": "絞り込み",
   "add": "追加",

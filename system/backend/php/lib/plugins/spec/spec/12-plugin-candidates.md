@@ -47,7 +47,7 @@ Required core plugins load automatically and cannot be disabled; making them plu
 | `page-cache` | serves cached pages and stores rendered output | new | `render.before` (respond), `render.after`, `page.after.save`, `manifest.after.save`, `plugin.after.disable` |
 | `ssr` | server-side renders custom elements | new | `render.before.content` |
 | `search` | site and system search indexes | new | `entity.after.*`, `page.after.save`, `site.after.archive`, `rebuild.after` |
-| `views` | saved lists a page embeds, and the files static copies read | built (`optional-plugins/views`) | a `shippable` entity, contracts `views.source` / `views.snapshots`, a screen of its own, `rebuild.after`, `plugin.after.*` |
+| `views` | saved lists a page embeds, and the files static copies read | built (`optional-plugins/views`) | a `shippable` entity, contracts `views.source` / `views.display` / `views.snapshots`, a screen of its own, `rebuild.after`, `plugin.after.*` |
 | `feed-remix` | posts from other sites' RSS and Atom feeds in one view | built (`optional-plugins/feed-remix`) | implements `views.source`, ships a view, guarded fetch to addresses from a setting |
 | `forms` | forms people fill in on a page, and a private list of what they sent | built (`optional-plugins/forms`) | a `shippable` entity, private `siteData`, a private `views.source`, defines `forms.*` hooks |
 | `quiz` | quizzes the server grades, and a private list of who passed | built (`optional-plugins/quiz`) | extends the screen and block of `forms`, answers in private `siteData`, `x-hax-visitor`, a shipped view that downloads |

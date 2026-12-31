@@ -6,7 +6,7 @@ id: events
 uuid: 5d0f1b7e-6c42-4a39-9b1d-2f7a8e3c4d60
 title: Events
 description: Keeps a site's events and venues in one place, shows them on any page and lets people subscribe in their own calendar.
-version: 0.5.0
+version: 0.6.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 lifecycle: experimental
 category: content
@@ -18,6 +18,8 @@ runtimes: [nodejs, php]
 entry:
   nodejs: src/nodejs/index.js
   php: src/php/Plugin.php
+suggests: [views]                       # its month and agenda show any view with a date; its events are a source
+implements: [views.source, views.display]
 entities: config/entities.yaml
 datastores: config/datastores.yaml
 settings: config/settings.schema.json

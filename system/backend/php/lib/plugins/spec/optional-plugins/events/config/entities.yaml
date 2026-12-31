@@ -41,7 +41,7 @@ entities:
       cancelledOn: { type: string, note: "dates it is cancelled, written the same way" }
       sequence: { type: number, note: "goes up on every change, so subscribed calendars take the newer version" }
       updated: { type: string }
-    views:       # one record per event; one that repeats is listed once, by its first date
+    views:       # says that views follow a saved event; what they list is the plugin's own answer (views.source), with each time of one that repeats
       title: Events
       fields:
         title: { title: Title, type: text }

@@ -1,5 +1,7 @@
 // Publish scheduler (Node). Mirrored in src/php/Plugin.php.
 const NS = "publish-scheduler";
+// how long a page cache may keep a page (spec/06): a page rendered this close to a change is not kept
+const CACHED_MS = 10 * 60 * 1000;
 const mine = (p) => (p.metadata && p.metadata.plugins && p.metadata.plugins[NS]) || {};
 // ---- times: typed and shown in the site's time zone ("2027-01-15 09:00"), kept as ISO date-times ----
 const wall = (ms, zone) => {
@@ -48,16 +50,18 @@ const plugin = {
      * Implements hook render.before.
      *
      * When someone opens a page after a time has passed, publishes and unpublishes what is due before the page is
-     * answered. While anything is scheduled, pages are kept out of the page cache, so the next visit gets here.
+     * answered. In the last ten minutes before the next time, pages are kept out of the page cache, so no visitor gets
+     * one that was kept from before the change.
      *
      * @param {object} ctx  ctx.subject: the render context (mode, cacheable).
-     * @returns {Promise<object|undefined>}  the context, not cacheable while something is scheduled.
+     * @returns {Promise<object|undefined>}  the context, not cacheable when a change is near.
      */
     "render.before": async (ctx) => {
       if (ctx.subject.mode !== "dynamic") return;
       const next = (await ctx.storage.read("next")) || {};
       if (!next.at) return;
       if (next.at <= ctx.now()) await plugin.publishDue(ctx);
+      else if (next.at - ctx.now() > CACHED_MS) return;
       ctx.subject.cacheable = false;
       return ctx.subject;
     },
@@ -89,7 +93,7 @@ const plugin = {
       const values = { page: String(q.page || ""), publishAt: String(q.publishAt || ""), unpublishAt: String(q.unpublishAt || "") };
       return {
         title: "Publish scheduler",
-        description: `Times are in ${zone}. A page changes when someone next opens the site after its time.`,
+        description: `Times are in ${zone}. A page changes when someone opens the site after its time, or within 15 minutes when nobody does.`,
         query: values,
         blocks: [
           { type: "filters", fields: [
@@ -184,8 +188,8 @@ const plugin = {
   /**
    * Implements schedule publish.
    *
-   * Publishes and unpublishes the pages whose times have passed. A deployment that runs plugin schedules calls it every
-   * 15 minutes; everywhere, render.before calls it when someone opens a page after a time has passed.
+   * Publishes and unpublishes the pages whose times have passed. Core calls it every 15 minutes, and render.before when
+   * someone opens a page after a time has passed.
    *
    * @param {object} ctx
    * @returns {object}  { published, unpublished } counts.

@@ -8,3 +8,6 @@ stores:
   - id: files          # which views have a file, so one no page shows any more is emptied, not left stale
     scope: site
     file: files.json
+  - id: feeds          # which views have had a feed, so one that is no more is emptied, not left stale
+    scope: site
+    file: feeds.json

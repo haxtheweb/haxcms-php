@@ -14,6 +14,16 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Feeds of views, and `?.` in plugin code (0.1.0 draft)
+- Change: `optional-plugins/views` 0.6.0. Any public view can be a feed, read as RSS, CSV and JSON from managed files (https://github.com/haxtheweb/issues/issues/3595). `hax-plugin-check` no longer refuses optional chaining: HAX's browser and Node.js versions all have it.
+- Upgrade recipe: nothing. A plugin can ship a view with `feed: true`.
+- Fixture: `optional-plugins/views/tests/cases/views.yaml` (views-016, views-017).
+
+### Displays for views (0.1.0 draft)
+- Change: `optional-plugins/views` 0.5.0 defines `views.display`: a plugin offers a way to show a view, drawn by one of its own elements, and says which types of field it needs. Core's `site-view` loads the element and gives it the results; with the plugin off, or an element that can't load, the view is a list. A static copy carries the element that draws a view shown on a published page, as it does a block's. `optional-plugins/events` 0.6.0 offers a month and an agenda, answers its own events as a source with each time of a repeating one, and imports in one bulk transaction (https://github.com/haxtheweb/issues/issues/3595). It replaces the note below that there is no `views.display`.
+- Upgrade recipe: a plugin with an element worth offering implements `views.display` `describe`, and lets the element draw from a `results` property.
+- Fixture: `optional-plugins/views/tests/cases/views.yaml` (views-014, views-015).
+
 ### Views of files and of any entity (0.1.0 draft)
 - Change: spec/04 (What a view can use) and spec/13. An entity in `config/entities.yaml` may declare `views`: a title and the fields a view can use. The new `ctx.entities.views()` answers what active plugins declare and whether each entity is private, which the engine decides from where its records are kept. spec/13 now says what a `file` record is; neither backend supplied any. `optional-plugins/views` 0.4.0 reads both: sources Files, All files and All pages, and every declared entity. `events` and `glossary` declare theirs (https://github.com/haxtheweb/issues/issues/3595).
 - Upgrade recipe: a plugin with records worth listing adds `views` to the entity; one that implements `views.source` only to list an entity can drop that code. A backend adds `entities.views()` and answers `entities.get` and `entities.list` for `file` from its file index.
@@ -23,6 +33,16 @@ Entry format:
 - Change: spec/06 and spec/13. `ctx.respond(html, 503)` answers a page view with a 503 and `Retry-After`. The maintenance page used to be a 200 marked `noindex`, which tells a search engine to drop the page; a 503 tells it to keep the page and look again (https://github.com/haxtheweb/issues/issues/3596).
 - Upgrade recipe: nothing for a plugin that answers with a finished page. One that stands in for the real page for a while passes 503. A backend sends the status and `Retry-After` from what `render.before` answers.
 - Fixture: `optional-plugins/maintenance-mode/tests/cases/` (maintenance-mode-001).
+
+### A page cache keeps a page for ten minutes at most (0.1.0 draft)
+- Change: spec/06 (Render pipeline). Says how long a cached page can live, which both backends already kept to. `publish-scheduler` relies on it: pages stay cached while something is scheduled, except in the last ten minutes (https://github.com/haxtheweb/issues/issues/3581).
+- Upgrade recipe: a plugin that sets `cacheable: false` because its output changes at a known time sets it only within ten minutes of that time.
+- Fixture: `optional-plugins/publish-scheduler/tests/cases/` (publish-scheduler-006).
+
+### Mail that can't go out is tried again (0.1.0 draft)
+- Change: spec/13 section 4b. A plugin's message waits and is tried again for up to three days when the mail server is away, the limit is reached or a mailbox answers not now. It used to be logged and lost (https://github.com/haxtheweb/issues/issues/3579).
+- Upgrade recipe: nothing. `ctx.mail.send` answers as before. A message whose text only makes sense at once names the time it is about.
+- Fixture: haxcms-nodejs `test/unit/mail-and-email-sign-in.test.cjs` and haxcms-php `MailAndEmailSignInTest.php`.
 
 ### A scheduled job has a name people read (0.1.0 draft)
 - Change: spec/02, 06 and 07. A job in `schedules` can have a `title`, translated like the plugin's other text (`plugin.schedules.0.title`). System Settings lists every job by it, and an administrator can run one there. Without a title it goes by its id (https://github.com/haxtheweb/issues/issues/3581).

@@ -33,6 +33,7 @@
   "howMany": "Combien",
   "letSearch": "Permettre aux visiteurs de chercher",
   "exportCsv": "Exporter en CSV",
+  "feed": "Flux public",
   "fields": "Champs affichés pour chaque enregistrement",
   "filter": "Filtrer",
   "add": "Ajouter",

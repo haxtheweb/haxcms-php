@@ -4,7 +4,7 @@ Not a real plugin and never shipped. Each file breaks exactly one hax-plugin-che
 purpose, so `node harness/check/self-test.mjs` can prove the gate catches it:
 
 - `plugin.yaml`: the validator (its id does not match the folder name)
-- `src/nodejs/index.js`: ESLint (optional chaining, unused variable)
+- `src/nodejs/index.js`: ESLint (undefined name, unused variable)
 - `src/php/Plugin.php`: PHPStan (undefined function)
 - `tests/php/BrokenPluginTest.php`: PHPUnit (a failing test)
 - `frontend/dist/broken-low-contrast.js`: axe color-contrast (and dark mode)
