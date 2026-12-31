@@ -284,6 +284,7 @@ class HarnessSites {
 class HarnessMail {
   public function available() { return harness_rpc('mail.available', []); }
   public function link($path = '') { return harness_rpc('mail.link', [$path]); }
+  public function text($key, $values = []) { return harness_rpc('mail.text', [$key, (object) $values]); }
   public function send($message) { return harness_rpc('mail.send', [$message]); }
 }
 

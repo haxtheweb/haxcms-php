@@ -1,6 +1,12 @@
 {
   "plugin.title": "Àwọn fọ́ọ̀mù",
   "plugin.description": "Ó ń ṣe fọ́ọ̀mù tí àwọn ènìyàn ń kún lójú ìwé, ó sì ń tọ́jú ohun tí wọ́n fi ránṣẹ́ fún àwọn olóòtú ojúlé.",
+  "mail.subject": "Ìdáhùn tuntun: {form}",
+  "mail.onPage": "Ẹnìkan fi fọ́ọ̀mù \"{form}\" ránṣẹ́ lórí ojú-ìwé \"{page}\".",
+  "mail.noPage": "Ẹnìkan fi fọ́ọ̀mù \"{form}\" ránṣẹ́.",
+  "mail.read": "Láti kà á, ṣí ojúlé rẹ, lẹ́yìn náà Àwọn ètò ojú-òpó, Àwọn fọ́ọ̀mù:",
+  "mail.answers": "Àwọn ìdáhùn kò sí nínú ìfiránṣẹ́ yìí. Wọ́n wà lórí ojúlé rẹ.",
+  "mail.why": "O gba èyí nítorí pé àdírẹ́sì rẹ wà nínú ètò Àwọn fọ́ọ̀mù ti ojúlé yìí.",
   "settings.notify.title": "Fi ímeèlì àwọn ìdáhùn tuntun ránṣẹ́ sí",
   "settings.notify.description": "Àwọn àdírẹ́sì, tí a fi àmì ìdánudúró díẹ̀ pín. Ọ̀kọ̀ọ̀kan ń gba àkọsílẹ̀ kúkúrú pẹ̀lú ìjápọ̀, kì í ṣe àwọn ìdáhùn. Ó ń ṣiṣẹ́ nígbà tí a bá ti ṣètò ímeèlì fún HAX yìí",
   "admin.panel.title": "Àwọn fọ́ọ̀mù",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Iifomu",
   "plugin.description": "Yenza iifomu ezizaliswa ngabantu ephepheni, kwaye igcinela abahleli besayithi oko bakuthumelayo.",
+  "mail.subject": "Impendulo entsha: {form}",
+  "mail.onPage": "Kukho umntu othumele ifomu \"{form}\" kwiphepha \"{page}\".",
+  "mail.noPage": "Kukho umntu othumele ifomu \"{form}\".",
+  "mail.read": "Ukuyifunda, vula isayithi yakho, uze uye ku-Iisetingi zesayithi, Iifomu:",
+  "mail.answers": "Iimpendulo azikho kulo myalezo. Zihlala kwisayithi yakho.",
+  "mail.why": "Ufumana oku kuba idilesi yakho ikwiisetingi ze-Iifomu zale sayithi.",
   "settings.notify.title": "Thumela i-imeyile yeempendulo ezintsha ku",
   "settings.notify.description": "Iidilesi, ezahlulwe ngeekoma. Nganye ifumana inqaku elifutshane elinekhonkco, hayi iimpendulo. Isebenza xa i-imeyile isetelwe le HAX",
   "admin.panel.title": "Iifomu",

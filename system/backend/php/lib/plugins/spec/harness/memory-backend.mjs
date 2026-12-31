@@ -1319,13 +1319,33 @@ export class MemoryBackend {
   mailIsReady() { return this.mailReady === true; }
   /** This site's address on the install that sends (never the request's), with a trailing slash. A host answers. */
   mailBase() { return `https://haxcms.example.invalid/${this.site ? `sites/${this.site.name}/` : ""}`; }
-  /** One message handed over: { plugin, to, subject, text, replyTo }. It is sent after the response, never during it. */
+  /** One message handed over: { plugin, to, subject, text, replyTo, language? }; no language is English. It is sent after the response, never during it. */
   deliverMail(message) { this.mailSent.push(message); }
   mailAvailableTo(p) { return (p.manifest.capabilities || []).includes("mail:send") && this.mailIsReady(); }
   mailLinkFor(p, path) {
     if (!this.mailAvailableTo(p)) return "";
     const rest = String(path ?? "").replace(/^\/+/, "");
     return this.mailBase() + (/^[A-Za-z0-9/_-]*$/.test(rest) ? rest : "");
+  }
+  /** The suffix of a language's files in registries/locales, "" for English and anything unknown. A host asks its registry. */
+  localeCode(lang) {
+    const code = String(lang || "").split(/[-_]/)[0].toLowerCase();
+    return code !== "en" && /^[a-z]{2,3}$/.test(code) ? code : "";
+  }
+  /** What this plugin's mail says in the site's language: { language, words: { key: text } }; English when it has no such words. */
+  mailWords(p) {
+    const code = this.localeCode(this.site && getPath(this.records.site[this.site.id], "metadata.site.settings.lang"));
+    const file = code && ["json", "yaml", "yml"].map((ext) => join(p.dir, "registries/locales", `${code}.${ext}`)).find((f) => existsSync(f));
+    const words = Object.fromEntries(Object.entries((file && readAny(file)) || {}).filter(([k, v]) => k.startsWith("mail.") && typeof v === "string" && v !== "").map(([k, v]) => [k.slice(5), v]));
+    return { language: Object.keys(words).length ? code : "en", words };
+  }
+  /** One of the manifest's mailText in the site's language, its {names} filled in. */
+  mailTextFor(p, key, values) {
+    const english = p.manifest.mailText || {};
+    if (!Object.hasOwn(english, key)) throw new Error(`${p.id} has no mailText "${key}"`);
+    const { words } = this.mailWords(p);
+    const given = values && typeof values === "object" ? values : {};
+    return (Object.hasOwn(words, key) ? words[key] : english[key]).replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(given, name) && ["string", "number"].includes(typeof given[name]) ? String(given[name]) : all));
   }
   /**
    * Security: recipients are named by a setting an admin saved (a field with x-mail-recipients), never given as
@@ -1345,7 +1365,8 @@ export class MemoryBackend {
     const replyTo = m.replyTo === undefined || m.replyTo === null || m.replyTo === "" ? "" : m.replyTo;
     // a line break in a subject or address could add a header, so it is refused, never cleaned
     if (!/[^ ]/.test(subject) || /[\u0000-\u001f\u007f\u2028\u2029]/.test(subject) || Buffer.byteLength(subject) > MAIL_MAX.subject || !/[^ \t\n]/.test(text) || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(text) || Buffer.byteLength(text) > MAIL_MAX.text || (replyTo !== "" && !isMailAddress(replyTo))) return { queued: 0, reason: "refused" };
-    const mail = list.map((to) => ({ plugin: p.id, to, subject, text, replyTo }));
+    const { language } = this.mailWords(p);
+    const mail = list.map((to) => ({ plugin: p.id, to, subject, text, replyTo, ...(language === "en" ? {} : { language }) }));
     // what an atomic operation says is only true once it is kept
     if (this.currentTx && this.currentTx.atomic) this.currentTx.__mail.push(...mail); else for (const one of mail) this.deliverMail(one);
     return { queued: mail.length };
@@ -1560,7 +1581,7 @@ export class MemoryBackend {
       fetch: async (url, init = {}) => backend.fetchFor(p, url, init, call),
       config: { save: async (values) => backend.saveConfig(p.id, values) },
       // mail through core (spec/13), to addresses an admin saved in the plugin's own settings and no others
-      mail: { available: async () => backend.mailAvailableTo(p), link: async (path = "") => backend.mailLinkFor(p, path), send: async (message) => backend.sendMailFor(p, message) },
+      mail: { available: async () => backend.mailAvailableTo(p), link: async (path = "") => backend.mailLinkFor(p, path), text: async (key, values) => backend.mailTextFor(p, key, values), send: async (message) => backend.sendMailFor(p, message) },
       // the only sanctioned way to run a process (spec/13): commands outside the exec list are refused
       exec: async (cmd, args = [], opts = {}) => backend.execFor(p, cmd, args, opts),
       // an archive is base64, a file entry from input.files ({ data } or { upload }), as spec/13 says
@@ -2308,6 +2329,7 @@ export class MemoryBackend {
           case "hooks.fire": return ctx.hooks.fire(a, b, c || {});
           case "mail.available": return ctx.mail.available();
           case "mail.link": return ctx.mail.link(a);
+          case "mail.text": return ctx.mail.text(a, b);
           case "mail.send": return ctx.mail.send(a);
           case "sites.list": return ctx.sites.list();
           case "sites.get": return ctx.sites.get(a);

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Huntanakuna",
   "plugin.description": "Runakuna p'anqapi huntanankupaq huntanakunata ruwan, apachisqankutapas web tiyana allinchaqkunapaq waqaychan.",
+  "mail.subject": "Musuq kutichiy: {form}",
+  "mail.onPage": "Pipas \"{form}\" formulariota \"{page}\" p'anqapi apachimun.",
+  "mail.noPage": "Pipas \"{form}\" formulariota apachimun.",
+  "mail.read": "Ñawinchanaykipaq, sitioykita kichariy, chaymanta Kitip churanakuna, Huntanakuna:",
+  "mail.answers": "Kutichiykunaqa manam kay willaypichu. Sitioykipi qhipakunku.",
+  "mail.why": "Kayta chaskinki direccionniyki kay sitiopa Huntanakuna allichayninpi kasqanrayku.",
   "settings.notify.title": "Musuq kutichiykunamanta e-chaskita apachiy",
   "settings.notify.description": "Direccionkuna, comawan rakisqa. Sapa huk huch'uy willayta t'inkiyuqta chaskin, manan kutichiykunatachu. Kay HAXpaq e-chaski churasqa kaptin llamk'an",
   "admin.panel.title": "Huntanakuna",

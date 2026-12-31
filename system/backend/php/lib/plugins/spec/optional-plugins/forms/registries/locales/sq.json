@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formularët",
   "plugin.description": "Krijon formularë që njerëzit i plotësojnë në një faqe dhe ruan çfarë dërgojnë për redaktorët e sajtit.",
+  "mail.subject": "Përgjigje e re: {form}",
+  "mail.onPage": "Dikush dërgoi formularin \"{form}\" në faqen \"{page}\".",
+  "mail.noPage": "Dikush dërgoi formularin \"{form}\".",
+  "mail.read": "Për ta lexuar, hapni sajtin tuaj, pastaj Cilësimet e sajtit, Formularët:",
+  "mail.answers": "Përgjigjet nuk janë në këtë mesazh. Ato qëndrojnë në sajtin tuaj.",
+  "mail.why": "E merrni këtë sepse adresa juaj është te cilësimet e Formularët në këtë sajt.",
   "settings.notify.title": "Dërgo email për përgjigjet e reja te",
   "settings.notify.description": "Adresa, të ndara me presje. Secila merr një shënim të shkurtër me një lidhje, kurrë përgjigjet. Funksionon pasi të jetë konfiguruar email-i për këtë HAX",
   "admin.panel.title": "Formularët",

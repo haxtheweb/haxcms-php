@@ -1,6 +1,12 @@
 {
   "plugin.title": "Vormid",
   "plugin.description": "Teeb vorme, mida inimesed lehel täidavad, ja hoiab saadetut saidi toimetajate jaoks.",
+  "mail.subject": "Uus vastus: {form}",
+  "mail.onPage": "Keegi saatis vormi „{form}“ lehel „{page}“.",
+  "mail.noPage": "Keegi saatis vormi „{form}“.",
+  "mail.read": "Lugemiseks avage oma sait, seejärel Saidi seaded, Vormid:",
+  "mail.answers": "Vastuseid selles sõnumis pole. Need jäävad teie saidile.",
+  "mail.why": "Saate selle, sest teie aadress on selle saidi jaotise Vormid seadetes.",
   "settings.notify.title": "Saada uutest vastustest e-kiri aadressile",
   "settings.notify.description": "Aadressid komadega eraldatult. Igaüks saab lühikese teate lingiga, mitte kunagi vastuseid. Töötab, kui selle HAX-i jaoks on e-post seadistatud",
   "admin.panel.title": "Vormid",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "İnsanların səhifədə doldurduğu formalar yaradır və göndərilənləri saytın redaktorları üçün saxlayır.",
+  "mail.subject": "Yeni cavab: {form}",
+  "mail.onPage": "Kimsə \"{page}\" səhifəsində \"{form}\" formasını göndərdi.",
+  "mail.noPage": "Kimsə \"{form}\" formasını göndərdi.",
+  "mail.read": "Oxumaq üçün saytınızı, sonra Sayt parametrləri, Formalar bölməsini açın:",
+  "mail.answers": "Cavablar bu mesajda deyil. Onlar saytınızda qalır.",
+  "mail.why": "Bunu ona görə alırsınız ki, ünvanınız bu saytın Formalar ayarlarındadır.",
   "settings.notify.title": "Yeni cavabları e-poçtla göndər",
   "settings.notify.description": "Vergüllə ayrılmış ünvanlar. Hər birinə keçidli qısa bildiriş gəlir, cavablar heç vaxt göndərilmir. Bu HAX üçün e-poçt qurulduqdan sonra işləyir",
   "admin.panel.title": "Formalar",

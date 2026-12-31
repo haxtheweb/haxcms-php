@@ -517,7 +517,7 @@ function validatePlugin(manifestPath) {
     if (!validators.locale(o)) { fmt(validators.locale.errors).forEach((e) => err(`${rel(f)}${e.path === "/" ? "" : e.path}`, e.message)); continue; }
     for (const k of Object.keys(o)) {
       const [part, id] = k.split(".");
-      if (!["plugin", "settings", "admin", "dashboard", "cli", "merlin"].includes(part) || Object.hasOwn(texts, k)) continue;
+      if (!["plugin", "mail", "settings", "admin", "dashboard", "cli", "merlin"].includes(part) || Object.hasOwn(texts, k)) continue;
       const entries = ["dashboard", "cli", "merlin"].includes(part);
       if (entries && !Object.keys(texts).some((t) => t.startsWith(`${part}.${id}.`))) err(`${rel(f)}/${k}`, `no ${part} entry "${id}" in this plugin`);
       else err(`${rel(f)}/${k}`, entries ? `${k} does not name a text in that ${part} entry` : `${k} does not name a text of this plugin`);
@@ -663,6 +663,7 @@ function validatePlugin(manifestPath) {
   // ctx.mail (spec/13) sends to a settings field marked x-mail-recipients and nowhere else
   const mailFields = (m.settings && existsSync(join(dir, m.settings)) ? readJson(join(dir, m.settings)).configure || [] : []).filter((f) => f["x-mail-recipients"] !== undefined);
   if ((m.capabilities || []).includes("mail:send") && !mailFields.length) err("/capabilities", "mail:send needs a settings field with x-mail-recipients: true; it says who gets the mail (spec/13, ctx.mail)");
+  if (m.mailText && !(m.capabilities || []).includes("mail:send")) err("/mailText", "mailText is what a plugin writes in mail, which needs the mail:send capability");
   for (const f of mailFields) {
     if (f["x-mail-recipients"] !== true || !["textfield", "textarea"].includes(f.inputMethod)) err(m.settings, `x-mail-recipients on "${f.property}" must be true, on a textfield or textarea`);
     if (!(m.capabilities || []).includes("mail:send")) err(m.settings, `"${f.property}" has x-mail-recipients, which needs the mail:send capability`);

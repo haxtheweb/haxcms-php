@@ -1,6 +1,12 @@
 {
   "plugin.title": "Vorms",
   "plugin.description": "Maak vorms wat mense op 'n bladsy invul, en hou wat hulle stuur vir die werf se redakteurs.",
+  "mail.subject": "Nuwe inskrywing: {form}",
+  "mail.onPage": "Iemand het die vorm \"{form}\" op die bladsy \"{page}\" gestuur.",
+  "mail.noPage": "Iemand het die vorm \"{form}\" gestuur.",
+  "mail.read": "Om dit te lees, maak jou werf oop, dan Werfinstellings, Vorms:",
+  "mail.answers": "Die antwoorde is nie in hierdie boodskap nie. Hulle bly op jou werf.",
+  "mail.why": "Jy kry dit omdat jou adres in die instellings van Vorms op hierdie werf is.",
   "settings.notify.title": "E-pos nuwe inskrywings aan",
   "settings.notify.description": "Adresse, geskei deur kommas. Elkeen kry 'n kort nota met 'n skakel, nooit die antwoorde nie. Werk sodra e-pos vir hierdie HAX opgestel is",
   "admin.panel.title": "Vorms",

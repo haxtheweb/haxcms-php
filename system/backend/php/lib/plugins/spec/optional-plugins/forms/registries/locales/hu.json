@@ -1,6 +1,12 @@
 {
   "plugin.title": "Űrlapok",
   "plugin.description": "Űrlapokat készít, amelyeket az emberek egy oldalon töltenek ki, és megőrzi a beküldötteket a webhely szerkesztőinek.",
+  "mail.subject": "Új beküldés: {form}",
+  "mail.onPage": "Valaki elküldte a(z) „{form}” űrlapot a(z) „{page}” oldalon.",
+  "mail.noPage": "Valaki elküldte a(z) „{form}” űrlapot.",
+  "mail.read": "Az elolvasásához nyissa meg a webhelyét, majd: Webhelybeállítások, Űrlapok:",
+  "mail.answers": "A válaszok nincsenek ebben az üzenetben. A webhelyén maradnak.",
+  "mail.why": "Azért kapja ezt, mert a címe szerepel ezen a webhelyen a(z) Űrlapok beállításaiban.",
   "settings.notify.title": "E-mail az új beküldésekről ide",
   "settings.notify.description": "Címek vesszővel elválasztva. Mindegyik rövid értesítést kap egy hivatkozással, a válaszokat soha. Akkor működik, ha ehhez a HAX-hoz be van állítva az e-mail",
   "admin.panel.title": "Űrlapok",

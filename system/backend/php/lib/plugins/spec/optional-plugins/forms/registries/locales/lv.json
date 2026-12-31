@@ -1,6 +1,12 @@
 {
   "plugin.title": "Veidlapas",
   "plugin.description": "Veido veidlapas, ko cilvēki aizpilda lapā, un glabā nosūtīto vietnes redaktoriem.",
+  "mail.subject": "Jauna atbilde: {form}",
+  "mail.onPage": "Kāds nosūtīja veidlapu “{form}” lapā “{page}”.",
+  "mail.noPage": "Kāds nosūtīja veidlapu “{form}”.",
+  "mail.read": "Lai to izlasītu, atveriet savu vietni, pēc tam Vietnes iestatījumi, Veidlapas:",
+  "mail.answers": "Atbildes šajā ziņojumā nav. Tās paliek jūsu vietnē.",
+  "mail.why": "Jūs to saņemat, jo jūsu adrese ir šīs vietnes sadaļas “Veidlapas” iestatījumos.",
   "settings.notify.title": "Sūtīt e-pastu par jaunām atbildēm uz",
   "settings.notify.description": "Adreses, atdalītas ar komatiem. Katra saņem īsu ziņu ar saiti, nekad pašas atbildes. Darbojas, kad šim HAX ir iestatīts e-pasts",
   "admin.panel.title": "Veidlapas",

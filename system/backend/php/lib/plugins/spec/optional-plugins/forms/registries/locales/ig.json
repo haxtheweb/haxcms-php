@@ -1,6 +1,12 @@
 {
   "plugin.title": "Fọm",
   "plugin.description": "Na-eme fọm ndị mmadụ na-ejupụta na peeji, ma na-edebe ihe ha zitere maka ndị ndezi saịtị.",
+  "mail.subject": "Nzaghachi ọhụrụ: {form}",
+  "mail.onPage": "Onye zipụrụ fọm \"{form}\" na peeji \"{page}\".",
+  "mail.noPage": "Onye zipụrụ fọm \"{form}\".",
+  "mail.read": "Iji gụọ ya, mepee saịtị gị, emesịa Ntọala saịtị, Fọm:",
+  "mail.answers": "Azịza adịghị n'ozi a. Ha na-anọ na saịtị gị.",
+  "mail.why": "Ị nwetara nke a n'ihi na adreesị gị dị na ntọala Fọm nke saịtị a.",
   "settings.notify.title": "Zipu email maka nzaghachi ọhụrụ na",
   "settings.notify.description": "Adreesị, ejiri rịkọm kewaa. Nke ọ bụla na-enweta obere ozi nwere njikọ, ọ bụghị azịza. Ọ na-arụ ọrụ mgbe edobere email maka HAX a",
   "admin.panel.title": "Fọm",

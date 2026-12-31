@@ -1,6 +1,12 @@
 {
   "plugin.title": "Mafomu",
   "plugin.description": "Amapanga mafomu amene anthu amadzaza patsamba, ndipo amasungira okonza tsamba zimene atumiza.",
+  "mail.subject": "Yankho latsopano: {form}",
+  "mail.onPage": "Wina watumiza fomu \"{form}\" patsamba \"{page}\".",
+  "mail.noPage": "Wina watumiza fomu \"{form}\".",
+  "mail.read": "Kuti muwerenge, tsegulani tsamba lanu, kenako Zokonda za webusayiti, Mafomu:",
+  "mail.answers": "Mayankho sali mu uthengawu. Amakhala patsamba lanu.",
+  "mail.why": "Mwalandira izi chifukwa adiresi yanu ili mu zokonda za Mafomu patsamba lino.",
   "settings.notify.title": "Tumizani imelo ya mayankho atsopano kwa",
   "settings.notify.description": "Maadiresi, olekanitsidwa ndi makoma. Iliyonse imalandira uthenga waufupi wokhala ndi ulalo, osati mayankho. Imagwira ntchito imelo ikakonzedwa pa HAX iyi",
   "admin.panel.title": "Mafomu",

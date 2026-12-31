@@ -47,6 +47,7 @@ export function pluginText(dir) {
   const out = {};
   const { title, description, staticFallback, enableOptions } = m;
   textsOf({ title, description, staticFallback, enableOptions }, "plugin", out);
+  for (const [name, text] of Object.entries(m.mailText || {})) out[`mail.${name}`] = text;
   if (m.settings && existsSync(join(dir, m.settings))) textsOf(readAny(join(dir, m.settings)).configure || [], "settings", out);
   if (m.admin && existsSync(join(dir, m.admin))) textsOf({ panel: readAny(join(dir, m.admin)).panel }, "admin", out);
   for (const c of registry(dir, "dashboard")) textsOf(c, `dashboard.${c.id}`, out);

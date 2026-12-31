@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulieren",
   "plugin.description": "Maakt formulieren die mensen op een pagina invullen en bewaart wat ze sturen voor de redactie van de site.",
+  "mail.subject": "Nieuwe inzending: {form}",
+  "mail.onPage": "Iemand heeft het formulier \"{form}\" op de pagina \"{page}\" ingestuurd.",
+  "mail.noPage": "Iemand heeft het formulier \"{form}\" ingestuurd.",
+  "mail.read": "Open je site en dan Site-instellingen, Formulieren om het te lezen:",
+  "mail.answers": "De antwoorden staan niet in dit bericht. Ze blijven op je site.",
+  "mail.why": "Je krijgt dit omdat je adres in de instellingen van Formulieren op deze site staat.",
   "settings.notify.title": "Nieuwe inzendingen e-mailen naar",
   "settings.notify.description": "Adressen, gescheiden door komma's. Elk adres krijgt een kort bericht met een link, nooit de antwoorden. Werkt zodra e-mail is ingesteld voor deze HAX",
   "admin.panel.title": "Formulieren",

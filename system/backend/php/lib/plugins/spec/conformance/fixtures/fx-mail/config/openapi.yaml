@@ -8,3 +8,5 @@ paths:
     post: { operationId: fxMailAtomic, x-hax-transaction: atomic, responses: { "200": { description: OK } } }
   /link:
     post: { operationId: fxMailLink, responses: { "200": { description: OK } } }
+  /text:
+    post: { operationId: fxMailText, responses: { "200": { description: OK } } }

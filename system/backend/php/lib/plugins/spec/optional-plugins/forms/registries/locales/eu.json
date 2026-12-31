@@ -1,6 +1,12 @@
 {
   "plugin.title": "Inprimakiak",
   "plugin.description": "Jendeak orri batean betetzen dituen inprimakiak egiten ditu, eta bidalitakoa gordetzen du gunearen editoreentzat.",
+  "mail.subject": "Bidalketa berria: {form}",
+  "mail.onPage": "Norbaitek \"{form}\" formularioa bidali du \"{page}\" orrian.",
+  "mail.noPage": "Norbaitek \"{form}\" formularioa bidali du.",
+  "mail.read": "Irakurtzeko, ireki zure gunea eta gero Gunearen ezarpenak, Inprimakiak:",
+  "mail.answers": "Erantzunak ez daude mezu honetan. Zure gunean geratzen dira.",
+  "mail.why": "Hau jaso duzu zure helbidea gune honetako Inprimakiak ezarpenetan dagoelako.",
   "settings.notify.title": "Bidali bidalketa berrien berri hona",
   "settings.notify.description": "Helbideak, komaz bereizita. Bakoitzak ohar labur bat jasotzen du esteka batekin, inoiz ez erantzunak. HAX honetarako posta elektronikoa konfiguratuta dagoenean dabil",
   "admin.panel.title": "Inprimakiak",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Foomam",
   "plugin.description": "Waxay samaysaa foomam dadku ku buuxiyaan bog, waxayna u haysaa waxa la soo diro tafatirayaasha bogga.",
+  "mail.subject": "Jawaab cusub: {form}",
+  "mail.onPage": "Qof ayaa ka soo diray foomka \"{form}\" bogga \"{page}\".",
+  "mail.noPage": "Qof ayaa soo diray foomka \"{form}\".",
+  "mail.read": "Si aad u akhrido, fur boggaaga, kadibna Dejinta goobta, Foomam:",
+  "mail.answers": "Jawaabuhu kuma jiraan fariintan. Waxay ku sii jiraan boggaaga.",
+  "mail.why": "Tan waxaad u heshay sababtoo ah cinwaankaagu wuxuu ku jiraa dejinta Foomam ee boggan.",
   "settings.notify.title": "U dir iimayl jawaabaha cusub",
   "settings.notify.description": "Cinwaanno, ku kala saar hakad. Mid kastaa wuxuu helaa qoraal gaaban oo leh xiriiriye, weligiis jawaabaha. Wuxuu shaqeeyaa marka iimaylka loo dejiyo HAX-kan",
   "admin.panel.title": "Foomam",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulare",
   "plugin.description": "Erstellt Formulare, die Besucher auf einer Seite ausfüllen, und bewahrt die Einsendungen für die Redaktion der Website auf.",
+  "mail.subject": "Neue Einsendung: {form}",
+  "mail.onPage": "Jemand hat das Formular „{form}“ auf der Seite „{page}“ abgeschickt.",
+  "mail.noPage": "Jemand hat das Formular „{form}“ abgeschickt.",
+  "mail.read": "Zum Lesen öffnen Sie Ihre Website, dann Website-Einstellungen, Formulare:",
+  "mail.answers": "Die Antworten stehen nicht in dieser Nachricht. Sie bleiben auf Ihrer Website.",
+  "mail.why": "Sie erhalten dies, weil Ihre Adresse in den Einstellungen von Formulare auf dieser Website steht.",
   "settings.notify.title": "Neue Einsendungen per E-Mail melden an",
   "settings.notify.description": "Adressen, durch Kommas getrennt. Jede erhält eine kurze Nachricht mit einem Link, nie die Antworten. Funktioniert, sobald E-Mail für dieses HAX eingerichtet ist",
   "admin.panel.title": "Formulare",

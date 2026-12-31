@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulir",
   "plugin.description": "Membuat formulir yang diisi orang di halaman, dan menyimpan kirimannya untuk editor situs.",
+  "mail.subject": "Kiriman baru: {form}",
+  "mail.onPage": "Seseorang mengirim formulir \"{form}\" di halaman \"{page}\".",
+  "mail.noPage": "Seseorang mengirim formulir \"{form}\".",
+  "mail.read": "Untuk membacanya, buka situs Anda, lalu Pengaturan situs, Formulir:",
+  "mail.answers": "Jawabannya tidak ada di pesan ini. Jawaban tetap di situs Anda.",
+  "mail.why": "Anda menerima ini karena alamat Anda ada di pengaturan Formulir di situs ini.",
   "settings.notify.title": "Kirim email tentang kiriman baru ke",
   "settings.notify.description": "Alamat, dipisahkan dengan koma. Masing-masing menerima catatan singkat berisi tautan, tidak pernah jawabannya. Berfungsi setelah email disiapkan untuk HAX ini",
   "admin.panel.title": "Formulir",

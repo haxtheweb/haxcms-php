@@ -1,6 +1,12 @@
 {
   "plugin.title": "Biểu mẫu",
   "plugin.description": "Tạo biểu mẫu để mọi người điền trên trang và giữ những gì họ gửi cho người biên tập trang.",
+  "mail.subject": "Câu trả lời mới: {form}",
+  "mail.onPage": "Có người đã gửi biểu mẫu \"{form}\" trên trang \"{page}\".",
+  "mail.noPage": "Có người đã gửi biểu mẫu \"{form}\".",
+  "mail.read": "Để đọc, hãy mở trang web của bạn, rồi vào Cài đặt trang web, Biểu mẫu:",
+  "mail.answers": "Các câu trả lời không có trong thư này. Chúng vẫn ở trên trang web của bạn.",
+  "mail.why": "Bạn nhận được thư này vì địa chỉ của bạn có trong cài đặt Biểu mẫu của trang web này.",
   "settings.notify.title": "Gửi email về câu trả lời mới đến",
   "settings.notify.description": "Các địa chỉ, cách nhau bằng dấu phẩy. Mỗi địa chỉ nhận một ghi chú ngắn kèm liên kết, không bao giờ có câu trả lời. Hoạt động khi email đã được thiết lập cho HAX này",
   "admin.panel.title": "Biểu mẫu",

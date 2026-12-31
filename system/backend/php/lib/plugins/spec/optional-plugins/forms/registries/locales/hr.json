@@ -1,6 +1,12 @@
 {
   "plugin.title": "Obrasci",
   "plugin.description": "Izrađuje obrasce koje ljudi ispunjavaju na stranici i čuva poslano za urednike web-lokacije.",
+  "mail.subject": "Novi odgovor: {form}",
+  "mail.onPage": "Netko je poslao obrazac „{form}” na stranici „{page}”.",
+  "mail.noPage": "Netko je poslao obrazac „{form}”.",
+  "mail.read": "Za čitanje otvorite svoje web-mjesto, zatim Postavke web-mjesta, Obrasci:",
+  "mail.answers": "Odgovori nisu u ovoj poruci. Ostaju na vašem web-mjestu.",
+  "mail.why": "Ovo primate jer je vaša adresa u postavkama Obrasci na ovom web-mjestu.",
   "settings.notify.title": "Pošalji e-poštu o novim odgovorima na",
   "settings.notify.description": "Adrese odvojene zarezima. Svaka dobiva kratku poruku s poveznicom, nikad odgovore. Radi nakon što se e-pošta postavi za ovaj HAX",
   "admin.panel.title": "Obrasci",

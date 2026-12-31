@@ -51,10 +51,12 @@ async function tell(ctx, form, page) {
   if (text(ctx.settings.notify) === "" || !ctx.mail) return;
   try {
     const at = page && typeof page.slug === "string" && page.slug !== "" ? await ctx.mail.link(page.slug) : "";
-    const lines = [`Someone sent the form "${inLine(form.title)}"${page ? ` on the page "${inLine(text(page.title) || page.id)}"` : ""}.`];
+    const words = (key, values) => ctx.mail.text(key, values);
+    const title = inLine(form.title);
+    const lines = [page ? await words("onPage", { form: title, page: inLine(text(page.title) || page.id) }) : await words("noPage", { form: title })];
     if (at !== "") lines.push(at);
-    lines.push("", "To read it, open your site, then Site Settings, Forms:", await ctx.mail.link(), "", "The answers are not in this message. They stay on your site.", "", "You get this because your address is in the settings of Forms on this site.");
-    const { reason } = await ctx.mail.send({ to: { setting: "notify" }, subject: `New submission: ${inLine(form.title)}`, text: lines.join("\n") });
+    lines.push("", await words("read"), await ctx.mail.link(), "", await words("answers"), "", await words("why"));
+    const { reason } = await ctx.mail.send({ to: { setting: "notify" }, subject: await words("subject", { form: title }), text: lines.join("\n") });
     if (reason) ctx.log.warn(`nobody was emailed about a submission (${reason})`);
   } catch (e) {
     // it is kept by now: the person who sent it is never told it failed

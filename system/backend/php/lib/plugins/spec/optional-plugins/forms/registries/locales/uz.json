@@ -1,6 +1,12 @@
 {
   "plugin.title": "Shakllar",
   "plugin.description": "Odamlar sahifada toʻldiradigan shakllar yaratadi va yuborilganini sayt muharrirlari uchun saqlaydi.",
+  "mail.subject": "Yangi javob: {form}",
+  "mail.onPage": "Kimdir \"{page}\" sahifasida \"{form}\" shaklini yubordi.",
+  "mail.noPage": "Kimdir \"{form}\" shaklini yubordi.",
+  "mail.read": "O'qish uchun saytingizni oching, so'ng Sayt sozlamalari, Shakllar:",
+  "mail.answers": "Javoblar bu xabarda yo'q. Ular saytingizda qoladi.",
+  "mail.why": "Manzilingiz ushbu saytning Shakllar sozlamalarida bo'lgani uchun buni oldingiz.",
   "settings.notify.title": "Yangi javoblar haqida xat yuborish",
   "settings.notify.description": "Vergul bilan ajratilgan manzillar. Har biriga havolali qisqa xabar boradi, javoblar hech qachon yuborilmaydi. Bu HAX uchun pochta sozlangach ishlaydi",
   "admin.panel.title": "Shakllar",

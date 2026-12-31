@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formularze",
   "plugin.description": "Tworzy formularze do wypełniania na stronie i przechowuje zgłoszenia dla redaktorów witryny.",
+  "mail.subject": "Nowa odpowiedź: {form}",
+  "mail.onPage": "Ktoś przesłał formularz „{form}” na stronie „{page}”.",
+  "mail.noPage": "Ktoś przesłał formularz „{form}”.",
+  "mail.read": "Aby ją przeczytać, otwórz swoją witrynę, a potem Ustawienia witryny, Formularze:",
+  "mail.answers": "W tej wiadomości nie ma odpowiedzi. Pozostają w Twojej witrynie.",
+  "mail.why": "Otrzymujesz to, ponieważ Twój adres jest w ustawieniach Formularze w tej witrynie.",
   "settings.notify.title": "Powiadamiaj e-mailem o nowych odpowiedziach",
   "settings.notify.description": "Adresy oddzielone przecinkami. Każdy dostaje krótką wiadomość z linkiem, nigdy same odpowiedzi. Działa po skonfigurowaniu poczty dla tego HAX",
   "admin.panel.title": "Formularze",

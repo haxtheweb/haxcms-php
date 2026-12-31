@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formuláre",
   "plugin.description": "Vytvára formuláre, ktoré ľudia vypĺňajú na stránke, a uchováva odoslané odpovede pre redaktorov webu.",
+  "mail.subject": "Nová odpoveď: {form}",
+  "mail.onPage": "Niekto odoslal formulár „{form}“ na stránke „{page}“.",
+  "mail.noPage": "Niekto odoslal formulár „{form}“.",
+  "mail.read": "Ak si ju chcete prečítať, otvorte svoj web, potom Nastavenia webu, Formuláre:",
+  "mail.answers": "Odpovede v tejto správe nie sú. Zostávajú na vašom webe.",
+  "mail.why": "Dostávate to, lebo vaša adresa je v nastaveniach Formuláre na tomto webe.",
   "settings.notify.title": "Posielať e-mail o nových odpovediach na",
   "settings.notify.description": "Adresy oddelené čiarkami. Na každú príde krátka správa s odkazom, nikdy samotné odpovede. Funguje, keď je pre tento HAX nastavený e-mail",
   "admin.panel.title": "Formuláre",
