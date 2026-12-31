@@ -579,6 +579,22 @@ export function sitePages(site) {
   });
 }
 
+/**
+ * Does a hook's value build on what an earlier plugin left, rather than replace it? Page content passes through every
+ * plugin of a render stage in turn, each changing what it was given, and head and body are lists plugins add to: a
+ * warning there would be one for every page view of a site that runs two such plugins.
+ */
+export function buildsOn(hook, key, before, after) {
+  if (!hook.startsWith("render.")) return false;
+  if (key === "content") return true;
+  const keeps = (a, b) => {
+    if (Array.isArray(a) && Array.isArray(b)) { const has = new Set(b.map((x) => JSON.stringify(x))); return a.every((x) => has.has(JSON.stringify(x))); }
+    if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) return Object.keys(a).every((k) => k in b && keeps(a[k], b[k]));
+    return JSON.stringify(a) === JSON.stringify(b);
+  };
+  return keeps(before, after);
+}
+
 export class MemoryBackend {
   constructor({ haxcmsVersion = "26.10.1", runtime = "nodejs", site = { id: "00000000-0000-4000-8000-000000000001", name: "test-site", path: "/sites/test-site" }, user = { id: "u1", name: "admin", displayName: "Admin", roles: ["admin"], avatar: null, email: "admin@example.invalid", passwordHash: "never-exposed" }, hookTimeout = 5000, target = "server", knowsVisitors = false, hasUrl = null } = {}) {
     // where this backend runs (spec/14): a hosted server, the desktop app or the browser. It decides which plugins can
@@ -2515,7 +2531,7 @@ export class MemoryBackend {
           if (v && typeof v === "object" && current && typeof current === "object" && !Array.isArray(v)) {
             for (const k of Object.keys(v)) {
               if (JSON.stringify(v[k]) !== JSON.stringify(current[k])) {
-                if (setBy[k] && setBy[k] !== p.id) this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: ${p.id} overwrote "${k}" set by ${setBy[k]}` });
+                if (setBy[k] && setBy[k] !== p.id && !buildsOn(name, k, current[k], v[k])) this.log.push({ level: "warn", plugin: p.id, message: `${sub.name}: ${p.id} overwrote "${k}" set by ${setBy[k]}` });
                 setBy[k] = p.id;
               }
             }

@@ -410,6 +410,48 @@ class HAXCMSPluginEngine
         }
         return json_decode(json_encode($v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR), true);
     }
+
+    /**
+     * Does a hook's value build on what an earlier plugin left, rather than replace it? Page content passes through
+     * every plugin of a render stage in turn, each changing what it was given, and head and body are lists plugins
+     * add to: a warning there would be one for every page view of a site that runs two such plugins. The reference
+     * engine has the same rule (haxcms-plugins harness/memory-backend.mjs, buildsOn).
+     */
+    private static function buildsOn($hook, $key, $before, $after)
+    {
+        if (strpos((string) $hook, 'render.') !== 0) {
+            return false;
+        }
+        return $key === 'content' || self::keeps($before, $after);
+    }
+
+    private static function keeps($before, $after)
+    {
+        if (is_array($before) && is_array($after)) {
+            if (self::isAssoc($before)) {
+                foreach ($before as $k => $v) {
+                    if (!array_key_exists($k, $after) || !self::keeps($v, $after[$k])) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            foreach ($before as $v) {
+                $there = false;
+                foreach ($after as $w) {
+                    if (self::jsonEq($v, $w)) {
+                        $there = true;
+                        break;
+                    }
+                }
+                if (!$there) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return self::jsonEq($before, $after);
+    }
     public static function isAssoc($v)
     {
         return is_array($v) && $v !== [] && !array_is_list($v);
@@ -3786,7 +3828,7 @@ class HAXCMSPluginEngine
                     if (self::isAssoc($v) && is_array($current)) {
                         foreach ($v as $k => $val) {
                             if (!self::jsonEq($val, $current[$k] ?? null) || !array_key_exists($k, $current)) {
-                                if (isset($setBy[$k]) && $setBy[$k] !== $p->id) {
+                                if (isset($setBy[$k]) && $setBy[$k] !== $p->id && !self::buildsOn($sub['name'], $k, $current[$k] ?? null, $val)) {
                                     $this->log[] = ['level' => 'warn', 'plugin' => $p->id, 'message' => "{$sub['name']}: {$p->id} overwrote \"$k\" set by {$setBy[$k]}"];
                                 }
                                 $setBy[$k] = $p->id;
