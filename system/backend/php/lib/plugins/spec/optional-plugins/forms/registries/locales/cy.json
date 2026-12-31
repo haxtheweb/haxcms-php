@@ -1,6 +1,12 @@
 {
   "plugin.title": "Ffurflenni",
   "plugin.description": "Yn creu ffurflenni i bobl eu llenwi ar dudalen, ac yn cadw'r hyn a anfonant i olygyddion y wefan.",
+  "mail.subject": "Cyflwyniad newydd: {form}",
+  "mail.onPage": "Anfonodd rhywun y ffurflen \"{form}\" ar y dudalen \"{page}\".",
+  "mail.noPage": "Anfonodd rhywun y ffurflen \"{form}\".",
+  "mail.read": "I'w ddarllen, agorwch eich gwefan, yna Gosodiadau'r wefan, Ffurflenni:",
+  "mail.answers": "Nid yw'r atebion yn y neges hon. Maen nhw'n aros ar eich gwefan.",
+  "mail.why": "Rydych yn cael hwn am fod eich cyfeiriad yng ngosodiadau Ffurflenni ar y wefan hon.",
   "settings.notify.title": "E-bostio cyflwyniadau newydd at",
   "settings.notify.description": "Cyfeiriadau, wedi'u gwahanu â chomas. Mae pob un yn cael nodyn byr gyda dolen, byth yr atebion. Yn gweithio unwaith y bydd e-bost wedi'i osod ar gyfer yr HAX hwn",
   "admin.panel.title": "Ffurflenni",

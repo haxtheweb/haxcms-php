@@ -1,6 +1,12 @@
 {
   "plugin.title": "Fomu",
   "plugin.description": "Hutengeneza fomu ambazo watu hujaza kwenye ukurasa, na huhifadhi wanachotuma kwa wahariri wa tovuti.",
+  "mail.subject": "Jibu jipya: {form}",
+  "mail.onPage": "Mtu ametuma fomu \"{form}\" kwenye ukurasa \"{page}\".",
+  "mail.noPage": "Mtu ametuma fomu \"{form}\".",
+  "mail.read": "Ili kulisoma, fungua tovuti yako, kisha Mipangilio ya tovuti, Fomu:",
+  "mail.answers": "Majibu hayamo kwenye ujumbe huu. Yanabaki kwenye tovuti yako.",
+  "mail.why": "Umepokea hii kwa sababu anwani yako iko kwenye mipangilio ya Fomu ya tovuti hii.",
   "settings.notify.title": "Tuma barua pepe ya majibu mapya kwa",
   "settings.notify.description": "Anwani, zikitenganishwa kwa koma. Kila moja hupokea ujumbe mfupi wenye kiungo, kamwe si majibu. Hufanya kazi barua pepe ikishawekwa kwa HAX hii",
   "admin.panel.title": "Fomu",

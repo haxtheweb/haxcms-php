@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formularios",
   "plugin.description": "Crea formularios que la gente rellena en una página y guarda lo que envían para quienes editan el sitio.",
+  "mail.subject": "Nuevo envío: {form}",
+  "mail.onPage": "Alguien ha enviado el formulario «{form}» en la página «{page}».",
+  "mail.noPage": "Alguien ha enviado el formulario «{form}».",
+  "mail.read": "Para leerlo, abre tu sitio y luego Configuración del sitio, Formularios:",
+  "mail.answers": "Las respuestas no están en este mensaje. Se quedan en tu sitio.",
+  "mail.why": "Recibes esto porque tu dirección está en la configuración de Formularios de este sitio.",
   "settings.notify.title": "Avisar por correo de los nuevos envíos a",
   "settings.notify.description": "Direcciones separadas por comas. Cada una recibe una nota breve con un enlace, nunca las respuestas. Funciona cuando el correo está configurado para este HAX",
   "admin.panel.title": "Formularios",

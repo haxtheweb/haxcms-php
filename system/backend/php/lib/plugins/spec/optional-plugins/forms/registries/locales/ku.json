@@ -1,6 +1,12 @@
 {
   "plugin.title": "Form",
   "plugin.description": "Formên ku mirov li ser rûpelekê dadigirin çêdike û yên hatine şandin ji bo edîtorên malperê diparêze.",
+  "mail.subject": "Bersiva nû: {form}",
+  "mail.onPage": "Kesekî forma \"{form}\" li ser rûpela \"{page}\" şand.",
+  "mail.noPage": "Kesekî forma \"{form}\" şand.",
+  "mail.read": "Ji bo xwendinê, malpera xwe veke, paşê Mîhengên malperê, Form:",
+  "mail.answers": "Bersiv ne di vê peyamê de ne. Ew li ser malpera te dimînin.",
+  "mail.why": "Tu vê distînî ji ber ku navnîşana te di mîhengên Form yên vê malperê de ye.",
   "settings.notify.title": "Bersivên nû bi e-nameyê bişîne",
   "settings.notify.description": "Navnîşan, bi bêhnokan veqetandî. Her yek nîşeyeke kurt bi girêdanekê distîne, qet ne bersivan. Piştî ku e-name ji bo vê HAX hat sazkirin dixebite",
   "admin.panel.title": "Form",

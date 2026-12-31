@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formoli",
   "plugin.description": "Jagħmel formoli li n-nies jimlew f'paġna, u jżomm dak li jibagħtu għall-edituri tas-sit.",
+  "mail.subject": "Risposta ġdida: {form}",
+  "mail.onPage": "Xi ħadd bagħat il-formola \"{form}\" fil-paġna \"{page}\".",
+  "mail.noPage": "Xi ħadd bagħat il-formola \"{form}\".",
+  "mail.read": "Biex taqraha, iftaħ is-sit tiegħek, imbagħad Settings tas-sit, Formoli:",
+  "mail.answers": "Ir-risposti mhumiex f'dan il-messaġġ. Jibqgħu fuq is-sit tiegħek.",
+  "mail.why": "Qed tirċievi dan għax l-indirizz tiegħek jinsab fis-settings ta' Formoli fuq dan is-sit.",
   "settings.notify.title": "Ibgħat email dwar risposti ġodda lil",
   "settings.notify.description": "Indirizzi, separati b'virgoli. Kull wieħed jirċievi nota qasira b'link, qatt ir-risposti. Jaħdem meta l-email tkun issettjata għal dan il-HAX",
   "admin.panel.title": "Formoli",

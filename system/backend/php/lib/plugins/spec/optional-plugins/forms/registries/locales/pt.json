@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulários",
   "plugin.description": "Cria formulários para preencher em uma página e guarda o que é enviado para quem edita o site.",
+  "mail.subject": "Novo envio: {form}",
+  "mail.onPage": "Alguém enviou o formulário \"{form}\" na página \"{page}\".",
+  "mail.noPage": "Alguém enviou o formulário \"{form}\".",
+  "mail.read": "Para ler, abra o seu site e depois Configurações do site, Formulários:",
+  "mail.answers": "As respostas não estão nesta mensagem. Elas ficam no seu site.",
+  "mail.why": "Você recebe isto porque o seu endereço está nas configurações de Formulários deste site.",
   "settings.notify.title": "Avisar por e-mail sobre novos envios",
   "settings.notify.description": "Endereços separados por vírgulas. Cada um recebe uma nota curta com um link, nunca as respostas. Funciona quando o e-mail está configurado para este HAX",
   "admin.panel.title": "Formulários",

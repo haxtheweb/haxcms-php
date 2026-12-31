@@ -45,10 +45,11 @@ class FormsPlugin {
     if ($this->text($ctx->settings['notify'] ?? '') === '' || !isset($ctx->mail)) { return; }
     try {
       $at = $page && is_string($page['slug'] ?? null) && $page['slug'] !== '' ? $ctx->mail->link($page['slug']) : '';
-      $lines = ['Someone sent the form "' . $this->inLine($form['title']) . '"' . ($page ? ' on the page "' . $this->inLine($this->text($page['title'] ?? null) ?: $page['id']) . '"' : '') . '.'];
+      $title = $this->inLine($form['title']);
+      $lines = [$page ? $ctx->mail->text('onPage', ['form' => $title, 'page' => $this->inLine($this->text($page['title'] ?? null) ?: $page['id'])]) : $ctx->mail->text('noPage', ['form' => $title])];
       if ($at !== '') { $lines[] = $at; }
-      array_push($lines, '', 'To read it, open your site, then Site Settings, Forms:', $ctx->mail->link(), '', 'The answers are not in this message. They stay on your site.', '', 'You get this because your address is in the settings of Forms on this site.');
-      $r = $ctx->mail->send(['to' => ['setting' => 'notify'], 'subject' => 'New submission: ' . $this->inLine($form['title']), 'text' => implode("\n", $lines)]);
+      array_push($lines, '', $ctx->mail->text('read'), $ctx->mail->link(), '', $ctx->mail->text('answers'), '', $ctx->mail->text('why'));
+      $r = $ctx->mail->send(['to' => ['setting' => 'notify'], 'subject' => $ctx->mail->text('subject', ['form' => $title]), 'text' => implode("\n", $lines)]);
       if (!empty($r['reason'])) { $ctx->log->warn("nobody was emailed about a submission ({$r['reason']})"); }
     } catch (\Throwable $e) {
       // it is kept by now: the person who sent it is never told it failed

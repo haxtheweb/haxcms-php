@@ -1,6 +1,12 @@
 {
   "plugin.title": "Unkaalee",
   "plugin.description": "Unkaalee namoonni fuula irratti guutan ni hojjeta, waan ergan immoo gulaaltota marsariitiitiif ni kaaʼa.",
+  "mail.subject": "Deebii haaraa: {form}",
+  "mail.onPage": "Namni tokko unka \"{form}\" fuula \"{page}\" irratti ergeera.",
+  "mail.noPage": "Namni tokko unka \"{form}\" ergeera.",
+  "mail.read": "Dubbisuuf, marsariitii keessan banaa, sana booda Qindaa'ina marsariitii, Unkaalee:",
+  "mail.answers": "Deebiiwwan ergaa kana keessa hin jiran. Marsariitii keessan irra turu.",
+  "mail.why": "Teessoon keessan qindaa'ina Unkaalee marsariitii kanaa keessa waan jiruuf kana argattan.",
   "settings.notify.title": "Deebii haaraa imeeliin gara",
   "settings.notify.description": "Teessoowwan, qooduun kan addaan ba'an. Tokkoon tokkoon isaanii yaadannoo gabaabaa geessituu qabu argatu, deebii gonkumaa hin argatan. Erga imeeliin HAX kanaaf qindaa'ee hojjeta",
   "admin.panel.title": "Unkaalee",

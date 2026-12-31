@@ -1,6 +1,12 @@
 {
   "plugin.title": "Forms",
   "plugin.description": "Makes forms people fill in on a page, and keeps what they send for the site's editors.",
+  "mail.subject": "New submission: {form}",
+  "mail.onPage": "Someone sent the form \"{form}\" on the page \"{page}\".",
+  "mail.noPage": "Someone sent the form \"{form}\".",
+  "mail.read": "To read it, open your site, then Site Settings, Forms:",
+  "mail.answers": "The answers are not in this message. They stay on your site.",
+  "mail.why": "You get this because your address is in the settings of Forms on this site.",
   "settings.notify.title": "Email new submissions to",
   "settings.notify.description": "Addresses, separated by commas. Each gets a short note with a link, never the answers. Works once email is set up for this HAX",
   "admin.panel.title": "Forms",

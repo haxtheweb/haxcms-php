@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formalar",
   "plugin.description": "Adamlaryň sahypada doldurýan formalaryny döredýär we iberilenleri saýtyň redaktorlary üçin saklaýar.",
+  "mail.subject": "Täze jogap: {form}",
+  "mail.onPage": "Kimdir biri \"{page}\" sahypasynda \"{form}\" formasyny iberdi.",
+  "mail.noPage": "Kimdir biri \"{form}\" formasyny iberdi.",
+  "mail.read": "Okamak üçin saýtyňyzy açyň, soňra Saýt sazlamalary, Formalar:",
+  "mail.answers": "Jogaplar bu hatda ýok. Olar siziň saýtyňyzda galýar.",
+  "mail.why": "Salgyňyz bu saýtyň Formalar sazlamalarynda bolany üçin muny aldyňyz.",
   "settings.notify.title": "Täze jogaplar barada e-poçta iber",
   "settings.notify.description": "Otur bilen bölünen salgylar. Hersi baglanyşykly gysga habar alýar, jogaplary hiç haçan almaýar. Bu HAX üçin e-poçta sazlanandan soň işleýär",
   "admin.panel.title": "Formalar",

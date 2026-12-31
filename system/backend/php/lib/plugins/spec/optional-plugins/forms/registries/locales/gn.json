@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulario-kuéra",
   "plugin.description": "Ojapo formulario tapichakuéra omyenyhẽva kuatiaroguépe, ha oñongatu omondóva tenda moheñoihára-kuérape.",
+  "mail.subject": "Mbohovái pyahu: {form}",
+  "mail.onPage": "Oĩ omondóva formulario \"{form}\" kuatiarogue \"{page}\"-pe.",
+  "mail.noPage": "Oĩ omondóva formulario \"{form}\".",
+  "mail.read": "Remoñe'ẽ hag̃ua, embojuruja nde renda, upéi Tenda ñemboheko, Formulario-kuéra:",
+  "mail.answers": "Umi mbohovái ndaipóri ko marandúpe. Opyta nde rendápe.",
+  "mail.why": "Reñemohu'ã kóva nde kundaharape oĩgui Formulario-kuéra ñembohekópe ko tendápe.",
   "settings.notify.title": "Emondo ñanduti vevére mbohovái pyahu",
   "settings.notify.description": "Kundaharape, koma rupive ojeheja. Peteĩteĩ ohupyty mbykymi marandu joaju ndive, araka'eve mbohovái. Omba'apo oñemboheko rire ñanduti veve ko HAX-pe g̃uarã",
   "admin.panel.title": "Formulario-kuéra",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Amafomu",
   "plugin.description": "Yenza amafomu agcwaliswa abantu ekhasini, futhi igcinele abahleli besayithi abakuthumelayo.",
+  "mail.subject": "Impendulo entsha: {form}",
+  "mail.onPage": "Othile uthumele ifomu \"{form}\" ekhasini \"{page}\".",
+  "mail.noPage": "Othile uthumele ifomu \"{form}\".",
+  "mail.read": "Ukuze uyifunde, vula isayithi lakho, bese uya ku-Izilungiselelo zesayithi, Amafomu:",
+  "mail.answers": "Izimpendulo azikho kulo mlayezo. Zihlala kusayithi lakho.",
+  "mail.why": "Uthola lokhu ngoba ikheli lakho lisezilungiselelweni ze-Amafomu zaleli sayithi.",
   "settings.notify.title": "Thumela i-imeyili yezimpendulo ezintsha ku",
   "settings.notify.description": "Amakheli, ahlukaniswe ngokhefana. Ngalinye lithola inothi elifushane elinesixhumanisi, hhayi izimpendulo. Isebenza uma i-imeyili isethelwe le HAX",
   "admin.panel.title": "Amafomu",

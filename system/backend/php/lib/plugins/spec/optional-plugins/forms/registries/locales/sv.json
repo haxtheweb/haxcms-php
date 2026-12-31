@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulär",
   "plugin.description": "Gör formulär som folk fyller i på en sida och sparar det de skickar för webbplatsens redaktörer.",
+  "mail.subject": "Nytt svar: {form}",
+  "mail.onPage": "Någon skickade formuläret ”{form}” på sidan ”{page}”.",
+  "mail.noPage": "Någon skickade formuläret ”{form}”.",
+  "mail.read": "Öppna din webbplats och sedan Webbplatsinställningar, Formulär för att läsa det:",
+  "mail.answers": "Svaren finns inte i det här meddelandet. De stannar på din webbplats.",
+  "mail.why": "Du får det här eftersom din adress finns i inställningarna för Formulär på den här webbplatsen.",
   "settings.notify.title": "Skicka e-post om nya svar till",
   "settings.notify.description": "Adresser, åtskilda med kommatecken. Var och en får ett kort meddelande med en länk, aldrig svaren. Fungerar när e-post är inställd för denna HAX",
   "admin.panel.title": "Formulär",

@@ -1,6 +1,12 @@
 {
   "plugin.title": "Foirmeacha",
   "plugin.description": "Déanann sé foirmeacha a líonann daoine ar leathanach, agus coinníonn sé a seoltar d'eagarthóirí an tsuímh.",
+  "mail.subject": "Freagra nua: {form}",
+  "mail.onPage": "Sheol duine éigin an fhoirm \"{form}\" ar an leathanach \"{page}\".",
+  "mail.noPage": "Sheol duine éigin an fhoirm \"{form}\".",
+  "mail.read": "Chun é a léamh, oscail do shuíomh, ansin Socruithe an tSuímh, Foirmeacha:",
+  "mail.answers": "Níl na freagraí sa teachtaireacht seo. Fanann siad ar do shuíomh.",
+  "mail.why": "Faigheann tú é seo toisc go bhfuil do sheoladh i socruithe Foirmeacha ar an suíomh seo.",
   "settings.notify.title": "Seol ríomhphost faoi fhreagraí nua chuig",
   "settings.notify.description": "Seoltaí, scartha le camóga. Faigheann gach ceann nóta gearr le nasc, ní na freagraí riamh. Oibríonn sé nuair atá ríomhphost socraithe don HAX seo",
   "admin.panel.title": "Foirmeacha",

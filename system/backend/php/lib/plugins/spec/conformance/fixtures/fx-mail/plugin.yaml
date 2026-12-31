@@ -11,3 +11,6 @@ entry:
 openapi: config/openapi.yaml
 settings: config/settings.schema.json
 capabilities: ["mail:send"]
+mailText:
+  hello: "Hello {name}, from {place}"
+  onlyEnglish: Bye {name}

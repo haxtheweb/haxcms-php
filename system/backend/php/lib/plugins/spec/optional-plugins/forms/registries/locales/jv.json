@@ -1,6 +1,12 @@
 {
   "plugin.title": "Formulir",
   "plugin.description": "Nggawé formulir sing diisi wong ing kaca, lan nyimpen kirimané kanggo panyunting situs.",
+  "mail.subject": "Kiriman anyar: {form}",
+  "mail.onPage": "Ana sing ngirim formulir \"{form}\" ing kaca \"{page}\".",
+  "mail.noPage": "Ana sing ngirim formulir \"{form}\".",
+  "mail.read": "Kanggo maca, bukak situs panjenengan, banjur Setelan situs, Formulir:",
+  "mail.answers": "Jawabane ora ana ing pesen iki. Tetep ana ing situs panjenengan.",
+  "mail.why": "Panjenengan nampa iki amarga alamat panjenengan ana ing setelan Formulir ing situs iki.",
   "settings.notify.title": "Kirim email bab kiriman anyar menyang",
   "settings.notify.description": "Alamat, dipisah nganggo koma. Saben alamat nampa cathetan cekak mawa pranala, ora tau jawabane. Mlaku sawise email disetel kanggo HAX iki",
   "admin.panel.title": "Formulir",

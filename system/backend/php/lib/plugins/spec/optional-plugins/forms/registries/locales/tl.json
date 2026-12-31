@@ -1,6 +1,12 @@
 {
   "plugin.title": "Mga form",
   "plugin.description": "Gumagawa ng mga form na sinasagutan ng mga tao sa isang pahina, at itinatago ang ipinadala nila para sa mga editor ng site.",
+  "mail.subject": "Bagong sagot: {form}",
+  "mail.onPage": "May nagpadala ng form na \"{form}\" sa pahinang \"{page}\".",
+  "mail.noPage": "May nagpadala ng form na \"{form}\".",
+  "mail.read": "Para mabasa ito, buksan ang iyong site, pagkatapos ay Mga Setting ng Site, Mga form:",
+  "mail.answers": "Wala sa mensaheng ito ang mga sagot. Nananatili ang mga iyon sa iyong site.",
+  "mail.why": "Natanggap mo ito dahil nasa mga setting ng Mga form ng site na ito ang iyong address.",
   "settings.notify.title": "I-email ang mga bagong sagot kay",
   "settings.notify.description": "Mga address, pinaghihiwalay ng kuwit. Tumatanggap ang bawat isa ng maikling paalala na may link, hindi kailanman ang mga sagot. Gumagana kapag naka-set up na ang email para sa HAX na ito",
   "admin.panel.title": "Mga form",

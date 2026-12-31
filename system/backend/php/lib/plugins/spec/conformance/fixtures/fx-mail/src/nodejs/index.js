@@ -10,5 +10,12 @@ export default { operations: {
     if (req.body.fail) throw new Error("fx-mail failed after sending");
     return sent;
   },
+  fxMailText: async (ctx, req) => {
+    const { name, values } = req.body;
+    try {
+      const text = await ctx.mail.text(name, values);
+      return { text, ...(await ctx.mail.send({ to: { setting: "notify" }, subject: "Hi", text })) };
+    } catch (e) { return { error: e.message }; }
+  },
   fxMailLink: async (ctx, req) => ({ available: await ctx.mail.available(), home: await ctx.mail.link(), page: await ctx.mail.link(req.body.path) }),
 } };
