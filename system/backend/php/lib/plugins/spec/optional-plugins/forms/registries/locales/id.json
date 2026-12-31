@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulir",
   "plugin.description": "Membuat formulir yang diisi orang di halaman, dan menyimpan kirimannya untuk editor situs.",
+  "plugin.schedules.0.title": "Hapus jawaban lama",
   "mail.subject": "Kiriman baru: {form}",
   "mail.onPage": "Seseorang mengirim formulir \"{form}\" di halaman \"{page}\".",
   "mail.noPage": "Seseorang mengirim formulir \"{form}\".",

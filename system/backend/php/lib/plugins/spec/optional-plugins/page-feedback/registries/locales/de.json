@@ -2,6 +2,7 @@
   "plugin.title": "Feedback zur Seite",
   "plugin.description": "Fragt Lesende, ob eine Seite geholfen hat, und sendet Bewertung, Gründe und einen optionalen Kommentar an das Website-Team.",
   "plugin.staticFallback": "Statische Kopien zeigen die Frage weiterhin, danken den Lesenden und lösen ihre Events für die Host-Seite aus; zum Senden von Feedback an das Website-Team ist der Server nötig.",
+  "plugin.schedules.0.title": "Altes Feedback löschen",
   "settings.question.title": "Frage",
   "settings.question.description": "Wird über den beiden Schaltflächen angezeigt",
   "settings.yesLabel.title": "Ja-Schaltfläche",

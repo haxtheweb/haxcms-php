@@ -1,6 +1,7 @@
 {
   "plugin.title": "Log",
   "plugin.description": "Menyimpan riwayat peringatan dan kesalahan sisi server dari HAXcms dan pluginnya, dengan layar untuk menelusuri per halaman, menghapus, dan mengekspornya.",
+  "plugin.schedules.0.title": "Hapus entri log lama",
   "settings.maxEntries.title": "Entri yang disimpan",
   "settings.maxEntries.description": "Entri terlama di luar jumlah ini dibuang",
   "settings.level.title": "Tingkat terendah yang disimpan",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Umhleli wesikhathi sokushicilela",
   "plugin.description": "Ishicilela futhi ihoxise ukushicilelwa kwamakhasi ngezikhathi ezibekwe ababhali.",
+  "plugin.schedules.0.title": "Shicilela futhi uhoxise amakhasi",
   "settings.timeZone.title": "Izoni yesikhathi",
   "settings.timeZone.description": "Izoni izikhathi ozibhalayo ezikuyo, njenge-America/New_York",
   "admin.panel.title": "Umhleli wesikhathi sokushicilela",

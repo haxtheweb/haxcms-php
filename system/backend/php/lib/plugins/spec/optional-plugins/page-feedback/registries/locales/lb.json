@@ -2,6 +2,7 @@
   "plugin.title": "Feedback zur Säit",
   "plugin.description": "Freet d'Lieser, ob eng Säit gehollef huet, a schéckt d'Bewäertung, d'Grënn an e fakultative Kommentar un d'Equipe vum Site.",
   "plugin.staticFallback": "Statesch Kopië weisen d'Fro nach ëmmer, soen dem Lieser Merci a léisen hir Evenementer fir d'Host-Säit aus; fir Feedback un d'Equipe vum Site ze schécke brauch et de Server.",
+  "plugin.schedules.0.title": "Ale Feedback läschen",
   "settings.question.title": "Fro",
   "settings.question.description": "Gëtt iwwer deenen zwee Knäpp gewisen",
   "settings.yesLabel.title": "Jo-Knapp",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Shakllar",
   "plugin.description": "Odamlar sahifada toʻldiradigan shakllar yaratadi va yuborilganini sayt muharrirlari uchun saqlaydi.",
+  "plugin.schedules.0.title": "Eski javoblarni oʻchirish",
   "mail.subject": "Yangi javob: {form}",
   "mail.onPage": "Kimdir \"{page}\" sahifasida \"{form}\" shaklini yubordi.",
   "mail.noPage": "Kimdir \"{form}\" shaklini yubordi.",

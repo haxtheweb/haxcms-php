@@ -1,6 +1,7 @@
 {
   "plugin.title": "Registro",
   "plugin.description": "Conserva la cronologia di avvisi ed errori lato server di HAXcms e dei suoi plugin, con una schermata per sfogliarla, eliminarla ed esportarla.",
+  "plugin.schedules.0.title": "Elimina le voci vecchie del registro",
   "settings.maxEntries.title": "Voci da conservare",
   "settings.maxEntries.description": "Oltre questo numero, le voci più vecchie vengono eliminate",
   "settings.level.title": "Livello minimo conservato",

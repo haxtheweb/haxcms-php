@@ -1,6 +1,7 @@
 {
   "plugin.title": "ফর্ম",
   "plugin.description": "পাতায় পূরণ করার ফর্ম বানায়, আর যা পাঠানো হয় তা সাইটের সম্পাদকদের জন্য রাখে।",
+  "plugin.schedules.0.title": "পুরনো উত্তর মুছুন",
   "mail.subject": "নতুন জমা: {form}",
   "mail.onPage": "কেউ \"{page}\" পাতায় \"{form}\" ফর্মটি পাঠিয়েছেন।",
   "mail.noPage": "কেউ \"{form}\" ফর্মটি পাঠিয়েছেন।",

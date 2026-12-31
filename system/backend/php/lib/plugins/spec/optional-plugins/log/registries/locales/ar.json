@@ -1,6 +1,7 @@
 {
   "plugin.title": "السجل",
   "plugin.description": "تحتفظ بتاريخ تحذيرات وأخطاء الخادم الصادرة عن HAXcms وإضافاته، مع شاشة لتصفّحه وحذفه وتصديره.",
+  "plugin.schedules.0.title": "حذف إدخالات السجل القديمة",
   "settings.maxEntries.title": "عدد المدخلات المحتفظ بها",
   "settings.maxEntries.description": "تُحذف أقدم المدخلات عند تجاوز هذا العدد",
   "settings.level.title": "أدنى مستوى يُحتفظ به",

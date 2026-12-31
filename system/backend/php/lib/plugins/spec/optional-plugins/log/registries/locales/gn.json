@@ -1,6 +1,7 @@
 {
   "plugin.title": "Tembiasakue ñongatuha",
   "plugin.description": "Oñongatu kyhyjerã ha jejavy servidor-gua rembiasakue HAXcms ha itembipuru'i-gui, peteĩ pantalla reheve ohecha hag̃ua rogue rogue, ombogue ha oguenohẽ hag̃ua.",
+  "plugin.schedules.0.title": "Embogue tembiasakue tuja",
   "settings.maxEntries.title": "Mba'e oñeñongatútava",
   "settings.maxEntries.description": "Umi ymaguaréva oñemboykete ohasávo kóva",
   "settings.level.title": "Nivel iguyvevéva oñeñongatúva",

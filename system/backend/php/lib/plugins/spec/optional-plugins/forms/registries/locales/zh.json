@@ -1,6 +1,7 @@
 {
   "plugin.title": "表单",
   "plugin.description": "制作供人们在页面上填写的表单，并为网站编辑者保存提交的内容。",
+  "plugin.schedules.0.title": "删除旧回答",
   "mail.subject": "新提交：{form}",
   "mail.onPage": "有人在页面“{page}”上提交了表单“{form}”。",
   "mail.noPage": "有人提交了表单“{form}”。",

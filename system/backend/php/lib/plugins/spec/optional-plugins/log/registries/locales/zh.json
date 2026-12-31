@@ -1,6 +1,7 @@
 {
   "plugin.title": "日志",
   "plugin.description": "保存 HAXcms 及其插件在服务器端产生的警告和错误历史，并提供可翻页浏览、删除和导出的界面。",
+  "plugin.schedules.0.title": "删除旧日志",
   "settings.maxEntries.title": "保留的条目数",
   "settings.maxEntries.description": "超出此数量时删除最旧的条目",
   "settings.level.title": "记录的最低级别",

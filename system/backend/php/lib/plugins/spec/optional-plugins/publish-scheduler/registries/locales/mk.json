@@ -1,6 +1,7 @@
 {
   "plugin.title": "Закажувач на објавување",
   "plugin.description": "Објавува и повлекува од објавување страници во времињата што ги одредуваат авторите.",
+  "plugin.schedules.0.title": "Објави страници и повлечи ги од објавување",
   "settings.timeZone.title": "Временска зона",
   "settings.timeZone.description": "Зоната во која се времињата што ги внесувате, на пример America/New_York",
   "admin.panel.title": "Закажувач на објавување",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Reġistru",
   "plugin.description": "Iżomm storja tat-twissijiet u l-iżbalji min-naħa tas-server ta' HAXcms u l-estensjonijiet tiegħu, bi skrin biex tqalleb, tħassar u tesporta.",
+  "plugin.schedules.0.title": "Ħassar l-entrati antiki tar-reġistru",
   "settings.maxEntries.title": "Entrati li jinżammu",
   "settings.maxEntries.description": "L-eqdem entrati jitneħħew meta jinqabeż dan l-għadd",
   "settings.level.title": "L-inqas livell li jinżamm",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Iifomu",
   "plugin.description": "Yenza iifomu ezizaliswa ngabantu ephepheni, kwaye igcinela abahleli besayithi oko bakuthumelayo.",
+  "plugin.schedules.0.title": "Cima iimpendulo ezindala",
   "mail.subject": "Impendulo entsha: {form}",
   "mail.onPage": "Kukho umntu othumele ifomu \"{form}\" kwiphepha \"{page}\".",
   "mail.noPage": "Kukho umntu othumele ifomu \"{form}\".",

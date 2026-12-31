@@ -1,6 +1,7 @@
 {
   "plugin.title": "Programador de publicaciones",
   "plugin.description": "Publica y retira páginas en los momentos que fijen los autores.",
+  "plugin.schedules.0.title": "Publicar y retirar páginas",
   "settings.timeZone.title": "Zona horaria",
   "settings.timeZone.description": "La zona de las horas que escribes, como America/New_York",
   "admin.panel.title": "Programador de publicaciones",

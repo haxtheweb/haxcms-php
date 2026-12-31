@@ -440,6 +440,13 @@ function validatePlugin(manifestPath) {
     if (e.primaryKey && e.primaryKey !== "uuid") err(`${m.entities}/entities/${name}/shippable`, "a shippable entity is keyed by uuid");
     if (e.fields && e.fields.shipped) err(`${m.entities}/entities/${name}/fields/shipped`, "core sets `shipped` on a shipped record; name the field something else");
   }
+  // what a view can use of an entity (spec/04): each field comes from one the entity has
+  for (const [name, e] of Object.entries(ownEntities)) {
+    for (const [field, f] of Object.entries((e.views && e.views.fields) || {})) {
+      const from = (f && f.from) || field;
+      if (!(e.fields || {})[from]) err(`${m.entities}/entities/${name}/views/fields/${field}`, `"${from}" is not one of the entity's fields; name the one it comes from with from`);
+    }
+  }
   const recordsDir = join(dir, "registries/records");
   if (existsSync(recordsDir)) {
     const shippedIds = new Set();

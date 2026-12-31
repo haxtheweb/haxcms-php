@@ -1,6 +1,7 @@
 {
   "plugin.title": "יומן רישום",
   "plugin.description": "שומר היסטוריה של אזהרות ושגיאות בצד השרת מ-HAXcms ומתוספיו, עם מסך לדפדוף, למחיקה ולייצוא שלה.",
+  "plugin.schedules.0.title": "מחיקת רשומות יומן ישנות",
   "settings.maxEntries.title": "מספר הרשומות לשמירה",
   "settings.maxEntries.description": "הרשומות הישנות ביותר מעבר לכך נמחקות",
   "settings.level.title": "הרמה הנמוכה ביותר שנשמרת",

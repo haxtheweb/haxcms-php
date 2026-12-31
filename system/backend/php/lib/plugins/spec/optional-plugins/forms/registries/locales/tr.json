@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formlar",
   "plugin.description": "İnsanların bir sayfada doldurduğu formlar yapar ve gönderilenleri site editörleri için saklar.",
+  "plugin.schedules.0.title": "Eski yanıtları sil",
   "mail.subject": "Yeni yanıt: {form}",
   "mail.onPage": "Biri \"{page}\" sayfasındaki \"{form}\" formunu gönderdi.",
   "mail.noPage": "Biri \"{form}\" formunu gönderdi.",

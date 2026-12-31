@@ -1,6 +1,7 @@
 {
   "plugin.title": "प्रकाशन तालिका",
   "plugin.description": "लेखकले तोकेको समयमा पृष्ठहरू प्रकाशित र अप्रकाशित गर्छ।",
+  "plugin.schedules.0.title": "पृष्ठहरू प्रकाशित र अप्रकाशित गर्नुहोस्",
   "settings.timeZone.title": "समय क्षेत्र",
   "settings.timeZone.description": "तपाईंले टाइप गर्ने समय रहेको क्षेत्र, जस्तै America/New_York",
   "admin.panel.title": "प्रकाशन तालिका",

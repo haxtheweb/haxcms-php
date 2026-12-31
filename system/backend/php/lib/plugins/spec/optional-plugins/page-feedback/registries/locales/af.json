@@ -2,6 +2,7 @@
   "plugin.title": "Bladsyterugvoer",
   "plugin.description": "Vra lesers of 'n bladsy gehelp het en stuur die gradering, redes en 'n opsionele kommentaar aan die werfspan.",
   "plugin.staticFallback": "Statiese kopieë wys steeds die vraag, bedank die leser en vuur sy gebeurtenisse vir die gasheerbladsy; om terugvoer aan die werfspan te stuur is die bediener nodig.",
+  "plugin.schedules.0.title": "Vee ou terugvoer uit",
   "settings.question.title": "Vraag",
   "settings.question.description": "Word bo die twee knoppies gewys",
   "settings.yesLabel.title": "Ja-knoppie",

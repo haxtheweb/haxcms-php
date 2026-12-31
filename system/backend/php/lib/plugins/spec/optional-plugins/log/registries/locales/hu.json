@@ -1,6 +1,7 @@
 {
   "plugin.title": "Napló",
   "plugin.description": "Megőrzi a HAXcms és bővítményei kiszolgálóoldali figyelmeztetéseinek és hibáinak előzményeit, egy képernyővel, ahol lapozhatók, törölhetők és exportálhatók.",
+  "plugin.schedules.0.title": "Régi naplóbejegyzések törlése",
   "settings.maxEntries.title": "Megtartandó bejegyzések",
   "settings.maxEntries.description": "Ezen felül a legrégebbi bejegyzések törlődnek",
   "settings.level.title": "Legalacsonyabb megőrzött szint",

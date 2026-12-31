@@ -19,6 +19,7 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
  *   check reads. Without it the plan is made again.
  * - state.json { plannedAt, jobs }: for each job when it is next due, when it
  *   last ran and how that went.
+ * - changed    there when the plan has to be made again.
  * - run.lock   held by the one run there is at a time.
  *
  * Invariants:
@@ -34,10 +35,13 @@ include_once dirname(__FILE__) . '/SiteWriteLock.php';
  *   next run;
  * - a job in a site holds that site's write lock, so it never collides with
  *   someone saving. A site that is busy is tried again at the next run;
- * - which jobs exist is read at least once an hour, and right after a plugin
- *   is turned on or off. In a HAXiam space it is once a day and when a site
+ * - which jobs exist is read at least once an hour, and right after changed()
+ *   was called: a plugin was turned on or off, or core has something to do. A
+ *   call while a run is going is not lost. In a HAXiam space it is once a day and when a site
  *   came, went or was renamed, so a run does not open every site there is
  *   (HAXCMSSchedulerSpaces.php);
+ * - a job of core's that has nothing to do is not there (`when`), so it never
+ *   wakes an install or a HAXiam space up;
  * - a visitor never waits for a job. Where the answer can't be finished first,
  *   a visitor's request runs nothing, and a signed-in one starts one job.
  */
@@ -54,8 +58,20 @@ class HAXCMSScheduler
     const SITE_WAIT_SECONDS = 5;
     const ERROR_MAX = 300;
 
-    /** @var array<string, array{cron: string, run: callable}> jobs core runs itself */
-    public static $coreJobs = array();
+    /**
+     * @var array<string, array{cron: string, run: callable, title?: string, when?: callable, file?: string}> jobs core
+     * runs itself. `file` is loaded before its functions are called
+     */
+    public static $coreJobs = array(
+        // mail from plugins that did not go out, as long as there is any
+        'mail' => array(
+            'cron' => '*/5 * * * *',
+            'run' => array('HAXCMSMail', 'sendQueued'),
+            'when' => array('HAXCMSMail', 'hasQueued'),
+            'title' => 'Send email that is waiting',
+            'file' => 'HAXCMSMail.php',
+        ),
+    );
     /** @var callable|null what time it is, in ms (tests) */
     public static $clock = null;
 
@@ -63,13 +79,27 @@ class HAXCMSScheduler
      * Register a job of core's own. It runs beside the plugins' jobs, for the
      * whole HAXcms.
      * @param callable $run gets the HAXCMS object
+     * @param array $more title (what it does, in English) and when (gets the HAXCMS object: whether there is anything
+     *   for it to do; without it the job is always there)
      */
-    public static function registerJob($id, $cron, $run)
+    public static function registerJob($id, $cron, $run, array $more = array())
     {
         if (preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/D', (string) $id) !== 1 || HAXCMSCron::next($cron, 0) === null) {
             throw new InvalidArgumentException('a core job needs an id and a cron expression');
         }
-        self::$coreJobs[$id] = array('cron' => $cron, 'run' => $run);
+        self::$coreJobs[$id] = array('cron' => $cron, 'run' => $run) + $more;
+    }
+
+    private static function isWanted($haxcms, $id)
+    {
+        if (!isset(self::$coreJobs[$id])) {
+            return false;
+        }
+        $job = self::$coreJobs[$id];
+        if (isset($job['file'])) {
+            require_once dirname(__FILE__) . '/' . $job['file'];
+        }
+        return !isset($job['when']) || call_user_func($job['when'], $haxcms);
     }
 
     private static function now()
@@ -102,6 +132,9 @@ class HAXCMSScheduler
     /** Whether there may be something to run: one small file is read. */
     public static function isDue($haxcms)
     {
+        if (is_file(self::folderOf($haxcms) . '/changed')) {
+            return true;
+        }
         $due = self::readJson(self::folderOf($haxcms) . '/due.json');
         return !isset($due['at']) || !is_numeric($due['at']) || $due['at'] <= self::now() || self::sitesChanged($haxcms, $due);
     }
@@ -127,12 +160,13 @@ class HAXCMSScheduler
         return empty($haxcms->config->iam) ? self::PLAN_MS : self::PLAN_SPACE_MS;
     }
 
-    /** Read again which jobs there are at the next check: a plugin was turned on or off. */
+    /** Read again which jobs there are at the next check: a plugin was turned on or off, or core has something to do. */
     public static function changed($configDirectory)
     {
-        $file = rtrim((string) $configDirectory, '/') . '/schedules/due.json';
-        if (is_file($file)) {
-            @unlink($file);
+        $folder = rtrim((string) $configDirectory, '/') . '/schedules';
+        // without the folder nothing was planned yet
+        if (is_dir($folder) && @touch("$folder/changed")) {
+            @chmod("$folder/changed", 0600);
         }
     }
 
@@ -172,6 +206,9 @@ class HAXCMSScheduler
         $root = HAXCMSPluginSystem::haxRoot();
         $out = array();
         foreach (self::$coreJobs as $id => $job) {
+            if (!self::isWanted($haxcms, $id)) {
+                continue;
+            }
             $out["core:$id"] = array('scope' => 'core', 'job' => (string) $id, 'cron' => $job['cron']);
         }
         $add = function ($prefix, $site, array $schedules) use (&$out) {
@@ -223,6 +260,9 @@ class HAXCMSScheduler
     private static function runJob($haxcms, array $job)
     {
         if ($job['scope'] === 'core') {
+            if (!self::isWanted($haxcms, $job['job'])) {
+                return array('ran' => false);
+            }
             call_user_func(self::$coreJobs[$job['job']]['run'], $haxcms);
             return array('ran' => true);
         }
@@ -307,7 +347,7 @@ class HAXCMSScheduler
             $state['jobs'] = array();
         }
         $due = self::readJson("$folder/due.json");
-        $fresh = empty($opts['plan']) && $due !== null && isset($state['plannedAt'])
+        $fresh = empty($opts['plan']) && !is_file("$folder/changed") && $due !== null && isset($state['plannedAt'])
             && $started - $state['plannedAt'] < self::planFor($haxcms) && !self::sitesChanged($haxcms, $due);
         // read before the sites are, so one that comes meanwhile is seen next time
         $sites = self::sitesAt($haxcms);
@@ -328,6 +368,8 @@ class HAXCMSScheduler
         }
         unset($job);
         if (!$fresh) {
+            // before the jobs are read, so a change that comes meanwhile is seen next time
+            @unlink("$folder/changed");
             self::plan($haxcms, $state, $started);
         }
         $only = isset($opts['only']) ? (string) $opts['only'] : null;
@@ -375,6 +417,9 @@ class HAXCMSScheduler
                     $result['ran'][] = $key;
                 }
                 $job['next'] = HAXCMSCron::next($job['cron'], $ended);
+                if ($job['scope'] === 'core' && !self::isWanted($haxcms, $job['job'])) {
+                    unset($state['jobs'][$key]);
+                }
             }
             unset($job);
             self::writeJson("$folder/state.json", $state);
@@ -421,7 +466,7 @@ class HAXCMSScheduler
     {
         $folder = self::folderOf($haxcms);
         $kept = self::readJson("$folder/state.json");
-        if (self::readJson("$folder/due.json") === null || !isset($kept['plannedAt']) || self::now() - $kept['plannedAt'] >= self::PLAN_MS) {
+        if (is_file("$folder/changed") || self::readJson("$folder/due.json") === null || !isset($kept['plannedAt']) || self::now() - $kept['plannedAt'] >= self::PLAN_MS) {
             self::runDue($haxcms, array('budget' => 0));
         }
         require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
@@ -445,7 +490,9 @@ class HAXCMSScheduler
                 'plugin' => isset($job['plugin']) ? $job['plugin'] : '',
                 'pluginTitle' => $said['title'] !== '' ? $said['title'] : (isset($job['plugin']) ? $job['plugin'] : ''),
                 'job' => $job['job'],
-                'title' => !empty($said['jobs'][$job['job']]) ? $said['jobs'][$job['job']] : $job['job'],
+                'title' => !empty($said['jobs'][$job['job']])
+                    ? $said['jobs'][$job['job']]
+                    : ($job['scope'] === 'core' && !empty(self::$coreJobs[$job['job']]['title']) ? self::$coreJobs[$job['job']]['title'] : $job['job']),
                 'cron' => $job['cron'],
                 'next' => $job['next'],
                 'last' => isset($job['last']) ? $job['last'] : null,

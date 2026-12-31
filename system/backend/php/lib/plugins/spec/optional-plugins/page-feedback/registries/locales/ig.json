@@ -2,6 +2,7 @@
   "plugin.title": "Nzaghachi peeji",
   "plugin.description": "Na-ajụ ndị na-agụ ma ibe nyere aka ma zigara ndị otu saịtị ọkwa, ihe kpatara ya na okwu nhọrọ.",
   "plugin.staticFallback": "Mbipụta na-anaghị agbanwe agbanwe ka na-egosi ajụjụ ahụ, na-ekele onye na-agụ ma na-ebulite mmemme ya maka ibe nnabata; iziga nzaghachi nye ndị otu saịtị chọrọ sava.",
+  "plugin.schedules.0.title": "Hichapụ nzaghachi ochie",
   "settings.question.title": "Ajụjụ",
   "settings.question.description": "Egosiri n'elu bọtịnụ abụọ ahụ",
   "settings.yesLabel.title": "Bọtịnụ Ee",

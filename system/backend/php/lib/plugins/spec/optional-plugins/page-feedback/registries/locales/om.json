@@ -2,6 +2,7 @@
   "plugin.title": "Yaada fuula irratti",
   "plugin.description": "Fuulli sun gargaaree akka ta'e dubbistoota gaafata, sadarkaa, sababootaa fi yaada dirqii hin taane garee marsariitiitti erga.",
   "plugin.staticFallback": "Garagalchawwan dhaabbataan ammallee gaaffii sana agarsiisu, dubbisaa galateeffatu, taateewwan isaas fuula keessummeessaaf kaasu; yaada garee marsariitiitti erguuf sarvariin barbaachisa.",
+  "plugin.schedules.0.title": "Yaada moofaa haqi",
   "settings.question.title": "Gaaffii",
   "settings.question.description": "Qabduuwwan lamaan gubbaatti mul'ata",
   "settings.yesLabel.title": "Qabduu «Eeyyee»",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Logg",
   "plugin.description": "Sparar en historik över varningar och fel på serversidan från HAXcms och dess tillägg, med en skärm för att bläddra, radera och exportera.",
+  "plugin.schedules.0.title": "Radera gamla loggposter",
   "settings.maxEntries.title": "Antal poster att behålla",
   "settings.maxEntries.description": "De äldsta posterna tas bort när antalet överskrids",
   "settings.level.title": "Lägsta nivå som sparas",

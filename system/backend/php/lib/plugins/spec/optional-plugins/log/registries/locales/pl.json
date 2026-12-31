@@ -1,6 +1,7 @@
 {
   "plugin.title": "Dziennik",
   "plugin.description": "Przechowuje historię ostrzeżeń i błędów serwera z HAXcms i jego wtyczek, z ekranem do przeglądania, usuwania i eksportowania.",
+  "plugin.schedules.0.title": "Usuń stare wpisy dziennika",
   "settings.maxEntries.title": "Liczba przechowywanych wpisów",
   "settings.maxEntries.description": "Najstarsze wpisy ponad tę liczbę są usuwane",
   "settings.level.title": "Najniższy zapisywany poziom",

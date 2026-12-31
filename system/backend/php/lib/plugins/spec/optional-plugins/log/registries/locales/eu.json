@@ -1,6 +1,7 @@
 {
   "plugin.title": "Erregistroa",
   "plugin.description": "HAXcms-ren eta haren pluginen zerbitzari aldeko abisu eta erroreen historia gordetzen du, orrialdez orrialde ikusteko, ezabatzeko eta esportatzeko pantaila batekin.",
+  "plugin.schedules.0.title": "Ezabatu erregistroko sarrera zaharrak",
   "settings.maxEntries.title": "Gordetzeko sarrerak",
   "settings.maxEntries.description": "Kopuru honetatik gora, sarrera zaharrenak baztertzen dira",
   "settings.level.title": "Gordetako mailarik baxuena",

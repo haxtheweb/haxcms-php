@@ -1,6 +1,7 @@
 {
   "plugin.title": "Amafomu",
   "plugin.description": "Yenza amafomu agcwaliswa abantu ekhasini, futhi igcinele abahleli besayithi abakuthumelayo.",
+  "plugin.schedules.0.title": "Susa izimpendulo ezindala",
   "mail.subject": "Impendulo entsha: {form}",
   "mail.onPage": "Othile uthumele ifomu \"{form}\" ekhasini \"{page}\".",
   "mail.noPage": "Othile uthumele ifomu \"{form}\".",

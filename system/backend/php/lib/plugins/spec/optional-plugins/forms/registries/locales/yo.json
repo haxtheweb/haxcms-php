@@ -1,6 +1,7 @@
 {
   "plugin.title": "Àwọn fọ́ọ̀mù",
   "plugin.description": "Ó ń ṣe fọ́ọ̀mù tí àwọn ènìyàn ń kún lójú ìwé, ó sì ń tọ́jú ohun tí wọ́n fi ránṣẹ́ fún àwọn olóòtú ojúlé.",
+  "plugin.schedules.0.title": "Pa àwọn ìdáhùn àtijọ́ rẹ́",
   "mail.subject": "Ìdáhùn tuntun: {form}",
   "mail.onPage": "Ẹnìkan fi fọ́ọ̀mù \"{form}\" ránṣẹ́ lórí ojú-ìwé \"{page}\".",
   "mail.noPage": "Ẹnìkan fi fọ́ọ̀mù \"{form}\" ránṣẹ́.",

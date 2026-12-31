@@ -1,6 +1,7 @@
 {
   "plugin.title": "لاگ",
   "plugin.description": "HAXcms تے اوہدے پلگ ان دیاں سرور والے پاسے دیاں خبرداریاں تے غلطیاں دی تاریخ رکھدا اے، اک سکرین نال جتھے ایہنوں صفحہ صفحہ ویکھ، مٹا تے ایکسپورٹ کر سکدے او۔",
+  "plugin.schedules.0.title": "پرانے لاگ اندراج مٹاؤ",
   "settings.maxEntries.title": "رکھے جان والے اندراج",
   "settings.maxEntries.description": "ایس توں ودھ ہون تے سبھ توں پرانے اندراج ہٹا دتے جاندے نیں",
   "settings.level.title": "رکھی جان والی سبھ توں گھٹ سطح",

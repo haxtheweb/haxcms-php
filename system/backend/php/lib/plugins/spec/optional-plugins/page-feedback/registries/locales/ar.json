@@ -2,6 +2,7 @@
   "plugin.title": "ملاحظات حول الصفحة",
   "plugin.description": "تسأل القرّاء هل أفادتهم الصفحة، وترسل التقييم والأسباب وتعليقًا اختياريًا إلى فريق الموقع.",
   "plugin.staticFallback": "تظل النسخ الثابتة تعرض السؤال وتشكر القارئ وتطلق أحداثها للصفحة المضيفة؛ أما إرسال الملاحظات إلى فريق الموقع فيحتاج إلى الخادم.",
+  "plugin.schedules.0.title": "حذف الملاحظات القديمة",
   "settings.question.title": "السؤال",
   "settings.question.description": "يظهر فوق الزرين",
   "settings.yesLabel.title": "زر «نعم»",

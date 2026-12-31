@@ -1,6 +1,7 @@
 {
   "plugin.title": "Borang",
   "plugin.description": "Membuat borang yang diisi orang pada halaman, dan menyimpan hantaran untuk penyunting tapak.",
+  "plugin.schedules.0.title": "Padam jawapan lama",
   "mail.subject": "Penyerahan baharu: {form}",
   "mail.onPage": "Seseorang menghantar borang \"{form}\" pada halaman \"{page}\".",
   "mail.noPage": "Seseorang menghantar borang \"{form}\".",

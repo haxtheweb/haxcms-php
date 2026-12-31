@@ -1,6 +1,7 @@
 {
   "plugin.title": "Form",
   "plugin.description": "Formên ku mirov li ser rûpelekê dadigirin çêdike û yên hatine şandin ji bo edîtorên malperê diparêze.",
+  "plugin.schedules.0.title": "Bersivên kevn jê bibe",
   "mail.subject": "Bersiva nû: {form}",
   "mail.onPage": "Kesekî forma \"{form}\" li ser rûpela \"{page}\" şand.",
   "mail.noPage": "Kesekî forma \"{form}\" şand.",

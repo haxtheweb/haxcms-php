@@ -1,6 +1,7 @@
 {
   "plugin.title": "Pianificatore di publicazione",
   "plugin.description": "Publica è ritira e pagine à l'ore fissate da l'autori.",
+  "plugin.schedules.0.title": "Publicà è ritirà pagine",
   "settings.timeZone.title": "Fusu orariu",
   "settings.timeZone.description": "U fusu di l'ore chì voi scrivite, per esempiu America/New_York",
   "admin.panel.title": "Pianificatore di publicazione",

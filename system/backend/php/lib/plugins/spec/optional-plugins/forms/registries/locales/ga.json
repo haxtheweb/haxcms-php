@@ -1,6 +1,7 @@
 {
   "plugin.title": "Foirmeacha",
   "plugin.description": "Déanann sé foirmeacha a líonann daoine ar leathanach, agus coinníonn sé a seoltar d'eagarthóirí an tsuímh.",
+  "plugin.schedules.0.title": "Scrios seanfhreagraí",
   "mail.subject": "Freagra nua: {form}",
   "mail.onPage": "Sheol duine éigin an fhoirm \"{form}\" ar an leathanach \"{page}\".",
   "mail.noPage": "Sheol duine éigin an fhoirm \"{form}\".",

@@ -2,6 +2,7 @@
   "plugin.title": "Sahypa barada pikir",
   "plugin.description": "Okyjylardan sahypanyň kömek edip-etmändigini soraýar we bahany, sebäpleri hem-de islege görä teswiri saýtyň toparyna iberýär.",
   "plugin.staticFallback": "Statiki nusgalar soragy ýene görkezýär, okyja minnetdarlyk bildirýär we ony ýerleşdiren sahypa üçin öz wakalaryny işe girizýär; pikiri saýtyň toparyna ibermek üçin serwer gerek.",
+  "plugin.schedules.0.title": "Köne pikirleri poz",
   "settings.question.title": "Sorag",
   "settings.question.description": "Iki düwmäniň ýokarsynda görkezilýär",
   "settings.yesLabel.title": "«Hawa» düwmesi",

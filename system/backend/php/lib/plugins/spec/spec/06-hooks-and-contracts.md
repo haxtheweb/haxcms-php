@@ -217,7 +217,7 @@ On disable, core clears render caches and rebuilds managed outputs (registries, 
 
 ## Scheduled jobs
 
-A plugin lists its jobs in `schedules` (id, cron, handler, scope, timeout), and core runs each one when it is due, wrapped by `schedule.before.run` and `schedule.after.run`. There is nothing to set up and no command to install. A backend starts its runner on its own where it can: haxcms-nodejs on a timer while it runs, haxcms-php after a request has been answered. System cron can start it too, with a script each backend ships, and an administrator can leave it all to cron. A statically published site and the `browser` target run no jobs.
+A plugin lists its jobs in `schedules` (id, title, cron, handler, scope, timeout), and core runs each one when it is due, wrapped by `schedule.before.run` and `schedule.after.run`. There is nothing to set up and no command to install. A backend starts its runner on its own where it can: haxcms-nodejs on a timer while it runs, haxcms-php after a request has been answered. System cron can start it too, with a script each backend ships, and an administrator can leave it all to cron. A statically published site and the `browser` target run no jobs.
 
 What a job can count on, and what it has to allow for:
 
@@ -229,7 +229,7 @@ What a job can count on, and what it has to allow for:
 - **Time limit.** `timeout` (ms, 60 seconds when it is not given). A job over it counts as failed; it may already have done part of its work. A long one does some each time and returns.
 - **One at a time.** There is one run at a time for a HAXcms, and jobs in it run one after another.
 
-Visitors cannot start, choose or see a job, and what is kept about them is private to the system config, never in a site.
+Whoever runs the HAXcms sees every job in System Settings, Scheduled jobs, by its `title`, and can run one there at any time. Visitors cannot start, choose or see a job, and what is kept about them is private to the system config, never in a site.
 
 ## User records
 

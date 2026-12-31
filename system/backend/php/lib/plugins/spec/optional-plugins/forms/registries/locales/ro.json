@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulare",
   "plugin.description": "Creează formulare pe care oamenii le completează într-o pagină și păstrează ce trimit pentru editorii site-ului.",
+  "plugin.schedules.0.title": "Șterge răspunsurile vechi",
   "mail.subject": "Răspuns nou: {form}",
   "mail.onPage": "Cineva a trimis formularul „{form}” de pe pagina „{page}”.",
   "mail.noPage": "Cineva a trimis formularul „{form}”.",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "فورمې",
   "plugin.description": "هغه فورمې جوړوي چې خلک یې په پاڼه کې ډکوي، او لېږل شوي د سایټ سمونګرو ته ساتي.",
+  "plugin.schedules.0.title": "زاړه ځوابونه ړنګول",
   "mail.subject": "نوی ځواب: {form}",
   "mail.onPage": "چا د \"{page}\" په پاڼه کې د \"{form}\" فورمه ولېږله.",
   "mail.noPage": "چا د \"{form}\" فورمه ولېږله.",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Űrlapok",
   "plugin.description": "Űrlapokat készít, amelyeket az emberek egy oldalon töltenek ki, és megőrzi a beküldötteket a webhely szerkesztőinek.",
+  "plugin.schedules.0.title": "Régi válaszok törlése",
   "mail.subject": "Új beküldés: {form}",
   "mail.onPage": "Valaki elküldte a(z) „{form}” űrlapot a(z) „{page}” oldalon.",
   "mail.noPage": "Valaki elküldte a(z) „{form}” űrlapot.",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Wokonzera nthawi yosindikiza",
   "plugin.description": "Imasindikiza ndi kuchotsa masamba pa nthawi zomwe olemba aika.",
+  "plugin.schedules.0.title": "Sindikizani ndi kuchotsa masamba",
   "settings.timeZone.title": "Dera la nthawi",
   "settings.timeZone.description": "Dera la nthawi zomwe mumalemba, monga America/New_York",
   "admin.panel.title": "Wokonzera nthawi yosindikiza",

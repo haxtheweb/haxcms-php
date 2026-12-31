@@ -1,6 +1,7 @@
 {
   "plugin.title": "Àkọsílẹ̀ ìṣẹ̀lẹ̀",
   "plugin.description": "Ó ń pa ìtàn àwọn ìkìlọ̀ àti àṣìṣe ẹ̀gbẹ́ olùpèsè láti HAXcms àti àwọn plugin rẹ̀ mọ́, pẹ̀lú ojú kan láti ṣí wọn lójú-ìwé kọ̀ọ̀kan, pa wọ́n rẹ́ àti kó wọn jáde.",
+  "plugin.schedules.0.title": "Pa àwọn àkọsílẹ̀ àtijọ́ rẹ́",
   "settings.maxEntries.title": "Àwọn àkọsílẹ̀ láti tọ́jú",
   "settings.maxEntries.description": "A ó yọ àwọn àkọsílẹ̀ tó pẹ́ jùlọ kúrò tí wọ́n bá ju èyí lọ",
   "settings.level.title": "Ìpele tó kéré jùlọ tí a ń tọ́jú",

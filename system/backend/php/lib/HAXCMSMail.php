@@ -24,9 +24,14 @@
  *     counted apart, so they can never use up the room sign-in links need.
  *   - A plugin's message goes to addresses from its saved settings: its engine
  *     (ctx->mail) checks that, and only hands over plain text.
+ *   - A plugin's message that could not be sent is kept in private system
+ *     config and tried again by the scheduler, for three days at most and
+ *     never more than 200 at a time. HAXcms's own messages are not kept: a
+ *     sign-in link expires, and nobody waits for it later.
  */
 include_once dirname(__FILE__) . '/AnswerFirst.php';
 include_once dirname(__FILE__) . '/HAXCMSReauthentication.php';
+include_once dirname(__FILE__) . '/HAXCMSScheduler.php';
 include_once dirname(__FILE__) . '/MagicLinkService.php';
 include_once dirname(__FILE__) . '/SystemConfigStore.php';
 include_once dirname(__FILE__) . '/../vendor/autoload.php';
@@ -42,6 +47,19 @@ class HAXCMSMail
     // what plugins send, counted apart from HAXcms's own messages
     const PLUGIN_PER_RECIPIENT = 10;
     const PLUGIN_PER_INSTALL = 60;
+    // messages from plugins that wait for another try
+    const QUEUE_MAX = 200;
+    const QUEUE_MS = 259200000;
+    const RETRY_MS = 300000;
+    const RETRY_MAX_MS = 86400000;
+    // a run ends before the scheduler's own limit; the rest goes with the next
+    const QUEUE_RUN_SECONDS = 30;
+    // the server itself is the trouble: no message gets through
+    const SERVER_TROUBLE = array(
+        'connect' => 'the mail server could not be reached',
+        'tls' => 'the mail server could not be reached over a secure connection',
+        'auth' => 'the mail server refused the user name or password',
+    );
     const EMAIL = '/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/D';
     const HOST = '/^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/D';
     // any control character, so also a line break
@@ -244,9 +262,12 @@ class HAXCMSMail
         SystemConfigStore::storage($haxcms, 'secret-config')->write(self::MAIL_KEY, $settings);
     }
 
-    /** Stop sending mail and forget the server. */
+    /** Stop sending mail, and forget the server and what was waiting for it. */
     public static function clearSettings($haxcms)
     {
+        foreach (self::queued($haxcms) as $name) {
+            @unlink(self::queueFolder($haxcms) . '/' . $name);
+        }
         SystemConfigStore::storage($haxcms, 'secret-config')->write(self::MAIL_KEY, new stdClass());
     }
 
@@ -526,7 +547,9 @@ class HAXCMSMail
         catch (Throwable $e) {
             $reason = self::reasonFor($e);
             error_log('HAXCMS: a message could not be sent (' . $reason . ')');
-            return array('ok' => false, 'reason' => $reason);
+            // a 4xx answer means not now, such as a mailbox that is full
+            $notNow = $reason === 'refused' && $e->getCode() < 500;
+            return array('ok' => false, 'reason' => $reason) + ($notNow ? array('notNow' => true) : array());
         }
     }
 
@@ -580,15 +603,141 @@ class HAXCMSMail
         if (count($later) > 0 && self::$capture === null) {
             HAXCMSAnswerFirst::finish();
         }
+        $down = false;
         foreach ($later as $one) {
             list($haxcms, $message) = $one;
+            if ($down) {
+                self::queue($haxcms, $message);
+                continue;
+            }
             $r = self::sendForPlugin($haxcms, $message);
+            $down = isset(self::SERVER_TROUBLE[$r['reason']]);
             if (!$r['ok']) {
-                error_log('HAXCMS: a message from the plugin ' . preg_replace('/[^a-z0-9-]/', '', (string) $message['plugin']) . ' was not sent (' . $r['reason'] . ')');
+                self::logNotSent($message, $r['reason'], self::canWait($r) && self::queue($haxcms, $message));
             }
-            if (in_array($r['reason'], array('connect', 'tls', 'auth'), true)) {
-                break;
+        }
+    }
+
+    private static function logNotSent($message, $reason, $waits)
+    {
+        error_log('HAXCMS: a message from the plugin ' . preg_replace('/[^a-z0-9-]/', '', (string) $message['plugin']) .
+            ' was not sent (' . $reason . ')' . ($waits ? ' and will be tried again' : ''));
+    }
+
+    /** Whether another try can help. */
+    private static function canWait($answer)
+    {
+        return isset(self::SERVER_TROUBLE[$answer['reason']]) || $answer['reason'] === 'limit' || !empty($answer['notNow']);
+    }
+
+    private static function queueFolder($haxcms)
+    {
+        return dirname(HAXCMSReauthentication::getStorePath($haxcms)) . '/mailQueue';
+    }
+
+    /** The files of the messages that wait, the oldest first. */
+    private static function queued($haxcms)
+    {
+        $folder = self::queueFolder($haxcms);
+        return is_dir($folder) ? array_values(preg_grep('/^\d{13}-[0-9a-f]{16}\.json$/D', scandir($folder) ?: array())) : array();
+    }
+
+    private static function now()
+    {
+        return HAXCMSScheduler::$clock !== null ? (int) call_user_func(HAXCMSScheduler::$clock) : (int) floor(microtime(true) * 1000);
+    }
+
+    private static function isOver($name, $now)
+    {
+        return $now - (int) substr($name, 0, 13) > self::QUEUE_MS;
+    }
+
+    /** @var int messages kept in this request */
+    private static $inOrder = 0;
+
+    /** Keep a message for the scheduler to try again. @return bool whether it was kept */
+    private static function queue($haxcms, $message)
+    {
+        $folder = self::queueFolder($haxcms);
+        $now = self::now();
+        try {
+            $waiting = 0;
+            foreach (self::queued($haxcms) as $name) {
+                if (self::isOver($name, $now)) {
+                    @unlink("$folder/$name");
+                }
+                else {
+                    $waiting++;
+                }
             }
+            if ($waiting >= self::QUEUE_MAX) {
+                error_log('HAXCMS: too many messages are waiting to be sent');
+                return false;
+            }
+            // messages of the same moment stay in order
+            $order = sprintf('%08x', ++self::$inOrder);
+            ConfigStorage::writeFileAtomic("$folder/$now-$order" . bin2hex(random_bytes(4)) . '.json', json_encode(array('message' => $message), JSON_INVALID_UTF8_SUBSTITUTE), 0600, 0700);
+        }
+        catch (Exception $e) {
+            return false;
+        }
+        // the scheduler learns that there is something to do
+        HAXCMSScheduler::changed($haxcms->configDirectory);
+        return true;
+    }
+
+    /** Whether a message from a plugin waits for another try. */
+    public static function hasQueued($haxcms)
+    {
+        return count(self::queued($haxcms)) > 0;
+    }
+
+    /**
+     * Try the messages that wait again. For the scheduler: throws when the
+     * server is the trouble, so it is asked again after 5 minutes, then 15, 45
+     * and so on, and an administrator sees why. A message for one mailbox that
+     * said not now waits as long on its own.
+     */
+    public static function sendQueued($haxcms)
+    {
+        $folder = self::queueFolder($haxcms);
+        $now = self::now();
+        $started = microtime(true);
+        foreach (self::queued($haxcms) as $name) {
+            if (microtime(true) - $started > self::QUEUE_RUN_SECONDS) {
+                return;
+            }
+            $file = "$folder/$name";
+            $kept = json_decode((string) @file_get_contents($file), true);
+            $message = isset($kept['message']) && is_array($kept['message']) ? $kept['message'] : null;
+            if ($message === null || self::isOver($name, $now)) {
+                if ($message !== null) {
+                    self::logNotSent($message, 'after three days', false);
+                }
+                @unlink($file);
+                continue;
+            }
+            if (isset($kept['next']) && $kept['next'] > $now) {
+                continue;
+            }
+            $r = self::sendForPlugin($haxcms, $message);
+            if (isset(self::SERVER_TROUBLE[$r['reason']])) {
+                throw new RuntimeException(self::SERVER_TROUBLE[$r['reason']]);
+            }
+            if ($r['reason'] === 'limit' || $r['reason'] === 'off') {
+                // the next run
+                continue;
+            }
+            if (!empty($r['notNow'])) {
+                $tries = (isset($kept['tries']) ? $kept['tries'] : 0) + 1;
+                $wait = (int) min(self::RETRY_MS * pow(3, min($tries, 10) - 1), self::RETRY_MAX_MS);
+                ConfigStorage::writeFileAtomic($file, json_encode(array('message' => $message, 'tries' => $tries, 'next' => $now + $wait)), 0600, 0700);
+                continue;
+            }
+            if (!$r['ok']) {
+                self::logNotSent($message, $r['reason'], false);
+            }
+            @unlink($file);
         }
     }
 

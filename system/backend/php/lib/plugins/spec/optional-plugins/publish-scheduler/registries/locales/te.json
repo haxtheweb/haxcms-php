@@ -1,6 +1,7 @@
 {
   "plugin.title": "ప్రచురణ షెడ్యూలర్",
   "plugin.description": "రచయితలు నిర్ణయించిన సమయాల్లో పేజీలను ప్రచురిస్తుంది, ప్రచురణ నుండి తీసివేస్తుంది.",
+  "plugin.schedules.0.title": "పేజీలను ప్రచురించు, ప్రచురణ నుండి తీసివేయి",
   "settings.timeZone.title": "టైమ్ జోన్",
   "settings.timeZone.description": "మీరు టైప్ చేసే సమయాలు ఏ జోన్‌కు చెందినవో ఆ జోన్, ఉదాహరణకు America/New_York",
   "admin.panel.title": "ప్రచురణ షెడ్యూలర్",

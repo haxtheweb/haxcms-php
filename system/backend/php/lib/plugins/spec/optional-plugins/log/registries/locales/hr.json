@@ -1,6 +1,7 @@
 {
   "plugin.title": "Dnevnik",
   "plugin.description": "Vodi povijest poslužiteljskih upozorenja i pogrešaka iz HAXcms-a i njegovih dodataka, sa zaslonom za listanje, brisanje i izvoz.",
+  "plugin.schedules.0.title": "Izbriši stare zapise iz dnevnika",
   "settings.maxEntries.title": "Broj zapisa koji se čuvaju",
   "settings.maxEntries.description": "Najstariji zapisi iznad ovog broja brišu se",
   "settings.level.title": "Najniža razina koja se čuva",

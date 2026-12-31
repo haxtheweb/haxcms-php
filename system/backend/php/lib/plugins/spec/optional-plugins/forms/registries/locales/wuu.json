@@ -1,6 +1,7 @@
 {
   "plugin.title": "表单",
   "plugin.description": "做拨人家勒海页面浪填个表单，拿交来个内容留拨网站编辑。",
+  "plugin.schedules.0.title": "删脱旧回答",
   "mail.subject": "新提交：{form}",
   "mail.onPage": "有人勒页面“{page}”浪提交了表单“{form}”。",
   "mail.noPage": "有人提交了表单“{form}”。",

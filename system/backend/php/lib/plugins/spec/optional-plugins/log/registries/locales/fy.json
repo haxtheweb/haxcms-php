@@ -1,6 +1,7 @@
 {
   "plugin.title": "Lochboek",
   "plugin.description": "Hâldt in skiednis by fan warskôgings en flaters oan de serverkant fan HAXcms en de plugins, mei in skerm om dertroch te blêdzjen, se te wiskjen en te eksportearjen.",
+  "plugin.schedules.0.title": "Alde lochboekregels wiskje",
   "settings.maxEntries.title": "Tal te bewarjen fermeldingen",
   "settings.maxEntries.description": "Boppe dit tal wurde de âldste fermeldingen wiske",
   "settings.level.title": "Leechste nivo dat bewarre wurdt",

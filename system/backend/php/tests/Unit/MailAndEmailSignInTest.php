@@ -62,6 +62,7 @@ class MailAndEmailSignInTest extends TestCase
     protected function tearDown(): void
     {
         HAXCMSMail::$capture = null;
+        HAXCMSScheduler::$clock = null;
         if ($this->server) {
             proc_terminate($this->server);
             proc_close($this->server);
@@ -294,6 +295,168 @@ class MailAndEmailSignInTest extends TestCase
         HAXCMSMail::sendLater($this->haxcms, self::note());
         HAXCMSMail::sendWaiting();
         $this->assertSame(2, $tries);
+    }
+
+    private function waiting()
+    {
+        return array_values(preg_grep('/json$/', is_dir($this->tmp . '/settings/mailQueue') ? scandir($this->tmp . '/settings/mailQueue') : array()));
+    }
+
+    private $now = 0;
+
+    private function runAt($now)
+    {
+        $this->now = $now;
+        HAXCMSScheduler::$clock = function () {
+            return $this->now;
+        };
+        $root = $this->tmp . '/hax';
+        @mkdir($root . '/_sites', 0777, true);
+        HAXCMSPluginSystem::configure(array('root' => $root));
+        try {
+            return HAXCMSScheduler::runDue($this->haxcms, array('plan' => true));
+        } finally {
+            HAXCMSPluginSystem::configure(array());
+        }
+    }
+
+    private function mailJob()
+    {
+        foreach (HAXCMSScheduler::status($this->haxcms)['jobs'] as $job) {
+            if ($job['key'] === 'core:mail') {
+                return $job;
+            }
+        }
+        return null;
+    }
+
+    public function testAServerThatIsNotThereIsAskedAgainUntilItIsAndNothingIsLost(): void
+    {
+        $minute = 60000;
+        $this->save();
+        $down = true;
+        $tries = 0;
+        HAXCMSMail::$capture = function ($message) use (&$tries, &$down) {
+            $tries++;
+            if ($down) {
+                throw new RuntimeException('no');
+            }
+            $this->sent[] = $message;
+        };
+        $this->assertFalse(HAXCMSMail::hasQueued($this->haxcms));
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => 'b@example.test', 'language' => 'de')));
+        HAXCMSMail::sendWaiting();
+        $start = (int) (microtime(true) * 1000);
+        $this->assertCount(2, $this->waiting());
+        $file = $this->tmp . '/settings/mailQueue/' . $this->waiting()[0];
+        $this->assertSame(0600, fileperms($file) & 0777);
+        $this->assertSame(0700, fileperms(dirname($file)) & 0777);
+        $this->runAt($start);
+        $at = $this->mailJob()['next'];
+        $this->assertLessThanOrEqual(5 * $minute, $at - $start);
+        $this->assertSame(array('core:mail'), $this->runAt($at)['failed']);
+        $this->assertSame(2, $tries, 'once for all that wait');
+        $this->assertSame('the mail server could not be reached', $this->mailJob()['error']);
+        $this->assertSame($at + 5 * $minute, $this->mailJob()['next']);
+        $at = $this->mailJob()['next'];
+        $this->runAt($at);
+        $this->assertSame($at + 15 * $minute, $this->mailJob()['next']);
+        $down = false;
+        $this->assertSame(array('core:mail'), $this->runAt($this->mailJob()['next'])['ran']);
+        $this->assertSame(array('ada@example.test', 'b@example.test'), array_column($this->sent, 'to'));
+        $this->assertStringContainsString('lang="de"', implode('', array_column($this->sent, 'html')));
+        // nothing waits, so there is no job either
+        $this->assertSame(array(), $this->waiting());
+        $this->assertNull($this->mailJob());
+    }
+
+    public function testWhatWaitsIsOverAfterThreeDaysAndGoneWhenMailIsTurnedOff(): void
+    {
+        $hour = 3600000;
+        $this->save();
+        HAXCMSMail::$capture = function () {
+            throw new RuntimeException('Failed to authenticate');
+        };
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendWaiting();
+        $start = (int) (microtime(true) * 1000);
+        $this->now = $start + 71 * $hour;
+        HAXCMSScheduler::$clock = function () {
+            return $this->now;
+        };
+        try {
+            HAXCMSMail::sendQueued($this->haxcms);
+            $this->fail('it says so');
+        } catch (RuntimeException $e) {
+            $this->assertSame('the mail server refused the user name or password', $e->getMessage());
+        }
+        $this->assertCount(1, $this->waiting());
+        $this->now = $start + 73 * $hour;
+        HAXCMSMail::sendQueued($this->haxcms);
+        $this->assertSame(array(), $this->waiting());
+        HAXCMSMail::sendLater($this->haxcms, self::note());
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(1, $this->waiting());
+        $this->call('v1/configuration/mail', 'DELETE', array(), 'system.mail');
+        $this->assertSame(array(), $this->waiting());
+    }
+
+    public function testAMailboxThatSaysNotNowWaitsOnItsOwnAndOneThatSaysNoDoesNot(): void
+    {
+        $this->save();
+        $full = true;
+        $sent = array();
+        HAXCMSMail::$capture = function ($message) use (&$full, &$sent) {
+            if ($message['to'] === 'gone@example.test' || ($full && $message['to'] === 'full@example.test')) {
+                throw new \Symfony\Component\Mailer\Exception\UnexpectedResponseException('no', $message['to'] === 'gone@example.test' ? 550 : 452);
+            }
+            $sent[] = $message['to'];
+        };
+        foreach (array('full', 'gone', 'ada') as $to) {
+            HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => "$to@example.test")));
+        }
+        HAXCMSMail::sendWaiting();
+        $this->assertSame(array('ada@example.test'), $sent);
+        $this->assertCount(1, $this->waiting());
+        $start = $this->now = (int) (microtime(true) * 1000);
+        HAXCMSScheduler::$clock = function () {
+            return $this->now;
+        };
+        HAXCMSMail::sendQueued($this->haxcms);
+        $full = false;
+        $this->now = $start + 240000;
+        HAXCMSMail::sendQueued($this->haxcms);
+        $this->assertCount(1, $sent, 'it is not asked before its time');
+        $this->now = $start + 300000;
+        HAXCMSMail::sendQueued($this->haxcms);
+        $this->assertSame(array('ada@example.test', 'full@example.test'), $sent);
+        $this->assertSame(array(), $this->waiting());
+    }
+
+    public function testWhatIsOverTheLimitWaitsForItsTurnUpTo200Messages(): void
+    {
+        $this->save();
+        for ($i = 0; $i < 12; $i++) {
+            HAXCMSMail::sendLater($this->haxcms, self::note());
+        }
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(10, $this->sent);
+        $this->assertCount(2, $this->waiting());
+        HAXCMSMail::sendQueued($this->haxcms);
+        $this->assertCount(2, $this->waiting());
+        unlink(HAXCMSMail::getLogPath($this->haxcms));
+        HAXCMSMail::sendQueued($this->haxcms);
+        $this->assertCount(12, $this->sent);
+        $this->assertCount(0, $this->waiting());
+        HAXCMSMail::$capture = function () {
+            throw new RuntimeException('no');
+        };
+        for ($i = 0; $i < 205; $i++) {
+            HAXCMSMail::sendLater($this->haxcms, self::note());
+        }
+        HAXCMSMail::sendWaiting();
+        $this->assertCount(200, $this->waiting());
     }
 
     public function testAPluginsWrongAddressOrLineBreakIsNeverSent(): void

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Günlük",
   "plugin.description": "HAXcms ve eklentilerinden gelen sunucu tarafı uyarı ve hataların geçmişini tutar; bunları sayfa sayfa gezmek, silmek ve dışa aktarmak için bir ekran sunar.",
+  "plugin.schedules.0.title": "Eski günlük kayıtlarını sil",
   "settings.maxEntries.title": "Saklanacak kayıt sayısı",
   "settings.maxEntries.description": "Bu sayı aşılınca en eski kayıtlar silinir",
   "settings.level.title": "Saklanan en düşük düzey",

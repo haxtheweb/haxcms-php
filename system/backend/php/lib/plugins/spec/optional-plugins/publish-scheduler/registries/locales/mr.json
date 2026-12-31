@@ -1,6 +1,7 @@
 {
   "plugin.title": "प्रकाशन शेड्युलर",
   "plugin.description": "लेखकांनी ठरवलेल्या वेळी पृष्ठे प्रकाशित आणि अप्रकाशित करते.",
+  "plugin.schedules.0.title": "पृष्ठे प्रकाशित आणि अप्रकाशित करा",
   "settings.timeZone.title": "वेळ क्षेत्र",
   "settings.timeZone.description": "तुम्ही टाइप केलेल्या वेळा ज्या क्षेत्रातील आहेत ते, उदा. America/New_York",
   "admin.panel.title": "प्रकाशन शेड्युलर",

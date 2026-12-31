@@ -1,6 +1,7 @@
 {
   "plugin.title": "Fomu",
   "plugin.description": "Hutengeneza fomu ambazo watu hujaza kwenye ukurasa, na huhifadhi wanachotuma kwa wahariri wa tovuti.",
+  "plugin.schedules.0.title": "Futa majibu ya zamani",
   "mail.subject": "Jibu jipya: {form}",
   "mail.onPage": "Mtu ametuma fomu \"{form}\" kwenye ukurasa \"{page}\".",
   "mail.noPage": "Mtu ametuma fomu \"{form}\".",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Moʻolelo ʻōnaehana",
   "plugin.description": "Mālama i ka mōʻaukala o nā ʻōlelo aʻo a me nā hewa ma ka ʻaoʻao mea lawelawe mai HAXcms a me kāna mau mea hoʻopili, me kahi pale e huli ʻaoʻao, holoi a hoʻopuka aku ai.",
+  "plugin.schedules.0.title": "Holoi i nā moʻolelo kahiko",
   "settings.maxEntries.title": "Nā helu e mālama ai",
   "settings.maxEntries.description": "Hoʻolei ʻia nā helu kahiko loa ke ʻoi aku ma mua o kēia",
   "settings.level.title": "Pae haʻahaʻa loa i mālama ʻia",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Nā palapala hoʻopiha",
   "plugin.description": "Hana i nā palapala na ka poʻe e hoʻopiha ma ka ʻaoʻao, a mālama i nā mea i hoʻouna ʻia no nā luna hoʻoponopono o ke kahua.",
+  "plugin.schedules.0.title": "Holoi i nā pane kahiko",
   "mail.subject": "Pane hou: {form}",
   "mail.onPage": "Ua hoʻouna kekahi i ka palapala \"{form}\" ma ka ʻaoʻao \"{page}\".",
   "mail.noPage": "Ua hoʻouna kekahi i ka palapala \"{form}\".",

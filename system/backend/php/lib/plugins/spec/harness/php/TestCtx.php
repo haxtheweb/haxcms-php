@@ -86,6 +86,9 @@ class PluginTestEntities {
   // set by a test: type -> uuid -> [plugin, title, status]
   public $shippedBy = [];
   public function shippedBy($type, $id) { return $this->shippedBy[$type][$id] ?? null; }
+  // set by a test: what active plugins' entities declare a view can use
+  public $views = [];
+  public function views() { return $this->views; }
   public function save($type, $record) {
     $this->need($type, 'write');
     $id = $type === 'site' ? ($record['id'] ?? $this->site) : ($record['id'] ?? $record['uuid'] ?? null);

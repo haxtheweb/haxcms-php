@@ -1,6 +1,7 @@
 {
   "plugin.title": "טפסים",
   "plugin.description": "יוצר טפסים שממלאים בדף, ושומר את מה שנשלח עבור עורכי האתר.",
+  "plugin.schedules.0.title": "מחיקת תשובות ישנות",
   "mail.subject": "תשובה חדשה: {form}",
   "mail.onPage": "מישהו שלח את הטופס \"{form}\" בדף \"{page}\".",
   "mail.noPage": "מישהו שלח את הטופס \"{form}\".",

@@ -2,6 +2,7 @@
   "plugin.title": "Ingxelo ngephepha",
   "plugin.description": "Ibuza abafundi ukuba iphepha libancedile na ize ithumele umlinganiselo, izizathu nezimvo ezingenyanzelekanga kwiqela lesayithi.",
   "plugin.staticFallback": "Iikopi ezingaguqukiyo zisawubonisa umbuzo, zimbulele umfundi kwaye ziqalise iziganeko zawo zephepha elizibambileyo; ukuthumela ingxelo kwiqela lesayithi kufuna iseva.",
+  "plugin.schedules.0.title": "Cima iingxelo ezindala zabafundi",
   "settings.question.title": "Umbuzo",
   "settings.question.description": "Uboniswa ngaphezu kwamaqhosha amabini",
   "settings.yesLabel.title": "Iqhosha likaEwe",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Rexistro",
   "plugin.description": "Garda un historial de avisos e erros do servidor de HAXcms e dos seus complementos, cunha pantalla para percorrelo, eliminalo e exportalo.",
+  "plugin.schedules.0.title": "Eliminar entradas antigas do rexistro",
   "settings.maxEntries.title": "Entradas que se conservan",
   "settings.maxEntries.description": "Ao superar este número elimínanse as entradas máis antigas",
   "settings.level.title": "Nivel mínimo que se conserva",

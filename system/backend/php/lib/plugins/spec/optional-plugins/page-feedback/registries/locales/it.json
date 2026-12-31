@@ -2,6 +2,7 @@
   "plugin.title": "Feedback sulla pagina",
   "plugin.description": "Chiede ai lettori se una pagina è stata utile e invia al team del sito la valutazione, i motivi e un commento facoltativo.",
   "plugin.staticFallback": "Le copie statiche mostrano comunque la richiesta, ringraziano il lettore e generano i relativi eventi per la pagina ospite; per inviare il feedback al team del sito serve il server.",
+  "plugin.schedules.0.title": "Elimina il feedback vecchio",
   "settings.question.title": "Domanda",
   "settings.question.description": "Mostrata sopra i due pulsanti",
   "settings.yesLabel.title": "Pulsante Sì",

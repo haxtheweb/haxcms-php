@@ -1,6 +1,7 @@
 {
   "plugin.title": "Jadwaleeyaha daabacaadda",
   "plugin.description": "Wuxuu bogagga daabacaa oo daabacaadda ka saaraa waqtiyada qoraayadu dejiyaan.",
+  "plugin.schedules.0.title": "Daabac bogagga oo ka saar daabacaadda",
   "settings.timeZone.title": "Aagga waqtiga",
   "settings.timeZone.description": "Aagga waqtiyada aad qorayso, tusaale America/New_York",
   "admin.panel.title": "Jadwaleeyaha daabacaadda",

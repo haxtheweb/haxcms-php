@@ -1,6 +1,7 @@
 {
   "plugin.title": "Vormid",
   "plugin.description": "Teeb vorme, mida inimesed lehel täidavad, ja hoiab saadetut saidi toimetajate jaoks.",
+  "plugin.schedules.0.title": "Kustuta vanad vastused",
   "mail.subject": "Uus vastus: {form}",
   "mail.onPage": "Keegi saatis vormi „{form}“ lehel „{page}“.",
   "mail.noPage": "Keegi saatis vormi „{form}“.",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Avaldamise ajasti",
   "plugin.description": "Avaldab lehti ja tühistab nende avaldamise autorite määratud aegadel.",
+  "plugin.schedules.0.title": "Avalda lehti ja tühista nende avaldamine",
   "settings.timeZone.title": "Ajavöönd",
   "settings.timeZone.description": "Vöönd, milles on sinu sisestatud kellaajad, näiteks America/New_York",
   "admin.panel.title": "Avaldamise ajasti",

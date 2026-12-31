@@ -1,6 +1,7 @@
 {
   "plugin.title": "لاګ",
   "plugin.description": "د HAXcms او د هغه د پلگ انونو د سرور اړخ خبرداریو او تېروتنو تاریخچه ساتي، د یوې صفحې سره چې پاڼه په پاڼه یې وګورئ، ړنګ یې کړئ او صادر یې کړئ.",
+  "plugin.schedules.0.title": "د لاګ زاړه ننوتنې ړنګول",
   "settings.maxEntries.title": "د ساتلو وړ ثبتونو شمېر",
   "settings.maxEntries.description": "که شمېر له دې زیات شي، تر ټولو زاړه ثبتونه لرې کېږي",
   "settings.level.title": "تر ټولو ټیټه ساتل کېدونکې کچه",

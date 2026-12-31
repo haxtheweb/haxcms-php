@@ -2,6 +2,7 @@
   "plugin.title": "Avis sur la page",
   "plugin.description": "Demande aux lecteurs si une page les a aidés et envoie la note, les raisons et un commentaire facultatif à l’équipe du site.",
   "plugin.staticFallback": "Les copies statiques affichent toujours la question, remercient le lecteur et déclenchent ses événements pour la page hôte ; l’envoi des avis à l’équipe du site nécessite le serveur.",
+  "plugin.schedules.0.title": "Supprimer les anciens avis",
   "settings.question.title": "Question",
   "settings.question.description": "Affichée au-dessus des deux boutons",
   "settings.yesLabel.title": "Bouton « Oui »",

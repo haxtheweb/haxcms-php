@@ -273,3 +273,142 @@
       - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
       - call: { operation: viewsDownload, params: { id: aaaaaaaa-0000-4000-8000-000000000003 } }
         expect: { status: 403 }
+- id: views-011
+  title: "a view of files shows visitors what published pages use, and editors everything"
+  operation: viewsResults
+  given: "files a published page uses (one encoded in a srcset, one by its uuid alone), one only a draft uses, one only a region uses, one only the site's settings use, and one nothing uses"
+  when: "a visitor and an editor ask for views of Files and All files"
+  then: "visitors get the published page's files and only that page's title; All files is private, and counts every place a file is used"
+  parityIgnore: [uuid]
+  run:
+    records: &files
+      site: { title: Course, metadata: { site: { logo: files/logo.svg } } }
+      region: [{ id: r1, title: Footer, order: 0, metadata: { region: footer }, content: '<p><a href="files/terms.pdf">Terms</a></p>' }]
+      page:
+        - { id: p1, title: Home, slug: home, order: 0, content: '<img src="files/a.png" srcset="files/trip/my%20boat.jpg?w=1 1x, files/a.png 2x"><site-view view="aaaaaaaa-0000-4000-8000-000000000011"></site-view>', metadata: { published: true, files: [f0000000-0000-4000-8000-000000000003] } }
+        - { id: p2, title: Secret draft, slug: draft, order: 1, content: '<video-player source="files/talk.mp4"></video-player><img src="files/a.png">', metadata: { published: false } }
+      file:
+        - { uuid: f0000000-0000-4000-8000-000000000001, path: files/a.png, name: a.png, mimetype: image/png, size: 2048, width: 640, height: 480, dateCreated: 1767225600, fullUrl: /var/www/secret/a.png }
+        - { uuid: f0000000-0000-4000-8000-000000000002, path: files/trip/my boat.jpg, name: my boat.jpg, mimetype: image/jpeg, size: 153600, dateCreated: 1767312000 }
+        - { uuid: f0000000-0000-4000-8000-000000000003, path: "files/notes (1).docx", name: notes (1).docx, mimetype: application/vnd.openxmlformats-officedocument.wordprocessingml.document, size: 100, dateCreated: 1767312000 }
+        - { uuid: f0000000-0000-4000-8000-000000000004, path: files/talk.mp4, name: talk.mp4, mimetype: video/mp4, size: 9000000, dateCreated: 1767312000 }
+        - { uuid: f0000000-0000-4000-8000-000000000005, path: files/terms.pdf, name: terms.pdf, mimetype: application/pdf, size: 5120, dateCreated: 1767312000 }
+        - { uuid: f0000000-0000-4000-8000-000000000006, path: files/logo.svg, name: logo.svg, mimetype: image/svg+xml, size: 512, dateCreated: 1767312000 }
+        - { uuid: f0000000-0000-4000-8000-000000000007, path: files/old/unused.zip, name: unused.zip, mimetype: application/zip, size: 1024, dateCreated: 1767312000 }
+      view:
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000011, title: Media, source: files, display: table }
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000012, title: This page, source: files, filters: [{ field: page, op: is, value: p2 }] }
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000011 } }
+        expect:
+          status: 200
+          body:
+            total: 3
+            records:
+              - { title: a.png, kind: image, size: 2, width: 640, height: 480, folder: "", created: "2026-01-01T00:00:00.000Z", pages: [Home], image: files/a.png, url: files/a.png }
+              - { title: notes (1).docx, kind: document, size: 0.1, width: null, image: "", url: "files/notes%20%281%29.docx" }
+              - { title: my boat.jpg, kind: image, size: 150, folder: trip, url: "files/trip/my%20boat.jpg" }
+          notContains: [Secret, talk, terms, logo, unused, /var/www, '"page"', '"uses"', p2]
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000012 } }
+        expect: { status: 200, body: { total: 0 } }
+      - rebuild: {}
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000011.json
+        expect: { contains: ['"title":"a.png"', '"total":3'], notContains: [Secret, talk, unused, /var/www] }
+      - call: { operation: viewsResults, params: { id: 1d8f4b26-7c3e-4a95-b0d1-5e9a2c6f8374 } }
+        expect: { status: 200, body: { view: { title: Unused files, private: true }, total: 1, records: [{ title: unused.zip, kind: other, size: 1, folder: old }] } }
+      - call: { operation: viewsResults, params: { id: 6b2e9d57-0a4c-4f18-93c7-d8f1e5a7b620 } }
+        expect: { status: 200, body: { total: 7, records: [{ title: talk.mp4, kind: video, pages: [Secret draft], uses: 1 }, { title: my boat.jpg, uses: 1 }, { title: terms.pdf, pages: [], uses: 1 }, { title: a.png, pages: [Home, Secret draft], uses: 2 }, { title: unused.zip, uses: 0 }, { title: logo.svg, uses: 1 }, { title: notes (1).docx, uses: 1 }] }, notContains: [/var/www] }
+      - call: { operation: viewsResults, credentials: none, params: { id: 6b2e9d57-0a4c-4f18-93c7-d8f1e5a7b620 } }
+        expect: { status: 404, message: Nothing to show, notContains: [talk] }
+      - call: { operation: viewsCreate, body: { title: Mine, source: all-files, private: false } }
+        expect: { status: 200, body: { view: { private: true } } }
+      - call: { operation: viewsCreate, body: { title: Mine, source: files, filters: [{ field: uses, op: is, value: "0" }] } }
+        expect: { status: 422, message: 'Files has no field "uses"' }
+- id: views-012
+  title: "every page and its status, for people who can edit the site"
+  operation: viewsPreview
+  given: "a published, an unpublished and a hidden page"
+  when: "an editor previews All pages and a filter on its status, and a visitor asks for a saved one"
+  then: "each page says its status; the visitor gets nothing"
+  run:
+    records:
+      page: [{ id: p1, title: One, order: 0, metadata: { published: true } }, { id: p2, title: Two, order: 1, metadata: { published: "false" } }, { id: p3, title: Three, order: 2, metadata: { hideInMenu: true } }]
+      privateView: [{ uuid: aaaaaaaa-0000-4000-8000-000000000013, title: Drafts, source: all-pages, private: true }]
+    steps:
+      - call: { operation: viewsPreview, body: { source: all-pages, fields: [title, status] } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ title: One, status: published }, { title: Two, status: unpublished }, { title: Three, status: hidden }] } }
+      - call: { operation: viewsPreview, body: { source: all-pages, filters: [{ field: status, op: is, value: unpublished }] } }
+        expect: { status: 200, body: { total: 1, records: [{ title: Two }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000013 } }
+        expect: { status: 404, notContains: [Two] }
+- id: views-013
+  title: "an entity that says what a view can use is a source, with no code of its own"
+  operation: viewsResults
+  given: "fx-records, whose card keeps its maker for private views, and whose kept card is stored outside the site folder; a page that shows a view of cards"
+  when: "a visitor reads it, an editor asks for the maker, and a card is saved"
+  then: "the maker is never in a public view, not even as a filter; the kept cards are private; the file a static copy reads follows the card"
+  run:
+    with: [conformance/fixtures/fx-records]
+    records:
+      page: [{ id: p1, title: Home, order: 0, content: '<site-view view="aaaaaaaa-0000-4000-8000-000000000014"></site-view>', metadata: { published: true } }]
+      fxCard: [{ uuid: c0000000-0000-4000-8000-000000000001, title: Ace, made: "2026-02-01", by: Ada, extra: hidden-extra }, { uuid: c0000000-0000-4000-8000-000000000002, title: King, made: "2026-01-01", by: Bob }]
+      fxKeptCard: [{ uuid: c0000000-0000-4000-8000-000000000003, title: Kept away }]
+      view:
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000014, title: Cards, source: fx-records.fx-card, sort: "-date" }
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000015, title: Slipped in, source: fx-records.fx-card, filters: [{ field: by, op: is, value: ada }] }
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000016, title: Kept, source: fx-records.fx-kept-card }
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000014 } }
+        expect: { status: 200, body: { fields: [{ name: title, title: Title, type: text }, { name: date, title: Made, type: date }], records: [{ id: c0000000-0000-4000-8000-000000000001, title: Ace, date: "2026-02-01" }, { title: King }] }, notContains: [Ada, Bob, hidden-extra, '"by"'] }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000015 } }
+        expect: { status: 200, body: { total: 0 }, notContains: [Ada] }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000016 } }
+        expect: { status: 404, notContains: [Kept away] }
+      - call: { operation: viewsCreate, body: { title: Makers, source: fx-records.fx-card, fields: [title, by] } }
+        expect: { status: 422, message: '"by" is only for private views' }
+      - call: { operation: viewsPreview, body: { source: fx-records.fx-card, private: true, fields: [title, by], sort: by } }
+        expect: { status: 200, body: { records: [{ title: Ace, by: Ada }, { title: King, by: Bob }] } }
+      - call: { operation: viewsList }
+        expect: { status: 200, contains: ['"id":"fx-records.fx-card"', '"id":"fx-records.fx-kept-card"', "Made by"], notContains: ['"primaryKey"', '"from"'] }
+      - rebuild: {}
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000014.json
+        expect: { contains: [Ace, King], notContains: [Ada] }
+      - call: { plugin: fx-records, operation: fxRecordsSave, body: { uuid: c0000000-0000-4000-8000-000000000004, title: Queen, made: "2026-03-01" } }
+        expect: { status: 200 }
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000014.json
+        expect: { contains: [Queen] }
+      - transaction:
+          origin: import
+          steps:
+            - call: { plugin: fx-records, operation: fxRecordsSave, body: { uuid: c0000000-0000-4000-8000-000000000005, title: Jack, made: "2026-04-01" } }
+            - call: { plugin: fx-records, operation: fxRecordsSave, body: { uuid: c0000000-0000-4000-8000-000000000006, title: Ten, made: "2026-05-01" } }
+            - managed: views-aaaaaaaa-0000-4000-8000-000000000014.json
+              expect: { notContains: [Jack] }
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000014.json
+        expect: { contains: [Jack, Ten] }
+      - disable: fx-records
+      - managed: views-aaaaaaaa-0000-4000-8000-000000000014.json
+        expect: { contains: ["{}"], notContains: [Queen] }
+      - call: { operation: viewsMissing, params: { id: aaaaaaaa-0000-4000-8000-000000000014 } }
+        expect: { status: 200, body: { reason: plugin, plugin: { id: fx-records } } }
+- id: views-014
+  title: "events, venues and glossary terms are sources"
+  operation: viewsPreview
+  given: "events, a venue and a term"
+  when: "each is previewed"
+  then: "the term's name and the venue's name are the titles; events sort by when they start"
+  run:
+    with: [optional-plugins/events, optional-plugins/glossary]
+    records:
+      venue: [{ uuid: e0000000-0000-4000-8000-000000000001, name: Rink, mapUrl: "https://example.org/map" }]
+      event:
+        - { uuid: e0000000-0000-4000-8000-000000000002, title: Banquet, start: "2026-03-01", status: scheduled, group: U10 }
+        - { uuid: e0000000-0000-4000-8000-000000000003, title: Skate, start: "2026-02-01T23:00:00.000Z", status: scheduled }
+      glossaryTerm: [{ uuid: e0000000-0000-4000-8000-000000000004, term: Icing, definition: A long shot, aliases: [iced] }]
+    steps:
+      - call: { operation: viewsPreview, body: { source: events.event, sort: start, filters: [{ field: start, op: after, value: "2026-01-01" }] } }
+        expect: { status: 200, body: { records: [{ title: Skate }, { title: Banquet, start: "2026-03-01", group: U10 }] }, notContains: ['"page"'] }
+      - call: { operation: viewsPreview, body: { source: events.venue } }
+        expect: { status: 200, body: { records: [{ title: Rink, url: "https://example.org/map" }] } }
+      - call: { operation: viewsPreview, body: { source: glossary.glossary-term } }
+        expect: { status: 200, body: { records: [{ title: Icing, description: A long shot, aliases: [iced] }] } }

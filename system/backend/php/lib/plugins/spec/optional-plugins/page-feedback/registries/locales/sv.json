@@ -2,6 +2,7 @@
   "plugin.title": "Återkoppling om sidan",
   "plugin.description": "Frågar läsarna om en sida hjälpte och skickar betyget, skälen och en valfri kommentar till webbplatsens team.",
   "plugin.staticFallback": "Statiska kopior visar fortfarande frågan, tackar läsaren och skickar dess händelser till värdsidan; att skicka återkoppling till webbplatsens team kräver servern.",
+  "plugin.schedules.0.title": "Radera gammal återkoppling",
   "settings.question.title": "Fråga",
   "settings.question.description": "Visas ovanför de två knapparna",
   "settings.yesLabel.title": "Ja-knapp",

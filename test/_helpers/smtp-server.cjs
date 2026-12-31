@@ -9,6 +9,7 @@ function startSmtpServer({
   accept = () => true,
   auth = false,
   host = "127.0.0.1",
+  port = 0,
 } = {}) {
   const messages = [];
   const server = net.createServer((socket) => {
@@ -61,7 +62,7 @@ function startSmtpServer({
     });
   });
   return new Promise((resolve) => {
-    server.listen(0, host, () =>
+    server.listen(port, host, () =>
       resolve({
         port: server.address().port,
         messages: messages,

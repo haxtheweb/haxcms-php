@@ -1,6 +1,7 @@
 {
   "plugin.title": "Atburðaskrá",
   "plugin.description": "Heldur sögu yfir viðvaranir og villur á þjóninum frá HAXcms og viðbótum þess, með skjá til að fletta, eyða og flytja hana út.",
+  "plugin.schedules.0.title": "Eyða gömlum færslum í atburðaskrá",
   "settings.maxEntries.title": "Fjöldi færslna sem á að geyma",
   "settings.maxEntries.description": "Elstu færslunum er hent umfram þetta",
   "settings.level.title": "Lægsta stig sem er geymt",

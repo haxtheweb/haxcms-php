@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulir",
   "plugin.description": "Nggawé formulir sing diisi wong ing kaca, lan nyimpen kirimané kanggo panyunting situs.",
+  "plugin.schedules.0.title": "Busak jawaban lawas",
   "mail.subject": "Kiriman anyar: {form}",
   "mail.onPage": "Ana sing ngirim formulir \"{form}\" ing kaca \"{page}\".",
   "mail.noPage": "Ana sing ngirim formulir \"{form}\".",

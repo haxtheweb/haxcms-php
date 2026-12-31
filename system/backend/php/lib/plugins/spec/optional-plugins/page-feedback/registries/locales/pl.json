@@ -2,6 +2,7 @@
   "plugin.title": "Opinia o stronie",
   "plugin.description": "Pyta czytelników, czy strona pomogła, i wysyła ocenę, powody oraz opcjonalny komentarz do zespołu witryny.",
   "plugin.staticFallback": "Kopie statyczne nadal pokazują pytanie, dziękują czytelnikowi i wywołują swoje zdarzenia dla strony hostującej; wysłanie opinii do zespołu witryny wymaga serwera.",
+  "plugin.schedules.0.title": "Usuń stare opinie",
   "settings.question.title": "Pytanie",
   "settings.question.description": "Wyświetlane nad dwoma przyciskami",
   "settings.yesLabel.title": "Przycisk Tak",

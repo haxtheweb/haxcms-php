@@ -5,7 +5,25 @@ entities:
     requiredFields: [title]
     fields:
       title: { type: string }
+      made: { type: string }
+      by: { type: string }
+    views:
+      title: Cards
+      fields:
+        title: { title: Title, type: text }
+        date: { title: Made, type: date, from: made }
+        by: { title: Made by, type: text, private: true }
   fxPrivateCard:
     store: cards
     fields:
       title: { type: string }
+  # says it is public, but its records are kept outside the site's folder
+  fxKeptCard:
+    store: kept
+    fields:
+      title: { type: string }
+    views:
+      title: Kept cards
+      private: false
+      fields:
+        title: { title: Title, type: text, show: false }

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulieren",
   "plugin.description": "Makket formulieren dy't minsken op in side ynfolje, en bewarret wat se stjoere foar de bewurkers fan de side.",
+  "plugin.schedules.0.title": "Alde antwurden wiskje",
   "mail.subject": "Nije ynstjoering: {form}",
   "mail.onPage": "Immen hat it formulier \"{form}\" op de side \"{page}\" ynstjoerd.",
   "mail.noPage": "Immen hat it formulier \"{form}\" ynstjoerd.",

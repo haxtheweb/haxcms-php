@@ -1,6 +1,7 @@
 {
   "plugin.title": "Foomam",
   "plugin.description": "Waxay samaysaa foomam dadku ku buuxiyaan bog, waxayna u haysaa waxa la soo diro tafatirayaasha bogga.",
+  "plugin.schedules.0.title": "Tirtir jawaabaha hore",
   "mail.subject": "Jawaab cusub: {form}",
   "mail.onPage": "Qof ayaa ka soo diray foomka \"{form}\" bogga \"{page}\".",
   "mail.noPage": "Qof ayaa soo diray foomka \"{form}\".",

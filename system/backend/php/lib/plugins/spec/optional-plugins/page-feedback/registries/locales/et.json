@@ -2,6 +2,7 @@
   "plugin.title": "Lehe tagasiside",
   "plugin.description": "Küsib lugejatelt, kas lehest oli abi, ja saadab hinnangu, põhjused ning valikulise kommentaari saidi meeskonnale.",
   "plugin.staticFallback": "Staatilised koopiad näitavad endiselt küsimust, tänavad lugejat ja käivitavad selle sündmused hostlehe jaoks; tagasiside saatmiseks saidi meeskonnale on vaja serverit.",
+  "plugin.schedules.0.title": "Kustuta vana tagasiside",
   "settings.question.title": "Küsimus",
   "settings.question.description": "Kuvatakse kahe nupu kohal",
   "settings.yesLabel.title": "Jah-nupp",

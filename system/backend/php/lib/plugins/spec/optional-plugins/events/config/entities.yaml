@@ -11,6 +11,13 @@ entities:
       room: { type: string, note: "room, field or sheet inside the venue" }
       address: { type: string }
       mapUrl: { type: string, note: "http or https" }
+    views:
+      title: Venues
+      fields:
+        title: { title: Name, type: text, from: name }
+        room: { title: Room, type: text }
+        address: { title: Address, type: text }
+        url: { title: Map, type: link, from: mapUrl }
   event:
     description: Something that happens at a time
     primaryKey: uuid
@@ -34,3 +41,14 @@ entities:
       cancelledOn: { type: string, note: "dates it is cancelled, written the same way" }
       sequence: { type: number, note: "goes up on every change, so subscribed calendars take the newer version" }
       updated: { type: string }
+    views:       # one record per event; one that repeats is listed once, by its first date
+      title: Events
+      fields:
+        title: { title: Title, type: text }
+        start: { title: Starts, type: date }
+        end: { title: Ends, type: date }
+        status: { title: Status, type: text }
+        category: { title: Category, type: text }
+        group: { title: Group, type: text }
+        description: { title: Description, type: text }
+        page: { title: Page about it, type: page, show: false }

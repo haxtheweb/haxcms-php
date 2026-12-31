@@ -2,6 +2,7 @@
   "plugin.title": "Aiseolas ar an leathanach",
   "plugin.description": "Fiafraíonn sé de léitheoirí ar chabhraigh leathanach leo agus seolann sé an rátáil, na cúiseanna agus trácht roghnach chuig foireann an tsuímh.",
   "plugin.staticFallback": "Taispeánann cóipeanna statacha an cheist fós, gabhann siad buíochas leis an léitheoir agus astaíonn siad a cuid imeachtaí don leathanach óstach; teastaíonn an freastalaí chun aiseolas a sheoladh chuig foireann an tsuímh.",
+  "plugin.schedules.0.title": "Scrios seanaiseolas",
   "settings.question.title": "Ceist",
   "settings.question.description": "Taispeántar os cionn an dá chnaipe í",
   "settings.yesLabel.title": "Cnaipe “Tá”",

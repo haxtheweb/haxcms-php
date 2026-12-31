@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulare",
   "plugin.description": "Erstellt Formulare, die Besucher auf einer Seite ausfüllen, und bewahrt die Einsendungen für die Redaktion der Website auf.",
+  "plugin.schedules.0.title": "Alte Antworten löschen",
   "mail.subject": "Neue Einsendung: {form}",
   "mail.onPage": "Jemand hat das Formular „{form}“ auf der Seite „{page}“ abgeschickt.",
   "mail.noPage": "Jemand hat das Formular „{form}“ abgeschickt.",

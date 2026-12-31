@@ -1,6 +1,7 @@
 {
   "plugin.title": "فرم‌ها",
   "plugin.description": "فرم‌هایی می‌سازد که افراد در صفحه پر می‌کنند و ارسالی‌ها را برای ویراستاران سایت نگه می‌دارد.",
+  "plugin.schedules.0.title": "حذف پاسخ‌های قدیمی",
   "mail.subject": "پاسخ تازه: {form}",
   "mail.onPage": "کسی فرم «{form}» را در صفحهٔ «{page}» فرستاد.",
   "mail.noPage": "کسی فرم «{form}» را فرستاد.",

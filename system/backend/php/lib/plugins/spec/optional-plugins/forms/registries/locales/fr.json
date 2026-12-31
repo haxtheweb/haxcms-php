@@ -1,6 +1,7 @@
 {
   "plugin.title": "Formulaires",
   "plugin.description": "Crée des formulaires à remplir sur une page et garde les envois pour les personnes qui modifient le site.",
+  "plugin.schedules.0.title": "Supprimer les anciennes réponses",
   "mail.subject": "Nouvel envoi : {form}",
   "mail.onPage": "Quelqu'un a envoyé le formulaire « {form} » sur la page « {page} ».",
   "mail.noPage": "Quelqu'un a envoyé le formulaire « {form} ».",

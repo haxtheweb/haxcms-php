@@ -1,6 +1,7 @@
 {
   "plugin.title": "Zvinyorwa zvezviitika",
   "plugin.description": "Chinochengeta nhoroondo yeyambiro nezvikanganiso zvepaseva kubva kuHAXcms nezviwedzerwa zvayo, nesikirini yekupfuura nemumapeji, kudzima nekuburitsa.",
+  "plugin.schedules.0.title": "Dzima zvinyorwa zvekare",
   "settings.maxEntries.title": "Zvinyorwa zvekuchengeta",
   "settings.maxEntries.description": "Zvinyorwa zvakura zvinobviswa kana zvadarika apa",
   "settings.level.title": "Danho repasi pasi rinochengetwa",

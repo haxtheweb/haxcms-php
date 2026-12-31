@@ -2,6 +2,7 @@
   "plugin.title": "Manaʻo no ka ʻaoʻao",
   "plugin.description": "Nīnau i nā mea heluhelu inā ua kōkua kekahi ʻaoʻao a hoʻouna i ka helu loiloi, nā kumu a me kahi manaʻo koho i ka hui o ke kahua.",
   "plugin.staticFallback": "Hōʻike mau nā kope paʻa i ka nīnau, mahalo i ka mea heluhelu a hoʻāla i kāna mau hanana no ka ʻaoʻao hoʻokipa; pono ka mea lawelawe no ka hoʻouna manaʻo i ka hui o ke kahua.",
+  "plugin.schedules.0.title": "Holoi i nā manaʻo kahiko",
   "settings.question.title": "Nīnau",
   "settings.question.description": "Hōʻike ʻia ma luna o nā pihi ʻelua",
   "settings.yesLabel.title": "Pihi ʻAe",

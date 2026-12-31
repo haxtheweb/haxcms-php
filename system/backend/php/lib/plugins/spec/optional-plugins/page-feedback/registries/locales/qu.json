@@ -2,6 +2,7 @@
   "plugin.title": "P'anqamanta yuyayniyki",
   "plugin.description": "Ñawinchaqkunata tapun p'anqa yanapasqanmanta, hinaspa chaninchayta, imarayku nisqakunata, munaspalla rimariytapas kiti equipoman apachin.",
   "plugin.staticFallback": "Estático copiakunaqa tapukuyta qhawachillanpuni, ñawinchaqman añaychan, ruwayninkunatapas host p'anqapaq lluqsichin; yuyayta kiti equipoman apachinapaqqa servidorta munan.",
+  "plugin.schedules.0.title": "Mawk'a yuyaykunata pichay",
   "settings.question.title": "Tapukuy",
   "settings.question.description": "Iskay butonkuna hawanpi qhawachisqa",
   "settings.yesLabel.title": "Arí butón",

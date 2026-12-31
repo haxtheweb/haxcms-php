@@ -2,6 +2,7 @@
   "plugin.title": "页面反馈",
   "plugin.description": "询问读者页面是否有帮助，并将评分、原因和可选评论发送给站点团队。",
   "plugin.staticFallback": "静态副本仍会显示提问、向读者致谢并为宿主页面触发相应事件；将反馈发送给站点团队需要服务器。",
+  "plugin.schedules.0.title": "删除旧反馈",
   "settings.question.title": "问题",
   "settings.question.description": "显示在两个按钮上方",
   "settings.yesLabel.title": "“是”按钮",

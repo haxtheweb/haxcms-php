@@ -1,6 +1,7 @@
 {
   "plugin.title": "Kiratibu uchapishaji",
   "plugin.description": "Huchapisha na kuondoa uchapishaji wa kurasa katika nyakati ambazo waandishi huweka.",
+  "plugin.schedules.0.title": "Chapisha na ondoa uchapishaji wa kurasa",
   "settings.timeZone.title": "Saa za eneo",
   "settings.timeZone.description": "Eneo la saa la nyakati unazoandika, kama vile America/New_York",
   "admin.panel.title": "Kiratibu uchapishaji",

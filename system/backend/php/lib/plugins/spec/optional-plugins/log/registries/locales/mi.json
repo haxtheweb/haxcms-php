@@ -1,6 +1,7 @@
 {
   "plugin.title": "Pūkete pūnaha",
   "plugin.description": "Ka pupuri i te hītori o ngā whakatūpato me ngā hapa taha tūmau mai i HAXcms me āna mono, me tētahi mata hei huri whārangi, hei muku, hei kawewaho hoki.",
+  "plugin.schedules.0.title": "Muku tuhinga pūkete tawhito",
   "settings.maxEntries.title": "Ngā tāurunga hei pupuri",
   "settings.maxEntries.description": "Ka makaia ngā tāurunga tawhito rawa ina hipa atu i tēnei",
   "settings.level.title": "Taumata iti rawa e puritia ana",

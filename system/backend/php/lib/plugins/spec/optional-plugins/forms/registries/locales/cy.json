@@ -1,6 +1,7 @@
 {
   "plugin.title": "Ffurflenni",
   "plugin.description": "Yn creu ffurflenni i bobl eu llenwi ar dudalen, ac yn cadw'r hyn a anfonant i olygyddion y wefan.",
+  "plugin.schedules.0.title": "Dileu hen atebion",
   "mail.subject": "Cyflwyniad newydd: {form}",
   "mail.onPage": "Anfonodd rhywun y ffurflen \"{form}\" ar y dudalen \"{page}\".",
   "mail.noPage": "Anfonodd rhywun y ffurflen \"{form}\".",

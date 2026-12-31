@@ -2,6 +2,7 @@
   "plugin.title": "Umpan balik kaca",
   "plugin.description": "Takon pamaca apa kaca kuwi mbiyantu banjur ngirim biji, alesan lan komentar opsional menyang tim situs.",
   "plugin.staticFallback": "Salinan statis isih nuduhake pitakonan, matur nuwun marang pamaca lan ngetokake event kanggo kaca induk; ngirim umpan balik menyang tim situs butuh server.",
+  "plugin.schedules.0.title": "Busak umpan balik lawas",
   "settings.question.title": "Pitakonan",
   "settings.question.description": "Dituduhake ing sadhuwure tombol loro",
   "settings.yesLabel.title": "Tombol \"Ya\"",

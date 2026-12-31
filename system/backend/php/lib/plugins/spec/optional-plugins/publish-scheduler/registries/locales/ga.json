@@ -1,6 +1,7 @@
 {
   "plugin.title": "Sceidealóir foilsithe",
   "plugin.description": "Foilsíonn agus dífhoilsíonn sé leathanaigh ag na hamanna a shocraíonn údair.",
+  "plugin.schedules.0.title": "Foilsigh agus dífhoilsigh leathanaigh",
   "settings.timeZone.title": "Crios ama",
   "settings.timeZone.description": "An crios ina bhfuil na hamanna a chlóscríobhann tú, amhail America/New_York",
   "admin.panel.title": "Sceidealóir foilsithe",

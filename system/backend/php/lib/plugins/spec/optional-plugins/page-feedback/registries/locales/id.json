@@ -2,6 +2,7 @@
   "plugin.title": "Masukan halaman",
   "plugin.description": "Menanyakan kepada pembaca apakah halaman ini membantu, lalu mengirim penilaian, alasan, dan komentar opsional ke tim situs.",
   "plugin.staticFallback": "Salinan statis tetap menampilkan pertanyaan, berterima kasih kepada pembaca, dan memicu event-nya untuk halaman induk; mengirim masukan ke tim situs memerlukan server.",
+  "plugin.schedules.0.title": "Hapus masukan lama",
   "settings.question.title": "Pertanyaan",
   "settings.question.description": "Ditampilkan di atas kedua tombol",
   "settings.yesLabel.title": "Tombol “Ya”",

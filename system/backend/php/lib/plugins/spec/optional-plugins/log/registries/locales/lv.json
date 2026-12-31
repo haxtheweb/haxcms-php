@@ -1,6 +1,7 @@
 {
   "plugin.title": "Žurnāls",
   "plugin.description": "Saglabā HAXcms un tā spraudņu servera puses brīdinājumu un kļūdu vēsturi, ar ekrānu, kurā to pāršķirstīt, dzēst un eksportēt.",
+  "plugin.schedules.0.title": "Dzēst vecos žurnāla ierakstus",
   "settings.maxEntries.title": "Saglabājamo ierakstu skaits",
   "settings.maxEntries.description": "Pārsniedzot šo skaitu, vecākie ieraksti tiek dzēsti",
   "settings.level.title": "Zemākais saglabātais līmenis",

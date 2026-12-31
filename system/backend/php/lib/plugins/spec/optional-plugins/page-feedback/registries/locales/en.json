@@ -2,6 +2,7 @@
   "plugin.title": "Page feedback",
   "plugin.description": "Asks readers whether a page helped and sends the rating, reasons and an optional comment to the site team.",
   "plugin.staticFallback": "Static copies still show the prompt, thank the reader and fire its events for the host page; sending feedback to the site team needs the server.",
+  "plugin.schedules.0.title": "Delete old feedback",
   "settings.question.title": "Question",
   "settings.question.description": "Shown above the two buttons",
   "settings.yesLabel.title": "Yes button",

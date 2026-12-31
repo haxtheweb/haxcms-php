@@ -1,6 +1,7 @@
 {
   "plugin.title": "फॉर्म",
   "plugin.description": "लोक पृष्ठावर भरतात असे फॉर्म बनवते आणि पाठवलेले साइटच्या संपादकांसाठी ठेवते.",
+  "plugin.schedules.0.title": "जुनी उत्तरे हटवा",
   "mail.subject": "नवीन उत्तर: {form}",
   "mail.onPage": "कोणीतरी \"{page}\" पानावरील \"{form}\" फॉर्म पाठवला.",
   "mail.noPage": "कोणीतरी \"{form}\" फॉर्म पाठवला.",

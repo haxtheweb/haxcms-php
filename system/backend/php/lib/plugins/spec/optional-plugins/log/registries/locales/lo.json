@@ -1,6 +1,7 @@
 {
   "plugin.title": "ບັນທຶກລະບົບ",
   "plugin.description": "ເກັບປະຫວັດຄຳເຕືອນ ແລະ ຂໍ້ຜິດພາດຝັ່ງເຊີບເວີຈາກ HAXcms ແລະ ປລັກອິນຂອງມັນ, ພ້ອມໜ້າຈໍສຳລັບເປີດເບິ່ງທີລະໜ້າ, ລຶບ ແລະ ສົ່ງອອກ.",
+  "plugin.schedules.0.title": "ລຶບບັນທຶກເກົ່າ",
   "settings.maxEntries.title": "ຈຳນວນລາຍການທີ່ເກັບໄວ້",
   "settings.maxEntries.description": "ລາຍການເກົ່າສຸດທີ່ເກີນຈຳນວນນີ້ຈະຖືກລຶບ",
   "settings.level.title": "ລະດັບຕ່ຳສຸດທີ່ເກັບ",

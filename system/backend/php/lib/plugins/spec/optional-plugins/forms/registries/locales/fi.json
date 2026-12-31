@@ -1,6 +1,7 @@
 {
   "plugin.title": "Lomakkeet",
   "plugin.description": "Tekee lomakkeita, joita ihmiset täyttävät sivulla, ja säilyttää lähetetyt vastaukset sivuston muokkaajille.",
+  "plugin.schedules.0.title": "Poista vanhat vastaukset",
   "mail.subject": "Uusi vastaus: {form}",
   "mail.onPage": "Joku lähetti lomakkeen ”{form}” sivulla ”{page}”.",
   "mail.noPage": "Joku lähetti lomakkeen ”{form}”.",

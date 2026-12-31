@@ -1,6 +1,7 @@
 {
   "plugin.title": "Log",
   "plugin.description": "Keeps a history of server-side warnings and errors from HAXcms and its plugins, with a screen to page through, delete and export it.",
+  "plugin.schedules.0.title": "Delete old log entries",
   "settings.maxEntries.title": "Entries to keep",
   "settings.maxEntries.description": "Oldest entries are dropped beyond this",
   "settings.level.title": "Lowest level kept",

@@ -1,6 +1,7 @@
 {
   "plugin.title": "Бастыру планлаштыргычы",
   "plugin.description": "Битләрне авторлар куйган вакытта бастыра һәм бастырудан ала.",
+  "plugin.schedules.0.title": "Битләрне бастыру һәм бастырудан алу",
   "settings.timeZone.title": "Вакыт поясы",
   "settings.timeZone.description": "Сез керткән вакытларның поясы, мәсәлән America/New_York",
   "admin.panel.title": "Бастыру планлаштыргычы",
