@@ -652,6 +652,9 @@ class HAXCMSMail
         return $now - (int) substr($name, 0, 13) > self::QUEUE_MS;
     }
 
+    /** @var int messages kept in this request */
+    private static $inOrder = 0;
+
     /** Keep a message for the scheduler to try again. @return bool whether it was kept */
     private static function queue($haxcms, $message)
     {
@@ -671,7 +674,9 @@ class HAXCMSMail
                 error_log('HAXCMS: too many messages are waiting to be sent');
                 return false;
             }
-            ConfigStorage::writeFileAtomic("$folder/$now-" . bin2hex(random_bytes(8)) . '.json', json_encode(array('message' => $message), JSON_INVALID_UTF8_SUBSTITUTE), 0600, 0700);
+            // messages of the same moment stay in order
+            $order = sprintf('%08x', ++self::$inOrder);
+            ConfigStorage::writeFileAtomic("$folder/$now-$order" . bin2hex(random_bytes(4)) . '.json', json_encode(array('message' => $message), JSON_INVALID_UTF8_SUBSTITUTE), 0600, 0700);
         }
         catch (Exception $e) {
             return false;

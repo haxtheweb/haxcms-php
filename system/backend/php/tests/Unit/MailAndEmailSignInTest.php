@@ -345,7 +345,6 @@ class MailAndEmailSignInTest extends TestCase
         };
         $this->assertFalse(HAXCMSMail::hasQueued($this->haxcms));
         HAXCMSMail::sendLater($this->haxcms, self::note());
-        usleep(2000);
         HAXCMSMail::sendLater($this->haxcms, self::note(array('to' => 'b@example.test', 'language' => 'de')));
         HAXCMSMail::sendWaiting();
         $start = (int) (microtime(true) * 1000);
@@ -365,9 +364,7 @@ class MailAndEmailSignInTest extends TestCase
         $this->assertSame($at + 15 * $minute, $this->mailJob()['next']);
         $down = false;
         $this->assertSame(array('core:mail'), $this->runAt($this->mailJob()['next'])['ran']);
-        $to = array_column($this->sent, 'to');
-        sort($to);
-        $this->assertSame(array('ada@example.test', 'b@example.test'), $to);
+        $this->assertSame(array('ada@example.test', 'b@example.test'), array_column($this->sent, 'to'));
         $this->assertStringContainsString('lang="de"', implode('', array_column($this->sent, 'html')));
         // nothing waits, so there is no job either
         $this->assertSame(array(), $this->waiting());
