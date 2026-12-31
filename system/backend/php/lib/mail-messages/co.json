@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "U vostru ligame per cunnettevi à {site}",
+    "lines": [
+      "Qualchissia hà dumandatu di cunnettesi à {site} cum'è {user}. S'ellu era voi, aprite stu ligame:",
+      "{link}",
+      "Funziona una volta, è per {minutes} minuti. Per un pezzu dopu pudete mette una nova parolla d'intrata o cambià e vostre chjave d'accessu in I mo parametri.",
+      "S'è vo ùn l'avete micca dumandatu, pudete ignurà stu messaghju. Nunda ùn cambia s'ellu ùn hè apertu u ligame."
+    ]
+  },
+  "verify": {
+    "subject": "{code} hè u vostru codice per {site}",
+    "lines": [
+      "Scrivite stu codice in I mo parametri per cunfirmà st'indirizzu e-mail per {user} nant'à {site}:",
+      "{code}",
+      "Funziona per {minutes} minuti. Una volta cunfirmatu, i ligami di cunnessione ponu esse mandati quì.",
+      "S'è vo ùn l'avete micca dumandatu, pudete ignurà stu messaghju."
+    ]
+  },
+  "test": {
+    "subject": "Messaghju di prova da {site}",
+    "lines": [
+      "Quessu hè un messaghju di prova da {site}. S'è vo u leghjite, HAX pò mandà e-mail."
+    ]
+  }
+}

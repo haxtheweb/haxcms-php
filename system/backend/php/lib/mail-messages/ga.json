@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Do nasc sínithe isteach do {site}",
+    "lines": [
+      "D'iarr duine éigin síniú isteach i {site} mar {user}. Más tusa a bhí ann, oscail an nasc seo:",
+      "{link}",
+      "Oibríonn sé uair amháin, agus ar feadh {minutes} nóiméad. Ar feadh tamaill ina dhiaidh sin is féidir leat pasfhocal nua a shocrú nó d'eochracha rochtana a athrú faoi Mo Shocruithe.",
+      "Murar iarr tú é seo, is féidir leat neamhaird a dhéanamh den teachtaireacht seo. Ní athraíonn aon rud mura n-osclaítear an nasc."
+    ]
+  },
+  "verify": {
+    "subject": "Is é {code} do chód do {site}",
+    "lines": [
+      "Cuir an cód seo isteach in Mo Shocruithe chun an seoladh ríomhphoist seo a dhearbhú do {user} ar {site}:",
+      "{code}",
+      "Oibríonn sé ar feadh {minutes} nóiméad. Tar éis é a dhearbhú, is féidir naisc sínithe isteach a sheoladh anseo.",
+      "Murar iarr tú é seo, is féidir leat neamhaird a dhéanamh den teachtaireacht seo."
+    ]
+  },
+  "test": {
+    "subject": "Teachtaireacht tástála ó {site}",
+    "lines": [
+      "Is teachtaireacht tástála é seo ó {site}. Má tá tú á léamh, is féidir le HAX ríomhphost a sheoladh."
+    ]
+  }
+}

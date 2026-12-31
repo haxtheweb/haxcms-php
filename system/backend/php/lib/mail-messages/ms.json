@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Pautan log masuk anda untuk {site}",
+    "lines": [
+      "Seseorang meminta untuk log masuk ke {site} sebagai {user}. Jika itu anda, buka pautan ini:",
+      "{link}",
+      "Ia berfungsi sekali sahaja, selama {minutes} minit. Untuk seketika selepas itu anda boleh menetapkan kata laluan baharu atau menukar kunci laluan di Tetapan Saya.",
+      "Jika anda tidak memintanya, anda boleh abaikan mesej ini. Tiada apa-apa berubah melainkan pautan dibuka."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ialah kod anda untuk {site}",
+    "lines": [
+      "Masukkan kod ini di Tetapan Saya untuk mengesahkan alamat e-mel ini bagi {user} di {site}:",
+      "{code}",
+      "Ia berfungsi selama {minutes} minit. Setelah disahkan, pautan log masuk boleh dihantar ke sini.",
+      "Jika anda tidak memintanya, anda boleh abaikan mesej ini."
+    ]
+  },
+  "test": {
+    "subject": "Mesej ujian daripada {site}",
+    "lines": [
+      "Ini ialah mesej ujian daripada {site}. Jika anda membacanya, HAX boleh menghantar e-mel."
+    ]
+  }
+}

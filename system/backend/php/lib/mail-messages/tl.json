@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ang iyong link sa pag-sign in sa {site}",
+    "lines": [
+      "May humiling na mag-sign in sa {site} bilang {user}. Kung ikaw iyon, buksan ang link na ito:",
+      "{link}",
+      "Isang beses lang itong gagana, sa loob ng {minutes} minuto. Sa loob ng ilang sandali pagkatapos, maaari kang magtakda ng bagong password o magpalit ng mga passkey sa Aking Mga Setting.",
+      "Kung hindi mo ito hiniling, maaari mong balewalain ang mensaheng ito. Walang magbabago kung hindi bubuksan ang link."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ang iyong code para sa {site}",
+    "lines": [
+      "Ilagay ang code na ito sa Aking Mga Setting para kumpirmahin ang email address na ito para kay {user} sa {site}:",
+      "{code}",
+      "Gagana ito nang {minutes} minuto. Kapag nakumpirma, maaari nang ipadala rito ang mga link sa pag-sign in.",
+      "Kung hindi mo ito hiniling, maaari mong balewalain ang mensaheng ito."
+    ]
+  },
+  "test": {
+    "subject": "Pansubok na mensahe mula sa {site}",
+    "lines": [
+      "Pansubok na mensahe ito mula sa {site}. Kung nababasa mo ito, makakapagpadala ng email ang HAX."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Kāu loulou ʻeʻe no {site}",
+    "lines": [
+      "Ua noi kekahi e ʻeʻe i {site} ma ke ʻano ʻo {user}. Inā ʻo ʻoe ia, e wehe i kēia loulou:",
+      "{link}",
+      "Hana ia hoʻokahi wale nō manawa, a no {minutes} mau minuke. No kekahi manawa ma hope, hiki iā ʻoe ke hoʻonoho i ka ʻōlelo huna hou a hoʻololi paha i nā kī komo ma Koʻu Mau Hoʻonohonoho.",
+      "Inā ʻaʻole ʻoe i noi i kēia, hiki ke nānā ʻole i kēia leka. ʻAʻohe mea e loli ke wehe ʻole ʻia ka loulou."
+    ]
+  },
+  "verify": {
+    "subject": "ʻO {code} kāu helu no {site}",
+    "lines": [
+      "E kikokiko i kēia helu ma Koʻu Mau Hoʻonohonoho e hōʻoia i kēia helu leka uila no {user} ma {site}:",
+      "{code}",
+      "Hana ia no {minutes} mau minuke. Ma hope o ka hōʻoia ʻana, hiki ke hoʻouna ʻia nā loulou ʻeʻe i ʻaneʻi.",
+      "Inā ʻaʻole ʻoe i noi i kēia, hiki ke nānā ʻole i kēia leka."
+    ]
+  },
+  "test": {
+    "subject": "Leka hoʻāʻo mai {site}",
+    "lines": [
+      "He leka hoʻāʻo kēia mai {site}. Inā ʻoe e heluhelu nei, hiki iā HAX ke hoʻouna leka uila."
+    ]
+  }
+}

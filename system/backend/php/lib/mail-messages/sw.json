@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Kiungo chako cha kuingia kwenye {site}",
+    "lines": [
+      "Mtu ameomba kuingia kwenye {site} kama {user}. Ikiwa ni wewe, fungua kiungo hiki:",
+      "{link}",
+      "Kinafanya kazi mara moja, kwa dakika {minutes}. Kwa muda baada ya hapo unaweza kuweka nenosiri jipya au kubadilisha funguo zako za siri kwenye Mipangilio Yangu.",
+      "Ikiwa hukuomba hili, unaweza kupuuza ujumbe huu. Hakuna kinachobadilika kiungo kisipofunguliwa."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ni msimbo wako wa {site}",
+    "lines": [
+      "Weka msimbo huu kwenye Mipangilio Yangu ili kuthibitisha anwani hii ya barua pepe ya {user} kwenye {site}:",
+      "{code}",
+      "Unafanya kazi kwa dakika {minutes}. Ukithibitishwa, viungo vya kuingia vinaweza kutumwa hapa.",
+      "Ikiwa hukuomba hili, unaweza kupuuza ujumbe huu."
+    ]
+  },
+  "test": {
+    "subject": "Ujumbe wa majaribio kutoka {site}",
+    "lines": [
+      "Huu ni ujumbe wa majaribio kutoka {site}. Ikiwa unausoma, HAX inaweza kutuma barua pepe."
+    ]
+  }
+}

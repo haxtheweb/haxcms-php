@@ -458,6 +458,10 @@ class HAXCMSPluginCtxMail
     {
         return $this->e->mailLinkFor($this->p, $path);
     }
+    public function text($key, $values = [])
+    {
+        return $this->e->mailTextFor($this->p, $key, $values);
+    }
     public function send($message)
     {
         return $this->e->sendMailFor($this->p, $message);

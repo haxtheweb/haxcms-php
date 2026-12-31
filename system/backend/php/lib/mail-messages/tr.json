@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site} için oturum açma bağlantınız",
+    "lines": [
+      "Biri {site} sitesinde {user} olarak oturum açmak istedi. Bu sizseniz şu bağlantıyı açın:",
+      "{link}",
+      "Bir kez ve {minutes} dakika boyunca çalışır. Sonrasında bir süre Ayarlarım bölümünden yeni bir parola belirleyebilir veya geçiş anahtarlarınızı değiştirebilirsiniz.",
+      "Bunu siz istemediyseniz bu iletiyi yok sayabilirsiniz. Bağlantı açılmadıkça hiçbir şey değişmez."
+    ]
+  },
+  "verify": {
+    "subject": "{code}, {site} için kodunuz",
+    "lines": [
+      "{site} sitesinde {user} için bu e-posta adresini onaylamak üzere şu kodu Ayarlarım bölümüne girin:",
+      "{code}",
+      "{minutes} dakika geçerlidir. Onaylandıktan sonra oturum açma bağlantıları buraya gönderilebilir.",
+      "Bunu siz istemediyseniz bu iletiyi yok sayabilirsiniz."
+    ]
+  },
+  "test": {
+    "subject": "{site} sitesinden deneme iletisi",
+    "lines": [
+      "Bu, {site} sitesinden bir deneme iletisidir. Bunu okuyorsanız HAX e-posta gönderebiliyor."
+    ]
+  }
+}

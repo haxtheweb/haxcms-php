@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Jou aanmeldskakel vir {site}",
+    "lines": [
+      "Iemand het gevra om by {site} aan te meld as {user}. As dit jy was, maak hierdie skakel oop:",
+      "{link}",
+      "Dit werk een keer, en vir {minutes} minute. Vir 'n ruk daarna kan jy 'n nuwe wagwoord stel of jou toegangsleutels verander onder My instellings.",
+      "As jy nie hierom gevra het nie, kan jy hierdie boodskap ignoreer. Niks verander tensy die skakel oopgemaak word nie."
+    ]
+  },
+  "verify": {
+    "subject": "{code} is jou kode vir {site}",
+    "lines": [
+      "Voer hierdie kode in My instellings in om hierdie e-posadres vir {user} op {site} te bevestig:",
+      "{code}",
+      "Dit werk vir {minutes} minute. Sodra dit bevestig is, kan aanmeldskakels hierheen gestuur word.",
+      "As jy nie hierom gevra het nie, kan jy hierdie boodskap ignoreer."
+    ]
+  },
+  "test": {
+    "subject": "Toetsboodskap van {site}",
+    "lines": [
+      "Dit is 'n toetsboodskap van {site}. As jy dit lees, kan HAX e-pos stuur."
+    ]
+  }
+}

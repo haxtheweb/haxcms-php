@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Innskráningartengillinn þinn fyrir {site}",
+    "lines": [
+      "Einhver bað um að skrá sig inn á {site} sem {user}. Ef það varst þú, opnaðu þennan tengil:",
+      "{link}",
+      "Hann virkar einu sinni og í {minutes} mínútur. Um stund eftir það geturðu valið nýtt lykilorð eða breytt aðgangslyklum undir Stillingarnar mínar.",
+      "Ef þú baðst ekki um þetta geturðu hunsað skilaboðin. Ekkert breytist nema tengillinn sé opnaður."
+    ]
+  },
+  "verify": {
+    "subject": "{code} er kóðinn þinn fyrir {site}",
+    "lines": [
+      "Sláðu inn þennan kóða í Stillingarnar mínar til að staðfesta þetta netfang fyrir {user} á {site}:",
+      "{code}",
+      "Hann virkar í {minutes} mínútur. Eftir staðfestingu er hægt að senda innskráningartengla hingað.",
+      "Ef þú baðst ekki um þetta geturðu hunsað skilaboðin."
+    ]
+  },
+  "test": {
+    "subject": "Prufuskilaboð frá {site}",
+    "lines": [
+      "Þetta eru prufuskilaboð frá {site}. Ef þú lest þau getur HAX sent tölvupóst."
+    ]
+  }
+}

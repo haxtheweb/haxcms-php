@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Jo oanmeldkeppeling foar {site}",
+    "lines": [
+      "Immen hat frege om him oan te melden by {site} as {user}. As jo dat wiene, iepenje dan dizze keppeling:",
+      "{link}",
+      "Hy wurket ien kear, en {minutes} minuten lang. In skoftke dêrnei kinne jo in nij wachtwurd ynstelle of jo tagongskaaien feroarje ûnder Myn ynstellings.",
+      "As jo hjir net om frege hawwe, kinne jo dit berjocht negearje. Der feroaret neat as de keppeling net iepene wurdt."
+    ]
+  },
+  "verify": {
+    "subject": "{code} is jo koade foar {site}",
+    "lines": [
+      "Fier dizze koade yn by Myn ynstellings om dit e-mailadres te befêstigjen foar {user} op {site}:",
+      "{code}",
+      "Hy wurket {minutes} minuten. Nei befêstiging kinne oanmeldkeppelingen hjirhinne stjoerd wurde.",
+      "As jo hjir net om frege hawwe, kinne jo dit berjocht negearje."
+    ]
+  },
+  "test": {
+    "subject": "Testberjocht fan {site}",
+    "lines": [
+      "Dit is in testberjocht fan {site}. As jo it lêze, kin HAX e-mail ferstjoere."
+    ]
+  }
+}

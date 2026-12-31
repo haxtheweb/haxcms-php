@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Pranala mlebu panjenengan kanggo {site}",
+    "lines": [
+      "Ana sing njaluk mlebu ing {site} minangka {user}. Yen iku panjenengan, bukak pranala iki:",
+      "{link}",
+      "Mung bisa dienggo sepisan, suwene {minutes} menit. Sakwise iku, sawetara wektu panjenengan bisa nggawe sandhi anyar utawa ngowahi kunci sandhi ing Setelanku.",
+      "Yen ora njaluk iki, pesen iki bisa diabaikan. Ora ana sing owah yen pranala ora dibukak."
+    ]
+  },
+  "verify": {
+    "subject": "{code} iku kode panjenengan kanggo {site}",
+    "lines": [
+      "Lebokna kode iki ing Setelanku kanggo ngonfirmasi alamat email iki kanggo {user} ing {site}:",
+      "{code}",
+      "Bisa dienggo {minutes} menit. Yen wis dikonfirmasi, pranala mlebu bisa dikirim mrene.",
+      "Yen ora njaluk iki, pesen iki bisa diabaikan."
+    ]
+  },
+  "test": {
+    "subject": "Pesen uji saka {site}",
+    "lines": [
+      "Iki pesen uji saka {site}. Yen panjenengan maca iki, HAX bisa ngirim email."
+    ]
+  }
+}

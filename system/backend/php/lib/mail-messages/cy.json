@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Eich dolen mewngofnodi ar gyfer {site}",
+    "lines": [
+      "Gofynnodd rhywun am gael mewngofnodi i {site} fel {user}. Os mai chi oedd hwnnw, agorwch y ddolen hon:",
+      "{link}",
+      "Mae'n gweithio unwaith, ac am {minutes} munud. Am ychydig wedyn gallwch osod cyfrinair newydd neu newid eich allweddi mynediad o dan Fy Ngosodiadau.",
+      "Os na ofynnoch am hyn, gallwch anwybyddu'r neges hon. Does dim yn newid oni bai bod y ddolen yn cael ei hagor."
+    ]
+  },
+  "verify": {
+    "subject": "{code} yw eich cod ar gyfer {site}",
+    "lines": [
+      "Rhowch y cod hwn yn Fy Ngosodiadau i gadarnhau'r cyfeiriad e-bost hwn ar gyfer {user} ar {site}:",
+      "{code}",
+      "Mae'n gweithio am {minutes} munud. Ar ôl cadarnhau, gellir anfon dolenni mewngofnodi yma.",
+      "Os na ofynnoch am hyn, gallwch anwybyddu'r neges hon."
+    ]
+  },
+  "test": {
+    "subject": "Neges brawf gan {site}",
+    "lines": [
+      "Neges brawf gan {site} yw hon. Os ydych yn ei darllen, gall HAX anfon e-bost."
+    ]
+  }
+}

@@ -50,7 +50,7 @@ class MailAndEmailSignInTest extends TestCase
         $_SERVER['SERVER_SOFTWARE'] = 'phpunit-test';
         $_SERVER['HTTP_HOST'] = 'evil.example.test';
         $_SERVER['REMOTE_ADDR'] = '198.51.100.7';
-        unset($_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_REFERER'], $_SERVER['HTTP_SEC_FETCH_SITE'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
+        unset($_SERVER['HTTP_ACCEPT_LANGUAGE'], $_SERVER['HTTP_ORIGIN'], $_SERVER['HTTP_REFERER'], $_SERVER['HTTP_SEC_FETCH_SITE'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
         $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer ' . $h->getJWT('the owner');
         $_SERVER['HTTP_X_HAXCMS_USER_TOKEN'] = $h->getRequestToken('the-owner');
         $this->sent = array();
@@ -523,6 +523,52 @@ class MailAndEmailSignInTest extends TestCase
         $used = MagicLinkService::consume($this->haxcms, $m[1]);
         $this->assertTrue($used['ok']);
         $this->assertSame('the owner', $used['user']);
+    }
+
+    public function testMessagesAreInTheLanguageOfWhoeverAskedElseEnglish(): void
+    {
+        $this->save();
+        $test = function ($language) {
+            $_SERVER['HTTP_ACCEPT_LANGUAGE'] = $language;
+            $this->call('v1/configuration/mail/test', 'POST');
+        };
+        $test('fr-CA,fr;q=0.9,en;q=0.8');
+        $this->assertSame('Message de test de hax.example.test/web', $this->sent[0]['subject']);
+        $this->assertStringContainsString('<html lang="fr" dir="ltr">', $this->sent[0]['html']);
+        // the first one HAXcms has; a name that is no language is never a path
+        $test('../en, xx-YY, ' . str_repeat('a', 40) . ', he;q=0.1');
+        $this->assertStringContainsString('<html lang="he" dir="rtl">', $this->sent[1]['html']);
+        $test('*');
+        $this->assertStringContainsString('<html lang="en" dir="ltr">', $this->sent[2]['html']);
+        $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'de';
+        $this->confirmEmail();
+        $this->assertSame(1, preg_match('/^[0-9]{6} ist Ihr Code/', $this->sent[3]['subject']));
+        $_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'ja';
+        $this->ask('the owner');
+        $this->assertStringContainsString('サインイン', $this->sent[4]['text']);
+        $this->assertSame(1, preg_match('#^https:\S+magic-link\?token=\S+$#m', $this->sent[4]['text']));
+    }
+
+    public function testEveryLanguageHasEveryMessageWithTheSameBlanks(): void
+    {
+        $blanks = function ($text) {
+            preg_match_all('/\{\w+\}/', $text, $m);
+            sort($m[0]);
+            return $m[0];
+        };
+        $shape = function ($file) use ($blanks) {
+            return array_map(function ($m) use ($blanks) {
+                return array($blanks($m['subject']), array_map(function ($line) use ($blanks) {
+                    return in_array($line, array('{link}', '{code}'), true) ? $line : $blanks($line);
+                }, $m['lines']));
+            }, json_decode(file_get_contents($file), true));
+        };
+        $files = glob(dirname(__DIR__, 2) . '/lib/mail-messages/*.json');
+        $this->assertCount(103, $files);
+        $english = $shape(dirname($files[0]) . '/en.json');
+        foreach ($files as $file) {
+            $this->assertSame($english, $shape($file), basename($file));
+        }
     }
 
     public function testTheAnswerIsTheSameForAnyone(): void

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Hanyar shigarku ta {site}",
+    "lines": [
+      "Wani ya nemi shiga {site} a matsayin {user}. Idan ku ne, buɗe wannan hanyar haɗi:",
+      "{link}",
+      "Tana aiki sau ɗaya, kuma na minti {minutes}. Na ɗan lokaci bayan haka za ku iya saita sabuwar kalmar sirri ko canza maɓallan shiga a Saitunana.",
+      "Idan ba ku nemi wannan ba, kuna iya yin watsi da saƙon. Babu abin da zai canza sai an buɗe hanyar haɗin."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ita ce lambarku ta {site}",
+    "lines": [
+      "Shigar da wannan lambar a Saitunana don tabbatar da wannan adireshin imel na {user} a {site}:",
+      "{code}",
+      "Tana aiki na minti {minutes}. Da zarar an tabbatar, ana iya aika hanyoyin shiga nan.",
+      "Idan ba ku nemi wannan ba, kuna iya yin watsi da saƙon."
+    ]
+  },
+  "test": {
+    "subject": "Saƙon gwaji daga {site}",
+    "lines": [
+      "Wannan saƙon gwaji ne daga {site}. Idan kuna karanta shi, HAX na iya aika imel."
+    ]
+  }
+}

@@ -311,10 +311,56 @@ class HAXCMSMail
         return htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
-    /** One of the messages in mail-messages.json, filled in. */
-    public static function compose($kind, $values)
+    /**
+     * What HAXcms writes in a language: mail-messages/<code>.json, the same
+     * files as haxcms-nodejs src/lib/mailMessages. {name} is filled in as plain
+     * text; a line that is only {link} becomes a link in the HTML part. The
+     * registry names the file, so what a request sends never becomes part of a
+     * path.
+     * @return array|null code, dir, messages
+     */
+    private static function inLanguage($language)
     {
-        $messages = json_decode((string) file_get_contents(dirname(__FILE__) . '/mail-messages.json'), true);
+        include_once dirname(__FILE__) . '/LanguageRegistry.php';
+        $tag = is_string($language) ? trim($language) : '';
+        if ($tag === '' || strlen($tag) > 35) {
+            return null;
+        }
+        $found = HAXCMSLanguageRegistry::getLanguage($tag) ?: HAXCMSLanguageRegistry::getLanguage(preg_split('/[-_]/', $tag)[0]);
+        $code = $found ? (string) (isset($found['locale']) ? $found['locale'] : $found['code']) : '';
+        $file = dirname(__FILE__) . '/mail-messages/' . $code . '.json';
+        if ($code === '' || !is_file($file)) {
+            return null;
+        }
+        return array(
+            'code' => $code,
+            'dir' => isset($found['dir']) && $found['dir'] === 'rtl' ? 'rtl' : 'ltr',
+            'messages' => json_decode((string) file_get_contents($file), true),
+        );
+    }
+
+    /**
+     * The language to write to whoever sent this request in: the first one in
+     * its Accept-Language that HAXcms has, else English. The workbench sends
+     * the language it is shown in; anything else sends its browser's.
+     */
+    public static function requestLanguage()
+    {
+        $header = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && is_string($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : '';
+        foreach (array_slice(explode(',', substr($header, 0, 500)), 0, 20) as $tag) {
+            $found = self::inLanguage(explode(';', $tag)[0]);
+            if ($found !== null) {
+                return $found['code'];
+            }
+        }
+        return 'en';
+    }
+
+    /** One of the messages in mail-messages/, filled in; English when there is no such language. */
+    public static function compose($kind, $values, $language = 'en')
+    {
+        $in = self::inLanguage($language) ?: self::inLanguage('en');
+        $messages = $in['messages'];
         $replace = array();
         foreach ($values as $name => $value) {
             $replace['{' . $name . '}'] = (string) $value;
@@ -339,13 +385,14 @@ class HAXCMSMail
         return array(
             'subject' => $subject,
             'text' => implode("\n\n", $text) . "\n",
-            'html' => self::page($subject, implode('', $html)),
+            'html' => self::page($subject, implode('', $html), $language),
         );
     }
 
-    private static function page($subject, $body)
+    private static function page($subject, $body, $language)
     {
-        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' . self::escape($subject) .
+        $in = self::inLanguage($language) ?: array('code' => 'en', 'dir' => 'ltr');
+        return '<!doctype html><html lang="' . $in['code'] . '" dir="' . $in['dir'] . '"><head><meta charset="utf-8"><title>' . self::escape($subject) .
             '</title></head><body style="font-family:sans-serif;font-size:16px;line-height:1.5">' . $body . '</body></html>';
     }
 
@@ -353,7 +400,7 @@ class HAXCMSMail
      * A plugin's message: its text as it is, and an HTML part made from it. An
      * empty line starts a paragraph; a line that is only a web address is a link.
      */
-    public static function composeText($subject, $text)
+    public static function composeText($subject, $text, $language = 'en')
     {
         $html = '';
         foreach (preg_split('/\n{2,}/', trim($text, "\n")) as $paragraph) {
@@ -364,7 +411,7 @@ class HAXCMSMail
             }
             $html .= '<p>' . implode('<br>', $lines) . '</p>';
         }
-        return array('subject' => $subject, 'text' => trim($text, "\n") . "\n", 'html' => self::page($subject, $html));
+        return array('subject' => $subject, 'text' => trim($text, "\n") . "\n", 'html' => self::page($subject, $html, $language));
     }
 
     private static function deliver($settings, $message)
@@ -429,15 +476,16 @@ class HAXCMSMail
     }
 
     /**
-     * Send one of the messages in mail-messages.json. Never throws.
+     * Send one of the messages in mail-messages/. Never throws.
      * @param string $kind signIn | verify | test
      * @param string $to one address, from saved config or an account
      * @param array|callable $values what the message fills in; a function is
      *   only called once the message may be sent
+     * @param string $language what to write it in (requestLanguage)
      * @return array ok, and reason: '' | off | recipient | limit | auth | tls |
      *   refused | connect
      */
-    public static function send($haxcms, $kind, $to, $values = array())
+    public static function send($haxcms, $kind, $to, $values = array(), $language = 'en')
     {
         $settings = self::readSettings($haxcms);
         if (!self::isOffered($haxcms) || !self::isSetUp($settings)) {
@@ -449,9 +497,9 @@ class HAXCMSMail
         if (!self::takeTurn($haxcms, $kind, $to)) {
             return array('ok' => false, 'reason' => 'limit');
         }
-        return self::hand($settings, function ($site) use ($kind, $values) {
+        return self::hand($settings, function ($site) use ($kind, $values, $language) {
             $filled = is_callable($values) ? call_user_func($values) : $values;
-            return self::compose($kind, array_merge(array('site' => $site), $filled));
+            return self::compose($kind, array_merge(array('site' => $site), $filled), $language);
         }, $to);
     }
 
@@ -580,7 +628,7 @@ class HAXCMSMail
             return array('ok' => false, 'reason' => 'limit');
         }
         return self::hand($settings, function () use ($message) {
-            return self::composeText($message['subject'], $message['text']);
+            return self::composeText($message['subject'], $message['text'], isset($message['language']) ? $message['language'] : 'en');
         }, $message['to'], $message['replyTo']);
     }
 }

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Dit login-link til {site}",
+    "lines": [
+      "Nogen har bedt om at logge ind på {site} som {user}. Hvis det var dig, så åbn dette link:",
+      "{link}",
+      "Det virker én gang og i {minutes} minutter. Et stykke tid derefter kan du vælge en ny adgangskode eller ændre dine adgangsnøgler under Mine indstillinger.",
+      "Hvis du ikke har bedt om dette, kan du se bort fra beskeden. Intet ændres, medmindre linket åbnes."
+    ]
+  },
+  "verify": {
+    "subject": "{code} er din kode til {site}",
+    "lines": [
+      "Indtast denne kode i Mine indstillinger for at bekræfte denne e-mailadresse for {user} på {site}:",
+      "{code}",
+      "Den virker i {minutes} minutter. Når adressen er bekræftet, kan login-links sendes hertil.",
+      "Hvis du ikke har bedt om dette, kan du se bort fra beskeden."
+    ]
+  },
+  "test": {
+    "subject": "Testbesked fra {site}",
+    "lines": [
+      "Dette er en testbesked fra {site}. Hvis du læser den, kan HAX sende e-mail."
+    ]
+  }
+}

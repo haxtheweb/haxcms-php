@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Tō hononga takiuru mō {site}",
+    "lines": [
+      "Kua tono tētahi kia takiuru ki {site} hei {user}. Mēnā ko koe tērā, whakatuwheratia tēnei hononga:",
+      "{link}",
+      "Kotahi anake te whakamahinga, mō te {minutes} meneti. Mō tētahi wā i muri mai ka taea e koe te whakarite kupuhipa hou, te huri rānei i ō kī uru i Aku tautuhinga.",
+      "Mēnā kāore koe i tono i tēnei, waiho noa te karere. Kāore he mea e huri ki te kore e whakatuwheratia te hononga."
+    ]
+  },
+  "verify": {
+    "subject": "Ko {code} tō waehere mō {site}",
+    "lines": [
+      "Tāurutia tēnei waehere ki Aku tautuhinga hei whakaū i tēnei wāhitau īmēra mō {user} i {site}:",
+      "{code}",
+      "Ka mahi mō te {minutes} meneti. Ka whakaūngia ana, ka taea te tuku hononga takiuru ki konei.",
+      "Mēnā kāore koe i tono i tēnei, waiho noa te karere."
+    ]
+  },
+  "test": {
+    "subject": "He karere whakamātau nā {site}",
+    "lines": [
+      "He karere whakamātau tēnei nā {site}. Mēnā kei te pānui koe, ka taea e HAX te tuku īmēra."
+    ]
+  }
+}

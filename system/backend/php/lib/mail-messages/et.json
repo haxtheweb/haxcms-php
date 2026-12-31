@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Teie sisselogimislink saidile {site}",
+    "lines": [
+      "Keegi palus saidile {site} sisse logida kasutajana {user}. Kui see olite teie, avage see link:",
+      "{link}",
+      "See töötab ühe korra ja {minutes} minutit. Mõnda aega pärast seda saate jaotises Minu seaded määrata uue parooli või muuta pääsuvõtmeid.",
+      "Kui te seda ei palunud, võite seda sõnumit eirata. Midagi ei muutu, kui linki ei avata."
+    ]
+  },
+  "verify": {
+    "subject": "{code} on teie kood saidile {site}",
+    "lines": [
+      "Sisestage see kood jaotises Minu seaded, et kinnitada see e-posti aadress kasutajale {user} saidil {site}:",
+      "{code}",
+      "See töötab {minutes} minutit. Pärast kinnitamist saab sisselogimislinke siia saata.",
+      "Kui te seda ei palunud, võite seda sõnumit eirata."
+    ]
+  },
+  "test": {
+    "subject": "Proovisõnum saidilt {site}",
+    "lines": [
+      "See on proovisõnum saidilt {site}. Kui te seda loete, saab HAX e-kirju saata."
+    ]
+  }
+}

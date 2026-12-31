@@ -135,7 +135,7 @@ class HAXCMSPluginEngine
     public $hasUrl = null;
     /** @var bool whether mail can be sent (ctx->mail); a host with a mail service answers for itself */
     public $mailReady = false;
-    /** @var array<int, array> messages handed over where there is no mail service: { plugin, to, subject, text, replyTo } */
+    /** @var array<int, array> messages handed over where there is no mail service: { plugin, to, subject, text, replyTo, language? } */
     public $mailSent = [];
     private static $specCache = [];
 
@@ -2169,6 +2169,44 @@ class HAXCMSPluginEngine
         $rest = ltrim(is_scalar($path) ? (string) $path : '', '/');
         return $this->mailBase() . (preg_match('/^[A-Za-z0-9\/_-]*$/D', $rest) === 1 ? $rest : '');
     }
+    /** The suffix of a language's files in registries/locales, "" for English and anything unknown. A host asks its registry. */
+    public function localeCode($lang)
+    {
+        $code = strtolower(preg_split('/[-_]/', is_string($lang) ? $lang : '')[0]);
+        return $code !== 'en' && preg_match('/^[a-z]{2,3}$/D', $code) === 1 ? $code : '';
+    }
+    /** What this plugin's mail says in the site's language: ['language' => code, 'words' => [key => text]]; English when it has no such words. */
+    private function mailWords($p)
+    {
+        $lang = $this->site ? self::getPath($this->records['site'][$this->site['id']] ?? null, 'metadata.site.settings.lang') : null;
+        $code = $this->localeCode($lang);
+        $words = [];
+        foreach ($code === '' ? [] : ['json', 'yaml', 'yml'] as $ext) {
+            $file = "{$p->dir}/registries/locales/$code.$ext";
+            if (is_file($file)) {
+                $all = $ext === 'json' ? json_decode((string) file_get_contents($file), true) : \Symfony\Component\Yaml\Yaml::parseFile($file);
+                foreach (is_array($all) ? $all : [] as $key => $text) {
+                    if (strpos((string) $key, 'mail.') === 0 && is_string($text) && $text !== '') {
+                        $words[substr((string) $key, 5)] = $text;
+                    }
+                }
+                break;
+            }
+        }
+        return ['language' => $words ? $code : 'en', 'words' => $words];
+    }
+    /** One of the manifest's mailText in the site's language, its {names} filled in. */
+    public function mailTextFor($p, $key, $values)
+    {
+        $english = $p->manifest['mailText'] ?? [];
+        if (!is_string($key) || !isset($english[$key])) {
+            throw new RuntimeException("{$p->id} has no mailText \"" . (is_scalar($key) ? $key : '') . '"');
+        }
+        $values = is_object($values) ? (array) $values : (is_array($values) ? $values : []);
+        return preg_replace_callback('/\{(\w+)\}/', function ($m) use ($values) {
+            return isset($values[$m[1]]) && is_scalar($values[$m[1]]) ? (string) $values[$m[1]] : $m[0];
+        }, $this->mailWords($p)['words'][$key] ?? $english[$key]);
+    }
     /**
      * Security: recipients are named by a setting an admin saved (a field with x-mail-recipients), never given as
      * addresses, so nothing a visitor sends can choose where the install's mail goes. From belongs to the install.
@@ -2208,8 +2246,9 @@ class HAXCMSPluginEngine
         ) {
             return ['queued' => 0, 'reason' => 'refused'];
         }
+        $language = $this->mailWords($p)['language'];
         foreach ($given['list'] as $address) {
-            $one = ['plugin' => $p->id, 'to' => $address, 'subject' => $subject, 'text' => $text, 'replyTo' => $replyTo];
+            $one = ['plugin' => $p->id, 'to' => $address, 'subject' => $subject, 'text' => $text, 'replyTo' => $replyTo] + ($language === 'en' ? [] : ['language' => $language]);
             // what an atomic operation says is only true once it is kept
             if ($this->currentTx && !empty($this->currentTx['atomic'])) {
                 $this->currentTx->mail[] = $one;

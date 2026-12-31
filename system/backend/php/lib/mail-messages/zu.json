@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Isixhumanisi sakho sokungena ku-{site}",
+    "lines": [
+      "Othile ucele ukungena ku-{site} njengo-{user}. Uma bekunguwe, vula lesi sixhumanisi:",
+      "{link}",
+      "Sisebenza kanye, imizuzu engu-{minutes}. Isikhashana ngemva kwalokho ungasetha iphasiwedi entsha noma ushintshe okhiye bakho bokungena ku-Izilungiselelo zami.",
+      "Uma ungakucelanga lokhu, ungawuziba lo mlayezo. Akukho okushintshayo uma isixhumanisi singavulwa."
+    ]
+  },
+  "verify": {
+    "subject": "{code} yikhodi yakho ye-{site}",
+    "lines": [
+      "Faka le khodi ku-Izilungiselelo zami ukuze uqinisekise leli kheli le-imeyili lika-{user} ku-{site}:",
+      "{code}",
+      "Isebenza imizuzu engu-{minutes}. Uma seliqinisekisiwe, izixhumanisi zokungena zingathunyelwa lapha.",
+      "Uma ungakucelanga lokhu, ungawuziba lo mlayezo."
+    ]
+  },
+  "test": {
+    "subject": "Umlayezo wokuhlola ovela ku-{site}",
+    "lines": [
+      "Lona umlayezo wokuhlola ovela ku-{site}. Uma uwufunda, i-HAX ingathumela i-imeyili."
+    ]
+  }
+}

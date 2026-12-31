@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Girêdana te ya têketinê ji bo {site}",
+    "lines": [
+      "Kesekî xwest wek {user} têkeve {site}. Ger ew tu bûyî, vê girêdanê veke:",
+      "{link}",
+      "Carekê û {minutes} deqîqeyan dixebite. Piştî wê demekê tu dikarî di Mîhengên min de şîfreyeke nû deynî an mifteyên xwe yên têketinê biguherînî.",
+      "Ger te ev nexwestibe, tu dikarî vê peyamê paşguh bikî. Heta girêdan neyê vekirin tiştek naguhere."
+    ]
+  },
+  "verify": {
+    "subject": "{code} koda te ya ji bo {site} ye",
+    "lines": [
+      "Vê kodê di Mîhengên min de binivîse da ku vê navnîşana e-nameyê ji bo {user} li {site} piştrast bikî:",
+      "{code}",
+      "{minutes} deqîqeyan dixebite. Piştî piştrastkirinê, girêdanên têketinê dikarin ji vir re werin şandin.",
+      "Ger te ev nexwestibe, tu dikarî vê peyamê paşguh bikî."
+    ]
+  },
+  "test": {
+    "subject": "Peyama ceribandinê ji {site}",
+    "lines": [
+      "Ev peyameke ceribandinê ye ji {site}. Ger tu wê dixwînî, HAX dikare e-nameyê bişîne."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Jūsu pierakstīšanās saite: {site}",
+    "lines": [
+      "Kāds lūdza pierakstīties vietnē {site} kā {user}. Ja tas bijāt jūs, atveriet šo saiti:",
+      "{link}",
+      "Tā darbojas vienu reizi un {minutes} minūtes. Kādu laiku pēc tam sadaļā “Mani iestatījumi” varat iestatīt jaunu paroli vai mainīt piekļuves atslēgas.",
+      "Ja jūs to nelūdzāt, varat ignorēt šo ziņojumu. Nekas nemainās, kamēr saite nav atvērta."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ir jūsu kods vietnei {site}",
+    "lines": [
+      "Ievadiet šo kodu sadaļā “Mani iestatījumi”, lai apstiprinātu šo e-pasta adresi lietotājam {user} vietnē {site}:",
+      "{code}",
+      "Tas darbojas {minutes} minūtes. Pēc apstiprināšanas pierakstīšanās saites var sūtīt šurp.",
+      "Ja jūs to nelūdzāt, varat ignorēt šo ziņojumu."
+    ]
+  },
+  "test": {
+    "subject": "Testa ziņojums no {site}",
+    "lines": [
+      "Šis ir testa ziņojums no {site}. Ja jūs to lasāt, HAX var sūtīt e-pastu."
+    ]
+  }
+}

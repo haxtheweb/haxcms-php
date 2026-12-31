@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Jūsų prisijungimo nuoroda: {site}",
+    "lines": [
+      "Kažkas paprašė prisijungti prie {site} kaip {user}. Jei tai buvote jūs, atidarykite šią nuorodą:",
+      "{link}",
+      "Ji veikia vieną kartą, {minutes} min. Kurį laiką po to galite nustatyti naują slaptažodį arba pakeisti prieigos raktus skiltyje „Mano nustatymai“.",
+      "Jei to neprašėte, galite nekreipti dėmesio į šį laišką. Niekas nesikeičia, kol nuoroda neatidaroma."
+    ]
+  },
+  "verify": {
+    "subject": "{code} – jūsų kodas: {site}",
+    "lines": [
+      "Įveskite šį kodą skiltyje „Mano nustatymai“, kad patvirtintumėte šį {user} el. pašto adresą svetainėje {site}:",
+      "{code}",
+      "Jis veikia {minutes} min. Patvirtinus, prisijungimo nuorodas bus galima siųsti čia.",
+      "Jei to neprašėte, galite nekreipti dėmesio į šį laišką."
+    ]
+  },
+  "test": {
+    "subject": "Bandomasis laiškas iš {site}",
+    "lines": [
+      "Tai bandomasis laiškas iš {site}. Jei jį skaitote, HAX gali siųsti el. laiškus."
+    ]
+  }
+}

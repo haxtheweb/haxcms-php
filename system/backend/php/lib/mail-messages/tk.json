@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site} üçin giriş baglanyşygyňyz",
+    "lines": [
+      "Kimdir biri {site} saýtyna {user} hökmünde girmegi sorady. Bu siz bolsaňyz, şu baglanyşygy açyň:",
+      "{link}",
+      "Ol bir gezek we {minutes} minut işleýär. Şondan soň biraz wagtlap Meniň sazlamalarym bölüminde täze parol goýup ýa-da giriş açarlaryňyzy üýtgedip bilersiňiz.",
+      "Muny soramadyk bolsaňyz, bu hata üns bermän bilersiňiz. Baglanyşyk açylmasa, hiç zat üýtgemez."
+    ]
+  },
+  "verify": {
+    "subject": "{code} – {site} üçin koduňyz",
+    "lines": [
+      "{site} saýtynda {user} üçin bu e-poçta salgysyny tassyklamak üçin şu kody Meniň sazlamalarym bölümine giriziň:",
+      "{code}",
+      "Ol {minutes} minut işleýär. Tassyklanandan soň giriş baglanyşyklary şu ýere iberilip bilner.",
+      "Muny soramadyk bolsaňyz, bu hata üns bermän bilersiňiz."
+    ]
+  },
+  "test": {
+    "subject": "{site} saýtyndan synag haty",
+    "lines": [
+      "Bu {site} saýtyndan synag haty. Ony okaýan bolsaňyz, HAX e-poçta iberip bilýär."
+    ]
+  }
+}

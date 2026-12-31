@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ulalo wanu wolowera ku {site}",
+    "lines": [
+      "Wina wapempha kulowa mu {site} ngati {user}. Ngati munali inu, tsegulani ulalo uwu:",
+      "{link}",
+      "Umagwira ntchito kamodzi, kwa mphindi {minutes}. Kwa kanthawi pambuyo pake mutha kuika mawu achinsinsi atsopano kapena kusintha makiyi anu olowera mu Zokonda zanga.",
+      "Ngati simunapemphe izi, mutha kunyalanyaza uthengawu. Palibe chosintha ngati ulalo sunatsegulidwe."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ndi khodi yanu ya {site}",
+    "lines": [
+      "Lowetsani khodi iyi mu Zokonda zanga kuti mutsimikizire adiresi ya imelo iyi ya {user} pa {site}:",
+      "{code}",
+      "Imagwira ntchito kwa mphindi {minutes}. Ikatsimikizika, maulalo olowera atha kutumizidwa kuno.",
+      "Ngati simunapemphe izi, mutha kunyalanyaza uthengawu."
+    ]
+  },
+  "test": {
+    "subject": "Uthenga woyesa wochokera ku {site}",
+    "lines": [
+      "Uwu ndi uthenga woyesa wochokera ku {site}. Ngati mukuwerenga, HAX ikhoza kutumiza imelo."
+    ]
+  }
+}

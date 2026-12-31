@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Geessituu seensa keessanii kan {site}",
+    "lines": [
+      "Namni tokko akka {user}tti {site} seenuuf gaafateera. Isin yoo ta'e, geessituu kana banaa:",
+      "{link}",
+      "Al tokko qofa, daqiiqaa {minutes}f hojjeta. Sana booda yeroo muraasaaf Qindaa'ina koo keessatti jecha darbii haaraa kaa'uu yookaan furtuulee seensaa jijjiiruu dandeessu.",
+      "Yoo kana hin gaafanne ta'e, ergaa kana dhiisuu dandeessu. Geessituun yoo hin banamne wanti jijjiiramu hin jiru."
+    ]
+  },
+  "verify": {
+    "subject": "{code} koodii keessan kan {site} ti",
+    "lines": [
+      "Teessoo imeelii kana {user}f {site} irratti mirkaneessuuf koodii kana Qindaa'ina koo keessatti galchaa:",
+      "{code}",
+      "Daqiiqaa {minutes}f hojjeta. Erga mirkanaa'ee booda geessituuwwan seensaa asitti ergamuu danda'u.",
+      "Yoo kana hin gaafanne ta'e, ergaa kana dhiisuu dandeessu."
+    ]
+  },
+  "test": {
+    "subject": "Ergaa yaalii {site} irraa",
+    "lines": [
+      "Kun ergaa yaalii {site} irraa ti. Yoo dubbisaa jirtan, HAX imeelii erguu danda'a."
+    ]
+  }
+}

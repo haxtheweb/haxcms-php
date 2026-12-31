@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ìjápọ̀ ìwọlé rẹ fún {site}",
+    "lines": [
+      "Ẹnìkan béèrè láti wọlé sí {site} gẹ́gẹ́ bí {user}. Bí ó bá jẹ́ ìwọ, ṣí ìjápọ̀ yìí:",
+      "{link}",
+      "Ó ń ṣiṣẹ́ lẹ́ẹ̀kan, fún ìṣẹ́jú {minutes}. Fún ìgbà díẹ̀ lẹ́yìn náà o lè ṣètò ọ̀rọ̀ aṣínà tuntun tàbí yí àwọn kọ́kọ́rọ́ ìwọlé rẹ padà ní Àwọn ètò mi.",
+      "Bí o kò bá béèrè èyí, o lè fojú fo ìfiránṣẹ́ yìí. Kò sí ohun tí yóò yí padà àyàfi tí a bá ṣí ìjápọ̀ náà."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ni kóòdù rẹ fún {site}",
+    "lines": [
+      "Tẹ kóòdù yìí sínú Àwọn ètò mi láti fìdí àdírẹ́sì ímeèlì yìí múlẹ̀ fún {user} lórí {site}:",
+      "{code}",
+      "Ó ń ṣiṣẹ́ fún ìṣẹ́jú {minutes}. Lẹ́yìn ìfìdímúlẹ̀, a lè fi àwọn ìjápọ̀ ìwọlé ránṣẹ́ síbí.",
+      "Bí o kò bá béèrè èyí, o lè fojú fo ìfiránṣẹ́ yìí."
+    ]
+  },
+  "test": {
+    "subject": "Ìfiránṣẹ́ ìdánwò láti {site}",
+    "lines": [
+      "Ìfiránṣẹ́ ìdánwò láti {site} ni èyí. Bí o bá ń kà á, HAX lè fi ímeèlì ránṣẹ́."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Nde joaju reike hag̃ua {site}-pe",
+    "lines": [
+      "Oĩ ojeruréva oike {site}-pe {user} ramo. Nde ramo, embojuruja ko joaju:",
+      "{link}",
+      "Peteĩ jey añónte omba'apo, {minutes} aravo'i pukukue. Upe rire sapy'ami ikatu remoĩ ñe'ẽñemi pyahu térã remoambue nde llave jeike rehegua Che ñemboheko-pe.",
+      "Nderejeruréiramo ko mba'e, ikatu nderehechái ko marandu. Mba'eve noñemoambuéi noñembojurujái ramo joaju."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ha'e nde código {site} peg̃uarã",
+    "lines": [
+      "Emoinge ko código Che ñemboheko-pe remoañete hag̃ua ko correo {user} mba'éva {site}-pe:",
+      "{code}",
+      "Omba'apo {minutes} aravo'i. Oñemoañete rire, ikatu oñemondo ápe umi joaju jeikerã.",
+      "Nderejeruréiramo ko mba'e, ikatu nderehechái ko marandu."
+    ]
+  },
+  "test": {
+    "subject": "Marandu ñeha'ãrã {site} guive",
+    "lines": [
+      "Kóva ha'e marandu ñeha'ãrã {site} guive. Remoñe'ẽramo, HAX ikatu omondo correo."
+    ]
+  }
+}

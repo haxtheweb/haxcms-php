@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "El vostre enllaç per entrar a {site}",
+    "lines": [
+      "Algú ha demanat entrar a {site} com a {user}. Si heu estat vós, obriu aquest enllaç:",
+      "{link}",
+      "Funciona una sola vegada, i durant {minutes} minuts. Durant una estona després podeu posar una contrasenya nova o canviar les claus d'accés a La meva configuració.",
+      "Si no ho heu demanat, podeu ignorar aquest missatge. No canvia res si no s'obre l'enllaç."
+    ]
+  },
+  "verify": {
+    "subject": "{code} és el vostre codi per a {site}",
+    "lines": [
+      "Introduïu aquest codi a La meva configuració per confirmar aquesta adreça de correu per a {user} a {site}:",
+      "{code}",
+      "Funciona durant {minutes} minuts. Un cop confirmada, s'hi podran enviar enllaços per entrar.",
+      "Si no ho heu demanat, podeu ignorar aquest missatge."
+    ]
+  },
+  "test": {
+    "subject": "Missatge de prova de {site}",
+    "lines": [
+      "Aquest és un missatge de prova de {site}. Si el llegiu, HAX pot enviar correu."
+    ]
+  }
+}

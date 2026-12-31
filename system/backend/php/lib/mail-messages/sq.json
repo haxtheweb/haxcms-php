@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Lidhja juaj e hyrjes në {site}",
+    "lines": [
+      "Dikush kërkoi të hyjë në {site} si {user}. Nëse ishit ju, hapeni këtë lidhje:",
+      "{link}",
+      "Funksionon një herë, për {minutes} minuta. Për pak kohë pas kësaj mund të vendosni një fjalëkalim të ri ose të ndryshoni çelësat e hyrjes te Cilësimet e mia.",
+      "Nëse nuk e kërkuat këtë, mund ta shpërfillni këtë mesazh. Asgjë nuk ndryshon nëse lidhja nuk hapet."
+    ]
+  },
+  "verify": {
+    "subject": "{code} është kodi juaj për {site}",
+    "lines": [
+      "Shkruani këtë kod te Cilësimet e mia për të konfirmuar këtë adresë email-i për {user} në {site}:",
+      "{code}",
+      "Funksionon për {minutes} minuta. Pasi të konfirmohet, lidhjet e hyrjes mund të dërgohen këtu.",
+      "Nëse nuk e kërkuat këtë, mund ta shpërfillni këtë mesazh."
+    ]
+  },
+  "test": {
+    "subject": "Mesazh prove nga {site}",
+    "lines": [
+      "Ky është një mesazh prove nga {site}. Nëse po e lexoni, HAX mund të dërgojë email."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Títt innritanarleinki til {site}",
+    "lines": [
+      "Onkur bað um at rita inn á {site} sum {user}. Var tað tú, so lat hetta leinkið upp:",
+      "{link}",
+      "Tað riggar eina ferð og í {minutes} minuttir. Eina løtu aftaná kanst tú velja nýtt loyniorð ella broyta atgongdarlyklarnar undir Mínar stillingar.",
+      "Hevur tú ikki biðið um hetta, kanst tú lata vera við at gera nakað. Einki broytist, um leinkið ikki verður latið upp."
+    ]
+  },
+  "verify": {
+    "subject": "{code} er tín kota til {site}",
+    "lines": [
+      "Skriva hesa kotuna í Mínar stillingar fyri at vátta hesa teldupostadressuna hjá {user} á {site}:",
+      "{code}",
+      "Hon riggar í {minutes} minuttir. Tá ið hon er váttað, kunnu innritanarleinki sendast higar.",
+      "Hevur tú ikki biðið um hetta, kanst tú lata vera við at gera nakað."
+    ]
+  },
+  "test": {
+    "subject": "Royndarboð frá {site}",
+    "lines": [
+      "Hetta eru royndarboð frá {site}. Lesur tú tey, kann HAX senda teldupost."
+    ]
+  }
+}
