@@ -575,6 +575,75 @@ class HAXCMSSiteManagedFilesTest extends TestCase
         $this->assertFalse($this->site->maybeRefreshManagedFiles());
     }
 
+    // ---- the address written by a refresh a page view starts ----
+    // Security (SEC-HEADERS): a page view can carry any Host, so it never
+    // decides the address written into a site's managed files. Mirrors
+    // haxcms-nodejs test/unit/app-server-multisite.test.cjs.
+
+    private function catalogAddress(): string
+    {
+        $catalog = json_decode(file_get_contents($this->siteDir() . '/.well-known/api-catalog'));
+        return $catalog->linkset[0]->anchor;
+    }
+
+    private function assertNoRequestHost(): void
+    {
+        foreach (array('robots.txt', 'llms.txt', '.well-known/api-catalog', '.well-known/security.txt', '.well-known/ard.json') as $file) {
+            $this->assertStringNotContainsString('elsewhere.example', file_get_contents($this->siteDir() . '/' . $file), $file);
+        }
+    }
+
+    public function testARefreshOnLoadWritesTheSitePathWhenNoAddressIsKnown(): void
+    {
+        $this->useConfig();
+        $this->haxcms->domain = 'https://elsewhere.example';
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertNoRequestHost();
+        $this->assertSame('/' . $this->siteName . '/', $this->catalogAddress());
+    }
+
+    public function testARefreshOnLoadKeepsTheAddressTheFilesHave(): void
+    {
+        $config = $this->useConfig();
+        $address = 'https://real.example/' . $this->siteName . '/';
+        // a save is made by someone signed in, and takes the request's host
+        $this->haxcms->domain = 'https://real.example';
+        $this->site->rebuildManagedFiles();
+        $this->assertSame($address, $this->catalogAddress());
+        ManagedFilesStamp::writeRecord($config, 'site-managed-files-uuid', str_repeat('0', 64), 'done');
+        exec('rm -rf ' . escapeshellarg($config . '/siteData'));
+        $this->haxcms->domain = 'https://elsewhere.example';
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertNoRequestHost();
+        $this->assertSame($address, $this->catalogAddress());
+    }
+
+    public function testTheAddressComesFromRobotsTxtWhenThereIsNoCatalogYet(): void
+    {
+        $this->useConfig();
+        file_put_contents(
+            $this->siteDir() . '/robots.txt',
+            "User-agent: *\nSitemap: https://real.example/" . $this->siteName . "/sitemap.xml\n"
+        );
+        $this->haxcms->domain = 'https://elsewhere.example';
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertNoRequestHost();
+        $this->assertSame('https://real.example/' . $this->siteName . '/', $this->catalogAddress());
+    }
+
+    public function testAnAllowedHostIsUsedOnLoadAndASaveUsesTheRequestHostAfterwards(): void
+    {
+        $this->useConfig();
+        $this->haxcms->domain = 'https://known.example';
+        $this->haxcms->allowedHosts = array('known.example');
+        $this->assertTrue($this->site->maybeRefreshManagedFiles());
+        $this->assertSame('https://known.example/' . $this->siteName . '/', $this->catalogAddress());
+        $this->haxcms->allowedHosts = array();
+        $this->haxcms->domain = 'https://new.example';
+        $this->site->rebuildManagedFiles();
+        $this->assertSame('https://new.example/' . $this->siteName . '/', $this->catalogAddress());
+    }
+
     // ---- rebuildAgentSkills ----
 
     public function testRebuildAgentSkillsCopiesIndexAndSkillMarkdownFiles(): void
@@ -747,8 +816,16 @@ class HAXCMSManagedFilesTestHaxcms extends OperationsTestHaxcms
         return $this->cacheData[$name];
     }
 
+    public $domain = null;
+    public $allowedHosts = array();
+
     public function getDomain()
     {
-        return null;
+        return $this->domain;
+    }
+
+    public function getAllowedHosts()
+    {
+        return $this->allowedHosts;
     }
 }

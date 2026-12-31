@@ -239,18 +239,17 @@ trait OperationsRouteLogin {
       }
       $valid = $GLOBALS['HAXCMS']->validateJWT(false);
       if ($valid) {
-        // Security (SEC-SESSION): reissue under the token's own user as
-        // written (it passed validateUser); the machine-name form is not a
-        // user name and would be refused on the next request
-        $tokenUser = method_exists($GLOBALS['HAXCMS'], 'getAuthenticatedUserName')
-          ? $GLOBALS['HAXCMS']->getAuthenticatedUserName(TRUE)
-          : null;
-        if (!is_string($tokenUser) || $tokenUser === '') {
-          $tokenUser = $GLOBALS['HAXCMS']->getActiveUserName();
-        }
+        // Security (SEC-SESSION): answer the token that was checked, unchanged.
+        // A new one would let an access token outlive a logout or a revoked
+        // refresh session; only session/refresh extends a session. With no
+        // token (the command line, where validateJWT always passes) there is
+        // no session to outlive.
+        $checked = $GLOBALS['HAXCMS']->sessionJwt;
         return array(
           "status" => 200,
-          "jwt" => $GLOBALS['HAXCMS']->getJWT($tokenUser),
+          "jwt" => is_string($checked) && $checked !== ''
+            ? $checked
+            : $GLOBALS['HAXCMS']->getJWT($GLOBALS['HAXCMS']->getActiveUserName()),
         );
       }
       return array(
