@@ -257,6 +257,7 @@ class PluginEnableScopesTest extends TestCase
         $this->writeSitePlugins($root, null);
         $had = $GLOBALS['HAXCMS'] ?? null;
         $as = function ($config) {
+            HAXCMSPluginSystem::reset();
             $GLOBALS['HAXCMS'] = new class ((object) $config) {
                 public $config;
                 public function __construct($config)
@@ -282,7 +283,7 @@ class PluginEnableScopesTest extends TestCase
             foreach ([
                 ['deploymentProfile' => 'self-hosted-multi-site'],
                 ['deploymentProfile' => 'haxiam-managed'],
-                ['deploymentProfile' => 'single-site', 'iam' => true],
+                ['deploymentProfile' => 'single-site', 'iam' => true, 'pluginOverrides' => ['settings' => ['flickr' => ['apiKey' => 'the instance\'s']]]],
                 [],
             ] as $config) {
                 $as($config);
