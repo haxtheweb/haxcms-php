@@ -73,6 +73,24 @@ trait OperationsRouteSaveNodeDetails {
           )
         );
       }
+      // the same refusals as a page save by its values (ItemSave.php), before
+      // anything changes: no parent that loses the page, no address used twice
+      $details = $this->params['node']['details'] ?? array();
+      try {
+        if ($operation === 'setParent') {
+          ItemSave::checkParent($site->manifest->items, $page, !empty($details['parent']) ? $details['parent'] : null);
+        }
+        if ($operation === 'setSlug' && !empty($details['slug'])) {
+          ItemSave::checkSlug(
+            $site->manifest->items,
+            $page,
+            HAXCMSSite::reserveSlugRoutes($GLOBALS['HAXCMS']->generateSlugName($details['slug']))
+          );
+        }
+      }
+      catch (ItemSaveException $e) {
+        return $e->failure();
+      }
       // DRAFT plugin platform: a change to a page's details is a page save; a veto refuses it before it is applied
       include_once __DIR__ . '/../plugins/HAXCMSPluginSystem.php';
       $pluginRecord = json_decode(json_encode($page), true);

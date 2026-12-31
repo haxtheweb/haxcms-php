@@ -9,7 +9,7 @@ require_once __DIR__ . '/OperationsTestHaxcms.php';
  * OperationsNodeOpsTest; this file drives the REST of the switch:
  *
  *   - structural ops: moveUp, indent, outdent, setParent (incl. empty-string
- *     and nonexistent parent ids) with the REAL pathauto slug cascade
+ *     and refused parent ids) with the REAL pathauto slug cascade
  *     (settings.pathauto = true in the fixture, one child with
  *     overridePathauto so the cascade skips it)
  *   - field ops: setDescription / setTags / setIcon / setImage+setMedia /
@@ -432,16 +432,27 @@ class OperationsSaveNodeDetailsTest extends TestCase
         $this->assertSame(0, (int) $byId['item-c']->indent);
     }
 
-    public function testSetParentWithUnknownParentFallsBackToIndentOne(): void
+    public function testSetParentRefusesAParentThatWouldLoseThePage(): void
     {
-        $result = $this->runOperation('item-c', array(
-            'operation' => 'setParent',
-            'parent' => 'ghost-parent',
-            'order' => 3,
-        ));
-        $this->assertSame(200, $result['status']);
-        $this->assertSame('ghost-parent', $result['data']->parent);
-        $this->assertSame(1, (int) $result['data']->indent);
+        $before = json_encode($this->persistedById());
+        // not in the site, the page itself, a page below it
+        foreach (array(array('item-c', 'ghost-parent'), array('item-a', 'item-a'), array('item-a', 'item-c')) as $move) {
+            $result = $this->runOperation($move[0], array('operation' => 'setParent', 'parent' => $move[1]));
+            $this->assertSame(400, $result['__failed']['status'], $move[1]);
+        }
+        $this->assertSame($before, json_encode($this->persistedById()));
+    }
+
+    public function testSetSlugRefusesAnAddressAnotherPageHas(): void
+    {
+        $before = $this->persistedById();
+        $result = $this->runOperation('item-a', array('operation' => 'setSlug', 'slug' => $before['item-b']->slug));
+        $this->assertSame(409, $result['__failed']['status']);
+        $this->assertSame('Another page already has this address', $result['__failed']['message']);
+        $this->assertSame($before['item-a']->slug, $this->persistedById()['item-a']->slug);
+        // its own address is not another page's
+        $same = $this->runOperation('item-a', array('operation' => 'setSlug', 'slug' => $before['item-a']->slug));
+        $this->assertSame(200, $same['status']);
     }
 
     // =========================================================================
