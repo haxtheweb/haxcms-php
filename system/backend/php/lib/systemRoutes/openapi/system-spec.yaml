@@ -290,7 +290,8 @@ paths:
         answer is always the same 202, so it does not say whether there is such
         an account. The link is only in the message, never in the answer. 404
         where no link can be sent: mail is not set up, no account has a
-        confirmed address, or links are turned off.
+        confirmed address, or links are turned off. The message is written in
+        the first language of Accept-Language that HAXcms has, else English.
       security: []
       requestBody:
         required: true
@@ -2590,7 +2591,8 @@ paths:
       summary: Send a test message
       description: >
         Goes to the signed-in account's confirmed address, or to the From
-        address; the request can not name one.
+        address; the request can not name one. It is written in the first
+        language of Accept-Language that HAXcms has, else English.
       security:
         - bearerAuth: []
           userTokenHeader: []

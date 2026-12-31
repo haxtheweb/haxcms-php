@@ -117,6 +117,9 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password>   # site fold
   address out or write nothing, since a made-up one would lead nowhere. Set
   `HAXCMS_SITES_PATH` too when sites aren't served under `/sites/`.
 
+## Email
+Sign-in links, and plugins that write to a site's owner, need a mail server. [EMAIL.md](EMAIL.md) says how to set one up, and which DNS records (SPF, DKIM and DMARC) keep messages out of spam.
+
 ## Upgrading
 
 The admin panel's **Status** page tells you when a newer release or a security fix is out, and shows the steps for your kind of install. HAXcms never updates itself from the web server. Upgrades run from a shell, as the user who owns the files:

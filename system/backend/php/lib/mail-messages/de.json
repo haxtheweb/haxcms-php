@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ihr Anmeldelink für {site}",
+    "lines": [
+      "Jemand möchte sich bei {site} als {user} anmelden. Wenn Sie das waren, öffnen Sie diesen Link:",
+      "{link}",
+      "Er funktioniert einmal und {minutes} Minuten lang. Danach können Sie eine Zeit lang unter Meine Einstellungen ein neues Passwort festlegen oder Ihre Passkeys ändern.",
+      "Wenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren. Es ändert sich nichts, solange der Link nicht geöffnet wird."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ist Ihr Code für {site}",
+    "lines": [
+      "Geben Sie diesen Code unter Meine Einstellungen ein, um diese E-Mail-Adresse für {user} auf {site} zu bestätigen:",
+      "{code}",
+      "Er gilt {minutes} Minuten. Nach der Bestätigung können Anmeldelinks hierher geschickt werden.",
+      "Wenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren."
+    ]
+  },
+  "test": {
+    "subject": "Testnachricht von {site}",
+    "lines": [
+      "Dies ist eine Testnachricht von {site}. Wenn Sie sie lesen, kann HAX E-Mails senden."
+    ]
+  }
+}

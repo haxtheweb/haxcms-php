@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Njikọ nbanye gị maka {site}",
+    "lines": [
+      "Onye rịọrọ ịbanye na {site} dị ka {user}. Ọ bụrụ na ọ bụ gị, mepee njikọ a:",
+      "{link}",
+      "Ọ na-arụ ọrụ otu ugboro, ruo nkeji {minutes}. Nwa oge mgbe nke ahụ gasịrị, ị nwere ike itinye okwuntughe ọhụrụ ma ọ bụ gbanwee igodo nbanye gị na Ntọala m.",
+      "Ọ bụrụ na ị rịọghị nke a, ị nwere ike ileghara ozi a anya. Ọ dịghị ihe na-agbanwe ma ọ bụrụ na emepeghị njikọ ahụ."
+    ]
+  },
+  "verify": {
+    "subject": "{code} bụ koodu gị maka {site}",
+    "lines": [
+      "Tinye koodu a na Ntọala m iji kwado adreesị email a maka {user} na {site}:",
+      "{code}",
+      "Ọ na-arụ ọrụ nkeji {minutes}. Mgbe akwadoro ya, enwere ike izipu njikọ nbanye ebe a.",
+      "Ọ bụrụ na ị rịọghị nke a, ị nwere ike ileghara ozi a anya."
+    ]
+  },
+  "test": {
+    "subject": "Ozi nnwale sitere na {site}",
+    "lines": [
+      "Nke a bụ ozi nnwale sitere na {site}. Ọ bụrụ na ị na-agụ ya, HAX nwere ike izipu email."
+    ]
+  }
+}

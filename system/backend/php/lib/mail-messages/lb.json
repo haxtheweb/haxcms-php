@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ären Umeldlink fir {site}",
+    "lines": [
+      "Iergendeen huet gefrot, sech op {site} als {user} unzemellen. Wann Dir dat waart, maacht dëse Link op:",
+      "{link}",
+      "E funktionéiert eemol a fir {minutes} Minutten. Eng Zäit laang duerno kënnt Dir ënner Meng Astellungen en neit Passwuert setzen oder Är Passkeys änneren.",
+      "Wann Dir dat net gefrot hutt, kënnt Dir dëse Message ignoréieren. Et ännert sech näischt, wann de Link net opgemaach gëtt."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ass Äre Code fir {site}",
+    "lines": [
+      "Gitt dëse Code ënner Meng Astellungen an, fir dës E-Mail-Adress fir {user} op {site} ze bestätegen:",
+      "{code}",
+      "E funktionéiert {minutes} Minutten. Wann d'Adress bestätegt ass, kënnen Umeldlinken heihi geschéckt ginn.",
+      "Wann Dir dat net gefrot hutt, kënnt Dir dëse Message ignoréieren."
+    ]
+  },
+  "test": {
+    "subject": "Testmessage vu {site}",
+    "lines": [
+      "Dëst ass en Testmessage vu {site}. Wann Dir e liest, kann HAX E-Maile schécken."
+    ]
+  }
+}

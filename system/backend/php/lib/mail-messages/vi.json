@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Liên kết đăng nhập của bạn vào {site}",
+    "lines": [
+      "Có người yêu cầu đăng nhập vào {site} với tên {user}. Nếu đó là bạn, hãy mở liên kết này:",
+      "{link}",
+      "Liên kết dùng được một lần, trong {minutes} phút. Một lúc sau đó bạn vẫn có thể đặt mật khẩu mới hoặc đổi khóa truy cập trong Cài đặt của tôi.",
+      "Nếu bạn không yêu cầu, bạn có thể bỏ qua thư này. Không có gì thay đổi nếu liên kết không được mở."
+    ]
+  },
+  "verify": {
+    "subject": "{code} là mã của bạn cho {site}",
+    "lines": [
+      "Nhập mã này trong Cài đặt của tôi để xác nhận địa chỉ email này cho {user} trên {site}:",
+      "{code}",
+      "Mã dùng được trong {minutes} phút. Sau khi xác nhận, liên kết đăng nhập có thể được gửi đến đây.",
+      "Nếu bạn không yêu cầu, bạn có thể bỏ qua thư này."
+    ]
+  },
+  "test": {
+    "subject": "Thư thử từ {site}",
+    "lines": [
+      "Đây là thư thử từ {site}. Nếu bạn đang đọc thư này, HAX có thể gửi email."
+    ]
+  }
+}

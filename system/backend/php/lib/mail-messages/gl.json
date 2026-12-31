@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "A túa ligazón para entrar en {site}",
+    "lines": [
+      "Alguén pediu entrar en {site} como {user}. Se fuches ti, abre esta ligazón:",
+      "{link}",
+      "Funciona unha soa vez e durante {minutes} minutos. Durante un anaco despois podes poñer un contrasinal novo ou cambiar as túas chaves de acceso en A miña configuración.",
+      "Se non pediches isto, podes ignorar esta mensaxe. Nada cambia se non se abre a ligazón."
+    ]
+  },
+  "verify": {
+    "subject": "{code} é o teu código para {site}",
+    "lines": [
+      "Escribe este código en A miña configuración para confirmar este enderezo de correo de {user} en {site}:",
+      "{code}",
+      "Funciona durante {minutes} minutos. Unha vez confirmado, as ligazóns para entrar pódense enviar aquí.",
+      "Se non pediches isto, podes ignorar esta mensaxe."
+    ]
+  },
+  "test": {
+    "subject": "Mensaxe de proba de {site}",
+    "lines": [
+      "Esta é unha mensaxe de proba de {site}. Se a estás a ler, HAX pode enviar correo."
+    ]
+  }
+}

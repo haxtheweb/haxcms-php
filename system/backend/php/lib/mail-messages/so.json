@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Xiriirkaaga gelitaanka ee {site}",
+    "lines": [
+      "Qof ayaa codsaday inuu u galo {site} isagoo ah {user}. Haddii uu adiga ahaa, fur xiriirkan:",
+      "{link}",
+      "Hal mar ayuu shaqeeyaa, muddo {minutes} daqiiqo ah. In yar ka dib waxaad Dejintayda ka dejin kartaa furaha sirta cusub ama ka beddeli kartaa furayaasha gelitaanka.",
+      "Haddii aadan tan codsan, waad iska indho tiri kartaa fariintan. Waxba isma beddelaan haddii aan xiriirka la furin."
+    ]
+  },
+  "verify": {
+    "subject": "{code} waa koodhkaaga {site}",
+    "lines": [
+      "Geli koodhkan Dejintayda si aad u xaqiijiso cinwaanka iimaylkan ee {user} ee {site}:",
+      "{code}",
+      "Wuxuu shaqeeyaa {minutes} daqiiqo. Marka la xaqiijiyo, xiriirrada gelitaanka halkan ayaa loo soo diri karaa.",
+      "Haddii aadan tan codsan, waad iska indho tiri kartaa fariintan."
+    ]
+  },
+  "test": {
+    "subject": "Fariin tijaabo ah oo ka timid {site}",
+    "lines": [
+      "Tani waa fariin tijaabo ah oo ka timid {site}. Haddii aad akhrinayso, HAX wuu diri karaa iimayl."
+    ]
+  }
+}

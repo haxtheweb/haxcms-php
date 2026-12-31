@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site} üçün giriş keçidiniz",
+    "lines": [
+      "Kimsə {site} saytına {user} kimi daxil olmaq istədi. Bu siz idinizsə, bu keçidi açın:",
+      "{link}",
+      "Bir dəfə və {minutes} dəqiqə işləyir. Bundan sonra bir müddət Mənim ayarlarım bölməsində yeni parol təyin edə və ya keçid açarlarınızı dəyişə bilərsiniz.",
+      "Bunu siz istəməmisinizsə, bu mesaja əhəmiyyət verməyə bilərsiniz. Keçid açılmasa, heç nə dəyişmir."
+    ]
+  },
+  "verify": {
+    "subject": "{code}: {site} üçün kodunuz",
+    "lines": [
+      "{site} saytında {user} üçün bu e-poçt ünvanını təsdiqləmək üçün bu kodu Mənim ayarlarım bölməsinə daxil edin:",
+      "{code}",
+      "{minutes} dəqiqə işləyir. Təsdiqləndikdən sonra giriş keçidləri bura göndərilə bilər.",
+      "Bunu siz istəməmisinizsə, bu mesaja əhəmiyyət verməyə bilərsiniz."
+    ]
+  },
+  "test": {
+    "subject": "{site} saytından sınaq mesajı",
+    "lines": [
+      "Bu, {site} saytından sınaq mesajıdır. Bunu oxuyursunuzsa, HAX e-poçt göndərə bilir."
+    ]
+  }
+}

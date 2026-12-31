@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Votre lien de connexion à {site}",
+    "lines": [
+      "Quelqu'un a demandé à se connecter à {site} en tant que {user}. Si c'était vous, ouvrez ce lien :",
+      "{link}",
+      "Il fonctionne une seule fois, pendant {minutes} minutes. Pendant un moment ensuite, vous pouvez choisir un nouveau mot de passe ou modifier vos clés d'accès dans Mes paramètres.",
+      "Si vous n'avez rien demandé, vous pouvez ignorer ce message. Rien ne change tant que le lien n'est pas ouvert."
+    ]
+  },
+  "verify": {
+    "subject": "{code} est votre code pour {site}",
+    "lines": [
+      "Saisissez ce code dans Mes paramètres pour confirmer cette adresse e-mail pour {user} sur {site} :",
+      "{code}",
+      "Il fonctionne pendant {minutes} minutes. Une fois l'adresse confirmée, les liens de connexion peuvent être envoyés ici.",
+      "Si vous n'avez rien demandé, vous pouvez ignorer ce message."
+    ]
+  },
+  "test": {
+    "subject": "Message de test de {site}",
+    "lines": [
+      "Ceci est un message de test de {site}. Si vous le lisez, HAX peut envoyer des e-mails."
+    ]
+  }
+}

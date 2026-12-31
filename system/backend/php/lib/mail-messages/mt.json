@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Il-link tad-dħul tiegħek għal {site}",
+    "lines": [
+      "Xi ħadd talab li jidħol f'{site} bħala {user}. Jekk kont int, iftaħ din il-link:",
+      "{link}",
+      "Taħdem darba biss, u għal {minutes} minuti. Għal ftit wara tista' tissettja password ġdida jew tibdel il-passkeys tiegħek f'L-Issettjar Tiegħi.",
+      "Jekk ma tlabtx dan, tista' tinjora dan il-messaġġ. Xejn ma jinbidel jekk il-link ma tinfetaħx."
+    ]
+  },
+  "verify": {
+    "subject": "{code} huwa l-kodiċi tiegħek għal {site}",
+    "lines": [
+      "Daħħal dan il-kodiċi f'L-Issettjar Tiegħi biex tikkonferma dan l-indirizz tal-email għal {user} fuq {site}:",
+      "{code}",
+      "Jaħdem għal {minutes} minuti. Ladarba jiġi kkonfermat, il-links tad-dħul jistgħu jintbagħtu hawn.",
+      "Jekk ma tlabtx dan, tista' tinjora dan il-messaġġ."
+    ]
+  },
+  "test": {
+    "subject": "Messaġġ tat-test minn {site}",
+    "lines": [
+      "Dan huwa messaġġ tat-test minn {site}. Jekk qed taqrah, HAX jista' jibgħat l-email."
+    ]
+  }
+}

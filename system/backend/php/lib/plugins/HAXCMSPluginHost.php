@@ -561,6 +561,11 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
     {
         return $this->mailService ? (string) call_user_func($this->mailService['base'], $this->site['name'] ?? null) : parent::mailBase();
     }
+    public function localeCode($lang)
+    {
+        include_once __DIR__ . '/HAXCMSPluginLocales.php';
+        return HAXCMSPluginLocales::localeCode($lang);
+    }
     public function deliverMail($message)
     {
         if ($this->mailService) {

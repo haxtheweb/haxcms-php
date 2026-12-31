@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site} uchun kirish havolangiz",
+    "lines": [
+      "Kimdir {site} saytiga {user} sifatida kirishni so'radi. Bu siz bo'lsangiz, ushbu havolani oching:",
+      "{link}",
+      "U bir marta va {minutes} daqiqa ishlaydi. Shundan so'ng bir oz vaqt Mening sozlamalarim bo'limida yangi parol o'rnatishingiz yoki kirish kalitlaringizni o'zgartirishingiz mumkin.",
+      "Buni so'ramagan bo'lsangiz, bu xabarga e'tibor bermasangiz ham bo'ladi. Havola ochilmasa, hech narsa o'zgarmaydi."
+    ]
+  },
+  "verify": {
+    "subject": "{code} — {site} uchun kodingiz",
+    "lines": [
+      "{site} saytida {user} uchun ushbu pochta manzilini tasdiqlash uchun bu kodni Mening sozlamalarim bo'limiga kiriting:",
+      "{code}",
+      "U {minutes} daqiqa ishlaydi. Tasdiqlangach, kirish havolalari shu yerga yuborilishi mumkin.",
+      "Buni so'ramagan bo'lsangiz, bu xabarga e'tibor bermasangiz ham bo'ladi."
+    ]
+  },
+  "test": {
+    "subject": "{site} saytidan sinov xabari",
+    "lines": [
+      "Bu {site} saytidan sinov xabari. Uni o'qiyotgan bo'lsangiz, HAX pochta yubora oladi."
+    ]
+  }
+}

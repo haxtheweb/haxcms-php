@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site} gunean sartzeko esteka",
+    "lines": [
+      "Norbaitek {site} gunean {user} gisa sartzea eskatu du. Zu izan bazara, ireki esteka hau:",
+      "{link}",
+      "Behin bakarrik balio du, eta {minutes} minutuz. Ondoren, tarte batez, pasahitz berria jar dezakezu edo sarbide-gakoak alda ditzakezu Nire ezarpenak atalean.",
+      "Ez baduzu hau eskatu, mezu hau alde batera utz dezakezu. Esteka irekitzen ez bada, ez da ezer aldatzen."
+    ]
+  },
+  "verify": {
+    "subject": "{code} da {site} gunerako zure kodea",
+    "lines": [
+      "Idatzi kode hau Nire ezarpenak atalean, {site} guneko {user} erabiltzailearen helbide elektroniko hau berresteko:",
+      "{code}",
+      "{minutes} minutuz balio du. Berretsi ondoren, sartzeko estekak hona bidal daitezke.",
+      "Ez baduzu hau eskatu, mezu hau alde batera utz dezakezu."
+    ]
+  },
+  "test": {
+    "subject": "{site} gunearen proba-mezua",
+    "lines": [
+      "{site} gunearen proba-mezu bat da hau. Irakurtzen ari bazara, HAXek posta bidal dezake."
+    ]
+  }
+}

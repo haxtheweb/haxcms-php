@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Ikhonkco lakho lokungena ku-{site}",
+    "lines": [
+      "Kukho umntu ocele ukungena ku-{site} njengo-{user}. Ukuba ibinguwe, vula eli khonkco:",
+      "{link}",
+      "Lisebenza kube kanye, imizuzu eyi-{minutes}. Okwethutyana emva koko ungaseta iphasiwedi entsha okanye utshintshe izitshixo zakho zokungena ku-Useto lwam.",
+      "Ukuba awukucelanga oku, ungawutyeshela lo myalezo. Akukho nto itshintshayo ukuba ikhonkco alivulwa."
+    ]
+  },
+  "verify": {
+    "subject": "{code} yikhowudi yakho ye-{site}",
+    "lines": [
+      "Faka le khowudi ku-Useto lwam ukuqinisekisa le dilesi ye-imeyile ka-{user} ku-{site}:",
+      "{code}",
+      "Isebenza imizuzu eyi-{minutes}. Yakuba iqinisekisiwe, amakhonkco okungena angathunyelwa apha.",
+      "Ukuba awukucelanga oku, ungawutyeshela lo myalezo."
+    ]
+  },
+  "test": {
+    "subject": "Umyalezo wovavanyo ovela ku-{site}",
+    "lines": [
+      "Lo ngumyalezo wovavanyo ovela ku-{site}. Ukuba uyawufunda, i-HAX ingathumela i-imeyile."
+    ]
+  }
+}

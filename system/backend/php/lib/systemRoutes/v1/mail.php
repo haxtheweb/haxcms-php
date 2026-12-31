@@ -134,7 +134,7 @@ return function ($context) {
     return haxcmsAccountForSignedIn($context, function ($name, $body) use ($context, $route) {
         if ($route === 'v1/configuration/mail/test') {
             $to = haxcmsMailTestAddress($name);
-            $sent = HAXCMSMail::send($GLOBALS['HAXCMS'], 'test', $to);
+            $sent = HAXCMSMail::send($GLOBALS['HAXCMS'], 'test', $to, array(), HAXCMSMail::requestLanguage());
             return $sent['ok'] ? haxcmsAccountOk(array('sentTo' => $to)) : haxcmsAccountMailFailure($sent['reason']);
         }
         return haxcmsMailSettings(strtoupper((string) $context->method), $name, $body);

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Twój link do logowania w {site}",
+    "lines": [
+      "Ktoś poprosił o zalogowanie się do {site} jako {user}. Jeśli to Ty, otwórz ten link:",
+      "{link}",
+      "Działa jeden raz, przez {minutes} min. Przez pewien czas potem możesz ustawić nowe hasło lub zmienić klucze dostępu w sekcji Moje ustawienia.",
+      "Jeśli to nie była Twoja prośba, możesz zignorować tę wiadomość. Nic się nie zmieni, jeśli link nie zostanie otwarty."
+    ]
+  },
+  "verify": {
+    "subject": "{code} to Twój kod do {site}",
+    "lines": [
+      "Wpisz ten kod w sekcji Moje ustawienia, aby potwierdzić ten adres e-mail dla {user} w {site}:",
+      "{code}",
+      "Działa przez {minutes} min. Po potwierdzeniu linki do logowania będzie można wysyłać tutaj.",
+      "Jeśli to nie była Twoja prośba, możesz zignorować tę wiadomość."
+    ]
+  },
+  "test": {
+    "subject": "Wiadomość testowa z {site}",
+    "lines": [
+      "To jest wiadomość testowa z {site}. Jeśli ją czytasz, HAX może wysyłać e-maile."
+    ]
+  }
+}

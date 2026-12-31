@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Vaš link za prijavu na {site}",
+    "lines": [
+      "Neko je zatražio prijavu na {site} kao {user}. Ako ste to bili vi, otvorite ovaj link:",
+      "{link}",
+      "Radi jednom i to {minutes} minuta. Neko vrijeme nakon toga možete postaviti novu lozinku ili promijeniti pristupne ključeve u odjeljku Moje postavke.",
+      "Ako ovo niste tražili, možete zanemariti ovu poruku. Ništa se ne mijenja dok se link ne otvori."
+    ]
+  },
+  "verify": {
+    "subject": "{code} je vaš kod za {site}",
+    "lines": [
+      "Unesite ovaj kod u Moje postavke da potvrdite ovu adresu e-pošte za {user} na {site}:",
+      "{code}",
+      "Vrijedi {minutes} minuta. Nakon potvrde linkovi za prijavu mogu se slati ovdje.",
+      "Ako ovo niste tražili, možete zanemariti ovu poruku."
+    ]
+  },
+  "test": {
+    "subject": "Probna poruka sa {site}",
+    "lines": [
+      "Ovo je probna poruka sa {site}. Ako je čitate, HAX može slati e-poštu."
+    ]
+  }
+}

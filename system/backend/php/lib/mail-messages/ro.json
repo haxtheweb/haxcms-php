@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Linkul tău de conectare la {site}",
+    "lines": [
+      "Cineva a cerut să se conecteze la {site} ca {user}. Dacă ai fost tu, deschide acest link:",
+      "{link}",
+      "Funcționează o singură dată, timp de {minutes} minute. O vreme după aceea poți seta o parolă nouă sau îți poți schimba cheile de acces în Setările mele.",
+      "Dacă nu ai cerut acest lucru, poți ignora mesajul. Nu se schimbă nimic dacă linkul nu este deschis."
+    ]
+  },
+  "verify": {
+    "subject": "{code} este codul tău pentru {site}",
+    "lines": [
+      "Introdu acest cod în Setările mele pentru a confirma această adresă de e-mail pentru {user} pe {site}:",
+      "{code}",
+      "Funcționează {minutes} minute. După confirmare, linkurile de conectare pot fi trimise aici.",
+      "Dacă nu ai cerut acest lucru, poți ignora mesajul."
+    ]
+  },
+  "test": {
+    "subject": "Mesaj de test de la {site}",
+    "lines": [
+      "Acesta este un mesaj de test de la {site}. Dacă îl citești, HAX poate trimite e-mailuri."
+    ]
+  }
+}

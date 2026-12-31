@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Chinongedzo chako chekupinda mu{site}",
+    "lines": [
+      "Mumwe munhu akumbira kupinda mu{site} sa{user}. Kana wanga uri iwe, vhura chinongedzo ichi:",
+      "{link}",
+      "Chinoshanda kamwe chete, kwemaminitsi {minutes}. Kwechinguva mushure mezvo unogona kuisa pasiwedhi itsva kana kuchinja makiyi ako ekupinda muMarongero Angu.",
+      "Kana usina kukumbira izvi, unogona kufuratira meseji iyi. Hapana chinochinja kana chinongedzo chikasavhurwa."
+    ]
+  },
+  "verify": {
+    "subject": "{code} ndiyo kodhi yako ye{site}",
+    "lines": [
+      "Isa kodhi iyi muMarongero Angu kuti usimbise kero yeemail iyi ya{user} pa{site}:",
+      "{code}",
+      "Inoshanda kwemaminitsi {minutes}. Kana yasimbiswa, zvinongedzo zvekupinda zvinogona kutumirwa pano.",
+      "Kana usina kukumbira izvi, unogona kufuratira meseji iyi."
+    ]
+  },
+  "test": {
+    "subject": "Meseji yekuedza kubva ku{site}",
+    "lines": [
+      "Iyi imeseji yekuedza kubva ku{site}. Kana uri kuiverenga, HAX inogona kutumira email."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "{site}-man yaykunayki t'inki",
+    "lines": [
+      "Pipas {user} hina {site}-man yaykuyta mañakun. Qam karqanki chayqa, kay t'inkita kichariy:",
+      "{link}",
+      "Huk kutillam llamk'an, {minutes} minutukama. Chaymanta huk ratukama Ñuqap churanaykuna-pi musuq yaykuna rimayta churayta utaq yaykuna llavekunata tikrayta atinki.",
+      "Mana kayta mañakurqankichu chayqa, kay willayta saqiylla. Mana t'inki kicharisqa kaptinqa, mana imapas tikrakunchu."
+    ]
+  },
+  "verify": {
+    "subject": "{code} qa {site}-paq codigoykim",
+    "lines": [
+      "Kay codigota Ñuqap churanaykuna-pi qillqay, {site}-pi {user}-pa kay e-chaskin direccionta takyachinaykipaq:",
+      "{code}",
+      "{minutes} minutum llamk'an. Takyachisqa kaptin, yaykuna t'inkikuna kayman apachikunman.",
+      "Mana kayta mañakurqankichu chayqa, kay willayta saqiylla."
+    ]
+  },
+  "test": {
+    "subject": "{site}-manta mallina willay",
+    "lines": [
+      "Kayqa {site}-manta mallina willaymi. Ñawinchachkanki chayqa, HAX e-chaskita apachiyta atin."
+    ]
+  }
+}

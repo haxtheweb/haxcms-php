@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Kirjautumislinkkisi sivustolle {site}",
+    "lines": [
+      "Joku pyysi kirjautumista sivustolle {site} käyttäjänä {user}. Jos se olit sinä, avaa tämä linkki:",
+      "{link}",
+      "Se toimii kerran ja {minutes} minuutin ajan. Jonkin aikaa sen jälkeen voit asettaa uuden salasanan tai vaihtaa pääsyavaimia kohdassa Omat asetukset.",
+      "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Mikään ei muutu, ellei linkkiä avata."
+    ]
+  },
+  "verify": {
+    "subject": "{code} on koodisi sivustolle {site}",
+    "lines": [
+      "Anna tämä koodi kohdassa Omat asetukset vahvistaaksesi tämän sähköpostiosoitteen käyttäjälle {user} sivustolla {site}:",
+      "{code}",
+      "Se toimii {minutes} minuuttia. Vahvistuksen jälkeen kirjautumislinkkejä voidaan lähettää tänne.",
+      "Jos et pyytänyt tätä, voit jättää viestin huomiotta."
+    ]
+  },
+  "test": {
+    "subject": "Testiviesti sivustolta {site}",
+    "lines": [
+      "Tämä on testiviesti sivustolta {site}. Jos luet sitä, HAX voi lähettää sähköpostia."
+    ]
+  }
+}

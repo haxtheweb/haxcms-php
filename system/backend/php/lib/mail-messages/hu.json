@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Bejelentkezési hivatkozás ehhez: {site}",
+    "lines": [
+      "Valaki be szeretne jelentkezni ide: {site}, {user} néven. Ha Ön volt az, nyissa meg ezt a hivatkozást:",
+      "{link}",
+      "Egyszer használható, {minutes} percig. Utána egy ideig új jelszót állíthat be, vagy módosíthatja a hozzáférési kulcsait itt: Saját beállítások.",
+      "Ha nem Ön kérte, ezt az üzenetet figyelmen kívül hagyhatja. Semmi sem változik, amíg a hivatkozást meg nem nyitják."
+    ]
+  },
+  "verify": {
+    "subject": "{code} az Ön kódja ehhez: {site}",
+    "lines": [
+      "Írja be ezt a kódot itt: Saját beállítások, hogy megerősítse {user} e-mail-címét ezen: {site}:",
+      "{code}",
+      "{minutes} percig érvényes. A megerősítés után a bejelentkezési hivatkozások ide küldhetők.",
+      "Ha nem Ön kérte, ezt az üzenetet figyelmen kívül hagyhatja."
+    ]
+  },
+  "test": {
+    "subject": "Tesztüzenet innen: {site}",
+    "lines": [
+      "Ez egy tesztüzenet innen: {site}. Ha ezt olvassa, a HAX tud e-mailt küldeni."
+    ]
+  }
+}

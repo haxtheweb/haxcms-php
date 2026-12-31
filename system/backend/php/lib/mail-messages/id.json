@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Tautan masuk Anda untuk {site}",
+    "lines": [
+      "Seseorang meminta untuk masuk ke {site} sebagai {user}. Jika itu Anda, buka tautan ini:",
+      "{link}",
+      "Tautan ini berfungsi sekali, selama {minutes} menit. Beberapa saat setelahnya Anda dapat membuat kata sandi baru atau mengubah kunci sandi di Pengaturan Saya.",
+      "Jika Anda tidak memintanya, abaikan saja pesan ini. Tidak ada yang berubah kecuali tautan dibuka."
+    ]
+  },
+  "verify": {
+    "subject": "{code} adalah kode Anda untuk {site}",
+    "lines": [
+      "Masukkan kode ini di Pengaturan Saya untuk mengonfirmasi alamat email ini bagi {user} di {site}:",
+      "{code}",
+      "Kode ini berlaku {minutes} menit. Setelah dikonfirmasi, tautan masuk dapat dikirim ke sini.",
+      "Jika Anda tidak memintanya, abaikan saja pesan ini."
+    ]
+  },
+  "test": {
+    "subject": "Pesan uji dari {site}",
+    "lines": [
+      "Ini adalah pesan uji dari {site}. Jika Anda membacanya, HAX dapat mengirim email."
+    ]
+  }
+}

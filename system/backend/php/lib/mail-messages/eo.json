@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Via ensaluta ligilo por {site}",
+    "lines": [
+      "Iu petis ensaluti en {site} kiel {user}. Se tio estis vi, malfermu ĉi tiun ligilon:",
+      "{link}",
+      "Ĝi funkcias unu fojon, dum {minutes} minutoj. Dum iom da tempo poste vi povas agordi novan pasvorton aŭ ŝanĝi viajn pasŝlosilojn sub Miaj agordoj.",
+      "Se vi ne petis tion, vi povas ignori ĉi tiun mesaĝon. Nenio ŝanĝiĝas, se la ligilo ne estas malfermita."
+    ]
+  },
+  "verify": {
+    "subject": "{code} estas via kodo por {site}",
+    "lines": [
+      "Enigu ĉi tiun kodon en Miaj agordoj por konfirmi ĉi tiun retadreson por {user} ĉe {site}:",
+      "{code}",
+      "Ĝi funkcias dum {minutes} minutoj. Post konfirmo, ensalutaj ligiloj povas esti senditaj ĉi tien.",
+      "Se vi ne petis tion, vi povas ignori ĉi tiun mesaĝon."
+    ]
+  },
+  "test": {
+    "subject": "Prova mesaĝo de {site}",
+    "lines": [
+      "Ĉi tio estas prova mesaĝo de {site}. Se vi legas ĝin, HAX povas sendi retpoŝton."
+    ]
+  }
+}

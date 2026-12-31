@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Váš prihlasovací odkaz pre {site}",
+    "lines": [
+      "Niekto požiadal o prihlásenie do {site} ako {user}. Ak ste to boli vy, otvorte tento odkaz:",
+      "{link}",
+      "Funguje raz, počas {minutes} minút. Ešte chvíľu potom si môžete v časti Moje nastavenia nastaviť nové heslo alebo zmeniť prístupové kľúče.",
+      "Ak ste o to nežiadali, môžete túto správu ignorovať. Kým sa odkaz neotvorí, nič sa nezmení."
+    ]
+  },
+  "verify": {
+    "subject": "{code} je váš kód pre {site}",
+    "lines": [
+      "Zadajte tento kód v časti Moje nastavenia a potvrďte túto e-mailovú adresu pre {user} na {site}:",
+      "{code}",
+      "Platí {minutes} minút. Po potvrdení sem možno posielať prihlasovacie odkazy.",
+      "Ak ste o to nežiadali, môžete túto správu ignorovať."
+    ]
+  },
+  "test": {
+    "subject": "Skúšobná správa z {site}",
+    "lines": [
+      "Toto je skúšobná správa z {site}. Ak ju čítate, HAX dokáže posielať e-maily."
+    ]
+  }
+}

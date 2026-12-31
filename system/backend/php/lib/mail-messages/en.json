@@ -1,5 +1,4 @@
 {
-  "$comment": "What HAXcms writes in the mail it sends itself (haxtheweb/issues#3579). Kept identical in haxcms-php (lib/mail-messages.json). {name} is filled in as plain text; a line that is only {link} becomes a link in the HTML part.",
   "signIn": {
     "subject": "Your sign-in link for {site}",
     "lines": [

@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Je inloglink voor {site}",
+    "lines": [
+      "Iemand heeft gevraagd om in te loggen op {site} als {user}. Was jij dat, open dan deze link:",
+      "{link}",
+      "De link werkt één keer, {minutes} minuten lang. Een tijdje daarna kun je onder Mijn instellingen een nieuw wachtwoord instellen of je toegangssleutels wijzigen.",
+      "Heb je hier niet om gevraagd, dan kun je dit bericht negeren. Er verandert niets als de link niet wordt geopend."
+    ]
+  },
+  "verify": {
+    "subject": "{code} is je code voor {site}",
+    "lines": [
+      "Voer deze code in bij Mijn instellingen om dit e-mailadres te bevestigen voor {user} op {site}:",
+      "{code}",
+      "De code werkt {minutes} minuten. Na bevestiging kunnen inloglinks hierheen worden gestuurd.",
+      "Heb je hier niet om gevraagd, dan kun je dit bericht negeren."
+    ]
+  },
+  "test": {
+    "subject": "Testbericht van {site}",
+    "lines": [
+      "Dit is een testbericht van {site}. Als je dit leest, kan HAX e-mail versturen."
+    ]
+  }
+}

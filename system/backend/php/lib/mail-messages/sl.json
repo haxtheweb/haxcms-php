@@ -1,0 +1,26 @@
+{
+  "signIn": {
+    "subject": "Vaša povezava za prijavo v {site}",
+    "lines": [
+      "Nekdo je zaprosil za prijavo v {site} kot {user}. Če ste bili to vi, odprite to povezavo:",
+      "{link}",
+      "Deluje enkrat in {minutes} minut. Še nekaj časa potem lahko v razdelku Moje nastavitve nastavite novo geslo ali spremenite ključe za dostop.",
+      "Če tega niste zahtevali, lahko to sporočilo prezrete. Nič se ne spremeni, če povezave nihče ne odpre."
+    ]
+  },
+  "verify": {
+    "subject": "{code} je vaša koda za {site}",
+    "lines": [
+      "Vnesite to kodo v razdelku Moje nastavitve, da potrdite ta e-poštni naslov za {user} na {site}:",
+      "{code}",
+      "Velja {minutes} minut. Po potrditvi je mogoče povezave za prijavo pošiljati sem.",
+      "Če tega niste zahtevali, lahko to sporočilo prezrete."
+    ]
+  },
+  "test": {
+    "subject": "Preizkusno sporočilo od {site}",
+    "lines": [
+      "To je preizkusno sporočilo od {site}. Če ga berete, lahko HAX pošilja e-pošto."
+    ]
+  }
+}

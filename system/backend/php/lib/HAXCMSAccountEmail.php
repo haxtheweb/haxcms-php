@@ -69,7 +69,7 @@ class HAXCMSAccountEmail
         );
     }
 
-    /** Send a code to a new address. @return array HAXCMSMail::send's */
+    /** Send a code to a new address, in the asker's language. @return array HAXCMSMail::send's */
     public static function start($haxcms, $user, $email)
     {
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -77,7 +77,7 @@ class HAXCMSAccountEmail
             'code' => $code,
             'user' => $user,
             'minutes' => self::CODE_SECONDS / 60,
-        ));
+        ), HAXCMSMail::requestLanguage());
         if ($sent['ok']) {
             self::update($haxcms, function ($accounts) use ($haxcms, $user, $email, $code) {
                 $mine = isset($accounts[$user]) ? $accounts[$user] : array();
@@ -180,7 +180,7 @@ class HAXCMSAccountEmail
                     'minutes' => (int) round($link['ttlSeconds'] / 60),
                     'link' => $settings['address'] . 'system/api/v1/session/magic-link?token=' . $link['token'],
                 );
-            });
+            }, HAXCMSMail::requestLanguage());
             return;
         }
     }
