@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/haxtheweb/haxcms-plugins",
-  "commit": "dfc8728dbf51d6ce68dcef926e0957859d75c95f",
+  "commit": "64062004116451a65e7ddc87362b1a734c8346cf",
   "version": "0.1.0",
   "files": {
     "LICENSE.md": "52f1c1336efc95467f8c0d65f6133e91a68b3ad5ec4e320b545ea4ec084dd962",
@@ -443,7 +443,7 @@
     "harness/fixtures/quiet-hours/src/nodejs/index.js": "18384c73ad5dbac74096ba7ed8f1e69008f197b59d5fdc6b2e3e0c1e46728e54",
     "harness/fixtures/quiet-hours/src/php/Plugin.php": "a59d6ebe1ec3d4a95e57573d760f717a450e94f05e63eaa015c097f3bc6461f6",
     "harness/fixtures/quiet-hours/tests/cases/veto.yaml": "59497e24099e9d7ba2c12a78702212ba280f2e7655c99fb9a078463b5c8974cb",
-    "harness/memory-backend.mjs": "0effc147bef0ffc175717077db9dee7d40c0a90df9a8ebe37f12a69ae320b501",
+    "harness/memory-backend.mjs": "a894b38d23699253d1efff12ae5df42f1caaead83c32646c9b3b63aaf0a12330",
     "harness/php/PluginTestCase.php": "19374ffc7b8203b6a9e7a2b0b2a4ffac7c0735aebe69c20e39100de441bf23f4",
     "harness/php/Tar.php": "df0ef1f11b5ba99872b7979ce18ec15406481080a6eb16143d7a8228d9775991",
     "harness/php/TestCtx.php": "ca9df1e510bb6252f50354b4fe0bcc35a1fb3cbfd4dc11a6b9a9c2452f1a786c",
@@ -5007,7 +5007,7 @@
     "optional-plugins/page-feedback/src/nodejs/index.js": "52197d85e7e9f3c40d37551a83508ff11d749c7e2072c2965ac0407f8245ac43",
     "optional-plugins/page-feedback/src/php/Plugin.php": "80eb6a0b20c24b9b3fadc634343a4d4f928da24fafbbe17637ad5de433b87b11",
     "optional-plugins/page-feedback/test/page-feedback.test.js": "2fb9268b8d5206f5603374786dbcb510396ecc407bb929f661cf57a91e287243",
-    "optional-plugins/page-feedback/tests/cases/page-feedback.yaml": "ad4cbcf8feba24c255f41dd0b042336d33eb8a2acb8dc9da2e84d2029e68d70f",
+    "optional-plugins/page-feedback/tests/cases/page-feedback.yaml": "ba5c97e80278b9a6f0c579715807aaebe07ab5bdff1c6fd43b2cabcbbbfdf256",
     "optional-plugins/pagespeed/AGENTS.md": "303a518835ce5d2e2412129e2cd398981cecf0e98ce87c60b6bd8523ff336a93",
     "optional-plugins/pagespeed/README.md": "a4a67b551ba2afab156a2411fe4c08de0cb42c881f2e99d01f13dc4042d7643d",
     "optional-plugins/pagespeed/config/datastores.yaml": "c00b31ae439c5bd5c4eb4706231cb110ef6194775e05567bf1cb86a702ebe7d3",
@@ -7945,7 +7945,7 @@
     "spec/13-backend-platform-contract.md": "28682530e5a2b149873c053160b4623d992afc7b2a5e3c6e38e2b07325b773a2",
     "spec/14-deployment-targets.md": "e5502403a7f18e7c6b262e6958357140ef9277a701df5060566067668dbcbf3e",
     "spec/15-browser-target-draft.md": "ae37a25e597a5cd81ed1a965fffdc360f6d3e0a1a23df06c173b1d40abad9697",
-    "spec/CHANGELOG.md": "8a72e2b5fd426e482445d7c763740d1f79f6e23f1baac1922a3a30ea91cff08d",
+    "spec/CHANGELOG.md": "48bf2ac694771b5facc8b1e95d949fb7e30a47192c23df202a851b5f3ce674dd",
     "spec/GAPS.md": "44f227576abb1b8a690e738be6e23286e2c0d4446117637128c9acb9104f797d",
     "spec/README.md": "b35fb593f4e6af79eb42c2cb0e63a05c873343c13d12dfd17815e02b3bdc15eb"
   }
