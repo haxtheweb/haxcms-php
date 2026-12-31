@@ -4,7 +4,7 @@
  * library without sending real mail. It offers no TLS, takes one connection
  * at a time and writes each message to a file.
  *
- *   php smtp-server.php <folder> <user> <password>
+ *   php smtp-server.php <folder> <user> <password> [port]
  *
  * Prints its port, then serves until it is stopped.
  */
@@ -12,7 +12,7 @@ if (php_sapi_name() !== 'cli') {
     exit;
 }
 list(, $folder, $user, $password) = $argv;
-$server = stream_socket_server('tcp://127.0.0.1:0');
+$server = stream_socket_server('tcp://127.0.0.1:' . ($argv[4] ?? 0));
 $name = stream_socket_get_name($server, false);
 print substr($name, strrpos($name, ':') + 1) . "\n";
 $count = 0;

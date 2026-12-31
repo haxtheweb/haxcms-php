@@ -89,6 +89,12 @@ jobs:
         env:
           HAX_TEST_APACHE: "1"
         run: php8.3 vendor/bin/phpunit --filter RedirectsDeploymentTest
+      # who waits for a job, and who starts one, depends on the web server
+      # (haxtheweb/issues#3581, haxtheweb/issues#3579)
+      - name: Scheduled jobs and mail in Apache
+        env:
+          HAX_TEST_APACHE: "1"
+        run: php8.3 vendor/bin/phpunit --filter JobsAndMailDeploymentTest
   # Dependency vulnerability audit (haxtheweb/issues#3092).
   # BLOCKING on a pull request that changes composer.lock (it brings the
   # dependency in, like haxcms-nodejs's blocking npm audit), on the nightly
