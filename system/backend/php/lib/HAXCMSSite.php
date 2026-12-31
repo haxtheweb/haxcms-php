@@ -510,10 +510,87 @@ class HAXCMSSite
         if ($indexHtml === false || strpos($indexHtml, '@lrnwebcomponents') === false) {
           return;
         }
-        $this->rebuildManagedFiles();
+        $this->rebuildManagedFilesOnLoad();
         $this->rebuildPluginFiles();
         $this->gitCommit('Managed files upgraded: legacy bootstrap', 'upgradeManagedFiles');
       } catch (Exception $e) {}
+    }
+    /**
+     * True while a page view, not a save, rebuilds the managed files.
+     */
+    private $rebuildingOnLoad = false;
+    /**
+     * rebuildManagedFiles() for a rebuild a page view started, see
+     * getGeneratedFilesAddress().
+     */
+    private function rebuildManagedFilesOnLoad() {
+      $this->rebuildingOnLoad = true;
+      try {
+        $this->rebuildManagedFiles();
+      } finally {
+        $this->rebuildingOnLoad = false;
+      }
+    }
+    /**
+     * The full address this site's managed files already carry (the API
+     * catalog's anchor, else the sitemap line in robots.txt), or '' when there
+     * is none that ends in this site's own path. Mirrors haxcms-nodejs.
+     */
+    private function getManagedFilesAddress() {
+      $siteDirectoryPath = $this->directory . '/' . $this->manifest->metadata->site->name;
+      $candidates = array();
+      $catalog = json_decode((string) $this->readManagedFileIfExists($siteDirectoryPath, '.well-known/api-catalog'), true);
+      if (isset($catalog['linkset'][0]['anchor']) && is_string($catalog['linkset'][0]['anchor'])) {
+        $candidates[] = $catalog['linkset'][0]['anchor'];
+      }
+      $robots = (string) $this->readManagedFileIfExists($siteDirectoryPath, 'robots.txt');
+      if (preg_match('/^Sitemap: (\S+\/)sitemap\.xml/m', $robots, $line)) {
+        $candidates[] = $line[1];
+      }
+      foreach ($candidates as $candidate) {
+        $parts = parse_url($candidate);
+        if (
+          is_array($parts) &&
+          isset($parts['scheme'], $parts['host'], $parts['path']) &&
+          in_array(strtolower($parts['scheme']), array('https', 'http'), true) &&
+          !isset($parts['user']) && !isset($parts['pass']) &&
+          $parts['path'] === $this->getDefaultSiteBasePath()
+        ) {
+          return strtolower($parts['scheme'] . '://' . $parts['host']) .
+            (isset($parts['port']) ? ':' . $parts['port'] : '') . $parts['path'];
+        }
+      }
+      return '';
+    }
+    /**
+     * The address of this site for the files HAXcms writes into it (feeds, the
+     * sitemap, robots.txt, llms.txt, .well-known): its Domain setting, else
+     * the host of the request that saves it, else its path on this install.
+     * Mirrors haxcms-nodejs getGeneratedFilesAddress.
+     */
+    private function getGeneratedFilesAddress() {
+      if (!empty($this->manifest->metadata->site->domain)) {
+        return $this->manifest->metadata->site->domain;
+      }
+      $siteBasePath = $this->getDefaultSiteBasePath();
+      // Security (SEC-HEADERS): anyone can view a page and choose the Host they
+      // send, so files a page view rebuilds never take their address from it.
+      // They keep the one they have, unless allowedHosts vouches for the Host.
+      if ($this->rebuildingOnLoad && count($GLOBALS['HAXCMS']->getAllowedHosts()) === 0) {
+        $address = $this->getManagedFilesAddress();
+        return $address !== '' ? $address : $siteBasePath;
+      }
+      $fallbackDomain = $GLOBALS['HAXCMS']->getDomain();
+      if (empty($fallbackDomain)) {
+        // the command line, or no host in the request
+        return $siteBasePath;
+      }
+      // a simple domain redirect, a bit of a hack but it works for now w/ haxiam
+      $fallbackDomain = str_replace('iam.', 'oer.', $fallbackDomain);
+      if (!preg_match('/^https?:\/\//', $fallbackDomain)) {
+        $fallbackDomain = 'https://' . $fallbackDomain;
+      }
+      return rtrim($fallbackDomain, '/') . '/' . ltrim($siteBasePath, '/');
     }
     /**
      * Reprocess the files that twig helps set in their static
@@ -561,23 +638,7 @@ class HAXCMSSite
       if (isset($this->manifest->metadata->site->settings->private)) {
         $privateSetting = $this->manifest->metadata->site->settings->private;
       }
-      $domain = NULL;
-      if (isset($this->manifest->metadata->site->domain) && !empty($this->manifest->metadata->site->domain)) {
-        $domain = $this->manifest->metadata->site->domain;
-      }
-      if (is_null($domain) || $domain == "") {
-        $fallbackDomain = $GLOBALS['HAXCMS']->getDomain();
-        $siteBasePath = $this->getDefaultSiteBasePath();
-        if (empty($fallbackDomain)) {
-          $domain = $siteBasePath;
-        } else {
-          $fallbackDomain = str_replace('iam.','oer.', $fallbackDomain);
-          if (!preg_match('/^https?:\/\//', $fallbackDomain)) {
-            $fallbackDomain = 'https://' . $fallbackDomain;
-          }
-          $domain = rtrim($fallbackDomain, '/') . '/' . ltrim($siteBasePath, '/');
-        }
-      }
+      $domain = $this->getGeneratedFilesAddress();
       $domain = rtrim($domain, '/') . '/';
       
       $templateVars = array(
@@ -796,7 +857,7 @@ class HAXCMSSite
           return false;
         }
         // rebuildManagedFiles() stamps "done" when it completes
-        $this->rebuildManagedFiles();
+        $this->rebuildManagedFilesOnLoad();
         $this->rebuildPluginFiles();
         $this->gitCommit('Managed files refreshed', 'upgradeManagedFiles');
         return true;
@@ -1673,28 +1734,7 @@ class HAXCMSSite
     public function writeAlternateFormats($format = NULL)
     {
       $siteDirectory = $this->directory . '/' . $this->manifest->metadata->site->name . '/';
-      $siteBasePath = $this->getDefaultSiteBasePath();
-      // Determine domain for feeds
-      $domain = NULL;
-      if (isset($this->manifest->metadata->site->domain) && !empty($this->manifest->metadata->site->domain)) {
-        $domain = $this->manifest->metadata->site->domain;
-      }
-      if (is_null($domain) || $domain == "") {
-        // simple domain redirect, this is a bit of a hack but it works for now w/ haxiam
-        $fallbackDomain = $GLOBALS['HAXCMS']->getDomain();
-        if (empty($fallbackDomain)) {
-            // CLI fallback or when SERVER_NAME is not available - use base path
-            $domain = $siteBasePath;
-        } else {
-            $fallbackDomain = str_replace('iam.','oer.', $fallbackDomain);
-            // Ensure we have a protocol
-            if (!preg_match('/^https?:\/\//', $fallbackDomain)) {
-                $fallbackDomain = 'https://' . $fallbackDomain;
-            }
-            $domain = rtrim($fallbackDomain, '/') . '/' . ltrim($siteBasePath, '/');
-        }
-      }
-      
+      $domain = $this->getGeneratedFilesAddress();
       if (is_null($format) || $format == 'rss') {
           try {
               // rip changes to feed urls

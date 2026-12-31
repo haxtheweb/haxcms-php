@@ -452,7 +452,9 @@ class OperationsLoginTest extends TestCase
         );
         $result = $this->ops->login();
         $this->assertSame(200, $result['status']);
-        $this->assertSame('fresh-jwt', $result['jwt']);
+        // Security (SEC-SESSION): the token that was sent, never a new one;
+        // only session/refresh extends a session
+        $this->assertSame('existing-valid-jwt', $result['jwt']);
     }
 
     public function testLoginJwtRevalidationInvalidTokenReturns401(): void
@@ -485,7 +487,8 @@ class OperationsLoginTest extends TestCase
         $this->ops->params = array(
             'jwt' => '   ',
         );
-        $this->ops->login();
+        $result = $this->ops->login();
+        $this->assertSame('pre-existing', $result['jwt']);
         // Empty after trim, so sessionJwt should not be overwritten
         $this->assertSame('pre-existing', $this->haxcms->sessionJwt);
     }
