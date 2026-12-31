@@ -4,6 +4,7 @@ use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../../lib/HAXCMSSite.php';
 require_once __DIR__ . '/../../lib/HAXCMSScheduler.php';
+require_once __DIR__ . '/../../lib/HAXCMSSchedulerSpaces.php';
 require_once __DIR__ . '/../../lib/plugins/HAXCMSPluginSystem.php';
 
 /**
@@ -475,5 +476,107 @@ class SchedulerTest extends TestCase
         require_once dirname(__DIR__, 2) . '/lib/systemRoutes/SystemRoutesMap.php';
         $this->assertContains('v1/configuration/schedules', SystemRoutesMap::getSystemV1SuperUserReadRoutes());
         $this->assertContains('v1/configuration/schedules/run', SystemRoutesMap::getSystemV1SuperUserRoutes());
+    }
+
+    /** SCH-20: a HAXiam space reads its sites again once a day, or when one came or went */
+    public function testAHAXiamSpaceOpensItsSitesOnlyWhenOneCameOrWent()
+    {
+        $this->haxcms->config->iam = true;
+        $this->site('one');
+        touch($this->root . '/_sites', 1000);
+        $this->plugin('sch-space', ['{ id: tick, cron: "0 0 1 * *", handler: tick }'], 'public function tick($ctx) {}');
+        $this->run_();
+        $planned = $this->noon;
+        $this->assertSame($planned, $this->kept('state.json')['plannedAt']);
+        $this->now += 23 * self::HOUR;
+        $this->assertFalse(HAXCMSScheduler::isDue($this->haxcms));
+        // a new site is seen at the next run
+        $this->site('two');
+        touch($this->root . '/_sites', 2000);
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+        $this->run_();
+        $this->assertSame(['site/one:sch-space:tick', 'site/two:sch-space:tick'], array_keys($this->kept('state.json')['jobs']));
+        $this->assertFalse(HAXCMSScheduler::isDue($this->haxcms));
+        $this->now += 24 * self::HOUR;
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+        // anywhere else the hourly plan sees to it
+        $this->haxcms->config->iam = false;
+        $this->run_();
+        $this->assertArrayNotHasKey('sites', $this->kept('due.json'));
+        touch($this->root . '/_sites', 3000);
+        $this->assertFalse(HAXCMSScheduler::isDue($this->haxcms));
+        $this->now += self::HOUR;
+        $this->assertTrue(HAXCMSScheduler::isDue($this->haxcms));
+    }
+
+    private function space($name, $at)
+    {
+        $dir = $this->root . "/users/$name";
+        mkdir("$dir/_config/schedules", 0775, true);
+        mkdir("$dir/_sites");
+        file_put_contents("$dir/_config/config.php", '<?php');
+        if ($at !== null) {
+            clearstatcache();
+            file_put_contents("$dir/_config/schedules/due.json", json_encode(['at' => $at, 'sites' => filemtime("$dir/_sites")]));
+        }
+        return $dir;
+    }
+
+    /** SCH-21: one run for everyone, only where something is due */
+    public function testAHAXiamRunOpensOnlyTheSpacesWithSomethingDue()
+    {
+        $users = $this->root . '/users';
+        $this->space('later', $this->noon + self::HOUR);
+        $this->space('due', $this->noon - 1000);
+        $this->space('longest', $this->noon - 5000);
+        $this->space('new', null);
+        $this->space('123', $this->noon - 500);
+        $this->space('bad name', $this->noon - 1000);
+        mkdir("$users/nothing-here");
+        symlink("$users/due", "$users/alias");
+        $asked = [];
+        $run = function ($name) use (&$asked, $users) {
+            $asked[] = $name;
+            if ($name === 'longest') {
+                return null;
+            }
+            // another run finds this one going
+            if ($name === 'due') {
+                $this->assertTrue(HAXCMSSchedulerSpaces::runAll($users, function () {
+                    $this->fail('two runs at a time');
+                })['busy']);
+            }
+            return ['ran' => ["site/a:log:rotate"], 'failed' => $name === 'due' ? ['site/b:log:rotate'] : []];
+        };
+        $r = HAXCMSSchedulerSpaces::runAll($users, $run);
+        $this->assertSame(['new', 'longest', 'due', '123'], $asked);
+        $this->assertSame(['longest'], $r['broken']);
+        $this->assertSame(['new/site/a:log:rotate', 'due/site/a:log:rotate', '123/site/a:log:rotate'], $r['ran']);
+        $this->assertSame(['due/site/b:log:rotate'], $r['failed']);
+        $this->assertSame([0, false], [$r['left'], $r['busy']]);
+        // out of time: the rest wait
+        $asked = [];
+        $r = HAXCMSSchedulerSpaces::runAll($users, $run, 0);
+        $this->assertSame([[], 4], [$asked, $r['left']]);
+    }
+
+    /** SCH-22: only a core that serves a HAXiam has spaces */
+    public function testOnlyAHAXiamCoreHasSpaces()
+    {
+        $core = $this->root . '/iam/cores/HAXcms-1.x.x';
+        mkdir("$core/_config", 0775, true);
+        mkdir($this->root . '/iam/users');
+        $this->assertSame('', HAXCMSSchedulerSpaces::usersDirectory($core));
+        touch("$core/_config/IAM");
+        $this->assertSame($this->root . '/iam/users', HAXCMSSchedulerSpaces::usersDirectory($core));
+    }
+
+    /** SCH-23: a space's process that hangs up or talks nonsense is not taken for a run */
+    public function testASpacesAnswerIsReadFromItsLastLine()
+    {
+        $script = $this->root . '/fake.php';
+        file_put_contents($script, '<?php echo "Warning: something\n", $argv[1] === "--iamUser=ok" ? json_encode(["ran" => [$argv[2]]]) : "no", "\n";');
+        $this->assertSame(['ran' => ['--json']], HAXCMSSchedulerSpaces::runSpace($script, 'ok'));
+        $this->assertNull(HAXCMSSchedulerSpaces::runSpace($script, 'other'));
     }
 }
