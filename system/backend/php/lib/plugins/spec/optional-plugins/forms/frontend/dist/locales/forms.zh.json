@@ -100,5 +100,22 @@
   "notNumber": "请填写数字。",
   "failed": "无法发送。您的回答仍在这里，请重试。",
   "leaveEmpty": "此处请留空",
-  "noForm": "无"
+  "noForm": "无",
+  "typeCalculation": "计算",
+  "typeStep": "分页符",
+  "formula": "公式",
+  "decimals": "小数位数",
+  "worth": "每个选项对应的数字，每行一个",
+  "always": "始终",
+  "whenAll": "当以下全部成立时",
+  "whenAny": "当以下任一成立时",
+  "testFilled": "已回答",
+  "show": "显示",
+  "condition": "对比",
+  "answer": "值",
+  "testIs": "是",
+  "testNot": "不是",
+  "testAbove": "大于",
+  "testBelow": "小于",
+  "testEmpty": "未设置"
 }

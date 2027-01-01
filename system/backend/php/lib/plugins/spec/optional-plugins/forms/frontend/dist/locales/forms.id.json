@@ -100,5 +100,22 @@
   "notNumber": "Tulis angka.",
   "failed": "Ini tidak dapat dikirim. Jawaban Anda masih di sini; silakan coba lagi.",
   "leaveEmpty": "Biarkan kosong",
-  "noForm": "Tidak ada"
+  "noForm": "Tidak ada",
+  "typeCalculation": "Perhitungan",
+  "typeStep": "Jeda halaman",
+  "formula": "Rumus",
+  "decimals": "Tempat desimal",
+  "worth": "Angka untuk tiap pilihan, satu per baris",
+  "always": "Selalu",
+  "whenAll": "Saat semua ini benar",
+  "whenAny": "Saat salah satu ini benar",
+  "testFilled": "Dijawab",
+  "show": "Tampilkan",
+  "condition": "Bandingkan",
+  "answer": "Nilai",
+  "testIs": "adalah",
+  "testNot": "bukan",
+  "testAbove": "lebih dari",
+  "testBelow": "kurang dari",
+  "testEmpty": "Belum diatur"
 }

@@ -100,5 +100,22 @@
   "notNumber": "数値を入力してください。",
   "failed": "送信できませんでした。回答は残っています。もう一度お試しください。",
   "leaveEmpty": "ここは空欄のままにしてください",
-  "noForm": "なし"
+  "noForm": "なし",
+  "typeCalculation": "計算",
+  "typeStep": "改ページ",
+  "formula": "数式",
+  "decimals": "小数点以下の桁数",
+  "worth": "選択肢ごとの数値（1行に1つ）",
+  "always": "常に",
+  "whenAll": "すべてに当てはまるとき",
+  "whenAny": "いずれかに当てはまるとき",
+  "testFilled": "回答あり",
+  "show": "表示",
+  "condition": "比較",
+  "answer": "値",
+  "testIs": "が次と一致",
+  "testNot": "が次と一致しない",
+  "testAbove": "が次より大きい",
+  "testBelow": "が次より小さい",
+  "testEmpty": "未設定"
 }

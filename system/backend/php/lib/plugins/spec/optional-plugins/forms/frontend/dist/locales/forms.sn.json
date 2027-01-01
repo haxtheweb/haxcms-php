@@ -100,5 +100,22 @@
   "notNumber": "Nyora nhamba.",
   "failed": "Izvi hazvina kukwanisa kutumirwa. Mhinduro dzako dzichiri pano; edza zvakare.",
   "leaveEmpty": "Siya apa pasina chinhu",
-  "noForm": "Hapana"
+  "noForm": "Hapana",
+  "typeCalculation": "Kuverenga",
+  "typeStep": "Kupatsanurwa kwepeji",
+  "formula": "Fomura",
+  "decimals": "Nzvimbo dzedesimali",
+  "worth": "Nhamba yesarudzo imwe neimwe, imwe pamutsara",
+  "always": "Nguva dzose",
+  "whenAll": "Kana zvose izvi zviri zvechokwadi",
+  "whenAny": "Kana chimwe cheizvi chiri chechokwadi",
+  "testFilled": "Yapindurwa",
+  "show": "Ratidza",
+  "condition": "Enzanisa",
+  "answer": "Kukosha",
+  "testIs": "ndi",
+  "testNot": "haisi",
+  "testAbove": "inopfuura",
+  "testBelow": "iri pasi pe",
+  "testEmpty": "Hazvina kuiswa"
 }

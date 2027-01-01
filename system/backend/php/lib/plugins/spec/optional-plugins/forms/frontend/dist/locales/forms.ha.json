@@ -100,5 +100,22 @@
   "notNumber": "Rubuta lamba.",
   "failed": "Ba a iya aika wannan ba. Amsoshinka suna nan har yanzu; sake gwadawa.",
   "leaveEmpty": "Bar wannan babu komai",
-  "noForm": "Babu"
+  "noForm": "Babu",
+  "typeCalculation": "Lissafi",
+  "typeStep": "Yankewar shafi",
+  "formula": "Dabara",
+  "decimals": "Wuraren goma",
+  "worth": "Lamba ga kowane zaɓi, ɗaya a kowane layi",
+  "always": "Koyaushe",
+  "whenAll": "Lokacin da duk waɗannan gaskiya ne",
+  "whenAny": "Lokacin da ɗaya daga cikin waɗannan gaskiya ne",
+  "testFilled": "An amsa",
+  "show": "Nuna",
+  "condition": "Kwatanta",
+  "answer": "Ƙima",
+  "testIs": "shi ne",
+  "testNot": "ba shi ne ba",
+  "testAbove": "ya fi",
+  "testBelow": "ya gaza",
+  "testEmpty": "Ba a saita ba"
 }

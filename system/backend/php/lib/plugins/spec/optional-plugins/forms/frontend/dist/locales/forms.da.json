@@ -100,5 +100,22 @@
   "notNumber": "Skriv et tal.",
   "failed": "Det kunne ikke sendes. Dine svar er her stadig; prøv igen.",
   "leaveEmpty": "Lad dette stå tomt",
-  "noForm": "Ingen"
+  "noForm": "Ingen",
+  "typeCalculation": "Beregning",
+  "typeStep": "Sideskift",
+  "formula": "Formel",
+  "decimals": "Decimaler",
+  "worth": "Tal for hver valgmulighed, ét pr. linje",
+  "always": "Altid",
+  "whenAll": "Når alle disse er sande",
+  "whenAny": "Når mindst én af disse er sand",
+  "testFilled": "Besvaret",
+  "show": "Vis",
+  "condition": "Sammenlign",
+  "answer": "Værdi",
+  "testIs": "er",
+  "testNot": "er ikke",
+  "testAbove": "er mere end",
+  "testBelow": "er mindre end",
+  "testEmpty": "Ikke angivet"
 }

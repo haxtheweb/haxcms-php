@@ -100,5 +100,22 @@
   "notNumber": "Napište číslo.",
   "failed": "Nepodařilo se odeslat. Vaše odpovědi tu stále jsou; zkuste to znovu.",
   "leaveEmpty": "Nechte prázdné",
-  "noForm": "Žádné"
+  "noForm": "Žádné",
+  "typeCalculation": "Výpočet",
+  "typeStep": "Konec stránky",
+  "formula": "Vzorec",
+  "decimals": "Desetinná místa",
+  "worth": "Číslo pro každou možnost, jedno na řádek",
+  "always": "Vždy",
+  "whenAll": "Když platí všechny",
+  "whenAny": "Když platí kterákoli",
+  "testFilled": "Zodpovězeno",
+  "show": "Zobrazit",
+  "condition": "Porovnat",
+  "answer": "Hodnota",
+  "testIs": "je",
+  "testNot": "není",
+  "testAbove": "je více než",
+  "testBelow": "je méně než",
+  "testEmpty": "Nenastaveno"
 }

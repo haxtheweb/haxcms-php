@@ -100,5 +100,22 @@
   "notNumber": "Escriviu un número.",
   "failed": "No s'ha pogut enviar. Les vostres respostes encara hi són; torneu-ho a provar.",
   "leaveEmpty": "Deixeu-ho buit",
-  "noForm": "Cap"
+  "noForm": "Cap",
+  "typeCalculation": "Càlcul",
+  "typeStep": "Salt de pàgina",
+  "formula": "Fórmula",
+  "decimals": "Decimals",
+  "worth": "Número per a cada opció, un per línia",
+  "always": "Sempre",
+  "whenAll": "Quan es compleixin totes",
+  "whenAny": "Quan se'n compleixi alguna",
+  "testFilled": "Respost",
+  "show": "Mostra",
+  "condition": "Compara",
+  "answer": "Valor",
+  "testIs": "és",
+  "testNot": "no és",
+  "testAbove": "és més de",
+  "testBelow": "és menys de",
+  "testEmpty": "No definit"
 }

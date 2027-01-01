@@ -4,6 +4,9 @@ Forms people fill in on a page. Build one in **Site Settings, Forms**, put it on
 
 - **Comes with three forms:** Contact, Sign up and RSVP. They are read-only; **Make a copy** gives the site one of its own to change.
 - **Questions:** short and long answers, email, number, date, dropdown, multiple choice and checkbox, in any order, each with a hint and each required or not.
+- **Pages:** add a **Page break** and what follows is on a page of its own, with Previous and Next. Each page is checked before the next one opens, and nothing is sent until the last.
+- **Conditions:** under **Show**, a question or a whole page can wait for earlier answers: when all, or any, are true, with a group inside where you need both. What someone typed into a question that is no longer shown is not sent or kept.
+- **Calculations:** a **Calculation** works a number out from earlier answers as people fill the form in, such as `5 + {Nights} * {Room}`. It knows `+ - * / ( )`, `min()`, `max()` and `round()`. A checked box counts as 1, no answer as 0, and each choice of a dropdown or multiple choice as the number you give it. The site works it out again when the form is sent, and keeps that.
 - **Who is it from?** Each form asks for a name and an email address, or is anonymous, or is from the person signed in. An anonymous form keeps nothing about the person, and says so.
 - **The person signed in:** offered on private sites whose sign-in tells HAX who is visiting. Nobody types a name: the form says "Sent as" with the name the sign-in gives, and that name and account are what is kept.
 - **On a page:** the **Form** block, or **Embed in page** and **Create as new page** on the screen. The page keeps only the form's uuid.

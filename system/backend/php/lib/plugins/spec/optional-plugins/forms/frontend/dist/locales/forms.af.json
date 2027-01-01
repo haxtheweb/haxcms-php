@@ -100,5 +100,22 @@
   "notNumber": "Skryf 'n getal.",
   "failed": "Dit kon nie gestuur word nie. Jou antwoorde is nog hier; probeer weer.",
   "leaveEmpty": "Los dit leeg",
-  "noForm": "Geen"
+  "noForm": "Geen",
+  "typeCalculation": "Berekening",
+  "typeStep": "Bladsybreuk",
+  "formula": "Formule",
+  "decimals": "Desimale plekke",
+  "worth": "Getal vir elke keuse, een per reël",
+  "always": "Altyd",
+  "whenAll": "Wanneer al hierdie waar is",
+  "whenAny": "Wanneer enige hiervan waar is",
+  "testFilled": "Beantwoord",
+  "show": "Wys",
+  "condition": "Vergelyk",
+  "answer": "Waarde",
+  "testIs": "is",
+  "testNot": "is nie",
+  "testAbove": "is meer as",
+  "testBelow": "is minder as",
+  "testEmpty": "Nie gestel nie"
 }

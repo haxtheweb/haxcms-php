@@ -100,5 +100,22 @@
   "notNumber": "Scrieți un număr.",
   "failed": "Nu s-a putut trimite. Răspunsurile dvs. sunt încă aici; încercați din nou.",
   "leaveEmpty": "Lasă acest câmp gol",
-  "noForm": "Niciunul"
+  "noForm": "Niciunul",
+  "typeCalculation": "Calcul",
+  "typeStep": "Întrerupere de pagină",
+  "formula": "Formulă",
+  "decimals": "Zecimale",
+  "worth": "Număr pentru fiecare opțiune, câte unul pe rând",
+  "always": "Întotdeauna",
+  "whenAll": "Când toate sunt adevărate",
+  "whenAny": "Când oricare este adevărată",
+  "testFilled": "Cu răspuns",
+  "show": "Afișare",
+  "condition": "Comparați",
+  "answer": "Valoare",
+  "testIs": "este",
+  "testNot": "nu este",
+  "testAbove": "este mai mult de",
+  "testBelow": "este mai puțin de",
+  "testEmpty": "Nesetată"
 }

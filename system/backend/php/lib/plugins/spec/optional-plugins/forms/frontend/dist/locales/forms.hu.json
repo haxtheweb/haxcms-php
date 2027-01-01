@@ -100,5 +100,22 @@
   "notNumber": "Írjon be egy számot.",
   "failed": "Nem sikerült elküldeni. A válaszai megmaradtak; próbálja újra.",
   "leaveEmpty": "Hagyja üresen",
-  "noForm": "Nincs"
+  "noForm": "Nincs",
+  "typeCalculation": "Számítás",
+  "typeStep": "Oldaltörés",
+  "formula": "Képlet",
+  "decimals": "Tizedesjegyek",
+  "worth": "Szám minden választáshoz, soronként egy",
+  "always": "Mindig",
+  "whenAll": "Ha ezek mind igazak",
+  "whenAny": "Ha ezek bármelyike igaz",
+  "testFilled": "Megválaszolva",
+  "show": "Megjelenítés",
+  "condition": "Összehasonlítás",
+  "answer": "Érték",
+  "testIs": "egyenlő",
+  "testNot": "nem egyenlő",
+  "testAbove": "több mint",
+  "testBelow": "kevesebb mint",
+  "testEmpty": "Nincs beállítva"
 }

@@ -10,7 +10,7 @@ entities:
       uuid: { type: string }
       title: { type: string }
       description: { type: string }
-      fields: { type: array, note: "[{ name, type, label, help, required, options?, min?, max? }]; name is f1, f2… and never changes or comes back" }
+      fields: { type: array, note: "[{ name, type, label, help, required, options?, worth?, min?, max?, formula?, decimals?, showWhen? }]; type step starts a page; name is f1, f2… and never changes or comes back" }
       from: { type: string, note: "contact: a name and an email address are asked for and required; anonymous: nothing about the person is kept; signed-in: the name and account of the person signed in" }
       submitLabel: { type: string, note: "what the button says; empty for Send" }
       confirmation: { type: string, note: "what people read after sending; empty for a thank you" }

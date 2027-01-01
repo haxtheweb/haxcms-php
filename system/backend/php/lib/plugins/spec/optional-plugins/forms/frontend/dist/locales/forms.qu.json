@@ -100,5 +100,22 @@
   "notNumber": "Yupayta qillqay.",
   "failed": "Manam apachiyta atikurqachu. Kutichiyniykikuna kaypiraqmi; watiqmanta ruway.",
   "leaveEmpty": "Kayta ch'usaqta saqiy",
-  "noForm": "Mana ima"
+  "noForm": "Mana ima",
+  "typeCalculation": "Yupay",
+  "typeStep": "P'anqa rakiy",
+  "formula": "Fórmula",
+  "decimals": "Chunka yupay k'itikuna",
+  "worth": "Sapa akllanapaq yupay, sapa siq'ipi huk",
+  "always": "Wiñaypaq",
+  "whenAll": "Llapan kaykuna chiqap kaptin",
+  "whenAny": "Mayqinpas kaykunamanta chiqap kaptin",
+  "testFilled": "Kutichisqa",
+  "show": "Rikuchiy",
+  "condition": "Tupachiy",
+  "answer": "Chanin",
+  "testIs": "kanmi",
+  "testNot": "mana kanchu",
+  "testAbove": "aswan achka",
+  "testBelow": "aswan pisi",
+  "testEmpty": "Mana churasqa"
 }

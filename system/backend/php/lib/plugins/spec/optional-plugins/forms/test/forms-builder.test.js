@@ -174,4 +174,48 @@ describe("forms-builder", () => {
     await press(el, "Delete");
     expect(last("formsSubmissionsDelete").body).to.deep.equal({ account: "abc123" });
   });
+
+  it("makes pages, conditions and sums, with each question named from the start", async () => {
+    const el = await make();
+    await press(el, "Edit: Mine");
+    // nothing is above the first question, so it has no condition to offer
+    expect(el.shadowRoot.querySelectorAll(".question")[0].textContent).to.not.contain("Show");
+    await press(el, "Add: Question");
+    expect(el._form.fields[2].name).to.equal("f3");
+    el._changeQuestion(2, { type: "calculation", label: "Total" });
+    await el.updateComplete;
+    await el._insert(2, "f2");
+    // said in the question's words, kept by its name
+    expect(el._form.fields[2].formula).to.equal("{f2}");
+    expect(el._formulaShown(el._form.fields[2], 2)).to.equal("{Second}");
+    expect(el._formulaKept("{Second} * {nobody} + {First}", 2)).to.equal("{f2} * {nobody} + {First}");
+    // a choice can count as something now
+    el._changeQuestion(1, { worth: ["3", "4.5"] });
+    await press(el, "Add: Question");
+    el._changeQuestion(3, { label: "More" });
+    await el.updateComplete;
+    const show = [...el.shadowRoot.querySelectorAll(".question")[3].querySelectorAll("simple-fields-field")].find((f) => f.label === "Show: Question 4");
+    show.dispatchEvent(new CustomEvent("value-changed", { detail: { value: "any" } }));
+    await el.updateComplete;
+    expect(el._form.fields[3].showWhen).to.deep.equal({ match: "any", rules: [{ field: "f3", test: "filled" }] });
+    const pick = async (label, value) => {
+      [...el.shadowRoot.querySelectorAll("simple-fields-field")].find((f) => f.label === label).dispatchEvent(new CustomEvent("value-changed", { detail: { value } }));
+      await el.updateComplete;
+    };
+    await pick("Question: Question 4, Show 1", "f2");
+    // a group of the other kind, beside the rule
+    await press(el, "When all of these are true: Question 4, Show");
+    await pick("Question: Question 4, Show 2 1", "f1");
+    await press(el, "Add: Question 4, Show 2");
+    expect(el._form.fields[3].showWhen.rules[1]).to.deep.equal({ match: "all", rules: [{ field: "f1", test: "filled" }, { field: "f3", test: "filled" }] });
+    await expect(el).shadowDom.to.be.accessible();
+    expect(el._draft.fields[1].worth).to.deep.equal([3, 4.5]);
+    await press(el, "Save");
+    const { fields } = last("formsUpdate").body;
+    expect(fields[3]).to.deep.include({ name: "f4", showWhen: { match: "any", rules: [{ field: "f2", test: "is", value: "A" }, { match: "all", rules: [{ field: "f1", test: "filled" }, { field: "f3", test: "filled" }] }] } });
+    await press(el, "Remove: Question 4, Show 2 2");
+    await press(el, "Remove: Question 4, Show 2 1");
+    await press(el, "Remove: Question 4, Show 1");
+    expect(el._form.fields[3].showWhen).to.equal(undefined);
+  });
 });

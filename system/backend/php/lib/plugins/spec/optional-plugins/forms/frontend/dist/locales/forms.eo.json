@@ -100,5 +100,22 @@
   "notNumber": "Skribu nombron.",
   "failed": "Ne eblis sendi. Viaj respondoj ankoraŭ estas ĉi tie; bonvolu reprovi.",
   "leaveEmpty": "Lasu ĉi tion malplena",
-  "noForm": "Neniu"
+  "noForm": "Neniu",
+  "typeCalculation": "Kalkulo",
+  "typeStep": "Paĝosalto",
+  "formula": "Formulo",
+  "decimals": "Decimaloj",
+  "worth": "Nombro por ĉiu elekto, po unu en linio",
+  "always": "Ĉiam",
+  "whenAll": "Kiam ĉiuj ĉi tiuj veras",
+  "whenAny": "Kiam iu ajn el ĉi tiuj veras",
+  "testFilled": "Respondita",
+  "show": "Montri",
+  "condition": "Kompari",
+  "answer": "Valoro",
+  "testIs": "estas",
+  "testNot": "ne estas",
+  "testAbove": "estas pli ol",
+  "testBelow": "estas malpli ol",
+  "testEmpty": "Ne agordita"
 }

@@ -100,5 +100,22 @@
   "notNumber": "Scríobh uimhir.",
   "failed": "Níorbh fhéidir é seo a sheoladh. Tá do fhreagraí fós anseo; bain triail eile as.",
   "leaveEmpty": "Fág é seo folamh",
-  "noForm": "Dada"
+  "noForm": "Dada",
+  "typeCalculation": "Ríomh",
+  "typeStep": "Briseadh leathanaigh",
+  "formula": "Foirmle",
+  "decimals": "Ionaid dheachúlacha",
+  "worth": "Uimhir do gach rogha, ceann ar gach líne",
+  "always": "I gcónaí",
+  "whenAll": "Nuair atá siad seo go léir fíor",
+  "whenAny": "Nuair atá aon cheann díobh seo fíor",
+  "testFilled": "Freagartha",
+  "show": "Taispeáin",
+  "condition": "Comparáid",
+  "answer": "Luach",
+  "testIs": "is é",
+  "testNot": "ní hé",
+  "testAbove": "níos mó ná",
+  "testBelow": "níos lú ná",
+  "testEmpty": "Gan socrú"
 }

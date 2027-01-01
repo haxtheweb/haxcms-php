@@ -100,5 +100,22 @@
   "notNumber": "Ikteb numru.",
   "failed": "Dan ma setax jintbagħat. Ir-risposti tiegħek għadhom hawn; erġa' pprova.",
   "leaveEmpty": "Ħalli dan vojt",
-  "noForm": "Xejn"
+  "noForm": "Xejn",
+  "typeCalculation": "Kalkolu",
+  "typeStep": "Waqfa tal-paġna",
+  "formula": "Formula",
+  "decimals": "Postijiet deċimali",
+  "worth": "Numru għal kull għażla, wieħed f'kull linja",
+  "always": "Dejjem",
+  "whenAll": "Meta dawn kollha jkunu veri",
+  "whenAny": "Meta xi wieħed minn dawn ikun veru",
+  "testFilled": "Miġjub",
+  "show": "Uri",
+  "condition": "Qabbel",
+  "answer": "Valur",
+  "testIs": "huwa",
+  "testNot": "mhuwiex",
+  "testAbove": "huwa aktar minn",
+  "testBelow": "huwa inqas minn",
+  "testEmpty": "Mhux issettjat"
 }

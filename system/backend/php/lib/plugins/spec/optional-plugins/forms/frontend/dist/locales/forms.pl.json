@@ -100,5 +100,22 @@
   "notNumber": "Wpisz liczbę.",
   "failed": "Nie udało się wysłać. Twoje odpowiedzi nadal tu są; spróbuj ponownie.",
   "leaveEmpty": "Zostaw to pole puste",
-  "noForm": "Brak"
+  "noForm": "Brak",
+  "typeCalculation": "Obliczenie",
+  "typeStep": "Podział strony",
+  "formula": "Formuła",
+  "decimals": "Miejsca po przecinku",
+  "worth": "Liczba dla każdej opcji, po jednej w wierszu",
+  "always": "Zawsze",
+  "whenAll": "Gdy wszystkie są prawdziwe",
+  "whenAny": "Gdy dowolne jest prawdziwe",
+  "testFilled": "Udzielono odpowiedzi",
+  "show": "Pokaż",
+  "condition": "Porównaj",
+  "answer": "Wartość",
+  "testIs": "jest",
+  "testNot": "nie jest",
+  "testAbove": "jest większe niż",
+  "testBelow": "jest mniejsze niż",
+  "testEmpty": "Nie ustawiono"
 }

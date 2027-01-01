@@ -100,5 +100,22 @@
   "notNumber": "Napišite število.",
   "failed": "Tega ni bilo mogoče poslati. Vaši odgovori so še vedno tu; poskusite znova.",
   "leaveEmpty": "To pustite prazno",
-  "noForm": "Brez"
+  "noForm": "Brez",
+  "typeCalculation": "Izračun",
+  "typeStep": "Prelom strani",
+  "formula": "Formula",
+  "decimals": "Decimalna mesta",
+  "worth": "Število za vsako izbiro, eno v vrstici",
+  "always": "Vedno",
+  "whenAll": "Ko vse to drži",
+  "whenAny": "Ko karkoli od tega drži",
+  "testFilled": "Odgovorjeno",
+  "show": "Prikaz",
+  "condition": "Primerjaj",
+  "answer": "Vrednost",
+  "testIs": "je",
+  "testNot": "ni",
+  "testAbove": "je več kot",
+  "testBelow": "je manj kot",
+  "testEmpty": "Ni nastavljeno"
 }

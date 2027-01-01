@@ -100,5 +100,22 @@
   "notNumber": "Qor tiro.",
   "failed": "Tan lama diri karin. Jawaabahaagu weli halkan bay ku jiraan; fadlan isku day mar kale.",
   "leaveEmpty": "Tan bannaan ka tag",
-  "noForm": "Midna"
+  "noForm": "Midna",
+  "typeCalculation": "Xisaabin",
+  "typeStep": "Kala-goynta bogga",
+  "formula": "Qaaciido",
+  "decimals": "Meelaha tobanlaha",
+  "worth": "Lambar doorasho kasta, mid sadar kasta",
+  "always": "Had iyo jeer",
+  "whenAll": "Marka kuwan oo dhan ay run yihiin",
+  "whenAny": "Marka mid ka mid ah kuwan uu run yahay",
+  "testFilled": "La jawaabay",
+  "show": "Muuji",
+  "condition": "Isbarbardhig",
+  "answer": "Qiime",
+  "testIs": "waa",
+  "testNot": "maaha",
+  "testAbove": "ka badan",
+  "testBelow": "ka yar",
+  "testEmpty": "Lama dejin"
 }

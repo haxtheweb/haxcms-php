@@ -3,6 +3,7 @@
  * @license Apache-2.0, see LICENSE for full text.
  */
 import { LOCALES, fill } from "./words.js";
+import { COUNTED, SILENT, TESTS } from "./logic.js";
 
 // for a plugin whose screen extends this one
 export { fill };
@@ -23,7 +24,8 @@ for (const path of ["simple-icon/lib/simple-icon-lite.js", "hax-iconset/lib/simp
 }
 import("./forms-form.js").catch((e) => console.warn("forms-builder: the preview did not load", e));
 
-const TYPE_WORDS = { text: "typeText", textarea: "typeTextarea", email: "typeEmail", number: "typeNumber", date: "typeDate", select: "typeSelect", radio: "typeRadio", checkbox: "typeCheckbox" };
+const TYPE_WORDS = { text: "typeText", textarea: "typeTextarea", email: "typeEmail", number: "typeNumber", date: "typeDate", select: "typeSelect", radio: "typeRadio", checkbox: "typeCheckbox", calculation: "typeCalculation", step: "typeStep" };
+const TEST_WORDS = { is: "testIs", not: "testNot", above: "testAbove", below: "testBelow", filled: "testFilled", empty: "testEmpty" };
 const CHOICES = ["select", "radio"];
 
 /**
@@ -159,6 +161,23 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       typeSelect: "Dropdown",
       typeRadio: "Multiple choice",
       typeCheckbox: "Checkbox",
+      typeCalculation: "Calculation",
+      typeStep: "Page break",
+      formula: "Formula",
+      decimals: "Decimal places",
+      worth: "Number for each choice, one on each line",
+      show: "Show",
+      always: "Always",
+      whenAll: "When all of these are true",
+      whenAny: "When any of these is true",
+      condition: "Compare",
+      answer: "Value",
+      testIs: "is",
+      testNot: "is not",
+      testAbove: "is more than",
+      testBelow: "is less than",
+      testFilled: "Answered",
+      testEmpty: "Not set",
       settings: "Settings",
       from: "Who is it from?",
       fromContact: "Name and email required",
@@ -382,6 +401,9 @@ export class FormsBuilder extends I18NMixin(LitElement) {
         .rule .wide {
           grid-column: 1 / -1;
         }
+        .rule .rule {
+          border-style: dashed;
+        }
         .rule .hax-ui-btn {
           justify-self: start;
         }
@@ -580,10 +602,21 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     this._set({ fields: this._form.fields.map((f, i) => (i === at ? { ...f, ...values } : f)) });
   }
 
+  /** Whether an entry can be a page break, or depend on what is above it. */
+  get _hasLogic() {
+    return "step" in this.constructor.types;
+  }
+
+  /** The name the next question gets. It has one before it is saved, so a condition or a formula can speak of it. */
+  get _nextName() {
+    const used = [...this._form.fields, ...(this._form.retired || [])].map((f) => Number(String(f.name || "f0").slice(1)) || 0);
+    return `f${Math.max((this._form.next || 1) - 1, ...used) + 1}`;
+  }
+
   async _addQuestion() {
-    this._set({ fields: [...this._form.fields, this._blankQuestion()] });
+    this._set({ fields: [...this._form.fields, { ...(this._hasLogic ? { name: this._nextName } : {}), ...this._blankQuestion() }] });
     await this.updateComplete;
-    const cards = this.renderRoot.querySelectorAll(".rule");
+    const cards = this.renderRoot.querySelectorAll(".question");
     const field = cards[cards.length - 1].querySelector("simple-fields-field");
     await field.updateComplete;
     field.focus();
@@ -596,7 +629,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     this._set({ fields });
     // the button pressed goes with its question
     await this.updateComplete;
-    const card = this.renderRoot.querySelectorAll(".rule")[at + by];
+    const card = this.renderRoot.querySelectorAll(".question")[at + by];
     const button = card.querySelector(by < 0 ? ".up" : ".down");
     (button.disabled ? card.querySelector(by < 0 ? ".down" : ".up") : button).focus();
   }
@@ -829,19 +862,134 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     this._set({ fields: this._form.fields.map((f, i) => (i !== at ? f : value === "" || value === null || value === undefined ? left : { ...left, [key]: Number(value) })) });
   }
 
+  // ---- formulas and conditions ----
+  /** What an entry is called in a list, and its place when it has no words yet. */
+  _called(q) {
+    return q.label.trim() || `${this.t.question} ${this._form.fields.indexOf(q) + 1}`;
+  }
+
+  /** The questions above one that a formula can use, each with what stands for it there: its words, when only it has them. */
+  _countable(at) {
+    const above = this._form.fields.slice(0, at);
+    return above.filter((q) => COUNTED.includes(q.type)).map((q) => {
+      const words = q.label.trim();
+      const plain = words !== "" && !/[{}]/.test(words) && !/^f\d+$/.test(words) && above.filter((x) => x.label.trim() === words).length === 1;
+      return { name: q.name, words: plain ? words : q.name };
+    });
+  }
+
+  /** A formula with {f1} said as the question's words, and back. */
+  _formulaShown(q, at) {
+    const all = this._countable(at);
+    return (q.formula || "").replace(/\{(f\d+)\}/g, (whole, name) => { const x = all.find((y) => y.name === name); return x ? `{${x.words}}` : whole; });
+  }
+
+  _formulaKept(text, at) {
+    const all = this._countable(at);
+    return String(text || "").replace(/\{([^{}]*)\}/g, (whole, words) => { const x = all.find((y) => y.words === words.trim()); return x ? `{${x.name}}` : whole; });
+  }
+
+  async _insert(at, name) {
+    const { formula = "" } = this._form.fields[at];
+    this._changeQuestion(at, { formula: `${formula}${formula && !/\s$/.test(formula) ? " " : ""}{${name}}` });
+    await this.updateComplete;
+    this._focusIn(at, '[data-key="formula"]');
+  }
+
+  _focusIn(at, selector) {
+    const el = this.renderRoot.querySelectorAll(".question")[at].querySelector(`${selector} simple-fields-field`);
+    if (el) el.focus();
+  }
+
+  _renderFormula(q, at, name) {
+    return html`<div class="wide" data-key="formula">${this._field("textarea", this.t.formula, this._formulaShown(q, at), (text) => this._changeQuestion(at, { formula: this._formulaKept(text, at) }), { required: true, name })}</div>
+      <p class="muted wide" dir="ltr">+ - * / ( ) min( , ) max( , ) round( )</p>
+      ${this._form.shipped ? nothing : html`<div class="actions wide">${this._countable(at).map((x) => this._button(HaxUiAdminIcons.add, x.words, () => this._insert(at, x.name), { kind: "ghost", name: `${this.t.formula} ${at + 1}` }))}</div>`}
+      ${this._field("number", this.t.decimals, q.decimals ?? 2, (v) => this._setNumber(at, "decimals", v), { name, min: 0, max: 6 })}`;
+  }
+
+  /** A rule about a question, as it starts: its first choice, a checked box, or that it was answered. */
+  _rule(field) {
+    const q = this._form.fields.find((x) => x.name === field);
+    if (CHOICES.includes(q.type)) return { field, test: "is", value: ((q.options || []).find((o) => o.trim()) || "").trim() };
+    return q.type === "checkbox" ? { field, test: "is", value: "true" } : { field, test: "filled" };
+  }
+
+  _setRules(at, showWhen) {
+    if (showWhen) return this._changeQuestion(at, { showWhen });
+    const { showWhen: _gone, ...left } = this._form.fields[at];
+    return this._set({ fields: this._form.fields.map((f, i) => (i === at ? left : f)) });
+  }
+
+  /** When an entry is shown: always, or by the answers to what is above it. */
+  _renderWhen(q, at, name) {
+    const above = this._form.fields.slice(0, at).filter((x) => TESTS[x.type]);
+    const when = q.showWhen && (q.showWhen.rules || []).length ? q.showWhen : null;
+    if (!this._hasLogic || (!above.length && !when)) return nothing;
+    return this._renderGroup(when, (next) => this._setRules(at, next), above, name, `${name}, ${this.t.show}`);
+  }
+
+  /** All or any of some rules. At the top it can be Always, and hold groups of the other kind. */
+  _renderGroup(when, set, above, name, spoken, inGroup = false) {
+    const rules = when ? when.rules : [];
+    const match = when ? when.match || "all" : "";
+    const fresh = () => this._rule(above[above.length - 1].name);
+    const pick = (to) => {
+      if ((to || "") === match || (inGroup && !to)) return;
+      set(to ? { match: to, rules: rules.length ? rules : [fresh()] } : null);
+    };
+    // the last one taken out takes the list with it
+    const change = (i, next) => { const left = rules.flatMap((r, n) => (n !== i ? [r] : next ? [next] : [])); set(left.length ? { match, rules: left } : null); };
+    const room = when && above.length && rules.length < 20 && !(this._form && this._form.shipped);
+    const other = match === "all" ? "any" : "all";
+    return html`${this._field("select", this.t.show, match, pick, { wide: true, name: inGroup ? spoken : name, options: [...(inGroup ? [] : [{ value: "", text: this.t.always }]), { value: "all", text: this.t.whenAll }, { value: "any", text: this.t.whenAny }] })}
+      ${rules.map((r, i) => (r.rules
+        ? html`<div class="rule wide" role="group" aria-label="${`${spoken} ${i + 1}`}">${this._renderGroup(r, (next) => change(i, next), above, name, `${spoken} ${i + 1}`, true)}</div>`
+        : this._renderRule(r, (next) => change(i, next), above, `${spoken} ${i + 1}`)))}
+      ${room
+        ? html`<div class="actions wide">${this._button(HaxUiAdminIcons.add, this.t.add, () => set({ match, rules: [...rules, fresh()] }), { kind: "ghost", name: spoken })}
+            ${inGroup ? nothing : this._button(HaxUiAdminIcons.add, other === "any" ? this.t.whenAny : this.t.whenAll, () => set({ match, rules: [...rules, { match: other, rules: [fresh()] }] }), { kind: "ghost", name: spoken })}</div>`
+        : nothing}`;
+  }
+
+  _renderRule(r, set, above, name) {
+    const on = above.find((x) => x.name === r.field);
+    const tests = on ? TESTS[on.type] : [];
+    const needs = !["filled", "empty"].includes(r.test);
+    const yesNo = [{ value: "true", text: this.t.yes }, { value: "false", text: this.t.no }];
+    const choices = on && on.type === "checkbox" ? yesNo : on && CHOICES.includes(on.type) ? [...new Set((on.options || []).map((o) => o.trim()).filter(Boolean))].map((o) => ({ value: o, text: o })) : null;
+    // what it asks about was moved below it, taken off or renamed: it is shown as empty, and saving says so
+    const listed = (options, value) => (options.some((o) => o.value === value) ? options : [{ value, text: "–" }, ...options]);
+    const kind = on && ["number", "calculation"].includes(on.type) ? "number" : on && on.type === "date" ? "date" : "text";
+    return html`<div class="rule wide" role="group" aria-label="${name}">
+      ${this._field("select", this.t.question, r.field, (field) => field && field !== r.field && set(this._rule(field)), { wide: true, name, options: listed(above.map((x) => ({ value: x.name, text: this._called(x) })), r.field) })}
+      ${tests.length > 1 ? this._field("select", this.t.condition, r.test, (test) => test && test !== r.test && set({ ...r, test, value: ["filled", "empty"].includes(test) ? undefined : r.value ?? (choices ? choices[0] && choices[0].value : "") }), { wide: !needs, name, options: tests.map((t) => ({ value: t, text: this.t[TEST_WORDS[t]] })) }) : nothing}
+      ${needs && on ? this._field(choices ? "select" : kind, this.t.answer, r.value ?? "", (value) => String(value ?? "") !== String(r.value ?? "") && set({ ...r, value: String(value ?? "") }), { wide: tests.length < 2, name, required: true, ...(choices ? { options: listed(choices, r.value ?? "") } : {}) }) : nothing}
+      ${this._form.shipped ? nothing : this._button("icons:close", this.t.remove, () => set(null), { kind: "ghost", name })}
+    </div>`;
+  }
+
   /** What there is to say about a question besides its words and type. */
   _renderDetails(q, at, name) {
+    if (this._hasLogic && SILENT.includes(q.type)) {
+      return html`${q.type === "calculation" ? this._renderFormula(q, at, name) : nothing}
+        ${this._field("text", this.t.help, q.help || "", (help) => this._changeQuestion(at, { help: help || "" }), { wide: true, name })}
+        ${this._renderWhen(q, at, name)}`;
+    }
+    const sums = this._hasLogic && (q.worth || this._form.fields.some((x, i) => i > at && x.type === "calculation"));
     return html`${CHOICES.includes(q.type) ? this._field("textarea", this.t.choices, (q.options || []).join("\n"), (value) => this._changeQuestion(at, { options: String(value || "").split("\n") }), { wide: true, required: true, name }) : nothing}
+      ${CHOICES.includes(q.type) && sums ? this._field("textarea", this.t.worth, (q.worth || []).map((n) => n ?? "").join("\n"), (value) => this._changeQuestion(at, { worth: String(value || "").trim() === "" ? undefined : String(value).split("\n") }), { wide: true, name }) : nothing}
       ${q.type === "number" ? html`${this._field("number", this.t.lowest, q.min ?? "", (v) => this._setNumber(at, "min", v), { name })}${this._field("number", this.t.highest, q.max ?? "", (v) => this._setNumber(at, "max", v), { name })}` : nothing}
       ${this._field("text", this.t.help, q.help || "", (help) => this._changeQuestion(at, { help: help || "" }), { wide: true, name })}
-      ${this._field("checkbox", this.t.required, q.required === true, (required) => this._changeQuestion(at, { required: required === true }), { wide: true, name })}`;
+      ${this._field("checkbox", this.t.required, q.required === true, (required) => this._changeQuestion(at, { required: required === true }), { wide: true, name })}
+      ${this._renderWhen(q, at, name)}`;
   }
 
   _renderQuestion(q, at) {
     const name = `${this.t.question} ${at + 1}`;
     const last = this._form.fields.length - 1;
-    return html`<div class="rule" role="group" aria-label="${name}">
-      ${this._field("text", this.t.question, q.label, (label) => this._changeQuestion(at, { label: label || "" }), { wide: true, required: true, name: String(at + 1) })}
+    return html`<div class="rule question" role="group" aria-label="${name}">
+      ${this._field("text", this._hasLogic && SILENT.includes(q.type) ? this.t.title : this.t.question, q.label, (label) => this._changeQuestion(at, { label: label || "" }), { wide: true, required: true, name: String(at + 1) })}
       ${this._field("select", this.t.type, q.type, (type) => type && type !== q.type && this._changeQuestion(at, { type }), { wide: true, name, options: Object.entries(this.constructor.types).map(([value, key]) => ({ value, text: this.t[key] })) })}
       ${this._renderDetails(q, at, name)}
       ${this._form.shipped
@@ -857,7 +1005,14 @@ export class FormsBuilder extends I18NMixin(LitElement) {
   /** The form as a page would draw it: a question with no words yet is left out. */
   get _draft() {
     const form = this._form;
-    const tidy = (q, i) => ({ ...q, name: q.name || `new${i}`, ...(CHOICES.includes(q.type) ? { options: [...new Set((q.options || []).map((o) => o.trim()).filter(Boolean))] } : { options: undefined }) });
+    const tidy = (q, i) => {
+      const said = { ...q, name: q.name || `new${i}`, options: undefined };
+      if (!CHOICES.includes(q.type)) return said;
+      // each choice with its number, as the server pairs them
+      const pairs = new Map();
+      (q.options || []).forEach((o, n) => { if (o.trim() && !pairs.has(o.trim())) pairs.set(o.trim(), (q.worth || [])[n]); });
+      return { ...said, options: [...pairs.keys()], ...(q.worth ? { worth: [...pairs.values()].map((n) => (String(n ?? "").trim() === "" || Number.isNaN(Number(n)) ? null : Number(n))) } : {}) };
+    };
     return { ...form, title: form.title || this.t.untitled, fields: form.fields.map(tidy).filter((q) => q.label.trim() !== "") };
   }
 

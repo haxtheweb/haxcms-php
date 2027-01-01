@@ -100,5 +100,22 @@
   "notNumber": "Son yozing.",
   "failed": "Yuborib boʻlmadi. Javoblaringiz hali shu yerda; qayta urinib koʻring.",
   "leaveEmpty": "Buni boʻsh qoldiring",
-  "noForm": "Yoʻq"
+  "noForm": "Yoʻq",
+  "typeCalculation": "Hisoblash",
+  "typeStep": "Sahifa uzilishi",
+  "formula": "Formula",
+  "decimals": "O‘nlik xonalar",
+  "worth": "Har bir tanlov uchun son, har qatorda bittadan",
+  "always": "Har doim",
+  "whenAll": "Bularning barchasi to‘g‘ri bo‘lganda",
+  "whenAny": "Bulardan biri to‘g‘ri bo‘lganda",
+  "testFilled": "Javob berilgan",
+  "show": "Koʻrsatish",
+  "condition": "Taqqoslash",
+  "answer": "Qiymat",
+  "testIs": "teng",
+  "testNot": "teng emas",
+  "testAbove": "koʻproq",
+  "testBelow": "kamroq",
+  "testEmpty": "Belgilanmagan"
 }

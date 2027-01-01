@@ -100,5 +100,22 @@
   "notNumber": "ቁጥር ይጻፉ።",
   "failed": "ይህን መላክ አልተቻለም። መልሶችዎ አሁንም እዚህ አሉ፤ እንደገና ይሞክሩ።",
   "leaveEmpty": "ይህን ባዶ ይተዉት",
-  "noForm": "ምንም"
+  "noForm": "ምንም",
+  "typeCalculation": "ስሌት",
+  "typeStep": "የገጽ መግቻ",
+  "formula": "ቀመር",
+  "decimals": "የአስርዮሽ ቦታዎች",
+  "worth": "ለእያንዳንዱ ምርጫ ቁጥር፣ በእያንዳንዱ መስመር አንድ",
+  "always": "ሁልጊዜ",
+  "whenAll": "እነዚህ ሁሉ እውነት ሲሆኑ",
+  "whenAny": "ከእነዚህ አንዱ እውነት ሲሆን",
+  "testFilled": "ተመልሷል",
+  "show": "አሳይ",
+  "condition": "አወዳድር",
+  "answer": "ዋጋ",
+  "testIs": "ነው",
+  "testNot": "አይደለም",
+  "testAbove": "ከዚህ ይበልጣል",
+  "testBelow": "ከዚህ ያንሳል",
+  "testEmpty": "አልተዘጋጀም"
 }

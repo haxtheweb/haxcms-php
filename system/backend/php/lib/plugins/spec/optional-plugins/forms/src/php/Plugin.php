@@ -12,11 +12,19 @@ class FormsPlugin {
   const EMAIL = '/^[^\s@<>()",;:\\\\[\]]{1,64}@[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63}){1,8}$/iDu';
   const CHECK = '/^(\d{13,15})\.([0-9a-f]{32})\.([0-9a-f]{64}):(\d{1,12})$/D';
   // how long an answer to each type can be
-  const LONGEST = ['text' => 1000, 'email' => 254, 'textarea' => 10000, 'select' => 200, 'radio' => 200, 'checkbox' => 5, 'number' => 20, 'date' => 10];
+  const LONGEST = ['text' => 1000, 'email' => 254, 'textarea' => 10000, 'select' => 200, 'radio' => 200, 'checkbox' => 5, 'number' => 20, 'date' => 10, 'calculation' => 20];
+  // entries of a form that ask nothing; a page break can't be answered either
+  const SILENT = ['step', 'calculation'];
+  // what can be asked of an earlier answer, by its type, and what a formula can count with (frontend/dist/logic.js)
+  const TESTS = ['text' => self::SAID, 'email' => self::SAID, 'textarea' => self::SAID, 'date' => self::SAID, 'select' => self::SAID, 'radio' => self::SAID, 'checkbox' => ['is'], 'number' => self::AMOUNT, 'calculation' => self::AMOUNT];
+  const SAID = ['is', 'not', 'filled', 'empty'];
+  const AMOUNT = ['is', 'not', 'above', 'below', 'filled', 'empty'];
+  const COUNTED = ['number', 'checkbox', 'select', 'radio', 'calculation'];
   const EDITED = ['title', 'description', 'fields', 'from', 'submitLabel', 'confirmation', 'open', 'keepDays'];
   const MAX_FORMS = 200;
   const MAX_FIELDS = 60;
   const MAX_OPTIONS = 100;
+  const MAX_RULES = 20;       // in one list; a group in it has its own
   const MAX_KEPT = 5000;      // submissions a site keeps; they are one file
   const MAX_SIZE = 20000;     // characters in one submission
   const MAX_HOURLY = 500;     // submissions a site takes in an hour
@@ -65,7 +73,167 @@ class FormsPlugin {
   private function msOf($iso) { $at = strtotime((string) $iso); return $at === false ? 0 : $at * 1000 + (int) substr((string) $iso, 20, 3); }
   private function isList($v) { return is_array($v) && array_is_list($v); }
 
+  // ---- which questions are asked, and what a calculation comes to (frontend/dist/logic.js, in PHP) ----
+  private function numberIn($v) { $v = $this->text($v); return preg_match(self::NUMBER, $v) ? $this->number($v) : null; }
+  /** Rounded half away from zero, as the browser does it: PHP's own round() differs between its versions. */
+  private function rounded($n, $places) {
+    $by = 10 ** $places;
+    $r = floor(abs($n) * $by + 0.5 + 1e-9) / $by;
+    return $this->number($n < 0 ? -$r : $r);
+  }
+  /**
+   * What a formula comes to: + - * / ( ) min() max() round(), numbers, and {f1} for the answer to a question.
+   * Security (formulas): read by this small grammar and never run as code.
+   * @return array{0: bool, 1: int|float|null}  whether it can be read, and the answer: null when there is none
+   */
+  private function reckon($formula, callable $get) {
+    $tokens = [];
+    for ($at = 0; $at < strlen($formula); $at += strlen($m[0])) {
+      if (!preg_match('~\G\s*(?:(\d{1,12}(?:\.\d{1,6})?)|\{(f[1-9]\d{0,3})\}|(min|max|round)(?=\s*\()|([-+*/(),]))\s*~', $formula, $m, 0, $at)) { return [false, null]; }
+// the last group is the one that matched: a number, a question, a function or a sign
+      $tokens[] = [[2 => 'n', 3 => 'q', 4 => 'fn', 5 => 'is'][count($m)], count($m) === 2 ? (float) $m[1] : $m[count($m) - 1]];
+    }
+    $s = $this->reader($tokens, $get);
+    $n = $this->sum($s);
+    if ($s->wrong || $s->i < count($tokens)) { return [false, null]; }
+    return [true, $s->none || abs($n) >= 1e15 ? null : $n];
+  }
+  /** Where the reading is, and what went wrong on the way. */
+  private function reader($tokens, callable $get): \stdClass { return (object) ['tokens' => $tokens, 'i' => 0, 'wrong' => false, 'none' => false, 'get' => $get]; }
+  private function next($s, $is) {
+    if (($s->tokens[$s->i] ?? null) !== ['is', $is]) { return false; }
+    $s->i++;
+    return true;
+  }
+  private function held($s, $n) {
+    if (!is_finite($n)) { $s->none = true; return 0.0; }
+    return $n;
+  }
+  private function sum($s) {
+    $n = $this->product($s);
+    while (true) {
+      if ($this->next($s, '+')) { $n = $this->held($s, $n + $this->product($s)); }
+      elseif ($this->next($s, '-')) { $n = $this->held($s, $n - $this->product($s)); }
+      else { return $n; }
+    }
+  }
+  private function product($s) {
+    $n = $this->part($s);
+    while (true) {
+      if ($this->next($s, '*')) { $n = $this->held($s, $n * $this->part($s)); }
+      elseif ($this->next($s, '/')) {
+        $by = $this->part($s);
+        if ($by == 0) { $s->none = true; } else { $n = $this->held($s, $n / $by); }
+      } else { return $n; }
+    }
+  }
+  private function part($s) {
+    if ($this->next($s, '-')) { return -$this->part($s); }
+    [$kind, $v] = $s->tokens[$s->i] ?? ['end', null];
+    $s->i++;
+    if ($kind === 'n') { return $v; }
+    if ($kind === 'q') { return (float) ($s->get)($v); }
+    if ($kind === 'is' && $v === '(') {
+      $n = $this->sum($s);
+      if (!$this->next($s, ')')) { $s->wrong = true; }
+      return $n;
+    }
+    if ($kind === 'fn' && $this->next($s, '(')) {
+      $given = [$this->sum($s)];
+      while ($v !== 'round' && $this->next($s, ',')) { $given[] = $this->sum($s); }
+      if (!$this->next($s, ')')) { $s->wrong = true; }
+      return (float) ($v === 'min' ? min($given) : ($v === 'max' ? max($given) : $this->rounded($given[0], 0)));
+    }
+    $s->wrong = true;
+    return 0.0;
+  }
+  /** The number an answer counts as in a formula: a checked box is 1, a choice is what its maker said, no answer is 0. */
+  private function counts($field, $value) {
+    if (!$field || $value === null) { return 0; }
+    if ($field['type'] === 'checkbox') { return $value === true ? 1 : 0; }
+    $at = isset($field['options'], $field['worth']) ? array_search($this->text($value), $field['options'], true) : false;
+    return ($at !== false ? $field['worth'][$at] ?? null : null) ?? $this->numberIn($value) ?? 0;
+  }
+  /** Whether one rule holds. $value is null for a question that was not answered or not asked. */
+  private function holds($rule, $field, $value) {
+    if (!$field) { return false; }
+    $test = $rule['test'];
+    if ($field['type'] === 'checkbox') { return ($value === true) === ($rule['value'] === 'true'); }
+    $given = $this->text($value);
+    if ($test === 'filled' || $test === 'empty') { return ($given !== '') === ($test === 'filled'); }
+    $n = $this->numberIn($given);
+    $w = $this->numberIn($rule['value']);
+    $counted = in_array($field['type'], ['number', 'calculation'], true) && $n !== null && $w !== null;
+    if ($test === 'above' || $test === 'below') { return $counted && ($test === 'above' ? $n > $w : $n < $w); }
+    $same = $given !== '' && ($counted ? $n == $w : $this->lower($given) === $this->lower($this->text($rule['value'])));
+    return $same === ($test === 'is');
+  }
+  /** Whether an entry is shown: all, or any, of its rules hold. A rule can be a group of rules with a match of its own. */
+  private function met($when, $byName, $values) {
+    $rules = $when['rules'] ?? [];
+    $held = array_filter($rules, function ($r) use ($byName, $values) { return isset($r['rules']) ? $this->met($r, $byName, $values) : $this->holds($r, $byName[$r['field']] ?? null, $values[$r['field']] ?? null); });
+    return !$rules || (($when['match'] ?? '') === 'any' ? count($held) > 0 : count($held) === count($rules));
+  }
+  /** The answers to what is asked, going down the form: each rule and formula sees only the answers before it that were asked for. */
+  private function walk($fields, callable $read) {
+    $byName = [];
+    $values = [];
+    $open = true;
+    foreach ($fields as $f) {
+      $byName[$f['name']] = $f;
+      $shown = $this->met($f['showWhen'] ?? [], $byName, $values);
+      if ($f['type'] === 'step') { $open = $shown; }
+      if (!$shown || !$open || $f['type'] === 'step') { continue; }
+      if ($f['type'] === 'calculation') {
+        $n = $this->reckon($f['formula'], function ($name) use ($byName, $values) { return $this->counts($byName[$name] ?? null, $values[$name] ?? null); })[1];
+        $value = $n === null ? null : $this->rounded($n, $f['decimals']);
+      } else { $value = $read($f); }
+      if ($value !== null) { $values[$f['name']] = $value; }
+    }
+    return $values;
+  }
+
   // ---- a form as it is kept ----
+  private function above($fields, $name) { foreach ($fields as $x) { if ($x['name'] === $name) { return $x; } } return null; }
+  /** When an entry is shown, cleaned, or a message. A rule asks about a question above it, so going down once settles them all. */
+  private function checkedRules($given, $short, $above, $inGroup = false) {
+    $no = function ($message) { return ['message' => $message]; };
+    $g = is_array($given) ? $given : [];
+    $rules = [];
+    $list = $this->isList($g['rules'] ?? null) ? $g['rules'] : [];
+    if (count($list) > self::MAX_RULES) { return $no("\"$short\" has more than " . self::MAX_RULES . ' conditions'); }
+    foreach ($list as $r) {
+      $r = is_array($r) ? $r : [];
+      if (!$inGroup && $this->isList($r['rules'] ?? null)) {
+        $group = $this->checkedRules($r, $short, $above, true);
+        if ($group['message'] !== null) { return $group; }
+        if (isset($group['showWhen'])) { $rules[] = $group['showWhen']; }
+        continue;
+      }
+      $field = $this->above($above, $this->text($r['field'] ?? null));
+      $tests = $field ? self::TESTS[$field['type']] ?? null : null;
+      if (!$field || !$tests) { return $no("\"$short\" has a condition on a question that is not above it"); }
+      $test = $this->text($r['test'] ?? null);
+      $asked = $this->cut($field['label'], 60);
+      if (!in_array($test, $tests, true)) { return $no("\"$short\" has a condition that does not fit \"$asked\""); }
+      if ($test === 'filled' || $test === 'empty') { $rules[] = ['field' => $field['name'], 'test' => $test]; continue; }
+      $v = $r['value'] ?? null;
+      $value = is_bool($v) ? ($v ? 'true' : 'false') : $this->cut($this->clean($v), 200);
+      if ($value === '') { return $no("\"$short\" has a condition on \"$asked\" with no answer to compare with"); }
+      $fits = isset($field['options']) ? in_array($value, $field['options'], true) : ($field['type'] === 'checkbox' ? in_array($value, ['true', 'false'], true) : (in_array('above', $tests, true) ? preg_match(self::NUMBER, $value) === 1 : true));
+      if (!$fits) { return $no("\"$short\" has a condition on an answer \"$asked\" does not have"); }
+      $rules[] = ['field' => $field['name'], 'test' => $test, 'value' => $value];
+    }
+    return ['message' => null] + ($rules ? ['showWhen' => ['match' => ($g['match'] ?? null) === 'any' ? 'any' : 'all', 'rules' => $rules]] : []);
+  }
+  /** What is wrong with a formula, or ''. */
+  private function wrongFormula($formula, $short, $above) {
+    if ($formula === '') { return "\"$short\" needs a formula"; }
+    $missing = false;
+    [$read] = $this->reckon($formula, function ($name) use ($above, &$missing) { $f = $this->above($above, $name); if (!$f || !in_array($f['type'], self::COUNTED, true)) { $missing = true; } return 1; });
+    if (!$read) { return "The formula of \"$short\" could not be read"; }
+    return $missing ? "The formula of \"$short\" uses a question that is not above it or is not a number" : '';
+  }
   /** The form, cleaned, or a message saying what is wrong with it. Every writer and every shipped form goes through here. */
   private function checked($record) {
     $no = function ($message) { return ['form' => null, 'message' => $message]; };
@@ -85,7 +253,7 @@ class FormsPlugin {
     foreach ($given as $f) {
       $f = is_array($f) ? $f : [];
       $type = $this->text($f['type'] ?? null);
-      if (!isset(self::LONGEST[$type])) { return $no('Choose what kind of answer each question takes'); }
+      if (!isset(self::LONGEST[$type]) && $type !== 'step') { return $no('Choose what kind of answer each question takes'); }
       $label = $this->clean($f['label'] ?? null);
       if ($label === '') { return $no('Every question needs its words'); }
       if ($this->size($label) > 300) { return $no('A question is at most 300 characters'); }
@@ -93,11 +261,20 @@ class FormsPlugin {
       if (in_array($field['name'], array_column($fields, 'name'), true)) { return $no('Two questions have the same name'); }
       $short = $this->cut($label, 60);
       if ($type === 'select' || $type === 'radio') {
-        $options = array_values(array_unique(array_filter(array_map([$this, 'clean'], $this->isList($f['options'] ?? null) ? $f['options'] : []), function ($o) { return $o !== ''; }), SORT_STRING));
+        $options = [];
+        $worth = [];
+        foreach (array_map([$this, 'clean'], $this->isList($f['options'] ?? null) ? $f['options'] : []) as $i => $o) {
+          if ($o === '' || in_array($o, $options, true)) { continue; }
+          $n = $this->text($this->isList($f['worth'] ?? null) ? $f['worth'][$i] ?? null : null);
+          if ($n !== '' && !preg_match(self::NUMBER, $n)) { return $no("\"$short\" has a choice whose number is not a number"); }
+          $options[] = $o;
+          $worth[] = $n === '' ? null : $this->number($n);
+        }
         if (!$options) { return $no("\"$short\" needs at least one choice"); }
         $long = array_filter($options, function ($o) { return $this->size($o) > 200; });
         if (count($options) > self::MAX_OPTIONS || $long) { return $no("\"$short\" can have " . self::MAX_OPTIONS . ' choices of 200 characters'); }
         $field['options'] = $options;
+        if (array_filter($worth, 'is_numeric')) { $field['worth'] = $worth; }
       }
       if ($type === 'number') {
         foreach (['min', 'max'] as $k) {
@@ -108,6 +285,19 @@ class FormsPlugin {
         }
         if (isset($field['min'], $field['max']) && $field['min'] > $field['max']) { return $no("\"$short\" has a lowest number above its highest"); }
       }
+      if ($type === 'calculation') {
+        $field['formula'] = $this->clean($f['formula'] ?? null);
+        if ($this->size($field['formula']) > 500) { return $no("The formula of \"$short\" is longer than 500 characters"); }
+        $wrong = $this->wrongFormula($field['formula'], $short, $fields);
+        if ($wrong !== '') { return $no($wrong); }
+        $places = $this->text($f['decimals'] ?? null);
+        if (!preg_match('/^[0-6]?$/D', $places)) { return $no("\"$short\" can have up to 6 decimal places"); }
+        $field['decimals'] = $places === '' ? 2 : (int) $places;
+      }
+      if (in_array($type, self::SILENT, true)) { $field['required'] = false; }
+      $rules = $this->checkedRules($f['showWhen'] ?? null, $short, $fields);
+      if ($rules['message'] !== null) { return $no($rules['message']); }
+      if (isset($rules['showWhen'])) { $field['showWhen'] = $rules['showWhen']; }
       $fields[] = $field;
     }
     $names = array_column($fields, 'name');
@@ -117,7 +307,7 @@ class FormsPlugin {
     }
     $retired = array_slice($retired, -200);
     foreach ($retired as $f) { $next = max($next, (int) substr($f['name'], 1) + 1); }
-    if ($from === 'anonymous' && !$fields) { return $no('Add a question first'); }
+    if ($from === 'anonymous' && !array_diff(array_column($fields, 'type'), self::SILENT)) { return $no('Add a question first'); }
     $days = $this->text($r['keepDays'] ?? null);
     $days = $days === '' ? '0' : $days;
     if (!preg_match('/^\d{1,4}$/D', $days) || (int) $days > 3650) { return $no('Days to keep submissions is a whole number up to 3650, or 0 to keep them'); }
@@ -189,7 +379,7 @@ class FormsPlugin {
   private function change($ctx, $forms, $fn) { $ctx->storage->update('submissions', function ($stored) use ($ctx, $forms, $fn) { return $fn($this->fresh($this->listOf($stored), $forms, $ctx->now())); }); }
   private function shown($value) { return $value === true ? 'Yes' : ($value === false ? 'No' : $this->text($value)); }
   /** The questions a form's submissions answer, those taken off last. */
-  private function questions($form) { return $this->named(array_merge($form['fields'], $form['retired'])); }
+  private function questions($form) { return $this->named(array_merge(array_values(array_filter($form['fields'], function ($f) { return $f['type'] !== 'step'; })), $form['retired'])); }
   /** What a submission is called in a list: who sent it, or how its first answer starts. */
   private function nameOf($s, $form) {
     if (($s['name'] ?? '') !== '') { return $s['name']; }
@@ -207,7 +397,7 @@ class FormsPlugin {
     if ($field['type'] === 'checkbox') { return $given === true || $given === 'true' ? true : ($given === false || $given === 'false' ? false : null); }
     $value = $this->clean(is_string($given) || is_int($given) || is_float($given) ? $given : '');
     if ($value === '') { return null; }
-    return $field['type'] === 'number' && preg_match(self::NUMBER, $value) ? $this->number($value) : $this->cut($value, max(1000, self::LONGEST[$field['type']]));
+    return in_array($field['type'], ['number', 'calculation'], true) && preg_match(self::NUMBER, $value) ? $this->number($value) : $this->cut($value, max(1000, self::LONGEST[$field['type']]));
   }
   /** A submission from an import as it will be kept, or null. An account is never taken from a file: only the site's sign-in gives one. */
   private function oldSubmission($s, $form) {
@@ -505,7 +695,6 @@ class FormsPlugin {
     if ($this->text($b['website'] ?? null) !== '') { return $this->bad(422, 'This could not be sent. Reload the page and try again.'); }
     $given = is_array($b['values'] ?? null) ? $b['values'] : [];
     $problems = [];
-    $values = [];
     $contact = $form['from'] === 'signed-in' ? ['name' => $ctx->visitor['displayName'], 'account' => $ctx->visitor['id']] : [];
     if ($form['from'] === 'contact') {
       foreach (['name' => 'text', 'email' => 'email'] as $name => $type) {
@@ -514,11 +703,14 @@ class FormsPlugin {
       }
     }
     $total = 0;
-    foreach ($form['fields'] as $f) {
+    // Security (only what was asked): an answer to a question that was not shown is dropped, and a calculation is worked
+    // out here, whatever the browser sent for it
+    $values = $this->walk($form['fields'], function ($f) use ($given, &$problems, &$total) {
       $v = $this->valueOf($f, $given[$f['name']] ?? null);
-      if (isset($v['problem'])) { $problems[$f['name']] = $v['problem']; }
-      elseif (isset($v['value'])) { $values[$f['name']] = $v['value']; $total += $this->size(is_bool($v['value']) ? ($v['value'] ? 'true' : 'false') : (string) $v['value']); }
-    }
+      if (isset($v['problem'])) { $problems[$f['name']] = $v['problem']; return null; }
+      if (isset($v['value'])) { $total += $this->size(is_bool($v['value']) ? ($v['value'] ? 'true' : 'false') : (string) $v['value']); }
+      return $v['value'] ?? null;
+    });
     if ($problems) { return $this->bad(422, 'Some answers need another look', ['problems' => $problems]); }
     if ($total > self::MAX_SIZE) { return $this->bad(422, 'That is more than a form can take. Shorten your answers and try again.'); }
     $nonce = $this->proven($b['check'] ?? null, $this->keyOf($ctx), $form['uuid'], $ctx->now());
@@ -652,7 +844,7 @@ class FormsPlugin {
     $account = [['name' => 'account', 'title' => 'Account', 'type' => 'text']];
     $sources = [['id' => 'submissions', 'title' => 'Form submissions', 'private' => true, 'fields' => array_merge($start, [['name' => 'form', 'title' => 'Form', 'type' => 'text']], $end, $email, $account)]];
     foreach ($this->allForms($ctx) as $f) {
-      $own = array_map(function ($q) { return ['name' => $q['name'], 'title' => $this->cut($q['label'], 80), 'type' => in_array($q['type'], ['number', 'date'], true) ? $q['type'] : 'text']; }, $this->questions($f));
+      $own = array_map(function ($q) { return ['name' => $q['name'], 'title' => $this->cut($q['label'], 80), 'type' => ['number' => 'number', 'calculation' => 'number', 'date' => 'date'][$q['type']] ?? 'text']; }, $this->questions($f));
       $sources[] = ['id' => "f-{$f['uuid']}", 'title' => 'Form: ' . $this->cut($f['title'], 100), 'private' => true, 'fields' => array_merge($start, $end, $f['from'] === 'contact' ? $email : [], $f['from'] === 'signed-in' ? $account : [], $own)];
     }
     return ['title' => 'Forms', 'sources' => $sources];
@@ -675,7 +867,7 @@ class FormsPlugin {
       $form = $byId[$s['form']] ?? null;
       if (!$form || ($source !== 'submissions' && $source !== "f-{$s['form']}")) { continue; }
       $record = ['id' => $s['id'], 'title' => $this->nameOf($s, $form), 'form' => $form['title'], 'created' => $s['at'], 'page' => $s['pageTitle'] ?? '', 'email' => $s['email'] ?? '', 'account' => $s['account'] ?? ''];
-      foreach ($this->questions($form) as $q) { $v = $s['values'][$q['name']] ?? null; $record[$q['name']] = $q['type'] === 'number' ? $v : $this->shown($v); }
+      foreach ($this->questions($form) as $q) { $v = $s['values'][$q['name']] ?? null; $record[$q['name']] = in_array($q['type'], ['number', 'calculation'], true) ? $v : $this->shown($v); }
       $records[] = $record;
     }
     return ['records' => $records];

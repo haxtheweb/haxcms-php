@@ -100,5 +100,22 @@
   "notNumber": "Parašykite skaičių.",
   "failed": "Nepavyko išsiųsti. Jūsų atsakymai vis dar čia; bandykite dar kartą.",
   "leaveEmpty": "Palikite šį lauką tuščią",
-  "noForm": "Nėra"
+  "noForm": "Nėra",
+  "typeCalculation": "Skaičiavimas",
+  "typeStep": "Puslapio lūžis",
+  "formula": "Formulė",
+  "decimals": "Skaitmenys po kablelio",
+  "worth": "Skaičius kiekvienam pasirinkimui, po vieną eilutėje",
+  "always": "Visada",
+  "whenAll": "Kai visa tai teisinga",
+  "whenAny": "Kai bent vienas iš šių teisingas",
+  "testFilled": "Atsakyta",
+  "show": "Rodyti",
+  "condition": "Palyginti",
+  "answer": "Reikšmė",
+  "testIs": "yra",
+  "testNot": "nėra",
+  "testAbove": "yra daugiau nei",
+  "testBelow": "yra mažiau nei",
+  "testEmpty": "Nenustatyta"
 }
