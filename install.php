@@ -287,7 +287,7 @@ if (!function_exists('haxcmsInstallerReadState')) {
   function haxcmsInstallerReadState()
   {
     global $stateFilePath;
-    $defaults = array('step' => 1, 'language' => 'en', 'username' => 'admin');
+    $defaults = array('step' => 1, 'language' => 'en', 'username' => 'admin', 'sites' => haxcmsInstallerDefaultSites());
     if (!file_exists($stateFilePath)) {
       return $defaults;
     }
@@ -366,6 +366,15 @@ if (!function_exists('haxcmsInstallerSanitizeSites')) {
   function haxcmsInstallerSanitizeSites($value)
   {
     return $value === 'one' ? 'one' : 'many';
+  }
+}
+
+if (!function_exists('haxcmsInstallerDefaultSites')) {
+  // what a container was told to hold, until the person picks (the
+  // environment of the web server; scripts/docker/first-start.php)
+  function haxcmsInstallerDefaultSites()
+  {
+    return haxcmsInstallerSanitizeSites(strtolower(trim((string) getenv('HAXCMS_INSTALL_SITES'))));
   }
 }
 
@@ -808,7 +817,9 @@ if ($op === 'advance') {
     $username = haxcmsInstallerSanitizeUsername($postData['username']);
   }
 
-  $sites = haxcmsInstallerSanitizeSites(isset($postData['sites']) ? $postData['sites'] : '');
+  $sites = isset($postData['sites']) && $postData['sites'] !== ''
+    ? haxcmsInstallerSanitizeSites($postData['sites'])
+    : haxcmsInstallerReadState()['sites'];
 
   $email = '';
   if (isset($postData['email']) && is_string($postData['email'])) {

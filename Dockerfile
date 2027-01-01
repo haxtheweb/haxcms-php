@@ -41,7 +41,12 @@ COPY --chown=www-data:www-data . /var/www/html
 # across image upgrades and are never baked into an image layer. They are
 # created up front owned by www-data so fresh named volumes inherit that
 # ownership and the installer (install.php) can populate them.
-RUN mkdir -p /var/www/html/_config /var/www/html/_sites /var/www/html/_published /var/www/html/_archived \
-    && chown www-data:www-data /var/www/html/_config /var/www/html/_sites /var/www/html/_published /var/www/html/_archived
-VOLUME ["/var/www/html/_config", "/var/www/html/_sites", "/var/www/html/_published", "/var/www/html/_archived"]
+# Security (SEC-DEPLOY): _config holds the keys and the password hash, so it is
+# outside the web root; what Apache serves only has a link to it. A volume
+# mounted at the older place, /var/www/html/_config, lands here too: Docker
+# follows the link.
+RUN mkdir -p /var/lib/haxcms/_config /var/www/html/_sites /var/www/html/_published /var/www/html/_archived \
+    && ln -s /var/lib/haxcms/_config /var/www/html/_config \
+    && chown -h www-data:www-data /var/lib/haxcms /var/lib/haxcms/_config /var/www/html/_config /var/www/html/_sites /var/www/html/_published /var/www/html/_archived
+VOLUME ["/var/lib/haxcms/_config", "/var/www/html/_sites", "/var/www/html/_published", "/var/www/html/_archived"]
 EXPOSE 80

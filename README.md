@@ -102,6 +102,25 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password> [email]   # s
 - Go to the link any of them give you in a browser.
 - Username/password is `admin`/`admin` to get building out static sites locally that you can push up anywhere!
 - Click the icon in the top-right and you're off and running!
+#### The HAXcms image
+The image keeps your data in four volumes: `/var/lib/haxcms/_config` (settings, keys and the account, outside the web root), `/var/www/html/_sites`, `/var/www/html/_archived` and `/var/www/html/_published`. Settings mounted at the older `/var/www/html/_config` still work.
+
+Without more, the installer is waiting when you open it. To have a container set itself up, give it an account:
+
+```bash
+docker run -p 8080:80 \
+  -v haxcms-config:/var/lib/haxcms/_config -v haxcms-sites:/var/www/html/_sites \
+  -v haxcms-archived:/var/www/html/_archived -v haxcms-published:/var/www/html/_published \
+  -e HAXCMS_INSTALL_USERNAME=admin -e HAXCMS_INSTALL_PASSWORD='<strong secret>' \
+  haxcms-php
+```
+
+- These are read once, on the first start. Change the password in HAXcms afterwards, and it stays changed.
+- `HAXCMS_INSTALL_PASSWORD_FILE` names a file with the password instead, for a Docker secret.
+- `HAXCMS_INSTALL_EMAIL` is suggested to the account after signing in.
+- `HAXCMS_INSTALL_SITES=one` makes it [one site at the web root](#one-site-at-the-web-root).
+- A password the installer would refuse stops the container, and its log says why.
+
 ### MAMP
 - Download [MAMP](https://www.mamp.info/)
 - Download this repo https://github.com/haxtheweb/haxcms-php/archive/master.zip

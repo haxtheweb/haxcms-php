@@ -8,6 +8,7 @@ on:
     paths:
       - "Dockerfile"
       - "scripts/docker/**"
+      - "install.php"
       - ".github/workflows/docker-image.yml"
 permissions:
   contents: read
@@ -47,3 +48,34 @@ jobs:
           echo "install.php answered $code"
           docker logs haxcms 2>&1 | tail -20
           [ "$code" = "200" ]
+      # haxtheweb/issues#2910: an account from the environment, set once, and
+      # _config outside the web root
+      - name: Sets itself up from the environment, once
+        run: |
+          docker rm -f haxcms
+          start() {
+            docker rm -f hax >/dev/null 2>&1 || true
+            docker run -d --name hax -p 8081:80 -v config:"$1" -v sites:/var/www/html/_sites \
+              -e HAXCMS_INSTALL_USERNAME=jo -e HAXCMS_INSTALL_PASSWORD="$2" -e HAXCMS_INSTALL_SITES=one haxcms-php:pr
+            for i in $(seq 1 30); do
+              curl -s -o /dev/null http://127.0.0.1:8081/ && return 0
+              sleep 2
+            done
+            docker logs hax; return 1
+          }
+          signs_in() {
+            curl -s -H "content-type: application/json" -d "{\"username\":\"jo\",\"password\":\"$1\"}" \
+              http://127.0.0.1:8081/system/api/v1/session/login | grep -q '"jwt"'
+          }
+          start /var/lib/haxcms/_config 'First-Passw0rd!x'
+          signs_in 'First-Passw0rd!x'
+          docker exec hax grep -q '"singleSite": true' /var/lib/haxcms/_config/config.json
+          for private in config.php SALT.txt config.json; do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8081/_config/$private")" = "403" ]
+          done
+          # the image replaced, and the volume mounted where it used to be
+          start /var/www/html/_config 'Other-Passw0rd!x'
+          signs_in 'First-Passw0rd!x'
+          ! signs_in 'Other-Passw0rd!x'
+          # a password that won't do stops the container
+          ! docker run --rm -e HAXCMS_INSTALL_PASSWORD=short haxcms-php:pr
