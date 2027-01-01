@@ -89,6 +89,12 @@ jobs:
         env:
           HAX_TEST_APACHE: "1"
         run: php8.3 vendor/bin/phpunit --filter RedirectsDeploymentTest
+      # with the .htaccess files HAXcms ships: what is read, saved and refused
+      # in each way a site is deployed (haxtheweb/issues#2910)
+      - name: Reading and editing in Apache
+        env:
+          HAX_TEST_APACHE: "1"
+        run: php8.3 vendor/bin/phpunit --filter "EditingDeploymentTest|SingleSiteTest"
       # who waits for a job, and who starts one, depends on the web server
       # (haxtheweb/issues#3581, haxtheweb/issues#3579)
       - name: Scheduled jobs and mail in Apache

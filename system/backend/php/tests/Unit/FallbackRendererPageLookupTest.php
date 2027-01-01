@@ -206,6 +206,27 @@ class FallbackRendererPageLookupTest extends TestCase
         $this->assertStringNotContainsString('[STATUS:404]', $html);
     }
 
+    public function testAPageThatIsNotPublishedGivesNothingAboutItself(): void
+    {
+        $manifest = json_decode(file_get_contents($this->siteDir . '/site.json'), true);
+        foreach ($manifest['items'] as $key => $item) {
+            if ($item['id'] === 'item-two') {
+                $manifest['items'][$key]['metadata'] = array('published' => false);
+            }
+        }
+        file_put_contents($this->siteDir . '/site.json', json_encode($manifest));
+        $html = $this->render('/site/two', '/site/index.php');
+        $this->assertStringContainsString('[STATUS:404]', $html);
+        $this->assertStringNotContainsString('body of two', $html);
+        // chosen as the home page, the site still opens, without it
+        $this->writeHomePageId('item-two');
+        $html = $this->render('/site/', '/site/index.php');
+        $this->assertStringContainsString('<haxcms-site-builder', $html);
+        $this->assertStringNotContainsString('body of two', $html);
+        $this->assertStringContainsString('<title>Lookup test</title>', $html);
+        $this->assertStringNotContainsString('[STATUS:404]', $html);
+    }
+
     public function testHomePageIdThatMatchesNothingFallsBackToTheFirstPage(): void
     {
         $this->writeHomePageId('item-gone');

@@ -402,13 +402,19 @@ if (!isset($GLOBALS['HAXCMS'])) {
       }
       $pages = array();
       foreach ($sorted as $item) {
-        $published = isset($item->metadata->published) ? $item->metadata->published : true;
-        if ($published === false || $published === 0 || $published === '0' || (is_string($published) && strtolower($published) === 'false')) {
-          continue;
+        if ($this->isPublished($item)) {
+          $pages[] = $item;
         }
-        $pages[] = $item;
       }
       return $pages;
+    }
+    /**
+     * Whether visitors may see a page (SiteRouteUtils::isItemPublished in the
+     * HAXcms backends).
+     */
+    public function isPublished($item) {
+      $published = isset($item->metadata->published) ? $item->metadata->published : true;
+      return !($published === false || $published === 0 || $published === '0' || (is_string($published) && strtolower($published) === 'false'));
     }
     public function getBaseTag() {
       // Security (SEC-SANITIZE): basePath is escaped for the href attribute;
@@ -1286,6 +1292,8 @@ HAXCMS_VIEW_TRANSITIONS;
      * loads metadata.site.homePageId when it names an item, else the first item
      * (as multi-site does). A path that matches nothing sets $pageNotFound and
      * returns a blank item so the shell can render without a real page.
+     * Security: the answer goes to visitors, and nobody can sign in here, so a
+     * page that is not published is a path that matches nothing.
      */
     public function loadNodeByLocation($path = NULL) {
       $this->pageNotFound = FALSE;
@@ -1297,34 +1305,43 @@ HAXCMS_VIEW_TRANSITIONS;
       if ($path !== '') {
         $location = 'pages/' . $path . '/index.html';
         foreach ($this->manifest->items as $item) {
-          if ($item->location == $location || $item->slug == $path) {
+          if (($item->location == $location || $item->slug == $path) && $this->isPublished($item)) {
             return $item;
           }
         }
         // search, tags and the other addresses under x/ that the front end draws
         // itself are not missing (lib/HAXCMSInternalRoutes.php has the same list)
         $this->pageNotFound = !in_array($path, array('x/displays/search', 'x/displays/tags', 'x/random', 'x/home', 'x/print'), TRUE);
-        $blank = new stdClass();
-        $blank->id = '';
-        $blank->indent = 0;
-        $blank->location = '';
-        $blank->slug = '';
-        $blank->order = 0;
-        $blank->parent = NULL;
-        $blank->title = '';
-        $blank->description = '';
-        $blank->metadata = new stdClass();
-        return $blank;
+        return $this->blankPage();
       }
       // home request: the configured home page if there is one, else the first item
+      // one that is not published gives nothing about itself, as in HAXcms
+      $home = isset($this->manifest->items[0]) ? $this->manifest->items[0] : NULL;
       if (isset($this->manifest->metadata->site->homePageId) && is_string($this->manifest->metadata->site->homePageId) && $this->manifest->metadata->site->homePageId !== '') {
         foreach ($this->manifest->items as $item) {
           if (isset($item->id) && $item->id === $this->manifest->metadata->site->homePageId) {
-            return $item;
+            $home = $item;
+            break;
           }
         }
       }
-      return $this->manifest->items[0];
+      return $home !== NULL && $this->isPublished($home) ? $home : $this->blankPage();
+    }
+    /**
+     * What the shell renders with when there is no page to show.
+     */
+    protected function blankPage() {
+      $blank = new stdClass();
+      $blank->id = '';
+      $blank->indent = 0;
+      $blank->location = '';
+      $blank->slug = '';
+      $blank->order = 0;
+      $blank->parent = NULL;
+      $blank->title = '';
+      $blank->description = '';
+      $blank->metadata = new stdClass();
+      return $blank;
     }
     /**
      * Where a path this site has no page at leads now, or '': the page that
