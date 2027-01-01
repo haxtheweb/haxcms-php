@@ -196,7 +196,11 @@ class SiteExportJobTest extends TestCase
         $jobs = HAXCMSJobs::forHAXCMS($this->haxcms);
         $a = $jobs->start('site-export', array('siteName' => 'testsite', 'format' => 'rtf'), 'ada');
         HAXCMSJobs::runLater($jobs, $a['next']);
-        $this->assertSame('This export format is not supported.', $jobs->get($a['job']['id'], 'ada')['job']['error']);
+        // with the code and params every language's text is found by
+        $unknown = $jobs->get($a['job']['id'], 'ada')['job'];
+        $this->assertSame('Unsupported export format "rtf"', $unknown['error']);
+        $this->assertSame('EXPORT_FORMAT_UNSUPPORTED', $unknown['errorCode']);
+        $this->assertEquals((object) array('format' => 'rtf'), $unknown['errorParams']);
         $b = $jobs->start('site-export', array('siteName' => 'gone', 'format' => 'pdf'), 'ada');
         HAXCMSJobs::runLater($jobs, $b['next']);
         $this->assertSame('This site could not be found.', $jobs->get($b['job']['id'], 'ada')['job']['error']);

@@ -190,7 +190,7 @@ class HAXCMSSiteSettings
                 }
                 $code = HAXCMSLicenses::normalize(strip_tags($text));
                 if (!$code) {
-                    throw $refuse('license must be a license on the list');
+                    throw $refuse('The license must be one on the list');
                 }
                 return array('value' => $code);
             case 'email':
@@ -202,7 +202,7 @@ class HAXCMSSiteSettings
                     return array('keep' => true);
                 }
                 if (strlen($email) > 254 || !preg_match(self::EMAIL, $email)) {
-                    throw $refuse($name . ' must be an email address');
+                    throw $refuse('That is not an email address');
                 }
                 return array('value' => $email);
             case 'file':
@@ -217,7 +217,7 @@ class HAXCMSSiteSettings
                 );
                 if ($rule === 'logo') {
                     if ($address === '' || SanitizeContent::isUnsafeRelativePath($address)) {
-                        throw $refuse('logo must be a file in the site or a web address');
+                        throw $refuse('The logo must be a file in this site or a web address');
                     }
                 } elseif ($address === '') {
                     throw $refuse($name . ($rule === 'file'
@@ -229,7 +229,7 @@ class HAXCMSSiteSettings
                 // also written to the CNAME file, so only URL characters are kept
                 $domain = SanitizeContent::sanitizeURLValue(SanitizeContent::sanitizeURLChars($text), '');
                 if ($text !== '' && $domain === '') {
-                    throw $refuse('domain must be a web address');
+                    throw $refuse('The domain must be a web address');
                 }
                 return self::answer($domain);
             case 'page':
@@ -237,7 +237,7 @@ class HAXCMSSiteSettings
                     return array('empty' => true);
                 }
                 if (!self::hasPage($site, $text)) {
-                    throw $refuse('homePageId must be a page in this site');
+                    throw $refuse('The home page must be a page in this site');
                 }
                 return array('value' => $text);
             case 'flag':

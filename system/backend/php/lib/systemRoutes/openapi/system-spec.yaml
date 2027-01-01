@@ -6357,6 +6357,13 @@ components:
         error:
           type: string
           nullable: true
+        errorCode:
+          type: string
+          description: The code of error in the shared message list, when it has one. Translate by this, and show error when there is no translation.
+        errorParams:
+          type: object
+          description: What to fill in the translated message.
+          additionalProperties: true
         cancelRequested:
           type: boolean
         createdAt:

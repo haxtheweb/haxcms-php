@@ -245,13 +245,14 @@ $alias
     }
 
     /** One request, no redirect followed: status, headers (lower case), body. */
-    private function get(array $at, string $path, string $method = 'GET', string $header = ''): array
+    private function get(array $at, string $path, string $method = 'GET', string $header = '', string $content = ''): array
     {
         $body = file_get_contents('http://127.0.0.1:' . $this->port . $path, false, stream_context_create(array('http' => array(
             'method' => $method,
             'follow_location' => 0,
             'ignore_errors' => true,
             'timeout' => 60,
+            'content' => $content,
             'header' => "Host: {$at['host']}\r\nAccept: text/html\r\nConnection: close" . $header,
         ))));
         $lines = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : $http_response_header;
