@@ -720,7 +720,8 @@ paths:
       summary: The signed-in account's email address
       description: >
         `email` is the confirmed address, `pending` one still waiting for its
-        code. `mailReady` says whether HAXcms can send mail at all.
+        code, and `suggested` the one given while installing, until an address
+        is confirmed. Nothing is sent to a suggested address. `mailReady` says whether HAXcms can send mail at all.
       security:
         - bearerAuth: []
           userTokenHeader: []

@@ -82,7 +82,7 @@ On Ubuntu 24.04 or 26.04, the installer sets up Apache and the PHP that ships wi
 ```bash
 sudo git clone https://github.com/haxtheweb/haxcms-php.git /var/www/html
 sudo bash /var/www/html/scripts/install/ubuntu24.04.sh   # or ubuntu26.04.sh
-sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password>   # site folders and the admin user
+sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password> [email]   # site folders and the admin user
 ```
 
 ### GitHub Codespaces

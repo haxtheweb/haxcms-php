@@ -4,7 +4,9 @@
  * HAXcms CLI installer helper: template _config/config.php and the secret
  * files the way install.php does, without passing secrets through sed.
  *
- *   php scripts/configure-install.php --user <name> --pass <password>
+ *   php scripts/configure-install.php --user <name> --pass <password> [--email <address>]
+ *
+ * The address is suggested to them after they sign in, to confirm.
  *
  * Called by scripts/haxtheweb.sh after it has copied the boilerplate into
  * _config/. Idempotent: every value is written only while its boilerplate
@@ -30,7 +32,7 @@ function haxcmsConfigureInstallUsage($message = '')
   if ($message !== '') {
     fwrite(STDERR, $message . PHP_EOL);
   }
-  fwrite(STDERR, 'Usage: php scripts/configure-install.php --user <name> --pass <password> [--root <haxcms root>]' . PHP_EOL);
+  fwrite(STDERR, 'Usage: php scripts/configure-install.php --user <name> --pass <password> [--email <address>] [--root <haxcms root>]' . PHP_EOL);
   exit(1);
 }
 
@@ -113,7 +115,7 @@ function haxcmsConfigureInstall($root, $user, $pass)
 }
 
 if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
-  $options = getopt('', array('user:', 'pass:', 'root:'));
+  $options = getopt('', array('user:', 'pass:', 'email:', 'root:'));
   $user = isset($options['user']) && is_string($options['user']) ? $options['user'] : '';
   $pass = isset($options['pass']) && is_string($options['pass']) ? $options['pass'] : '';
   $root = isset($options['root']) && is_string($options['root']) && $options['root'] !== ''
@@ -122,7 +124,21 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
   if ($user === '' || $pass === '') {
     haxcmsConfigureInstallUsage('Both --user and --pass are required.');
   }
+  $email = isset($options['email']) && is_string($options['email']) ? trim($options['email']) : '';
+  if ($email !== '') {
+    include_once dirname(__DIR__) . '/system/backend/php/lib/HAXCMSAccountEmail.php';
+    if (!HAXCMSMail::isEmail($email)) {
+      haxcmsConfigureInstallUsage('--email is not an email address.');
+    }
+  }
   $errors = haxcmsConfigureInstall($root, $user, $pass);
+  if (count($errors) === 0 && $email !== '') {
+    try {
+      HAXCMSAccountEmail::suggest(rtrim($root, '/') . '/_config', haxcmsConfigureInstallSanitizeUsername($user), $email);
+    } catch (Exception $e) {
+      $errors[] = 'The email address was not kept: ' . $e->getMessage();
+    }
+  }
   if (count($errors) > 0) {
     foreach ($errors as $error) {
       fwrite(STDERR, $error . PHP_EOL);

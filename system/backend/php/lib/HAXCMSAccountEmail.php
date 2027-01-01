@@ -11,6 +11,8 @@
  *   - Until a new address is confirmed, the one before it stays in use.
  *   - Asking for a link never says whether there is such an account or
  *     address, and the link is only ever in the message.
+ *   - The address given while installing is only suggested: nobody was signed
+ *     in yet, so nothing is sent to it until its owner asks for a code.
  *   - Kept in _config/settings/accountEmail.json, private system config.
  */
 include_once dirname(__FILE__) . '/HAXCMSMail.php';
@@ -58,7 +60,27 @@ class HAXCMSAccountEmail
         return hash_hmac('sha256', implode("\n", array('haxcms-email-code', $user, $email, $code)), $haxcms->privateKey . $haxcms->salt);
     }
 
-    /** @return array email and pending, '' where there is none */
+    /**
+     * Keep the address given while installing, to suggest once its owner signs
+     * in. HAXcms is not running yet then, so this takes the config folder.
+     * @return bool false for what is no address; an account that has one keeps it
+     */
+    public static function suggest($configDirectory, $user, $email)
+    {
+        if (!HAXCMSMail::isEmail($email)) {
+            return false;
+        }
+        self::update((object) array('configDirectory' => $configDirectory), function ($accounts) use ($user, $email) {
+            $accounts += array($user => array('suggested' => $email));
+            return array($accounts, true);
+        });
+        return true;
+    }
+
+    /**
+     * @return array email, pending and suggested, '' where there is none.
+     *   Suggested is the address given while installing, until one is confirmed.
+     */
     public static function describe($haxcms, $user)
     {
         $accounts = self::load($haxcms);
@@ -66,6 +88,7 @@ class HAXCMSAccountEmail
         return array(
             'email' => isset($mine['email']) ? $mine['email'] : '',
             'pending' => isset($mine['pending']) && $mine['pending']['expiresAt'] > time() ? $mine['pending']['email'] : '',
+            'suggested' => empty($mine['email']) && isset($mine['suggested']) ? $mine['suggested'] : '',
         );
     }
 
