@@ -103,13 +103,13 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password> [email]   # s
 - Username/password is `admin`/`admin` to get building out static sites locally that you can push up anywhere!
 - Click the icon in the top-right and you're off and running!
 #### The HAXcms image
-The image keeps your data in four volumes: `/var/lib/haxcms/_config` (settings, keys and the account, outside the web root), `/var/www/html/_sites`, `/var/www/html/_archived` and `/var/www/html/_published`. Settings mounted at the older `/var/www/html/_config` still work.
+The image keeps your data in four volumes: `/var/www/html/_config` (settings, keys and the account), `/var/www/html/_sites`, `/var/www/html/_archived` and `/var/www/html/_published`. `/var/www/html/_config` is a link, so what you mount there is kept outside the web root, in `/var/lib/haxcms/_config`. Mount it at the link, not there.
 
 Without more, the installer is waiting when you open it. To have a container set itself up, give it an account:
 
 ```bash
 docker run -p 8080:80 \
-  -v haxcms-config:/var/lib/haxcms/_config -v haxcms-sites:/var/www/html/_sites \
+  -v haxcms-config:/var/www/html/_config -v haxcms-sites:/var/www/html/_sites \
   -v haxcms-archived:/var/www/html/_archived -v haxcms-published:/var/www/html/_published \
   -e HAXCMS_INSTALL_USERNAME=admin -e HAXCMS_INSTALL_PASSWORD='<strong secret>' \
   haxcms-php
