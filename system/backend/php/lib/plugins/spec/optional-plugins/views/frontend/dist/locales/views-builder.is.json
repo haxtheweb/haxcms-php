@@ -76,5 +76,14 @@
   "rendererTabs": "Flipar",
   "rendererTimeline": "Tímalína",
   "rendererChart": "Graf",
-  "rendererTree": "Tré"
+  "rendererTree": "Tré",
+  "rendererDownloads": "Skrár",
+  "rendererNumber": "Tala",
+  "opEmpty": "Ekki stillt",
+  "groupBy": "Flokka eftir",
+  "thisPage": "Þessi síða",
+  "letMore": "Sýna meira",
+  "none": "ekkert",
+  "letFilter": "Leyfa gestum að sía eftir",
+  "opOlderThan": "er eldra en (dagar)"
 }

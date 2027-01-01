@@ -76,5 +76,14 @@
   "rendererTabs": "Iithebhu",
   "rendererTimeline": "Umgca wexesha",
   "rendererChart": "Itshati",
-  "rendererTree": "Umthi"
+  "rendererTree": "Umthi",
+  "rendererDownloads": "Iifayile",
+  "rendererNumber": "Inombolo",
+  "opEmpty": "Ayisetwanga",
+  "groupBy": "Hlanganisa ngokwe",
+  "thisPage": "Eli phepha",
+  "letMore": "Bonisa okungakumbi",
+  "none": "akukho",
+  "letFilter": "Vumela iindwendwe zihluze nge",
+  "opOlderThan": "indala kune (iintsuku)"
 }

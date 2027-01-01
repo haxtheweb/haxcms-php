@@ -76,5 +76,14 @@
   "rendererTabs": "ແຖບ",
   "rendererTimeline": "ລຳດັບເວລາ",
   "rendererChart": "ແຜນພູມ",
-  "rendererTree": "ແຜນຜັງຕົ້ນໄມ້"
+  "rendererTree": "ແຜນຜັງຕົ້ນໄມ້",
+  "rendererDownloads": "ໄຟລ໌",
+  "rendererNumber": "ຕົວເລກ",
+  "opEmpty": "ບໍ່ໄດ້ຕັ້ງ",
+  "groupBy": "ຈັດກຸ່ມຕາມ",
+  "thisPage": "ໜ້ານີ້",
+  "letMore": "ສະແດງເພີ່ມເຕີມ",
+  "none": "ບໍ່ມີ",
+  "letFilter": "ອະນຸຍາດໃຫ້ຜູ້ເຂົ້າຊົມກັ່ນຕອງຕາມ",
+  "opOlderThan": "ເກົ່າກວ່າ (ມື້)"
 }

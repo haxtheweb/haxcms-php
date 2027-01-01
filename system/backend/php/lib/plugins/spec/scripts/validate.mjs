@@ -586,7 +586,7 @@ function validatePlugin(manifestPath) {
     if (def && def.dispatch === "chosen" && !(e && e.input)) err(`/implements/${i}`, `${n} is chosen by the caller: say what to ask for ({ name: ${n}, input: [url, upload] })`);
     for (const k of ["input", "uploads", "surfaces"]) if (e && e[k] && def && def.dispatch !== "chosen") err(`/implements/${i}/${k}`, `${n} is not chosen by the caller`);
     if (e && e.uploads && !(e.input || []).some((v) => v !== "url")) err(`/implements/${i}/uploads`, "uploads lists file types for upload, html or xml input; this entry asks for no file");
-    if (def && def.dispatch === "chosen" && m.hidden === true) err(`/implements/${i}`, `${n} is chosen by people, and a hidden plugin is never offered: drop hidden or the contract`);
+    if (def && ["chosen", "picked"].includes(def.dispatch) && m.hidden === true) err(`/implements/${i}`, `${n} is chosen by people, and a hidden plugin is never offered: drop hidden or the contract`);
   }
   for (const c of implNames) {
     const def = coreContracts[c];

@@ -76,5 +76,14 @@
   "rendererTabs": "علامات التبويب",
   "rendererTimeline": "خط زمني",
   "rendererChart": "مخطط بياني",
-  "rendererTree": "شجرة"
+  "rendererTree": "شجرة",
+  "rendererDownloads": "الملفات",
+  "rendererNumber": "رقم",
+  "opEmpty": "غير معيّنة",
+  "groupBy": "تجميع حسب",
+  "thisPage": "هذه الصفحة",
+  "letMore": "عرض المزيد",
+  "none": "لا شيء",
+  "letFilter": "السماح للزوار بالتصفية حسب",
+  "opOlderThan": "أقدم من (أيام)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "แท็บ",
   "rendererTimeline": "ไทม์ไลน์",
   "rendererChart": "แผนภูมิ",
-  "rendererTree": "แผนภาพต้นไม้"
+  "rendererTree": "แผนภาพต้นไม้",
+  "rendererDownloads": "ไฟล์",
+  "rendererNumber": "ตัวเลข",
+  "opEmpty": "ไม่ได้ตั้งค่า",
+  "groupBy": "จัดกลุ่มตาม",
+  "thisPage": "หน้านี้",
+  "letMore": "แสดงเพิ่มเติม",
+  "none": "ไม่มี",
+  "letFilter": "ให้ผู้เยี่ยมชมกรองตาม",
+  "opOlderThan": "เก่ากว่า (วัน)"
 }

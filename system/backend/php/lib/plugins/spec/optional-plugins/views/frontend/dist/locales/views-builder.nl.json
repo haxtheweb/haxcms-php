@@ -76,5 +76,14 @@
   "rendererTabs": "Tabbladen",
   "rendererTimeline": "Tijdlijn",
   "rendererChart": "Grafiek",
-  "rendererTree": "Boom"
+  "rendererTree": "Boom",
+  "rendererDownloads": "Bestanden",
+  "rendererNumber": "Getal",
+  "opEmpty": "Niet ingesteld",
+  "groupBy": "Groeperen op",
+  "thisPage": "Deze pagina",
+  "letMore": "Meer tonen",
+  "none": "geen",
+  "letFilter": "Bezoekers laten filteren op",
+  "opOlderThan": "is ouder dan (dagen)"
 }

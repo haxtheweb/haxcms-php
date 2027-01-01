@@ -76,5 +76,14 @@
   "rendererTabs": "Skedat",
   "rendererTimeline": "Kronologji",
   "rendererChart": "Grafik",
-  "rendererTree": "Pemë"
+  "rendererTree": "Pemë",
+  "rendererDownloads": "Skedarët",
+  "rendererNumber": "Numër",
+  "opEmpty": "I pacaktuar",
+  "groupBy": "Gruponi sipas",
+  "thisPage": "Kjo faqe",
+  "letMore": "Shfaq më shumë",
+  "none": "asnjë",
+  "letFilter": "Lejo vizitorët të filtrojnë sipas",
+  "opOlderThan": "është më i vjetër se (ditë)"
 }

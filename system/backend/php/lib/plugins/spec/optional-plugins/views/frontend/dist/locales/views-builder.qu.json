@@ -76,5 +76,14 @@
   "rendererTabs": "Pestañakuna",
   "rendererTimeline": "Pacha sinri",
   "rendererChart": "Siq'i",
-  "rendererTree": "Sach'a"
+  "rendererTree": "Sach'a",
+  "rendererDownloads": "Willay q'ipikuna",
+  "rendererNumber": "Yupay",
+  "opEmpty": "Mana churasqa",
+  "groupBy": "Kay hina huñuy",
+  "thisPage": "Kay p'anqa",
+  "letMore": "Aswanta rikuchiy",
+  "none": "mana imapas",
+  "letFilter": "Watukuqkunata kayman hina suysuchiy",
+  "opOlderThan": "kaymanta aswan ñawpa (punchaw)"
 }

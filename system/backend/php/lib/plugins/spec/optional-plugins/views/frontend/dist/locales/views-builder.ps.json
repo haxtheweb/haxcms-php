@@ -76,5 +76,14 @@
   "rendererTabs": "ټبونه",
   "rendererTimeline": "مهال‌وېش",
   "rendererChart": "چارټ",
-  "rendererTree": "ونه"
+  "rendererTree": "ونه",
+  "rendererDownloads": "فایلونه",
+  "rendererNumber": "شمېره",
+  "opEmpty": "نه دی ټاکل شوی",
+  "groupBy": "ګروپ کړئ د",
+  "thisPage": "دا پاڼه",
+  "letMore": "نور وښیئ",
+  "none": "هېڅ",
+  "letFilter": "لیدونکو ته د دې له مخې د فلټر کولو اجازه ورکړئ",
+  "opOlderThan": "له دې زوړ دی (ورځې)"
 }

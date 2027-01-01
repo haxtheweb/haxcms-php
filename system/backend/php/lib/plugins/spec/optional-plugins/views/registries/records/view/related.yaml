@@ -1,0 +1,9 @@
+uuid: e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a
+title: Related pages
+description: Pages that share a tag with the page this is on
+source: pages
+filters: [{ field: tags, op: is, value: "@page" }, { field: page, op: isNot, value: "@page" }]
+sort: "-updated"
+limit: 6
+fields: [title, image]
+display: collection

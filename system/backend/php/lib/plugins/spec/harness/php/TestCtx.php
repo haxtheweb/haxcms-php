@@ -65,7 +65,7 @@ class PluginTestEntities {
   public function __construct($records, $caps, $site, $pluginId) { $this->records = $records; $this->caps = $caps; $this->site = $site; $this->pluginId = $pluginId; }
   // the same capability rule the engine applies (spec/08): read needs :read or :write, write needs :write
   private function need($type, $action) {
-    $area = ['site' => 'site', 'region' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
+    $area = ['site' => 'site', 'region' => 'site', 'template' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
     if (!$area) { return; }
     if (!in_array("$area:$action", $this->caps, true) && !($action === 'read' && in_array("$area:write", $this->caps, true))) {
       throw new Exception("{$this->pluginId} needs the $area:$action capability to $action $type records");
@@ -89,6 +89,9 @@ class PluginTestEntities {
   // set by a test: what active plugins' entities declare a view can use
   public $views = [];
   public function views() { return $this->views; }
+  // set by a test: type -> the fields active plugins add to that core record for views
+  public $viewFields = [];
+  public function viewFields($type) { return $this->viewFields[$type] ?? []; }
   public function save($type, $record) {
     $this->need($type, 'write');
     $id = $type === 'site' ? ($record['id'] ?? $this->site) : ($record['id'] ?? $record['uuid'] ?? null);

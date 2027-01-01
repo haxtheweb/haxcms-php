@@ -76,5 +76,14 @@
   "rendererTabs": "Pestañas",
   "rendererTimeline": "Cronología",
   "rendererChart": "Gráfico",
-  "rendererTree": "Árbol"
+  "rendererTree": "Árbol",
+  "rendererDownloads": "Archivos",
+  "rendererNumber": "Número",
+  "opEmpty": "Sin definir",
+  "groupBy": "Agrupar por",
+  "thisPage": "Esta página",
+  "letMore": "Mostrar más",
+  "none": "ninguno",
+  "letFilter": "Permitir que los visitantes filtren por",
+  "opOlderThan": "es más antiguo que (días)"
 }

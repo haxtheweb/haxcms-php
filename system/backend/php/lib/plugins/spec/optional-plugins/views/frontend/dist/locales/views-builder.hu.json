@@ -76,5 +76,14 @@
   "rendererTabs": "Lapok",
   "rendererTimeline": "Idővonal",
   "rendererChart": "Diagram",
-  "rendererTree": "Fa"
+  "rendererTree": "Fa",
+  "rendererDownloads": "Fájlok",
+  "rendererNumber": "Szám",
+  "opEmpty": "Nincs beállítva",
+  "groupBy": "Csoportosítás",
+  "thisPage": "Ez az oldal",
+  "letMore": "Több megjelenítése",
+  "none": "nincs",
+  "letFilter": "A látogatók szűrhessenek eszerint",
+  "opOlderThan": "régebbi ennél (nap)"
 }

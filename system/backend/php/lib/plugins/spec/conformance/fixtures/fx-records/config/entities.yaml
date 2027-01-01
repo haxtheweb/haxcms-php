@@ -27,3 +27,10 @@ entities:
       private: false
       fields:
         title: { title: Title, type: text, show: false }
+# kept on pages: a view may use two of them
+metadata:
+  page:
+    fields:
+      shelf: { type: string, view: { title: Shelf, type: text } }
+      dueAt: { type: integer, view: { title: Due, type: date, private: true } }
+      note: { type: string }

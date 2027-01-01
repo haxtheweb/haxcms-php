@@ -76,5 +76,14 @@
   "rendererTabs": "Táàbù",
   "rendererTimeline": "Ìlà-àkókò",
   "rendererChart": "Àtẹ",
-  "rendererTree": "Igi"
+  "rendererTree": "Igi",
+  "rendererDownloads": "Àwọn fáìlì",
+  "rendererNumber": "Nọ́ńbà",
+  "opEmpty": "A kò ṣètò rẹ̀",
+  "groupBy": "Pín sí ẹgbẹ́ nípasẹ̀",
+  "thisPage": "Ojú-ìwé yìí",
+  "letMore": "Fi púpọ̀ sí i hàn",
+  "none": "kò sí",
+  "letFilter": "Jẹ́ kí àwọn àlejò ṣàlẹ̀mọ́ nípasẹ̀",
+  "opOlderThan": "ti pẹ́ ju (ọjọ́)"
 }

@@ -1,0 +1,11 @@
+uuid: 6e2b9d15-3f84-4c07-a1e6-7d5c0b98f243
+title: Pages not updated in a year
+description: The oldest first, to look over and update
+source: all-pages
+filters: [{ field: updated, op: olderThan, value: "365" }]
+sort: updated
+limit: 200
+fields: [title, updated, status]
+display: table
+download: true
+private: true

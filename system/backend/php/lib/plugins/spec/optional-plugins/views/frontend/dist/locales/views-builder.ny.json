@@ -76,5 +76,14 @@
   "rendererTabs": "Ma Tabu",
   "rendererTimeline": "Ndandanda ya nthawi",
   "rendererChart": "Tchati",
-  "rendererTree": "Mtengo"
+  "rendererTree": "Mtengo",
+  "rendererDownloads": "Mafayilo",
+  "rendererNumber": "Nambala",
+  "opEmpty": "Sizinaikidwe",
+  "groupBy": "Gawani motsatira",
+  "thisPage": "Tsamba ili",
+  "letMore": "Onetsani zambiri",
+  "none": "palibe",
+  "letFilter": "Lolani alendo kusefa potengera",
+  "opOlderThan": "ndi yakale kuposa (masiku)"
 }

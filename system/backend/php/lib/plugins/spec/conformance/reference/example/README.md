@@ -123,6 +123,8 @@ The hook sections of `plugin.yaml` and both entries are generated from `schema/h
 | hook | `rebuild.after` | managed files were regenerated | Logs the call so tests can see it, and shows the signature. |
 | hook | `schedule.before.run` | a scheduled job is about to run (spec/06, Scheduled jobs) | Logs the call so tests can see it, and shows the signature. |
 | hook | `schedule.after.run` | the scheduled job finished | Logs the call so tests can see it, and shows the signature. |
+| hook | `mail.before.send` | a message a plugin sent with `ctx.mail` is about to go out for the first time, once for each address and after the response; never for core's own messages (sign-in links, codes, tests). Heard by plugins that are on for the whole HAXcms | Logs the call so tests can see it, and shows the signature. |
+| hook | `mail.after.send` | a plugin's message was sent or given up on, once for each address; not while it still waits for another try | Logs the call so tests can see it, and shows the signature. |
 | hook | `notifications.before.read` | the workbench bell's list is about to be gathered (`GET notifications`) | Logs the call so tests can see it, and shows the signature. |
 | hook | `notifications.after.read` | the bell's items are gathered, before they are sent | Logs the call so tests can see it, and shows the signature. |
 | hook | `announcements.before.read` | What's New and the tip pool are about to be read (`GET notifications/whats-new`, `GET notifications/tips`, the release welcome, Tip of the day) | Logs the call so tests can see it, and shows the signature. |

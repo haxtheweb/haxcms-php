@@ -1,5 +1,5 @@
 openapi: 3.1.0
-info: { title: Views, version: 0.2.0 }
+info: { title: Views, version: 0.3.0 }
 components:
   schemas:
     viewsView:
@@ -7,13 +7,16 @@ components:
       properties:
         title: { type: string }
         description: { type: string }
-        source: { type: string, description: "pages, tags, or <plugin id>.<source>" }
-        filters: { type: array, items: { type: object, required: [field, op, value], properties: { field: { type: string }, op: { type: string, enum: [is, isNot, contains, after, before, lastDays, more, less] }, value: { type: string } } } }
+        source: { type: string, description: "pages, tags, files, reports, all-pages, all-files, regions, templates, views, or <plugin id>.<source>" }
+        filters: { type: array, items: { type: object, required: [field, op, value], properties: { field: { type: string }, op: { type: string, enum: [is, isNot, contains, after, before, lastDays, olderThan, more, less, empty] }, value: { type: string, description: "@page is the page the view is on, or its tags" } } } }
         sort: { type: string, description: "A field, with - in front for descending" }
         limit: { type: integer, minimum: 1, maximum: 200 }
         fields: { type: array, items: { type: string } }
         display: { type: string }
         search: { type: boolean }
+        group: { type: string, description: "A field to group by, with a count for each value; a date groups by its month" }
+        visitorFilters: { type: array, maxItems: 4, items: { type: string }, description: Fields visitors can filter by }
+        paging: { type: boolean, description: Visitors can ask for more than it shows at first }
         private: { type: boolean, description: Only people who can edit the site see its results. Always true when its source is private }
         download: { type: boolean, description: People who can edit the site can download everything it matches as CSV }
         feed: { type: boolean, description: "Anyone can read its records as RSS, CSV and JSON, at views-<uuid>.xml, .csv and .json in the site. Never on a private view" }
@@ -72,6 +75,9 @@ paths:
       parameters:
         - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
         - { name: q, in: query, description: "Words to search for, when the view has a search box", schema: { type: string } }
+        - { name: page, in: query, description: "The page it is on, for a view about this page", schema: { type: string } }
+        - { name: pick, in: query, description: "What the visitor filters by, as JSON: { field: value }", schema: { type: string } }
+        - { name: offset, in: query, description: "How many records the visitor has already, when the view has paging", schema: { type: string } }
       responses: { "200": { description: OK }, "404": { description: Nothing to show } }
   /views/{id}/download:
     get:

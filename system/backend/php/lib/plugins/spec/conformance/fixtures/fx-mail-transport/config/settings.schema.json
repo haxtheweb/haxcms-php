@@ -1,0 +1,5 @@
+{
+  "configure": [
+    { "property": "apiKey", "title": "API key", "inputMethod": "textfield", "required": true, "x-secret": true, "x-secret-egress": ["mail.example.org"] }
+  ]
+}

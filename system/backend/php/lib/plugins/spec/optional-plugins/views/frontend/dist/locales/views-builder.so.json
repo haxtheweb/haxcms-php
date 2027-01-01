@@ -76,5 +76,14 @@
   "rendererTabs": "Tabab",
   "rendererTimeline": "Taariikh-socod",
   "rendererChart": "Jaantus",
-  "rendererTree": "Geed"
+  "rendererTree": "Geed",
+  "rendererDownloads": "Faylal",
+  "rendererNumber": "Tiro",
+  "opEmpty": "Lama dejin",
+  "groupBy": "Isku kooxee iyadoo la raacayo",
+  "thisPage": "Bogga",
+  "letMore": "Muuji wax badan",
+  "none": "midna",
+  "letFilter": "U oggolow booqdayaasha inay ku shaandheeyaan",
+  "opOlderThan": "way ka da' weyn tahay (maalmood)"
 }

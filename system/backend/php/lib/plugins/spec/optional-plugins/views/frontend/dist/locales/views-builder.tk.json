@@ -76,5 +76,14 @@
   "rendererTabs": "Goýmalar",
   "rendererTimeline": "Wagt çyzgysy",
   "rendererChart": "Diagramma",
-  "rendererTree": "Agaç"
+  "rendererTree": "Agaç",
+  "rendererDownloads": "Faýllar",
+  "rendererNumber": "San",
+  "opEmpty": "Bellenmedi",
+  "groupBy": "Şuňa görä toparla",
+  "thisPage": "Bu sahypa",
+  "letMore": "Köp görkez",
+  "none": "ýok",
+  "letFilter": "Myhmanlara şuna görä süzmäge rugsat ber",
+  "opOlderThan": "mundan köne (gün)"
 }

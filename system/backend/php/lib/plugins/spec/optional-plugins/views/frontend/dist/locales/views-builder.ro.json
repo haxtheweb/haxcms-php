@@ -76,5 +76,14 @@
   "rendererTabs": "File",
   "rendererTimeline": "Cronologie",
   "rendererChart": "Grafic",
-  "rendererTree": "Arbore"
+  "rendererTree": "Arbore",
+  "rendererDownloads": "Fișiere",
+  "rendererNumber": "Număr",
+  "opEmpty": "Nesetată",
+  "groupBy": "Grupează după",
+  "thisPage": "Această pagină",
+  "letMore": "Arată mai multe",
+  "none": "niciunul",
+  "letFilter": "Permite vizitatorilor să filtreze după",
+  "opOlderThan": "este mai vechi de (zile)"
 }

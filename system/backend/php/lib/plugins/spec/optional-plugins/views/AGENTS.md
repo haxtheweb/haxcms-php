@@ -24,6 +24,11 @@ Views as entities in a public site store, sources behind one contract, results f
 - A feed is a file (`putFeed()`), never a route, so its address is the same in a static copy. An address once given out is emptied when its feed ends, never left stale, and never says what it was.
 - `save()` takes `feed` off a private view and `writeFiles()` skips one anyway. Keep both.
 - Private results are never written to a file. `writeFiles()` empties the file of a view that became private.
+- "This page" is `@page` in a filter. `pageHere()` answers nothing for a page the person asking can't open: its related pages would give its tags away. Live results are worked out for the page asked for; a file has every page's in `pages`, as places in `records`.
+- What visitors filter by comes from the request: `picked()` takes only fields the view offers, and the counts in `choices` are of what the view matches before they chose.
+- A field that is only grouped or filtered by is sent with `show: false`. Leave it out of anything drawn, a sheet or a feed.
+- A new field of an existing source is `extra: true`, or every saved view that shows all fields changes.
+- `site-view` counts and filters the same way for a static copy (`tally()`, `_searchKept()`). Change both together.
 - Only fields the source declares are sent (`run()`), whatever else a record carries.
 - `viewsResults` names no plugin when it has nothing: a visitor learns nothing from a 404. `viewsMissing` is where someone signed in is told.
 - A shipped view's `uuid` never changes: pages refer to it.
@@ -41,6 +46,8 @@ Views as entities in a public site store, sources behind one contract, results f
 - A static copy shows nothing: the page did not embed the view when the site's files were last written. Save the page or rebuild, then publish.
 
 ## Upgrade notes
+0.7.0 adds groups, filters for visitors, Show more, "this page", two displays and five sources. It needs `ctx.entities.viewFields()` and template records from the backend, and a `site-view` that draws them; an older one shows the records alone. Nothing to do: a view saved before answers the same.
+
 0.6.0 adds `feed` to a view, and its `.xml` and `.csv` files. A view saved before has it off.
 
 0.5.0 adds displays from plugins (contract `views.display`). It needs a `site-view` that draws them; an older one shows such a view empty. Nothing to do for a saved view.

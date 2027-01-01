@@ -439,6 +439,48 @@ const plugin = {
       return { items, totals: { responses: list.length, helpful: yes, helpfulPercent: percent(yes, list.length), unhandled: open } };
     },
   },
+  contracts: {
+    "views.source": {
+      /**
+       * Implements contract views.source, operation describe.
+       *
+       * Offers what readers sent as a private source: views shows it only to people who can edit the site.
+       *
+       * @returns {Promise<object>}  { title, sources }
+       */
+      describe: async () => ({
+        title: "Page feedback",
+        sources: [{
+          id: "feedback",
+          title: "Page feedback",
+          private: true,
+          fields: [
+            { name: "title", title: "Page", type: "text" },
+            { name: "helpful", title: "Answer", type: "text" },
+            { name: "reasons", title: "Reasons", type: "tags" },
+            { name: "comment", title: "Comment", type: "text" },
+            { name: "created", title: "Sent", type: "date" },
+            { name: "state", title: "Status", type: "text" },
+            { name: "from", title: "From", type: "text" },
+            { name: "pageId", title: "On the page", type: "page", show: false },
+          ],
+        }],
+      }),
+      /**
+       * Implements contract views.source, operation records.
+       *
+       * Every response, newest first. It says who sent it only where the site records that.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { records }
+       */
+      records: async (ctx) => {
+        const reasons = reasonsOf(ctx.settings);
+        const found = (await allFeedback(ctx)).slice().sort((a, b) => b.ts - a.ts || seqOf(b) - seqOf(a));
+        return { records: found.map((x) => ({ id: x.id, title: x.pageTitle, helpful: x.helpful ? "Helpful" : "Not helpful", reasons: x.reasons.map((id) => labelOf(reasons, id)), comment: x.comment, created: x.at, state: x.handled ? "handled" : "new", from: x.userName || "", pageId: x.pageId })) };
+      },
+    },
+  },
   hooks: {
     /**
      * Implements hook config.before.save.

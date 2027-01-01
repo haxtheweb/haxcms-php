@@ -76,5 +76,14 @@
   "rendererTabs": "Картице",
   "rendererTimeline": "Хронологија",
   "rendererChart": "Графикон",
-  "rendererTree": "Стабло"
+  "rendererTree": "Стабло",
+  "rendererDownloads": "Датотеке",
+  "rendererNumber": "Број",
+  "opEmpty": "Није постављено",
+  "groupBy": "Групиши по",
+  "thisPage": "Ова страница",
+  "letMore": "Прикажи више",
+  "none": "нема",
+  "letFilter": "Дозволи посетиоцима да филтрирају по",
+  "opOlderThan": "старије је од (дана)"
 }

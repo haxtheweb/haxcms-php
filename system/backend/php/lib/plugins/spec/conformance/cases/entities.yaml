@@ -184,4 +184,7 @@
                 title: Kept cards
                 private: true
                 fields: [{ name: title, title: Title, type: text, from: title, show: false }]
-          notContains: [fxPrivateCard]
+            pageFields:
+              - { name: fxRecordsShelf, title: Shelf, type: text, plugin: { id: fx-records, title: "fx-records (conformance fixture)" }, field: shelf, private: false }
+              - { name: fxRecordsDueAt, title: Due, type: date, field: dueAt, private: true }
+          notContains: [fxPrivateCard, fxRecordsNote]

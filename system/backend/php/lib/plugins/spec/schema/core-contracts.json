@@ -50,6 +50,13 @@
       "operations": [
         "check"
       ]
+    },
+    "mail.transport": {
+      "description": "Send the install's mail through another service",
+      "dispatch": "picked",
+      "operations": [
+        "send"
+      ]
     }
   }
 }

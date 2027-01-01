@@ -76,5 +76,14 @@
   "rendererTabs": "ផ្ទាំង",
   "rendererTimeline": "បន្ទាត់ពេលវេលា",
   "rendererChart": "គំនូសតាង",
-  "rendererTree": "មែកធាង"
+  "rendererTree": "មែកធាង",
+  "rendererDownloads": "ឯកសារ",
+  "rendererNumber": "លេខ",
+  "opEmpty": "មិនបានកំណត់",
+  "groupBy": "ដាក់ជាក្រុមតាម",
+  "thisPage": "ទំព័រនេះ",
+  "letMore": "បង្ហាញបន្ថែម",
+  "none": "គ្មាន",
+  "letFilter": "អនុញ្ញាតឱ្យអ្នកចូលមើលត្រងតាម",
+  "opOlderThan": "ចាស់ជាង (ថ្ងៃ)"
 }

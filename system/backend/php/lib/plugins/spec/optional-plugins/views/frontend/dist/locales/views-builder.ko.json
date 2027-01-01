@@ -76,5 +76,14 @@
   "rendererTabs": "탭",
   "rendererTimeline": "타임라인",
   "rendererChart": "차트",
-  "rendererTree": "트리"
+  "rendererTree": "트리",
+  "rendererDownloads": "파일",
+  "rendererNumber": "숫자",
+  "opEmpty": "설정 안 됨",
+  "groupBy": "그룹화 기준",
+  "thisPage": "이 페이지",
+  "letMore": "더 보기",
+  "none": "없음",
+  "letFilter": "방문자가 다음으로 필터링하도록 허용",
+  "opOlderThan": "다음보다 오래됨(일)"
 }

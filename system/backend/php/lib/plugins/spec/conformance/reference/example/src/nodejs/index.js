@@ -453,8 +453,8 @@ export default {
      * Logs the call so tests can see it, and shows the signature. A real implementation would: check or adjust the request before the handler runs, or refuse it.
      * Runs when a request to a plugin or core route is about to reach its handler.
      *
-     * @param {object} ctx  subject: the request: { method, path, operationId, headers, query, body, user? }; previous: none.
-     * @returns {Promise<*>}  the request (may change headers, query or body); may call ctx.veto().
+     * @param {object} ctx  subject: the request: { method, path, operationId, plugin?, site?, headers, query, body, user? }; previous: none.
+     * @returns {Promise<*>}  the request (may change headers, query or body; user: { id } names the person a bearer token this plugin issued stands for); may call ctx.veto().
      */
     "rest.before.request": async (ctx) => {
       log("rest.before.request", ctx);
@@ -1106,7 +1106,7 @@ export default {
      * Implements hook schedule.before.run.
      *
      * Logs the call so tests can see it, and shows the signature. A real implementation would: skip a job run (for example during maintenance).
-     * Runs when a scheduled job is about to run (from hax plugin schedule run or the timer plugin).
+     * Runs when a scheduled job is about to run (spec/06, Scheduled jobs).
      *
      * @param {object} ctx  subject: { job, plugin, scope, siteId?, lastRun }; previous: none.
      * @returns {Promise<*>}  nothing; may call ctx.veto().
@@ -1125,6 +1125,30 @@ export default {
      */
     "schedule.after.run": async (ctx) => {
       log("schedule.after.run", ctx);
+    },
+    /**
+     * Implements hook mail.before.send.
+     *
+     * Logs the call so tests can see it, and shows the signature. A real implementation would: add to a message, or veto it so it is never sent.
+     * Runs when a message a plugin sent with ctx.mail is about to go out for the first time, once for each address and after the response; never for core's own messages (sign-in links, codes, tests). Heard by plugins that are on for the whole HAXcms.
+     *
+     * @param {object} ctx  subject: { plugin, subject, text, replyTo, language? }; who it goes to is not told; previous: none.
+     * @returns {Promise<*>}  the message (may change subject, text and replyTo; core checks them again and keeps the rest as it was); may call ctx.veto().
+     */
+    "mail.before.send": async (ctx) => {
+      log("mail.before.send", ctx);
+    },
+    /**
+     * Implements hook mail.after.send.
+     *
+     * Logs the call so tests can see it, and shows the signature. A real implementation would: count what goes out, or tell someone that a message never arrived.
+     * Runs when a plugin's message was sent or given up on, once for each address; not while it still waits for another try.
+     *
+     * @param {object} ctx  subject: { plugin, subject, sent, reason }; reason is empty when it was sent, else vetoed, refused, recipient, off, expired or full; previous: none.
+     * @returns {Promise<*>}  nothing.
+     */
+    "mail.after.send": async (ctx) => {
+      log("mail.after.send", ctx);
     },
     /**
      * Implements hook notifications.before.read.

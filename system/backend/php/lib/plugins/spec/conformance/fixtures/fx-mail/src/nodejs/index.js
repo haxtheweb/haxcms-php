@@ -17,5 +17,6 @@ export default { operations: {
       return { text, ...(await ctx.mail.send({ to: { setting: "notify" }, subject: "Hi", text })) };
     } catch (e) { return { error: e.message }; }
   },
+  fxMailAround: async (ctx, req) => ctx.contracts.call("mail.transport", "send", req.body.message, { plugin: "fx-mail-transport" }),
   fxMailLink: async (ctx, req) => ({ available: await ctx.mail.available(), home: await ctx.mail.link(), page: await ctx.mail.link(req.body.path) }),
 } };

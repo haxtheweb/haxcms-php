@@ -76,5 +76,14 @@
   "rendererTabs": "Vahekaardid",
   "rendererTimeline": "Ajajoon",
   "rendererChart": "Diagramm",
-  "rendererTree": "Puu"
+  "rendererTree": "Puu",
+  "rendererDownloads": "Failid",
+  "rendererNumber": "Arv",
+  "opEmpty": "Määramata",
+  "groupBy": "Rühmita",
+  "thisPage": "See leht",
+  "letMore": "Näita rohkem",
+  "none": "puudub",
+  "letFilter": "Luba külastajatel filtreerida välja järgi",
+  "opOlderThan": "on vanem kui (päeva)"
 }

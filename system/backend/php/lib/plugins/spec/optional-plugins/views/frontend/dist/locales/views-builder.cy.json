@@ -76,5 +76,14 @@
   "rendererTabs": "Tabiau",
   "rendererTimeline": "Llinell amser",
   "rendererChart": "Siart",
-  "rendererTree": "Coeden"
+  "rendererTree": "Coeden",
+  "rendererDownloads": "Ffeiliau",
+  "rendererNumber": "Rhif",
+  "opEmpty": "Heb ei osod",
+  "groupBy": "Grwpio yn ôl",
+  "thisPage": "Y dudalen hon",
+  "letMore": "Dangos rhagor",
+  "none": "dim",
+  "letFilter": "Gadael i ymwelwyr hidlo yn ôl",
+  "opOlderThan": "yn hŷn na (diwrnodau)"
 }

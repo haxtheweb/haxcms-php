@@ -10,3 +10,5 @@ paths:
     post: { operationId: fxMailLink, responses: { "200": { description: OK } } }
   /text:
     post: { operationId: fxMailText, responses: { "200": { description: OK } } }
+  /around:
+    post: { operationId: fxMailAround, responses: { "200": { description: OK } } }

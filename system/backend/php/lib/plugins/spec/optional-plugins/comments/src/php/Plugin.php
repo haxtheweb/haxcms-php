@@ -337,4 +337,35 @@ class CommentsPlugin {
     });
     $ctx->log->warn('an erased user had comments; republish the listed pages so the published copies drop them');
   }
+  /**
+   * Implements contract views.source, operation describe.
+   *
+   * Offers comments as a private source: views shows them only to people who can edit the site.
+   *
+   * @param object $ctx
+   * @return array  { title, sources }
+   */
+  public function viewsSourceDescribe($ctx) {
+    return ['title' => 'Comments', 'sources' => [['id' => 'comments', 'title' => 'Comments', 'private' => true, 'fields' => [
+      ['name' => 'title', 'title' => 'From', 'type' => 'text'],
+      ['name' => 'comment', 'title' => 'Comment', 'type' => 'text'],
+      ['name' => 'created', 'title' => 'Sent', 'type' => 'date'],
+      ['name' => 'status', 'title' => 'Status', 'type' => 'text'],
+      ['name' => 'page', 'title' => 'Page', 'type' => 'text'],
+      ['name' => 'pageId', 'title' => 'On the page', 'type' => 'page', 'show' => false],
+    ]]]];
+  }
+  /**
+   * Implements contract views.source, operation records.
+   *
+   * Every comment, newest first, waiting ones too. The account it belongs to is not given.
+   *
+   * @param object $ctx
+   * @return array  { records }
+   */
+  public function viewsSourceRecords($ctx) {
+    $pages = [];
+    foreach ($ctx->entities->list('page') as $p) { $pages[$p['id']] = ($p['title'] ?? '') !== '' ? $p['title'] : $p['id']; }
+    return ['records' => array_map(function ($c) use ($pages) { return ['id' => $c['id'], 'title' => $c['authorName'] ?? '', 'comment' => $c['body'], 'created' => $c['at'] ?? '', 'status' => $c['status'], 'page' => $pages[$c['pageId']] ?? '', 'pageId' => $c['pageId']]; }, array_reverse($this->all($ctx)))];
+  }
 }

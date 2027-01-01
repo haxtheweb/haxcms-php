@@ -424,6 +424,52 @@ const plugin = {
       return { cleared };
     },
   },
+  contracts: {
+    "views.source": {
+      /**
+       * Implements contract views.source, operation describe.
+       *
+       * Offers votes as a private source: views shows them only to people who can edit the site. Grouped by answer, it is a poll's results.
+       *
+       * @returns {Promise<object>}  { title, sources }
+       */
+      describe: async () => ({
+        title: "Quick poll",
+        sources: [{
+          id: "votes",
+          title: "Poll votes",
+          private: true,
+          fields: [
+            { name: "title", title: "Poll", type: "text" },
+            { name: "choice", title: "Answer", type: "text" },
+            { name: "created", title: "Sent", type: "date" },
+            { name: "page", title: "Page", type: "text" },
+            { name: "pageId", title: "On the page", type: "page", show: false },
+          ],
+        }],
+      }),
+      /**
+       * Implements contract views.source, operation records.
+       *
+       * Every vote, newest first: the poll, the answer and when. Who voted is never given, not even as the hash kept to stop a second vote.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { records }
+       */
+      records: async (ctx) => {
+        const pages = new Map((await ctx.entities.list("page")).map((p) => [p.id, { title: typeof p.title === "string" && p.title !== "" ? p.title : p.id, polls: pollsIn(p.content) }]));
+        const list = (await allBallots(ctx)).map((b, at) => ({ b, at })).sort((x, y) => y.b.ts - x.b.ts || y.at - x.at);
+        return {
+          records: list.map(({ b, at }) => {
+            const page = pages.get(b.pageId);
+            const poll = page ? page.polls.find((p) => p.key === b.poll) : null;
+            const option = poll ? poll.options.find((o) => o.id === b.choice) : null;
+            return { id: `v${at + 1}`, title: poll ? poll.question || "(no question)" : "(no longer on its page)", choice: option ? option.label : b.choice, created: new Date(b.ts).toISOString(), page: page ? page.title : b.pageId, pageId: b.pageId };
+          }),
+        };
+      },
+    },
+  },
   hooks: {
     /**
      * Implements hook config.before.save.

@@ -76,5 +76,14 @@
   "rendererTabs": "Tablar",
   "rendererTimeline": "Xronologiya",
   "rendererChart": "Diaqram",
-  "rendererTree": "Ağac"
+  "rendererTree": "Ağac",
+  "rendererDownloads": "Fayllar",
+  "rendererNumber": "Rəqəm",
+  "opEmpty": "Təyin olunmayıb",
+  "groupBy": "Qruplaşdır",
+  "thisPage": "Bu səhifə",
+  "letMore": "Daha çox göstər",
+  "none": "yoxdur",
+  "letFilter": "Ziyarətçilərə buna görə süzməyə icazə ver",
+  "opOlderThan": "bundan köhnədir (gün)"
 }

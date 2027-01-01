@@ -76,5 +76,14 @@
   "rendererTabs": "Langetoj",
   "rendererTimeline": "Templinio",
   "rendererChart": "Diagramo",
-  "rendererTree": "Arbo"
+  "rendererTree": "Arbo",
+  "rendererDownloads": "Dosieroj",
+  "rendererNumber": "Nombro",
+  "opEmpty": "Ne agordita",
+  "groupBy": "Grupigi laŭ",
+  "thisPage": "Ĉi tiu paĝo",
+  "letMore": "Montri pli",
+  "none": "neniu",
+  "letFilter": "Permesi al vizitantoj filtri laŭ",
+  "opOlderThan": "estas pli malnova ol (tagoj)"
 }

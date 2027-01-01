@@ -76,5 +76,14 @@
   "rendererTabs": "Unghjette",
   "rendererTimeline": "Cronulugia",
   "rendererChart": "Graficu",
-  "rendererTree": "Arburu"
+  "rendererTree": "Arburu",
+  "rendererDownloads": "Schedarii",
+  "rendererNumber": "Numeru",
+  "opEmpty": "Micca definitu",
+  "groupBy": "Raggruppà per",
+  "thisPage": "Sta pagina",
+  "letMore": "Mustrà di più",
+  "none": "nisunu",
+  "letFilter": "Permette à i visitatori di filtrà per",
+  "opOlderThan": "hè più vechju chè (ghjorni)"
 }

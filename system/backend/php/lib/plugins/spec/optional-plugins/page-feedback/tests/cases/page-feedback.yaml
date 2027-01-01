@@ -410,3 +410,20 @@
     steps:
       - render: { page: { id: p1, content: "<p>API</p>" } }
         expect: { contains: ["<vocab-term", "<page-feedback "], log: { notContains: ["overwrote"] } }
+- id: page-feedback-016
+  title: "what it keeps is a source of views, for people who can edit the site only"
+  given: "Views is on, and one kept record from someone with an account"
+  when: "an editor lists it, and saves a view of it that a visitor then asks for"
+  then: "the view is private whatever it says, and names no account"
+  run:
+    with: [optional-plugins/views]
+    records: { page: [{ id: p1, title: One, content: '' }] }
+    stores: { feedback: [{ id: f1, pageId: p1, pageTitle: One, helpful: false, reasons: [other], comment: a typo, at: "2026-01-01T00:00:00.000Z", ts: 1767225600000, handled: false, userId: acct-9 }] }
+    steps:
+      - call: { operation: viewsPreview, body: { source: page-feedback.feedback } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ id: f1, title: One, helpful: Not helpful, comment: a typo, state: new }] }, notContains: [acct-9] }
+      - call: { operation: viewsCreate, body: { title: Kept, source: page-feedback.feedback, private: false, feed: true } }
+        expect: { status: 200, body: { view: { private: true } }, notContains: ['"feed"'] }
+      - call: { operation: viewsPreview, credentials: none, body: { source: page-feedback.feedback } }
+        expect: { status: 401 }
+  parityIgnore: [uuid]

@@ -76,5 +76,14 @@
   "rendererTabs": "Fitxak",
   "rendererTimeline": "Denbora-lerroa",
   "rendererChart": "Grafikoa",
-  "rendererTree": "Zuhaitza"
+  "rendererTree": "Zuhaitza",
+  "rendererDownloads": "Fitxategiak",
+  "rendererNumber": "Zenbakia",
+  "opEmpty": "Ezarri gabe",
+  "groupBy": "Taldekatu honen arabera",
+  "thisPage": "Orri hau",
+  "letMore": "Erakutsi gehiago",
+  "none": "bat ere ez",
+  "letFilter": "Utzi bisitariei honen arabera iragazten",
+  "opOlderThan": "hau baino zaharragoa da (egun)"
 }

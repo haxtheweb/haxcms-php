@@ -76,5 +76,14 @@
   "rendererTabs": "Faner",
   "rendererTimeline": "Tidslinje",
   "rendererChart": "Diagram",
-  "rendererTree": "Tre"
+  "rendererTree": "Tre",
+  "rendererDownloads": "Filer",
+  "rendererNumber": "Tall",
+  "opEmpty": "Ikke angitt",
+  "groupBy": "Grupper etter",
+  "thisPage": "Denne siden",
+  "letMore": "Vis mer",
+  "none": "ingen",
+  "letFilter": "La besøkende filtrere etter",
+  "opOlderThan": "er eldre enn (dager)"
 }

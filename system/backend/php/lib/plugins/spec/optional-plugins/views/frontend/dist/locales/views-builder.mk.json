@@ -76,5 +76,14 @@
   "rendererTabs": "Јазичиња",
   "rendererTimeline": "Временска линија",
   "rendererChart": "Графикон",
-  "rendererTree": "Дрво"
+  "rendererTree": "Дрво",
+  "rendererDownloads": "Датотеки",
+  "rendererNumber": "Број",
+  "opEmpty": "Не е поставено",
+  "groupBy": "Групирај по",
+  "thisPage": "Оваа страница",
+  "letMore": "Прикажи повеќе",
+  "none": "нема",
+  "letFilter": "Дозволи посетителите да филтрираат по",
+  "opOlderThan": "е постаро од (денови)"
 }

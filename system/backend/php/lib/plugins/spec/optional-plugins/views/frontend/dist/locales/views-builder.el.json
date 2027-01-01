@@ -76,5 +76,14 @@
   "rendererTabs": "Καρτέλες",
   "rendererTimeline": "Χρονολόγιο",
   "rendererChart": "Γράφημα",
-  "rendererTree": "Δέντρο"
+  "rendererTree": "Δέντρο",
+  "rendererDownloads": "Αρχεία",
+  "rendererNumber": "Αριθμός",
+  "opEmpty": "Δεν έχει οριστεί",
+  "groupBy": "Ομαδοποίηση κατά",
+  "thisPage": "Αυτή η σελίδα",
+  "letMore": "Εμφάνιση περισσότερων",
+  "none": "κανένα",
+  "letFilter": "Να επιτρέπεται στους επισκέπτες φιλτράρισμα κατά",
+  "opOlderThan": "είναι παλαιότερο από (ημέρες)"
 }

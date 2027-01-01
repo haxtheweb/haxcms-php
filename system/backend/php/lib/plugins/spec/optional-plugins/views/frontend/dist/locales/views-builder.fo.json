@@ -76,5 +76,14 @@
   "rendererTabs": "Spjøld",
   "rendererTimeline": "Tíðarlinja",
   "rendererChart": "Diagram",
-  "rendererTree": "Træ"
+  "rendererTree": "Træ",
+  "rendererDownloads": "Fílur",
+  "rendererNumber": "Tal",
+  "opEmpty": "Ikki ásett",
+  "groupBy": "Bólka eftir",
+  "thisPage": "Hendan síðan",
+  "letMore": "Vís meira",
+  "none": "einki",
+  "letFilter": "Lat vitjandi filtrera eftir",
+  "opOlderThan": "er eldri enn (dagar)"
 }

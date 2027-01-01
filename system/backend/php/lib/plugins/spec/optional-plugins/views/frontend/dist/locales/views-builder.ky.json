@@ -76,5 +76,14 @@
   "rendererTabs": "Өтмөктөр",
   "rendererTimeline": "Убакыт тилкеси",
   "rendererChart": "Диаграмма",
-  "rendererTree": "Дарак"
+  "rendererTree": "Дарак",
+  "rendererDownloads": "Файлдар",
+  "rendererNumber": "Сан",
+  "opEmpty": "Коюлган эмес",
+  "groupBy": "Топтоо боюнча",
+  "thisPage": "Бул барак",
+  "letMore": "Көбүрөөк көрсөтүү",
+  "none": "жок",
+  "letFilter": "Келүүчүлөргө ушул боюнча чыпкалоого уруксат берүү",
+  "opOlderThan": "мындан эски (күн)"
 }

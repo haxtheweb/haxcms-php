@@ -76,5 +76,14 @@
   "rendererTabs": "Amathebhu",
   "rendererTimeline": "Umugqa wesikhathi",
   "rendererChart": "Ishadi",
-  "rendererTree": "Isihlahla"
+  "rendererTree": "Isihlahla",
+  "rendererDownloads": "Amafayela",
+  "rendererNumber": "Inombolo",
+  "opEmpty": "Akusethiwe",
+  "groupBy": "Hlanganisa ngokwe",
+  "thisPage": "Leli khasi",
+  "letMore": "Bonisa okwengeziwe",
+  "none": "lutho",
+  "letFilter": "Vumela izivakashi zihlunge nge",
+  "opOlderThan": "indala kuno (izinsuku)"
 }

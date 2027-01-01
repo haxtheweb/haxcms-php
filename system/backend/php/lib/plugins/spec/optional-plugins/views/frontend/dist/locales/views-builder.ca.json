@@ -76,5 +76,14 @@
   "rendererTabs": "Pestanyes",
   "rendererTimeline": "Cronologia",
   "rendererChart": "Gràfic",
-  "rendererTree": "Arbre"
+  "rendererTree": "Arbre",
+  "rendererDownloads": "Fitxers",
+  "rendererNumber": "Número",
+  "opEmpty": "No definit",
+  "groupBy": "Agrupa per",
+  "thisPage": "Aquesta pàgina",
+  "letMore": "Mostra'n més",
+  "none": "cap",
+  "letFilter": "Permet que els visitants filtrin per",
+  "opOlderThan": "és més antic que (dies)"
 }

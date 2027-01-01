@@ -210,6 +210,45 @@ export default {
       return (await ctx.storage.read("republish")) || [];
     },
   },
+  contracts: {
+    "views.source": {
+      /**
+       * Implements contract views.source, operation describe.
+       *
+       * Offers comments as a private source: views shows them only to people who can edit the site.
+       *
+       * @returns {Promise<object>}  { title, sources }
+       */
+      describe: async () => ({
+        title: "Comments",
+        sources: [{
+          id: "comments",
+          title: "Comments",
+          private: true,
+          fields: [
+            { name: "title", title: "From", type: "text" },
+            { name: "comment", title: "Comment", type: "text" },
+            { name: "created", title: "Sent", type: "date" },
+            { name: "status", title: "Status", type: "text" },
+            { name: "page", title: "Page", type: "text" },
+            { name: "pageId", title: "On the page", type: "page", show: false },
+          ],
+        }],
+      }),
+      /**
+       * Implements contract views.source, operation records.
+       *
+       * Every comment, newest first, waiting ones too. The account it belongs to is not given.
+       *
+       * @param {object} ctx
+       * @returns {Promise<object>}  { records }
+       */
+      records: async (ctx) => {
+        const pages = new Map((await ctx.entities.list("page")).map((p) => [p.id, p.title || p.id]));
+        return { records: (await all(ctx)).slice().reverse().map((c) => ({ id: c.id, title: c.authorName || "", comment: c.body, created: c.at || "", status: c.status, page: pages.get(c.pageId) || "", pageId: c.pageId })) };
+      },
+    },
+  },
   hooks: {
     /**
      * Implements hook page.after.delete.

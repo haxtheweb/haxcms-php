@@ -76,5 +76,14 @@
   "rendererTabs": "Қойындылар",
   "rendererTimeline": "Хронология",
   "rendererChart": "Диаграмма",
-  "rendererTree": "Ағаш"
+  "rendererTree": "Ағаш",
+  "rendererDownloads": "Файлдар",
+  "rendererNumber": "Сан",
+  "opEmpty": "Орнатылмаған",
+  "groupBy": "Топтау бойынша",
+  "thisPage": "Осы бет",
+  "letMore": "Көбірек көрсету",
+  "none": "жоқ",
+  "letFilter": "Келушілерге мына бойынша сүзуге рұқсат беру",
+  "opOlderThan": "мынадан ескі (күн)"
 }

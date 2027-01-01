@@ -76,5 +76,14 @@
   "rendererTabs": "Ngā Ripa",
   "rendererTimeline": "Rārangi wā",
   "rendererChart": "Kauwhata",
-  "rendererTree": "Rākau"
+  "rendererTree": "Rākau",
+  "rendererDownloads": "Ngā kōnae",
+  "rendererNumber": "Tau",
+  "opEmpty": "Kāore i tautuhia",
+  "groupBy": "Whakarōpū mā",
+  "thisPage": "Tēnei whārangi",
+  "letMore": "Whakaaturia ētahi atu",
+  "none": "kore",
+  "letFilter": "Tukua ngā manuhiri kia tātari mā",
+  "opOlderThan": "he tawhito ake i te (rā)"
 }

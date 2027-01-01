@@ -76,5 +76,14 @@
   "rendererTabs": "ටැබ",
   "rendererTimeline": "කාලරේඛාව",
   "rendererChart": "ප්‍රස්ථාරය",
-  "rendererTree": "ගස"
+  "rendererTree": "ගස",
+  "rendererDownloads": "ගොනු",
+  "rendererNumber": "අංකය",
+  "opEmpty": "සකසා නැත",
+  "groupBy": "මෙය අනුව කණ්ඩායම් කරන්න",
+  "thisPage": "මෙම පිටුව",
+  "letMore": "තව පෙන්වන්න",
+  "none": "කිසිවක් නැත",
+  "letFilter": "අමුත්තන්ට මේ අනුව පෙරීමට ඉඩ දෙන්න",
+  "opOlderThan": "මෙයට වඩා පැරණියි (දින)"
 }

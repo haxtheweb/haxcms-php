@@ -522,4 +522,43 @@ class QuickPollPlugin {
     $gone = self::removeBallots($ctx, function ($x) use ($id) { return $x['pageId'] === $id; });
     if ($gone) { $ctx->log->info('removed ' . $gone . ' poll votes with page ' . $id); }
   }
+  /**
+   * Implements contract views.source, operation describe.
+   *
+   * Offers votes as a private source: views shows them only to people who can edit the site. Grouped by answer, it is a poll's results.
+   *
+   * @param object $ctx
+   * @return array  { title, sources }
+   */
+  public function viewsSourceDescribe($ctx) {
+    return ['title' => 'Quick poll', 'sources' => [['id' => 'votes', 'title' => 'Poll votes', 'private' => true, 'fields' => [
+      ['name' => 'title', 'title' => 'Poll', 'type' => 'text'],
+      ['name' => 'choice', 'title' => 'Answer', 'type' => 'text'],
+      ['name' => 'created', 'title' => 'Sent', 'type' => 'date'],
+      ['name' => 'page', 'title' => 'Page', 'type' => 'text'],
+      ['name' => 'pageId', 'title' => 'On the page', 'type' => 'page', 'show' => false],
+    ]]]];
+  }
+  /**
+   * Implements contract views.source, operation records.
+   *
+   * Every vote, newest first: the poll, the answer and when. Who voted is never given, not even as the hash kept to stop a second vote.
+   *
+   * @param object $ctx
+   * @return array  { records }
+   */
+  public function viewsSourceRecords($ctx) {
+    $pages = [];
+    foreach ($ctx->entities->list('page') as $p) { $pages[$p['id']] = ['title' => is_string($p['title'] ?? null) && $p['title'] !== '' ? $p['title'] : $p['id'], 'polls' => array_column(self::pollsIn($p['content'] ?? ''), null, 'key')]; }
+    $list = [];
+    foreach (self::allBallots($ctx) as $at => $b) { $list[] = ['b' => $b, 'at' => $at]; }
+    usort($list, function ($x, $y) { return ($y['b']['ts'] <=> $x['b']['ts']) ?: ($y['at'] <=> $x['at']); });
+    return ['records' => array_map(function ($x) use ($pages) {
+      $b = $x['b'];
+      $page = $pages[$b['pageId']] ?? null;
+      $poll = $page['polls'][$b['poll']] ?? null;
+      $labels = $poll ? array_column($poll['options'], 'label', 'id') : [];
+      return ['id' => 'v' . ($x['at'] + 1), 'title' => $poll ? ($poll['question'] !== '' ? $poll['question'] : '(no question)') : '(no longer on its page)', 'choice' => (string) ($labels[$b['choice']] ?? $b['choice']), 'created' => gmdate('Y-m-d\TH:i:s', intdiv($b['ts'], 1000)) . sprintf('.%03dZ', $b['ts'] % 1000), 'page' => $page ? $page['title'] : $b['pageId'], 'pageId' => $b['pageId']];
+    }, $list)];
+  }
 }

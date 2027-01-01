@@ -76,5 +76,14 @@
   "rendererTabs": "タブ",
   "rendererTimeline": "タイムライン",
   "rendererChart": "グラフ",
-  "rendererTree": "ツリー"
+  "rendererTree": "ツリー",
+  "rendererDownloads": "ファイル",
+  "rendererNumber": "数値",
+  "opEmpty": "未設定",
+  "groupBy": "グループ化の基準",
+  "thisPage": "このページ",
+  "letMore": "さらに表示",
+  "none": "なし",
+  "letFilter": "訪問者に次の項目での絞り込みを許可",
+  "opOlderThan": "が次より古い(日数)"
 }

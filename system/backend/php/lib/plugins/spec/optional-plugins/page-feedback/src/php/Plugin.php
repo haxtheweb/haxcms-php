@@ -608,4 +608,38 @@ class PageFeedbackPlugin {
     });
     return ['removed' => $removed];
   }
+  /**
+   * Implements contract views.source, operation describe.
+   *
+   * Offers what readers sent as a private source: views shows it only to people who can edit the site.
+   *
+   * @param object $ctx
+   * @return array  { title, sources }
+   */
+  public function viewsSourceDescribe($ctx) {
+    return ['title' => 'Page feedback', 'sources' => [['id' => 'feedback', 'title' => 'Page feedback', 'private' => true, 'fields' => [
+      ['name' => 'title', 'title' => 'Page', 'type' => 'text'],
+      ['name' => 'helpful', 'title' => 'Answer', 'type' => 'text'],
+      ['name' => 'reasons', 'title' => 'Reasons', 'type' => 'tags'],
+      ['name' => 'comment', 'title' => 'Comment', 'type' => 'text'],
+      ['name' => 'created', 'title' => 'Sent', 'type' => 'date'],
+      ['name' => 'state', 'title' => 'Status', 'type' => 'text'],
+      ['name' => 'from', 'title' => 'From', 'type' => 'text'],
+      ['name' => 'pageId', 'title' => 'On the page', 'type' => 'page', 'show' => false],
+    ]]]];
+  }
+  /**
+   * Implements contract views.source, operation records.
+   *
+   * Every response, newest first. It says who sent it only where the site records that.
+   *
+   * @param object $ctx
+   * @return array  { records }
+   */
+  public function viewsSourceRecords($ctx) {
+    $reasons = self::reasonsOf($ctx->settings);
+    $found = self::allFeedback($ctx);
+    usort($found, function ($a, $b) { return ($b['ts'] <=> $a['ts']) ?: (self::seqOf($b) <=> self::seqOf($a)); });
+    return ['records' => array_map(function ($x) use ($reasons) { return ['id' => $x['id'], 'title' => $x['pageTitle'], 'helpful' => $x['helpful'] ? 'Helpful' : 'Not helpful', 'reasons' => array_map(function ($id) use ($reasons) { return self::labelOf($reasons, $id); }, $x['reasons']), 'comment' => $x['comment'], 'created' => $x['at'], 'state' => !empty($x['handled']) ? 'handled' : 'new', 'from' => $x['userName'] ?? '', 'pageId' => $x['pageId']]; }, $found)];
+  }
 }

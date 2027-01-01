@@ -76,5 +76,14 @@
   "rendererTabs": "Karty",
   "rendererTimeline": "Časová os",
   "rendererChart": "Graf",
-  "rendererTree": "Strom"
+  "rendererTree": "Strom",
+  "rendererDownloads": "Súbory",
+  "rendererNumber": "Číslo",
+  "opEmpty": "Nenastavené",
+  "groupBy": "Zoskupiť podľa",
+  "thisPage": "Táto stránka",
+  "letMore": "Zobraziť viac",
+  "none": "žiadne",
+  "letFilter": "Umožniť návštevníkom filtrovať podľa",
+  "opOlderThan": "je staršie ako (dni)"
 }

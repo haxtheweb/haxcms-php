@@ -76,5 +76,14 @@
   "rendererTabs": "Taabụ",
   "rendererTimeline": "Usoro oge",
   "rendererChart": "Chaatị",
-  "rendererTree": "Osisi"
+  "rendererTree": "Osisi",
+  "rendererDownloads": "Faịlụ",
+  "rendererNumber": "Nọmba",
+  "opEmpty": "E setịghị",
+  "groupBy": "Kpọkọta site na",
+  "thisPage": "Peeji a",
+  "letMore": "Gosi ndị ọzọ",
+  "none": "ọ dịghị",
+  "letFilter": "Kwe ka ndị ọbịa jiri nke a zacha",
+  "opOlderThan": "karịrị nke a ochie (ụbọchị)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "Укладкі",
   "rendererTimeline": "Храналогія",
   "rendererChart": "Дыяграма",
-  "rendererTree": "Дрэва"
+  "rendererTree": "Дрэва",
+  "rendererDownloads": "Файлы",
+  "rendererNumber": "Лік",
+  "opEmpty": "Не зададзена",
+  "groupBy": "Групаваць па",
+  "thisPage": "Гэта старонка",
+  "letMore": "Паказаць больш",
+  "none": "няма",
+  "letFilter": "Дазволіць наведвальнікам фільтраваць па",
+  "opOlderThan": "старэй за (дзён)"
 }

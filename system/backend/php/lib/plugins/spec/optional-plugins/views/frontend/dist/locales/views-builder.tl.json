@@ -76,5 +76,14 @@
   "rendererTabs": "Mga Tab",
   "rendererTimeline": "Timeline",
   "rendererChart": "Tsart",
-  "rendererTree": "Puno"
+  "rendererTree": "Puno",
+  "rendererDownloads": "Mga file",
+  "rendererNumber": "Numero",
+  "opEmpty": "Hindi nakatakda",
+  "groupBy": "I-grupo ayon sa",
+  "thisPage": "Pahinang ito",
+  "letMore": "Ipakita pa",
+  "none": "wala",
+  "letFilter": "Hayaan ang mga bisita na mag-filter ayon sa",
+  "opOlderThan": "mas luma sa (araw)"
 }

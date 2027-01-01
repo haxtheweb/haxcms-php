@@ -76,5 +76,14 @@
   "rendererTabs": "ٽيبون",
   "rendererTimeline": "ٽائيم لائين",
   "rendererChart": "چارٽ",
-  "rendererTree": "وڻ"
+  "rendererTree": "وڻ",
+  "rendererDownloads": "فائلون",
+  "rendererNumber": "نمبر",
+  "opEmpty": "مقرر ناهي",
+  "groupBy": "هن مطابق گروپ ڪريو",
+  "thisPage": "هي صفحو",
+  "letMore": "وڌيڪ ڏيکاريو",
+  "none": "ڪجهه به نه",
+  "letFilter": "گهمڻ وارن کي هن مطابق فلٽر ڪرڻ ڏيو",
+  "opOlderThan": "هن کان پراڻو آهي (ڏينهن)"
 }
