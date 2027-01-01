@@ -79,6 +79,6 @@ jobs:
           # the container replaced: the account is the one it was set up with
           start 'Other-Passw0rd!x'
           signs_in 'First-Passw0rd!x'
-          ! signs_in 'Other-Passw0rd!x'
+          if signs_in 'Other-Passw0rd!x'; then echo 'the environment changed the password'; exit 1; fi
           # a password that won't do stops the container
-          ! docker run --rm -e HAXCMS_INSTALL_PASSWORD=short haxcms-php:pr
+          if docker run --rm -e HAXCMS_INSTALL_PASSWORD=short haxcms-php:pr; then echo 'it started anyway'; exit 1; fi
