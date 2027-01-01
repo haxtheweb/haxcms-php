@@ -100,5 +100,22 @@
   "notNumber": "Ehai papapy.",
   "failed": "Ndaikatúi oñemondo. Ne mbohovái oĩ gueteri ápe; eñehaʼã jey.",
   "leaveEmpty": "Eheja nandi kóva",
-  "noForm": "Mba'eve"
+  "noForm": "Mba'eve",
+  "typeCalculation": "Papapy",
+  "typeStep": "Rogue ñemboja'o",
+  "formula": "Fórmula",
+  "decimals": "Decimal renda",
+  "worth": "Papapy peteĩteĩ jeporavorã, peteĩ tysýipe",
+  "always": "Akóinte",
+  "whenAll": "Opaite ko'ãva añete jave",
+  "whenAny": "Oimeraẽva ko'ãva añete jave",
+  "testFilled": "Ñembohovái",
+  "show": "Ehechauka",
+  "condition": "Embojoja",
+  "answer": "Tepykue",
+  "testIs": "ha'e",
+  "testNot": "nda'éi",
+  "testAbove": "hetave",
+  "testBelow": "sa'ive",
+  "testEmpty": "Noñemoĩri"
 }

@@ -100,5 +100,22 @@
   "notNumber": "Rəqəm yazın.",
   "failed": "Bunu göndərmək olmadı. Cavablarınız hələ buradadır; yenidən cəhd edin.",
   "leaveEmpty": "Bunu boş saxlayın",
-  "noForm": "Heç biri"
+  "noForm": "Heç biri",
+  "typeCalculation": "Hesablama",
+  "typeStep": "Səhifə ayırıcısı",
+  "formula": "Düstur",
+  "decimals": "Onluq yerlər",
+  "worth": "Hər seçim üçün ədəd, hər sətirdə bir",
+  "always": "Həmişə",
+  "whenAll": "Bunların hamısı doğru olanda",
+  "whenAny": "Bunlardan hər hansı biri doğru olanda",
+  "testFilled": "Cavablandırılıb",
+  "show": "Göstər",
+  "condition": "Müqayisə et",
+  "answer": "Dəyər",
+  "testIs": "budur",
+  "testNot": "bu deyil",
+  "testAbove": "çoxdur",
+  "testBelow": "azdır",
+  "testEmpty": "Təyin olunmayıb"
 }

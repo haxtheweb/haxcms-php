@@ -100,5 +100,22 @@
   "notNumber": "Uzrakstiet skaitli.",
   "failed": "To neizdevās nosūtīt. Jūsu atbildes joprojām ir šeit; mēģiniet vēlreiz.",
   "leaveEmpty": "Atstājiet šo tukšu",
-  "noForm": "Nav"
+  "noForm": "Nav",
+  "typeCalculation": "Aprēķins",
+  "typeStep": "Lapas pārtraukums",
+  "formula": "Formula",
+  "decimals": "Decimālzīmes",
+  "worth": "Skaitlis katrai izvēlei, pa vienam rindā",
+  "always": "Vienmēr",
+  "whenAll": "Kad viss no šī ir patiess",
+  "whenAny": "Kad kaut kas no šī ir patiess",
+  "testFilled": "Atbildēts",
+  "show": "Rādīt",
+  "condition": "Salīdzināt",
+  "answer": "Vērtība",
+  "testIs": "ir",
+  "testNot": "nav",
+  "testAbove": "ir vairāk nekā",
+  "testBelow": "ir mazāk nekā",
+  "testEmpty": "Nav iestatīts"
 }

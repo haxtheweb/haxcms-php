@@ -100,5 +100,22 @@
   "notNumber": "숫자를 쓰세요.",
   "failed": "보낼 수 없습니다. 답변은 그대로 있으니 다시 시도하세요.",
   "leaveEmpty": "이 칸은 비워 두세요",
-  "noForm": "없음"
+  "noForm": "없음",
+  "typeCalculation": "계산",
+  "typeStep": "페이지 나누기",
+  "formula": "수식",
+  "decimals": "소수 자릿수",
+  "worth": "선택지별 숫자, 한 줄에 하나씩",
+  "always": "항상",
+  "whenAll": "모두 참일 때",
+  "whenAny": "하나라도 참일 때",
+  "testFilled": "답변함",
+  "show": "표시",
+  "condition": "비교",
+  "answer": "값",
+  "testIs": "같음",
+  "testNot": "같지 않음",
+  "testAbove": "보다 큼",
+  "testBelow": "보다 작음",
+  "testEmpty": "설정 안 됨"
 }

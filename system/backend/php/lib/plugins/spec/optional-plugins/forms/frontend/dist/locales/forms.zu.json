@@ -100,5 +100,22 @@
   "notNumber": "Bhala inombolo.",
   "failed": "Lokhu akukwazanga ukuthunyelwa. Izimpendulo zakho zisekhona lapha; zama futhi.",
   "leaveEmpty": "Shiya lokhu kungenalutho",
-  "noForm": "Lutho"
+  "noForm": "Lutho",
+  "typeCalculation": "Ukubala",
+  "typeStep": "Ukuhlukaniswa kwekhasi",
+  "formula": "Ifomula",
+  "decimals": "Izindawo zedesimali",
+  "worth": "Inombolo yokukhetha ngakunye, eyodwa emgqeni",
+  "always": "Njalo",
+  "whenAll": "Uma konke lokhu kuyiqiniso",
+  "whenAny": "Uma noma yikuphi kwalokhu kuyiqiniso",
+  "testFilled": "Kuphenduliwe",
+  "show": "Bonisa",
+  "condition": "Qhathanisa",
+  "answer": "Inani",
+  "testIs": "yi",
+  "testNot": "akuyona",
+  "testAbove": "ingaphezu kuka",
+  "testBelow": "ingaphansi kuka",
+  "testEmpty": "Akusethiwe"
 }

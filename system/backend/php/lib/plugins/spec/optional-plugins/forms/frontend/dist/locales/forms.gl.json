@@ -100,5 +100,22 @@
   "notNumber": "Escriba un número.",
   "failed": "Non se puido enviar. As súas respostas seguen aquí; ténteo de novo.",
   "leaveEmpty": "Deixa isto baleiro",
-  "noForm": "Ningunha"
+  "noForm": "Ningunha",
+  "typeCalculation": "Cálculo",
+  "typeStep": "Salto de páxina",
+  "formula": "Fórmula",
+  "decimals": "Decimais",
+  "worth": "Número para cada opción, un por liña",
+  "always": "Sempre",
+  "whenAll": "Cando se cumpran todas",
+  "whenAny": "Cando se cumpra algunha",
+  "testFilled": "Respondida",
+  "show": "Mostrar",
+  "condition": "Comparar",
+  "answer": "Valor",
+  "testIs": "é",
+  "testNot": "non é",
+  "testAbove": "é máis de",
+  "testBelow": "é menos de",
+  "testEmpty": "Sen definir"
 }

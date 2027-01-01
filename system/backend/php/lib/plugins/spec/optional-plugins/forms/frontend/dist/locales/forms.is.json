@@ -100,5 +100,22 @@
   "notNumber": "Skrifaðu tölu.",
   "failed": "Ekki tókst að senda þetta. Svörin þín eru enn hér; reyndu aftur.",
   "leaveEmpty": "Hafðu þetta autt",
-  "noForm": "Ekkert"
+  "noForm": "Ekkert",
+  "typeCalculation": "Útreikningur",
+  "typeStep": "Síðuskil",
+  "formula": "Formúla",
+  "decimals": "Aukastafir",
+  "worth": "Tala fyrir hvern valkost, ein í hverri línu",
+  "always": "Alltaf",
+  "whenAll": "Þegar allt þetta er satt",
+  "whenAny": "Þegar eitthvað af þessu er satt",
+  "testFilled": "Svarað",
+  "show": "Sýna",
+  "condition": "Bera saman",
+  "answer": "Gildi",
+  "testIs": "er",
+  "testNot": "er ekki",
+  "testAbove": "er meira en",
+  "testBelow": "er minna en",
+  "testEmpty": "Ekki stillt"
 }

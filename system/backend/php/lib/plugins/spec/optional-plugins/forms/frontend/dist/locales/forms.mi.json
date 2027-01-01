@@ -100,5 +100,22 @@
   "notNumber": "Tuhia he tau.",
   "failed": "Kāore i taea te tuku. Kei konei tonu ō whakautu; ngana anō.",
   "leaveEmpty": "Waiho tēnei kia piako",
-  "noForm": "Kore"
+  "noForm": "Kore",
+  "typeCalculation": "Tātaitanga",
+  "typeStep": "Whati whārangi",
+  "formula": "Tātai",
+  "decimals": "Wāhi ā-ira",
+  "worth": "Tau mō ia kōwhiringa, kotahi i ia rārangi",
+  "always": "I ngā wā katoa",
+  "whenAll": "Ina pono ēnei katoa",
+  "whenAny": "Ina pono tētahi o ēnei",
+  "testFilled": "Kua whakautua",
+  "show": "Whakaatu",
+  "condition": "Whakatairite",
+  "answer": "Uara",
+  "testIs": "ko",
+  "testNot": "ehara i te",
+  "testAbove": "nui ake i te",
+  "testBelow": "iti iho i te",
+  "testEmpty": "Kāore i tautuhia"
 }

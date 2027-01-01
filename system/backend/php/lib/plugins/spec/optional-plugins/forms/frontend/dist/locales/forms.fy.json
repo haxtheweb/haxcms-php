@@ -100,5 +100,22 @@
   "notNumber": "Skriuw in getal.",
   "failed": "Dit koe net ferstjoerd wurde. Jo antwurden binne der noch; besykje it nochris.",
   "leaveEmpty": "Lit dit leech",
-  "noForm": "Gjin"
+  "noForm": "Gjin",
+  "typeCalculation": "Berekkening",
+  "typeStep": "Side-ein",
+  "formula": "Formule",
+  "decimals": "Desimalen",
+  "worth": "Getal foar elke kar, ien op elke rigel",
+  "always": "Altyd",
+  "whenAll": "As al dizze wier binne",
+  "whenAny": "As ien fan dizze wier is",
+  "testFilled": "Beantwurde",
+  "show": "Sjen litte",
+  "condition": "Ferlykje",
+  "answer": "Wearde",
+  "testIs": "is",
+  "testNot": "is net",
+  "testAbove": "is mear as",
+  "testBelow": "is minder as",
+  "testEmpty": "Net ynsteld"
 }

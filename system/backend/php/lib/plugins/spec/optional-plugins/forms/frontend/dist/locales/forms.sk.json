@@ -100,5 +100,22 @@
   "notNumber": "Napíšte číslo.",
   "failed": "Nepodarilo sa odoslať. Vaše odpovede sú stále tu; skúste to znova.",
   "leaveEmpty": "Toto pole nechajte prázdne",
-  "noForm": "Žiadne"
+  "noForm": "Žiadne",
+  "typeCalculation": "Výpočet",
+  "typeStep": "Zlom strany",
+  "formula": "Vzorec",
+  "decimals": "Desatinné miesta",
+  "worth": "Číslo pre každú možnosť, jedno na riadok",
+  "always": "Vždy",
+  "whenAll": "Keď platia všetky",
+  "whenAny": "Keď platí ktorákoľvek",
+  "testFilled": "Zodpovedané",
+  "show": "Zobraziť",
+  "condition": "Porovnať",
+  "answer": "Hodnota",
+  "testIs": "je",
+  "testNot": "nie je",
+  "testAbove": "je viac ako",
+  "testBelow": "je menej ako",
+  "testEmpty": "Nenastavené"
 }

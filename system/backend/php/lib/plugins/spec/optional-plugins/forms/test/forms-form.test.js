@@ -155,4 +155,72 @@ describe("forms-form", () => {
     expect(el.shadowRoot.querySelector("form")).to.equal(null);
     await expect(el).shadowDom.to.be.accessible();
   });
+
+  const CAMP = { ...FORM, from: "anonymous", fields: [
+    { name: "f1", type: "checkbox", label: "Staying" },
+    { name: "f2", type: "step", label: "Your <b>stay</b>", help: "Two to a room", showWhen: { match: "all", rules: [{ field: "f1", test: "is", value: "true" }] } },
+    { name: "f3", type: "number", label: "Nights", required: true, min: 1, max: 9 },
+    { name: "f4", type: "radio", label: "Room", required: true, options: ["Shared", "Own"], worth: [10, 25.5] },
+    { name: "f5", type: "text", label: "Why so long", required: true, showWhen: { match: "any", rules: [{ field: "f3", test: "above", value: "6" }] } },
+    { name: "f6", type: "step", label: "Total" },
+    { name: "f7", type: "calculation", label: "To pay", formula: "5 + {f1} * {f3} * {f4}", decimals: 2 },
+  ] };
+  const words = (el) => el.shadowRoot.querySelector(".page").textContent.replace(/\s+/g, " ").trim();
+  const press = async (el, label) => {
+    [...el.shadowRoot.querySelectorAll("form button")].find((b) => b.textContent.trim() === label).click();
+    await el.updateComplete;
+    await el.updateComplete;
+  };
+
+  it("goes a page at a time, past the ones an answer leaves out, and sends only what was asked", async () => {
+    answers.show = () => reply(200, { form: CAMP });
+    const el = await make();
+    expect(words(el)).to.contain("Page 1 of 2");
+    await expect(el).shadowDom.to.be.accessible();
+    fill(el, { f1: true });
+    await el.updateComplete;
+    expect(words(el)).to.contain("Page 1 of 3");
+    await press(el, "Next");
+    expect(words(el)).to.contain("Your <b>stay</b>").and.to.contain("Page 2 of 3").and.to.contain("Two to a room");
+    expect(el.shadowRoot.activeElement.className).to.equal("page");
+    await expect(el).shadowDom.to.be.accessible();
+    // nothing goes on until this page is in order
+    await press(el, "Next");
+    expect(el._problems).to.deep.equal({ f3: "required", f4: "required" });
+    fill(el, { f3: "8", f4: "Own", f5: "because" });
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#f5")).to.not.equal(null);
+    fill(el, { f3: "2" });
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("#f5")).to.equal(null);
+    await press(el, "Next");
+    expect(el.shadowRoot.querySelector("output").textContent).to.equal("56");
+    await expect(el).shadowDom.to.be.accessible();
+    expect(sentTo()).to.deep.equal([]);
+    await send(el);
+    expect(sentTo()[0].body.values).to.deep.equal({ f1: true, f3: "2", f4: "Own" });
+    expect(el._state).to.equal("sent");
+  });
+
+  it("goes back without losing anything, and to the page where the server found something wrong", async () => {
+    answers.show = () => reply(200, { form: CAMP });
+    answers.submissions = () => reply(422, { error: "x", problems: { f3: "range" } });
+    const el = await make();
+    fill(el, { f1: true, f3: "3", f4: "Shared" });
+    await el.updateComplete;
+    await press(el, "Next");
+    await press(el, "Previous");
+    expect(el._values.f3).to.equal("3");
+    await press(el, "Next");
+    await press(el, "Next");
+    await send(el);
+    await el.updateComplete;
+    expect(words(el)).to.contain("Page 2 of 3");
+    expect(el.shadowRoot.querySelector(".problems").textContent).to.contain("Nights");
+    // without a stay there is no such page to be on
+    fill(el, { f1: false });
+    await el.updateComplete;
+    expect(words(el)).to.contain("Page 2 of 2");
+    expect(el.shadowRoot.querySelector("output").textContent).to.equal("5");
+  });
 });

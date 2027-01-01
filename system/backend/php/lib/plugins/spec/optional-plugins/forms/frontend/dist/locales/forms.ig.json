@@ -100,5 +100,22 @@
   "notNumber": "Dee nọmba.",
   "failed": "Enweghị ike izipu nke a. Azịza gị ka dị ebe a; biko nwaa ọzọ.",
   "leaveEmpty": "Hapụ nke a ka ọ tọgbọrọ chakoo",
-  "noForm": "Ọ dịghị"
+  "noForm": "Ọ dịghị",
+  "typeCalculation": "Mgbakọ",
+  "typeStep": "Nkwụsị ibe",
+  "formula": "Usoro",
+  "decimals": "Ebe ntụpọ",
+  "worth": "Nọmba maka nhọrọ ọ bụla, otu n'ahịrị ọ bụla",
+  "always": "Mgbe niile",
+  "whenAll": "Mgbe ihe ndị a niile bụ eziokwu",
+  "whenAny": "Mgbe nke ọ bụla n'ime ndị a bụ eziokwu",
+  "testFilled": "Azarala",
+  "show": "Gosi",
+  "condition": "Tụnyere",
+  "answer": "Uru",
+  "testIs": "bụ",
+  "testNot": "abụghị",
+  "testAbove": "karịrị",
+  "testBelow": "erughị",
+  "testEmpty": "E setịghị"
 }

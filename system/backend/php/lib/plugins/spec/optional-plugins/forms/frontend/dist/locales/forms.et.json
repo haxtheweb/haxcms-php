@@ -100,5 +100,22 @@
   "notNumber": "Kirjuta arv.",
   "failed": "Seda ei saanud saata. Sinu vastused on alles; proovi uuesti.",
   "leaveEmpty": "Jäta see tühjaks",
-  "noForm": "Puudub"
+  "noForm": "Puudub",
+  "typeCalculation": "Arvutus",
+  "typeStep": "Leheküljepiir",
+  "formula": "Valem",
+  "decimals": "Komakohad",
+  "worth": "Arv iga valiku jaoks, üks real",
+  "always": "Alati",
+  "whenAll": "Kui kõik need kehtivad",
+  "whenAny": "Kui mõni neist kehtib",
+  "testFilled": "Vastatud",
+  "show": "Näita",
+  "condition": "Võrdle",
+  "answer": "Väärtus",
+  "testIs": "on",
+  "testNot": "ei ole",
+  "testAbove": "on rohkem kui",
+  "testBelow": "on vähem kui",
+  "testEmpty": "Määramata"
 }

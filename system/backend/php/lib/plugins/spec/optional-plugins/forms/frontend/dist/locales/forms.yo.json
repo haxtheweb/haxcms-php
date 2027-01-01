@@ -100,5 +100,22 @@
   "notNumber": "Kọ nọ́ńbà kan.",
   "failed": "A kò lè fi èyí ránṣẹ́. Àwọn ìdáhùn rẹ ṣì wà níbí; jọ̀wọ́ gbìyànjú lẹ́ẹ̀kansí.",
   "leaveEmpty": "Fi èyí sílẹ̀ lófìfo",
-  "noForm": "Kò sí"
+  "noForm": "Kò sí",
+  "typeCalculation": "Ìṣirò",
+  "typeStep": "Ìpín ojú-ìwé",
+  "formula": "Àgbékalẹ̀",
+  "decimals": "Àwọn àyè ìdámẹ́wàá",
+  "worth": "Nọ́mbà fún àṣàyàn kọ̀ọ̀kan, ọ̀kan lórí ìlà kọ̀ọ̀kan",
+  "always": "Nígbà gbogbo",
+  "whenAll": "Nígbà tí gbogbo ìwọ̀nyí bá jẹ́ òótọ́",
+  "whenAny": "Nígbà tí èyíkéyìí nínú ìwọ̀nyí bá jẹ́ òótọ́",
+  "testFilled": "Ti dáhùn",
+  "show": "Fi hàn",
+  "condition": "Ṣe àfiwé",
+  "answer": "Iye",
+  "testIs": "jẹ́",
+  "testNot": "kì í ṣe",
+  "testAbove": "ju",
+  "testBelow": "kéré sí",
+  "testEmpty": "A kò ṣètò rẹ̀"
 }

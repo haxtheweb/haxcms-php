@@ -100,5 +100,22 @@
   "notNumber": "Tulis angka.",
   "failed": "Iki ora bisa dikirim. Wangsulan sampeyan isih ing kéné; coba manèh.",
   "leaveEmpty": "Kosongake wae",
-  "noForm": "Ora ana"
+  "noForm": "Ora ana",
+  "typeCalculation": "Petungan",
+  "typeStep": "Pedhotan kaca",
+  "formula": "Rumus",
+  "decimals": "Panggonan desimal",
+  "worth": "Angka kanggo saben pilihan, siji saben baris",
+  "always": "Tansah",
+  "whenAll": "Nalika kabeh iki bener",
+  "whenAny": "Nalika salah sijine iki bener",
+  "testFilled": "Wis dijawab",
+  "show": "Tuduhaké",
+  "condition": "Bandhingake",
+  "answer": "Nilai",
+  "testIs": "yaiku",
+  "testNot": "dudu",
+  "testAbove": "luwih saka",
+  "testBelow": "kurang saka",
+  "testEmpty": "Durung disetel"
 }

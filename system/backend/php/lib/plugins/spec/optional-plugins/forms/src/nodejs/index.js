@@ -3,6 +3,7 @@
 // typed, when, and on which page. Who is visiting (ctx.visitor) opens a private site's forms, and is kept only by a form
 // that is from the person signed in, which says so on the page.
 import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { COUNTED, SILENT, TESTS, reckon, walk } from "../../frontend/dist/logic.js";
 
 const HOUR = 3600000;
 const DAY = 86400000;
@@ -12,13 +13,16 @@ const NUMBER = /^-?\d{1,12}(\.\d{1,6})?$/;
 const EMAIL = /^[^\s@<>()",;:\\[\]]{1,64}@[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63}){1,8}$/i;
 const CHECK = /^(\d{13,15})\.([0-9a-f]{32})\.([0-9a-f]{64}):(\d{1,12})$/;
 // how long an answer to each type can be
-const LONGEST = { text: 1000, email: 254, textarea: 10000, select: 200, radio: 200, checkbox: 5, number: 20, date: 10 };
-const TYPES = Object.keys(LONGEST);
+const LONGEST = { text: 1000, email: 254, textarea: 10000, select: 200, radio: 200, checkbox: 5, number: 20, date: 10, calculation: 20 };
+// what can be answered, and the page break, which can't
+const KEPT = Object.keys(LONGEST);
+const TYPES = [...KEPT, "step"];
 const FROM = ["contact", "anonymous", "signed-in"];
 const EDITED = ["title", "description", "fields", "from", "submitLabel", "confirmation", "open", "keepDays"];
 const MAX_FORMS = 200;
 const MAX_FIELDS = 60;
 const MAX_OPTIONS = 100;
+const MAX_RULES = 20;       // in one list; a group in it has its own
 const MAX_KEPT = 5000;      // submissions a site keeps; they are one file
 const MAX_SIZE = 20000;     // characters in one submission
 const MAX_HOURLY = 500;     // submissions a site takes in an hour
@@ -65,6 +69,41 @@ async function tell(ctx, form, page) {
 }
 
 // ---- a form as it is kept ----
+/** When an entry is shown, cleaned, or a message. A rule asks about a question above it, so going down once settles them all. */
+function checkedRules(given, short, above, inGroup = false) {
+  const g = isObject(given) ? given : {};
+  const rules = [];
+  const list = Array.isArray(g.rules) ? g.rules : [];
+  if (list.length > MAX_RULES) return { message: `"${short}" has more than ${MAX_RULES} conditions` };
+  for (const r of list) {
+    if (!inGroup && isObject(r) && Array.isArray(r.rules)) {
+      const { showWhen, message } = checkedRules(r, short, above, true);
+      if (message) return { message };
+      if (showWhen) rules.push(showWhen);
+      continue;
+    }
+    const field = above.find((x) => x.name === text(r && r.field));
+    if (!field || !TESTS[field.type]) return { message: `"${short}" has a condition on a question that is not above it` };
+    const test = text(r.test);
+    const asked = cut(field.label, 60);
+    if (!TESTS[field.type].includes(test)) return { message: `"${short}" has a condition that does not fit "${asked}"` };
+    if (["filled", "empty"].includes(test)) { rules.push({ field: field.name, test }); continue; }
+    const value = typeof r.value === "boolean" ? String(r.value) : cut(clean(r.value), 200);
+    if (value === "") return { message: `"${short}" has a condition on "${asked}" with no answer to compare with` };
+    const fits = field.options ? field.options.includes(value) : field.type === "checkbox" ? ["true", "false"].includes(value) : TESTS[field.type].includes("above") ? NUMBER.test(value) : true;
+    if (!fits) return { message: `"${short}" has a condition on an answer "${asked}" does not have` };
+    rules.push({ field: field.name, test, value });
+  }
+  return rules.length ? { showWhen: { match: g.match === "any" ? "any" : "all", rules } } : {};
+}
+/** What is wrong with a formula, or "". */
+function wrongFormula(formula, short, above) {
+  if (formula === "") return `"${short}" needs a formula`;
+  let missing = false;
+  const n = reckon(formula, (name) => { const f = above.find((x) => x.name === name); if (!f || !COUNTED.includes(f.type)) missing = true; return 1; });
+  if (n === undefined) return `The formula of "${short}" could not be read`;
+  return missing ? `The formula of "${short}" uses a question that is not above it or is not a number` : "";
+}
 /** The form, cleaned, or a message saying what is wrong with it. Every writer and every shipped form goes through here. */
 function checked(record) {
   const r = isObject(record) ? record : {};
@@ -86,26 +125,49 @@ function checked(record) {
     if (size(label) > 300) return { message: "A question is at most 300 characters" };
     const field = { name: NAME.test(text(f.name)) ? text(f.name) : `f${next++}`, type, label, help: cut(clean(f.help), 500), required: f.required === true };
     if (fields.some((x) => x.name === field.name)) return { message: "Two questions have the same name" };
+    const short = cut(label, 60);
     if (["select", "radio"].includes(type)) {
-      const options = [...new Set((Array.isArray(f.options) ? f.options : []).map(clean).filter((o) => o !== ""))];
-      if (!options.length) return { message: `"${cut(label, 60)}" needs at least one choice` };
-      if (options.length > MAX_OPTIONS || options.some((o) => size(o) > 200)) return { message: `"${cut(label, 60)}" can have ${MAX_OPTIONS} choices of 200 characters` };
+      const options = [];
+      const worth = [];
+      const numbers = Array.isArray(f.worth) ? f.worth : [];
+      for (const [i, o] of (Array.isArray(f.options) ? f.options : []).map(clean).entries()) {
+        if (o === "" || options.includes(o)) continue;
+        const n = text(numbers[i]);
+        if (n !== "" && !NUMBER.test(n)) return { message: `"${short}" has a choice whose number is not a number` };
+        options.push(o);
+        worth.push(n === "" ? null : Number(n));
+      }
+      if (!options.length) return { message: `"${short}" needs at least one choice` };
+      if (options.length > MAX_OPTIONS || options.some((o) => size(o) > 200)) return { message: `"${short}" can have ${MAX_OPTIONS} choices of 200 characters` };
       field.options = options;
+      if (worth.some((n) => n !== null)) field.worth = worth;
     }
+    if (type === "calculation") {
+      field.formula = clean(f.formula);
+      if (size(field.formula) > 500) return { message: `The formula of "${short}" is longer than 500 characters` };
+      const wrong = wrongFormula(field.formula, short, fields);
+      if (wrong) return { message: wrong };
+      field.decimals = f.decimals === undefined || f.decimals === null || f.decimals === "" ? 2 : Number(f.decimals);
+      if (!Number.isInteger(field.decimals) || field.decimals < 0 || field.decimals > 6) return { message: `"${short}" can have up to 6 decimal places` };
+    }
+    if (SILENT.includes(type)) field.required = false;
+    const { showWhen, message } = checkedRules(f.showWhen, short, fields);
+    if (message) return { message };
+    if (showWhen) field.showWhen = showWhen;
     if (type === "number") {
       for (const k of ["min", "max"]) {
         const v = text(f[k]);
         if (v === "") continue;
-        if (!NUMBER.test(v)) return { message: `"${cut(label, 60)}" has a limit that is not a number` };
+        if (!NUMBER.test(v)) return { message: `"${short}" has a limit that is not a number` };
         field[k] = Number(v);
       }
-      if (field.min !== undefined && field.max !== undefined && field.min > field.max) return { message: `"${cut(label, 60)}" has a lowest number above its highest` };
+      if (field.min !== undefined && field.max !== undefined && field.min > field.max) return { message: `"${short}" has a lowest number above its highest` };
     }
     fields.push(field);
   }
-  const retired = (Array.isArray(r.retired) ? r.retired : []).filter((f) => isObject(f) && NAME.test(text(f.name)) && TYPES.includes(f.type) && !fields.some((x) => x.name === f.name)).map((f) => ({ name: f.name, type: f.type, label: cut(clean(f.label), 300) })).slice(-200);
+  const retired = (Array.isArray(r.retired) ? r.retired : []).filter((f) => isObject(f) && NAME.test(text(f.name)) && KEPT.includes(f.type) && !fields.some((x) => x.name === f.name)).map((f) => ({ name: f.name, type: f.type, label: cut(clean(f.label), 300) })).slice(-200);
   for (const f of retired) next = Math.max(next, Number(f.name.slice(1)) + 1);
-  if (from === "anonymous" && !fields.length) return { message: "Add a question first" };
+  if (from === "anonymous" && fields.every((f) => SILENT.includes(f.type))) return { message: "Add a question first" };
   const keepDays = r.keepDays === undefined || r.keepDays === null || r.keepDays === "" ? 0 : Number(r.keepDays);
   if (!Number.isInteger(keepDays) || keepDays < 0 || keepDays > 3650) return { message: "Days to keep submissions is a whole number up to 3650, or 0 to keep them" };
   return { form: { uuid: text(r.uuid), title, description: cut(clean(r.description), 2000), fields, from, submitLabel: cut(clean(r.submitLabel), 60), confirmation: cut(clean(r.confirmation), 2000), open: r.open !== false, keepDays, next, retired } };
@@ -159,7 +221,7 @@ const kept = async (ctx, forms) => fresh(listOf(await ctx.storage.read("submissi
 const change = (ctx, forms, fn) => ctx.storage.update("submissions", (stored) => fn(fresh(listOf(stored), forms, ctx.now())));
 const shown = (value) => (value === true ? "Yes" : value === false ? "No" : text(value));
 /** The questions a form's submissions answer, those taken off last. */
-const questions = (form) => [...form.fields, ...form.retired].map(({ name, type, label }) => ({ name, type, label }));
+const questions = (form) => [...form.fields.filter((f) => f.type !== "step"), ...form.retired].map(({ name, type, label }) => ({ name, type, label }));
 /** What a submission is called in a list: who sent it, or how its first answer starts. */
 function nameOf(s, form) {
   if (s.name) return s.name;
@@ -175,7 +237,7 @@ function oldValue(field, given) {
   if (field.type === "checkbox") return given === true || given === "true" ? true : given === false || given === "false" ? false : undefined;
   const value = clean(typeof given === "string" || typeof given === "number" ? given : "");
   if (value === "") return undefined;
-  return field.type === "number" && NUMBER.test(value) ? Number(value) : cut(value, LONGEST[field.type] < 1000 ? 1000 : LONGEST[field.type]);
+  return ["number", "calculation"].includes(field.type) && NUMBER.test(value) ? Number(value) : cut(value, LONGEST[field.type] < 1000 ? 1000 : LONGEST[field.type]);
 }
 /** A submission from an import as it will be kept, or null. An account is never taken from a file: only the site's sign-in gives one. */
 function oldSubmission(s, form) {
@@ -459,7 +521,6 @@ export default {
       if (text(b.website) !== "") return bad(422, "This could not be sent. Reload the page and try again.");
       const given = isObject(b.values) ? b.values : {};
       const problems = {};
-      const values = {};
       const contact = form.from === "signed-in" ? { name: ctx.visitor.displayName, account: ctx.visitor.id } : {};
       if (form.from === "contact") {
         for (const f of [{ name: "name", type: "text", required: true }, { name: "email", type: "email", required: true }]) {
@@ -469,11 +530,14 @@ export default {
         }
       }
       let total = 0;
-      for (const f of form.fields) {
+      // Security (only what was asked): an answer to a question that was not shown is dropped, and a calculation is worked
+      // out here, whatever the browser sent for it
+      const { values } = walk(form.fields, (f) => {
         const { value, problem } = valueOf(f, Object.hasOwn(given, f.name) ? given[f.name] : undefined);
         if (problem) problems[f.name] = problem;
-        else if (value !== undefined) { values[f.name] = value; total += size(String(value)); }
-      }
+        else if (value !== undefined) total += size(String(value));
+        return problem ? undefined : value;
+      });
       if (Object.keys(problems).length) return bad(422, "Some answers need another look", { problems });
       if (total > MAX_SIZE) return bad(422, "That is more than a form can take. Shorten your answers and try again.");
       const nonce = proven(b.check, await keyOf(ctx), form.uuid, ctx.now());
@@ -587,7 +651,7 @@ export default {
       describe: async (ctx) => {
         const start = [{ name: "title", title: "From", type: "text" }];
         const end = [{ name: "created", title: "Sent", type: "date" }, { name: "page", title: "Page", type: "text" }];
-        const types = { number: "number", date: "date" };
+        const types = { number: "number", calculation: "number", date: "date" };
         return {
           title: "Forms",
           sources: [
@@ -612,7 +676,7 @@ export default {
         const list = newest(await kept(ctx, forms)).filter((s) => byId.has(s.form) && (source === "submissions" || source === `f-${s.form}`));
         return { records: list.map((s) => {
           const form = byId.get(s.form);
-          return { id: s.id, title: nameOf(s, form), form: form.title, created: s.at, page: s.pageTitle || "", email: s.email || "", account: s.account || "", ...Object.fromEntries(questions(form).map((q) => [q.name, q.type === "number" ? (s.values || {})[q.name] : shown((s.values || {})[q.name])])) };
+          return { id: s.id, title: nameOf(s, form), form: form.title, created: s.at, page: s.pageTitle || "", email: s.email || "", account: s.account || "", ...Object.fromEntries(questions(form).map((q) => [q.name, ["number", "calculation"].includes(q.type) ? (s.values || {})[q.name] : shown((s.values || {})[q.name])])) };
         }) };
       },
     },

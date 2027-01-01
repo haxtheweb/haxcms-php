@@ -100,5 +100,22 @@
   "notNumber": "Idatzi zenbaki bat.",
   "failed": "Ezin izan da bidali. Zure erantzunak hemen daude oraindik; saiatu berriro.",
   "leaveEmpty": "Utzi hau hutsik",
-  "noForm": "Bat ere ez"
+  "noForm": "Bat ere ez",
+  "typeCalculation": "Kalkulua",
+  "typeStep": "Orri-jauzia",
+  "formula": "Formula",
+  "decimals": "Dezimalak",
+  "worth": "Aukera bakoitzaren zenbakia, lerroko bat",
+  "always": "Beti",
+  "whenAll": "Hauek guztiak egia direnean",
+  "whenAny": "Hauetako edozein egia denean",
+  "testFilled": "Erantzunda",
+  "show": "Erakutsi",
+  "condition": "Konparatu",
+  "answer": "Balioa",
+  "testIs": "da",
+  "testNot": "ez da",
+  "testAbove": "hau baino gehiago da",
+  "testBelow": "hau baino gutxiago da",
+  "testEmpty": "Ezarri gabe"
 }

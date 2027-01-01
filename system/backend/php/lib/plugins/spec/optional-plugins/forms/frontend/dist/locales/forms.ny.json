@@ -100,5 +100,22 @@
   "notNumber": "Lembani nambala.",
   "failed": "Izi sizinatumizidwe. Mayankho anu adakali pano; yesaninso.",
   "leaveEmpty": "Siyani apa popanda kanthu",
-  "noForm": "Palibe"
+  "noForm": "Palibe",
+  "typeCalculation": "Kuwerengera",
+  "typeStep": "Kugawa tsamba",
+  "formula": "Fomula",
+  "decimals": "Malo a desimali",
+  "worth": "Nambala ya chisankho chilichonse, imodzi pa mzere",
+  "always": "Nthawi zonse",
+  "whenAll": "Zonsezi zikakhala zoona",
+  "whenAny": "Chilichonse mwa izi chikakhala choona",
+  "testFilled": "Yayankhidwa",
+  "show": "Onetsani",
+  "condition": "Yerekezani",
+  "answer": "Mtengo",
+  "testIs": "ndi",
+  "testNot": "si",
+  "testAbove": "kuposa",
+  "testBelow": "kuchepera",
+  "testEmpty": "Sizinaikidwe"
 }

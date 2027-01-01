@@ -100,5 +100,22 @@
   "notNumber": "Kirjoita numero.",
   "failed": "Lähetys ei onnistunut. Vastauksesi ovat yhä tässä; yritä uudelleen.",
   "leaveEmpty": "Jätä tämä tyhjäksi",
-  "noForm": "Ei mitään"
+  "noForm": "Ei mitään",
+  "typeCalculation": "Laskelma",
+  "typeStep": "Sivunvaihto",
+  "formula": "Kaava",
+  "decimals": "Desimaalit",
+  "worth": "Luku jokaiselle vaihtoehdolle, yksi riville",
+  "always": "Aina",
+  "whenAll": "Kun kaikki nämä pitävät paikkansa",
+  "whenAny": "Kun jokin näistä pitää paikkansa",
+  "testFilled": "Vastattu",
+  "show": "Näytä",
+  "condition": "Vertaa",
+  "answer": "Arvo",
+  "testIs": "on",
+  "testNot": "ei ole",
+  "testAbove": "on enemmän kuin",
+  "testBelow": "on vähemmän kuin",
+  "testEmpty": "Ei asetettu"
 }

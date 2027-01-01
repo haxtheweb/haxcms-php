@@ -100,5 +100,22 @@
   "notNumber": "Skriv ett tal.",
   "failed": "Det gick inte att skicka. Dina svar finns kvar; försök igen.",
   "leaveEmpty": "Lämna detta tomt",
-  "noForm": "Ingen"
+  "noForm": "Ingen",
+  "typeCalculation": "Beräkning",
+  "typeStep": "Sidbrytning",
+  "formula": "Formel",
+  "decimals": "Decimaler",
+  "worth": "Tal för varje val, ett per rad",
+  "always": "Alltid",
+  "whenAll": "När alla dessa är sanna",
+  "whenAny": "När någon av dessa är sann",
+  "testFilled": "Besvarad",
+  "show": "Visa",
+  "condition": "Jämför",
+  "answer": "Värde",
+  "testIs": "är",
+  "testNot": "är inte",
+  "testAbove": "är mer än",
+  "testBelow": "är mindre än",
+  "testEmpty": "Inte angiven"
 }

@@ -100,5 +100,22 @@
   "notNumber": "Ysgrifennwch rif.",
   "failed": "Nid oedd modd anfon hyn. Mae eich atebion yma o hyd; rhowch gynnig arall arni.",
   "leaveEmpty": "Gadewch hwn yn wag",
-  "noForm": "Dim"
+  "noForm": "Dim",
+  "typeCalculation": "Cyfrifiad",
+  "typeStep": "Toriad tudalen",
+  "formula": "Fformiwla",
+  "decimals": "Lleoedd degol",
+  "worth": "Rhif ar gyfer pob dewis, un ar bob llinell",
+  "always": "Bob amser",
+  "whenAll": "Pan fydd pob un o'r rhain yn wir",
+  "whenAny": "Pan fydd unrhyw un o'r rhain yn wir",
+  "testFilled": "Wedi'i ateb",
+  "show": "Dangos",
+  "condition": "Cymharu",
+  "answer": "Gwerth",
+  "testIs": "yw",
+  "testNot": "nid yw",
+  "testAbove": "yn fwy na",
+  "testBelow": "yn llai na",
+  "testEmpty": "Heb ei osod"
 }

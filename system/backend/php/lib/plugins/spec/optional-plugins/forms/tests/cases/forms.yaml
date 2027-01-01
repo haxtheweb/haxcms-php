@@ -476,3 +476,103 @@
         expect: { status: 200, body: { submissions: { added: 1, there: 0 }, refused: [] } }
       - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
         expect: { status: 200, body: { total: 1, items: [{ values: { f1: new } }] } }
+- id: forms-018
+  title: "only what was asked is kept: pages and questions follow the answers above them, and sums are worked out here"
+  operation: formsSubmit
+  given: "a form with a page for people who stay, a question on it that depends on a number, choices with prices and a total"
+  when: "someone sends answers to what they were not shown, and a total of their own; then someone stays"
+  then: "the first keeps one answer and the total worked out here; the second is held to every question on the page they saw"
+  run:
+    with: [optional-plugins/views]
+    stores: { guard: { key: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa } }
+    records:
+      site: { title: Club }
+      form:
+        - uuid: aaaaaaaa-0000-4000-8000-00000000000a
+          title: Camp
+          from: anonymous
+          fields:
+            - { name: f1, type: checkbox, label: Staying }
+            - { name: f2, type: step, label: Your stay, showWhen: { rules: [{ field: f1, test: is, value: "true" }] } }
+            - { name: f3, type: number, label: Nights, required: true, min: 1, max: 9 }
+            - { name: f4, type: radio, label: Room, options: [Shared, Own], worth: [10, 25.5], required: true }
+            - { name: f5, type: text, label: Why so long, required: true, showWhen: { match: any, rules: [{ field: f3, test: above, value: "6" }, { match: all, rules: [{ field: f4, test: empty }, { field: f3, test: filled }] }] } }
+            - { name: f6, type: step, label: Total }
+            - { name: f7, type: calculation, label: To pay, formula: "5 + {f1} * {f3} * {f4}" }
+            - { name: f8, type: calculation, label: Each night, formula: "{f7} / {f3}" }
+    steps:
+      - call: { operation: formsShow, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { form: { fields: [{ name: f1 }, { type: step, showWhen: { match: all } }, { name: f3 }, { worth: [10, 25.5] }] } } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f3: 8, f4: Own, f5: because, f7: 0.01, f8: 3 }, check: "1767232800000.00000000000000000000000000000001.4bbb7274046e721457dd995c2c4037de54319e502e8626ef7e6c4af31127b47d:29932" } }
+        expect: { status: 200 }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { questions: [{ name: f1 }, { name: f3 }], items: [{ values: { f1: false, f7: 5 } }] }, notContains: [because, Your stay, '"f8":'] }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: true, f3: 8, f4: Own }, check: x } }
+        expect: { status: 422, body: { problems: { f5: required } }, absent: [f3, f4, f7] }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: true, f3: 8 }, check: x } }
+        expect: { status: 422, body: { problems: { f4: required, f5: required } } }
+      - call: { operation: formsSubmit, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-00000000000a }, body: { values: { f1: true, f3: 7, f4: Own, f5: I like it }, check: "1767232800000.00000000000000000000000000000002.2fb103c362909a5e833c74f1d52ad9b276a64ca138d8d6890af2f9fae6af96da:40583" } }
+        expect: { status: 200 }
+      - call: { operation: formsExport, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { content: "Sent,Page,Staying,Nights,Room,Why so long,To pay,Each night\r\n2026-01-01T00:00:00.000Z,,No,,,,5,\r\n2026-01-01T00:00:00.000Z,,Yes,7,Own,I like it,183.5,26.21\r\n" } }
+- id: forms-019
+  title: "a condition or a formula that can't work is refused, and says why"
+  operation: formsCreate
+  parityIgnore: [uuid]
+  given: "nothing"
+  when: "forms are saved with conditions and formulas that point down, at nothing, or at the wrong kind of answer"
+  then: "each is refused with what to change; a whole one is cleaned and kept"
+  run:
+    with: [optional-plugins/views]
+    records: { site: { title: Club } }
+    steps:
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: text, label: Extra, showWhen: { rules: [{ field: f1, test: is, value: 1 }] } }, { name: f1, type: number, label: Seats }] } }
+        expect: { status: 422, contains: ['has a condition on a question that is not above it'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: text, label: Extra, showWhen: { rules: [text] } }] } }
+        expect: { status: 422, contains: ['not above it'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: step, label: Two, name: f2 }, { type: text, label: Extra, showWhen: { rules: [{ field: f2, test: filled }] } }] } }
+        expect: { status: 422, contains: ['not above it'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f3, type: text, label: Word }, { type: text, label: Extra, showWhen: { rules: [{ field: f3, test: above, value: 1 }] } }] } }
+        expect: { status: 422, contains: ['does not fit'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f2, type: radio, label: Size, options: [S, M] }, { type: text, label: Extra, showWhen: { rules: [{ field: f2, test: is, value: L }] } }] } }
+        expect: { status: 422, contains: ['does not have'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: text, label: Extra, showWhen: { rules: [{ field: f1, test: is, value: many }] } }] } }
+        expect: { status: 422, contains: ['does not have'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: text, label: Extra, showWhen: { rules: [{ field: f1, test: is, value: " " }] } }] } }
+        expect: { status: 422, contains: ['no answer to compare with'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: text, label: Extra, showWhen: { rules: [{ field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }, { field: f1, test: filled }] } }] } }
+        expect: { status: 422, contains: ['more than 20 conditions'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: text, label: Extra, showWhen: { rules: [{ rules: [{ rules: [{ field: f1, test: filled }] }] }] } }] } }
+        expect: { status: 422, contains: ['not above it'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: calculation, label: Sum, formula: " " }] } }
+        expect: { status: 422, contains: ['needs a formula'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: calculation, label: Sum, formula: "{f1} *" }] } }
+        expect: { status: 422, contains: ['could not be read'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f1, type: number, label: Seats }, { type: calculation, label: Sum, formula: "{f1} 2" }] } }
+        expect: { status: 422, contains: ['could not be read'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: calculation, label: Sum, formula: "phpinfo()" }] } }
+        expect: { status: 422, contains: ['could not be read'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: calculation, label: Sum, formula: "{f1}" }, { name: f1, type: number, label: Seats }] } }
+        expect: { status: 422, contains: ['not above it or is not a number'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ name: f3, type: text, label: Word }, { type: calculation, label: Sum, formula: "{f3} + 1" }] } }
+        expect: { status: 422, contains: ['not above it or is not a number'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: calculation, label: Sum, formula: "1", decimals: 7 }] } }
+        expect: { status: 422, contains: ['6 decimal places'] }
+      - call: { operation: formsCreate, body: { title: x, from: contact, fields: [{ type: radio, label: Size, options: [S], worth: [much] }] } }
+        expect: { status: 422, contains: ['not a number'] }
+      - call: { operation: formsCreate, body: { title: x, from: anonymous, fields: [{ type: step, label: One }, { type: calculation, label: Sum, formula: "1" }] } }
+        expect: { status: 422, contains: ['Add a question first'] }
+      - call:
+          operation: formsCreate
+          body:
+            title: Whole
+            fields:
+              - { type: radio, label: Size, options: [S, " ", S, M], worth: ["1", 2, 3, "4.50"] }
+              - { type: select, label: Plain, options: [S], worth: [] }
+              - { type: checkbox, label: Gift }
+              - { type: step, label: More, required: true, formula: x, options: [x], showWhen: { match: some, rules: [{ field: f3, test: is, value: true }] } }
+              - { type: calculation, label: Sum, formula: " max( {f1}, 2 ) ", required: true }
+              - { type: text, label: Free, showWhen: { match: any, rules: [{ match: any, rules: [] }, { rules: [{ field: f1, test: is, value: S }] }] } }
+        expect:
+          status: 200
+          body: { form: { next: 7, fields: [{ name: f1, options: [S, M], worth: [1, 4.5] }, { name: f2 }, { name: f3 }, { name: f4, required: false, showWhen: { match: all, rules: [{ field: f3, test: is, value: "true" }] } }, { name: f5, formula: "max( {f1}, 2 )", decimals: 2, required: false }, { name: f6, showWhen: { match: any, rules: [{ match: all, rules: [{ field: f1, test: is, value: S }] }] } }] } }

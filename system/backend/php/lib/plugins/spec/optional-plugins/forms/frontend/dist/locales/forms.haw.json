@@ -100,5 +100,22 @@
   "notNumber": "E kākau i ka helu.",
   "failed": "ʻAʻole hiki ke hoʻouna. Aia nō kāu mau pane ma ʻaneʻi; e hoʻāʻo hou.",
   "leaveEmpty": "E waiho hakahaka i kēia",
-  "noForm": "ʻAʻohe"
+  "noForm": "ʻAʻohe",
+  "typeCalculation": "Helu ʻana",
+  "typeStep": "Haʻihaʻi ʻaoʻao",
+  "formula": "Haʻilula",
+  "decimals": "Nā kūana kekimala",
+  "worth": "Helu no kēlā me kēia koho, hoʻokahi ma ka laina",
+  "always": "Mau",
+  "whenAll": "Ke ʻoiaʻiʻo kēia mau mea a pau",
+  "whenAny": "Ke ʻoiaʻiʻo kekahi o kēia",
+  "testFilled": "Pane ʻia",
+  "show": "Hōʻike",
+  "condition": "Hoʻohālikelike",
+  "answer": "Waiwai",
+  "testIs": "ʻo ia",
+  "testNot": "ʻaʻole ia",
+  "testAbove": "ʻoi aku ma mua o",
+  "testBelow": "emi iho ma mua o",
+  "testEmpty": "ʻAʻole i hoʻonoho ʻia"
 }

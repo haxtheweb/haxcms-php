@@ -100,5 +100,22 @@
   "notNumber": "Sumulat ng numero.",
   "failed": "Hindi ito naipadala. Narito pa ang mga sagot mo; subukan muli.",
   "leaveEmpty": "Iwanang blangko ito",
-  "noForm": "Wala"
+  "noForm": "Wala",
+  "typeCalculation": "Kalkulasyon",
+  "typeStep": "Page break",
+  "formula": "Pormula",
+  "decimals": "Mga decimal place",
+  "worth": "Numero para sa bawat pagpipilian, isa bawat linya",
+  "always": "Palagi",
+  "whenAll": "Kapag totoo ang lahat ng ito",
+  "whenAny": "Kapag totoo ang alinman sa mga ito",
+  "testFilled": "Nasagot",
+  "show": "Ipakita",
+  "condition": "Ihambing",
+  "answer": "Halaga",
+  "testIs": "ay",
+  "testNot": "ay hindi",
+  "testAbove": "higit sa",
+  "testBelow": "mas mababa sa",
+  "testEmpty": "Hindi nakatakda"
 }

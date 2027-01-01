@@ -100,5 +100,22 @@
   "notNumber": "Lakkoofsa barreessi.",
   "failed": "Kana erguun hin dandaʼamne. Deebiin kee ammas asuma jira; irra deebiʼii yaali.",
   "leaveEmpty": "Kana duwwaa dhiisi",
-  "noForm": "Homaa"
+  "noForm": "Homaa",
+  "typeCalculation": "Herrega",
+  "typeStep": "Addaan kutaa fuulaa",
+  "formula": "Foormulaa",
+  "decimals": "Iddoo deesimaalii",
+  "worth": "Lakkoofsa filannoo tokkoon tokkoof, sarara tokkotti tokko",
+  "always": "Yeroo hunda",
+  "whenAll": "Yeroo kun hundi dhugaa ta'u",
+  "whenAny": "Yeroo kana keessaa tokko dhugaa ta'u",
+  "testFilled": "Deebi'eera",
+  "show": "Agarsiisi",
+  "condition": "Walbira qabi",
+  "answer": "Gatii",
+  "testIs": "dha",
+  "testNot": "miti",
+  "testAbove": "caala",
+  "testBelow": "gadi",
+  "testEmpty": "Hin kaa'amne"
 }

@@ -100,5 +100,22 @@
   "notNumber": "Scrivite un numeru.",
   "failed": "Ùn hè statu pussibule mandà. E vostre risposte sò sempre quì; pruvate torna.",
   "leaveEmpty": "Lasciate viotu què",
-  "noForm": "Nisunu"
+  "noForm": "Nisunu",
+  "typeCalculation": "Calculu",
+  "typeStep": "Interruzzione di pagina",
+  "formula": "Formula",
+  "decimals": "Decimali",
+  "worth": "Numeru per ogni scelta, unu per linea",
+  "always": "Sempre",
+  "whenAll": "Quandu tuttu què hè veru",
+  "whenAny": "Quandu unu di questi hè veru",
+  "testFilled": "Rispostu",
+  "show": "Mustrà",
+  "condition": "Paragunà",
+  "answer": "Valore",
+  "testIs": "hè",
+  "testNot": "ùn hè micca",
+  "testAbove": "hè più di",
+  "testBelow": "hè menu di",
+  "testEmpty": "Micca definitu"
 }

@@ -100,5 +100,22 @@
   "notNumber": "Hejmarekê binivîse.",
   "failed": "Ev nehat şandin. Bersivên te hîn li vir in; dîsa biceribîne.",
   "leaveEmpty": "Vê vala bihêle",
-  "noForm": "Tune"
+  "noForm": "Tune",
+  "typeCalculation": "Hesab",
+  "typeStep": "Veqetandina rûpelê",
+  "formula": "Formul",
+  "decimals": "Hejmarên dehiyê",
+  "worth": "Ji bo her vebijarkê hejmarek, di her rêzê de yek",
+  "always": "Her tim",
+  "whenAll": "Dema ku ev hemû rast bin",
+  "whenAny": "Dema ku yek ji van rast be",
+  "testFilled": "Bersivandî",
+  "show": "Nîşan bide",
+  "condition": "Berhev bike",
+  "answer": "Nirx",
+  "testIs": "e",
+  "testNot": "ne",
+  "testAbove": "ji vê zêdetir e",
+  "testBelow": "ji vê kêmtir e",
+  "testEmpty": "Nehatiye destnîşankirin"
 }

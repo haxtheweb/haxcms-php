@@ -100,5 +100,22 @@
   "notNumber": "Andika nambari.",
   "failed": "Hii haikuweza kutumwa. Majibu yako bado yapo hapa; tafadhali jaribu tena.",
   "leaveEmpty": "Acha hapa wazi",
-  "noForm": "Hakuna"
+  "noForm": "Hakuna",
+  "typeCalculation": "Hesabu",
+  "typeStep": "Mgawanyo wa ukurasa",
+  "formula": "Fomula",
+  "decimals": "Nafasi za desimali",
+  "worth": "Nambari ya kila chaguo, moja kwa kila mstari",
+  "always": "Kila wakati",
+  "whenAll": "Wakati haya yote ni kweli",
+  "whenAny": "Wakati mojawapo ya haya ni kweli",
+  "testFilled": "Limejibiwa",
+  "show": "Onyesha",
+  "condition": "Linganisha",
+  "answer": "Thamani",
+  "testIs": "ni",
+  "testNot": "si",
+  "testAbove": "ni zaidi ya",
+  "testBelow": "ni chini ya",
+  "testEmpty": "Haijawekwa"
 }

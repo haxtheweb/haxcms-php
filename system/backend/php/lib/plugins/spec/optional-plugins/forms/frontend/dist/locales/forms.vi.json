@@ -100,5 +100,22 @@
   "notNumber": "Viết một số.",
   "failed": "Không gửi được. Câu trả lời của bạn vẫn còn đây; hãy thử lại.",
   "leaveEmpty": "Để trống ô này",
-  "noForm": "Không có"
+  "noForm": "Không có",
+  "typeCalculation": "Phép tính",
+  "typeStep": "Ngắt trang",
+  "formula": "Công thức",
+  "decimals": "Số chữ số thập phân",
+  "worth": "Số cho mỗi lựa chọn, mỗi dòng một số",
+  "always": "Luôn luôn",
+  "whenAll": "Khi tất cả điều này đúng",
+  "whenAny": "Khi bất kỳ điều nào đúng",
+  "testFilled": "Đã trả lời",
+  "show": "Hiện",
+  "condition": "So sánh",
+  "answer": "Giá trị",
+  "testIs": "là",
+  "testNot": "không là",
+  "testAbove": "nhiều hơn",
+  "testBelow": "ít hơn",
+  "testEmpty": "Chưa đặt"
 }

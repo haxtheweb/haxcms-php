@@ -100,5 +100,22 @@
   "notNumber": "Shkruaj një numër.",
   "failed": "Kjo nuk u dërgua dot. Përgjigjet e tua janë ende këtu; provo përsëri.",
   "leaveEmpty": "Lëre bosh",
-  "noForm": "Asnjë"
+  "noForm": "Asnjë",
+  "typeCalculation": "Llogaritje",
+  "typeStep": "Ndarje faqeje",
+  "formula": "Formulë",
+  "decimals": "Vende dhjetore",
+  "worth": "Numër për çdo zgjedhje, një për rresht",
+  "always": "Gjithmonë",
+  "whenAll": "Kur të gjitha këto janë të vërteta",
+  "whenAny": "Kur ndonjëra nga këto është e vërtetë",
+  "testFilled": "U përgjigj",
+  "show": "Shfaq",
+  "condition": "Krahaso",
+  "answer": "Vlera",
+  "testIs": "është",
+  "testNot": "nuk është",
+  "testAbove": "është më shumë se",
+  "testBelow": "është më pak se",
+  "testEmpty": "I pacaktuar"
 }

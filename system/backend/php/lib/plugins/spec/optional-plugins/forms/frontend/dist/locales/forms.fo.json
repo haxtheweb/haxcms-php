@@ -100,5 +100,22 @@
   "notNumber": "Skriva eitt tal.",
   "failed": "Hetta kundi ikki sendast. Svarini eru her enn; royn aftur.",
   "leaveEmpty": "Lat hetta vera tómt",
-  "noForm": "Einki"
+  "noForm": "Einki",
+  "typeCalculation": "Útrokning",
+  "typeStep": "Síðuskifti",
+  "formula": "Formul",
+  "decimals": "Desimalar",
+  "worth": "Tal fyri hvørt val, eitt á hvørjari linju",
+  "always": "Altíð",
+  "whenAll": "Tá alt hetta er satt",
+  "whenAny": "Tá okkurt av hesum er satt",
+  "testFilled": "Svarað",
+  "show": "Vís",
+  "condition": "Samanber",
+  "answer": "Virði",
+  "testIs": "er",
+  "testNot": "er ikki",
+  "testAbove": "er meira enn",
+  "testBelow": "er minni enn",
+  "testEmpty": "Ikki ásett"
 }

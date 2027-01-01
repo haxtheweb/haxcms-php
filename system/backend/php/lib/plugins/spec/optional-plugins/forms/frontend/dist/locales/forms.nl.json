@@ -100,5 +100,22 @@
   "notNumber": "Schrijf een getal.",
   "failed": "Dit kon niet worden verzonden. Je antwoorden staan er nog; probeer het opnieuw.",
   "leaveEmpty": "Laat dit leeg",
-  "noForm": "Geen"
+  "noForm": "Geen",
+  "typeCalculation": "Berekening",
+  "typeStep": "Pagina-einde",
+  "formula": "Formule",
+  "decimals": "Decimalen",
+  "worth": "Getal voor elke keuze, één per regel",
+  "always": "Altijd",
+  "whenAll": "Als dit allemaal waar is",
+  "whenAny": "Als een van deze waar is",
+  "testFilled": "Beantwoord",
+  "show": "Tonen",
+  "condition": "Vergelijken",
+  "answer": "Waarde",
+  "testIs": "is",
+  "testNot": "is niet",
+  "testAbove": "is meer dan",
+  "testBelow": "is minder dan",
+  "testEmpty": "Niet ingesteld"
 }

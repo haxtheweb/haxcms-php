@@ -100,5 +100,22 @@
   "notNumber": "Geben Sie eine Zahl ein.",
   "failed": "Das konnte nicht gesendet werden. Ihre Antworten sind noch da; bitte versuchen Sie es erneut.",
   "leaveEmpty": "Leer lassen",
-  "noForm": "Keine"
+  "noForm": "Keine",
+  "typeCalculation": "Berechnung",
+  "typeStep": "Seitenumbruch",
+  "formula": "Formel",
+  "decimals": "Dezimalstellen",
+  "worth": "Zahl für jede Auswahl, eine pro Zeile",
+  "always": "Immer",
+  "whenAll": "Wenn alle davon zutreffen",
+  "whenAny": "Wenn mindestens eines davon zutrifft",
+  "testFilled": "Beantwortet",
+  "show": "Anzeigen",
+  "condition": "Vergleichen",
+  "answer": "Wert",
+  "testIs": "ist",
+  "testNot": "ist nicht",
+  "testAbove": "ist mehr als",
+  "testBelow": "ist weniger als",
+  "testEmpty": "Nicht festgelegt"
 }

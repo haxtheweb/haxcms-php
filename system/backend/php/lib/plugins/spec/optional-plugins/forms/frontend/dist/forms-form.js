@@ -4,12 +4,14 @@
  */
 import { LOCALES } from "./words.js";
 import { solve } from "./check.js";
+import { SILENT, walk } from "./logic.js";
 
 // The site's own copies of these modules, so the block shares one Lit and one design system with the page (spec/07, Authoring).
 const MODULES = globalThis.WCGlobalBasePath || (globalThis.__appCDN ? `${globalThis.__appCDN}build/es6/node_modules/` : "/node_modules/");
 const lib = (path) => import(new URL(MODULES + path, globalThis.document.baseURI).href);
-const [{ LitElement, html, css, nothing }, { DDDSuper }, { DDDBlockStyles, renderDDDBlockHeader }, { DDDStatusTokens }, { DDDAccentStyles }, { I18NMixin }, { siteApiFetch, getSiteApiJwt }] = await Promise.all([
+const [{ LitElement, html, css, nothing }, { repeat }, { DDDSuper }, { DDDBlockStyles, renderDDDBlockHeader }, { DDDStatusTokens }, { DDDAccentStyles }, { I18NMixin }, { siteApiFetch, getSiteApiJwt }] = await Promise.all([
   lib("lit/index.js"),
+  lib("lit/directives/repeat.js"),
   lib("@haxtheweb/d-d-d/d-d-d.js"),
   lib("@haxtheweb/d-d-d/lib/DDDBlock.js"),
   lib("@haxtheweb/d-d-d/lib/DDDStatusTokens.js"),
@@ -92,6 +94,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     this._state = "loading";
     this._editing = false;
     this._work = null;
+    this._page = 0;
     this.t = {
       form: "Form",
       loading: "Loading…",
@@ -120,6 +123,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       failed: "This could not be sent. Your answers are still here; please try again.",
       leaveEmpty: "Leave this empty",
       noForm: "None",
+      previous: "Previous",
+      next: "Next",
+      pageOf: "Page {page} of {pages}",
       ...this.constructor.words,
     };
     this.registerLocalization({ context: this, namespace: "forms", localesPath: new URL("./locales", import.meta.url).href, locales: LOCALES });
@@ -140,6 +146,8 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       /** loading, ready, sending, sent, missing */
       _state: { state: true },
       _editing: { state: true },
+      /** which page of the form is open, from 0 */
+      _page: { state: true },
     };
   }
 
@@ -158,6 +166,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
       this._values = {};
       this._problems = {};
       this._error = "";
+      this._page = 0;
       this._state = "loading";
       this._drop();
       this._load();
@@ -225,7 +234,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   async _post(check) {
     const cms = globalThis.HAXCMS && globalThis.HAXCMS.requestAvailability ? globalThis.HAXCMS.requestAvailability() : null;
-    const { name, email, ...values } = this._values;
+    const { name, email } = this._values;
+    // what was typed into a question that is no longer shown stays here
+    const values = Object.fromEntries(this._visible.filter((q) => !SILENT.includes(q.type) && this._values[q.name] !== undefined && !["name", "email"].includes(q.name)).map((q) => [q.name, this._values[q.name]]));
     const body = { values, check, website: this.renderRoot.querySelector("[name=website]").value, page: (cms && cms.store && cms.store.activeId) || "" };
     if (this._form.from === "contact") Object.assign(body, { name, email });
     const answer = await siteApiFetch(this._url("submissions"), { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -234,7 +245,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   async _send(e) {
     e.preventDefault();
-    if (this.preview || this._editing || this._state !== "ready") return;
+    if (this._editing || this._state !== "ready") return;
+    if (this._at < this._pages.length - 1) return this._forward();
+    if (this.preview) return;
     this._error = "";
     this._problems = this._look();
     if (Object.keys(this._problems).length) return this._toProblems();
@@ -265,6 +278,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   _received() {
     this._state = "sent";
+    this._page = 0;
     this._values = {};
     this.dispatchEvent(new CustomEvent("forms-form-sent", { bubbles: true, composed: true, detail: { form: this._id } }));
     return this._focus(".sent");
@@ -288,10 +302,54 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     return this._form && this._form.from === "contact" ? [{ name: "name", type: "text", label: this.t.name, required: true, autocomplete: "name" }, { name: "email", type: "email", label: this.t.email, required: true, autocomplete: "email" }, ...own] : own;
   }
 
+  // ---- pages, and what is shown on them ----
+  /** What is shown with the answers so far, page breaks and calculations with it, and what each comes to. */
+  get _walked() {
+    return walk(this._questions, (q) => {
+      const value = this._values[q.name];
+      return q.type === "checkbox" ? value === true : Array.isArray(value) ? value : String(value ?? "").trim() || undefined;
+    });
+  }
+
+  get _visible() {
+    return this._walked.asked;
+  }
+
+  /** The entries shown, a page at a time. Each page after a break starts with it. */
+  get _pages() {
+    const pages = [[]];
+    for (const q of this._visible) {
+      if (q.type === "step" && pages[pages.length - 1].length) pages.push([]);
+      pages[pages.length - 1].push(q);
+    }
+    return pages;
+  }
+
+  /** The page that is open: an earlier answer may have taken the last ones away. */
+  get _at() {
+    return Math.min(this._page, this._pages.length - 1);
+  }
+
+  /** On to the next page once this one is in order. The builder's preview lets anyone look around. */
+  _forward() {
+    this._error = "";
+    this._problems = this.preview ? {} : this._look(this._pages[this._at]);
+    if (Object.keys(this._problems).length) return this._toProblems();
+    return this._turn(this._at + 1);
+  }
+
+  _turn(page) {
+    this._page = page;
+    this._error = "";
+    this._problems = {};
+    return this._focus(".page");
+  }
+
   /** What can be told is wrong before asking the server, which has the last word. */
-  _look() {
+  _look(questions = this._visible) {
     const problems = {};
-    for (const q of this._questions) {
+    for (const q of questions) {
+      if (SILENT.includes(q.type)) continue;
       const value = this._values[q.name];
       const text = String(value ?? "").trim();
       if (q.type === "checkbox" ? q.required && value !== true : q.required && text === "") problems[q.name] = "required";
@@ -314,6 +372,8 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   _toProblems() {
     this._error = this.t.checkAnswers;
+    const page = this._pages.findIndex((p) => p.some((q) => this._problems[q.name]));
+    if (page >= 0) this._page = page;
     this._focus(".problems");
   }
 
@@ -335,6 +395,9 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   async _goTo(e, q) {
     e.preventDefault();
+    const page = this._pages.findIndex((p) => p.includes(q) || p.some((x) => x.name === q.name));
+    if (page >= 0) this._page = page;
+    await this.updateComplete;
     const field = this.renderRoot.querySelector(`#${q.name}`);
     if (!field) return;
     const input = field.shadowRoot && field.shadowRoot.querySelector("input, select, textarea");
@@ -526,6 +589,42 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
         button[aria-disabled="true"] {
           cursor: progress;
         }
+        .page {
+          display: grid;
+          gap: var(--ddd-spacing-4);
+        }
+        .page:focus {
+          outline: none;
+        }
+        .page h4,
+        .page p {
+          margin: 0;
+        }
+        .page h4 {
+          font-family: var(--ddd-font-navigation);
+          font-size: var(--ddd-font-size-3xs);
+          line-height: 1.3;
+          overflow-wrap: anywhere;
+        }
+        .turn {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--ddd-spacing-3);
+        }
+        .sum {
+          padding: var(--ddd-spacing-3) var(--ddd-spacing-4);
+          border-inline-start: var(--ddd-border-size-md, 3px) solid var(--form-accent);
+          font-family: var(--ddd-font-navigation);
+          line-height: 1.5;
+          overflow-wrap: anywhere;
+        }
+        .sum label {
+          display: block;
+          font-weight: var(--ddd-font-weight-bold);
+        }
+        .sum output {
+          font-size: var(--ddd-font-size-3xs);
+        }
         .trap {
           position: absolute;
           width: 1px;
@@ -544,7 +643,19 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     ];
   }
 
+  /** What a calculation comes to, in the page's way of writing numbers; said aloud when it changes. */
+  _renderSum(q) {
+    const n = this._walked.values[q.name];
+    const lang = this.lang || globalThis.document.documentElement.lang || undefined;
+    return html`<div class="sum">
+      <label for="${q.name}">${q.label}</label>
+      <output id="${q.name}" aria-live="polite">${n === undefined ? "–" : new Intl.NumberFormat(lang, { minimumFractionDigits: Number.isInteger(n) ? 0 : q.decimals ?? 2, maximumFractionDigits: 6 }).format(n)}</output>
+      ${q.help ? html`<p class="muted">${q.help}</p>` : nothing}
+    </div>`;
+  }
+
   _renderQuestion(q) {
+    if (q.type === "calculation") return this._renderSum(q);
     const problem = this._problem(q);
     const options = q.options ? [...(q.type === "select" ? [{ value: "", text: this.t.choose }] : []), ...q.options.map((o) => (typeof o === "string" ? { value: o, text: o } : o))] : [];
     return html`<simple-fields-field
@@ -568,7 +679,7 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
 
   _renderProblems() {
     if (!this._error) return nothing;
-    const wrong = this._questions.filter((q) => this._problems[q.name]);
+    const wrong = this._visible.filter((q) => this._problems[q.name]);
     return html`<div class="problems" role="alert" tabindex="-1">
       <p><strong>${this._error}</strong></p>
       ${wrong.length ? html`<ul>${wrong.map((q) => html`<li><a href="#${q.name}" @click="${(e) => this._goTo(e, q)}">${q.label}</a>: ${this._problem(q)}</li>`)}</ul>` : nothing}
@@ -586,15 +697,31 @@ export class FormsForm extends DDDSuper(I18NMixin(LitElement)) {
     // whose name goes with it is said before anything is sent; the builder's preview has nobody to name
     const sentAs = form.from === "signed-in" ? form.sentAs || (this.preview ? "abc123" : "") : "";
     const sending = this._state === "sending";
-    const asked = this._questions;
-    return html`${form.description ? html`<p class="text">${form.description}</p>` : nothing}
+    const pages = this._pages;
+    const at = this._at;
+    const [first] = pages[at];
+    const step = first && first.type === "step" ? first : null;
+    const asked = step ? pages[at].slice(1) : pages[at];
+    const last = at === pages.length - 1;
+    const where = pages.length > 1 ? this.t.pageOf.replace("{page}", at + 1).replace("{pages}", pages.length) : "";
+    return html`${form.description && at === 0 ? html`<p class="text">${form.description}</p>` : nothing}
       ${asked.some((q) => q.required) ? html`<p class="muted">${this.t.starred}</p>` : nothing}
       <form novalidate tabindex="-1" aria-labelledby="hdr" ?inert="${this._editing}" @submit="${this._send}">
-        ${this._renderProblems()} ${asked.map((q) => this._renderQuestion(q))}
+        ${this._renderProblems()}
+        <div class="page" tabindex="-1" role="${where || step ? "group" : nothing}" aria-label="${[step && step.label, where].filter(Boolean).join(", ") || nothing}">
+          ${where || step ? html`<div>${step ? html`<h4>${step.label}</h4>` : nothing}${where ? html`<p class="muted">${where}</p>` : nothing}</div>` : nothing}
+          ${step && step.help ? html`<p class="text">${step.help}</p>` : nothing}
+          ${repeat(asked, (q) => q.name, (q) => this._renderQuestion(q))}
+        </div>
         <div class="trap" aria-hidden="true"><label>${this.t.leaveEmpty}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
-        ${form.from === "anonymous" ? html`<p class="muted">${this.t.anonymous}</p>` : nothing}
-        ${sentAs ? html`<p class="muted">${this.t.sentAs.replace("{name}", () => sentAs)}</p>` : nothing}
-        <button type="submit" aria-disabled="${sending ? "true" : nothing}"><simple-icon-lite icon="icons:send" aria-hidden="true"></simple-icon-lite>${sending ? this.t.sending : form.submitLabel || this.t.send}</button>
+        ${last && form.from === "anonymous" ? html`<p class="muted">${this.t.anonymous}</p>` : nothing}
+        ${last && sentAs ? html`<p class="muted">${this.t.sentAs.replace("{name}", () => sentAs)}</p>` : nothing}
+        <div class="turn">
+          ${at > 0 ? html`<button type="button" class="plain" @click="${() => this._turn(at - 1)}"><simple-icon-lite icon="icons:arrow-back" aria-hidden="true"></simple-icon-lite>${this.t.previous}</button>` : nothing}
+          ${last
+            ? html`<button type="submit" aria-disabled="${sending ? "true" : nothing}"><simple-icon-lite icon="icons:send" aria-hidden="true"></simple-icon-lite>${sending ? this.t.sending : form.submitLabel || this.t.send}</button>`
+            : html`<button type="submit" class="on"><simple-icon-lite icon="icons:arrow-forward" aria-hidden="true"></simple-icon-lite>${this.t.next}</button>`}
+        </div>
       </form>`;
   }
 

@@ -100,5 +100,22 @@
   "notNumber": "Tulis nombor.",
   "failed": "Ini tidak dapat dihantar. Jawapan anda masih di sini; sila cuba lagi.",
   "leaveEmpty": "Biarkan ini kosong",
-  "noForm": "Tiada"
+  "noForm": "Tiada",
+  "typeCalculation": "Pengiraan",
+  "typeStep": "Pemisah halaman",
+  "formula": "Formula",
+  "decimals": "Tempat perpuluhan",
+  "worth": "Nombor bagi setiap pilihan, satu setiap baris",
+  "always": "Sentiasa",
+  "whenAll": "Apabila semua ini benar",
+  "whenAny": "Apabila mana-mana ini benar",
+  "testFilled": "Dijawab",
+  "show": "Tunjukkan",
+  "condition": "Bandingkan",
+  "answer": "Nilai",
+  "testIs": "ialah",
+  "testNot": "bukan",
+  "testAbove": "lebih daripada",
+  "testBelow": "kurang daripada",
+  "testEmpty": "Tidak ditetapkan"
 }

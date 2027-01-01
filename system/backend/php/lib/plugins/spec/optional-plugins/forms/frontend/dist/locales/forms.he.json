@@ -100,5 +100,22 @@
   "notNumber": "כתבו מספר.",
   "failed": "לא ניתן היה לשלוח. התשובות שלך עדיין כאן; נסו שוב.",
   "leaveEmpty": "השאירו שדה זה ריק",
-  "noForm": "ללא"
+  "noForm": "ללא",
+  "typeCalculation": "חישוב",
+  "typeStep": "מעבר עמוד",
+  "formula": "נוסחה",
+  "decimals": "ספרות אחרי הנקודה",
+  "worth": "מספר לכל אפשרות, אחד בכל שורה",
+  "always": "תמיד",
+  "whenAll": "כשכל אלה מתקיימים",
+  "whenAny": "כשאחד מאלה מתקיים",
+  "testFilled": "נענתה",
+  "show": "הצגה",
+  "condition": "השוואה",
+  "answer": "ערך",
+  "testIs": "הוא",
+  "testNot": "אינו",
+  "testAbove": "יותר מ",
+  "testBelow": "פחות מ",
+  "testEmpty": "לא הוגדר"
 }

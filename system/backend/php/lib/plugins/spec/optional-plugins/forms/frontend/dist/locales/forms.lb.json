@@ -100,5 +100,22 @@
   "notNumber": "Schreift eng Zuel.",
   "failed": "Dëst konnt net geschéckt ginn. Är Äntwerte sinn nach hei; probéiert w.e.g. nach eng Kéier.",
   "leaveEmpty": "Loosst dëst eidel",
-  "noForm": "Keng"
+  "noForm": "Keng",
+  "typeCalculation": "Berechnung",
+  "typeStep": "Säitenëmbroch",
+  "formula": "Formel",
+  "decimals": "Dezimalstellen",
+  "worth": "Zuel fir all Choix, eng pro Zeil",
+  "always": "Ëmmer",
+  "whenAll": "Wann alles dovun stëmmt",
+  "whenAny": "Wann eppes dovun stëmmt",
+  "testFilled": "Beäntwert",
+  "show": "Weisen",
+  "condition": "Vergläichen",
+  "answer": "Wäert",
+  "testIs": "ass",
+  "testNot": "ass net",
+  "testAbove": "ass méi wéi",
+  "testBelow": "ass manner wéi",
+  "testEmpty": "Net gesat"
 }

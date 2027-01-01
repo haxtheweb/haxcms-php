@@ -100,5 +100,22 @@
   "notNumber": "Bir sayı yazın.",
   "failed": "Bu gönderilemedi. Yanıtlarınız hâlâ burada; lütfen yeniden deneyin.",
   "leaveEmpty": "Burayı boş bırakın",
-  "noForm": "Yok"
+  "noForm": "Yok",
+  "typeCalculation": "Hesaplama",
+  "typeStep": "Sayfa sonu",
+  "formula": "Formül",
+  "decimals": "Ondalık basamak",
+  "worth": "Her seçenek için sayı, her satıra bir tane",
+  "always": "Her zaman",
+  "whenAll": "Bunların tümü doğru olduğunda",
+  "whenAny": "Bunlardan herhangi biri doğru olduğunda",
+  "testFilled": "Yanıtlandı",
+  "show": "Göster",
+  "condition": "Karşılaştır",
+  "answer": "Değer",
+  "testIs": "eşittir",
+  "testNot": "eşit değildir",
+  "testAbove": "şundan fazla",
+  "testBelow": "şundan az",
+  "testEmpty": "Ayarlanmadı"
 }

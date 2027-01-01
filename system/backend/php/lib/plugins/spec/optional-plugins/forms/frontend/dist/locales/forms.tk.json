@@ -100,5 +100,22 @@
   "notNumber": "San ýazyň.",
   "failed": "Muny iberip bolmady. Jogaplaryňyz henizem şu ýerde; gaýtadan synanyşyň.",
   "leaveEmpty": "Muny boş galdyryň",
-  "noForm": "Hiç biri"
+  "noForm": "Hiç biri",
+  "typeCalculation": "Hasaplama",
+  "typeStep": "Sahypa bölüniş",
+  "formula": "Formula",
+  "decimals": "Onluk orunlar",
+  "worth": "Her saýlaw üçin san, her setirde biri",
+  "always": "Hemişe",
+  "whenAll": "Bularyň hemmesi dogry bolanda",
+  "whenAny": "Bularyň haýsy-da bolsa biri dogry bolanda",
+  "testFilled": "Jogap berildi",
+  "show": "Görkez",
+  "condition": "Deňeşdir",
+  "answer": "Baha",
+  "testIs": "deň",
+  "testNot": "deň däl",
+  "testAbove": "köp",
+  "testBelow": "az",
+  "testEmpty": "Bellenmedi"
 }
