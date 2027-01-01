@@ -8,7 +8,7 @@
 // Steps:
 //   1. Choose language      — language select (~100 languages), front-end-driven
 //   2. Verify requirements  — status checks grouped into needsConfiguration / allPassed
-//   3. Configure system     — admin username + optional password
+//   3. Configure system     — admin username + optional email + optional password
 //   4. Start HAXcms          — credentials, community links, -> index.php
 //
 // State file: _config/tmp/.install-state.json
@@ -22,7 +22,8 @@
 //   GET  install.php             — thin HTML page loading <hax-app-installer>
 //
 // Hosting-provider automation (e.g. Reclaim Cloud / haxcms-jps) may POST
-// toStep=4 with user + pass + install_token to skip the interactive wizard.
+// toStep=4 with user + pass + install_token to skip the interactive wizard
+// (and email, optional, as the wizard sends it).
 // The credential override is honored ONLY when a pre-dropped
 // _config/_installtoken.txt (legacy: _installtoken.txt at the root) file
 // matches the POSTed install_token (timing-safe hash_equals). Without
@@ -83,19 +84,6 @@ if (
   $installBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
   header('Location: ' . ($installBase === '' ? '' : $installBase) . '/index.php');
   exit();
-}
-
-// --- version ---------------------------------------------------------------
-$version = '';
-$versionFiles = array(
-  __DIR__ . '/.version',
-  __DIR__ . '/VERSION.txt',
-);
-foreach ($versionFiles as $versionFile) {
-  if (file_exists($versionFile)) {
-    $version = filter_var(file_get_contents($versionFile));
-    break;
-  }
 }
 
 // --- helpers ---------------------------------------------------------------
@@ -383,9 +371,19 @@ if (!function_exists('haxcmsInstallerSetConfigValue')) {
   }
 }
 
+// Security (SEC-INSTALL): nobody is signed in here, so an answer never says
+// which version of HAXcms or git runs, or where on the server HAXcms is. Paths
+// are given from the HAXcms folder, which is where its commands are run.
+if (!function_exists('haxcmsInstallerLocalPaths')) {
+  function haxcmsInstallerLocalPaths($text)
+  {
+    return str_replace(array(__DIR__ . '/', __DIR__), array('', '.'), (string) $text);
+  }
+}
+
 // --- build state response for a given step ---------------------------------
 if (!function_exists('haxcmsInstallerBuildStateResponse')) {
-  function haxcmsInstallerBuildStateResponse($step, $state, $credentials = null, $statusReport = null)
+  function haxcmsInstallerBuildStateResponse($step, $state, $credentials = null)
   {
     $language = isset($state['language']) ? $state['language'] : 'en';
     $username = isset($state['username']) ? $state['username'] : 'admin';
@@ -397,17 +395,20 @@ if (!function_exists('haxcmsInstallerBuildStateResponse')) {
       $hasErrors = false;
       if (is_array($report) && isset($report['rows']) && is_array($report['rows'])) {
         foreach ($report['rows'] as $row) {
-          if (!is_array($row)) {
+          if (!is_array($row) || (isset($row['key']) && $row['key'] === 'haxcms-version')) {
             continue;
+          }
+          if (isset($row['key'], $row['tone']) && $row['key'] === 'git-installed' && $row['tone'] === 'ok') {
+            $row['description'] = 'Keeps the history of your pages.';
           }
           $tone = isset($row['tone']) ? $row['tone'] : 'info';
           $entry = array(
             'key' => isset($row['key']) ? $row['key'] : '',
             'tone' => $tone,
             'title' => isset($row['title']) ? $row['title'] : '',
-            'value' => isset($row['value']) ? $row['value'] : '',
-            'description' => isset($row['description']) ? $row['description'] : '',
-            'suggestedCommand' => isset($row['suggestedCommand']) ? $row['suggestedCommand'] : '',
+            'value' => haxcmsInstallerLocalPaths(isset($row['value']) ? $row['value'] : ''),
+            'description' => haxcmsInstallerLocalPaths(isset($row['description']) ? $row['description'] : ''),
+            'suggestedCommand' => haxcmsInstallerLocalPaths(isset($row['suggestedCommand']) ? $row['suggestedCommand'] : ''),
           );
           // Only blocking errors stay under "needs configuration". Non-
           // blocking warnings (e.g. security secrets pending before step 4,
@@ -455,11 +456,6 @@ if (!function_exists('haxcmsInstallerBuildStateResponse')) {
           'password' => '',
           'passwordWasGenerated' => false,
         );
-      }
-      if ($statusReport !== null) {
-        $response['status'] = $statusReport;
-      } else {
-        $response['status'] = HAXCMSSystemStatusService::buildInstallerStatusReport(__DIR__);
       }
       return $response;
     }
@@ -745,16 +741,16 @@ if ($op === 'prepare') {
   $response = haxcmsInstallerBuildStateResponse(2, $state);
   if ($failed) {
     $response['hasErrors'] = true;
-    $response['errors'] = $failedMessages;
+    $response['errors'] = array_map('haxcmsInstallerLocalPaths', $failedMessages);
     // When the web server user cannot create the _config tree / copy
     // boilerplate (owner mismatch, read-only webroot), surface a single
     // command the user can run over SSH as the file owner. We deliberately
     // avoid 777: the shell installer runs as the owner and sets safe
     // 0755/0644 modes, which is the secure equivalent of the user's
     // "request write permission, do the work, revert" idea.
-    $response['permissionCommand'] = 'bash ' . __DIR__ . '/scripts/haxtheweb.sh';
+    $response['permissionCommand'] = 'bash scripts/haxtheweb.sh';
     $response['permissionHint'] =
-      'Run that command over SSH as the file owner, then click "Re-check ' .
+      'Run that command over SSH in the HAXcms folder, as the file owner, then click "Re-check ' .
       'requirements". It creates the full _config tree and boilerplate with ' .
       'safe permissions — no 777 needed.';
   }
@@ -787,6 +783,11 @@ if ($op === 'advance') {
   $username = 'admin';
   if (isset($postData['username']) && is_string($postData['username'])) {
     $username = haxcmsInstallerSanitizeUsername($postData['username']);
+  }
+
+  $email = '';
+  if (isset($postData['email']) && is_string($postData['email'])) {
+    $email = trim($postData['email']);
   }
 
   $password = '';
@@ -832,12 +833,21 @@ if ($op === 'advance') {
   haxcmsInstallerWriteState($newState);
 
   $credentials = null;
-  $statusReport = null;
   $runInstall = ($toStep === 4);
 
   if ($runInstall && !$failed) {
     // Resolve username
     $resolvedUsername = $username;
+
+    if ($email !== '') {
+      // not before here: it loads packages a server that is still missing
+      // something could not, and step 2 has to work there
+      include_once __DIR__ . '/system/backend/php/lib/HAXCMSAccountEmail.php';
+      if (!HAXCMSMail::isEmail($email)) {
+        $failed = true;
+        $failedMessages[] = 'That is not an email address. Leave it empty to add one later.';
+      }
+    }
 
     // Resolve password
     if ($isDirectInstall && $password !== '') {
@@ -869,6 +879,15 @@ if ($op === 'advance') {
       );
     }
 
+    if (!$failed && $email !== '') {
+      // suggested to them after they sign in; HAXcms works without it
+      try {
+        HAXCMSAccountEmail::suggest(__DIR__ . '/_config', $resolvedUsername, $email);
+      } catch (Exception $e) {
+        error_log('HAXcms installer: the email address was not kept: ' . $e->getMessage());
+      }
+    }
+
     // Delete install token file (one-time use), wherever it was found
     if (!$failed && $installTokenEnabled) {
       foreach (array($installTokenFilePath, $installTokenLegacyFilePath) as $tokenPath) {
@@ -892,7 +911,6 @@ if ($op === 'advance') {
       'password' => $pass,
       'passwordWasGenerated' => $passwordWasGenerated,
     );
-    $statusReport = HAXCMSSystemStatusService::buildInstallerStatusReport(__DIR__);
   }
 
   // If the step-4 install failed (password policy, directory creation,
@@ -907,16 +925,16 @@ if ($op === 'advance') {
     haxcmsInstallerWriteState($newState);
     $response = haxcmsInstallerBuildStateResponse(3, $newState);
     $response['hasErrors'] = true;
-    $response['errors'] = $failedMessages;
+    $response['errors'] = array_map('haxcmsInstallerLocalPaths', $failedMessages);
     header('Content-Type: application/json');
     print json_encode($response);
     exit();
   }
 
-  $response = haxcmsInstallerBuildStateResponse($toStep, $newState, $credentials, $statusReport);
+  $response = haxcmsInstallerBuildStateResponse($toStep, $newState, $credentials);
   if ($failed) {
     $response['hasErrors'] = true;
-    $response['errors'] = $failedMessages;
+    $response['errors'] = array_map('haxcmsInstallerLocalPaths', $failedMessages);
   }
   header('Content-Type: application/json');
   print json_encode($response);

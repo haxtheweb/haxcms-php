@@ -86,6 +86,6 @@ Sign-in links, codes and tests are in the language the person's screen was in wh
 - **"The plugin that sends email could not send it."** Its key is wrong or missing, or its service could not be reached. The plugin's own settings are under Plugins.
 - **The test was sent but is not there.** Look in spam, then check step 3.
 - **"Too many messages were sent."** In 15 minutes HAX sends one address at most 3 of each of its own messages (links, codes, tests), and 60 in all. Plugins have a limit of their own: 10 to one address and 60 in all.
-- **No "Email me a sign-in link" on the sign-in screen.** It shows once email is set up and someone has confirmed an address in My Settings.
+- **No "Email me a sign-in link" on the sign-in screen.** It shows once email is set up and someone has confirmed an address in My Settings. An address given while installing still has to be confirmed there: HAX suggests it and sends nothing to it until then. The bell in the workbench says what is left to do.
 
 A plugin's message that can't be sent waits on the server and is tried again for up to three days, after 5 minutes at first and then less often. At most 200 wait. While any do, **System Settings, Scheduled jobs** shows "Send email that is waiting" with what went wrong, and **Run now** tries at once. Turning mail off throws them away. HAX's own messages (links, codes, tests) are never kept.

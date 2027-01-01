@@ -646,7 +646,7 @@ class MailAndEmailSignInTest extends TestCase
         $this->assertCount(0, $this->sent);
         $this->assertSame(400, $this->call('v1/user/email', 'POST', array('email' => 'me'), 'user.email')['status']);
         $asked = $this->call('v1/user/email', 'POST', $body, 'user.email');
-        $this->assertSame(array('email' => '', 'pending' => 'me@example.test', 'mailReady' => true), $asked['body']['data']);
+        $this->assertSame(array('email' => '', 'pending' => 'me@example.test', 'suggested' => '', 'mailReady' => true), $asked['body']['data']);
         $code = $this->codeIn($this->sent[0]);
         $this->assertStringNotContainsString($code, json_encode(json_decode(file_get_contents(HAXCMSAccountEmail::getStorePath($this->haxcms)), true)['accounts']['the owner']['pending']['email']));
         $this->assertFalse(HAXCMSAccountEmail::canSendLinks($this->haxcms));

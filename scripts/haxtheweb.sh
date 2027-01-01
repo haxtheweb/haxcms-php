@@ -98,9 +98,12 @@ cd ..
 touch _config/.isHAXcmsConfig
 user=$1
 pass=$2
+email=$3
 # enter a super user name, dun dun dun dunnnnnnn!
 if [ -z "$user" ]; then
   read -rp "Super user name:" user
+  # optional: HAX suggests it after you sign in, for when a password is forgotten
+  read -rp "Super user email (optional, hit enter to skip):" email
 fi
 # a super, scary password prompt approaches. You roll a 31 and deal a critical security hit
 if [ -z "$pass" ]; then
@@ -113,7 +116,7 @@ fi
 # previous global, unescaped sed wrote the password in plaintext and a
 # username or password containing / & or quotes could rewrite unrelated
 # text in config.php or break it entirely.
-if ! php scripts/configure-install.php --user "$user" --pass "$pass"; then
+if ! php scripts/configure-install.php --user "$user" --pass "$pass" --email "${email:-}"; then
   haxwarn "configure-install.php failed; _config/config.php was not configured"
   exit 1
 fi

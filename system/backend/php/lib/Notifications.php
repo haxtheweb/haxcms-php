@@ -187,6 +187,7 @@ if (!class_exists('Notifications')) {
         {
             return array(
                 'core.jobs' => array('Notifications', 'jobsSource'),
+                'core.account-email' => array('Notifications', 'accountEmailSource'),
                 'core.page-check' => array('Notifications', 'pageCheckSource'),
                 'core.stale-pages' => array('Notifications', 'stalePagesSource'),
                 'core.broken-links' => array('Notifications', 'brokenLinksSource'),
@@ -822,6 +823,56 @@ if (!class_exists('Notifications')) {
                 );
             }
             return $items;
+        }
+
+        /**
+         * core: an account with no confirmed email address, which a forgotten
+         * password would lock out (haxtheweb/issues#3335). Says so once mail
+         * works; before that, only to someone who gave an address while
+         * installing. Never on HAXiam, where people sign in somewhere else.
+         */
+        public static function accountEmailSource($ctx)
+        {
+            include_once dirname(__FILE__) . '/HAXCMSAccountEmail.php';
+            $haxcms = $GLOBALS['HAXCMS'];
+            // the name as signed in with: $ctx['user'] is its machine name, and
+            // the address is kept under "Jo.Owner", not "jo-owner"
+            $user = method_exists($haxcms, 'getAuthenticatedUserName') ? (string) $haxcms->getAuthenticatedUserName(true) : '';
+            if ($user === '') {
+                $user = is_array($ctx) && !empty($ctx['user']) ? (string) $ctx['user'] : '';
+            }
+            if ($user === '' || !HAXCMSReauthentication::isAvailable($haxcms) || !MagicLinkService::isEnabled($haxcms)) {
+                return array();
+            }
+            $account = HAXCMSAccountEmail::describe($haxcms, $user);
+            $asked = $account['suggested'] !== '' || $account['pending'] !== '';
+            $ready = HAXCMSMail::isAvailable($haxcms);
+            if ($account['email'] !== '' || (!$ready && !$asked)) {
+                return array();
+            }
+            $item = array(
+                'id' => 'address',
+                'kind' => 'status',
+                'severity' => 'info',
+                'icon' => 'communication:email',
+                // set up, confirm and add are three different questions
+                'fingerprint' => !$ready ? 'set-up' : ($asked ? 'confirm' : 'add'),
+                'dismiss' => $asked ? 'snooze' : 'forever',
+            );
+            if (!$ready) {
+                return array($item + array(
+                    'title' => 'Set up email',
+                    'description' => 'HAX can then send you a sign-in link if you forget your password.',
+                    'i18n' => array('title' => 'setUpEmail', 'description' => 'yourEmailDescription'),
+                    'action' => array('type' => 'program', 'program' => 'systemSettings', 'args' => array('panel' => 'mail')),
+                ));
+            }
+            return array($item + array(
+                'title' => $asked ? 'Confirm your email address' : 'Add your email address',
+                'description' => 'HAX can then send you a sign-in link if you forget your password.',
+                'i18n' => array('title' => $asked ? 'confirmYourEmail' : 'addYourEmail', 'description' => 'yourEmailDescription'),
+                'action' => array('type' => 'program', 'program' => 'mySettings', 'args' => array('view' => 'signin')),
+            ));
         }
 
         /**
