@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/SingleSite.php';
 /**
  * Mail delivery (haxtheweb/issues#3579): one SMTP server for the install, set
  * in system settings, and one way to send through it. An administrator can
@@ -662,7 +663,7 @@ class HAXCMSMail
             $address .= basename(dirname(HAXCMS_ROOT)) === 'users' ? rawurlencode(basename(HAXCMS_ROOT)) . '/' : '';
         }
         return $address === '' || $name === null || $name === '' ||
-            isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')
+            SingleSite::is($haxcms, $name) || isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')
             ? $address
             : $address . (isset($haxcms->sitesDirectory) ? $haxcms->sitesDirectory : '_sites') . '/' . rawurlencode($name) . '/';
     }

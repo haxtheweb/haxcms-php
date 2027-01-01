@@ -22,8 +22,8 @@ trait OperationsRouteListSites {
     if (!$site || !is_object($site)) {
       return null;
     }
-    $site->location = $GLOBALS['HAXCMS']->basePath . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $item . '/';
-    $site->slug = $GLOBALS['HAXCMS']->basePath . $GLOBALS['HAXCMS']->sitesDirectory . '/' . $item . '/';
+    $site->location = SingleSite::sitePath($GLOBALS['HAXCMS'], $item);
+    $site->slug = SingleSite::sitePath($GLOBALS['HAXCMS'], $item);
     if (isset($site->metadata) && is_object($site->metadata)) {
       $site->metadata->pageCount = isset($site->items) && is_array($site->items) ? count($site->items) : 0;
       // what needs attention, for the workbench (haxtheweb/issues#3455)

@@ -4,8 +4,8 @@ require_once __DIR__ . '/DeploymentLayouts.php';
 
 /**
  * A HAXsite over real HTTP, in each way one is deployed on PHP: on its own at
- * the web root, in a sub-folder and behind a proxy's path prefix; in a
- * multi-site HAXcms, through /sites/ and on a vanity domain; and in HAXiam,
+ * the web root, in a sub-folder and behind a proxy's path prefix; as the one
+ * site of a HAXcms, at the web root and in a sub-folder; in a multi-site HAXcms, through /sites/ and on a vanity domain; and in HAXiam,
  * through the tenant's path and on a vanity domain.
  *
  * PHP's own web server runs them, with the one rewrite a site's .htaccess has.
@@ -59,6 +59,15 @@ trait DeploymentServer
             case 'single site behind a proxy prefix':
                 $this->makeSite($www);
                 return array('site' => $www, 'docroot' => $www, 'base' => '/courses/odl/', 'env' => '/courses/odl/', 'core' => false) + $ways;
+            case 'one-site HAXcms':
+                $root = $this->workDir . '/haxcms';
+                list(, $site) = $this->makeOneSite($root, '/');
+                return array('site' => $site, 'docroot' => $root, 'one' => $root) + $ways;
+            case 'one-site HAXcms in a sub-folder':
+                mkdir($this->workDir . '/haxcms');
+                $root = $this->workDir . '/haxcms/course';
+                list(, $site) = $this->makeOneSite($root, '/course/');
+                return array('site' => $site, 'docroot' => dirname($root), 'base' => '/course/', 'script' => '/course/', 'one' => $root) + $ways;
             case 'multi-site':
                 list($root, $site) = $this->makeMultisite();
                 return array('site' => $site, 'docroot' => $root, 'base' => '/sites/demo/', 'script' => '/sites/demo/') + $ways;
@@ -93,6 +102,8 @@ trait DeploymentServer
             'single site',
             'single site in a sub-folder',
             'single site behind a proxy prefix',
+            'one-site HAXcms',
+            'one-site HAXcms in a sub-folder',
             'multi-site',
             'multi-site with a vanity domain, through /sites/',
             'multi-site on its vanity domain',
@@ -137,6 +148,9 @@ trait DeploymentServer
 
     private function phpServerCommand(array $at): array
     {
+        if (isset($at['one'])) {
+            return $this->oneSiteServerCommand($at);
+        }
         // every address a site has no file at is its index.php's to answer,
         // with SCRIPT_NAME as Apache gives it
         $router = $this->workDir . '/router.php';
@@ -158,16 +172,42 @@ include $_SERVER["SCRIPT_FILENAME"];
         return array(PHP_BINARY, '-d', 'display_errors=stderr', '-S', '127.0.0.1:' . $this->port, '-t', $at['docroot'], $router);
     }
 
+    // the one site of a HAXcms, by the rules in HAXcms' own .htaccess
+    private function oneSiteServerCommand(array $at): array
+    {
+        $router = $this->workDir . '/router.php';
+        file_put_contents($router, '<?php
+$base = ' . var_export($at['base'], true) . ';
+$root = ' . var_export($at['one'], true) . ';
+$rest = (string) substr(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH), strlen($base));
+if (strpos($rest, "system/workbench/") === 0) {
+    $script = "system/workbench/index.php";
+} elseif (strpos($rest, "system/api") === 0) {
+    $script = "system/api.php";
+} elseif (preg_match("~^_?sites/[^/]+/~", $rest, $found) && is_dir("$root/$found[0]")) {
+    $script = $found[0] . "index.php";
+} else {
+    $script = is_file("$root/_site/site.json") ? "_site/index.php" : "index.php";
+}
+$_SERVER["SCRIPT_NAME"] = $_SERVER["PHP_SELF"] = $base . $script;
+$_SERVER["DOCUMENT_ROOT"] = ' . var_export($at['docroot'], true) . ';
+$_SERVER["SCRIPT_FILENAME"] = "$root/$script";
+chdir(dirname($_SERVER["SCRIPT_FILENAME"]));
+include $_SERVER["SCRIPT_FILENAME"];
+');
+        return array(PHP_BINARY, '-d', 'display_errors=stderr', '-S', '127.0.0.1:' . $this->port, '-t', $at['docroot'], $router);
+    }
+
     private function apacheCommand(array $at): array
     {
         $boilerplate = $this->repoRoot() . '/system/boilerplate/site/.htaccess';
-        foreach (glob($this->workDir . '/{www,www/odl,haxcms/_sites/demo,iam/users_sites/*/_sites/demo}', GLOB_BRACE) as $dir) {
+        foreach (glob($this->workDir . '/{www,www/odl,haxcms/_sites/demo,haxcms/course/_sites/demo,iam/users_sites/*/_sites/demo}', GLOB_BRACE) as $dir) {
             if (is_file($dir . '/site.json')) {
                 copy($boilerplate, $dir . '/.htaccess');
             }
         }
         if (is_dir($this->workDir . '/haxcms')) {
-            copy($this->repoRoot() . '/.htaccess', $this->workDir . '/haxcms/.htaccess');
+            copy($this->repoRoot() . '/.htaccess', (isset($at['one']) ? $at['one'] : $this->workDir . '/haxcms') . '/.htaccess');
         }
         $modules = '';
         foreach (array('mpm_prefork', 'authz_core', 'authz_host', 'access_compat', 'dir', 'mime', 'rewrite', 'headers', 'alias', 'env', 'expires', 'filter', 'deflate', 'setenvif') as $module) {

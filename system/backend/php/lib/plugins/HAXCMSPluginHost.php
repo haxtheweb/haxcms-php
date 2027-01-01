@@ -665,7 +665,8 @@ class HAXCMSPluginHost extends HAXCMSPluginEngine
         $base = getenv('HAXCMS_PUBLIC_URL');
         if (!$domain && $base) {
             $sites = getenv('HAXCMS_SITES_PATH') ?: 'sites';
-            $info['url'] = rtrim($base, '/') . "/$sites/{$this->site['name']}/";
+            // the one site of a HAXcms is at the address itself
+            $info['url'] = rtrim($base, '/') . (\SingleSite::is($GLOBALS['HAXCMS'] ?? null, $this->site['name']) ? '/' : "/$sites/{$this->site['name']}/");
         }
         // neither is set: the address is a stand-in, which a plugin must not publish (haxtheweb/issues#3596)
         if ($this->hasUrl === null) {

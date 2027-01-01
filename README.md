@@ -108,11 +108,22 @@ sudo bash /var/www/html/scripts/haxtheweb.sh <username> <password> [email]   # s
 - Place HAXcms files in the htdocs folder of MAMP.
 - Turn MAMP on and click "My website"
 - Copy the password it gives you, click to access HAX and then HAX YOUR WEB!
+## One site at the web root
+
+HAXcms can hold a single site at its own address, with the editor and everything else behind it. Choose **One site** in the installer. Until you make the site, the address shows the workbench, where you pick a Kit or a theme. After that the address is the site. Turn on the login link (**Site Settings, SEO**) to sign in from any page, and use **System Settings** in your user menu for email, plugins and scheduled jobs.
+
+- It works at a domain's root (`example.com`) and in a folder (`example.com/course/`).
+- The site's files are in `_sites/<name>/` and your settings in `_config/`, as in any HAXcms, so a container's volumes stay the same.
+- The choice is made when you install. `_config/config.json` then has `"singleSite": true`.
+- Pages can't have an address that starts with `system/`: that is where HAXcms is.
+- A host that installs HAXcms for people sends `sites=one` along with its request to `install.php`.
+- It needs Apache, where the `.htaccess` HAXcms comes with does the work through a link named `_site`. HAXcms makes and keeps it, so the web server has to be able to write in HAXcms' own folder.
+
 ## Public address
 
 - `HAXCMS_PUBLIC_URL` is the address people reach this install at, as an environment variable of the web server (e.g.
   `https://hax.example.edu`). A site with no Domain of its own uses it, plus the
-  sites folder and the site's name, wherever a plugin has to write a full address:
+  sites folder and the site's name (not with one site at the web root), wherever a plugin has to write a full address:
   RSS and Atom feeds, calendar files, webhooks. With neither set those leave the
   address out or write nothing, since a made-up one would lead nowhere. Set
   `HAXCMS_SITES_PATH` too when sites aren't served under `/sites/`.

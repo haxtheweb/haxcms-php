@@ -1,5 +1,6 @@
 <?php
 include_once dirname(__FILE__) . '/IamTenant.php';
+include_once dirname(__FILE__) . '/SingleSite.php';
 /**
  * HAXCMS - The worlds smallest, most nothing yet most empowering CMS.
  * Simply a tremendous CMS. The greatest.
@@ -1046,7 +1047,7 @@ class HAXCMS
     {
         $normalizedSiteName = trim((string) $siteName);
         $browseEndPoint = 'x/api/v1/files';
-        if ($normalizedSiteName !== '') {
+        if ($normalizedSiteName !== '' && !SingleSite::is($this, $normalizedSiteName)) {
           $browseEndPoint =
             $this->sitesDirectory .
             '/' .
@@ -1460,6 +1461,10 @@ class HAXCMS
             $site->maybeUpgradeLegacyBootstrap();
             return $site;
         } elseif ($create) {
+            // a HAXcms that holds one site never makes a second
+            if (SingleSite::refusal($this) !== null) {
+                return false;
+            }
             // attempt to create site
             return $this->createSite($name, $domain, null, $build);
         } elseif (isset($GLOBALS["HAXcmsInDocker"]) && $name == "html") {
@@ -3890,6 +3895,9 @@ class HAXCMS
       if (isset($_GET['siteName']) && $safe($_GET['siteName']) !== '') {
         return $safe($_GET['siteName']);
       }
+      if (SingleSite::name($this) !== '') {
+        return $safe(SingleSite::name($this));
+      }
       $base = '/' . trim((string) $this->basePath, '/');
       $base = ($base === '/') ? '/' : $base . '/';
       $prefixes = array($base . trim((string) $this->sitesDirectory, '/') . '/', $base . 'sites/');
@@ -4141,8 +4149,9 @@ class HAXCMS
           }
           return '';
         };
-        $multisiteUrlName = $extractSiteNameFromPath($refererPath);
-        $sitename = $multisiteUrlName;
+        $singleSiteName = SingleSite::name($this);
+        $multisiteUrlName = $singleSiteName === '' ? $extractSiteNameFromPath($refererPath) : '';
+        $sitename = $singleSiteName === '' ? $multisiteUrlName : $singleSiteName;
         // D6: single-site mode resolution mirroring Node connectionSettings.js
         // (179-196). In single-site mode the referer has no /_sites/<name>/
         // segment so $sitename is blank. Resolve from the single-site manifest
@@ -4313,6 +4322,12 @@ class HAXCMS
         $settings->appStore->headers = new stdClass();
         if ($includeRequestTokens) {
           $settings->appStore->headers->{'X-HAXCMS-Site-Token'} = $siteToken;
+        }
+        // one site at the web root: the editor's user menu links to the
+        // system's screens instead of a list of sites. Same as haxcms-nodejs.
+        if (SingleSite::isOn($this)) {
+          $settings->singleSite = true;
+          $settings->backLink = SingleSite::workbench($this) . '?admin=admin';
         }
         // HAXIAM specific endpoints - only add if HAXIAM mode is enabled
         if (isset($this->config->iam) && $this->config->iam) {
@@ -4589,6 +4604,10 @@ class HAXCMS
      * Deployment profile controls platform-level MCP defaults.
      */
     public function getDeploymentProfile() {
+      // one site, however the rest of config.json was filled in
+      if (SingleSite::isOn($this)) {
+        return 'single-site';
+      }
       if (!isset($this->config->deploymentProfile) || $this->config->deploymentProfile == '') {
         return 'single-site';
       }

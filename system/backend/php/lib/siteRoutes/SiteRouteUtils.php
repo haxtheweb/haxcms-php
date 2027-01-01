@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../SingleSite.php';
 include_once dirname(__FILE__) . '/../UnicodeTables.php';
 include_once dirname(__FILE__) . '/../CanonicalFormat.php';
 include_once dirname(__FILE__) . '/../HAXCMSApiMessageCodes.php';
@@ -209,7 +210,7 @@ class SiteRouteUtils
         if ($scriptDirectory == '.' || $scriptDirectory == '/') {
             $scriptDirectory = '';
         }
-        $scriptDirectory = rtrim($scriptDirectory, '/');
+        $scriptDirectory = SingleSite::withoutLink(rtrim($scriptDirectory, '/'));
         if ($scriptDirectory != '' && strpos($path, $scriptDirectory) === 0) {
             $path = substr($path, strlen($scriptDirectory));
         }
@@ -541,6 +542,9 @@ class SiteRouteUtils
             isset($GLOBALS['HAXCMS']->basePath)
         ) {
             $basePath = self::normalizeBasePath($GLOBALS['HAXCMS']->basePath);
+            if (SingleSite::is($GLOBALS['HAXCMS'], $siteName)) {
+                return $basePath;
+            }
             if (isset($GLOBALS['HAXCMS']->sitesDirectory) && $GLOBALS['HAXCMS']->sitesDirectory != '') {
                 $sitesDirectory = $GLOBALS['HAXCMS']->sitesDirectory;
             }

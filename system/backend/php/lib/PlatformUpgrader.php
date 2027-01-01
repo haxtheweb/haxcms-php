@@ -32,6 +32,7 @@ class HAXCMSPlatformUpgrader
     const PROTECTED_PATHS = array(
         '_config',
         '_sites',
+        '_site',
         '_published',
         '_archived',
         'config',

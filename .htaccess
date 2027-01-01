@@ -92,6 +92,28 @@ DirectoryIndex index.php index.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^system/api/v1/(.*)$ system/api/v1/index.php [L]
 
+  # One site at the web root ("singleSite" in _config/config.json,
+  # haxtheweb/issues#2910). HAXcms keeps the link _site pointing at the site's
+  # folder; while it is there, every address is the site's, and its own
+  # .htaccess decides from there on. HAXcms keeps its API, the workbench page,
+  # the installer, finished downloads, and what a certificate authority asks
+  # for. Without the link nothing here applies.
+  RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+  RewriteRule ^(.*)$ - [E=HAXCMS_BASE:%1]
+  RewriteCond %{DOCUMENT_ROOT}%{ENV:HAXCMS_BASE}_site/site.json -f
+  RewriteRule ^ - [E=HAXCMS_ONE:%{DOCUMENT_ROOT}%{ENV:HAXCMS_BASE}_site]
+  # the same for a HAXcms served through an Alias
+  RewriteCond %{CONTEXT_PREFIX} .
+  RewriteCond %{CONTEXT_DOCUMENT_ROOT}/_site/site.json -f
+  RewriteRule ^ - [E=HAXCMS_ONE:%{CONTEXT_DOCUMENT_ROOT}/_site]
+  # a folder of the site without its closing slash: never send its real place
+  RewriteCond %{ENV:HAXCMS_ONE} .
+  RewriteCond %{ENV:HAXCMS_ONE}/$1 -d
+  RewriteRule ^([^_].*[^/])$ _site/$1/ [L]
+  RewriteCond %{ENV:HAXCMS_ONE} .
+  RewriteCond $1 !^(system/(api|workbench)(\.php|/|$)|_(site|sites|config|published|archived)(/|$)|published/[^/]+\.[a-z0-9]+$|(install|haxcms-jwt)\.php$|\.well-known/(acme-challenge|pki-validation)/)
+  RewriteRule ^(.*)$ _site/$1 [L]
+
   # Pass all requests not referring directly to files in the filesystem to
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

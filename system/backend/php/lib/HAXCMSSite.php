@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/SingleSite.php';
 // working with RSS
 include_once 'RSS.php';
 include_once dirname(__FILE__) . '/SiteRedirects.php';
@@ -1564,6 +1565,10 @@ class HAXCMSSite
      */
     private function getDefaultSiteBasePath()
     {
+      // the one site of a HAXcms is where HAXcms is (SingleSite)
+      if (SingleSite::is($GLOBALS['HAXCMS'], $this->manifest->metadata->site->name)) {
+        return $GLOBALS['HAXCMS']->basePath;
+      }
       $basePath = '/';
       if (isset($this->basePath) && is_string($this->basePath) && $this->basePath != '') {
         $basePath = $this->basePath;
@@ -3622,7 +3627,7 @@ class HAXCMSSite
       if ($scriptDirectory == '.' || $scriptDirectory == '/') {
         $scriptDirectory = '';
       }
-      $scriptDirectory = rtrim($scriptDirectory, '/');
+      $scriptDirectory = SingleSite::withoutLink(rtrim($scriptDirectory, '/'));
       if ($scriptDirectory != '' && strpos($requestPath, $scriptDirectory) === 0) {
         $requestPath = substr($requestPath, strlen($scriptDirectory));
       }
@@ -3861,6 +3866,17 @@ class HAXCMSSite
       $relativePath = $this->getRequestRelativePath();
       if (strpos($relativePath, '/x/') === 0) {
         return false;
+      }
+      // the one site of a HAXcms has one address, never the one of its folder
+      $canonical = SingleSite::canonicalUri(
+        $GLOBALS['HAXCMS'],
+        isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '',
+        isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET'
+      );
+      if ($canonical !== '') {
+        header('Cache-Control: no-cache');
+        header('Location: ' . $canonical, true, 301);
+        return true;
       }
       if (trim($relativePath, '/') === 'llms-full.txt') {
         return $this->respondWithLlmsFull();

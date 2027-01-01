@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../SingleSite.php';
 /**
  * What ctx->sites reads (spec/13 section 4a; haxtheweb/issues#1210): the sites of this HAXcms, for a system plugin
  * with the sites:read capability. Reading only. The engine checks the capability and decides which fields a plugin
@@ -68,8 +69,8 @@ class HAXCMSPluginSites
         $root = rtrim($root, '/') . '/' . $haxcms->sitesDirectory;
         $names = [$name];
         if ($name === null) {
-            // a single site has no sites folder: nothing to read across
-            $names = is_dir($root) ? (scandir($root) ?: []) : [];
+            // a HAXcms with one site has nothing to read across
+            $names = \SingleSite::name($haxcms) === '' && is_dir($root) ? (scandir($root) ?: []) : [];
         }
         $out = [];
         foreach ($names as $folderName) {
@@ -84,7 +85,7 @@ class HAXCMSPluginSites
             }
             $out[] = [
                 'name' => $folderName,
-                'path' => $haxcms->basePath . $haxcms->sitesDirectory . "/$folderName/",
+                'path' => \SingleSite::sitePath($haxcms, $folderName),
                 'url' => self::publicUrl($site, $folderName),
                 'folder' => $folder,
                 'site' => $site,

@@ -22,6 +22,9 @@ if (
     header('Location: ' . ($installBase === '' ? '' : $installBase) . '/install.php');
     exit;
 }
+// The workbench of a HAXcms that holds one site is at system/workbench/, which
+// runs this file (haxtheweb/issues#2910).
+$isWorkbenchAddress = defined('HAXCMS_WORKBENCH');
 // CSP to prevent click-jacking on login page
 header("Content-Security-Policy: frame-ancestors 'none'");
 // Security (SEC-SESSION): this page may embed a per-user access JWT via appSettings.jwt
@@ -51,6 +54,29 @@ if ($indexUserConfigPhpPath === '' || !file_exists($indexUserConfigPhpPath)) {
     exit;
 }
 include_once $indexUserConfigPhpPath;
+// One site at the web root (SingleSite): this page is the site's. The web
+// server normally runs the site's own index.php; it comes here while its link
+// to the site is missing (a new container, a renamed site), or when it has no
+// rule for it.
+$singleSiteName = SingleSite::name($HAXCMS);
+if ($singleSiteName !== '' && !$isWorkbenchAddress) {
+    if ($haxcmsSiteLinkMoved && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+        header('Cache-Control: no-store');
+        header('Location: /' . ltrim((string) ($_SERVER['REQUEST_URI'] ?? '/'), '/'), true, 302);
+        exit;
+    }
+    header_remove('Content-Security-Policy');
+    header_remove('Cache-Control');
+    header_remove('Pragma');
+    chdir(HAXCMS_ROOT . '/' . $HAXCMS->sitesDirectory . '/' . $singleSiteName);
+    include './index.php';
+    exit;
+}
+if ($singleSiteName === '' && $isWorkbenchAddress) {
+    header('Cache-Control: no-store');
+    header('Location: ' . $HAXCMS->basePath, true, 302);
+    exit;
+}
 // DRAFT plugin platform (haxtheweb/issues#3356, mirrors haxcms-nodejs#138): /.well-known/<reserved name> for a
 // plugin's x-hax-well-known operation. A missing file reaches this script (the .htaccess catch-all, nginx try_files).
 if (getenv('HAXCMS_PLUGINS') !== 'off' && strpos((string) ($_SERVER['REQUEST_URI'] ?? ''), '/.well-known/') !== false) {
@@ -103,6 +129,7 @@ if (
 // no page for answers 404 (haxcms-nodejs does the same, lib/dashboardRoutes.js).
 include_once __DIR__ . '/system/backend/php/lib/HAXCMSDashboardRoutes.php';
 if (
+    !$isWorkbenchAddress &&
     isset($_SERVER['REQUEST_URI']) &&
     !HAXCMSDashboardRoutes::isDashboardRoute(
         (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),
@@ -586,7 +613,7 @@ $dashboardModulepreload = HAXCMSDashboardPreload::render(
       }
     }, 4000);
     </script>
-    <app-hax token="<?php print $HAXCMS->getRequestToken(); ?>" base-path="<?php print $HAXCMS->basePath; ?>" <?php print $HAXCMS->siteListing->attr; ?>>
+    <app-hax token="<?php print $HAXCMS->getRequestToken(); ?>" base-path="<?php print $HAXCMS->basePath; ?>"<?php if ($isWorkbenchAddress) { print ' single-site="' . $HAXCMS->basePath . '"'; } ?> <?php print $HAXCMS->siteListing->attr; ?>>
       <?php print $HAXCMS->siteListing->slot; ?>
     </app-hax>
     <script>window.__appCDN="<?php print $HAXCMS->getCDNForDynamic();?>";window.HAXCMSContext="php";window.__appForceUpgrade=true;</script>

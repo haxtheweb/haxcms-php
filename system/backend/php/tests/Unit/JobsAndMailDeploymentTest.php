@@ -126,7 +126,7 @@ class FxPostPlugin {
         if (!$at['core']) {
             return '';
         }
-        $multi = $this->workDir . '/haxcms/_config';
+        $multi = (isset($at['one']) ? $at['one'] : $this->workDir . '/haxcms') . '/_config';
         return is_dir($multi) ? $multi : $this->workDir . '/iam/users/bto108/_config';
     }
 
@@ -270,7 +270,7 @@ class FxPostPlugin {
         $answer = $this->get($at, $at['base'] . 'two?fresh=2', 'GET', self::EDITOR);
         $this->assertSame(200, $answer['status']);
         $this->assertStringContainsString('body of two', $answer['body']);
-        $this->assertMail(array('https://hax.example.edu/web/sites/demo/two/child'));
+        $this->assertMail(array('https://hax.example.edu/web/' . (isset($at['one']) ? '' : 'sites/demo/') . 'two/child'));
         $this->waitForTheRun($config);
         $this->assertTrue($this->jobs($config)[$keys[1]]['ok']);
         $this->assertGreaterThan(microtime(true) * 1000, $this->jobs($config)[$keys[1]]['next']);

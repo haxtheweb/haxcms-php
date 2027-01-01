@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/SingleSite.php';
 include_once "JSONOutlineSchemaItem.php";
 include_once "SanitizeContent.php";
 include_once dirname(__FILE__) . "/ClientErrorMessage.php";
@@ -766,6 +767,9 @@ class Operations {
    * Build source URL for a site template payload.
    */
   private function getTemplateSourceUrl($siteName) {
+    if (SingleSite::is($GLOBALS['HAXCMS'], $siteName)) {
+      return $GLOBALS['HAXCMS']->basePath;
+    }
     $basePath = $GLOBALS['HAXCMS']->basePath;
     if (!is_string($basePath) || $basePath === '') {
       $basePath = '/';
@@ -1109,6 +1113,9 @@ class Operations {
   private function buildSiteFileUrl($site, $relativeFilePath) {
     $normalizedRelativePath = ltrim($this->normalizeFilePathValue($relativeFilePath), '/');
     $fullUrl = '/' . $normalizedRelativePath;
+    if (SingleSite::is($GLOBALS['HAXCMS'], $site->manifest->metadata->site->name)) {
+      return $GLOBALS['HAXCMS']->basePath . $normalizedRelativePath;
+    }
     if ($this->isSiteInMultisiteContext($site)) {
       $fullUrl = $GLOBALS['HAXCMS']->basePath .
         $GLOBALS['HAXCMS']->sitesDirectory .

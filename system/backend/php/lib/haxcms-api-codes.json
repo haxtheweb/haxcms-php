@@ -524,7 +524,10 @@
     {
       "code": "SITE_CREATE_FAILED",
       "en": "Unable to create the site.",
-      "match": ["unable to create site"]
+      "match": [
+        "unable to create site",
+        "this haxcms holds one site, and it already has it"
+      ]
     },
     {
       "code": "SITE_THEME_INVALID",

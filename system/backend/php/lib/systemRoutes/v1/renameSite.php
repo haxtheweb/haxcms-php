@@ -43,7 +43,7 @@ return function ($context) {
         $send(200, array(
             'name' => $result['name'],
             'previousName' => $result['previousName'],
-            'location' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $result['name'] . '/',
+            'location' => SingleSite::sitePath($haxcms, $result['name']),
             'redirect' => $result['redirect'],
             'notices' => $result['notices'],
             'detail' => 'Site address changed',

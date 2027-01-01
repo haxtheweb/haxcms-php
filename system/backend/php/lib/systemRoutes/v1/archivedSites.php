@@ -158,6 +158,10 @@ if (!class_exists('ArchivedSites')) {
             if ($found === null) {
                 return array(404, array('message' => 'Site not found'));
             }
+            $refusal = SingleSite::refusal($GLOBALS['HAXCMS']);
+            if ($refusal !== null) {
+                return array($refusal['__failed']['status'], array('message' => $refusal['__failed']['message']));
+            }
             list($archivedName, $source, $manifest) = $found;
             $name = self::folderName(
                 (isset($manifest->metadata->site->name) && is_string($manifest->metadata->site->name)) ? $manifest->metadata->site->name : ''
