@@ -76,6 +76,10 @@ class HAXCMS
     // (behave as a static site: no backend request, no editor). A host that
     // can never edit, such as a HAXiam open or vanity host, sets "published".
     public $frontEndContext = 'php';
+    // Where people sign in when it isn't here: a HAXiam's public and vanity
+    // hosts are "published", and its IAM class sets this to the campus
+    // sign-in page (haxtheweb/issues#2345)
+    public $signInAddress = '';
     /**
      * Establish defaults for HAXCMS
      */
@@ -2522,11 +2526,6 @@ class HAXCMS
       return false;
     }
     /**
-     * True when the request identifies (or tries to identify) a user: an
-     * Authorization header, a HAXcms request token header, or the refresh
-     * cookie. Mirrors NodeJS src/lib/responseCache.js requestCarriesCredentials.
-     */
-    /**
      * The front-end context a site page prints as globalThis.HAXCMSContext.
      * Only "php" and "published" are allowed; anything else is "php", the
      * long-standing default, so a bad value can never inject script.
@@ -2536,6 +2535,30 @@ class HAXCMS
         $context = is_string($this->frontEndContext) ? $this->frontEndContext : '';
         return in_array($context, array('php', 'published'), true) ? $context : 'php';
     }
+    /**
+     * The sign-in page a site's "Log in" link opens, with the way back to this
+     * site, or '' when people sign in on the site itself. The same for every
+     * visitor, so a page that prints it can be cached.
+     */
+    public function getSiteSignInUrl($siteName)
+    {
+        $tenant = $this->getIAMRootTenantUserName();
+        if (
+            $tenant === null ||
+            !is_string($siteName) ||
+            preg_match('/^[A-Za-z0-9._-]+$/D', $siteName) !== 1 ||
+            !is_string($this->signInAddress) ||
+            preg_match('#^https?://[A-Za-z0-9.:-]+/[A-Za-z0-9./_-]*$#D', $this->signInAddress) !== 1
+        ) {
+            return '';
+        }
+        return $this->signInAddress . '?return=' . rawurlencode('/' . $tenant . '/sites/' . $siteName . '/');
+    }
+    /**
+     * True when the request identifies (or tries to identify) a user: an
+     * Authorization header, a HAXcms request token header, or the refresh
+     * cookie. Mirrors NodeJS src/lib/responseCache.js requestCarriesCredentials.
+     */
     public static function requestCarriesCredentials()
     {
         $headers = array(

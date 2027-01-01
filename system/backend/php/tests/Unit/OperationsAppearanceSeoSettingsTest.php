@@ -586,6 +586,23 @@ class OperationsAppearanceSeoSettingsTest extends TestCase
         $this->assertFalse($this->persisted()->metadata->site->settings->attribution);
     }
 
+    // "Show a login link" is opt in (haxtheweb/issues#2345). Parity:
+    // haxcms-nodejs test/unit/save-settings-routes.test.cjs.
+    public function testSeoLoginLinkTurnsOnAndOffAndIsLeftAloneWhenNotSent(): void
+    {
+        $save = function (array $form) {
+            $this->ops->params = array('site_token' => 'good', 'site' => array('name' => $this->siteName)) + $form;
+            $this->ops->saveSeoSettings();
+            $settings = $this->persisted()->metadata->site->settings ?? new stdClass();
+            return $settings->loginLink ?? null;
+        };
+        $this->assertNull($save(array('seo' => array('gaID' => ''))));
+        $this->assertTrue($save(array('seo' => array('loginLink' => true))));
+        $this->assertTrue($save(array('seo' => array('gaID' => ''))));
+        $this->assertFalse($save(array('manifest' => array('seo' => array('manifest.metadata.site.settings.loginLink' => 'false')))));
+        $this->assertFalse($save(array('seo' => array('loginLink' => 'maybe'))));
+    }
+
     public function testSeoAttributionStaysOnWhileTheSiteHoldsALineage(): void
     {
         require_once __DIR__ . '/../../lib/HAXCMSLineage.php';
