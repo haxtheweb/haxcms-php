@@ -602,6 +602,7 @@
     "HAXCMSKeyboardShortcutsManager",
     "HAXCMSLearnerProgressInstance",
     "HAXCMSSavedViews",
+    "HAXCMSSignIn",
     "HAXCMSSiteApi",
     "HAXCMSToast",
     "HAXCMSTrackingLens",
