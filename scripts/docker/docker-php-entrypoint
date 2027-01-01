@@ -6,7 +6,20 @@ if [ "${1#-}" != "$1" ]; then
 	set -- apache2-foreground "$@"
 fi
 
+# _config is kept outside the web root; /var/www/html/_config is a link to it.
+# Code mounted over /var/www/html for development comes without that link (and
+# often with a _config of its own, which is then used as it is).
+if [ ! -e /var/www/html/_config ] && [ ! -L /var/www/html/_config ]; then
+	ln -s /var/lib/haxcms/_config /var/www/html/_config
+fi
+
 echo "updating permissions"
-find /var/www/html -not -user www-data -execdir chown www-data:www-data {} \+
+find /var/www/html /var/lib/haxcms -not -user www-data -execdir chown -h www-data:www-data {} \+
+
+# the first start of a container that was given an account sets HAXcms up
+if [ "$1" = "apache2-foreground" ]; then
+	setpriv --reuid=www-data --regid=www-data --init-groups \
+		env HOME=/var/www php /var/www/html/scripts/docker/first-start.php
+fi
 
 exec "$@"
