@@ -92,7 +92,7 @@ class HAXCMSJobKinds
                 $ctx->step('collect');
                 $format = is_array($input) && isset($input['format']) ? (string) $input['format'] : '';
                 if (!in_array($format, self::EXPORT_FORMATS, true)) {
-                    throw new HAXCMSJobError('This export format is not supported.');
+                    throw new HAXCMSJobError('Unsupported export format "' . $format . '"');
                 }
                 $siteName = is_array($input) && isset($input['siteName']) ? (string) $input['siteName'] : '';
                 $site = $siteName !== '' ? $GLOBALS['HAXCMS']->loadSite($siteName) : null;

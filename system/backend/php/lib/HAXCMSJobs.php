@@ -25,6 +25,7 @@
  *   without FPM it runs inside the request that started it.
  */
 include_once dirname(__FILE__) . '/EntityRegistry.php';
+include_once dirname(__FILE__) . '/HAXCMSApiMessageCodes.php';
 include_once dirname(__FILE__) . '/ConfigStorage.php';
 include_once dirname(__FILE__) . '/SiteWriteLock.php';
 
@@ -252,6 +253,8 @@ class HAXCMSJobs
     /** The job as a client sees it: no owner, input or heartbeat. */
     public static function view($id, $record)
     {
+        // what the error is in every language: the shared code of its message
+        $found = isset($record['error']) ? HAXCMSApiMessageCodes::match($record['error']) : null;
         return array(
             'id' => $id,
             'kind' => $record['kind'],
@@ -261,6 +264,7 @@ class HAXCMSJobs
             'progress' => isset($record['progress']) ? $record['progress'] : null,
             'result' => isset($record['result']) ? $record['result'] : null,
             'error' => isset($record['error']) ? $record['error'] : null,
+        ) + ($found ? array('errorCode' => $found['code'], 'errorParams' => (object) $found['params']) : array()) + array(
             'cancelRequested' => isset($record['cancelRequested']) && $record['cancelRequested'] === true,
             'createdAt' => $record['createdAt'],
             'startedAt' => isset($record['startedAt']) ? $record['startedAt'] : null,

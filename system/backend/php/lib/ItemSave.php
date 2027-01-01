@@ -116,7 +116,7 @@ class ItemSave
             return 'A page title is required';
         }
         if ($kind === 'slug' && $text === '') {
-            return "slug can't be blank";
+            return "The address can't be blank";
         }
         if ($kind === 'image' && $text !== '' && SanitizeContent::sanitizeURLValue($value, '') === '') {
             return 'image must be a file path or web address';
@@ -151,7 +151,7 @@ class ItemSave
             $byId[$item->id] = $item;
         }
         if (!is_string($parent) || !isset($byId[$parent])) {
-            throw new ItemSaveException(400, 'parent must be a page in this site', 'parent');
+            throw new ItemSaveException(400, 'The parent page must be a page in this site', 'parent');
         }
         $seen = array();
         $id = $parent;
@@ -201,7 +201,7 @@ class ItemSave
                 $order = (int) $order;
             }
             if (!is_int($order) || $order < 0) {
-                throw new ItemSaveException(400, 'order must be a whole number, 0 or more', 'order');
+                throw new ItemSaveException(400, 'The position must be a whole number, 0 or more', 'order');
             }
             $move['order'] = $order;
             if (!$moved) {
@@ -267,7 +267,7 @@ class ItemSave
             if ($field['kind'] === 'slug') {
                 $slug = call_user_func($cleanSlug, $value);
                 if ($slug === '') {
-                    throw new ItemSaveException(400, "slug can't be blank", $name);
+                    throw new ItemSaveException(400, "The address can't be blank", $name);
                 }
                 self::checkSlug($items, $page, $slug);
             }
