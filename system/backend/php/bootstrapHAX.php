@@ -91,6 +91,8 @@ if (file_exists($here . '/../../_iamConfig/HAXcmsConfig.php')) {
         include_once $here . '/../../_iamConfig/HAXcmsConfig.php';
     }
 }
+// one site at the web root: the web server's link to it (haxtheweb/issues#2910)
+$haxcmsSiteLinkMoved = SingleSite::link($HAXCMS);
 // scheduled jobs that are due run once this request is answered (haxtheweb/issues#3581)
 include_once __DIR__ . '/lib/HAXCMSScheduler.php';
 HAXCMSScheduler::watch($HAXCMS);

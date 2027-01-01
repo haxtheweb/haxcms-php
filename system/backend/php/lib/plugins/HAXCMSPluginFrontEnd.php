@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/../SingleSite.php';
 /**
  * Plugin front-end delivery (haxcms-plugins spec/07 8.3): what enabled plugins add to the editor and pages, merged
  * into payloads core already serves. The engine's frontEnd() computes the lists; this supplies the site's absolute
@@ -22,7 +23,7 @@ class HAXCMSPluginFrontEnd
         $base = '/' . trim((string) ($haxcms->basePath ?: '/'), '/') . '/';
         $base = $base === '//' ? '/' : $base;
         $name = trim((string) $siteName);
-        if ($name !== '') {
+        if ($name !== '' && !\SingleSite::is($haxcms, $name)) {
             $base .= $haxcms->sitesDirectory . '/' . rawurlencode($name) . '/';
         }
         return $protocol . '://' . $haxcms->domain . $base;

@@ -12,6 +12,10 @@ trait OperationsRouteCloneSite {
           )
         );
       }
+      $refusal = SingleSite::refusal($GLOBALS['HAXCMS']);
+      if ($refusal !== null) {
+        return $refusal;
+      }
       $site = $GLOBALS['HAXCMS']->loadSite($this->params['site']['name']);
       $siteDirectoryPath = $site->directory . '/' . $site->manifest->metadata->site->name;
       $originalSiteName = $site->manifest->metadata->site->name;

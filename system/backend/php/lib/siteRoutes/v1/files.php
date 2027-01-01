@@ -75,11 +75,7 @@ if (!function_exists('haxcmsBuildFileRecord')) {
             isset($GLOBALS['HAXCMS']->sitesDirectory) &&
             isset($site->manifest->metadata->site->name)
         ) {
-            $baseFileUrl =
-                SiteRouteUtils::normalizeBasePath($GLOBALS['HAXCMS']->basePath) .
-                $GLOBALS['HAXCMS']->sitesDirectory . '/' .
-                $site->manifest->metadata->site->name . '/' .
-                $apiPath;
+            $baseFileUrl = FilesDataStore::buildBaseFileUrl($site, $apiPath);
         }
         $dateCreated = 0;
         if (isset($file['stats']) && is_array($file['stats']) && isset($file['stats']['mtime'])) {

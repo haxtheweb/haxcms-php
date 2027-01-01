@@ -38,6 +38,10 @@ trait OperationsRouteCreateSite {
   }
   public function createSite() {
     if ($this->hasValidCreateSiteRequestToken() && $this->hasValidCreateSiteUserToken()) {
+      $refusal = SingleSite::refusal($GLOBALS['HAXCMS']);
+      if ($refusal !== null) {
+        return $refusal;
+      }
       // the site to make is an object, and build, when sent, is one too: any
       // other shape is answered 400 before anything is made (same in
       // haxcms-nodejs createSite)
@@ -275,11 +279,7 @@ trait OperationsRouteCreateSite {
       $schema->id = $site->manifest->id;
       $schema->title = $name;
       $schema->location =
-          $GLOBALS['HAXCMS']->basePath .
-          $GLOBALS['HAXCMS']->sitesDirectory .
-          '/' .
-          $site->manifest->metadata->site->name .
-          '/index.html';
+          SingleSite::sitePath($GLOBALS['HAXCMS'], $site->manifest->metadata->site->name) . 'index.html';
       $schema->slug = $schema->location;
       $schema->metadata->site = new stdClass();
       $schema->metadata->theme = new stdClass();

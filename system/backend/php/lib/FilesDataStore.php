@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/SingleSite.php';
 include_once dirname(__FILE__) . '/CanonicalFormat.php';
 include_once dirname(__FILE__) . '/EntityRegistry.php';
 /**
@@ -678,6 +679,9 @@ class FilesDataStore
             $basePath = '/';
             if (isset($GLOBALS['HAXCMS']->basePath)) {
                 $basePath = SiteRouteUtils::normalizeBasePath($GLOBALS['HAXCMS']->basePath);
+            }
+            if (SingleSite::is($GLOBALS['HAXCMS'], $site->manifest->metadata->site->name)) {
+                return $basePath . $apiPath;
             }
             return $basePath .
                 $GLOBALS['HAXCMS']->sitesDirectory . '/' .

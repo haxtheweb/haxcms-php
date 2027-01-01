@@ -1066,6 +1066,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /system/api/v1/sites/{siteName}:
     parameters:
       - $ref: "#/components/parameters/SiteName"
@@ -1135,6 +1137,8 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /system/api/v1/sites/{siteName}/archive:
     parameters:
       - $ref: "#/components/parameters/SiteName"

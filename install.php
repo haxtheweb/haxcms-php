@@ -12,7 +12,7 @@
 //   4. Start HAXcms          — credentials, community links, -> index.php
 //
 // State file: _config/tmp/.install-state.json
-//   { "step": 1|2|3|4, "language": "<code>", "username": "<chosen>" }
+//   { "step": 1|2|3|4, "language": "<code>", "username": "<chosen>", "sites": "many"|"one" }
 //   Deleted on successful step 4.
 //
 // Endpoints:
@@ -23,7 +23,8 @@
 //
 // Hosting-provider automation (e.g. Reclaim Cloud / haxcms-jps) may POST
 // toStep=4 with user + pass + install_token to skip the interactive wizard
-// (and email, optional, as the wizard sends it).
+// (and email, optional, as the wizard sends it, and sites: "one" for a HAXcms
+// that holds one site at its own address, haxtheweb/issues#2910).
 // The credential override is honored ONLY when a pre-dropped
 // _config/_installtoken.txt (legacy: _installtoken.txt at the root) file
 // matches the POSTed install_token (timing-safe hash_equals). Without
@@ -311,6 +312,9 @@ if (!function_exists('haxcmsInstallerReadState')) {
     if (isset($decoded['username']) && is_string($decoded['username'])) {
       $state['username'] = $decoded['username'];
     }
+    if (isset($decoded['sites'])) {
+      $state['sites'] = haxcmsInstallerSanitizeSites($decoded['sites']);
+    }
     return $state;
   }
 }
@@ -323,6 +327,7 @@ if (!function_exists('haxcmsInstallerWriteState')) {
       'step' => isset($state['step']) ? (int) $state['step'] : 1,
       'language' => isset($state['language']) ? $state['language'] : 'en',
       'username' => isset($state['username']) ? $state['username'] : 'admin',
+      'sites' => isset($state['sites']) ? $state['sites'] : 'many',
     );
     file_put_contents($stateFilePath, json_encode($payload), LOCK_EX);
   }
@@ -353,6 +358,14 @@ if (!function_exists('haxcmsInstallerSanitizeUsername')) {
     // the PHP string literal and took the site down.
     $clean = substr(preg_replace('/[^A-Za-z0-9_.-]/', '', trim($value)), 0, 64);
     return $clean !== '' ? $clean : 'admin';
+  }
+}
+
+if (!function_exists('haxcmsInstallerSanitizeSites')) {
+  // one site at the address of HAXcms, or many (the default)
+  function haxcmsInstallerSanitizeSites($value)
+  {
+    return $value === 'one' ? 'one' : 'many';
   }
 }
 
@@ -436,6 +449,7 @@ if (!function_exists('haxcmsInstallerBuildStateResponse')) {
         'step' => 3,
         'language' => $language,
         'username' => $username,
+        'sites' => isset($state['sites']) ? $state['sites'] : 'many',
       );
     }
 
@@ -480,7 +494,8 @@ if (!function_exists('haxcmsInstallerRunInstallBlock')) {
     $pass,
     $passwordWasGenerated,
     &$failed,
-    &$failedMessages
+    &$failedMessages,
+    $sites = 'many'
   ) {
     // --- _config directory (create if missing) ---
     if (!is_dir(__DIR__ . '/_config')) {
@@ -532,6 +547,14 @@ if (!function_exists('haxcmsInstallerRunInstallBlock')) {
             $configJson['localization']['defaultLanguage'] = $canonicalLanguage !== null ? $canonicalLanguage : $selectedLanguage;
             file_put_contents($configJsonPath, json_encode($configJson, JSON_PRETTY_PRINT) . PHP_EOL, LOCK_EX);
           }
+        }
+        // one site at the address of HAXcms (SingleSite). Read again as
+        // objects, so an empty "themes": {} stays one
+        $configJson = json_decode((string) @file_get_contents($configJsonPath));
+        if ($sites === 'one' && is_object($configJson) && !isset($configJson->singleSite)) {
+          $configJson->singleSite = true;
+          $configJson->deploymentProfile = 'single-site';
+          file_put_contents($configJsonPath, json_encode($configJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL, LOCK_EX);
         }
       }
 
@@ -785,6 +808,8 @@ if ($op === 'advance') {
     $username = haxcmsInstallerSanitizeUsername($postData['username']);
   }
 
+  $sites = haxcmsInstallerSanitizeSites(isset($postData['sites']) ? $postData['sites'] : '');
+
   $email = '';
   if (isset($postData['email']) && is_string($postData['email'])) {
     $email = trim($postData['email']);
@@ -829,6 +854,7 @@ if ($op === 'advance') {
     'step' => $toStep,
     'language' => $language,
     'username' => $username,
+    'sites' => $sites,
   );
   haxcmsInstallerWriteState($newState);
 
@@ -875,7 +901,8 @@ if ($op === 'advance') {
         $pass,
         $passwordWasGenerated,
         $failed,
-        $failedMessages
+        $failedMessages,
+        $sites
       );
     }
 

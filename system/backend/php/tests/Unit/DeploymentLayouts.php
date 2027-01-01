@@ -123,6 +123,35 @@ trait DeploymentLayouts
     }
 
     /**
+     * A HAXcms that holds one site, "demo", at its own address ("singleSite"
+     * in config.json, haxtheweb/issues#2910).
+     */
+    private function makeOneSite(string $root, string $basePath): array
+    {
+        $repo = $this->repoRoot();
+        $this->makeCore($root);
+        // copies, so each finds this HAXcms and not the checkout
+        unlink($root . '/system/workbench');
+        mkdir($root . '/system/workbench');
+        unlink($root . '/system/api.php');
+        foreach (array('system/workbench/index.php', 'system/api.php', 'system/.htaccess') as $file) {
+            copy($repo . '/' . $file, $root . '/' . $file);
+        }
+        copy($repo . '/index.php', $root . '/index.php');
+        foreach (array('_sites', '_archived', '_published') as $folder) {
+            mkdir($root . '/' . $folder);
+        }
+        symlink('./_sites', $root . '/sites');
+        file_put_contents($root . '/_config/config.json', json_encode(array('singleSite' => true)));
+        file_put_contents($root . '/_config/config.php', "<?php\n\$HAXCMS->basePath = " . var_export($basePath, true) . ";\n" .
+            "\$HAXCMS->privateKey = 'a';\n\$HAXCMS->refreshPrivateKey = 'b';\n\$HAXCMS->superUser->name = 'jo';\n\$HAXCMS->superUser->password = 'c';\n");
+        $site = $root . '/_sites/demo';
+        $this->makeSite($site);
+        symlink('_sites/demo', $root . '/_site');
+        return array($root, $site);
+    }
+
+    /**
      * The layout haxtheweb/haxiam's IAM::liberate() creates for a user, with
      * _iamConfig/HAXcmsConfig.php reduced to the part that sets the base path
      * (from haxiam system/boilerplate/systemsetup/HAXcmsConfig.php).

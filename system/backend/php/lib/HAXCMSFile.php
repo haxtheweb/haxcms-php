@@ -842,6 +842,7 @@ class HAXCMSFile
             }
             else {
               $pathPart = $HAXCMS->sitesDirectory . '/' . $site->manifest->metadata->site->name . '/files/';
+              $urlPart = substr(SingleSite::sitePath($HAXCMS, $site->manifest->metadata->site->name), strlen($HAXCMS->basePath)) . 'files/';
             }
             // optional subfolder under files/ (e.g. 'decks/mydeck') so callers
             // like importPptxDeck can target a nested collection while still
@@ -964,7 +965,7 @@ class HAXCMSFile
                             'path' => 'files/' . $subfolderPart . $name,
                             'fullUrl' =>
                                 $HAXCMS->basePath .
-                                $pathPart .
+                                (isset($urlPart) ? $urlPart . $subfolderPart : $pathPart) .
                                 $name,
                             'url' => 'files/' . $subfolderPart . $name,
                             'type' => $storedMimeType,
@@ -979,7 +980,7 @@ class HAXCMSFile
                             'path' => 'files/' . $subfolderPart . $name,
                             'fullUrl' =>
                                 $HAXCMS->basePath .
-                                $pathPart .
+                                (isset($urlPart) ? $urlPart . $subfolderPart : $pathPart) .
                                 $name,
                             'url' => 'files/' . $subfolderPart . $name,
                             'type' => $storedMimeType,

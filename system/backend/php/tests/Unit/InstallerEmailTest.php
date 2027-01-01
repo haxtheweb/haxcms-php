@@ -249,4 +249,28 @@ include $_SERVER["SCRIPT_FILENAME"];
         $kept = json_decode(file_get_contents($this->root . '/_config/settings/accountEmail.json'), true);
         $this->assertSame(array('jo' => array('suggested' => 'jo@example.test')), $kept['accounts']);
     }
+
+    // ---------- one site, or many (haxtheweb/issues#2910) ----------
+
+    public function testOneSiteIsChosenHere(): void
+    {
+        $this->notInstalled('/');
+        // what was picked is there again after a reload
+        $this->request('install.php?op=advance', 'POST', array('toStep' => 3, 'language' => 'en', 'username' => 'jo', 'sites' => 'one'));
+        $this->assertSame('one', $this->request('install.php?op=state')['sites']);
+
+        $this->assertSame(4, $this->install(array('sites' => 'one'))['step']);
+        $config = json_decode(file_get_contents($this->root . '/_config/config.json'));
+        $this->assertTrue($config->singleSite);
+        $this->assertSame('single-site', $config->deploymentProfile);
+    }
+
+    public function testManySitesUnlessSaidOtherwise(): void
+    {
+        $this->notInstalled('/');
+        $this->assertSame(4, $this->install(array('sites' => 'something'))['step']);
+        $config = json_decode(file_get_contents($this->root . '/_config/config.json'));
+        $this->assertObjectNotHasProperty('singleSite', $config);
+        $this->assertSame('self-hosted-multi-site', $config->deploymentProfile);
+    }
 }

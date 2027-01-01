@@ -1,4 +1,5 @@
 <?php
+include_once dirname(__FILE__) . '/SingleSite.php';
 /**
  * A site's address (haxtheweb/issues#3548): changing the folder and machine
  * name a live site is served from, and what the old address answers after.
@@ -79,7 +80,7 @@ class SiteAddress
     public static function isRenameEnabled($haxcms)
     {
         // one site at the web root (Docker, or a site.json beside HAXcms)
-        if (isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')) {
+        if (SingleSite::isOn($haxcms) || isset($GLOBALS['HAXcmsInDocker']) || is_file(HAXCMS_ROOT . '/site.json')) {
             return false;
         }
         $config = isset($haxcms->config) && is_object($haxcms->config) ? $haxcms->config : new stdClass();

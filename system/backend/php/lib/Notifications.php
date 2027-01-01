@@ -777,7 +777,7 @@ if (!class_exists('Notifications')) {
                     'dismiss' => 'snooze',
                     'action' => array(
                         'type' => 'link',
-                        'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/',
+                        'href' => SingleSite::sitePath($haxcms, $name),
                     ),
                 );
             }
@@ -818,7 +818,7 @@ if (!class_exists('Notifications')) {
                     'dismiss' => 'snooze',
                     'action' => array(
                         'type' => 'link',
-                        'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/?admin=reports-freshness',
+                        'href' => SingleSite::sitePath($haxcms, $name) . '?admin=reports-freshness',
                     ),
                 );
             }
@@ -911,7 +911,7 @@ if (!class_exists('Notifications')) {
                     'dismiss' => 'snooze',
                     'action' => array(
                         'type' => 'link',
-                        'href' => $haxcms->basePath . $haxcms->sitesDirectory . '/' . $name . '/?admin=reports-links',
+                        'href' => SingleSite::sitePath($haxcms, $name) . '?admin=reports-links',
                     ),
                 );
             }

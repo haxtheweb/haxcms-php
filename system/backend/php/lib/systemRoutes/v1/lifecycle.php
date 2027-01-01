@@ -92,11 +92,7 @@ return function ($context) {
                     $createdSite->metadata->site->name !== ''
                 ) {
                     $createdSite->slug =
-                        $GLOBALS['HAXCMS']->basePath .
-                        trim((string) $GLOBALS['HAXCMS']->sitesDirectory, '/') .
-                        '/' .
-                        $createdSite->metadata->site->name .
-                        '/';
+                        SingleSite::sitePath($GLOBALS['HAXCMS'], $createdSite->metadata->site->name);
                 }
                 if (!isset($response['id']) && isset($createdSite->id)) {
                     $response['id'] = $createdSite->id;
@@ -120,11 +116,7 @@ return function ($context) {
                     $createdSite->metadata->site->name !== ''
                 ) {
                     $response['link'] =
-                        $GLOBALS['HAXCMS']->basePath .
-                        $GLOBALS['HAXCMS']->sitesDirectory .
-                        '/' .
-                        $createdSite->metadata->site->name .
-                        '/';
+                        SingleSite::sitePath($GLOBALS['HAXCMS'], $createdSite->metadata->site->name);
                 }
             }
         }
@@ -167,6 +159,9 @@ return function ($context) {
                 $sitesDirectory = isset($GLOBALS['HAXCMS']->sitesDirectory) ? $GLOBALS['HAXCMS']->sitesDirectory : '_sites';
                 $sitesDirectory = trim($sitesDirectory, '/');
                 $normalizedBasePath = $normalizePath($basePath);
+                $location = SingleSite::is($GLOBALS['HAXCMS'], $siteName)
+                    ? $GLOBALS['HAXCMS']->basePath
+                    : $normalizedBasePath . '/' . $sitesDirectory . '/' . $encodedSiteName . '/';
                 $links = array(
                     'self' => $systemApiBase . '/sites/' . $encodedSiteName,
                     'clone' => $systemApiBase . '/sites/' . $encodedSiteName . '/clone',
@@ -174,7 +169,7 @@ return function ($context) {
                     'download' => $systemApiBase . '/sites/' . $encodedSiteName . '/download',
                     'downloadSkeleton' => $systemApiBase . '/sites/' . $encodedSiteName . '/download-skeleton',
                     'saveAsTemplate' => $systemApiBase . '/sites/' . $encodedSiteName . '/save-as-template',
-                    'siteApi' => $normalizedBasePath . '/' . $sitesDirectory . '/' . $encodedSiteName . '/x/api',
+                    'siteApi' => $location . 'x/api',
                 );
                 $siteMetadata = isset($manifest->metadata->site) ? $manifest->metadata->site : null;
                 $pageCount = 0;
@@ -187,7 +182,6 @@ return function ($context) {
                     }
                     return gmdate('Y-m-d\TH:i:s.000\Z', (int)$value);
                 };
-                $location = $normalizedBasePath . '/' . $sitesDirectory . '/' . $encodedSiteName . '/';
                 $response = array(
                     'status' => 200,
                     'data' => array(
