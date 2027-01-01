@@ -70,6 +70,8 @@
   "deletedOne": "An share abu 1",
   "exportCsv": "Fitar da CSV",
   "exportJson": "Fitar da JSON",
+  "import": "Shigo da",
+  "importedCount": "An ƙara abubuwa {count}",
   "previous": "Na baya",
   "next": "Na gaba",
   "pageOf": "Shafi {page} cikin {pages}",

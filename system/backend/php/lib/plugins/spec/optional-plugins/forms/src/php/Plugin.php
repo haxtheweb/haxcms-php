@@ -199,6 +199,27 @@ class FormsPlugin {
     }
     return '#' . substr((string) $s['id'], 1);
   }
+  // ---- bringing in what another system kept ----
+  /** A moment as it is kept, or '' for anything that is not one. */
+  private function moment($v) { return preg_match('/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):([0-5]\d):([0-5]\d)(?:\.(\d{3}))?Z$/D', $this->text($v), $m) && $this->isDay($m[1]) ? "{$m[1]}T{$m[2]}:{$m[3]}:{$m[4]}." . ($m[5] ?? '000') . 'Z' : ''; }
+  /** An old answer: as its question keeps it when it can be, or else as the words it was. What somebody said is never dropped for its form. */
+  private function oldValue($field, $given) {
+    if ($field['type'] === 'checkbox') { return $given === true || $given === 'true' ? true : ($given === false || $given === 'false' ? false : null); }
+    $value = $this->clean(is_string($given) || is_int($given) || is_float($given) ? $given : '');
+    if ($value === '') { return null; }
+    return $field['type'] === 'number' && preg_match(self::NUMBER, $value) ? $this->number($value) : $this->cut($value, max(1000, self::LONGEST[$field['type']]));
+  }
+  /** A submission from an import as it will be kept, or null. An account is never taken from a file: only the site's sign-in gives one. */
+  private function oldSubmission($s, $form) {
+    $at = is_array($s) ? $this->moment($s['at'] ?? null) : '';
+    if (!$form || $at === '' || !preg_match('/^i[0-9a-f]{12,40}$/D', $this->text($s['id'] ?? null))) { return null; }
+    $given = is_array($s['values'] ?? null) ? $s['values'] : [];
+    $values = [];
+    foreach ($this->questions($form) as $f) { $v = $this->oldValue($f, $given[$f['name']] ?? null); if ($v !== null) { $values[$f['name']] = $v; } }
+    $who = [];
+    foreach (['name' => 1000, 'email' => 254] as $k => $most) { $v = $this->cut(str_replace("\n", ' ', $this->clean($s[$k] ?? null)), $most); if ($v !== '') { $who[$k] = $v; } }
+    return $values || $who ? ['id' => $this->text($s['id']), 'form' => $form['uuid'], 'at' => $at, 'page' => '', 'pageTitle' => $this->cut(str_replace("\n", ' ', $this->clean($s['pageTitle'] ?? null)), 200)] + $who + ['values' => $values] : null;
+  }
   private function newest($list) {
     $at = 0;
     $keyed = array_map(function ($s) use (&$at) { return ['s' => $s, 'at' => $at++]; }, $list);
@@ -326,6 +347,60 @@ class FormsPlugin {
   public function formsCreate($ctx, $req) {
     if (count($ctx->entities->list('form')) >= self::MAX_FORMS) { return $this->bad(422, 'A site keeps at most ' . self::MAX_FORMS . ' forms'); }
     return $this->save($ctx, ['uuid' => $this->uuid()], $req['body'] ?? []);
+  }
+  /**
+   * Implements operation formsImport.
+   *
+   * Brings in forms and what people sent with them from a file another system's were written to (`hax port records --to forms`). What is here already stays as it is, so a file can be sent twice. Nobody is emailed and no hook runs for an old submission.
+   *
+   * @param object $ctx
+   * @param array $req
+   * @return array
+   */
+  public function formsImport($ctx, $req) {
+    if (!$this->isEditor($ctx->user)) { return $this->notYours(); }
+    $b = is_array($req['body'] ?? null) ? $req['body'] : [];
+    $given = is_array($b['records'] ?? null) ? $b['records'] : [];
+    $sent = ['form' => $this->isList($given['form'] ?? null) ? $given['form'] : [], 'submission' => $this->isList($given['submission'] ?? null) ? $given['submission'] : []];
+    if (($b['plugin'] ?? null) !== 'forms' || (!$sent['form'] && !$sent['submission'])) { return $this->bad(422, 'That is not a file of forms'); }
+    $added = ['added' => 0, 'there' => 0];
+    $refused = [];
+    $have = array_column($this->allForms($ctx), null, 'uuid');
+    $room = self::MAX_FORMS - count($ctx->entities->list('form'));
+    foreach ($sent['form'] as $r) {
+      $r = is_array($r) ? $r : [];
+      $uuid = $this->lower($this->text($r['uuid'] ?? null));
+      if (isset($have[$uuid])) { $added['there'] += 1; continue; }
+      $c = preg_match(self::UUID, $uuid) ? $this->checked(array_intersect_key($r, array_flip(self::EDITED)) + ['uuid' => $uuid]) : ['form' => null, 'message' => 'It has no id'];
+      $wrong = $c['message'] ?: ($room < 1 ? 'A site keeps at most ' . self::MAX_FORMS . ' forms' : '');
+      $r2 = $wrong ? null : $this->answer($ctx->entities->save('form', $c['form']));
+      if (!$r2 || empty($r2['form'])) { $refused[] = ['title' => $this->cut($this->clean($r['title'] ?? null), 200), 'error' => $wrong ?: $r2['body']['error']]; continue; }
+      $have[$uuid] = $r2['form'];
+      $room -= 1;
+      $added['added'] += 1;
+    }
+    $old = array_map(function ($s) use ($have) { return $this->oldSubmission($s, is_array($s) ? $have[$this->lower($this->text($s['form'] ?? null))] ?? null : null); }, $sent['submission']);
+    $read = array_values(array_filter($old));
+    $unread = count($old) - count($read);
+    if ($unread) { $refused[] = ['title' => '', 'error' => "$unread submissions could not be read or are for a form that is not here"]; }
+    $forms = array_values($have);
+    $noRoom = 0;
+    $sentIn = ['added' => 0, 'there' => 0];
+    $this->change($ctx, $forms, function ($list) use ($ctx, $forms, $read, &$noRoom, &$sentIn) {
+      $ids = array_fill_keys(array_column($list, 'id'), true);
+      $noRoom = 0;
+      $sentIn = ['added' => 0, 'there' => 0];
+      // older than its form keeps them: it would be gone by the morning
+      foreach ($this->fresh($read, $forms, $ctx->now()) as $s) {
+        if (isset($ids[$s['id']])) { $sentIn['there'] += 1; continue; }
+        if (count($list) >= self::MAX_KEPT) { $noRoom += 1; continue; }
+        $ids[$s['id']] = true;
+        $list[] = $s;
+        $sentIn['added'] += 1;
+      }
+      return $list;
+    });
+    return $this->fresh200(['forms' => $added, 'submissions' => $sentIn, 'noRoom' => $noRoom, 'refused' => array_slice($refused, 0, 50)]);
   }
   /**
    * Implements operation formsUpdate.

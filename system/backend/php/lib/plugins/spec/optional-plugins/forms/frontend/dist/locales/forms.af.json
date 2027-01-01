@@ -70,6 +70,8 @@
   "deletedOne": "1 item uitgevee",
   "exportCsv": "Voer CSV uit",
   "exportJson": "Voer JSON uit",
+  "import": "Voer in",
+  "importedCount": "{count} items bygevoeg",
   "previous": "Vorige",
   "next": "Volgende",
   "pageOf": "Bladsy {page} van {pages}",

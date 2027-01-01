@@ -70,6 +70,8 @@
   "deletedOne": "წაიშალა 1 ელემენტი",
   "exportCsv": "CSV ექსპორტი",
   "exportJson": "JSON ექსპორტი",
+  "import": "იმპორტი",
+  "importedCount": "დაემატა {count} ელემენტი",
   "previous": "წინა",
   "next": "შემდეგი",
   "pageOf": "გვერდი {page} / {pages}",

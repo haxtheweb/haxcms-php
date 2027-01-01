@@ -7,4 +7,4 @@ Drafts for review. Generic: no machine paths; references are GitHub URLs. They t
 | [hax-plugin-dev](hax-plugin-dev/SKILL.md) | create a plugin or add pieces to one |
 | [hax-plugin-audit](hax-plugin-audit/SKILL.md) | check a plugin still works, is safe and follows the pillars (read-only) |
 | [hax-plugin-upgrade](hax-plugin-upgrade/SKILL.md) | move a plugin to a newer spec or HAXcms version with tests proving nothing broke |
-| [hax-plugin-port](hax-plugin-port/SKILL.md) | turn a core HAXcms feature, or a WordPress or Drupal plugin, into a HAX plugin |
+| [hax-plugin-port](hax-plugin-port/SKILL.md) | turn a core HAXcms feature, or a WordPress, Drupal, Joomla or Grav plugin with its records, into a HAX plugin |

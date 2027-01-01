@@ -432,6 +432,13 @@ class EventsPlugin {
     $r = $ctx->entities->save($kind, $record);
     return !empty($r['veto']) ? self::bad($r['veto']['status'] ?? 422, $r['veto']['message']) : $r['record'];
   }
+  /** save() for a list: what it would answer for each, in order, with the file the kind is kept in written once. */
+  private static function saveAll($ctx, $kind, $records) {
+    if (!$records) { return []; }
+    // a HAXcms from before saveMany saves them one by one
+    if (!method_exists($ctx->entities, 'saveMany')) { return array_map(function ($record) use ($ctx, $kind) { return self::save($ctx, $kind, $record); }, $records); }
+    return array_map(function ($r) { return !empty($r['veto']) ? self::bad($r['veto']['status'] ?? 422, $r['veto']['message']) : $r['record']; }, $ctx->entities->saveMany($kind, $records));
+  }
   private static function picked($kind, $body) {
     $out = [];
     foreach (self::FIELDS[$kind] as $k) { if (isset($body[$k])) { $out[$k] = self::text($body[$k]); } }
@@ -731,25 +738,27 @@ class EventsPlugin {
     $site = (string) $ctx->site['id'];
     $done = ['new' => 0, 'update' => 0, 'venues' => 0];
     $failed = [];
-    $made = [];
     self::$importing[$site] = true;
     try {
-      foreach ($wanted as $e) {
-        $record = $e['record'];
-        if (isset($e['newPlace'])) {
-          $at = $e['newPlace'];
-          if (!isset($made[$at])) {
-            $id = self::keyOf('venue', $r['places'][$at]['key']);
-            // one that had this name and was given another since stays as it is
-            $v = self::save($ctx, 'venue', ['uuid' => $ctx->entities->get('venue', $id) ? self::newId($ctx, 'venue') : $id, 'name' => $r['places'][$at]['name'], 'room' => $r['places'][$at]['room'], 'address' => $r['places'][$at]['address']]);
-            if (isset($v['body'])) { $failed[] = "{$e['title']}: {$v['body']['error']}"; continue; }
-            $made[$at] = $v['uuid'];
-            $done['venues']++;
-          }
-          $record['venue'] = $made[$at];
-        }
-        $saved = self::save($ctx, 'event', $record);
-        if (isset($saved['body'])) { $failed[] = "{$e['title']}: {$saved['body']['error']}"; } else { $done[$e['what']]++; }
+      // the new venues first, so an event names one that is there
+      $places = array_values(array_unique(array_filter(array_column($wanted, 'newPlace'), function ($at) { return $at !== null; })));
+      $venues = array_map(function ($at) use ($ctx, $r) {
+        $place = $r['places'][$at];
+        $id = self::keyOf('venue', $place['key']);
+        // one that had this name and was given another since stays as it is
+        return ['uuid' => $ctx->entities->get('venue', $id) ? self::newId($ctx, 'venue') : $id, 'name' => $place['name'], 'room' => $place['room'], 'address' => $place['address']];
+      }, $places);
+      $made = [];
+      $refused = [];
+      foreach (self::saveAll($ctx, 'venue', $venues) as $i => $v) {
+        if (isset($v['body'])) { $refused[$places[$i]] = $v['body']['error']; } else { $made[$places[$i]] = $v['uuid']; $done['venues']++; }
+      }
+      $ready = array_filter($wanted, function ($e) use ($refused) { return !isset($e['newPlace'], $refused[$e['newPlace']]); });
+      $saved = self::saveAll($ctx, 'event', array_values(array_map(function ($e) use ($made) { return isset($e['newPlace']) ? array_merge($e['record'], ['venue' => $made[$e['newPlace']]]) : $e['record']; }, $ready)));
+      $saved = $ready ? array_combine(array_keys($ready), $saved) : [];
+      foreach ($wanted as $k => $e) {
+        $error = isset($saved[$k]) ? ($saved[$k]['body']['error'] ?? null) : $refused[$e['newPlace']];
+        if ($error !== null) { $failed[] = "{$e['title']}: $error"; } else { $done[$e['what']]++; }
       }
     } finally {
       unset(self::$importing[$site]);

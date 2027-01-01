@@ -70,6 +70,8 @@
   "deletedOne": "1 item dipadam",
   "exportCsv": "Eksport CSV",
   "exportJson": "Eksport JSON",
+  "import": "Import",
+  "importedCount": "{count} item ditambah",
   "previous": "Sebelumnya",
   "next": "Seterusnya",
   "pageOf": "Halaman {page} daripada {pages}",

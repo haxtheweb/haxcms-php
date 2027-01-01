@@ -70,6 +70,8 @@
   "deletedOne": "Dzēsts 1 vienums",
   "exportCsv": "Eksportēt CSV",
   "exportJson": "Eksportēt JSON",
+  "import": "Importēt",
+  "importedCount": "Pievienoti vienumi: {count}",
   "previous": "Iepriekšējais",
   "next": "Nākamais",
   "pageOf": "Lapa {page} no {pages}",

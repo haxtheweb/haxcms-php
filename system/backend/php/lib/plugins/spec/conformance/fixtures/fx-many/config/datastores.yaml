@@ -1,0 +1,3 @@
+stores:
+  - { id: lines, scope: site, file: lines.json }
+  - { id: seen, scope: site, file: seen.json }

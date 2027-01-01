@@ -70,6 +70,8 @@
   "deletedOne": "1 hêman hate jêbirin",
   "exportCsv": "CSV derxe",
   "exportJson": "JSON derxe",
+  "import": "Bîne hundir",
+  "importedCount": "{count} hêman hatin zêdekirin",
   "previous": "Berê",
   "next": "Pêş",
   "pageOf": "Rûpel {page} ji {pages}",

@@ -188,3 +188,31 @@
               - { name: fxRecordsShelf, title: Shelf, type: text, plugin: { id: fx-records, title: "fx-records (conformance fixture)" }, field: shelf, private: false }
               - { name: fxRecordsDueAt, title: Due, type: date, field: dueAt, private: true }
           notContains: [fxPrivateCard, fxRecordsNote]
+- id: entities-019
+  title: "many records are saved with one write, and each still gets its own hooks"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-many, whose hooks note every record and how many its store held at that moment, and refuse one titled No"
+  when: "save three records one by one, then four more with entities.saveMany: a new one, a refused one, the same new one again, and a change to an old one"
+  then: "one by one, the store grows before each after hook; in one call the store is as it was for every before hook and complete for every after hook, the answers come in order with the refusal in its place, and the second copy of a record in the list is an update of the first"
+  run:
+    plugins: [fx-many]
+    steps:
+      - call: { operation: fxManyOneByOne, body: { records: [{ uuid: a, title: A }, { uuid: b, title: B }, { uuid: c, title: C }] } }
+        expect: { status: 200 }
+      - call: { operation: fxManySeen }
+        expect:
+          status: 200
+          body: { seen: ["before A, 0 stored", "after A, 1 stored", "before B, 1 stored", "after B, 2 stored", "before C, 2 stored", "after C, 3 stored"], titles: [A, B, C] }
+      - call: { operation: fxManySave, body: { records: [{ uuid: d, title: " D " }, { uuid: e, title: "No" }, { uuid: d, title: D2 }, { uuid: a, title: A2 }] } }
+        expect:
+          status: 200
+          body: { saved: [{ title: D, veto: null }, { title: null, veto: not this one }, { title: D2, veto: null }, { title: A2, veto: null }] }
+      - call: { operation: fxManySeen }
+        expect:
+          status: 200
+          body: { seen: ["before  D , 3 stored", "before No, 3 stored", "before D2, 3 stored", "before A2, 3 stored", "after D, 4 stored", "after D2, 4 stored", "after A2, 4 stored"], titles: [A2, B, C, D2] }
+      - reload: true
+      - call: { operation: fxManySeen }
+        expect: { status: 200, body: { titles: [A2, B, C, D2] } }
+      - call: { operation: fxManySave, body: { records: [] } }
+        expect: { status: 200, body: { saved: [] } }

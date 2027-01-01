@@ -70,6 +70,8 @@
   "deletedOne": "Kipengee 1 kimefutwa",
   "exportCsv": "Hamisha CSV",
   "exportJson": "Hamisha JSON",
+  "import": "Ingiza",
+  "importedCount": "Vipengee {count} vimeongezwa",
   "previous": "Iliyotangulia",
   "next": "Inayofuata",
   "pageOf": "Ukurasa {page} kati ya {pages}",

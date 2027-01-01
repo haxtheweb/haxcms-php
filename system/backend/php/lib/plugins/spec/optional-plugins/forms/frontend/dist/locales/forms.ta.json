@@ -70,6 +70,8 @@
   "deletedOne": "1 உருப்படி நீக்கப்பட்டது",
   "exportCsv": "CSV ஏற்றுமதி",
   "exportJson": "JSON ஏற்றுமதி",
+  "import": "இறக்குமதி செய்",
+  "importedCount": "{count} உருப்படிகள் சேர்க்கப்பட்டன",
   "previous": "முந்தையது",
   "next": "அடுத்து",
   "pageOf": "பக்கம் {page} / {pages}",

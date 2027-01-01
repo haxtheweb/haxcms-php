@@ -70,6 +70,8 @@
   "deletedOne": "1 element silindi",
   "exportCsv": "CSV ixrac et",
   "exportJson": "JSON ixrac et",
+  "import": "İdxal et",
+  "importedCount": "{count} element əlavə edildi",
   "previous": "Əvvəlki",
   "next": "Növbəti",
   "pageOf": "Səhifə {page} / {pages}",

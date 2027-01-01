@@ -9,6 +9,7 @@ Forms people fill in on a page. Build one in **Site Settings, Forms**, put it on
 - **On a page:** the **Form** block, or **Embed in page** and **Create as new page** on the screen. The page keeps only the form's uuid.
 - **Submissions are private.** Only people who can edit the site see them. They are kept outside the site's folder, so they are never published, exported with the site or put in a static copy.
 - **Reading them:** search, delete some, delete everything one person sent, or download them as CSV or JSON. The **Form submissions** view lists them too, and is private like what it reads.
+- **From another system:** **Import** takes the file `hax port records <dump> --to forms` writes from a Contact Form 7, WPForms or Drupal Webform site: the forms and what people sent with them, with their dates. What is here already stays as it is, so a file can be brought in twice. Nobody is emailed about an old submission. The file holds what people sent, so delete it afterwards.
 - **How long they are kept:** until someone deletes them. **Delete submissions after (days)** does it for you, one form at a time.
 - **It needs a live site.** A static copy has nothing to send answers to, so it shows a note in the form's place, and publishing names the pages affected.
 - **Hear about new ones by email:** put addresses in **Email new submissions to** in the plugin's settings. Each gets a short note with the form's name, the page and a link to your site. The answers are not in it: they stay on the site. It is the same for every form on the site, and works once an administrator has set up email for this HAX. Up to 10 notes reach one address in 15 minutes; the submissions past that are kept all the same.
@@ -49,6 +50,7 @@ A site keeps up to 5,000 submissions. When it is full, forms stop taking answers
 | operation | `formsSubmit` | `POST /x/api/v1/plugins/<id>/forms/{id}/submissions` (anonymous or bearerAuth) | Takes what someone filled in: from this site only, held to the form's questions, with the quiet check done and the field people don't see left empty. |
 | operation | `formsSubmissions` | `GET /x/api/v1/plugins/<id>/forms/{id}/submissions` (bearerAuth + siteTokenHeader) | What people sent with one form, newest first, a page at a time, with the questions they answered. |
 | operation | `formsExport` | `GET /x/api/v1/plugins/<id>/forms/{id}/export` (bearerAuth + siteTokenHeader) | Everything sent with one form, oldest first, as a spreadsheet (CSV) or as JSON. |
+| operation | `formsImport` | `POST /x/api/v1/plugins/<id>/import` (bearerAuth + siteTokenHeader) | Brings in forms and what people sent with them from a file another system's were written to (`hax port records --to forms`). |
 | operation | `formsSubmissionsDelete` | `POST /x/api/v1/plugins/<id>/submissions/delete` (bearerAuth + siteTokenHeader) | Deletes submissions for good: the ones named, or with email or account everything that person sent with any form. |
 | schedule | `prune` | `41 3 * * *` | Deletes submissions older than their form keeps them. |
 | element | `forms-builder` | admin |  |

@@ -1,0 +1,18 @@
+specVersion: "0.1.0"
+id: fx-many
+uuid: 0b9c5a52-6a0e-4a0b-9a63-2f1f6f0c7d34
+title: fx-many (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+entities: config/entities.yaml
+datastores: config/datastores.yaml
+openapi: config/openapi.yaml
+hooks:
+  - { name: entity.before.create, entities: [fxLine] }
+  - { name: entity.before.update, entities: [fxLine] }
+  - { name: entity.after.create, entities: [fxLine] }
+  - { name: entity.after.update, entities: [fxLine] }

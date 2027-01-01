@@ -70,6 +70,8 @@
   "deletedOne": "Element 1 imħassar",
   "exportCsv": "Esporta CSV",
   "exportJson": "Esporta JSON",
+  "import": "Importa",
+  "importedCount": "Żdiedu {count} oġġetti",
   "previous": "Ta' qabel",
   "next": "Li jmiss",
   "pageOf": "Paġna {page} minn {pages}",

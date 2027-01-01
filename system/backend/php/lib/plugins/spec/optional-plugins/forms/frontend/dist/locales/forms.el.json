@@ -70,6 +70,8 @@
   "deletedOne": "Διαγράφηκε 1 στοιχείο",
   "exportCsv": "Εξαγωγή CSV",
   "exportJson": "Εξαγωγή JSON",
+  "import": "Εισαγωγή",
+  "importedCount": "Προστέθηκαν {count} στοιχεία",
   "previous": "Προηγούμενο",
   "next": "Επόμενο",
   "pageOf": "Σελίδα {page} από {pages}",

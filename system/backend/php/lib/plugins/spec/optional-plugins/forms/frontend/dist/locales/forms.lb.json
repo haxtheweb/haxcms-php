@@ -70,6 +70,8 @@
   "deletedOne": "1 Element geläscht",
   "exportCsv": "CSV exportéieren",
   "exportJson": "JSON exportéieren",
+  "import": "Importéieren",
+  "importedCount": "{count} Elementer derbäigesat",
   "previous": "Viregt",
   "next": "Nächst",
   "pageOf": "Säit {page} vun {pages}",

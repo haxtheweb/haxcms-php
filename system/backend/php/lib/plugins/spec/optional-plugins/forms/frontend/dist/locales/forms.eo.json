@@ -70,6 +70,8 @@
   "deletedOne": "1 ero forigita",
   "exportCsv": "Eksporti CSV",
   "exportJson": "Eksporti JSON",
+  "import": "Importi",
+  "importedCount": "Aldonis {count} erojn",
   "previous": "Antaŭa",
   "next": "Sekva",
   "pageOf": "Paĝo {page} el {pages}",

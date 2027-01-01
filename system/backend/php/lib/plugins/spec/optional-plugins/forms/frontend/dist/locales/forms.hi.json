@@ -70,6 +70,8 @@
   "deletedOne": "1 आइटम हटाया गया",
   "exportCsv": "CSV निर्यात करें",
   "exportJson": "JSON निर्यात करें",
+  "import": "आयात करें",
+  "importedCount": "{count} आइटम जोड़े गए",
   "previous": "पिछला",
   "next": "अगला",
   "pageOf": "{pages} में से पेज {page}",

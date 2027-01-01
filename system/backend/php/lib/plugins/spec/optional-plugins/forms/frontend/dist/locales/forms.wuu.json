@@ -70,6 +70,8 @@
   "deletedOne": "删脱了 1 项",
   "exportCsv": "导出 CSV",
   "exportJson": "导出 JSON",
+  "import": "导入",
+  "importedCount": "加好了 {count} 项",
   "previous": "上一个",
   "next": "下一个",
   "pageOf": "第 {page} 页，一共 {pages} 页",

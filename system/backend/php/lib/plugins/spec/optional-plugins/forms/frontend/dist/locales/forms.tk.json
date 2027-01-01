@@ -70,6 +70,8 @@
   "deletedOne": "1 element pozuldy",
   "exportCsv": "CSV eksport et",
   "exportJson": "JSON eksport et",
+  "import": "Import et",
+  "importedCount": "{count} element goşuldy",
   "previous": "Öňki",
   "next": "Indiki",
   "pageOf": "Sahypa {page} / {pages}",

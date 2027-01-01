@@ -1,0 +1,9 @@
+openapi: 3.1.0
+info: { title: fx-many, version: 0.1.0 }
+paths:
+  /many:
+    post: { operationId: fxManySave, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /one:
+    post: { operationId: fxManyOneByOne, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }
+  /seen:
+    get: { operationId: fxManySeen, security: [{ bearerAuth: [], siteTokenHeader: [] }], responses: { "200": { description: OK } } }

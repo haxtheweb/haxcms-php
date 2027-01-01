@@ -70,6 +70,8 @@
   "deletedOne": "항목 1개 삭제됨",
   "exportCsv": "CSV 내보내기",
   "exportJson": "JSON 내보내기",
+  "import": "가져오기",
+  "importedCount": "항목 {count}개를 추가했습니다",
   "previous": "이전",
   "next": "다음",
   "pageOf": "{page}/{pages}페이지",

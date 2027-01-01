@@ -70,6 +70,8 @@
   "deletedOne": "ลบ 1 รายการแล้ว",
   "exportCsv": "ส่งออก CSV",
   "exportJson": "ส่งออก JSON",
+  "import": "นำเข้า",
+  "importedCount": "เพิ่มแล้ว {count} รายการ",
   "previous": "ก่อนหน้า",
   "next": "ถัดไป",
   "pageOf": "หน้า {page} จาก {pages}",

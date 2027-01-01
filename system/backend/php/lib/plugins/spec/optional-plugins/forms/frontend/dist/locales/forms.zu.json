@@ -70,6 +70,8 @@
   "deletedOne": "Into engu-1 isusiwe",
   "exportCsv": "Thumela i-CSV",
   "exportJson": "Thumela i-JSON",
+  "import": "Ngenisa",
+  "importedCount": "Kwengezwe izinto ezingu-{count}",
   "previous": "Okwangaphambili",
   "next": "Okulandelayo",
   "pageOf": "Ikhasi {page} kwangu-{pages}",

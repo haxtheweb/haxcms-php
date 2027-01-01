@@ -70,6 +70,8 @@
   "deletedOne": "A ti pa ohun 1 rẹ́",
   "exportCsv": "Kó CSV jáde",
   "exportJson": "Kó JSON jáde",
+  "import": "Kó wọlé",
+  "importedCount": "A ti ṣafikun ohun {count}",
   "previous": "Ti tẹ́lẹ̀",
   "next": "Èyí tó kàn",
   "pageOf": "Ojú-ewé {page} nínú {pages}",

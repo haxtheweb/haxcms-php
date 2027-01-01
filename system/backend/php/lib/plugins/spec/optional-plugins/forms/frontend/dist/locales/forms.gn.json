@@ -70,6 +70,8 @@
   "deletedOne": "1 mba'e oñembogue",
   "exportCsv": "Mondo CSV",
   "exportJson": "Mondo JSON",
+  "import": "Egueru",
+  "importedCount": "Oñembojoapy {count} mba'e",
   "previous": "Mboyvegua",
   "next": "Upeigua",
   "pageOf": "Kuatiarogue {page} {pages}-gui",

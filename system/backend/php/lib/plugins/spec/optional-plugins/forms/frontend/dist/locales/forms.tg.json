@@ -70,6 +70,8 @@
   "deletedOne": "1 унсур нест карда шуд",
   "exportCsv": "Содироти CSV",
   "exportJson": "Содироти JSON",
+  "import": "Ворид кардан",
+  "importedCount": "{count} унсур илова шуд",
   "previous": "Қаблӣ",
   "next": "Навбатӣ",
   "pageOf": "Саҳифаи {page} аз {pages}",

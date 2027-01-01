@@ -70,6 +70,8 @@
   "deletedOne": "Ua holoi ʻia 1 mea",
   "exportCsv": "Hoʻopuka CSV",
   "exportJson": "Hoʻopuka JSON",
+  "import": "Lawe mai",
+  "importedCount": "Ua hoʻohui ʻia {count} mau mea",
   "previous": "Ma mua",
   "next": "Aʻe",
   "pageOf": "ʻAoʻao {page} o {pages}",

@@ -70,6 +70,8 @@
   "deletedOne": "1 element șters",
   "exportCsv": "Exportă CSV",
   "exportJson": "Exportă JSON",
+  "import": "Importă",
+  "importedCount": "S-au adăugat {count} elemente",
   "previous": "Anteriorul",
   "next": "Următorul",
   "pageOf": "Pagina {page} din {pages}",

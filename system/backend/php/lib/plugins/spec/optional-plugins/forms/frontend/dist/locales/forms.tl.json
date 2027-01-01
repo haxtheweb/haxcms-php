@@ -70,6 +70,8 @@
   "deletedOne": "Nabura ang 1 item",
   "exportCsv": "I-export ang CSV",
   "exportJson": "I-export ang JSON",
+  "import": "I-import",
+  "importedCount": "Naidagdag ang {count} item",
   "previous": "Nakaraan",
   "next": "Susunod",
   "pageOf": "Pahina {page} sa {pages}",

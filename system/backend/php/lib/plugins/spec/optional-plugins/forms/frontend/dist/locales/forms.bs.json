@@ -70,6 +70,8 @@
   "deletedOne": "Izbrisana je 1 stavka",
   "exportCsv": "Izvezi CSV",
   "exportJson": "Izvezi JSON",
+  "import": "Uvezi",
+  "importedCount": "Dodano stavki: {count}",
   "previous": "Prethodno",
   "next": "Sljedeće",
   "pageOf": "Stranica {page} od {pages}",

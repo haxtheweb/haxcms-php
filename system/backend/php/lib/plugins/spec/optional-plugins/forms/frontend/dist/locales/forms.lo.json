@@ -70,6 +70,8 @@
   "deletedOne": "ລຶບ 1 ລາຍການແລ້ວ",
   "exportCsv": "ສົ່ງອອກ CSV",
   "exportJson": "ສົ່ງອອກ JSON",
+  "import": "ນຳເຂົ້າ",
+  "importedCount": "ເພີ່ມ {count} ລາຍການແລ້ວ",
   "previous": "ກ່ອນໜ້າ",
   "next": "ຕໍ່ໄປ",
   "pageOf": "ໜ້າ {page} ຈາກ {pages}",

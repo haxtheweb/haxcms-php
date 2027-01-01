@@ -70,6 +70,8 @@
   "deletedOne": "Изтрит е 1 елемент",
   "exportCsv": "Експортиране в CSV",
   "exportJson": "Експортиране в JSON",
+  "import": "Импортиране",
+  "importedCount": "Добавени елементи: {count}",
   "previous": "Предишен",
   "next": "Следващ",
   "pageOf": "Страница {page} от {pages}",

@@ -19,6 +19,7 @@ Forms as entities in a public site store, submissions in a private one, the scre
 - `formsSubmit` keeps what the form asks for and nothing about the request. An anonymous form drops a name and email address even when they are sent, and never keeps `ctx.visitor`.
 - A form that is `signed-in` takes the name and account from `ctx.visitor` and nowhere else (spec/05, Who is visiting). `formsShow` gives the name back only to that person. A visitor never reads submissions: that is `ctx.user`'s.
 - `tell()` emails the addresses in the `notify` setting after a submission is kept, through `ctx.mail`. The message never has an answer, a name or an address in it, and nobody who sends a form gets one. Mail that fails never fails the submission.
+- `formsImport` is the one other way in for submissions. It is for editors, runs no hook and sends no mail, never takes an account from the file, and gives each submission the id the file says (`i` and hex), which is how the same one is known again. What somebody once said is kept as its words when it does not fit its question, never dropped.
 - The check is signed for one form, runs out, and is used once. The server says how much work it is (`BITS`, the same in Node and PHP).
 - An answer is text. The screen, the CSV and the view never treat it as markup, and the CSV keeps a spreadsheet from reading one as a formula.
 - When the store is full, refuse new submissions. Never drop old ones to make room.
@@ -36,6 +37,7 @@ Forms as entities in a public site store, submissions in a private one, the scre
 - Old submissions are still there: `keepDays` is applied when submissions are read, sent or deleted, and by the `prune` schedule where the backend runs schedules (https://github.com/haxtheweb/issues/issues/3581).
 
 ## Upgrade notes
+0.6.0: `formsImport` and **Import** on the screen. Nothing stored changes. A plugin that extends the screen shows the button only when its `operations` name an `import`.
 0.4.0: new setting `notify` (who is emailed about each submission) and the `mail:send` capability. Empty until someone fills it in. On a backend without `ctx.mail` nothing is sent.
 0.3.0: `FormsBuilder` and `FormsForm` can be extended by a plugin that depends on this one (quiz does); their statics say what differs. Core's export and erase of one person find signed-in submissions by `account`.
 0.2.0: a form can be from the person signed in (`from: signed-in`), a private site's forms open for its visitors, and a submission may have `account`. Nothing stored changes.

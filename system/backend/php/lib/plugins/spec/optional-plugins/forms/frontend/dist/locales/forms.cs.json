@@ -70,6 +70,8 @@
   "deletedOne": "Smazána 1 položka",
   "exportCsv": "Exportovat CSV",
   "exportJson": "Exportovat JSON",
+  "import": "Importovat",
+  "importedCount": "Přidané položky: {count}",
   "previous": "Předchozí",
   "next": "Další",
   "pageOf": "Stránka {page} z {pages}",

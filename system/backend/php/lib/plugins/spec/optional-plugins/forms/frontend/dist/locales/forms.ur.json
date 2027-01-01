@@ -70,6 +70,8 @@
   "deletedOne": "1 شے حذف ہو گئی",
   "exportCsv": "CSV برآمد کریں",
   "exportJson": "JSON برآمد کریں",
+  "import": "درآمد کریں",
+  "importedCount": "{count} آئٹمز شامل کیے گئے",
   "previous": "پچھلا",
   "next": "اگلا",
   "pageOf": "صفحہ {page} از {pages}",

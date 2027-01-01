@@ -70,6 +70,8 @@
   "deletedOne": "1 элемент бетерелде",
   "exportCsv": "CSV экспорт",
   "exportJson": "JSON экспорт",
+  "import": "Импортлау",
+  "importedCount": "{count} элемент өстәлде",
   "previous": "Алдагы",
   "next": "Киләсе",
   "pageOf": "Бит {page} / {pages}",

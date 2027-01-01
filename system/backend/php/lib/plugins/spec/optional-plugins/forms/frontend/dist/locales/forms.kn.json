@@ -70,6 +70,8 @@
   "deletedOne": "1 ಐಟಂ ಅಳಿಸಲಾಗಿದೆ",
   "exportCsv": "CSV ರಫ್ತು ಮಾಡಿ",
   "exportJson": "JSON ರಫ್ತು ಮಾಡಿ",
+  "import": "ಆಮದು ಮಾಡಿ",
+  "importedCount": "{count} ಐಟಂಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
   "previous": "ಹಿಂದಿನದು",
   "next": "ಮುಂದಿನದು",
   "pageOf": "{pages} ರಲ್ಲಿ ಪುಟ {page}",

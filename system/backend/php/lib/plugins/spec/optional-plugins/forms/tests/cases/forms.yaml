@@ -408,3 +408,71 @@
     steps:
       - call: { operation: formsSubmit, credentials: none, params: { id: 5c1f0a92-7d34-4b8e-a6c5-2e9b1d3f4a60 }, body: { values: { f2: Hola }, name: Grace, email: grace@example.net, check: "1767232800000.00000000000000000000000000000001.e4b71ea10495e997710ccf443bb4da41ea9fcc11170bfda85c8000fec602903a:154913" } }
         expect: { status: 200, body: { received: true }, mail: { count: 1, contains: ['"subject":"Nuevo envío: Contact"', 'Alguien ha enviado el formulario «Contact».', '"language":"es"'], notContains: [Hola, Someone] } }
+- id: forms-016
+  title: "forms and what people sent come in from a file once, and only for an editor"
+  operation: formsImport
+  given: "a file with a contact form, a form that is not valid, good submissions and ones that can't be read"
+  when: "a visitor, a reader and an editor send it, and the editor sends it again"
+  then: "401, 403, then what is good is kept with its date and its words; nothing is added twice and nobody is emailed"
+  run:
+    with: [optional-plugins/views]
+    mail: true
+    settings: { notify: ada@example.com }
+    records: { site: { title: Club } }
+    steps:
+      - call:
+          operation: formsImport
+          credentials: none
+          body: &file
+            plugin: forms
+            records:
+              form:
+                - { uuid: bbbbbbbb-0000-8000-8000-00000000000b, title: " Old contact ", from: contact, fields: [{ type: text, label: Subject }, { type: number, label: How many }, { type: checkbox, label: "Topics: A" }, { type: radio, label: Size, options: [S, M] }, { type: date, label: When }], retired: [{ name: f9, type: text, label: No }], next: 77, shipped: { title: Evil } }
+                - { uuid: bbbbbbbb-0000-8000-8000-00000000000c, title: "", fields: [] }
+                - { uuid: made-up, title: No id }
+              submission:
+                - { id: iaaaaaaaaaaaaaaaaaaaaaaaa, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-05-04T03:02:01Z", name: " Ada\nL ", email: ada@example.com, account: root, pageTitle: Reach us, values: { f1: "Hi <b>you</b>", f2: "3", f3: true, f4: XL, f5: 4/5/2019, f9: no, constructor: no } }
+                - { id: ibbbbbbbbbbbbbbbbbbbbbbbb, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-05-05T03:02:01.250Z", email: not an address, values: { f2: about six, f3: maybe } }
+                - { id: iaaaaaaaaaaaaaaaaaaaaaaaa, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-05-04T03:02:01Z", values: { f1: twice } }
+                - { id: icccccccccccccccccccccccc, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-02-30T03:02:01Z", values: { f1: no such day } }
+                - { id: s1, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-05-04T03:02:01Z", values: { f1: one of ours } }
+                - { id: idddddddddddddddddddddddd, form: bbbbbbbb-0000-8000-8000-00000000000d, at: "2019-05-04T03:02:01Z", values: { f1: no form } }
+                - { id: ieeeeeeeeeeeeeeeeeeeeeeee, form: bbbbbbbb-0000-8000-8000-00000000000b, at: "2019-05-04T03:02:01Z", values: {} }
+                - text
+        expect: { status: 401 }
+      - asUser: { id: u2, name: reader, displayName: Reader, roles: [viewer], avatar: null }
+      - call: { operation: formsImport, body: *file }
+        expect: { status: 403 }
+      - asUser: { id: u1, name: admin, displayName: Admin, roles: [admin], avatar: null }
+      - call: { operation: formsImport, body: { plugin: events, records: { form: [{ uuid: bbbbbbbb-0000-8000-8000-00000000000b, title: x }] } } }
+        expect: { status: 422 }
+      - call: { operation: formsImport, body: {} }
+        expect: { status: 422 }
+      - call: { operation: formsImport, body: *file }
+        expect: { status: 200, body: { forms: { added: 1, there: 0 }, submissions: { added: 2, there: 1 }, noRoom: 0, refused: [{ error: A form needs a title }, { title: No id, error: It has no id }, { error: "5 submissions could not be read or are for a form that is not here" }] }, mail: { count: 0 } }
+      - call: { operation: formsSubmissions, params: { id: bbbbbbbb-0000-8000-8000-00000000000b } }
+        expect: { status: 200, body: { total: 2, items: [{ id: ibbbbbbbbbbbbbbbbbbbbbbbb, at: "2019-05-05T03:02:01.250Z", email: not an address, values: { f2: about six } }, { id: iaaaaaaaaaaaaaaaaaaaaaaaa, at: "2019-05-04T03:02:01.000Z", name: Ada L, email: ada@example.com, pageTitle: Reach us, values: { f1: "Hi <b>you</b>", f2: 3, f3: true, f4: XL, f5: 4/5/2019 } }] }, absent: [f9, account], notContains: [root, twice] }
+      - call: { operation: formsGet, params: { id: bbbbbbbb-0000-8000-8000-00000000000b } }
+        expect: { status: 200, body: { form: { title: Old contact, next: 6, retired: [] } }, absent: [shipped] }
+      - call: { operation: formsUpdate, params: { id: bbbbbbbb-0000-8000-8000-00000000000b }, body: { title: Mine now } }
+        expect: { status: 200 }
+      - call: { operation: formsImport, body: *file }
+        expect: { status: 200, body: { forms: { added: 0, there: 1 }, submissions: { added: 0, there: 3 } }, mail: { count: 0 } }
+      - call: { operation: formsList }
+        expect: { status: 200, body: { kept: 2 }, contains: ['"title":"Mine now"'] }
+- id: forms-017
+  title: "an import keeps to what its form keeps"
+  operation: formsImport
+  given: "a form that keeps submissions for 30 days"
+  when: "an old and a recent submission come in"
+  then: "only the recent one is kept"
+  run:
+    with: [optional-plugins/views]
+    records:
+      site: { title: Club }
+      form: [{ uuid: aaaaaaaa-0000-4000-8000-00000000000a, title: Short, from: anonymous, keepDays: 30, fields: [{ name: f1, type: text, label: Word }] }]
+    steps:
+      - call: { operation: formsImport, body: { plugin: forms, records: { submission: [{ id: iaaaaaaaaaaaaaaaaaaaaaaaa, form: aaaaaaaa-0000-4000-8000-00000000000a, at: "2019-05-04T03:02:01Z", values: { f1: old } }, { id: ibbbbbbbbbbbbbbbbbbbbbbbb, form: aaaaaaaa-0000-4000-8000-00000000000a, at: "2025-12-30T00:00:00Z", values: { f1: new } }] } } }
+        expect: { status: 200, body: { submissions: { added: 1, there: 0 }, refused: [] } }
+      - call: { operation: formsSubmissions, params: { id: aaaaaaaa-0000-4000-8000-00000000000a } }
+        expect: { status: 200, body: { total: 1, items: [{ values: { f1: new } }] } }

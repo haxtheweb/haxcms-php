@@ -70,6 +70,8 @@
   "deletedOne": "1 توکی ړنګ شو",
   "exportCsv": "CSV صادر کړئ",
   "exportJson": "JSON صادر کړئ",
+  "import": "واردول",
+  "importedCount": "{count} توکي ورزیات شول",
   "previous": "پخوانی",
   "next": "بل",
   "pageOf": "پاڼه {page} له {pages}",

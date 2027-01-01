@@ -70,6 +70,8 @@
   "deletedOne": "Slettet 1 element",
   "exportCsv": "Eksporter CSV",
   "exportJson": "Eksporter JSON",
+  "import": "Importer",
+  "importedCount": "{count} elementer lagt til",
   "previous": "Forrige",
   "next": "Neste",
   "pageOf": "Side {page} av {pages}",

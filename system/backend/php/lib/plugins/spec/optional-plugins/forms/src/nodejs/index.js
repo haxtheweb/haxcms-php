@@ -166,6 +166,28 @@ function nameOf(s, form) {
   const first = questions(form).map((q) => (["checkbox"].includes(q.type) ? "" : shown((s.values || {})[q.name]))).find((v) => v !== "");
   return first ? cut(first.replace(/\s+/g, " "), 80) : `#${String(s.id).slice(1)}`;
 }
+// ---- bringing in what another system kept ----
+const IMPORTED = /^i[0-9a-f]{12,40}$/;
+/** A moment as it is kept, or "" for anything that is not one. */
+const moment = (v) => { const m = /^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):([0-5]\d):([0-5]\d)(?:\.(\d{3}))?Z$/.exec(text(v)); return m && isDay(m[1]) ? `${m[1]}T${m[2]}:${m[3]}:${m[4]}.${m[5] || "000"}Z` : ""; };
+/** An old answer: as its question keeps it when it can be, or else as the words it was. What somebody said is never dropped for its form. */
+function oldValue(field, given) {
+  if (field.type === "checkbox") return given === true || given === "true" ? true : given === false || given === "false" ? false : undefined;
+  const value = clean(typeof given === "string" || typeof given === "number" ? given : "");
+  if (value === "") return undefined;
+  return field.type === "number" && NUMBER.test(value) ? Number(value) : cut(value, LONGEST[field.type] < 1000 ? 1000 : LONGEST[field.type]);
+}
+/** A submission from an import as it will be kept, or null. An account is never taken from a file: only the site's sign-in gives one. */
+function oldSubmission(s, form) {
+  const at = isObject(s) ? moment(s.at) : "";
+  if (!form || at === "" || !IMPORTED.test(text(s.id))) return null;
+  const given = isObject(s.values) ? s.values : {};
+  const values = {};
+  for (const f of questions(form)) { const v = oldValue(f, Object.hasOwn(given, f.name) ? given[f.name] : undefined); if (v !== undefined) values[f.name] = v; }
+  const who = {};
+  for (const [k, most] of [["name", 1000], ["email", 254]]) { const v = cut(clean(s[k]).replace(/\n/g, " "), most); if (v !== "") who[k] = v; }
+  return Object.keys(values).length || Object.keys(who).length ? { id: text(s.id), form: form.uuid, at, page: "", pageTitle: cut(clean(s.pageTitle).replace(/\n/g, " "), 200), ...who, values } : null;
+}
 const newest = (list) => list.map((s, at) => ({ s, at })).sort((a, b) => (a.s.at < b.s.at ? 1 : a.s.at > b.s.at ? -1 : b.at - a.at)).map((x) => x.s);
 
 /** One answer: its value, or what is wrong with it as a word the block has a sentence for. */
@@ -283,6 +305,58 @@ export default {
     async formsCreate(ctx, req) {
       if ((await ctx.entities.list("form")).length >= MAX_FORMS) return bad(422, `A site keeps at most ${MAX_FORMS} forms`);
       return save(ctx, { uuid: randomUUID() }, req.body);
+    },
+    /**
+     * Implements operation formsImport.
+     *
+     * Brings in forms and what people sent with them from a file another system's were written to (`hax port records --to forms`). What is here already stays as it is, so a file can be sent twice. Nobody is emailed and no hook runs for an old submission.
+     *
+     * @param {object} ctx
+     * @param {object} req  req.body: { plugin: "forms", records: { form: [], submission: [] } }
+     * @returns {Promise<object>}  { forms, submissions: each { added, there }, noRoom, refused: [{ title, error }] }, or a 403 or 422
+     */
+    async formsImport(ctx, req) {
+      if (!isEditor(ctx.user)) return notYours;
+      const b = isObject(req.body) ? req.body : {};
+      const given = isObject(b.records) ? b.records : {};
+      const sent = { form: Array.isArray(given.form) ? given.form : [], submission: Array.isArray(given.submission) ? given.submission : [] };
+      if (b.plugin !== "forms" || (!sent.form.length && !sent.submission.length)) return bad(422, "That is not a file of forms");
+      const count = { forms: { added: 0, there: 0 }, submissions: { added: 0, there: 0 } };
+      const refused = [];
+      const have = new Map((await allForms(ctx)).map((f) => [f.uuid, f]));
+      let room = MAX_FORMS - (await ctx.entities.list("form")).length;
+      for (const r of sent.form) {
+        const uuid = isObject(r) ? lower(text(r.uuid)) : "";
+        if (have.has(uuid)) { count.forms.there += 1; continue; }
+        const { form, message } = UUID.test(uuid) ? checked({ ...Object.fromEntries(EDITED.map((k) => [k, r[k]])), uuid }) : { message: "It has no id" };
+        const wrong = message || (room < 1 ? `A site keeps at most ${MAX_FORMS} forms` : "");
+        const r2 = wrong ? null : answer(await ctx.entities.save("form", form));
+        if (!r2 || !r2.form) { refused.push({ title: cut(clean(isObject(r) ? r.title : ""), 200), error: wrong || r2.body.error }); continue; }
+        have.set(uuid, r2.form);
+        room -= 1;
+        count.forms.added += 1;
+      }
+      const old = sent.submission.map((s) => oldSubmission(s, isObject(s) ? have.get(lower(text(s.form))) : null));
+      const unread = old.filter((s) => !s).length;
+      if (unread) refused.push({ title: "", error: `${unread} submissions could not be read or are for a form that is not here` });
+      const forms = [...have.values()];
+      let noRoom = 0;
+      await change(ctx, forms, (list) => {
+        const ids = new Set(list.map((s) => s.id));
+        const next = [...list];
+        noRoom = 0;
+        count.submissions = { added: 0, there: 0 };
+        // older than its form keeps them: it would be gone by the morning
+        for (const s of fresh(old.filter(Boolean), forms, ctx.now())) {
+          if (ids.has(s.id)) { count.submissions.there += 1; continue; }
+          if (next.length >= MAX_KEPT) { noRoom += 1; continue; }
+          ids.add(s.id);
+          next.push(s);
+          count.submissions.added += 1;
+        }
+        return next;
+      });
+      return fresh200({ ...count, noRoom, refused: refused.slice(0, 50) });
     },
     /**
      * Implements operation formsUpdate.

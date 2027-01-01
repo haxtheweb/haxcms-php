@@ -70,6 +70,8 @@
   "deletedOne": "۱ مورد حذف شد",
   "exportCsv": "برون‌بری CSV",
   "exportJson": "برون‌بری JSON",
+  "import": "درون‌ریزی",
+  "importedCount": "{count} مورد اضافه شد",
   "previous": "قبلی",
   "next": "بعدی",
   "pageOf": "صفحهٔ {page} از {pages}",

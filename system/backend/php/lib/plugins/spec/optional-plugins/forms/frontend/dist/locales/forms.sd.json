@@ -70,6 +70,8 @@
   "deletedOne": "1 شيءِ ڊاٺي وئي",
   "exportCsv": "CSV برآمد ڪريو",
   "exportJson": "JSON برآمد ڪريو",
+  "import": "درآمد ڪريو",
+  "importedCount": "{count} شيون شامل ڪيون ويون",
   "previous": "پويون",
   "next": "اڳيون",
   "pageOf": "{pages} مان صفحو {page}",

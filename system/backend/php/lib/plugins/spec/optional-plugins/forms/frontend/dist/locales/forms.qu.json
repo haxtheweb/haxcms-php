@@ -70,6 +70,8 @@
   "deletedOne": "1 kaq pichasqa",
   "exportCsv": "CSV hurquy",
   "exportJson": "JSON hurquy",
+  "import": "Apamuy",
+  "importedCount": "{count} imakuna yapasqa",
   "previous": "Ñawpaq",
   "next": "Qatiq",
   "pageOf": "P'anqa {page} / {pages}",

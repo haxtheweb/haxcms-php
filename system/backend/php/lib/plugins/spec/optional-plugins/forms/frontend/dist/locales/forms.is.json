@@ -70,6 +70,8 @@
   "deletedOne": "1 atriði eytt",
   "exportCsv": "Flytja út CSV",
   "exportJson": "Flytja út JSON",
+  "import": "Flytja inn",
+  "importedCount": "{count} atriðum bætt við",
   "previous": "Fyrri",
   "next": "Næsta",
   "pageOf": "Síða {page} af {pages}",

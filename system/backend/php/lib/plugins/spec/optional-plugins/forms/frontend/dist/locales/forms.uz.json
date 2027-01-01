@@ -70,6 +70,8 @@
   "deletedOne": "1 ta element o'chirildi",
   "exportCsv": "CSV eksport qilish",
   "exportJson": "JSON eksport qilish",
+  "import": "Import qilish",
+  "importedCount": "{count} ta element qo‘shildi",
   "previous": "Oldingi",
   "next": "Keyingi",
   "pageOf": "Sahifa {page} / {pages}",

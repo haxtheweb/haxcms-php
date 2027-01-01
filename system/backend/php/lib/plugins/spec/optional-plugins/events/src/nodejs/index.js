@@ -349,6 +349,17 @@ async function save(ctx, kind, record) {
   const r = await ctx.entities.save(kind, record);
   return r.veto ? bad(r.veto.status || 422, r.veto.message) : r.record;
 }
+/** save() for a list: what it would answer for each, in order, with the file the kind is kept in written once. */
+async function saveAll(ctx, kind, records) {
+  if (!records.length) return [];
+  // a HAXcms from before saveMany saves them one by one
+  if (!ctx.entities.saveMany) {
+    const out = [];
+    for (const record of records) out.push(await save(ctx, kind, record));
+    return out;
+  }
+  return (await ctx.entities.saveMany(kind, records)).map((r) => (r.veto ? bad(r.veto.status || 422, r.veto.message) : r.record));
+}
 const FIELDS = {
   event: ["title", "start", "end", "timeZone", "status", "venue", "category", "group", "page", "description", "repeats", "skip", "cancelledOn"],
   venue: ["name", "room", "address", "mapUrl"],
@@ -602,22 +613,23 @@ async function acceptImport(ctx, draft, f, ids) {
   const failed = [];
   importing.add(site);
   try {
+    // the new venues first, so an event names one that is there
+    const places = [...new Set(wanted.map((e) => e.newPlace).filter(Boolean))];
+    const venues = [];
+    for (const at of places) {
+      const id = keyOf("venue", at.key);
+      // one that had this name and was given another since stays as it is
+      venues.push({ uuid: (await ctx.entities.get("venue", id)) ? newId(ctx, "venue") : id, name: at.name, room: at.room, address: at.address });
+    }
+    for (const [i, v] of (await saveAll(ctx, "venue", venues)).entries()) {
+      if (v.body) places[i].error = v.body.error;
+      else { places[i].made = v.uuid; done.venues++; }
+    }
+    const ready = wanted.filter((e) => !e.newPlace?.error);
+    const saved = new Map((await saveAll(ctx, "event", ready.map((e) => (e.newPlace ? { ...e.record, venue: e.newPlace.made } : e.record)))).map((r, i) => [ready[i], r]));
     for (const e of wanted) {
-      const record = { ...e.record };
-      if (e.newPlace) {
-        if (!e.newPlace.made) {
-          const id = keyOf("venue", e.newPlace.key);
-          // one that had this name and was given another since stays as it is
-          const taken = await ctx.entities.get("venue", id);
-          const v = await save(ctx, "venue", { uuid: taken ? newId(ctx, "venue") : id, name: e.newPlace.name, room: e.newPlace.room, address: e.newPlace.address });
-          if (v.body) { failed.push(`${e.title}: ${v.body.error}`); continue; }
-          e.newPlace.made = v.uuid;
-          done.venues++;
-        }
-        record.venue = e.newPlace.made;
-      }
-      const saved = await save(ctx, "event", record);
-      if (saved.body) failed.push(`${e.title}: ${saved.body.error}`);
+      const error = e.newPlace?.error || saved.get(e).body?.error;
+      if (error) failed.push(`${e.title}: ${error}`);
       else done[e.what]++;
     }
   } finally {

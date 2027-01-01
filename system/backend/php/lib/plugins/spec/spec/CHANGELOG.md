@@ -19,6 +19,11 @@ Entry format:
 - Upgrade recipe: a plugin with a page field worth listing adds `view: { title, type }` to it, with `private: true` when a visitor should not learn it. A backend adds `entities.viewFields(type)`, and answers `entities.get` and `entities.list` for `template` from its template index, read only.
 - Fixture: `conformance/cases/entities.yaml` (entities-018), `optional-plugins/views/tests/cases/views.yaml` (views-018 to views-021).
 
+### Saving many records at once (0.1.0 draft)
+- Change: spec/13 and spec/04. `ctx.entities.saveMany(type, records)` saves a list of records with one write of the store that holds them. Each record still gets its own hooks, veto and conflict check. `optional-plugins/events` 0.6.1 imports calendars with it (https://github.com/haxtheweb/issues/issues/3600).
+- Upgrade recipe: a plugin that saves records in a loop passes them to `saveMany` in lists of a few hundred and reads the answers in the same order. A backend adds `entities.saveMany`: every before hook, one write of the store, then every after hook. `save` stays as it was.
+- Fixture: `conformance/cases/entities.yaml` (entities-019), `conformance/fixtures/fx-many`.
+
 ### Mail through another service (0.1.0 draft)
 - Change: spec/13 section 4c. A plugin can send the install's mail through a service of its own: the core contract `mail.transport`, picked in System Settings, Email. It has a new dispatch, `picked`: called by core only. Two new hooks, `mail.before.send` and `mail.after.send`, are fired for what plugins send (https://github.com/haxtheweb/issues/issues/3579).
 - Upgrade recipe: nothing for a plugin that sends mail. A provider plugin lists `implements: [mail.transport]` and keeps its key in a secret setting bound to its host. A backend refuses a `picked` contract in `ctx.contracts.call`, lists the implementers that are on for the whole HAXcms, sends core's and plugins' mail through the picked one, and fires the hooks for plugins' mail alone.

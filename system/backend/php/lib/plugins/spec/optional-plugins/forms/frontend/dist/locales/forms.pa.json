@@ -70,6 +70,8 @@
   "deletedOne": "1 ਆਈਟਮ ਮਿਟਾਈ ਗਈ",
   "exportCsv": "CSV ਨਿਰਯਾਤ ਕਰੋ",
   "exportJson": "JSON ਨਿਰਯਾਤ ਕਰੋ",
+  "import": "ਆਯਾਤ ਕਰੋ",
+  "importedCount": "{count} ਆਈਟਮਾਂ ਜੋੜੀਆਂ ਗਈਆਂ",
   "previous": "ਪਿਛਲਾ",
   "next": "ਅਗਲਾ",
   "pageOf": "{pages} ਵਿੱਚੋਂ ਪੰਨਾ {page}",
