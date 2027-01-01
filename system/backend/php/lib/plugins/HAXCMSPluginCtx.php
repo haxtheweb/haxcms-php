@@ -189,16 +189,56 @@ class HAXCMSPluginCtxEntities
     public function save($type, $record)
     {
         $this->e->requireCap($this->p, $type, 'write');
-        $key = $type === 'site' ? ($record['id'] ?? $this->e->site['id']) : ($record['id'] ?? $record['uuid'] ?? null);
-        $seen = $this->readRevs["$type:$key"] ?? null;
-        // a copy read before someone else changed the record is refused rather than overwriting their change
-        if ($seen !== null && $seen !== $this->e->rev($type, $key)) {
-            $this->e->log[] = ['level' => 'error', 'plugin' => $this->p->id, 'message' => "stale $type $key: changed since it was read; re-read and try again"];
-            return ['record' => $this->e->records[$type][$key] ?? null, 'conflict' => true];
+        $stale = $this->stale($type, $record);
+        if ($stale !== null) {
+            return $stale;
         }
         $r = $this->e->saveEntity($type, $record);
-        $this->readRevs["$type:$key"] = $this->e->rev($type, $key);
+        $this->savedNow($type, $record);
         return $r;
+    }
+    /**
+     * Many records of one type with one write of the store that holds them (spec/13). Answers what save would for
+     * each, in order.
+     */
+    public function saveMany($type, $records)
+    {
+        $this->e->requireCap($this->p, $type, 'write');
+        if (!is_array($records)) {
+            throw new RuntimeException('entities.saveMany takes a list of records');
+        }
+        $records = array_values($records);
+        $r = $this->e->saveEntities($type, $records, function ($record) use ($type) {
+            return $this->stale($type, $record);
+        }, function ($record) use ($type) {
+            $this->savedNow($type, $record);
+        });
+        foreach ($records as $i => $record) {
+            if (empty($r[$i]['conflict'])) {
+                $this->savedNow($type, $record);
+            }
+        }
+        return $r;
+    }
+    private function keyOf($type, $record)
+    {
+        return $type === 'site' ? ($record['id'] ?? $this->e->site['id']) : ($record['id'] ?? $record['uuid'] ?? null);
+    }
+    /** A copy read before someone else changed the record is refused rather than overwriting their change. */
+    private function stale($type, $record)
+    {
+        $key = $this->keyOf($type, $record);
+        $seen = $this->readRevs["$type:$key"] ?? null;
+        if ($seen === null || $seen === $this->e->rev($type, $key)) {
+            return null;
+        }
+        $this->e->log[] = ['level' => 'error', 'plugin' => $this->p->id, 'message' => "stale $type $key: changed since it was read; re-read and try again"];
+        return ['record' => $this->e->records[$type][$key] ?? null, 'conflict' => true];
+    }
+    private function savedNow($type, $record)
+    {
+        $key = $this->keyOf($type, $record);
+        $this->readRevs["$type:$key"] = $this->e->rev($type, $key);
     }
 }
 

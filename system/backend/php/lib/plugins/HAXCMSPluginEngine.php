@@ -2975,6 +2975,60 @@ class HAXCMSPluginEngine
     }
     public function saveEntity($type, $record)
     {
+        $put = $this->putEntity($type, $record);
+        if (isset($put['refused'])) {
+            return $put['refused'];
+        }
+        // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
+        $this->persistPluginEntities($type);
+        return $this->announceSaved($type, $put);
+    }
+    /**
+     * ctx->entities->saveMany (spec/13): each record is checked, vetoed and announced on its own, as saveEntity does,
+     * but the store that holds them is written once: after every before hook and before the first after hook, so an
+     * after hook still means the record is stored. A record that throws ends the list; the ones before it are kept.
+     * @param callable|null $refuse  given a record, the answer that refuses it, or null
+     * @param callable|null $onPut   told of each record taken
+     */
+    public function saveEntities($type, array $records, ?callable $refuse = null, ?callable $onPut = null)
+    {
+        $steps = [];
+        $failed = null;
+        $taken = false;
+        foreach ($records as $record) {
+            try {
+                $refused = $refuse ? $refuse($record) : null;
+                $step = $refused !== null ? ['refused' => $refused] : $this->putEntity($type, $record);
+                if (!isset($step['refused'])) {
+                    $taken = true;
+                    if ($onPut) {
+                        $onPut($record);
+                    }
+                }
+                $steps[] = $step;
+            } catch (\Throwable $e) {
+                $failed = $e;
+                break;
+            }
+        }
+        if ($taken) {
+            $this->persistPluginEntities($type);
+        }
+        $out = [];
+        foreach ($steps as $step) {
+            $out[] = $step['refused'] ?? $this->announceSaved($type, $step);
+        }
+        if ($failed) {
+            throw $failed;
+        }
+        return $out;
+    }
+    /**
+     * The first half of a save: the checks, the before hook and the record itself, all but the plugin store it is kept
+     * in. Answers ['refused' => ...] when the record was not taken.
+     */
+    private function putEntity($type, $record)
+    {
         if (in_array($type, ['site', 'region', 'template', 'page', 'file'], true)) {
             $this->requireSite("$type records");
         }
@@ -2988,7 +3042,7 @@ class HAXCMSPluginEngine
         $id = $type === 'site' ? ($record['id'] ?? $this->site['id']) : ($record['id'] ?? $record['uuid'] ?? null);
         $shipped = $this->shippedVeto($type, $id);
         if ($shipped !== null) {
-            return ['record' => null, 'veto' => $shipped, 'warnings' => []];
+            return ['refused' => ['record' => null, 'veto' => $shipped, 'warnings' => []]];
         }
         // `shipped` says where a record came from; it is never stored, so a copy of a shipped record is the site's own
         if (isset($record['shipped']) && $this->shippableBy($type) !== null) {
@@ -2998,21 +3052,25 @@ class HAXCMSPluginEngine
         $op = $previous !== null ? 'update' : 'create';
         $before = $this->fire("entity.before.$op", array_merge($record, ['id' => $id]), ['entity' => $type, 'previous' => $previous]);
         if (!empty($before['veto'])) {
-            return ['record' => $previous, 'veto' => $before['veto'], 'warnings' => $before['warnings']];
+            return ['refused' => ['record' => $previous, 'veto' => $before['veto'], 'warnings' => $before['warnings']]];
         }
         $subject = $before['subject'];
         $metaWarnings = $this->checkPluginMetadata($type, $subject);
         $this->records[$type][$id] = $subject;
         $this->bump($type, $id);
         $this->writeToDisk($type, $this->records[$type][$id]);
-        // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
-        $this->persistPluginEntities($type);
-        // the engine names where a record would go; a host with real files (tracesFiles) records each file it writes
-        if ($this->tracing() && !$this->tracesFiles) {
+        // the engine names where a record would go; a host with real files (tracesFiles) records each file it writes,
+        // and a plugin's own entity is only in its store
+        if ($this->tracing() && !$this->tracesFiles && !$this->pluginEntityStore($type)) {
             $this->trace('write', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $this->records[$type][$id]));
         }
-        $after = $this->fire("entity.after.$op", $this->records[$type][$id], ['entity' => $type, 'previous' => $previous]);
-        return ['record' => $after['subject'], 'warnings' => array_merge($before['warnings'], $metaWarnings)];
+        return ['op' => $op, 'previous' => $previous, 'record' => $this->records[$type][$id], 'warnings' => array_merge($before['warnings'], $metaWarnings)];
+    }
+    /** The second half: the after hook, once the record is stored. */
+    private function announceSaved($type, array $put)
+    {
+        $after = $this->fire("entity.after.{$put['op']}", $put['record'], ['entity' => $type, 'previous' => $put['previous']]);
+        return ['record' => $after['subject'], 'warnings' => $put['warnings']];
     }
     public function deleteEntity($type, $id)
     {
@@ -3032,7 +3090,7 @@ class HAXCMSPluginEngine
         $this->bump($type, $id);
         $this->removeFromDisk($type, $id, $previous);
         $this->persistPluginEntities($type);
-        if ($this->tracing() && !$this->tracesFiles) {
+        if ($this->tracing() && !$this->tracesFiles && !$this->pluginEntityStore($type)) {
             $this->trace('delete', ['entity' => $type, 'id' => (string) $id] + $this->entityPlace($type, $previous));
         }
         $this->fire('entity.after.delete', $previous, ['entity' => $type]);
