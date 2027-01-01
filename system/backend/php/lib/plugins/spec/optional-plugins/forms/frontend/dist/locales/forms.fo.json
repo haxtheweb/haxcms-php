@@ -70,6 +70,8 @@
   "deletedOne": "1 liður strikaður",
   "exportCsv": "Útflyt CSV",
   "exportJson": "Útflyt JSON",
+  "import": "Innflyt",
+  "importedCount": "{count} lutir lagdir afturat",
   "previous": "Undanfarna",
   "next": "Næsta",
   "pageOf": "Síða {page} av {pages}",

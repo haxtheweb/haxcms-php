@@ -1,0 +1,6 @@
+entities:
+  fxLine:
+    store: lines
+    requiredFields: [title]
+    fields:
+      title: { type: string }

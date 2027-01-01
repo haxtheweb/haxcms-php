@@ -31,7 +31,7 @@ A month without the date (the 31st) is passed over. The hour stays the same when
 
 ## Import a schedule
 
-**Import a schedule** on the plugin's screen takes a `.csv` (from Excel or Google Sheets, save or download as CSV) or an `.ics` calendar, up to 500 events. Nothing is added until you have looked it over.
+**Import a schedule** on the plugin's screen takes a `.csv` (from Excel or Google Sheets, save or download as CSV) or an `.ics` calendar, up to 500 events. To leave The Events Calendar or JEvents, `hax port records <dump> --to events` writes such files from a dump of the old site's database. Nothing is added until you have looked it over.
 
 A CSV needs a row that names its columns, with at least a title and a date. These are read when they are there: title or event, date, time or start time, end time, end date, location or venue, room or field, address, team or group, type or category, notes, status, time zone, id. Times can be written the usual ways, such as `6:00 PM`, `6-7:30 pm` or `18:00`.
 

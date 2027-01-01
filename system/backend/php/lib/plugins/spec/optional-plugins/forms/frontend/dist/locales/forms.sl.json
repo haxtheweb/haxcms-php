@@ -70,6 +70,8 @@
   "deletedOne": "Izbrisan 1 element",
   "exportCsv": "Izvozi CSV",
   "exportJson": "Izvozi JSON",
+  "import": "Uvozi",
+  "importedCount": "Dodani elementi: {count}",
   "previous": "Prejšnji",
   "next": "Naprej",
   "pageOf": "Stran {page} od {pages}",

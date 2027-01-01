@@ -70,6 +70,8 @@
   "deletedOne": "Ištrintas 1 elementas",
   "exportCsv": "Eksportuoti CSV",
   "exportJson": "Eksportuoti JSON",
+  "import": "Importuoti",
+  "importedCount": "Pridėta elementų: {count}",
   "previous": "Ankstesnis",
   "next": "Kitas",
   "pageOf": "Puslapis {page} iš {pages}",

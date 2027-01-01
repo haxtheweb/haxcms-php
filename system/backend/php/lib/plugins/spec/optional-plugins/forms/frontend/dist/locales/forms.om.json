@@ -70,6 +70,8 @@
   "deletedOne": "Wanti 1 haqameera",
   "exportCsv": "CSV baasi",
   "exportJson": "JSON baasi",
+  "import": "Galchi",
+  "importedCount": "Wantoonni {count} dabalamaniiru",
   "previous": "Kan duraa",
   "next": "Itti aanu",
   "pageOf": "Fuula {page} kan {pages} keessaa",

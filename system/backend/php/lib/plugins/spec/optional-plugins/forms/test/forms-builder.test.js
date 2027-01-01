@@ -25,6 +25,7 @@ beforeEach(() => {
       if (op === "formsDelete") { forms = forms.filter((f) => f.uuid !== params.id); return {}; }
       if (op === "formsSubmissions") { const items = sent.filter((s) => !query.q || JSON.stringify(s).includes(query.q)); return { form: { uuid: params.id, title: "Mine", from: "contact" }, questions: [{ name: "f1", type: "text", label: "First" }, { name: "f2", type: "radio", label: "Second" }], items, total: items.length, page: 1, pageSize: 25 }; }
       if (op === "formsSubmissionsDelete") { const before = sent.length; sent = sent.filter((s) => !(body.ids || []).includes(s.id) && !(body.email && s.email === body.email) && !(body.account && s.account === body.account)); return { deleted: before - sent.length }; }
+      if (op === "formsImport") { if (body.plugin !== "forms") throw new Error("That is not a file of forms"); return { forms: { added: 1, there: 0 }, submissions: { added: 4, there: 0 }, noRoom: 2, refused: [{ title: "Old <b>one</b>", error: "A form needs a title" }] }; }
       return {};
     },
   };
@@ -74,6 +75,19 @@ describe("forms-builder", () => {
     expect(body.fields.map((f) => [f.name, f.label])).to.deep.equal([["f2", "Second"], ["f1", "Reworded"]]);
     expect(host.unsaved).to.equal(false);
     expect(host.said).to.deep.equal(["Saved"]);
+  });
+
+  it("brings forms in from a file, and says what did not come", async () => {
+    const el = await make();
+    expect(button(el, "Import")).to.not.equal(undefined);
+    await el._import(new File([JSON.stringify({ plugin: "forms", records: { form: [] } })], "forms.json"));
+    await el.updateComplete;
+    expect(last("formsImport").body.plugin).to.equal("forms");
+    expect(host.said).to.deep.equal(["Added 5 items"]);
+    expect(el.shadowRoot.querySelector("[role=alert]").textContent).to.equal("There is no room for more submissions. Delete some to make room. Old <b>one</b>: A form needs a title");
+    await el._import(new File(["not json"], "forms.json"));
+    await el.updateComplete;
+    expect(el.shadowRoot.querySelector("[role=alert]").textContent).to.equal("That is not a file of forms");
   });
 
   it("asks before leaving something unsaved, and shows what the server refuses", async () => {

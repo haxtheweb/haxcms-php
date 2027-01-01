@@ -70,6 +70,8 @@
   "deletedOne": "1 item verwijderd",
   "exportCsv": "CSV exporteren",
   "exportJson": "JSON exporteren",
+  "import": "Importeren",
+  "importedCount": "{count} items toegevoegd",
   "previous": "Vorige",
   "next": "Volgende",
   "pageOf": "Pagina {page} van {pages}",

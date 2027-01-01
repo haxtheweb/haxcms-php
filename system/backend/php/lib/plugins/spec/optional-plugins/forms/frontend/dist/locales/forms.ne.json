@@ -70,6 +70,8 @@
   "deletedOne": "1 वस्तु मेटाइयो",
   "exportCsv": "CSV निर्यात गर्नुहोस्",
   "exportJson": "JSON निर्यात गर्नुहोस्",
+  "import": "आयात गर्नुहोस्",
+  "importedCount": "{count} वस्तु थपियो",
   "previous": "अघिल्लो",
   "next": "अर्को",
   "pageOf": "पृष्ठ {page} / {pages}",

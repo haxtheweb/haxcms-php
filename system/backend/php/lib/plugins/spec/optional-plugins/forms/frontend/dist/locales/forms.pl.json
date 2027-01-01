@@ -70,6 +70,8 @@
   "deletedOne": "Usunięto 1 element",
   "exportCsv": "Eksportuj CSV",
   "exportJson": "Eksportuj JSON",
+  "import": "Importuj",
+  "importedCount": "Dodane elementy: {count}",
   "previous": "Poprzedni",
   "next": "Następny",
   "pageOf": "Strona {page} z {pages}",

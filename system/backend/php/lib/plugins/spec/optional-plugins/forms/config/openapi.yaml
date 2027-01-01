@@ -113,6 +113,13 @@ paths:
         - { name: id, in: path, required: true, description: Its uuid, schema: { type: string } }
         - { name: format, in: query, schema: { type: string, enum: [csv, json] } }
       responses: { "200": { description: OK }, "403": { description: Not an editor }, "404": { description: Not found } }
+  /import:
+    post:
+      operationId: formsImport
+      summary: Bring in forms and what people sent with them from a file another system's were written to; what is here already stays as it is
+      security: [{ bearerAuth: [], siteTokenHeader: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { plugin: { type: string, description: Always forms }, records: { type: object, properties: { form: { type: array, items: { type: object } }, submission: { type: array, items: { type: object } } } } } } } } }
+      responses: { "200": { description: "How many were added, how many were here already and what was refused" }, "403": { description: Not an editor }, "422": { description: Not a file of forms } }
   /submissions/delete:
     post:
       operationId: formsSubmissionsDelete

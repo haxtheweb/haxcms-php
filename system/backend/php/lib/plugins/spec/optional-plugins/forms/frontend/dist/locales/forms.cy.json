@@ -70,6 +70,8 @@
   "deletedOne": "Dilëwyd 1 eitem",
   "exportCsv": "Allforio CSV",
   "exportJson": "Allforio JSON",
+  "import": "Mewnforio",
+  "importedCount": "Ychwanegwyd {count} eitem",
   "previous": "Blaenorol",
   "next": "Nesaf",
   "pageOf": "Tudalen {page} o {pages}",

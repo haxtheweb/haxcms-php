@@ -70,6 +70,8 @@
   "deletedOne": "1 件の項目を削除しました",
   "exportCsv": "CSV をエクスポート",
   "exportJson": "JSON をエクスポート",
+  "import": "インポート",
+  "importedCount": "{count} 件を追加しました",
   "previous": "前へ",
   "next": "次へ",
   "pageOf": "{page} / {pages} ページ",

@@ -70,6 +70,8 @@
   "deletedOne": "פריט 1 נמחק",
   "exportCsv": "ייצוא CSV",
   "exportJson": "ייצוא JSON",
+  "import": "ייבוא",
+  "importedCount": "נוספו {count} פריטים",
   "previous": "הקודם",
   "next": "הבא",
   "pageOf": "עמוד {page} מתוך {pages}",

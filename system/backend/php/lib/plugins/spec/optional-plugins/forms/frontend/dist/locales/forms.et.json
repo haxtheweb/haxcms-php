@@ -70,6 +70,8 @@
   "deletedOne": "Kustutatud 1 üksus",
   "exportCsv": "Ekspordi CSV",
   "exportJson": "Ekspordi JSON",
+  "import": "Impordi",
+  "importedCount": "Lisatud {count} üksust",
   "previous": "Eelmine",
   "next": "Järgmine",
   "pageOf": "Leht {page} / {pages}",

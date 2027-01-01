@@ -70,6 +70,8 @@
   "deletedOne": "تم حذف عنصر واحد",
   "exportCsv": "تصدير CSV",
   "exportJson": "تصدير JSON",
+  "import": "استيراد",
+  "importedCount": "تمت إضافة {count} من العناصر",
   "previous": "السابق",
   "next": "التالي",
   "pageOf": "الصفحة {page} من {pages}",

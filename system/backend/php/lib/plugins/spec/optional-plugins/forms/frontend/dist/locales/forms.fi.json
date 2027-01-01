@@ -70,6 +70,8 @@
   "deletedOne": "Poistettu 1 kohde",
   "exportCsv": "Vie CSV",
   "exportJson": "Vie JSON",
+  "import": "Tuo",
+  "importedCount": "Lisätty {count} kohdetta",
   "previous": "Edellinen",
   "next": "Seuraava",
   "pageOf": "Sivu {page}/{pages}",

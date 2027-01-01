@@ -70,6 +70,8 @@
   "deletedOne": "Ջնջվեց 1 տարր",
   "exportCsv": "Արտահանել CSV",
   "exportJson": "Արտահանել JSON",
+  "import": "Ներմուծել",
+  "importedCount": "Ավելացվել է {count} տարր",
   "previous": "Նախորդ",
   "next": "Հաջորդ",
   "pageOf": "Էջ {page} / {pages}",

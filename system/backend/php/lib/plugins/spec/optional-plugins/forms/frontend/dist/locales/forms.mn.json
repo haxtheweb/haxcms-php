@@ -70,6 +70,8 @@
   "deletedOne": "1 зүйл устгагдлаа",
   "exportCsv": "CSV экспортлох",
   "exportJson": "JSON экспортлох",
+  "import": "Импортлох",
+  "importedCount": "{count} зүйл нэмэгдлээ",
   "previous": "Өмнөх",
   "next": "Дараах",
   "pageOf": "{pages}-с {page}-р хуудас",

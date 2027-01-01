@@ -70,6 +70,8 @@
   "deletedOne": "Ehichapụla ihe 1",
   "exportCsv": "Bupụ CSV",
   "exportJson": "Bupụ JSON",
+  "import": "Bubata",
+  "importedCount": "Agbakwunyere ihe {count}",
   "previous": "Nke gara aga",
   "next": "Nke ọzọ",
   "pageOf": "Ibe {page} n'ime {pages}",

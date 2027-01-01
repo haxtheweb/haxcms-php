@@ -70,6 +70,8 @@
   "deletedOne": "Chinhu 1 chadzimwa",
   "exportCsv": "Buritsa CSV",
   "exportJson": "Buritsa JSON",
+  "import": "Pinza",
+  "importedCount": "Zvinhu {count} zvawedzerwa",
   "previous": "Zvakapfuura",
   "next": "Zvinotevera",
   "pageOf": "Peji {page} pa{pages}",

@@ -70,6 +70,8 @@
   "deletedOne": "Elementu 1 ezabatu da",
   "exportCsv": "Esportatu CSV",
   "exportJson": "Esportatu JSON",
+  "import": "Inportatu",
+  "importedCount": "{count} elementu gehitu dira",
   "previous": "Aurrekoa",
   "next": "Hurrengoa",
   "pageOf": "{page}/{pages}. orria",

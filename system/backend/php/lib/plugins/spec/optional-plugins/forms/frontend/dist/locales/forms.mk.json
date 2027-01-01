@@ -70,6 +70,8 @@
   "deletedOne": "Избришана 1 ставка",
   "exportCsv": "Извези CSV",
   "exportJson": "Извези JSON",
+  "import": "Увези",
+  "importedCount": "Додадени ставки: {count}",
   "previous": "Претходно",
   "next": "Следно",
   "pageOf": "Страница {page} од {pages}",

@@ -70,6 +70,8 @@
   "deletedOne": "Выдалены 1 элемент",
   "exportCsv": "Экспартаваць CSV",
   "exportJson": "Экспартаваць JSON",
+  "import": "Імпартаваць",
+  "importedCount": "Дададзена элементаў: {count}",
   "previous": "Папярэдні",
   "next": "Далей",
   "pageOf": "Старонка {page} з {pages}",

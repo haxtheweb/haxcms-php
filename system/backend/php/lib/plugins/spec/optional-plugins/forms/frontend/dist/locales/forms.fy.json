@@ -70,6 +70,8 @@
   "deletedOne": "1 item wiske",
   "exportCsv": "CSV eksportearje",
   "exportJson": "JSON eksportearje",
+  "import": "Ymportearje",
+  "importedCount": "{count} items tafoege",
   "previous": "Foarige",
   "next": "Folgjende",
   "pageOf": "Side {page} fan {pages}",

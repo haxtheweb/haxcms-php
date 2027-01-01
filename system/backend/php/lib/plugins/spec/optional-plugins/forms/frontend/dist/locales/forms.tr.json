@@ -70,6 +70,8 @@
   "deletedOne": "1 öğe silindi",
   "exportCsv": "CSV olarak dışa aktar",
   "exportJson": "JSON olarak dışa aktar",
+  "import": "İçe aktar",
+  "importedCount": "{count} öğe eklendi",
   "previous": "Önceki",
   "next": "Sonraki",
   "pageOf": "Sayfa {page} / {pages}",

@@ -1573,6 +1573,16 @@ export class MemoryBackend {
     const backend = this;
     const warnings = [];
     const readRevs = new Map();
+    const revKey = (type, record) => `${type}:${type === "site" ? record.id || backend.site.id : record.id || record.uuid}`;
+    // a copy read before someone else changed the record is refused rather than silently overwriting their change
+    const staleSave = (type, record) => {
+      const key = revKey(type, record);
+      const id = key.slice(type.length + 1);
+      if (!readRevs.has(key) || readRevs.get(key) === backend.rev(type, id)) return null;
+      backend.log.push({ level: "error", plugin: p.id, message: `stale ${type} ${id}: changed since it was read; re-read and try again` });
+      return { record: structuredClone((backend.records[type] || {})[id]), conflict: true };
+    };
+    const savedNow = (type, record) => { const key = revKey(type, record); readRevs.set(key, backend.rev(type, key.slice(type.length + 1))); };
     const tx = extras.transaction || backend.currentTx || { id: `t${Date.now()}`, origin: "implicit", bulk: false, operations: [], marks: {} };
     // what belongs to this one call (the host of its input URL); kept off the ctx a plugin sees
     const call = extras.call || { inputHost: null };
@@ -1670,15 +1680,19 @@ export class MemoryBackend {
         save: async (type, record) => {
           backend.requireCap(p, type, "write");
           if (["site", "region", "template", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
-          const key = type === "site" ? record.id || backend.site.id : record.id || record.uuid;
-          const seen = readRevs.get(`${type}:${key}`);
-          // a copy read before someone else changed the record is refused rather than silently overwriting their change
-          if (seen !== undefined && seen !== backend.rev(type, key)) {
-            backend.log.push({ level: "error", plugin: p.id, message: `stale ${type} ${key}: changed since it was read; re-read and try again` });
-            return { record: structuredClone((backend.records[type] || {})[key]), conflict: true };
-          }
+          const stale = staleSave(type, record);
+          if (stale) return stale;
           const r = await backend.saveEntity(type, record);
-          readRevs.set(`${type}:${key}`, backend.rev(type, key));
+          savedNow(type, record);
+          return r;
+        },
+        // many records of one type with one write of the store that holds them; answers what save would for each, in order
+        saveMany: async (type, records) => {
+          backend.requireCap(p, type, "write");
+          if (["site", "region", "template", "page", "file"].includes(type)) backend.requireSite(`${type} records`);
+          if (!Array.isArray(records)) throw new Error("entities.saveMany takes a list of records");
+          const r = await backend.saveEntities(type, records, { refuse: (record) => staleSave(type, record), put: (record) => savedNow(type, record) });
+          for (const [i, record] of records.entries()) if (!r[i].conflict) savedNow(type, record);
           return r;
         },
       },
@@ -2028,30 +2042,61 @@ export class MemoryBackend {
   bump(type, id) { const k = `${type}:${id}`; this.revs.set(k, (this.revs.get(k) || 0) + 1); }
   rev(type, id) { return this.revs.get(`${type}:${id}`) || 0; }
   async saveEntity(type, record) {
+    const put = await this.putEntity(type, record);
+    if (put.refused) return put.refused;
+    // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
+    this.persistPluginEntities(type);
+    return this.announceSaved(type, put);
+  }
+  // ctx.entities.saveMany (spec/13): each record is checked, vetoed and announced on its own, as saveEntity does, but
+  // the store that holds them is written once: after every before hook and before the first after hook, so an after
+  // hook still means the record is stored. A record that throws ends the list; the ones before it are kept.
+  async saveEntities(type, records, { refuse = () => null, put: onPut = () => {} } = {}) {
+    const steps = [];
+    let failed = null;
+    for (const record of records) {
+      try {
+        const refused = refuse(record);
+        const step = refused ? { refused } : await this.putEntity(type, record);
+        if (!step.refused) onPut(record);
+        steps.push(step);
+      } catch (e) { failed = { error: e }; break; }
+    }
+    if (steps.some((s) => !s.refused)) this.persistPluginEntities(type);
+    const out = [];
+    for (const step of steps) out.push(step.refused || await this.announceSaved(type, step));
+    if (failed) throw failed.error;
+    return out;
+  }
+  // the first half of a save: the checks, the before hook and the record itself, all but the plugin store it is kept in.
+  // Answers { refused } when the record was not taken.
+  async putEntity(type, record) {
     if (["site", "region", "template", "page", "file"].includes(type)) this.requireSite(`${type} records`);
     if (type === "region") { const bad = regionRecordProblem(record); if (bad) throw new Error(`region record: ${bad}`); }
     const id = type === "site" ? record.id || this.site.id : record.id || record.uuid;
     const shipped = this.shippedVeto(type, id);
-    if (shipped) return { record: null, veto: shipped, warnings: [] };
+    if (shipped) return { refused: { record: null, veto: shipped, warnings: [] } };
     // `shipped` says where a record came from; it is never stored, so a copy of a shipped record is the site's own
     if (record.shipped !== undefined && this.shippableBy(type)) { record = { ...record }; delete record.shipped; }
     const store = (this.records[type] = this.records[type] || {});
     const previous = store[id] ? structuredClone(store[id]) : undefined;
     const op = previous ? "update" : "create";
     const before = await this.fire(`entity.before.${op}`, { ...record, id }, { entity: type, previous });
-    if (before.veto) return { record: previous || null, veto: before.veto, warnings: before.warnings || [] };
+    if (before.veto) return { refused: { record: previous || null, veto: before.veto, warnings: before.warnings || [] } };
     const metaWarnings = this.checkPluginMetadata(type, before.subject);
     store[id] = structuredClone(before.subject);
     this.bump(type, id);
     await this.writeToDisk(type, store[id]); // a host may write asynchronously
-    // a plugin's own entity is written to the store it declares, so it outlives this request (spec/04)
-    this.persistPluginEntities(type);
     // the reference keeps records in memory and names where they would go; a host with real files
     // (tracesFiles) records each file it writes instead, and a plugin's own entity is only in the store above
     if (this.currentTx && this.currentTx.__trace && !this.tracesFiles && !this.pluginEntityStore(type)) this.trace("write", { entity: type, id: String(id), ...this.entityPlace(type, store[id]) });
-    const after = await this.fire(`entity.after.${op}`, structuredClone(store[id]), { entity: type, previous });
     // before-hook warnings travel back to whoever saved (the editor shows them; spec/06)
-    return { record: after.subject, warnings: [...(before.warnings || []), ...metaWarnings] };
+    return { op, previous, record: structuredClone(store[id]), warnings: [...(before.warnings || []), ...metaWarnings] };
+  }
+  // the second half: the after hook, once the record is stored
+  async announceSaved(type, { op, previous, record, warnings }) {
+    const after = await this.fire(`entity.after.${op}`, record, { entity: type, previous });
+    return { record: after.subject, warnings };
   }
 
   async deleteEntity(type, id) {
@@ -2347,6 +2392,7 @@ export class MemoryBackend {
         const [a, b, c] = msg.args || [];
         switch (msg.rpc) {
           case "entities.save": return ctx.entities.save(a, b);
+          case "entities.saveMany": return ctx.entities.saveMany(a, b);
           case "entities.delete": return ctx.entities.delete(a, b);
           case "entities.shippedBy": return ctx.entities.shippedBy(a, b);
           case "entities.views": return ctx.entities.views();

@@ -70,6 +70,8 @@
   "deletedOne": "S'ha suprimit 1 element",
   "exportCsv": "Exporta en CSV",
   "exportJson": "Exporta en JSON",
+  "import": "Importa",
+  "importedCount": "S'han afegit {count} elements",
   "previous": "Anterior",
   "next": "Següent",
   "pageOf": "Pàgina {page} de {pages}",

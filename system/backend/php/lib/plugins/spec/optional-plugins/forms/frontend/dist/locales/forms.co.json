@@ -70,6 +70,8 @@
   "deletedOne": "1 elementu sguassatu",
   "exportCsv": "Esportà in CSV",
   "exportJson": "Esportà in JSON",
+  "import": "Impurtà",
+  "importedCount": "{count} elementi aghjunti",
   "previous": "Precedente",
   "next": "Seguente",
   "pageOf": "Pagina {page} di {pages}",

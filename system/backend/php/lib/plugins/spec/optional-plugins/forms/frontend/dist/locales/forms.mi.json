@@ -70,6 +70,8 @@
   "deletedOne": "Kua mukua te 1 tūemi",
   "exportCsv": "Kaweatu CSV",
   "exportJson": "Kaweatu JSON",
+  "import": "Kawemai",
+  "importedCount": "Kua tāpirihia ngā tūemi e {count}",
   "previous": "Tōmua",
   "next": "Panuku",
   "pageOf": "Whārangi {page} o {pages}",

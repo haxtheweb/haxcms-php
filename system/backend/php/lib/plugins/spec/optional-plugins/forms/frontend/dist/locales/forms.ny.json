@@ -70,6 +70,8 @@
   "deletedOne": "Chinthu 1 chafufutidwa",
   "exportCsv": "Tumizani kunja CSV",
   "exportJson": "Tumizani kunja JSON",
+  "import": "Lowetsani",
+  "importedCount": "Zinthu {count} zawonjezedwa",
   "previous": "Cham'mbuyo",
   "next": "Chotsatira",
   "pageOf": "Tsamba {page} mwa {pages}",

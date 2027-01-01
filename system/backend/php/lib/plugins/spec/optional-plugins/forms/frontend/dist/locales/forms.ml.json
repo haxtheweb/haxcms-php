@@ -70,6 +70,8 @@
   "deletedOne": "1 ഇനം ഇല്ലാതാക്കി",
   "exportCsv": "CSV എക്സ്പോർട്ട് ചെയ്യുക",
   "exportJson": "JSON എക്സ്പോർട്ട് ചെയ്യുക",
+  "import": "ഇറക്കുമതി ചെയ്യുക",
+  "importedCount": "{count} ഇനങ്ങൾ ചേർത്തു",
   "previous": "മുമ്പത്തേത്",
   "next": "അടുത്തത്",
   "pageOf": "{pages}-ൽ പേജ് {page}",

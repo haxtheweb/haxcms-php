@@ -70,6 +70,8 @@
   "deletedOne": "1 item dibusak",
   "exportCsv": "Ekspor CSV",
   "exportJson": "Ekspor JSON",
+  "import": "Impor",
+  "importedCount": "{count} item ditambahake",
   "previous": "Sadurunge",
   "next": "Sabanjure",
   "pageOf": "Kaca {page} saka {pages}",

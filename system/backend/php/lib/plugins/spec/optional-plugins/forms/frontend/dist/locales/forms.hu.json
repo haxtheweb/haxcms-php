@@ -70,6 +70,8 @@
   "deletedOne": "1 elem törölve",
   "exportCsv": "CSV exportálása",
   "exportJson": "JSON exportálása",
+  "import": "Importálás",
+  "importedCount": "{count} elem hozzáadva",
   "previous": "Előző",
   "next": "Következő",
   "pageOf": "{page}. oldal / {pages}",

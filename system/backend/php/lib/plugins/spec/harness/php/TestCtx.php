@@ -98,6 +98,10 @@ class PluginTestEntities {
     $this->records[$type][$id] = $record; $this->saves[] = ['type' => $type, 'record' => $record];
     return ['record' => $record];
   }
+  public function saveMany($type, $records) {
+    $this->need($type, 'write');
+    return array_map(function ($record) use ($type) { return $this->save($type, $record); }, array_values($records));
+  }
   public function delete($type, $id) {
     $this->need($type, 'write');
     $existed = isset($this->records[$type][$id]);

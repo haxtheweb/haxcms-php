@@ -70,6 +70,8 @@
   "deletedOne": "U fshi 1 element",
   "exportCsv": "Eksporto CSV",
   "exportJson": "Eksporto JSON",
+  "import": "Importo",
+  "importedCount": "U shtuan {count} elemente",
   "previous": "I mëparshmi",
   "next": "Tjetri",
   "pageOf": "Faqja {page} nga {pages}",

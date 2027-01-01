@@ -70,6 +70,8 @@
   "deletedOne": "1 walax waa la tirtiray",
   "exportCsv": "Dhoofi CSV",
   "exportJson": "Dhoofi JSON",
+  "import": "Soo deji",
+  "importedCount": "{count} shay ayaa lagu daray",
   "previous": "Hore",
   "next": "Xiga",
   "pageOf": "Bogga {page} ee {pages}",

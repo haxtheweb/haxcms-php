@@ -70,6 +70,8 @@
   "deletedOne": "1 ንጥል ተሰርዟል",
   "exportCsv": "CSV ላክ",
   "exportJson": "JSON ላክ",
+  "import": "አስመጣ",
+  "importedCount": "{count} ንጥሎች ታክለዋል",
   "previous": "ቀዳሚ",
   "next": "ቀጣይ",
   "pageOf": "ገጽ {page} ከ{pages}",

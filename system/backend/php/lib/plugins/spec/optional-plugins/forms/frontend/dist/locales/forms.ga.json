@@ -70,6 +70,8 @@
   "deletedOne": "Scriosadh 1 mhír",
   "exportCsv": "Easpórtáil CSV",
   "exportJson": "Easpórtáil JSON",
+  "import": "Iompórtáil",
+  "importedCount": "Cuireadh {count} mír leis",
   "previous": "Roimhe seo",
   "next": "Ar aghaidh",
   "pageOf": "Leathanach {page} as {pages}",

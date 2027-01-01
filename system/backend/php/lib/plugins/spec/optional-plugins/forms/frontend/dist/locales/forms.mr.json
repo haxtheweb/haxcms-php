@@ -70,6 +70,8 @@
   "deletedOne": "1 आयटम हटवला",
   "exportCsv": "CSV निर्यात करा",
   "exportJson": "JSON निर्यात करा",
+  "import": "आयात करा",
+  "importedCount": "{count} आयटम जोडले",
   "previous": "मागील",
   "next": "पुढील",
   "pageOf": "{pages} पैकी पान {page}",

@@ -70,6 +70,8 @@
   "deletedOne": "1 פּונקט אויסגעמעקט",
   "exportCsv": "עקספּאָרטירן CSV",
   "exportJson": "עקספּאָרטירן JSON",
+  "import": "אימפארטירן",
+  "importedCount": "צוגעגעבן {count} זאכן",
   "previous": "פֿריִער",
   "next": "װײַטער",
   "pageOf": "זײַט {page} פֿון {pages}",

@@ -70,6 +70,8 @@
   "deletedOne": "Đã xóa 1 mục",
   "exportCsv": "Xuất CSV",
   "exportJson": "Xuất JSON",
+  "import": "Nhập",
+  "importedCount": "Đã thêm {count} mục",
   "previous": "Trước",
   "next": "Tiếp",
   "pageOf": "Trang {page}/{pages}",

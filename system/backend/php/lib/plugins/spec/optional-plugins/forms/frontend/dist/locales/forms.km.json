@@ -70,6 +70,8 @@
   "deletedOne": "បានលុបធាតុ 1",
   "exportCsv": "នាំចេញ CSV",
   "exportJson": "នាំចេញ JSON",
+  "import": "នាំចូល",
+  "importedCount": "បានបន្ថែម {count} ធាតុ",
   "previous": "មុន",
   "next": "បន្ទាប់",
   "pageOf": "ទំព័រ {page} នៃ {pages}",

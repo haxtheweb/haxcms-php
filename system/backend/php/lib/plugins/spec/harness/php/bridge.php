@@ -126,6 +126,16 @@ class HarnessEntities {
     }
     return $r;
   }
+  public function saveMany($type, $records) {
+    $this->need($type, 'write');
+    $all = harness_rpc('entities.saveMany', [$type, array_values($records)]);
+    foreach ($all as $r) {
+      if (!empty($r['veto']) || !empty($r['conflict']) || !isset($r['record'])) { continue; }
+      $id = $type === 'site' ? ($r['record']['id'] ?? $this->site) : ($r['record']['id'] ?? $r['record']['uuid'] ?? null);
+      if ($id !== null) { $this->records[$type][$id] = $r['record']; }
+    }
+    return $all;
+  }
 }
 
 class HarnessConfig {

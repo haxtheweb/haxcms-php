@@ -70,6 +70,8 @@
   "deletedOne": "අයිතම 1 මකන ලදී",
   "exportCsv": "CSV අපනයනය කරන්න",
   "exportJson": "JSON අපනයනය කරන්න",
+  "import": "ආයාත කරන්න",
+  "importedCount": "අයිතම {count}ක් එක් කළා",
   "previous": "පෙර",
   "next": "ඊළඟ",
   "pageOf": "පිටු {pages} න් {page} වැනි පිටුව",

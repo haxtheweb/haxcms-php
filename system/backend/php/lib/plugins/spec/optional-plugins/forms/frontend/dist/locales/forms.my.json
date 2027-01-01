@@ -70,6 +70,8 @@
   "deletedOne": "အကြောင်းအရာ 1 ခု ဖျက်ပြီး",
   "exportCsv": "CSV ထုတ်ယူပါ",
   "exportJson": "JSON ထုတ်ယူပါ",
+  "import": "တင်သွင်းရန်",
+  "importedCount": "{count} ခု ထည့်ပြီးပါပြီ",
   "previous": "ယခင်",
   "next": "နောက်တစ်ခု",
   "pageOf": "စာမျက်နှာ {pages} အနက် {page}",

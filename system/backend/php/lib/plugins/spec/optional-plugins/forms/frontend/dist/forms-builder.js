@@ -56,7 +56,7 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   /** What each request is called on the server. */
   static get operations() {
-    return { list: "formsList", get: "formsGet", create: "formsCreate", update: "formsUpdate", copy: "formsCopy", delete: "formsDelete", sent: "formsSubmissions", deleteSent: "formsSubmissionsDelete", export: "formsExport" };
+    return { list: "formsList", get: "formsGet", create: "formsCreate", update: "formsUpdate", copy: "formsCopy", delete: "formsDelete", sent: "formsSubmissions", deleteSent: "formsSubmissionsDelete", export: "formsExport", import: "formsImport" };
   }
 
   /** For an element that extends this one: its own words in English, where they are translated, and which of them stand in for a word here. */
@@ -184,6 +184,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
       deletedOne: "Deleted 1 item",
       exportCsv: "Export CSV",
       exportJson: "Export JSON",
+      import: "Import",
+      importedCount: "Added {count} items",
       previous: "Previous",
       next: "Next",
       pageOf: "Page {page} of {pages}",
@@ -698,6 +700,28 @@ export class FormsBuilder extends I18NMixin(LitElement) {
     });
   }
 
+  // ---- bringing forms in from a file ----
+  _chooseFile() {
+    const input = Object.assign(globalThis.document.createElement("input"), { type: "file", accept: ".json,application/json" });
+    input.addEventListener("change", () => input.files[0] && this._import(input.files[0]), { once: true });
+    input.click();
+  }
+
+  _import(file) {
+    return this._do(async () => {
+      let body = {};
+      try {
+        body = JSON.parse(await file.text());
+      } catch {
+        // the server says what is wrong with it
+      }
+      const { forms, submissions, noRoom, refused } = await this._call("import", { body });
+      await this._load();
+      this.pluginHost.notify(fill(this.t.importedCount, { count: forms.added + submissions.added }), "success");
+      this._error = [noRoom ? this._w("full") : "", ...refused.map((r) => [r.title, r.error].filter(Boolean).join(": "))].filter(Boolean).join(" ");
+    });
+  }
+
   // ---- putting a form on a page ----
   _leave() {
     globalThis.dispatchEvent(new CustomEvent("simple-modal-hide", { bubbles: true, composed: true, cancelable: true, detail: {} }));
@@ -792,7 +816,8 @@ export class FormsBuilder extends I18NMixin(LitElement) {
 
   _renderList() {
     return html`
-      <div class="bar">${this._button(HaxUiAdminIcons.add, this.t.newForm, () => this._new(), { kind: "primary" })}</div>
+      <div class="bar">${this._button(HaxUiAdminIcons.add, this.t.newForm, () => this._new(), { kind: "primary" })}
+        ${this.constructor.operations.import ? this._button("icons:file-upload", this.t.import, () => this._chooseFile()) : nothing}</div>
       ${this._full ? html`<p class="notice error">${this._w("full")}</p>` : nothing}
       ${this._loading && !this._forms.length ? html`<p role="status">${this.t.loading}</p>` : html`<ul>${this._forms.map((f) => this._renderRow(f))}</ul>`}
     `;

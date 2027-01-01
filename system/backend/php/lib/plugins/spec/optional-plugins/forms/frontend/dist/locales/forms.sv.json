@@ -70,6 +70,8 @@
   "deletedOne": "Tog bort 1 objekt",
   "exportCsv": "Exportera CSV",
   "exportJson": "Exportera JSON",
+  "import": "Importera",
+  "importedCount": "{count} objekt har lagts till",
   "previous": "Föregående",
   "next": "Nästa",
   "pageOf": "Sida {page} av {pages}",
