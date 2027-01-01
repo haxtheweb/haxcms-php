@@ -5929,6 +5929,10 @@ components:
         publishPagesOn:
           type: boolean
           nullable: true
+        loginLink:
+          type: boolean
+          nullable: true
+          description: Whether visitors see a "Log in" link, where the site has a backend to log in to. Off when the site has no value
         recordRedirects:
           type: boolean
           nullable: true

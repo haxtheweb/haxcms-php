@@ -80,6 +80,9 @@ class HAXCMSSiteSettings
         'canonical' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'canonical', 'rule' => 'flag', 'form' => 'seoManifest'),
         'pathauto' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'pathauto', 'rule' => 'flag', 'form' => 'seoManifest'),
         'publishPagesOn' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'publishPagesOn', 'rule' => 'flag', 'form' => 'seoManifest'),
+        // absent means off: a visitor sees a "Log in" link only where the
+        // site's owner asked for one (haxtheweb/issues#2345)
+        'loginLink' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'loginLink', 'rule' => 'flag', 'form' => 'seoManifest'),
         // absent means on (SiteRedirects.php)
         'recordRedirects' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'recordRedirects', 'rule' => 'flag', 'form' => 'seoManifest'),
         'sw' => array('at' => array('metadata', 'site', 'settings'), 'key' => 'sw', 'rule' => 'flag', 'form' => 'siteManifest'),
