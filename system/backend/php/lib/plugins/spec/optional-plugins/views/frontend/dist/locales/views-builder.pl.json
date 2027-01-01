@@ -76,5 +76,14 @@
   "rendererTabs": "Karty",
   "rendererTimeline": "Oś czasu",
   "rendererChart": "Wykres",
-  "rendererTree": "Drzewo"
+  "rendererTree": "Drzewo",
+  "rendererDownloads": "Pliki",
+  "rendererNumber": "Liczba",
+  "opEmpty": "Nie ustawiono",
+  "groupBy": "Grupuj według",
+  "thisPage": "Ta strona",
+  "letMore": "Pokaż więcej",
+  "none": "brak",
+  "letFilter": "Pozwól odwiedzającym filtrować według",
+  "opOlderThan": "jest starsze niż (dni)"
 }

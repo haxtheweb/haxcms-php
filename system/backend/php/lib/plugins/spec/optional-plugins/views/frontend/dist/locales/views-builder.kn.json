@@ -76,5 +76,14 @@
   "rendererTabs": "ಟ್ಯಾಬ್‌ಗಳು",
   "rendererTimeline": "ಕಾಲರೇಖೆ",
   "rendererChart": "ಚಾರ್ಟ್",
-  "rendererTree": "ಟ್ರೀ"
+  "rendererTree": "ಟ್ರೀ",
+  "rendererDownloads": "ಫೈಲ್‌ಗಳು",
+  "rendererNumber": "ಸಂಖ್ಯೆ",
+  "opEmpty": "ಹೊಂದಿಸಿಲ್ಲ",
+  "groupBy": "ಹೀಗೆ ಗುಂಪು ಮಾಡಿ",
+  "thisPage": "ಈ ಪುಟ",
+  "letMore": "ಇನ್ನಷ್ಟು ತೋರಿಸಿ",
+  "none": "ಯಾವುದೂ ಇಲ್ಲ",
+  "letFilter": "ಸಂದರ್ಶಕರಿಗೆ ಇದರ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಲು ಬಿಡಿ",
+  "opOlderThan": "ಇದಕ್ಕಿಂತ ಹಳೆಯದು (ದಿನಗಳು)"
 }

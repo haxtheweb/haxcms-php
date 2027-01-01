@@ -76,5 +76,14 @@
   "rendererTabs": "ਟੈਬਾਂ",
   "rendererTimeline": "ਸਮਾਂ-ਰੇਖਾ",
   "rendererChart": "ਚਾਰਟ",
-  "rendererTree": "ਟ੍ਰੀ"
+  "rendererTree": "ਟ੍ਰੀ",
+  "rendererDownloads": "ਫ਼ਾਈਲਾਂ",
+  "rendererNumber": "ਨੰਬਰ",
+  "opEmpty": "ਸੈੱਟ ਨਹੀਂ",
+  "groupBy": "ਇਸ ਅਨੁਸਾਰ ਗਰੁੱਪ ਕਰੋ",
+  "thisPage": "ਇਹ ਪੰਨਾ",
+  "letMore": "ਹੋਰ ਦਿਖਾਓ",
+  "none": "ਕੋਈ ਨਹੀਂ",
+  "letFilter": "ਵਿਜ਼ਟਰਾਂ ਨੂੰ ਇਸ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰਨ ਦਿਓ",
+  "opOlderThan": "ਇਸ ਤੋਂ ਪੁਰਾਣਾ ਹੈ (ਦਿਨ)"
 }

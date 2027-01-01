@@ -76,5 +76,14 @@
   "rendererTabs": "Flikar",
   "rendererTimeline": "Tidslinje",
   "rendererChart": "Diagram",
-  "rendererTree": "Träd"
+  "rendererTree": "Träd",
+  "rendererDownloads": "Filer",
+  "rendererNumber": "Tal",
+  "opEmpty": "Inte angiven",
+  "groupBy": "Gruppera efter",
+  "thisPage": "Den här sidan",
+  "letMore": "Visa fler",
+  "none": "inga",
+  "letFilter": "Låt besökare filtrera efter",
+  "opOlderThan": "är äldre än (dagar)"
 }

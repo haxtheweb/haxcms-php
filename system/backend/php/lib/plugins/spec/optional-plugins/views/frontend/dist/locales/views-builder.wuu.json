@@ -76,5 +76,14 @@
   "rendererTabs": "标签页",
   "rendererTimeline": "时间线",
   "rendererChart": "图表",
-  "rendererTree": "树形"
+  "rendererTree": "树形",
+  "rendererDownloads": "文件",
+  "rendererNumber": "数字",
+  "opEmpty": "呒没设",
+  "groupBy": "分组方式",
+  "thisPage": "迭一页",
+  "letMore": "显示更多",
+  "none": "呒没",
+  "letFilter": "允许访客按下头个项目筛选",
+  "opOlderThan": "比该个天数还要早(天)"
 }

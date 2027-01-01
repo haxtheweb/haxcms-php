@@ -158,3 +158,20 @@
         expect: { status: 401 }
       - call: { operation: commentsReview, body: { do: delete, ids: [c1] } }
         expect: { status: 200, body: { changed: 1 } }
+- id: comments-010
+  title: "what it keeps is a source of views, for people who can edit the site only"
+  given: "Views is on, and one kept record from someone with an account"
+  when: "an editor lists it, and saves a view of it that a visitor then asks for"
+  then: "the view is private whatever it says, and names no account"
+  run:
+    with: [optional-plugins/views]
+    records: { page: [{ id: p1, title: One, content: '' }] }
+    stores: { comments: [{ id: c1, pageId: p1, authorId: acct-9, authorName: Ann, body: Hello, status: pending, at: "2026-01-01T00:00:00.000Z" }] }
+    steps:
+      - call: { operation: viewsPreview, body: { source: comments.comments } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ id: c1, title: Ann, comment: Hello, status: pending, created: "2026-01-01T00:00:00.000Z", page: One }] }, notContains: [acct-9] }
+      - call: { operation: viewsCreate, body: { title: Kept, source: comments.comments, private: false, feed: true } }
+        expect: { status: 200, body: { view: { private: true } }, notContains: ['"feed"'] }
+      - call: { operation: viewsPreview, credentials: none, body: { source: comments.comments } }
+        expect: { status: 401 }
+  parityIgnore: [uuid]

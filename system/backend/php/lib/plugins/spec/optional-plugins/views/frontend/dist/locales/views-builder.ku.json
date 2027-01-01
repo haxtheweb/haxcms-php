@@ -76,5 +76,14 @@
   "rendererTabs": "Tab",
   "rendererTimeline": "Xeta demê",
   "rendererChart": "Grafîk",
-  "rendererTree": "Dar"
+  "rendererTree": "Dar",
+  "rendererDownloads": "Pel",
+  "rendererNumber": "Hejmar",
+  "opEmpty": "Nehatiye destnîşankirin",
+  "groupBy": "Kom bike li gorî",
+  "thisPage": "Ev rûpel",
+  "letMore": "Zêdetir nîşan bide",
+  "none": "tune",
+  "letFilter": "Bila mêvan li gorî vê parzûn bikin",
+  "opOlderThan": "ji vê kevntir e (roj)"
 }

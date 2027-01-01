@@ -76,5 +76,14 @@
   "rendererTabs": "Tendayke",
   "rendererTimeline": "Ára rysýi",
   "rendererChart": "Ta'ãngarysýi",
-  "rendererTree": "Yvyramáta"
+  "rendererTree": "Yvyramáta",
+  "rendererDownloads": "Marandurenda",
+  "rendererNumber": "Papapy",
+  "opEmpty": "Noñemoĩri",
+  "groupBy": "Mbojoaju ko’ã rupi",
+  "thisPage": "Ko kuatiarogue",
+  "letMore": "Ehechauka hetave",
+  "none": "mba'eve",
+  "letFilter": "Eheja oúvape ombogua koʼãvape",
+  "opOlderThan": "ituja koʼãvagui (ára)"
 }

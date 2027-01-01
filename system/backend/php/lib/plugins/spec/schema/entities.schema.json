@@ -242,6 +242,36 @@
                 },
                 "note": {
                   "type": "string"
+                },
+                "view": {
+                  "type": "object",
+                  "description": "A view can use this field of the page (spec/04, What a view can use). Without it the field stays out of views.",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "type"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "enum": [
+                        "text",
+                        "tags",
+                        "date",
+                        "number",
+                        "page",
+                        "link",
+                        "image"
+                      ]
+                    },
+                    "private": {
+                      "type": "boolean",
+                      "description": "true keeps the field to private views; a public view can't show, filter or sort by it."
+                    }
+                  }
                 }
               }
             }

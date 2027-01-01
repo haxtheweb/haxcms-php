@@ -76,5 +76,14 @@
   "rendererTabs": "Yorliqlar",
   "rendererTimeline": "Xronologiya",
   "rendererChart": "Diagramma",
-  "rendererTree": "Daraxt"
+  "rendererTree": "Daraxt",
+  "rendererDownloads": "Fayllar",
+  "rendererNumber": "Son",
+  "opEmpty": "Belgilanmagan",
+  "groupBy": "Guruhlash mezoni",
+  "thisPage": "Shu sahifa",
+  "letMore": "Koʻproq koʻrsatish",
+  "none": "yo'q",
+  "letFilter": "Tashrif buyuruvchilarga shu boʻyicha saralashga ruxsat berish",
+  "opOlderThan": "bundan eskiroq (kun)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "Kortelės",
   "rendererTimeline": "Laiko juosta",
   "rendererChart": "Diagrama",
-  "rendererTree": "Medis"
+  "rendererTree": "Medis",
+  "rendererDownloads": "Failai",
+  "rendererNumber": "Skaičius",
+  "opEmpty": "Nenustatyta",
+  "groupBy": "Grupuoti pagal",
+  "thisPage": "Šis puslapis",
+  "letMore": "Rodyti daugiau",
+  "none": "nėra",
+  "letFilter": "Leisti lankytojams filtruoti pagal",
+  "opOlderThan": "yra senesnis nei (dienos)"
 }

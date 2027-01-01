@@ -76,5 +76,14 @@
   "rendererTabs": "Кыстыргычлар",
   "rendererTimeline": "Хронология",
   "rendererChart": "Диаграмма",
-  "rendererTree": "Агач"
+  "rendererTree": "Агач",
+  "rendererDownloads": "Файллар",
+  "rendererNumber": "Сан",
+  "opEmpty": "Куелмаган",
+  "groupBy": "Төркемләү буенча",
+  "thisPage": "Бу бит",
+  "letMore": "Күбрәк күрсәтү",
+  "none": "юк",
+  "letFilter": "Килүчеләргә моның буенча фильтрларга рөхсәт итү",
+  "opOlderThan": "моннан искерәк (көн)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "Tabs",
   "rendererTimeline": "Timeline",
   "rendererChart": "Chart",
-  "rendererTree": "Tree"
+  "rendererTree": "Tree",
+  "letFilter": "Let visitors filter by",
+  "letMore": "Show more",
+  "groupBy": "Group by",
+  "thisPage": "This page",
+  "none": "none",
+  "opOlderThan": "is older than (days)",
+  "opEmpty": "Not set",
+  "rendererDownloads": "Files",
+  "rendererNumber": "Number"
 }

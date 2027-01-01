@@ -76,5 +76,14 @@
   "rendererTabs": "Tab",
   "rendererTimeline": "Linimasa",
   "rendererChart": "Diagram",
-  "rendererTree": "Pohon"
+  "rendererTree": "Pohon",
+  "rendererDownloads": "File",
+  "rendererNumber": "Angka",
+  "opEmpty": "Belum diatur",
+  "groupBy": "Kelompokkan menurut",
+  "thisPage": "Halaman ini",
+  "letMore": "Tampilkan lebih banyak",
+  "none": "tidak ada",
+  "letFilter": "Izinkan pengunjung memfilter menurut",
+  "opOlderThan": "lebih lama dari (hari)"
 }

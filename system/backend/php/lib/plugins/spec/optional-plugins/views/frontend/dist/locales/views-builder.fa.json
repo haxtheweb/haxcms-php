@@ -76,5 +76,14 @@
   "rendererTabs": "زبانه‌ها",
   "rendererTimeline": "خط زمانی",
   "rendererChart": "نمودار",
-  "rendererTree": "درخت"
+  "rendererTree": "درخت",
+  "rendererDownloads": "فایل‌ها",
+  "rendererNumber": "عدد",
+  "opEmpty": "تنظیم‌نشده",
+  "groupBy": "گروه‌بندی بر اساس",
+  "thisPage": "این صفحه",
+  "letMore": "نمایش بیشتر",
+  "none": "هیچ",
+  "letFilter": "اجازه به بازدیدکنندگان برای پالایش بر اساس",
+  "opOlderThan": "قدیمی‌تر از (روز)"
 }

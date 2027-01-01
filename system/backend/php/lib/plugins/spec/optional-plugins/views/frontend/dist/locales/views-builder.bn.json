@@ -76,5 +76,14 @@
   "rendererTabs": "ট্যাব",
   "rendererTimeline": "সময়রেখা",
   "rendererChart": "চার্ট",
-  "rendererTree": "ট্রি"
+  "rendererTree": "ট্রি",
+  "rendererDownloads": "ফাইল",
+  "rendererNumber": "সংখ্যা",
+  "opEmpty": "সেট করা নেই",
+  "groupBy": "এভাবে সাজান",
+  "thisPage": "এই পৃষ্ঠা",
+  "letMore": "আরও দেখান",
+  "none": "কিছু নেই",
+  "letFilter": "দর্শকদের এটি অনুযায়ী ফিল্টার করতে দিন",
+  "opOlderThan": "এর চেয়ে পুরোনো (দিন)"
 }

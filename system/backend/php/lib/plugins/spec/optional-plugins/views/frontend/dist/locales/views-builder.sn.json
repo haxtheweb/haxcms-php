@@ -76,5 +76,14 @@
   "rendererTabs": "Mathebhu",
   "rendererTimeline": "Nhoroondo yenguva",
   "rendererChart": "Chati",
-  "rendererTree": "Muti"
+  "rendererTree": "Muti",
+  "rendererDownloads": "Mafaira",
+  "rendererNumber": "Nhamba",
+  "opEmpty": "Hazvina kuiswa",
+  "groupBy": "Unganidza nga",
+  "thisPage": "Peji iyi",
+  "letMore": "Ratidza zvimwe",
+  "none": "hapana",
+  "letFilter": "Bvumira vashanyi kusefa ne",
+  "opOlderThan": "yakura kupfuura (mazuva)"
 }

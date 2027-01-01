@@ -76,5 +76,14 @@
   "rendererTabs": "ٹیبز",
   "rendererTimeline": "ٹائم لائن",
   "rendererChart": "چارٹ",
-  "rendererTree": "درخت"
+  "rendererTree": "درخت",
+  "rendererDownloads": "فائلیں",
+  "rendererNumber": "نمبر",
+  "opEmpty": "مقرر نہیں",
+  "groupBy": "اس کے مطابق گروپ کریں",
+  "thisPage": "یہ صفحہ",
+  "letMore": "مزید دکھائیں",
+  "none": "کوئی نہیں",
+  "letFilter": "زائرین کو اس کے مطابق فلٹر کرنے دیں",
+  "opOlderThan": "اس سے پرانا ہے (دن)"
 }

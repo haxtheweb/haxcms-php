@@ -76,5 +76,14 @@
   "rendererTabs": "Раздели",
   "rendererTimeline": "Хронология",
   "rendererChart": "Диаграма",
-  "rendererTree": "Дърво"
+  "rendererTree": "Дърво",
+  "rendererDownloads": "Файлове",
+  "rendererNumber": "Число",
+  "opEmpty": "Не е зададено",
+  "groupBy": "Групиране по",
+  "thisPage": "Тази страница",
+  "letMore": "Покажи още",
+  "none": "няма",
+  "letFilter": "Позволяване на посетителите да филтрират по",
+  "opOlderThan": "е по-старо от (дни)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "Tabs",
   "rendererTimeline": "Kronoloġija",
   "rendererChart": "Grafika",
-  "rendererTree": "Siġra"
+  "rendererTree": "Siġra",
+  "rendererDownloads": "Fajls",
+  "rendererNumber": "Numru",
+  "opEmpty": "Mhux issettjat",
+  "groupBy": "Aggruppa skont",
+  "thisPage": "Din il-paġna",
+  "letMore": "Uri aktar",
+  "none": "xejn",
+  "letFilter": "Ħalli lill-viżitaturi jiffiltraw skont",
+  "opOlderThan": "eqdem minn (jiem)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "தாவல்கள்",
   "rendererTimeline": "காலவரிசை",
   "rendererChart": "விளக்கப்படம்",
-  "rendererTree": "மரம்"
+  "rendererTree": "மரம்",
+  "rendererDownloads": "கோப்புகள்",
+  "rendererNumber": "எண்",
+  "opEmpty": "அமைக்கப்படவில்லை",
+  "groupBy": "இதன்படி குழுவாக்கு",
+  "thisPage": "இந்தப் பக்கம்",
+  "letMore": "மேலும் காட்டு",
+  "none": "எதுவுமில்லை",
+  "letFilter": "பார்வையாளர்களை இதன்படி வடிகட்ட அனுமதி",
+  "opOlderThan": "இதைவிடப் பழையது (நாட்கள்)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "တဘ်များ",
   "rendererTimeline": "အချိန်လိုင်း",
   "rendererChart": "ဂရပ်",
-  "rendererTree": "သစ်ပင်ပုံ"
+  "rendererTree": "သစ်ပင်ပုံ",
+  "rendererDownloads": "ဖိုင်များ",
+  "rendererNumber": "ဂဏန်း",
+  "opEmpty": "မသတ်မှတ်ထားပါ",
+  "groupBy": "အုပ်စုဖွဲ့ရန်",
+  "thisPage": "ဤစာမျက်နှာ",
+  "letMore": "ပိုပြပါ",
+  "none": "မရှိ",
+  "letFilter": "ဧည့်သည်များကို ဤအလိုက် စစ်ထုတ်ခွင့်ပြုရန်",
+  "opOlderThan": "ဤထက် ပိုဟောင်းသည် (ရက်)"
 }

@@ -7,7 +7,7 @@ id: comments
 uuid: 2b3c4d5e-6f70-4182-93a4-b5c6d7e8f901
 title: Comments
 description: Lets readers comment at the end of a page. Visitors' comments wait until an editor approves them.
-version: 0.1.0
+version: 0.2.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 category: content
 icon: icons:question-answer
@@ -24,6 +24,8 @@ datastores: config/datastores.yaml
 openapi: config/openapi.yaml
 admin: config/admin.yaml
 hookDefinitions: config/hooks.yaml   # comments.before.create / comments.after.create for other plugins
+suggests: [views]          # what it keeps is a private source there
+implements: [views.source]
 capabilities: ["userData:read", "userData:write", "items:read", "output:inject"]
 staticCapable: true
 staticFallback: Static copies show the approved comments as they were at publish time; posting and moderation need the server.

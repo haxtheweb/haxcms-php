@@ -76,5 +76,14 @@
   "rendererTabs": "Cilnes",
   "rendererTimeline": "Laika josla",
   "rendererChart": "Diagramma",
-  "rendererTree": "Koks"
+  "rendererTree": "Koks",
+  "rendererDownloads": "Faili",
+  "rendererNumber": "Skaitlis",
+  "opEmpty": "Nav iestatīts",
+  "groupBy": "Grupēt pēc",
+  "thisPage": "Šī lapa",
+  "letMore": "Rādīt vairāk",
+  "none": "nav",
+  "letFilter": "Ļaut apmeklētājiem filtrēt pēc",
+  "opOlderThan": "ir vecāks par (dienām)"
 }

@@ -76,5 +76,14 @@
   "rendererTabs": "טאַבן",
   "rendererTimeline": "צײַטליניע",
   "rendererChart": "דיאַגראַם",
-  "rendererTree": "בוים"
+  "rendererTree": "בוים",
+  "rendererDownloads": "טעקעס",
+  "rendererNumber": "נומער",
+  "opEmpty": "נישט געשטעלט",
+  "groupBy": "גרופּירן לויט",
+  "thisPage": "די דאָזיקע זײַט",
+  "letMore": "ווײַזן מער",
+  "none": "קיינע",
+  "letFilter": "לאָזן באַזוכער פֿילטערן לויט",
+  "opOlderThan": "איז עלטער ווי (טעג)"
 }

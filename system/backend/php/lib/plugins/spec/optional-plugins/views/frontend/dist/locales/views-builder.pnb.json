@@ -76,5 +76,14 @@
   "rendererTabs": "ٹیب",
   "rendererTimeline": "ٹائم لائن",
   "rendererChart": "چارٹ",
-  "rendererTree": "درخت"
+  "rendererTree": "درخت",
+  "rendererDownloads": "فائلاں",
+  "rendererNumber": "نمبر",
+  "opEmpty": "مقرر نہیں",
+  "groupBy": "اس مطابق گروپ کرو",
+  "thisPage": "ایہ صفحہ",
+  "letMore": "ہور وکھاؤ",
+  "none": "کوئی نہیں",
+  "letFilter": "ویکھن والیاں نوں ایہدے مطابق چھانٹن دیو",
+  "opOlderThan": "ایس توں پرانا اے (دن)"
 }

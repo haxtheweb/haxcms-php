@@ -8,7 +8,7 @@ id: page-feedback
 uuid: eda0f246-c8d3-4f78-9fce-99b8aba1a412
 title: Page feedback
 description: Asks readers whether a page helped and sends the rating, reasons and an optional comment to the site team.
-version: 0.1.0
+version: 0.2.0
 enableScopes: [site]   # turned on site by site only (spec/03)
 category: content
 icon: icons:thumbs-up-down
@@ -30,6 +30,8 @@ hookDefinitions: config/hooks.yaml  # page-feedback.before.submit / page-feedbac
 tagPrefix: page-
 staticCapable: true
 staticFallback: Static copies still show the prompt, thank the reader and fire its events for the host page; sending feedback to the site team needs the server.
+suggests: [views]          # what it keeps is a private source there
+implements: [views.source]
 capabilities: ["items:read", "userData:read", "userData:write", "output:inject", "network:egress", "settings:secret"]
 egress:
   - setting: webhookUrl             # the one address an admin enters; nothing is sent anywhere else

@@ -76,5 +76,14 @@
   "rendererTabs": "Nā Lepe",
   "rendererTimeline": "Laina manawa",
   "rendererChart": "Pakuhi",
-  "rendererTree": "Lāʻau"
+  "rendererTree": "Lāʻau",
+  "rendererDownloads": "Nā faila",
+  "rendererNumber": "Helu",
+  "opEmpty": "ʻAʻole i hoʻonoho ʻia",
+  "groupBy": "Hui ma ke",
+  "thisPage": "Kēia ʻaoʻao",
+  "letMore": "Hōʻike hou aku",
+  "none": "ʻaʻohe",
+  "letFilter": "E ʻae i nā malihini e kānana ma",
+  "opOlderThan": "ʻoi aku ke kahiko ma mua o (nā lā)"
 }

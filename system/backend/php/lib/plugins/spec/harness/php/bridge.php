@@ -85,7 +85,7 @@ class HarnessEntities {
   public $saves = []; private $records; private $caps; private $site; private $pluginId;
   public function __construct($records, $caps, $site, $pluginId) { $this->records = $records; $this->caps = $caps; $this->site = $site; $this->pluginId = $pluginId; }
   private function need($type, $action) {
-    $area = ['site' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
+    $area = ['site' => 'site', 'region' => 'site', 'template' => 'site', 'page' => 'items', 'file' => 'files', 'config' => 'settings'][$type] ?? null;
     if (!$area) { return; }
     // the system engine has no site (spec/13 section 8b)
     if ($this->site === null && $type !== 'config') { throw new Exception("$type records: needs a site; this is the system engine"); }
@@ -108,6 +108,7 @@ class HarnessEntities {
   }
   public function shippedBy($type, $id) { return harness_rpc('entities.shippedBy', [$type, $id]); }
   public function views() { return harness_rpc('entities.views', []); }
+  public function viewFields($type) { return harness_rpc('entities.viewFields', [$type]); }
   public $deletes = [];
   // deletes and saves run in the harness right away (entity hooks, vetoes, stale checks) and report back
   public function delete($type, $id) {

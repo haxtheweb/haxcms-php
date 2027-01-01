@@ -279,3 +279,20 @@
         expect: { status: 200, body: { cleared: 1, message: "Cleared 1 vote" } }
       - call: { operation: quickPollScreen }
         expect: { status: 200, notContains: ["p1#quick-poll-x"] }
+- id: quick-poll-views
+  title: "what it keeps is a source of views, for people who can edit the site only"
+  given: "Views is on, and one kept record from someone with an account"
+  when: "an editor lists it, and saves a view of it that a visitor then asks for"
+  then: "the view is private whatever it says, and names no account"
+  run:
+    with: [optional-plugins/views]
+    records: { page: [{ id: p1, title: One, content: '<quick-poll question="Is 2 > 1?"><input value="A <b>"><input value="1 < 2"></quick-poll>' }] }
+    stores: { ballots: [{ pageId: p1, poll: quick-poll-22bc0ae3, voter: "u:acct-9", userId: acct-9, choice: c-f2f7452e, ts: 1767225600000 }] }
+    steps:
+      - call: { operation: viewsPreview, body: { source: quick-poll.votes } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ id: v1, title: "Is 2 > 1?", choice: "1 < 2", page: One, created: "2026-01-01T00:00:00.000Z" }] }, notContains: [acct-9] }
+      - call: { operation: viewsCreate, body: { title: Kept, source: quick-poll.votes, private: false, feed: true } }
+        expect: { status: 200, body: { view: { private: true } }, notContains: ['"feed"'] }
+      - call: { operation: viewsPreview, credentials: none, body: { source: quick-poll.votes } }
+        expect: { status: 401 }
+  parityIgnore: [uuid]

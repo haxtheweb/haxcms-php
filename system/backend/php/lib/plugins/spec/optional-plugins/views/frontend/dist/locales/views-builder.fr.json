@@ -76,5 +76,14 @@
   "rendererTabs": "Onglets",
   "rendererTimeline": "Chronologie",
   "rendererChart": "Graphique",
-  "rendererTree": "Arborescence"
+  "rendererTree": "Arborescence",
+  "rendererDownloads": "Fichiers",
+  "rendererNumber": "Nombre",
+  "opEmpty": "Non défini",
+  "groupBy": "Regrouper par",
+  "thisPage": "Cette page",
+  "letMore": "Afficher plus",
+  "none": "aucun",
+  "letFilter": "Permettre aux visiteurs de filtrer par",
+  "opOlderThan": "date de plus de (jours)"
 }

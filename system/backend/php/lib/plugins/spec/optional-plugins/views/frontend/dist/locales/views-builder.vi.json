@@ -76,5 +76,14 @@
   "rendererTabs": "Thẻ tab",
   "rendererTimeline": "Dòng thời gian",
   "rendererChart": "Biểu đồ",
-  "rendererTree": "Cây"
+  "rendererTree": "Cây",
+  "rendererDownloads": "Tệp",
+  "rendererNumber": "Số",
+  "opEmpty": "Chưa đặt",
+  "groupBy": "Nhóm theo",
+  "thisPage": "Trang này",
+  "letMore": "Hiện thêm",
+  "none": "không có",
+  "letFilter": "Cho phép khách truy cập lọc theo",
+  "opOlderThan": "cũ hơn (ngày)"
 }

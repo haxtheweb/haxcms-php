@@ -76,5 +76,14 @@
   "rendererTabs": "ടാബുകൾ",
   "rendererTimeline": "ടൈംലൈൻ",
   "rendererChart": "ചാർട്ട്",
-  "rendererTree": "ട്രീ"
+  "rendererTree": "ട്രീ",
+  "rendererDownloads": "ഫയലുകൾ",
+  "rendererNumber": "സംഖ്യ",
+  "opEmpty": "സജ്ജമാക്കിയിട്ടില്ല",
+  "groupBy": "ഇതനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്യുക",
+  "thisPage": "ഈ പേജ്",
+  "letMore": "കൂടുതൽ കാണിക്കുക",
+  "none": "ഒന്നുമില്ല",
+  "letFilter": "സന്ദർശകരെ ഇതനുസരിച്ച് ഫിൽട്ടർ ചെയ്യാൻ അനുവദിക്കുക",
+  "opOlderThan": "ഇതിനേക്കാൾ പഴയത് (ദിവസം)"
 }

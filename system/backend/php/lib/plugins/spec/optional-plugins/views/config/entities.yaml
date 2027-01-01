@@ -10,15 +10,18 @@ entities:
       uuid: { type: string }
       title: { type: string }
       description: { type: string }
-      source: { type: string, note: "pages, tags, files, all-pages, all-files, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
+      source: { type: string, note: "pages, tags, files, reports, all-pages, all-files, regions, templates, views, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
       sourcePlugin: { type: object, note: "{ id, title } of the plugin that offers the source, so an editor can be told what to turn back on" }
-      filters: { type: array, note: "[{ field, op, value }], all of which must match" }
+      filters: { type: array, note: "[{ field, op, value }], all of which must match; the value @page is the page the view is on, or its tags" }
       sort: { type: string, note: "a field, with - in front for descending; empty keeps the source's order" }
       limit: { type: integer, note: "how many it shows, 1 to 200" }
-      fields: { type: array, note: "which fields each record shows; empty shows them all" }
+      fields: { type: array, note: "which fields each record shows; empty shows them all but the extra ones" }
       display: { type: string, note: "one of site-view's displays, or <plugin id>.<display> for one another plugin offers (views.display)" }
       search: { type: boolean, note: "visitors get a search box" }
       download: { type: boolean, note: "people who can edit the site can download everything it matches as CSV" }
+      group: { type: string, note: "the field records are grouped by, with a count for each value; a date groups by its month" }
+      visitorFilters: { type: array, note: "up to 4 fields visitors can filter by" }
+      paging: { type: boolean, note: "visitors can ask for more than it shows at first" }
       feed: { type: boolean, note: "anyone can read its records as RSS, CSV and JSON at an address of its own; never on a private view" }
       private: { type: boolean, note: "true on a view a plugin ships for people who can edit the site; the site's own private views are privateView" }
   privateView:
@@ -31,13 +34,16 @@ entities:
       uuid: { type: string }
       title: { type: string }
       description: { type: string }
-      source: { type: string, note: "pages, tags, files, all-pages, all-files, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
+      source: { type: string, note: "pages, tags, files, reports, all-pages, all-files, regions, templates, views, or <plugin id>.<source> for one another plugin offers (views.source, or an entity that says what a view can use)" }
       sourcePlugin: { type: object, note: "{ id, title } of the plugin that offers the source, so an editor can be told what to turn back on" }
-      filters: { type: array, note: "[{ field, op, value }], all of which must match" }
+      filters: { type: array, note: "[{ field, op, value }], all of which must match; the value @page is the page the view is on, or its tags" }
       sort: { type: string, note: "a field, with - in front for descending; empty keeps the source's order" }
       limit: { type: integer, note: "how many it shows, 1 to 200" }
-      fields: { type: array, note: "which fields each record shows; empty shows them all" }
+      fields: { type: array, note: "which fields each record shows; empty shows them all but the extra ones" }
       display: { type: string, note: "one of site-view's displays, or <plugin id>.<display> for one another plugin offers (views.display)" }
       search: { type: boolean, note: "visitors get a search box" }
       download: { type: boolean, note: "people who can edit the site can download everything it matches as CSV" }
+      group: { type: string, note: "the field records are grouped by, with a count for each value; a date groups by its month" }
+      visitorFilters: { type: array, note: "up to 4 fields visitors can filter by" }
+      paging: { type: boolean, note: "visitors can ask for more than it shows at first" }
       private: { type: boolean, note: "always true" }

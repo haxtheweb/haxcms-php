@@ -1,0 +1,17 @@
+specVersion: "0.1.0"
+id: fx-mail-transport
+uuid: 9a4b1f0e-7d35-4c1c-8f3a-5b2f6c1d0e47
+title: fx-mail-transport (conformance fixture)
+description: Conformance fixture; see conformance/fixtures/README.md.
+version: 0.1.0
+runtimes: [nodejs, php]
+entry:
+  nodejs: src/nodejs/index.js
+  php: src/php/Plugin.php
+settings: config/settings.schema.json
+implements: [mail.transport]
+capabilities: ["network:egress", "settings:secret"]
+egress: [mail.example.org]
+hooks:
+  - { name: mail.before.send }
+  - { name: mail.after.send }

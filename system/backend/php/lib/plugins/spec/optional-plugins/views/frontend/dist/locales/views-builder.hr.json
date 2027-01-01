@@ -76,5 +76,14 @@
   "rendererTabs": "Kartice",
   "rendererTimeline": "Vremenska crta",
   "rendererChart": "Grafikon",
-  "rendererTree": "Stablo"
+  "rendererTree": "Stablo",
+  "rendererDownloads": "Datoteke",
+  "rendererNumber": "Broj",
+  "opEmpty": "Nije postavljeno",
+  "groupBy": "Grupiraj po",
+  "thisPage": "Ova stranica",
+  "letMore": "Prikaži više",
+  "none": "nema",
+  "letFilter": "Dopusti posjetiteljima filtriranje prema",
+  "opOlderThan": "starije je od (dana)"
 }

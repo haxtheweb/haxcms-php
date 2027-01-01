@@ -76,5 +76,14 @@
   "rendererTabs": "Shafuka",
   "rendererTimeline": "Jadawalin lokaci",
   "rendererChart": "Jadawali",
-  "rendererTree": "Bishiya"
+  "rendererTree": "Bishiya",
+  "rendererDownloads": "Fayiloli",
+  "rendererNumber": "Lamba",
+  "opEmpty": "Ba a saita ba",
+  "groupBy": "Rarraba bisa",
+  "thisPage": "Wannan shafi",
+  "letMore": "Nuna ƙari",
+  "none": "babu",
+  "letFilter": "Bari baƙi su tace bisa",
+  "opOlderThan": "ya fi wannan tsufa (kwanaki)"
 }

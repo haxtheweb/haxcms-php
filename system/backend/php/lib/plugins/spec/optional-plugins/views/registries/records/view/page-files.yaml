@@ -1,0 +1,8 @@
+uuid: 2f68b0d9-e47a-4135-bc82-a5130d9e7f46
+title: Files on this page
+description: The files the page this is on uses, to open or download
+source: files
+filters: [{ field: page, op: is, value: "@page" }]
+limit: 100
+fields: [title, kind, size]
+display: downloads

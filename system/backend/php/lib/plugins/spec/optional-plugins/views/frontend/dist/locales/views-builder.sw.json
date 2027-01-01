@@ -76,5 +76,14 @@
   "rendererTabs": "Vichupo",
   "rendererTimeline": "Rekodi ya matukio",
   "rendererChart": "Chati",
-  "rendererTree": "Mti"
+  "rendererTree": "Mti",
+  "rendererDownloads": "Faili",
+  "rendererNumber": "Nambari",
+  "opEmpty": "Haijawekwa",
+  "groupBy": "Panga kwa",
+  "thisPage": "Ukurasa huu",
+  "letMore": "Onyesha zaidi",
+  "none": "hakuna",
+  "letFilter": "Ruhusu wageni kuchuja kwa",
+  "opOlderThan": "ni ya zamani kuliko (siku)"
 }

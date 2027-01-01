@@ -1,0 +1,10 @@
+uuid: b07f4c3a-91d2-4e68-8b5f-2c6e1a7d9034
+title: Pages missing a description
+description: Search engines and lists of pages show the description
+source: all-pages
+filters: [{ field: description, op: empty, value: "" }]
+limit: 200
+fields: [title, updated, status]
+display: table
+download: true
+private: true

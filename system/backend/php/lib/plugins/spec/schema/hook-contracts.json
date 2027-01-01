@@ -1261,6 +1261,32 @@
     "example": "**log** records the result; **notifications** alerts on a failed job"
   },
   {
+    "name": "mail.before.send",
+    "phase": "before",
+    "definedBy": "core",
+    "when": "a message a plugin sent with `ctx.mail` is about to go out for the first time, once for each address and after the response; never for core's own messages (sign-in links, codes, tests). Heard by plugins that are on for the whole HAXcms",
+    "subject": "`{ plugin, subject, text, replyTo, language? }`; who it goes to is not told",
+    "previous": "none",
+    "returns": "the message (may change `subject`, `text` and `replyTo`; core checks them again and keeps the rest as it was)",
+    "veto": true,
+    "detachable": false,
+    "comment": "add to a message, or veto it so it is never sent",
+    "example": "**mail-footer** adds the institution's address under every message"
+  },
+  {
+    "name": "mail.after.send",
+    "phase": "after",
+    "definedBy": "core",
+    "when": "a plugin's message was sent or given up on, once for each address; not while it still waits for another try",
+    "subject": "`{ plugin, subject, sent, reason }`; `reason` is empty when it was sent, else `vetoed`, `refused`, `recipient`, `off`, `expired` or `full`",
+    "previous": "none",
+    "returns": "nothing",
+    "veto": false,
+    "detachable": true,
+    "comment": "count what goes out, or tell someone that a message never arrived",
+    "example": "**mail-report** shows how many messages were sent and which were given up on"
+  },
+  {
     "name": "notifications.before.read",
     "phase": "before",
     "definedBy": "core",

@@ -76,5 +76,14 @@
   "rendererTabs": "ट्याबहरू",
   "rendererTimeline": "समयरेखा",
   "rendererChart": "चार्ट",
-  "rendererTree": "ट्री"
+  "rendererTree": "ट्री",
+  "rendererDownloads": "फाइलहरू",
+  "rendererNumber": "सङ्ख्या",
+  "opEmpty": "सेट गरिएको छैन",
+  "groupBy": "यसअनुसार समूहबद्ध गर्नुहोस्",
+  "thisPage": "यो पृष्ठ",
+  "letMore": "थप देखाउनुहोस्",
+  "none": "कुनै पनि छैन",
+  "letFilter": "आगन्तुकलाई यसअनुसार फिल्टर गर्न दिनुहोस्",
+  "opOlderThan": "योभन्दा पुरानो छ (दिन)"
 }

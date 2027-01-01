@@ -529,3 +529,142 @@
         expect: { notContains: [Home] }
       - managed: views-aaaaaaaa-0000-4000-8000-000000000032.json
         expect: { contains: ["{}"], notContains: [Home] }
+- id: views-018
+  title: "a view groups, counts, pages and takes what visitors filter by"
+  operation: viewsResults
+  given: "five pages, one unpublished, some with a type and tags"
+  when: "a visitor asks for more, picks a tag and picks something that is not offered"
+  then: "the counts are of everything it matches; what is offered stays whole; a field nobody chose comes marked; the draft counts nowhere"
+  run:
+    records:
+      site: { title: Course }
+      page: &pages
+        - { id: p1, title: One, slug: one, order: 0, content: "<p>a b c</p>", metadata: { created: 1767225600, pageType: lesson, tags: [Lab, Art] } }
+        - { id: p2, title: Two, slug: two, order: 1, content: "", metadata: { created: 1767225600, pageType: lesson, tags: [lab, Lab] } }
+        - { id: p3, title: Three, slug: three, order: 2, content: "", metadata: { created: 1764547200, tags: [Art] } }
+        - { id: p4, title: Four, slug: four, order: 3, content: "", metadata: { created: 1764547200, pageType: quiz } }
+        - { id: p5, title: Draft, slug: draft, order: 4, content: "", metadata: { created: 1764547200, pageType: secret, published: false, tags: [Secret] } }
+      view:
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000041, title: Grouped, source: pages, fields: [title], display: table, limit: 2, group: type, visitorFilters: [tags], paging: true }
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000042, title: Months, source: pages, fields: [title], display: chart, limit: 1, group: created }
+        - { uuid: aaaaaaaa-0000-4000-8000-000000000043, title: Plain, source: pages, limit: 5 }
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000041 } }
+        expect:
+          status: 200
+          body:
+            view: { group: type, paging: true, limit: 2 }
+            total: 4
+            fields: [{ name: title }, { name: slug }, { name: tags, show: false }, { name: type, show: false }]
+            choices: [{ name: tags, title: Tags, values: [{ value: Art, count: 2 }, { value: Lab, count: 2 }, { value: lab, count: 1 }] }]
+            groups: [{ value: lesson, count: 2 }, { value: quiz, count: 1 }, { value: "", count: 1 }]
+            records: [{ id: p1, type: lesson }, { id: p2 }]
+          notContains: [ecret, Three]
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000041 }, query: { offset: "2" } }
+        expect: { status: 200, body: { total: 4, records: [{ id: p3 }, { id: p4 }] }, notContains: ['"p1"'] }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000041 }, query: { pick: '{"tags":"ART","type":"quiz"}' } }
+        expect: { status: 200, body: { total: 2, choices: [{ values: [{ value: Art, count: 2 }, { value: Lab }, { value: lab }] }], groups: [{ value: lesson, count: 1 }, { value: "", count: 1 }], records: [{ id: p1 }, { id: p3 }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000041 }, query: { pick: "[not json", offset: "-1" } }
+        expect: { status: 200, body: { total: 4, records: [{ id: p1 }, { id: p2 }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000042 }, query: { offset: "3" } }
+        expect: { status: 200, body: { total: 4, groups: [{ value: "2026-01", count: 2 }, { value: "2025-12", count: 2 }], records: [{ id: p1 }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: aaaaaaaa-0000-4000-8000-000000000043 } }
+        expect: { status: 200, notContains: [Page type, Reading time, readTime, choices, groups, paging] }
+      - call: { operation: viewsPreview, body: { source: pages, fields: [title, type, readTime], sort: "-readTime", limit: 1 } }
+        expect: { status: 200, body: { records: [{ id: p1, type: lesson, readTime: 1 }] } }
+      - call: { operation: viewsPreview, body: { source: pages, group: order } }
+        expect: { status: 422, contains: ["can't be grouped"] }
+      - call: { operation: viewsPreview, body: { source: pages, visitorFilters: [created] } }
+        expect: { status: 422, contains: ["Visitors can't filter"] }
+      - call: { operation: viewsCreate, body: { title: x, source: pages, visitorFilters: [a, b, c, d, e] } }
+        expect: { status: 422 }
+- id: views-019
+  title: "a view about the page it is on, live and in a static copy"
+  operation: viewsResults
+  given: "Related pages and Files on this page on every page through a region, and an unpublished page"
+  when: "a visitor's page asks for them, for itself, for the unpublished page and for none"
+  then: "each page has its own records and never itself; the unpublished page's tags give nothing away; the file says which records each page shows"
+  run:
+    records:
+      site: { title: Course }
+      page:
+        - { id: p1, title: One, slug: one, order: 0, content: '<img src="files/a.png">', metadata: { created: 1767225600, tags: [Lab, Art] } }
+        - { id: p2, title: Two, slug: two, order: 1, content: "", metadata: { created: 1767312000, tags: [lab] } }
+        - { id: p3, title: Three, slug: three, order: 2, content: "", metadata: { created: 1767225600 } }
+        - { id: p5, title: Draft, slug: draft, order: 4, content: '<img src="files/b.png">', metadata: { created: 1767225600, published: false, tags: [Art] } }
+      file:
+        - { id: f0000000-0000-4000-8000-000000000001, uuid: f0000000-0000-4000-8000-000000000001, path: files/a.png, name: a.png, mimetype: image/png, size: 1024 }
+        - { id: f0000000-0000-4000-8000-000000000002, uuid: f0000000-0000-4000-8000-000000000002, path: files/b.png, name: b.png, mimetype: image/png, size: 1024 }
+      region: [{ id: r1, title: Side, metadata: { region: sidebarFirst, visibility: everywhere, page: null }, content: '<site-view view="e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a"></site-view><site-view view="2f68b0d9-e47a-4135-bc82-a5130d9e7f46"></site-view>' }]
+    steps:
+      - call: { operation: viewsResults, credentials: none, params: { id: e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a }, query: { page: p1 } }
+        expect: { status: 200, body: { view: { here: true }, total: 1, records: [{ id: p2 }] }, notContains: [Draft, '"p1"'] }
+      - call: { operation: viewsResults, credentials: none, params: { id: e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a }, query: { page: p5 } }
+        expect: { status: 200, body: { total: 0, records: [] } }
+      - call: { operation: viewsResults, params: { id: e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a }, query: { page: p5 } }
+        expect: { status: 200, body: { total: 1, records: [{ id: p1 }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a } }
+        expect: { status: 200, body: { total: 0, records: [] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: 2f68b0d9-e47a-4135-bc82-a5130d9e7f46 }, query: { page: p1 } }
+        expect: { status: 200, body: { total: 1, records: [{ title: a.png, kind: image, size: 1, url: files/a.png }] } }
+      - rebuild: {}
+      - managed: views-e5d3a1f8-0c76-4b92-a84d-19f7c2e6b05a.json
+        expect: { contains: ['"here":true', '"pages":{"p1":[0],"p2":[1]}'], notContains: [Draft, p5] }
+      - managed: views-2f68b0d9-e47a-4135-bc82-a5130d9e7f46.json
+        expect: { contains: ['"pages":{"p1":[0]}'], notContains: [b.png, p5] }
+      - call: { operation: viewsCreate, body: { title: Here, source: pages, feed: true, filters: [{ field: within, op: is, value: "@page" }] } }
+        expect: { status: 200, notContains: ['"feed"'] }
+      - call: { operation: viewsPreview, body: { source: pages, filters: [{ field: title, op: is, value: "@page" }] } }
+        expect: { status: 422, contains: ["the page it is on"] }
+  parityIgnore: [uuid]
+- id: views-020
+  title: "regions, templates and saved views are private sources, and totals count only what visitors can open"
+  operation: viewsPreview
+  given: "one of each, and an unpublished page"
+  when: "an editor lists them"
+  then: "each says where it is used; the totals leave the unpublished page out"
+  run:
+    now: "2026-01-10T00:00:00Z"
+    records:
+      site: { title: Course }
+      page:
+        - { id: p1, title: One, slug: one, order: 0, content: '<p>one two</p><img src="files/a.png"><site-view view="aaaaaaaa-0000-4000-8000-000000000051"></site-view>', metadata: { created: 1767225600, tags: [Lab] } }
+        - { id: p2, title: Draft, slug: draft, order: 1, content: "<p>three four five</p>", metadata: { created: 1767225600, published: false, tags: [Secret] } }
+      file: [{ id: f0000000-0000-4000-8000-000000000001, uuid: f0000000-0000-4000-8000-000000000001, path: files/a.png, name: a.png, mimetype: image/png, size: 1024 }]
+      region: [{ id: r1, title: Side, metadata: { region: sidebarFirst, visibility: pageAndChildren, page: p1 }, content: "x" }]
+      template: [{ id: t1, title: Lesson, metadata: { templateType: page, tags: [Lab], author: ann, files: [{ path: files/x.png, size: 1 }] } }]
+      view: [{ uuid: aaaaaaaa-0000-4000-8000-000000000051, title: Mine, source: tags, display: list }]
+      privateView: [{ uuid: aaaaaaaa-0000-4000-8000-000000000052, title: Quiet, source: all-pages, private: true }]
+    steps:
+      - call: { operation: viewsPreview, body: { source: regions } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ id: r1, title: Side, region: sidebarFirst, visibility: A page and those under it, pageTitle: One }] } }
+      - call: { operation: viewsPreview, body: { source: templates } }
+        expect: { status: 200, body: { view: { private: true }, records: [{ id: t1, title: Lesson, kind: page, tags: [Lab], author: ann, files: 1 }] } }
+      - call: { operation: viewsPreview, body: { source: views, filters: [{ field: plugin, op: empty }] } }
+        expect: { status: 200, body: { view: { private: true }, total: 2, records: [{ title: Mine, source: Tags, access: public, pages: [One], uses: 1 }, { title: Quiet, access: private, uses: 0 }] } }
+      - call: { operation: viewsResults, credentials: none, params: { id: 4a9c8e70-6b1d-4f25-9e3a-d8b2f5071c6e } }
+        expect:
+          status: 200
+          body: { records: [{ id: pages, count: 1 }, { id: pages-changed, count: 1 }, { id: words, count: 2 }, { id: read-time, count: 1 }, { id: tags, count: 1 }, { id: files, count: 1 }, { id: files-image, count: 1 }, { id: files-video, count: 0 }] }
+      - call: { operation: viewsResults, params: { id: b07f4c3a-91d2-4e68-8b5f-2c6e1a7d9034 } }
+        expect: { status: 200, body: { total: 2, records: [{ title: One, status: published }, { title: Draft, status: unpublished }] } }
+      - call: { operation: viewsResults, params: { id: 6e2b9d15-3f84-4c07-a1e6-7d5c0b98f243 } }
+        expect: { status: 200, body: { total: 0 } }
+      - call: { operation: viewsResults, credentials: none, params: { id: b07f4c3a-91d2-4e68-8b5f-2c6e1a7d9034 } }
+        expect: { status: 404 }
+- id: views-021
+  title: "fields plugins add to pages, private ones only in private views"
+  operation: viewsPreview
+  given: "Publish scheduler beside views, and a page with a time to go live"
+  when: "an editor lists it, and tries to in a public view"
+  then: "it is a date like any other in a private view, and refused in a public one"
+  run:
+    with: [optional-plugins/publish-scheduler]
+    records:
+      site: { title: Course }
+      page: [{ id: p1, title: One, slug: one, order: 0, content: "", metadata: { created: 1767225600, plugins: { publish-scheduler: { publishAt: "2030-01-02T00:00:00Z" } } } }]
+    steps:
+      - call: { operation: viewsPreview, body: { source: all-pages, fields: [title, publishSchedulerPublishAt], filters: [{ field: publishSchedulerPublishAt, op: after, value: "2029-01-01" }] } }
+        expect: { status: 200, body: { records: [{ title: One, publishSchedulerPublishAt: "2030-01-02T00:00:00Z" }] } }
+      - call: { operation: viewsPreview, body: { source: pages, fields: [title, publishSchedulerPublishAt] } }
+        expect: { status: 422, contains: [only for private views] }

@@ -76,5 +76,14 @@
   "rendererTabs": "Tabiiwwan",
   "rendererTimeline": "Sarara yeroo",
   "rendererChart": "Chaartii",
-  "rendererTree": "Muka"
+  "rendererTree": "Muka",
+  "rendererDownloads": "Faayiloota",
+  "rendererNumber": "Lakkoofsa",
+  "opEmpty": "Hin kaa'amne",
+  "groupBy": "Akka kanaatti garee godhi",
+  "thisPage": "Fuula kana",
+  "letMore": "Dabalata agarsiisi",
+  "none": "homaa",
+  "letFilter": "Daawwattoonni kanaan akka calalan hayyami",
+  "opOlderThan": "kana caalaa moofaadha (guyyoota)"
 }

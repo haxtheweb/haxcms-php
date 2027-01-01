@@ -76,5 +76,14 @@
   "rendererTabs": "Вкладки",
   "rendererTimeline": "Хронологія",
   "rendererChart": "Діаграма",
-  "rendererTree": "Дерево"
+  "rendererTree": "Дерево",
+  "rendererDownloads": "Файли",
+  "rendererNumber": "Число",
+  "opEmpty": "Не задано",
+  "groupBy": "Групувати за",
+  "thisPage": "Ця сторінка",
+  "letMore": "Показати більше",
+  "none": "немає",
+  "letFilter": "Дозволити відвідувачам фільтрувати за",
+  "opOlderThan": "старіше ніж (днів)"
 }

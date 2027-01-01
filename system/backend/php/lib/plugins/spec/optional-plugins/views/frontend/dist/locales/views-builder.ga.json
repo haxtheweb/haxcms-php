@@ -76,5 +76,14 @@
   "rendererTabs": "Cluaisíní",
   "rendererTimeline": "Amlíne",
   "rendererChart": "Cairt",
-  "rendererTree": "Crann"
+  "rendererTree": "Crann",
+  "rendererDownloads": "Comhaid",
+  "rendererNumber": "Uimhir",
+  "opEmpty": "Gan socrú",
+  "groupBy": "Grúpáil de réir",
+  "thisPage": "An leathanach seo",
+  "letMore": "Taispeáin tuilleadh",
+  "none": "dada",
+  "letFilter": "Lig do chuairteoirí scagadh de réir",
+  "opOlderThan": "níos sine ná (laethanta)"
 }

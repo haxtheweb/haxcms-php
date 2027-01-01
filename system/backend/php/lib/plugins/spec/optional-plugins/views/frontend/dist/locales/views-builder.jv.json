@@ -76,5 +76,14 @@
   "rendererTabs": "Tab",
   "rendererTimeline": "Garis wektu",
   "rendererChart": "Grafik",
-  "rendererTree": "Wit"
+  "rendererTree": "Wit",
+  "rendererDownloads": "Berkas",
+  "rendererNumber": "Angka",
+  "opEmpty": "Durung disetel",
+  "groupBy": "Klompokake miturut",
+  "thisPage": "Kaca iki",
+  "letMore": "Tuduhaké luwih akèh",
+  "none": "ora ana",
+  "letFilter": "Ngidini pengunjung nyaring miturut",
+  "opOlderThan": "luwih lawas saka (dina)"
 }

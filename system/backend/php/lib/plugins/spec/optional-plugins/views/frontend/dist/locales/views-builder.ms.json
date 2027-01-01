@@ -76,5 +76,14 @@
   "rendererTabs": "Tab",
   "rendererTimeline": "Garis masa",
   "rendererChart": "Carta",
-  "rendererTree": "Pepohon"
+  "rendererTree": "Pepohon",
+  "rendererDownloads": "Fail",
+  "rendererNumber": "Nombor",
+  "opEmpty": "Tidak ditetapkan",
+  "groupBy": "Kumpulkan mengikut",
+  "thisPage": "Halaman ini",
+  "letMore": "Tunjukkan lagi",
+  "none": "tiada",
+  "letFilter": "Benarkan pelawat menapis mengikut",
+  "opOlderThan": "lebih lama daripada (hari)"
 }

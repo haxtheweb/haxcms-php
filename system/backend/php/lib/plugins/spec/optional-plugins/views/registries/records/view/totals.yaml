@@ -1,0 +1,6 @@
+uuid: 4a9c8e70-6b1d-4f25-9e3a-d8b2f5071c6e
+title: Site totals
+description: Counted over published pages, and the files they use
+source: reports
+limit: 25
+display: table

@@ -76,5 +76,14 @@
   "rendererTabs": "Oortjies",
   "rendererTimeline": "Tydlyn",
   "rendererChart": "Grafiek",
-  "rendererTree": "Boom"
+  "rendererTree": "Boom",
+  "rendererDownloads": "Lêers",
+  "rendererNumber": "Getal",
+  "opEmpty": "Nie gestel nie",
+  "groupBy": "Groepeer volgens",
+  "thisPage": "Hierdie bladsy",
+  "letMore": "Wys meer",
+  "none": "geen",
+  "letFilter": "Laat besoekers filter volgens",
+  "opOlderThan": "is ouer as (dae)"
 }

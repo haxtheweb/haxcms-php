@@ -76,5 +76,14 @@
   "rendererTabs": "Sekmeler",
   "rendererTimeline": "Zaman çizelgesi",
   "rendererChart": "Grafik",
-  "rendererTree": "Ağaç"
+  "rendererTree": "Ağaç",
+  "rendererDownloads": "Dosyalar",
+  "rendererNumber": "Sayı",
+  "opEmpty": "Ayarlanmadı",
+  "groupBy": "Gruplandırma ölçütü",
+  "thisPage": "Bu sayfa",
+  "letMore": "Daha fazla göster",
+  "none": "yok",
+  "letFilter": "Ziyaretçiler şuna göre filtreleyebilsin",
+  "opOlderThan": "şundan daha eski (gün)"
 }

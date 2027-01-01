@@ -76,5 +76,14 @@
   "rendererTabs": "Tabs",
   "rendererTimeline": "Zäitstrahl",
   "rendererChart": "Diagramm",
-  "rendererTree": "Bam"
+  "rendererTree": "Bam",
+  "rendererDownloads": "Fichieren",
+  "rendererNumber": "Zuel",
+  "opEmpty": "Net gesat",
+  "groupBy": "Gruppéieren no",
+  "thisPage": "Dës Säit",
+  "letMore": "Méi weisen",
+  "none": "keng",
+  "letFilter": "Visiteure filtere loossen no",
+  "opOlderThan": "ass méi al wéi (Deeg)"
 }

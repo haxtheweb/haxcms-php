@@ -76,5 +76,14 @@
   "rendererTabs": "ట్యాబ్‌లు",
   "rendererTimeline": "కాలక్రమం",
   "rendererChart": "చార్ట్",
-  "rendererTree": "ట్రీ"
+  "rendererTree": "ట్రీ",
+  "rendererDownloads": "ఫైల్‌లు",
+  "rendererNumber": "సంఖ్య",
+  "opEmpty": "సెట్ చేయబడలేదు",
+  "groupBy": "ఇలా సమూహపరచండి",
+  "thisPage": "ఈ పేజీ",
+  "letMore": "మరిన్ని చూపించు",
+  "none": "ఏదీ లేదు",
+  "letFilter": "సందర్శకులను దీని ప్రకారం ఫిల్టర్ చేయనివ్వండి",
+  "opOlderThan": "దీనికంటే పాతది (రోజులు)"
 }

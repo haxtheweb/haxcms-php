@@ -76,5 +76,14 @@
   "rendererTabs": "Schede",
   "rendererTimeline": "Cronologia",
   "rendererChart": "Grafico",
-  "rendererTree": "Albero"
+  "rendererTree": "Albero",
+  "rendererDownloads": "File",
+  "rendererNumber": "Numero",
+  "opEmpty": "Non impostata",
+  "groupBy": "Raggruppa per",
+  "thisPage": "Questa pagina",
+  "letMore": "Mostra altro",
+  "none": "nessuno",
+  "letFilter": "Consenti ai visitatori di filtrare per",
+  "opOlderThan": "è più vecchio di (giorni)"
 }

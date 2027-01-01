@@ -76,5 +76,14 @@
   "rendererTabs": "ትሮች",
   "rendererTimeline": "የጊዜ መስመር",
   "rendererChart": "ገበታ",
-  "rendererTree": "ዛፍ"
+  "rendererTree": "ዛፍ",
+  "rendererDownloads": "ፋይሎች",
+  "rendererNumber": "ቁጥር",
+  "opEmpty": "አልተዘጋጀም",
+  "groupBy": "በዚህ መሰረት አደራጅ",
+  "thisPage": "ይህ ገጽ",
+  "letMore": "ተጨማሪ አሳይ",
+  "none": "ምንም",
+  "letFilter": "ጎብኚዎች በዚህ እንዲያጣሩ ፍቀድ",
+  "opOlderThan": "ከዚህ የበለጠ የቆየ ነው (ቀናት)"
 }

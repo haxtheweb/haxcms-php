@@ -19,14 +19,19 @@ for (const path of ["simple-icon/lib/simple-icon-lite.js", "hax-iconset/lib/simp
 }
 
 // how each type of field can be compared, as src/ has it, and the words for it
-const OPS = { text: ["is", "isNot", "contains"], tags: ["is", "isNot"], page: ["is", "isNot"], date: ["after", "before", "lastDays"], number: ["is", "more", "less"] };
-const OP_WORDS = { is: "opIs", isNot: "opIsNot", contains: "opContains", after: "opAfter", before: "opBefore", lastDays: "opLastDays", more: "opMore", less: "opLess" };
-const DISPLAY_WORDS = { collection: "rendererCollection", table: "rendererTable", grid: "rendererGrid", carousel: "rendererCarousel", "image-gallery": "rendererImageGallery", "media-playlist": "rendererMediaPlaylist", list: "rendererList", content: "rendererContent", accordion: "rendererAccordion", tabs: "rendererTabs", timeline: "rendererTimeline", chart: "rendererChart", tree: "rendererTree" };
+const OPS = { text: ["is", "isNot", "contains", "empty"], tags: ["is", "isNot", "empty"], page: ["is", "isNot", "empty"], date: ["after", "before", "lastDays", "olderThan", "empty"], number: ["is", "more", "less", "empty"], image: ["empty"] };
+// a filter's value that means the page the view is on, or its tags
+const THIS_PAGE = "@page";
+const DAYS = ["lastDays", "olderThan"];
+// how many fields visitors can filter by, as src/ has it
+const MAX_CHOICES = 4;
+const OP_WORDS = { is: "opIs", isNot: "opIsNot", contains: "opContains", after: "opAfter", before: "opBefore", lastDays: "opLastDays", more: "opMore", less: "opLess", olderThan: "opOlderThan", empty: "opEmpty" };
+const DISPLAY_WORDS = { collection: "rendererCollection", table: "rendererTable", grid: "rendererGrid", carousel: "rendererCarousel", "image-gallery": "rendererImageGallery", "media-playlist": "rendererMediaPlaylist", list: "rendererList", content: "rendererContent", accordion: "rendererAccordion", tabs: "rendererTabs", timeline: "rendererTimeline", chart: "rendererChart", tree: "rendererTree", downloads: "rendererDownloads", number: "rendererNumber" };
 // the fields most sources have; a field with another name keeps the words its source gave it
 const FIELD_WORDS = { title: "fieldTitle", description: "description", tags: "fieldTags", created: "fieldCreated", updated: "fieldUpdated", image: "fieldImage", count: "fieldCount", parent: "fieldParent", author: "fieldAuthor" };
 // the server leaves out what is off; the form says false, which is no change
-const whole = (view) => ({ private: false, download: false, feed: false, ...structuredClone(view) });
-const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private", "download", "feed"];
+const whole = (view) => ({ private: false, download: false, feed: false, group: "", visitorFilters: [], paging: false, ...structuredClone(view) });
+const EDITED = ["title", "description", "source", "filters", "sort", "limit", "fields", "display", "search", "private", "download", "feed", "group", "visitorFilters", "paging"];
 
 /**
  * `views-builder`
@@ -158,6 +163,15 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
       rendererTimeline: "Timeline",
       rendererChart: "Chart",
       rendererTree: "Tree",
+      letFilter: "Let visitors filter by",
+      letMore: "Show more",
+      groupBy: "Group by",
+      thisPage: "This page",
+      none: "none",
+      opOlderThan: "is older than (days)",
+      opEmpty: "Not set",
+      rendererDownloads: "Files",
+      rendererNumber: "Number",
     };
     this.registerLocalization({
       context: this,
@@ -489,7 +503,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   async _preview() {
     const asked = ++this._asked;
     // a filter still being written is left out until it has a value
-    const body = { ...Object.fromEntries(EDITED.map((k) => [k, this._view[k]])), filters: this._view.filters.filter((f) => String(f.value).trim() !== "") };
+    const body = { ...Object.fromEntries(EDITED.map((k) => [k, this._view[k]])), filters: this._view.filters.filter((f) => f.op === "empty" || String(f.value).trim() !== ""), page: this._pageHere() };
     let results;
     try {
       results = await this.pluginHost.call("viewsPreview", { body });
@@ -504,7 +518,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
     const next = this._source(source);
     const own = this._pluginDisplay(this._view.display);
     // a plugin's display stays only where it has the fields it needs
-    this._set({ source, filters: [], sort: "", fields: [], ...(own && next && !this._feeds(own, next.fields) ? { display: "list" } : {}) });
+    this._set({ source, filters: [], sort: "", fields: [], group: "", visitorFilters: [], ...(own && next && !this._feeds(own, next.fields) ? { display: "list" } : {}) });
   }
 
   _pluginDisplay(id) {
@@ -530,11 +544,13 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
 
   _toggleField(name, on) {
     const all = this._shownFields().map((f) => f.name);
-    const now = this._view.fields.length ? this._view.fields : all;
+    // every field, but the ones a source has as extras
+    const usual = this._shownFields().filter((f) => !f.extra).map((f) => f.name);
+    const now = this._view.fields.length ? this._view.fields : usual;
     if (now.includes(name) === on) return;
     const next = on ? all.filter((n) => n === name || now.includes(n)) : now.filter((n) => n !== name);
     // nothing chosen means every field, so none at all is the title alone
-    this._set({ fields: next.length === all.length ? [] : next.length ? next : ["title"] });
+    this._set({ fields: next.join() === usual.join() ? [] : next.length ? next : ["title"] });
   }
 
   /** The source's fields this view can use: some are only for private views. */
@@ -551,9 +567,25 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   _setPrivate(on) {
     if (on) return this._set({ private: true, feed: false });
     const kept = this._source() ? this._source().fields.filter((f) => f.private).map((f) => f.name) : [];
-    const { filters, fields, sort } = this._view;
+    const { filters, fields, sort, group, visitorFilters } = this._view;
     const next = fields.filter((f) => !kept.includes(f));
-    this._set({ private: false, filters: filters.filter((f) => !kept.includes(f.field)), fields: fields.length && !next.length ? ["title"] : next, sort: kept.includes(sort.replace(/^-/, "")) ? "" : sort });
+    this._set({ private: false, filters: filters.filter((f) => !kept.includes(f.field)), fields: fields.length && !next.length ? ["title"] : next, sort: kept.includes(sort.replace(/^-/, "")) ? "" : sort, group: kept.includes(group) ? "" : group, visitorFilters: visitorFilters.filter((f) => !kept.includes(f)) });
+  }
+
+  /** Whether what it shows depends on the page it is on: it can't be a feed. */
+  _isHere() {
+    return this._view.filters.some((f) => f.value === THIS_PAGE);
+  }
+
+  /** The page behind this screen, which the preview of such a view is for. */
+  _pageHere() {
+    const cms = globalThis.HAXCMS && globalThis.HAXCMS.requestAvailability();
+    return (cms && cms.store && cms.store.activeId) || "";
+  }
+
+  _toggleChoice(name, on) {
+    const now = this._view.visitorFilters;
+    if (now.includes(name) !== on) this._set({ visitorFilters: on ? [...now, name] : now.filter((n) => n !== name) });
   }
 
   _changeRule(at, values) {
@@ -720,16 +752,18 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   _renderRule(rule, at, fields) {
     const type = (fields.find((f) => f.name === rule.field) || {}).type;
     const pages = type === "page" ? this._pageOptions() : [];
-    const kind = { date: rule.op === "lastDays" ? "number" : "date", number: "number", page: pages.length ? "select" : "text" }[type] || "text";
+    const here = rule.value === THIS_PAGE;
+    const kind = { date: DAYS.includes(rule.op) ? "number" : "date", number: "number", page: "select" }[type] || "text";
     return html`<div class="rule" role="group" aria-label="${this.t.filter} ${at + 1}">
       ${this._field("select", this.t.field, rule.field, (field) => {
         const next = fields.find((f) => f.name === field);
         if (next && field !== rule.field) this._changeRule(at, { field, op: OPS[next.type][0], value: "" });
       }, { options: fields.map((f) => ({ value: f.name, text: this._word(FIELD_WORDS, f.name, f.title) })) })}
       ${this._field("select", this.t.condition, rule.op, (op) => {
-        if (op && op !== rule.op) this._changeRule(at, { op, value: (op === "lastDays") === (rule.op === "lastDays") ? rule.value : "" });
+        if (op && op !== rule.op) this._changeRule(at, { op, value: op === "empty" || DAYS.includes(op) !== DAYS.includes(rule.op) ? "" : rule.value });
       }, { options: (OPS[type] || []).map((op) => ({ value: op, text: this._word(OP_WORDS, op) })) })}
-      ${this._field(kind, this.t.value, rule.value, (value) => this._changeRule(at, { value: String(value ?? "") }), { wide: true, required: true, options: pages })}
+      ${rule.op === "empty" || (type === "tags" && here) ? nothing : this._field(kind, this.t.value, rule.value, (value) => this._changeRule(at, { value: String(value ?? "") }), { wide: true, required: true, options: pages })}
+      ${type === "tags" && rule.op !== "empty" ? html`<div class="wide">${this._field("checkbox", this.t.thisPage, here, (on) => (on === true) !== here && this._changeRule(at, { value: on === true ? THIS_PAGE : "" }))}</div>` : nothing}
       ${this._view.shipped ? nothing : this._button("icons:close", this.t.remove, () => this._set({ filters: this._view.filters.filter((_, i) => i !== at) }), { kind: "ghost", name: `${this.t.filter} ${at + 1}` })}
     </div>`;
   }
@@ -738,7 +772,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
   _pageOptions() {
     const cms = globalThis.HAXCMS && globalThis.HAXCMS.requestAvailability();
     const items = cms && cms.store && typeof cms.store.getManifestItems === "function" ? cms.store.getManifestItems(true) || [] : [];
-    return items.length ? [{ value: "", text: "" }, ...items.map((p) => ({ value: p.id, text: p.title }))] : [];
+    return [{ value: "", text: "" }, { value: THIS_PAGE, text: this.t.thisPage }, ...items.map((p) => ({ value: p.id, text: p.title }))];
   }
 
   _renderView() {
@@ -747,6 +781,10 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
     const fields = this._fields();
     const sort = view.sort.replace(/^-/, "");
     const down = view.sort.startsWith("-");
+    // a plugin's calendar takes every record, and neither it nor a tree can be grouped
+    const { whole: all = false } = this._pluginDisplay(view.display) || {};
+    const ordered = view.display.includes(".") || view.display === "tree";
+    const choices = fields.filter((f) => ["text", "tags"].includes(f.type) && f.name !== "title");
     const unsaved = !view.uuid || this._shape() !== this._saved;
     return html`
       <div class="bar">
@@ -776,17 +814,27 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
           <div class="group" role="group" aria-labelledby="show">
             <h5 id="show">${this.t.show}</h5>
             ${this._field("select", this.t.displayAs, view.display, (display) => display && this._set({ display }), { options: this._displayOptions() })}
-            ${(this._pluginDisplay(view.display) || {}).whole ? nothing : this._field("number", this.t.howMany, view.limit, (limit) => limit && this._set({ limit: Number(limit) }), { min: 1, max: 200 })}
+            ${all ? nothing : this._field("number", this.t.howMany, view.limit, (limit) => limit && this._set({ limit: Number(limit) }), { min: 1, max: 200 })}
+            ${ordered ? nothing : this._field("select", this.t.groupBy, view.group, (group) => this._set({ group: group || "" }), { options: [{ value: "", text: this.t.none }, ...fields.filter((f) => ["text", "tags", "date"].includes(f.type) && f.name !== "title").map((f) => ({ value: f.name, text: this._word(FIELD_WORDS, f.name, f.title) }))] })}
             ${this._field("checkbox", this.t.letSearch, view.search, (search) => this._set({ search: search === true }))}
+            ${all ? nothing : this._field("checkbox", this.t.letMore, view.paging === true, (on) => this._set({ paging: on === true }))}
             ${this._field("checkbox", this.t.exportCsv, view.download === true, (on) => this._set({ download: on === true }))}
             ${source && source.private ? html`<p class="muted">${this.t.onlyEditors}</p>` : this._field("checkbox", this.t.onlyEditors, view.private === true, (on) => this._setPrivate(on === true))}
             ${this._renderFeed(view, source)}
             <div role="group" aria-label="${this.t.fields}">
               <p class="muted">${this.t.fields}</p>
               <div class="checks">
-                ${this._shownFields().filter((f) => f.name !== "title").map((f) => this._field("checkbox", this._word(FIELD_WORDS, f.name, f.title), !view.fields.length || view.fields.includes(f.name), (on) => this._toggleField(f.name, on === true)))}
+                ${this._shownFields().filter((f) => f.name !== "title").map((f) => this._field("checkbox", this._word(FIELD_WORDS, f.name, f.title), view.fields.length ? view.fields.includes(f.name) : !f.extra, (on) => this._toggleField(f.name, on === true)))}
               </div>
             </div>
+            ${choices.length
+              ? html`<div role="group" aria-label="${this.t.letFilter}">
+                  <p class="muted">${this.t.letFilter}</p>
+                  <div class="checks">
+                    ${choices.filter((f) => view.visitorFilters.length < MAX_CHOICES || view.visitorFilters.includes(f.name)).map((f) => this._field("checkbox", this._word(FIELD_WORDS, f.name, f.title), view.visitorFilters.includes(f.name), (on) => this._toggleChoice(f.name, on === true)))}
+                  </div>
+                </div>`
+              : nothing}
           </div>
           <div class="group" role="group" aria-labelledby="filter">
             <div class="head">
@@ -814,7 +862,7 @@ export class ViewsBuilder extends I18NMixin(LitElement) {
 
   /** Whether anyone can read the view as a feed, and where once that is saved. A private one can't be. */
   _renderFeed(view, source) {
-    if (view.private || (source && source.private)) return nothing;
+    if (view.private || (source && source.private) || this._isHere()) return nothing;
     const types = this._feedTypes.map((type) => type.toUpperCase()).join(", ");
     const at = (type) => new URL(`views-${view.uuid}.${type === "rss" ? "xml" : type}`, globalThis.document.baseURI).href;
     const saved = view.feed === true && view.uuid && JSON.parse(this._saved)[EDITED.indexOf("feed")] === true;

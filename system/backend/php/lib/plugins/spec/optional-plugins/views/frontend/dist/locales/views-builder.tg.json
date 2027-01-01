@@ -76,5 +76,14 @@
   "rendererTabs": "Ҷадвалакҳо",
   "rendererTimeline": "Хронология",
   "rendererChart": "Диаграмма",
-  "rendererTree": "Дарахт"
+  "rendererTree": "Дарахт",
+  "rendererDownloads": "Файлҳо",
+  "rendererNumber": "Рақам",
+  "opEmpty": "Муқаррар нашудааст",
+  "groupBy": "Гурӯҳбандӣ аз рӯи",
+  "thisPage": "Ин саҳифа",
+  "letMore": "Бештар нишон додан",
+  "none": "ҳеҷ",
+  "letFilter": "Ба меҳмонон иҷозат диҳед, ки аз рӯи ин филтр кунанд",
+  "opOlderThan": "аз ин кӯҳнатар аст (рӯз)"
 }

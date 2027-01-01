@@ -76,5 +76,14 @@
   "rendererTabs": "ჩანართები",
   "rendererTimeline": "ქრონოლოგია",
   "rendererChart": "დიაგრამა",
-  "rendererTree": "ხე"
+  "rendererTree": "ხე",
+  "rendererDownloads": "ფაილები",
+  "rendererNumber": "რიცხვი",
+  "opEmpty": "არ არის დაყენებული",
+  "groupBy": "დაჯგუფება",
+  "thisPage": "ეს გვერდი",
+  "letMore": "მეტის ჩვენება",
+  "none": "არცერთი",
+  "letFilter": "ვიზიტორებს გაფილტვრის უფლება მიეცეს ველით",
+  "opOlderThan": "უფრო ძველია, ვიდრე (დღე)"
 }

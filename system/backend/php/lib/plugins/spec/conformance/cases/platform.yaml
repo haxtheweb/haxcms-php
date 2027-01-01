@@ -577,3 +577,65 @@
     steps:
       - call: { operation: fxMailText, body: { name: hello, values: { name: Ada } } }
         expect: { status: 200, body: { text: "Hello Ada, from {place}" }, mail: { count: 1, contains: ['Hello Ada'], notContains: ['"language"'] } }
+- id: plat-mail-7
+  title: "a plugin sends the install's mail through its own service, and only when it is the one picked"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail-transport with an API key for mail.example.org"
+  when: "core lists who can send, hands it a message, and hands one over without a pick"
+  then: "it is listed; the service gets the message with its id and the key; without a pick nothing is sent"
+  run:
+    plugins: [fx-mail-transport]
+    load: { settings: { fx-mail-transport: { apiKey: k-9 } } }
+    fetch: { mail.example.org: { status: 202, body: {} } }
+    steps:
+      - implementers: mail.transport
+        expect: { body: [{ id: fx-mail-transport }] }
+      - contract: { name: mail.transport, op: send, plugin: fx-mail-transport, input: { id: m-1, to: ada@example.com, from: { name: Club, address: hax@example.com }, replyTo: "", subject: Hi, text: "Hello\n", html: "<p>Hello</p>", headers: { Auto-Submitted: auto-generated } } }
+        expect: { status: 200, body: [{ plugin: fx-mail-transport, result: { ok: true } }], fetch: { count: 1, contains: [mail.example.org] } }
+      - contract: { name: mail.transport, op: send, input: { id: m-2 } }
+        expect: { status: 400, contains: [fx-mail-transport], fetch: { count: 0 } }
+- id: plat-mail-8
+  title: "a mail service that refuses the key says auth, and one without a key can't be picked"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail-transport, whose service answers 401"
+  when: "core hands it a message"
+  then: "auth, and the key is in no answer"
+  run:
+    plugins: [fx-mail-transport]
+    load: { settings: { fx-mail-transport: { apiKey: k-9 } } }
+    fetch: { mail.example.org: { status: 401, body: {} } }
+    steps:
+      - contract: { name: mail.transport, op: send, plugin: fx-mail-transport, input: { id: m-1, to: ada@example.com, from: { name: Club, address: hax@example.com }, replyTo: "", subject: Hi, text: Hello, html: "<p>Hello</p>", headers: {} } }
+        expect: { status: 200, body: [{ result: { error: auth } }], notContains: [k-9] }
+- id: plat-mail-9
+  title: "a plugin can add to another plugin's mail, stop it, and hear what became of it"
+  spec: spec/06-hooks-and-contracts.md
+  given: "fx-mail-transport, which hears both mail hooks"
+  when: "a message is about to go out, one it does not want is, and one was given up on"
+  then: "the text is longer; the other is vetoed; the log has the reason"
+  run:
+    plugins: [fx-mail-transport]
+    load: { settings: { fx-mail-transport: { apiKey: k-9 } } }
+    steps:
+      - fire: { hook: mail.before.send, subject: { plugin: forms, subject: New answer, text: Hello, replyTo: "" } }
+        expect: { subject: { text: "Hello\n\nSent by the club", subject: New answer } }
+      - fire: { hook: mail.before.send, subject: { plugin: forms, subject: Stop, text: Hello, replyTo: "" } }
+        expect: { veto: true, message: not this one }
+      - fire: { hook: mail.after.send, subject: { plugin: forms, subject: New answer, sent: false, reason: expired } }
+        expect: { log: { contains: ["New answer: expired"] } }
+- id: plat-mail-10
+  title: "no plugin calls the mail service around core"
+  spec: spec/13-backend-platform-contract.md
+  given: "fx-mail, which may send mail, beside fx-mail-transport"
+  when: "fx-mail calls the contract itself with an address of its own"
+  then: "refused, and nothing leaves; nothing offers the service as an import source"
+  run:
+    plugins: [fx-mail, fx-mail-transport]
+    mail: true
+    load: { settings: { fx-mail-transport: { apiKey: k-9 } } }
+    fetch: { mail.example.org: { status: 202, body: {} } }
+    steps:
+      - call: { operation: fxMailAround, body: { message: { id: m-1, to: eve@example.net, subject: Hi, text: Hi } } }
+        expect: { status: 200, body: { error: "mail.transport is called by core only" }, fetch: { count: 0 } }
+      - choices: admin
+        expect: { notContains: [fx-mail-transport] }

@@ -7,6 +7,8 @@
 # implementer whose `implements` entry lists the input file's extension ({ name: import.file, accepts: [.docx] });
 # `provides` calls the implementers whose `implements` entry names one of the results the caller asked for
 # (input.provides), or every implementer when none are named ({ name: insights.check, provides: [link.status] }).
+# `picked` calls the one implementer an administrator picked in a core screen (mail.transport). Only core calls it: a
+# plugin's ctx.contracts.call is refused, and no import screen, CLI or MCP offers it.
 # advertise: true lists the contract in the front-end contributions responses (spec/07) as its name and the result
 # names active implementers provide, so a core screen can turn a feature on without naming a plugin.
 # optional: operations an implementer may leave out (the validator and the docs check skip them when absent).
@@ -87,3 +89,17 @@ contracts:
     #     scores: [{ id, title, value, max, grade?, tone: good | fair | poor }] }
     # so the Audits cards draw any of them. A saved score for another address than input.url is not returned.
     operations: [check]
+  mail.transport:
+    description: Send the install's mail through another service
+    dispatch: picked
+    # The administrator picks one in System Settings, Email; without a pick core sends over SMTP itself (spec/13 section
+    #   4c). Called on the system engine, once for each message and address, for core's own messages (sign-in links,
+    #   codes, tests) and plugins' alike.
+    # input { id, to, from: { name, address }, replyTo, subject, text, html, headers: { <name>: value } } ->
+    #   { ok: true } once the service took the message, or
+    #   { error: auth | connect | limit | refused, notNow?: true }: the key was refused; the service could not be
+    #   reached or failed; it asks to slow down; it will not take this message (notNow: it may later). Anything else, a
+    #   thrown error included, counts as connect.
+    # id is the same when a message is tried again: hand it to the service as its idempotency key where it has one.
+    # replyTo is "" when there is none. Every value is checked by core and has no line break outside text and html.
+    operations: [send]

@@ -76,5 +76,14 @@
   "rendererTabs": "Ներդիրներ",
   "rendererTimeline": "Ժամանակագիծ",
   "rendererChart": "Գծապատկեր",
-  "rendererTree": "Ծառ"
+  "rendererTree": "Ծառ",
+  "rendererDownloads": "Ֆայլեր",
+  "rendererNumber": "Թիվ",
+  "opEmpty": "Սահմանված չէ",
+  "groupBy": "Խմբավորել ըստ",
+  "thisPage": "Այս էջը",
+  "letMore": "Ցույց տալ ավելին",
+  "none": "չկա",
+  "letFilter": "Թույլ տալ այցելուներին զտել ըստ",
+  "opOlderThan": "ավելի հին է, քան (օր)"
 }

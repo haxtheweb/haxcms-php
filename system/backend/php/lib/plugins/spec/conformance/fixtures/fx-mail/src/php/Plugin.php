@@ -16,6 +16,7 @@ class FxMailPlugin {
       return ['text' => $text] + $ctx->mail->send(['to' => ['setting' => 'notify'], 'subject' => 'Hi', 'text' => $text]);
     } catch (\Throwable $e) { return ['error' => $e->getMessage()]; }
   }
+  public function fxMailAround($ctx, $req) { return $ctx->contracts->call('mail.transport', 'send', $req['body']['message'], ['plugin' => 'fx-mail-transport']); }
   public function fxMailLink($ctx, $req) {
     return ['available' => $ctx->mail->available(), 'home' => $ctx->mail->link(), 'page' => $ctx->mail->link($req['body']['path'])];
   }

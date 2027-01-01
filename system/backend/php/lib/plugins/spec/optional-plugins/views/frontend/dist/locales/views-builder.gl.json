@@ -76,5 +76,14 @@
   "rendererTabs": "Lapelas",
   "rendererTimeline": "Liña do tempo",
   "rendererChart": "Gráfico",
-  "rendererTree": "Árbore"
+  "rendererTree": "Árbore",
+  "rendererDownloads": "Ficheiros",
+  "rendererNumber": "Número",
+  "opEmpty": "Sen definir",
+  "groupBy": "Agrupar por",
+  "thisPage": "Esta páxina",
+  "letMore": "Mostrar máis",
+  "none": "ningún",
+  "letFilter": "Permitir que os visitantes filtren por",
+  "opOlderThan": "é máis antigo que (días)"
 }

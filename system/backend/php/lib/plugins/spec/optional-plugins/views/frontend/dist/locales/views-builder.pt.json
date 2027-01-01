@@ -76,5 +76,14 @@
   "rendererTabs": "Abas",
   "rendererTimeline": "Linha do tempo",
   "rendererChart": "Gráfico",
-  "rendererTree": "Árvore"
+  "rendererTree": "Árvore",
+  "rendererDownloads": "Arquivos",
+  "rendererNumber": "Número",
+  "opEmpty": "Não definido",
+  "groupBy": "Agrupar por",
+  "thisPage": "Esta página",
+  "letMore": "Mostrar mais",
+  "none": "nenhum",
+  "letFilter": "Permitir que os visitantes filtrem por",
+  "opOlderThan": "é mais antigo que (dias)"
 }

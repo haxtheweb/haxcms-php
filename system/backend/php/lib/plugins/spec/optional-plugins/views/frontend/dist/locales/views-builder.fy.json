@@ -76,5 +76,14 @@
   "rendererTabs": "Ljepblêden",
   "rendererTimeline": "Tiidline",
   "rendererChart": "Diagram",
-  "rendererTree": "Beam"
+  "rendererTree": "Beam",
+  "rendererDownloads": "Triemmen",
+  "rendererNumber": "Getal",
+  "opEmpty": "Net ynsteld",
+  "groupBy": "Groepearje op",
+  "thisPage": "Dizze side",
+  "letMore": "Mear sjen litte",
+  "none": "gjin",
+  "letFilter": "Lit besikers filterje op",
+  "opOlderThan": "is âlder as (dagen)"
 }

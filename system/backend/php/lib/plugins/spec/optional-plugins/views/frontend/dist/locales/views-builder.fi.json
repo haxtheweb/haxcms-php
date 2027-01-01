@@ -76,5 +76,14 @@
   "rendererTabs": "Välilehdet",
   "rendererTimeline": "Aikajana",
   "rendererChart": "Kaavio",
-  "rendererTree": "Puu"
+  "rendererTree": "Puu",
+  "rendererDownloads": "Tiedostot",
+  "rendererNumber": "Numero",
+  "opEmpty": "Ei asetettu",
+  "groupBy": "Ryhmittele",
+  "thisPage": "Tämä sivu",
+  "letMore": "Näytä lisää",
+  "none": "ei mitään",
+  "letFilter": "Anna kävijöiden suodattaa kentän mukaan",
+  "opOlderThan": "on vanhempi kuin (päivää)"
 }

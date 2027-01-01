@@ -76,5 +76,14 @@
   "rendererTabs": "Табууд",
   "rendererTimeline": "Он цагийн хэлхээс",
   "rendererChart": "График",
-  "rendererTree": "Мод"
+  "rendererTree": "Мод",
+  "rendererDownloads": "Файлууд",
+  "rendererNumber": "Тоо",
+  "opEmpty": "Тохируулаагүй",
+  "groupBy": "Бүлэглэх",
+  "thisPage": "Энэ хуудас",
+  "letMore": "Илүүг харуулах",
+  "none": "байхгүй",
+  "letFilter": "Зочдод үүгээр шүүхийг зөвшөөрөх",
+  "opOlderThan": "үүнээс хуучин (өдөр)"
 }

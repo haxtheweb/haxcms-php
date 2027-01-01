@@ -76,5 +76,14 @@
   "rendererTabs": "כרטיסיות",
   "rendererTimeline": "ציר זמן",
   "rendererChart": "תרשים",
-  "rendererTree": "עץ"
+  "rendererTree": "עץ",
+  "rendererDownloads": "קבצים",
+  "rendererNumber": "מספר",
+  "opEmpty": "לא הוגדר",
+  "groupBy": "קיבוץ לפי",
+  "thisPage": "דף זה",
+  "letMore": "הצגת עוד",
+  "none": "אין",
+  "letFilter": "לאפשר למבקרים לסנן לפי",
+  "opOlderThan": "ישן יותר מ־(ימים)"
 }

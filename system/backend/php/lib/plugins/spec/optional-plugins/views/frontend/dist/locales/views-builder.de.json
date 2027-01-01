@@ -76,5 +76,14 @@
   "rendererTabs": "Tabs",
   "rendererTimeline": "Zeitleiste",
   "rendererChart": "Diagramm",
-  "rendererTree": "Baum"
+  "rendererTree": "Baum",
+  "rendererDownloads": "Dateien",
+  "rendererNumber": "Zahl",
+  "opEmpty": "Nicht festgelegt",
+  "groupBy": "Gruppieren nach",
+  "thisPage": "Diese Seite",
+  "letMore": "Mehr anzeigen",
+  "none": "keine",
+  "letFilter": "Besucher filtern lassen nach",
+  "opOlderThan": "ist älter als (Tage)"
 }

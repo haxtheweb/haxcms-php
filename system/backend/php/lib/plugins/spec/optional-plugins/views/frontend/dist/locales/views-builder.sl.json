@@ -76,5 +76,14 @@
   "rendererTabs": "Zavihki",
   "rendererTimeline": "Časovnica",
   "rendererChart": "Grafikon",
-  "rendererTree": "Drevo"
+  "rendererTree": "Drevo",
+  "rendererDownloads": "Datoteke",
+  "rendererNumber": "Število",
+  "opEmpty": "Ni nastavljeno",
+  "groupBy": "Združi po",
+  "thisPage": "Ta stran",
+  "letMore": "Pokaži več",
+  "none": "nič",
+  "letFilter": "Dovoli obiskovalcem filtriranje po",
+  "opOlderThan": "je starejše od (dni)"
 }

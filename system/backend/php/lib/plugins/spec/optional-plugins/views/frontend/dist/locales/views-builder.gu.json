@@ -76,5 +76,14 @@
   "rendererTabs": "ટૅબ્સ",
   "rendererTimeline": "સમયરેખા",
   "rendererChart": "ચાર્ટ",
-  "rendererTree": "ટ્રી"
+  "rendererTree": "ટ્રી",
+  "rendererDownloads": "ફાઇલો",
+  "rendererNumber": "સંખ્યા",
+  "opEmpty": "સેટ નથી",
+  "groupBy": "આ પ્રમાણે જૂથ બનાવો",
+  "thisPage": "આ પૃષ્ઠ",
+  "letMore": "વધુ બતાવો",
+  "none": "કંઈ નહીં",
+  "letFilter": "મુલાકાતીઓને આ મુજબ ફિલ્ટર કરવા દો",
+  "opOlderThan": "આનાથી જૂનું છે (દિવસ)"
 }

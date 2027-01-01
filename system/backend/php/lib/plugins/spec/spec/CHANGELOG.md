@@ -14,6 +14,16 @@ Entry format:
 ## 0.1.0 (draft)
 - Initial draft. No upgrade recipes needed yet.
 
+### Views: groups, visitor filters, this page, and more to list (0.1.0 draft)
+- Change: spec/04 (What a view can use) and spec/13. A field a plugin keeps on a page may declare `view`, and the new `ctx.entities.viewFields(type)` answers those. Plugins can read `template` records, the templates saved with the site. `optional-plugins/views` 0.7.0 adds the sources Site totals, Regions, Templates and Saved views, page type and reading time, grouping with counts, filters visitors can change, paging, filters that mean the page a view is on, and the displays Files and Number. `comments`, `page-feedback` and `quick-poll` offer what they keep as private sources (https://github.com/haxtheweb/issues/issues/3595).
+- Upgrade recipe: a plugin with a page field worth listing adds `view: { title, type }` to it, with `private: true` when a visitor should not learn it. A backend adds `entities.viewFields(type)`, and answers `entities.get` and `entities.list` for `template` from its template index, read only.
+- Fixture: `conformance/cases/entities.yaml` (entities-018), `optional-plugins/views/tests/cases/views.yaml` (views-018 to views-021).
+
+### Mail through another service (0.1.0 draft)
+- Change: spec/13 section 4c. A plugin can send the install's mail through a service of its own: the core contract `mail.transport`, picked in System Settings, Email. It has a new dispatch, `picked`: called by core only. Two new hooks, `mail.before.send` and `mail.after.send`, are fired for what plugins send (https://github.com/haxtheweb/issues/issues/3579).
+- Upgrade recipe: nothing for a plugin that sends mail. A provider plugin lists `implements: [mail.transport]` and keeps its key in a secret setting bound to its host. A backend refuses a `picked` contract in `ctx.contracts.call`, lists the implementers that are on for the whole HAXcms, sends core's and plugins' mail through the picked one, and fires the hooks for plugins' mail alone.
+- Fixture: `conformance/cases/platform.yaml` (plat-mail-7 to plat-mail-10), `conformance/fixtures/fx-mail-transport`.
+
 ### Feeds of views, and `?.` in plugin code (0.1.0 draft)
 - Change: `optional-plugins/views` 0.6.0. Any public view can be a feed, read as RSS, CSV and JSON from managed files (https://github.com/haxtheweb/issues/issues/3595). `hax-plugin-check` no longer refuses optional chaining: HAX's browser and Node.js versions all have it.
 - Upgrade recipe: nothing. A plugin can ship a view with `feed: true`.
