@@ -231,6 +231,8 @@ entities:
             fromName: { type: string, maxLength: 120 }
             replyTo: { type: string, maxLength: 254 }
             address: { type: string, maxLength: 500 }
+            # the plugin that sends instead of the server, or empty
+            transport: { type: string, maxLength: 100 }
     supportedOperations: [load, save]
     formats: [json]
     auth: internal

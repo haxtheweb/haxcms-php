@@ -148,6 +148,7 @@ if (!function_exists('haxcmsAccountMailFailure')) {
             'tls' => array(502, 'The mail server could not be reached over a secure connection'),
             'refused' => array(502, 'The mail server refused the message'),
             'connect' => array(502, 'The mail server could not be reached'),
+            'service' => array(502, 'The plugin that sends mail could not send it'),
         );
         $failure = isset($failures[$reason]) ? $failures[$reason] : $failures['connect'];
         return haxcmsReauthenticationFail($failure[0], $failure[1]);

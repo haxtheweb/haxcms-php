@@ -787,7 +787,7 @@ paths:
         "429":
           description: Too many messages were sent to this address or from this install
         "502":
-          description: The mail server could not be reached or refused the message
+          description: The mail server could not be reached or refused the message, or the plugin that sends could not
     delete:
       tags:
         - session
@@ -2614,7 +2614,7 @@ paths:
         "429":
           description: Too many messages were sent to this address or from this install
         "502":
-          description: The mail server could not be reached or refused the message
+          description: The mail server could not be reached or refused the message, or the plugin that sends could not
   /system/api/v1/configuration/schedules:
     get:
       tags:
@@ -5639,6 +5639,13 @@ components:
           type: string
           format: uri
           description: Where this HAXcms answers; every link in a message starts with it
+        transport:
+          type: string
+          maxLength: 100
+          description: >
+            The id of the plugin that sends instead of the mail server, one of
+            `transports`, or empty. With one, what is saved about the mail
+            server stays as it is
         password:
           type: string
           format: password
@@ -5679,6 +5686,19 @@ components:
               type: string
               format: uri
               description: Where this HAXcms answers; every link in a message starts with it
+            transport:
+              type: string
+              description: The id of the plugin that sends instead of the mail server, or empty
+            transports:
+              type: array
+              description: The plugins that are on and can send
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  title:
+                    type: string
             hasPassword:
               type: boolean
             ready:

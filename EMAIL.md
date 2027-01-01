@@ -39,6 +39,8 @@ If you change the server, port or user name, enter the password again. HAX only 
 
 Save, then press **Send a test**. It goes to your own confirmed address, or to the From address if you have none. Check that it arrived and that it is not in the spam folder.
 
+**Through a plugin instead.** A plugin can send through a mail service of its own, without SMTP. Once one is on for the whole HAX, **Send through** appears at the top: pick the plugin, and enter its key in the plugin's own settings. It then sends everything, sign-in links included, so pick one you trust with them. If you turn the plugin off, HAX sends nothing until you turn it on again or pick the mail server. To write such a plugin, see section 4c of the [plugin spec](https://github.com/haxtheweb/haxcms-plugins/blob/main/spec/13-backend-platform-contract.md).
+
 On HAXiam the person who runs the instance sets this in its config instead: see [HAXiam's README](https://github.com/haxtheweb/HAXiam#mail).
 
 ## 3. Add SPF, DKIM and DMARC
@@ -81,6 +83,7 @@ Sign-in links, codes and tests are in the language the person's screen was in wh
 - **"The mail server could not be reached over a secure connection."** Port and security do not match (587 is STARTTLS, 465 is TLS), or the server's certificate is not valid for its name.
 - **"The mail server could not be reached."** Many hosts block outgoing mail ports. Port 25 is the one most often blocked, so use 587, and ask your host if that fails too.
 - **"The mail server refused the message."** Usually the From address is not one this account may send as.
+- **"The plugin that sends email could not send it."** Its key is wrong or missing, or its service could not be reached. The plugin's own settings are under Plugins.
 - **The test was sent but is not there.** Look in spam, then check step 3.
 - **"Too many messages were sent."** In 15 minutes HAX sends one address at most 3 of each of its own messages (links, codes, tests), and 60 in all. Plugins have a limit of their own: 10 to one address and 60 in all.
 - **No "Email me a sign-in link" on the sign-in screen.** It shows once email is set up and someone has confirmed an address in My Settings.

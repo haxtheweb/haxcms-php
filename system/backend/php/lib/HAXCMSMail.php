@@ -1,7 +1,9 @@
 <?php
 /**
  * Mail delivery (haxtheweb/issues#3579): one SMTP server for the install, set
- * in system settings, and one way to send through it.
+ * in system settings, and one way to send through it. An administrator can
+ * pick a plugin that sends through a service of its own instead
+ * (mail.transport, haxcms-plugins spec/13 section 4c).
  * Parity with haxcms-nodejs src/lib/mail.js.
  *
  * Security (SEC-MAIL): the rules this file keeps.
@@ -28,6 +30,12 @@
  *     config and tried again by the scheduler, for three days at most and
  *     never more than 200 at a time. HAXcms's own messages are not kept: a
  *     sign-in link expires, and nobody waits for it later.
+ *   - A plugin sends mail only when an administrator picked it, behind the same
+ *     fresh sign-in check as the server, and never on HAXiam. With it off,
+ *     nothing is sent: the server saved earlier does not take its place.
+ *   - The hooks plugins listen to are fired for plugins' messages alone, never
+ *     for HAXcms's own, which hold sign-in links and codes, and do not say who
+ *     a message goes to.
  */
 include_once dirname(__FILE__) . '/AnswerFirst.php';
 include_once dirname(__FILE__) . '/HAXCMSReauthentication.php';
@@ -59,7 +67,12 @@ class HAXCMSMail
         'connect' => 'the mail server could not be reached',
         'tls' => 'the mail server could not be reached over a secure connection',
         'auth' => 'the mail server refused the user name or password',
+        'service' => 'the plugin that sends mail could not send it',
     );
+    // what a plugin may write (spec/13 section 4b)
+    const SUBJECT_MAX = 300;
+    const TEXT_MAX = 50000;
+    const TEXT_CONTROL = '/[\x00-\x08\x0b-\x1f\x7f]/';
     const EMAIL = '/^[A-Za-z0-9.!#$%&\'*+\/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/D';
     const HOST = '/^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/D';
     // any control character, so also a line break
@@ -75,6 +88,8 @@ class HAXCMSMail
         'fromName' => '',
         'replyTo' => '',
         'address' => '',
+        // the plugin that sends instead of the server above, or ''
+        'transport' => '',
     );
 
     /** @var callable|null tests put one here, so no test sends real mail */
@@ -117,6 +132,10 @@ class HAXCMSMail
             return null;
         }
         $given = json_decode((string) json_encode($haxcms->config->mail), true);
+        // an instance sends for everyone over SMTP; no person's plugin takes that over
+        if (is_array($given)) {
+            unset($given['transport']);
+        }
         // the address people edit at, which HAXiam's own config already names
         if (is_array($given) && !isset($given['address']) && defined('IAM_PROTOCOL') && defined('IAM_EMPOWERED') && defined('IAM_BASE_DOMAIN')) {
             $given['address'] = IAM_PROTOCOL . IAM_EMPOWERED . '.' . IAM_BASE_DOMAIN . '/';
@@ -141,9 +160,21 @@ class HAXCMSMail
         return self::pluginSettings($haxcms) !== null;
     }
 
+    /** The plugins mail can be sent through (mail.transport): id and title each. */
+    public static function transports()
+    {
+        require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+        return HAXCMSPluginSystem::systemImplementers('mail.transport');
+    }
+
+    // with the picked plugin off, mail is off: nothing takes its place
     private static function isSetUp($settings)
     {
-        return $settings['host'] !== '' && $settings['fromAddress'] !== '' && $settings['address'] !== '';
+        return $settings['fromAddress'] !== '' && $settings['address'] !== '' && (
+            $settings['transport'] === ''
+                ? $settings['host'] !== ''
+                : in_array($settings['transport'], array_column(self::transports(), 'id'), true)
+        );
     }
 
     /** Whether mail can be sent right now. */
@@ -160,6 +191,7 @@ class HAXCMSMail
         unset($settings['password']);
         $settings['hasPassword'] = $hasPassword;
         $settings['ready'] = self::isOffered($haxcms) && self::isSetUp($settings);
+        $settings['transports'] = self::transports();
         return $settings;
     }
 
@@ -182,11 +214,32 @@ class HAXCMSMail
         return $scheme . '://' . strtolower($url['host']) . $port . rtrim(isset($url['path']) ? $url['path'] : '', '/') . '/';
     }
 
+    /** The field that is wrong about who messages come from, or null. Cleans the address. */
+    private static function checkSender(array &$next)
+    {
+        if (!self::isEmail($next['fromAddress'])) {
+            return array('field' => 'fromAddress');
+        }
+        if ($next['fromName'] === null) {
+            return array('field' => 'fromName');
+        }
+        if ($next['replyTo'] !== '' && !self::isEmail($next['replyTo'])) {
+            return array('field' => 'replyTo');
+        }
+        $next['address'] = self::cleanAddress((string) $next['address']);
+        if ($next['address'] === '') {
+            return array('field' => 'address');
+        }
+        return null;
+    }
+
     /**
-     * Check what someone wants to save against what is saved.
+     * Check what someone wants to save against what is saved. With a plugin
+     * picked, what is saved about the mail server stays as it is.
+     * @param string[] $pick the plugins that can be picked
      * @return array 'settings', or 'field': the one that is wrong
      */
-    public static function checkSettings($input, $current)
+    public static function checkSettings($input, $current, array $pick = array())
     {
         $given = is_array($input) ? $input : array();
         $text = function ($name, $max) use ($given, $current) {
@@ -206,7 +259,17 @@ class HAXCMSMail
             'fromName' => $text('fromName', 120),
             'replyTo' => $text('replyTo', 254),
             'address' => $text('address', 500),
+            'transport' => $text('transport', 100),
         );
+        if ($next['transport'] !== '' && !in_array($next['transport'], $pick, true)) {
+            return array('field' => 'transport');
+        }
+        if ($next['transport'] !== '') {
+            foreach (array('host', 'port', 'security', 'username', 'password') as $name) {
+                $next[$name] = $current[$name];
+            }
+            return self::checkSender($next) ?: array('settings' => $next);
+        }
         if ($next['host'] === null || preg_match(self::HOST, $next['host']) !== 1) {
             return array('field' => 'host');
         }
@@ -219,18 +282,9 @@ class HAXCMSMail
         if ($next['username'] === null) {
             return array('field' => 'username');
         }
-        if (!self::isEmail($next['fromAddress'])) {
-            return array('field' => 'fromAddress');
-        }
-        if ($next['fromName'] === null) {
-            return array('field' => 'fromName');
-        }
-        if ($next['replyTo'] !== '' && !self::isEmail($next['replyTo'])) {
-            return array('field' => 'replyTo');
-        }
-        $next['address'] = self::cleanAddress((string) $next['address']);
-        if ($next['address'] === '') {
-            return array('field' => 'address');
+        $sender = self::checkSender($next);
+        if ($sender !== null) {
+            return $sender;
         }
         // the saved password only ever goes to the server it was entered for
         $sameServer = $next['host'] === $current['host'] &&
@@ -505,7 +559,7 @@ class HAXCMSMail
      *   only called once the message may be sent
      * @param string $language what to write it in (requestLanguage)
      * @return array ok, and reason: '' | off | recipient | limit | auth | tls |
-     *   refused | connect
+     *   refused | connect | service
      */
     public static function send($haxcms, $kind, $to, $values = array(), $language = 'en')
     {
@@ -525,8 +579,41 @@ class HAXCMSMail
         }, $to);
     }
 
-    /** Give one message to the server. Never throws. */
-    private static function hand($settings, $compose, $to, $replyTo = '')
+    private static function messageId()
+    {
+        return bin2hex(random_bytes(16));
+    }
+
+    /**
+     * Give one message to the plugin an administrator picked. The answers it
+     * may give are in spec/13 section 4c of haxcms-plugins.
+     */
+    private static function handToPlugin($id, $message)
+    {
+        require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+        try {
+            $answer = HAXCMSPluginSystem::sendMailThrough($id, $message);
+        }
+        catch (Throwable $e) {
+            $answer = null;
+        }
+        $answer = is_array($answer) ? $answer : array();
+        if (isset($answer['ok']) && $answer['ok'] === true) {
+            return array('ok' => true, 'reason' => '');
+        }
+        $said = isset($answer['error']) ? $answer['error'] : '';
+        $reason = in_array($said, array('limit', 'refused'), true) ? $said : 'service';
+        error_log('HAXCMS: a message could not be sent (' . $reason . ')');
+        return array('ok' => false, 'reason' => $reason) +
+            ($reason === 'refused' && isset($answer['notNow']) && $answer['notNow'] === true ? array('notNow' => true) : array());
+    }
+
+    /**
+     * Give one message to the server, or to the plugin that sends instead.
+     * Never throws.
+     * @param string $id the same when the message is tried again
+     */
+    private static function hand($settings, $compose, $to, $replyTo = '', $id = '')
     {
         $site = self::siteLabel($settings['address']);
         try {
@@ -534,14 +621,21 @@ class HAXCMSMail
             if (preg_match(self::CONTROL, $message['subject']) === 1) {
                 return array('ok' => false, 'reason' => 'refused');
             }
-            self::deliver($settings, array_merge($message, array(
+            $message = array_merge($message, array(
                 'from' => array(
                     'name' => $settings['fromName'] !== '' ? $settings['fromName'] : $site,
                     'address' => $settings['fromAddress'],
                 ),
                 'to' => $to,
                 'replyTo' => $replyTo !== '' ? $replyTo : $settings['replyTo'],
-            )));
+            ));
+            if ($settings['transport'] !== '') {
+                return self::handToPlugin($settings['transport'], $message + array(
+                    'id' => $id !== '' ? $id : self::messageId(),
+                    'headers' => array('Auto-Submitted' => 'auto-generated'),
+                ));
+            }
+            self::deliver($settings, $message);
             return array('ok' => true, 'reason' => '');
         }
         catch (Throwable $e) {
@@ -607,14 +701,77 @@ class HAXCMSMail
         foreach ($later as $one) {
             list($haxcms, $message) = $one;
             if ($down) {
-                self::queue($haxcms, $message);
+                if (!self::queue($haxcms, $message)) {
+                    self::settled($message, 'full');
+                }
                 continue;
             }
             $r = self::sendForPlugin($haxcms, $message);
             $down = isset(self::SERVER_TROUBLE[$r['reason']]);
-            if (!$r['ok']) {
-                self::logNotSent($message, $r['reason'], self::canWait($r) && self::queue($haxcms, $message));
+            if ($r['ok']) {
+                self::settled($message, '');
+                continue;
             }
+            $waits = self::canWait($r);
+            $kept = $waits && self::queue($haxcms, $message);
+            self::logNotSent($message, $r['reason'], $kept);
+            if (!$kept) {
+                self::settled($message, $waits ? 'full' : $r['reason']);
+            }
+        }
+    }
+
+    /**
+     * Let plugins change a plugin's message or stop it, once, before the first
+     * try. What they may not change, or change to something that can't be
+     * sent, stays as it was. $message itself is changed, so a message that has
+     * to wait is kept that way.
+     * @return bool false when it is not to be sent
+     */
+    private static function prepare(array &$message)
+    {
+        require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+        $said = array_intersect_key($message, array_flip(array('plugin', 'subject', 'text', 'replyTo', 'language')));
+        try {
+            $next = HAXCMSPluginSystem::fireMail('mail.before.send', $said);
+        }
+        catch (Throwable $e) {
+            $next = $said;
+        }
+        if ($next === null) {
+            return false;
+        }
+        $isText = function ($value, $max, $not) {
+            return is_string($value) && trim($value) !== '' && strlen($value) <= $max &&
+                preg_match('//u', $value) === 1 && preg_match($not, $value) !== 1;
+        };
+        $replyTo = isset($next['replyTo']) ? $next['replyTo'] : null;
+        if (
+            $isText(isset($next['subject']) ? $next['subject'] : null, self::SUBJECT_MAX, self::CONTROL) &&
+            $isText(isset($next['text']) ? $next['text'] : null, self::TEXT_MAX, self::TEXT_CONTROL) &&
+            ($replyTo === '' || self::isEmail($replyTo))
+        ) {
+            $message = array_merge($message, array('subject' => $next['subject'], 'text' => $next['text'], 'replyTo' => $replyTo));
+        }
+        $message['id'] = self::messageId();
+        return true;
+    }
+
+    /** Tell plugins what became of a plugin's message. $reason is why it was given up on, or '' when it was sent. */
+    private static function settled($message, $reason)
+    {
+        require_once dirname(__FILE__) . '/plugins/HAXCMSPluginSystem.php';
+        try {
+            HAXCMSPluginSystem::fireMail('mail.after.send', array(
+                'plugin' => $message['plugin'],
+                'subject' => $message['subject'],
+                'sent' => $reason === '',
+                'reason' => $reason,
+            ));
+        }
+        catch (Throwable $e) {
+            // the message itself is done with
+            error_log('HAXCMS: a mail hook failed');
         }
     }
 
@@ -711,16 +868,22 @@ class HAXCMSMail
             $kept = json_decode((string) @file_get_contents($file), true);
             $message = isset($kept['message']) && is_array($kept['message']) ? $kept['message'] : null;
             if ($message === null || self::isOver($name, $now)) {
+                @unlink($file);
                 if ($message !== null) {
                     self::logNotSent($message, 'after three days', false);
+                    self::settled($message, 'expired');
                 }
-                @unlink($file);
                 continue;
             }
             if (isset($kept['next']) && $kept['next'] > $now) {
                 continue;
             }
+            $isNew = !isset($message['id']);
             $r = self::sendForPlugin($haxcms, $message);
+            if ($isNew && isset($message['id']) && !$r['ok']) {
+                // plugins heard about it; the next try starts from what they left
+                ConfigStorage::writeFileAtomic($file, json_encode(array('message' => $message) + $kept, JSON_INVALID_UTF8_SUBSTITUTE), 0600, 0700);
+            }
             if (isset(self::SERVER_TROUBLE[$r['reason']])) {
                 throw new RuntimeException(self::SERVER_TROUBLE[$r['reason']]);
             }
@@ -734,15 +897,16 @@ class HAXCMSMail
                 ConfigStorage::writeFileAtomic($file, json_encode(array('message' => $message, 'tries' => $tries, 'next' => $now + $wait)), 0600, 0700);
                 continue;
             }
+            @unlink($file);
             if (!$r['ok']) {
                 self::logNotSent($message, $r['reason'], false);
             }
-            @unlink($file);
+            self::settled($message, $r['ok'] ? '' : $r['reason']);
         }
     }
 
     /** One message of a plugin's, now. Never throws. Answers as send() does. */
-    public static function sendForPlugin($haxcms, $message)
+    public static function sendForPlugin($haxcms, &$message)
     {
         $settings = self::pluginSettings($haxcms);
         if ($settings === null) {
@@ -754,8 +918,11 @@ class HAXCMSMail
         if (!self::takeTurn($haxcms, 'plugin', $message['to'])) {
             return array('ok' => false, 'reason' => 'limit');
         }
+        if (!isset($message['id']) && !self::prepare($message)) {
+            return array('ok' => false, 'reason' => 'vetoed');
+        }
         return self::hand($settings, function () use ($message) {
             return self::composeText($message['subject'], $message['text'], isset($message['language']) ? $message['language'] : 'en');
-        }, $message['to'], $message['replyTo']);
+        }, $message['to'], $message['replyTo'], $message['id']);
     }
 }
